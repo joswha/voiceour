@@ -6,20 +6,39 @@ enum CaptureTelemetryAnalysisError: Error, Equatable, Sendable {
     case unsupportedWAVFormat(formatCode: UInt16, bitsPerSample: UInt16)
 }
 
-enum CaptureTelemetryAnalyzer {
+/// Counts only accepted output frames. A partial 10 ms window survives a converter
+/// callback or route change and closes only at its boundary or the end of the WAV.
+struct CaptureTelemetryAnalyzer {
     private static let decibelFloor = -120.0
     private static let activeAmplitudeThreshold = 0.01  // -40 dBFS
 
-    static func analyzeWAV(
-        at url: URL,
-        inputFormat: CaptureAudioFormat? = nil,
-        processingMode: CaptureProcessingMode = .standard
-    ) throws -> CaptureTelemetry {
-        try analyzeWAV(
-            data: Data(contentsOf: url),
-            inputFormat: inputFormat,
-            processingMode: processingMode
-        )
+    private let outputFormat: CaptureAudioFormat
+    private let framesPerBuffer: Int
+    private(set) var frameCount = 0
+    private var clipCount = 0
+    private var activeFrameCount = 0
+    private var firstActiveFrame: Int?
+    private var lastActiveFrame: Int?
+    private var peak = 0.0
+    private var bufferEnergy = 0.0
+    private var bufferPeak = 0.0
+    private var bufferedFrames = 0
+    private var bufferRMS: [Double] = []
+    private var zeroBufferCount = 0
+
+    init(sampleRateHz: Int) {
+        self.init(outputFormat: CaptureAudioFormat(sampleRateHz: sampleRateHz, channels: 1, encoding: "pcm_s16le"))
+    }
+
+    private init(outputFormat: CaptureAudioFormat) {
+        self.outputFormat = outputFormat
+        framesPerBuffer = max(1, outputFormat.sampleRateHz / 100)
+    }
+
+    mutating func appendPCM16(_ samples: UnsafeBufferPointer<Int16>) {
+        append(frames: samples.count, channels: 1, clipThreshold: 32_767.0 / 32_768.0) {
+            Double(samples[$0]) / 32_768.0
+        }
     }
 
     static func analyzeWAV(
@@ -35,10 +54,10 @@ enum CaptureTelemetryAnalyzer {
             channels: wav.channels,
             encoding: wav.encoding
         )
-        let metrics = data.withUnsafeBytes { bytes in
-            statistics(
-                sampleCount: wav.frameCount * wav.channels,
-                sampleRateHz: wav.sampleRateHz,
+        var analyzer = Self(outputFormat: outputFormat)
+        data.withUnsafeBytes { bytes in
+            analyzer.append(
+                frames: wav.frameCount,
                 channels: wav.channels,
                 clipThreshold: wav.clipThreshold
             ) { sampleIndex in
@@ -46,114 +65,75 @@ enum CaptureTelemetryAnalyzer {
             }
         }
 
-        return telemetry(
-            metrics: metrics,
-            inputFormat: inputFormat ?? outputFormat,
-            outputFormat: outputFormat,
+        return analyzer.finish(
+            inputFormat: inputFormat,
             processingMode: processingMode,
             routeChangeCount: routeChangeCount,
-            droppedBufferCount: droppedBufferCount,
-            zeroBufferCount: metrics.zeroBufferCount
+            droppedBufferCount: droppedBufferCount
         )
     }
 
-    private static func telemetry(
-        metrics: Metrics,
-        inputFormat: CaptureAudioFormat,
-        outputFormat: CaptureAudioFormat,
-        processingMode: CaptureProcessingMode,
-        routeChangeCount: Int,
-        droppedBufferCount: Int,
-        zeroBufferCount: Int
-    ) -> CaptureTelemetry {
-        CaptureTelemetry(
-            inputFormat: inputFormat,
-            outputFormat: outputFormat,
-            clipRatio: metrics.clipRatio,
-            activeSpeechRatio: metrics.activeSpeechRatio,
-            peakDBFS: metrics.peakDBFS,
-            noiseFloorDBFS: metrics.noiseFloorDBFS,
-            snrDB: metrics.snrDB,
-            leadingSilenceMs: metrics.leadingSilenceMs,
-            trailingSilenceMs: metrics.trailingSilenceMs,
-            routeChangeCount: max(0, routeChangeCount),
-            droppedBufferCount: max(0, droppedBufferCount),
-            zeroBufferCount: max(0, zeroBufferCount),
-            processingMode: processingMode
-        )
-    }
-
-    private static func statistics(
-        sampleCount: Int,
-        sampleRateHz: Int,
+    @inline(__always)
+    private mutating func append(
+        frames: Int,
         channels: Int,
         clipThreshold: Double,
         sampleAt: (Int) -> Double
-    ) -> Metrics {
-        guard sampleCount > 0, sampleRateHz > 0, channels > 0 else {
-            return .empty
-        }
-
-        let frameCount = sampleCount / channels
-        guard frameCount > 0 else { return .empty }
-
-        let framesPerBuffer = max(1, sampleRateHz / 100)  // deterministic 10 ms analysis buffers
-        var clipCount = 0
-        var activeFrameCount = 0
-        var firstActiveFrame: Int?
-        var lastActiveFrame: Int?
-        var peak = 0.0
-        var bufferPeak = 0.0
-        var bufferEnergy = 0.0
-        var bufferSampleCount = 0
-        var bufferRMS: [Double] = []
-        bufferRMS.reserveCapacity((frameCount + framesPerBuffer - 1) / framesPerBuffer)
-        var derivedZeroBufferCount = 0
-
-        for frame in 0..<frameCount {
-            var framePeak = 0.0
-            for channel in 0..<channels {
-                let raw = sampleAt(frame * channels + channel)
-                let sample = raw.isFinite ? raw : 0
-                let magnitude = abs(sample)
-                peak = max(peak, magnitude)
-                framePeak = max(framePeak, magnitude)
-                bufferPeak = max(bufferPeak, magnitude)
-                bufferEnergy += sample * sample
-                bufferSampleCount += 1
-                if magnitude >= clipThreshold {
-                    clipCount += 1
+    ) {
+        var offset = 0
+        while offset < frames {
+            let count = min(framesPerBuffer - bufferedFrames, frames - offset)
+            for frame in offset..<(offset + count) {
+                var framePeak = 0.0
+                for channel in 0..<channels {
+                    let sample = sampleAt(frame * channels + channel)
+                    let magnitude = abs(sample)
+                    framePeak = max(framePeak, magnitude)
+                    bufferEnergy += sample * sample
+                    if magnitude >= clipThreshold { clipCount += 1 }
                 }
+                bufferPeak = max(bufferPeak, framePeak)
+                if framePeak >= Self.activeAmplitudeThreshold {
+                    activeFrameCount += 1
+                    if firstActiveFrame == nil { firstActiveFrame = frameCount }
+                    lastActiveFrame = frameCount
+                }
+                frameCount += 1
             }
-
-            if framePeak >= activeAmplitudeThreshold {
-                activeFrameCount += 1
-                if firstActiveFrame == nil { firstActiveFrame = frame }
-                lastActiveFrame = frame
-            }
-
-            let closesBuffer = (frame + 1) % framesPerBuffer == 0 || frame + 1 == frameCount
-            if closesBuffer {
-                if bufferPeak == 0 { derivedZeroBufferCount += 1 }
-                let rms = bufferSampleCount == 0 ? 0 : sqrt(bufferEnergy / Double(bufferSampleCount))
-                bufferRMS.append(rms.isFinite ? rms : 0)
-                bufferPeak = 0
-                bufferEnergy = 0
-                bufferSampleCount = 0
-            }
+            offset += count
+            bufferedFrames += count
+            if bufferedFrames == framesPerBuffer { closeBuffer() }
         }
+    }
 
-        let sortedBufferRMS = bufferRMS.sorted()
-        let peakDBFS = decibels(peak)
-        let noiseFloorDBFS = decibels(percentile(sortedBufferRMS, fraction: 0.10))
-        let activeLevelDBFS = decibels(percentile(sortedBufferRMS, fraction: 0.90))
+    private mutating func closeBuffer() {
+        if bufferPeak == 0 { zeroBufferCount += 1 }
+        peak = max(peak, bufferPeak)
+        bufferPeak = 0
+        let rms = sqrt(bufferEnergy / Double(bufferedFrames * outputFormat.channels))
+        bufferRMS.append(rms.isFinite ? rms : 0)
+        bufferedFrames = 0
+        bufferEnergy = 0
+    }
+
+    mutating func finish(
+        inputFormat: CaptureAudioFormat? = nil,
+        processingMode: CaptureProcessingMode = .standard,
+        routeChangeCount: Int = 0,
+        droppedBufferCount: Int = 0
+    ) -> CaptureTelemetry {
+        if bufferedFrames > 0 { closeBuffer() }
+        bufferRMS.sort()
+        let sampleRateHz = outputFormat.sampleRateHz
+        let noiseFloorDBFS = Self.decibels(Self.percentile(bufferRMS, fraction: 0.10))
+        let activeLevelDBFS = Self.decibels(Self.percentile(bufferRMS, fraction: 0.90))
         let snrDB = min(240, max(0, activeLevelDBFS - noiseFloorDBFS))
-        let durationMs = milliseconds(frames: frameCount, sampleRateHz: sampleRateHz)
+        let durationMs = Self.milliseconds(frames: frameCount, sampleRateHz: sampleRateHz)
         let leadingSilenceMs: Int
         let trailingSilenceMs: Int
         if let firstActiveFrame, let lastActiveFrame {
-            leadingSilenceMs = milliseconds(frames: firstActiveFrame, sampleRateHz: sampleRateHz)
-            trailingSilenceMs = milliseconds(
+            leadingSilenceMs = Self.milliseconds(frames: firstActiveFrame, sampleRateHz: sampleRateHz)
+            trailingSilenceMs = Self.milliseconds(
                 frames: frameCount - lastActiveFrame - 1,
                 sampleRateHz: sampleRateHz
             )
@@ -162,15 +142,20 @@ enum CaptureTelemetryAnalyzer {
             trailingSilenceMs = durationMs
         }
 
-        return Metrics(
-            clipRatio: Double(clipCount) / Double(frameCount * channels),
-            activeSpeechRatio: Double(activeFrameCount) / Double(frameCount),
-            peakDBFS: peakDBFS,
+        return CaptureTelemetry(
+            inputFormat: inputFormat ?? outputFormat,
+            outputFormat: outputFormat,
+            clipRatio: frameCount > 0 ? Double(clipCount) / Double(frameCount * outputFormat.channels) : 0,
+            activeSpeechRatio: frameCount > 0 ? Double(activeFrameCount) / Double(frameCount) : 0,
+            peakDBFS: Self.decibels(peak),
             noiseFloorDBFS: noiseFloorDBFS,
             snrDB: snrDB,
             leadingSilenceMs: leadingSilenceMs,
             trailingSilenceMs: trailingSilenceMs,
-            zeroBufferCount: derivedZeroBufferCount
+            routeChangeCount: max(0, routeChangeCount),
+            droppedBufferCount: max(0, droppedBufferCount),
+            zeroBufferCount: zeroBufferCount,
+            processingMode: processingMode
         )
     }
 
@@ -375,27 +360,5 @@ enum CaptureTelemetryAnalyzer {
 
             return value.isFinite ? value : 0
         }
-    }
-
-    private struct Metrics {
-        var clipRatio: Double
-        var activeSpeechRatio: Double
-        var peakDBFS: Double
-        var noiseFloorDBFS: Double
-        var snrDB: Double
-        var leadingSilenceMs: Int
-        var trailingSilenceMs: Int
-        var zeroBufferCount: Int
-
-        static let empty = Metrics(
-            clipRatio: 0,
-            activeSpeechRatio: 0,
-            peakDBFS: CaptureTelemetryAnalyzer.decibelFloor,
-            noiseFloorDBFS: CaptureTelemetryAnalyzer.decibelFloor,
-            snrDB: 0,
-            leadingSilenceMs: 0,
-            trailingSilenceMs: 0,
-            zeroBufferCount: 0
-        )
     }
 }

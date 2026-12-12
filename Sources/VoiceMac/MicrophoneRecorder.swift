@@ -83,7 +83,7 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
     private var converter: CaptureConverter?
     private var file: AVAudioFile?
     private var outputURL: URL?
-    private var writtenFrames: AVAudioFramePosition = 0
+    private var analysis = CaptureTelemetryAnalyzer(sampleRateHz: MicrophoneRecorder.sampleRate)
     /// The first `AVAudioFile.write` failure of this recording, or nil.
     ///
     /// A rejected write costs exactly the frames it carried, and nothing else
@@ -135,7 +135,6 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
             self.converter = converter
             self.capture = capture
             outputURL = wav.url
-            writtenFrames = 0
             writeFailure = nil
             lastStartLatency = nil
 
@@ -165,10 +164,10 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
         }
         claimed.stop()
 
-        let finished:
+        var finished:
             (
                 url: URL,
-                frames: AVAudioFramePosition,
+                analysis: CaptureTelemetryAnalyzer,
                 latency: Int?,
                 converterLostRoute: Bool,
                 conversionFailure: String?,
@@ -183,26 +182,14 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
                 // Whatever the resampler still holds belongs to this utterance. Safe to
                 // drain now: no more buffers can arrive once the capture has stopped.
                 if let converter, let file {
-                    for chunk in converter.drain() {
-                        // Counted only when the WAV accepted it. `try?` plus an
-                        // unconditional increment made `writtenFrames` a count of frames
-                        // *offered*, which is what the emptiness check below reads.
-                        do {
-                            try file.write(from: chunk)
-                            writtenFrames += AVAudioFramePosition(chunk.frameLength)
-                        } catch {
-                            // Latched, not shrugged off: the tail is the end of the
-                            // sentence, and a recording missing it transcribes as a
-                            // different one.
-                            if writeFailure == nil { writeFailure = error.localizedDescription }
-                        }
-                    }
+                    converter.drain { write($0, to: file) }
                 }
                 // Both read after the drain: the tail is the resampler's last chance
                 // to fail, and its writes feed the latch above.
                 let converterLostRoute = converter?.didFailToFollowFormat == true
                 let conversionFailure = converter?.conversionFailure
-                let frames = writtenFrames
+                let completed = analysis
+                analysis = CaptureTelemetryAnalyzer(sampleRateHz: Self.sampleRate)
                 capture = nil
                 self.converter = nil
                 // Closing flushes the WAV header's final sizes here, rather than
@@ -211,7 +198,7 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
                 file = nil
                 self.outputURL = nil
                 lastStartLatency = latency
-                return (outputURL, frames, latency, converterLostRoute, conversionFailure, writeFailure)
+                return (outputURL, completed, latency, converterLostRoute, conversionFailure, writeFailure)
             }
 
         // A capture that failed mid-recording, one whose conversion or writes
@@ -224,7 +211,7 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
             converterLostRoute: finished.converterLostRoute,
             conversionFailure: finished.conversionFailure,
             writeFailure: finished.writeFailure,
-            frames: finished.frames,
+            frames: AVAudioFramePosition(finished.analysis.frameCount),
             silentCapture: claimed.hasReceivedAudio() ? nil : Self.silentCaptureReason(claimed.source)
         ) {
             try? FileManager.default.removeItem(at: finished.url)
@@ -237,7 +224,7 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
         let byteCount = (attributes[.size] as? NSNumber)?.intValue ?? 0
         // Frames written, not wall clock: a warm-up gap is real recorded silence
         // and belongs in the duration, but a slow stop path does not.
-        let durationMs = Int(finished.frames * 1000 / AVAudioFramePosition(Self.sampleRate))
+        let durationMs = finished.analysis.frameCount * 1000 / Self.sampleRate
 
         let meta = ASRAudioMeta(
             path: finished.url.path,
@@ -247,16 +234,7 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
             durationMs: durationMs,
             byteCount: byteCount
         )
-        let telemetry = try? CaptureTelemetryAnalyzer.analyzeWAV(
-            at: finished.url,
-            inputFormat: CaptureAudioFormat(
-                sampleRateHz: Self.sampleRate,
-                channels: 1,
-                encoding: "pcm_s16le"
-            ),
-            processingMode: .standard
-        )
-        return RecordedAudio(url: finished.url, meta: meta, telemetry: telemetry)
+        return RecordedAudio(url: finished.url, meta: meta, telemetry: finished.analysis.finish())
     }
 
     /// Whether a finished recording may be transcribed, as a value so the rule is
@@ -338,6 +316,7 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
             capture = nil
             converter = nil
             file = nil
+            analysis = CaptureTelemetryAnalyzer(sampleRateHz: Self.sampleRate)
             let url = outputURL
             outputURL = nil
             return url
@@ -362,17 +341,18 @@ public final class MicrophoneRecorder: NSObject, AudioRecording, @unchecked Send
     private func consume(_ buffer: AVAudioPCMBuffer) {
         lock.withLock {
             guard let converter, let file else { return }
-            for chunk in converter.convert(buffer) where chunk.frameLength > 0 {
-                do {
-                    try file.write(from: chunk)
-                    writtenFrames += AVAudioFramePosition(chunk.frameLength)
-                } catch {
-                    // Latched rather than fatal: tearing the capture down here would
-                    // lose the rest of the utterance too. stop() refuses the whole
-                    // recording instead of transcribing what survived.
-                    if writeFailure == nil { writeFailure = error.localizedDescription }
-                }
-            }
+            converter.convert(buffer) { write($0, to: file) }
+        }
+    }
+
+    /// Under the recorder lock, including the final drain. The writer and
+    /// analyzer consume the same borrowed mono Int16 samples before reuse.
+    private func write(_ chunk: AVAudioPCMBuffer, to file: AVAudioFile) {
+        do {
+            try file.write(from: chunk)
+            analysis.appendPCM16(UnsafeBufferPointer(start: chunk.int16ChannelData![0], count: Int(chunk.frameLength)))
+        } catch {
+            if writeFailure == nil { writeFailure = error.localizedDescription }
         }
     }
 }

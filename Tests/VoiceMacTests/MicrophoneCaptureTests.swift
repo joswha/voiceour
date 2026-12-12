@@ -215,42 +215,52 @@ import Testing
         return buffer
     }
 
-    private func peak(_ buffers: [AVAudioPCMBuffer]) -> Int16 {
-        var peak: Int16 = 0
-        for buffer in buffers {
-            guard let samples = buffer.int16ChannelData?[0] else { continue }
-            for index in 0..<Int(buffer.frameLength) {
-                peak = max(peak, abs(samples[index]))
-            }
-        }
-        return peak
+    /// Take measurements before the converter reuses its output storage.
+    private struct Output {
+        var frames = 0
+        var peak = 0
+        var formats: [AVAudioFormat] = []
     }
 
-    private func frames(_ buffers: [AVAudioPCMBuffer]) -> Int {
-        buffers.reduce(0) { $0 + Int($1.frameLength) }
+    private func collect(_ converter: CaptureConverter, _ input: AVAudioPCMBuffer? = nil) -> Output {
+        var output = Output()
+        func measure(_ buffer: AVAudioPCMBuffer) {
+            output.frames += Int(buffer.frameLength)
+            output.formats.append(buffer.format)
+            guard let samples = buffer.int16ChannelData?[0] else { return }
+            for index in 0..<Int(buffer.frameLength) {
+                output.peak = max(output.peak, abs(Int(samples[index])))
+            }
+        }
+        if let input {
+            converter.convert(input, emit: measure)
+        } else {
+            converter.drain(emit: measure)
+        }
+        return output
     }
 
     @Test func resamplesDeviceAudioToTheAppsWavFormat() {
         let converter = CaptureConverter(targetFormat: target)
 
-        let out = converter.convert(buffer(sampleRate: 48_000, channels: 1, milliseconds: 100))
+        let out = collect(converter, buffer(sampleRate: 48_000, channels: 1, milliseconds: 100))
 
-        #expect(out.allSatisfy { $0.format.sampleRate == 16_000 })
-        #expect(out.allSatisfy { $0.format.channelCount == 1 })
-        #expect(out.allSatisfy { $0.format.commonFormat == .pcmFormatInt16 })
+        #expect(out.formats.allSatisfy { $0.sampleRate == 16_000 })
+        #expect(out.formats.allSatisfy { $0.channelCount == 1 })
+        #expect(out.formats.allSatisfy { $0.commonFormat == .pcmFormatInt16 })
         // 100 ms in at 48 kHz is 100 ms out at 16 kHz, minus the resampler's
         // priming latency, which the drain then returns.
-        #expect(frames(out) > 1_200)
-        #expect(peak(out) > 8_000)
+        #expect(out.frames > 1_200)
+        #expect(out.peak > 8_000)
     }
 
     @Test func downmixesMultichannelInput() {
         let converter = CaptureConverter(targetFormat: target)
 
-        let out = converter.convert(buffer(sampleRate: 44_100, channels: 2, milliseconds: 100))
+        let out = collect(converter, buffer(sampleRate: 44_100, channels: 2, milliseconds: 100))
 
-        #expect(out.allSatisfy { $0.format.channelCount == 1 })
-        #expect(peak(out) > 8_000)
+        #expect(out.formats.allSatisfy { $0.channelCount == 1 })
+        #expect(out.peak > 8_000)
     }
 
     /// The seam a route change actually arrives on. The converter must follow the
@@ -259,27 +269,27 @@ import Testing
     @Test func followsASourceFormatChangeWithoutLosingTheTail() {
         let converter = CaptureConverter(targetFormat: target)
 
-        let before = converter.convert(buffer(sampleRate: 48_000, channels: 1, milliseconds: 100))
-        let across = converter.convert(buffer(sampleRate: 24_000, channels: 1, milliseconds: 100))
-        let tail = converter.drain()
+        let before = collect(converter, buffer(sampleRate: 48_000, channels: 1, milliseconds: 100))
+        let across = collect(converter, buffer(sampleRate: 24_000, channels: 1, milliseconds: 100))
+        let tail = collect(converter)
 
         #expect(!converter.didFailToFollowFormat)
-        #expect(across.allSatisfy { $0.format.sampleRate == 16_000 })
-        #expect(peak(across) > 8_000)
+        #expect(across.formats.allSatisfy { $0.sampleRate == 16_000 })
+        #expect(across.peak > 8_000)
         // Both 100 ms segments survive: ~1600 frames each at 16 kHz, and the
         // seam contributes the first converter's drained remainder rather than a gap.
-        #expect(frames(before) + frames(across) + frames(tail) > 3_100)
+        #expect(before.frames + across.frames + tail.frames > 3_100)
     }
 
     @Test func drainIsIdempotentAndSafeBeforeAnyAudio() {
         let converter = CaptureConverter(targetFormat: target)
 
-        #expect(converter.drain().isEmpty)
+        #expect(collect(converter).frames == 0)
 
-        _ = converter.convert(buffer(sampleRate: 48_000, channels: 1, milliseconds: 40))
-        _ = converter.drain()
+        _ = collect(converter, buffer(sampleRate: 48_000, channels: 1, milliseconds: 40))
+        _ = collect(converter)
 
-        #expect(converter.drain().isEmpty)
+        #expect(collect(converter).frames == 0)
         #expect(!converter.didFailToFollowFormat)
     }
 
@@ -289,9 +299,9 @@ import Testing
     @Test func unconvertibleSourceFormatLatchesTheFailureFlag() {
         let converter = CaptureConverter(targetFormat: target, makeConverter: { _, _ in nil })
 
-        let out = converter.convert(buffer(sampleRate: 48_000, channels: 1, milliseconds: 40))
+        let out = collect(converter, buffer(sampleRate: 48_000, channels: 1, milliseconds: 40))
 
-        #expect(out.isEmpty)
+        #expect(out.frames == 0)
         #expect(converter.didFailToFollowFormat)
     }
 
@@ -309,15 +319,15 @@ import Testing
             }
         )
 
-        let before = converter.convert(buffer(sampleRate: 48_000, channels: 1, milliseconds: 100))
+        let before = collect(converter, buffer(sampleRate: 48_000, channels: 1, milliseconds: 100))
         #expect(!converter.didFailToFollowFormat)
-        #expect(peak(before) > 8_000)
+        #expect(before.peak > 8_000)
 
-        let across = converter.convert(buffer(sampleRate: 24_000, channels: 1, milliseconds: 100))
+        let across = collect(converter, buffer(sampleRate: 24_000, channels: 1, milliseconds: 100))
 
         #expect(converter.didFailToFollowFormat)
         // The dead converter's tail still comes back rather than being dropped.
-        #expect(frames(before) + frames(across) > 1_500)
+        #expect(before.frames + across.frames > 1_500)
     }
 }
 

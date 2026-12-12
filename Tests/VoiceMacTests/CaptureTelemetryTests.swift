@@ -103,6 +103,29 @@ struct CaptureTelemetryTests {
         expectFiniteCaptureMetrics(telemetry)
     }
 
+    /// Converter buffers do not line up with the 10 ms windows. A window cut at
+    /// every callback would change the noise floor, and could suppress speech.
+    @Test func unevenWritesAndAPartialDrainMatchTheFinishedWAV() throws {
+        let samples =
+            [Int16](repeating: 0, count: 160)
+            + [Int16](repeating: .min, count: 161)
+            + [Int16](repeating: 0, count: 159)
+            + [Int16](repeating: 500, count: 23)
+        let expected = try CaptureTelemetryAnalyzer.analyzeWAV(data: pcm16WAV(samples: samples, sampleRateHz: 16_000))
+        var analysis = CaptureTelemetryAnalyzer(sampleRateHz: 16_000)
+        samples.withUnsafeBufferPointer { buffer in
+            for span in [0..<73, 73..<317, 317..<493, 493..<503] {
+                analysis.appendPCM16(UnsafeBufferPointer(rebasing: buffer[span]))
+            }
+        }
+        let result = analysis.finish()
+        #expect(result == expected)
+        #expect(result.zeroBufferCount == 1)
+        #expect(result.leadingSilenceMs == 10)
+        #expect(result.trailingSilenceMs == 0)
+        #expect(result.clipRatio == 161.0 / 503)
+    }
+
     @Test func fakeRecorderEmitsDeterministicCaptureTelemetry() async throws {
         let recorder = FakeAudioRecorder()
         try recorder.start()

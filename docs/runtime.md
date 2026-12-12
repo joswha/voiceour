@@ -27,6 +27,7 @@ cleaning -> noteSaved -> idle
 - Capture: 16 kHz, mono, 16-bit WAV in `$TMPDIR/voiceour/`. Startup failure removes it. Once finalization starts, the pipeline alone owns discard. Launch scavenging removes recordings older than one hour.
 - MUST latch runtime errors, device disconnects, conversion failures, WAV-write failures. Finalization drains the converter, closes WAV, rejects latched failures, zero written frames, or all-zero recordings. Liveness MUST scan every channel, including interleaved Int16/Int32.
 - `AVCaptureSession` start/stop MUST share serial `com.voiceour.capture-session`; never main actor. Telemetry analysis also runs off-main.
+- The converter lends its output buffer to the writer synchronously. Count only accepted mono Int16 samples, including both route-change and final drains, carrying partial 10 ms windows between writes. Finish telemetry off-lock without rereading audio; discard a cancelled session's measurements with it.
 - `CoreAudioInputDevice.preferredCaptureUID`: connected explicit selection > system default. Bluetooth/BLE default + open lid → built-in microphone. Unresolved selection → fallback, not capture failure.
 - Before ASR: non-synthetic capture with `snrDB < DictationPolicy.minimumCaptureSNRDB` (6 dB) → `cancelled`. Missing telemetry or synthetic capture proceeds.
 - Compile `VocabularyCompiler` snapshot once after finalization, before ASR. Apply text stages once after ASR; snapshot delivery target next.

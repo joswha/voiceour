@@ -702,13 +702,9 @@ struct DictationCoordinatorTests {
         coordinator.start()
         await waitUntil { coordinator.state == .recording }
         coordinator.stopAndProcess()
-        await waitUntil(timeout: .seconds(45)) {
-            coordinator.lastOutcome != nil
-                || {
-                    if case .error = coordinator.state { return true }
-                    return false
-                }()
-        }
+        // The outcome is visible before the journal has written the insertion timings.
+        // Measure the persisted stop path, not the pre-insertion checkpoint.
+        await waitUntil(timeout: .seconds(45)) { !coordinator.isProcessingInFlight }
 
         let sessions = try fixture.store.load()
         let session = try #require(sessions.first)

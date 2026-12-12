@@ -33,6 +33,7 @@ final class CaptureConverter {
     private(set) var conversionFailure: String?
 
     private var converter: AVAudioConverter?
+    private var scratch: AVAudioPCMBuffer?
     private let makeConverter: (AVAudioFormat, AVAudioFormat) -> AVAudioConverter?
 
     /// `makeConverter` exists so the unrecoverable branch is provable. Every
@@ -49,12 +50,11 @@ final class CaptureConverter {
         self.makeConverter = makeConverter
     }
 
-    /// Converted output for one source buffer, including the previous
-    /// converter's tail when the source format just changed.
-    func convert(_ buffer: AVAudioPCMBuffer) -> [AVAudioPCMBuffer] {
-        var out: [AVAudioPCMBuffer] = []
+    /// The output is borrowed only until `emit` returns. Drain the previous
+    /// format first so the writer sees every frame once, in capture order.
+    func convert(_ buffer: AVAudioPCMBuffer, emit: (AVAudioPCMBuffer) -> Void) {
         if let existing = converter, existing.inputFormat != buffer.format {
-            out += drain(existing, to: targetFormat)
+            pump(existing, input: nil, emit: emit)
             converter = nil
         }
         if converter == nil {
@@ -63,38 +63,35 @@ final class CaptureConverter {
                 didFailToFollowFormat = true
             }
         }
-        guard let converter else { return out }
-        out += pump(converter, input: buffer, to: targetFormat, endOfStream: false)
-        return out
+        guard let converter else { return }
+        pump(converter, input: buffer, emit: emit)
     }
 
     /// The final tail once capture has stopped. Safe to call more than once.
-    func drain() -> [AVAudioPCMBuffer] {
-        guard let converter else { return [] }
+    func drain(emit: (AVAudioPCMBuffer) -> Void) {
+        guard let converter else { return }
         self.converter = nil
-        return drain(converter, to: targetFormat)
-    }
-
-    private func drain(_ converter: AVAudioConverter, to format: AVAudioFormat) -> [AVAudioPCMBuffer] {
-        pump(converter, input: nil, to: format, endOfStream: true)
+        pump(converter, input: nil, emit: emit)
     }
 
     private func pump(
         _ converter: AVAudioConverter,
         input: AVAudioPCMBuffer?,
-        to format: AVAudioFormat,
-        endOfStream: Bool
-    ) -> [AVAudioPCMBuffer] {
+        emit: (AVAudioPCMBuffer) -> Void
+    ) {
         var pending = input
-        var out: [AVAudioPCMBuffer] = []
-        let sourceRate = converter.inputFormat.sampleRate
-        let targetRate = format.sampleRate
-
+        let endOfStream = input == nil
+        let ratio = targetFormat.sampleRate / max(converter.inputFormat.sampleRate, 1)
+        let capacity = AVAudioFrameCount(max(256, (Double(input?.frameLength ?? 0) * ratio).rounded(.up) + 64))
+        if (scratch?.frameCapacity ?? 0) < capacity {
+            scratch = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: capacity)
+        }
+        guard let output = scratch else {
+            conversionFailure = conversionFailure ?? "could not allocate the conversion buffer"
+            return
+        }
         while true {
-            let inputFrames = Double(pending?.frameLength ?? 0)
-            let capacity = AVAudioFrameCount(
-                max(256, (inputFrames * targetRate / max(sourceRate, 1)).rounded(.up) + 64))
-            guard let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: capacity) else { return out }
+            output.frameLength = 0
             var consumed = false
             var error: NSError?
             let status = converter.convert(to: output, error: &error) { _, outStatus in
@@ -113,21 +110,21 @@ final class CaptureConverter {
                 return next
             }
             if output.frameLength > 0 {
-                out.append(output)
+                emit(output)
             }
             switch status {
             case .haveData:
                 continue
             case .inputRanDry:
                 if endOfStream { continue }
-                return out
+                return
             case .endOfStream:
-                return out
+                return
             case .error:
                 conversionFailure = conversionFailure ?? (error?.localizedDescription ?? "audio conversion failed")
-                return out
+                return
             @unknown default:
-                return out
+                return
             }
         }
     }
