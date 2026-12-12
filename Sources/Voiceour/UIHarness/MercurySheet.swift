@@ -58,8 +58,8 @@
             print(
                 "mercury-sheet: drive=\(format(calibration.gains.drive))"
                     + " snake=\(format(calibration.gains.snake))"
-                    + " prominence=\(format(calibration.crestProminence))pt"
-                    + " mirror=\(format(calibration.mirrorCorrelation))"
+                    + " prominence=\(format(MercuryCalibration.measured.crestProminence))pt"
+                    + " mirror=\(format(MercuryCalibration.measured.mirrorCorrelation))"
             )
             for world in MercuryWorld.allCases {
                 print("mercury-sheet: \(world.rawValue) \(contrastReport(look: roomLook(world)))")

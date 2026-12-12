@@ -94,10 +94,10 @@ final class MercuryRasterizer {
 
     /// A pixel the body covers, as the cover stage leaves it for the stages that shade it.
     private struct QueuedPixel {
-        var column: Int
-        var point: SIMD2<Double>
         var sample: MercuryField.Sample
+        var horizontal: Double
         var coverage: Double
+        var column: Int
     }
 
     /// Where a covered point's reflection leaves the crown: what the reflect stage hands the
@@ -156,7 +156,8 @@ final class MercuryRasterizer {
         field: MercuryField,
         environment: MercuryEnvironment,
         paint: MercuryPaintLookup = .stock,
-        scale: CGFloat
+        scale: CGFloat,
+        sampleStride: Int = 1
     ) -> [SIMD3<Float>] {
         guard let context = context(for: field.canvasBounds, scale: scale) else { return [] }
         var samples: [SIMD3<Float>]? = []
@@ -168,6 +169,7 @@ final class MercuryRasterizer {
             paint: paint,
             context: context,
             scale: scale,
+            sampleStride: sampleStride,
             samples: &samples
         )
         return samples ?? []
@@ -349,6 +351,7 @@ final class MercuryRasterizer {
         paint: MercuryPaintLookup,
         context: CGContext,
         scale: CGFloat,
+        sampleStride: Int = 1,
         samples: inout [SIMD3<Float>]?
     ) {
         guard let data = context.data, let stationKeys, let stationSamples, let queue, let reflections, let radiances,
@@ -357,7 +360,7 @@ final class MercuryRasterizer {
         let width = context.width
         let height = context.height
         let bytes = data.bindMemory(to: UInt8.self, capacity: width * height * 4)
-        memset(data, 0, context.bytesPerRow * height)
+        if samples == nil { memset(data, 0, context.bytesPerRow * height) }
 
         let canvas = field.canvasBounds
         let canvasMinX = Double(canvas.minX)
@@ -386,6 +389,7 @@ final class MercuryRasterizer {
         let keptCharts = bendCharts
         let keptStates = bendChartStates
         let collecting = samples != nil
+        var skip = 0
         let selectedResponse: MercuryDisplayResponse?
         if let response {
             selectedResponse =
@@ -471,9 +475,18 @@ final class MercuryRasterizer {
                         let sample = field.sample(at: point, chart: chart, station: station)
                         let coverage = Self.coverage(of: sample, chart: chart, pixelSize: pixelSize)
                         guard coverage > 0 else { continue }
-                        if collecting, coverage <= 0.5 { continue }
+                        if collecting {
+                            guard coverage > 0.5 else { continue }
+                            // Count covered pixels across row boundaries, before the
+                            // expensive reflection and lighting passes.
+                            if skip > 0 {
+                                skip -= 1
+                                continue
+                            }
+                            skip = sampleStride - 1
+                        }
                         queue[queued] = QueuedPixel(
-                            column: columnIndex, point: point, sample: sample, coverage: coverage)
+                            sample: sample, horizontal: horizontal, coverage: coverage, column: columnIndex)
                         queued += 1
                     }
                 }
@@ -482,7 +495,7 @@ final class MercuryRasterizer {
             for entry in 0..<queued {
                 reflections[entry] = Self.reflection(
                     of: queue[entry].sample,
-                    at: queue[entry].point,
+                    at: SIMD2(queue[entry].horizontal, vertical),
                     epsilon: epsilon,
                     crownAspect: crownAspect
                 )
@@ -501,10 +514,17 @@ final class MercuryRasterizer {
                     let display = displayLookup.map(radiances[entry])
                     let coverage = queue[entry].coverage
                     let index = (row * width + queue[entry].column) * 4
-                    bytes[index] = optics.encodedByte(display.x, coverage: coverage)
-                    bytes[index + 1] = optics.encodedByte(display.y, coverage: coverage)
-                    bytes[index + 2] = optics.encodedByte(display.z, coverage: coverage)
-                    bytes[index + 3] = Self.alphaByte(coverage)
+                    if coverage >= 1 {
+                        bytes[index] = optics.opaqueByte(display.x)
+                        bytes[index + 1] = optics.opaqueByte(display.y)
+                        bytes[index + 2] = optics.opaqueByte(display.z)
+                        bytes[index + 3] = 255
+                    } else {
+                        bytes[index] = optics.encodedByte(display.x, coverage: coverage)
+                        bytes[index + 1] = optics.encodedByte(display.y, coverage: coverage)
+                        bytes[index + 2] = optics.encodedByte(display.z, coverage: coverage)
+                        bytes[index + 3] = Self.alphaByte(coverage)
+                    }
                 }
             }
         }

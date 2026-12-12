@@ -117,8 +117,7 @@ final class MercuryEngine {
         var source: MercuryPose?
     }
 
-    /// A live session's room, a showroom's and two recent ones; a room is about half a
-    /// megabyte.
+    /// A live session's room, a showroom's and two recent ones; 150 KiB of lit texels per room.
     private static let roomCapacity = 4
     /// An entry is a few hundred bytes, so dozens of recent looks stay metered on both
     /// layouts.

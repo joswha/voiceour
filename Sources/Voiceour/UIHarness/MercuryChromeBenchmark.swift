@@ -168,6 +168,7 @@
         static func run(_ request: UIHarnessRequest) -> Bool {
             let started = ContinuousClock().now
             let calibrationStarted = ContinuousClock().now
+            let measured = MercuryCalibration.measured
             let gains = MercuryCalibration.shared.gains
             let calibrationMilliseconds =
                 calibrationStarted.duration(to: ContinuousClock().now).milliseconds
@@ -209,6 +210,9 @@
             )
             let looks = lookCorpusScreen(gains: gains)
             var failures: [String] = []
+            if measured.gains != gains {
+                failures.append("stock gains no longer match the reference solve: \(measured.gains)")
+            }
             if distribution.failedSeeds > 0 {
                 failures.append("distribution failures: \(distribution.failedSeeds)/\(distribution.seeds)")
             }
@@ -234,7 +238,7 @@
             }
             if performance.launchCalibrationMilliseconds > 200 {
                 failures.append(
-                    "launch calibration \(format(performance.launchCalibrationMilliseconds))ms > 200ms"
+                    "reference calibration \(format(performance.launchCalibrationMilliseconds))ms > 200ms"
                 )
             }
             if performance.coldFirstFrameMilliseconds > 25 {
@@ -372,13 +376,9 @@
                 let speakingScene: [SIMD3<Double>]
                 switch world {
                 case .roomOfTen:
-                    let room = RoomOfTenWorld(seed: seed)
-                    listeningScene = listeningDirections.map {
-                        room.radianceRGB($0.float, roughness: distributionRoughness).double
-                    }
-                    speakingScene = speakingDirections.map {
-                        room.radianceRGB($0.float, roughness: distributionRoughness).double
-                    }
+                    let light = RoomOfTenWorld(seed: seed).prefiltered(roughness: Double(distributionRoughness))
+                    listeningScene = listeningDirections.map { light($0.float).double }
+                    speakingScene = speakingDirections.map { light($0.float).double }
                 case .spectralWeather:
                     let sky = weatherRadiance(seed: seed, basis: weatherBasis)
                     listeningScene = Array(sky.prefix(listeningDirections.count))

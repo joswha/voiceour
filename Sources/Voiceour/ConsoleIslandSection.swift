@@ -1151,6 +1151,7 @@ private struct IslandShowroom: View {
             panelMotion: nil
         )
         configuration.rasterScale = IslandStageMetrics.magnification * MercuryMetrics.rasterScale
+        configuration.isPreview = true
         configuration.onPresent = floorLink.present
         return configuration
     }
@@ -1164,7 +1165,7 @@ private struct IslandShowroom: View {
         return room == 1 ? base : Self.splitMix64(base &+ UInt64(room - 1))
     }
 
-    /// The harness's seam step; otherwise live at display cadence, or under Reduce Motion one
+    /// The harness's seam step; otherwise live up to 60 fps, or under Reduce Motion one
     /// still frame from the pinned-frame path with no display link. A replay runs live for its
     /// one hold even then, because the island keeps its gestures under Reduce Motion;
     /// returning to still is a cached frame, not a rebake.

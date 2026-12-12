@@ -15,7 +15,7 @@ struct MercuryCalibrationTests {
     /// Measured as the drive was solved: under live speech from `MercurySpeechMeter`, a new
     /// level every 40 ms, and with the contact line on, which moves the top edge too.
     @Test func theDrivenCrestReachesItsTargetProminence() {
-        let achieved = MercuryCalibration.shared.crestProminence
+        let achieved = MercuryCalibration.measured.crestProminence
         let target = MercuryMetrics.targetCrestProminence
         #expect(abs(achieved - target) <= 0.1 * target, "solved prominence \(achieved) pt")
         #expect(MercuryCalibration.shared.gains.drive > 0)
@@ -25,7 +25,7 @@ struct MercuryCalibrationTests {
     /// rather than solved against directly — see `MercuryCalibration.solveSnakeGain`. Measured
     /// in the quiet room held still, where a loop of it would leave the solve no root.
     @Test func theVoiceDrivenEdgesAreIndependent() {
-        let achieved = MercuryCalibration.shared.mirrorCorrelation
+        let achieved = MercuryCalibration.measured.mirrorCorrelation
         #expect(achieved <= MercuryMetrics.targetMirrorCorrelation, "solved correlation \(achieved)")
         // A degenerate zero would delete the contact-line family from the voice response
         // entirely, which is the failure the solve exists to avoid.

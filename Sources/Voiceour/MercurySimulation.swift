@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-/// The two gains the mode law needs, solved once at boot rather than typed in.
+/// The two calibrated gains the mode law needs.
 ///
 /// See ``MercuryCalibration``: `drive` is solved by proportional iteration against the drawn crest
 /// prominence at the speaking pose under live speech, and `snake` is bisected against the

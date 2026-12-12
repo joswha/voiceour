@@ -124,13 +124,13 @@ enum ShowroomStage {
         var bounds = Bounds(minX: width, maxX: -1, minY: height, maxY: -1)
         for y in 0..<height {
             let row = pixels + y * bytesPerRow
-            var first = -1
-            var last = -1
-            for x in 0..<width where row[x * 4 + 3] >= opaqueAlpha {
-                if first < 0 { first = x }
-                last = x
-            }
-            guard first >= 0 else { continue }
+            // Only the two outermost hits affect the bounds. Skip the interior,
+            // even when a row contains more than one run.
+            var first = 0
+            while first < width, row[first * 4 + 3] < opaqueAlpha { first += 1 }
+            guard first < width else { continue }
+            var last = width - 1
+            while last > first, row[last * 4 + 3] < opaqueAlpha { last -= 1 }
             bounds.minX = Swift.min(bounds.minX, first)
             bounds.maxX = Swift.max(bounds.maxX, last)
             if bounds.minY > y { bounds.minY = y }
@@ -220,12 +220,13 @@ enum ShowroomStage {
                     source += Self.pixel(lowerRow + index) * lowerWeight
                 }
                 guard source.w > 0 else { continue }
-                let destination = Self.pixel(UnsafePointer(row + index))
-                let over = source + destination * (1 - source.w / 255)
-                row[index] = Self.byte(over.x)
-                row[index + 1] = Self.byte(over.y)
-                row[index + 2] = Self.byte(over.z)
-                row[index + 3] = Self.byte(over.w)
+                // Only black shadow can be underneath the reflection. Its RGB
+                // contribution is zero, so read and composite its alpha alone.
+                source.w += Float(row[index + 3]) * (1 - source.w / 255)
+                row[index] = Self.byte(source.x)
+                row[index + 1] = Self.byte(source.y)
+                row[index + 2] = Self.byte(source.z)
+                row[index + 3] = Self.byte(source.w)
             }
         }
     }

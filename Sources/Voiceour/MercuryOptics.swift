@@ -55,14 +55,17 @@ enum MercuryOptics {
             )
         }
 
+        /// A fully covered channel needs just the nearest opaque table entry.
+        @inline(__always)
+        func opaqueByte(_ value: Double) -> UInt8 {
+            let clamped = Swift.min(Swift.max(value, 0), 1)
+            return opaqueTransferTable[Int(clamped * Double(opaqueTransferCount - 1) + 0.5)]
+        }
+
         @inline(__always)
         func encodedByte(_ value: Double, coverage: Double) -> UInt8 {
-            let clamped = Swift.min(Swift.max(value, 0), 1)
-            if coverage >= 1 {
-                let index = Int(clamped * Double(opaqueTransferCount - 1) + 0.5)
-                return opaqueTransferTable[index]
-            }
-            let encoded = encodeSRGB(clamped) * coverage
+            if coverage >= 1 { return opaqueByte(value) }
+            let encoded = encodeSRGB(value) * coverage
             return UInt8(Swift.min(255, Swift.max(0, Int(encoded * 255 + 0.5))))
         }
     }

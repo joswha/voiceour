@@ -13,12 +13,6 @@
         }
     }
 
-    extension RoomOfTenWorld: MercuryRadianceSource {
-        func radianceRGB(_ direction: SIMD3<Float>, roughness: Float) -> SIMD3<Float> {
-            radiance(direction, roughness: Double(roughness))
-        }
-    }
-
     /// Isolated candidate renderer. It shares the shipping field, simulation,
     /// environment and spectral conductor table, but none of its shading reaches the app.
     /// `make ui-mercury` compares it beside the shipping rasterizer before any cutover.

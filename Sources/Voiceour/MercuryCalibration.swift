@@ -2,13 +2,9 @@ import CoreGraphics
 import Foundation
 import VoiceCore
 
-/// The three constants the body's look depends on, solved once at boot against the
-/// shipping geometry and shading paths rather than typed in.
-///
-/// Typed-in gains are how a procedural surface rots: the law changes, the number stays,
-/// and the body quietly stops meaning what its constants claim. Each value here is
-/// solved against a measurement of the real thing, and each measurement is asserted by
-/// a test rather than trusted.
+/// Geometry depends on two fixed probes, never the microphone, user or display.
+/// Ship their exact solution and recompute it in the renderer gate and stock tests.
+/// Only the scene response depends on a session and must be solved at runtime.
 ///
 /// **Why the two geometry solves difference two runs.** The body has autonomous life —
 /// a static rest asymmetry plus a shimmer of randomly kicked gel modes — whose amplitude at
@@ -34,17 +30,21 @@ import VoiceCore
 /// measures the correlation exactly. Played on a loop instead, the quiet room's correlation is
 /// already −0.19 at zero contact line, the solve has no root, and it returns a degenerate zero.
 @MainActor
-final class MercuryCalibration {
-    static let shared = MercuryCalibration()
-
+struct MercuryCalibration {
+    /// Full-precision output of `measure()` on the stock law. A change to either
+    /// number must pass the independent stock trajectories and raster digests.
+    static let shared = MercuryCalibration(gains: MercuryGains(drive: 0.7861759065776623, snake: 0.02460479736328125))
     let gains: MercuryGains
 
-    /// What the solved constants actually achieved, with both gains on, for the tests to hold
-    /// them to: the crest prominence under live speech and the correlation in the quiet room.
-    let crestProminence: Double
-    let mirrorCorrelation: Double
+    struct Measurement {
+        let gains: MercuryGains
+        let crestProminence: Double
+        let mirrorCorrelation: Double
+    }
 
-    private init() {
+    static let measured = measure()
+
+    private static func measure() -> Measurement {
         let speech = Probe(speaking: true, frames: Self.speechFrames, stepsPerFrame: Self.speechStepsPerFrame)
         let quietRoom = Probe(
             speaking: false,
@@ -53,9 +53,12 @@ final class MercuryCalibration {
         )
         let drive = Self.solveDriveGain(on: speech)
         let snake = Self.solveSnakeGain(drive: drive, on: quietRoom)
-        gains = MercuryGains(drive: drive, snake: snake)
-        crestProminence = speech.crestProminence(gains: gains)
-        mirrorCorrelation = quietRoom.mirrorCorrelation(gains: gains)
+        let gains = MercuryGains(drive: drive, snake: snake)
+        return Measurement(
+            gains: gains,
+            crestProminence: speech.crestProminence(gains: gains),
+            mirrorCorrelation: quietRoom.mirrorCorrelation(gains: gains)
+        )
     }
 
     /// The bounded display response for one generated room and look, metered over both live
@@ -409,11 +412,10 @@ final class MercuryCalibration {
                 field: field,
                 environment: environment,
                 paint: paint,
-                scale: MercuryMetrics.rasterScale
+                scale: MercuryMetrics.rasterScale,
+                sampleStride: 4
             )
-            // Every fourth pixel: the median of a stride is the median, and the full set
-            // would make this the slowest thing that happens when a session starts.
-            samples.append(contentsOf: stride(from: 0, to: collected.count, by: 4).map { collected[$0] })
+            samples.append(contentsOf: collected)
         }
         return samples
     }

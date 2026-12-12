@@ -110,13 +110,6 @@ struct MercuryRoomLighting: Equatable, Sendable {
 /// cached draws nothing from its seed. Every lighting pass runs over the room's own copy.
 @MainActor
 final class MercuryEnvironment {
-    /// The seed's draw. Only a level bake reads it, so `bake(seed:)` makes it for the
-    /// first level the cache lacks.
-    private enum Core {
-        case room(RoomOfTenWorld)
-        case weather(SpectralWeatherWorld)
-    }
-
     private(set) var world: MercuryWorld
     /// Kept verbatim, an out-of-range finish included, so a caller can compare it with
     /// the lighting it wants without rebaking.
@@ -124,31 +117,30 @@ final class MercuryEnvironment {
     /// `lighting.levelRoughness`, resolved once for the bake and the level search.
     private let levelRoughness: [Float]
 
-    /// Three bordered octahedral linear-RGB levels. Raw storage avoids array bounds and
-    /// retain traffic in the four-tap per-pixel sampling path.
-    private let tables: UnsafeMutablePointer<SIMD3<Float>>
-    private let levelStride: Int
-    private let capacity: Int
-    private var normalization: Float?
+    /// Only level zero is sampled in production. Keep that pointer on the hot path;
+    /// allocate and light the diagnostic levels only if a roughness probe requests them.
+    private let seed: UInt64
+    private let smooth: UnsafeMutablePointer<SIMD3<Float>>
+    private var rough: [Int: UnsafeMutablePointer<SIMD3<Float>>] = [:]
+    private var referenceMean = 0.0
+    private var normalization: Float = 1
 
     private static let resolution = MercuryMetrics.environmentResolution
     private static let storageResolution = resolution + 2
-    private static let levels = MercuryMetrics.environmentRoughness.count
+    private static let levelStride = storageResolution * storageResolution
 
     init(world: MercuryWorld, seed: UInt64, lighting: MercuryRoomLighting = .stock) {
         self.world = world
         self.lighting = lighting
         levelRoughness = lighting.levelRoughness
-        levelStride = Self.storageResolution * Self.storageResolution
-        capacity = levelStride * Self.levels
-        tables = UnsafeMutablePointer<SIMD3<Float>>.allocate(capacity: capacity)
-        tables.initialize(repeating: .zero, count: capacity)
-        bake(seed: seed)
+        self.seed = seed
+        smooth = .allocate(capacity: Self.levelStride)
+        bake(level: 0, into: smooth)
     }
 
     isolated deinit {
-        tables.deinitialize(count: capacity)
-        tables.deallocate()
+        smooth.deallocate()
+        for table in rough.values { table.deallocate() }
     }
 
     /// Generated rooms are fixed after their seed draw. All visible production and debug
@@ -164,21 +156,33 @@ final class MercuryEnvironment {
     /// performs a roughness search that can only return level zero.
     @inline(__always)
     func radiance(_ direction: SIMD3<Float>) -> SIMD3<Float> {
-        sample(level: 0, direction: direction)
+        Self.sample(UnsafePointer(smooth), direction: direction)
     }
 
     /// Prefiltered linear-RGB radiance for tests and the debug roughness levels, blended
     /// across ``MercuryRoomLighting/levelRoughness`` of this room's lighting.
     func radiance(_ direction: SIMD3<Float>, roughness: Float) -> SIMD3<Float> {
         let (lower, upper, blend) = levelBlend(for: roughness)
-        let first = sample(level: lower, direction: direction)
+        let first = Self.sample(table(for: lower), direction: direction)
         guard blend > 0 else { return first }
-        let second = sample(level: upper, direction: direction)
+        let second = Self.sample(table(for: upper), direction: direction)
         return first + (second - first) * blend
     }
 
+    private func table(for level: Int) -> UnsafePointer<SIMD3<Float>> {
+        if level == 0 { return UnsafePointer(smooth) }
+        if let table = rough[level] { return UnsafePointer(table) }
+        let table = UnsafeMutablePointer<SIMD3<Float>>.allocate(capacity: Self.levelStride)
+        bake(level: level, into: table)
+        rough[level] = table
+        return UnsafePointer(table)
+    }
+
     @inline(__always)
-    private func sample(level: Int, direction: SIMD3<Float>) -> SIMD3<Float> {
+    private static func sample(
+        _ table: UnsafePointer<SIMD3<Float>>,
+        direction: SIMD3<Float>
+    ) -> SIMD3<Float> {
         let point = MercuryOctahedralMap.encode(direction)
         let coordinate =
             (point + SIMD2<Float>(repeating: 1))
@@ -189,11 +193,11 @@ final class MercuryEnvironment {
         let columnFraction = coordinate.x - Float(column)
         let rowFraction = coordinate.y - Float(row)
         let stride = Self.storageResolution
-        let base = level * levelStride + row * stride + column
-        let topLeft = tables[base]
-        let topRight = tables[base + 1]
-        let bottomLeft = tables[base + stride]
-        let bottomRight = tables[base + stride + 1]
+        let base = row * stride + column
+        let topLeft = table[base]
+        let topRight = table[base + 1]
+        let bottomLeft = table[base + stride]
+        let bottomRight = table[base + stride + 1]
         let top = topLeft + (topRight - topLeft) * columnFraction
         let bottom = bottomLeft + (bottomRight - bottomLeft) * columnFraction
         return top + (bottom - top) * rowFraction
@@ -237,62 +241,50 @@ final class MercuryEnvironment {
     /// prefilter roughness, so rooms of one seed share every level their lightings
     /// prefilter alike, whatever their colour temperature or underglow.
     private static var levelCache: [CachedLevel] = []
-    /// Four rooms' worth of levels: the live look, a showroom draft and recent browsing.
-    /// One level is 150 KiB.
-    private static let levelCacheCapacity = 12
+    /// The four rooms the engine can keep live. One level is 150 KiB.
+    private static let levelCacheCapacity = 4
 
-    /// Fills each level from the level cache or, on a miss, from a world bake the cache
-    /// keeps a copy of, then runs the lighting passes. A hit copies the bytes a cold bake
-    /// of identical inputs writes, before any pass runs, and every pass writes only this
-    /// room's tables, so a room built from cached levels is the cold room bit for bit.
-    private func bake(seed: UInt64) {
-        var effectiveRoughness: [Double] = []
-        effectiveRoughness.reserveCapacity(Self.levels)
-        var core: Core?
-        for (level, roughness) in levelRoughness.enumerated() {
-            let destination = tables + level * levelStride
-            // The octahedral grid is finer than the fixed 0.019 band limit even at its
-            // widest corner footprint. Adding that footprint in quadrature keeps every
-            // generated lobe band-limited before any bilinear sampling occurs.
-            let grid = MercuryMetrics.environmentGridRoughness
-            let effective = (Double(roughness) * Double(roughness) + grid * grid).squareRoot()
-            effectiveRoughness.append(effective)
-            let prefilter: Double
+    /// The smooth level establishes the reference before normalization and underglow.
+    /// A later level repeats the same passes in the same order, on its own storage.
+    private func bake(level: Int, into destination: UnsafeMutablePointer<SIMD3<Float>>) {
+        let roughness = levelRoughness[level]
+        let grid = MercuryMetrics.environmentGridRoughness
+        let effective = (Double(roughness) * Double(roughness) + grid * grid).squareRoot()
+        let prefilter =
+            world == .spectralWeather
+            ? Self.weatherRoughness(roughness, level: level, effective: effective)
+            : effective
+        let key = LevelKey(world: world, seed: seed, prefilter: prefilter.bitPattern)
+        if !restoreLevel(key, into: destination) {
             switch world {
             case .roomOfTen:
-                prefilter = effective
+                let light = RoomOfTenWorld(seed: seed).prefiltered(roughness: prefilter)
+                for (index, direction) in Self.directions.enumerated() {
+                    destination[index] = light(direction)
+                }
             case .spectralWeather:
-                prefilter = Self.weatherRoughness(roughness, level: level, effective: effective)
-            }
-            let key = LevelKey(world: world, seed: seed, prefilter: prefilter.bitPattern)
-            if restoreLevel(key, into: destination) { continue }
-            let drawn = core ?? Self.draw(world, seed: seed)
-            core = drawn
-            switch drawn {
-            case .room(let room):
-                room.bake(into: destination, directions: Self.directions, roughness: prefilter)
-            case .weather(let weather):
-                weather.bake(into: destination, basis: Self.harmonicBasis, roughness: prefilter)
+                SpectralWeatherWorld(seed: seed).bake(
+                    into: destination, basis: Self.harmonicBasis, roughness: prefilter)
             }
             cacheLevel(key, from: destination)
         }
         if let whiteBalance = lighting.whiteBalance {
-            applyWhiteBalance(whiteBalance)
+            let scale = SIMD3<Float>(whiteBalance)
+            for index in 0..<Self.levelStride { destination[index] *= scale }
         }
-        equalizePower()
-        applyNormalization()
+        let mean = Self.weightedMean(UnsafePointer(destination))
+        if level == 0 {
+            referenceMean = mean
+            normalization = mean > 1e-12 ? Float(1 / mean) : 1
+        } else if referenceMean > 1e-12, mean > 1e-12 {
+            let scale = Float(referenceMean / mean)
+            for index in 0..<Self.levelStride { destination[index] *= scale }
+        }
+        if normalization != 1 {
+            for index in 0..<Self.levelStride { destination[index] *= normalization }
+        }
         if let underglow = lighting.underglow, underglow.strength > 0 {
-            addUnderglow(underglow, effectiveRoughness: effectiveRoughness)
-        }
-    }
-
-    /// Draws `world`'s room from `seed`.
-    private static func draw(_ world: MercuryWorld, seed: UInt64) -> Core {
-        switch world {
-        case .roomOfTen:
-            .room(RoomOfTenWorld(seed: seed))
-        case .spectralWeather:
-            .weather(SpectralWeatherWorld(seed: seed))
+            Self.addUnderglow(underglow, roughness: effective, to: destination)
         }
     }
 
@@ -304,7 +296,7 @@ final class MercuryEnvironment {
         Self.levelCache.append(entry)
         entry.texels.withUnsafeBufferPointer { texels in
             guard let base = texels.baseAddress else { return }
-            destination.update(from: base, count: levelStride)
+            destination.initialize(from: base, count: Self.levelStride)
         }
         return true
     }
@@ -312,7 +304,7 @@ final class MercuryEnvironment {
     /// Keeps a copy of the raw level just baked at `source`; past capacity the least
     /// recently used level goes.
     private func cacheLevel(_ key: LevelKey, from source: UnsafeMutablePointer<SIMD3<Float>>) {
-        let texels = Array(UnsafeBufferPointer(start: source, count: levelStride))
+        let texels = Array(UnsafeBufferPointer(start: source, count: Self.levelStride))
         Self.levelCache.append(CachedLevel(key: key, texels: texels))
         if Self.levelCache.count > Self.levelCacheCapacity { Self.levelCache.removeFirst() }
     }
@@ -334,94 +326,42 @@ final class MercuryEnvironment {
         return (stockSquared + 2 * (effective * effective - stockSquared)).squareRoot()
     }
 
-    /// Colour temperature is a room multiplier, applied before the power and
-    /// normalization passes so it re-tints the light without re-exposing it:
-    /// normalization restores the same mean luminance afterwards. Against spectral
-    /// relighting the RGB product is off by at most 0.043, for gold at the warm limit.
-    private func applyWhiteBalance(_ multipliers: SIMD3<Double>) {
-        let scale = SIMD3<Float>(
-            Float(multipliers.x), Float(multipliers.y), Float(multipliers.z)
-        )
-        for index in 0..<capacity {
-            tables[index] *= scale
-        }
-    }
-
     /// The underglow joins after normalization, so the room's own scalar, and with it
     /// every stock texel, never sees it, and its peak is the same fraction of the room
     /// mean in every room. Each level prefilters it exactly like a Room of Ten source:
     /// the sharpness widens to `λ / (1 + λα²)` and the finite-sphere power scale keeps
     /// its power, so every level gains the same mean. It is its own light source, so the
     /// white balance never tints it.
-    private func addUnderglow(_ underglow: MercuryUnderglow, effectiveRoughness: [Double]) {
+    private static func addUnderglow(
+        _ underglow: MercuryUnderglow,
+        roughness: Double,
+        to destination: UnsafeMutablePointer<SIMD3<Float>>
+    ) {
         let sharpness = MercuryUnderglow.sharpness
         let axis = MercuryUnderglow.axis
         let peak = MercuryUnderglow.peak * underglow.strength
-        for (level, roughness) in effectiveRoughness.enumerated() {
-            let filtered = sharpness / (1 + sharpness * roughness * roughness)
-            let powerScale =
-                (filtered / sharpness)
-                * (1 - exp(-2 * sharpness))
-                / Swift.max(1 - exp(-2 * filtered), 1e-12)
-            let destination = tables + level * levelStride
-            for (index, direction) in Self.directions.enumerated() {
-                let vector = SIMD3<Double>(
-                    Double(direction.x), Double(direction.y), Double(direction.z)
-                )
-                let lobe = peak * powerScale * exp(filtered * ((vector * axis).sum() - 1))
-                let light = lobe * underglow.color
-                destination[index] += SIMD3<Float>(
-                    Float(light.x), Float(light.y), Float(light.z)
-                )
-            }
+        let filtered = sharpness / (1 + sharpness * roughness * roughness)
+        let powerScale =
+            (filtered / sharpness)
+            * (1 - exp(-2 * sharpness))
+            / Swift.max(1 - exp(-2 * filtered), 1e-12)
+        for (index, direction) in directions.enumerated() {
+            let vector = SIMD3<Double>(direction)
+            let lobe = peak * powerScale * exp(filtered * ((vector * axis).sum() - 1))
+            destination[index] += SIMD3<Float>(lobe * underglow.color)
         }
     }
 
-    /// Prefiltering conserves total power, enforced rather than assumed.
-    ///
-    /// The spherical-Gaussian convolution conserves it analytically, so the room is a
-    /// no-op here. A lognormal field does not: `E[L]` is `L0` in expectation over
-    /// realisations, but a *single* draw's mean drifts as its log is blurred, measured at
-    /// up to 9.6 % between the sharpest and roughest level. A rougher patch of body must
-    /// not be a darker one, so the levels are pinned to the sharpest one's mean.
-    private func equalizePower() {
-        let reference = weightedMean(level: 0)
-        guard reference > 1e-12 else { return }
-        for level in 1..<Self.levels {
-            let mean = weightedMean(level: level)
-            guard mean > 1e-12 else { continue }
-            let scale = Float(reference / mean)
-            let destination = tables + level * levelStride
-            for index in 0..<levelStride {
-                destination[index] *= scale
-            }
-        }
-    }
-
-    private func weightedMean(level: Int) -> Double {
+    private static func weightedMean(_ table: UnsafePointer<SIMD3<Float>>) -> Double {
         var total = 0.0
         for direction in Self.integrationDirections {
-            let value = sample(level: level, direction: direction)
+            let value = sample(table, direction: direction)
             total +=
                 0.2126 * Double(value.x)
                 + 0.7152 * Double(value.y)
                 + 0.0722 * Double(value.z)
         }
         return total / Double(Self.integrationDirections.count)
-    }
-    /// One fixed scalar places the room in a sane numeric range. It is not exposure:
-    /// `MercuryDisplayResponse` meters the body's own reflected samples with two anchors.
-    /// The same scalar is applied to every prefiltered RGB level, preserving colour and
-    /// roughness power.
-    private func applyNormalization() {
-        if normalization == nil {
-            let mean = weightedMean(level: 0)
-            normalization = mean > 1e-12 ? Float(1 / mean) : 1
-        }
-        guard let normalization, normalization != 1 else { return }
-        for index in 0..<capacity {
-            tables[index] *= normalization
-        }
     }
 
     /// Unit direction of every bordered octahedral texel. The outer ring evaluates the
@@ -575,12 +515,10 @@ final class RoomOfTenWorld {
         }
     }
 
-    func radiance(_ direction: SIMD3<Float>, roughness: Double) -> SIMD3<Float> {
-        let vector = SIMD3<Double>(
-            Double(direction.x), Double(direction.y), Double(direction.z)
-        )
-        var value = SIMD3<Double>(repeating: MercuryMetrics.roomBounceFraction)
-        for source in sources {
+    /// The prefilter depends on light and roughness, not on the receiving texel.
+    /// Compute its divisions and finite-sphere power correction once per source.
+    func prefiltered(roughness: Double) -> (SIMD3<Float>) -> SIMD3<Float> {
+        let lights = sources.map { source in
             let filtered =
                 source.sharpness
                 / (1 + source.sharpness * roughness * roughness)
@@ -588,26 +526,20 @@ final class RoomOfTenWorld {
                 (filtered / source.sharpness)
                 * (1 - exp(-2 * source.sharpness))
                 / Swift.max(1 - exp(-2 * filtered), 1e-12)
-            let contribution =
-                source.intensity * powerScale
-                * exp(filtered * ((vector * source.axis).sum() - 1))
-            value += contribution * source.tint
+            return (filtered, source.intensity * powerScale, source.axis, source.tint)
         }
-        return SIMD3<Float>(
-            Float(Swift.max(value.x, Double.leastNonzeroMagnitude)),
-            Float(Swift.max(value.y, Double.leastNonzeroMagnitude)),
-            Float(Swift.max(value.z, Double.leastNonzeroMagnitude))
-        )
-    }
-
-    /// Exact spherical-Gaussian convolution with finite-sphere power preservation.
-    func bake(
-        into destination: UnsafeMutablePointer<SIMD3<Float>>,
-        directions: [SIMD3<Float>],
-        roughness: Double
-    ) {
-        for index in directions.indices {
-            destination[index] = radiance(directions[index], roughness: roughness)
+        return { direction in
+            let vector = SIMD3<Double>(direction)
+            var value = SIMD3<Double>(repeating: MercuryMetrics.roomBounceFraction)
+            for (filtered, intensity, axis, tint) in lights {
+                let contribution = intensity * exp(filtered * ((vector * axis).sum() - 1))
+                value += contribution * tint
+            }
+            return SIMD3<Float>(
+                Float(Swift.max(value.x, Double.leastNonzeroMagnitude)),
+                Float(Swift.max(value.y, Double.leastNonzeroMagnitude)),
+                Float(Swift.max(value.z, Double.leastNonzeroMagnitude))
+            )
         }
     }
 
@@ -736,20 +668,35 @@ final class SpectralWeatherWorld {
     static func evaluateBasis(_ direction: SIMD3<Double>, into result: inout [Double]) {
         let axial = Swift.min(Swift.max(direction.z, -1), 1)
         let azimuth = atan2(direction.y, direction.x)
-        var cursor = 0
-        for degree in 1...maxDegree {
-            for order in -degree...degree {
-                let magnitude = abs(order)
-                let legendre = associatedLegendre(degree: degree, order: magnitude, argument: axial)
-                let scale = normalization(degree: degree, order: magnitude)
-                if order == 0 {
-                    result[cursor] = scale * legendre
-                } else if order > 0 {
-                    result[cursor] = 2.0.squareRoot() * scale * cos(Double(order) * azimuth) * legendre
-                } else {
-                    result[cursor] = 2.0.squareRoot() * scale * sin(Double(magnitude) * azimuth) * legendre
+        let offAxis = Swift.max(0, (1 - axial) * (1 + axial)).squareRoot()
+        var diagonal = 1.0
+        // One Legendre recurrence per absolute order. The sine and cosine members
+        // share every step and land in the original degree-major coefficient order.
+        for order in 0...maxDegree {
+            if order > 0 { diagonal *= -Double(2 * order - 1) * offAxis }
+            let sine = sin(Double(order) * azimuth)
+            let cosine = cos(Double(order) * azimuth)
+            var previous = 0.0
+            var current = diagonal
+            for degree in order...maxDegree {
+                if degree > 0 {
+                    let center = degree * (degree + 1) - 1
+                    let scale = scales[center + order]
+                    if order == 0 {
+                        result[center] = scale * current
+                    } else {
+                        result[center - order] = scale * sine * current
+                        result[center + order] = scale * cosine * current
+                    }
                 }
-                cursor += 1
+                if degree == maxDegree { break }
+                let next =
+                    degree == order
+                    ? axial * Double(2 * order + 1) * current
+                    : (Double(2 * degree + 1) * axial * current - Double(degree + order) * previous)
+                        / Double(degree + 1 - order)
+                previous = current
+                current = next
             }
         }
     }
@@ -764,26 +711,15 @@ final class SpectralWeatherWorld {
         return (Double(2 * degree + 1) / (4 * Double.pi) * ratio).squareRoot()
     }
 
-    private static func associatedLegendre(degree: Int, order: Int, argument: Double) -> Double {
-        var current = 1.0
-        if order > 0 {
-            let offAxis = Swift.max(0, (1 - argument) * (1 + argument)).squareRoot()
-            var factor = 1.0
-            for _ in 1...order {
-                current *= -factor * offAxis
-                factor += 2
+    private static let scales: [Double] = {
+        var result = [Double](repeating: 0, count: coefficientCount)
+        for degree in 1...maxDegree {
+            let center = degree * (degree + 1) - 1
+            result[center] = normalization(degree: degree, order: 0)
+            for order in 1...degree {
+                result[center + order] = 2.0.squareRoot() * normalization(degree: degree, order: order)
             }
         }
-        if degree == order { return current }
-        var next = argument * Double(2 * order + 1) * current
-        if degree == order + 1 { return next }
-        for level in (order + 2)...degree {
-            let value =
-                (Double(2 * level - 1) * argument * next - Double(level + order - 1) * current)
-                / Double(level - order)
-            current = next
-            next = value
-        }
-        return next
-    }
+        return result
+    }()
 }

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The rate the display link asks the attached display for.
 ///
-/// Presentation follows the screen, capped at 120 fps. Physics never changes step size:
+/// The overlay follows the screen up to 120 fps and the magnified preview up to 60.
 /// `MercuryClock` counts fixed 120 Hz substeps against each frame's target timestamp, so
 /// past 120 fps some frames would carry no new substep and only repeat the image before
 /// them. A screen that reports no maximum gets 60.
@@ -14,10 +14,9 @@ enum MercuryFrameRate {
         return Swift.min(screenMaximum, 120)
     }
 
-    static func preferredFrameRateRange(screenMaximum: Int) -> CAFrameRateRange {
-        let target = Float(
-            presentationFramesPerSecond(screenMaximum: screenMaximum)
-        )
+    static func preferredFrameRateRange(screenMaximum: Int, isPreview: Bool = false) -> CAFrameRateRange {
+        let native = presentationFramesPerSecond(screenMaximum: screenMaximum)
+        let target = Float(isPreview ? Swift.min(native, 60) : native)
         return CAFrameRateRange(
             minimum: target,
             maximum: target,
@@ -85,6 +84,8 @@ final class MercurySurfaceView: NSView {
         /// but the Settings showroom's magnified stage, which draws the same body at twice its
         /// size and needs twice the pixels to stay sharp; each scale is its own cached frame.
         var rasterScale: CGFloat = MercuryMetrics.rasterScale
+        /// The large Settings surface renders four times the pixels plus a reflection.
+        var isPreview = false
         /// Called with each image the view presents, live or pinned, once per new image and
         /// never while suspended, so the showroom's floor follows the body without a SwiftUI
         /// update. An empty body presents no image and calls nothing. Its cost is the
@@ -156,6 +157,10 @@ final class MercurySurfaceView: NSView {
 
     func update(_ configuration: Configuration) {
         let wasSuspended = self.configuration?.isSuspended ?? false
+        if let old = self.configuration, old.isPreview != configuration.isPreview {
+            screenLink?.invalidate()
+            screenLink = nil
+        }
         self.configuration = configuration
         if let lastReplayGeneration, configuration.replayGeneration > lastReplayGeneration {
             engine.replayGesture(from: configuration.replaySource)
@@ -216,7 +221,7 @@ final class MercurySurfaceView: NSView {
         )
         let maximum = window?.screen?.maximumFramesPerSecond ?? 60
         link.preferredFrameRateRange = MercuryFrameRate.preferredFrameRateRange(
-            screenMaximum: maximum
+            screenMaximum: maximum, isPreview: configuration.isPreview
         )
         link.add(to: .main, forMode: .common)
         screenLink = link

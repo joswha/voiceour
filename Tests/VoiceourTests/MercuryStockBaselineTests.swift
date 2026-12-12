@@ -359,7 +359,8 @@ struct MercuryStockBaselineTests {
     /// The drive and contact-line gains the calibration solves on the stock law, bit for bit:
     /// 0.7861759065776623 and 0.02460479736328125.
     @Test func stockCalibrationSolvesTheShippedGains() {
-        let gains = MercuryCalibration.shared.gains
+        let gains = MercuryCalibration.measured.gains
+        #expect(gains == MercuryCalibration.shared.gains)
         #expect(gains.drive.bitPattern == 0x3fe9_285a_5ff4_ef4c)
         #expect(gains.snake.bitPattern == 0x3f99_3200_0000_0000)
     }

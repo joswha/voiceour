@@ -142,6 +142,14 @@ struct MercuryPresentationPerformanceTests {
         #expect(capped.preferred == 120)
     }
 
+    @Test func theMagnifiedPreviewCapsPresentationButFollowsSlowerScreens() {
+        for (maximum, expected) in [(120, 60), (60, 60), (48, 48), (0, 60)] {
+            let range = MercuryFrameRate.preferredFrameRateRange(screenMaximum: maximum, isPreview: true)
+            #expect(range.maximum == Float(expected))
+            #expect(range.preferred == Float(expected))
+        }
+    }
+
     private static func worstViewDirectionError(halfWidth: Double, halfHeight: Double, tallestCrown: Double) -> Double {
         var worst = 0.0
         for horizontal in stride(from: -halfWidth, through: halfWidth, by: 1.0) {
