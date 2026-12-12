@@ -254,6 +254,39 @@ struct PolishGuardTests {
                 output: "Close the door. Check that scratch on the door.") == .omission)
     }
 
+    @Test(arguments: [
+        (
+            "Please put the invoice total on the summary page, sorry, the cover page of the March report.",
+            "Please put the invoice total on the cover page of the March report.",
+            "Please put the cover page of the March report."
+        ),
+        (
+            "Move the standup to this Tuesday, I mean this Thursday, at nine.",
+            "Move the standup to this Thursday at nine.",
+            "Move to this Thursday at nine."
+        ),
+        (
+            "The lookup needs the vendor code, the short name, sorry, the legal name and the country.",
+            "The lookup needs the vendor code, the legal name and the country.",
+            "The lookup needs the legal name and the country."
+        ),
+    ])
+    func retractsOnlyThePhraseADeterminerReopens(source: String, applied: String, overreach: String) {
+        #expect(PolishGuard.refusal(source: source, output: applied) == nil)
+        #expect(PolishGuard.refusal(source: source, output: overreach) == .omission)
+    }
+
+    @Test func keepsTheWideWindowWhenTheCorrectionOpensWithANewWord() {
+        #expect(
+            PolishGuard.refusal(
+                source: "Book the small room, scratch that, reserve the hall.", output: "Reserve the hall.") == nil)
+        // Known cost of the narrow window: the article repeats, so "half" counts as kept text.
+        #expect(
+            PolishGuard.refusal(
+                source: "Set the request to half a core, no wait, a quarter core.",
+                output: "Set the request to a quarter core.") == .numbers)
+    }
+
     @Test func protectsLeadingAcronyms() {
         #expect(
             PolishGuard.refusal(

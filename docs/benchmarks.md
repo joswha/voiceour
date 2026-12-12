@@ -768,3 +768,24 @@ the sealed held-out set (60 cases) and the frozen synthetic challenge set (120 r
 The [research record](../research/polish-prototype-2026-12-12.md) has the speed ladder, prompt rounds, guard
 calibration and review fixes. [Results](../benchmarks/results/20261212-polish-prototype.json) carry pins, every
 arm's raw and delivered scores, refusal causes, latency and the owner counts.
+
+## Polish guard changes — 2026-12-13
+
+Replay evidence for three changes to [the guard](text-pipeline.md#guard), on the corpora of the
+[prototype record](../research/polish-prototype-2026-12-12.md): the 72 dev references, the 78 harmful dev outputs,
+437 recorded model outputs on dev and agent36, 8,970 synthetic polish pairs written as training data, and the two
+recorded runs on 427 owner dictations (counts only). No change moved a verdict on the dev references, the harmful
+outputs or the recorded outputs.
+
+| guard | dev references accepted | harmful dev outputs accepted | synthetic pairs accepted | owner rewrites delivered, 14B / 4B |
+| --- | ---: | ---: | ---: | ---: |
+| prototype of 2026-12-12 | 71/72 | 0/78 | 8,387 | 216 / 175 |
+| + a question mark on a request after a connector | 71/72 | 0/78 | 8,968 | 217 / 175 |
+| + question openings after fillers, demonstratives and contractions; `alright`, `er`; titles; “never mind” | 71/72 | 0/78 | 8,970 | 217 / 175 |
+| + a determiner after a cue narrows its window | 71/72 | 0/78 | 8,964 | 216 / 175 |
+
+The last row closes an over-retraction: “on the basket, sorry, the harvest” took back up to three content words
+anywhere in the 12 tokens before the cue. A Qwen3-0.6B model fine-tuned on the synthetic pairs made that error on 2
+of 560 held-back pairs, and two blind model judges marked both harmful; the narrowed window refuses both and moves
+no other verdict on those 560 outputs. Its cost is six synthetic pairs whose article already stands inside the
+retracted phrase (“half a core, no wait, a quarter core”) and one delivered rewrite of the 14B run.

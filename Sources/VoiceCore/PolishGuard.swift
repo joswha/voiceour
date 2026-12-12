@@ -332,6 +332,10 @@ public enum PolishGuard: Sendable {
     private static let questionSubjects = pronouns.union(["it"]).union(extendedSubjects)
     private static let clauseOpeners: Set<String> = ["if", "unless", "when", "while", "until", "before", "after"]
     private static let prepositions: Set<String> = ["to", "from", "on", "in", "at", "for", "by", "with"]
+    /// Words that reopen the phrase a correction replaces ("the summary page, sorry, the cover page").
+    private static let restartDeterminers: Set<String> = [
+        "the", "a", "an", "my", "your", "our", "their", "his", "her", "its", "this", "that", "these", "those",
+    ]
     private static let verbFrames = modals.union(["to", "not", "that", "which"])
 
     // Insertion is more restrictive than deletion. Inflection and grammatical glue are useful
@@ -561,7 +565,8 @@ public enum PolishGuard: Sendable {
             guard let candidates = cuesByFirstWord[tokens[index].folded] else { continue }
             for phrase in candidates where tokens[index...].starts(with: phrase, by: { $0.folded == $1 }) {
                 let end = index + phrase.count
-                // "... tickets by city, scratch that, by day" retracts the grouping, not tickets.
+                // "... tickets by city, scratch that, by day" retracts the grouping, not tickets;
+                // "... on the summary page, sorry, the cover page" retracts the page, not what goes on it.
                 let parallel = parallelPhrase(in: tokens, before: index, after: end)
                 let strict = !fillerCues.contains(phrase) || restart(in: tokens, before: index, after: end) != nil
                 let window = max(lower, parallel ?? lower)..<index
@@ -605,7 +610,9 @@ public enum PolishGuard: Sendable {
     }
 
     private static func parallelPhrase(in tokens: [Token], before: Int, after: Int) -> Int? {
-        guard after < tokens.count, prepositions.contains(tokens[after].folded) else { return nil }
+        guard after < tokens.count,
+            prepositions.contains(tokens[after].folded) || restartDeterminers.contains(tokens[after].folded)
+        else { return nil }
         return restart(in: tokens, before: before, after: after)
     }
 
