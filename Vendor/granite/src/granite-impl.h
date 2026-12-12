@@ -147,16 +147,17 @@ int64_t min_samples_for(const HParams & hp);
 int64_t frames_after_subsampling(const HParams & hp, int64_t t_enc);
 
 struct AttnStage {
-    int           t_len    = 0;
-    int           n_blocks = 0;
-    ggml_tensor * pad_mask = nullptr;
-    ggml_tensor * zero_pad = nullptr;
+    int           t_len      = 0;
+    int           n_blocks   = 0;
+    int           block_size = 0;
+    ggml_tensor * pos_rows   = nullptr;
+    ggml_tensor * pad_mask   = nullptr;
+    ggml_tensor * zero_pad   = nullptr;
 };
 
 struct EncoderGraph {
     ggml_cgraph *          graph      = nullptr;
     ggml_tensor *          feats_in   = nullptr;
-    ggml_tensor *          pos_rows   = nullptr;
     ggml_tensor *          ctc_logits = nullptr;
     std::vector<AttnStage> stages;
     int                    t_out      = 0;
@@ -164,7 +165,7 @@ struct EncoderGraph {
 
 bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_enc, EncoderGraph & out);
 std::vector<int32_t> precompute_pos_rows(int context_size, int max_pos_emb);
-std::vector<float>   precompute_pad_mask(int context_size, int t_len);
+void fill_pad_mask(const AttnStage & stage, float * mask);
 
 }  // namespace granite
 

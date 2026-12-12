@@ -62,8 +62,9 @@ ggml_tensor * rel_shift(ggml_context * ctx, ggml_tensor * x) {
 
 // Pre-LN block-local Shaw attention (active skew path). x: [hidden, t_len, 1]. Returns [hidden, t_len, 1]
 // without the residual.
-ggml_tensor * shaw_block_attn(ggml_context * ctx, ggml_tensor * x, const AttnStage & stage, ggml_tensor * pos_rows,
-                              const Block & b, int n_heads, int head_dim, int context_size) {
+ggml_tensor * shaw_block_attn(ggml_context * ctx, ggml_tensor * x, const AttnStage & stage,
+                              const Block & b, int n_heads, int head_dim) {
+    const int     context_size = stage.block_size;
     const int64_t inner      = static_cast<int64_t>(n_heads) * head_dim;
     const int64_t t_len      = stage.t_len;
     const int64_t t_pad      = static_cast<int64_t>(context_size) * stage.n_blocks;
@@ -93,8 +94,8 @@ ggml_tensor * shaw_block_attn(ggml_context * ctx, ggml_tensor * x, const AttnSta
 
     ggml_tensor * kq = ggml_mul_mat(ctx, k, q);  // [key, query, heads, blocks]
 
-    // Shaw bias for (key k, query q) uses offset clamp(q - k, -S, S): 2S-1 rows, one matmul, then skew.
-    ggml_tensor * e_sub    = ggml_get_rows(ctx, b.attn_rel_pos, pos_rows);
+    // Shaw bias for (key k, query q) uses offset q - k: 2S-1 rows, one matmul, then skew.
+    ggml_tensor * e_sub    = ggml_get_rows(ctx, b.attn_rel_pos, stage.pos_rows);
     ggml_tensor * pos_attn = ggml_mul_mat(ctx, e_sub, q);
     pos_attn               = rel_shift(ctx, pos_attn);
     pos_attn = ggml_view_4d(ctx, pos_attn, context_size, context_size, n_heads, num_blocks, pos_attn->nb[1],
@@ -179,33 +180,27 @@ std::vector<int32_t> precompute_pos_rows(int context_size, int max_pos_emb) {
     const int            n = 2 * context_size - 1;
     std::vector<int32_t> rows(static_cast<size_t>(n));
     for (int i = 0; i < n; ++i) {
-        // rel_shift reads slot d = key - query + context - 1, which carries offset query - key = context - 1 - d.
+        // The skew reads slot key - query + context - 1, which carries offset query - key.
         const int d = std::min(std::max(context_size - 1 - i, -context_size), context_size);
         rows[static_cast<size_t>(i)] = static_cast<int32_t>(d + max_pos_emb);
     }
     return rows;
 }
 
-std::vector<float> precompute_pad_mask(int context_size, int t_len) {
-    const int    n_blocks = (t_len + context_size - 1) / context_size;
-    const size_t per_blk  = static_cast<size_t>(context_size) * static_cast<size_t>(context_size);
-    // Large finite negative (not -inf) on keys past the real length; queries are never masked.
-    constexpr float    kMasked = -1e30f;
-    std::vector<float> mask(per_blk * static_cast<size_t>(n_blocks), 0.0f);
-    for (int blk = 0; blk < n_blocks; ++blk) {
-        const int first_pad = std::max(0, std::min(context_size, t_len - blk * context_size));
-        if (first_pad >= context_size) {
-            continue;
-        }
-        const size_t base = static_cast<size_t>(blk) * per_blk;
-        for (int q = 0; q < context_size; ++q) {
-            for (int k = first_pad; k < context_size; ++k) {
-                mask[base + static_cast<size_t>(q) * static_cast<size_t>(context_size) + static_cast<size_t>(k)] =
-                    kMasked;
-            }
-        }
+void fill_pad_mask(const AttnStage & stage, float * mask) {
+    // Only the last block can have masked keys; queries are never masked.
+    const size_t width = static_cast<size_t>(stage.block_size);
+    const size_t full  = static_cast<size_t>(stage.t_len) / width;
+    const size_t tail  = static_cast<size_t>(stage.t_len) % width;
+    std::fill_n(mask, full * width * width, 0.0f);
+    if (tail == 0) {
+        return;
     }
-    return mask;
+    mask += full * width * width;
+    for (size_t q = 0; q < width; ++q, mask += width) {
+        std::fill_n(mask, tail, 0.0f);
+        std::fill(mask + tail, mask + width, -1e30f);
+    }
 }
 
 bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_enc, EncoderGraph & out) {
@@ -232,6 +227,10 @@ bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & 
                 AttnStage st;
                 st.t_len    = t;
                 st.n_blocks = (t + ctx_size - 1) / ctx_size;
+                // Never move a block boundary. In a single partial block we can omit whole
+                // masked tiles. Keep the 64-wide matrix kernel and at least one pad row:
+                // removing the pad operations can split a fused norm across command buffers.
+                st.block_size = t < ctx_size ? std::min(ctx_size, std::max(64, (t / 32 + 1) * 32)) : ctx_size;
                 out.stages.push_back(st);
                 stage = static_cast<int>(out.stages.size()) - 1;
             }
@@ -252,14 +251,14 @@ bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & 
     ggml_set_name(out.feats_in, "mel.in");
     ggml_set_input(out.feats_in);
 
-    out.pos_rows = ggml_new_tensor_1d(ctx, GGML_TYPE_I32, 2 * static_cast<int64_t>(ctx_size) - 1);
-    ggml_set_name(out.pos_rows, "enc.pos_rows");
-    ggml_set_input(out.pos_rows);
-
     for (size_t s = 0; s < out.stages.size(); ++s) {
         AttnStage & st    = out.stages[s];
-        const int   t_pad = st.n_blocks * ctx_size;
-        st.pad_mask       = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, ctx_size, ctx_size, st.n_blocks * batch);
+        const int   width = st.block_size;
+        const int   t_pad = st.n_blocks * width;
+        st.pos_rows = ggml_new_tensor_1d(ctx, GGML_TYPE_I32, 2 * static_cast<int64_t>(width) - 1);
+        ggml_format_name(st.pos_rows, "enc.pos_rows.%zu", s);
+        ggml_set_input(st.pos_rows);
+        st.pad_mask = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, width, width, st.n_blocks * batch);
         ggml_format_name(st.pad_mask, "enc.pad_mask.%zu", s);
         ggml_set_input(st.pad_mask);
         if (t_pad > st.t_len) {
@@ -277,7 +276,7 @@ bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & 
         const bool        sub   = is_subsample(hp, i);
 
         x = macaron_ff(ctx, x, b.norm_ff1_w, b.norm_ff1_b, b.ff1_lin1_w, b.ff1_lin1_b, b.ff1_lin2_w, b.ff1_lin2_b);
-        x = ggml_add(ctx, x, shaw_block_attn(ctx, x, stage, out.pos_rows, b, hp.n_heads, hp.head_dim, ctx_size));
+        x = ggml_add(ctx, x, shaw_block_attn(ctx, x, stage, b, hp.n_heads, hp.head_dim));
 
         // A stride-2 conv emits ceil(T/2) frames; it is trimmed to the pooled residual's floor(T/2).
         ggml_tensor * conv_out = conv_module(ctx, x, b, hp.conv_kernel, inner, sub ? 2 : 1);

@@ -57,6 +57,9 @@ API and ggml substitutions:
 - The frontend reads interior FFT windows from PCM, reflects only boundary samples and uses synchronous
   dispatch workers. Deltas are stacked directly from the normalized mel rows. Shaw attention packs each
   projected head from a strided view, without separate K and V copies or a second packed V.
+  A single partial attention block omits fully masked 32-frame tiles down to 64 frames, keeping a
+  padded row and centering the same relative-position indices. Multiple blocks keep the model's
+  boundaries. CPU-accessible key masks are filled directly; private buffers use a staging copy.
 - The scheduler (graph size 16384, `parallel = false`, `op_offload = true`) is reused up to 16 MiB of
   compute buffers. The graph's 16 MiB `no_alloc` metadata context and output live through spotting.
   `granite_clear_result`, the next run or teardown releases the result; failures discard it immediately.
@@ -85,8 +88,7 @@ Behaviour changes required by Voiceour's contract:
   `granite_n_vocab` and `granite_blank_id`.
   The greedy scan skips blocks of 16 logits whose maximum cannot improve the first winning id.
   `granite_vocab_piece`, `granite_n_merges` and `granite_merge` expose the raw `tokenizer.ggml.tokens`
-  pieces and the optional
-  `tokenizer.ggml.merges`, loaded beside the decode table, so callers can encode text into vocabulary ids.
+  pieces and optional `tokenizer.ggml.merges` so callers can encode text into vocabulary ids.
 - `is_special` is `tokenizer.ggml.token_type` in {UNKNOWN, CONTROL, USER}; for the pinned conversion this
   equals exactly the `tokenizer.json` `added_tokens` with `special: true` (255 ids, verified over the
   whole 16,384-entry vocabulary). Special tokens are still emitted, never filtered, exactly as upstream.

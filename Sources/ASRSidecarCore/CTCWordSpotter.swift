@@ -211,9 +211,24 @@ public enum GraniteTermSpotting {
         guard !candidates.isEmpty else { return [] }
         let groups = GraniteTranscriptMapping.wordGroups(from: raw.tokens.filter { !$0.isSpecial })
         return candidates.map { candidate in
-            var covered: [Int] = []
+            // CTC runs are ordered and disjoint. Seek to the first possible word
+            // independently for each candidate: callers need not sort their windows.
+            var low = 0
+            var high = groups.count
+            while low < high {
+                let mid = low + (high - low) / 2
+                if Int(groups[mid].tokens.last!.frameEnd) <= candidate.startFrame {
+                    low = mid + 1
+                } else {
+                    high = mid
+                }
+            }
+            var first: Int?
+            var last: Int?
             var partial = false
-            for (index, group) in groups.enumerated() {
+            for index in low..<groups.count {
+                let group = groups[index]
+                if Int(group.tokens[0].frameBegin) > candidate.endFrame { break }
                 var total = 0
                 var inside = 0
                 var outsideText = false
@@ -226,16 +241,17 @@ public enum GraniteTermSpotting {
                     if overlap == 0, bearsText(token.bytes) { outsideText = true }
                 }
                 if inside > 0, 2 * inside >= total {
-                    covered.append(index)
-                    partial = partial || outsideText
+                    if let last, index != last + 1 { partial = true }
+                    if first == nil { first = index }
+                    last = index
+                    if outsideText { partial = true }
                 }
             }
-            let renderable = !partial && !covered.isEmpty && covered.last! - covered.first! + 1 == covered.count
             return TermSpot(
                 term: candidate.term,
                 variant: candidate.variant,
-                firstWord: renderable ? covered.first : nil,
-                lastWord: renderable ? covered.last : nil,
+                firstWord: partial ? nil : first,
+                lastWord: partial ? nil : last,
                 score: Double(candidate.score),
                 tokenCount: candidate.tokenCount
             )

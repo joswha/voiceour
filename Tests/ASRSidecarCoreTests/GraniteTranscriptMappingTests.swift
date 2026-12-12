@@ -221,6 +221,23 @@ struct GraniteTranscriptMappingTests {
         #expect(isClose(transcript.confidence, (Double(Float(0.8)) + Double(Float(0.6))) / 2))
     }
 
+    @Test func spotsSeekAcrossGapsWithoutClippingWordsOrReorderingCandidates() {
+        let raw = GraniteRawResult(
+            tokens: [
+                token(" use", frames: (1, 2)), token(" web", frames: (4, 6)),
+                token("kit", frames: (6, 8)), token(" now", frames: (10, 11)), token(".", frames: (11, 12)),
+            ],
+            msPerFrame: 80,
+            nospeechTokenId: 7
+        )
+        let candidates = [(10, 10), (2, 3), (4, 5), (1, 7), (12, 13)].map { start, end in
+            CTCSpotCandidate(term: 0, variant: 0, startFrame: start, endFrame: end, score: 0, tokenCount: 1)
+        }
+        let spots = GraniteTermSpotting.spots(from: candidates, raw: raw)
+        #expect(spots.map(\.firstWord) == [2, nil, nil, 0, nil])
+        #expect(spots.map(\.lastWord) == [2, nil, nil, 1, nil])
+    }
+
     /// A vocabulary without the marker (`-1`) never triggers the silence rule.
     @Test func aMissingNospeechIdNeverEmptiesPunctuation() {
         let transcript = GraniteTranscriptMapping.transcript(

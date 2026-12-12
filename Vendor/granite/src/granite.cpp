@@ -658,10 +658,17 @@ granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, 
 
     ggml_backend_tensor_set(eg.feats_in, feats.data(), 0, feats.size() * sizeof(float));
     std::vector<float>().swap(feats);
-    ggml_backend_tensor_set(eg.pos_rows, ctx->pos_rows.data(), 0, ctx->pos_rows.size() * sizeof(int32_t));
     for (const granite::AttnStage & stage : eg.stages) {
-        const std::vector<float> mask = granite::precompute_pad_mask(ctx->hp.context_size, stage.t_len);
-        ggml_backend_tensor_set(stage.pad_mask, mask.data(), 0, mask.size() * sizeof(float));
+        // The middle of the position table is always offset zero.
+        const int skip = ctx->hp.context_size - stage.block_size;
+        ggml_backend_tensor_set(stage.pos_rows, ctx->pos_rows.data() + skip, 0, ggml_nbytes(stage.pos_rows));
+        if (cpu_accessible(stage.pad_mask)) {
+            granite::fill_pad_mask(stage, static_cast<float *>(stage.pad_mask->data));
+        } else {
+            std::vector<float> mask(static_cast<size_t>(ggml_nelements(stage.pad_mask)));
+            granite::fill_pad_mask(stage, mask.data());
+            ggml_backend_tensor_set(stage.pad_mask, mask.data(), 0, ggml_nbytes(stage.pad_mask));
+        }
         if (stage.zero_pad == nullptr) {
             continue;
         }
