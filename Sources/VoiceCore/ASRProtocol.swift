@@ -527,6 +527,66 @@ public struct ASRCancelledMessage: Codable, Equatable, Sendable {
     }
 }
 
+/// Asks the sidecar's polish model to rewrite one finished dictation.
+///
+/// Additive in protocol version 1: only a client launched with a polish model sends it, and a
+/// sidecar that does not know the type answers `invalid_request` with the id. The request has one
+/// terminal, as `transcribe` does: `polished`, `error` or `cancelled`.
+public struct ASRPolishRequest: Codable, Equatable, Sendable {
+    public var type: String
+    public var protocolVersion: Int
+    public var requestId: String
+    /// The dictation after the deterministic text stages.
+    public var text: String
+    public var timeoutMs: Int
+
+    public init(
+        type: String = "polish",
+        protocolVersion: Int = asrProtocolVersion,
+        requestId: String,
+        text: String,
+        timeoutMs: Int
+    ) {
+        self.type = type
+        self.protocolVersion = protocolVersion
+        self.requestId = requestId
+        self.text = text
+        self.timeoutMs = timeoutMs
+    }
+}
+
+/// The polish model's candidate for one `polish` request. The app's deterministic guard, not the
+/// sidecar, decides whether it replaces the dictation.
+public struct ASRPolishResult: Codable, Equatable, Sendable {
+    public var type: String
+    public var protocolVersion: Int
+    public var requestId: String
+    public var text: String
+    /// File name of the polish model that wrote `text`.
+    public var model: String
+    /// Version of the rewrite instructions the sidecar gave the model.
+    public var promptVersion: String
+    public var timingsMs: ASRTimings
+
+    public init(
+        type: String = "polished",
+        protocolVersion: Int = asrProtocolVersion,
+        requestId: String,
+        text: String,
+        model: String,
+        promptVersion: String,
+        timingsMs: ASRTimings
+    ) {
+        self.type = type
+        self.protocolVersion = protocolVersion
+        self.requestId = requestId
+        self.text = text
+        self.model = model
+        self.promptVersion = promptVersion
+        self.timingsMs = timingsMs
+    }
+}
+
 public enum ASRWire {
     public static func makeEncoder() -> JSONEncoder {
         let encoder = JSONEncoder()

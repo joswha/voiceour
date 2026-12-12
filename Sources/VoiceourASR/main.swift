@@ -1,6 +1,7 @@
 import ASRSidecarCore
 import CGgml
 import CGranite
+import CQwen3
 import Foundation
 import Synchronization
 import VoiceCore
@@ -15,7 +16,7 @@ private func logLine(_ message: String) {
     try? standardError.write(contentsOf: Data((message + "\n").utf8))
 }
 
-/// Threshold for the native runtimes' own logging (ggml, granite), from `VOICEOUR_ASR_LOG`.
+/// Threshold for the native runtimes' own logging (ggml, Granite, Qwen3), from `VOICEOUR_ASR_LOG`.
 ///
 /// The vendored runtime is chatty at INFO: one line per Metal pipeline it compiles, which is
 /// hundreds on a cold start. Levels are ggml's own (`ggml_log_level`): DEBUG 1, INFO 2, WARN 3,
@@ -51,23 +52,20 @@ private func installNativeLogging(_ environment: [String: String]) {
         },
         nil
     )
-    // Granite has its own sink and no continuation level: every line is judged on its own
-    // level (DEBUG 1 … ERROR 4, the same scale). It leaves `lastPassed` alone, which belongs
-    // to ggml's continuations: a Granite line landing between a ggml line and its CONT
-    // fragment must not decide that fragment. The newline guard is defensive; the native
-    // sink already terminates each line.
-    granite_log_set(
-        { level, text, _ in
-            guard let text else { return }
-            logState.withLock { state in
-                guard level.rawValue >= state.threshold else { return }
-                var line = String(cString: text)
-                if !line.hasSuffix("\n") { line += "\n" }
-                FileHandle.standardError.write(Data(line.utf8))
-            }
-        },
-        nil
-    )
+    granite_log_set({ level, text, _ in logNativeLine(level.rawValue, text) }, nil)
+    qwen3_log_set({ level, text, _ in logNativeLine(level.rawValue, text) }, nil)
+}
+
+/// Both model sinks use DEBUG 1 … ERROR 4, with no continuations. Leave `lastPassed` to ggml:
+/// a model line landing between a ggml line and its CONT fragment must not decide that fragment.
+private func logNativeLine(_ level: UInt32, _ text: UnsafePointer<CChar>?) {
+    guard let text else { return }
+    logState.withLock { state in
+        guard level >= state.threshold else { return }
+        var line = String(cString: text)
+        if !line.hasSuffix("\n") { line += "\n" }
+        FileHandle.standardError.write(Data(line.utf8))
+    }
 }
 
 private func makeBackend(_ environment: [String: String]) throws -> SidecarBackend? {
@@ -78,7 +76,9 @@ private func makeBackend(_ environment: [String: String]) throws -> SidecarBacke
         return GraniteSidecarBackend(
             cache: .granite(environment: environment),
             log: logLine,
-            idleUnloadMs: idleUnloadMs(environment)
+            idleUnloadMs: idleUnloadMs(environment),
+            polishModelPath: environment["VOICEOUR_POLISH_MODEL"],
+            polishPromptPath: environment["VOICEOUR_POLISH_PROMPT"]
         )
     default:
         return nil

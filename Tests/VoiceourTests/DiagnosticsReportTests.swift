@@ -37,6 +37,18 @@ struct DiagnosticsReportTests {
         #expect(report.contains(DiagnosticsReport.selfTestCommand))
     }
 
+    @Test(arguments: [false, true])
+    func reportsOnlyWhetherPolishIsConfigured(_ enabled: Bool) {
+        let coordinator = makeCoordinator(
+            backend: "granite", polisher: enabled ? ScriptedPolisher(.success("unused")) : nil
+        )
+        let report = DiagnosticsReport.text(
+            coordinator: coordinator, microphone: .granted, accessibility: .granted, synthPaste: .granted
+        )
+        let lines = report.split(separator: "\n").filter { $0.contains("polish:") }
+        #expect(lines == [enabled ? "  polish: on" : "  polish: off"])
+    }
+
     /// Memory off by default: the report says so, counts nothing, and names the
     /// folder beside the History file this coordinator was built with rather than
     /// the real support directory.
@@ -260,7 +272,8 @@ struct DiagnosticsReportTests {
         backend: String,
         settings: VoiceCore.Settings? = nil,
         health: ASRBackendHealth = FakeASR.ready,
-        typeSafeKeys: TypeSafeKeySource? = nil
+        typeSafeKeys: TypeSafeKeySource? = nil,
+        polisher: (any TranscriptPolishing)? = nil
     ) -> DictationCoordinator {
         DictationCoordinator(
             recorder: FakeRecorder(),
@@ -280,6 +293,7 @@ struct DiagnosticsReportTests {
             typeSafeKeys: typeSafeKeys,
             recentSessionSnapshotSave: { store, sessions in try store.save(sessions) },
             audioMuter: NoOpSystemAudioMuter(),
+            polisher: polisher,
             temporaryAudioRemover: { try FileManager.default.removeItem(at: $0) }
         )
     }

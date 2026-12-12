@@ -129,6 +129,8 @@ struct qwen3_context {
     ggml_context *        kv_ctx    = nullptr;
     ggml_backend_buffer_t kv_buffer = nullptr;
     int32_t               kv_cleared = 0;  // cells [0, kv_cleared) have been zeroed or written
+    bool                  reuse_prefix = false;
+    int32_t               n_reused = 0;
 
     // The current graph, kept across evaluations of the same shape.
     ggml_context * graph_ctx = nullptr;
@@ -728,6 +730,25 @@ qwen3_status feed(qwen3_context * ctx, const int32_t * tokens, int32_t n, int32_
     return QWEN3_OK;
 }
 
+// On entry history contains at most the preceding prompt, never decoded tokens or speculative rows.
+// Keep one token for fresh logits, even for an exact match or when the new prompt ends inside the old one.
+qwen3_status prefill(qwen3_context * ctx, const int32_t * prompt, int32_t n_prompt, bool guided,
+                     qwen3_abort_callback abort_callback, void * abort_user_data) {
+    int32_t skip = 0;
+    if (ctx->reuse_prefix) {
+        const int32_t limit = std::min(n_prompt - 1, static_cast<int32_t>(ctx->history.size()));
+        while (skip < limit && ctx->history[static_cast<size_t>(skip)] == prompt[skip]) {
+            ++skip;
+        }
+        ctx->history.resize(static_cast<size_t>(skip));
+        ctx->history.insert(ctx->history.end(), prompt + skip, prompt + n_prompt);
+    } else if (!guided) {
+        ctx->history.assign(prompt, prompt + n_prompt);
+    }
+    ctx->n_reused = skip;
+    return feed(ctx, prompt + skip, n_prompt - skip, skip, abort_callback, abort_user_data);
+}
+
 // The current argmax anchors the next hint batch. At a mismatch, the two-token suffix of the actual output
 // may match a prefix of a later hint span. Look at most 16 tokens ahead of the cursor, and never go back.
 // The cursor never selects, emits or suppresses a token; it only decides what to propose.
@@ -761,11 +782,10 @@ struct Hint {
 qwen3_status generate(qwen3_context * ctx, const int32_t * prompt, int32_t n_prompt, qwen3_generate_params params,
                       Hint * hint, qwen3_abort_callback abort_callback, void * abort_user_data) {
     const auto t0 = Clock::now();
-    ctx->history.assign(prompt, prompt + n_prompt);
     const int32_t eos = ctx->vocab.eos_id;
 
     // Prefill in ubatches; only the last one produces logits, for its last token.
-    const qwen3_status prefilled = feed(ctx, prompt, n_prompt, 0, abort_callback, abort_user_data);
+    const qwen3_status prefilled = prefill(ctx, prompt, n_prompt, /*guided=*/false, abort_callback, abort_user_data);
     if (prefilled != QWEN3_OK) {
         return prefilled;
     }
@@ -956,7 +976,7 @@ qwen3_status generate_guided(qwen3_context * ctx, const int32_t * prompt, int32_
     const int32_t                         eos = ctx->vocab.eos_id;
     const std::vector<qwen3::GuideNode> & g   = ctx->guide;
 
-    const qwen3_status prefilled = feed(ctx, prompt, n_prompt, 0, abort_callback, abort_user_data);
+    const qwen3_status prefilled = prefill(ctx, prompt, n_prompt, /*guided=*/true, abort_callback, abort_user_data);
     if (prefilled != QWEN3_OK) {
         return prefilled;
     }
@@ -1004,6 +1024,12 @@ qwen3_status generate_guided(qwen3_context * ctx, const int32_t * prompt, int32_
 }
 
 void clear_results(qwen3_context * ctx) {
+    // Only successful calls publish n_prompt. This also invalidates a partial prefill after cancellation or
+    // failure. Toggling reuse clears history even if the previous timings are still readable.
+    if (ctx->reuse_prefix && !ctx->history.empty()) {
+        ctx->history.resize(static_cast<size_t>(ctx->timings.n_prompt));
+    }
+    ctx->n_reused = 0;
     ctx->output.clear();
     ctx->decisions.clear();
     ctx->guided_steps.clear();
@@ -1138,6 +1164,17 @@ int32_t qwen3_eos_token_id(const qwen3_context * ctx) {
 
 int32_t qwen3_n_ctx(const qwen3_context * ctx) {
     return ctx != nullptr ? ctx->kv.n_ctx : 0;
+}
+
+void qwen3_set_prefix_reuse(qwen3_context * ctx, bool enabled) {
+    if (ctx != nullptr && ctx->reuse_prefix != enabled) {
+        ctx->history.clear();
+        ctx->reuse_prefix = enabled;
+    }
+}
+
+int32_t qwen3_n_reused(const qwen3_context * ctx) {
+    return ctx != nullptr ? ctx->n_reused : 0;
 }
 
 const char * qwen3_weight_type(const qwen3_context * ctx) {

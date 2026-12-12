@@ -1,3 +1,5 @@
+import Darwin
+import Dispatch
 import Foundation
 import VoiceCore
 
@@ -71,7 +73,7 @@ public enum SidecarASRClientError: Error, Equatable {
 /// `ASRClienting` requires `Sendable`, and this satisfies it without an escape
 /// hatch: every stored property is immutable and every piece of mutable state
 /// lives in the `SidecarProcessRuntime` actor below.
-public final class SidecarASRClient: ASRClienting {
+public final class SidecarASRClient: ASRClienting, TranscriptPolishing {
     private let runtime: SidecarProcessRuntime
     /// How this client spawns its sidecar. Internal so the registry's tests can pin
     /// what each backend's helper is told, environment included.
@@ -124,6 +126,16 @@ public final class SidecarASRClient: ASRClienting {
         }
     }
 
+    /// Let the engine report its own timeout before the client cancels an unresponsive request.
+    public func polish(_ text: String, timeoutMs: Int) async throws -> PolishedTranscript {
+        let request = ASRPolishRequest(requestId: UUID().uuidString, text: text, timeoutMs: timeoutMs)
+        let replyAllowanceMs = 1_500
+        let localTimeoutMs = min(timeoutMs, Int.max - replyAllowanceMs) + replyAllowanceMs
+        return try await runRequest(requestId: request.requestId, timeoutMs: localTimeoutMs) {
+            try await self.runtime.polish(request)
+        }
+    }
+
     public func health(timeoutMs: Int) async throws -> ASRBackendHealth {
         let request = ASRHealthRequest(requestId: UUID().uuidString)
         return try await runRequest(requestId: request.requestId, timeoutMs: timeoutMs) {
@@ -140,12 +152,15 @@ public final class SidecarASRClient: ASRClienting {
         timeoutMs: Int,
         operation: @escaping @Sendable () async throws -> T
     ) async throws -> T {
+        try Task.checkCancellation()
         let requestTask = Task.detached(priority: .userInitiated) {
             try await operation()
         }
 
         let raceBox = RequestRaceBox<T>()
-        let timer = Self.timeout(after: timeoutMs, resolving: raceBox, with: .timedOut)
+        let timer = Self.timeout(after: timeoutMs) {
+            raceBox.resolve(.timedOut, cancelling: requestTask)
+        }
         let race = await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
                 raceBox.install(continuation)
@@ -159,7 +174,7 @@ public final class SidecarASRClient: ASRClienting {
                 }
             }
         } onCancel: {
-            raceBox.resolve(.cancelled)
+            raceBox.resolve(.cancelled, cancelling: requestTask)
         }
         timer.cancel()
 
@@ -197,7 +212,7 @@ public final class SidecarASRClient: ASRClienting {
 
     private static func waitForCompletion<T: Sendable>(_ task: Task<T, Error>, milliseconds: Int) async -> Bool {
         let raceBox = RequestRaceBox<Bool>()
-        let timer = timeout(after: milliseconds, resolving: raceBox, with: .value(false))
+        let timer = timeout(after: milliseconds) { raceBox.resolve(.value(false)) }
         let race = await withCheckedContinuation { continuation in
             raceBox.install(continuation)
 
@@ -212,12 +227,12 @@ public final class SidecarASRClient: ASRClienting {
     }
 
     /// A completed request must not keep its transcript alive until the original deadline.
-    private static func timeout<T: Sendable>(
-        after milliseconds: Int, resolving box: RequestRaceBox<T>, with result: RequestRaceResult<T>
+    private static func timeout(
+        after milliseconds: Int, perform: @escaping @Sendable () -> Void
     ) -> Task<Void, Never> {
         Task.detached(priority: .userInitiated) {
             try? await Task.sleep(for: .milliseconds(max(milliseconds, 1)))
-            if !Task.isCancelled { box.resolve(result) }
+            if !Task.isCancelled { perform() }
         }
     }
 
@@ -247,6 +262,7 @@ public final class SidecarASRClient: ASRClienting {
 
     private enum DecodedResponseFrame {
         case result(ASRResult)
+        case polished(ASRPolishResult)
         case health(ASRHealthResponse)
         case error(ASRErrorMessage)
         case cancelled(ASRCancelledMessage)
@@ -264,6 +280,10 @@ public final class SidecarASRClient: ASRClienting {
             let result = try ASRWire.decode(ASRResult.self, from: data)
             try requireCompatibleProtocol(result.protocolVersion, requestId: result.requestId)
             return .result(result)
+        case "polished":
+            let result = try ASRWire.decode(ASRPolishResult.self, from: data)
+            try requireCompatibleProtocol(result.protocolVersion, requestId: result.requestId)
+            return .polished(result)
         case "health":
             let health = try ASRWire.decode(ASRHealthResponse.self, from: data)
             try requireCompatibleProtocol(health.protocolVersion, requestId: health.requestId)
@@ -324,7 +344,7 @@ public final class SidecarASRClient: ASRClienting {
             lock.unlock()
         }
 
-        func resolve(_ result: RequestRaceResult<T>) {
+        func resolve(_ result: RequestRaceResult<T>, cancelling task: Task<T, Error>? = nil) {
             lock.lock()
             if self.result != nil {
                 lock.unlock()
@@ -334,6 +354,9 @@ public final class SidecarASRClient: ASRClienting {
             let continuation = continuation
             self.continuation = nil
             lock.unlock()
+            // Claim the race before cancellation can produce its own failure. Cancel outside
+            // the lock, but before waking cleanup: the request may still be waiting for hello.
+            task?.cancel()
             continuation?.resume(returning: result)
         }
     }
@@ -358,7 +381,8 @@ public final class SidecarASRClient: ASRClienting {
     private final class StartingSidecar {
         let id: UUID
         let process: Process
-        let stdin: FileHandle
+        let stdin: DispatchIO
+        var waitingForHello: Set<String> = []
         /// Read ends the readers below own a duplicate of. Kept only to close
         /// at teardown: both descriptions carry `O_NONBLOCK` now, so a read API
         /// here would answer an empty pipe with empty data, which every caller
@@ -372,7 +396,7 @@ public final class SidecarASRClient: ASRClienting {
         init(
             id: UUID,
             process: Process,
-            stdin: FileHandle,
+            stdin: DispatchIO,
             stdout: FileHandle,
             stdoutReader: NDJSONLineReader,
             stderr: FileHandle,
@@ -396,7 +420,7 @@ public final class SidecarASRClient: ASRClienting {
     private final class RunningSidecar {
         let id: UUID
         let process: Process
-        let stdin: FileHandle
+        let stdin: DispatchIO
         /// Close-only, for the reason spelled out on `StartingSidecar.stdout`.
         let stdout: FileHandle
         let stdoutReader: NDJSONLineReader
@@ -421,29 +445,42 @@ public final class SidecarASRClient: ASRClienting {
 
     private enum PendingRequest {
         case transcribe(CheckedContinuation<ASRResult, Error>)
+        case polish(CheckedContinuation<PolishedTranscript, Error>)
         case health(CheckedContinuation<ASRBackendHealth, Error>)
 
         func resumeTranscribe(_ result: ASRResult) {
-            switch self {
-            case .transcribe(let continuation):
-                continuation.resume(returning: result)
-            case .health(let continuation):
-                continuation.resume(throwing: SidecarASRClientError.unexpectedMessage(result.type))
+            guard case .transcribe(let continuation) = self else {
+                return resume(throwing: SidecarASRClientError.unexpectedMessage(result.type))
             }
+            continuation.resume(returning: result)
+        }
+
+        func resumePolish(_ result: ASRPolishResult) {
+            guard case .polish(let continuation) = self else {
+                return resume(throwing: SidecarASRClientError.unexpectedMessage(result.type))
+            }
+            continuation.resume(
+                returning: PolishedTranscript(
+                    text: result.text,
+                    model: result.model,
+                    promptVersion: result.promptVersion,
+                    inferenceMs: result.timingsMs.inference
+                )
+            )
         }
 
         func resumeHealth(_ health: ASRBackendHealth) {
-            switch self {
-            case .transcribe(let continuation):
-                continuation.resume(throwing: SidecarASRClientError.unexpectedMessage("health"))
-            case .health(let continuation):
-                continuation.resume(returning: health)
+            guard case .health(let continuation) = self else {
+                return resume(throwing: SidecarASRClientError.unexpectedMessage("health"))
             }
+            continuation.resume(returning: health)
         }
 
         func resume(throwing error: Error) {
             switch self {
             case .transcribe(let continuation):
+                continuation.resume(throwing: error)
+            case .polish(let continuation):
                 continuation.resume(throwing: error)
             case .health(let continuation):
                 continuation.resume(throwing: error)
@@ -466,67 +503,87 @@ public final class SidecarASRClient: ASRClienting {
         }
 
         func transcribe(_ request: ASRTranscribeRequest) async throws -> ASRResult {
-            let sidecar = try await ensureRunning()
-            return try await withCheckedThrowingContinuation { continuation in
-                writePending(
-                    requestId: request.requestId,
-                    encode: { try ASRWire.encodeLine(request) },
-                    pendingRequest: .transcribe(continuation),
-                    continuation: continuation,
-                    to: sidecar
-                )
-            }
+            try await send(request, requestId: request.requestId, pendingRequest: PendingRequest.transcribe)
+        }
+
+        func polish(_ request: ASRPolishRequest) async throws -> PolishedTranscript {
+            try await send(request, requestId: request.requestId, pendingRequest: PendingRequest.polish)
         }
 
         func health(_ request: ASRHealthRequest) async throws -> ASRBackendHealth {
-            let sidecar = try await ensureRunning()
+            try await send(request, requestId: request.requestId, pendingRequest: PendingRequest.health)
+        }
+
+        /// No suspension between registration and submission: a cancel must follow its request
+        /// on the same stream, even when the request itself has filled the pipe.
+        private func send<Response: Sendable>(
+            _ request: some Encodable & Sendable,
+            requestId: String,
+            pendingRequest: (CheckedContinuation<Response, Error>) -> PendingRequest
+        ) async throws -> Response {
+            try Task.checkCancellation()
+            let sidecar = try await ensureRunning(requestId: requestId)
+            try Task.checkCancellation()
+            let frame: DispatchData
+            do {
+                frame = try await Self.encodeRequest(request)
+            } catch {
+                let failure = SidecarASRClientError.writeFailed(error.localizedDescription)
+                writeFailed(failure, sidecarId: sidecar.id)
+                throw failure
+            }
+            try Task.checkCancellation()
+            guard running === sidecar else {
+                throw SidecarASRClientError.processExited("sidecar stopped before request submission")
+            }
             return try await withCheckedThrowingContinuation { continuation in
-                writePending(
-                    requestId: request.requestId,
-                    encode: { try ASRWire.encodeLine(request) },
-                    pendingRequest: .health(continuation),
-                    continuation: continuation,
-                    to: sidecar
-                )
+                pending[requestId] = pendingRequest(continuation)
+                write(frame, to: sidecar)
             }
         }
 
-        /// Encoding stays inside the same `do` as the write on purpose: an encoder
-        /// failure has to reach the sidecar teardown path too, otherwise the request
-        /// throws while the child keeps running with a half-written stdin frame.
-        private func writePending<Response>(
-            requestId: String,
-            encode: () throws -> Data,
-            pendingRequest: PendingRequest,
-            continuation: CheckedContinuation<Response, Error>,
-            to sidecar: RunningSidecar
-        ) {
-            pending[requestId] = pendingRequest
-            do {
-                try sidecar.stdin.write(contentsOf: encode())
-            } catch {
-                pending.removeValue(forKey: requestId)
-                let writeError = SidecarASRClientError.writeFailed(error.localizedDescription)
-                failAllAndStop(
-                    requestId: nil,
-                    requestError: nil,
-                    otherError: writeError,
-                    terminate: true
-                )
-                continuation.resume(throwing: writeError)
-            }
+        // Even a character-limited request can have an arbitrarily large UTF-8 representation.
+        // Keep its encoding and the stream's owned copy off the runtime actor too.
+        @concurrent
+        private static func encodeRequest(_ request: some Encodable & Sendable) async throws -> sending DispatchData {
+            try encodeFrame(request)
+        }
+
+        private static func encodeFrame(_ message: some Encodable) throws -> DispatchData {
+            try ASRWire.encodeLine(message).withUnsafeBytes { DispatchData(bytes: $0) }
         }
 
         func sendCancel(requestId: String) {
             guard pending[requestId] != nil, let running else { return }
             do {
-                try running.stdin.write(contentsOf: ASRWire.encodeLine(ASRCancelRequest(requestId: requestId)))
+                write(try Self.encodeFrame(ASRCancelRequest(requestId: requestId)), to: running)
             } catch {
                 // The caller will terminate if the sidecar stays silent after cancellation.
             }
         }
 
+        private func write(_ frame: DispatchData, to sidecar: RunningSidecar) {
+            let sidecarId = sidecar.id
+            sidecar.stdin.write(offset: 0, data: frame, queue: .global(qos: .userInitiated)) { [weak self] _, _, code in
+                guard code != 0 else { return }
+                let error = NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+                Task { await self?.writeFailed(.writeFailed(error.localizedDescription), sidecarId: sidecarId) }
+            }
+        }
+
+        private func writeFailed(_ error: SidecarASRClientError, sidecarId: UUID) {
+            // A stopped stream can still deliver the completion of an interrupted write.
+            guard running?.id == sidecarId else { return }
+            failAllAndStop(requestId: nil, requestError: nil, otherError: error, terminate: true)
+        }
+
         func terminateUnresponsiveRequest(requestId: String, interruption: RequestInterruption) {
+            // The original child may have finished or been replaced while grace expired.
+            if starting?.waitingForHello.contains(requestId) == true {
+                terminateStarting()
+                return
+            }
+            guard pending[requestId] != nil else { return }
             let reason = "sidecar did not finish request \(requestId) after cancel"
             failAllAndStop(
                 requestId: requestId,
@@ -534,7 +591,6 @@ public final class SidecarASRClient: ASRClienting {
                 otherError: SidecarASRClientError.processExited(reason),
                 terminate: true
             )
-            terminateStarting()
         }
 
         func shutdown() {
@@ -547,7 +603,7 @@ public final class SidecarASRClient: ASRClienting {
             terminateStarting()
         }
 
-        private func ensureRunning() async throws -> RunningSidecar {
+        private func ensureRunning(requestId: String? = nil) async throws -> RunningSidecar {
             if let running {
                 if running.process.isRunning {
                     return running
@@ -560,12 +616,15 @@ public final class SidecarASRClient: ASRClienting {
                 )
             }
 
-            if let starting {
-                return try await finishStarting(starting)
+            let starting: StartingSidecar
+            if let current = self.starting {
+                starting = current
+            } else {
+                starting = try startProcess()
+                self.starting = starting
             }
-
-            let starting = try startProcess()
-            self.starting = starting
+            if let requestId { starting.waitingForHello.insert(requestId) }
+            defer { if let requestId { starting.waitingForHello.remove(requestId) } }
             return try await finishStarting(starting)
         }
 
@@ -587,10 +646,23 @@ public final class SidecarASRClient: ASRClienting {
                 Task { await self?.processTerminated(sidecarId: id, status: status) }
             }
 
+            // A closed read end must be a write failure, not a signal to the host process.
+            let input = stdin.fileHandleForWriting
+            guard fcntl(input.fileDescriptor, F_SETNOSIGPIPE, 1) != -1 else {
+                throw SidecarASRClientError.writeFailed(
+                    NSError(domain: NSPOSIXErrorDomain, code: Int(errno)).localizedDescription)
+            }
+
             do {
                 try process.run()
             } catch {
                 throw SidecarASRClientError.launchFailed(error.localizedDescription)
+            }
+
+            // One stream per process serializes whole frames, including partial writes. Only its
+            // cleanup handler may close the descriptor, after Dispatch has relinquished it.
+            let writer = DispatchIO(type: .stream, fileDescriptor: input.fileDescriptor, queue: .global()) { _ in
+                try? input.close()
             }
 
             let stderrHandle = stderr.fileHandleForReading
@@ -615,7 +687,7 @@ public final class SidecarASRClient: ASRClienting {
             return StartingSidecar(
                 id: id,
                 process: process,
-                stdin: stdin.fileHandleForWriting,
+                stdin: writer,
                 stdout: stdoutHandle,
                 stdoutReader: stdoutReader,
                 stderr: stderrHandle,
@@ -631,7 +703,6 @@ public final class SidecarASRClient: ASRClienting {
                     return running
                 }
                 guard self.starting?.id == starting.id else {
-                    closeStarting(starting)
                     throw SidecarASRClientError.processExited("sidecar startup was interrupted")
                 }
 
@@ -643,8 +714,8 @@ public final class SidecarASRClient: ASRClienting {
             } catch {
                 if self.starting?.id == starting.id {
                     self.starting = nil
+                    closeStarting(starting)
                 }
-                closeStarting(starting)
                 throw error
             }
         }
@@ -691,6 +762,9 @@ public final class SidecarASRClient: ASRClienting {
             case .result(let result):
                 guard let pending = pending.removeValue(forKey: result.requestId) else { return }
                 pending.resumeTranscribe(result)
+            case .polished(let result):
+                guard let pending = pending.removeValue(forKey: result.requestId) else { return }
+                pending.resumePolish(result)
             case .health(let response):
                 guard let pending = pending.removeValue(forKey: response.requestId), let running else { return }
                 pending.resumeHealth(
@@ -756,13 +830,14 @@ public final class SidecarASRClient: ASRClienting {
             pending.removeAll()
 
             if let sidecar {
+                // Discard queued frames without waiting for the child to read or exit.
+                sidecar.stdin.close(flags: .stop)
                 if terminate {
                     terminateRunning(sidecar)
                 } else {
-                    // The sidecar is abandoned rather than signalled, so its
-                    // handles stay as they were -- but nothing will read them
-                    // again, and a reader left running holds a duplicated
-                    // descriptor and a task suspended in `nextLine()`.
+                    // Even when the sidecar is abandoned rather than signalled,
+                    // nothing will read its output again. A reader left running
+                    // holds a duplicated descriptor and a task suspended in `nextLine()`.
                     stopReaders(of: sidecar)
                 }
             }
@@ -778,7 +853,6 @@ public final class SidecarASRClient: ASRClienting {
 
         private func terminateRunning(_ sidecar: RunningSidecar) {
             stopReaders(of: sidecar)
-            try? sidecar.stdin.close()
             try? sidecar.stdout.close()
             try? sidecar.stderr.close()
             if sidecar.process.isRunning {
@@ -810,7 +884,7 @@ public final class SidecarASRClient: ASRClienting {
             starting.helloTask.cancel()
             starting.stdoutReader.stop()
             starting.stderrSource.stop()
-            try? starting.stdin.close()
+            starting.stdin.close(flags: .stop)
             try? starting.stdout.close()
             try? starting.stderr.close()
             if starting.process.isRunning {

@@ -51,7 +51,7 @@ help:
 	               printf "  %-16s %s\n", substr(line, 1, split_at - 1), substr(line, split_at + 2) }' $(MAKEFILE_LIST)
 	@printf '\nLaunch flags: make run ARGS="--debug --show-console"\n'
 	@printf 'A .env at the repo root is sourced by run and dev: VOICEOUR_ASR_BACKEND,\n'
-	@printf 'VOICEOUR_SUPPORT_DIR, TYPESAFE_API_KEY.\n'
+	@printf 'VOICEOUR_SUPPORT_DIR, VOICEOUR_POLISH_MODEL, VOICEOUR_POLISH_PROMPT, TYPESAFE_API_KEY.\n'
 
 #> Build and run
 .PHONY: build run dev stop status logs clean
@@ -74,6 +74,8 @@ run: $(APP_BINARY)
 	set --; \
 	if [ -n "$${VOICEOUR_ASR_BACKEND:-}" ]; then set -- "$$@" --env "VOICEOUR_ASR_BACKEND=$$VOICEOUR_ASR_BACKEND"; fi; \
 	if [ -n "$${VOICEOUR_SUPPORT_DIR:-}" ]; then set -- "$$@" --env "VOICEOUR_SUPPORT_DIR=$$VOICEOUR_SUPPORT_DIR"; fi; \
+	if [ -n "$${VOICEOUR_POLISH_MODEL:-}" ]; then set -- "$$@" --env "VOICEOUR_POLISH_MODEL=$$VOICEOUR_POLISH_MODEL"; fi; \
+	if [ -n "$${VOICEOUR_POLISH_PROMPT:-}" ]; then set -- "$$@" --env "VOICEOUR_POLISH_PROMPT=$$VOICEOUR_POLISH_PROMPT"; fi; \
 	if [ -n "$${TYPESAFE_API_KEY:-}" ]; then set -- "$$@" --env "TYPESAFE_API_KEY=$$TYPESAFE_API_KEY"; fi; \
 	open -n "$(APP)" "$$@" $(if $(ARGS),--args $(ARGS),)
 	@for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do \

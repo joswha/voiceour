@@ -2,9 +2,9 @@ import Foundation
 import VoiceCore
 import VoiceMac
 
-/// The stop pipeline: ASR, deterministic cleanup, term suggestion retrieval,
-/// insertion, and session telemetry. It consumes the single per-utterance
-/// `VocabularySnapshot` compiled before ASR.
+/// The stop pipeline: ASR, deterministic cleanup, optional local polish, insertion,
+/// term suggestion retrieval and session telemetry. It consumes the single
+/// per-utterance `VocabularySnapshot` compiled before ASR.
 ///
 /// Extracted from `DictationCoordinator` as an extension rather than a separate
 /// collaborator because every member here publishes to the coordinator's
@@ -150,6 +150,50 @@ extension DictationCoordinator {
         }
     }
 
+    /// Only cancellation can abort delivery. A refusal or failure records why the
+    /// deterministic text won, never the rejected candidate or a raw error message.
+    private func requestPolish(
+        _ source: String, using polisher: any TranscriptPolishing, activeTerms: [ProtectedTerm]
+    ) async throws -> (text: String, record: PolishRecord) {
+        let span = StopPath.signposter.beginInterval(StopPath.Stage.polish)
+        defer { StopPath.signposter.endInterval(StopPath.Stage.polish, span) }
+        let started = runtime.now()
+        func elapsedMs() -> Int { Int(runtime.now().timeIntervalSince(started) * 1000) }
+
+        let candidate: PolishedTranscript
+        do {
+            let timeoutMs = PolishPolicy.timeoutMs(forWords: WordCount.count(in: source))
+            candidate = try await polisher.polish(source, timeoutMs: timeoutMs)
+            try Task.checkCancellation()
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            let failure: String
+            switch processingFailureDetails(for: error).code {
+            case .cancelled: throw CancellationError()
+            case .timeout: failure = "timeout"
+            case .modelNotInstalled, .modelLoadFailed, .backendUnavailable: failure = "unavailable"
+            default: failure = "error"
+            }
+            return (source, PolishRecord(outcome: .failed, failure: failure, ms: elapsedMs()))
+        }
+
+        // The guard is pure text work whose cost grows with the dictation; it stays off the
+        // main actor so a long transcript cannot stall the UI or Escape.
+        let output = candidate.text
+        let surfaces = activeTerms.map(\.canonical)
+        let refusal = await Task.detached(priority: .userInitiated) {
+            PolishGuard.refusal(source: source, output: output, protectedSurfaces: surfaces)
+        }.value
+        let outcome: PolishRecord.Outcome =
+            refusal != nil ? .refused : (candidate.text == source ? .unchanged : .applied)
+        let record = PolishRecord(
+            outcome: outcome, refusal: refusal, model: candidate.model, promptVersion: candidate.promptVersion,
+            ms: elapsedMs(), source: outcome == .applied ? source : nil
+        )
+        return (outcome == .applied ? candidate.text : source, record)
+    }
+
     func processStop(generation: AsyncGenerationGate.Token, stopReleaseStarted: Date) async {
         var audioURL: URL?
         defer { removeTemporaryAudio(&audioURL) }
@@ -236,7 +280,6 @@ extension DictationCoordinator {
             )
             let englishRules = DictationLanguage.usesEnglishRules(textStage.language)
             let deterministic = textStage.text
-            lastTranscript = deterministic
             StopPath.signposter.endInterval(StopPath.Stage.cleanup, cleanupSpan)
             try ensureCurrentProcessing(generation)
 
@@ -245,8 +288,30 @@ extension DictationCoordinator {
                 return
             }
 
-            let finalText = deterministic
+            // A rewrite must neither manufacture nor erase the spoken note command.
+            // Only the later delivery snapshot decides whether that command takes effect.
+            let note =
+                captureIntent == .note
+                ? deterministic : NotePrefix.strip(from: deterministic, language: textStage.language)
+            var polished: (text: String, record: PolishRecord)?
+            if let polisher, settings.cleanupEnabled, captureIntent == .deliver,
+                PolishPolicy.applies(to: deterministic, language: textStage.language), note == nil
+            {
+                // A fresh look at the target, so a password field never reaches the model.
+                // The Accessibility read can stall on an unresponsive app; it runs off the main
+                // actor so Escape stays live, and the session is rechecked once it returns.
+                let tracker = tracker
+                let secure = await Task.detached(priority: .userInitiated) {
+                    tracker.snapshot().safety == .secure
+                }.value
+                try ensureCurrentProcessing(generation)
+                if !secure {
+                    polished = try await requestPolish(deterministic, using: polisher, activeTerms: activeTerms)
+                }
+            }
             try ensureCurrentProcessing(generation)
+            var finalText = polished?.text ?? deterministic
+            lastTranscript = finalText
             let stages = SessionStageTimings(
                 captureMs: audio.meta.durationMs,
                 asrMs: asrMs,
@@ -289,7 +354,7 @@ extension DictationCoordinator {
                 )
             }
 
-            if let note = noteText(from: finalText, language: textStage.language, target: insertionTarget) {
+            if let note, captureIntent == .note || insertionTarget.safety != .secure {
                 // Delivered nowhere: no History row, no ledger fold, no
                 // pasteboard write, no paste. The focus capture above is the
                 // one thing it shares with a delivery, handed to the note's
@@ -314,6 +379,12 @@ extension DictationCoordinator {
                 return
             }
 
+            // Focus may have moved to a secure field while the polisher was running.
+            if insertionTarget.safety == .secure, polished?.record.outcome == .applied {
+                finalText = deterministic
+                lastTranscript = finalText
+            }
+
             // A secure field is the one target whose text must not outlive the
             // dictation. The transcript is still delivered — concealed, copy-only —
             // but nothing about it is written to history: a password the user spoke
@@ -333,6 +404,7 @@ extension DictationCoordinator {
                 sessionID = await recordDeliveredDictation(
                     text: finalText,
                     rawTranscript: rawTranscript,
+                    polish: polished?.record,
                     mutedDuringCapture: mutedDuringCapture,
                     stages: stages,
                     leastConfidentWord: leastConfidentWord,
@@ -399,8 +471,8 @@ extension DictationCoordinator {
             // Retrieval matches English phonetics; another language's words would
             // only propose rules the user has no reason to accept.
             if englishRules {
-                suggestionTask = Task.detached(priority: .utility) { [weak self, finalText, vocabulary] in
-                    let suggestions = Self.suggestions(in: finalText, snapshot: vocabulary)
+                suggestionTask = Task.detached(priority: .utility) { [weak self, deterministic, vocabulary] in
+                    let suggestions = Self.suggestions(in: deterministic, snapshot: vocabulary)
                     await MainActor.run { [weak self] in
                         guard let self,
                             !Task.isCancelled,
@@ -442,21 +514,6 @@ extension DictationCoordinator {
                     acquisitionFraction: modelDownloadFraction
                 )
             )
-        }
-    }
-
-    /// The text to save as a note, or nil when this dictation is delivered.
-    ///
-    /// A session started as a note saves everything it heard, whatever has
-    /// focus. Any other dictation becomes a note only through the spoken
-    /// prefix, and never in a secure target: a password field's dictation
-    /// takes the secure path, the prefix's words included.
-    private func noteText(from finalText: String, language: DictationLanguage?, target: TargetSnapshot) -> String? {
-        switch captureIntent {
-        case .note:
-            finalText
-        case .deliver:
-            target.safety == .secure ? nil : NotePrefix.strip(from: finalText, language: language)
         }
     }
 }

@@ -21,6 +21,8 @@ struct ProtocolFixtureParityTests {
             "cancel.json": { _ = try ASRWire.decode(ASRCancelRequest.self, from: $0) },
             "cancelled.json": { _ = try ASRWire.decode(ASRCancelledMessage.self, from: $0) },
             "error.json": { _ = try ASRWire.decode(ASRErrorMessage.self, from: $0) },
+            "polish.json": { _ = try ASRWire.decode(ASRPolishRequest.self, from: $0) },
+            "polished.json": { _ = try ASRWire.decode(ASRPolishResult.self, from: $0) },
         ]
         let fixturesDirectory = repoRoot().appendingPathComponent("fixtures/protocol", isDirectory: true)
         let discoveredFixtures = Set(

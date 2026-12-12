@@ -21,7 +21,7 @@ let ggmlDefines: [(String, String?)] = [
     ("ACCELERATE_NEW_LAPACK", nil),
     ("ACCELERATE_LAPACK_ILP64", nil),
     ("GGML_BLAS_USE_ACCELERATE", nil),
-    ("GGML_METAL_EMBED_LIBRARY", nil)
+    ("GGML_METAL_EMBED_LIBRARY", nil),
 ]
 
 // "embed" carries ggml-metal-embed.metal, which ggml-metal-embed.c pulls in with .incbin;
@@ -35,7 +35,7 @@ let ggmlCSettings: [CSetting] =
         // ggml-metal-device.m / ggml-metal-context.m are manual retain/release.
         // SwiftPM compiles .m with ARC on by default, which upstream CMake does not.
         .unsafeFlags(["-fno-objc-arc"]),
-        .define("NDEBUG", .when(configuration: .release))
+        .define("NDEBUG", .when(configuration: .release)),
     ]
 
 let ggmlCxxSettings: [CXXSetting] =
@@ -57,8 +57,8 @@ let graniteCxxSettings: [CXXSetting] =
     graniteDefines.map { CXXSetting.define($0.0, to: $0.1) }
     + [.define("NDEBUG", .when(configuration: .release))]
 
-// CQwen3: Voiceour's adapted llama.cpp Qwen3 decoder for the bench-only polish runner (Vendor/qwen3/NOTICE.md).
-// It uses only CGgml's public headers; only voiceour-bench links it.
+// CQwen3: Voiceour's adapted llama.cpp Qwen3 decoder (Vendor/qwen3/NOTICE.md).
+// It uses only CGgml's public headers; voiceour-asr and voiceour-bench link it.
 let qwen3CxxSettings: [CXXSetting] = [.define("NDEBUG", .when(configuration: .release))]
 
 let package = Package(
@@ -69,7 +69,7 @@ let package = Package(
         .executable(name: "voiceour-bench", targets: ["VoiceourBench"]),
         .executable(name: "voiceour-asr", targets: ["VoiceourASR"]),
         .library(name: "VoiceCore", targets: ["VoiceCore"]),
-        .library(name: "VoiceMac", targets: ["VoiceMac"])
+        .library(name: "VoiceMac", targets: ["VoiceMac"]),
     ],
     targets: [
         .target(
@@ -78,7 +78,7 @@ let package = Package(
             exclude: [
                 "embed/ggml-metal-embed.metal",
                 "embed/regenerate.sh",
-                "src/ggml-metal/ggml-metal.metal"
+                "src/ggml-metal/ggml-metal.metal",
             ],
             sources: ["src", "embed"],
             publicHeadersPath: "include",
@@ -88,7 +88,7 @@ let package = Package(
                 .linkedFramework("Accelerate"),
                 .linkedFramework("Foundation"),
                 .linkedFramework("Metal"),
-                .linkedFramework("MetalKit")
+                .linkedFramework("MetalKit"),
             ]
         ),
         .target(
@@ -102,7 +102,7 @@ let package = Package(
             cxxSettings: graniteCxxSettings,
             linkerSettings: [
                 .linkedFramework("Accelerate"),
-                .linkedLibrary("c++")
+                .linkedLibrary("c++"),
             ]
         ),
         .target(
@@ -133,12 +133,12 @@ let package = Package(
         ),
         .target(
             name: "ASRSidecarCore",
-            dependencies: ["VoiceCore", "CGranite"],
+            dependencies: ["VoiceCore", "CGranite", "CQwen3"],
             linkerSettings: [.linkedFramework("Foundation")]
         ),
         .executableTarget(
             name: "VoiceourASR",
-            dependencies: ["ASRSidecarCore", "CGgml", "VoiceCore"]
+            dependencies: ["ASRSidecarCore", "CGgml", "CQwen3", "VoiceCore"]
         ),
         .executableTarget(
             name: "ASRSidecarStub",
@@ -158,14 +158,14 @@ let package = Package(
             name: "VoiceMacTests",
             dependencies: [
                 "VoiceMac",
-                "VoiceCore"
+                "VoiceCore",
             ]
         ),
         .testTarget(
             name: "VoiceOrganizerTests",
             dependencies: [
                 "VoiceOrganizer",
-                "VoiceCore"
+                "VoiceCore",
             ]
         ),
         .testTarget(
@@ -173,7 +173,7 @@ let package = Package(
             dependencies: [
                 "Voiceour",
                 "VoiceMac",
-                "VoiceCore"
+                "VoiceCore",
             ]
         ),
         .testTarget(
@@ -181,14 +181,15 @@ let package = Package(
             dependencies: [
                 "ASRSidecarCore",
                 "CGgml",
-                "VoiceCore"
+                "VoiceCore",
             ]
         ),
         .testTarget(
             name: "VoiceourBenchTests",
             dependencies: [
+                "ASRSidecarCore",
                 "VoiceourBench",
-                "VoiceCore"
+                "VoiceCore",
             ]
         ),
         .testTarget(
@@ -196,7 +197,7 @@ let package = Package(
             dependencies: [
                 "VoiceCore"
             ]
-        )
+        ),
     ],
     cLanguageStandard: .gnu11,
     cxxLanguageStandard: .gnucxx17

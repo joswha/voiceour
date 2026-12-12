@@ -81,6 +81,7 @@ extension DictationCoordinator {
     func recordDeliveredDictation(
         text: String,
         rawTranscript: String? = nil,
+        polish: PolishRecord? = nil,
         mutedDuringCapture: Bool,
         stages: SessionStageTimings? = nil,
         leastConfidentWord: LeastConfidentWord? = nil,
@@ -95,6 +96,7 @@ extension DictationCoordinator {
             mutedDuringCapture: mutedDuringCapture,
             outcome: nil,
             rawTranscript: rawTranscript,
+            polish: polish,
             stages: stages,
             leastConfidentWord: leastConfidentWord
         )

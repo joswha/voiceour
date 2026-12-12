@@ -48,6 +48,7 @@ enum DiagnosticsReport {
         lines.append("BACKEND")
         lines.append("  backend: \(backendValue(coordinator))")
         lines.append("  model: \(modelIdentifier(coordinator))")
+        lines.append("  polish: \(coordinator.polisher == nil ? "off" : "on")")
         lines.append("  status: \(backendStatusWord(coordinator))")
         lines.append("  evidence: \(backendEvidence(coordinator))")
         lines.append("  health probe: \(healthProbe(coordinator))")

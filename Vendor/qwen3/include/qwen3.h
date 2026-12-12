@@ -1,9 +1,9 @@
-// qwen3.h — Voiceour's native Qwen3 decoder for the bench-only polish runner: greedy generation with
+// qwen3.h — Voiceour's native Qwen3 decoder for the sidecar and bench: greedy generation with
 // optional n-gram self-drafting, or greedy generation restricted to a finite set of candidate completions, one
 // request per call.
 //
 // Adapted from llama.cpp (MIT) b12606 at e412c6f468b7b9e0f16f2540244236f8ad68e9ae, built against the ggml
-// vendored in Vendor/ggml (0.19.0). See Vendor/qwen3/NOTICE.md. Nothing in the app or the sidecar links it.
+// vendored in Vendor/ggml (0.19.0). See Vendor/qwen3/NOTICE.md. The app executable does not link it.
 #ifndef QWEN3_H
 #define QWEN3_H
 
@@ -92,6 +92,15 @@ int32_t qwen3_eos_token_id(const struct qwen3_context * ctx);
 // KV cache positions the context was created with. 0 for NULL.
 int32_t qwen3_n_ctx(const struct qwen3_context * ctx);
 
+// Off by default. When enabled, all generation entry points keep the preceding successful prompt's KV cells
+// and skip the longest common token prefix, except that at least the final prompt token is always evaluated.
+// Changing the setting or a failed generation invalidates the prefix. Never call during generation. NULL is a
+// no-op. Different prefill batch sizes can change logits, as with drafting.
+void qwen3_set_prefix_reuse(struct qwen3_context * ctx, bool enabled);
+
+// Prompt tokens skipped by the last generation. Zero on failure, before generation or for NULL.
+int32_t qwen3_n_reused(const struct qwen3_context * ctx);
+
 // ggml type name of the layer matrices (e.g. "q8_0"), and the backend that holds the weights and runs the
 // graph (e.g. "MTL0"). Static strings; "" for NULL.
 const char * qwen3_weight_type(const struct qwen3_context * ctx);
@@ -111,8 +120,8 @@ struct qwen3_generate_params qwen3_generate_default_params(void);
 typedef bool (*qwen3_abort_callback)(void * user_data);
 
 // Greedy generation for one prompt, which is fed as given (no BOS, no template). The prompt is evaluated from
-// position 0 in batches of at most 512 tokens; then the argmax token is appended and fed back until it is the
-// EOS token (not appended) or max_new_tokens tokens are out. With drafting, each step looks the last ngram_n
+// position 0 (or after the reused prefix) in batches of at most 512 tokens; then the argmax is fed back until
+// it is the EOS (not appended) or max_new_tokens tokens are out. With drafting, each step looks the last ngram_n
 // tokens (prompt and output) up in the earlier history, drafts up to ngram_m tokens that followed the latest
 // earlier occurrence, verifies the fed token and every draft in one graph evaluation, keeps the longest draft
 // prefix that equals the argmax at each position, and rolls the KV cache back past the rest; the output equals

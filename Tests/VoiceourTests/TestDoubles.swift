@@ -139,6 +139,26 @@ final class FakeASR: ASRClienting, @unchecked Sendable {
     }
 }
 
+/// Records requests before waiting so a test can change focus or cancel mid-polish.
+/// The gate deliberately ignores cancellation, like a late sidecar response.
+@MainActor
+final class ScriptedPolisher: TranscriptPolishing {
+    private let result: Result<String, Error>
+    private let gate: TestGate?
+    private(set) var requests: [(text: String, timeoutMs: Int)] = []
+
+    init(_ result: Result<String, Error>, gate: TestGate? = nil) {
+        self.result = result
+        self.gate = gate
+    }
+
+    func polish(_ text: String, timeoutMs: Int) async throws -> PolishedTranscript {
+        requests.append((text, timeoutMs))
+        await gate?.wait()
+        return try PolishedTranscript(text: result.get(), model: "local.gguf", promptVersion: "v1", inferenceMs: 17)
+    }
+}
+
 struct FakeTracker: TargetTracking {
     var bundleId: String? = "com.apple.TextEdit"
     var appName: String? = "TextEdit"

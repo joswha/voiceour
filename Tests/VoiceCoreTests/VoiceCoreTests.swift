@@ -481,6 +481,7 @@ struct VoiceCoreTests {
         #expect(session.text == "partial transcript")
         #expect(session.mutedDuringCapture == false)
         #expect(session.outcome == nil)
+        #expect(session.polish == nil)
         #expect(session.stages == nil)
     }
 
@@ -597,6 +598,23 @@ struct VoiceCoreTests {
         let store = RecentSessionStore(url: fixture.url, limit: 5)
 
         #expect(try store.load() == [])
+    }
+
+    @Test func malformedPolishMetadataDoesNotQuarantineHistory() throws {
+        let fixture = temporaryCoreTestFile(named: "recent-sessions.json")
+        defer { try? FileManager.default.removeItem(at: fixture.directory) }
+        let store = RecentSessionStore(url: fixture.url)
+        let json = """
+            [{"id":"00000000-0000-0000-0000-000000000106","createdAt":42,
+              "text":"delivered text","rawTranscript":"raw text","polish":{"outcome":"unknown"}}]
+            """
+        try FileManager.default.createDirectory(at: fixture.directory, withIntermediateDirectories: true)
+        try Data(json.utf8).write(to: fixture.url)
+
+        let row = try #require(try store.load().first)
+        #expect(row.text == "delivered text")
+        #expect(row.rawTranscript == "raw text")
+        #expect(row.polish == nil)
     }
 
     @Test func recentSessionStoreSaveRoundTripsTextFlagsAndOutcomeNewestFirst() throws {

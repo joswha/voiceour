@@ -218,6 +218,56 @@ struct SidecarProcessTests {
         #expect(error["detail"] as? String == "request_id already in flight")
     }
 
+    @Test func fakeRefusesPolishButKeepsServing() throws {
+        let audio = try TemporaryWAV()
+        defer { audio.remove() }
+        let session = try Sidecar.run(lines: [
+            polishRequest(id: "p"), transcribeRequest(id: "after", audio: audio.meta),
+        ])
+        #expect(session.types == ["hello", "error", "result"])
+        let error = try #require(session.object(type: "error"))
+        #expect(error["code"] as? String == "backend_unavailable")
+        #expect(error["request_id"] as? String == "p")
+        #expect(session.object(type: "result")?["request_id"] as? String == "after")
+    }
+
+    @Test(
+        .enabled(
+            if: ProcessInfo.processInfo.environment["VOICEOUR_POLISH_INTEGRATION"] == "1"
+                && ProcessInfo.processInfo.environment["VOICEOUR_POLISH_MODEL"]?.isEmpty == false,
+            "set VOICEOUR_POLISH_INTEGRATION=1 and VOICEOUR_POLISH_MODEL to a local Qwen3 GGUF"))
+    func graniteAndPolishStayResidentAcrossDecodes() throws {
+        let model = try #require(ProcessInfo.processInfo.environment["VOICEOUR_POLISH_MODEL"])
+        let audio = try RealAudioFixture()
+        let session = try Sidecar.run(
+            lines: [
+                transcribeRequest(id: "before", audio: audio.meta),
+                polishRequest(id: "cold"), polishRequest(id: "warm"),
+                transcribeRequest(id: "after", audio: audio.meta),
+            ],
+            environment: [
+                "VOICEOUR_ASR_BACKEND": "granite", "VOICEOUR_POLISH_MODEL": model,
+                "VOICEOUR_IDLE_UNLOAD_MS": "0", "VOICEOUR_ASR_LOG": "none",
+            ], timeout: 120)
+
+        #expect(session.types == ["hello", "result", "polished", "polished", "result"])
+        #expect(session.objects.compactMap { $0["request_id"] as? String } == ["before", "cold", "warm", "after"])
+        for result in session.objects where result["type"] as? String == "result" {
+            let transcript = try #require(result["transcript"] as? [String: Any])
+            #expect((transcript["text"] as? String)?.lowercased().contains("hello world") == true)
+        }
+        for reply in session.objects where reply["type"] as? String == "polished" {
+            let data = try JSONSerialization.data(withJSONObject: reply)
+            let result = try ASRWire.decode(ASRPolishResult.self, from: data)
+            #expect(!result.text.isEmpty)
+            #expect(!result.promptVersion.isEmpty)
+            #expect(result.model == URL(fileURLWithPath: model).lastPathComponent)
+            let ms = result.timingsMs
+            print("polish \(result.requestId) ms: load=\(ms.load) inference=\(ms.inference) total=\(ms.total)")
+        }
+        #expect(!session.stderrText.contains("the draft to Morgan"))
+    }
+
     /// Long dictation: two minutes of audio decodes in one request, health stays answerable
     /// meanwhile, and the process survives it.
     @Test func twoMinutesOfAudioDecodesAndLeavesTheProcessAlive() throws {
@@ -304,6 +354,13 @@ struct SidecarProcessTests {
 
     private func request(_ type: String, id: String) -> String {
         #"{"type":"\#(type)","protocol_version":1,"request_id":"\#(id)"}"#
+    }
+
+    private func polishRequest(id: String) -> String {
+        """
+        {"type":"polish","protocol_version":1,"request_id":"\(id)",\
+        "text":"Um can you send the draft to Morgan before the meeting tomorrow","timeout_ms":30000}
+        """
     }
 
     private func transcribeRequest(id: String, audio: AudioFixture, durationMs: Int = 321) -> String {
@@ -464,6 +521,8 @@ private enum Sidecar {
         environmentToUse["VOICEOUR_ASR_BACKEND"] = "fake"
         environmentToUse.removeValue(forKey: "VOICEOUR_PRELOAD")
         environmentToUse.removeValue(forKey: "VOICEOUR_FAKE_DELAY_MS")
+        environmentToUse.removeValue(forKey: "VOICEOUR_POLISH_MODEL")
+        environmentToUse.removeValue(forKey: "VOICEOUR_POLISH_PROMPT")
         for (key, value) in environment { environmentToUse[key] = value }
         process.environment = environmentToUse
 
@@ -473,6 +532,8 @@ private enum Sidecar {
         process.standardInput = input
         process.standardOutput = output
         process.standardError = errors
+        let exited = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in exited.signal() }
         try process.run()
 
         // Read both pipes on background threads: a child that fills either buffer while the
@@ -496,16 +557,11 @@ private enum Sidecar {
         }
         try input.fileHandleForWriting.close()
 
-        let deadline = Date().addingTimeInterval(timeout)
-        while process.isRunning, Date() < deadline {
-            Thread.sleep(forTimeInterval: 0.02)
-        }
-        if process.isRunning {
+        guard exited.wait(timeout: .now() + timeout) == .success else {
             process.terminate()
-            process.waitUntilExit()
             throw SidecarTestError.timedOut
         }
-        process.waitUntilExit()
+        #expect(process.terminationStatus == 0)
 
         let objects =
             String(data: stdoutData.wait(), encoding: .utf8)?

@@ -132,6 +132,7 @@ public final class DictationCoordinator {
 
     let recorder: AudioRecording
     let asr: ASRClienting
+    let polisher: (any TranscriptPolishing)?
     let tracker: TargetTracking
     let inserter: TextInserting
     private let permissions: PermissionsChecking
@@ -282,6 +283,7 @@ public final class DictationCoordinator {
         agentSessions: AgentSessionResolving = NoAgentSessionResolving(),
         agentSessionReader: AgentSessionReading = NoAgentSessionReading(),
         promptEvidence: AgentPromptEvidenceReading = NoAgentPromptEvidenceReading(),
+        polisher: (any TranscriptPolishing)? = nil,
         temporaryAudioRemover: @escaping @Sendable (URL) throws -> Void = { url in
             try FileManager.default.removeItem(at: url)
         },
@@ -289,6 +291,7 @@ public final class DictationCoordinator {
     ) {
         self.recorder = recorder
         self.asr = asr
+        self.polisher = polisher
         self.tracker = tracker
         self.inserter = inserter
         self.permissions = permissions
@@ -729,7 +732,8 @@ public final class DictationCoordinator {
             sessionCues: sessionCues,
             agentSessions: LiveAgentSessionResolver(homeDirectory: FileManager.default.homeDirectoryForCurrentUser),
             agentSessionReader: AgentSessionFileReader(homeDirectory: FileManager.default.homeDirectoryForCurrentUser),
-            promptEvidence: AgentPromptEvidenceReader(homeDirectory: FileManager.default.homeDirectoryForCurrentUser)
+            promptEvidence: AgentPromptEvidenceReader(homeDirectory: FileManager.default.homeDirectoryForCurrentUser),
+            polisher: env["VOICEOUR_POLISH_MODEL"]?.isEmpty == false ? asr as? any TranscriptPolishing : nil
         )
         if let settingsFailure {
             coordinator.errorMessage = settingsFailure

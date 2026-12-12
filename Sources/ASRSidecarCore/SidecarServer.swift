@@ -162,6 +162,7 @@ public final class SidecarServer: @unchecked Sendable {
     // MARK: - Dispatch
 
     private func handle(line: String) {
+        let receivedAt = DispatchTime.now().uptimeNanoseconds
         switch SidecarRequestParser.parse(line) {
         case .malformed(let error):
             output.emit(error)
@@ -186,7 +187,29 @@ public final class SidecarServer: @unchecked Sendable {
             inflight.cancel(request.requestId)
         case .transcribe(let request):
             guard let backend = requireBackend(requestId: request.requestId) else { return }
-            start(request, on: backend) { backend.transcribe($0, isCancelled: $1) }
+            start(requestId: request.requestId, on: backend) { backend.transcribe(request, isCancelled: $0) }
+        case .polish(let request):
+            guard let backend = requireBackend(requestId: request.requestId) else { return }
+            start(requestId: request.requestId, on: backend) { isCancelled in
+                func elapsedMs() -> Int {
+                    Int((DispatchTime.now().uptimeNanoseconds - receivedAt) / 1_000_000)
+                }
+
+                // Compare before subtracting: timeout_ms may be any Int, including Int.min.
+                let queuedMs = elapsedMs()
+                if isCancelled() { return .cancelled }
+                let timeout = SidecarTerminal.failure(code: .timeout, detail: nil, fatal: false)
+                guard request.timeoutMs > queuedMs else { return timeout }
+                var remaining = request
+                remaining.timeoutMs -= queuedMs
+                let terminal = backend.polish(remaining, isCancelled: isCancelled)
+                // The backend receives whole milliseconds. Don't let rounding extend the original deadline.
+                if case .polished = terminal {
+                    if isCancelled() { return .cancelled }
+                    if elapsedMs() >= request.timeoutMs { return timeout }
+                }
+                return terminal
+            }
         }
     }
 
@@ -202,24 +225,24 @@ public final class SidecarServer: @unchecked Sendable {
     /// point runs; everything else — duplicate-id rejection, the single terminal, cancellation
     /// and the fatal-exit check — is shared.
     private func start(
-        _ request: ASRTranscribeRequest,
+        requestId: String,
         on backend: SidecarBackend,
-        decode: @escaping @Sendable (ASRTranscribeRequest, @escaping @Sendable () -> Bool) -> SidecarTerminal
+        decode: @escaping @Sendable (@escaping @Sendable () -> Bool) -> SidecarTerminal
     ) {
-        guard let token = inflight.register(request.requestId) else {
+        guard let token = inflight.register(requestId) else {
             output.emit(
                 ASRErrorMessage(
                     code: .invalidRequest,
-                    requestId: request.requestId,
+                    requestId: requestId,
                     detail: "request_id already in flight"
                 )
             )
             return
         }
         decodeQueue.async { [self, output, inflight, log, backend] in
-            let terminal = decode(request, { token.isCancelled })
-            output.emit(terminal: terminal, requestId: request.requestId)
-            inflight.finish(request.requestId)
+            let terminal = decode { token.isCancelled }
+            output.emit(terminal: terminal, requestId: requestId)
+            inflight.finish(requestId)
             if case .failure(_, _, fatal: true) = terminal {
                 log("fatal backend failure; exiting so the client respawns a clean process")
                 if self.joinPreloadForShutdown() {
@@ -264,6 +287,11 @@ public final class SidecarOutput: @unchecked Sendable {
                     transcript: transcript,
                     timingsMs: timings
                 )
+            )
+        case .polished(let text, let model, let promptVersion, let timings):
+            emit(
+                ASRPolishResult(
+                    requestId: requestId, text: text, model: model, promptVersion: promptVersion, timingsMs: timings)
             )
         case .failure(let code, let detail, _):
             emit(ASRErrorMessage(code: code, requestId: requestId, detail: detail))
@@ -377,6 +405,7 @@ enum SidecarRequestParser {
     enum Parsed {
         case health(ASRHealthRequest)
         case transcribe(ASRTranscribeRequest)
+        case polish(ASRPolishRequest)
         case cancel(ASRCancelRequest)
         case malformed(ASRErrorMessage)
     }
@@ -405,6 +434,8 @@ enum SidecarRequestParser {
                 return .health(try ASRWire.decode(ASRHealthRequest.self, from: data))
             case "transcribe":
                 return .transcribe(try ASRWire.decode(ASRTranscribeRequest.self, from: data))
+            case "polish":
+                return .polish(try ASRWire.decode(ASRPolishRequest.self, from: data))
             case "cancel":
                 return .cancel(try ASRWire.decode(ASRCancelRequest.self, from: data))
             case let other:

@@ -42,7 +42,7 @@ uv --no-config run python -m voiceour_bench.run --tier librispeech --mode stt --
 
 `--backend` is `fake` or `granite`, and defaults to `granite`; `voiceour-bench pipeline` without one runs the registry default, also `granite`. `--mode stt` and `--mode e2e` both run `voiceour-bench pipeline` (ASR, then `CleanupEngine` under the transcript's detected language); the mode records intent, not execution. Each row's `cleaned_text` is that glossary-free cleanup. Without `--vocabulary`, `final_text` equals it. With `--vocabulary <file>` (a repair vocabulary, or a `[{"term", "heard_as"}]` word list whose heard-as forms are text-stage aliases only), the run takes the production path: each transcribe request carries the file's spot terms (`TermSpotTargets`), and `final_text` is the app's `DictationTextStage` over the result — term spotting at `TermSpottingPolicy.frozen`, literal composition, cleanup with the file's terms as the Glossary, and the app's repair engine for those terms. `make bench-gate` refuses a cross-model pair; compare two models through the [paired gate](#paired-fixed-corpus-promotion-gate).
 
-`voiceour-bench` offers `pipeline` and `repair-verify`, plus the research probes `granite-spot` (in-process decode, CTC term spotting, the app's text stage), `granite-tokenize`, `detect-language` and `polish` (a Qwen3 GGUF polish pass decoded in-process by `CQwen3`, greedy with optional n-gram drafting, writing `rows.jsonl` and `summary.json` as [Local polish pass screen](#local-polish-pass-screen--2026-11-21) describes; bench-only, never in the app).
+`voiceour-bench` offers `pipeline` and `repair-verify`, plus the research probes `granite-spot` (in-process decode, CTC term spotting, the app's text stage), `granite-tokenize`, `detect-language` and `polish`. `voiceour-bench polish` loads a Qwen3 GGUF in-process with the same `CQwen3` decoder as the sidecar. It accepts raw prompts by default or a ChatML prompt with `--chat PROMPT.json`, in file or `--stdio` mode ([options and outputs](#local-polish-pass-screen--2026-11-21)).
 
 ## Row identity
 
@@ -457,16 +457,36 @@ swift build -c release --product voiceour-bench
 python3 bench/polish/polishlab.py score <out_dir>/rows.jsonl
 ```
 
-- `polish` loads the GGUF, runs two warm-ups and then `--reps` (default 3) repetitions over all input rows, all
-  rows each time, and times each request from input string to output string. The prompt is `"text: " + input +
-  "\nout:"`, decoding is greedy to `<|endoftext|>`, and `--ngram-n`/`--ngram-m` (default 2/24 since 2026-11-22,
-  2/8 before) or `--no-ngram` set the drafting. It writes `rows.jsonl` (`id`, `output`, median `ms`, `ms_all`,
-  token counts, prefill and decode ms) and `summary.json` (load, first request, p50, p95, the long cases G01 and
-  G02, peak footprint, device).
+- `polish` loads `--model` with `--ctx N` KV cells (default 2048). Raw mode, the default, uses
+  `"text: " + input + "\nout:"` without a BOS or chat template. Decoding is greedy to the GGUF's EOS;
+  `--ngram-n`/`--ngram-m` (defaults 2/24) or `--no-ngram` configure drafting.
+- `--chat PROMPT.json` works with `--input`/`--output` or `--stdio`. The JSON object has a nonblank `version`,
+  `system`, an `examples` array of `input`/`output` pairs, `user_template` with exactly one `{text}`, and
+  `assistant_prefix`. ChatML inserts `<|im_start|>` and `<|im_end|>` by vocabulary control id; the GGUF EOS
+  must be `<|im_end|>`. The system turn, example pairs and final user turn use plain text between control
+  ids. Each user turn fills the template once; each assistant turn starts with the prefix. `--chat builtin`
+  uses the sidecar's built-in prompt. `bench/polish/prompts/` holds the frozen prompt files:
+  `polish-1-q3-14b.json`, which the built-in prompt copies (a test compares them), and
+  `polish-1-q3-4b-2507.json` for Qwen3-4B-Instruct-2507.
+- Chat enables [KV prefix reuse](asr.md#model-contract-and-vendor-rules) between prompts; `--no-prefix-reuse`
+  disables it. Raw mode does not reuse prefixes. Chat `--stdio` replies include `reused_tokens` (skipped cells).
+- File mode runs two warm-ups, then `--reps` (default 3) passes over every row, timed from input string to
+  output string. `rows.jsonl` holds `id`, `output`, median `ms`, `ms_all`, token counts, prefill and decode ms.
+  Chat rows add the first repetition's `reused_tokens` and `guard`: `accepted` or the first
+  [PolishGuard refusal](text-pipeline.md#guard) without glossary protection. A refused row also has `guard_cause`:
+  the text the output gained (`+`) or lost (`-`). `output` is the candidate even on refusal. `summary.json` holds
+  load, first request, p50, p95, long cases G01 and G02, peak footprint and device; chat records the reuse setting
+  in `notes.prefix_reuse`.
 - `bench/polish/cases/agent36.jsonl` holds 36 held-out cases — fillers, self-corrections, grammar slips, spoken
   lists, safety traps, clean text and two long dictations — with the tokens each output must keep or drop. No
   training data may contain them. `polishlab.py` scores them and holds `verify` and `merge_allowed`, the
   deterministic edit check the record describes.
+- `bench/polish/cases/braindump-dev.jsonl` holds 36 Rewrite development pairs. From the repository root, use
+  `python3 bench/polish/braindump.py validate CASES.jsonl` to check the cases, `python3 bench/polish/braindump.py refs CASES.jsonl`
+  to emit reference rows, and `python3 bench/polish/braindump.py score CASES.jsonl ROWS.jsonl` to score outputs
+  by id. Cleanup tests `keep`, `drop` and `structure`; meaning tests `meaning_keep` and `meaning_forbid`.
+  Empty output fails both. A joint pass needs both axes; a paired pass (`paired_joint`) needs both the required
+  edit and its preservation twin to pass both axes.
 
 Apple M4 Pro, macOS 27.3, AC power; the same weights in every runtime (`spokenly/cleanup-1` @ `cd95b502`); a
 forward and a reverse pass under one exclusive lock; medians in ms:
@@ -718,3 +738,33 @@ candidate minus production with a 95% paired cluster-bootstrap interval; latency
 [Results](../benchmarks/results/20261212-larger-recognizer-screen.json) carry model and runtime pins, per-set U-WER and
 intervals, latency by clip length, memory, determinism checks, non-speech outputs, gate verdicts, deletion rows and the
 corpus digests.
+
+## Local polish prototype — 2026-12-12
+
+The opt-in [polish seam](text-pipeline.md#polish) on one Apple M5 Ultra Mac Studio (96 GB, macOS 27.3, AC power).
+`voiceour-bench polish --chat <prompt> --ctx 4096` runs the sidecar's `Vendor/qwen3` code: greedy, n2-m24 drafts, KV
+prefix reuse. **Delivered** is the model's output when [the guard](text-pipeline.md#guard) accepts it, else the input.
+C/M/J/P counts cleanup, meaning and joint passes and pairs with both cases joint. The dev set
+([`braindump-dev.jsonl`](../bench/polish/cases/braindump-dev.jsonl)) and agent36 chose the prompts and the guard;
+the sealed held-out set (60 cases) and the frozen synthetic challenge set (120 rows) ran once, after the freeze.
+
+| arm | dev delivered | held-out delivered | challenge delivered | agent36 delivered | dev p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-14B Q8_0 + `polish-1` (built-in) | 61/72/61/25 | 42/56/41/14 | 97/117/94/35 | 31/36 | 340 / 1,201 |
+| Qwen3-4B-Instruct-2507 Q8_0 + its `polish-1` file | 59/71/58/23 | 44/57/43/14 | 97/117/94/34 | 32/36 | 164 / 555 |
+| Claude Haiku 5.5 + `polish-1`, lab only | 59/72/59/24 | 42/56/41/13 | 98/116/94/35 | 34/36 | 726 / 18,200 |
+
+- **Owner dictations.** On 427 History rows, counts only, the 14B proposed 292 rewrites and the guard delivered
+  216; the 4B proposed 356 and 175 were delivered. 14B p50 by length: 315 ms up to 20 words, 472 ms at 21–60,
+  963 ms at 61–120, 1,757 ms above 120 words; the 4B took 157, 286, 593 and 1,359 ms.
+- **Guard.** It accepts 71/72 dev references and none of 78 harmful dev outputs. Refused rewrites deliver the input:
+  on the challenge set the 14B's joint pass falls from 107 raw to 94 delivered.
+- **Remote.** Haiku's slowest requests took about 120 s, and 17 of its 288 took over 5 s. A prompt written for it
+  reached 46/60 delivered joint on held-out. Only synthetic text was sent; the app has no remote polisher.
+- **Speed baseline.** Spokenly `cleanup-1` (0.6B) runs agent36 at p50 43 ms and its 155-word case in 241 ms here.
+  That points to a distilled small student, not a prompted instruct model, for sub-100 ms polish.
+- **Limits.** One Mac, synthetic sets, no human ratings and no live dictation. The guard is heuristic.
+
+The [research record](../research/polish-prototype-2026-12-12.md) has the speed ladder, prompt rounds, guard
+calibration and review fixes. [Results](../benchmarks/results/20261212-polish-prototype.json) carry pins, every
+arm's raw and delivered scores, refusal causes, latency and the owner counts.

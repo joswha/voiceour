@@ -1,7 +1,7 @@
 import CQwen3
 import Foundation
 
-enum Qwen3ContextError: Error, CustomStringConvertible {
+enum Qwen3ContextError: Error, CustomStringConvertible, LocalizedError {
     case loadFailed(String)
     /// `QWEN3_ERR_INVALID_ARGUMENT`, or a prompt the native call cannot be handed at all.
     case invalidArgument(String)
@@ -11,6 +11,8 @@ enum Qwen3ContextError: Error, CustomStringConvertible {
     case backendFailed
     /// A status this build does not know.
     case unexpectedStatus(UInt32)
+
+    var errorDescription: String? { description }
 
     var description: String {
         switch self {
@@ -24,74 +26,85 @@ enum Qwen3ContextError: Error, CustomStringConvertible {
 }
 
 /// One greedy choice of a generation, with the best other token it beat.
-struct Qwen3Decision: Equatable {
-    var token: Int32
-    var runnerUp: Int32
-    var logit: Float
-    var runnerUpLogit: Float
+package struct Qwen3Decision: Equatable {
+    package var token: Int32
+    package var runnerUp: Int32
+    package var logit: Float
+    package var runnerUpLogit: Float
 }
 
 /// One `qwen3_generate` call's results, copied out of the context.
-struct Qwen3Generation {
+package struct Qwen3Generation {
     /// Output tokens, the EOS excluded.
-    var tokens: [Int32]
+    package var tokens: [Int32]
     /// One per output token, plus the EOS choice when generation stopped there.
-    var decisions: [Qwen3Decision]
-    var prefillMs: Double
-    var decodeMs: Double
+    package var decisions: [Qwen3Decision]
+    package var prefillMs: Double
+    package var decodeMs: Double
     /// Decode-loop graph evaluations, drafted tokens fed, drafted tokens kept.
-    var evaluations: Int
-    var drafted: Int
-    var accepted: Int
-    var hintStats: qwen3_hint_stats? = nil
+    package var evaluations: Int
+    package var drafted: Int
+    package var accepted: Int
+    package var hintStats: qwen3_hint_stats? = nil
+    package var reusedTokens = 0
 }
 
 /// One choice of a guided generation read from logits (`qwen3_guided_step`).
-struct Qwen3GuidedStep: Equatable {
+package struct Qwen3GuidedStep: Equatable {
     /// Output index the step chose; the output length for the EOS.
-    var position: Int
+    package var position: Int
     /// Allowed options at the step's trie node, the EOS included where a candidate ends.
-    var optionCount: Int
-    var token: Int32
+    package var optionCount: Int
+    package var token: Int32
     /// The best other allowed option; -1 when `optionCount == 1`.
-    var runnerUp: Int32
+    package var runnerUp: Int32
     /// The argmax over the whole vocabulary: what unconstrained greedy decoding picks from the same logits.
-    var unconstrainedToken: Int32
-    var logit: Float
+    package var unconstrainedToken: Int32
+    package var logit: Float
     /// `-infinity` when `runnerUp == -1`.
-    var runnerUpLogit: Float
-    var unconstrainedLogit: Float
+    package var runnerUpLogit: Float
+    package var unconstrainedLogit: Float
 }
 
 /// One `qwen3_generate_guided` call's results, copied out of the context.
-struct Qwen3GuidedGeneration {
+package struct Qwen3GuidedGeneration {
     /// The chosen candidate's tokens, the EOS excluded.
-    var tokens: [Int32]
+    package var tokens: [Int32]
     /// Index of the chosen candidate.
-    var candidate: Int
+    package var candidate: Int
     /// Every choice read from logits; tokens without a step were their node's only option.
-    var steps: [Qwen3GuidedStep]
-    var prefillMs: Double
-    var decodeMs: Double
+    package var steps: [Qwen3GuidedStep]
+    package var prefillMs: Double
+    package var decodeMs: Double
     /// Decode-loop graph evaluations.
-    var evaluations: Int
+    package var evaluations: Int
+    package var reusedTokens: Int
 }
 
-/// Owns one `qwen3_context`: a Qwen3 decoder on the vendored ggml, for the bench-only polish runner.
+extension Qwen3Generation {
+    /// Guided runs report their own steps rather than free-decoding decisions or drafts.
+    package init(guided: Qwen3GuidedGeneration) {
+        self.init(
+            tokens: guided.tokens, decisions: [], prefillMs: guided.prefillMs, decodeMs: guided.decodeMs,
+            evaluations: guided.evaluations, drafted: 0, accepted: 0, reusedTokens: guided.reusedTokens)
+    }
+}
+
+/// Owns one `qwen3_context` on the vendored ggml, shared by the sidecar and bench implementations.
 ///
 /// `qwen3_generate` replaces the context's previous results, so a context serves one generation at a time; the
 /// class is deliberately not `Sendable`.
-final class Qwen3Context {
+package final class Qwen3Context {
     private let context: OpaquePointer
     let vocabularySize: Int
-    let eosTokenId: Int32
-    let contextLength: Int
+    package let eosTokenId: Int32
+    package let contextLength: Int
     /// ggml type name of the layer matrices, e.g. `q8_0`.
-    let weightType: String
+    package let weightType: String
     /// The backend holding the weights and running the graph, e.g. `MTL0`.
-    let backendName: String
+    package let backendName: String
 
-    init(modelPath: String, useGPU: Bool = true, threadCount: Int32 = 4, contextLength: Int32 = 2048) throws {
+    package init(modelPath: String, useGPU: Bool = true, threadCount: Int32 = 4, contextLength: Int32 = 2048) throws {
         var params = qwen3_context_default_params()
         params.use_gpu = useGPU
         params.n_threads = threadCount
@@ -111,8 +124,12 @@ final class Qwen3Context {
         qwen3_free(context)
     }
 
+    package func setPrefixReuse(_ enabled: Bool) {
+        qwen3_set_prefix_reuse(context, enabled)
+    }
+
     /// The model's own tokenizer tables: every vocabulary piece with its type, and the merges in rank order.
-    func makeTokenizer() throws -> Qwen3Tokenizer {
+    package func makeTokenizer() throws -> Qwen3Tokenizer {
         var tokens: [Qwen3Tokenizer.Token] = []
         tokens.reserveCapacity(vocabularySize)
         for id in 0..<Int32(vocabularySize) {
@@ -134,7 +151,7 @@ final class Qwen3Context {
 
     /// Greedy generation for `prompt`. An optional untrusted hint proposes tokens before n-gram fallback.
     /// Cancellation is polled before every graph evaluation, never inside one.
-    func generate(
+    package func generate(
         prompt: [Int32], maxNewTokens: Int32, ngram: (n: Int32, m: Int32)?,
         hint: (tokens: [Int32], batch: Int32)? = nil, isCancelled: @escaping () -> Bool
     ) throws -> Qwen3Generation {
@@ -163,7 +180,9 @@ final class Qwen3Context {
                 return qwen3_generate(context, buffer.baseAddress, promptCount, params, callback, bridge)
             }
         }
-        try check(status) { "\(prompt.count) prompt tokens, max \(maxNewTokens) new" }
+        try check(status, promptCount: promptCount, maxNewTokens: maxNewTokens) {
+            "\(prompt.count) prompt tokens, max \(maxNewTokens) new"
+        }
         var generation = collectGeneration()
         generation.hintStats = hint == nil ? nil : hintStats
         return generation
@@ -173,7 +192,7 @@ final class Qwen3Context {
     /// `qwen3_generate_guided` describes. With `batchesForcedTokens`, tokens that are their trie node's only option
     /// are fed together without reading their logits; without it every token is chosen from its own evaluation.
     /// Cancellation is polled before every graph evaluation, never inside one.
-    func generateGuided(
+    package func generateGuided(
         prompt: [Int32], candidates: [[Int32]], maxNewTokens: Int32, batchesForcedTokens: Bool,
         isCancelled: @escaping () -> Bool
     ) throws -> Qwen3GuidedGeneration {
@@ -221,7 +240,7 @@ final class Qwen3Context {
                 }
             }
         }
-        try check(status) {
+        try check(status, promptCount: promptCount, maxNewTokens: maxNewTokens) {
             "\(prompt.count) prompt tokens, \(candidates.count) guided candidates, max \(maxNewTokens) new"
         }
         let steps = (0..<qwen3_n_guided_steps(context)).map { index in
@@ -244,15 +263,25 @@ final class Qwen3Context {
             steps: steps,
             prefillMs: timings.prefill_ms,
             decodeMs: timings.decode_ms,
-            evaluations: Int(timings.n_evals)
+            evaluations: Int(timings.n_evals),
+            reusedTokens: Int(qwen3_n_reused(context))
         )
     }
 
     /// Maps a native status to success or the matching error; `detail` describes an invalid-argument request.
-    private func check(_ status: qwen3_status, invalidArgument detail: () -> String) throws {
+    private func check(
+        _ status: qwen3_status, promptCount: Int32, maxNewTokens: Int32, invalidArgument detail: () -> String
+    ) throws {
         switch status {
         case QWEN3_OK: return
-        case QWEN3_ERR_INVALID_ARGUMENT: throw Qwen3ContextError.invalidArgument(detail())
+        case QWEN3_ERR_INVALID_ARGUMENT:
+            let needed = Int(promptCount) + Int(maxNewTokens)
+            if needed > contextLength {
+                throw Qwen3ContextError.invalidArgument(
+                    "\(promptCount) prompt tokens + --max-new-tokens \(maxNewTokens) need \(needed) KV cells, "
+                        + "exceeding --ctx \(contextLength)")
+            }
+            throw Qwen3ContextError.invalidArgument(detail())
         case QWEN3_ERR_CANCELLED: throw Qwen3ContextError.cancelled
         case QWEN3_ERR_BACKEND: throw Qwen3ContextError.backendFailed
         default: throw Qwen3ContextError.unexpectedStatus(status.rawValue)
@@ -284,7 +313,8 @@ final class Qwen3Context {
             decodeMs: timings.decode_ms,
             evaluations: Int(timings.n_evals),
             drafted: Int(timings.n_drafted),
-            accepted: Int(timings.n_accepted)
+            accepted: Int(timings.n_accepted),
+            reusedTokens: Int(qwen3_n_reused(context))
         )
     }
 

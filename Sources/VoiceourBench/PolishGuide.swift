@@ -1,3 +1,4 @@
+import ASRSidecarCore
 import Foundation
 
 /// `polish --guided`: how guided decoding feeds tokens that are their trie node's only option.
@@ -42,7 +43,7 @@ enum PolishGuide {
         for (index, output) in allowedOutputs.enumerated() {
             let bytes = Array(output.utf8)
             guard !bytes.isEmpty else { throw PolishGuideError.emptyCandidate(index) }
-            guard PolishCommand.trimmed(bytes).count == bytes.count else {
+            guard Qwen3Tokenizer.trimmed(bytes).count == bytes.count else {
                 throw PolishGuideError.surroundingWhitespace(index)
             }
             guard seen.insert(bytes).inserted else { throw PolishGuideError.duplicateCandidate(index) }
@@ -74,7 +75,7 @@ enum PolishGuide {
         }
         let expected = Array(allowedOutputs[candidate].utf8)
         let raw = tokenizer.decodeBytes(tokens)
-        let output = PolishCommand.trimmed(raw)
+        let output = Qwen3Tokenizer.trimmed(raw)
         guard raw == [0x20] + expected, output.elementsEqual(expected) else {
             throw PolishGuideError.outputMismatch(candidate)
         }

@@ -134,10 +134,12 @@ enum BenchCLI {
           voiceour-bench granite-tokenize --input <texts.jsonl> --output <ids.jsonl> [--model <granite.gguf>]
           voiceour-bench detect-language --input <texts.jsonl> --output <languages.jsonl>
           voiceour-bench polish --input <cases.jsonl> --output <out_dir> --model <qwen3.gguf>
+              [--chat <prompt.json|builtin> [--no-prefix-reuse]] [--ctx 2048]
               [--ngram-n 2 --ngram-m 24 | --no-ngram | --guided [--guided-stepwise]] [--reps 3] [--max-new-tokens 512]
               [--draft-text-m 1...24 (unguided only)]
               [--trace] [--config <name>] [--model-repo <repo>] [--model-revision <sha>]
           voiceour-bench polish --stdio --model <qwen3.gguf> [--draft-text-m 24] [--max-new-tokens 512]
+              [--chat <prompt.json|builtin> [--no-prefix-reuse]] [--ctx 2048] [--ngram-n 2 --ngram-m 24 | --no-ngram]
         """
 
     private static let backendChoices = ASRBackendRegistry.builtIn.descriptors.map(\.id).joined(separator: "|")

@@ -1,0 +1,13 @@
+{
+  "type": "polished",
+  "protocol_version": 1,
+  "request_id": "00000000-0000-0000-0000-000000000003",
+  "text": "Can you check why the totals are off by a few cents?",
+  "model": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+  "prompt_version": "polish-1",
+  "timings_ms": {
+    "load": 0,
+    "inference": 150,
+    "total": 152
+  }
+}

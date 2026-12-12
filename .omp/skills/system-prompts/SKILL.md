@@ -186,7 +186,7 @@ Examples MUST be runnable, not pseudo-code. JSON tool → JSON example; custom g
 
 ## Where it applies here
 
-Voiceour ships no LLM and holds no product prompt, so every target of this skill is agent-facing repository prose:
+This skill governs model prompts, including the product's only built-in model prompt (the sidecar's rewrite prompt for the local polish seam), and agent-facing repository prose:
 
 - `AGENTS.md` — the house contract. Already in this register; treat it as the reference example, not a compression target.
 - `.omp/commands/*.md` — slash commands. Written to be executed cold by a subagent that has no conversation: RFC keywords, named verification commands, explicit non-goals.

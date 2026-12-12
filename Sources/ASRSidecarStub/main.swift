@@ -49,6 +49,19 @@ enum StubMain {
             blockForever()
         case "silent-after-hello":
             silentAfterHello(pidFile: rest.first, terminatedFile: rest.dropFirst().first)
+        case "delayed-hello":
+            guard rest.count == 2 else { fail("delayed-hello needs pid and release files") }
+            persist(String(getpid()), to: rest[0])
+            alarm(10)
+            while !FileManager.default.fileExists(atPath: rest[1]) { Thread.sleep(forTimeInterval: 0.01) }
+            alarm(0)
+            // Use the next health request as a barrier. Never persist the dictation.
+            var sawUnexpectedFrame = false
+            serve { _, id, type in
+                if type != "health" { sawUnexpectedFrame = true }
+                FileHandle.standardOutput.write(
+                    recoveryResponse(requestId: id, type: type, recovered: !sawUnexpectedFrame))
+            }
         case "malformed-hello-first-run":
             guard let frame = rest.first, let stateFile = rest.dropFirst().first else {
                 fail("malformed-hello-first-run needs a frame kind and state file")
@@ -84,13 +97,22 @@ enum StubMain {
         switch scenario {
         case "echo-turns":
             var turn = 0
-            serve { _, id, _ in
+            serve { _, id, type in
                 turn += 1
-                emit(result(requestId: id, text: "turn-\(turn)"))
+                if type == "polish" {
+                    emit(polished(requestId: id, text: "turn-\(turn)"))
+                } else {
+                    emit(result(requestId: id, text: "turn-\(turn)"))
+                }
             }
         case "fixed-result":
             let text = rest.first ?? "stub text"
             serve { _, id, _ in emit(result(requestId: id, text: text)) }
+        case "fixed-polished":
+            serve { line, id, _ in
+                if let requestFile = rest.first { persist(line, to: requestFile) }
+                emit(polished(requestId: id, text: "Can you check the totals?"))
+            }
         case "health":
             serve { _, id, _ in
                 emit(ASRHealthResponse(requestId: id, ready: true, modelLoaded: true, cacheOk: true))
@@ -102,7 +124,11 @@ enum StubMain {
                 emit(result(requestId: id, text: "encoding-ok"))
             }
         case "error-reply":
-            serve { _, id, _ in
+            serve { _, id, type in
+                if type == "polish" {
+                    emit(ASRErrorMessage(code: .timeout, requestId: id, detail: "polish deadline expired"))
+                    return
+                }
                 emit(
                     ASRErrorMessage(
                         requestId: id,
@@ -117,7 +143,12 @@ enum StubMain {
         case "cancelled-reply":
             serve { _, id, _ in emit(ASRCancelledMessage(requestId: id)) }
         case "mismatched-request-id":
-            serve { _, id, _ in
+            serve { _, id, type in
+                if type == "polish" {
+                    emit(polished(requestId: "not-" + id, text: "wrong"))
+                    emit(polished(requestId: id, text: "correct"))
+                    return
+                }
                 emit(result(requestId: "not-" + id, text: "wrong"))
                 Thread.sleep(forTimeInterval: 0.05)
                 emit(result(requestId: id, text: "correct"))
@@ -141,14 +172,44 @@ enum StubMain {
             recordCancel(transcribeFile: rest.first, cancelFile: rest.dropFirst().first)
         case "exit-first-run":
             exitOnFirstRun(stateFile: rest.first)
-        case "malformed-first-run", "malformed-two-pending-first-run":
+        case "silent-first-run":
+            guard rest.count == 3 else { fail("silent-first-run needs pid, termination and cancel files") }
+            if markFirstRun(stateFile: rest[0]) {
+                silentAfterHello(pidFile: nil, terminatedFile: rest[1], cancelFile: rest[2])
+            } else {
+                serve { _, id, type in
+                    FileHandle.standardOutput.write(recoveryResponse(requestId: id, type: type, recovered: true))
+                }
+            }
+        case "stalled-input-first-run", "closed-input-first-run":
+            guard let stateFile = rest.first else { fail("\(scenario) needs a pid file") }
+            if markFirstRun(stateFile: stateFile) {
+                // Bound the fixture's lifetime even if the client's cleanup is wedged.
+                alarm(10)
+                if scenario == "closed-input-first-run" {
+                    close(STDIN_FILENO)
+                    emitHello()
+                } else {
+                    guard let marker = rest.dropFirst().first else { fail("missing input marker") }
+                    emitHello()
+                    // Observe a real write without consuming even one byte of pipe capacity.
+                    var input = pollfd(fd: STDIN_FILENO, events: Int16(POLLIN), revents: 0)
+                    guard poll(&input, 1, 5_000) == 1, input.revents & Int16(POLLIN) != 0 else { exit(2) }
+                    persist("unread", to: marker)
+                }
+                blockForever()
+            }
+            serve { _, id, type in
+                FileHandle.standardOutput.write(recoveryResponse(requestId: id, type: type, recovered: true))
+            }
+        case "malformed-first-run", "malformed-all-pending-first-run":
             guard let frame = rest.first, let stateFile = rest.dropFirst().first else {
                 fail("\(scenario) needs a frame kind and state file")
             }
             malformedOnFirstRun(
                 frame: frame,
                 stateFile: stateFile,
-                waitForBothRequests: scenario == "malformed-two-pending-first-run"
+                waitForAllRequests: scenario == "malformed-all-pending-first-run"
             )
         case "exit-mid-request":
             let target = Int(rest.first ?? "1") ?? 1
@@ -169,7 +230,7 @@ enum StubMain {
 
     /// Records its pid, greets, then answers nothing. On SIGTERM it records that it was
     /// signalled, which is how the timeout test proves the client actually killed it.
-    private static func silentAfterHello(pidFile: String?, terminatedFile: String?) {
+    private static func silentAfterHello(pidFile: String?, terminatedFile: String?, cancelFile: String? = nil) {
         if let terminatedFile {
             terminationMarkerPath.store(UInt(bitPattern: strdup(terminatedFile)), ordering: .releasing)
             signal(SIGTERM) { _ in
@@ -184,7 +245,11 @@ enum StubMain {
             }
         }
         if let pidFile { persist(String(getpid()), to: pidFile) }
-        serve { _, _, _ in }
+        var polishId: String?
+        serve { line, id, type in
+            if type == "polish" { polishId = id }
+            if type == "cancel", id == polishId, let cancelFile { persist(line, to: cancelFile) }
+        }
         blockForever()
     }
 
@@ -224,24 +289,26 @@ enum StubMain {
 
     /// The fault and all otherwise valid replies share one write. A client must discard the
     /// whole corrupt channel, not accept a valid tail or leave another pending caller behind.
-    private static func malformedOnFirstRun(frame: String, stateFile: String, waitForBothRequests: Bool) {
+    private static func malformedOnFirstRun(frame: String, stateFile: String, waitForAllRequests: Bool) {
         let firstRun = markFirstRun(stateFile: stateFile)
         var queued: [(id: String, type: String)] = []
         var emittedFault = false
         serve { _, id, type in
-            guard type == "transcribe" || type == "health" else { return }
+            guard type == "transcribe" || type == "health" || type == "polish" else { return }
             guard firstRun, !emittedFault else {
                 FileHandle.standardOutput.write(recoveryResponse(requestId: id, type: type, recovered: !firstRun))
                 return
             }
             queued.append((id, type))
-            if waitForBothRequests {
+            if waitForAllRequests {
                 guard queued.contains(where: { $0.type == "transcribe" }),
-                    queued.contains(where: { $0.type == "health" })
+                    queued.contains(where: { $0.type == "health" }),
+                    queued.contains(where: { $0.type == "polish" })
                 else { return }
             }
             emittedFault = true
-            var batch = malformedFrameData(frame, requestId: id)
+            let faultId = queued.first(where: { $0.type == "polish" })?.id ?? id
+            var batch = malformedFrameData(frame, requestId: faultId)
             for request in queued {
                 batch.append(recoveryResponse(requestId: request.id, type: request.type, recovered: false))
             }
@@ -252,6 +319,11 @@ enum StubMain {
 
     private static func malformedFrameData(_ kind: String, requestId: String) -> Data {
         switch kind {
+        case "wrong-version-polished":
+            var response = polished(requestId: requestId, text: "wrong version")
+            response.protocolVersion = 2
+            guard let line = try? ASRWire.encodeLine(response) else { fail("could not encode v2 polish result") }
+            return line
         case "invalid-utf8":
             return invalidUTF8Line(result(requestId: requestId, text: "utf8-placeholder"))
         case "invalid-utf8-hello":
@@ -338,6 +410,8 @@ enum StubMain {
             return #"{"type":"future","protocol_version":1,"request_id":"\#(requestId)"}"#
         case "invalid-result":
             return #"{"type":"result","protocol_version":1,"request_id":"\#(requestId)","transcript":false}"#
+        case "invalid-polished":
+            return #"{"type":"polished","protocol_version":1,"request_id":"\#(requestId)","text":false}"#
         case "invalid-health":
             return #"{"type":"health","protocol_version":1,"request_id":"\#(requestId)","ready":"yes"}"#
         case "invalid-error":
@@ -364,9 +438,11 @@ enum StubMain {
                         requestId: requestId, ready: recovered, modelLoaded: recovered, cacheOk: recovered)
                 )
             }
-            return try ASRWire.encodeLine(
-                result(requestId: requestId, text: recovered ? "respawned" : "corrupt-channel")
-            )
+            let text = recovered ? "respawned" : "corrupt-channel"
+            if type == "polish" {
+                return try ASRWire.encodeLine(polished(requestId: requestId, text: text))
+            }
+            return try ASRWire.encodeLine(result(requestId: requestId, text: text))
         } catch {
             fail("could not encode recovery response: \(error)")
         }
@@ -435,6 +511,16 @@ enum StubMain {
             modelRevision: "dev",
             transcript: ASRTranscript(text: text, language: "en", segments: nil),
             timingsMs: ASRTimings(load: 0, inference: 0, total: 0)
+        )
+    }
+
+    private static func polished(requestId: String, text: String) -> ASRPolishResult {
+        ASRPolishResult(
+            requestId: requestId,
+            text: text,
+            model: "stub.gguf",
+            promptVersion: "stub-v1",
+            timingsMs: ASRTimings(load: 10, inference: 73, total: 85)
         )
     }
 

@@ -112,21 +112,23 @@ cp -R "$VOICECORE_RESOURCES" "$APP/Contents/Resources/voiceour_VoiceCore.bundle"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
-# MIT requires the ggml copyright and permission notice to accompany every copy of the
+# MIT requires the vendors’ copyright and permission notices to accompany every copy of the
 # software, and a user who is handed only a zipped .app receives no file from the source
 # tree. So the notice is assembled into the bundle itself. The licence bodies are read out of
-# Vendor/ggml/LICENSE and Vendor/granite/LICENSE rather than inlined here: a second copy
+# each vendored tree’s LICENSE rather than inlined here: a second copy
 # of a licence text is a copy that silently goes stale the next time a vendor pin moves. The
-# pins are extracted from Package.swift, Vendor/granite/include/granite.h and
+# pins are extracted from Package.swift, the Granite and Qwen3 headers and
 # Sources/VoiceCore/ASRProtocol.swift for the same reason, the same discipline
 # scripts/check_docs.sh applies to the model pins. Nothing here varies between runs, so
 # repeated builds produce byte-identical output.
 LICENSES="$APP/Contents/Resources/THIRD-PARTY-LICENSES.txt"
 VENDOR="$ROOT/Vendor/ggml"
 GRANITE_VENDOR="$ROOT/Vendor/granite"
+QWEN_VENDOR="$ROOT/Vendor/qwen3"
 CONTRACT="$ROOT/Sources/VoiceCore/ASRProtocol.swift"
 ggml_commit=$(sed -n 's/^ *("GGML_COMMIT", "\\"\([0-9a-f]*\)\\"").*/\1/p' "$ROOT/Package.swift")
 transcribe_cpp_commit=$(sed -n 's|^// Adapted from transcribe.cpp (MIT) src/arch/granite5_ctc at \([0-9a-f]\{40\}\),.*|\1|p' "$GRANITE_VENDOR/include/granite.h")
+llama_cpp_commit=$(sed -n 's|^// Adapted from llama\.cpp (MIT) b[0-9]* at \([0-9a-f]\{40\}\),.*|\1|p' "$QWEN_VENDOR/include/qwen3.h")
 granite_field() {
   sed -n "/^public enum GraniteModelContract/,/^}/s/^ *public static let $1 = \"\([^\"]*\)\".*/\1/p" "$CONTRACT"
 }
@@ -135,7 +137,7 @@ granite_revision=$(granite_field revision)
 granite_file=$(granite_field fileName)
 granite_source=$(granite_field sourceCheckpoint)
 granite_source_revision=$(granite_field sourceRevision)
-for pin in "$ggml_commit" "$transcribe_cpp_commit" \
+for pin in "$ggml_commit" "$transcribe_cpp_commit" "$llama_cpp_commit" \
   "$granite_model_id" "$granite_revision" "$granite_file" "$granite_source" "$granite_source_revision"; do
   case "$pin" in
     '' | *'
@@ -145,7 +147,7 @@ for pin in "$ggml_commit" "$transcribe_cpp_commit" \
       ;;
   esac
 done
-for license in "$VENDOR/LICENSE" "$GRANITE_VENDOR/LICENSE"; do
+for license in "$VENDOR/LICENSE" "$GRANITE_VENDOR/LICENSE" "$QWEN_VENDOR/LICENSE"; do
   [ -s "$license" ] || {
     printf '%s\n' "bundle.sh: missing $license" >&2
     exit 1
@@ -173,6 +175,7 @@ copyright_sweep() {
 }
 vendor_attributions=$(copyright_sweep "$VENDOR")
 granite_attributions=$(copyright_sweep "$GRANITE_VENDOR")
+qwen_attributions=$(copyright_sweep "$QWEN_VENDOR")
 
 {
   cat <<EOF
@@ -225,6 +228,28 @@ permission notice above:
 
 EOF
     printf '%s\n' "$granite_attributions" | sed 's/^/    /'
+  fi
+  cat <<EOF
+
+
+================================================================================
+llama.cpp Qwen3 port -- MIT
+================================================================================
+
+The voiceour-asr sidecar also links Voiceour's adaptation of llama.cpp's Qwen3
+decoder, ported from https://github.com/ggml-org/llama.cpp at commit
+$llama_cpp_commit onto the ggml above. The upstream licence follows verbatim.
+
+EOF
+  cat "$QWEN_VENDOR/LICENSE"
+  if [ -n "$qwen_attributions" ]; then
+    cat <<'EOF'
+
+Further copyright holders of code included in that ported tree, covered by the
+permission notice above:
+
+EOF
+    printf '%s\n' "$qwen_attributions" | sed 's/^/    /'
   fi
   cat <<EOF
 

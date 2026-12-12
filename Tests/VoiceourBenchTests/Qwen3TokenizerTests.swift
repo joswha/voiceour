@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 
+@testable import ASRSidecarCore
 @testable import VoiceourBench
 
 // `fixtures/text/qwen3-tokenizer.json` holds texts and the ids the reference tokenizer gives them, with the
@@ -132,6 +133,30 @@ struct Qwen3TokenizerTests {
         #expect(tokenizer.decode([151667, 151643]) == "<think>")
     }
 
+    private var byteTokens: [Qwen3Tokenizer.Token] {
+        Qwen3Tokenizer.byteScalars.enumerated().map { byte, scalar in
+            Qwen3Tokenizer.Token(id: Int32(byte), piece: String(scalar), kind: .normal)
+        }
+    }
+
+    @Test func emptyUserDefinedPieceIsRejectedBeforeEncoding() {
+        let tokens = byteTokens + [.init(id: 256, piece: "", kind: .userDefined)]
+        #expect(throws: Qwen3Tokenizer.BuildError.emptyUserDefinedPiece(id: 256)) {
+            try Qwen3Tokenizer(tokens: tokens, merges: [])
+        }
+    }
+
+    @Test func duplicateControlsCannotHideTheFirstIdFromTheMergeGuard() throws {
+        let tokens = byteTokens + [.init(id: 256, piece: "aa", kind: .control)]
+        let merges = [Qwen3Tokenizer.Merge(rank: 0, text: "a a")]
+        let tokenizer = try Qwen3Tokenizer(tokens: tokens, merges: merges)
+        #expect(tokenizer.encode("aa") == [97, 97])
+        let duplicate = Qwen3Tokenizer.Token(id: 257, piece: "aa", kind: .control)
+        #expect(throws: Qwen3Tokenizer.BuildError.duplicateControlPiece(id: 257)) {
+            try Qwen3Tokenizer(tokens: tokens + [duplicate], merges: merges)
+        }
+    }
+
     @Test(arguments: [
         ("a  b", ["a", " ", " b"]),
         ("x\n\n  y", ["x", "\n\n", " ", " y"]),
@@ -206,9 +231,9 @@ struct PolishCommandTests {
     }
 
     @Test func trimsOnlyTheHarnessWhitespace() {
-        #expect(Array(PolishCommand.trimmed(Array(" \t\n\u{0B}\u{0C}\r Done.\n ".utf8))) == Array("Done.".utf8))
-        #expect(Array(PolishCommand.trimmed(Array("\u{00A0}x\u{00A0}".utf8))) == Array("\u{00A0}x\u{00A0}".utf8))
-        #expect(PolishCommand.trimmed(Array("  \n".utf8)).isEmpty)
+        #expect(Array(Qwen3Tokenizer.trimmed(Array(" \t\n\u{0B}\u{0C}\r Done.\n ".utf8))) == Array("Done.".utf8))
+        #expect(Array(Qwen3Tokenizer.trimmed(Array("\u{00A0}x\u{00A0}".utf8))) == Array("\u{00A0}x\u{00A0}".utf8))
+        #expect(Qwen3Tokenizer.trimmed(Array("  \n".utf8)).isEmpty)
     }
 
     @Test func statisticsMatchThePolishLabDefinitions() {

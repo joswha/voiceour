@@ -117,30 +117,35 @@ struct SidecarClientTests {
         #expect(health.cacheOk)
     }
 
-    @Test func malformedFrameFailsPendingHealthAndTranscribeAndNextCallRespawns() async throws {
+    @Test(arguments: ["invalid-json", "invalid-polished", "wrong-version-polished"])
+    func malformedFrameFailsAllPendingKindsAndNextCallRespawns(frame: String) async throws {
         let temp = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: temp) }
         let stateFile = temp.appendingPathComponent("malformed-process.pid")
         let client = SidecarASRClient(
-            launch: stubLaunch("malformed-two-pending-first-run", "invalid-json", stateFile.path)
+            launch: stubLaunch("malformed-all-pending-first-run", frame, stateFile.path)
         )
         await client.warmUp()
         let pidText = try await waitForFile(stateFile, timeout: 2.0)
         let pid = try #require(pid_t(pidText))
         try #require(pid > 0)
 
-        // The peer holds both replies until one health and one transcribe have reached stdin.
-        // The two-second observation budget is deliberately shorter than either request timeout.
+        // The peer waits for all three requests, then appends valid replies after the bad frame.
+        // The two-second observation budget is deliberately shorter than any request timeout.
         async let transcription = resultWithin(timeout: 2.0) {
             try await client.transcribe(sampleAudio(), timeoutMs: 10_000)
         }
         async let health = resultWithin(timeout: 2.0) {
             try await client.health(timeoutMs: 10_000)
         }
-        let outcomes = await (transcription, health)
+        async let polish = resultWithin(timeout: 2.0) {
+            try await client.polish("Check the totals.", timeoutMs: 10_000)
+        }
+        let outcomes = await (transcription, health, polish)
 
         expectProtocolIncompatibility(outcomes.0)
         expectProtocolIncompatibility(outcomes.1)
+        expectProtocolIncompatibility(outcomes.2)
         #expect(await waitForProcessExit(pid, timeout: 1.5))
         let recovered = try await client.transcribe(sampleAudio(), timeoutMs: 5_000)
         #expect(recovered.transcript.text == "respawned")
@@ -148,6 +153,8 @@ struct SidecarClientTests {
         #expect(recoveredHealth.ready)
         #expect(recoveredHealth.modelLoaded)
         #expect(recoveredHealth.cacheOk)
+        let recoveredPolish = try await client.polish("Check the totals.", timeoutMs: 5_000)
+        #expect(recoveredPolish.text == "respawned")
     }
 
     @Test(arguments: [
@@ -227,6 +234,129 @@ struct SidecarClientTests {
 
         #expect(try await waitForFile(terminatedFile, timeout: 1.5) == "terminated")
         #expect(await waitForProcessExit(pid, timeout: 1.5))
+    }
+
+    @Test func polishDeadlineSendsCancelThenKillsSilentPeerAfterGraceAndRespawns() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let pidFile = temp.appendingPathComponent("pid")
+        let terminatedFile = temp.appendingPathComponent("terminated")
+        let cancelFile = temp.appendingPathComponent("cancel.json")
+        let client = SidecarASRClient(
+            launch: stubLaunch("silent-first-run", pidFile.path, terminatedFile.path, cancelFile.path)
+        )
+        await client.warmUp()
+        let pidText = try await waitForFile(pidFile, timeout: 2.0)
+        let pid = try #require(pid_t(pidText))
+        try #require(pid > 0)
+
+        let start = ContinuousClock.now
+        let task = Task { try await client.polish("Check the totals.", timeoutMs: 200) }
+        defer { task.cancel() }
+        // The silent peer records only a cancel matching the pending polish id and never acknowledges it.
+        let cancel = try await waitForFile(cancelFile, timeout: 5.0)
+        #expect(!cancel.isEmpty)
+        #expect(start.duration(to: .now) >= .milliseconds(200 + 1_500))
+        let outcome = await resultWithin(timeout: 2.0) { try await task.value }
+        guard case .failure(let error) = outcome else {
+            Issue.record("Expected a bounded timeout after the unanswered cancel")
+            return
+        }
+        #expect(error as? SidecarASRClientError == .timeout)
+        #expect(start.duration(to: .now) >= .milliseconds(200 + 1_500 + 500))
+        #expect(try await waitForFile(terminatedFile, timeout: 1.5) == "terminated")
+        #expect(await waitForProcessExit(pid, timeout: 1.5))
+
+        let recovered = try await client.polish("Try again.", timeoutMs: 5_000)
+        #expect(recovered.text == "respawned")
+    }
+
+    @Test(arguments: [true, false])
+    func stalledStdinBoundsPolishInterruptionAndAllowsRespawn(cancel: Bool) async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let pidFile = temp.appendingPathComponent("pid")
+        let marker = temp.appendingPathComponent("unread")
+        let client = SidecarASRClient(launch: stubLaunch("stalled-input-first-run", pidFile.path, marker.path))
+        await client.warmUp()
+        let pidText = try await waitForFile(pidFile, timeout: 2.0)
+        let pid = try #require(pid_t(pidText))
+        try #require(pid > 0)
+
+        // Combining marks keep this within the grapheme limit but well beyond a pipe buffer.
+        let word = "a" + String(repeating: "\u{301}", count: 128) + " "
+        let text = String(repeating: word, count: PolishPolicy.maximumCharacters / 2)
+        try #require(text.count == PolishPolicy.maximumCharacters && text.utf8.count > 512 * 1024)
+        let start = ContinuousClock.now
+        let task = Task { try await client.polish(text, timeoutMs: cancel ? 10_000 : 100) }
+        defer { task.cancel() }
+        try #require(try await waitForFile(marker, timeout: 2.0) == "unread")
+        let interrupted = cancel ? ContinuousClock.now : start.advanced(by: .milliseconds(100 + 1_500))
+        if cancel { task.cancel() }
+        let outcome = await resultWithin(timeout: cancel ? 1.5 : 3.0) { try await task.value }
+        guard case .failure(let error) = outcome else {
+            Issue.record("Expected bounded interruption while stdin was full")
+            return
+        }
+        if cancel {
+            #expect(error is CancellationError)
+        } else {
+            #expect(error as? SidecarASRClientError == .timeout)
+        }
+        #expect(interrupted.duration(to: .now) >= .milliseconds(500))
+        #expect(await waitForProcessExit(pid, timeout: 1.5))
+        // The same frame must succeed, intact, on a new stream with a reader.
+        let recovered = try await client.polish(text, timeoutMs: 5_000)
+        #expect(recovered.text == "respawned")
+    }
+
+    @Test func closedStdinFailsTheWriteAndAllowsRespawn() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let pidFile = temp.appendingPathComponent("pid")
+        let client = SidecarASRClient(launch: stubLaunch("closed-input-first-run", pidFile.path))
+        let outcome = await resultWithin(timeout: 2.0) { try await client.health(timeoutMs: 10_000) }
+        guard case .failure(let error) = outcome, case .writeFailed = error as? SidecarASRClientError else {
+            Issue.record("Expected writeFailed while the peer was still alive")
+            return
+        }
+        let pidText = try await waitForFile(pidFile, timeout: 2.0)
+        let pid = try #require(pid_t(pidText))
+        try #require(pid > 0)
+        #expect(await waitForProcessExit(pid, timeout: 1.5))
+        #expect(try await client.health(timeoutMs: 5_000).ready)
+    }
+
+    @Test func cancellingPolishDuringHelloNeverSendsDictationAndKeepsThePeer() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let pidFile = temp.appendingPathComponent("pid")
+        let release = temp.appendingPathComponent("release")
+        let client = SidecarASRClient(launch: stubLaunch("delayed-hello", pidFile.path, release.path))
+        let task = Task { try await client.polish("Check the totals.", timeoutMs: 10_000) }
+        defer { task.cancel() }
+        let pid = try await waitForFile(pidFile, timeout: 2.0)
+        try #require(!pid.isEmpty)
+        task.cancel()
+        try Data().write(to: release)
+        await #expect(throws: CancellationError.self) { try await task.value }
+
+        // The peer reports ready only if it received no other frame before this probe.
+        #expect(try await client.health(timeoutMs: 5_000).ready)
+        #expect(try String(contentsOf: pidFile, encoding: .utf8) == pid)
+    }
+
+    @Test func alreadyCancelledPolishDoesNotStartThePeer() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let pidFile = temp.appendingPathComponent("pid")
+        let client = SidecarASRClient(launch: stubLaunch("delayed-hello", pidFile.path, temp.path))
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await client.polish("Check the totals.", timeoutMs: 10_000)
+        }
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(!FileManager.default.fileExists(atPath: pidFile.path))
     }
 
     @Test func stderrFloodBeforeReplyStillSucceeds() async throws {
@@ -398,6 +528,93 @@ struct SidecarClientTests {
             let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
             #expect(object["spot_terms"] == nil)
         }
+    }
+
+    @Test func polishSendsOnlyTheV1TextRequestAndReturnsTheCandidateAndInferenceTime() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let requestFile = temp.appendingPathComponent("polish.json")
+        let client: any TranscriptPolishing = SidecarASRClient(
+            launch: stubLaunch("fixed-polished", requestFile.path), expectedModel: GraniteModelContract.expectedModel
+        )
+        let input = "Um, can you check the \"totals\"?\nCafé"
+        let result = try await client.polish(input, timeoutMs: 2_345)
+        #expect(
+            result
+                == PolishedTranscript(
+                    text: "Can you check the totals?", model: "stub.gguf", promptVersion: "stub-v1", inferenceMs: 73
+                )
+        )
+
+        let data = try Data(contentsOf: requestFile)
+        let raw = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(Set(raw.keys) == ["type", "protocol_version", "request_id", "text", "timeout_ms"])
+        #expect(raw["type"] as? String == "polish")
+        #expect(raw["protocol_version"] as? Int == 1)
+        #expect((raw["request_id"] as? String)?.isEmpty == false)
+        #expect(raw["text"] as? String == input)
+        #expect(raw["timeout_ms"] as? Int == 2_345)
+    }
+
+    @Test func transcribeReusesTheProcessAfterPolish() async throws {
+        let client = SidecarASRClient(launch: stubLaunch("echo-turns"))
+        let first = try await client.polish("Check the totals.", timeoutMs: 5_000)
+        let second = try await client.transcribe(sampleAudio(), timeoutMs: 5_000)
+        #expect(first.text == "turn-1")
+        #expect(second.transcript.text == "turn-2")
+    }
+
+    @Test func polishedForStaleIdIsIgnored() async throws {
+        let client = SidecarASRClient(launch: stubLaunch("mismatched-request-id"))
+        let result = try await client.polish("Check the totals.", timeoutMs: 5_000)
+        #expect(result.text == "correct")
+    }
+
+    @Test func transcribeAndPolishRejectEachOthersSuccessTerminals() async throws {
+        let polished = SidecarASRClient(launch: stubLaunch("fixed-polished"))
+        await #expect(throws: SidecarASRClientError.unexpectedMessage("polished")) {
+            try await polished.transcribe(sampleAudio(), timeoutMs: 5_000)
+        }
+        let result = SidecarASRClient(launch: stubLaunch("fixed-result"))
+        await #expect(throws: SidecarASRClientError.unexpectedMessage("result")) {
+            try await result.polish("Check the totals.", timeoutMs: 5_000)
+        }
+    }
+
+    @Test func polishEngineTimeoutPreservesWireErrorInsteadOfThrowingLocalTimeout() async throws {
+        let client = SidecarASRClient(launch: stubLaunch("error-reply"))
+        let error = await thrownError { try await client.polish("Check the totals.", timeoutMs: 5_000) }
+        guard let clientError = error as? SidecarASRClientError, case .protocolError(let message) = clientError else {
+            Issue.record("Expected the sidecar's timeout terminal, got \(String(describing: error))")
+            return
+        }
+        #expect(message.requestId?.isEmpty == false)
+        #expect(message.code == .timeout)
+        #expect(message.detail == "polish deadline expired")
+    }
+
+    @Test func polishCancelledTerminalThrowsCancellationError() async throws {
+        let client = SidecarASRClient(launch: stubLaunch("cancelled-reply"))
+        await #expect(throws: CancellationError.self) {
+            try await client.polish("Check the totals.", timeoutMs: 5_000)
+        }
+    }
+
+    @Test func cancellingPolishSendsCancelWithTheSameId() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let requestFile = temp.appendingPathComponent("polish.json")
+        let cancelFile = temp.appendingPathComponent("cancel.json")
+        let client = SidecarASRClient(launch: stubLaunch("record-cancel", requestFile.path, cancelFile.path))
+        let task = Task { try await client.polish("Check the totals.", timeoutMs: 10_000) }
+        let line = try await waitForFile(requestFile, timeout: 2.0)
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+
+        let request = try ASRWire.decode(ASRPolishRequest.self, from: Data(line.utf8))
+        let cancelLine = try await waitForFile(cancelFile, timeout: 1.0)
+        let cancel = try ASRWire.decode(ASRCancelRequest.self, from: Data(cancelLine.utf8))
+        #expect(cancel == ASRCancelRequest(requestId: request.requestId))
     }
 
     @Test func sidecarErrorMessageMapsToProtocolError() async throws {

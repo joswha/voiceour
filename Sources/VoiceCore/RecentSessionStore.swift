@@ -88,6 +88,8 @@ public struct RecentSession: Codable, Equatable, Identifiable, Sendable {
     public var mutedDuringCapture: Bool
     public var outcome: RecentSessionOutcomeMetadata?
     public var rawTranscript: String?
+    /// Only present when local polish ran; malformed metadata never invalidates the dictation.
+    public var polish: PolishRecord?
     public var stages: SessionStageTimings?
     public var leastConfidentWord: LeastConfidentWord?
     /// The agent session this row's text was pasted into; nil when none was bound.
@@ -110,6 +112,7 @@ public struct RecentSession: Codable, Equatable, Identifiable, Sendable {
         case mutedDuringCapture
         case outcome
         case rawTranscript
+        case polish
         case stages
         // The pre-overhaul wire name, so histories written before the overhaul
         // regain the field on decode.
@@ -125,6 +128,7 @@ public struct RecentSession: Codable, Equatable, Identifiable, Sendable {
         mutedDuringCapture: Bool = false,
         outcome: RecentSessionOutcomeMetadata? = nil,
         rawTranscript: String? = nil,
+        polish: PolishRecord? = nil,
         stages: SessionStageTimings? = nil,
         leastConfidentWord: LeastConfidentWord? = nil,
         agentSession: AgentSessionBinding? = nil,
@@ -136,6 +140,7 @@ public struct RecentSession: Codable, Equatable, Identifiable, Sendable {
         self.mutedDuringCapture = mutedDuringCapture
         self.outcome = outcome
         self.rawTranscript = rawTranscript
+        self.polish = polish
         self.stages = stages
         self.leastConfidentWord = leastConfidentWord
         self.agentSession = agentSession
@@ -150,6 +155,7 @@ public struct RecentSession: Codable, Equatable, Identifiable, Sendable {
         mutedDuringCapture = try container.decodeIfPresent(Bool.self, forKey: .mutedDuringCapture) ?? false
         outcome = try container.decodeIfPresent(RecentSessionOutcomeMetadata.self, forKey: .outcome)
         rawTranscript = try container.decodeIfPresent(String.self, forKey: .rawTranscript)
+        polish = try? container.decodeIfPresent(PolishRecord.self, forKey: .polish)
         stages = try container.decodeIfPresent(SessionStageTimings.self, forKey: .stages)
         leastConfidentWord = try container.decodeIfPresent(LeastConfidentWord.self, forKey: .leastConfidentWord)
         // A malformed binding never quarantines History: the row keeps its text

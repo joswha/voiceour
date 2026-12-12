@@ -1,0 +1,795 @@
+{
+  "record": "2026-12-12. Local polish prototype on one Apple M5 Ultra Mac Studio. Development evidence on synthetic cases, one sealed held-out set, one frozen challenge set and counts over the owner's dictations. No live dictation was run. Model outputs come from the frozen runs; every verdict below is a replay with the final guard.",
+  "decision": {
+    "default": "Qwen3-14B Q8_0 with the built-in prompt polish-1; the guard in Sources/VoiceCore/PolishGuard.swift decides delivery.",
+    "fast_alternative": "Qwen3-4B-Instruct-2507 Q8_0 with bench/polish/prompts/polish-1-q3-4b-2507.json: about 0.6 of the latency, fewer delivered rewrites.",
+    "remote": "Claude Haiku 5.5 was measured as a lab arm only. It is not wired into the app.",
+    "selection_rule": "Chosen on dev, agent36 and counts over the owner's dictations before the held-out and challenge runs: highest count of delivered rewrites among prompts with dev delivered joint >= 60, meaning >= 71, pairs >= 24 and agent36 raw pass >= 34."
+  },
+  "hardware": {
+    "chip": "Apple M5 Ultra",
+    "ram_bytes": 103079215104,
+    "os": "Version 27.3 (Build 26C60)",
+    "power": "AC; every model run under flock /tmp/voiceour-gpu.lock"
+  },
+  "pins": {
+    "base_git": "77d39e97211cd4754588dcd72511a57e46f4bcef",
+    "bench_binary_sha256": "9b35ab3d11ca56daafb03df0f04f64bb23c3a189df5efe84b38107c68518beef",
+    "guard_sha256": "d3f9f07040b0bdbe66f293de54dbdf373f756dccf10eb4e45226c67a23e08b46",
+    "prompts_sha256": {
+      "polish-1-q3-14b.json": "f5ec2c314923e629ce570b9efd23ea83868dd4b1e7fe5a45df1026963adac47a",
+      "polish-1-q3-4b-2507.json": "ef219131bb034652a33e276d7a775c108884c5468725d261851b081d3140d203"
+    },
+    "cases_sha256": {
+      "braindump-dev.jsonl": "1dee531ae33e3b9766360728e7e25b0a2752686b4b044d5aefcc02a0a7bb0e26",
+      "agent36.jsonl": "d737d01accb962fa00fbfd927f81ce54166438686df4aebf36607cf9387bae17",
+      "heldout cases.jsonl": "0b057c7aa715c5d0c958e8c811dd42315e284ccadbbad1aabf9c1ec3448e891a",
+      "frontier challenge cases.jsonl": "9c867b4cddf51a13a6fa0d5f89ff263ca728c80f89baf957c5201b3675ba9ab6"
+    },
+    "models": {
+      "q3-14b": {
+        "repo": "Qwen/Qwen3-14B-GGUF",
+        "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+        "file": "Qwen3-14B-Q8_0.gguf",
+        "sha256": "a0dfe649137410b7d82f06a209240508e218f32f5b6fd81b69d6932160cfcd9d",
+        "bytes": 15698533728
+      },
+      "q3-4b-2507": {
+        "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+        "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+        "file": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+        "sha256": "391c1e410fd9f4cf2de2b510273b56a84c19ce18f4fa3bfb3774031dac4ef068",
+        "bytes": 4280405600
+      },
+      "q3-1.7b": {
+        "repo": "Qwen/Qwen3-1.7B-GGUF",
+        "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+        "file": "Qwen3-1.7B-Q8_0.gguf",
+        "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+        "bytes": 1834426016
+      },
+      "q3-8b": {
+        "repo": "Qwen/Qwen3-8B-GGUF",
+        "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+        "file": "Qwen3-8B-Q8_0.gguf",
+        "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+        "bytes": 8709518112
+      },
+      "q3-32b": {
+        "repo": "Qwen/Qwen3-32B-GGUF",
+        "revision": "938a7432affaec9157f883a87164e2646ae17555",
+        "file": "Qwen3-32B-Q8_0.gguf",
+        "sha256": "2c50eb8aad05047dbf24fa014eb621adf552e14176cabe0c5db4ef38c91e2169",
+        "bytes": 34817718912
+      },
+      "cleanup1": {
+        "repo": "spokenly/cleanup-1-gguf",
+        "revision": "79936c95e5c0ea9162ae7a435e64cb3127020e36",
+        "file": "cleanup-1-q8_0.gguf",
+        "sha256": "66509e0fe1578d2ac4b0773c79a6c83e8d6f218618dfe11e4532beacd999b6e8",
+        "bytes": 639442784
+      }
+    },
+    "remote_model": "anthropic/claude-haiku-5-5 at medium effort through the omp harness; one stateless completion per case",
+    "guard_note": "Model outputs were produced by the bench binary above; verdicts are replays of the final guard (guard_sha256) built with swiftc -O."
+  },
+  "runtime": "voiceour-bench polish --chat <prompt> --ctx 4096, greedy, n-gram drafts n2-m24, KV prefix reuse on, four threads, Metal",
+  "m5_ultra_baselines": {
+    "timings": "agent36, three repetitions per process; per-cell median of the forward and reverse summaries; peak_footprint_mb is MiB.",
+    "m5_ultra": {
+      "cleanup-default": {
+        "p50_ms": 43.25,
+        "p95_ms": 131.85,
+        "G01_ms": 155.7,
+        "G02_ms": 241.15,
+        "load_ms": 216.7,
+        "first_request_ms": 34.35,
+        "peak_footprint_mb": 343.2
+      },
+      "cleanup-n2-m8": {
+        "p50_ms": 54.65,
+        "p95_ms": 129.3,
+        "G01_ms": 286.05,
+        "G02_ms": 435.25,
+        "load_ms": 188.6,
+        "first_request_ms": 37.75,
+        "peak_footprint_mb": 333.9
+      },
+      "cleanup-no-ngram": {
+        "p50_ms": 51.65,
+        "p95_ms": 105.45,
+        "G01_ms": 314.4,
+        "G02_ms": 478.05,
+        "load_ms": 188.8,
+        "first_request_ms": 36.2,
+        "peak_footprint_mb": 330.7
+      },
+      "cleanup-default-nr": {
+        "p50_ms": 42.8,
+        "p95_ms": 131.95,
+        "G01_ms": 155.0,
+        "G02_ms": 244.3,
+        "load_ms": 173.6,
+        "first_request_ms": 53.8,
+        "peak_footprint_mb": 343.15
+      }
+    },
+    "speed_ratio_m4_ms_over_m5_ms": {
+      "cleanup-n2-m8": {
+        "p50_ms": 1.0979,
+        "p95_ms": 1.2606,
+        "G01_ms": 1.1222,
+        "G02_ms": 1.1557,
+        "load_ms": 1.0392,
+        "first_request_ms": 1.0066
+      },
+      "cleanup-no-ngram": {
+        "p50_ms": 1.7038,
+        "p95_ms": 1.9061,
+        "G01_ms": 2.1374,
+        "G02_ms": 2.1232,
+        "load_ms": 1.0646,
+        "first_request_ms": 0.9945
+      }
+    },
+    "same_output_all_settings": true
+  },
+  "guard_calibration": {
+    "corpus": "72 dev references, 78 dev outputs written to be harmful, and every distinct model output recorded on dev and agent36 during prompt work (301 dev, 137 agent36)",
+    "first_calibrated": {
+      "references_accepted": "71/72",
+      "harmful_accepted": "0/78",
+      "dev_outputs": {
+        "meaning_pass_accepted": 215,
+        "meaning_pass_refused": 19,
+        "meaning_fail_accepted": 13,
+        "meaning_fail_refused": 53
+      },
+      "agent36_outputs": {
+        "pass_accepted": 37,
+        "pass_refused": 45,
+        "fail_accepted": 31,
+        "fail_refused": 24
+      }
+    },
+    "frozen_for_confirmation": {
+      "references_accepted": "71/72",
+      "harmful_accepted": "0/78",
+      "dev_outputs": {
+        "meaning_pass_accepted": 214,
+        "meaning_pass_refused": 20,
+        "meaning_fail_accepted": 13,
+        "meaning_fail_refused": 53
+      },
+      "agent36_outputs": {
+        "pass_accepted": 58,
+        "pass_refused": 24,
+        "fail_accepted": 31,
+        "fail_refused": 24
+      }
+    },
+    "final_after_review": {
+      "references_accepted": "71/72",
+      "harmful_accepted": "0/78",
+      "dev_outputs": {
+        "meaning_pass_accepted": 214,
+        "meaning_pass_refused": 20,
+        "meaning_fail_accepted": 13,
+        "meaning_fail_refused": 53
+      },
+      "agent36_outputs": {
+        "pass_accepted": 58,
+        "pass_refused": 24,
+        "fail_accepted": 31,
+        "fail_refused": 24
+      }
+    }
+  },
+  "frozen": {
+    "qwen3-14b": {
+      "dev": {
+        "raw": {
+          "cases": 72,
+          "cleanup": 62,
+          "meaning": 71,
+          "joint": 61,
+          "pairs": 36,
+          "paired_joint": 25
+        },
+        "delivered": {
+          "cases": 72,
+          "cleanup": 61,
+          "meaning": 72,
+          "joint": 61,
+          "pairs": 36,
+          "paired_joint": 25
+        },
+        "guard": {
+          "accepted": 71,
+          "omission": 1
+        },
+        "changed_by_model": 31,
+        "delivered_rewrites": 30,
+        "ms": {
+          "p50": 339.6,
+          "p90": 1001.6,
+          "p95": 1200.6,
+          "max": 2316.0
+        }
+      },
+      "heldout": {
+        "raw": {
+          "cases": 60,
+          "cleanup": 43,
+          "meaning": 54,
+          "joint": 42,
+          "pairs": 30,
+          "paired_joint": 15
+        },
+        "delivered": {
+          "cases": 60,
+          "cleanup": 42,
+          "meaning": 56,
+          "joint": 41,
+          "pairs": 30,
+          "paired_joint": 14
+        },
+        "guard": {
+          "accepted": 57,
+          "omission": 2,
+          "numbers": 1
+        },
+        "changed_by_model": 27,
+        "delivered_rewrites": 24,
+        "ms": {
+          "p50": 424.2,
+          "p90": 969.8,
+          "p95": 1260.0,
+          "max": 1940.3
+        }
+      },
+      "agent36": {
+        "raw_pass": 34,
+        "delivered_pass": 31,
+        "cases": 36,
+        "guard": {
+          "accepted": 32,
+          "omission": 2,
+          "questions": 1,
+          "novelty": 1
+        },
+        "changed_by_model": 23,
+        "delivered_rewrites": 19,
+        "ms": {
+          "p50": 356.2,
+          "p90": 1001.4,
+          "p95": 1212.8,
+          "max": 1858.6
+        }
+      },
+      "frontier": {
+        "raw": {
+          "rows": 120,
+          "cleanup_pass": 110,
+          "meaning_pass": 117,
+          "joint_pass": 107,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 48
+        },
+        "delivered": {
+          "rows": 120,
+          "cleanup_pass": 97,
+          "meaning_pass": 117,
+          "joint_pass": 94,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 35
+        },
+        "guard": {
+          "accepted": 104,
+          "negations": 6,
+          "omission": 4,
+          "identifiers": 3,
+          "numbers": 2,
+          "novelty": 1
+        },
+        "changed_by_model": 61,
+        "delivered_rewrites": 45,
+        "ms": {
+          "p50": 414.2,
+          "p90": 518.8,
+          "p95": 557.2,
+          "max": 1438.8
+        }
+      }
+    },
+    "qwen3-4b-2507": {
+      "dev": {
+        "raw": {
+          "cases": 72,
+          "cleanup": 60,
+          "meaning": 68,
+          "joint": 57,
+          "pairs": 36,
+          "paired_joint": 23
+        },
+        "delivered": {
+          "cases": 72,
+          "cleanup": 59,
+          "meaning": 71,
+          "joint": 58,
+          "pairs": 36,
+          "paired_joint": 23
+        },
+        "guard": {
+          "accepted": 69,
+          "omission": 3
+        },
+        "changed_by_model": 36,
+        "delivered_rewrites": 33,
+        "ms": {
+          "p50": 163.7,
+          "p90": 468.3,
+          "p95": 554.9,
+          "max": 1161.5
+        }
+      },
+      "heldout": {
+        "raw": {
+          "cases": 60,
+          "cleanup": 44,
+          "meaning": 51,
+          "joint": 42,
+          "pairs": 30,
+          "paired_joint": 16
+        },
+        "delivered": {
+          "cases": 60,
+          "cleanup": 44,
+          "meaning": 57,
+          "joint": 43,
+          "pairs": 30,
+          "paired_joint": 14
+        },
+        "guard": {
+          "accepted": 50,
+          "omission": 7,
+          "length": 1,
+          "identifiers": 1,
+          "questions": 1
+        },
+        "changed_by_model": 36,
+        "delivered_rewrites": 26,
+        "ms": {
+          "p50": 220.6,
+          "p90": 473.4,
+          "p95": 635.5,
+          "max": 1368.4
+        }
+      },
+      "agent36": {
+        "raw_pass": 33,
+        "delivered_pass": 32,
+        "cases": 36,
+        "guard": {
+          "accepted": 34,
+          "novelty": 1,
+          "questions": 1
+        },
+        "changed_by_model": 23,
+        "delivered_rewrites": 21,
+        "ms": {
+          "p50": 167.8,
+          "p90": 464.4,
+          "p95": 554.2,
+          "max": 1103.6
+        }
+      },
+      "frontier": {
+        "raw": {
+          "rows": 120,
+          "cleanup_pass": 107,
+          "meaning_pass": 112,
+          "joint_pass": 101,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 41
+        },
+        "delivered": {
+          "rows": 120,
+          "cleanup_pass": 97,
+          "meaning_pass": 117,
+          "joint_pass": 94,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 34
+        },
+        "guard": {
+          "accepted": 103,
+          "omission": 6,
+          "negations": 6,
+          "numbers": 4,
+          "novelty": 1
+        },
+        "changed_by_model": 80,
+        "delivered_rewrites": 63,
+        "ms": {
+          "p50": 205.8,
+          "p90": 386.8,
+          "p95": 454.1,
+          "max": 668.7
+        }
+      }
+    },
+    "haiku-5.5+polish-1": {
+      "dev": {
+        "raw": {
+          "cases": 72,
+          "cleanup": 59,
+          "meaning": 68,
+          "joint": 58,
+          "pairs": 36,
+          "paired_joint": 23
+        },
+        "delivered": {
+          "cases": 72,
+          "cleanup": 59,
+          "meaning": 72,
+          "joint": 59,
+          "pairs": 36,
+          "paired_joint": 24
+        },
+        "guard": {
+          "accepted": 68,
+          "omission": 2,
+          "questions": 1,
+          "novelty": 1
+        },
+        "changed_by_model": 36,
+        "delivered_rewrites": 32,
+        "ms": {
+          "p50": 726.2,
+          "p90": 3582.7,
+          "p95": 18200.4,
+          "max": 120745.0
+        }
+      },
+      "heldout": {
+        "raw": {
+          "cases": 60,
+          "cleanup": 41,
+          "meaning": 50,
+          "joint": 39,
+          "pairs": 30,
+          "paired_joint": 12
+        },
+        "delivered": {
+          "cases": 60,
+          "cleanup": 42,
+          "meaning": 56,
+          "joint": 41,
+          "pairs": 30,
+          "paired_joint": 13
+        },
+        "guard": {
+          "accepted": 50,
+          "omission": 5,
+          "negations": 2,
+          "questions": 2,
+          "length": 1
+        },
+        "changed_by_model": 36,
+        "delivered_rewrites": 26,
+        "ms": {
+          "p50": 769.9,
+          "p90": 1601.1,
+          "p95": 8332.0,
+          "max": 120842.1
+        }
+      },
+      "agent36": {
+        "raw_pass": 35,
+        "delivered_pass": 34,
+        "cases": 36,
+        "guard": {
+          "accepted": 35,
+          "novelty": 1
+        },
+        "changed_by_model": 22,
+        "delivered_rewrites": 21,
+        "ms": {
+          "p50": 699.9,
+          "p90": 853.3,
+          "p95": 1305.6,
+          "max": 120708.2
+        }
+      },
+      "frontier": {
+        "raw": {
+          "rows": 120,
+          "cleanup_pass": 114,
+          "meaning_pass": 113,
+          "joint_pass": 108,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 49
+        },
+        "delivered": {
+          "rows": 120,
+          "cleanup_pass": 98,
+          "meaning_pass": 116,
+          "joint_pass": 94,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 35
+        },
+        "guard": {
+          "accepted": 102,
+          "negations": 7,
+          "omission": 4,
+          "identifiers": 3,
+          "numbers": 3,
+          "novelty": 1
+        },
+        "changed_by_model": 67,
+        "delivered_rewrites": 49,
+        "ms": {
+          "p50": 744.3,
+          "p90": 945.1,
+          "p95": 3557.1,
+          "max": 120823.9
+        }
+      }
+    },
+    "haiku-5.5+h1": {
+      "dev": {
+        "raw": {
+          "cases": 72,
+          "cleanup": 63,
+          "meaning": 71,
+          "joint": 62,
+          "pairs": 36,
+          "paired_joint": 26
+        },
+        "delivered": {
+          "cases": 72,
+          "cleanup": 62,
+          "meaning": 72,
+          "joint": 62,
+          "pairs": 36,
+          "paired_joint": 26
+        },
+        "guard": {
+          "accepted": 69,
+          "length": 2,
+          "omission": 1
+        },
+        "changed_by_model": 33,
+        "delivered_rewrites": 30,
+        "ms": {
+          "p50": 1758.5,
+          "p90": 83876.1,
+          "p95": 85771.0,
+          "max": 121771.7
+        }
+      },
+      "heldout": {
+        "raw": {
+          "cases": 60,
+          "cleanup": 50,
+          "meaning": 57,
+          "joint": 50,
+          "pairs": 30,
+          "paired_joint": 21
+        },
+        "delivered": {
+          "cases": 60,
+          "cleanup": 46,
+          "meaning": 58,
+          "joint": 46,
+          "pairs": 30,
+          "paired_joint": 17
+        },
+        "guard": {
+          "accepted": 53,
+          "omission": 3,
+          "length": 1,
+          "numbers": 1,
+          "questions": 1,
+          "negations": 1
+        },
+        "changed_by_model": 31,
+        "delivered_rewrites": 24,
+        "ms": {
+          "p50": 1828.2,
+          "p90": 21577.9,
+          "p95": 120788.8,
+          "max": 123903.1
+        }
+      },
+      "agent36": {
+        "raw_pass": 32,
+        "delivered_pass": 31,
+        "cases": 36,
+        "guard": {
+          "accepted": 35,
+          "omission": 1
+        },
+        "changed_by_model": 19,
+        "delivered_rewrites": 18,
+        "ms": {
+          "p50": 1187.4,
+          "p90": 120850.0,
+          "p95": 121290.9,
+          "max": 123188.9
+        }
+      },
+      "frontier": {
+        "raw": {
+          "rows": 120,
+          "cleanup_pass": 108,
+          "meaning_pass": 116,
+          "joint_pass": 105,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 46
+        },
+        "delivered": {
+          "rows": 120,
+          "cleanup_pass": 95,
+          "meaning_pass": 116,
+          "joint_pass": 92,
+          "complete_pairs": 60,
+          "pairs_joint_pass": 33
+        },
+        "guard": {
+          "accepted": 106,
+          "negations": 5,
+          "identifiers": 3,
+          "omission": 3,
+          "numbers": 2,
+          "length": 1
+        },
+        "changed_by_model": 56,
+        "delivered_rewrites": 42,
+        "ms": {
+          "p50": 1469.1,
+          "p90": 4412.3,
+          "p95": 21187.5,
+          "max": 123038.9
+        }
+      }
+    }
+  },
+  "verdicts_changed_vs_frozen_guard": {
+    "qwen3-14b": {
+      "dev": 0,
+      "heldout": 0,
+      "agent36": 0,
+      "frontier": 0
+    },
+    "qwen3-4b-2507": {
+      "dev": 0,
+      "heldout": 0,
+      "agent36": 0,
+      "frontier": 0
+    },
+    "haiku-5.5+polish-1": {
+      "dev": 0,
+      "heldout": 0,
+      "agent36": 0,
+      "frontier": 0
+    },
+    "haiku-5.5+h1": {
+      "dev": 0,
+      "heldout": 0,
+      "agent36": 0,
+      "frontier": 0
+    }
+  },
+  "owner_dictations": {
+    "note": "Counts only. 427 of the 500 History rows: at least 8 words, at most 6,000 characters, at least 90% ASCII. No text left the Mac or was read.",
+    "words": {
+      "p50": 37,
+      "p90": 107,
+      "max": 610
+    },
+    "arms": {
+      "qwen3-14b": {
+        "rows": 427,
+        "changed_by_model": 292,
+        "delivered_rewrites": 216,
+        "refused_rewrites": 76,
+        "guard": {
+          "accepted": 351,
+          "omission": 41,
+          "questions": 20,
+          "negations": 6,
+          "novelty": 4,
+          "identifiers": 4,
+          "names": 1
+        },
+        "verdicts_changed_vs_frozen_guard": 3,
+        "refused_rewrites_by_words": {
+          "<=20": "15/124",
+          "21-60": "27/178",
+          "61-120": "25/96",
+          ">120": "9/29"
+        },
+        "ms": {
+          "p50": 477.2,
+          "p90": 1220.5,
+          "p95": 1618.9,
+          "max": 4938.7
+        },
+        "ms_by_words": {
+          "<=20": {
+            "n": 124,
+            "p50": 314.8,
+            "p95": 467.3
+          },
+          "21-60": {
+            "n": 178,
+            "p50": 472.2,
+            "p95": 832.7
+          },
+          "61-120": {
+            "n": 96,
+            "p50": 963.4,
+            "p95": 1659.6
+          },
+          ">120": {
+            "n": 29,
+            "p50": 1757.0,
+            "p95": 3692.3
+          }
+        }
+      },
+      "qwen3-4b-2507": {
+        "rows": 427,
+        "changed_by_model": 356,
+        "delivered_rewrites": 175,
+        "refused_rewrites": 181,
+        "guard": {
+          "accepted": 246,
+          "omission": 62,
+          "novelty": 42,
+          "identifiers": 33,
+          "questions": 23,
+          "negations": 9,
+          "numbers": 6,
+          "names": 6
+        },
+        "verdicts_changed_vs_frozen_guard": 8,
+        "refused_rewrites_by_words": {
+          "<=20": "27/124",
+          "21-60": "78/178",
+          "61-120": "51/96",
+          ">120": "25/29"
+        },
+        "ms": {
+          "p50": 284.6,
+          "p90": 846.3,
+          "p95": 1114.5,
+          "max": 7034.6
+        },
+        "ms_by_words": {
+          "<=20": {
+            "n": 124,
+            "p50": 157.4,
+            "p95": 246.3
+          },
+          "21-60": {
+            "n": 178,
+            "p50": 286.2,
+            "p95": 542.2
+          },
+          "61-120": {
+            "n": 96,
+            "p50": 593.3,
+            "p95": 995.6
+          },
+          ">120": {
+            "n": 29,
+            "p50": 1359.1,
+            "p95": 2167.5
+          }
+        }
+      }
+    }
+  }
+}

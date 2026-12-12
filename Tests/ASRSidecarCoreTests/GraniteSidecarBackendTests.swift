@@ -787,3 +787,335 @@ private func waitUntil(timeout: TimeInterval, condition: () -> Bool) -> Bool {
     }
     return condition()
 }
+
+private final class ScriptedPolishContext: PolishRuntimeContext {
+    let promptCount: Int
+    let run: (Int32, () -> Bool) throws -> String
+    let onRelease: () -> Void
+
+    init(
+        promptCount: Int = 30,
+        run: @escaping (Int32, () -> Bool) throws -> String = { _, _ in "Clean." },
+        onRelease: @escaping () -> Void = {}
+    ) {
+        self.promptCount = promptCount
+        self.onRelease = onRelease
+        self.run = run
+    }
+
+    deinit { onRelease() }
+
+    func render(_ text: String) -> (tokens: [Int32], inputCount: Int) {
+        (Array(repeating: 7, count: promptCount), 11)
+    }
+
+    func generate(prompt: [Int32], maxNewTokens: Int32, isCancelled: @escaping () -> Bool) throws -> String {
+        try run(maxNewTokens, isCancelled)
+    }
+}
+
+private func expectPolishFailure(
+    _ terminal: SidecarTerminal, _ expected: ASRErrorCode, fatal: Bool = false,
+    at location: SourceLocation = #_sourceLocation
+) {
+    guard case .failure(let code, let detail, let isFatal) = terminal else {
+        Issue.record("expected failure", sourceLocation: location)
+        return
+    }
+    #expect(code == expected, sourceLocation: location)
+    #expect(isFatal == fatal, sourceLocation: location)
+    #expect(detail == nil, sourceLocation: location)
+}
+
+extension GraniteSidecarBackendTests {
+    private var polish: ASRPolishRequest {
+        ASRPolishRequest(requestId: "p", text: "Um, clean.", timeoutMs: 5_000)
+    }
+
+    @Test func polishRejectsMissingModelOrBadInputBeforeLoading() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let plain = fixture.backend(context: ScriptedGraniteContext())
+        expectPolishFailure(plain.polish(polish, isCancelled: { false }), .modelNotInstalled)
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in
+                Issue.record("must not load a model for an invalid or cancelled request")
+                return ScriptedPolishContext()
+            }, contextFactory: { _ in ScriptedGraniteContext() })
+        for text in ["", "  \n", String(repeating: "a", count: PolishPolicy.maximumCharacters + 1)] {
+            var request = polish
+            request.text = text
+            expectPolishFailure(backend.polish(request, isCancelled: { false }), .invalidRequest)
+        }
+        var expired = polish
+        expired.timeoutMs = 0
+        expectPolishFailure(backend.polish(expired, isCancelled: { false }), .timeout)
+        guard case .cancelled = backend.polish(polish, isCancelled: { true }) else {
+            Issue.record("pre-cancelled request must stop before load")
+            return
+        }
+    }
+
+    @Test(arguments: [(30, 80), (4_093, 3), (4_096, 0), (4_097, 0)])
+    func polishBoundsGenerationByBothInputAndAvailableCells(prompt: Int, expected: Int) throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in
+                ScriptedPolishContext(promptCount: prompt) { limit, _ in
+                    #expect(expected > 0 && limit == expected)
+                    return "Clean."
+                }
+            }, contextFactory: { _ in ScriptedGraniteContext() })
+        let terminal = backend.polish(polish, isCancelled: { false })
+        if expected == 0 {
+            expectPolishFailure(terminal, .invalidRequest)
+            return
+        }
+        guard case .polished(let text, let model, let version, let ms) = terminal else {
+            Issue.record("a prompt that fits must produce a candidate")
+            return
+        }
+        #expect(text == "Clean.")
+        #expect(model == "chat.gguf")
+        #expect(version == PolishPrompt.builtin.version)
+        #expect(ms.total == ms.load + ms.inference)
+        #expect(!backend.health().modelLoaded)
+    }
+
+    @Test func polishDistinguishesCallerCancellationDeadlineAndNativeFailure() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let cancel = CancelFlag()
+        var call = 0
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in
+                ScriptedPolishContext { _, stop in
+                    call += 1
+                    switch call {
+                    case 1:
+                        cancel.set()
+                        #expect(stop())
+                        throw Qwen3ContextError.cancelled
+                    case 2:
+                        let timedOut = waitUntil(timeout: 1, condition: stop)
+                        #expect(timedOut)
+                        throw Qwen3ContextError.cancelled
+                    case 3: throw Qwen3ContextError.invalidArgument("private detail")
+                    default: throw Qwen3ContextError.backendFailed
+                    }
+                }
+            }, contextFactory: { _ in ScriptedGraniteContext() })
+        guard case .cancelled = backend.polish(polish, isCancelled: { cancel.value }) else {
+            Issue.record("a native abort for caller cancellation must not become timeout")
+            return
+        }
+        var brief = polish
+        brief.timeoutMs = 50
+        expectPolishFailure(backend.polish(brief, isCancelled: { false }), .timeout)
+        expectPolishFailure(backend.polish(polish, isCancelled: { false }), .invalidRequest)
+        expectPolishFailure(backend.polish(polish, isCancelled: { false }), .inferenceFailed, fatal: true)
+    }
+
+    @Test func preloadLoadsPolishOnceAfterGraniteAndShutdownReleasesIt() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let file = fixture.root.appendingPathComponent("prompt.json")
+        let custom = #"{"version":"test","system":"Edit","examples":[],"user_template":"{text}","assistant_prefix":""}"#
+        try Data(custom.utf8).write(to: file)
+        let granite = ScriptedGraniteContext()
+        var loads = 0
+        var limits: [Int32] = []
+        let released = DispatchSemaphore(value: 0)
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0,
+            polishModelPath: "/models/chat.gguf", polishPromptPath: file.path,
+            polishContextFactory: { path, prompt in
+                #expect(granite.requestSampleCounts == [GraniteSidecarBackend.warmUpSampleCount])
+                #expect(path == "/models/chat.gguf")
+                #expect(prompt.version == "test")
+                loads += 1
+                return ScriptedPolishContext(
+                    run: { limit, _ in
+                        limits.append(limit)
+                        return "Clean."
+                    }, onRelease: { released.signal() })
+            }, contextFactory: { _ in granite })
+        try backend.warmUp()
+        #expect(loads == 1)
+        #expect(limits == [8], "the preload primes the prompt prefix with one short generation")
+        try backend.warmUp()
+        #expect(limits == [8])
+        guard case .polished(_, _, "test", _) = backend.polish(polish, isCancelled: { false }) else {
+            Issue.record("expected the preloaded prompt override")
+            return
+        }
+        #expect(loads == 1)
+        #expect(limits.count == 2)
+        #expect(released.wait(timeout: .now()) == .timedOut)
+        backend.shutdown()
+        #expect(released.wait(timeout: .now()) == .success)
+        #expect(!backend.health().modelLoaded)
+    }
+
+    @Test func aFailedPolishPrimeLeavesGraniteReadyAndTheFirstRequestUsable() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let released = DispatchSemaphore(value: 0)
+        let granite = CountingGraniteFactory()
+        var loads = 0
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in
+                loads += 1
+                guard loads == 1 else { return ScriptedPolishContext() }
+                // A failed Metal command buffer poisons this context, not just its first call.
+                return ScriptedPolishContext(
+                    run: { limit, _ in
+                        #expect(limit == 8)
+                        throw Qwen3ContextError.backendFailed
+                    }, onRelease: { released.signal() })
+            }, contextFactory: granite.make)
+        try backend.warmUp()
+        #expect(loads == 1)
+        #expect(released.wait(timeout: .now()) == .success)
+        #expect(backend.health().modelLoaded)
+        #expect(backend.health().ready)
+        #expect(backend.health().lastAcquisitionError == nil)
+        guard case .polished("Clean.", _, _, _) = backend.polish(polish, isCancelled: { false }) else {
+            Issue.record("the first request must still run after a failed prime")
+            return
+        }
+        #expect(loads == 2)
+        guard case .result = backend.transcribe(fixture.request(), isCancelled: { false }) else {
+            Issue.record("Granite must remain usable after a poisoned prime")
+            return
+        }
+        #expect(granite.count == 1)
+    }
+
+    @Test func aBrokenPolishOverrideDoesNotDisableGranite() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { line in #expect(!line.contains("private detail")) }, idleUnloadMs: 0,
+            polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in throw Qwen3ContextError.loadFailed("private detail") },
+            contextFactory: { _ in ScriptedGraniteContext() })
+        try backend.warmUp()
+        expectPolishFailure(backend.polish(polish, isCancelled: { false }), .modelLoadFailed)
+        #expect(backend.health().ready)
+        #expect(backend.health().lastAcquisitionError == nil)
+        guard case .result = backend.transcribe(fixture.request(), isCancelled: { false }) else {
+            Issue.record("Granite must still be usable")
+            return
+        }
+    }
+
+    @Test func idleUnloadsPolishEvenWithoutGraniteLoaded() throws {
+        let fixture = try GraniteFixture(installed: false)
+        defer { fixture.remove() }
+        let released = DispatchSemaphore(value: 0)
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 30, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in ScriptedPolishContext(onRelease: { released.signal() }) },
+            contextFactory: { _ in ScriptedGraniteContext() })
+        for _ in 0..<2 {
+            guard case .polished = backend.polish(polish, isCancelled: { false }) else {
+                Issue.record("polish must load independently of Granite")
+                return
+            }
+            #expect(released.wait(timeout: .now() + 2) == .success)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func polishStopsWhilePreloadStillOwnsTheDecodeLock(cancel: Bool) throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let loading = DispatchSemaphore(value: 0)
+        let resume = DispatchSemaphore(value: 0)
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in
+                loading.signal()
+                #expect(resume.wait(timeout: .now() + 5) == .success)
+                return ScriptedPolishContext { limit, _ in
+                    #expect(limit == 8, "only the preload may generate")
+                    return "Clean."
+                }
+            }, contextFactory: { _ in ScriptedGraniteContext() })
+        let workers = DispatchGroup()
+        DispatchQueue.global().async(group: workers) {
+            do { try backend.warmUp() } catch { Issue.record(error) }
+        }
+        defer {
+            resume.signal()
+            #expect(workers.wait(timeout: .now() + 2) == .success)
+        }
+        try #require(loading.wait(timeout: .now() + 2) == .success)
+        let flag = CancelFlag()
+        let probed = DispatchSemaphore(value: 0)
+        let stopped = DispatchSemaphore(value: 0)
+        let request = ASRPolishRequest(requestId: "wait", text: "Clean.", timeoutMs: cancel ? 5_000 : 30)
+        DispatchQueue.global().async(group: workers) {
+            defer { stopped.signal() }
+            let terminal = backend.polish(request) {
+                let cancelled = flag.value
+                probed.signal()
+                return cancelled
+            }
+            if cancel {
+                guard case .cancelled = terminal else {
+                    Issue.record("a caller cancel must interrupt the wait for preload")
+                    return
+                }
+            } else {
+                expectPolishFailure(terminal, .timeout)
+            }
+        }
+        try #require(probed.wait(timeout: .now() + 1) == .success)
+        if cancel { flag.set() }
+        #expect(stopped.wait(timeout: .now() + 1) == .success, "preload has not been allowed to finish yet")
+    }
+
+    @Test func polishLoadWaitsForAnActiveTranscription() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let entered = DispatchSemaphore(value: 0)
+        let resume = DispatchSemaphore(value: 0)
+        let attempted = DispatchSemaphore(value: 0)
+        let loading = DispatchSemaphore(value: 0)
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache, log: { _ in }, idleUnloadMs: 0, polishModelPath: "/models/chat.gguf",
+            polishContextFactory: { _, _ in
+                loading.signal()
+                return ScriptedPolishContext()
+            },
+            contextFactory: { _ in
+                ScriptedGraniteContext {
+                    entered.signal()
+                    #expect(resume.wait(timeout: .now() + 5) == .success)
+                }
+            })
+        let audio = fixture.request()
+        let request = polish
+        let done = DispatchGroup()
+        DispatchQueue.global().async(group: done) { _ = backend.transcribe(audio, isCancelled: { false }) }
+        #expect(entered.wait(timeout: .now() + 1) == .success)
+        DispatchQueue.global().async(group: done) {
+            _ = backend.polish(request) {
+                attempted.signal()
+                return false
+            }
+        }
+        #expect(attempted.wait(timeout: .now() + 1) == .success)
+        #expect(loading.wait(timeout: .now() + .milliseconds(50)) == .timedOut)
+        resume.signal()
+        #expect(done.wait(timeout: .now() + 2) == .success)
+        #expect(loading.wait(timeout: .now()) == .success)
+    }
+}

@@ -1,9 +1,9 @@
 import Foundation
 import VoiceCore
 
-/// The one terminal answer a transcribe request produces.
+/// The one terminal answer a decode request produces.
 ///
-/// Exactly one of these is emitted per `transcribe`, which is the protocol's core promise;
+/// Exactly one of these is emitted per `transcribe` or `polish`, the protocol’s core promise;
 /// modelling it as a value keeps that promise checkable instead of relying on every code
 /// path remembering to write to stdout once.
 public enum SidecarTerminal: Sendable {
@@ -14,6 +14,7 @@ public enum SidecarTerminal: Sendable {
         modelRevision: String,
         timings: ASRTimings
     )
+    case polished(text: String, model: String, promptVersion: String, timings: ASRTimings)
     /// `fatal` means the process cannot serve another request: ggml's Metal device is poisoned
     /// and logs "recreate the backend to recover", which is not something this process can do.
     /// The server exits on it so the client's tested respawn path produces a clean context.
@@ -24,14 +25,14 @@ public enum SidecarTerminal: Sendable {
 /// What every sidecar backend must answer.
 ///
 /// Deliberately synchronous and thread-confined: `health()` is called from the reader thread
-/// while a decode may be running, and `transcribe` only ever runs on the server's single
-/// decode queue.
+/// while a decode may be running; `transcribe` and `polish` run on the same serial decode queue.
 public protocol SidecarBackend: AnyObject, Sendable {
     var backendId: String { get }
     /// Status reported in `hello`, before any request arrives.
     func startupStatus() -> BackendStatus
     func health() -> ASRBackendHealth
     func transcribe(_ request: ASRTranscribeRequest, isCancelled: @escaping @Sendable () -> Bool) -> SidecarTerminal
+    func polish(_ request: ASRPolishRequest, isCancelled: @escaping @Sendable () -> Bool) -> SidecarTerminal
     /// Acquire and warm whatever the first real request would otherwise pay for.
     /// Runs on a background thread; network work must not touch the decode queue.
     func warmUp() throws
@@ -44,6 +45,11 @@ public protocol SidecarBackend: AnyObject, Sendable {
 }
 
 extension SidecarBackend {
+    public func polish(_ request: ASRPolishRequest, isCancelled: @escaping @Sendable () -> Bool) -> SidecarTerminal {
+        if isCancelled() { return .cancelled }
+        return .failure(code: .backendUnavailable, detail: "backend does not support polish", fatal: false)
+    }
+
     public func warmUp() throws {}
     public func shutdown() {}
 }

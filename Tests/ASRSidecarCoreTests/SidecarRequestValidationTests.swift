@@ -165,6 +165,37 @@ struct SidecarRequestValidationTests {
         #expect(rejection.detail == detail)
     }
 
+    @Test func fakePolishHonorsCancellationBeforeRefusingUnsupportedWork() {
+        let backend: any SidecarBackend = FakeASRBackend(delayMs: 0)
+        let request = ASRPolishRequest(requestId: "fake", text: "Clean.", timeoutMs: 100)
+        guard case .cancelled = backend.polish(request, isCancelled: { true }) else {
+            Issue.record("a cancelled polish must not report backend_unavailable")
+            return
+        }
+        guard case .failure(.backendUnavailable, _, false) = backend.polish(request, isCancelled: { false }) else {
+            Issue.record("unsupported polish must remain a nonfatal refusal")
+            return
+        }
+    }
+
+    @Test func polishRequiresTextAndTimeoutAndPreservesTheId() {
+        let header = #"{"type":"polish","protocol_version":1,"request_id":"p1", "#
+        guard case .polish(let request) = SidecarRequestParser.parse(header + #""text":"Speak.","timeout_ms":80}"#)
+        else {
+            Issue.record("polish must decode")
+            return
+        }
+        #expect(request == ASRPolishRequest(requestId: "p1", text: "Speak.", timeoutMs: 80))
+        for invalid in [#""timeout_ms":80}"#, #""text":42,"timeout_ms":80}"#, #""text":"Speak."}"#] {
+            guard case .malformed(let error) = SidecarRequestParser.parse(header + invalid) else {
+                Issue.record("malformed polish must be refused")
+                return
+            }
+            #expect(error.code == .invalidRequest)
+            #expect(error.requestId == "p1")
+        }
+    }
+
     /// The server decodes `spot_terms` when present and leaves it nil when omitted; a malformed
     /// one is a schema error answered with the request's own id, like any other field.
     @Test func theServerDecodesSpotTermsWhenPresentAndOmitted() throws {

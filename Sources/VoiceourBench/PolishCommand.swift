@@ -1,14 +1,16 @@
+import ASRSidecarCore
 import CGgml
 import CQwen3
 import Darwin
 import Foundation
 import IOKit.ps
+import VoiceCore
 
 /// Bench-only probe of a local polish pass: a Qwen3 GGUF decoded in-process on the vendored ggml (`CQwen3`).
 ///
-/// It follows the polish-lab runtime harness contract: the prompt is `"text: " + input + "\nout:"` with no BOS
-/// and no chat template, decoding is greedy and stops at the EOS, and the output is the decoded text with ASCII
-/// whitespace trimmed. One process loads the model (`load_ms` counts from process start), runs two warm-ups,
+/// The raw prompt is `"text: " + input + "\nout:"` with no BOS. `--chat` instead renders a ChatML prompt with
+/// optional KV prefix reuse. Decoding is greedy to the EOS; output is decoded with ASCII whitespace trimmed.
+/// One process loads the model (`load_ms` counts from process start), runs two warm-ups,
 /// then `reps` repetitions over every case, rep-major. A request's `ms` runs from the input string to the
 /// trimmed output string. Nothing here ships in the app or the sidecar.
 ///
@@ -23,8 +25,35 @@ struct PolishCommand {
         case standard
     }
 
+    enum Chat: Equatable {
+        case builtin
+        case file(URL)
+
+        func load() throws -> PolishPrompt {
+            switch self {
+            case .builtin: return .builtin
+            case .file(let url):
+                do {
+                    return try PolishPrompt.load(url)
+                } catch {
+                    throw BenchError.io("cannot read --chat \(url.path): \(error)")
+                }
+            }
+        }
+
+        var label: String {
+            switch self {
+            case .builtin: "builtin"
+            case .file(let url): url.path
+            }
+        }
+    }
+
     var io: IO
     var model: URL
+    var chat: Chat?
+    var prefixReuse: Bool
+    var contextLength: Int32
     /// n-gram drafting (lookup length, draft length); nil decodes one token per evaluation.
     var ngram: (n: Int32, m: Int32)?
     /// Guided decoding over each case's `allowed_outputs`; nil decodes unguided.
@@ -39,7 +68,6 @@ struct PolishCommand {
     var modelRevision: String?
 
     static let warmups = ["Okay so, like, test.", "Send it to Sarah, no wait, to Morgan."]
-    static let contextLength: Int32 = 2048
     static let threadCount: Int32 = 4
 
     static func parse(_ arguments: [String]) throws -> PolishCommand {
@@ -47,6 +75,9 @@ struct PolishCommand {
         var output: URL?
         var standardIO = false
         var model: URL?
+        var chat: Chat?
+        var noPrefixReuse = false
+        var contextLength = qwen3_context_default_params().n_ctx
         var ngramN: Int32?
         var ngramM: Int32?
         var noNgram = false
@@ -66,6 +97,11 @@ struct PolishCommand {
             case "--input": input = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
             case "--output": output = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
             case "--model": model = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
+            case "--chat":
+                let value = try BenchCLI.value(for: parsed, in: arguments, index: &index)
+                chat = value == "builtin" ? .builtin : .file(BenchCLI.fileURL(value))
+            case "--no-prefix-reuse": noPrefixReuse = true
+            case "--ctx": contextLength = try positive(parsed, arguments, &index)
             case "--stdio": standardIO = true
             case "--ngram-n": ngramN = try positive(parsed, arguments, &index)
             case "--ngram-m": ngramM = try positive(parsed, arguments, &index)
@@ -117,6 +153,9 @@ struct PolishCommand {
         return PolishCommand(
             io: io,
             model: model,
+            chat: chat,
+            prefixReuse: chat != nil && !noPrefixReuse,
+            contextLength: contextLength,
             ngram: noNgram || guided ? nil : (ngramN ?? defaults.ngram_n, ngramM ?? defaults.ngram_m),
             guided: guided ? (stepwise ? .stepwise : .batched) : nil,
             draftTextBatch: draftTextBatch,
@@ -150,11 +189,15 @@ struct PolishCommand {
     }
 
     private func makeRunner() throws -> Runner {
+        let prompt = try chat?.load()
         let context = try Qwen3Context(
-            modelPath: model.path, threadCount: Self.threadCount, contextLength: Self.contextLength)
+            modelPath: model.path, threadCount: Self.threadCount, contextLength: contextLength)
+        context.setPrefixReuse(prefixReuse)
+        let tokenizer = try context.makeTokenizer()
         return try Runner(
-            context: context, tokenizer: context.makeTokenizer(), ngram: ngram, maxNewTokens: maxNewTokens,
-            guided: guided, draftTextBatch: draftTextBatch)
+            context: context, tokenizer: tokenizer, ngram: ngram, maxNewTokens: maxNewTokens,
+            guided: guided, draftTextBatch: draftTextBatch,
+            chat: prompt.map { try PolishPrompt.Renderer($0, tokenizer: tokenizer, eosTokenId: context.eosTokenId) })
     }
 
     private func runBenchmark(input: URL, output: URL) throws {
@@ -201,14 +244,23 @@ struct PolishCommand {
         let powerAfter = PowerSnapshot.current()
 
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
-        let rows = zip(cases, results).map { polishCase, runs in PolishRow(id: polishCase.id, runs: runs) }
+        let rows = zip(cases, results).map { polishCase, runs in
+            var row = PolishRow(id: polishCase.id, runs: runs)
+            if chat != nil {
+                // The app's own guard over the first repetition, so a lab run reports what would be delivered.
+                let verdict = PolishGuard.diagnosis(source: polishCase.input, output: runs[0].output)
+                row.guardVerdict = verdict?.refusal.rawValue ?? "accepted"
+                row.guardCause = verdict?.cause
+            }
+            return row
+        }
         try Self.writeLines(rows, to: output.appendingPathComponent("rows.jsonl"))
         if trace {
             let traces = zip(cases, results).map { polishCase, runs in PolishTrace(id: polishCase.id, run: runs[0]) }
             try Self.writeLines(traces, to: output.appendingPathComponent("trace.jsonl"))
         }
 
-        let summary = PolishSummary(
+        var summary = PolishSummary(
             config: config ?? guided?.config ?? draftTextBatch.map { "draft-text-m\($0)" }
                 ?? ngram.map { "ngram-n\($0.n)-m\($0.m)" } ?? "no-ngram",
             modelRepo: modelRepo,
@@ -216,7 +268,7 @@ struct PolishCommand {
             weightsFile: model.path,
             weightsSHA256: try BenchRunner.sha256(of: model),
             quantization: context.weightType.uppercased(),
-            computeDevice: Self.computeDevice(backend: context.backendName),
+            computeDevice: computeDevice(backend: context.backendName),
             loadMs: Self.round1(loadMs),
             firstRequestMs: Self.round1(warmups[0].ms),
             rows: rows,
@@ -250,6 +302,10 @@ struct PolishCommand {
                 draftTextBatch: draftTextBatch
             )
         )
+        if let chat {
+            summary.notes.prompt = "ChatML (\(chat.label)); no BOS; greedy; stop at <|im_end|>"
+            summary.notes.prefixReuse = prefixReuse
+        }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         var data = try encoder.encode(summary)
@@ -295,6 +351,11 @@ struct PolishCommand {
         let maxNewTokens: Int32
         let guided: PolishGuidedMode?
         let draftTextBatch: Int32?
+        let chat: PolishPrompt.Renderer?
+
+        private func promptTokens(_ input: String) -> [Int32] {
+            chat?.render(input) ?? tokenizer.encode("text: " + input + "\nout:")
+        }
 
         /// One request for `polishCase`: guided over its `allowed_outputs` when the runner is guided.
         func polish(_ polishCase: PolishCase) throws -> PolishResult {
@@ -304,26 +365,27 @@ struct PolishCommand {
 
         func polish(_ input: String, draftText: String? = nil) throws -> PolishResult {
             let start = DispatchTime.now().uptimeNanoseconds
-            let prompt = tokenizer.encode("text: " + input + "\nout:")
+            let prompt = promptTokens(input)
             var hint: (tokens: [Int32], batch: Int32)?
             var encodingMs: Double?
             if let draftTextBatch {
                 let encodeStart = DispatchTime.now().uptimeNanoseconds
-                let ids = draftText.map { tokenizer.encode(" " + $0) } ?? []
+                let ids = draftText.map { tokenizer.encode(chat == nil ? " " + $0 : $0) } ?? []
                 hint = (ids.count <= QWEN3_MAX_HINT_TOKENS ? ids : [], draftTextBatch)
                 encodingMs = Double(DispatchTime.now().uptimeNanoseconds - encodeStart) / 1_000_000
             }
             let generation = try context.generate(
                 prompt: prompt, maxNewTokens: maxNewTokens, ngram: ngram, hint: hint, isCancelled: { false })
             let output = String(
-                decoding: PolishCommand.trimmed(tokenizer.decodeBytes(generation.tokens)), as: UTF8.self)
+                decoding: Qwen3Tokenizer.trimmed(tokenizer.decodeBytes(generation.tokens)), as: UTF8.self)
             let end = DispatchTime.now().uptimeNanoseconds
             return PolishResult(
                 output: output,
                 ms: Double(end - start) / 1_000_000,
                 prompt: prompt,
                 generation: generation,
-                hintEncodingMs: encodingMs
+                hintEncodingMs: encodingMs,
+                isChat: chat != nil
             )
         }
 
@@ -331,7 +393,7 @@ struct PolishCommand {
         /// output checked against the chosen candidate byte for byte, timed end to end.
         func polishGuided(_ input: String, allowedOutputs: [String], mode: PolishGuidedMode) throws -> PolishResult {
             let start = DispatchTime.now().uptimeNanoseconds
-            let prompt = tokenizer.encode("text: " + input + "\nout:")
+            let prompt = promptTokens(input)
             let completions = try PolishGuide.completions(
                 input: input, allowedOutputs: allowedOutputs, tokenizer: tokenizer, maxNewTokens: maxNewTokens)
             let generation = try context.generateGuided(
@@ -345,28 +407,12 @@ struct PolishCommand {
                 output: output,
                 ms: Double(end - start) / 1_000_000,
                 prompt: prompt,
-                generation: Qwen3Generation(
-                    tokens: generation.tokens,
-                    decisions: [],
-                    prefillMs: generation.prefillMs,
-                    decodeMs: generation.decodeMs,
-                    evaluations: generation.evaluations,
-                    drafted: 0,
-                    accepted: 0
-                ),
+                generation: Qwen3Generation(guided: generation),
                 guided: PolishGuidedRun(
-                    candidate: generation.candidate, completions: completions, steps: generation.steps)
+                    candidate: generation.candidate, completions: completions, steps: generation.steps),
+                isChat: chat != nil
             )
         }
-    }
-
-    /// The harness's trim: the six ASCII whitespace bytes `" \t\n\r\f\v"`, at both ends.
-    static func trimmed(_ bytes: [UInt8]) -> ArraySlice<UInt8> {
-        let whitespace: Set<UInt8> = [0x20, 0x09, 0x0A, 0x0D, 0x0C, 0x0B]
-        guard let first = bytes.firstIndex(where: { !whitespace.contains($0) }),
-            let last = bytes.lastIndex(where: { !whitespace.contains($0) })
-        else { return [] }
-        return bytes[first...last]
     }
 
     // MARK: Process measurements
@@ -398,7 +444,7 @@ struct PolishCommand {
         return round1(Double(info.ledger_phys_footprint_peak) / 1_048_576)
     }
 
-    private static func computeDevice(backend: String) -> String {
+    private func computeDevice(backend: String) -> String {
         let description = ggml_backend_dev_by_name(backend).map { String(cString: ggml_backend_dev_description($0)) }
         let device = description.map { "\(backend) (\($0))" } ?? backend
         return "\(device): weights, F16 KV cache (\(contextLength) cells) and every supported graph op"
@@ -463,6 +509,10 @@ struct PolishResult {
     var generation: Qwen3Generation
     var guided: PolishGuidedRun? = nil
     var hintEncodingMs: Double? = nil
+    var isChat = false
+
+    /// Omit the field in raw mode to preserve the established row and pipe schemas.
+    var reusedTokens: Int? { isChat ? generation.reusedTokens : nil }
 }
 
 /// One `rows.jsonl` line, the lab harness's schema: the first repetition's output and token counts, and the
@@ -475,6 +525,7 @@ struct PolishRow: Encodable {
     var ms: Double
     var msAll: [Double]
     var promptTokens: Int
+    var reusedTokens: Int?
     var outputTokens: Int
     var prefillMs: Double
     var decodeMs: Double
@@ -484,6 +535,10 @@ struct PolishRow: Encodable {
     var overriddenSteps: Int?
     var minMargin: Double?
     var hint: PolishHintRow?
+    /// Chat rows only: `accepted`, or the `PolishGuard` refusal that keeps the source text.
+    var guardVerdict: String?
+    /// What triggered a refusal: `+` text the output gained, `-` text it lost. Absent when accepted.
+    var guardCause: String?
 
     init(id: String, runs: [PolishResult]) {
         self.id = id
@@ -491,6 +546,7 @@ struct PolishRow: Encodable {
         ms = PolishStatistics.median(runs.map(\.ms))
         msAll = runs.map(\.ms)
         promptTokens = runs[0].prompt.count
+        reusedTokens = runs[0].reusedTokens
         outputTokens = runs[0].generation.tokens.count
         prefillMs = PolishStatistics.median(runs.map(\.generation.prefillMs))
         decodeMs = PolishStatistics.median(runs.map(\.generation.decodeMs))
@@ -512,12 +568,15 @@ struct PolishRow: Encodable {
         case id, output, ms, candidate, candidates, hint
         case msAll = "ms_all"
         case promptTokens = "prompt_tokens"
+        case reusedTokens = "reused_tokens"
         case outputTokens = "output_tokens"
         case prefillMs = "prefill_ms"
         case decodeMs = "decode_ms"
         case guidedSteps = "guided_steps"
         case overriddenSteps = "overridden_steps"
         case minMargin = "min_margin"
+        case guardVerdict = "guard"
+        case guardCause = "guard_cause"
     }
 }
 
@@ -681,10 +740,12 @@ struct PolishNotes: Encodable {
     /// `--guided` only; absent from unguided summaries.
     var guided: PolishGuidedNotes? = nil
     var draftTextBatch: Int32? = nil
+    var prefixReuse: Bool? = nil
 
     enum CodingKeys: String, CodingKey {
         case prompt, cases, reps, ubatch, warmup, guided
         case draftTextBatch = "draft_text_m"
+        case prefixReuse = "prefix_reuse"
         case maxNewTokens = "max_new_tokens"
         case ngramN = "ngram_n"
         case ngramM = "ngram_m"
@@ -712,6 +773,7 @@ struct PolishNotes: Encodable {
         try container.encode(warmup, forKey: .warmup)
         try container.encodeIfPresent(guided, forKey: .guided)
         try container.encodeIfPresent(draftTextBatch, forKey: .draftTextBatch)
+        try container.encodeIfPresent(prefixReuse, forKey: .prefixReuse)
     }
 }
 

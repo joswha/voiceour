@@ -1,3 +1,4 @@
+import Combine
 import Dispatch
 import Foundation
 import Testing
@@ -504,6 +505,272 @@ struct DictationCoordinatorTests {
         #expect(inserter.insertedTarget == latestTarget)
         #expect(coordinator.lastOutcome == .pasteAttempted)
     }
+
+    // MARK: Local polish
+
+    private static let raw = "Can you um basically check the quiet room for the meeting"
+    private static let deterministic = "Can you basically check the quiet room for the meeting"
+    private static let polished = "Can you check the quiet room for the meeting?"
+
+    @Test(arguments: [false, true])
+    func polishChangesOnlyTheDeliveredWordsAndFirstCheckpointMetadata(_ enabled: Bool) async throws {
+        let history = temporarySessionStore()
+        defer { try? FileManager.default.removeItem(at: history.directory) }
+        let writer = SessionSnapshotWriterSpy()
+        let inserter = CapturingInserter()
+        let polisher = enabled ? ScriptedPolisher(.success(Self.polished)) : nil
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .text(Self.raw)),
+            polisher: polisher,
+            inserter: inserter,
+            settings: VoiceCore.Settings(glossary: [], hasCompletedFirstRun: true, memoryEnabled: true),
+            recentSessionStore: history.store,
+            dictationStatsStore: DictationStatsStore(url: history.directory.appendingPathComponent("activity.json")),
+            recentSessionSnapshotSave: { try writer.save(store: $0, sessions: $1) },
+            runtimeOverride: DictationRuntime(
+                now: { Date(timeIntervalSince1970: 1_700_000_000) }, makeUUID: { UUID() },
+                sleep: DictationRuntime.live.sleep
+            )
+        )
+        var states: [SessionState] = []
+        let subscription = coordinator.statePublisher.sink { states.append($0) }
+        defer { subscription.cancel() }
+
+        await driveUtterance(coordinator)
+        await waitUntil { coordinator.state == .idle }
+        #expect(
+            states == [
+                .idle, .checkingPermissions, .recording, .finalizingAudio, .transcribing, .cleaning, .readyToInsert,
+                .pasteAttempted, .idle,
+            ])
+        if let polisher {
+            #expect(polisher.requests.map(\.text) == [Self.deterministic])
+            #expect(polisher.requests.map(\.timeoutMs) == [2_150])
+        }
+        let delivered = enabled ? Self.polished : Self.deterministic
+        let record =
+            enabled
+            ? PolishRecord(
+                outcome: .applied, model: "local.gguf", promptVersion: "v1", ms: 0, source: Self.deterministic)
+            : nil
+        #expect(inserter.insertedText == delivered)
+        #expect(coordinator.lastTranscript == delivered)
+        #expect(coordinator.memoryEntries.first?.text == delivered)
+        #expect(coordinator.dictationStats.totalWords == (enabled ? 9 : 10))
+        #expect(writer.snapshotCount == 2)
+        let first = try #require(writer.snapshots.first?.first)
+        #expect(first.outcome == nil)
+        #expect(first.text == delivered)
+        #expect(first.rawTranscript == Self.raw)
+        #expect(first.polish == record)
+        let saved = try #require(try history.store.load().first)
+        #expect(saved.outcome?.disposition == .pasteAttempted)
+        #expect(saved.text == delivered)
+        #expect(saved.rawTranscript == Self.raw)
+        #expect(saved.polish == record)
+    }
+
+    @Test(arguments: [
+        ("Can you basically check the quiet room for the meeting", PolishRecord.Outcome.unchanged),
+        ("Can you check the room for the meeting?", .refused),
+    ])
+    func unchangedOrGlossaryDamagingPolishKeepsTheDeterministicText(
+        _ candidate: String, _ outcome: PolishRecord.Outcome
+    ) async throws {
+        let room = ProtectedTerm(canonical: "quiet room", spokenAliases: [], source: .explicitCorrection)
+        let result = try await processTranscript(
+            Self.raw, glossary: [room], polisher: ScriptedPolisher(.success(candidate))
+        )
+        #expect(result.insertedText == Self.deterministic)
+        #expect(result.text == Self.deterministic)
+        #expect(result.session.text == Self.deterministic)
+        let record = try #require(result.session.polish)
+        #expect(record.outcome == outcome)
+        #expect(record.refusal == (outcome == .refused ? .glossary : nil))
+        #expect(record.model == "local.gguf")
+        #expect(record.promptVersion == "v1")
+        #expect(record.ms != nil)
+        #expect(record.source == nil)
+        #expect(record.failure == nil)
+    }
+
+    @Test(arguments: [
+        (SidecarASRClientError.unexpectedMessage("unexpected reply"), "error"),
+        (.timeout, "timeout"),
+        (.protocolError(ASRErrorMessage(code: .timeout, requestId: nil, detail: nil)), "timeout"),
+        (.protocolError(ASRErrorMessage(code: .modelNotInstalled, requestId: nil, detail: nil)), "unavailable"),
+    ])
+    func polishErrorsDoNotFailTheDictation(_ error: SidecarASRClientError, _ category: String) async throws {
+        let result = try await processTranscript(Self.raw, glossary: [], polisher: ScriptedPolisher(.failure(error)))
+        #expect(result.insertedText == Self.deterministic)
+        #expect(result.text == Self.deterministic)
+        #expect(result.session.text == Self.deterministic)
+        let record = try #require(result.session.polish)
+        #expect(record.outcome == .failed)
+        #expect(record.failure == category)
+        #expect(record.ms != nil)
+        #expect(record.source == nil)
+        #expect(record.refusal == nil)
+    }
+
+    @Test(arguments: [
+        ("Can you please check the quiet room for the meeting", false),
+        ("Can you check the room?", true),
+        ("O comitê comprou um carro e disse que a capital mudou.", true),
+    ])
+    func polishRequiresCleanupAndEligibleEnglish(_ text: String, _ cleanup: Bool) async throws {
+        let polisher = ScriptedPolisher(.success(Self.polished))
+        let result = try await processTranscript(text, glossary: [], polisher: polisher, cleanupEnabled: cleanup)
+        #expect(polisher.requests.isEmpty)
+        #expect(result.insertedText == text)
+        #expect(result.session.polish == nil)
+    }
+
+    @Test(arguments: [
+        (CaptureIntent.note, "Can you check the quiet room for the meeting?"),
+        (.deliver, "Note to self, can you check the quiet room for the meeting?"),
+    ])
+    func neitherKindOfNoteCallsPolish(_ intent: CaptureIntent, _ text: String) async {
+        let polisher = ScriptedPolisher(.success("unused"))
+        let inserter = CapturingInserter()
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .text(text)), polisher: polisher, inserter: inserter,
+            settings: VoiceCore.Settings(glossary: [], hasCompletedFirstRun: true)
+        )
+        await driveUtterance(coordinator, intent: intent)
+        #expect(polisher.requests.isEmpty)
+        #expect(inserter.insertionCount == 0)
+        #expect(coordinator.recentSessions.isEmpty)
+        #expect(coordinator.memoryEntries.first?.text == Self.polished)
+    }
+
+    @Test func aSecureFieldAtTheEndOfTranscriptionSkipsPolishAndHistory() async {
+        let gate = TestGate()
+        let tracker = MutableTracker(snapshot: FakeTracker().snapshot())
+        let polisher = ScriptedPolisher(.success(Self.polished))
+        let inserter = CapturingInserter()
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .gatedText(gate, Self.raw)), polisher: polisher, tracker: tracker,
+            inserter: inserter,
+            settings: VoiceCore.Settings(glossary: [], hasCompletedFirstRun: true)
+        )
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+        coordinator.stopAndProcess()
+        await waitUntil { coordinator.state == .transcribing }
+        tracker.setSnapshot(FakeTracker(safety: .secure).snapshot())
+        gate.fire()
+        await waitUntil { !coordinator.isProcessingInFlight }
+        #expect(polisher.requests.isEmpty)
+        #expect(inserter.insertedText == Self.deterministic)
+        #expect(coordinator.recentSessions.isEmpty)
+    }
+
+    @Test func escapeEndsASessionWhileThePolishTargetCheckStalls() async {
+        let gate = TestGate()
+        let tracker = StallingTracker()
+        let polisher = ScriptedPolisher(.success(Self.polished))
+        let inserter = CapturingInserter()
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .gatedText(gate, Self.raw)), polisher: polisher, tracker: tracker,
+            inserter: inserter,
+            settings: VoiceCore.Settings(glossary: [], hasCompletedFirstRun: true)
+        )
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+        coordinator.stopAndProcess()
+        await waitUntil { coordinator.state == .transcribing }
+        tracker.stallNextSnapshot()
+        gate.fire()
+        await waitUntil { tracker.hasStalled }
+        coordinator.cancel()
+        #expect(coordinator.state == .cancelled)
+        tracker.resume()
+        await waitUntil { !coordinator.isProcessingInFlight && coordinator.state == .idle }
+        #expect(polisher.requests.isEmpty)
+        #expect(inserter.insertionCount == 0)
+        #expect(coordinator.recentSessions.isEmpty)
+    }
+
+    @Test(arguments: [false, true])
+    func polishWaitsInCleaningBeforeTheDeliverySnapshotUnlessCancelled(_ cancel: Bool) async {
+        let gate = TestGate()
+        let tracker = MutableTracker(snapshot: FakeTracker().snapshot())
+        let polisher = ScriptedPolisher(.success(Self.polished), gate: gate)
+        let inserter = CapturingInserter()
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .text(Self.raw)), polisher: polisher, tracker: tracker, inserter: inserter,
+            settings: VoiceCore.Settings(glossary: [], hasCompletedFirstRun: true)
+        )
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+        coordinator.stopAndProcess()
+        await waitUntil { !polisher.requests.isEmpty }
+        #expect(coordinator.state == .cleaning)
+        let latest = FakeTracker(safety: .secure).snapshot()
+        tracker.setSnapshot(latest)
+        if cancel {
+            coordinator.cancel()
+            #expect(coordinator.state == .cancelled)
+        }
+        gate.fire()
+        await waitUntil { !coordinator.isProcessingInFlight && coordinator.state == .idle }
+        #expect(coordinator.recentSessions.isEmpty)
+        #expect(coordinator.lastFailure == nil)
+        if cancel {
+            #expect(inserter.insertionCount == 0)
+            #expect(coordinator.lastTranscript.isEmpty)
+            #expect(coordinator.lastOutcome == nil)
+        } else {
+            #expect(inserter.insertedTarget == latest)
+            #expect(inserter.insertedText == Self.deterministic)
+        }
+    }
+
+    @Test func aPolisherCancellationIsNotADeliveryFallback() async {
+        let inserter = CapturingInserter()
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .text(Self.raw)), polisher: ScriptedPolisher(.failure(CancellationError())),
+            inserter: inserter, settings: VoiceCore.Settings(glossary: [], hasCompletedFirstRun: true)
+        )
+        var states: [SessionState] = []
+        let subscription = coordinator.statePublisher.sink { states.append($0) }
+        defer { subscription.cancel() }
+        await driveUtterance(coordinator)
+        await waitUntil { coordinator.state == .idle }
+        #expect(Array(states.suffix(3)) == [.cleaning, .cancelled, .idle])
+        #expect(inserter.insertionCount == 0)
+        #expect(coordinator.recentSessions.isEmpty)
+        #expect(coordinator.lastFailure == nil)
+    }
+
+    @Test func aRewriteCannotTurnADictationIntoANote() async throws {
+        let candidate = "Note to self, can you check the quiet room for the meeting?"
+        let result = try await processTranscript(
+            "Well, note to self, can you check the quiet room for the meeting?", glossary: [],
+            polisher: ScriptedPolisher(.success(candidate))
+        )
+        #expect(result.insertedText == candidate)
+        #expect(result.session.polish?.outcome == .applied)
+    }
+
+    @Test func suggestionsStillUseTheWordsHeardBeforePolish() async {
+        let term = ProtectedTerm(canonical: "kubectl", spokenAliases: ["cube cuddle"])
+        let text = "Run cube cuttle now. Scratch that. We can check the result after the meeting."
+        let candidate = "We can check the result after the meeting."
+        let coordinator = makeCoordinator(
+            asr: FakeASR(behavior: .text(text)), polisher: ScriptedPolisher(.success(candidate)),
+            tracker: FakeTracker(safety: .terminal),
+            settings: VoiceCore.Settings(glossary: [term], hasCompletedFirstRun: true)
+        )
+        await driveUtterance(coordinator)
+        await coordinator.suggestionTask?.value
+        #expect(coordinator.recentSessions.first?.polish?.outcome == .applied)
+        #expect(coordinator.lastTranscript == candidate)
+        #expect(coordinator.pendingSuggestions.contains { $0.canonical == "kubectl" })
+    }
+
+    // MARK: Vocabulary
 
     @Test func eligibleTaughtTermRepairsBeforePersistenceAndInsertion() async throws {
         let result = try await processTranscript(
@@ -2887,18 +3154,22 @@ struct DictationCoordinatorTests {
 
     private func processTranscript(
         _ rawTranscript: String,
-        glossary: [ProtectedTerm]
+        glossary: [ProtectedTerm],
+        polisher: (any TranscriptPolishing)? = nil,
+        cleanupEnabled: Bool = true
     ) async throws -> (text: String, insertedText: String?, session: RecentSession) {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("voiceour-repair-pipeline-tests-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
 
         var settings = VoiceCore.Settings()
+        settings.cleanupEnabled = cleanupEnabled
         settings.glossary = glossary
         settings.hasCompletedFirstRun = true
         let inserter = CapturingInserter()
         let coordinator = makeCoordinator(
             asr: FakeASR(behavior: .text(rawTranscript)),
+            polisher: polisher,
             inserter: inserter,
             settings: settings,
             settingsStore: temporarySettingsStore(),
@@ -2915,6 +3186,7 @@ struct DictationCoordinatorTests {
     private func makeCoordinator(
         recorder: AudioRecording = FakeRecorder(),
         asr: ASRClienting = FakeASR(behavior: .text("unused")),
+        polisher: (any TranscriptPolishing)? = nil,
         tracker: TargetTracking = FakeTracker(),
         inserter: TextInserting = FakeInserter(outcome: .pasteAttempted),
         permissions: PermissionsChecking = FakePermissions(),
@@ -2963,6 +3235,7 @@ struct DictationCoordinatorTests {
             recentSessionSnapshotSave: recentSessionSnapshotSave,
             audioMuter: audioMuter,
             sessionCues: sessionCues,
+            polisher: polisher,
             temporaryAudioRemover: temporaryAudioRemover,
             runtimeOverride: runtimeOverride
         )
@@ -3010,8 +3283,8 @@ struct DictationCoordinatorTests {
         )
     }
 
-    private func driveUtterance(_ coordinator: DictationCoordinator) async {
-        coordinator.start()
+    private func driveUtterance(_ coordinator: DictationCoordinator, intent: CaptureIntent = .deliver) async {
+        coordinator.start(intent: intent)
         await waitUntil { coordinator.state == .recording }
         coordinator.stopAndProcess()
         await waitUntil { !coordinator.isProcessingInFlight }
@@ -3444,6 +3717,40 @@ private final class MutableTracker: TargetTracking, @unchecked Sendable {
     func stillMatches(_ snap: TargetSnapshot) -> Bool {
         lock.withLock { currentSnapshot == snap }
     }
+}
+
+// `lock` protects the stall flags; `release` ends a stalled snapshot.
+private final class StallingTracker: TargetTracking, @unchecked Sendable {
+    private let lock = NSLock()
+    private let release = DispatchSemaphore(value: 0)
+    private var armed = false
+    private var stalled = false
+
+    var hasStalled: Bool {
+        lock.withLock { stalled }
+    }
+
+    /// The next `snapshot()` blocks its thread, as an unresponsive app's Accessibility
+    /// reply would, until `resume()` or three seconds pass.
+    func stallNextSnapshot() {
+        lock.withLock { armed = true }
+    }
+
+    func resume() {
+        release.signal()
+    }
+
+    func snapshot() -> TargetSnapshot {
+        let stall: Bool = lock.withLock {
+            defer { armed = false }
+            if armed { stalled = true }
+            return armed
+        }
+        if stall { _ = release.wait(timeout: .now() + 3) }
+        return FakeTracker().snapshot()
+    }
+
+    func stillMatches(_ snap: TargetSnapshot) -> Bool { true }
 }
 
 // `lock` protects insertion evidence.

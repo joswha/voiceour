@@ -11,6 +11,12 @@ enum PolishPipe {
         let ms: Double
         let drafted: Int
         let accepted: Int
+        let reusedTokens: Int?
+
+        enum CodingKeys: String, CodingKey {
+            case id, output, ms, drafted, accepted
+            case reusedTokens = "reused_tokens"
+        }
     }
 
     static func serve(
@@ -36,7 +42,8 @@ enum PolishPipe {
             let result = try process(request)
             let reply = Reply(
                 id: request.id, output: result.output, ms: result.ms,
-                drafted: result.generation.drafted, accepted: result.generation.accepted)
+                drafted: result.generation.drafted, accepted: result.generation.accepted,
+                reusedTokens: result.reusedTokens)
             var data = try encoder.encode(reply)
             data.append(0x0A)
             try output.write(contentsOf: data)

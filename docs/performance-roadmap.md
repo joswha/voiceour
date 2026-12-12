@@ -7,7 +7,7 @@ Measurements were taken on an Apple M4 Pro (10 performance + 4 efficiency cores,
 - runtime: Swift `voiceour-asr` with vendored ggml and the Granite port (`CGranite`), Metal, and Accelerate
 - model: the pinned Granite Speech 5 TurboCTC Q8_0 GGUF; [README.md](../README.md#model-and-network-contract) owns its id, revision, file and digest
 - decode: greedy CTC in the persistent sidecar
-- after ASR: deterministic cleanup, glossary canonicalization, and glossary-driven vocabulary repair only
+- after ASR: the four [deterministic text stages](text-pipeline.md#text-pipeline); the optional [local polish prototype](text-pipeline.md#polish) runs separately and is not part of these timings
 
 ## Recognizer measurements
 

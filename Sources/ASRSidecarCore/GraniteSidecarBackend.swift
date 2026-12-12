@@ -48,7 +48,7 @@ private final class GraniteSpotTables {
 /// single re-acquisition, idle unload, cancellation and fatal-failure semantics, over a single
 /// artifact. It never prunes: its cache holds one artifact and nothing beside it is its business.
 ///
-/// State shared by the reader thread (`health`), decode queue (`transcribe`) and preload thread
+/// State shared by the reader thread (`health`), decode queue (`transcribe`, `polish`) and preload thread
 /// (`warmUp`) lives behind `stateLock`. `decodeLock` serializes the whole lifetime of a
 /// borrowed context, from load through spotting, with idle release and teardown.
 public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPreloading, @unchecked Sendable {
@@ -57,6 +57,15 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
     private let cache: ModelCache
     private let log: (String) -> Void
     private let contextFactory: (String) throws -> any GraniteRuntimeContext
+    private let polishModelPath: String?
+    private let polishPromptPath: String?
+    private let polishContextFactory: (String, PolishPrompt) throws -> any PolishRuntimeContext
+
+    private struct LoadedPolish {
+        let runtime: any PolishRuntimeContext
+        let model: String
+        let version: String
+    }
 
     private let stateLock = NSLock()
     /// Never held by health, or over the preload download. Loading and freeing a context
@@ -65,6 +74,7 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
     /// Guarded by `decodeLock`. Rebuilt when the loaded context changes.
     private var spotTables: GraniteSpotTables?
     private var context: (any GraniteRuntimeContext)?
+    private var polishContext: LoadedPolish?
     private var loadMs = 0
     private var loadFailed = false
     /// 0...1 while `warmUp` is acquiring the artifact; nil at every other moment.
@@ -89,16 +99,22 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
     /// Samples of silence the preload decodes once, so the first dictation does not pay the
     /// process's Metal pipeline materialisation.
     static let warmUpSampleCount = 8_000
+    /// What the preload polishes once, so the first request reuses the prompt prefix and warm decode graphs.
+    static let polishWarmUpText = "Hello there."
 
     public convenience init(
         cache: ModelCache,
         log: @escaping (String) -> Void,
-        idleUnloadMs: Int = 1_800_000
+        idleUnloadMs: Int = 1_800_000,
+        polishModelPath: String? = nil,
+        polishPromptPath: String? = nil
     ) {
         self.init(
             cache: cache,
             log: log,
             idleUnloadMs: idleUnloadMs,
+            polishModelPath: polishModelPath,
+            polishPromptPath: polishPromptPath,
             contextFactory: { try GraniteContext(modelPath: $0) }
         )
     }
@@ -107,12 +123,19 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         cache: ModelCache,
         log: @escaping (String) -> Void,
         idleUnloadMs: Int,
+        polishModelPath: String? = nil,
+        polishPromptPath: String? = nil,
+        polishContextFactory: @escaping (String, PolishPrompt) throws -> any PolishRuntimeContext =
+            Qwen3PolishContext.init,
         contextFactory: @escaping (String) throws -> any GraniteRuntimeContext
     ) {
         self.cache = cache
         self.log = log
         self.idleUnloadMs = idleUnloadMs
         self.contextFactory = contextFactory
+        self.polishModelPath = polishModelPath.flatMap { $0.hasPrefix("/") ? $0 : nil }
+        self.polishPromptPath = polishPromptPath
+        self.polishContextFactory = polishContextFactory
     }
 
     public func startupStatus() -> BackendStatus {
@@ -171,24 +194,42 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         withState { $0.downloadFraction = nil }
         guard !isShuttingDown() else { return }
         try decodeLock.withLock {
-            // A request may have won the race and already exercised the graph.
-            guard !isShuttingDown(), currentContext() == nil else { return }
-            let loaded: any GraniteRuntimeContext
-            do {
-                loaded = try loadContext()
-            } catch {
-                withState { $0.lastAcquisitionError = Self.acquisitionFailure(for: error) }
-                throw error
-            }
-            defer { scheduleIdleUnload() }
             guard !isShuttingDown() else { return }
-            // The throwaway decode is an optimization, not an acquisition failure.
-            _ = try decode(
-                loaded,
-                samples: [Float](repeating: 0, count: Self.warmUpSampleCount),
-                isCancelled: { false }
-            )
+            // A request may have won the race and already exercised Granite. It does not
+            // remove the need to preload a configured polish model.
+            if currentContext() == nil {
+                try warmGranite(isShuttingDown: isShuttingDown)
+            }
+            guard let polishModelPath, polishContext == nil, !isShuttingDown() else { return }
+            do {
+                _ = try loadPolishContext(polishModelPath) { runtime in
+                    let prompt = runtime.render(Self.polishWarmUpText)
+                    _ = try runtime.generate(prompt: prompt.tokens, maxNewTokens: 8, isCancelled: isShuttingDown)
+                }
+                scheduleIdleUnload()
+            } catch {
+                // A bad development override must not latch a Granite acquisition failure.
+                log("VOICEOUR_PRELOAD polish load or prime failed; retrying on first use")
+            }
         }
+    }
+
+    private func warmGranite(isShuttingDown: () -> Bool) throws {
+        let loaded: any GraniteRuntimeContext
+        do {
+            loaded = try loadContext()
+        } catch {
+            withState { $0.lastAcquisitionError = Self.acquisitionFailure(for: error) }
+            throw error
+        }
+        defer { scheduleIdleUnload() }
+        guard !isShuttingDown() else { return }
+        // The throwaway decode is an optimization, not an acquisition failure.
+        _ = try decode(
+            loaded,
+            samples: [Float](repeating: 0, count: Self.warmUpSampleCount),
+            isCancelled: { false }
+        )
     }
 
     /// The wire shape of an acquisition failure. `ModelCacheError` carries its own code so the
@@ -218,10 +259,101 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         idleTimer = nil
         spotTables = nil
         stateLock.lock()
-        let released = context
+        let released = (context, polishContext)
         context = nil
+        polishContext = nil
         stateLock.unlock()
         withExtendedLifetime(released) {}
+    }
+
+    // MARK: - Optional local polish
+
+    /// Called under `decodeLock`. The override is read once per load, off the reader thread.
+    private func loadPolishContext(
+        _ path: String, prime: ((any PolishRuntimeContext) throws -> Void)? = nil
+    ) throws -> LoadedPolish {
+        if let polishContext { return polishContext }
+        let prompt: PolishPrompt
+        if let polishPromptPath, !polishPromptPath.isEmpty {
+            prompt = try .load(URL(fileURLWithPath: polishPromptPath))
+        } else {
+            prompt = .builtin
+        }
+        let loaded = LoadedPolish(
+            runtime: try polishContextFactory(path, prompt),
+            model: URL(fileURLWithPath: path).lastPathComponent, version: prompt.version)
+        // A failed graph can permanently poison this runtime. Prime before publishing it so
+        // a throw releases it under decodeLock, without ever holding stateLock for teardown.
+        try prime?(loaded.runtime)
+        withState { $0.polishContext = loaded }
+        return loaded
+    }
+
+    public func polish(
+        _ request: ASRPolishRequest,
+        isCancelled: @escaping @Sendable () -> Bool
+    ) -> SidecarTerminal {
+        let started = DispatchTime.now()
+        if isCancelled() { return .cancelled }
+        guard let polishModelPath else {
+            return .failure(code: .modelNotInstalled, detail: nil, fatal: false)
+        }
+        guard request.text.count <= PolishPolicy.maximumCharacters, !request.text.allSatisfy(\.isWhitespace) else {
+            return .failure(code: .invalidRequest, detail: nil, fatal: false)
+        }
+
+        // The budget includes waiting for model ownership and any cold load. Qwen3 polls this
+        // same deadline before each graph. Check again after the final graph, which cannot abort.
+        func interruption() -> SidecarTerminal? {
+            if isCancelled() { return .cancelled }
+            if Self.elapsedMs(from: started, to: .now()) >= request.timeoutMs {
+                return .failure(code: .timeout, detail: nil, fatal: false)
+            }
+            return nil
+        }
+
+        // Preload can own the device for seconds. Never wait that long to observe a stop,
+        // and keep the deadline monotonic rather than relying on a wall-clock lock timeout.
+        while !decodeLock.try() {
+            if let terminal = interruption() { return terminal }
+            Thread.sleep(forTimeInterval: 0.005)
+        }
+        defer { decodeLock.unlock() }
+        if let terminal = interruption() { return terminal }
+        let loaded: LoadedPolish
+        let loadStart = DispatchTime.now()
+        do {
+            loaded = try loadPolishContext(polishModelPath)
+        } catch {
+            return interruption() ?? .failure(code: .modelLoadFailed, detail: nil, fatal: false)
+        }
+        defer { scheduleIdleUnload() }
+        if let terminal = interruption() { return terminal }
+        let inferenceStart = DispatchTime.now()
+        let prompt = loaded.runtime.render(request.text)
+        let remaining = Qwen3PolishContext.cells - prompt.tokens.count
+        guard remaining > 0 else {
+            return .failure(code: .invalidRequest, detail: nil, fatal: false)
+        }
+        let limit = min(remaining, prompt.inputCount * 3 / 2 + 64)
+        do {
+            let text = try loaded.runtime.generate(prompt: prompt.tokens, maxNewTokens: Int32(limit)) {
+                interruption() != nil
+            }
+            if let terminal = interruption() { return terminal }
+            let load = Self.elapsedMs(from: loadStart, to: inferenceStart)
+            let inference = Self.elapsedMs(from: inferenceStart, to: .now())
+            return .polished(
+                text: text, model: loaded.model, promptVersion: loaded.version,
+                timings: ASRTimings(load: load, inference: inference, total: load + inference))
+        } catch Qwen3ContextError.cancelled {
+            return interruption() ?? .cancelled
+        } catch Qwen3ContextError.invalidArgument {
+            return .failure(code: .invalidRequest, detail: nil, fatal: false)
+        } catch {
+            // A failed native graph can poison the same device used by Granite.
+            return .failure(code: .inferenceFailed, detail: nil, fatal: true)
+        }
     }
 
     public func transcribe(
@@ -429,7 +561,7 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
 
     func shouldUnloadNow(now: DispatchTime) -> Bool {
         stateLock.lock()
-        let loaded = context != nil
+        let loaded = context != nil || polishContext != nil
         let idleMs = Self.elapsedMs(from: lastDecodeEndedAt, to: now)
         stateLock.unlock()
         return Self.isIdleUnloadDue(idleUnloadMs: idleUnloadMs, contextLoaded: loaded, idleMs: idleMs)
@@ -440,7 +572,7 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         return Int((end.uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000)
     }
 
-    /// One deadline per loaded model. Reusing the source moves the deadline on each
+    /// One deadline shared by both models. Reusing the source moves it on each
     /// decode without waking a resting process periodically.
     private func scheduleIdleUnload() {
         guard idleUnloadMs > 0 else { return }

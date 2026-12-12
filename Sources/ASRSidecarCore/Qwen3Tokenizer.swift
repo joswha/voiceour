@@ -11,7 +11,7 @@ import Foundation
 /// are matched in the text, leftmost and longest first; control tokens such as `<|endoftext|>` are ordinary text,
 /// as the reference tokenizer encodes them with `encode_special_tokens`. llama.cpp skips the NFC step for this
 /// GGUF, so the two differ only on text that NFC changes.
-struct Qwen3Tokenizer: Sendable {
+package struct Qwen3Tokenizer: Sendable {
     /// `tokenizer.ggml.token_type` numbering.
     enum Kind: Int32, Sendable {
         case normal = 1
@@ -39,6 +39,8 @@ struct Qwen3Tokenizer: Sendable {
         case malformedMerge(rank: Int)
         /// A byte without its single-character byte-level piece.
         case missingBytePiece(UInt8)
+        case emptyUserDefinedPiece(id: Int32)
+        case duplicateControlPiece(id: Int32)
     }
 
     private struct MergeEntry {
@@ -52,6 +54,8 @@ struct Qwen3Tokenizer: Sendable {
     private let userTokens: [(bytes: [UInt8], id: Int32)]
     /// What each id decodes to; ids without an entry decode to nothing.
     private let decoded: [Int32: [UInt8]]
+    /// Control pieces are looked up explicitly by the ChatML renderer, never matched in user text.
+    let controlIds: [String: Int32]
 
     /// `tokens` may be a subset of the vocabulary and `merges` a subset of the merge list, as long as the subsets
     /// hold every piece and merge the encoded texts reach: ranks keep the full list's order.
@@ -61,6 +65,7 @@ struct Qwen3Tokenizer: Sendable {
         var decoded: [Int32: [UInt8]] = [:]
         decoded.reserveCapacity(tokens.count)
         var userTokens: [(bytes: [UInt8], id: Int32)] = []
+        var controlIds: [String: Int32] = [:]
         for token in tokens {
             if ids[token.piece] == nil {
                 ids[token.piece] = token.id
@@ -69,9 +74,17 @@ struct Qwen3Tokenizer: Sendable {
             case .normal:
                 decoded[token.id] = Self.bytes(ofPiece: token.piece)
             case .userDefined:
-                decoded[token.id] = Array(token.piece.utf8)
-                userTokens.append((Array(token.piece.utf8), token.id))
-            case .unknown, .control, .unused, .byte:
+                // A matching added token must always advance the input cursor.
+                guard !token.piece.isEmpty else { throw BuildError.emptyUserDefinedPiece(id: token.id) }
+                let bytes = Array(token.piece.utf8)
+                decoded[token.id] = bytes
+                userTokens.append((bytes, token.id))
+            case .control:
+                // ids keeps the first spelling. Replacing a control id here would let that
+                // first id pass the byte-piece and merge checks below as ordinary text.
+                guard controlIds[token.piece] == nil else { throw BuildError.duplicateControlPiece(id: token.id) }
+                controlIds[token.piece] = token.id
+            case .unknown, .unused, .byte:
                 break
             }
         }
@@ -79,7 +92,8 @@ struct Qwen3Tokenizer: Sendable {
         var byteIds: [Int32] = []
         byteIds.reserveCapacity(256)
         for byte in 0...255 {
-            guard let id = ids[String(Character(Self.byteScalars[byte]))] else {
+            let piece = String(Character(Self.byteScalars[byte]))
+            guard let id = ids[piece], controlIds[piece] != id else {
                 throw BuildError.missingBytePiece(UInt8(byte))
             }
             byteIds.append(id)
@@ -96,6 +110,8 @@ struct Qwen3Tokenizer: Sendable {
             else {
                 throw BuildError.malformedMerge(rank: merge.rank)
             }
+            // A control piece in the vocabulary cannot be produced even by a matching BPE merge.
+            if controlIds[left + right] == result { continue }
             let key = Self.key(leftId, rightId)
             if let existing = table[key], existing.rank <= rank { continue }
             table[key] = MergeEntry(rank: rank, result: result)
@@ -105,12 +121,13 @@ struct Qwen3Tokenizer: Sendable {
         self.merges = table
         self.userTokens = userTokens.sorted { $0.bytes.count > $1.bytes.count }
         self.decoded = decoded
+        self.controlIds = controlIds
     }
 
     // MARK: Encoding
 
     /// The ids of `text`.
-    func encode(_ text: String) -> [Int32] {
+    package func encode(_ text: String) -> [Int32] {
         let bytes = Array(text.utf8)
         var ids: [Int32] = []
         var spanStart = 0
@@ -164,7 +181,7 @@ struct Qwen3Tokenizer: Sendable {
 
     /// The bytes `ids` decode to: normal tokens through the inverse byte map, user-defined tokens as written,
     /// control, unknown, unused and byte tokens as nothing. May hold partial UTF-8 at the ends.
-    func decodeBytes(_ ids: some Sequence<Int32>) -> [UInt8] {
+    package func decodeBytes(_ ids: some Sequence<Int32>) -> [UInt8] {
         var bytes: [UInt8] = []
         for id in ids {
             if let piece = decoded[id] {
@@ -174,6 +191,15 @@ struct Qwen3Tokenizer: Sendable {
         return bytes
     }
 
+    /// The harness's trim: the six ASCII whitespace bytes `" \t\n\r\f\v"`, at both ends.
+    package static func trimmed(_ bytes: [UInt8]) -> ArraySlice<UInt8> {
+        let whitespace: Set<UInt8> = [0x20, 0x09, 0x0A, 0x0D, 0x0C, 0x0B]
+        guard let first = bytes.firstIndex(where: { !whitespace.contains($0) }),
+            let last = bytes.lastIndex(where: { !whitespace.contains($0) })
+        else { return [] }
+        return bytes[first...last]
+    }
+
     /// `decodeBytes` as text, malformed UTF-8 replaced.
     func decode(_ ids: some Sequence<Int32>) -> String {
         String(decoding: decodeBytes(ids), as: UTF8.self)
@@ -181,7 +207,7 @@ struct Qwen3Tokenizer: Sendable {
 
     /// Whether `id` is a normal vocabulary piece, plain text: never a control, user-defined, unknown, unused or
     /// byte token.
-    func isNormalToken(_ id: Int32) -> Bool {
+    package func isNormalToken(_ id: Int32) -> Bool {
         decoded[id] != nil && !userTokens.contains { $0.id == id }
     }
 

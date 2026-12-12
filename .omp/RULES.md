@@ -2,7 +2,7 @@
 
 Every change keeps these. Before editing a subsystem, read its contract doc; AGENTS.md lists them.
 
-- Recognition and text processing run on this Mac, and text stages stay deterministic. No model writes or rewrites the user's words. The app's network access is the pinned Granite model download and, only while Settings ▸ Memory ▸ Sort entries with Jev is on and a TypeSafe key is set, label requests to the fixed TypeSafe endpoint.
+- Recognition and text processing run on this Mac, and the four text stages stay deterministic. No model writes or rewrites the user's words, with one exception: the local polish seam (docs/text-pipeline.md › Polish), which runs only while the launch environment names a local model file, sends nothing anywhere, delivers a rewrite only when the deterministic guard accepts it, and keeps the text before polish on the History row. The app's network access is the pinned Granite model download and, only while Settings ▸ Memory ▸ Sort entries with Jev is on and a TypeSafe key is set, label requests to the fixed TypeSafe endpoint.
 - Only `.normalText` targets receive a synthesized Cmd-V; every other target class is copy-only. Secure targets get a concealed, host-only copy and no History or ledger entry.
 - The clipboard is write-only: write the transcript; never read, save or restore the user's previous clipboard.
 - Recorded audio is temporary: remove it after success, cancellation, error and stale-file scavenging.

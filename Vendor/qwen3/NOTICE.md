@@ -1,9 +1,9 @@
 # CQwen3 — provenance and adaptations
 
-`Vendor/qwen3` is a bench-only native decoder for Qwen3 GGUFs (`general.architecture = qwen3`), used by
-`voiceour-bench polish` to measure a local polish pass. It is an adapted, reduced port of the qwen3 path of
+`Vendor/qwen3` is a native decoder for Qwen3 GGUFs (`general.architecture = qwen3`), used by
+`voiceour-asr` and `voiceour-bench polish`. It is an adapted, reduced port of the qwen3 path of
 **llama.cpp**, built against the ggml vendored in `Vendor/ggml` (0.19.0, SwiftPM target `CGgml`). It does not
-link or vendor llama.cpp or its newer ggml, and nothing in the app or the sidecar links it.
+link or vendor llama.cpp or its newer ggml. The app executable does not link this decoder.
 
 - Upstream: <https://github.com/ggml-org/llama.cpp>
 - Release and commit: `b12606`, `e412c6f468b7b9e0f16f2540244236f8ad68e9ae` (2026-11-21)
@@ -24,7 +24,7 @@ Upstream paths are relative to the llama.cpp root at the commit above; line rang
 | `src/qwen3.cpp` | `src/llama-model.cpp:2060-2140` and `src/llama-model-loader.cpp:1790-1835` (read-only mapping wrapped with `buffer_from_host_ptr`, per-tensor `ggml_backend_tensor_alloc`, upload otherwise); `src/llama-kv-cache.cpp:1297-1311` (`get_n_kv`, 256-cell padding), `:1617-1631` (cell indices), `:1702-1866` (causal F16 mask); `src/llama-context.cpp` (graph reuse when the ubatch shape is unchanged, ubatch split at `n_ubatch = 512`, per-row logits); `common/ngram-map.cpp:49-112` (`common_ngram_simple_draft`); the decode and verification loop of the polish-lab harness over libllama (`llama_memory_seq_rm` rollback); `src/llama-vocab.cpp:4077-4160` (token types as `token_to_piece` renders them). The logging sink mirrors `Vendor/granite`'s `granite_log_set`. |
 | `src/qwen3-top-two.h` | Voiceour's exact top-two selector for an F32 logit row |
 
-The Swift side (`Sources/VoiceourBench/Qwen3Tokenizer.swift`) ports `src/llama-vocab.cpp:392-399` (the qwen2
+The Swift side (`Sources/ASRSidecarCore/Qwen3Tokenizer.swift`) ports `src/llama-vocab.cpp:392-399` (the qwen2
 pre-tokenizer regex), `src/unicode.cpp:648-782` (`unicode_regex_split_custom_qwen2`) and
 `src/llama-vocab.cpp:3788-3807` (`llama_decode_text`), and adds the reference tokenizer's NFC normalizer.
 
@@ -50,6 +50,11 @@ API and ggml substitutions:
   time a graph attends to them, which keeps every attended cell finite and leaves untouched cells unallocated.
   Rollback after a rejected draft only moves `n_past`: the next evaluation overwrites those cells and the causal
   mask hides them meanwhile.
+- Voiceour's `qwen3_set_prefix_reuse` in `include/qwen3.h` and `src/qwen3.cpp` opts a context into sharing
+  the previous prompt's longest matching token prefix across requests, excluding at least the new prompt's
+  last token. `qwen3_n_reused` counts the skipped cells. All generation paths feed the suffix at its original
+  positions under the existing causal mask. No generated text is reused. As with drafting, changing batch
+  sizes can change logits. Swift renders ChatML for both executables; no upstream template interpreter is linked.
 - Graphs are rebuilt only when `(n_tokens, n_outputs, n_kv)` changes, as llama.cpp reuses an unchanged graph.
   A non-final prompt ubatch ends its graph after the last layer's K/V store (no output head).
 - Logging goes through `qwen3_log_set` (stderr when unset), one line per message prefixed `qwen3: `. Nothing is

@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 
+@testable import ASRSidecarCore
 @testable import VoiceourBench
 
 /// `polish --guided`: the candidate contract, the output check and the CLI run on the tokenizer fixture; the decoding
@@ -221,7 +222,7 @@ struct PolishGuidedTests {
         // Stepwise guided decoding is unguided greedy decoding whenever greedy's own output is a candidate.
         let greedy = try context.generate(prompt: prompt, maxNewTokens: 512, ngram: nil, isCancelled: { false })
         let greedyBytes = tokenizer.decodeBytes(greedy.tokens)
-        let greedyText = String(decoding: PolishCommand.trimmed(greedyBytes), as: UTF8.self)
+        let greedyText = String(decoding: Qwen3Tokenizer.trimmed(greedyBytes), as: UTF8.self)
         let pairOutputs = greedyText == input ? [input] : [input, greedyText]
         if greedy.decisions.count == greedy.tokens.count + 1, greedyBytes == Array((" " + greedyText).utf8),
             let pair = try? PolishGuide.completions(
