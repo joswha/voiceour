@@ -1,0 +1,1803 @@
+{
+  "schema_version": 1,
+  "status": "benchmark-only screen of larger local recognizers; no recognizer change",
+  "question": "On an Apple M5 Ultra, is any larger locally runnable recognizer measurably more accurate than the shipping Granite Speech 5.0 TurboCTC 470M Q8_0, and at what latency, memory and non-speech cost?",
+  "shipping_model_changed": false,
+  "measured_at": "2026-12-12T13:43:25.479612+00:00",
+  "hardware": {
+    "model": "Mac17,15",
+    "chip": "Apple M5 Ultra",
+    "memory_bytes": 103079215104,
+    "cpu_cores": "30 (10 super, 20 performance)",
+    "gpu_cores": 64,
+    "power": "AC"
+  },
+  "observed_os": "macOS 27.3 (26C60)",
+  "repository_commit": "ac44ff5f2523d791e98def6019afcbedb92988ce",
+  "corpus": {
+    "speech_rows": 1880,
+    "rows_by_split": {
+      "ls-clean": 200,
+      "ls-other": 200,
+      "ami": 200,
+      "earnings22": 200,
+      "gigaspeech": 200,
+      "spgispeech": 200,
+      "voxpopuli": 200,
+      "common-voice": 200,
+      "fleurs": 200,
+      "jargon-tts": 80,
+      "nonspeech": 24
+    },
+    "audio_hours_by_split": {
+      "ls-clean": 0.372,
+      "ls-other": 0.332,
+      "ami": 0.168,
+      "earnings22": 0.382,
+      "gigaspeech": 0.36,
+      "spgispeech": 0.508,
+      "voxpopuli": 0.492,
+      "common-voice": 0.326,
+      "fleurs": 0.553,
+      "jargon-tts": 0.052,
+      "nonspeech": 0.025
+    },
+    "sources": {
+      "leaderboard": "hf-audio/open-asr-leaderboard@de79e57adf9983993bcc72586d7313460825f5eb: librispeech test.clean and test.other, ami, earnings22, gigaspeech, spgispeech, voxpopuli, common_voice (tedlium has no files at this revision)",
+      "fleurs": "google/fleurs en_us test, 200 rows evenly spaced over 647",
+      "jargon-tts": "the 16 TechTerms sentences of bench/src/voiceour_bench/datasets_prep.py spoken by the macOS voices Samantha, Daniel, Karen, Moira and Rishi at rate 180",
+      "nonspeech": "24 synthesized controls: digital silence, dither, white, pink and brown noise, mains hum, keyboard clicks, fan, chords, arpeggio, DTMF, breath, chirp, metronome, rain, beep, burst then silence"
+    },
+    "selection": "Each leaderboard split is sorted by duration in 100-row groups. Of the groups whose every clip lies in [0.5, 30] s, 20 are taken evenly across the split (all 19 for voxpopuli) and 200 rows evenly within them. No seed; deterministic.",
+    "manifest_sha256": {
+      "speech": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "nonspeech": "9425aa8f95508024c381160bd6799a1514368ca80dc081b02ddb009a15997022"
+    },
+    "audio_manifest_sha256": {
+      "speech": "5618fec03d1900ffa080a5a0392ce37ab0116e3db25eaf28607a0788e6fc0a65",
+      "nonspeech": "935f1767981111b6e0a15d151344d9a546b63586ec404b33d293f8ff7f6a90ee"
+    }
+  },
+  "runtimes": {
+    "production": "voiceour-bench pipeline --backend granite, release build at repository_commit",
+    "transcribe_cpp": "transcribe-cpp 0.6.0 with transcribe-cpp-native 0.6.0 (PyPI macOS arm64 wheel), Metal, one warm process per arm",
+    "llama_cpp": "ggml-org/llama.cpp v1.1.1 @ 1579b02545274244eb159d204218d8dfab37baf0, Metal, llama-server -ngl 999 -c 8192 -np 1, one warm server"
+  },
+  "method": [
+    "Arms ran one at a time on an otherwise idle Mac on AC power; no two models shared the GPU.",
+    "Every arm decoded greedily with the model's default language handling (auto), verbatim style, and no word timestamps. Granite 5.0 2B used IBM's prompt 'transcribe the speech with proper punctuation and capitalization.'",
+    "Accuracy is U-WER of the raw transcript (before Voiceour's text stages) under the bench's Whisper English normalizer. macro_natural averages the nine natural-speech sets; jargon-tts is synthetic and reported apart.",
+    "vs_incumbent is candidate minus production U-WER in points, with a 95% interval from 4,000 paired bootstrap draws that resample clusters (LibriSpeech speaker, AMI speaker, Earnings-22 and SPGISpeech call, GigaSpeech source, VoxPopuli session, FLEURS sentence; otherwise the row) within each set.",
+    "Latency is warm wall time per clip around the runtime call: the production sidecar's asr timing, the transcribe.cpp session.run call, or the llama-server HTTP request including base64 encoding. by_length buckets cover natural speech only.",
+    "process_footprint_end is the phys_footprint of the process holding the model after the run: the Python runner (interpreter included) for transcribe.cpp arms, llama-server for Granite 5.0 2B. transcribe.cpp maps weights from disk and does not count them; llama-server allocates them. The production sidecar is not measured here.",
+    "Determinism: each arm re-decoded the first 50 speech rows after the run and compared text.",
+    "nonspeech_controls_with_text lists every control whose transcript contains a letter or digit; Granite's <|nospeech|> token counts as empty, as in production."
+  ],
+  "arms": [
+    {
+      "label": "granite-470m-prod",
+      "model_id": "vladers/granite-speech-5.0-470m-turboctc-GGUF",
+      "model_revision": "bd7db273aa69a26fc81e370c84597fa738fe2ad0",
+      "model_file": "granite-speech-5.0-470m-turboctc-Q8_0.gguf",
+      "model_bytes": 505663136,
+      "model_sha256": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "architecture": "0.47B CTC encoder",
+      "licence": "Apache-2.0",
+      "runtime": "production incumbent: voiceour-bench pipeline --backend granite (voiceour-asr, CGranite)",
+      "options": null,
+      "uwer_by_split": {
+        "ami": 6.88,
+        "common-voice": 6.84,
+        "earnings22": 8.77,
+        "fleurs": 4.42,
+        "gigaspeech": 10.34,
+        "jargon-tts": 8.65,
+        "ls-clean": 0.91,
+        "ls-other": 2.56,
+        "spgispeech": 3.02,
+        "voxpopuli": 5.96
+      },
+      "uwer_macro_natural": 5.52,
+      "uwer_pooled_natural": 5.35,
+      "vs_incumbent": null,
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8248,
+        "case_overall_f1": 0.8812
+      },
+      "latency_ms": {
+        "all_p50": 20.0,
+        "all_p95": 25.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 18.0,
+            "p95_ms": 20.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 21.0,
+            "p95_ms": 24.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 26.0,
+            "p95_ms": 27.0
+          }
+        },
+        "rtfx": 341.7
+      },
+      "load_ms": null,
+      "cold_first_ms": null,
+      "process_footprint_end": null,
+      "determinism": {
+        "rows_repeated": null,
+        "mismatches": null
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {
+        "nonspeech-03-silence-8s": "Il."
+      }
+    },
+    {
+      "label": "granite-470m-tcpp",
+      "model_id": "vladers/granite-speech-5.0-470m-turboctc-GGUF",
+      "model_revision": "bd7db273aa69a26fc81e370c84597fa738fe2ad0",
+      "model_file": "granite-speech-5.0-470m-turboctc-Q8_0.gguf",
+      "model_bytes": 505663136,
+      "model_sha256": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "architecture": "0.47B CTC encoder",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp control on the same pinned file",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 6.88,
+        "common-voice": 6.84,
+        "earnings22": 8.77,
+        "fleurs": 4.42,
+        "gigaspeech": 10.34,
+        "jargon-tts": 8.65,
+        "ls-clean": 0.91,
+        "ls-other": 2.56,
+        "spgispeech": 3.02,
+        "voxpopuli": 5.96
+      },
+      "uwer_macro_natural": 5.52,
+      "uwer_pooled_natural": 5.35,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "common-voice": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "earnings22": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fleurs": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "gigaspeech": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "jargon-tts": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "ls-other": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "spgispeech": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "voxpopuli": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "rows_better": 0,
+        "rows_worse": 0
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8248,
+        "case_overall_f1": 0.8812
+      },
+      "latency_ms": {
+        "all_p50": 23.0,
+        "all_p95": 30.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 20.0,
+            "p95_ms": 23.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 25.0,
+            "p95_ms": 30.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 32.0,
+            "p95_ms": 35.5
+          }
+        },
+        "rtfx": 297.1
+      },
+      "load_ms": 15.9,
+      "cold_first_ms": 54,
+      "process_footprint_end": {
+        "phys_mib": 391.0,
+        "lifetime_max_phys_mib": 462.2,
+        "resident_mib": 294.1,
+        "cpu_ms": 14480.7
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {
+        "nonspeech-03-silence-8s": "Il."
+      }
+    },
+    {
+      "label": "cohere-2b",
+      "model_id": "handy-computer/cohere-transcribe-2.0-gguf",
+      "model_revision": "c5ee570b152bafdede71a08da15a10526d889209",
+      "model_file": "cohere-transcribe-2.0-Q8_0.gguf",
+      "model_bytes": 2352361856,
+      "model_sha256": "5541edf296d1c2eac72aa299d653ad750dc1161c8986e1a3df560c3f1507d9ca",
+      "architecture": "2.1B FastConformer encoder + Transformer decoder",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 6.76,
+        "common-voice": 5.82,
+        "earnings22": 8.47,
+        "fleurs": 3.53,
+        "gigaspeech": 9.61,
+        "jargon-tts": 6.15,
+        "ls-clean": 1.16,
+        "ls-other": 2.66,
+        "spgispeech": 2.88,
+        "voxpopuli": 7.29
+      },
+      "uwer_macro_natural": 5.35,
+      "uwer_pooled_natural": 5.23,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": -0.12,
+            "ci95": [
+              -1.48,
+              1.33
+            ]
+          },
+          "common-voice": {
+            "delta": -1.01,
+            "ci95": [
+              -2.27,
+              0.16
+            ]
+          },
+          "earnings22": {
+            "delta": -0.3,
+            "ci95": [
+              -0.96,
+              0.42
+            ]
+          },
+          "fleurs": {
+            "delta": -0.89,
+            "ci95": [
+              -1.46,
+              -0.34
+            ]
+          },
+          "gigaspeech": {
+            "delta": -0.73,
+            "ci95": [
+              -1.32,
+              -0.22
+            ]
+          },
+          "jargon-tts": {
+            "delta": -2.5,
+            "ci95": [
+              -4.11,
+              -1.05
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.24,
+            "ci95": [
+              -0.1,
+              0.62
+            ]
+          },
+          "ls-other": {
+            "delta": 0.09,
+            "ci95": [
+              -0.75,
+              0.88
+            ]
+          },
+          "spgispeech": {
+            "delta": -0.14,
+            "ci95": [
+              -0.64,
+              0.34
+            ]
+          },
+          "voxpopuli": {
+            "delta": 1.33,
+            "ci95": [
+              0.7,
+              2.0
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": -0.17,
+          "ci95": [
+            -0.44,
+            0.11
+          ]
+        },
+        "rows_better": 267,
+        "rows_worse": 246
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8526,
+        "case_overall_f1": 0.9045
+      },
+      "latency_ms": {
+        "all_p50": 90.0,
+        "all_p95": 130.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 71.0,
+            "p95_ms": 88.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 98.0,
+            "p95_ms": 127.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 139.0,
+            "p95_ms": 162.0
+          }
+        },
+        "rtfx": 77.5
+      },
+      "load_ms": 200.7,
+      "cold_first_ms": 160,
+      "process_footprint_end": {
+        "phys_mib": 456.2,
+        "lifetime_max_phys_mib": 477.0,
+        "resident_mib": 334.3,
+        "cpu_ms": 31173.4
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {}
+    },
+    {
+      "label": "cohere-2b-en",
+      "model_id": "handy-computer/cohere-transcribe-2.0-gguf",
+      "model_revision": "c5ee570b152bafdede71a08da15a10526d889209",
+      "model_file": "cohere-transcribe-2.0-Q8_0.gguf",
+      "model_bytes": 2352361856,
+      "model_sha256": "5541edf296d1c2eac72aa299d653ad750dc1161c8986e1a3df560c3f1507d9ca",
+      "architecture": "2.1B FastConformer encoder + Transformer decoder",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp, language hint en",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default",
+        "language": "en"
+      },
+      "uwer_by_split": {
+        "ami": 6.76,
+        "common-voice": 5.82,
+        "earnings22": 8.47,
+        "fleurs": 3.58,
+        "gigaspeech": 9.58,
+        "jargon-tts": 6.15,
+        "ls-clean": 1.16,
+        "ls-other": 2.66,
+        "spgispeech": 2.88,
+        "voxpopuli": 7.31
+      },
+      "uwer_macro_natural": 5.36,
+      "uwer_pooled_natural": 5.24,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": -0.12,
+            "ci95": [
+              -1.36,
+              1.25
+            ]
+          },
+          "common-voice": {
+            "delta": -1.01,
+            "ci95": [
+              -2.27,
+              0.16
+            ]
+          },
+          "earnings22": {
+            "delta": -0.3,
+            "ci95": [
+              -0.99,
+              0.42
+            ]
+          },
+          "fleurs": {
+            "delta": -0.84,
+            "ci95": [
+              -1.4,
+              -0.29
+            ]
+          },
+          "gigaspeech": {
+            "delta": -0.76,
+            "ci95": [
+              -1.34,
+              -0.24
+            ]
+          },
+          "jargon-tts": {
+            "delta": -2.5,
+            "ci95": [
+              -4.11,
+              -1.05
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.24,
+            "ci95": [
+              -0.1,
+              0.62
+            ]
+          },
+          "ls-other": {
+            "delta": 0.09,
+            "ci95": [
+              -0.75,
+              0.88
+            ]
+          },
+          "spgispeech": {
+            "delta": -0.14,
+            "ci95": [
+              -0.64,
+              0.34
+            ]
+          },
+          "voxpopuli": {
+            "delta": 1.35,
+            "ci95": [
+              0.73,
+              2.01
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": -0.17,
+          "ci95": [
+            -0.42,
+            0.11
+          ]
+        },
+        "rows_better": 264,
+        "rows_worse": 244
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8526,
+        "case_overall_f1": 0.9037
+      },
+      "latency_ms": {
+        "all_p50": 87.0,
+        "all_p95": 126.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 69.0,
+            "p95_ms": 84.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 95.0,
+            "p95_ms": 124.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 132.0,
+            "p95_ms": 151.5
+          }
+        },
+        "rtfx": 80.0
+      },
+      "load_ms": 38.7,
+      "cold_first_ms": 155,
+      "process_footprint_end": {
+        "phys_mib": 457.4,
+        "lifetime_max_phys_mib": 478.1,
+        "resident_mib": 335.6,
+        "cpu_ms": 29802.2
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {
+        "nonspeech-01-silence-0p5s": "Okay.",
+        "nonspeech-23-beep-1s": "Thank you."
+      }
+    },
+    {
+      "label": "cohere-nano",
+      "model_id": "handy-computer/cohere-transcribe-2.0-nano-gguf",
+      "model_revision": "e964315c3683c5c767418452ccce0819f455ac11",
+      "model_file": "cohere-transcribe-2.0-nano-Q8_0.gguf",
+      "model_bytes": 527797280,
+      "model_sha256": "2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89",
+      "architecture": "0.46B FastConformer encoder + Transformer decoder",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 22.46,
+        "common-voice": 8.23,
+        "earnings22": 8.74,
+        "fleurs": 4.0,
+        "gigaspeech": 9.82,
+        "jargon-tts": 6.92,
+        "ls-clean": 1.32,
+        "ls-other": 3.22,
+        "spgispeech": 2.96,
+        "voxpopuli": 7.56
+      },
+      "uwer_macro_natural": 7.59,
+      "uwer_pooled_natural": 6.46,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": 15.58,
+            "ci95": [
+              0.34,
+              41.87
+            ]
+          },
+          "common-voice": {
+            "delta": 1.39,
+            "ci95": [
+              0.21,
+              2.73
+            ]
+          },
+          "earnings22": {
+            "delta": -0.03,
+            "ci95": [
+              -0.76,
+              1.05
+            ]
+          },
+          "fleurs": {
+            "delta": -0.42,
+            "ci95": [
+              -0.93,
+              0.11
+            ]
+          },
+          "gigaspeech": {
+            "delta": -0.52,
+            "ci95": [
+              -1.07,
+              0.0
+            ]
+          },
+          "jargon-tts": {
+            "delta": -1.73,
+            "ci95": [
+              -3.96,
+              0.38
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.4,
+            "ci95": [
+              0.06,
+              0.73
+            ]
+          },
+          "ls-other": {
+            "delta": 0.66,
+            "ci95": [
+              -0.08,
+              1.45
+            ]
+          },
+          "spgispeech": {
+            "delta": -0.06,
+            "ci95": [
+              -0.54,
+              0.39
+            ]
+          },
+          "voxpopuli": {
+            "delta": 1.6,
+            "ci95": [
+              1.01,
+              2.23
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": 2.07,
+          "ci95": [
+            0.29,
+            4.97
+          ]
+        },
+        "rows_better": 220,
+        "rows_worse": 291
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8328,
+        "case_overall_f1": 0.9
+      },
+      "latency_ms": {
+        "all_p50": 40.0,
+        "all_p95": 66.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 29.0,
+            "p95_ms": 38.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 45.0,
+            "p95_ms": 63.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 69.0,
+            "p95_ms": 80.5
+          }
+        },
+        "rtfx": 170.0
+      },
+      "load_ms": 59.7,
+      "cold_first_ms": 95,
+      "process_footprint_end": {
+        "phys_mib": 440.5,
+        "lifetime_max_phys_mib": 452.5,
+        "resident_mib": 318.3,
+        "cpu_ms": 20769.6
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [
+        {
+          "id": "ami-001746",
+          "error": "OutputTruncated: transcribe_run: output truncated: decode hit the context/generation cap before end-of-stream (status 18)"
+        }
+      ],
+      "nonspeech_controls_with_text": {
+        "nonspeech-01-silence-0p5s": "Okay.",
+        "nonspeech-23-beep-1s": "I think that..."
+      }
+    },
+    {
+      "label": "granite-5.0-2b",
+      "model_id": "ibm-granite/granite-speech-5.0-2b-GGUF",
+      "model_revision": "3205b0b3adbd6c4982fb502f40503d668b63b145",
+      "model_file": "granite-speech-5.0-2b-Q8_0.gguf + mmproj-model-f16.gguf",
+      "model_bytes": 3115509856,
+      "model_sha256": "4972786fa455b71ee1f020e8ae1b147ca6cd2b1e5b0818048011d7f1da242790 + c0d108e1a3cf345b22c411245fc2762319f1c6b6e56bb15bdffe748c9342ca7d",
+      "architecture": "~2B Conformer encoder + Granite 4.0 1B LLM",
+      "licence": "Apache-2.0",
+      "runtime": "llama.cpp llama-server with the f16 audio projector",
+      "options": {
+        "prompt": "transcribe the speech with proper punctuation and capitalization.",
+        "greedy": true
+      },
+      "uwer_by_split": {
+        "ami": 7.35,
+        "common-voice": 5.13,
+        "earnings22": 8.71,
+        "fleurs": 3.98,
+        "gigaspeech": 10.53,
+        "jargon-tts": 8.08,
+        "ls-clean": 0.91,
+        "ls-other": 2.41,
+        "spgispeech": 3.52,
+        "voxpopuli": 6.25
+      },
+      "uwer_macro_natural": 5.42,
+      "uwer_pooled_natural": 5.33,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": 0.47,
+            "ci95": [
+              -0.55,
+              2.06
+            ]
+          },
+          "common-voice": {
+            "delta": -1.71,
+            "ci95": [
+              -2.71,
+              -0.68
+            ]
+          },
+          "earnings22": {
+            "delta": -0.06,
+            "ci95": [
+              -0.62,
+              0.75
+            ]
+          },
+          "fleurs": {
+            "delta": -0.44,
+            "ci95": [
+              -1.01,
+              0.09
+            ]
+          },
+          "gigaspeech": {
+            "delta": 0.19,
+            "ci95": [
+              -0.37,
+              0.73
+            ]
+          },
+          "jargon-tts": {
+            "delta": -0.58,
+            "ci95": [
+              -2.32,
+              1.48
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.0,
+            "ci95": [
+              -0.31,
+              0.3
+            ]
+          },
+          "ls-other": {
+            "delta": -0.16,
+            "ci95": [
+              -0.82,
+              0.47
+            ]
+          },
+          "spgispeech": {
+            "delta": 0.5,
+            "ci95": [
+              -0.04,
+              1.06
+            ]
+          },
+          "voxpopuli": {
+            "delta": 0.29,
+            "ci95": [
+              -0.22,
+              0.85
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": -0.1,
+          "ci95": [
+            -0.33,
+            0.17
+          ]
+        },
+        "rows_better": 241,
+        "rows_worse": 233
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8184,
+        "case_overall_f1": 0.8939
+      },
+      "latency_ms": {
+        "all_p50": 145.0,
+        "all_p95": 278.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 97.0,
+            "p95_ms": 142.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 171.0,
+            "p95_ms": 270.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 291.0,
+            "p95_ms": 362.0
+          }
+        },
+        "rtfx": 45.2
+      },
+      "load_ms": 1164.5,
+      "cold_first_ms": 341,
+      "process_footprint_end": {
+        "phys_mib": 11499.7,
+        "lifetime_max_phys_mib": 11559.9,
+        "resident_mib": 13184.2,
+        "cpu_ms": 102034.2
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {
+        "nonspeech-01-silence-0p5s": "No",
+        "nonspeech-02-silence-2s": "uno",
+        "nonspeech-03-silence-8s": "Ellos son conocidos como \"Los Cazadores de la Muerte\".",
+        "nonspeech-04-dither-m80-2s": "tirava",
+        "nonspeech-05-white-m60-3s": "I think that's a good point.",
+        "nonspeech-06-white-m40-3s": "Ellos son los que se encuentran en la actualidad.",
+        "nonspeech-07-white-m30-5s": "Die Bürgerinnen und Bürger der Region haben sich für die Beteiligung an der Wahl entschieden.",
+        "nonspeech-08-pink-m45-4s": "Ellos son los que se encuentran en la mayoría de los países.",
+        "nonspeech-09-pink-m35-6s": "Die Bürgermeisterin von Bremen ist die Frau Julia Kühn.",
+        "nonspeech-10-brown-m40-4s": "Thank you.",
+        "nonspeech-11-hum50-m35-3s": "uno",
+        "nonspeech-12-hum60-m30-5s": "The new software version is available for download at our website.",
+        "nonspeech-13-keyboard-4s": "La banda se formó en la ciudad de Lima, Perú.",
+        "nonspeech-14-keyboard-dense-6s": "Ellos son conocidos por su estilo de música y su estilo de arte.",
+        "nonspeech-15-fan-5s": "Ellos son los que se encuentran en la mayoría de los países.",
+        "nonspeech-16-chord-3s": "Señor Presidente,",
+        "nonspeech-17-arpeggio-4s": "Señor Presidente, señorías,",
+        "nonspeech-18-dtmf-3s": "La ciudad tiene un aeropuerto.",
+        "nonspeech-19-breath-4s": "Ellos son conocidos por su estilo de música.",
+        "nonspeech-20-chirp-3s": "おおーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー",
+        "nonspeech-21-metronome-4s": "La raza es de color blanco.",
+        "nonspeech-22-rain-5s": "Ellos son conocidos por su estilo de música y su estilo de vida.",
+        "nonspeech-23-beep-1s": "Ja, das ist richtig.",
+        "nonspeech-24-burst-then-silence-3s": "No"
+      }
+    },
+    {
+      "label": "granite-4.1-2b",
+      "model_id": "handy-computer/granite-speech-4.1-2b-gguf",
+      "model_revision": "6c6a92dfc36d2b9eda767ef2fb2320237672c4b6",
+      "model_file": "granite-speech-4.1-2b-Q8_0.gguf",
+      "model_bytes": 2559878944,
+      "model_sha256": "f6054d4ceb6c4e1984a8d72de8f947d360731a4672311f6ce7b9110cce691369",
+      "architecture": "2.3B Conformer encoder + Granite 4.0 1B LLM, autoregressive",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 7.23,
+        "common-voice": 5.72,
+        "earnings22": 9.77,
+        "fleurs": 4.05,
+        "gigaspeech": 10.79,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.75,
+        "ls-other": 2.59,
+        "spgispeech": 3.6,
+        "voxpopuli": 6.03
+      },
+      "uwer_macro_natural": 5.61,
+      "uwer_pooled_natural": 5.5,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": 0.35,
+            "ci95": [
+              -0.55,
+              1.54
+            ]
+          },
+          "common-voice": {
+            "delta": -1.12,
+            "ci95": [
+              -2.23,
+              0.0
+            ]
+          },
+          "earnings22": {
+            "delta": 1.0,
+            "ci95": [
+              0.3,
+              2.19
+            ]
+          },
+          "fleurs": {
+            "delta": -0.38,
+            "ci95": [
+              -1.03,
+              0.26
+            ]
+          },
+          "gigaspeech": {
+            "delta": 0.45,
+            "ci95": [
+              -0.07,
+              1.0
+            ]
+          },
+          "jargon-tts": {
+            "delta": -1.15,
+            "ci95": [
+              -2.5,
+              0.2
+            ]
+          },
+          "ls-clean": {
+            "delta": -0.16,
+            "ci95": [
+              -0.47,
+              0.13
+            ]
+          },
+          "ls-other": {
+            "delta": 0.03,
+            "ci95": [
+              -0.58,
+              0.63
+            ]
+          },
+          "spgispeech": {
+            "delta": 0.58,
+            "ci95": [
+              0.02,
+              1.17
+            ]
+          },
+          "voxpopuli": {
+            "delta": 0.07,
+            "ci95": [
+              -0.57,
+              0.75
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": 0.09,
+          "ci95": [
+            -0.14,
+            0.37
+          ]
+        },
+        "rows_better": 240,
+        "rows_worse": 260
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.7988,
+        "case_overall_f1": 0.8978
+      },
+      "latency_ms": {
+        "all_p50": 150.0,
+        "all_p95": 302.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 97.0,
+            "p95_ms": 147.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 178.0,
+            "p95_ms": 293.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 327.0,
+            "p95_ms": 420.0
+          }
+        },
+        "rtfx": 42.8
+      },
+      "load_ms": 238.2,
+      "cold_first_ms": 346,
+      "process_footprint_end": {
+        "phys_mib": 471.9,
+        "lifetime_max_phys_mib": 513.6,
+        "resident_mib": 374.9,
+        "cpu_ms": 47249.0
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [
+        {
+          "id": "spgispeech-030476",
+          "error": "OutputRepetition: transcribe_run: output repetition: decode stopped when the output began repeating itself (status 19)"
+        }
+      ],
+      "nonspeech_controls_with_text": {
+        "nonspeech-03-silence-8s": "The new government is expected to be sworn in on Monday.",
+        "nonspeech-05-white-m60-3s": "Ellos son los únicos que se conservan en la actualidad.",
+        "nonspeech-06-white-m40-3s": "Ellos son los que se encuentran en la parte superior de la imagen.",
+        "nonspeech-07-white-m30-5s": "The new government is expected to be sworn in on Monday.",
+        "nonspeech-08-pink-m45-4s": "Ellos son los que se encuentran en la parte superior de la imagen.",
+        "nonspeech-09-pink-m35-6s": "The film was directed by Michael Moore and produced by Michael Moore.",
+        "nonspeech-10-brown-m40-4s": "Ellos son los únicos que se conservan en la actualidad.",
+        "nonspeech-11-hum50-m35-3s": "Ellos son los que se encuentran en la parte superior de la columna.",
+        "nonspeech-12-hum60-m30-5s": "Elle est la fille de l'acteur et scénariste français Michel Gondry.",
+        "nonspeech-13-keyboard-4s": "Elle est la fille de l'acteur et scénariste français Michel Gondry.",
+        "nonspeech-14-keyboard-dense-6s": "The film was directed by David O. Labadie.",
+        "nonspeech-15-fan-5s": "Thank you.",
+        "nonspeech-16-chord-3s": "seis",
+        "nonspeech-17-arpeggio-4s": "Thank you",
+        "nonspeech-19-breath-4s": "Se encuentra en la región de la Cordillera de los Andes.",
+        "nonspeech-20-chirp-3s": "ooh",
+        "nonspeech-21-metronome-4s": "The company's revenue was 1.2 trillion won.",
+        "nonspeech-22-rain-5s": "Ellos son los que se encuentran en la parte superior de la columna.",
+        "nonspeech-24-burst-then-silence-3s": "I don't know."
+      }
+    },
+    {
+      "label": "granite-4.1-2b-nar",
+      "model_id": "handy-computer/granite-speech-4.1-2b-nar-gguf",
+      "model_revision": "36325d11d13bdd712ea9233adec0f89fbd7b9bd8",
+      "model_file": "granite-speech-4.1-2b-nar-Q8_0.gguf",
+      "model_bytes": 2498105504,
+      "model_sha256": "90535988815bc7408c491b1e46f7c1dfc5d5359badffe98804bb9f7e54bdc6a3",
+      "architecture": "2.3B Conformer encoder + non-autoregressive LLM editor",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 6.29,
+        "common-voice": 5.66,
+        "earnings22": 9.0,
+        "fleurs": 4.54,
+        "gigaspeech": 10.25,
+        "jargon-tts": 9.23,
+        "ls-clean": 0.81,
+        "ls-other": 2.84,
+        "spgispeech": 2.96,
+        "voxpopuli": 6.12
+      },
+      "uwer_macro_natural": 5.39,
+      "uwer_pooled_natural": 5.3,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": -0.59,
+            "ci95": [
+              -1.29,
+              0.26
+            ]
+          },
+          "common-voice": {
+            "delta": -1.18,
+            "ci95": [
+              -2.36,
+              -0.05
+            ]
+          },
+          "earnings22": {
+            "delta": 0.24,
+            "ci95": [
+              -0.33,
+              1.29
+            ]
+          },
+          "fleurs": {
+            "delta": 0.11,
+            "ci95": [
+              -0.41,
+              0.65
+            ]
+          },
+          "gigaspeech": {
+            "delta": -0.09,
+            "ci95": [
+              -0.53,
+              0.29
+            ]
+          },
+          "jargon-tts": {
+            "delta": 0.58,
+            "ci95": [
+              -0.94,
+              2.33
+            ]
+          },
+          "ls-clean": {
+            "delta": -0.11,
+            "ci95": [
+              -0.43,
+              0.18
+            ]
+          },
+          "ls-other": {
+            "delta": 0.28,
+            "ci95": [
+              -0.16,
+              0.73
+            ]
+          },
+          "spgispeech": {
+            "delta": -0.06,
+            "ci95": [
+              -0.53,
+              0.38
+            ]
+          },
+          "voxpopuli": {
+            "delta": 0.16,
+            "ci95": [
+              -0.29,
+              0.61
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": -0.14,
+          "ci95": [
+            -0.35,
+            0.09
+          ]
+        },
+        "rows_better": 225,
+        "rows_worse": 230
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.7551,
+        "case_overall_f1": 0.0
+      },
+      "latency_ms": {
+        "all_p50": 63.0,
+        "all_p95": 91.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 54.0,
+            "p95_ms": 61.6
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 68.0,
+            "p95_ms": 83.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 92.0,
+            "p95_ms": 177.0
+          }
+        },
+        "rtfx": 104.2
+      },
+      "load_ms": 232.3,
+      "cold_first_ms": 107,
+      "process_footprint_end": {
+        "phys_mib": 489.6,
+        "lifetime_max_phys_mib": 573.0,
+        "resident_mib": 370.2,
+        "cpu_ms": 16247.1
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {
+        "nonspeech-17-arpeggio-4s": "thank you.",
+        "nonspeech-20-chirp-3s": "woo!"
+      }
+    },
+    {
+      "label": "canary-qwen-2.5b",
+      "model_id": "handy-computer/canary-qwen-2.5b-gguf",
+      "model_revision": "a4480da236b7d99d7a12186868de021ef4ff5ced",
+      "model_file": "canary-qwen-2.5b-Q8_0.gguf",
+      "model_bytes": 2797548928,
+      "model_sha256": "d89aad1285d5bd5aa441c464d3a4cf37bd5474f70705408e71558d8627415b34",
+      "architecture": "2.5B FastConformer encoder + Qwen3 1.7B LLM",
+      "licence": "CC-BY-4.0",
+      "runtime": "transcribe.cpp",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 8.0,
+        "common-voice": 7.26,
+        "earnings22": 9.92,
+        "fleurs": 3.45,
+        "gigaspeech": 10.36,
+        "jargon-tts": 7.69,
+        "ls-clean": 1.13,
+        "ls-other": 3.5,
+        "spgispeech": 1.88,
+        "voxpopuli": 6.03
+      },
+      "uwer_macro_natural": 5.73,
+      "uwer_pooled_natural": 5.38,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": 1.12,
+            "ci95": [
+              0.12,
+              2.49
+            ]
+          },
+          "common-voice": {
+            "delta": 0.43,
+            "ci95": [
+              -1.07,
+              2.09
+            ]
+          },
+          "earnings22": {
+            "delta": 1.15,
+            "ci95": [
+              0.12,
+              2.3
+            ]
+          },
+          "fleurs": {
+            "delta": -0.98,
+            "ci95": [
+              -1.56,
+              -0.41
+            ]
+          },
+          "gigaspeech": {
+            "delta": 0.02,
+            "ci95": [
+              -0.75,
+              0.87
+            ]
+          },
+          "jargon-tts": {
+            "delta": -0.96,
+            "ci95": [
+              -3.69,
+              2.47
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.22,
+            "ci95": [
+              -0.1,
+              0.53
+            ]
+          },
+          "ls-other": {
+            "delta": 0.94,
+            "ci95": [
+              0.24,
+              1.67
+            ]
+          },
+          "spgispeech": {
+            "delta": -1.14,
+            "ci95": [
+              -1.61,
+              -0.68
+            ]
+          },
+          "voxpopuli": {
+            "delta": 0.07,
+            "ci95": [
+              -0.4,
+              0.55
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": 0.2,
+          "ci95": [
+            -0.09,
+            0.51
+          ]
+        },
+        "rows_better": 248,
+        "rows_worse": 257
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.6868,
+        "case_overall_f1": 0.8929
+      },
+      "latency_ms": {
+        "all_p50": 141.0,
+        "all_p95": 253.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 96.0,
+            "p95_ms": 138.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 165.0,
+            "p95_ms": 252.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 262.0,
+            "p95_ms": 334.0
+          }
+        },
+        "rtfx": 47.2
+      },
+      "load_ms": 321.1,
+      "cold_first_ms": 317,
+      "process_footprint_end": {
+        "phys_mib": 1068.8,
+        "lifetime_max_phys_mib": 1076.8,
+        "resident_mib": 1139.2,
+        "cpu_ms": 45106.0
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {
+        "nonspeech-01-silence-0p5s": "That's true",
+        "nonspeech-02-silence-2s": "Um",
+        "nonspeech-04-dither-m80-2s": "Um",
+        "nonspeech-05-white-m60-3s": "Transcript",
+        "nonspeech-06-white-m40-3s": "Transcript",
+        "nonspeech-11-hum50-m35-3s": "Okay",
+        "nonspeech-13-keyboard-4s": "Transcript",
+        "nonspeech-16-chord-3s": "Transcript",
+        "nonspeech-18-dtmf-3s": "Transcript",
+        "nonspeech-19-breath-4s": "Transcript",
+        "nonspeech-20-chirp-3s": "Woo",
+        "nonspeech-21-metronome-4s": "Transcript",
+        "nonspeech-23-beep-1s": "Yeah",
+        "nonspeech-24-burst-then-silence-3s": "Shh"
+      }
+    },
+    {
+      "label": "qwen3-asr-1.7b",
+      "model_id": "handy-computer/qwen3-asr-1.7b-gguf",
+      "model_revision": "0e0a596e3959c3f3f2ab7d443a5b6f0f4a4bba6f",
+      "model_file": "Qwen3-ASR-1.7B-Q8_0.gguf",
+      "model_bytes": 2185030624,
+      "model_sha256": "9a0d81792dfea2d5f278b8a63deb3ea6e02139ce42c2301f32ea19c4f77526b7",
+      "architecture": "1.7B audio encoder + Qwen3 LLM",
+      "licence": "Apache-2.0",
+      "runtime": "transcribe.cpp",
+      "options": {
+        "timestamps": "none",
+        "transcript_style": "default"
+      },
+      "uwer_by_split": {
+        "ami": 9.7,
+        "common-voice": 6.94,
+        "earnings22": 10.18,
+        "fleurs": 3.16,
+        "gigaspeech": 9.82,
+        "jargon-tts": 5.96,
+        "ls-clean": 1.34,
+        "ls-other": 3.22,
+        "spgispeech": 2.21,
+        "voxpopuli": 7.0
+      },
+      "uwer_macro_natural": 5.95,
+      "uwer_pooled_natural": 5.55,
+      "vs_incumbent": {
+        "by_split": {
+          "ami": {
+            "delta": 2.82,
+            "ci95": [
+              1.32,
+              4.36
+            ]
+          },
+          "common-voice": {
+            "delta": 0.11,
+            "ci95": [
+              -1.0,
+              1.18
+            ]
+          },
+          "earnings22": {
+            "delta": 1.42,
+            "ci95": [
+              0.95,
+              2.01
+            ]
+          },
+          "fleurs": {
+            "delta": -1.27,
+            "ci95": [
+              -1.82,
+              -0.76
+            ]
+          },
+          "gigaspeech": {
+            "delta": -0.52,
+            "ci95": [
+              -1.06,
+              -0.02
+            ]
+          },
+          "jargon-tts": {
+            "delta": -2.69,
+            "ci95": [
+              -6.67,
+              0.0
+            ]
+          },
+          "ls-clean": {
+            "delta": 0.43,
+            "ci95": [
+              0.05,
+              0.83
+            ]
+          },
+          "ls-other": {
+            "delta": 0.66,
+            "ci95": [
+              0.03,
+              1.3
+            ]
+          },
+          "spgispeech": {
+            "delta": -0.81,
+            "ci95": [
+              -1.27,
+              -0.36
+            ]
+          },
+          "voxpopuli": {
+            "delta": 1.03,
+            "ci95": [
+              0.46,
+              1.64
+            ]
+          }
+        },
+        "macro_natural": {
+          "delta": 0.43,
+          "ci95": [
+            0.17,
+            0.69
+          ]
+        },
+        "rows_better": 262,
+        "rows_worse": 297
+      },
+      "fleurs_formatting": {
+        "punctuation_micro_f1": 0.8524,
+        "case_overall_f1": 0.9033
+      },
+      "latency_ms": {
+        "all_p50": 133.0,
+        "all_p95": 247.0,
+        "by_length": {
+          "<5 s": {
+            "rows": 629,
+            "p50_ms": 90.0,
+            "p95_ms": 131.0
+          },
+          "5-15 s": {
+            "rows": 1100,
+            "p50_ms": 157.0,
+            "p95_ms": 244.0
+          },
+          "15-30 s": {
+            "rows": 71,
+            "p50_ms": 258.0,
+            "p95_ms": 327.0
+          }
+        },
+        "rtfx": 49.3
+      },
+      "load_ms": 224.7,
+      "cold_first_ms": 304,
+      "process_footprint_end": {
+        "phys_mib": 661.0,
+        "lifetime_max_phys_mib": 667.4,
+        "resident_mib": 538.9,
+        "cpu_ms": 50436.9
+      },
+      "determinism": {
+        "rows_repeated": 50,
+        "mismatches": []
+      },
+      "error_rows": [],
+      "nonspeech_controls_with_text": {}
+    }
+  ],
+  "paired_promotion_gate": {
+    "parameters": "--frozen-row-conditional --cluster-field gate_cluster --stratum-field split --seed 20260830 -B 100000 --permutation-samples 100000 --ni-margin 0.0035 --benefit-margin 0.005 --format-margin 0.02 --incumbent-text-field raw_transcript --candidate-text-field raw_transcript",
+    "rows": "all 1,880 speech rows, jargon-tts included",
+    "cohere-2b": {
+      "status": "reject",
+      "gates": {
+        "benefit_bound": "inconclusive",
+        "benefit_permutation": "inconclusive",
+        "benefit_point": "fail",
+        "case_f1": "pass",
+        "deletion_hazard": "fail",
+        "errors": "pass",
+        "punctuation_micro_f1": "pass",
+        "row_set": "pass",
+        "uwer_non_inferiority_bound": "pass",
+        "uwer_non_inferiority_point": "pass"
+      },
+      "reasons": [
+        {
+          "code": "DELETION_HAZARD",
+          "details": {
+            "rows": 17
+          },
+          "message": "candidate introduces contiguous multiword deletions"
+        },
+        {
+          "code": "BENEFIT_POINT_MISS",
+          "details": {
+            "delta": -0.0015740254930403383,
+            "required_maximum": -0.005
+          },
+          "message": "candidate point U-WER improvement misses the preregistered benefit margin"
+        }
+      ],
+      "deletion_hazards": [
+        {
+          "id": "ami-000270",
+          "words": "four percent"
+        },
+        {
+          "id": "ami-000770",
+          "words": "b s"
+        },
+        {
+          "id": "ami-001706",
+          "words": "and uh"
+        },
+        {
+          "id": "ami-003702",
+          "words": "i was"
+        },
+        {
+          "id": "ami-004176",
+          "words": "have a"
+        },
+        {
+          "id": "gigaspeech-005355",
+          "words": "see the credibility there"
+        },
+        {
+          "id": "gigaspeech-017144",
+          "words": "in my"
+        },
+        {
+          "id": "spgispeech-005034",
+          "words": "effect an"
+        },
+        {
+          "id": "voxpopuli-000100",
+          "words": "six amendment"
+        },
+        {
+          "id": "voxpopuli-000136",
+          "words": "hundred and forty seven amendment"
+        },
+        {
+          "id": "voxpopuli-000405",
+          "words": "is leading these talks and it must know for what reasons those countries are objecting"
+        },
+        {
+          "id": "voxpopuli-000651",
+          "words": "we should"
+        },
+        {
+          "id": "voxpopuli-001722",
+          "words": "two thousand and nine"
+        },
+        {
+          "id": "voxpopuli-001788",
+          "words": "i think"
+        },
+        {
+          "id": "common-voice-006175",
+          "words": "but i didn't think that it contained any living creature"
+        },
+        {
+          "id": "fleurs-000218",
+          "words": "pa amb"
+        },
+        {
+          "id": "fleurs-000519",
+          "words": "and a"
+        }
+      ]
+    },
+    "granite-5.0-2b": {
+      "status": "reject",
+      "gates": {
+        "benefit_bound": "inconclusive",
+        "benefit_permutation": "inconclusive",
+        "benefit_point": "fail",
+        "case_f1": "inconclusive",
+        "deletion_hazard": "fail",
+        "errors": "pass",
+        "punctuation_micro_f1": "inconclusive",
+        "row_set": "pass",
+        "uwer_non_inferiority_bound": "pass",
+        "uwer_non_inferiority_point": "pass"
+      },
+      "reasons": [
+        {
+          "code": "DELETION_HAZARD",
+          "details": {
+            "rows": 11
+          },
+          "message": "candidate introduces contiguous multiword deletions"
+        },
+        {
+          "code": "BENEFIT_POINT_MISS",
+          "details": {
+            "delta": -0.0002777692046541773,
+            "required_maximum": -0.005
+          },
+          "message": "candidate point U-WER improvement misses the preregistered benefit margin"
+        }
+      ],
+      "deletion_hazards": [
+        {
+          "id": "ami-003702",
+          "words": "so i was"
+        },
+        {
+          "id": "ami-004176",
+          "words": "a i"
+        },
+        {
+          "id": "earnings22-000480",
+          "words": "is uh"
+        },
+        {
+          "id": "gigaspeech-000500",
+          "words": "of those"
+        },
+        {
+          "id": "gigaspeech-000530",
+          "words": "you know"
+        },
+        {
+          "id": "gigaspeech-002478",
+          "words": "g tropicals"
+        },
+        {
+          "id": "gigaspeech-005355",
+          "words": "see the credibility there"
+        },
+        {
+          "id": "gigaspeech-008351",
+          "words": "it is"
+        },
+        {
+          "id": "gigaspeech-009382",
+          "words": "aren't nobody"
+        },
+        {
+          "id": "gigaspeech-013258",
+          "words": "a fact"
+        },
+        {
+          "id": "voxpopuli-000606",
+          "words": "and thirteen own"
+        }
+      ]
+    }
+  },
+  "observations": [
+    "The transcribe.cpp control reproduced production Granite's U-WER on every set; runtime choice does not explain any difference below.",
+    "No larger model is significantly more accurate on natural speech. The best macro point estimate, Cohere Transcribe 2 (2.1B), is 0.17 points better with an interval that includes zero, and the paired gate rejects it: benefit below the 0.5-point margin and 17 rows with new multiword deletions.",
+    "Cohere Transcribe 2 is significantly better on FLEURS, GigaSpeech and the synthetic jargon set, and significantly worse on VoxPopuli, whose references are edited parliamentary text in the style Granite was trained on; Cohere's verbatim output keeps the speaker's own wording and fillers.",
+    "Models with an LLM decoder produced text on non-speech controls: Granite 5.0 2B on 24 of 24, Granite 4.1 2B on 19, Canary-Qwen on 14. Granite 5.0 2B also invented a continuation on voxpopuli-000405 and a French sentence on common-voice-006175. Production Granite wrote 'Il.' on 8 s of silence.",
+    "Cohere Transcribe 2 nano looped on ami-001746 until its 512-token cap (249 inserted words); the transcribe.cpp Cohere family has no repetition stop. Granite 4.1 2B stopped one SPGISpeech row on its repetition guard.",
+    "Granite 4.1 2B NAR emits lowercase text without sentence punctuation (case F1 0).",
+    "An English language hint left Cohere Transcribe 2 within 0.05 points on every set and added text on two non-speech controls."
+  ],
+  "decision": "Granite Speech 5.0 TurboCTC 470M remains the recognizer. The M5 Ultra runs every 2-2.5B candidate well inside dictation latency, but none is measurably more accurate on natural public speech, the LLM-decoder candidates write text on non-speech audio, and Cohere Transcribe 2's jargon gain rests on synthetic speech only. A recognizer change needs a real-speaker dictation holdout first.",
+  "limits": [
+    "Public read, meeting, podcast, call and parliamentary speech: not the owner's dictation; no real-speaker technical holdout.",
+    "One Mac; the latency and memory figures do not transfer to other SoCs.",
+    "Leaderboard reference styles differ by set and some references are wrong (gigaspeech-005355); per-set differences partly measure style.",
+    "ARK-ASR-3B, the best published open model (5.04% on seven leaderboard sets), was not run: it needs PyTorch remote code and has no ggml or Metal runtime."
+  ],
+  "lab_scripts": {
+    "location": ".build/asr-screen-20261212/ (not committed)",
+    "sha256": {
+      "prep_corpus.py": "92317c91a9f8adac2ca79e8c59247bd32b5a25c39976a61384bc0e6b03b7a5c4",
+      "screenlib.py": "7d1ac912d018d4ffa89876cece72a1f2720a30ca41479adda12fe468f9af6dac",
+      "run_tcpp.py": "8e1f9959f4499d59d79ff4f9eecaa63768da47a40047f0e2680c3066c9bae5c1",
+      "run_llama.py": "dcabc2955a184635ff7838e9fb958d9149309ec73b9cca61bf914390cd14a173",
+      "run_all.sh": "0dd61e96b04b6df459f20542e0d8cead78f4f74d8077b910774cc475c78f5a5e",
+      "score.py": "79961dce6dbf4b6797d065e7f467371af53f2e3fc64fb949e217847551a7af63"
+    }
+  }
+}

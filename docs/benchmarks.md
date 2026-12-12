@@ -671,3 +671,50 @@ For the owner, `~/polish-lab/private/frontier-diagnostic-v1/review.html` is a **
 fresh evaluation. `python3 ~/polish-lab/tools/frontier_review.py new --collect` explicitly collects eligible new
 dictations and prepares a separate prospective review once 60 are available. Private inputs, pages, keys and
 ratings stay on the Mac. [The product contract](../README.md#what-happens-to-the-words) does not change.
+
+## Larger recognizer screen — 2026-12-12
+
+A benchmark-only screen asked whether recognizers larger than the shipping Granite Speech 5.0 TurboCTC 470M are
+more accurate on an Apple M5 Ultra Mac Studio (96 GB, macOS 27.3, AC power). It changed no recognizer;
+[README.md](../README.md#model-and-network-contract) owns that contract. Arms ran one at a time, warm and greedy, in
+each model's default language mode: production through `voiceour-bench pipeline`, transcribe.cpp 0.6.0 for six Q8_0
+candidates plus a control on the pinned Granite file, and llama.cpp v1.1.1 `llama-server` for Granite Speech 5.0 2B.
+
+The corpus holds 1,800 public clips of 0.5–30 s: 200 from each of LibriSpeech clean and other, AMI, Earnings-22,
+GigaSpeech, SPGISpeech, VoxPopuli and Common Voice (`hf-audio/open-asr-leaderboard` at a pinned revision, spread across
+each length-sorted split), and from FLEURS en-US. It adds 80 synthetic jargon rows (the 16 TechTerms sentences in five
+macOS voices) and 24 synthesized non-speech controls. Raw U-WER (%) averages the nine natural-speech sets; Δ is
+candidate minus production with a 95% paired cluster-bootstrap interval; latency is warm time per clip.
+
+| arm | parameters | U-WER | Δ vs production | jargon (TTS) | p50 / p95 ms | non-speech controls with text |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| production Granite 5.0 TurboCTC 470M | 0.47B | 5.52 | — | 8.65 | 20 / 25 | 1/24 |
+| Cohere Transcribe 2 | 2.1B | 5.35 | −0.17 [−0.44, +0.11] | 6.15 | 90 / 130 | 0/24 |
+| Granite Speech 4.1 2B NAR | 2.3B | 5.39 | −0.14 [−0.35, +0.09] | 9.23 | 63 / 91 | 2/24 |
+| Granite Speech 5.0 2B | 2.3B | 5.42 | −0.10 [−0.33, +0.17] | 8.08 | 145 / 278 | 24/24 |
+| Granite Speech 4.1 2B | 2.3B | 5.61 | +0.09 [−0.14, +0.37] | 7.50 | 150 / 302 | 19/24 |
+| Canary-Qwen 2.5B | 2.5B | 5.73 | +0.20 [−0.09, +0.51] | 7.69 | 141 / 253 | 14/24 |
+| Qwen3-ASR 1.7B | 1.7B | 5.95 | +0.43 [+0.17, +0.69] | 5.96 | 133 / 247 | 0/24 |
+| Cohere Transcribe 2 nano | 0.46B | 7.59 | +2.07 [+0.29, +4.97] | 6.92 | 40 / 66 | 2/24 |
+
+- **Parity.** transcribe.cpp on the pinned Granite file reproduced production U-WER on every set.
+- **Gate.** The [paired gate](#paired-fixed-corpus-promotion-gate) rejects Cohere Transcribe 2 (pooled benefit 0.16
+  points against the 0.5-point margin; new multiword deletions in 17 rows) and Granite Speech 5.0 2B (0.03 points; 11
+  rows). Both pass non-inferiority.
+- **Cohere Transcribe 2 by set.** It is better on FLEURS (−0.89), GigaSpeech (−0.73) and synthetic jargon (−2.50),
+  each interval below zero, and worse on VoxPopuli (+1.33), whose references are edited parliamentary text in the style
+  Granite trained on. An `en` hint moved no set by more than 0.05 points.
+- **Invented text.** Arms with an LLM decoder wrote text on non-speech controls. Granite Speech 5.0 2B also continued
+  one speech clip with an invented clause and answered another with an unrelated French sentence. Cohere Transcribe 2
+  nano looped to its 512-token cap on one AMI clip: transcribe.cpp's Cohere family has no repetition stop.
+- **Formatting.** Granite Speech 4.1 2B NAR emits lowercase text without sentence punctuation.
+- **Memory and size.** transcribe.cpp maps weights; its runner processes ended at 0.38–1.04 GiB. `llama-server` held
+  11.2 GiB for Granite Speech 5.0 2B with an 8,192-token context. The 1.7–2.5B artifacts are 2.2–3.1 GB against 0.51 GB.
+- **Not run.** ARK-ASR-3B, the best published open model (5.04% on seven leaderboard sets), needs PyTorch remote code
+  and has no ggml or Metal runtime.
+- **Limits.** Public speech, one Mac and synthetic jargon only. A recognizer change still needs the real-speaker
+  dictation holdout the gate section requires.
+
+[Results](../benchmarks/results/20261212-larger-recognizer-screen.json) carry model and runtime pins, per-set U-WER and
+intervals, latency by clip length, memory, determinism checks, non-speech outputs, gate verdicts, deletion rows and the
+corpus digests.
