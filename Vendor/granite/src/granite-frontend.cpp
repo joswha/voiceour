@@ -9,10 +9,8 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstring>
+#include <dispatch/dispatch.h>
 #include <limits>
-#include <system_error>
-#include <thread>
 
 namespace granite {
 
@@ -117,20 +115,17 @@ bool compute_features(const Frontend & fe, const HParams & hp, const float * pcm
     }
     const int    n_frames = static_cast<int>(n_frames_64);
     const int    n_out    = static_cast<int>(num_frames_64);
-    const size_t n        = static_cast<size_t>(n_stft);
 
-    // Centred reflect padding in double. Samples past the original length are the waveform zero-pad.
-    std::vector<double> padded(n + 2 * static_cast<size_t>(pad), 0.0);
-    for (int64_t i = 0; i < n_samples; ++i) {
-        padded[static_cast<size_t>(pad + i)] = static_cast<double>(pcm[i]);
-    }
-    for (int i = 0; i < pad; ++i) {
-        padded[static_cast<size_t>(i)] = padded[static_cast<size_t>(2 * pad - i)];
-    }
-    for (int i = 0; i < pad; ++i) {
-        padded[static_cast<size_t>(pad) + n + static_cast<size_t>(i)] =
-            padded[static_cast<size_t>(pad) + n - 2 - static_cast<size_t>(i)];
-    }
+    // Interior windows read the original PCM directly. Only the ends need reflect padding,
+    // including the possible zero at the end of the waveform's stack-aligned frame budget.
+    const auto boundary_sample = [&](int64_t i) -> double {
+        if (i < 0) {
+            i = -i;
+        } else if (i >= n_stft) {
+            i = 2 * n_stft - 2 - i;
+        }
+        return i < n_samples ? static_cast<double>(pcm[i]) : 0.0;
+    };
 
     // STFT power: vDSP real FFT in double. Its output is 2x the DFT, hence the 0.25 power factor.
     std::vector<float> power(static_cast<size_t>(n_frames) * static_cast<size_t>(n_freq));
@@ -141,11 +136,22 @@ bool compute_features(const Frontend & fe, const HParams & hp, const float * pcm
         double *              re    = scratch.data() + 2 * half_n * static_cast<size_t>(tid);
         double *              im    = re + half_n;
         DSPDoubleSplitComplex split = { re, im };
-        for (int t = tid; t < n_frames; t += workers) {
-            const size_t start = static_cast<size_t>(t) * static_cast<size_t>(hop);
-            for (size_t k = 0; k < half_n; ++k) {
-                re[k] = padded[start + 2 * k] * fe.window[2 * k];
-                im[k] = padded[start + 2 * k + 1] * fe.window[2 * k + 1];
+        const int begin = static_cast<int>(static_cast<int64_t>(n_frames) * tid / workers);
+        const int end   = static_cast<int>(static_cast<int64_t>(n_frames) * (tid + 1) / workers);
+        for (int t = begin; t < end; ++t) {
+            const int64_t start = static_cast<int64_t>(t) * hop - pad;
+            if (start >= 0 && start + n_fft <= n_samples) {
+                const float * src = pcm + start;
+                for (size_t k = 0; k < half_n; ++k) {
+                    re[k] = src[2 * k] * fe.window[2 * k];
+                    im[k] = src[2 * k + 1] * fe.window[2 * k + 1];
+                }
+            } else {
+                for (size_t k = 0; k < half_n; ++k) {
+                    const int64_t i = start + static_cast<int64_t>(2 * k);
+                    re[k] = boundary_sample(i) * fe.window[2 * k];
+                    im[k] = boundary_sample(i + 1) * fe.window[2 * k + 1];
+                }
             }
             vDSP_fft_zripD(fe.fft_setup, &split, 1, static_cast<vDSP_Length>(fe.log2n), FFT_FORWARD);
             float * row      = power.data() + static_cast<size_t>(t) * static_cast<size_t>(n_freq);
@@ -159,33 +165,18 @@ bool compute_features(const Frontend & fe, const HParams & hp, const float * pcm
     if (workers == 1) {
         worker(0);
     } else {
-        std::vector<std::thread> threads;
-        threads.reserve(static_cast<size_t>(workers - 1));
-        int launched = 1;  // worker 0 is this thread
-        try {
-            for (int tid = 1; tid < workers; ++tid) {
-                threads.emplace_back(worker, tid);
-                launched = tid + 1;
-            }
-        } catch (const std::system_error &) {
-            // A worker that cannot start leaves its frames to this thread: every worker owns a
-            // disjoint scratch slice, so running it here is equivalent, and the joinable threads
-            // already started must be joined rather than destroyed (std::terminate).
-        }
-        worker(0);
-        for (int tid = launched; tid < workers; ++tid) {
-            worker(tid);
-        }
-        for (std::thread & th : threads) {
-            th.join();
-        }
+        // Reuse the system worker pool. The synchronous join keeps every reference and
+        // disjoint FFT scratch slice alive until its last frame is complete.
+        dispatch_apply(static_cast<size_t>(workers), DISPATCH_APPLY_AUTO, ^(size_t tid) {
+            worker(static_cast<int>(tid));
+        });
     }
-    std::vector<double>().swap(padded);
 
     // mel[m, t] = filterbank[m, :] . power[t, :], then log10(max(x, 1e-10)).
     std::vector<float> log_mel(static_cast<size_t>(n_mels) * static_cast<size_t>(n_frames));
     cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasTrans, n_mels, n_frames, n_freq, 1.0f, fe.filterbank.data(), n_freq,
                 power.data(), n_freq, 0.0f, log_mel.data(), n_frames);
+    std::vector<float>().swap(power);
     for (float & v : log_mel) {
         double x = static_cast<double>(v);
         if (x < 1.0e-10) {
@@ -203,33 +194,20 @@ bool compute_features(const Frontend & fe, const HParams & hp, const float * pcm
         }
     }
     const double       floor_val = global_max - 8.0;
-    std::vector<float> mel(static_cast<size_t>(n_mels) * static_cast<size_t>(n_out));
     for (int m = 0; m < n_mels; ++m) {
-        const float * src = log_mel.data() + static_cast<size_t>(m) * static_cast<size_t>(n_frames);
-        float *       dst = mel.data() + static_cast<size_t>(m) * static_cast<size_t>(n_out);
+        float * row = log_mel.data() + static_cast<size_t>(m) * static_cast<size_t>(n_frames);
         for (int t = 0; t < n_out; ++t) {
-            double v = static_cast<double>(src[t]);
+            double v = static_cast<double>(row[t]);
             if (v < floor_val) {
                 v = floor_val;
             }
-            dst[t] = static_cast<float>((v + 4.0) / 4.0);
+            row[t] = static_cast<float>((v + 4.0) / 4.0);
         }
     }
 
-    // First-order deltas (torchaudio compute_deltas, win_length 3, replicate edges).
+    // Stack directly from the normalized rows, evaluating deltas with replicated edges.
     const int          T       = n_out;
     const int          n_delta = hp.deltas ? n_mels : 0;
-    std::vector<float> deltas(static_cast<size_t>(n_delta) * static_cast<size_t>(T));
-    for (int m = 0; m < n_delta; ++m) {
-        const float * src = mel.data() + static_cast<size_t>(m) * static_cast<size_t>(T);
-        float *       dst = deltas.data() + static_cast<size_t>(m) * static_cast<size_t>(T);
-        for (int t = 0; t < T; ++t) {
-            const float next = src[(t + 1 < T) ? (t + 1) : (T - 1)];
-            const float prev = src[(t > 0) ? (t - 1) : 0];
-            dst[t]           = 0.5f * (next - prev);
-        }
-    }
-
     // Channel concat then time stack: row t = [mel(2t) | delta(2t) | mel(2t+1) | delta(2t+1)].
     const int mel_ch    = n_mels + n_delta;
     const int input_dim = mel_ch * stack;
@@ -238,17 +216,20 @@ bool compute_features(const Frontend & fe, const HParams & hp, const float * pcm
         log(GRANITE_LOG_ERROR, "frontend: no stacked frame");
         return false;
     }
-    feats.assign(static_cast<size_t>(t_enc) * static_cast<size_t>(input_dim), 0.0f);
+    feats.resize(static_cast<size_t>(t_enc) * static_cast<size_t>(input_dim));
     for (int t = 0; t < t_enc; ++t) {
         float * row = feats.data() + static_cast<size_t>(t) * static_cast<size_t>(input_dim);
         for (int s = 0; s < stack; ++s) {
             const int frame = t * stack + s;
             float *   dst   = row + static_cast<size_t>(s) * static_cast<size_t>(mel_ch);
+            const int next = std::min(frame + 1, T - 1);
+            const int prev = std::max(frame - 1, 0);
             for (int m = 0; m < n_mels; ++m) {
-                dst[m] = mel[static_cast<size_t>(m) * static_cast<size_t>(T) + static_cast<size_t>(frame)];
-            }
-            for (int m = 0; m < n_delta; ++m) {
-                dst[n_mels + m] = deltas[static_cast<size_t>(m) * static_cast<size_t>(T) + static_cast<size_t>(frame)];
+                const float * src = log_mel.data() + static_cast<size_t>(m) * static_cast<size_t>(n_frames);
+                dst[m] = src[frame];
+                if (hp.deltas) {
+                    dst[n_mels + m] = 0.5f * (src[next] - src[prev]);
+                }
             }
         }
     }

@@ -12,6 +12,8 @@ protocol GraniteRuntimeContext: AnyObject {
     func withLastLogits<Result>(
         _ body: (_ logits: UnsafeBufferPointer<Float>, _ frames: Int) throws -> Result
     ) rethrows -> Result?
+    /// Releases the graph once both the token copy and any spotting are complete.
+    func clearResult()
     func makeEncoder() throws -> GraniteBPEEncoder
 }
 
@@ -47,8 +49,8 @@ private final class GraniteSpotTables {
 /// artifact. It never prunes: its cache holds one artifact and nothing beside it is its business.
 ///
 /// State shared by the reader thread (`health`), decode queue (`transcribe`) and preload thread
-/// (`warmUp`) lives behind `stateLock`. Context construction is serialized by `loadLock`, and
-/// every `granite_transcribe`, with the term spotting over its logits, by `decodeLock`.
+/// (`warmUp`) lives behind `stateLock`. `decodeLock` serializes the whole lifetime of a
+/// borrowed context, from load through spotting, with idle release and teardown.
 public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPreloading, @unchecked Sendable {
     public let backendId = "granite-ctc"
 
@@ -57,13 +59,8 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
     private let contextFactory: (String) throws -> any GraniteRuntimeContext
 
     private let stateLock = NSLock()
-    /// Held for a whole model load so exactly one context is ever constructed: two contexts
-    /// share ggml's Metal device, and freeing the loser of a construction race would tear the
-    /// device down under the survivor. Not `stateLock`, so `health()` stays answerable while the
-    /// first load compiles Metal pipelines.
-    private let loadLock = NSLock()
-    /// Held for the duration of one `granite_transcribe` and the spotting over its logits: a
-    /// context holds one run's results.
+    /// Never held by health, or over the preload download. Loading and freeing a context
+    /// must not overlap: contexts share ggml's Metal device.
     private let decodeLock = NSLock()
     /// Guarded by `decodeLock`. Rebuilt when the loaded context changes.
     private var spotTables: GraniteSpotTables?
@@ -89,8 +86,6 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
     /// Idle time after which the loaded model is released, or <= 0 to keep it forever.
     private let idleUnloadMs: Int
     private let idleQueue = DispatchQueue(label: "voiceour.asr.granite.idle")
-    /// How often the idle check runs. Coarse on purpose: the deadline it guards is in minutes.
-    private static let idleTickSeconds = 60.0
     /// Samples of silence the preload decodes once, so the first dictation does not pay the
     /// process's Metal pipeline materialisation.
     static let warmUpSampleCount = 8_000
@@ -164,36 +159,36 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
                 $0.downloadFraction = nil
             }
         }
-        let loaded: (any GraniteRuntimeContext)?
         do {
-            loaded = try acquireModel(isShuttingDown: isShuttingDown)
+            try cache.ensureModel { fraction in
+                self.withState { $0.downloadFraction = fraction }
+                self.log(String(format: "VOICEOUR_PRELOAD download %.0f%%", fraction * 100))
+            }
         } catch {
             withState { $0.lastAcquisitionError = Self.acquisitionFailure(for: error) }
             throw error
         }
-        // A warm decode owns Metal buffers too, so shutdown must never begin one after EOF.
-        guard let loaded, !isShuttingDown() else { return }
-        // Outside the latch on purpose: the throwaway decode is an optimization, not
-        // acquisition, and a decode that cannot run belongs to the request that hits it.
-        _ = try decode(
-            loaded,
-            samples: [Float](repeating: 0, count: Self.warmUpSampleCount),
-            isCancelled: { false }
-        )
-    }
-
-    /// Fetches the artifact if needed and builds the context. Nil when shutdown cut it short.
-    private func acquireModel(isShuttingDown: () -> Bool) throws -> (any GraniteRuntimeContext)? {
-        try cache.ensureModel { fraction in
-            self.withState { $0.downloadFraction = fraction }
-            self.log(String(format: "VOICEOUR_PRELOAD download %.0f%%", fraction * 100))
-        }
         withState { $0.downloadFraction = nil }
-
-        // EOF may arrive during acquisition. Avoid constructing a Metal-backed context that
-        // shutdown would immediately have to tear down from another thread.
-        guard !isShuttingDown() else { return nil }
-        return try loadContext()
+        guard !isShuttingDown() else { return }
+        try decodeLock.withLock {
+            // A request may have won the race and already exercised the graph.
+            guard !isShuttingDown(), currentContext() == nil else { return }
+            let loaded: any GraniteRuntimeContext
+            do {
+                loaded = try loadContext()
+            } catch {
+                withState { $0.lastAcquisitionError = Self.acquisitionFailure(for: error) }
+                throw error
+            }
+            defer { scheduleIdleUnload() }
+            guard !isShuttingDown() else { return }
+            // The throwaway decode is an optimization, not an acquisition failure.
+            _ = try decode(
+                loaded,
+                samples: [Float](repeating: 0, count: Self.warmUpSampleCount),
+                isCancelled: { false }
+            )
+        }
     }
 
     /// The wire shape of an acquisition failure. `ModelCacheError` carries its own code so the
@@ -211,14 +206,22 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         stateLock.unlock()
     }
 
-    /// Drops the model before the process exits: ggml's Metal device destructor aborts if a
-    /// residency set still holds one of this context's buffers.
+    /// Drop native resources before the process exits, not during ggml's static teardown.
     public func shutdown() {
+        decodeLock.withLock { releaseContext() }
+    }
+
+    /// Called only under `decodeLock`. Keep the final native release outside `stateLock`
+    /// so health does not have to wait for the device to free its buffers.
+    private func releaseContext() {
+        idleTimer?.cancel()
+        idleTimer = nil
+        spotTables = nil
         stateLock.lock()
         let released = context
         context = nil
         stateLock.unlock()
-        _ = released
+        withExtendedLifetime(released) {}
     }
 
     public func transcribe(
@@ -226,7 +229,15 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         isCancelled: @escaping @Sendable () -> Bool
     ) -> SidecarTerminal {
         if isCancelled() { return .cancelled }
+        return decodeLock.withLock {
+            transcribeLocked(request, isCancelled: isCancelled)
+        }
+    }
 
+    private func transcribeLocked(
+        _ request: ASRTranscribeRequest,
+        isCancelled: @escaping @Sendable () -> Bool
+    ) -> SidecarTerminal {
         let samples: [Float]
         let context: any GraniteRuntimeContext
         switch prepare(request) {
@@ -235,6 +246,7 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
             samples = decoded
             context = loaded
         }
+        defer { scheduleIdleUnload() }
 
         if isCancelled() { return .cancelled }
 
@@ -380,13 +392,8 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         }
     }
 
-    /// Creates the context on first use, exactly once. The load lock is held across
-    /// construction: a "build then discard the loser" race destroys a live Metal device.
+    /// `decodeLock` stays held until the caller has finished using the loaded context.
     private func loadContext() throws -> any GraniteRuntimeContext {
-        if let existing = currentContext() { return existing }
-
-        loadLock.lock()
-        defer { loadLock.unlock() }
         if let existing = currentContext() { return existing }
 
         let started = DispatchTime.now().uptimeNanoseconds
@@ -400,9 +407,7 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
             // The artifact is here and it loads, so whatever the last attempt tripped over is
             // settled: the same event clears both latches.
             lastAcquisitionError = nil
-            lastDecodeEndedAt = DispatchTime.now()
             stateLock.unlock()
-            startIdleTimerIfNeeded()
             return created
         } catch {
             stateLock.lock()
@@ -435,38 +440,37 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         return Int((end.uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000)
     }
 
-    /// Starts the idle check once, after the first successful load.
-    private func startIdleTimerIfNeeded() {
+    /// One deadline per loaded model. Reusing the source moves the deadline on each
+    /// decode without waking a resting process periodically.
+    private func scheduleIdleUnload() {
         guard idleUnloadMs > 0 else { return }
-        stateLock.lock()
-        var created: DispatchSourceTimer?
+        let now = DispatchTime.now()
+        withState { $0.lastDecodeEndedAt = now }
         if idleTimer == nil {
-            created = DispatchSource.makeTimerSource(queue: idleQueue)
-            idleTimer = created
+            let timer = DispatchSource.makeTimerSource(queue: idleQueue)
+            timer.setEventHandler { [weak self] in self?.unloadIfIdle() }
+            idleTimer = timer
+            timer.activate()
         }
-        stateLock.unlock()
-
-        guard let timer = created else { return }
-        timer.schedule(deadline: .now() + Self.idleTickSeconds, repeating: Self.idleTickSeconds)
-        timer.setEventHandler { [weak self] in self?.unloadIfIdle() }
-        timer.resume()
+        idleTimer?.schedule(deadline: now + .milliseconds(idleUnloadMs))
     }
 
     private func unloadIfIdle() {
-        guard shouldUnloadNow(now: .now()) else { return }
-        // A decode owns its context for its whole duration: skip a busy tick.
-        guard decodeLock.try() else { return }
-        defer { decodeLock.unlock() }
-        spotTables = nil
-
-        stateLock.lock()
-        let idleMs = Self.elapsedMs(from: lastDecodeEndedAt, to: .now())
-        let released = context
-        context = nil
-        stateLock.unlock()
-
-        guard released != nil else { return }
-        log("idle unload after \(idleMs)ms; the next dictation reloads the model")
+        let elapsed: Int? = decodeLock.withLock {
+            guard let idleTimer else { return nil }
+            let now = DispatchTime.now()
+            // Dispatch can fire early, or an old event can be queued behind a decode.
+            // Recheck under the same ownership as the release, never before taking it.
+            guard shouldUnloadNow(now: now) else {
+                idleTimer.schedule(deadline: lastDecodeEndedAt + .milliseconds(idleUnloadMs))
+                return nil
+            }
+            releaseContext()
+            return Self.elapsedMs(from: lastDecodeEndedAt, to: now)
+        }
+        if let elapsed {
+            log("idle unload after \(elapsed)ms; the next dictation reloads the model")
+        }
     }
 
     private func currentContext() -> (any GraniteRuntimeContext)? {
@@ -475,21 +479,16 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
         return context
     }
 
-    /// Runs one decode with the context held exclusively, then spots `spotTerms` over its logits
-    /// before the lock lets another run overwrite them. The preload throwaway decode and a request
-    /// decode can race on the same context.
+    /// Called under `decodeLock`. The last consumer of the graph is the spotter, not
+    /// the greedy token copy. Neither the returned tokens nor spots borrow its storage.
     private func decode(
         _ context: any GraniteRuntimeContext,
         samples: [Float],
         isCancelled: @escaping () -> Bool,
         spotTerms: [ASRSpotTerm]? = nil
     ) throws -> (raw: GraniteRawResult, spots: [TermSpot]?) {
-        decodeLock.lock()
-        defer {
-            withState { $0.lastDecodeEndedAt = DispatchTime.now() }
-            decodeLock.unlock()
-        }
         let raw = try context.transcribe(samples: samples, isCancelled: isCancelled)
+        defer { context.clearResult() }
         return (raw, spotTerms.flatMap { spots(for: $0, in: context, raw: raw) })
     }
 

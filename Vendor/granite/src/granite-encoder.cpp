@@ -78,18 +78,18 @@ ggml_tensor * shaw_block_attn(ggml_context * ctx, ggml_tensor * x, const AttnSta
 
     ggml_tensor * q  = ggml_mul_mat(ctx, b.attn_q_w, h);   // [inner, t_pad]
     ggml_tensor * kv = ggml_mul_mat(ctx, b.attn_kv_w, h);  // [2*inner, t_pad], K rows first
-    ggml_tensor * k  = ggml_cont(ctx, ggml_view_3d(ctx, kv, inner, kv->ne[1], kv->ne[2], kv->nb[1], kv->nb[2], 0));
-    ggml_tensor * v  = ggml_cont(ctx, ggml_view_3d(ctx, kv, inner, kv->ne[1], kv->ne[2], kv->nb[1], kv->nb[2],
-                                                   static_cast<size_t>(inner) * ggml_element_size(kv)));
 
-    // [head_dim, context, heads, blocks]: every 128-frame block is an independent attention batch.
-    auto to_blocks = [&](ggml_tensor * t) {
-        ggml_tensor * r = ggml_reshape_4d(ctx, t, head_dim, n_heads, context_size, num_blocks);
-        return ggml_cont(ctx, ggml_permute(ctx, r, 0, 2, 1, 3));
+    // View each head directly in its projection. Adjacent times are a full projection row
+    // apart, including both halves of KV. Pack only the layout each matmul consumes, rather
+    // than copying K and V out first and transposing a packed V a second time.
+    auto heads = [&](ggml_tensor * projection, size_t offset) {
+        return ggml_view_4d(ctx, projection, head_dim, context_size, n_heads, num_blocks,
+                            projection->nb[1], static_cast<size_t>(head_dim) * projection->nb[0],
+                            static_cast<size_t>(context_size) * projection->nb[1], offset);
     };
-    q = to_blocks(q);
-    k = to_blocks(k);
-    v = to_blocks(v);
+    q                 = ggml_cont(ctx, heads(q, 0));
+    ggml_tensor * k   = ggml_cont(ctx, heads(kv, 0));
+    ggml_tensor * v   = heads(kv, static_cast<size_t>(inner) * ggml_element_size(kv));
 
     ggml_tensor * kq = ggml_mul_mat(ctx, k, q);  // [key, query, heads, blocks]
 

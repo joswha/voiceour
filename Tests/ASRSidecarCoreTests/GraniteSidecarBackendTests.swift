@@ -467,7 +467,7 @@ struct GraniteSidecarBackendTests {
         let backend = GraniteSidecarBackend(
             cache: fixture.cache,
             log: { _ in },
-            idleUnloadMs: 1,
+            idleUnloadMs: 1_800_000,
             contextFactory: { _ in ScriptedGraniteContext() }
         )
         #expect(!backend.shouldUnloadNow(now: DispatchTime.now() + .seconds(3_600)))
@@ -483,6 +483,28 @@ struct GraniteSidecarBackendTests {
         )
         try disabled.warmUp()
         #expect(!disabled.shouldUnloadNow(now: DispatchTime.now() + .seconds(3_600)))
+    }
+
+    @Test func aShortIdleDeadlineReleasesTheModelAndTheNextRequestReloadsIt() throws {
+        let fixture = try GraniteFixture(installed: true)
+        defer { fixture.remove() }
+        let factory = CountingGraniteFactory()
+        let backend = GraniteSidecarBackend(
+            cache: fixture.cache,
+            log: { _ in },
+            idleUnloadMs: 25,
+            contextFactory: factory.make
+        )
+        try backend.warmUp()
+        #expect(waitUntil(timeout: 2) { !backend.health().modelLoaded })
+        #expect(backend.health().ready)
+        guard case .result(let transcript, _, _, _, _) = backend.transcribe(fixture.request(), isCancelled: { false })
+        else {
+            Issue.record("a resting model must reload without a download")
+            return
+        }
+        #expect(transcript.text == "hello world")
+        #expect(factory.count == 2)
     }
 
     /// Opt-in: decodes the real fixture with the real model. Needs the pinned GGUF at
@@ -518,6 +540,10 @@ struct GraniteSidecarBackendTests {
         #expect(words.allSatisfy { $0.startMs <= $0.endMs })
         #expect(zip(words, words.dropFirst()).allSatisfy { $0.startMs <= $1.startMs })
         #expect(transcript.confidence.map { $0 > 0 && $0 <= 1 } == true)
+        let frameCount = try #require(context.withLastLogits { _, frames in frames })
+        #expect(frameCount > 0)
+        context.clearResult()
+        #expect(context.withLastLogits { _, frames in frames } == nil)
 
         let silence = try context.transcribe(samples: [], isCancelled: { false })
         #expect(silence.tokens.isEmpty)
@@ -676,6 +702,7 @@ private final class ScriptedGraniteContext: GraniteRuntimeContext, @unchecked Se
     private var counts: [Int] = []
     private var silentOnly = true
     private var encoders = 0
+    private var hasResult = false
 
     init(failure: GraniteContextError? = nil, run: ScriptedRun = .helloWorld, onDecode: @escaping () -> Void = {}) {
         self.failure = failure
@@ -694,16 +721,21 @@ private final class ScriptedGraniteContext: GraniteRuntimeContext, @unchecked Se
         lock.withLock {
             counts.append(samples.count)
             if samples.contains(where: { $0 != 0 }) { silentOnly = false }
+            hasResult = failure == nil
         }
         onDecode()
         if let failure { throw failure }
         return GraniteRawResult(tokens: run.tokens, msPerFrame: 80, nospeechTokenId: -1)
     }
 
+    func clearResult() {
+        lock.withLock { hasResult = false }
+    }
+
     func withLastLogits<Result>(
         _ body: (_ logits: UnsafeBufferPointer<Float>, _ frames: Int) throws -> Result
     ) rethrows -> Result? {
-        guard run.frames > 0 else { return nil }
+        guard lock.withLock({ hasResult }), run.frames > 0 else { return nil }
         return try run.logits.withUnsafeBufferPointer { try body($0, run.frames) }
     }
 

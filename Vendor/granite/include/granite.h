@@ -68,6 +68,10 @@ enum granite_status granite_transcribe(struct granite_context * ctx,
                                        granite_abort_callback abort_callback,
                                        void * abort_user_data);
 
+// Ends the caller's use of the current result, including borrowed logits. Releases the
+// graph and oversized workspace, keeping the model and its compiled pipelines ready.
+void granite_clear_result(struct granite_context * ctx);
+
 struct granite_token {
     int32_t id;           // vocabulary id; the CTC blank never appears
     int32_t frame_begin;  // first encoder frame of this token's CTC run
@@ -104,7 +108,7 @@ int32_t granite_blank_id(const struct granite_context * ctx);
 
 // The last run's CTC logits before softmax, frame-major: granite_n_frames rows of granite_n_vocab floats.
 // NULL when that run produced no frame (zero samples, a failure, or no run yet). Valid until the next
-// transcribe or free.
+// transcribe, granite_clear_result or free.
 const float * granite_logits(const struct granite_context * ctx);
 
 // Raw GGUF piece of vocabulary id `id`: U+2581 marks a word start, <0xHH> a byte-fallback piece. Not

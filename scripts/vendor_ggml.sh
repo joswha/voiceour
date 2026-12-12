@@ -77,9 +77,9 @@ MANIFEST=(
 LOCAL_FILES=(
     'NOTICE.md'
     'patches/0001-skip-graph-reorder-for-single-command-buffer-graphs.patch'
-    'patches/0002-poll-command-buffer-before-blocking.patch'
     'patches/0003-three-encode-threads.patch'
     'patches/0004-macos27-warning-clean-build.patch'
+    'patches/0005-expose-shared-metal-storage.patch'
     'ggml/include/module.modulemap'
     'ggml/embed/ggml-metal-embed.metal'
     'ggml/embed/ggml-metal-embed.c'

@@ -9,7 +9,7 @@ import VoiceCore
 /// never writes anything but protocol JSON to stdout. They run the actual shipped executable,
 /// so a regression in argument handling or startup shows up here rather than at first dictation.
 // Ten minutes rather than one: the opt-in VOICEOUR_GRANITE_INTEGRATION cases decode two
-// minutes of audio twice and poll a 60 s idle timer. The limit is a hang diagnostic, not a
+// minutes of audio twice and exercise an idle reload. The limit is a hang diagnostic, not a
 // performance budget — a hung synchronous call still blocks the binary, but the expired test
 // is named with a timeLimitExceeded issue instead of the run dying anonymously.
 @Suite("SidecarProcessTests", .serialized, .timeLimit(.minutes(10)))
@@ -272,24 +272,22 @@ struct SidecarProcessTests {
     @Test func anIdleModelUnloadsAndTheNextTranscribeReloadsIt() throws {
         guard ProcessInfo.processInfo.environment["VOICEOUR_GRANITE_INTEGRATION"] != nil else { return }
         let audio = try RealAudioFixture()
-        // The timer ticks once a minute, so the observable deadline is the tick, not the 2 s.
-        var lines = [transcribeRequest(id: "t1", audio: audio.meta)]
-        var pauses: [Int: TimeInterval] = [:]
-        for probe in 0..<9 {
-            lines.append(request("health", id: "h\(probe)"))
-            pauses[lines.count - 1] = 10
-        }
-        lines.append(transcribeRequest(id: "t2", audio: audio.meta))
+        let lines = [
+            transcribeRequest(id: "t1", audio: audio.meta),
+            request("health", id: "after-idle"),
+            transcribeRequest(id: "t2", audio: audio.meta),
+        ]
 
         let session = try Sidecar.run(
             lines: lines,
             environment: [
                 "VOICEOUR_ASR_BACKEND": "granite",
                 "VOICEOUR_PRELOAD": "1",
-                "VOICEOUR_IDLE_UNLOAD_MS": "2000",
+                "VOICEOUR_IDLE_UNLOAD_MS": "250",
             ],
             timeout: 900,
-            pauses: pauses
+            pauses: [1: 1],
+            waitForFirstReplyBeforePause: true
         )
 
         let healths = session.objects.filter { $0["type"] as? String == "health" }
@@ -457,7 +455,8 @@ private enum Sidecar {
         lines: [String],
         environment: [String: String] = [:],
         timeout: TimeInterval = 30,
-        pauses: [Int: TimeInterval] = [:]
+        pauses: [Int: TimeInterval] = [:],
+        waitForFirstReplyBeforePause: Bool = false
     ) throws -> Session {
         let process = Process()
         process.executableURL = productsDirectory().appendingPathComponent("voiceour-asr")
@@ -478,12 +477,21 @@ private enum Sidecar {
 
         // Read both pipes on background threads: a child that fills either buffer while the
         // parent waits on the other deadlocks, and the sidecar is deliberately loud on stderr.
-        let stdoutData = Drain(handle: output.fileHandleForReading)
+        let firstReply = waitForFirstReplyBeforePause ? DispatchSemaphore(value: 0) : nil
+        let stdoutData = Drain(handle: output.fileHandleForReading, firstReply: firstReply)
         let stderrData = Drain(handle: errors.fileHandleForReading)
 
         let firstWriteAt = Date()
         for (index, line) in lines.enumerated() {
-            if let pause = pauses[index] { Thread.sleep(forTimeInterval: pause) }
+            if let pause = pauses[index] {
+                // A cold Metal compile is not idle time. Start that interval only
+                // after the first request has actually answered.
+                if firstReply?.wait(timeout: .now() + timeout) == .timedOut {
+                    process.terminate()
+                    throw SidecarTestError.timedOut
+                }
+                Thread.sleep(forTimeInterval: pause)
+            }
             try input.fileHandleForWriting.write(contentsOf: Data((line + "\n").utf8))
         }
         try input.fileHandleForWriting.close()
@@ -519,13 +527,18 @@ private enum Sidecar {
         private var data = Data()
         private var lastChunk: Date?
 
-        init(handle: FileHandle) {
+        init(handle: FileHandle, firstReply: DispatchSemaphore? = nil) {
             Thread.detachNewThread { [self] in
+                var lines = 0
                 while true {
                     let chunk = handle.availableData
                     if chunk.isEmpty { break }
                     data.append(chunk)
                     lastChunk = Date()
+                    if let firstReply, lines < 2 {
+                        lines += chunk.count(where: { $0 == 0x0A })
+                        if lines >= 2 { firstReply.signal() }  // hello and the first reply
+                    }
                 }
                 semaphore.signal()
             }

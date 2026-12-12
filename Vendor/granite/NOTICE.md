@@ -54,9 +54,13 @@ API and ggml substitutions:
   (upstream put them on the CPU fallback); values are computed with the same F32 arithmetic.
 - The baked frontend tensors are read from the loaded weights with `ggml_backend_tensor_get` rather than a
   second file read; the values are identical.
-- One persistent scheduler per context (graph size 16384, `parallel = false`, `op_offload = true`); a fresh
-  16 MiB `no_alloc` metadata context per run; the scheduler is reset and the metadata context freed after
-  every run, on every exit path. Upstream recreated the scheduler per run through its public wrapper.
+- The frontend reads interior FFT windows from PCM, reflects only boundary samples and uses synchronous
+  dispatch workers. Deltas are stacked directly from the normalized mel rows. Shaw attention packs each
+  projected head from a strided view, without separate K and V copies or a second packed V.
+- The scheduler (graph size 16384, `parallel = false`, `op_offload = true`) is reused up to 16 MiB of
+  compute buffers. The graph's 16 MiB `no_alloc` metadata context and output live through spotting.
+  `granite_clear_result`, the next run or teardown releases the result; failures discard it immediately.
+  Larger workspaces are released with their result, without unloading weights or Metal pipelines.
 - Logging goes through `granite_log_set` (stderr when unset), one line per message prefixed `granite: `.
   Nothing is ever written to stdout. ggml's own logger is not touched; its default writes to stderr.
 
@@ -76,9 +80,12 @@ Behaviour changes required by Voiceour's contract:
   probability at the run's first frame (upstream's `p`), and `is_special`. Upstream published no timing.
   A run's results (including on failure) replace the previous run's.
 - Evidence and tokenizer tables (Voiceour additions, no upstream counterpart in the public ABI):
-  `granite_logits` exposes the host copy of the CTC logits the greedy decode already reads (NULL when the
-  run produced no frame), with `granite_n_vocab` and `granite_blank_id`; `granite_vocab_piece`,
-  `granite_n_merges` and `granite_merge` expose the raw `tokenizer.ggml.tokens` pieces and the optional
+  `granite_logits` exposes the synchronized output rows the greedy decode reads, borrowed for host or
+  shared Metal buffers and copied for private buffers (NULL when there is no result), with
+  `granite_n_vocab` and `granite_blank_id`.
+  The greedy scan skips blocks of 16 logits whose maximum cannot improve the first winning id.
+  `granite_vocab_piece`, `granite_n_merges` and `granite_merge` expose the raw `tokenizer.ggml.tokens`
+  pieces and the optional
   `tokenizer.ggml.merges`, loaded beside the decode table, so callers can encode text into vocabulary ids.
 - `is_special` is `tokenizer.ggml.token_type` in {UNKNOWN, CONTROL, USER}; for the pinned conversion this
   equals exactly the `tokenizer.json` `added_tokens` with `special: true` (255 ids, verified over the

@@ -176,8 +176,13 @@ static ggml_backend_buffer_i ggml_backend_metal_buffer_private_i = {
     /* .reset         = */ NULL,
 };
 
+// VOICEOUR PATCH: expose shared storage without changing is_host, which affects graph placement.
+bool ggml_backend_metal_buffer_is_shared(ggml_backend_buffer_t buffer) {
+    return buffer->iface.free_buffer == ggml_backend_metal_buffer_shared_free_buffer;
+}
+
 static bool ggml_backend_buffer_is_metal(ggml_backend_buffer_t buffer) {
-    return buffer->iface.free_buffer == ggml_backend_metal_buffer_shared_free_buffer ||
+    return ggml_backend_metal_buffer_is_shared(buffer) ||
            buffer->iface.free_buffer == ggml_backend_metal_buffer_private_free_buffer;
 }
 

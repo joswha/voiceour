@@ -151,6 +151,11 @@ private func prove(wavPath: String, environment: [String: String]) -> Int32 {
     return 0
 }
 
+// Granite runs one graph per utterance. Let Metal manage residency for its bound buffers:
+// ggml's optional explicit residency sets start a 5 ms heartbeat that never stops waking
+// the helper, even after the last buffer is freed. Set this before ggml discovers devices.
+setenv("GGML_METAL_NO_RESIDENCY", "1", 1)
+
 let environment = ProcessInfo.processInfo.environment
 
 installNativeLogging(environment)

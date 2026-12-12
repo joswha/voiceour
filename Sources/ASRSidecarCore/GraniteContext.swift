@@ -103,6 +103,12 @@ public final class GraniteContext {
         return try body(UnsafeBufferPointer(start: pointer, count: frames * vocabularySize), frames)
     }
 
+    /// Once the sidecar has copied the tokens and finished spotting, the output and
+    /// its backing graph no longer need to survive until the next dictation.
+    func clearResult() {
+        granite_clear_result(context)
+    }
+
     /// The model's own tokenizer tables, as an encoder: raw vocabulary pieces and BPE merges.
     public func makeEncoder() throws -> GraniteBPEEncoder {
         var pieces: [String] = []

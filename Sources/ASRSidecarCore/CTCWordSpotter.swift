@@ -50,6 +50,7 @@ public enum CTCWordSpotter {
         blank: Int32,
         patterns: [CTCSpotPattern]
     ) -> [CTCSpotCandidate] {
+        guard !patterns.isEmpty else { return [] }
         guard let grid = NormalizedLogits(logits: logits, frames: frames, vocabulary: vocabulary, blank: blank) else {
             return []
         }
@@ -83,61 +84,66 @@ public enum CTCWordSpotter {
         return kept
     }
 
+    private struct Path {
+        var score: Float = -.infinity
+        var start: Int = -1
+
+        mutating func consider(_ other: Path) {
+            if other.score > score || (other.score == score && other.start > start) {
+                self = other
+            }
+        }
+    }
+
     private static func run(_ pattern: CTCSpotPattern, over grid: NormalizedLogits) -> [CTCSpotCandidate] {
         let tokens = pattern.tokens
-        guard tokens.allSatisfy({ $0 >= 0 && Int($0) < grid.vocabulary }) else { return [] }
+        guard tokens.count <= grid.frames, tokens.allSatisfy({ $0 >= 0 && Int($0) < grid.vocabulary }) else {
+            return []
+        }
         let stateCount = 2 * tokens.count - 1
-        var previous = [Float](repeating: -.infinity, count: stateCount)
-        var previousStart = [Int](repeating: -1, count: stateCount)
-        var current = previous
-        var currentStart = previousStart
+        var paths = [Path](repeating: Path(), count: stateCount)
+        var active = 0
         var found: [CTCSpotCandidate] = []
 
         for frame in 0..<grid.frames {
-            for state in 0..<stateCount {
-                var best: Float
-                var bestStart: Int
-                if state == 0 {
-                    // A fresh start scores 0 before its first label; every running path is ≤ 0, so
-                    // the fresh start is never worse and wins ties as the later start.
-                    best = 0
-                    bestStart = frame
-                } else {
-                    best = previous[state]
-                    bestStart = previousStart[state]
-                    consider(previous[state - 1], previousStart[state - 1], &best, &bestStart)
-                    if state % 2 == 0, tokens[state / 2] != tokens[state / 2 - 1] {
-                        consider(previous[state - 2], previousStart[state - 2], &best, &bestStart)
-                    }
+            // Emissions are nonpositive. A path below the floor can never recover, and
+            // a live path can advance at most two states. Descending order lets each
+            // transition read the previous frame in place, including the blank skip.
+            let first = grid.emission(frame, tokens[0])
+            if active == 0 && first < scoreFloor { continue }
+            let limit = min(stateCount, active + 2)
+            active = 0
+            for state in stride(from: limit - 1, through: 1, by: -1) {
+                var best = paths[state]
+                best.consider(paths[state - 1])
+                if state % 2 == 0, tokens[state / 2] != tokens[state / 2 - 1] {
+                    best.consider(paths[state - 2])
                 }
-                let label = state % 2 == 0 ? tokens[state / 2] : grid.blank
-                current[state] = best == -.infinity ? -.infinity : best + grid.emission(frame, label)
-                currentStart[state] = bestStart
+                if best.score >= scoreFloor {
+                    let label = state % 2 == 0 ? tokens[state / 2] : grid.blank
+                    best.score += grid.emission(frame, label)
+                    if active == 0, best.score >= scoreFloor { active = state + 1 }
+                }
+                paths[state] = best
             }
-            let score = current[stateCount - 1]
-            if score >= scoreFloor, score / Float(tokens.count) >= perTokenFloor {
+            // A fresh start always wins the first state, including ties on score.
+            paths[0] = Path(score: first, start: frame)
+            if active == 0, first >= scoreFloor { active = 1 }
+            let score = paths[stateCount - 1].score
+            if active == stateCount, score / Float(tokens.count) >= perTokenFloor {
                 found.append(
                     CTCSpotCandidate(
                         term: pattern.term,
                         variant: pattern.variant,
-                        startFrame: currentStart[stateCount - 1],
+                        startFrame: paths[stateCount - 1].start,
                         endFrame: frame,
                         score: score,
                         tokenCount: tokens.count
                     )
                 )
             }
-            swap(&previous, &current)
-            swap(&previousStart, &currentStart)
         }
         return found
-    }
-
-    private static func consider(_ score: Float, _ start: Int, _ best: inout Float, _ bestStart: inout Int) {
-        if score > best || (score == best && start > bestStart) {
-            best = score
-            bestStart = start
-        }
     }
 }
 
@@ -202,6 +208,7 @@ public enum GraniteTermSpotting {
     /// word range: replacing whole words would drop that token's text, as in `CSRF-protected`, so
     /// the spot cannot be rendered.
     public static func spots(from candidates: [CTCSpotCandidate], raw: GraniteRawResult) -> [TermSpot] {
+        guard !candidates.isEmpty else { return [] }
         let groups = GraniteTranscriptMapping.wordGroups(from: raw.tokens.filter { !$0.isSpecial })
         return candidates.map { candidate in
             var covered: [Int] = []

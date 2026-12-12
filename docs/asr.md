@@ -19,7 +19,7 @@ NDJSON v1 over stdin/stdout; stdout protocol-only, stderr continuously drained.
 - Invalid JSON/schema/type/version → fail all pending requests and terminate that process. Identity checks MUST discard buffered valid tails and stale callbacks. Invalid greeting → `incompatibleHello`; EOF before greeting → `noHello`.
 - Server owns preload thread; set shutdown before EOF exit; bounded joins only. NEVER follow bounded shutdown with unbounded Darwin `waitUntilExit()`.
 - Successful load MUST clear both load-failure and acquisition-failure latches. Sidecar owns acquisition diagnosis; app infers only where the sidecar states nothing.
-- Serialize model-context construction/freeing under load ownership; concurrent contexts can destroy ggml's shared Metal device. Idle release after 30 minutes; next request reloads.
+- Serialize model construction, decoding, spotting and release: concurrent contexts can destroy ggml's shared Metal device. A request that loads the model first needs no extra warm-up decode. One idle deadline after the last use releases the model after 30 minutes; the next request reloads it. Health never waits on model ownership.
 - MUST change protocol models, client/server encoding, and `fixtures/protocol/` together.
 
 ## Model contract and vendor rules
@@ -36,6 +36,8 @@ Backend `granite` is the only recognizer and the default, `ASRBackendRegistry.de
 - Granite prunes nothing in its cache. A manifest naming one of `GraniteModelContract.supersededPins` in the app directory is cleared (its GGUF + manifest) and the current pin acquired; under `VOICEOUR_MODEL_CACHE` it is refused like any mismatch. Re-pinning MUST append the replaced pin to `supersededPins`. NEVER delete under caller-owned `VOICEOUR_MODEL_CACHE`. Changing `HOME` does not relocate the cache; cold-download checks need an explicit empty cache directory.
 - Retired Parakeet cache directories `parakeet-tdt-0.6b-v3-ggml` and `parakeet-tdt-0.6b-v3-ggml-q8_0` are swept at launch from the app cache root only, never under `VOICEOUR_MODEL_CACHE`; failures are logged and never block launch.
 - No arena. GGUF mapped read-only (`MAP_SHARED`, `PROT_READ`) into backend buffers when the device accepts host pointers, else uploaded; NEVER write mapped memory. Cache ≈ artifact size.
+- `voiceour-asr` sets `GGML_METAL_NO_RESIDENCY=1` before device discovery. Metal manages the buffers bound to each command; the helper runs no residency heartbeat and waits for command completion without spinning. The app executable does not link the recognizer or its Metal library.
+- The sidecar reads synchronized, host-accessible logits in place and clears the result after spotting. It retains at most 16 MiB of scheduler compute buffers between requests; larger workspaces go with the result, without dropping the model.
 - Cancellation: abort callback polled only at `granite.h` stage boundaries (before frontend, before graph compute, after compute/before CTC decode); a cancel can wait one full graph compute. NEVER install a Metal abort callback (vendored Metal `n_cb=3`).
 - Short input: right-pad zeros to the minimum sample count yielding one encoder frame after both subsamplers, computed from hparams (1,120 for the pin); 0 samples → empty transcript.
 - Transcript: special tokens never text. `<|nospeech|>` emitted and decoded text has no Unicode letter/number → empty transcript. Language: `DictationLanguage.detect(text)` code, nil when undetermined or empty; `greedyTokenProb` = CTC first-frame posterior; word times = frame × `granite_ms_per_frame`.

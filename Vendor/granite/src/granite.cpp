@@ -8,8 +8,10 @@
 #include "granite-impl.h"
 
 #include "ggml-alloc.h"
+#include "ggml-metal.h"
 #include "gguf.h"
 
+#include <arm_neon.h>
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
@@ -95,10 +97,11 @@ struct granite_context {
 
     std::vector<int32_t> pos_rows;
 
-    // Per-run scratch and results.
-    std::vector<float>         pcm_padded;
-    std::vector<float>         feats;
-    std::vector<float>         logits;
+    // The scheduler owns the output until the caller finishes spotting. Only a
+    // device-private output needs a second, host-readable copy.
+    ggml_context *             compute = nullptr;
+    const float *              logits  = nullptr;
+    std::vector<float>         logits_copy;
     std::vector<granite_token> tokens;
     int32_t                    n_frames = 0;
 };
@@ -111,6 +114,9 @@ void destroy(granite_context * ctx) {
     if (ctx->sched != nullptr) {
         ggml_backend_sched_free(ctx->sched);
         ctx->sched = nullptr;
+    }
+    if (ctx->compute != nullptr) {
+        ggml_free(ctx->compute);
     }
     if (ctx->bn_buffer != nullptr) {
         ggml_backend_buffer_free(ctx->bn_buffer);
@@ -427,6 +433,19 @@ bool fuse_batch_norm(granite_context * ctx) {
     return true;
 }
 
+bool prepare_scheduler(granite_context * ctx) {
+    if (ctx->sched != nullptr) {
+        return true;
+    }
+    ctx->sched = ggml_backend_sched_new(ctx->backends.data(), nullptr, static_cast<int>(ctx->backends.size()),
+                                        /*graph_size=*/16384, /*parallel=*/false, /*op_offload=*/true);
+    if (ctx->sched == nullptr) {
+        log(GRANITE_LOG_ERROR, "ggml_backend_sched_new failed");
+        return false;
+    }
+    return true;
+}
+
 granite_context * init_from_file(const char * path, granite_context_params params) {
     if (path == nullptr) {
         log(GRANITE_LOG_ERROR, "model path is NULL");
@@ -509,10 +528,7 @@ granite_context * init_from_file(const char * path, granite_context_params param
     }
     ctx->pos_rows = granite::precompute_pos_rows(ctx->hp.context_size, ctx->hp.max_pos_emb);
 
-    ctx->sched = ggml_backend_sched_new(ctx->backends.data(), nullptr, static_cast<int>(ctx->backends.size()),
-                                        /*graph_size=*/16384, /*parallel=*/false, /*op_offload=*/true);
-    if (ctx->sched == nullptr) {
-        log(GRANITE_LOG_ERROR, "ggml_backend_sched_new failed");
+    if (!prepare_scheduler(ctx)) {
         return nullptr;
     }
 
@@ -525,7 +541,23 @@ granite_context * init_from_file(const char * path, granite_context_params param
 int argmax_row(const float * row, int n) {
     int   best   = 0;
     float best_v = row[0];
-    for (int i = 1; i < n; ++i) {
+    // Skip a whole block only when no value can beat the current winner. Strict
+    // scalar comparisons in token order still decide ties and unordered values.
+    int i = 0;
+    for (; i <= n - 16; i += 16) {
+        const float32x4_t lo = vmaxq_f32(vld1q_f32(row + i), vld1q_f32(row + i + 4));
+        const float32x4_t hi = vmaxq_f32(vld1q_f32(row + i + 8), vld1q_f32(row + i + 12));
+        if (vmaxvq_f32(vmaxq_f32(lo, hi)) <= best_v) {
+            continue;
+        }
+        for (int j = i; j < i + 16; ++j) {
+            if (row[j] > best_v) {
+                best_v = row[j];
+                best   = j;
+            }
+        }
+    }
+    for (; i < n; ++i) {
         if (row[i] > best_v) {
             best_v = row[i];
             best   = i;
@@ -551,7 +583,7 @@ void ctc_greedy_collapse(granite_context * ctx, int t_len, int vocab) {
     int  prev     = -1;
     bool retained = false;
     for (int t = 0; t < t_len; ++t) {
-        const float * row   = ctx->logits.data() + static_cast<size_t>(t) * static_cast<size_t>(vocab);
+        const float * row   = ctx->logits + static_cast<size_t>(t) * static_cast<size_t>(vocab);
         const int     label = argmax_row(row, vocab);
         if (label == prev) {
             if (retained) {
@@ -574,16 +606,10 @@ void ctc_greedy_collapse(granite_context * ctx, int t_len, int vocab) {
     }
 }
 
-struct RunScratch {
-    granite_context * ctx;
-    ggml_context *    compute = nullptr;
-    ~RunScratch() {
-        ggml_backend_sched_reset(ctx->sched);
-        if (compute != nullptr) {
-            ggml_free(compute);
-        }
-    }
-};
+// Metal's is_host describes scheduler placement, not CPU access to shared storage.
+bool cpu_accessible(const ggml_tensor * tensor) {
+    return ggml_backend_buffer_is_host(tensor->buffer) || ggml_backend_metal_buffer_is_shared(tensor->buffer);
+}
 
 bool poll(granite_abort_callback abort_callback, void * user_data) {
     return abort_callback != nullptr && abort_callback(user_data);
@@ -598,27 +624,31 @@ granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, 
     if (n_samples == 0) {
         return GRANITE_OK;
     }
+    std::vector<float> pcm_padded;
     if (n_samples < ctx->min_samples) {
-        ctx->pcm_padded.assign(static_cast<size_t>(ctx->min_samples), 0.0f);
-        std::memcpy(ctx->pcm_padded.data(), pcm, static_cast<size_t>(n_samples) * sizeof(float));
-        pcm       = ctx->pcm_padded.data();
+        pcm_padded.resize(static_cast<size_t>(ctx->min_samples));
+        std::memcpy(pcm_padded.data(), pcm, static_cast<size_t>(n_samples) * sizeof(float));
+        pcm = pcm_padded.data();
         n_samples = ctx->min_samples;
     }
 
     int t_enc = 0;
-    if (!granite::compute_features(ctx->frontend, ctx->hp, pcm, n_samples, ctx->n_threads, ctx->feats, t_enc)) {
+    std::vector<float> feats;
+    if (!granite::compute_features(ctx->frontend, ctx->hp, pcm, n_samples, ctx->n_threads, feats, t_enc)) {
         return GRANITE_ERR_BACKEND;
     }
 
-    RunScratch       scratch{ ctx };
+    if (!prepare_scheduler(ctx)) {
+        return GRANITE_ERR_BACKEND;
+    }
     ggml_init_params ip = { size_t(16) << 20, nullptr, /*no_alloc=*/true };
-    scratch.compute     = ggml_init(ip);
-    if (scratch.compute == nullptr) {
+    ctx->compute = ggml_init(ip);
+    if (ctx->compute == nullptr) {
         log(GRANITE_LOG_ERROR, "compute context allocation failed");
         return GRANITE_ERR_BACKEND;
     }
     granite::EncoderGraph eg;
-    if (!granite::build_encoder_graph(scratch.compute, ctx->weights, ctx->hp, t_enc, eg)) {
+    if (!granite::build_encoder_graph(ctx->compute, ctx->weights, ctx->hp, t_enc, eg)) {
         return GRANITE_ERR_BACKEND;
     }
     if (!ggml_backend_sched_alloc_graph(ctx->sched, eg.graph)) {
@@ -626,12 +656,18 @@ granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, 
         return GRANITE_ERR_BACKEND;
     }
 
-    ggml_backend_tensor_set(eg.feats_in, ctx->feats.data(), 0, ctx->feats.size() * sizeof(float));
+    ggml_backend_tensor_set(eg.feats_in, feats.data(), 0, feats.size() * sizeof(float));
+    std::vector<float>().swap(feats);
     ggml_backend_tensor_set(eg.pos_rows, ctx->pos_rows.data(), 0, ctx->pos_rows.size() * sizeof(int32_t));
     for (const granite::AttnStage & stage : eg.stages) {
         const std::vector<float> mask = granite::precompute_pad_mask(ctx->hp.context_size, stage.t_len);
         ggml_backend_tensor_set(stage.pad_mask, mask.data(), 0, mask.size() * sizeof(float));
-        if (stage.zero_pad != nullptr) {
+        if (stage.zero_pad == nullptr) {
+            continue;
+        }
+        if (cpu_accessible(stage.zero_pad)) {
+            std::memset(stage.zero_pad->data, 0, ggml_nbytes(stage.zero_pad));
+        } else {
             const std::vector<float> zeros(static_cast<size_t>(ggml_nelements(stage.zero_pad)), 0.0f);
             ggml_backend_tensor_set(stage.zero_pad, zeros.data(), 0, zeros.size() * sizeof(float));
         }
@@ -662,8 +698,15 @@ granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, 
 
     const int t_out = static_cast<int>(eg.ctc_logits->ne[1]);
     const int vocab = static_cast<int>(eg.ctc_logits->ne[0]);
-    ctx->logits.resize(static_cast<size_t>(t_out) * static_cast<size_t>(vocab));
-    ggml_backend_tensor_get(eg.ctc_logits, ctx->logits.data(), 0, ctx->logits.size() * sizeof(float));
+    // graph_compute synchronizes every backend. The final linear layer produces
+    // contiguous F32 rows; keep its allocation live until granite_clear_result.
+    if (cpu_accessible(eg.ctc_logits)) {
+        ctx->logits = static_cast<const float *>(eg.ctc_logits->data);
+    } else {
+        ctx->logits_copy.resize(static_cast<size_t>(t_out) * static_cast<size_t>(vocab));
+        ggml_backend_tensor_get(eg.ctc_logits, ctx->logits_copy.data(), 0, ggml_nbytes(eg.ctc_logits));
+        ctx->logits = ctx->logits_copy.data();
+    }
     ctc_greedy_collapse(ctx, t_out, vocab);
     ctx->n_frames = t_out;
     return GRANITE_OK;
@@ -696,13 +739,39 @@ void granite_free(granite_context * ctx) {
     }
 }
 
+void granite_clear_result(granite_context * ctx) {
+    if (ctx == nullptr || ctx->compute == nullptr) {
+        return;
+    }
+    ctx->n_frames = 0;
+    ctx->logits   = nullptr;
+    std::vector<float>().swap(ctx->logits_copy);
+    ctx->tokens.clear();
+
+    // Reset alone keeps the largest allocation ever made. Cache only a short
+    // dictation's workspace, not a long recording's high-water mark.
+    constexpr size_t workspace_budget = size_t(16) << 20;
+    size_t reserved = 0;
+    for (ggml_backend_t backend : ctx->backends) {
+        reserved += ggml_backend_sched_get_buffer_size(ctx->sched, backend);
+    }
+    if (reserved > workspace_budget) {
+        ggml_backend_sched_free(ctx->sched);
+        ctx->sched = nullptr;
+        std::vector<granite_token>().swap(ctx->tokens);
+    } else {
+        ggml_backend_sched_reset(ctx->sched);
+    }
+    ggml_free(ctx->compute);
+    ctx->compute = nullptr;
+}
+
 granite_status granite_transcribe(granite_context * ctx, const float * pcm, int32_t n_samples,
                                   granite_abort_callback abort_callback, void * abort_user_data) {
     if (ctx == nullptr) {
         return GRANITE_ERR_INVALID_ARGUMENT;
     }
-    ctx->tokens.clear();
-    ctx->n_frames = 0;
+    granite_clear_result(ctx);
     if (n_samples < 0 || (n_samples > 0 && pcm == nullptr)) {
         return GRANITE_ERR_INVALID_ARGUMENT;
     }
@@ -720,8 +789,7 @@ granite_status granite_transcribe(granite_context * ctx, const float * pcm, int3
         log(GRANITE_LOG_ERROR, "unexpected exception during transcription");
     }
     if (status != GRANITE_OK) {
-        ctx->tokens.clear();
-        ctx->n_frames = 0;
+        granite_clear_result(ctx);
     }
     return status;
 }
@@ -784,7 +852,7 @@ const float * granite_logits(const granite_context * ctx) {
     if (ctx == nullptr || ctx->n_frames <= 0) {
         return nullptr;
     }
-    return ctx->logits.data();
+    return ctx->logits;
 }
 
 const char * granite_vocab_piece(const granite_context * ctx, int32_t id, size_t * length) {

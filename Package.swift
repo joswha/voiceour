@@ -117,7 +117,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "Voiceour",
-            dependencies: ["VoiceCore", "VoiceMac", "VoiceOrganizer", "ASRSidecarCore"]
+            dependencies: ["VoiceCore", "VoiceMac", "VoiceOrganizer"]
         ),
         .target(
             name: "VoiceCore",

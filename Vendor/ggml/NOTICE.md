@@ -79,17 +79,6 @@ none of these patches changes a computed value except where stated.
     must not be done: it also skips graphs that straddle the `n_nodes_0` command-buffer split, and
     ggml-metal cannot fuse a run across two encoders — that measured -2.39% but changed one
     transcript's casing.
-- `patches/0002-poll-command-buffer-before-blocking.patch` polls `cmd_buf_last` for a bounded
-  number of iterations in `ggml_metal_synchronize` before calling `waitUntilCompleted`.
-  `waitUntilCompleted` parks the calling thread, so returning from it costs a scheduler wake-up on
-  top of the GPU's own completion. The budget is bounded, so the cost when polling does not pay off
-  is capped at roughly 200 us per call instead of scaling with the wait, and `waitUntilCompleted`
-  still runs afterwards.
-  - Upstream status: not reported upstream. The trade suits small, strictly sequential graphs; a
-    batched LLM would not benefit and would pay the poll.
-  - Test status: measured on a decode loop of ~4,825 graph submissions (~160 us each, wake-up
-    ~2.2 us); a budget sweep put the recoverable share at 0.9% of summed warm inference.
-    Value-preserving by construction: only the manner of waiting changes, never a computed value.
 - `patches/0003-three-encode-threads.patch` raises `ggml_backend_metal_set_n_cb` from 1 to 3 at
   both backend init sites. `ggml_metal_graph_compute` keeps the first `MAX(64, 0.1*n)` nodes on the
   calling thread and splits the rest across `n_cb` threads, so this affects only large graphs.
@@ -116,6 +105,10 @@ none of these patches changes a computed value except where stated.
   - Verification: `make build` passes with Swift, C and C++ warnings as errors. A before/after
     production-sidecar comparison of 24 LibriSpeech, FLEURS and TechTerms clips (1.39–34.96 s)
     had zero errors and identical transcripts, cleanup output and confidence values.
+- `patches/0005-expose-shared-metal-storage.patch` exposes whether a buffer uses the shared Metal
+  implementation. The backend's `is_host` remains false: changing it would affect scheduling.
+  Granite can read synchronized shared outputs directly and still copy private outputs.
+  - Upstream status: local API addition; re-check the buffer interfaces on every re-vendor.
 
 Upstream already defaults ggml's logger to stderr (`ggml_log_callback_default` in
 `ggml/src/ggml.c:313-320`). stdout carries the sidecar's NDJSON protocol and must never receive

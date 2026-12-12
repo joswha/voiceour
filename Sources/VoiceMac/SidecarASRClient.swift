@@ -145,6 +145,7 @@ public final class SidecarASRClient: ASRClienting {
         }
 
         let raceBox = RequestRaceBox<T>()
+        let timer = Self.timeout(after: timeoutMs, resolving: raceBox, with: .timedOut)
         let race = await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
                 raceBox.install(continuation)
@@ -156,15 +157,11 @@ public final class SidecarASRClient: ASRClienting {
                         raceBox.resolve(.failure(error))
                     }
                 }
-
-                Task.detached(priority: .userInitiated) {
-                    try? await Task.sleep(nanoseconds: Self.nanoseconds(milliseconds: timeoutMs))
-                    raceBox.resolve(.timedOut)
-                }
             }
         } onCancel: {
             raceBox.resolve(.cancelled)
         }
+        timer.cancel()
 
         switch race {
         case .value(let value):
@@ -200,6 +197,7 @@ public final class SidecarASRClient: ASRClienting {
 
     private static func waitForCompletion<T: Sendable>(_ task: Task<T, Error>, milliseconds: Int) async -> Bool {
         let raceBox = RequestRaceBox<Bool>()
+        let timer = timeout(after: milliseconds, resolving: raceBox, with: .value(false))
         let race = await withCheckedContinuation { continuation in
             raceBox.install(continuation)
 
@@ -207,19 +205,20 @@ public final class SidecarASRClient: ASRClienting {
                 _ = try? await task.value
                 raceBox.resolve(.value(true))
             }
-
-            Task.detached(priority: .userInitiated) {
-                try? await Task.sleep(nanoseconds: Self.nanoseconds(milliseconds: milliseconds))
-                raceBox.resolve(.value(false))
-            }
         }
-
+        timer.cancel()
         guard case .value(let completed) = race else { return false }
         return completed
     }
 
-    private static func nanoseconds(milliseconds: Int) -> UInt64 {
-        UInt64(max(milliseconds, 1)) * 1_000_000
+    /// A completed request must not keep its transcript alive until the original deadline.
+    private static func timeout<T: Sendable>(
+        after milliseconds: Int, resolving box: RequestRaceBox<T>, with result: RequestRaceResult<T>
+    ) -> Task<Void, Never> {
+        Task.detached(priority: .userInitiated) {
+            try? await Task.sleep(for: .milliseconds(max(milliseconds, 1)))
+            if !Task.isCancelled { box.resolve(result) }
+        }
     }
 
     /// Foundation also detects UTF-16/32; this wire accepts only UTF-8 JSON.

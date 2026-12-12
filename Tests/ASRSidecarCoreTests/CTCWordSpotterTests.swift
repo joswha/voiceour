@@ -56,6 +56,16 @@ struct CTCWordSpotterTests {
         #expect(found.map(\.endFrame) == [2])
     }
 
+    /// Two equal labels require a blank. The first path expires, and a later start must
+    /// cross the blank on a separate frame, never through an update made on this frame.
+    @Test func aRepeatedLabelCanRestartAfterAllPathsExpire() {
+        let values = logits(greedy: [1, 1, 3, 1, 0, 1], overrides: [(2, 0, -20), (2, 1, -20)])
+        let found = candidates(values, frames: 6, patterns: [[1, 1]])
+        #expect(found.map(\.startFrame) == [3])
+        #expect(found.map(\.endFrame) == [5])
+        #expect(found.map(\.score) == [0])
+    }
+
     /// Three tokens 5 nats down each total −15, under the −12 floor; one token 4 nats down is
     /// within −12 but under the −3 per-token floor. Neither is a candidate.
     @Test func theFloorsRejectWeakPaths() {
