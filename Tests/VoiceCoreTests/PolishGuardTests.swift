@@ -351,6 +351,49 @@ struct PolishGuardTests {
         }
     }
 
+    @Test(arguments: [
+        (
+            "Okay, so I was looking at the, like, the settings screen, and you know, the toggle for dark mode "
+                + "kind of doesn't save, so can you check why that happens and, like, fix it.",
+            "I was looking at the settings screen, and the toggle for dark mode doesn't save. "
+                + "Can you check why that happens and fix it?"
+        ),
+        (
+            "The totals are off by a few cents on some invoices, and I think it's a rounding issue, "
+                + "so can you look at how we round the tax line and maybe write a test for it.",
+            "The totals are off by a few cents on some invoices, and I think it's a rounding issue. "
+                + "Can you look at how we round the tax line and maybe write a test for it?"
+        ),
+        ("I sent the draft, and could you review it.", "I sent the draft. Could you review it?"),
+        ("The fix works, but would you test it again.", "The fix works. Would you test it again?"),
+        ("Pack the bags, then can we leave.", "Pack the bags. Can we leave?"),
+        ("The door is stuck, or is it locked.", "The door is stuck, or is it locked?"),
+        ("I need the map, also can you send the route.", "I need the map. Also can you send the route?"),
+        ("I need the map, plus can you send the route.", "I need the map. Plus can you send the route?"),
+    ])
+    func acceptsConnectorQuestions(source: String, output: String) {
+        #expect(PolishGuard.refusal(source: source, output: output) == nil)
+    }
+
+    @Test(arguments: [
+        ("I can do it, so can you.", "I can do it. So can you?"),
+        ("She can swim, and so can we.", "She can swim. And so can we?"),
+        ("I can do it, so can you, I think.", "I can do it. So can you, I think?"),
+        ("I can do it, so can you. Try it.", "I can do it. So can you? Try it."),
+        ("It failed, and so can you retry it.", "It failed. Can you retry it?"),
+        ("It failed, well can you retry it.", "It failed. Can you retry it?"),
+        ("It failed so can you retry it.", "It failed. Can you retry it?"),
+        ("We have time, so do it now.", "We have time. So do it now?"),
+        (
+            "The build failed, so can you check the logs and rerun it.",
+            "The build failed. Can you check the logs? Can you rerun it?"
+        ),
+        ("The server restarted, so the cache is cold.", "The server restarted. So the cache is cold?"),
+    ])
+    func refusesUnsupportedConnectorQuestions(source: String, output: String) {
+        #expect(PolishGuard.refusal(source: source, output: output) == .questions)
+    }
+
     @Test func recognizesStandaloneWaitButNotTheVerb() {
         #expect(
             PolishGuard.refusal(

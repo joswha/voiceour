@@ -159,7 +159,7 @@ public enum PolishGuard: Sendable {
                     interrogatives.contains(token.folded)
                     || tokens[index...].starts(with: ["my", "question", "is"], by: { $0.folded == $1 })
                 if direct { total += 1 }
-            } else if index > 0 && tokens[index - 1].comma && inverted(tokens, at: index) {
+            } else if inverted(tokens, at: index) {
                 direct = true
                 total += 1
             }
@@ -168,9 +168,17 @@ public enum PolishGuard: Sendable {
         return (total, punctuated)
     }
 
-    /// An auxiliary before its subject. "Do it" is an order, not a question.
+    /// An auxiliary before its subject in a comma-led clause. "Do it" is an order, not a question.
     private static func inverted(_ tokens: [Token], at index: Int) -> Bool {
-        guard index + 1 < tokens.count, auxiliaries.contains(tokens[index].folded) else { return false }
+        guard index > 0, index + 1 < tokens.count else { return false }
+        if !tokens[index - 1].comma {
+            // After a connector the clause must continue: "I can do it, so can you" is agreement.
+            guard index >= 2, tokens[index - 2].comma, questionConnectors.contains(tokens[index - 1].folded),
+                !tokens[index].comma, !tokens[index + 1].sentenceStart, !tokens[index + 1].comma,
+                index + 2 < tokens.count, !tokens[index + 2].sentenceStart
+            else { return false }
+        }
+        guard auxiliaries.contains(tokens[index].folded) else { return false }
         let subject = tokens[index + 1].folded
         return subject == "it" ? tokens[index].folded != "do" : pronouns.contains(subject)
     }
@@ -256,6 +264,7 @@ public enum PolishGuard: Sendable {
         "um", "uh", "so", "okay", "ok", "well", "right", "hey", "now", "and", "but", "or", "also", "then", "plus",
         "yeah", "oh", "alright", "anyway", "actually", "basically", "like", "please",
     ]
+    private static let questionConnectors: Set<String> = ["so", "and", "but", "then", "also", "or", "plus"]
     private static let modals: Set<String> = [
         "can", "could", "may", "might", "must", "shall", "should", "will", "would",
     ]
