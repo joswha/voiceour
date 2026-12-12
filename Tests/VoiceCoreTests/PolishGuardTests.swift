@@ -5,6 +5,8 @@ import VoiceCore
 struct PolishGuardTests {
     @Test(arguments: [
         ("Um, could you, uh, close the garden gate?", "Could you close the garden gate?"),
+        ("Er, could you, er, close the gate?", "Could you close the gate?"),
+        ("Take the long road, never mind, go back.", "Go back."),
         ("Well we we left a spare key upstairs", "We left a spare key upstairs."),
         ("So like the spare seats are in the van", "The spare seats are in the van."),
         ("Send the invitation to Robin, no wait, to Jia.", "Send the invitation to Jia."),
@@ -88,7 +90,6 @@ struct PolishGuardTests {
         ("He can’t think of a reason.", "He can think of a reason.", .negations),
         ("The order left, sorry, arrived.", "The order never arrived.", .negations),
         ("No rush and no pressure.", "No rush or pressure.", .negations),
-        ("Take the long road, never mind, go back.", "Go back.", .negations),
         ("Keep logs in /tmp/checks overnight.", "Keep logs overnight.", .identifiers),
         ("Pass --quiet to the helper.", "Pass --Quiet to the helper.", .identifiers),
         ("Make -x optional for now.", "Make x optional for now.", .identifiers),
@@ -196,7 +197,7 @@ struct PolishGuardTests {
     @Test(arguments: [
         "no wait", "no sorry", "no no", "no actually", "scratch that", "strike that", "I mean", "actually",
         "or rather", "make that", "make it", "sorry", "correction", "let me rephrase", "let me start over",
-        "start over", "wait",
+        "start over", "never mind", "wait",
     ])
     func recognizesCorrectionCues(cue: String) {
         let text = "Hold five tables, \(cue), hold six tables."
@@ -206,6 +207,27 @@ struct PolishGuardTests {
     @Test func neverMindIsACueButNeverIsStillANegation() {
         let text = "Bring six maps, never mind, the hike is off."
         #expect(PolishGuard.refusal(source: text, output: "Never mind, the hike is off.") == nil)
+        #expect(
+            PolishGuard.refusal(
+                source: "The page never changes, I mean the page never changes.",
+                output: "The page never changes.") == nil)
+    }
+
+    @Test func appliesNeverMindRatherThanJustRemovingIt() {
+        let source = "Send it to Dana, never mind, send it to Priya."
+        #expect(PolishGuard.refusal(source: source, output: "Send it to Priya.") == nil)
+        #expect(PolishGuard.refusal(source: source, output: "Send it to Dana, send it to Priya.") == .omission)
+    }
+
+    @Test(arguments: [
+        ("I never said that, sorry, I said it once.", "I said it once."),
+        ("Never send it to Dana, never mind, send it to Priya.", "Send it to Priya."),
+        ("Do not call Dana, never mind, call Priya.", "Call Priya."),
+        ("Call Dana, never mind, do not call Priya.", "Call Priya."),
+        ("Never send it to Dana.", "Never mind, send it to Dana."),
+    ])
+    func protectsNegationsOutsideCorrectionCues(source: String, output: String) {
+        #expect(PolishGuard.refusal(source: source, output: output) == .negations)
     }
 
     @Test(arguments: [
@@ -392,6 +414,108 @@ struct PolishGuardTests {
     ])
     func refusesUnsupportedConnectorQuestions(source: String, output: String) {
         #expect(PolishGuard.refusal(source: source, output: output) == .questions)
+    }
+
+    @Test(arguments: ["like", "you know", "um", "uh", "basically", "kind of", "sort of", "I mean", "just"])
+    func acceptsFillersInsideInvertedQuestions(filler: String) {
+        let output = "The build failed. Can you check why it fails?"
+        for opening in ["can you", "so can you"] {
+            let source = "The build failed, \(opening), \(filler), check why it fails."
+            #expect(PolishGuard.refusal(source: source, output: output) == nil)
+        }
+    }
+
+    @Test(arguments: [
+        (
+            "It runs slowly, so does that mean we need a new index.",
+            "It runs slowly. Does that mean we need a new index?"
+        ),
+        ("It runs slowly, is there a way to skip it.", "It runs slowly. Is there a way to skip it?"),
+        ("I found a copy, so is this the right file.", "I found a copy. Is this the right file?"),
+        ("I found some keys, are these yours.", "I found some keys. Are these yours?"),
+        ("I found some keys, but are those yours.", "I found some keys. Are those yours?"),
+        ("If I can, can you.", "If I can, can you?"),
+    ])
+    func acceptsInvertedQuestionSubjects(source: String, output: String) {
+        #expect(PolishGuard.refusal(source: source, output: output) == nil)
+    }
+
+    @Test func preservesTagsAndAlreadyMarkedInversions() {
+        #expect(
+            PolishGuard.refusal(
+                source: "The test doesn't cover this, does it, can you check that.",
+                output: "The test doesn't cover this. Does it? Can you check that?") == nil)
+        let unmarked = "If I tick no does that skip the page"
+        let marked = "If I tick no, does that skip the page?"
+        #expect(
+            PolishGuard.refusal(
+                source: unmarked + "? The print is faint, could you zoom in.",
+                output: marked + " The print is faint. Could you zoom in?") == nil)
+        #expect(PolishGuard.refusal(source: unmarked + ".", output: marked) == .questions)
+        #expect(PolishGuard.refusal(source: unmarked + "? It works.", output: marked + " It works?") == .questions)
+        let source = "Did it arrive? I sent you, like, a picture, does that look right?"
+        #expect(
+            PolishGuard.refusal(source: source, output: "Did it arrive? I sent you a picture; does that look right?")
+                == nil)
+        #expect(
+            PolishGuard.refusal(source: source, output: "Did it arrive? I sent you a picture; that does look right?")
+                == .questions)
+    }
+
+    @Test(arguments: [
+        ("I can do it, so can you, and that is fine.", "I can do it. So can you? And that is fine."),
+        ("I can do it, so can you, like.", "I can do it. So can you?"),
+        ("I can do it, so can you, you know. Try it.", "I can do it. So can you? Try it."),
+        ("I can do it, so can you, I think so.", "I can do it. So can you? I think so."),
+        ("We have time, so do that now.", "We have time. So do that now?"),
+        ("We have time, do this now.", "We have time. Do this now?"),
+        ("This works, so does that.", "This works. So does that?"),
+        ("This works, does that. Try it.", "This works. Does that? Try it."),
+        ("This works, so does that, and we agree.", "This works. So does that? And we agree."),
+    ])
+    func refusesIncompleteInversionsAndOrders(source: String, output: String) {
+        #expect(PolishGuard.refusal(source: source, output: output) == .questions)
+    }
+
+    @Test(arguments: [
+        "What's the difference between the two", "Who’s responsible", "Where's the file", "When’s the next run",
+        "Why's it slow", "How’s it going", "Okay, what's the plan", "Isn't that the same", "Aren’t these yours",
+        "Wasn't it here", "Weren't those yours", "Doesn't this work", "Don't you agree", "Didn't they arrive",
+        "Hasn't he called", "Haven't we met", "Hadn't she left", "Can't I help", "Couldn’t there be another way",
+        "Won't it work", "Wouldn't that help", "Shouldn't we wait",
+    ])
+    func acceptsContractedQuestionOpenings(text: String) {
+        #expect(PolishGuard.refusal(source: text + ".", output: text + "?") == nil)
+    }
+
+    @Test(arguments: [
+        "Doesn't matter", "Don't touch the config", "Don’t, you need it", "Don't. You need it",
+        "I wonder what's wrong", "I think it isn't that slow", "It failed, can't you see why",
+    ])
+    func refusesContractedStatementsAndOrders(text: String) {
+        #expect(PolishGuard.refusal(source: text + ".", output: text + "?") == .questions)
+    }
+
+    @Test func dropsAlrightButKeepsQualifiers() {
+        #expect(PolishGuard.refusal(source: "Alright, send the file.", output: "Send the file.") == nil)
+        #expect(PolishGuard.refusal(source: "Alright send the file.", output: "Send the file.") == nil)
+        #expect(PolishGuard.refusal(source: "Alright, maybe send the file.", output: "Send the file.") == .omission)
+    }
+
+    @Test(arguments: [
+        "Can you ask Mr. Okafor", "Did Mrs. Chen call", "Did Ms. Chen call", "Is Dr. Park free",
+        "Can we compare red vs. blue", "Can we use fruit, e.g. pears", "Is it final, i.e. ready to ship",
+        "Can we pack the pens etc. today",
+    ])
+    func keepsQuestionsOpenAcrossAbbreviations(text: String) {
+        #expect(PolishGuard.refusal(source: text + ".", output: text + "?") == nil)
+    }
+
+    @Test func keepsSentenceBoundariesAroundTitles() {
+        for text in ["Can you ask Mr.\nOkafor", "Can you ask Dr. Park. He is free", "Can you ask Mr.? He is free"] {
+            #expect(PolishGuard.refusal(source: text + ".", output: text + "?") == .questions)
+        }
+        #expect(PolishGuard.refusal(source: "Ask Mr. Okafor.", output: "Ask Mr. Lee.") == .names)
     }
 
     @Test func recognizesStandaloneWaitButNotTheVerb() {

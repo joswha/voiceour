@@ -49,8 +49,8 @@ public enum PolishGuard: Sendable {
         let proposed = output.count { $0 == "?" }
         if cues.isEmpty && proposed < questions { return (.questions, "-?") }
         if proposed > 0 {
-            let original = questionOpenings(in: before)
-            let revised = questionOpenings(in: after)
+            let original = questionOpenings(in: before, matching: after)
+            let revised = questionOpenings(in: after, matching: before)
             // A recognizer-punctuated statement may keep its mark, but moving a mark from
             // an opened question to a statement must not create a new bare question.
             let bare = questions - original.punctuated
@@ -143,11 +143,12 @@ public enum PolishGuard: Sendable {
     // Only count question syntax at a sentence opening or in an inverted clause after a comma ("if it
     // fails, can you rerun it"). Embedded interrogatives in statements ("I wonder why ...", "tell me
     // what ...") are not permission to ask a question.
-    private static func questionOpenings(in tokens: [Token]) -> (total: Int, punctuated: Int) {
+    private static func questionOpenings(in tokens: [Token], matching other: [Token]) -> (total: Int, punctuated: Int) {
         var total = 0
         var punctuated = 0
         var direct = false
         var opening = true
+        var marks = other.indices.lazy.filter { other[$0].question }.makeIterator()
         for (index, token) in tokens.enumerated() {
             if token.sentenceStart {
                 opening = true
@@ -157,30 +158,75 @@ public enum PolishGuard: Sendable {
                 opening = false
                 direct =
                     interrogatives.contains(token.folded)
+                    || (negativeAuxiliaries.contains(token.folded) && hasQuestionSubject(tokens, after: index))
                     || tokens[index...].starts(with: ["my", "question", "is"], by: { $0.folded == $1 })
                 if direct { total += 1 }
             } else if inverted(tokens, at: index) {
                 direct = true
                 total += 1
             }
-            if direct && token.question { punctuated += 1 }
+            if token.question {
+                if let end = marks.next(), !direct, keptInversion(tokens, through: index, other, through: end) {
+                    direct = true
+                    total += 1
+                }
+                if direct { punctuated += 1 }
+            }
         }
         return (total, punctuated)
     }
 
-    /// An auxiliary before its subject in a comma-led clause. "Do it" is an order, not a question.
+    /// A comma edit can change whether "does that work?" opens a question. Pair existing marks in
+    /// order and count the identical inverted clause on both sides, even after earlier filler edits.
+    private static func keptInversion(_ tokens: [Token], through index: Int, _ other: [Token], through end: Int) -> Bool
+    {
+        for (i, j) in zip((0...index).reversed(), (0...end).reversed()) {
+            guard tokens[i].folded == other[j].folded else { return false }
+            if j < end, extendedSubjects.contains(other[j + 1].folded), inverted(other, at: j) { return true }
+            if tokens[i].sentenceStart || other[j].sentenceStart { break }
+        }
+        return false
+    }
+
+    private static func hasQuestionSubject(_ tokens: [Token], after index: Int) -> Bool {
+        index + 1 < tokens.count && !tokens[index].comma && !tokens[index + 1].sentenceStart
+            && questionSubjects.contains(tokens[index + 1].folded)
+    }
+
+    /// An auxiliary before its subject in a comma-led clause. "Do it" and "do that" are orders.
     private static func inverted(_ tokens: [Token], at index: Int) -> Bool {
-        guard index > 0, index + 1 < tokens.count else { return false }
-        if !tokens[index - 1].comma {
-            // After a connector the clause must continue: "I can do it, so can you" is agreement.
-            guard index >= 2, tokens[index - 2].comma, questionConnectors.contains(tokens[index - 1].folded),
-                !tokens[index].comma, !tokens[index + 1].sentenceStart, !tokens[index + 1].comma,
-                index + 2 < tokens.count, !tokens[index + 2].sentenceStart
+        guard index > 0 else { return false }
+        let connected = !tokens[index - 1].comma
+        if connected {
+            guard index >= 2, tokens[index - 2].comma, questionConnectors.contains(tokens[index - 1].folded)
             else { return false }
         }
-        guard auxiliaries.contains(tokens[index].folded) else { return false }
-        let subject = tokens[index + 1].folded
-        return subject == "it" ? tokens[index].folded != "do" : pronouns.contains(subject)
+        let verb = tokens[index].folded
+        guard auxiliaries.contains(verb), hasQuestionSubject(tokens, after: index) else { return false }
+        let subject = tokens[index + 1]
+        if verb == "do" && (subject.folded == "it" || subject.folded == "this" || subject.folded == "that") {
+            return false
+        }
+        // A direct tag can stand alone ("does it, can you check?"). With a connector it may
+        // instead express agreement ("so can you"), so require the clause to continue.
+        if !connected && !extendedSubjects.contains(subject.folded) { return true }
+        if subject.comma { return continuesAfterFiller(tokens, at: index + 2) }
+        return index + 2 < tokens.count && !tokens[index + 2].sentenceStart
+    }
+
+    /// A comma after the subject may introduce a filler, not a new clause ("so can you, and that's fine").
+    private static func continuesAfterFiller(_ tokens: [Token], at index: Int) -> Bool {
+        guard index + 1 < tokens.count, !tokens[index].sentenceStart, !tokens[index + 1].sentenceStart else {
+            return false
+        }
+        switch (tokens[index].folded, tokens[index + 1].folded) {
+        case ("like", _), ("um", _), ("uh", _), ("basically", _), ("just", _):
+            return true
+        case ("you", "know"), ("kind", "of"), ("sort", "of"), ("i", "mean"):
+            return !tokens[index].comma && index + 2 < tokens.count && !tokens[index + 2].sentenceStart
+        default:
+            return false
+        }
     }
 
     /// "Number one, ..., number two, ..." counts the items of a numbered list, as its markers do.
@@ -248,6 +294,7 @@ public enum PolishGuard: Sendable {
 
     private static let edges = Set(".,;:!?…()[]{}\"'“”‘’«»—–")
     private static let sentenceEnds = Set(".?!:")
+    private static let abbreviations: Set<String> = ["mr", "mrs", "ms", "dr", "vs", "e.g", "i.e", "etc"]
     private static let identifierMarks = Set("/_~@#=\\`")
     private static let consonants = Set("bcdfghjklmnpqrstvwxyz")
     private static let suffixes = ["ing", "ed", "es", "s", "ly"]
@@ -273,9 +320,16 @@ public enum PolishGuard: Sendable {
     ])
     private static let interrogatives = auxiliaries.union([
         "who", "whom", "whose", "where", "what", "which", "when", "why", "how",
+        "what's", "who's", "where's", "when's", "why's", "how's",
     ])
+    private static let negativeAuxiliaries: Set<String> = [
+        "isn't", "aren't", "wasn't", "weren't", "doesn't", "don't", "didn't", "hasn't", "haven't", "hadn't",
+        "can't", "couldn't", "won't", "wouldn't", "shouldn't",
+    ]
     private static let requestVerbs: Set<String> = ["can", "could", "will", "would", "should", "shall", "let"]
     private static let pronouns: Set<String> = ["i", "you", "we", "he", "she", "they", "us"]
+    private static let extendedSubjects: Set<String> = ["that", "this", "these", "those", "there"]
+    private static let questionSubjects = pronouns.union(["it"]).union(extendedSubjects)
     private static let clauseOpeners: Set<String> = ["if", "unless", "when", "while", "until", "before", "after"]
     private static let prepositions: Set<String> = ["to", "from", "on", "in", "at", "for", "by", "with"]
     private static let verbFrames = modals.union(["to", "not", "that", "which"])
@@ -288,7 +342,9 @@ public enum PolishGuard: Sendable {
         "having",
     ]
     private static let discourseWords: Set<String> = [
-        "um", "uh", "uhm", "erm", "hmm", "oh", "ah", "hey", "okay", "ok", "like", "basically", "actually", "cuz", "coz",
+        "um", "uh", "er", "uhm", "erm", "hmm", "oh", "ah", "hey", "okay", "ok", "alright", "like", "basically",
+        "actually",
+        "cuz", "coz",
         "essentially", "literally", "honestly", "obviously", "kinda", "sorta", "gonna", "wanna", "know", "going",
         "thing", "things", "point", "reason", "question", "terms", "far", "concerned", "together", "options",
         "want", "need", "trying", "make", "sure", "finally",
@@ -354,6 +410,7 @@ public enum PolishGuard: Sendable {
         let question: Bool
         var retracted = false
         var inCue = false
+        var inNeverMindWindow = false
         var isProtected = false
         var scaffold = false
 
@@ -378,8 +435,7 @@ public enum PolishGuard: Sendable {
         }
 
         var isNegation: Bool {
-            if inCue && folded == "no" { return false }
-            return negations.contains(folded) || folded.hasSuffix("n't")
+            !inCue && (negations.contains(folded) || folded.hasSuffix("n't"))
         }
     }
 
@@ -406,9 +462,9 @@ public enum PolishGuard: Sendable {
                     word.removeFirst()
                 }
                 if !word.isEmpty {
-                    result.append(
-                        Token(word, sentenceStart: sentenceStart, comma: raw.last == ",", question: question))
-                    sentenceStart = endsSentence
+                    let token = Token(word, sentenceStart: sentenceStart, comma: raw.last == ",", question: question)
+                    result.append(token)
+                    sentenceStart = endsSentence && !(raw.last == "." && abbreviations.contains(token.folded))
                 } else if endsSentence {
                     sentenceStart = true
                 }
@@ -508,7 +564,11 @@ public enum PolishGuard: Sendable {
                 // "... tickets by city, scratch that, by day" retracts the grouping, not tickets.
                 let parallel = parallelPhrase(in: tokens, before: index, after: end)
                 let strict = !fillerCues.contains(phrase) || restart(in: tokens, before: index, after: end) != nil
-                cues.append(Cue(window: max(lower, parallel ?? lower)..<index, phrase: phrase, strict: strict))
+                let window = max(lower, parallel ?? lower)..<index
+                cues.append(Cue(window: window, phrase: phrase, strict: strict))
+                if phrase == ["never", "mind"] {
+                    for position in window { tokens[position].inNeverMindWindow = true }
+                }
                 for position in index..<end { tokens[position].inCue = true }
                 break
             }
@@ -612,7 +672,15 @@ public enum PolishGuard: Sendable {
         if let cause = unpreserved(source, output, &excuses, order: order, key: { $0.scaffold ? nil : $0.number }) {
             return (.numbers, cause)
         }
-        if let cause = unpreserved(source, output, &excuses, order: order, key: { $0.isNegation ? "negation" : nil }) {
+        // A correction may collapse a repeated "never", but not erase it. "Never mind" cannot
+        // excuse a real negation in the phrase it retracts.
+        lazy var keepsNever = output.contains { !$0.inCue && $0.folded == "never" }
+        let retractable = order.lazy.filter {
+            !source[$0].inNeverMindWindow && (source[$0].folded != "never" || keepsNever)
+        }
+        if let cause = unpreserved(
+            source, output, &excuses, order: retractable, key: { $0.isNegation ? "negation" : nil })
+        {
             return (.negations, cause)
         }
         // A folded comparison here would let a model silently rename a symbol by flattening its case.
