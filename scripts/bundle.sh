@@ -1,7 +1,65 @@
 #!/bin/sh
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-APP="$ROOT/.build/Voiceour.app"
+DEST="$ROOT/.build/Voiceour.app"
+PIN="$ROOT/.swiftpm/voiceour-signing.requirement"
+case "${1:-}" in
+  '') ;;
+  --distribution) DEST="$ROOT/.build/distribution/Voiceour.app" ;;
+  --for-run|--check-run) ;;
+  *) echo "usage: $0 [--for-run | --check-run | --distribution]" >&2; exit 64 ;;
+esac
+
+# Test the requirement TCC uses, not a certificate nickname or this build's code hash.
+# A previously signed app supplies the first pin when upgrading an existing checkout.
+signed() {
+  codesign --verify --strict -R='certificate leaf[subject.CN] exists' "$1" 2>/dev/null
+}
+requirement() {
+  codesign -d -r- "$1" 2>/dev/null | sed -n -e 's/^designated => //p' -e 's/^# designated => //p'
+}
+check_identity() {
+  prior=
+  if [ -f "$PIN" ]; then
+    prior=$(cat "$PIN")
+    [ -n "$prior" ] || { echo "Empty signing requirement: $PIN" >&2; exit 1; }
+  elif [ -d "$DEST" ]; then
+    signature=$(codesign -dv "$DEST" 2>&1) || {
+      echo "Cannot read the existing Voiceour signature. The old bundle is unchanged." >&2
+      exit 1
+    }
+    if ! printf '%s\n' "$signature" | grep -q '^Signature=adhoc$'; then
+      prior=$(requirement "$DEST")
+      [ -n "$prior" ] || { echo "Cannot read the existing Voiceour signing requirement." >&2; exit 1; }
+    fi
+  fi
+  if [ -n "$prior" ] && ! codesign --verify --strict -R="$prior" "$1"; then
+    echo "Voiceour's signing identity would change. Restore the original signing pins in .env." >&2
+    echo "The existing app and its permission identity have not been replaced." >&2
+    exit 1
+  fi
+}
+save_requirement() {
+  req=$(requirement "$1")
+  [ -n "$req" ] || { echo "No signing requirement for Voiceour." >&2; exit 1; }
+  mkdir -p "$ROOT/.swiftpm"
+  tmp=$(mktemp "$PIN.XXXXXX")
+  printf '%s\n' "$req" > "$tmp"
+  mv "$tmp" "$PIN"
+}
+# An up-to-date bundle can predate the pin, or be an ad-hoc CI package.
+# Adopt the former before a clean build; rebuild the latter with a certificate.
+if [ "${1:-}" = --check-run ]; then
+  if signed "$DEST"; then
+    if [ -f "$PIN" ]; then
+      check_identity "$DEST"
+    else
+      save_requirement "$DEST"
+    fi
+    exit 0
+  fi
+  set -- --for-run
+fi
 BIN="$ROOT/.build/release/Voiceour"
 SIGN_IDENTITY=${VOICEOUR_CODESIGN_IDENTITY:-}
 SIGN_KEYCHAIN=${VOICEOUR_CODESIGN_KEYCHAIN:-}
@@ -20,19 +78,28 @@ if [ -z "$SIGN_IDENTITY" ] && [ -f "$LOCAL_KEYCHAIN" ]; then
     SIGN_KEYCHAIN=$LOCAL_KEYCHAIN
   fi
 fi
+if [ "${1:-}" = --for-run ] && { [ -z "$SIGN_IDENTITY" ] || [ "$SIGN_IDENTITY" = - ]; }; then
+  echo "make run requires a stable signature. Restore your .env signing pins or run make signing once." >&2
+  exit 1
+fi
 if [ -n "$SIGN_IDENTITY" ]; then
   SIGN_FLAG=$SIGN_IDENTITY
 else
   SIGN_FLAG=-
   printf '%s\n' "warning: ad-hoc signing; run make signing once to preserve Accessibility permission across rebuilds" >&2
 fi
-swift build -c release --package-path "$ROOT"
-rm -rf "$APP"
+swift build -c release --package-path "$ROOT" >&2
+mkdir -p "$(dirname "$DEST")"
+STAGE=$(mktemp -d "$ROOT/.build/voiceour-bundle.XXXXXX")
+trap 'rm -rf "$STAGE"' EXIT
+APP="$STAGE/Voiceour.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN" "$APP/Contents/MacOS/Voiceour"
+# Keep full symbols in the SwiftPM products for diagnostics. Only the staged
+# copies shed local symbols, before the helper and the app are signed.
+strip -x -o "$APP/Contents/MacOS/Voiceour" "$BIN"
 # The ASR sidecar ships inside the bundle, beside the app binary: the app resolves it as a
 # sibling of its own executable, which is what makes a copied .app able to transcribe.
-cp "$ROOT/.build/release/voiceour-asr" "$APP/Contents/MacOS/voiceour-asr"
+strip -x -o "$APP/Contents/MacOS/voiceour-asr" "$ROOT/.build/release/voiceour-asr"
 # VoiceCore checks the standard macOS Resources directory before Bundle.module's
 # command-line fallback. Copy the complete SwiftPM bundle so the packaged app is
 # independent of this checkout's absolute .build path.
@@ -195,9 +262,34 @@ chmod +x "$APP/Contents/MacOS/Voiceour" "$APP/Contents/MacOS/voiceour-asr"
 # makes the nested signature deterministic and independently verifiable.
 if [ -n "$SIGN_KEYCHAIN" ]; then
   codesign --force --keychain "$SIGN_KEYCHAIN" --sign "$SIGN_FLAG" "$APP/Contents/MacOS/voiceour-asr"
-  codesign --force --deep --keychain "$SIGN_KEYCHAIN" --sign "$SIGN_FLAG" --entitlements "$ROOT/Resources/Voiceour.entitlements" "$APP"
+  codesign --force --keychain "$SIGN_KEYCHAIN" --sign "$SIGN_FLAG" --entitlements "$ROOT/Resources/Voiceour.entitlements" "$APP"
 else
   codesign --force --sign "$SIGN_FLAG" "$APP/Contents/MacOS/voiceour-asr"
-  codesign --force --deep --sign "$SIGN_FLAG" --entitlements "$ROOT/Resources/Voiceour.entitlements" "$APP"
+  codesign --force --sign "$SIGN_FLAG" --entitlements "$ROOT/Resources/Voiceour.entitlements" "$APP"
 fi
-printf '%s\n' "$APP"
+codesign --verify --strict --deep "$APP"
+if [ "${1:-}" != --distribution ]; then
+  check_identity "$APP"
+  if [ "$SIGN_FLAG" != - ] && [ ! -f "$PIN" ]; then
+    signed "$APP"
+    save_requirement "$APP"
+  fi
+fi
+
+# Keep a complete, signed bundle at the launch path, even if a rebuild fails.
+if [ -d "$DEST" ]; then
+  swift - "$APP" "$DEST" <<'SWIFT'
+import Foundation
+let source = URL(fileURLWithPath: CommandLine.arguments[1])
+let destination = URL(fileURLWithPath: CommandLine.arguments[2])
+do {
+    _ = try FileManager.default.replaceItemAt(destination, withItemAt: source, options: .usingNewMetadataOnly)
+} catch {
+    fputs("Cannot replace Voiceour: \(error.localizedDescription)\n", stderr)
+    exit(1)
+}
+SWIFT
+else
+  mv "$APP" "$DEST"
+fi
+printf '%s\n' "$DEST"

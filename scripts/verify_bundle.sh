@@ -2,7 +2,7 @@
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-APP="$ROOT/.build/Voiceour.app"
+APP=${1:-"$ROOT/.build/Voiceour.app"}
 BIN="$APP/Contents/MacOS/Voiceour"
 SIDECAR="$APP/Contents/MacOS/voiceour-asr"
 LICENSES="$APP/Contents/Resources/THIRD-PARTY-LICENSES.txt"

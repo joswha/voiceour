@@ -152,8 +152,8 @@ Overrides apply to one run, never persist settings.
 ## macOS permissions and signing
 
 - Microphone: real capture only, requested at first recording. Accessibility: active suppression + synthetic paste; gate `CGPreflightPostEventAccess()` or `AXIsProcessTrusted()`, prompted at most once/process. Without trust: passive observation + copy-only. NEVER request Input Monitoring or its entitlement.
-- Stable signing is REQUIRED for repeatable TCC checks; ad-hoc rebuilds may change identity.
-- Bundling precedence: explicit `VOICEOUR_CODESIGN_IDENTITY` / `VOICEOUR_CODESIGN_KEYCHAIN` > `.env` pins > `voiceour-dev` in `~/Library/Keychains/voiceour-dev.keychain-db` > ad-hoc `-` with warning. Explicit identity bypasses local pins. Ad-hoc override: `VOICEOUR_CODESIGN_IDENTITY=- make bundle`.
+- `make run` requires a certificate signature. A development rebuild MUST satisfy the previous bundle's designated requirement, retained in the checkout's ignored `.swiftpm/voiceour-signing.requirement` across `make clean`. Stage, sign and verify the replacement before exchanging bundles. Reject mismatches before stopping the running app. Never reset TCC to fix a mismatch.
+- Bundling precedence: explicit `VOICEOUR_CODESIGN_IDENTITY` / `VOICEOUR_CODESIGN_KEYCHAIN` > `.env` pins > `voiceour-dev` in `~/Library/Keychains/voiceour-dev.keychain-db` > ad-hoc `-` with warning. Explicit identity bypasses local pins, not the continuity check. An ad-hoc build (`VOICEOUR_CODESIGN_IDENTITY=- make bundle`) is for isolated packaging checks without a signed predecessor or pin.
 - Locked development keychain → owner unlocks it. NEVER delete/reset a keychain to build; NEVER commit signing output. Identity changes may require fresh Microphone/Accessibility grants.
 - Development bundles lack hardened runtime; `scripts/sign_notarize.sh` enables/verifies it on app AND helper.
 - Release qualification MUST cover signed helper, hardened runtime, entitlements, clean-account permissions, and [manual delivery matrix](../README.md#verification).
@@ -161,7 +161,7 @@ Overrides apply to one run, never persist settings.
 ## Fast iteration runtime
 
 - Behavior/resource change → rebuild and relaunch the exercised surface. Fake path for deterministic coordinator/menu/window checks; signed real bundle for microphone/acquisition/hotkey/insertion/entitlement/signature/helper/material checks. Respect interruption consent.
-- `make run`: rebuild on `Package.swift`, `scripts/bundle.sh`, `Sources/`, `Resources/`, `Vendor/` changes; stop existing instance; launch. Launching over a live instance verifies the OLD binary: the new duplicate quits. `.env`/signing changes require `make bundle` explicitly.
+- `make run`: rebuild on `Package.swift`, `scripts/bundle.sh`, `.env`, `Sources/`, `Resources/`, `Vendor/` changes; check the signature before stopping the existing instance and launching. Launching over a live instance verifies the OLD binary: the new duplicate quits. Changes to exported signing variables alone require `make bundle` explicitly.
 - `make dev`: unbundled debug executable, fake unless `VOICEOUR_ASR_BACKEND` set; stops nothing.
 - `make stop`/`make status` match process name `Voiceour`. Sidecar exits after stdin EOF + bounded shutdown; check lingering `voiceour-asr` when relevant. MUST verify intended PID/bundle with `make status`.
 - `make run`/`make dev` source root `.env` and export every key; bundling reads signing pins. `make run` forwards `VOICEOUR_ASR_BACKEND`, `VOICEOUR_SUPPORT_DIR` and `TYPESAFE_API_KEY` via `open --env`, each only when set; MUST add forwarding for new app-read env names, NEVER assume LaunchServices inheritance.

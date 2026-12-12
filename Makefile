@@ -40,7 +40,7 @@ PGREP_APP := pgrep -x Voiceour
 # Directories are prerequisites too, not only files: deleting a source leaves no
 # newer file behind, and without the directory's own mtime the bundle would keep a
 # binary built from a file that no longer exists.
-BUNDLE_INPUTS := Package.swift scripts/bundle.sh \
+BUNDLE_INPUTS := Package.swift scripts/bundle.sh $(wildcard .env) \
 	$(shell find Sources Resources Vendor ! -name '.DS_Store')
 
 .PHONY: help
@@ -66,7 +66,9 @@ build:
 # (Sources/Voiceour/VoiceourAppDelegate.swift), so the *newly built* bundle is the one
 # that would quit and the old process would survive. Launching over a live instance
 # without stopping it first means testing the previous build.
+run: BUNDLE_MODE := --for-run
 run: $(APP_BINARY)
+	@scripts/bundle.sh --check-run
 	@$(MAKE) stop
 	@if [ -f .env ]; then set -a; . ./.env; set +a; fi; \
 	set --; \
@@ -195,7 +197,7 @@ bundle:
 # The incremental form of the same script: the target is the bundled executable, so
 # `make run` re-bundles when an input moved and skips it when none did.
 $(APP_BINARY): $(BUNDLE_INPUTS)
-	scripts/bundle.sh
+	scripts/bundle.sh $(BUNDLE_MODE)
 
 ## verify-bundle: assert the shipped bundle's layout, plist, entitlements, signature
 verify-bundle: $(APP_BINARY)

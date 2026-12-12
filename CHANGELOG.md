@@ -54,6 +54,7 @@ Cutting a release moves the `Unreleased` bullets beneath a new version heading â
 
 ### Fixed
 
+- **Permissions after rebuilding.** `make run` checks the new app's signing identity before replacing the old app. It stops the update instead of silently switching signatures and losing Microphone or Accessibility grants.
 - **Hyper, Tabby, Rio and cmux are terminals.** Dictating into them copies the transcript without its trailing newline instead of pasting it, as in every other terminal.
 - **Short transcripts wrap at word boundaries.** A Timeline transcript is measured at the width it is drawn at, so a short one such as *Testing.* no longer breaks inside a word or spills out of its frame.
 - **Home counts one in the singular.** The Words dictated tile and a Top apps row say *1 word* and *1 dictation* instead of *1 words* and *1 dictations*, and VoiceOver reads the activity grid the same way.

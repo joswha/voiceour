@@ -295,7 +295,7 @@ Then run the real app. This assembles `.build/Voiceour.app`, stops any running V
 make run
 ```
 
-Without a configured signing identity, the bundle is ad-hoc signed and not notarized, so its code identity can change on rebuild and macOS may ask for Microphone and Accessibility again. Run `make signing` once to install a stable local `voiceour-dev` identity that `scripts/bundle.sh` picks up automatically. A signing identity named by `VOICEOUR_CODESIGN_IDENTITY`, and optionally `VOICEOUR_CODESIGN_KEYCHAIN`, in the environment or the repository's ignored `.env` takes precedence. Only the Developer ID path in the [release procedure](docs/release.md) produces a notarized app for distribution; a local development signature is not a distributable release.
+`make run` requires a stable signing identity so macOS can recognize Voiceour after a rebuild. If you have not set one up, run `make signing` once to install a local `voiceour-dev` identity. `VOICEOUR_CODESIGN_IDENTITY` and optionally `VOICEOUR_CODESIGN_KEYCHAIN` in the environment or the repository's ignored `.env` take precedence. `make bundle` can produce an ad-hoc build for packaging checks in a fresh checkout. Only the Developer ID path in the [release procedure](docs/release.md) produces a notarized app for distribution.
 
 ```sh
 make status
@@ -411,7 +411,7 @@ Use Xcode 27 with Swift 6.4 and the macOS 27 SDK, on macOS 27 or newer and Apple
 <details>
 <summary><strong>macOS keeps asking for Microphone or Accessibility after a rebuild</strong></summary>
 
-macOS ties a permission to the app's code signature, and an ad-hoc development build can get a new one each time. Run `make signing` once for a stable local certificate; `scripts/bundle.sh` picks it up automatically unless an identity is set in the environment or `.env`.
+macOS ties Microphone and Accessibility grants to the app's code identity. Keep the same signing certificate and use `make run`. Rebuilds check the existing app's signing requirement before replacing it and save that requirement in `.swiftpm/voiceour-signing.requirement`, which survives `make clean`. If the build reports a mismatch, restore your original signing settings. To intentionally switch identities, quit Voiceour, move the old `.build/Voiceour.app` and the saved requirement aside, then run `make run`. macOS can ask once more after that switch.
 
 </details>
 

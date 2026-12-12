@@ -18,6 +18,7 @@ Binary: explicit `scripts/release.sh --binary`; source release + Developer ID-si
 ## Binary packaging
 
 - Credentials: `DEVELOPER_ID_APPLICATION` plus EITHER `NOTARY_KEYCHAIN_PROFILE` OR the complete `APPLE_ID` + `APPLE_TEAM_ID` + `APPLE_APP_SPECIFIC_PASSWORD` triple. Prefer profile via `xcrun notarytool store-credentials`; command-line passwords are process-visible. No Apple credential access outside binary mode; no CI secrets.
+- The Developer ID build uses `.build/distribution/Voiceour.app` for signing, verification and stapling. It MUST NOT replace the development bundle or its local signing pin.
 - Order MUST remain: sign app/helper with hardened runtime → `ditto -c -k --keepParent` submission ZIP → notarize → `stapler staple` app → validate → create SECOND distribution ZIP → checksum → delete submission envelope. NEVER distribute the pre-staple archive. Offline Gatekeeper needs the stapled ticket.
 - Outputs: `.build/Voiceour-<version>.zip`, adjacent `.sha256` hashing the stapled archive with relative path (`shasum -a 256 -c` works there), `.build/Voiceour-release-manifest.txt`. No DMG.
 - `scripts/verify_bundle.sh` MUST assert signed sibling `voiceour-asr`, both binaries arm64, non-empty ordinary-word resource + third-party licenses (ggml and transcribe.cpp notices, Granite model attribution), `CFBundleIdentifier=com.voiceour.app`, `LSUIElement=true`, non-empty `NSMicrophoneUsageDescription`, `LSMinimumSystemVersion=27.0`, both `vtool` minos/sdk 27.x; `audio-input` present; `app-sandbox`/`input-monitoring` absent. NEVER weaken assertions.
