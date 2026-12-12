@@ -256,6 +256,23 @@ final class MercurySimulation {
     private var envelopeSkew = 0.0
     private var envelopeNeck = 0.0
 
+    /// Both edges share one modal sum per station between the gauge and the drawing.
+    private var exponents = [SIMD2<Double>](repeating: .zero, count: MercuryMetrics.columns + 1)
+    private var needsExponents = true
+
+    /// A held pose changes its waves but not the logarithmic headroom at each station.
+    private struct GaugeKey: Equatable {
+        var depth: Double
+        var length: Double
+        var sway: Double
+        var skew: Double
+        var neck: Double
+        var ceiling: Double
+        var spine: MercurySpine?
+    }
+    private var gaugeKey: GaugeKey?
+    private var caps = [Double](repeating: 0, count: MercuryMetrics.columns + 1)
+
     private var top: [Float]
     private var bottom: [Float]
 
@@ -404,7 +421,7 @@ final class MercurySimulation {
             reduceMotion: drive.reduceMotion
         )
         reshapeEnvelope()
-        advectVoice(step: MercuryMetrics.substep)
+        advectVoice()
 
         let effectiveLength = Swift.max(body.length, 1)
         let effectiveHalf = Swift.max(depth, 0.25)
@@ -523,6 +540,7 @@ final class MercurySimulation {
     /// up its outward part for the same reason: stress a mode stored on its way into the
     /// boundary would otherwise press it straight back out through it.
     private func contain(depth: Double, drive: Drive) {
+        rebuildExponents()
         let gauge = envelopeGauge(depth: depth, drive: drive)
         guard gauge > 1 else { return }
         let scale = 1 / gauge
@@ -530,6 +548,8 @@ final class MercurySimulation {
             varicose[index].retract(scale: scale)
             snake[index].retract(scale: scale)
         }
+        // Scaling each mode before summing is not bit-equivalent to scaling the sum.
+        needsExponents = true
     }
 
     /// Worst `theta_j / cap_j` over the drawn stations, on both edges.
@@ -545,14 +565,26 @@ final class MercurySimulation {
     /// unbounded gauge, which is how a body pressed against the ceiling, before the headroom,
     /// lost every mode for a substep and grew them back.
     private func envelopeGauge(depth: Double, drive: Drive) -> Double {
+        let key = GaugeKey(
+            depth: depth,
+            length: body.length,
+            sway: body.sway,
+            skew: envelopeSkew,
+            neck: envelopeNeck,
+            ceiling: drive.maxHalfHeight,
+            spine: drive.spine
+        )
+        if key != gaugeKey {
+            gaugeKey = key
+            for station in caps.indices {
+                let envelope = depth * shapedEnvelope[station]
+                caps[station] = envelope > 1e-9 ? log(reach(at: station, drive: drive) / envelope) : 0
+            }
+        }
         var worst = 0.0
-        for station in 0...MercuryMetrics.columns {
-            let envelope = depth * shapedEnvelope[station]
-            guard envelope > 1e-9 else { continue }
-            let cap = log(reach(at: station, drive: drive) / envelope)
-            guard cap > 0 else { continue }
-            let exponents = edgeExponents(at: station)
-            worst = Swift.max(worst, Swift.max(exponents.upper, exponents.lower) / cap)
+        for station in caps.indices where caps[station] > 0 {
+            let edge = exponents[station]
+            worst = Swift.max(worst, Swift.max(edge.x, edge.y) / caps[station])
         }
         return worst
     }
@@ -710,17 +742,21 @@ final class MercurySimulation {
     /// right-to-left travelling crest train at `L / bufferPeriod`. Over one 40 ms model
     /// tick it accumulates `m * pi / 11`, which is precisely the phase the next
     /// one-sample buffer shift applies — so the train never steps.
-    private func advectVoice(step: Double) {
+    private func advectVoice() {
         for index in 0..<MercuryMetrics.modeCount {
-            let angle = Double(index + 1) * Double.pi * step / MercuryMetrics.bufferPeriod
-            let cosine = cos(angle)
-            let sine = sin(angle)
+            let cosine = Self.advection[index].x
+            let sine = Self.advection[index].y
             let value = voice[index]
             voice[index] = SIMD2(
                 value.x * cosine - value.y * sine,
                 value.x * sine + value.y * cosine
             )
         }
+    }
+
+    private static let advection: [SIMD2<Double>] = (0..<MercuryMetrics.modeCount).map { index in
+        let angle = Double(index + 1) * Double.pi * MercuryMetrics.substep / MercuryMetrics.bufferPeriod
+        return SIMD2(cos(angle), sin(angle))
     }
 
     // MARK: - State helpers
@@ -790,41 +826,39 @@ final class MercurySimulation {
     /// The body as drawn: the stock law's `theta` on the kit's envelope, `H0 · size · build · G′_s`,
     /// which is the stock edge times `size · build · G′ / G` at every station.
     private func rebuildGeometry() {
+        if needsExponents { rebuildExponents() }
         let depth = self.depth * law.depthScale
         let envelope = drawnEnvelope ?? shapedEnvelope
         for station in 0...MercuryMetrics.columns {
-            let exponents = edgeExponents(at: station)
+            let edge = exponents[station]
             let drawn = depth * envelope[station]
-            top[station] = Float(drawn * exp(exponents.upper))
-            bottom[station] = Float(-drawn * exp(exponents.lower))
+            top[station] = Float(drawn * exp(edge.x))
+            bottom[station] = Float(-drawn * exp(edge.y))
         }
     }
 
-    /// `theta_T` and `theta_B` at one station: the one sum the containment gauge bounds and
-    /// the geometry draws.
-    @inline(__always)
-    private func edgeExponents(at station: Int) -> (upper: Double, lower: Double) {
-        let stations = MercuryMetrics.columns + 1
-        var upper = 0.0
-        var lower = 0.0
-        for index in 0..<MercuryMetrics.modeCount {
-            let cosine = Self.basisCosine[index * stations + station]
-            let sine = Self.basisSine[index * stations + station]
-            let varicoseValue = varicose[index].value
-            let snakeValue = snake[index].value
-
-            let upperAmplitude: SIMD2<Double> = varicoseValue + snakeValue
-            upper += upperAmplitude.x * cosine - upperAmplitude.y * sine
-
-            let lag = Self.lagPhase[index]
-            let lagged = SIMD2<Double>(
-                varicoseValue.x * lag.x - varicoseValue.y * lag.y,
-                varicoseValue.x * lag.y + varicoseValue.y * lag.x
-            )
-            let lowerAmplitude: SIMD2<Double> = lagged - snakeValue
-            lower += lowerAmplitude.x * cosine - lowerAmplitude.y * sine
+    /// Form each mode's two complex amplitudes once, then accumulate across contiguous
+    /// stations. The two lanes keep the original upper and lower sums in mode order.
+    private func rebuildExponents() {
+        needsExponents = false
+        exponents.withUnsafeMutableBufferPointer { edges in
+            edges.update(repeating: .zero)
+            for index in 0..<MercuryMetrics.modeCount {
+                let v = varicose[index].value
+                let s = snake[index].value
+                let upper = v + s
+                let lag = Self.lagPhase[index]
+                let lagged = SIMD2(v.x * lag.x - v.y * lag.y, v.x * lag.y + v.y * lag.x)
+                let lower = lagged - s
+                let real = SIMD2(upper.x, lower.x)
+                let imaginary = SIMD2(upper.y, lower.y)
+                let offset = index * edges.count
+                for station in edges.indices {
+                    let i = offset + station
+                    edges[station] += real * Self.basisCosine[i] - imaginary * Self.basisSine[i]
+                }
+            }
         }
-        return (upper, lower)
     }
 
     /// `cos(m * pi * a)` and `sin(m * pi * a)` at every station, and the envelope tables,

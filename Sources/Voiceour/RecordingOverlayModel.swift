@@ -140,16 +140,19 @@ final class RecordingOverlayModel: ObservableObject {
         isDismissing = false
     }
 
-    /// The mercury drive. The eleven newest levels, oldest first, shifted in place: a
-    /// 25 Hz tick must not allocate, and the previous copy-and-append did twice.
+    /// Publish the complete 440 ms buffer once per tick, never the ten intermediate shifts.
     func record(_ rawLevel: Float) {
         guard isListening, outcome == nil else { return }
         let level = Swift.min(Swift.max(rawLevel, 0), 1)
-        for index in 0..<(Self.sampleCount - 1) {
+        Self.append(level, to: &samples)
+        applySpeechHysteresis(level)
+    }
+
+    private static func append(_ level: Float, to samples: inout [Float]) {
+        for index in 0..<(sampleCount - 1) {
             samples[index] = samples[index + 1]
         }
-        samples[Self.sampleCount - 1] = level
-        applySpeechHysteresis(level)
+        samples[sampleCount - 1] = level
     }
 
     /// The island shows this instead of the meter or the processing word, so

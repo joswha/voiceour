@@ -566,6 +566,8 @@ The gauge bounds the untapered edges, $y_T\le H_{ceil}$ and $y_B\ge-H_{ceil}$ wi
 
 A look's body kit draws inside what the gauge contains: it scales every emitted edge by at most 1, keeps the collar's stations at the arc lengths the gauge held them at, and only shortens the island's span, so every bound above holds for every look ([Body kit](#body-kit)).
 
+The gauge and drawing share the two station sums. Each mode forms its upper and lower amplitudes once and adds them across all stations in parallel lanes, in the same mode order at every station. A retraction invalidates the sums: drawing then sums the retracted modes afresh, never scaling the old sums. The logarithmic caps are reusable only at identical depth, length, sway, skew, neck, ceiling and spine.
+
 ## One scalar field for pixels and interaction
 
 `MercuryField` lays the simulated edges on the spine once, and every reader interpolates that one table. Each station keeps its untapered radius and centre

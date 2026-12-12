@@ -542,19 +542,20 @@ final class RecordingOverlayController {
                 refreshWindowContext()
             }
         }
-        refreshPointerContext()
-        updatePointerGate()
+        let pointer = NSEvent.mouseLocation
+        refreshPointerContext(at: pointer)
+        updatePointerGate(at: pointer)
     }
 
     /// Re-asks the pointer gate where the pointer is now. The panel is forced click-through while
     /// it is hidden or fading, through an outcome dwell, through a hand-off and through a glide, and
     /// it keeps the mouse wherever the pointer goes while a press on the body is held.
-    private func updatePointerGate() {
+    private func updatePointerGate(at location: CGPoint = NSEvent.mouseLocation) {
         guard let panel else { return }
         let forced =
             !panel.isVisible || model.isDismissing || outcomeDismissal != nil || !conductor.isResting
             || glide != nil
-        let pointer = RecordingOverlayPointerGate.pointInPanel(NSEvent.mouseLocation, panelFrame: panel.frame)
+        let pointer = RecordingOverlayPointerGate.pointInPanel(location, panelFrame: panel.frame)
         pointerGate.set(
             ignoresMouse: RecordingOverlayPointerGate.ignoresMouse(
                 pointerInPanel: pointer,
@@ -587,9 +588,11 @@ final class RecordingOverlayController {
 
     /// Whether the pointer is in the collar's band, per frame: the speaking collar gives the walls
     /// back as the pointer reaches for a menu, and takes them again as it leaves.
-    private func refreshPointerContext() {
+    private func refreshPointerContext(at location: CGPoint = NSEvent.mouseLocation) {
         guard let display else { return }
-        pointerInBand = model.layout.kind == .collar && Self.isPointerInBand(NSEvent.mouseLocation, display: display)
+        let inBand = model.layout.kind == .collar && Self.isPointerInBand(location, display: display)
+        guard inBand != pointerInBand else { return }
+        pointerInBand = inBand
         applyPoseContext()
     }
 
