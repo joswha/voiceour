@@ -841,7 +841,7 @@ method, the student ladder, the judged review and the guard mutation test.
 ## Polish hill climb — 2026-12-13
 
 A second round on the [polish seam](text-pipeline.md#polish) the same day, with the student of the
-[section above](#polish-model-screen-and-student--2026-12-13) loaded in the owner's app. It adds a development set
+[section above](#polish-model-screen-and-student--2026-12-13) adopted in the owner's app. It adds a development set
 (**climb**: 416 cases in 208 pairs, the dev rubric, written and audited by worker agents that saw no model output),
 two more waves of training data, and a rule for a new recommendation that was written down before the runs: better
 than the adopted student on climb with a paired sign test of p ≤ 0.10, dev and judged harm no worse, at least 270

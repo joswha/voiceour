@@ -136,8 +136,8 @@ reproduced by `voiceour-bench polish` at 74.0/228.1 ms p50/p95 with the default 
 
 Delivered joint is equal on both sealed sets. The rule names this arm; the independent sets and the owner counts
 show no gain over the adopted student, and it is the better of two seeds. The file is staged as
-`voiceour-polish-1.7b-v4-q8_0.gguf` in the lab; the app still loads the adopted student. The wave-5 students are not
-finalists and had no sealed run.
+`voiceour-polish-1.7b-v4-q8_0.gguf` in the lab; the app's launch configuration still names the adopted student. The
+wave-5 students are not finalists and had no sealed run.
 
 ## Training data
 
