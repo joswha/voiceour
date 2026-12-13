@@ -826,9 +826,13 @@ other rows are `voiceour-bench polish` with its default drafts.
   the experts and fails held-out; 64 experts chosen at random produce runaway text.
 - **Speculation.** Upstream `ngram-simple` drafts (n 3, m 8) halve p50 on llama.cpp with identical outputs:
   Qwen3-14B 494 → 241 ms, Qwen3-4B 208 → 112 ms.
-- **Specialists.** Muesli, Utter, S1-mini and cleanup-1 score 35–45 delivered joint on dev.
-- **Limits.** One Mac, one seed, synthetic sets, model judges, no human rating and no live dictation. The owner
-  counts measure delivery, not correctness.
+- **Specialists.** Muesli, Utter, S1-mini and cleanup-1 score 35–45 delivered joint on dev. On a 600-case sample of
+  the public Kanso benchmark three of them lead before the guard (word error rate 3.9–4.5%, prompted models
+  6.9–8.8%) and lose the lead after it (12.8–14.3% against 11.3–13.1%), most often because the guard refuses a
+  spoken number rewritten as digits.
+- **Limits.** One Mac, one pass, synthetic sets, model judges, no human rating and no live dictation. A second seed
+  of the 0.6B recipe moves the owner count from 285 to 296 and the authored-test matches from 370 to 377, so those
+  two numbers do not separate the students from each other. The owner counts measure delivery, not correctness.
 
 The [research record](../research/polish-students-2026-12-13.md) has the screen tables, the Qwen4 cuts, the data
 method, the student ladder, the judged review and the guard mutation test.

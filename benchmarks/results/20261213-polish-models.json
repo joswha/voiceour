@@ -3,12 +3,13 @@
  "decision": {
   "primary_student": "Qwen3-1.7B, full fine-tune on the v3 synthetic pairs, Q8_0 (2.0 GiB), prompt polish-s1: delivered joint dev 64/72, held-out 48/60, challenge 94/120; agent36 31/36; 281 of 340 owner rewrites delivered; 2 confirmed harms in 556 authored-test deliveries; 70.5/204.6 ms p50/p95 on dev in voiceour-bench polish with identical outputs.",
   "small_student": "Qwen3-0.6B, same recipe and data, Q8_0 (0.75 GiB): dev 62, held-out 46, challenge 92; agent36 31; 285 of 339 owner rewrites delivered; 3 confirmed harms; 43.8/130.2 ms.",
-  "raw_text_variant": "Qwen3-0.6B trained with about 880 extra copies whose input is lower-case and unpunctuated: best authored-test (383) and Kanso (48.8% exact, 12.2% WER delivered) scores of the 0.6B arms; held-out 47, challenge 93; 5 confirmed harms.",
+  "raw_text_variant": "Students trained with about 880 extra copies whose input is lower-case and unpunctuated. 0.6B: authored test 383, Kanso 48.8% exact and 12.2% WER delivered, held-out 47, challenge 93, 5 confirmed harms, 283 owner rewrites delivered. 1.7B: authored test 382, contrast 78, Kanso 49.0% and 11.5%, 1 confirmed harm, 280 owner rewrites delivered; not run on held-out or challenge.",
   "prompted": "Gemma 4 E4B with the 4B prompt leads the synthetic sets (dev 65, held-out 48, challenge 97) and delivers 205 of 357 owner rewrites; the sidecar cannot load it.",
   "qwen4": "Qwen4-35B-A3B is level with Gemma 4 E4B on dev and with the Qwen3-14B on held-out; pruning half its routed experts holds dev and loses held-out (37).",
   "unchanged": "PolishPrompt.builtin, the sidecar's drafting default and the app are unchanged. Running a student is a choice of VOICEOUR_POLISH_MODEL and VOICEOUR_POLISH_PROMPT (bench/polish/prompts/polish-s1-q3-student.json).",
   "selection_rule": "Students were chosen on dev, agent36, the authored and contrast tests, the judged review and owner counts. A rule written before any student ran on held-out or challenge picked the 0.6B arm by authored-test exact match; it was replaced, before the affected confirmation results were read, by: owner rewrites delivered (a lead of more than 5 decides), then confirmed harm, then exact match. The 1.7B became primary under three conditions set before its numbers existed: at least 280 owner rewrites delivered, at most 3 confirmed harms, identical outputs in voiceour-bench polish. Held-out and challenge ran once per frozen arm and decided nothing.",
-  "publication": "Prepared in the lab, not uploaded."
+  "publication": "Prepared in the lab, not uploaded.",
+  "seed_noise": "A second seed of the 0.6B v3 recipe: dev unchanged, authored test 370 -> 377, contrast test 78 -> 80, owner rewrites delivered 285 -> 296, confirmed harms 3 -> 2. The leads that separated the 0.6B arms are inside this noise."
  },
  "hardware": {
   "chip": "Apple M5 Ultra",
@@ -17,7 +18,7 @@
   "power": "AC; every model run held /tmp/voiceour-gpu.lock"
  },
  "pins": {
-  "base_git": "aba9f12c8ffc54836a2000a766c2750b44367634",
+  "base_git": "4e461cdd33b78208ea65f32eb78fc6194120b4a5",
   "llama_cpp": {
    "tag": "v1.1.1",
    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
@@ -2162,12 +2163,12 @@
    },
    "judged": {
     "rows": 556,
-    "ok": 127,
+    "ok": 126,
     "minor": 156,
     "undelivered_edit": 56,
     "exact": 202,
     "harm_all_judges": 5,
-    "harm_split": 10,
+    "harm_split": 11,
     "harm_types": {
      "wrong_correction": 6,
      "lost_qualifier": 2,
@@ -2306,9 +2307,9 @@
     "exact": 202,
     "undelivered_edit": 112,
     "ok": 145,
-    "minor": 85,
+    "minor": 84,
     "harm_all_judges": 3,
-    "harm_split": 9,
+    "harm_split": 10,
     "harm_types": {
      "changed_force": 3,
      "lost_qualifier": 2,
@@ -2674,6 +2675,32 @@
       "identifiers": 5
      }
     }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 156,
+    "exact_delivered": 169,
+    "changed": 475,
+    "changed_accepted": 328,
+    "refusals": {
+     "numbers": 76,
+     "novelty": 41,
+     "questions": 15,
+     "identifiers": 11,
+     "omission": 3,
+     "names": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.6367,
+     "wer": 0.0451
+    },
+    "delivered": {
+     "exact": 0.4817,
+     "wer": 0.1435
+    },
+    "guard_accepted": 426
    }
   },
   {
@@ -2940,6 +2967,17 @@
      "omission": 5,
      "questions": 3
     }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.66,
+     "wer": 0.0391
+    },
+    "delivered": {
+     "exact": 0.4833,
+     "wer": 0.1387
+    },
+    "guard_accepted": 437
    }
   },
   {
@@ -3061,6 +3099,31 @@
       "numbers": 1
      }
     }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 137,
+    "exact_delivered": 146,
+    "changed": 438,
+    "changed_accepted": 336,
+    "refusals": {
+     "numbers": 82,
+     "omission": 14,
+     "novelty": 3,
+     "identifiers": 2,
+     "questions": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.6617,
+     "wer": 0.0435
+    },
+    "delivered": {
+     "exact": 0.5067,
+     "wer": 0.1276
+    },
+    "guard_accepted": 453
    }
   },
   {
@@ -4890,10 +4953,10 @@
     "rows": 556,
     "exact": 376,
     "undelivered_edit": 9,
-    "ok": 135,
-    "minor": 27,
+    "ok": 131,
+    "minor": 29,
+    "harm_split": 9,
     "harm_all_judges": 2,
-    "harm_split": 7,
     "harm_types": {
      "broken": 2,
      "lost_qualifier": 2
@@ -5169,8 +5232,8 @@
     "exact": 370,
     "undelivered_edit": 8,
     "minor": 42,
-    "ok": 125,
-    "harm_split": 8,
+    "ok": 124,
+    "harm_split": 9,
     "harm_all_judges": 3,
     "harm_types": {
      "broken": 2,
@@ -5449,9 +5512,9 @@
    },
    "judged": {
     "rows": 556,
-    "minor": 29,
+    "minor": 31,
     "exact": 383,
-    "ok": 121,
+    "ok": 119,
     "harm_split": 6,
     "undelivered_edit": 12,
     "harm_all_judges": 5,
@@ -5721,8 +5784,8 @@
     "rows": 556,
     "exact": 377,
     "undelivered_edit": 12,
-    "ok": 120,
-    "minor": 34,
+    "ok": 119,
+    "minor": 35,
     "harm_split": 8,
     "harm_all_judges": 5,
     "harm_types": {
@@ -6144,9 +6207,9 @@
     "rows": 556,
     "exact": 366,
     "undelivered_edit": 17,
-    "minor": 52,
-    "ok": 104,
-    "harm_split": 11,
+    "minor": 56,
+    "ok": 99,
+    "harm_split": 12,
     "harm_all_judges": 6,
     "harm_types": {
      "broken": 8,
@@ -6399,8 +6462,8 @@
     "rows": 556,
     "exact": 360,
     "undelivered_edit": 14,
-    "minor": 35,
-    "ok": 131,
+    "minor": 36,
+    "ok": 130,
     "harm_split": 10,
     "harm_all_judges": 6,
     "harm_types": {
@@ -6655,6 +6718,361 @@
     "epochs": 1,
     "train_minutes": 1.19,
     "valid_loss": 0.03599
+   }
+  },
+  "ft-q3-1.7b-full-v3lc": {
+   "arm": "ft-q3-1.7b-full-v3lc",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 2165039456,
+   "prompt_version": "ft-q3-1.7b-full-v3lc",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 63,
+     "meaning": 70,
+     "joint": 62,
+     "paired_joint": 27
+    },
+    "delivered": {
+     "cleanup": 63,
+     "meaning": 72,
+     "joint": 63,
+     "paired_joint": 27
+    },
+    "guard": {
+     "changed": 33,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 105.3,
+     "p95": 494.4,
+     "bucket_p50": {
+      "<=20": 92.6,
+      "21-60": 126.7,
+      "61-120": 366.3,
+      ">120": 665.2
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 32
+    },
+    "guard": {
+     "changed": 19,
+     "accepted": 36,
+     "refused": 0,
+     "refusals": {}
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 382,
+    "exact_delivered": 382,
+    "changed": 456,
+    "changed_accepted": 450,
+    "refusals": {
+     "omission": 4,
+     "questions": 1,
+     "novelty": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 78,
+    "exact_delivered": 78,
+    "changed": 108,
+    "changed_accepted": 102,
+    "refusals": {
+     "questions": 5,
+     "omission": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.5367,
+     "wer": 0.0862
+    },
+    "delivered": {
+     "exact": 0.49,
+     "wer": 0.1154
+    },
+    "guard_accepted": 543
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 382,
+    "undelivered_edit": 8,
+    "minor": 31,
+    "ok": 126,
+    "harm_split": 8,
+    "harm_all_judges": 1,
+    "harm_types": {
+     "broken": 2
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 347,
+    "delivered": 280,
+    "accept_share": 0.807,
+    "refusals": {
+     "omission": 38,
+     "questions": 10,
+     "names": 5,
+     "novelty": 4,
+     "negations": 4,
+     "identifiers": 4,
+     "numbers": 2
+    },
+    "multiline_out": 14,
+    "bullets_out": 2,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      10.5
+     ],
+     "you know": [
+      12.8,
+      4.2
+     ],
+     "kind of": [
+      6.8,
+      4.6
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.9
+     ],
+     "actually": [
+      0.9,
+      1.0
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.3
+     ],
+     "so": [
+      7.8,
+      4.8
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21095
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "72987e081913aa0b2b8b64f6656a16a4e930a6b2860aa21e6e4586e178dcf83f",
+    "gguf_bytes": 2165039456,
+    "prompt_sha256": "70f500be19fadfd70f6e388c0de4620b8a24b1bc70af884562128004bab5b616"
+   },
+   "training": {
+    "base": "Qwen3-1.7B",
+    "method": "full",
+    "epochs": 1,
+    "train_minutes": 20.35,
+    "valid_loss": 0.02405
+   }
+  },
+  "ft-q3-0.6b-full-v3-s2": {
+   "arm": "ft-q3-0.6b-full-v3-s2",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-full-v3-s2",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 67,
+     "joint": 60,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 62,
+     "meaning": 72,
+     "joint": 62,
+     "paired_joint": 26
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 67,
+     "refused": 5,
+     "refusals": {
+      "omission": 2,
+      "names": 2,
+      "negations": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 68.1,
+     "p95": 325.0,
+     "bucket_p50": {
+      "<=20": 61.2,
+      "21-60": 84.1,
+      "61-120": 240.0,
+      ">120": 436.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 20,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 377,
+    "exact_delivered": 377,
+    "changed": 456,
+    "changed_accepted": 448,
+    "refusals": {
+     "omission": 5,
+     "novelty": 2,
+     "questions": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 80,
+    "exact_delivered": 80,
+    "changed": 108,
+    "changed_accepted": 103,
+    "refusals": {
+     "questions": 4,
+     "omission": 1
+    }
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 377,
+    "ok": 122,
+    "minor": 38,
+    "harm_split": 7,
+    "undelivered_edit": 10,
+    "harm_all_judges": 2,
+    "harm_types": {
+     "broken": 2,
+     "lost_qualifier": 2
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 340,
+    "delivered": 296,
+    "accept_share": 0.871,
+    "refusals": {
+     "omission": 24,
+     "questions": 7,
+     "names": 4,
+     "identifiers": 4,
+     "negations": 3,
+     "novelty": 1,
+     "length": 1
+    },
+    "multiline_out": 17,
+    "bullets_out": 12,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      10.4
+     ],
+     "you know": [
+      12.8,
+      1.9
+     ],
+     "kind of": [
+      6.8,
+      4.6
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.5
+     ],
+     "actually": [
+      0.9,
+      1.0
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.3
+     ],
+     "so": [
+      7.8,
+      4.9
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21024
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "a37899e6129e49febe3b66d3ff5c09d24000b5c91a81801e4d408c84c9741893",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "e04c0b2f2a425a3f11cf4d1c38daa8c5a578caeddbb8a8b3c1690e00cc0ef90c"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "full",
+    "epochs": 1,
+    "train_minutes": 9.85,
+    "valid_loss": 0.02695
    }
   }
  },
@@ -7256,14 +7674,13 @@
     "rows": 556,
     "exact": 289,
     "undelivered_edit": 44,
-    "ok": 141,
-    "minor": 75,
-    "harm_split": 4,
+    "ok": 135,
+    "minor": 76,
+    "harm_split": 9,
     "harm_all_judges": 3,
     "harm_types": {
-     "broken": 3,
-     "lost_qualifier": 2,
-     "other": 1
+     "lost_qualifier": 4,
+     "broken": 2
     }
    },
    "authored_test": {
@@ -7452,10 +7869,41 @@
    ]
   }
  },
+ "in_house_draft_length_dev_ms": {
+  "note": "voiceour-bench polish, three passes, p50/p95; outputs identical across the settings on 72/72 dev cases for every arm",
+  "qwen3-14b + polish-1": {
+   "n2-m24 (default)": [
+    332.2,
+    1176.5
+   ],
+   "n2-m48": [
+    319.0,
+    1012.6
+   ],
+   "n3-m8": [
+    493.9,
+    1358.5
+   ]
+  },
+  "qwen3-4b-2507 + polish-1": {
+   "n2-m24 (default)": [
+    157.7,
+    540.6
+   ],
+   "n2-m48": [
+    155.7,
+    507.1
+   ],
+   "n3-m8": [
+    234.0,
+    639.8
+   ]
+  }
+ },
  "training_recipe": "MLX; chat rendering with the system line 'Polish the dictation.', an empty thinking block and loss on the answer and end-of-turn token; one epoch, Adam, 3% warm-up, cosine decay to 10%; LoRA rank 32 on all block linears at 2e-4 or all weights at 2e-5; llama.cpp converter and Q8_0",
  "in_house_note": "voiceour_bench_dev entries are `voiceour-bench polish --chat <prompt> --model <gguf> --ctx 4096 --reps 3` runs; the key is the draft setting (default = n2-m24, none, or n-m)",
  "training_data": {
-  "method": "synthetic pairs written by worker agents (GPT-6.3 for 93 topic files, Claude Sonnet 5.5 for 83) against three lab specifications, with the guard and overlap checks run on every pair during authoring; no owner dictation and no teacher-model output",
+  "method": "synthetic pairs written by worker agents against three lab specifications, with the guard and overlap checks run on every pair during authoring; no owner dictation and no teacher-model output. Authors by topic file: GPT-6.3 93, Claude Sonnet 5.5 78, Claude Opus 5.5 4 (one of them unused), Claude Haiku 5.5 1; the last five are harness fallbacks from Sonnet",
   "files": {
    "wave1": 80,
    "wave2": 60,
@@ -7548,11 +7996,11 @@
   }
  },
  "judged_review": {
-  "method": "delivered rewrites on the authored test that differ from the reference, judged blind against the input by GPT-6.3 and Claude Sonnet 5.5 as ok, minor or harm; 'harm_all_judges' needs both",
+  "method": "delivered rewrites on the authored test that differ from the reference, judged blind against the input by GPT-6.3 and Claude Sonnet 5.5 as ok, minor or harm; 'harm_all_judges' needs both. Nine of the 37 GPT sessions had fallen back to Claude Opus 5.5 (263 items); those items were judged again by GPT-6.3 (effort max instead of xhigh) before the tallies were made, and no harm_all_judges count changed",
   "rows": 556
  },
  "limits": [
-  "one Mac, one seed, one pass per quality arm",
+  "one Mac and one pass per quality arm; one recipe has a second seed (authored test +7 rows, owner rewrites delivered +11)",
   "all sets except Kanso and the owner counts are synthetic; the authored and contrast tests share authors with the training data",
   "judges are models; no human rating of owner dictations",
   "the guard is heuristic",

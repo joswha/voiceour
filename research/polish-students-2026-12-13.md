@@ -12,7 +12,7 @@ harness: greedy, one slot, context 4096, prompt cache, two warm-ups, timings ove
 reproduces all 216 frozen outputs of `voiceour-bench polish` for Qwen3-14B and Qwen3-4B on dev and agent36, so scores
 transfer between the two runtimes. Qwen3-architecture students also ran in `voiceour-bench polish`, the sidecar's own
 code. Delivery always uses the guard built from `Sources/VoiceCore/PolishGuard.swift` at this commit. The lab lives in
-`~/polish-lab/q4` (models, runs, training data, tools, notes). Worker agents (Claude Sonnet 5.5, Claude Opus 5.5,
+`~/polish-lab/q4` (models, runs, training data, tools, notes). Worker agents (Claude Sonnet 5.5, Opus 5.5 and Haiku 5.5,
 GPT-6.3, through the existing subscriptions) ran the screens and wrote the training pairs; no metered API was used. No
 live dictation was run. [Results](../benchmarks/results/20261213-polish-models.json) carry pins and every number below.
 
@@ -25,7 +25,7 @@ live dictation was run. [Results](../benchmarks/results/20261213-polish-models.j
 | Best prompted model | **Gemma 4 E4B** (8.2 GB) with the 4B prompt: dev 65, held-out 48, challenge 97, agent36 34, 116/338 ms on llama.cpp with n-gram drafts. On owner dictations the guard delivers 205 of its 357 rewrites, fewer than the Qwen3-14B, and the app cannot load it. |
 | Qwen4-35B-A3B | Level with Gemma 4 E4B on dev (63–65), with the Qwen3-14B on held-out (40) and below it on owner rewrites (205), for 36 GB of files at 232/582 ms. It does not earn a new runtime for this task. |
 | Cutting Qwen4 | Quantization is nearly free down to the smallest trunk (65 → 62). Six of eight active experts are enough. Half of the routed experts can go on the development sets (63, 25 GB), but held-out then falls to 37. The n-gram table has to stay. Only speculation made it faster. |
-| Dictation-cleanup models | Muesli, Utter, S1-mini and cleanup-1 score 35–45 delivered joint on dev, below the prompted Qwen3-4B (58). |
+| Dictation-cleanup models | Muesli, Utter, S1-mini and cleanup-1 score 35–45 delivered joint on dev, below the prompted Qwen3-4B (58). On the public Kanso sample they lead before the guard and lose the lead after it. |
 | Speculation | Short n-gram drafts halve latency on every copy-heavy arm with unchanged outputs. For the students, 48-token drafts in the in-house runner cut another quarter to a third. |
 | Guard | Three changes shipped. A mutation test maps what it cannot see: word order, one of several occurrences of a word, a loss that a correction cue excuses. |
 | Publication | Model files, data and a write-up are packaged in the lab. Nothing is uploaded; that is the owner's decision. |
@@ -148,11 +148,12 @@ task-calibrated requantization of the pruned trunk.
 The students learn from synthetic pairs only: a raw dictation and its polished form. No owner dictation was used,
 and no teacher model's output was distilled.
 
-- **Authoring.** 176 topic files, one worker agent each (93 by GPT-6.3, 83 by Claude Sonnet 5.5), against three
-  specifications kept in the lab (`data/SPEC.md`, `SPEC2.md`, `SPEC3.md`). Wave 1 (80 files) covers fillers,
-  corrections, questions, lists, paragraphs and clean inputs across coding-agent and everyday topics. Wave 2 (60)
-  adds harder cases: redundant clauses, exact text, look-alikes, long dictations. Wave 3 (36; 35 used) is fidelity
-  contrast sets: sibling rows where a small difference decides what stays.
+- **Authoring.** 176 topic files, one worker agent each, against three specifications kept in the lab
+  (`data/SPEC.md`, `SPEC2.md`, `SPEC3.md`): 93 by GPT-6.3, 78 by Claude Sonnet 5.5 and five where the harness had
+  replaced Sonnet with another Claude model (Opus 5.5 for four, Haiku 5.5 for one). Wave 1 (80 files) covers
+  fillers, corrections, questions, lists, paragraphs and clean inputs across coding-agent and everyday topics.
+  Wave 2 (60) adds harder cases: redundant clauses, exact text, look-alikes, long dictations. Wave 3 (36; 35 used)
+  is fidelity contrast sets: sibling rows where a small difference decides what stays.
 - **Guard in the loop.** A validator ran the guard on every pair while the author wrote. A refused pair had to be
   rewritten, never excused, so every reference lies inside what the app can deliver. The validator also rejected a
   6-word overlap with dev, agent36 or the prompts and an 8-word overlap between rows. The assembler dropped 29 rows
@@ -191,17 +192,23 @@ training minutes count optimizer steps and rise when other jobs share the GPU.
 | 0.6B full, v2, 1 | 4.42 | 0.02785 | 61/71/61/25 | 31/31 | 377 | 72 | 70 / 328 | 0.75 |
 | 0.6B lora, v3, 1 | 16.45 | 0.02979 | 60/70/60/24 | 31/31 | 367 | 75 | 70 / 332 | 0.75 |
 | 0.6B full, v3, 1 | 10.99 | 0.02787 | 62/72/62/26 | 32/31 | 370 | 78 | 70 / 330 | 0.75 |
+| 0.6B full, v3, second seed, 1 | 9.85 | 0.02695 | 62/72/62/26 | 32/31 | 377 | 80 | 68 / 325 | 0.75 |
 | 0.6B full, v3 + raw-style copies, 1 | 3.60 | 0.02820 | 62/72/62/26 | 31/31 | 383 | 79 | 69 / 324 | 0.75 |
 | 1.7B lora, v2, 1 | 9.90 | 0.02717 | 61/72/61/25 | 31/31 | 364 | 74 | 106 / 490 | 2.02 |
 | 1.7B full, v3, 1 | 16.51 | 0.02366 | 64/72/64/28 | 31/31 | 376 | 83 | 101 / 479 | 2.02 |
+| 1.7B full, v3 + raw-style copies, 1 | 20.35 | 0.02405 | 63/72/63/27 | 32/32 | 382 | 78 | 105 / 494 | 2.02 |
 
 - **Size is not the lever at LoRA rank 32, full fine-tuning is.** The 1.7B LoRA student equals the 0.6B one (364
-  and 366 on the authored test). Updating all weights adds 11 exact matches on the 0.6B in 4.4 training minutes.
-- **One epoch is enough.** A second and third LoRA epoch lower the authored-test score (366, 362, 360).
+  and 366 on the authored test). Updating all weights of the 0.6B lowers the validation loss from 0.0318 to 0.0279
+  and adds 11 exact matches in 4.4 training minutes.
+- **One epoch is enough.** A second and third LoRA epoch do not raise the authored-test score (366, 362, 360).
 - **More data helps slowly.** Dev delivered joint: wave 2 alone 56, half of `v2` 59, all of `v2` 61.
-- **Wave 3 buys fidelity, not exact matches.** On the 0.6B full fine-tune it moves the contrast test from 72 to 78,
-  confirmed harm from 5 to 3 and the share of owner rewrites the guard accepts from 81% to 84%, and it costs 7
-  exact matches on the authored test.
+- **Seed noise.** A second seed of the 0.6B `v3` recipe repeats the dev score and moves the authored test from 370
+  to 377, the contrast test from 78 to 80, the owner rewrites delivered from 285 to 296 and confirmed harm from 3
+  to 2. Differences of that size between arms are not findings.
+- **Wave 3 buys fidelity, not exact matches.** On the 0.6B full fine-tune it moves the contrast test from 72 to 78
+  and 80 (two seeds), the share of owner rewrites the guard accepts from 81% to 84% and 87%, and confirmed harm
+  from 5 to 3 and 2. The authored-test score stays inside seed noise (377 before, 370 and 377 after).
 - **In the app's runtime.** `voiceour-bench polish --chat <student prompt> --model <student GGUF> --ctx 4096`
   reproduces the llama.cpp outputs on all 72 dev cases. Dev p50/p95 with the default n2-m24
   drafts: 43.8/130.2 ms for the 0.6B (`v3`) and 70.5/204.6 ms for the 1.7B, deterministic, load about 200 ms, peak
@@ -227,37 +234,51 @@ training minutes count optimizer steps and rise when other jobs share the GPU.
 | Qwen3-14B, prompted | 53.0 | 7.8 | 49.0 | 11.3 | 526 |
 | Qwen3-4B, prompted | 58.2 | 6.9 | 50.2 | 13.1 | 482 |
 | Gemma 4 E4B, prompted | 52.8 | 8.8 | 47.5 | 12.3 | 538 |
+| Superwhisper S1-mini | 66.0 | 3.9 | 48.3 | 13.9 | 437 |
+| Spokenly cleanup-1 | 66.2 | 4.4 | 50.7 | 12.8 | 453 |
+| Utter quality v2 | 63.7 | 4.5 | 48.2 | 14.3 | 426 |
 | Muesli cleanup v12 | 58.2 | 9.7 | 44.2 | 16.6 | 454 |
 | Student 0.6B LoRA, v2 | 45.3 | 12.3 | 42.5 | 14.5 | 551 |
 | Student 0.6B full, v2 | 44.3 | 12.8 | 41.8 | 14.7 | 552 |
 | Student 0.6B full, v3 | 45.0 | 12.8 | 42.2 | 14.6 | 557 |
 | Student 0.6B full, v3 + raw-style | 52.8 | 9.6 | 48.8 | 12.2 | 540 |
 | Student 1.7B full, v3 | 47.5 | 11.0 | 44.7 | 13.1 | 553 |
+| Student 1.7B full, v3 + raw-style | 53.7 | 8.6 | 49.0 | 11.5 | 543 |
 
-The plain students halve the word error rate of the unchanged input and trail the prompted models. Training
-copies with lower-case, unpunctuated input (about 880 guard-checked rows) close most of that gap at no cost elsewhere: the
-variant also has the most exact matches on the authored test. Muesli is the only specialist run on this sample; the
-guard refuses a quarter of its outputs, mostly for normalised numbers.
+Before the guard the dictation specialists lead clearly: S1-mini, cleanup-1 and Utter reach a word error rate
+of 3.9–4.5%, the prompted models 6.9–8.8% and the plain students 11.0–12.8%. The guard then refuses about a quarter
+of the specialists' outputs, and more than half of those equal the Kanso reference: most often a spoken number
+that the reference writes in digits, then a question mark the guard does not accept in unpunctuated input. After
+the guard every model ends between 11% and 17%. Training copies with lower-case, unpunctuated input (about 880
+guard-checked rows) take the 0.6B from 12.8% to 9.6% before the guard and the 1.7B from 11.0% to 8.6%. On the
+other sets both variants stay within seed noise of their plain twins, except the 1.7B on the contrast test (78
+against 83).
 
 ## Judged review
 
 | model | exact match | fine | minor flaw | harm, both judges | harm, one judge | not delivered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen3-14B, prompted | 202 | 127 | 156 | 5 | 10 | 56 |
-| Qwen3-4B, prompted | 202 | 145 | 85 | 3 | 9 | 112 |
+| Qwen3-14B, prompted | 202 | 126 | 156 | 5 | 11 | 56 |
+| Qwen3-4B, prompted | 202 | 145 | 84 | 3 | 10 | 112 |
 | Gemma 4 E4B, prompted | 263 | 168 | 63 | 6 | 6 | 50 |
-| Qwen4, 128 experts, prompted | 289 | 141 | 75 | 3 | 4 | 44 |
-| Student 0.6B LoRA, v2 | 366 | 104 | 52 | 6 | 11 | 17 |
-| Student 0.6B full, v2 | 377 | 120 | 34 | 5 | 8 | 12 |
-| Student 0.6B full, v3 | 370 | 125 | 42 | 3 | 8 | 8 |
-| Student 0.6B full, v3 + raw-style | 383 | 121 | 29 | 5 | 6 | 12 |
-| Student 1.7B full, v3 | 376 | 135 | 27 | 2 | 7 | 9 |
+| Qwen4, 128 experts, prompted | 289 | 135 | 76 | 3 | 9 | 44 |
+| Student 0.6B LoRA, v2 | 366 | 99 | 56 | 6 | 12 | 17 |
+| Student 0.6B full, v2 | 377 | 119 | 35 | 5 | 8 | 12 |
+| Student 0.6B full, v3 | 370 | 124 | 42 | 3 | 9 | 8 |
+| Student 0.6B full, v3, second seed | 377 | 122 | 38 | 2 | 7 | 10 |
+| Student 0.6B full, v3 + raw-style | 383 | 119 | 31 | 5 | 6 | 12 |
+| Student 1.7B full, v3 | 376 | 131 | 29 | 2 | 9 | 9 |
+| Student 1.7B full, v3 + raw-style | 382 | 126 | 31 | 1 | 8 | 8 |
 
 The students' confirmed harm sits at the level of the prompted models, with far more exact matches and fewer
 minor flaws. Their typical harm is a literal “like” removed as a filler (“the new spec is like the old one”), an
 over-wide correction, or a garbled clause; the prompted models' is a wrongly applied correction or a question
 turned into a statement. The judges disagree on approximators: GPT-6.3 counts a removed “kind of” or “like twenty”
 as harm and Sonnet does not, which is most of the one-judge column.
+
+The harness had replaced GPT-6.3 with Claude Opus 5.5 in nine of the 37 GPT judging sessions. Those 263 items were
+judged again by GPT-6.3 before this table was made. No confirmed-harm count changed; the one-judge column rose by
+up to five, because Opus alone marked 9 of those items as harm and GPT-6.3 marked 17.
 
 ## The guard
 
@@ -302,9 +323,10 @@ the blind spot is rare in practice. Refusing a dropped “like” between a form
 | Student 1.7B full, v3 | 51/56/50/21 | 49/57/48/19 | 110/116/106/47 | 97/117/94/35 | 340 / 281 |
 
 All four students beat both frozen references on the sealed held-out set by 3 to 7 joint cases and stay within
-3 of them on the challenge set, with the same challenge meaning score (117). Gemma 4 E4B is level with the 1.7B student on held-out
-and leads on challenge, where it also delivers the most meaning failures (115 of 120 pass). Stock Qwen4 matches the
-Qwen3-14B. The pruned Qwen4 loses 4 to 6 joint cases on held-out: usage measured on our own pairs does not carry over.
+3 of them on the challenge set, with the same challenge meaning score (117). Gemma 4 E4B is level with the 1.7B
+student on held-out and leads on challenge, where it also delivers the most meaning failures (115 of 120 pass).
+Stock Qwen4 matches the Qwen3-14B. The pruned Qwen4 loses 4 to 6 joint cases on held-out: usage measured on our
+own pairs does not carry over.
 
 **How the students were chosen.** A rule written before any student ran on these sets picked the 0.6B arm with
 the most exact matches on the authored test. When the `v3` arm showed fewer guard refusals on owner dictations and
@@ -312,6 +334,11 @@ fewer confirmed harms, the choice moved to it, before its confirmation result wa
 criteria was fixed as owner rewrites delivered, then confirmed harm, then exact matches. The 1.7B became the first
 choice under three conditions set before its numbers existed (at least 280 owner rewrites delivered, at most three
 confirmed harms, identical outputs in the app's runtime). No choice used the two sealed sets.
+
+A second seed of the chosen 0.6B recipe, trained afterwards, delivers 296 owner rewrites against 285. The leads
+that separated the 0.6B arms (285 against 278 and 283) are therefore inside run-to-run noise: the students are
+equivalent on that count, and the choice among the 0.6B arms is a convention. Their lead over every prompted
+model (175–216) is far outside it.
 
 **Owner dictations**, 427 rows, counts only. “Proposed” is a changed output, “delivered” one the guard accepted.
 Fillers are per 1,000 words of delivered text; the input has 23.2 “like” and 12.8 “you know”.
@@ -325,12 +352,15 @@ Fillers are per 1,000 words of delivered text; the input has 23.2 “like” and
 | Qwen4, 128 experts, prompted | 366 | 212 | 58% | 15.3 | 7.6 |
 | Student 0.6B full, v2 | 345 | 278 | 81% | 10.7 | 4.0 |
 | Student 0.6B full, v3 | 339 | 285 | 84% | 10.7 | 2.7 |
+| Student 0.6B full, v3, second seed | 340 | 296 | 87% | 10.4 | 1.9 |
 | Student 0.6B full, v3 + raw-style | 344 | 283 | 82% | 10.2 | 3.8 |
 | Student 1.7B full, v3 | 340 | 281 | 83% | 10.3 | 3.7 |
+| Student 1.7B full, v3 + raw-style | 347 | 280 | 81% | 10.5 | 4.2 |
 
 ## Limits
 
-- One Mac, one seed and one pass per quality arm. On the 72-case dev set a difference of one or two cases is noise.
+- One Mac and one pass per quality arm; one recipe has a second seed. A difference of one or two cases on the
+  72-case dev set is noise, and so are seven rows on the authored test and eleven owner rewrites.
 - Every set except the owner counts and Kanso is synthetic. The authored and contrast tests share authors and style
   with the training data. Wave 3 was steered by errors seen on the authored test.
 - The judges are models, not people. Nobody has rated the owner dictations; a blind review page is prepared.
@@ -338,7 +368,7 @@ Fillers are per 1,000 words of delivered text; the input has 23.2 “like” and
   one delivered rewrite in a hundred on the authored test still carries a confirmed harm, for every model.
 - The students learned English recognizer text with punctuation; one variant also saw lower-case, unpunctuated copies.
 - Not run: Qwen4 layer removal and task-calibrated requantization, a Qwen3-4B or Gemma student, MiniCPM5,
-  Nanbeige 4.3 and LFM2.5, most specialists on Kanso.
+  Nanbeige 4.3 and LFM2.5.
 
 ## Open items
 
@@ -348,8 +378,10 @@ Fillers are per 1,000 words of delivered text; the input has 23.2 “like” and
   before a number: one judge family counts their removal as harm.
 - **Blind review.** `bench/polish/blind_review.py` pages over 60 owner dictations are prepared in the lab for the
   1.7B and the 0.6B student against the prompted 14B. A person's ratings are the missing evidence.
-- **Drafting.** 48-token drafts are faster for the students and were not measured for the prompted models; the
-  sidecar's default is unchanged.
+- **Drafting.** 48-token drafts give identical dev outputs and are faster for both students and both prompted
+  Qwen3 models: the students as above, the Qwen3-14B 332/1,177 → 319/1,013 ms, the Qwen3-4B 158/541 → 156/507 ms.
+  The upstream setting (n 3, m 8) is slower than the default in the in-house runner (494/1,359 and 234/640 ms);
+  the reason was not investigated. The sidecar's default of 24 is unchanged.
 - **Literal look-alikes.** The remaining harms are a literal “like” or “you know” removed as a filler. More
   contrast data or a larger student are the levers; a guard rule is not.
 - **Other runtimes.** Gemma 4 E4B is the best prompted model and needs upstream llama.cpp; a fine-tune of it was
