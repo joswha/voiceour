@@ -84,6 +84,38 @@ struct PolishRepairTests {
     }
 
     @Test(arguments: [
+        // The edit that holds "oven" also holds the marker of the next item: reverting it would leave
+        // "- The tent," and then "The stove and the lantern" on a line without a marker.
+        (
+            "For the trip we need the tent, the stove and the lantern.",
+            "For the trip we need:\n- The tent\n- The oven\n- The lantern"
+        ),
+        // An added word takes its whole line back, and the line's own marker with it.
+        (
+            "Tomorrow buy milk, call Dana and book the hall.",
+            "Tomorrow:\n- Buy milk\n- Call Dana today\n- Book the hall"
+        ),
+        // A lost item would return as a lead-in on the line of the item before it: "- The tent, the stove and:".
+        (
+            "We need the tent, the stove and the lantern.",
+            "We need:\n- The tent\n- The lantern"
+        ),
+    ])
+    func declinesARevertThatWouldBreakAList(source: String, candidate: String) {
+        #expect(PolishGuard.refusal(source: source, output: candidate) != nil)
+        #expect(PolishRepair.repaired(source: source, output: candidate) == nil)
+    }
+
+    /// A lead-in the rewrite dropped in front of the list still returns: the line it joins is no list item.
+    @Test func putsALeadInBackInFrontOfItsList() throws {
+        let repair = try #require(
+            PolishRepair.repaired(
+                source: "For the trip pack the tent, the stove and the lantern.",
+                output: "For the trip:\n- The tent\n- The stove\n- The lantern"))
+        #expect(repair.text == "For the trip pack:\n- The tent\n- The stove\n- The lantern")
+    }
+
+    @Test(arguments: [
         (
             "For the long trip we need the tent, the stove and the lantern.",
             "For the short trip we need:\n- The tent\n- The stove\n- The lantern",

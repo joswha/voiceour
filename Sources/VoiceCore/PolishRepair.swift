@@ -7,7 +7,8 @@ import Foundation
 /// `difflib.SequenceMatcher` semantics (no junk heuristic). The edit holding what the objection gained (`+`) or
 /// lost (`-`) is reverted: a word substitution or addition takes its whole output sentence back to the source;
 /// a pure loss, a punctuation or capital change and a list marker stay local. A restoration that would bring back
-/// a repeated phrase, or a spoken ordinal in front of a list marker, is declined.
+/// a repeated phrase or a spoken ordinal in front of a list marker is declined, and so is a revert that would break
+/// a list the rewrite laid out.
 public enum PolishRepair: Sendable {
     /// The most edits one repair reverts before it gives up.
     public static let maximumRounds = 4
@@ -15,7 +16,8 @@ public enum PolishRepair: Sendable {
     /// The rewrite with the edits the guard objected to put back, and the number of reverts. Returned only when
     /// the guard accepts it with the same protected surfaces and its words differ from the source's. Nil when
     /// the guard accepts `output` as it is, when an objection names no edit, when a revert would restore a
-    /// repeated phrase or an ordinal before a list, or when `maximumRounds` reverts are still refused.
+    /// repeated phrase or an ordinal before a list or would break a list, or when `maximumRounds` reverts are
+    /// still refused.
     public static func repaired(
         source: String, output: String, protectedSurfaces: [String] = []
     ) -> (text: String, rounds: Int)? {
@@ -57,6 +59,7 @@ public enum PolishRepair: Sendable {
             }
             guard let scope = coupledScope(edit, beforeKeys, after, afterKeys) else { return end(.unsafeRestore) }
             let chosen = scope == .sentence ? sentenceEdits(around: edit, edits, after) : [edit]
+            if chosen.contains(where: { breaksList($0, in: after) }) { return end(.unsafeRestore) }
             let revised = join(revert(chosen, from: before, in: after))
             if revised.unicodeScalars.elementsEqual(text.unicodeScalars) { return end(.noProgress) }
             text = revised
@@ -422,6 +425,22 @@ public enum PolishRepair: Sendable {
         }
         let lexical = (edit.j1..<edit.j2).contains { !isMarker(after[$0].word) && !afterKeys[$0].isEmpty }
         return lexical ? .sentence : .edit
+    }
+
+    /// True when reverting `edit` would break a list the rewrite laid out. A revert deletes its output span, so a
+    /// list marker at a line start inside the span goes with it and an item loses its place in the list. The one
+    /// revert that keeps its markers puts a lead-in back before them, which is right in front of a list and wrong
+    /// behind one of its items, where the lead-in would join that item's line.
+    private static func breaksList(_ edit: Edit, in after: [Unit]) -> Bool {
+        guard !edit.surface, edit.j1 < edit.j2 else { return false }
+        let span = edit.j1..<edit.j2
+        let listed = after[edit.j1].breaks > 0 && after[span].allSatisfy { isMarker($0.word) }
+        if listed && edit.i1 < edit.i2 {
+            var lineStart = edit.j1 - 1
+            while lineStart > 0 && after[lineStart].breaks == 0 { lineStart -= 1 }
+            return isMarker(after[lineStart].word)
+        }
+        return span.contains { isMarker(after[$0].word) && ($0 == 0 || after[$0].breaks > 0) }
     }
 
     /// Every word edit touching the output sentences of `edit`. A sentence ends at a line break or after a word
