@@ -1,12 +1,12 @@
 {
  "record": "2026-12-13, round two. Polish hill climb: a 416-case climb set, data waves 4 and 5, a repair step after a guard refusal, two guard variants, a local judge, screens of newer prompted models, published dictation-cleanup models, other base models and fine-tuning techniques. Record: research/polish-climb-2026-12-13.md.",
  "decision": {
-  "adopted": "The owner's app loads voiceour-polish-1.7b-v3-q8_0.gguf (ft-q3-1.7b-full-v3) with polish-s1-q3-student.json since 2026-12-13 09:36, through VOICEOUR_POLISH_MODEL and VOICEOUR_POLISH_PROMPT in the repository .env. Offscreen checks only.",
+  "adopted": "The owner's launch configuration names voiceour-polish-1.7b-v3-q8_0.gguf (ft-q3-1.7b-full-v3) with polish-s1-q3-student.json since 2026-12-13 09:36, through VOICEOUR_POLISH_MODEL and VOICEOUR_POLISH_PROMPT in the repository .env. Offscreen checks only.",
   "finalist": "ft-q3-1.7b-full-v4-s2 (Qwen3-1.7B, full fine-tune on data v4, seed 42) is the only arm that passes the six pre-registered criteria. Its one sealed run ties the adopted student (held-out 48 and 48, challenge 94 and 94 delivered joint). It is the better of two seeds. No switch was made.",
   "wave5": "Students on data v5/v5c reach climb 380-385 and dev 67-69 on three 1.7B runs and cut the owner's request frames, and deliver 251-267 owner rewrites against 281; they fail criterion 4.",
-  "repair": "A deterministic repair after a guard refusal raises the adopted student's owner deliveries from 281 to 333. Swift port with exact parity in an isolated checkout, not landed: the owner's decision.",
-  "guard": "Two guard variants measured, none landed: frames (accepts more, no effect on today's models and speech) and tight (not recommended).",
-  "unchanged": "PolishGuard, the sidecar, the built-in prompt and the app's code are unchanged by this round."
+  "repair": "A deterministic repair after a guard refusal raises the adopted student's owner deliveries from 281 to 333. Its Swift port, PolishRepair, has exact parity with the prototype and landed on the owner's decision after the round's measurements (docs/text-pipeline.md, Repair).",
+  "guard": "Two guard variants measured, none landed: frames (accepts more, no effect on today's models and speech) and tight (not recommended). Both are kept as patches in the lab.",
+  "unchanged": "PolishGuard's rules, the sidecar and the built-in prompt are unchanged by this round. The repair step is its one change to the app."
  },
  "hardware": {
   "chip": "Apple M5 Ultra",
@@ -6260,19 +6260,37 @@
    "refusals_repaired_on_public_sets": "13 of 17 (5 correct, 7 acceptable, 1 disputed)"
   },
   "swift_port": {
-   "checkout": "~/checkouts/polish-repair",
-   "commits": [
-    "1b9cec2",
-    "74ea88b",
-    "c80b7b1"
-   ],
-   "parity_refused_outputs": "2593/2593",
+   "source": "Sources/VoiceCore/PolishRepair.swift",
+   "landed": true,
+   "parity_refused_outputs": "3732/3732 on dev, agent36, authored test and contrast test; 790/790 on climb (final sources, every arm)",
    "parity_fuzz_pairs": 95212,
    "cost_ms_per_1000_words": [
     15,
     29
    ],
-   "landed": false
+   "owner_dictations_adopted_student": {
+    "refused": 59,
+    "repaired": 52,
+    "reverted_to_input": 5,
+    "unlocated": 2,
+    "rounds": {
+     "1": 44,
+     "2": 8
+    },
+    "candidate_has_list": 3,
+    "list_lost_a_marker": 0,
+    "question_marks_fewer_than_candidate": 6,
+    "question_marks_fewer_than_source": 0,
+    "differs_from_source_in_marks_or_case_only": 3
+   },
+   "public_sets_43_student_arms": {
+    "refused": 1045,
+    "repaired": 648,
+    "candidate_has_list": 55,
+    "list_lost_a_marker": 9,
+    "question_marks_fewer_than_candidate": 190,
+    "filler_back": 47
+   }
   },
   "local_judge_on_owner_dictations": {
    "preset": "qwen4-low-fa5",
@@ -6297,7 +6315,8 @@
  },
  "guard_proposals": {
   "frames": {
-   "checkout": "~/checkouts/polish-frames",
+   "patch": "~/polish-lab/q4/r2/patches/guard-frames.patch",
+   "base": "b2267db",
    "commit": "2cd34e2",
    "branch": "guard-frames",
    "references_still_accepted": 13127,
@@ -6310,6 +6329,8 @@
    "landed": false
   },
   "tight": {
+   "patch": "~/polish-lab/q4/r2/patches/guard-tight.patch",
+   "base": "b2267db",
    "commit": "1792bb0",
    "branch": "guard-tight",
    "references_lost": "28 of 13129 (26 right)",

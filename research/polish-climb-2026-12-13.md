@@ -6,7 +6,7 @@ run? This round adopts the student in the owner's app, builds a sharper developm
 models and more published dictation-cleanup models, tries other base models and fine-tuning techniques, writes two
 more waves of training data against measured failures, and studies what happens after a guard refusal.
 [docs/text-pipeline.md › Polish](../docs/text-pipeline.md#polish) owns the seam's contract; this record holds the
-evidence and changes no shipping behavior.
+evidence. Of its proposals only the repair step landed; nothing else here changes shipping behavior.
 
 Setup: the Mac, the llama.cpp harness, the guard build and the sets of the
 [student record](polish-students-2026-12-13.md); the guard is `Sources/VoiceCore/PolishGuard.swift` at `b2267db`.
@@ -23,7 +23,7 @@ inside one session. No metered API, no cloud GPU, no live dictation. Owner dicta
 | --- | --- |
 | Is there a better model than the adopted student? | Not measurably. One candidate passes the rule that was written down before the runs: a Qwen3-1.7B on data wave 4, seed 42 (climb 383 against 365, p 0.004). Its single sealed run ties the adopted student: held-out 48 and 48, challenge 94 and 94 delivered joint; owner rewrites delivered 277 against 281. It is the better of two seeds; the other seed scores 368. |
 | Do the new data waves help? | On the development sets, yes: wave 5 lifts the 1.7B to climb 380–385 and dev 67–69 on every seed, and the students then cut the owner's own wordy frames (10–12 of 23 dictations with a "what I … is" frame, against 0). On the owner's dictations the guard delivers fewer of their rewrites (251–267 against 281), because a student that cuts more also loses a content word more often and one refusal costs the whole rewrite. Those students fail the owner floor of the rule. |
-| What moves the owner's dictations most? | A deterministic **repair after a refusal**: put back the source words that the guard misses and ask the guard again. No model call. Delivered rewrites of the adopted student go from 281 to 333 of 427. A local judge flags a harm in 1 of the 52 added rewrites (13 of 281 before) and prefers the repaired rewrite 17 times against 8 for the unpolished text. A Swift port with exact parity waits in a checkout; it changes what the app delivers, so it is the owner's decision. |
+| What moves the owner's dictations most? | A deterministic **repair after a refusal**: put back the source words that the guard misses and ask the guard again. No model call. Delivered rewrites of the adopted student go from 281 to 333 of 427. A local judge flags a harm in 1 of the 52 added rewrites (13 of 281 before) and prefers the repaired rewrite 17 times against 8 for the unpolished text. The Swift port with exact parity landed on the owner's decision as [Repair](../docs/text-pipeline.md#repair). |
 | Newer prompted models | Nineteen more models with the two frozen prompts. One is a new best prompted model: **Gemma 4 31B** (dev 68, climb 371 against 343 for Gemma 4 E4B), at 17.7 GB and 844 ms p50 on llama.cpp. Against the adopted student it is level on climb (33 fixes, 27 breaks, p 0.52); it cuts frames well and edits too many twins that must stay. |
 | Published dictation-cleanup models | Thirteen more, with their own prompts: 31–47 delivered joint on dev against 62–69 for the students. Two of them lead on a public benchmark that their authors wrote. |
 | Other base models, bigger students, a tagger | None beats Qwen3 at equal size on climb: Granite 4.0-1B 357 against 365, MiniCPM5-1B 338, LFM2.5-350M 337 against 351–355; a Qwen3-4B LoRA 366; a Gemma 4 E2B student 355; a 149M edit tagger 333 at 31 ms. |
@@ -180,7 +180,13 @@ wave-5 students are not finalists and had no sealed run.
   1 disputed). The wave-4 and wave-5 students gain little on the synthetic sets and 41–69 owner deliveries.
 - The Swift port (`PolishRepair` with tests, the request wiring, a `repaired` mark on the History record and on bench
   rows) reproduces the prototype on 2,593 refused outputs and 95,212 fuzzed pairs and costs 15–29 ms per 1,000 words.
-  It sits unlanded in an isolated checkout with build, format and docs checks passing.
+  It landed the same day on the owner's decision ([Repair](../docs/text-pipeline.md#repair)). On the landed sources
+  it matches the prototype on all 3,732 refused outputs of dev, agent36 and the two tests and all 790 of climb, and
+  repairs 52 of the adopted student's 59 refused owner rewrites (5 give back the source, 2 name no edit).
+- Shape of the repaired text, counted on the landed sources: of the 52 owner repairs, 6 lose a `?` that the rewrite
+  added (none has fewer than its source), 3 differ from the source in punctuation and capitals alone, 3 candidates
+  held a list and none lost a marker. Over 43 student arms on dev, the two tests and climb, 9 of 648 repairs leave a
+  list line without its marker, 190 lose an added `?` and 47 bring a filler back.
 - **Judge evidence on the owner's dictations** (a local model, below its own bar, see [Judges](#judges)): harm flags
   on 13 of the 281 rewrites that the app delivers today and on 1 of the 52 that the repair adds; 37 of the 52 keep a
   flaw the contract removes, against 25 of 281; where the repaired rewrite competes with the unpolished text the
@@ -190,7 +196,7 @@ wave-5 students are not finalists and had no sealed run.
 
 ## The guard
 
-Both variants are prototypes in an isolated checkout; neither is landed.
+Both variants are prototypes, kept as patches in the lab (`r2/patches/`); neither is landed.
 
 - **Frames**: at a sentence start, a frame built from a closed vocabulary (announcement, request, noun and
   repeated-topic frames, at most 12 tokens, without a negation, number, identifier or name) may be dropped; the
@@ -319,9 +325,9 @@ cleaning of the pairs, back-translated data, and any technique on the 1.7B.
 
 Decisions for the owner, in the order of their effect on real dictations:
 
-1. **Land the repair step?** It is the largest measured gain on the owner's dictations (281 → 333 delivered) and the
-   only change here that alters what the app delivers. Open design points: a mark in the Journal for a repaired
-   rewrite, a switch, and three known quirks of repaired text.
+1. **The repair step** is landed on the owner's decision. It is the largest measured gain on the owner's dictations
+   (281 → 333 delivered) and the only change here that alters what the app delivers. Still open: a mark in the
+   Journal for a repaired rewrite, a switch, and the [limits](../docs/text-pipeline.md#repair) of repaired text.
 2. **Which student?** The adopted one stays a sound choice. The data-v4 seed-42 file passes the rule and ties on the
    sealed sets. A wave-5 file (`voiceour-polish-1.7b-v5c-q8_0.gguf`, seed 41) cuts the owner's request frames and
    delivers 14 fewer rewrites today, 318 with the repair step.

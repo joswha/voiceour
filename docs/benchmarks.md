@@ -847,7 +847,8 @@ A second round on the [polish seam](text-pipeline.md#polish) the same day, with 
 two more waves of training data, and a rule for a new recommendation that was written down before the runs: better
 than the adopted student on climb with a paired sign test of p ≤ 0.10, dev and judged harm no worse, at least 270
 owner rewrites delivered, the same runtime and latency class. Only an arm that passes runs once on held-out and
-challenge. The guard, the sidecar and the app's code are unchanged.
+challenge. The guard's rules and the sidecar are unchanged; the [repair step](text-pipeline.md#repair) is the round's
+one change to the app.
 
 | arm (Qwen3 student, Q8_0, `polish-s1`) | climb delivered | dev delivered | owner rewrites delivered | confirmed harm | held-out delivered | challenge delivered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -869,8 +870,12 @@ challenge. The guard, the sidecar and the app's code are unchanged.
   three runs. Those students cut the request frames in the owner's dictations (10–12 of 23 dictations against 0)
   and lose a content word more often, so the guard delivers fewer of their rewrites and they fail the owner floor.
 - **Repair after a refusal.** Putting back the source words that the guard misses and asking the guard again,
-  without a model call, raises the adopted student's owner deliveries from 281 to 333 and dev from 64 to 66. A
-  Swift port reproduces the prototype on 2,593 refused outputs; it is not landed.
+  without a model call, raises the adopted student's owner deliveries from 281 to 333 and dev from 64 to 66.
+  [`PolishRepair`](text-pipeline.md#repair) is its Swift port. It gives the prototype's result on all 3,732 refused
+  outputs of dev, agent36 and the authored and contrast tests and on all 790 of climb, and it repairs 52 of the
+  adopted student's 59 refused owner rewrites. Of those 52, 6 lose a `?` that the rewrite added, 3 differ from the
+  source in punctuation and capitals alone, and none breaks a list. Over 43 student arms on dev, the two tests and
+  climb, 9 of 648 repairs leave a list line without its marker.
 - **Guard variants**, measured and not landed: a positional excuse for wordy frames keeps every accepted reference,
   accepts 101 of 101 invented frame cuts against 38 and changes no verdict on today's models; a variant that lets
   content-bearing discourse words go only inside a frame catches 12 harms and loses 219 good rewrites.
