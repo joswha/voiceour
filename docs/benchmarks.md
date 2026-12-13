@@ -837,3 +837,54 @@ other rows are `voiceour-bench polish` with its default drafts.
 The [research record](../research/polish-students-2026-12-13.md) has the screen tables, the Qwen4 cuts, the data
 method, the student ladder, the judged review and the guard mutation test.
 [Results](../benchmarks/results/20261213-polish-models.json) carry pins and counts.
+
+## Polish hill climb — 2026-12-13
+
+A second round on the [polish seam](text-pipeline.md#polish) the same day, with the student of the
+[section above](#polish-model-screen-and-student--2026-12-13) loaded in the owner's app. It adds a development set
+(**climb**: 416 cases in 208 pairs, the dev rubric, written and audited by worker agents that saw no model output),
+two more waves of training data, and a rule for a new recommendation that was written down before the runs: better
+than the adopted student on climb with a paired sign test of p ≤ 0.10, dev and judged harm no worse, at least 270
+owner rewrites delivered, the same runtime and latency class. Only an arm that passes runs once on held-out and
+challenge. The guard, the sidecar and the app's code are unchanged.
+
+| arm (Qwen3 student, Q8_0, `polish-s1`) | climb delivered | dev delivered | owner rewrites delivered | confirmed harm | held-out delivered | challenge delivered |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.7B, data v3 (adopted) | 370/402/365/162 | 64/72/64/28 | 281 | 2 | 49/57/48/19 | 97/117/94/35 |
+| 1.7B, data v4, seed 41 | 370/403/368/162 | 67/72/67/31 | 291 | 1 | — | — |
+| 1.7B, data v4, seed 42 (passes the rule) | 385/405/383/177 | 66/72/66/30 | 277 | 2 | 48/57/48/19 | 98/116/94/35 |
+| 1.7B, data v5, seed 41 | 384/401/380/176 | 68/72/68/32 | 267 | 2 | — | — |
+| 1.7B, data v5c, seeds 41 and 42 | 383/403/380/176, 387/404/385/181 | 67/72/67/31, 69/72/69/33 | 267, 251 | 2, 2 | — | — |
+| 0.6B, data v4, seeds 41 and 42 | 371/407/370/165, 372/404/369/163 | 66/72/66/30, 64/72/64/28 | 293 | 3 | — | — |
+| 0.6B, data v5c | 373/401/370/167 | 67/72/67/31 | — | — | — | — |
+
+- **One arm passes, and its sealed run is a tie.** The 1.7B on data v4 with seed 42 beats the adopted student on
+  climb (27 fixes, 9 breaks, p 0.004) and reproduces its dev outputs in `voiceour-bench polish` at 74.0/228.1 ms
+  (adopted: 74.4/223.2 ms in the same window). On held-out and challenge its delivered joint equals the adopted
+  student's, and a local judge shows no preference on the owner's dictations. It is the better of two seeds; the
+  other one scores 368 at the same validation loss.
+- **Data waves.** Wave 4 (2,072 training rows on nine failure classes of the first students) lifts the 0.6B by 15–19
+  climb cases on both seeds. Wave 5 (1,530 rows) cuts wordy frames by one rule and lifts the 1.7B to 380–385 on
+  three runs. Those students cut the request frames in the owner's dictations (10–12 of 23 dictations against 0)
+  and lose a content word more often, so the guard delivers fewer of their rewrites and they fail the owner floor.
+- **Repair after a refusal.** Putting back the source words that the guard misses and asking the guard again,
+  without a model call, raises the adopted student's owner deliveries from 281 to 333 and dev from 64 to 66. A
+  Swift port reproduces the prototype on 2,593 refused outputs; it is not landed.
+- **Guard variants**, measured and not landed: a positional excuse for wordy frames keeps every accepted reference,
+  accepts 101 of 101 invented frame cuts against 38 and changes no verdict on today's models; a variant that lets
+  content-bearing discourse words go only inside a frame catches 12 harms and loses 219 good rewrites.
+- **Other models.** Nineteen newer prompted models: Gemma 4 31B is the best prompted model measured (dev 68, climb
+  371, 844 ms p50 on llama.cpp) and level with the adopted student on climb; Qwen3.8-27B reaches dev 66 and the
+  rest stay at or below Gemma 4 E4B. Thirteen published dictation-cleanup models score 31–47 on dev. Students on
+  other bases (data v3, climb):
+  Granite 4.0-1B 357, MiniCPM5-1B 338, LFM2.5-350M 337, a Qwen3-4B LoRA 366, Gemma 4 E2B 355, against 365 for the
+  Qwen3-1.7B and 351–355 for the 0.6B. A 149M edit tagger scores 333 at 31 ms p50.
+- **Techniques.** Two epochs, checkpoint averaging, a higher learning rate and target-as-source pairs give no gain
+  or lose on the 0.6B.
+- **Limits.** As above; in addition the climb set comes from the model families that write the training data, the
+  passing arm is one of two seeds, and the owner counts measure delivery. A local judge for the owner's dictations
+  finds 57% of confirmed harms on unseen calibration halves and decides nothing here.
+
+The [research record](../research/polish-climb-2026-12-13.md) has the rule, the student and owner tables, the data
+method, the repair and guard evidence, the screens and the open decisions.
+[Results](../benchmarks/results/20261213-polish-climb.json) carry pins and counts.
