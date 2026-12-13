@@ -217,10 +217,11 @@ training minutes count optimizer steps and rise when other jobs share the GPU.
   identical in every setting. On llama.cpp, short n-gram drafts take the raw-style 0.6B from 60.3/310.9 to
   25.3/80.1 ms and the 1.7B from 90.6/466.9 to 38.5/119.4 ms, also with identical outputs.
 - **Files.** `~/polish-lab/q4/final/` holds the Q8_0 GGUFs with checksums: `voiceour-polish-1.7b-v3-q8_0.gguf`
-  (sha256 `65c558f5…`), `voiceour-polish-0.6b-v3-q8_0.gguf` (`fe7e348a…`), the raw-style variant
-  `voiceour-polish-0.6b-v3lc-q8_0.gguf` (`9c699aae…`) and `voiceour-polish-0.6b-v2-q8_0.gguf` (`29e181d5…`). All use
-  [`polish-s1-q3-student.json`](../bench/polish/prompts/polish-s1-q3-student.json). To run one in the app, set
-  `VOICEOUR_POLISH_MODEL` to the GGUF and `VOICEOUR_POLISH_PROMPT` to that file
+  (sha256 `65c558f5…`), `voiceour-polish-0.6b-v3-q8_0.gguf` (`fe7e348a…`), the raw-style variants
+  `voiceour-polish-1.7b-v3lc-q8_0.gguf` (`72987e08…`; 71.1/207.7 ms and identical outputs in the app's runtime)
+  and `voiceour-polish-0.6b-v3lc-q8_0.gguf` (`9c699aae…`), and `voiceour-polish-0.6b-v2-q8_0.gguf`
+  (`29e181d5…`). All use [`polish-s1-q3-student.json`](../bench/polish/prompts/polish-s1-q3-student.json). To run
+  one in the app, set `VOICEOUR_POLISH_MODEL` to the GGUF and `VOICEOUR_POLISH_PROMPT` to that file
   ([environment seams](../docs/runtime.md#environment-seams)).
 - **Not trained.** Qwen3.5 bases (MLX trains their recurrent layers at about 300 tokens per second, a tenth of
   Qwen3-0.6B), a Qwen3-4B student, and Gemma 4 E4B: after one training step its weights reloaded exactly, but MLX
@@ -321,8 +322,9 @@ the blind spot is rare in practice. Refusing a dropped “like” between a form
 | Student 0.6B full, v3 | 48/56/47/20 | 47/56/46/19 | 105/117/102/43 | 95/117/92/33 | 339 / 285 |
 | Student 0.6B full, v3 + raw-style | 50/55/49/21 | 48/55/47/19 | 108/116/104/45 | 96/117/93/34 | 344 / 283 |
 | Student 1.7B full, v3 | 51/56/50/21 | 49/57/48/19 | 110/116/106/47 | 97/117/94/35 | 340 / 281 |
+| Student 1.7B full, v3 + raw-style | 51/55/50/22 | 48/56/47/19 | 111/115/106/47 | 97/117/94/35 | 347 / 280 |
 
-All four students beat both frozen references on the sealed held-out set by 3 to 7 joint cases and stay within
+All five students beat both frozen references on the sealed held-out set by 3 to 7 joint cases and stay within
 3 of them on the challenge set, with the same challenge meaning score (117). Gemma 4 E4B is level with the 1.7B
 student on held-out and leads on challenge, where it also delivers the most meaning failures (115 of 120 pass).
 Stock Qwen4 matches the Qwen3-14B. The pruned Qwen4 loses 4 to 6 joint cases on held-out: usage measured on our
@@ -333,7 +335,8 @@ the most exact matches on the authored test. When the `v3` arm showed fewer guar
 fewer confirmed harms, the choice moved to it, before its confirmation result was read; later the order of
 criteria was fixed as owner rewrites delivered, then confirmed harm, then exact matches. The 1.7B became the first
 choice under three conditions set before its numbers existed (at least 280 owner rewrites delivered, at most three
-confirmed harms, identical outputs in the app's runtime). No choice used the two sealed sets.
+confirmed harms, identical outputs in the app's runtime). No choice used the two sealed sets; the raw-style 1.7B
+variant ran on them once, after its role as a variant beside the first choice was fixed.
 
 A second seed of the chosen 0.6B recipe, trained afterwards, delivers 296 owner rewrites against 285. The leads
 that separated the 0.6B arms (285 against 278 and 283) are therefore inside run-to-run noise: the students are
