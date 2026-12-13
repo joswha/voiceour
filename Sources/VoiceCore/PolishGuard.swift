@@ -13,7 +13,7 @@ public enum PolishGuard: Sendable {
     }
 
     /// The refusal with what triggered it: `+` marks output the source does not support, `-` source the output
-    /// lost. For offline calibration; the app stores only the refusal.
+    /// lost. `PolishRepair` reverts what it names, and offline calibration reads it; the app stores only the refusal.
     package static func diagnosis(
         source: String, output: String, protectedSurfaces: [String] = []
     ) -> (refusal: Refusal, cause: String?)? {
