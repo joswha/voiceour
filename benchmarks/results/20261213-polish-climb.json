@@ -6297,6 +6297,32 @@
     "filler_back": 47
    }
   },
+  "list_rule": {
+   "rule": "a revert that would delete a list marker at a line start, or put a lead-in back behind a list item, ends the repair",
+   "landed": true,
+   "arms": "every measured arm on dev, authored test, contrast test and climb",
+   "repairs_before": 2412,
+   "repairs_after": 2345,
+   "declined": 67,
+   "declined_with_damaged_list": "65 by the shape tests (a lost marker, a new line without a marker, a new item line that ends in a colon); the other 2 are one nested list that lost its first marker",
+   "repairs_of_list_rewrites_after": 298,
+   "damaged_after": 0,
+   "adopted_student": {
+    "declined": 0,
+    "dev_joint": 66,
+    "authored_exact": 377,
+    "contrast_exact": 87,
+    "climb_joint": 367,
+    "owner_repaired": 52,
+    "owner_delivered": 333
+   },
+   "owner_delivered_other_arms": {
+    "ft-q3-1.7b-full-v4-s2": 334,
+    "ft-q3-1.7b-full-v5c": 318
+   },
+   "parity_refused_outputs": "3732/3732 on dev, agent36, authored test and contrast test (2126 repaired by both); 790/790 on climb (374 repaired)",
+   "parity_fuzz_refused_pairs": "45375/45375 (2 seeds of 30000 mutants)"
+  },
   "local_judge_on_owner_dictations": {
    "preset": "qwen4-low-fa5",
    "delivered_today": {

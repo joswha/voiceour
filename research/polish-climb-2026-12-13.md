@@ -187,6 +187,13 @@ digests. The wave-5 students are not finalists and had no sealed run.
   added (none has fewer than its source), 3 differ from the source in punctuation and capitals alone, 3 candidates
   held a list and none lost a marker. Over 43 student arms on dev, the two tests and climb, 9 of 648 repairs leave a
   list line without its marker, 190 lose an added `?` and 47 bring a filler back.
+- **List rule**, added the same day on the owner's decision: a revert that would delete a list marker at a line
+  start, or put a lead-in back behind a list item, ends the repair, and the app delivers the unpolished text. Over
+  every measured arm on dev, the two tests and climb it declines 67 of 2,412 repairs: 65 show a lost marker, a new
+  line without a marker or a new item that ends in a colon, and the other 2 are one nested list that lost its first
+  marker. None of the 298 remaining repairs of a rewrite with a list shows that damage. The adopted student loses no
+  repair: dev 66, authored 377, contrast 87, climb 367 and 333 owner deliveries stay. Port and prototype agree on
+  all 3,732 and 790 refused outputs and on 45,375 refused fuzzed pairs.
 - **Judge evidence on the owner's dictations** (a local model, below its own bar, see [Judges](#judges)): harm flags
   on 13 of the 281 rewrites that the app delivers today and on 1 of the 52 that the repair adds; 37 of the 52 keep a
   flaw the contract removes, against 25 of 281; where the repaired rewrite competes with the unpolished text the
@@ -326,8 +333,9 @@ cleaning of the pairs, back-translated data, and any technique on the 1.7B.
 Decisions for the owner, in the order of their effect on real dictations:
 
 1. **The repair step** is landed on the owner's decision. It is the largest measured gain on the owner's dictations
-   (281 → 333 delivered) and the only change here that alters what the app delivers. Still open: a mark in the
-   Journal for a repaired rewrite, a switch, and the [limits](../docs/text-pipeline.md#repair) of repaired text.
+   (281 → 333 delivered) and the only change here that alters what the app delivers; the list rule followed the same
+   day. Still open: a mark in the Journal for a repaired rewrite, a switch, and the
+   [limits](../docs/text-pipeline.md#repair) of repaired text.
 2. **Which student?** Decided: the owner keeps the adopted one. The data-v4 seed-42 arm passes the rule and ties on
    the sealed sets; a wave-5 arm (data v5c, seed 41) cuts the owner's request frames and delivers 14 fewer rewrites,
    318 with the repair step. Their files are deleted; the data and the run configurations stay in the lab.

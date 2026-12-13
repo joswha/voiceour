@@ -874,8 +874,14 @@ one change to the app.
   [`PolishRepair`](text-pipeline.md#repair) is its Swift port. It gives the prototype's result on all 3,732 refused
   outputs of dev, agent36 and the authored and contrast tests and on all 790 of climb, and it repairs 52 of the
   adopted student's 59 refused owner rewrites. Of those 52, 6 lose a `?` that the rewrite added, 3 differ from the
-  source in punctuation and capitals alone, and none breaks a list. Over 43 student arms on dev, the two tests and
-  climb, 9 of 648 repairs leave a list line without its marker.
+  source in punctuation and capitals alone, and none breaks a list.
+- **List rule of the repair.** A revert that would delete a list marker at a line start, or put a lead-in back
+  behind a list item, ends the repair. Over every measured arm on dev, the two tests and climb it declines 67 of
+  2,412 repairs. Of the 67, 65 show a lost marker, a new line without a marker or a new item that ends in a colon,
+  and the other 2 are one nested list that lost its first marker; none of the 298 repairs that still deliver a
+  rewrite with a list shows that damage. The adopted student loses no repair (dev 66, authored 377, contrast 87,
+  climb 367, 333 owner deliveries). Port and prototype agree on the 3,732 and 790 refused outputs and on 45,375
+  refused fuzzed pairs.
 - **Guard variants**, measured and not landed: a positional excuse for wordy frames keeps every accepted reference,
   accepts 101 of 101 invented frame cuts against 38 and changes no verdict on today's models; a variant that lets
   content-bearing discourse words go only inside a frame catches 12 harms and loses 219 good rewrites.
