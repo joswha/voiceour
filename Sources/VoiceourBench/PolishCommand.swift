@@ -251,6 +251,11 @@ struct PolishCommand {
                 let verdict = PolishGuard.diagnosis(source: polishCase.input, output: runs[0].output)
                 row.guardVerdict = verdict?.refusal.rawValue ?? "accepted"
                 row.guardCause = verdict?.cause
+                if verdict != nil, let repair = PolishRepair.repaired(source: polishCase.input, output: runs[0].output)
+                {
+                    row.repaired = repair.text
+                    row.repairRounds = repair.rounds
+                }
             }
             return row
         }
@@ -535,10 +540,14 @@ struct PolishRow: Encodable {
     var overriddenSteps: Int?
     var minMargin: Double?
     var hint: PolishHintRow?
-    /// Chat rows only: `accepted`, or the `PolishGuard` refusal that keeps the source text.
+    /// Chat rows only: `accepted`, or the `PolishGuard` refusal of the candidate.
     var guardVerdict: String?
     /// What triggered a refusal: `+` text the output gained, `-` text it lost. Absent when accepted.
     var guardCause: String?
+    /// A refused row's `PolishRepair` that the guard accepts: the text the app delivers instead of the source.
+    var repaired: String?
+    /// The reverts that repair made.
+    var repairRounds: Int?
 
     init(id: String, runs: [PolishResult]) {
         self.id = id
@@ -577,6 +586,8 @@ struct PolishRow: Encodable {
         case minMargin = "min_margin"
         case guardVerdict = "guard"
         case guardCause = "guard_cause"
+        case repaired
+        case repairRounds = "repair_rounds"
     }
 }
 

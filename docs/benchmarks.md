@@ -474,9 +474,10 @@ python3 bench/polish/polishlab.py score <out_dir>/rows.jsonl
   output string. `rows.jsonl` holds `id`, `output`, median `ms`, `ms_all`, token counts, prefill and decode ms.
   Chat rows add the first repetition's `reused_tokens` and `guard`: `accepted` or the first
   [PolishGuard refusal](text-pipeline.md#guard) without glossary protection. A refused row also has `guard_cause`:
-  the text the output gained (`+`) or lost (`-`). `output` is the candidate even on refusal. `summary.json` holds
-  load, first request, p50, p95, long cases G01 and G02, peak footprint and device; chat records the reuse setting
-  in `notes.prefix_reuse`.
+  the text the output gained (`+`) or lost (`-`). A refused row whose [repair](text-pipeline.md#repair) the guard
+  accepts also has `repaired`, the text the app would deliver instead, and `repair_rounds`. `output` is the
+  candidate even on refusal. `summary.json` holds load, first request, p50, p95, long cases G01 and G02, peak
+  footprint and device; chat records the reuse setting in `notes.prefix_reuse`.
 - `bench/polish/cases/agent36.jsonl` holds 36 held-out cases — fillers, self-corrections, grammar slips, spoken
   lists, safety traps, clean text and two long dictations — with the tokens each output must keep or drop. No
   training data may contain them. `polishlab.py` scores them and holds `verify` and `merge_allowed`, the
