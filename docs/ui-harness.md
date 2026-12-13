@@ -1,6 +1,6 @@
 # Offscreen UI harness
 
-Compiled only under `-DUI_HARNESS`, the harness renders Voiceour's real SwiftUI views in process, dumps the accessibility hierarchy, lints the semantic and raster output, and compares both with committed goldens. It never puts a window on a display, never changes the frontmost app, and needs no Screen Recording or Accessibility permission.
+Compiled only under `-DUI_HARNESS`, the harness renders Voiceour's real SwiftUI views in process, dumps the accessibility hierarchy, lints the semantic and raster output, and compares both with committed goldens. It never puts a window on a display, never changes the frontmost app, and needs no Screen Recording or Accessibility permission. A binary built without the flag refuses `--ui-harness` with exit status 2 instead of launching the app.
 
 This file is the harness's operational reference and contract: commands, artifacts, scene and flow rules, capture procedures, and the binding [invariants](#invariants). [README.md](../README.md#verification) owns which gates a change must pass.
 

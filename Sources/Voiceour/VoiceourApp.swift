@@ -16,7 +16,9 @@ struct VoiceourApp: App {
         // normal launch falls straight through.
         //
         // `scripts/bundle.sh` builds without `-DUI_HARNESS`, so this block and the
-        // harness objects behind it never link into the shipping binary.
+        // harness objects behind it never link into the shipping binary. Such a build
+        // refuses the flag: falling through would start the app itself, on the user's
+        // own support directory, for a command that asked for an offscreen render.
         #if UI_HARNESS
             if CommandLine.arguments.contains(UIHarnessRequest.flag) {
                 guard let request = UIHarnessRequest(arguments: CommandLine.arguments) else {
@@ -24,6 +26,11 @@ struct VoiceourApp: App {
                     Darwin.exit(2)
                 }
                 Darwin.exit(UIHarnessMain.run(request) ? 0 : 1)
+            }
+        #else
+            if CommandLine.arguments.contains("--ui-harness") {
+                fputs("Voiceour: this build has no UI harness; build with -Xswiftc -DUI_HARNESS.\n", stderr)
+                Darwin.exit(2)
             }
         #endif
         // SwiftUI constructs the live coordinator before did-finish-launching;

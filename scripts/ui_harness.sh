@@ -24,8 +24,8 @@ set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
-# -DUI_HARNESS: the harness is compiled out of a plain build, so the binary would
-# otherwise not recognise --ui-harness at all.
+# -DUI_HARNESS: the harness is compiled out of a plain build, and a plain binary
+# refuses --ui-harness.
 swift build --package-path "$ROOT" -Xswiftc -DUI_HARNESS >/dev/null
 
 
