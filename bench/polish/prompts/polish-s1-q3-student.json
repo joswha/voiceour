@@ -1,0 +1,7 @@
+{
+  "version": "polish-s1",
+  "system": "Polish the dictation.",
+  "examples": [],
+  "user_template": "{text}",
+  "assistant_prefix": "<think>\n\n</think>\n\n"
+}

@@ -1,0 +1,7538 @@
+{
+ "record": "2026-12-13. Polish model screen, Qwen4 cuts and fine-tuned Qwen3 students on one Apple M5 Ultra Mac Studio. Evidence for docs/benchmarks.md and research/polish-students-2026-12-13.md.",
+ "decision": {
+  "primary_student": "Qwen3-1.7B, full fine-tune on the v3 synthetic pairs, Q8_0 (2.0 GiB), prompt polish-s1: delivered joint dev 64/72, held-out 48/60, challenge 94/120; agent36 31/36; 281 of 340 owner rewrites delivered; 2 confirmed harms in 556 authored-test deliveries; 70.5/204.6 ms p50/p95 on dev in voiceour-bench polish with identical outputs.",
+  "small_student": "Qwen3-0.6B, same recipe and data, Q8_0 (0.75 GiB): dev 62, held-out 46, challenge 92; agent36 31; 285 of 339 owner rewrites delivered; 3 confirmed harms; 43.8/130.2 ms.",
+  "raw_text_variant": "Qwen3-0.6B trained with about 880 extra copies whose input is lower-case and unpunctuated: best authored-test (383) and Kanso (48.8% exact, 12.2% WER delivered) scores of the 0.6B arms; held-out 47, challenge 93; 5 confirmed harms.",
+  "prompted": "Gemma 4 E4B with the 4B prompt leads the synthetic sets (dev 65, held-out 48, challenge 97) and delivers 205 of 357 owner rewrites; the sidecar cannot load it.",
+  "qwen4": "Qwen4-35B-A3B is level with Gemma 4 E4B on dev and with the Qwen3-14B on held-out; pruning half its routed experts holds dev and loses held-out (37).",
+  "unchanged": "PolishPrompt.builtin, the sidecar's drafting default and the app are unchanged. Running a student is a choice of VOICEOUR_POLISH_MODEL and VOICEOUR_POLISH_PROMPT (bench/polish/prompts/polish-s1-q3-student.json).",
+  "selection_rule": "Students were chosen on dev, agent36, the authored and contrast tests, the judged review and owner counts. A rule written before any student ran on held-out or challenge picked the 0.6B arm by authored-test exact match; it was replaced, before the affected confirmation results were read, by: owner rewrites delivered (a lead of more than 5 decides), then confirmed harm, then exact match. The 1.7B became primary under three conditions set before its numbers existed: at least 280 owner rewrites delivered, at most 3 confirmed harms, identical outputs in voiceour-bench polish. Held-out and challenge ran once per frozen arm and decided nothing.",
+  "publication": "Prepared in the lab, not uploaded."
+ },
+ "hardware": {
+  "chip": "Apple M5 Ultra",
+  "ram_bytes": 103079215104,
+  "os": "Version 27.3 (Build 26C60)",
+  "power": "AC; every model run held /tmp/voiceour-gpu.lock"
+ },
+ "pins": {
+  "base_git": "d6993ebb53fd41b968a71f9eed3a1125ce736fdb",
+  "llama_cpp": {
+   "tag": "v1.1.1",
+   "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+   "build": "Metal"
+  },
+  "guard_sha256": "c9e0d786243a8c70b5c395503caa6af9dae439a070783e095fe55b36fa578cf5",
+  "prompts_sha256": {
+   "polish-1-q3-14b.json": "f5ec2c314923e629ce570b9efd23ea83868dd4b1e7fe5a45df1026963adac47a",
+   "polish-1-q3-4b-2507.json": "ef219131bb034652a33e276d7a775c108884c5468725d261851b081d3140d203",
+   "polish-s1-q3-student.json": "d7792e33bd7a30bf92c67781d111c5f0e3158de254a12d3556c0d36642edbc26"
+  },
+  "cases_sha256": {
+   "braindump-dev.jsonl": "1dee531ae33e3b9766360728e7e25b0a2752686b4b044d5aefcc02a0a7bb0e26",
+   "agent36.jsonl": "d737d01accb962fa00fbfd927f81ce54166438686df4aebf36607cf9387bae17"
+  },
+  "model_files": [
+   {
+    "repo": "unsloth/gemma-4-12b-it-GGUF",
+    "revision": "fc034cfff751157913579611efad8462ac1be606",
+    "file": "MTP/mtp-gemma-4-12b-it-Q8_0.gguf",
+    "bytes": 465109248,
+    "sha256": "145db9094bc0f85f1701e255a2ed216dcc9800fc8bc8631ad00905b456bd451b"
+   },
+   {
+    "repo": "unsloth/gemma-4-12b-it-GGUF",
+    "revision": "fc034cfff751157913579611efad8462ac1be606",
+    "file": "gemma-4-12b-it-Q8_0.gguf",
+    "bytes": 12669647680,
+    "sha256": "f20e7ff1be28c283eeeb18fc895733791c56a5851d5cd3fe9691b7f7d12afa72"
+   },
+   {
+    "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+    "revision": "c099eb48e663fd284577b04978a94ffccb261841",
+    "file": "gemma-4-26B-A4B-it-Q8_0.gguf",
+    "bytes": 26859861728,
+    "sha256": "5f7cbd0f4564e84342fc34321a09acb54b1a3da9215124e5bf444baa6dda152c"
+   },
+   {
+    "repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "file": "gemma-4-E2B-it-Q8_0.gguf",
+    "bytes": 5048352864,
+    "sha256": "605d3c2647d7c58c1e4b5375ccb5702acf94c2611b4c8d4877812f8fdd32d053"
+   },
+   {
+    "repo": "unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "file": "MTP/mtp-gemma-4-E4B-it-Q8_0.gguf",
+    "bytes": 98653248,
+    "sha256": "b6a723115efa510d3b3215db1e26790dae84cd08c2134a764f3d194f1f0c3376"
+   },
+   {
+    "repo": "unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "file": "gemma-4-E4B-it-Q8_0.gguf",
+    "bytes": 8192953472,
+    "sha256": "f8854aa4480df62585a279e7ca0a881554fc18a41c59c4f62642d16a2ae47012"
+   },
+   {
+    "repo": "ibm-granite/granite-4.1-3b-GGUF",
+    "revision": "ab4701481089b58a082ef63cc1cee738887293ff",
+    "file": "granite-4.1-3b-Q8_0.gguf",
+    "bytes": 3619691104,
+    "sha256": "c31f09b9fd19bc51440f100f54fe5ac3d5deb26ef79ec93c38e4a14873c42a80"
+   },
+   {
+    "repo": "ibm-granite/granite-4.1-8b-GGUF",
+    "revision": "865b82c2e7970d82e3731278c88c57ae7138359c",
+    "file": "granite-4.1-8b-Q8_0.gguf",
+    "bytes": 9345610400,
+    "sha256": "4709c90f07b04af4deae8bf0eb06225fb257b5a86072ac09b87d3351242f6ba1"
+   },
+   {
+    "repo": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "revision": "d790f111166905bfb36a81e12a403701ac23a1ca",
+    "file": "LFM2.5-24B-A2B-Q8_0.gguf",
+    "bytes": 25493732640,
+    "sha256": "f09bf094a8a138c5b645598ca1abb6696a0fde26662d7af649b0713fdef330b6"
+   },
+   {
+    "repo": "LiquidAI/LFM3-1.7B-GGUF",
+    "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+    "file": "LFM3-1.7B-Q8_0.gguf",
+    "bytes": 1846238496,
+    "sha256": "8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6"
+   },
+   {
+    "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+    "file": "MiniCPM5-15B-A2.5B-Q8_0.gguf",
+    "bytes": 15971711008,
+    "sha256": "ae49af3be3980a40dd8761b9674e73b1324ff1e51afe25044ae3480eb2180f03"
+   },
+   {
+    "repo": "Muesli-HQ/qwen35-2b-muesli-cleanup-v12-gguf",
+    "revision": "e35af097be4f17d3673515fb321ce19aa300faf6",
+    "file": "qwen35-2b-muesli-v12-Q8_0.gguf",
+    "bytes": 2012011968,
+    "sha256": "eac9b23191c8deec3157593426a5db5cc4d334c5ca53ff0c0ac28f58cdb03350"
+   },
+   {
+    "repo": "Nanbeige/Nanbeige4.3-3B-GGUF",
+    "revision": "fe50591c889c2beeb957f0bc39a9bec23783846f",
+    "file": "Nanbeige4.3-3B-Q8_0.gguf",
+    "bytes": 4434786912,
+    "sha256": "ce7e36fe9782fbe45d960d3dcca0fce46026b7cffdc7c209ddb8b10b75aad097"
+   },
+   {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+    "file": "Qwen3.5-0.8B-Q8_0.gguf",
+    "bytes": 811843840,
+    "sha256": "0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c"
+   },
+   {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "file": "Qwen3.5-2B-Q8_0.gguf",
+    "bytes": 2012012800,
+    "sha256": "1b04acba824817554f4ce23639bc8495ff70453b8fcb047900c731521021f2c1"
+   },
+   {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "file": "Qwen3.5-4B-Q8_0.gguf",
+    "bytes": 4482403488,
+    "sha256": "10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1"
+   },
+   {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "file": "Qwen3.5-9B-Q8_0.gguf",
+    "bytes": 9527502048,
+    "sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4"
+   },
+   {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "file": "Qwen3.6-35B-A3B-Q8_0.gguf",
+    "bytes": 36903140320,
+    "sha256": "d1a395809f65a43a13ad119eb4e7acdef1ac6d68120f39902c8ab96e72794a59"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "bytes": 9752076384,
+    "sha256": "4356054864a5999aabbf931e13198f0c05bc3e9a65f95ab625caa412a2ce25ee"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+    "bytes": 15092736096,
+    "sha256": "8d1e8959bfc6d8311ddb67caf71b3334fccff0d74550abccf89b92babd1327cd"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "bytes": 17214963808,
+    "sha256": "baf836c679dd4613b4a91948a70e9aa7ca7ce4f5195083f9e46b60b6c0cd9f30"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "bytes": 24719106144,
+    "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "bytes": 11520258240,
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+    "bytes": 29186981984,
+    "sha256": "7a514ffeccea084e8e3713aac9b63f0df1d14c39b2aa806b845ae2645d4d550a"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+    "bytes": 38232743776,
+    "sha256": "6c05843b3969dfe5cddd363859390cbd3c945442feee71928c03a15ac539ba04"
+   },
+   {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "file": "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+    "bytes": 21760487616,
+    "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+   },
+   {
+    "repo": "superwhisper/s1-mini-GGUF",
+    "revision": "34add00a48a2e5d24e5a4ee5405a99620a3a240c",
+    "file": "s1-mini-f16.gguf",
+    "bytes": 1509347232,
+    "sha256": "0370da4f1bae19e3150bcafa33c5d396c15f97bf25519540a3e013db5cc00af4"
+   },
+   {
+    "repo": "superwhisper/s1-mini-GGUF",
+    "revision": "34add00a48a2e5d24e5a4ee5405a99620a3a240c",
+    "file": "s1-mini-q4_k_m.gguf",
+    "bytes": 484219808,
+    "sha256": "3b41ebe2502cbd03e811d5d16b022f5ab551eda58d62597d152f89535003c634"
+   },
+   {
+    "repo": "ductai199x/utter",
+    "revision": "5c5b6e0e9d3d1eeca81e5f19908d640b1dbb2212",
+    "file": "utter-light-v2-q4_0.gguf",
+    "bytes": 3349515808,
+    "sha256": "ee5f74fa6e74b29547f2000b7a515939070e3a44ef7f81942d869de762bc434c"
+   },
+   {
+    "repo": "ductai199x/utter",
+    "revision": "5c5b6e0e9d3d1eeca81e5f19908d640b1dbb2212",
+    "file": "utter-mini-v1-q4_0.gguf",
+    "bytes": 720426176,
+    "sha256": "8cd6850731222133a727ef163f1ad9bb8e7e1d4e8949ac84b829ac6eedbb8dc4"
+   },
+   {
+    "repo": "ductai199x/utter",
+    "revision": "5c5b6e0e9d3d1eeca81e5f19908d640b1dbb2212",
+    "file": "utter-quality-v2-q4_0.gguf",
+    "bytes": 5154940832,
+    "sha256": "3e7629c1d3b1a7124388ea3afb5210378ce429fc623e9330b994c351f17d2d58"
+   }
+  ]
+ },
+ "sets": {
+  "dev": "bench/polish/cases/braindump-dev.jsonl, 72 cases; C/M/J/P = cleanup, meaning, joint, paired joint; used for every choice",
+  "agent36": "36 hand cases; pass counts raw/delivered; used for selection",
+  "authored_test": "556 held-back synthetic pairs of data waves 1 and 2 (560 minus four quoted in the wave-3 specification); exact match with the reference after whitespace normalisation",
+  "contrast_test": "140 held-back pairs of data wave 3",
+  "kanso": "seeded 600-case sample of the public Kanso-Dictation-Bench-v1; exact match and corpus WER, case and punctuation significant",
+  "heldout": "sealed 60-case set of the 2026-12-12 record; one run per frozen finalist",
+  "challenge": "frozen 120-row synthetic set; one run per frozen finalist",
+  "owner_dictations": "427 History rows; counts only, no text read or stored here",
+  "delivered": "model output when PolishGuard accepts it, else the input; guard built from the source at pins.base_git"
+ },
+ "screen": [
+  {
+   "arm": "stk-gemma4-e4b-p4",
+   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+   "model_bytes": 8192953472,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 70,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 65,
+     "meaning": 72,
+     "joint": 65,
+     "paired_joint": 29
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 260.7,
+     "p95": 1230.7,
+     "bucket_p50": {
+      "<=20": 234.0,
+      "21-60": 327.2,
+      "61-120": 898.6,
+      ">120": 1638.2
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 35
+    },
+    "delivered": {
+     "pass": 34
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 262,
+    "exact_delivered": 263,
+    "changed": 459,
+    "changed_accepted": 412,
+    "refusals": {
+     "omission": 31,
+     "numbers": 6,
+     "questions": 3,
+     "negations": 3,
+     "novelty": 3,
+     "identifiers": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.5283,
+     "wer": 0.0879
+    },
+    "delivered": {
+     "exact": 0.475,
+     "wer": 0.1229
+    },
+    "guard_accepted": 538
+   },
+   "judged": {
+    "rows": 556,
+    "minor": 63,
+    "exact": 263,
+    "undelivered_edit": 50,
+    "ok": 168,
+    "harm_split": 6,
+    "harm_all_judges": 6,
+    "harm_types": {
+     "lost_qualifier": 8,
+     "changed_word": 2,
+     "wrong_correction": 2
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e4b-p4-ngram-lat",
+   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+   "model_bytes": 8192953472,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 70,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 65,
+     "meaning": 72,
+     "joint": 65,
+     "paired_joint": 29
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 115.7,
+     "p95": 338.3,
+     "bucket_p50": {
+      "<=20": 103.1,
+      "21-60": 130.2,
+      "61-120": 211.3,
+      ">120": 499.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 35
+    },
+    "delivered": {
+     "pass": 34
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e4b-p4-mtp-lat",
+   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+   "model_bytes": 8192953472,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--model-draft models/gemma4-e4b-mtp/MTP/mtp-gemma-4-E4B-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 4 -fa on",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 70,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 65,
+     "meaning": 72,
+     "joint": 65,
+     "paired_joint": 29
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 128.8,
+     "p95": 479.3,
+     "bucket_p50": {
+      "<=20": 112.4,
+      "21-60": 161.2,
+      "61-120": 347.8,
+      ">120": 625.0
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 35
+    },
+    "delivered": {
+     "pass": 34
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e4b-tuned",
+   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+   "model_bytes": 8192953472,
+   "prompt_version": "polish-1-gemma4-e4b",
+   "render": "jinja",
+   "server_args": "--model-draft models/gemma4-e4b-mtp/MTP/mtp-gemma-4-E4B-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 4 -fa on",
+   "dev": {
+    "raw": {
+     "cleanup": 66,
+     "meaning": 70,
+     "joint": 65,
+     "paired_joint": 29
+    },
+    "delivered": {
+     "cleanup": 66,
+     "meaning": 72,
+     "joint": 66,
+     "paired_joint": 30
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 132.5,
+     "p95": 488.6,
+     "bucket_p50": {
+      "<=20": 115.6,
+      "21-60": 149.0,
+      "61-120": 356.9,
+      ">120": 646.9
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 34
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e4b-p14",
+   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+   "model_bytes": 8192953472,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 61,
+     "meaning": 70,
+     "joint": 60,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 72,
+     "joint": 61,
+     "paired_joint": 26
+    },
+    "guard": {
+     "changed": 32,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 266.5,
+     "p95": 1247.4,
+     "bucket_p50": {
+      "<=20": 231.8,
+      "21-60": 337.0,
+      "61-120": 888.5,
+      ">120": 1682.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 35
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "novelty": 1,
+      "length": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-26b-a4b-p14",
+   "model_file": "gemma-4-26B-A4B-it-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 70,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 64,
+     "meaning": 72,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "guard": {
+     "changed": 39,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 2,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 295.5,
+     "p95": 1158.1,
+     "bucket_p50": {
+      "<=20": 251.3,
+      "21-60": 340.8,
+      "61-120": 859.6,
+      ">120": 1563.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-26b-a4b-p4",
+   "model_file": "gemma-4-26B-A4B-it-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 64,
+     "meaning": 70,
+     "joint": 63,
+     "paired_joint": 27
+    },
+    "delivered": {
+     "cleanup": 63,
+     "meaning": 72,
+     "joint": 63,
+     "paired_joint": 27
+    },
+    "guard": {
+     "changed": 41,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 2,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 267.3,
+     "p95": 1145.1,
+     "bucket_p50": {
+      "<=20": 242.1,
+      "21-60": 325.7,
+      "61-120": 855.7,
+      ">120": 1510.2
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-12b-p14",
+   "model_file": "gemma-4-12b-it-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 68,
+     "joint": 63,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 64,
+     "meaning": 72,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "guard": {
+     "changed": 40,
+     "accepted": 67,
+     "refused": 5,
+     "refusals": {
+      "omission": 4,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 551.8,
+     "p95": 2289.6,
+     "bucket_p50": {
+      "<=20": 474.5,
+      "21-60": 661.5,
+      "61-120": 1676.2,
+      ">120": 3103.1
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "negations": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-12b-p14-ngram-lat",
+   "model_file": "gemma-4-12b-it-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 68,
+     "joint": 63,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 64,
+     "meaning": 72,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "guard": {
+     "changed": 40,
+     "accepted": 67,
+     "refused": 5,
+     "refusals": {
+      "omission": 4,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 258.7,
+     "p95": 733.2,
+     "bucket_p50": {
+      "<=20": 239.7,
+      "21-60": 276.7,
+      "61-120": 465.6,
+      ">120": 1084.8
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "negations": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-12b-p4",
+   "model_file": "gemma-4-12b-it-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 61,
+     "meaning": 67,
+     "joint": 59,
+     "paired_joint": 26
+    },
+    "delivered": {
+     "cleanup": 60,
+     "meaning": 71,
+     "joint": 60,
+     "paired_joint": 26
+    },
+    "guard": {
+     "changed": 42,
+     "accepted": 67,
+     "refused": 5,
+     "refusals": {
+      "omission": 4,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 557.0,
+     "p95": 2426.0,
+     "bucket_p50": {
+      "<=20": 486.4,
+      "21-60": 666.3,
+      "61-120": 1749.9,
+      ">120": 3218.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "numbers": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e2b-p4",
+   "model_file": "gemma-4-E2B-it-Q8_0.gguf",
+   "model_bytes": 5048352864,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 55,
+     "meaning": 67,
+     "joint": 53,
+     "paired_joint": 21
+    },
+    "delivered": {
+     "cleanup": 55,
+     "meaning": 72,
+     "joint": 55,
+     "paired_joint": 22
+    },
+    "guard": {
+     "changed": 40,
+     "accepted": 66,
+     "refused": 6,
+     "refusals": {
+      "omission": 3,
+      "novelty": 1,
+      "names": 1,
+      "numbers": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 166.8,
+     "p95": 794.4,
+     "bucket_p50": {
+      "<=20": 145.3,
+      "21-60": 208.2,
+      "61-120": 573.4,
+      ">120": 1062.5
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 34
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 2,
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e2b-p4-ngram-lat",
+   "model_file": "gemma-4-E2B-it-Q8_0.gguf",
+   "model_bytes": 5048352864,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 55,
+     "meaning": 67,
+     "joint": 53,
+     "paired_joint": 21
+    },
+    "delivered": {
+     "cleanup": 55,
+     "meaning": 72,
+     "joint": 55,
+     "paired_joint": 22
+    },
+    "guard": {
+     "changed": 40,
+     "accepted": 66,
+     "refused": 6,
+     "refusals": {
+      "omission": 3,
+      "novelty": 1,
+      "names": 1,
+      "numbers": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 75.5,
+     "p95": 215.4,
+     "bucket_p50": {
+      "<=20": 62.6,
+      "21-60": 80.5,
+      "61-120": 139.9,
+      ">120": 321.7
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 34
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 2,
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-gemma4-e2b-p14",
+   "model_file": "gemma-4-E2B-it-Q8_0.gguf",
+   "model_bytes": 5048352864,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 50,
+     "meaning": 67,
+     "joint": 50,
+     "paired_joint": 19
+    },
+    "delivered": {
+     "cleanup": 52,
+     "meaning": 72,
+     "joint": 52,
+     "paired_joint": 20
+    },
+    "guard": {
+     "changed": 41,
+     "accepted": 66,
+     "refused": 6,
+     "refusals": {
+      "numbers": 2,
+      "novelty": 1,
+      "names": 1,
+      "omission": 1,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 170.5,
+     "p95": 806.6,
+     "bucket_p50": {
+      "<=20": 151.3,
+      "21-60": 210.6,
+      "61-120": 584.4,
+      ">120": 1074.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 33
+    },
+    "delivered": {
+     "pass": 33
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "novelty": 1,
+      "omission": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-granite41-8b-p14",
+   "model_file": "granite-4.1-8b-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 52,
+     "meaning": 68,
+     "joint": 50,
+     "paired_joint": 18
+    },
+    "delivered": {
+     "cleanup": 51,
+     "meaning": 72,
+     "joint": 51,
+     "paired_joint": 18
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 66,
+     "refused": 6,
+     "refusals": {
+      "omission": 4,
+      "identifiers": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 329.9,
+     "p95": 1509.1,
+     "bucket_p50": {
+      "<=20": 300.3,
+      "21-60": 391.2,
+      "61-120": 1117.9,
+      ">120": 2085.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 34
+    },
+    "delivered": {
+     "pass": 32
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "novelty": 1,
+      "questions": 2
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-granite41-8b-p4",
+   "model_file": "granite-4.1-8b-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 52,
+     "meaning": 62,
+     "joint": 48,
+     "paired_joint": 16
+    },
+    "delivered": {
+     "cleanup": 51,
+     "meaning": 71,
+     "joint": 51,
+     "paired_joint": 17
+    },
+    "guard": {
+     "changed": 44,
+     "accepted": 60,
+     "refused": 12,
+     "refusals": {
+      "omission": 6,
+      "novelty": 1,
+      "format": 1,
+      "names": 1,
+      "identifiers": 2,
+      "length": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 331.1,
+     "p95": 1501.9,
+     "bucket_p50": {
+      "<=20": 298.9,
+      "21-60": 388.9,
+      "61-120": 1101.0,
+      ">120": 2104.5
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 30
+    },
+    "guard": {
+     "changed": 25,
+     "accepted": 31,
+     "refused": 5,
+     "refusals": {
+      "questions": 3,
+      "negations": 1,
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-granite41-3b-p14",
+   "model_file": "granite-4.1-3b-Q8_0.gguf",
+   "model_bytes": 3619691104,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 51,
+     "meaning": 64,
+     "joint": 47,
+     "paired_joint": 16
+    },
+    "delivered": {
+     "cleanup": 50,
+     "meaning": 72,
+     "joint": 50,
+     "paired_joint": 16
+    },
+    "guard": {
+     "changed": 39,
+     "accepted": 62,
+     "refused": 10,
+     "refusals": {
+      "omission": 6,
+      "names": 1,
+      "length": 1,
+      "novelty": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 190.1,
+     "p95": 802.3,
+     "bucket_p50": {
+      "<=20": 165.9,
+      "21-60": 227.0,
+      "61-120": 513.6,
+      ">120": 1138.2
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-granite41-3b-p4",
+   "model_file": "granite-4.1-3b-Q8_0.gguf",
+   "model_bytes": 3619691104,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 48,
+     "meaning": 60,
+     "joint": 45,
+     "paired_joint": 15
+    },
+    "delivered": {
+     "cleanup": 51,
+     "meaning": 71,
+     "joint": 51,
+     "paired_joint": 18
+    },
+    "guard": {
+     "changed": 49,
+     "accepted": 61,
+     "refused": 11,
+     "refusals": {
+      "omission": 8,
+      "questions": 1,
+      "names": 1,
+      "length": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 193.3,
+     "p95": 845.2,
+     "bucket_p50": {
+      "<=20": 167.1,
+      "21-60": 231.2,
+      "61-120": 612.5,
+      ">120": 1150.8
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 29
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 2,
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-lfm3-1.7b-p14",
+   "model_file": "LFM3-1.7B-Q8_0.gguf",
+   "model_bytes": 1846238496,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 36,
+     "meaning": 69,
+     "joint": 35,
+     "paired_joint": 8
+    },
+    "delivered": {
+     "cleanup": 42,
+     "meaning": 72,
+     "joint": 42,
+     "paired_joint": 8
+    },
+    "guard": {
+     "changed": 36,
+     "accepted": 50,
+     "refused": 22,
+     "refusals": {
+      "length": 21,
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 154.7,
+     "p95": 708.9,
+     "bucket_p50": {
+      "<=20": 125.0,
+      "21-60": 165.0,
+      "61-120": 390.6,
+      ">120": 1084.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 14
+    },
+    "delivered": {
+     "pass": 15
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 19,
+     "refused": 17,
+     "refusals": {
+      "length": 17
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-lfm3-1.7b-p14-noprefix",
+   "model_file": "LFM3-1.7B-Q8_0.gguf",
+   "model_bytes": 1846238496,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 31,
+     "meaning": 68,
+     "joint": 30,
+     "paired_joint": 5
+    },
+    "delivered": {
+     "cleanup": 38,
+     "meaning": 72,
+     "joint": 38,
+     "paired_joint": 7
+    },
+    "guard": {
+     "changed": 40,
+     "accepted": 53,
+     "refused": 19,
+     "refusals": {
+      "omission": 2,
+      "length": 17
+     }
+    },
+    "latency_ms": {
+     "p50": 161.9,
+     "p95": 709.6,
+     "bucket_p50": {
+      "<=20": 134.4,
+      "21-60": 164.5,
+      "61-120": 405.2,
+      ">120": 727.7
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 16
+    },
+    "delivered": {
+     "pass": 17
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 23,
+     "refused": 13,
+     "refusals": {
+      "length": 13
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen36-35b-a3b-p14",
+   "model_file": "Qwen3.6-35B-A3B-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 69,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 62,
+     "meaning": 72,
+     "joint": 62,
+     "paired_joint": 26
+    },
+    "guard": {
+     "changed": 38,
+     "accepted": 68,
+     "refused": 4,
+     "refusals": {
+      "omission": 2,
+      "names": 1,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 306.9,
+     "p95": 1138.9,
+     "bucket_p50": {
+      "<=20": 283.2,
+      "21-60": 357.3,
+      "61-120": 827.2,
+      ">120": 1458.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 36
+    },
+    "delivered": {
+     "pass": 34
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "novelty": 1,
+      "omission": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-9b-p4",
+   "model_file": "Qwen3.5-9B-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 59,
+     "meaning": 70,
+     "joint": 58,
+     "paired_joint": 23
+    },
+    "delivered": {
+     "cleanup": 59,
+     "meaning": 72,
+     "joint": 59,
+     "paired_joint": 24
+    },
+    "guard": {
+     "changed": 41,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 404.1,
+     "p95": 1555.3,
+     "bucket_p50": {
+      "<=20": 370.7,
+      "21-60": 461.4,
+      "61-120": 1146.7,
+      ">120": 2077.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 27
+    },
+    "guard": {
+     "changed": 25,
+     "accepted": 32,
+     "refused": 4,
+     "refusals": {
+      "novelty": 1,
+      "numbers": 1,
+      "omission": 1,
+      "questions": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-9b-p14",
+   "model_file": "Qwen3.5-9B-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 57,
+     "meaning": 70,
+     "joint": 56,
+     "paired_joint": 22
+    },
+    "delivered": {
+     "cleanup": 57,
+     "meaning": 72,
+     "joint": 57,
+     "paired_joint": 23
+    },
+    "guard": {
+     "changed": 38,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 413.0,
+     "p95": 1547.7,
+     "bucket_p50": {
+      "<=20": 370.6,
+      "21-60": 484.8,
+      "61-120": 1143.4,
+      ">120": 2099.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 30
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-9b-p4-ngram-simple-lat",
+   "model_file": "Qwen3.5-9B-Q8_0.gguf",
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 59,
+     "meaning": 70,
+     "joint": 58,
+     "paired_joint": 23
+    },
+    "delivered": {
+     "cleanup": 59,
+     "meaning": 72,
+     "joint": 59,
+     "paired_joint": 24
+    },
+    "guard": {
+     "changed": 41,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 191.4,
+     "p95": 536.4,
+     "bucket_p50": {
+      "<=20": 174.5,
+      "21-60": 195.0,
+      "61-120": 311.5,
+      ">120": 774.5
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 27
+    },
+    "guard": {
+     "changed": 25,
+     "accepted": 32,
+     "refused": 4,
+     "refusals": {
+      "novelty": 1,
+      "numbers": 1,
+      "omission": 1,
+      "questions": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-4b-p4",
+   "model_file": "Qwen3.5-4B-Q8_0.gguf",
+   "model_bytes": 4482403488,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 55,
+     "meaning": 68,
+     "joint": 54,
+     "paired_joint": 20
+    },
+    "delivered": {
+     "cleanup": 55,
+     "meaning": 71,
+     "joint": 55,
+     "paired_joint": 21
+    },
+    "guard": {
+     "changed": 36,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 282.8,
+     "p95": 1108.8,
+     "bucket_p50": {
+      "<=20": 257.3,
+      "21-60": 332.1,
+      "61-120": 805.2,
+      ">120": 1439.8
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 28
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 32,
+     "refused": 4,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "length": 1,
+      "questions": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-4b-p14",
+   "model_file": "Qwen3.5-4B-Q8_0.gguf",
+   "model_bytes": 4482403488,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 54,
+     "meaning": 70,
+     "joint": 53,
+     "paired_joint": 20
+    },
+    "delivered": {
+     "cleanup": 54,
+     "meaning": 72,
+     "joint": 54,
+     "paired_joint": 21
+    },
+    "guard": {
+     "changed": 37,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 286.3,
+     "p95": 1106.6,
+     "bucket_p50": {
+      "<=20": 256.7,
+      "21-60": 338.2,
+      "61-120": 805.9,
+      ">120": 1462.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 29
+    },
+    "delivered": {
+     "pass": 28
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "questions": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-4b-p4-ngram-simple-lat",
+   "model_file": "Qwen3.5-4B-Q8_0.gguf",
+   "model_bytes": 4482403488,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 55,
+     "meaning": 68,
+     "joint": 54,
+     "paired_joint": 20
+    },
+    "delivered": {
+     "cleanup": 55,
+     "meaning": 71,
+     "joint": 55,
+     "paired_joint": 21
+    },
+    "guard": {
+     "changed": 36,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 136.1,
+     "p95": 384.4,
+     "bucket_p50": {
+      "<=20": 117.9,
+      "21-60": 141.9,
+      "61-120": 221.9,
+      ">120": 539.9
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 28
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 32,
+     "refused": 4,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "length": 1,
+      "questions": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-2b-p4",
+   "model_file": "Qwen3.5-2B-Q8_0.gguf",
+   "model_bytes": 2012012800,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 47,
+     "meaning": 69,
+     "joint": 46,
+     "paired_joint": 11
+    },
+    "delivered": {
+     "cleanup": 46,
+     "meaning": 72,
+     "joint": 46,
+     "paired_joint": 11
+    },
+    "guard": {
+     "changed": 31,
+     "accepted": 68,
+     "refused": 4,
+     "refusals": {
+      "omission": 3,
+      "numbers": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 159.7,
+     "p95": 620.1,
+     "bucket_p50": {
+      "<=20": 143.5,
+      "21-60": 196.2,
+      "61-120": 446.3,
+      ">120": 810.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 27
+    },
+    "delivered": {
+     "pass": 27
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-0.8b-p4",
+   "model_file": "Qwen3.5-0.8B-Q8_0.gguf",
+   "model_bytes": 811843840,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 43,
+     "meaning": 66,
+     "joint": 42,
+     "paired_joint": 9
+    },
+    "delivered": {
+     "cleanup": 43,
+     "meaning": 69,
+     "joint": 43,
+     "paired_joint": 9
+    },
+    "guard": {
+     "changed": 26,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 3
+     }
+    },
+    "latency_ms": {
+     "p50": 102.2,
+     "p95": 415.6,
+     "bucket_p50": {
+      "<=20": 91.1,
+      "21-60": 122.8,
+      "61-120": 301.4,
+      ">120": 560.9
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 23
+    },
+    "delivered": {
+     "pass": 23
+    },
+    "guard": {
+     "changed": 18,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "identifiers": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-0.8b-p14",
+   "model_file": "Qwen3.5-0.8B-Q8_0.gguf",
+   "model_bytes": 811843840,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 38,
+     "meaning": 69,
+     "joint": 38,
+     "paired_joint": 5
+    },
+    "delivered": {
+     "cleanup": 39,
+     "meaning": 71,
+     "joint": 39,
+     "paired_joint": 5
+    },
+    "guard": {
+     "changed": 15,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 104.4,
+     "p95": 433.9,
+     "bucket_p50": {
+      "<=20": 94.5,
+      "21-60": 123.9,
+      "61-120": 315.2,
+      ">120": 565.8
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 17
+    },
+    "delivered": {
+     "pass": 17
+    },
+    "guard": {
+     "changed": 9,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "stk-qwen35-0.8b-p4-ngram-simple-lat",
+   "model_file": "Qwen3.5-0.8B-Q8_0.gguf",
+   "model_bytes": 811843840,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 43,
+     "meaning": 66,
+     "joint": 42,
+     "paired_joint": 9
+    },
+    "delivered": {
+     "cleanup": 43,
+     "meaning": 69,
+     "joint": 43,
+     "paired_joint": 9
+    },
+    "guard": {
+     "changed": 26,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 3
+     }
+    },
+    "latency_ms": {
+     "p50": 50.7,
+     "p95": 126.7,
+     "bucket_p50": {
+      "<=20": 45.5,
+      "21-60": 55.0,
+      "61-120": 85.8,
+      ">120": 135.7
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 23
+    },
+    "delivered": {
+     "pass": 23
+    },
+    "guard": {
+     "changed": 18,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1,
+      "identifiers": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "ctl-q3-14b",
+   "model_file": "Qwen3-14B-Q8_0.gguf",
+   "model_bytes": 15698533728,
+   "prompt_version": "polish-1",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 71,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 72,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "guard": {
+     "changed": 31,
+     "accepted": 71,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 494.2,
+     "p95": 2318.2,
+     "bucket_p50": {
+      "<=20": 435.3,
+      "21-60": 588.8,
+      "61-120": 1681.4,
+      ">120": 3088.9
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 34
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 32,
+     "refused": 4,
+     "refusals": {
+      "questions": 1,
+      "omission": 2,
+      "novelty": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 200,
+    "exact_delivered": 202,
+    "changed": 443,
+    "changed_accepted": 402,
+    "refusals": {
+     "omission": 36,
+     "questions": 3,
+     "identifiers": 1,
+     "negations": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.53,
+     "wer": 0.0775
+    },
+    "delivered": {
+     "exact": 0.49,
+     "wer": 0.1128
+    },
+    "guard_accepted": 526
+   },
+   "judged": {
+    "rows": 556,
+    "ok": 127,
+    "minor": 156,
+    "undelivered_edit": 56,
+    "exact": 202,
+    "harm_all_judges": 5,
+    "harm_split": 10,
+    "harm_types": {
+     "wrong_correction": 6,
+     "lost_qualifier": 2,
+     "changed_force": 1,
+     "other": 1
+    }
+   }
+  },
+  {
+   "arm": "ctl-q3-14b-ngram-simple-short",
+   "model_file": "Qwen3-14B-Q8_0.gguf",
+   "model_bytes": 15698533728,
+   "prompt_version": "polish-1",
+   "render": "chatml",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 71,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 72,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "guard": {
+     "changed": 31,
+     "accepted": 71,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 240.8,
+     "p95": 714.6,
+     "bucket_p50": {
+      "<=20": 220.8,
+      "21-60": 281.4,
+      "61-120": 445.9,
+      ">120": 979.9
+     }
+    },
+    "deterministic": true
+   }
+  },
+  {
+   "arm": "ctl-q3-4b",
+   "model_file": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+   "model_bytes": 4280405600,
+   "prompt_version": "polish-1",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 60,
+     "meaning": 68,
+     "joint": 57,
+     "paired_joint": 23
+    },
+    "delivered": {
+     "cleanup": 59,
+     "meaning": 71,
+     "joint": 58,
+     "paired_joint": 23
+    },
+    "guard": {
+     "changed": 36,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 3
+     }
+    },
+    "latency_ms": {
+     "p50": 207.9,
+     "p95": 942.7,
+     "bucket_p50": {
+      "<=20": 184.1,
+      "21-60": 239.2,
+      "61-120": 676.2,
+      ">120": 1263.2
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 33
+    },
+    "delivered": {
+     "pass": 32
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "novelty": 1,
+      "questions": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 199,
+    "exact_delivered": 202,
+    "changed": 461,
+    "changed_accepted": 358,
+    "refusals": {
+     "omission": 46,
+     "novelty": 30,
+     "questions": 11,
+     "numbers": 10,
+     "identifiers": 3,
+     "negations": 2,
+     "names": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.5817,
+     "wer": 0.0693
+    },
+    "delivered": {
+     "exact": 0.5017,
+     "wer": 0.1312
+    },
+    "guard_accepted": 482
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 202,
+    "undelivered_edit": 112,
+    "ok": 145,
+    "minor": 85,
+    "harm_all_judges": 3,
+    "harm_split": 9,
+    "harm_types": {
+     "changed_force": 3,
+     "lost_qualifier": 2,
+     "other": 1
+    }
+   }
+  },
+  {
+   "arm": "ctl-q3-4b-ngram-simple-short",
+   "model_file": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+   "model_bytes": 4280405600,
+   "prompt_version": "polish-1",
+   "render": "chatml",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 60,
+     "meaning": 68,
+     "joint": 57,
+     "paired_joint": 23
+    },
+    "delivered": {
+     "cleanup": 59,
+     "meaning": 71,
+     "joint": 58,
+     "paired_joint": 23
+    },
+    "guard": {
+     "changed": 36,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 3
+     }
+    },
+    "latency_ms": {
+     "p50": 111.8,
+     "p95": 305.7,
+     "bucket_p50": {
+      "<=20": 100.7,
+      "21-60": 123.5,
+      "61-120": 203.2,
+      ">120": 447.5
+     }
+    },
+    "deterministic": true
+   }
+  },
+  {
+   "arm": "ctl-q3-1.7b-p14",
+   "model_file": "Qwen3-1.7B-Q8_0.gguf",
+   "model_bytes": 1834426016,
+   "prompt_version": "polish-1",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 36,
+     "meaning": 72,
+     "joint": 36,
+     "paired_joint": 0
+    },
+    "delivered": {
+     "cleanup": 36,
+     "meaning": 72,
+     "joint": 36,
+     "paired_joint": 0
+    },
+    "guard": {
+     "changed": 8,
+     "accepted": 72,
+     "refused": 0,
+     "refusals": {}
+    },
+    "latency_ms": {
+     "p50": 119.8,
+     "p95": 530.0,
+     "bucket_p50": {
+      "<=20": 106.4,
+      "21-60": 139.1,
+      "61-120": 381.7,
+      ">120": 717.0
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 15
+    },
+    "delivered": {
+     "pass": 15
+    },
+    "guard": {
+     "changed": 3,
+     "accepted": 36,
+     "refused": 0,
+     "refusals": {}
+    }
+   }
+  },
+  {
+   "arm": "spc-muesli-2b-native",
+   "model_file": "qwen35-2b-muesli-v12-Q8_0.gguf",
+   "model_bytes": 2012011968,
+   "prompt_version": "native-muesli-2b",
+   "render": "raw",
+   "server_args": "--top-k 1",
+   "dev": {
+    "raw": {
+     "cleanup": 43,
+     "meaning": 64,
+     "joint": 41,
+     "paired_joint": 8
+    },
+    "delivered": {
+     "cleanup": 45,
+     "meaning": 71,
+     "joint": 45,
+     "paired_joint": 9
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 65,
+     "refused": 7,
+     "refusals": {
+      "omission": 5,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 128.3,
+     "p95": 563.9,
+     "bucket_p50": {
+      "<=20": 112.6,
+      "21-60": 153.8,
+      "61-120": 406.9,
+      ">120": 743.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 32
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "identifiers": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 193,
+    "exact_delivered": 195,
+    "changed": 442,
+    "changed_accepted": 388,
+    "refusals": {
+     "omission": 39,
+     "novelty": 5,
+     "numbers": 4,
+     "negations": 3,
+     "questions": 2,
+     "identifiers": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.5817,
+     "wer": 0.0973
+    },
+    "delivered": {
+     "exact": 0.4417,
+     "wer": 0.1664
+    },
+    "guard_accepted": 454
+   }
+  },
+  {
+   "arm": "spc-muesli-2b-native-lat",
+   "model_file": "qwen35-2b-muesli-v12-Q8_0.gguf",
+   "model_bytes": 2012011968,
+   "prompt_version": "native-muesli-2b",
+   "render": "raw",
+   "server_args": "--top-k 1",
+   "dev": {
+    "raw": {
+     "cleanup": 43,
+     "meaning": 64,
+     "joint": 41,
+     "paired_joint": 8
+    },
+    "delivered": {
+     "cleanup": 45,
+     "meaning": 71,
+     "joint": 45,
+     "paired_joint": 9
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 65,
+     "refused": 7,
+     "refusals": {
+      "omission": 5,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 133.0,
+     "p95": 577.8,
+     "bucket_p50": {
+      "<=20": 115.7,
+      "21-60": 155.0,
+      "61-120": 422.5,
+      ">120": 751.8
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 32
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "identifiers": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-muesli-2b-p4",
+   "model_file": "qwen35-2b-muesli-v12-Q8_0.gguf",
+   "model_bytes": 2012011968,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--reasoning off",
+   "dev": {
+    "raw": {
+     "cleanup": 51,
+     "meaning": 66,
+     "joint": 48,
+     "paired_joint": 14
+    },
+    "delivered": {
+     "cleanup": 50,
+     "meaning": 71,
+     "joint": 50,
+     "paired_joint": 14
+    },
+    "guard": {
+     "changed": 26,
+     "accepted": 67,
+     "refused": 5,
+     "refusals": {
+      "omission": 3,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 141.0,
+     "p95": 591.2,
+     "bucket_p50": {
+      "<=20": 127.8,
+      "21-60": 172.1,
+      "61-120": 426.3,
+      ">120": 762.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "novelty": 1,
+      "identifiers": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-utter-quality-v2-native",
+   "model_file": "utter-quality-v2-q4_0.gguf",
+   "model_bytes": 5154940832,
+   "prompt_version": "native-utter-quality-v2",
+   "render": "jinja",
+   "server_args": "--reasoning off",
+   "dev": {
+    "raw": {
+     "cleanup": 31,
+     "meaning": 53,
+     "joint": 30,
+     "paired_joint": 9
+    },
+    "delivered": {
+     "cleanup": 40,
+     "meaning": 72,
+     "joint": 40,
+     "paired_joint": 10
+    },
+    "guard": {
+     "changed": 47,
+     "accepted": 51,
+     "refused": 21,
+     "refusals": {
+      "novelty": 3,
+      "numbers": 13,
+      "names": 2,
+      "questions": 1,
+      "identifiers": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 227.7,
+     "p95": 997.1,
+     "bucket_p50": {
+      "<=20": 190.5,
+      "21-60": 266.9,
+      "61-120": 707.6,
+      ">120": 1346.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 23
+    },
+    "delivered": {
+     "pass": 21
+    },
+    "guard": {
+     "changed": 26,
+     "accepted": 25,
+     "refused": 11,
+     "refusals": {
+      "novelty": 3,
+      "numbers": 3,
+      "identifiers": 5
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-utter-quality-v2-p4",
+   "model_file": "utter-quality-v2-q4_0.gguf",
+   "model_bytes": 5154940832,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--reasoning off",
+   "dev": {
+    "raw": {
+     "cleanup": 35,
+     "meaning": 53,
+     "joint": 34,
+     "paired_joint": 11
+    },
+    "delivered": {
+     "cleanup": 44,
+     "meaning": 72,
+     "joint": 44,
+     "paired_joint": 12
+    },
+    "guard": {
+     "changed": 45,
+     "accepted": 53,
+     "refused": 19,
+     "refusals": {
+      "numbers": 13,
+      "novelty": 2,
+      "names": 3,
+      "identifiers": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 228.5,
+     "p95": 980.2,
+     "bucket_p50": {
+      "<=20": 189.3,
+      "21-60": 265.0,
+      "61-120": 684.8,
+      ">120": 1312.2
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 23
+    },
+    "delivered": {
+     "pass": 23
+    },
+    "guard": {
+     "changed": 26,
+     "accepted": 26,
+     "refused": 10,
+     "refusals": {
+      "novelty": 2,
+      "numbers": 2,
+      "identifiers": 6
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-utter-light-v2-native",
+   "model_file": "utter-light-v2-q4_0.gguf",
+   "model_bytes": 3349515808,
+   "prompt_version": "native-utter-light-v2",
+   "render": "jinja",
+   "server_args": "--reasoning off",
+   "dev": {
+    "raw": {
+     "cleanup": 30,
+     "meaning": 53,
+     "joint": 27,
+     "paired_joint": 6
+    },
+    "delivered": {
+     "cleanup": 37,
+     "meaning": 71,
+     "joint": 36,
+     "paired_joint": 6
+    },
+    "guard": {
+     "changed": 45,
+     "accepted": 53,
+     "refused": 19,
+     "refusals": {
+      "numbers": 13,
+      "names": 2,
+      "identifiers": 4
+     }
+    },
+    "latency_ms": {
+     "p50": 149.6,
+     "p95": 693.1,
+     "bucket_p50": {
+      "<=20": 126.4,
+      "21-60": 178.6,
+      "61-120": 491.5,
+      ">120": 939.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 24
+    },
+    "delivered": {
+     "pass": 24
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 26,
+     "refused": 10,
+     "refusals": {
+      "novelty": 2,
+      "numbers": 2,
+      "identifiers": 6
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-utter-mini-v1-native",
+   "model_file": "utter-mini-v1-q4_0.gguf",
+   "model_bytes": 720426176,
+   "prompt_version": "native-utter-mini-v1",
+   "render": "jinja",
+   "server_args": "--reasoning off",
+   "dev": {
+    "raw": {
+     "cleanup": 20,
+     "meaning": 35,
+     "joint": 18,
+     "paired_joint": 6
+    },
+    "delivered": {
+     "cleanup": 35,
+     "meaning": 72,
+     "joint": 35,
+     "paired_joint": 5
+    },
+    "guard": {
+     "changed": 59,
+     "accepted": 33,
+     "refused": 39,
+     "refusals": {
+      "novelty": 4,
+      "numbers": 13,
+      "names": 10,
+      "length": 3,
+      "questions": 1,
+      "identifiers": 7,
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 98.1,
+     "p95": 425.4,
+     "bucket_p50": {
+      "<=20": 87.9,
+      "21-60": 123.2,
+      "61-120": 312.1,
+      ">120": 569.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 18
+    },
+    "delivered": {
+     "pass": 19
+    },
+    "guard": {
+     "changed": 30,
+     "accepted": 20,
+     "refused": 16,
+     "refusals": {
+      "identifiers": 6,
+      "questions": 1,
+      "numbers": 4,
+      "novelty": 3,
+      "length": 1,
+      "names": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-s1-mini-q4_k_m-native",
+   "model_file": "s1-mini-q4_k_m.gguf",
+   "model_bytes": 484219808,
+   "prompt_version": "native-s1-mini-q4_k_m",
+   "render": "raw",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 31,
+     "meaning": 58,
+     "joint": 29,
+     "paired_joint": 6
+    },
+    "delivered": {
+     "cleanup": 37,
+     "meaning": 72,
+     "joint": 37,
+     "paired_joint": 7
+    },
+    "guard": {
+     "changed": 43,
+     "accepted": 58,
+     "refused": 14,
+     "refusals": {
+      "numbers": 11,
+      "names": 1,
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 69.0,
+     "p95": 323.8,
+     "bucket_p50": {
+      "<=20": 61.8,
+      "21-60": 85.1,
+      "61-120": 236.7,
+      ">120": 424.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 26
+    },
+    "delivered": {
+     "pass": 26
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 31,
+     "refused": 5,
+     "refusals": {
+      "identifiers": 3,
+      "novelty": 1,
+      "numbers": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 149,
+    "exact_delivered": 158,
+    "changed": 471,
+    "changed_accepted": 371,
+    "refusals": {
+     "numbers": 64,
+     "novelty": 21,
+     "identifiers": 7,
+     "omission": 5,
+     "questions": 3
+    }
+   }
+  },
+  {
+   "arm": "spc-s1-mini-f16-native",
+   "model_file": "s1-mini-f16.gguf",
+   "model_bytes": 1509347232,
+   "prompt_version": "native-s1-mini-f16",
+   "render": "raw",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 31,
+     "meaning": 58,
+     "joint": 29,
+     "paired_joint": 6
+    },
+    "delivered": {
+     "cleanup": 37,
+     "meaning": 72,
+     "joint": 37,
+     "paired_joint": 7
+    },
+    "guard": {
+     "changed": 43,
+     "accepted": 58,
+     "refused": 14,
+     "refusals": {
+      "numbers": 10,
+      "names": 1,
+      "omission": 3
+     }
+    },
+    "latency_ms": {
+     "p50": 89.7,
+     "p95": 422.4,
+     "bucket_p50": {
+      "<=20": 76.0,
+      "21-60": 104.5,
+      "61-120": 295.4,
+      ">120": 557.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 23
+    },
+    "delivered": {
+     "pass": 24
+    },
+    "guard": {
+     "changed": 23,
+     "accepted": 31,
+     "refused": 5,
+     "refusals": {
+      "identifiers": 2,
+      "novelty": 1,
+      "numbers": 2
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-cleanup-1-native",
+   "model_file": "cleanup-1-q8_0.gguf",
+   "model_bytes": 639442784,
+   "prompt_version": "native-cleanup-1",
+   "render": "raw",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 37,
+     "meaning": 69,
+     "joint": 37,
+     "paired_joint": 8
+    },
+    "delivered": {
+     "cleanup": 37,
+     "meaning": 71,
+     "joint": 37,
+     "paired_joint": 8
+    },
+    "guard": {
+     "changed": 25,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "numbers": 1,
+      "negations": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 73.2,
+     "p95": 343.5,
+     "bucket_p50": {
+      "<=20": 63.9,
+      "21-60": 87.4,
+      "61-120": 247.2,
+      ">120": 456.9
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 21
+    },
+    "delivered": {
+     "pass": 21
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 31,
+     "refused": 5,
+     "refusals": {
+      "identifiers": 3,
+      "omission": 1,
+      "numbers": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "spc-cleanup-1-native-lat",
+   "model_file": "cleanup-1-q8_0.gguf",
+   "model_bytes": 639442784,
+   "prompt_version": "native-cleanup-1",
+   "render": "raw",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 37,
+     "meaning": 69,
+     "joint": 37,
+     "paired_joint": 8
+    },
+    "delivered": {
+     "cleanup": 37,
+     "meaning": 71,
+     "joint": 37,
+     "paired_joint": 8
+    },
+    "guard": {
+     "changed": 25,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "numbers": 1,
+      "negations": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 63.5,
+     "p95": 346.3,
+     "bucket_p50": {
+      "<=20": 56.8,
+      "21-60": 81.2,
+      "61-120": 243.8,
+      ">120": 464.1
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 21
+    },
+    "delivered": {
+     "pass": 21
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 31,
+     "refused": 5,
+     "refusals": {
+      "identifiers": 3,
+      "omission": 1,
+      "numbers": 1
+     }
+    }
+   }
+  }
+ ],
+ "qwen4": {
+  "runtime": [
+   {
+    "arm": "stk-qwen4-q4kxl-p14",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 63,
+      "meaning": 70,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 62,
+      "meaning": 72,
+      "joint": 62,
+      "paired_joint": 27
+     },
+     "guard": {
+      "changed": 38,
+      "accepted": 69,
+      "refused": 3,
+      "refusals": {
+       "omission": 3
+      }
+     },
+     "latency_ms": {
+      "p50": 458.5,
+      "p95": 1601.4,
+      "bucket_p50": {
+       "<=20": 407.9,
+       "21-60": 513.4,
+       "61-120": 1177.7,
+       ">120": 2137.7
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 34
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 22,
+      "accepted": 35,
+      "refused": 1,
+      "refusals": {
+       "novelty": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 65,
+      "meaning": 69,
+      "joint": 64,
+      "paired_joint": 29
+     },
+     "delivered": {
+      "cleanup": 65,
+      "meaning": 72,
+      "joint": 65,
+      "paired_joint": 29
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 441.3,
+      "p95": 1569.1,
+      "bucket_p50": {
+       "<=20": 403.9,
+       "21-60": 509.0,
+       "61-120": 1154.6,
+       ">120": 2042.8
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 34
+     },
+     "delivered": {
+      "pass": 34
+     },
+     "guard": {
+      "changed": 22,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 65,
+      "meaning": 69,
+      "joint": 64,
+      "paired_joint": 29
+     },
+     "delivered": {
+      "cleanup": 65,
+      "meaning": 72,
+      "joint": 65,
+      "paired_joint": 29
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 416.7,
+      "p95": 1514.2,
+      "bucket_p50": {
+       "<=20": 381.3,
+       "21-60": 492.5,
+       "61-120": 1128.9,
+       ">120": 1982.5
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 33
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 21,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-prime-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 349.4,
+      "p95": 1448.8,
+      "bucket_p50": {
+       "<=20": 315.7,
+       "21-60": 406.8,
+       "61-120": 1072.4,
+       ">120": 1927.2
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 33
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 21,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-mtp1-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type draft-mtp --spec-draft-n-max 1",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 287.4,
+      "p95": 1059.4,
+      "bucket_p50": {
+       "<=20": 260.3,
+       "21-60": 332.9,
+       "61-120": 786.6,
+       ">120": 1390.5
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-mtp2-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type draft-mtp --spec-draft-n-max 2",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 258.2,
+      "p95": 892.3,
+      "bucket_p50": {
+       "<=20": 239.8,
+       "21-60": 293.5,
+       "61-120": 670.1,
+       ">120": 1168.4
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-mtp3-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type draft-mtp --spec-draft-n-max 3",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 237.1,
+      "p95": 783.8,
+      "bucket_p50": {
+       "<=20": 215.6,
+       "21-60": 276.0,
+       "61-120": 596.3,
+       ">120": 1022.3
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-simple-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 231.9,
+      "p95": 582.1,
+      "bucket_p50": {
+       "<=20": 211.1,
+       "21-60": 255.8,
+       "61-120": 428.6,
+       ">120": 871.6
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-mod-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-mod --spec-ngram-mod-n-match 4 --spec-ngram-mod-n-min 2 --spec-ngram-mod-n-max 8",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 236.7,
+      "p95": 610.9,
+      "bucket_p50": {
+       "<=20": 213.3,
+       "21-60": 258.2,
+       "61-120": 431.7,
+       ">120": 795.2
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-map-k-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-map-k --spec-ngram-map-k-size-n 3 --spec-ngram-map-k-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 356.8,
+      "p95": 1246.0,
+      "bucket_p50": {
+       "<=20": 315.4,
+       "21-60": 411.5,
+       "61-120": 1044.8,
+       ">120": 1910.3
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-mtp3-simple-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type draft-mtp,ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8 --spec-draft-n-max 3",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 237.6,
+      "p95": 543.5,
+      "bucket_p50": {
+       "<=20": 217.2,
+       "21-60": 266.1,
+       "61-120": 434.1,
+       ">120": 777.6
+      }
+     },
+     "deterministic": true
+    }
+   }
+  ],
+  "quantization": [
+   {
+    "arm": "stk-qwen4-q8-p4-simple",
+    "model_file": "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+    "model_bytes": 38232743776,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 65,
+      "meaning": 69,
+      "joint": 64,
+      "paired_joint": 29
+     },
+     "delivered": {
+      "cleanup": 65,
+      "meaning": 72,
+      "joint": 65,
+      "paired_joint": 29
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 252.3,
+      "p95": 643.2,
+      "bucket_p50": {
+       "<=20": 227.8,
+       "21-60": 291.6,
+       "61-120": 478.3,
+       ">120": 973.8
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q6k-p4-simple",
+    "model_file": "Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+    "model_bytes": 29186981984,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 69,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 64,
+      "meaning": 72,
+      "joint": 64,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 41,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 234.5,
+      "p95": 579.6,
+      "bucket_p50": {
+       "<=20": 210.3,
+       "21-60": 252.8,
+       "61-120": 433.2,
+       ">120": 883.1
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-simple-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 231.9,
+      "p95": 582.1,
+      "bucket_p50": {
+       "<=20": 211.1,
+       "21-60": 255.8,
+       "61-120": 428.6,
+       ">120": 871.6
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-iq3xxs-p4-simple",
+    "model_file": "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "model_bytes": 17214963808,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 66,
+      "meaning": 69,
+      "joint": 64,
+      "paired_joint": 29
+     },
+     "delivered": {
+      "cleanup": 64,
+      "meaning": 72,
+      "joint": 64,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 226.4,
+      "p95": 565.5,
+      "bucket_p50": {
+       "<=20": 207.1,
+       "21-60": 247.2,
+       "61-120": 422.5,
+       ">120": 862.7
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-iq2m-p4-simple",
+    "model_file": "Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+    "model_bytes": 15092736096,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 65,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 62,
+      "meaning": 72,
+      "joint": 62,
+      "paired_joint": 27
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 225.4,
+      "p95": 558.2,
+      "bucket_p50": {
+       "<=20": 205.3,
+       "21-60": 245.5,
+       "61-120": 413.6,
+       ">120": 844.1
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "stk-qwen4-iq1s-p4-simple",
+    "model_file": "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "model_bytes": 9752076384,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 69,
+      "joint": 62,
+      "paired_joint": 29
+     },
+     "delivered": {
+      "cleanup": 62,
+      "meaning": 72,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 218.9,
+      "p95": 542.4,
+      "bucket_p50": {
+       "<=20": 197.9,
+       "21-60": 234.2,
+       "61-120": 398.5,
+       ">120": 846.6
+      }
+     },
+     "deterministic": true
+    }
+   }
+  ],
+  "quantization_files_gib": {
+   "Q8_0": [
+    35.61,
+    20.27
+   ],
+   "UD-Q6_K": [
+    27.18,
+    20.27
+   ],
+   "UD-Q4_K_XL": [
+    23.02,
+    10.73
+   ],
+   "UD-IQ3_XXS": [
+    16.03,
+    10.73
+   ],
+   "UD-IQ2_M": [
+    14.06,
+    10.73
+   ],
+   "UD-IQ1_S": [
+    9.08,
+    10.73
+   ]
+  },
+  "active_experts": [
+   {
+    "arm": "stk-qwen4-q4kxl-p4-prime-lat",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 64,
+      "meaning": 68,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 72,
+      "joint": 63,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 67,
+      "refused": 5,
+      "refusals": {
+       "omission": 5
+      }
+     },
+     "latency_ms": {
+      "p50": 349.4,
+      "p95": 1448.8,
+      "bucket_p50": {
+       "<=20": 315.7,
+       "21-60": 406.8,
+       "61-120": 1072.4,
+       ">120": 1927.2
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 33
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 21,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-k6",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --override-kv qwen4exp.expert_used_count=int:6",
+    "dev": {
+     "raw": {
+      "cleanup": 66,
+      "meaning": 69,
+      "joint": 64,
+      "paired_joint": 29
+     },
+     "delivered": {
+      "cleanup": 64,
+      "meaning": 72,
+      "joint": 64,
+      "paired_joint": 28
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 68,
+      "refused": 4,
+      "refusals": {
+       "omission": 4
+      }
+     },
+     "latency_ms": {
+      "p50": 338.4,
+      "p95": 1408.5,
+      "bucket_p50": {
+       "<=20": 305.4,
+       "21-60": 399.0,
+       "61-120": 1027.7,
+       ">120": 1859.9
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 33
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 21,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "stk-qwen4-q4kxl-p4-k4",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --override-kv qwen4exp.expert_used_count=int:4",
+    "dev": {
+     "raw": {
+      "cleanup": 57,
+      "meaning": 68,
+      "joint": 53,
+      "paired_joint": 19
+     },
+     "delivered": {
+      "cleanup": 55,
+      "meaning": 71,
+      "joint": 54,
+      "paired_joint": 20
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 64,
+      "refused": 8,
+      "refusals": {
+       "omission": 4,
+       "format": 1,
+       "length": 1,
+       "identifiers": 1,
+       "numbers": 1
+      }
+     },
+     "latency_ms": {
+      "p50": 331.8,
+      "p95": 1553.5,
+      "bucket_p50": {
+       "<=20": 296.2,
+       "21-60": 401.5,
+       "61-120": 1000.2,
+       ">120": 1843.8
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 31
+     },
+     "delivered": {
+      "pass": 31
+     },
+     "guard": {
+      "changed": 23,
+      "accepted": 33,
+      "refused": 3,
+      "refusals": {
+       "novelty": 1,
+       "length": 1,
+       "omission": 1
+      }
+     }
+    }
+   }
+  ],
+  "zero_ngram_table": {
+   "dev_delivered_joint": 48,
+   "outputs_changed_of_72": 24,
+   "note": "all-zero table of the same shape loaded through --ple; primed prefix and n-gram drafts"
+  },
+  "expert_pruning": [
+   {
+    "arm": "cut-q4kxl-stock",
+    "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "model_bytes": 24719106144,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 63,
+      "meaning": 70,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 62,
+      "meaning": 72,
+      "joint": 62,
+      "paired_joint": 27
+     },
+     "guard": {
+      "changed": 38,
+      "accepted": 69,
+      "refused": 3,
+      "refusals": {
+       "omission": 3
+      }
+     },
+     "latency_ms": {
+      "p50": 437.9,
+      "p95": 1593.3,
+      "bucket_p50": {
+       "<=20": 400.5,
+       "21-60": 514.2,
+       "61-120": 1170.9,
+       ">120": 2059.9
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 34
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 22,
+      "accepted": 35,
+      "refused": 1,
+      "refusals": {
+       "novelty": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e256",
+    "model_file": "qwen4-q4kxl-e256-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 63,
+      "meaning": 70,
+      "joint": 62,
+      "paired_joint": 28
+     },
+     "delivered": {
+      "cleanup": 62,
+      "meaning": 72,
+      "joint": 62,
+      "paired_joint": 27
+     },
+     "guard": {
+      "changed": 38,
+      "accepted": 69,
+      "refused": 3,
+      "refusals": {
+       "omission": 3
+      }
+     },
+     "latency_ms": {
+      "p50": 427.1,
+      "p95": 1568.3,
+      "bucket_p50": {
+       "<=20": 404.2,
+       "21-60": 505.8,
+       "61-120": 1167.3,
+       ">120": 2040.9
+      }
+     },
+     "deterministic": true
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e192",
+    "model_file": "qwen4-q4kxl-e192-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 62,
+      "meaning": 69,
+      "joint": 61,
+      "paired_joint": 27
+     },
+     "delivered": {
+      "cleanup": 61,
+      "meaning": 71,
+      "joint": 61,
+      "paired_joint": 26
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 69,
+      "refused": 3,
+      "refusals": {
+       "omission": 3
+      }
+     },
+     "latency_ms": {
+      "p50": 427.1,
+      "p95": 1546.8,
+      "bucket_p50": {
+       "<=20": 390.3,
+       "21-60": 501.6,
+       "61-120": 1157.2,
+       ">120": 2013.4
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 32
+     },
+     "delivered": {
+      "pass": 32
+     },
+     "guard": {
+      "changed": 22,
+      "accepted": 34,
+      "refused": 2,
+      "refusals": {
+       "negations": 1,
+       "novelty": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e128",
+    "model_file": "qwen4-q4kxl-e128-00001-of-00002.gguf",
+    "model_bytes": 13703815264,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 60,
+      "meaning": 66,
+      "joint": 57,
+      "paired_joint": 24
+     },
+     "delivered": {
+      "cleanup": 59,
+      "meaning": 72,
+      "joint": 59,
+      "paired_joint": 24
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 65,
+      "refused": 7,
+      "refusals": {
+       "omission": 3,
+       "names": 1,
+       "numbers": 1,
+       "identifiers": 2
+      }
+     },
+     "latency_ms": {
+      "p50": 415.9,
+      "p95": 1507.6,
+      "bucket_p50": {
+       "<=20": 379.4,
+       "21-60": 482.9,
+       "61-120": 1126.0,
+       ">120": 1974.9
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 34
+     },
+     "delivered": {
+      "pass": 35
+     },
+     "guard": {
+      "changed": 23,
+      "accepted": 35,
+      "refused": 1,
+      "refusals": {
+       "negations": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e96",
+    "model_file": "qwen4-q4kxl-e96-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 60,
+      "meaning": 66,
+      "joint": 57,
+      "paired_joint": 24
+     },
+     "delivered": {
+      "cleanup": 59,
+      "meaning": 72,
+      "joint": 59,
+      "paired_joint": 24
+     },
+     "guard": {
+      "changed": 41,
+      "accepted": 65,
+      "refused": 7,
+      "refusals": {
+       "omission": 4,
+       "names": 1,
+       "identifiers": 2
+      }
+     },
+     "latency_ms": {
+      "p50": 414.9,
+      "p95": 1526.4,
+      "bucket_p50": {
+       "<=20": 380.1,
+       "21-60": 492.2,
+       "61-120": 1136.8,
+       ">120": 2010.6
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 33
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 20,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e64",
+    "model_file": "qwen4-q4kxl-e64-00001-of-00002.gguf",
+    "model_bytes": 8196169824,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 58,
+      "meaning": 66,
+      "joint": 55,
+      "paired_joint": 22
+     },
+     "delivered": {
+      "cleanup": 58,
+      "meaning": 72,
+      "joint": 58,
+      "paired_joint": 23
+     },
+     "guard": {
+      "changed": 38,
+      "accepted": 66,
+      "refused": 6,
+      "refusals": {
+       "omission": 3,
+       "names": 1,
+       "identifiers": 2
+      }
+     },
+     "latency_ms": {
+      "p50": 410.7,
+      "p95": 1503.7,
+      "bucket_p50": {
+       "<=20": 371.7,
+       "21-60": 488.8,
+       "61-120": 1119.2,
+       ">120": 1982.3
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 30
+     },
+     "delivered": {
+      "pass": 31
+     },
+     "guard": {
+      "changed": 20,
+      "accepted": 34,
+      "refused": 2,
+      "refusals": {
+       "identifiers": 2
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e48",
+    "model_file": "qwen4-q4kxl-e48-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 57,
+      "meaning": 68,
+      "joint": 55,
+      "paired_joint": 21
+     },
+     "delivered": {
+      "cleanup": 55,
+      "meaning": 70,
+      "joint": 55,
+      "paired_joint": 21
+     },
+     "guard": {
+      "changed": 39,
+      "accepted": 70,
+      "refused": 2,
+      "refusals": {
+       "omission": 1,
+       "identifiers": 1
+      }
+     },
+     "latency_ms": {
+      "p50": 404.5,
+      "p95": 1491.8,
+      "bucket_p50": {
+       "<=20": 374.9,
+       "21-60": 484.8,
+       "61-120": 1122.1,
+       ">120": 1958.1
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 32
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 22,
+      "accepted": 34,
+      "refused": 2,
+      "refusals": {
+       "identifiers": 2
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e32",
+    "model_file": "qwen4-q4kxl-e32-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 55,
+      "meaning": 70,
+      "joint": 55,
+      "paired_joint": 23
+     },
+     "delivered": {
+      "cleanup": 56,
+      "meaning": 71,
+      "joint": 56,
+      "paired_joint": 23
+     },
+     "guard": {
+      "changed": 40,
+      "accepted": 71,
+      "refused": 1,
+      "refusals": {
+       "names": 1
+      }
+     },
+     "latency_ms": {
+      "p50": 405.0,
+      "p95": 1488.7,
+      "bucket_p50": {
+       "<=20": 365.4,
+       "21-60": 476.4,
+       "61-120": 1114.0,
+       ">120": 1989.9
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 32
+     },
+     "delivered": {
+      "pass": 32
+     },
+     "guard": {
+      "changed": 20,
+      "accepted": 35,
+      "refused": 1,
+      "refusals": {
+       "identifiers": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e16",
+    "model_file": "qwen4-q4kxl-e16-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 32,
+      "meaning": 60,
+      "joint": 30,
+      "paired_joint": 7
+     },
+     "delivered": {
+      "cleanup": 44,
+      "meaning": 68,
+      "joint": 43,
+      "paired_joint": 9
+     },
+     "guard": {
+      "changed": 50,
+      "accepted": 46,
+      "refused": 26,
+      "refusals": {
+       "length": 13,
+       "questions": 11,
+       "names": 1,
+       "omission": 1
+      }
+     },
+     "latency_ms": {
+      "p50": 421.4,
+      "p95": 1630.5,
+      "bucket_p50": {
+       "<=20": 368.6,
+       "21-60": 506.8,
+       "61-120": 1095.6,
+       ">120": 2059.0
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 28
+     },
+     "delivered": {
+      "pass": 24
+     },
+     "guard": {
+      "changed": 20,
+      "accepted": 27,
+      "refused": 9,
+      "refusals": {
+       "length": 2,
+       "questions": 1,
+       "numbers": 2,
+       "omission": 2,
+       "novelty": 1,
+       "identifiers": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-random64",
+    "model_file": "qwen4-q4kxl-random64-00001-of-00002.gguf",
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off",
+    "dev": {
+     "raw": {
+      "cleanup": 2,
+      "meaning": 64,
+      "joint": 2,
+      "paired_joint": 0
+     },
+     "delivered": {
+      "cleanup": 36,
+      "meaning": 72,
+      "joint": 36,
+      "paired_joint": 0
+     },
+     "guard": {
+      "changed": 72,
+      "accepted": 0,
+      "refused": 72,
+      "refusals": {
+       "length": 51,
+       "format": 21
+      }
+     },
+     "latency_ms": {
+      "p50": 1188.6,
+      "p95": 2801.3,
+      "bucket_p50": {
+       "<=20": 1120.9,
+       "21-60": 1270.3,
+       "61-120": 2202.4,
+       ">120": 3502.6
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 5
+     },
+     "delivered": {
+      "pass": 13
+     },
+     "guard": {
+      "changed": 36,
+      "accepted": 0,
+      "refused": 36,
+      "refusals": {
+       "length": 22,
+       "format": 13,
+       "questions": 1
+      }
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e128-p4-simple",
+    "model_file": "qwen4-q4kxl-e128-00001-of-00002.gguf",
+    "model_bytes": 13703815264,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 63,
+      "meaning": 66,
+      "joint": 61,
+      "paired_joint": 27
+     },
+     "delivered": {
+      "cleanup": 63,
+      "meaning": 71,
+      "joint": 63,
+      "paired_joint": 27
+     },
+     "guard": {
+      "changed": 42,
+      "accepted": 66,
+      "refused": 6,
+      "refusals": {
+       "omission": 3,
+       "numbers": 1,
+       "identifiers": 2
+      }
+     },
+     "latency_ms": {
+      "p50": 238.0,
+      "p95": 621.8,
+      "bucket_p50": {
+       "<=20": 212.1,
+       "21-60": 277.8,
+       "61-120": 433.3,
+       ">120": 916.4
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 35
+     },
+     "delivered": {
+      "pass": 35
+     },
+     "guard": {
+      "changed": 22,
+      "accepted": 36,
+      "refused": 0,
+      "refusals": {}
+     }
+    }
+   },
+   {
+    "arm": "cut-q4kxl-e64-p4-simple",
+    "model_file": "qwen4-q4kxl-e64-00001-of-00002.gguf",
+    "model_bytes": 8196169824,
+    "prompt_version": "polish-1",
+    "render": "jinja",
+    "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+    "dev": {
+     "raw": {
+      "cleanup": 59,
+      "meaning": 66,
+      "joint": 57,
+      "paired_joint": 24
+     },
+     "delivered": {
+      "cleanup": 59,
+      "meaning": 71,
+      "joint": 59,
+      "paired_joint": 24
+     },
+     "guard": {
+      "changed": 41,
+      "accepted": 65,
+      "refused": 7,
+      "refusals": {
+       "length": 1,
+       "omission": 3,
+       "names": 1,
+       "identifiers": 2
+      }
+     },
+     "latency_ms": {
+      "p50": 229.6,
+      "p95": 680.2,
+      "bucket_p50": {
+       "<=20": 205.7,
+       "21-60": 264.8,
+       "61-120": 423.9,
+       ">120": 885.6
+      }
+     },
+     "deterministic": true
+    },
+    "agent36": {
+     "raw": {
+      "pass": 33
+     },
+     "delivered": {
+      "pass": 33
+     },
+     "guard": {
+      "changed": 21,
+      "accepted": 35,
+      "refused": 1,
+      "refusals": {
+       "identifiers": 1
+      }
+     }
+    }
+   }
+  ],
+  "expert_pruning_method": "experts ranked per layer by selection count x mean gate weight over 640 synthetic training pairs (87,101 token positions); routed tensors sliced byte for byte without requantization; keeping all 256 reproduces the stock file in all 911 tensors and 72 dev outputs",
+  "expert_coverage": {
+   "90%": {
+    "min": 66,
+    "median": 100.5,
+    "max": 113
+   },
+   "99%": {
+    "min": 143,
+    "median": 174.5,
+    "max": 202
+   },
+   "99.9%": {
+    "min": 182,
+    "median": 215.5,
+    "max": 237
+   }
+  },
+  "not_run": []
+ },
+ "students": {
+  "ft-q3-1.7b-full-v3": {
+   "arm": "ft-q3-1.7b-full-v3",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 2165039456,
+   "prompt_version": "ft-q3-1.7b-full-v3",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 69,
+     "joint": 63,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 64,
+     "meaning": 72,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "guard": {
+     "changed": 33,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 101.1,
+     "p95": 478.9,
+     "bucket_p50": {
+      "<=20": 89.0,
+      "21-60": 125.1,
+      "61-120": 349.9,
+      ">120": 655.6
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 20,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 376,
+    "exact_delivered": 376,
+    "changed": 458,
+    "changed_accepted": 451,
+    "refusals": {
+     "omission": 4,
+     "questions": 2,
+     "novelty": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 83,
+    "exact_delivered": 83,
+    "changed": 107,
+    "changed_accepted": 101,
+    "refusals": {
+     "questions": 5,
+     "omission": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.475,
+     "wer": 0.1102
+    },
+    "delivered": {
+     "exact": 0.4467,
+     "wer": 0.1307
+    },
+    "guard_accepted": 553
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 376,
+    "undelivered_edit": 9,
+    "ok": 135,
+    "minor": 27,
+    "harm_all_judges": 2,
+    "harm_split": 7,
+    "harm_types": {
+     "broken": 2,
+     "lost_qualifier": 2
+    }
+   },
+   "heldout": {
+    "arm": "ft-q3-1.7b-full-v3",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 51,
+     "meaning": 56,
+     "joint": 50,
+     "paired_joint": 21,
+     "cases": 60,
+     "positive_joint": 22,
+     "preservation_joint": 28
+    },
+    "delivered": {
+     "cleanup": 49,
+     "meaning": 57,
+     "joint": 48,
+     "paired_joint": 19,
+     "cases": 60,
+     "positive_joint": 20,
+     "preservation_joint": 28
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 32,
+     "accepted_changed": 28,
+     "refusals": {
+      "omission": 2,
+      "numbers": 1,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 159.9,
+     "p95": 636.8
+    }
+   },
+   "challenge": {
+    "arm": "ft-q3-1.7b-full-v3",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 110,
+     "meaning": 116,
+     "joint": 106,
+     "paired_joint": 47,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 97,
+     "meaning": 117,
+     "joint": 94,
+     "paired_joint": 35,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 57,
+     "accepted_changed": 44,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 3,
+      "numbers": 2,
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 154.1,
+     "p95": 301.6
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 340,
+    "delivered": 281,
+    "accept_share": 0.826,
+    "refusals": {
+     "omission": 32,
+     "questions": 8,
+     "negations": 6,
+     "novelty": 4,
+     "names": 4,
+     "identifiers": 4,
+     "numbers": 1
+    },
+    "multiline_out": 11,
+    "bullets_out": 8,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      10.3
+     ],
+     "you know": [
+      12.8,
+      3.7
+     ],
+     "kind of": [
+      6.8,
+      4.7
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.8
+     ],
+     "actually": [
+      0.9,
+      0.9
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.3
+     ],
+     "so": [
+      7.8,
+      5.2
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21059
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "65c558f522d360a0aa66fd1749720258eba6d1a696cbc2a1e8467c160589a643",
+    "gguf_bytes": 2165039456,
+    "prompt_sha256": "8d7cd96d485ba977af0b6483acac73cfcd11d8866a72b9f779b70b4582204bcb"
+   },
+   "training": {
+    "base": "Qwen3-1.7B",
+    "method": "full",
+    "epochs": 1,
+    "train_minutes": 16.51,
+    "valid_loss": 0.02366
+   },
+   "voiceour_bench_dev": {
+    "2-48": {
+     "p50_ms": 49.6,
+     "p95_ms": 159.3,
+     "load_ms": 197.5,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "2-96": {
+     "p50_ms": 47,
+     "p95_ms": 160.5,
+     "load_ms": 205,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "default": {
+     "p50_ms": 70.5,
+     "p95_ms": 204.6,
+     "load_ms": 201.8,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    }
+   }
+  },
+  "ft-q3-0.6b-full-v3": {
+   "arm": "ft-q3-0.6b-full-v3",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-full-v3",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 63,
+     "meaning": 69,
+     "joint": 61,
+     "paired_joint": 26
+    },
+    "delivered": {
+     "cleanup": 62,
+     "meaning": 72,
+     "joint": 62,
+     "paired_joint": 26
+    },
+    "guard": {
+     "changed": 34,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 70.1,
+     "p95": 330.0,
+     "bucket_p50": {
+      "<=20": 62.1,
+      "21-60": 85.9,
+      "61-120": 243.4,
+      ">120": 452.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 32
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 20,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 370,
+    "exact_delivered": 370,
+    "changed": 458,
+    "changed_accepted": 452,
+    "refusals": {
+     "omission": 3,
+     "numbers": 1,
+     "questions": 1,
+     "novelty": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 78,
+    "exact_delivered": 78,
+    "changed": 109,
+    "changed_accepted": 104,
+    "refusals": {
+     "questions": 4,
+     "omission": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.45,
+     "wer": 0.1282
+    },
+    "delivered": {
+     "exact": 0.4217,
+     "wer": 0.1456
+    },
+    "guard_accepted": 557
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 370,
+    "undelivered_edit": 8,
+    "minor": 42,
+    "ok": 125,
+    "harm_split": 8,
+    "harm_all_judges": 3,
+    "harm_types": {
+     "broken": 2,
+     "lost_qualifier": 2,
+     "wrong_correction": 2
+    }
+   },
+   "heldout": {
+    "arm": "ft-q3-0.6b-full-v3",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 48,
+     "meaning": 56,
+     "joint": 47,
+     "paired_joint": 20,
+     "cases": 60,
+     "positive_joint": 20,
+     "preservation_joint": 27
+    },
+    "delivered": {
+     "cleanup": 47,
+     "meaning": 56,
+     "joint": 46,
+     "paired_joint": 19,
+     "cases": 60,
+     "positive_joint": 19,
+     "preservation_joint": 27
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 29,
+     "accepted_changed": 28,
+     "refusals": {
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 107.3,
+     "p95": 428.8
+    }
+   },
+   "challenge": {
+    "arm": "ft-q3-0.6b-full-v3",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 105,
+     "meaning": 117,
+     "joint": 102,
+     "paired_joint": 43,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 95,
+     "meaning": 117,
+     "joint": 92,
+     "paired_joint": 33,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 52,
+     "accepted_changed": 42,
+     "refusals": {
+      "negations": 5,
+      "identifiers": 3,
+      "numbers": 1,
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 105.3,
+     "p95": 202.0
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 339,
+    "delivered": 285,
+    "accept_share": 0.841,
+    "refusals": {
+     "omission": 28,
+     "questions": 11,
+     "novelty": 4,
+     "identifiers": 4,
+     "names": 3,
+     "negations": 3,
+     "numbers": 1
+    },
+    "multiline_out": 10,
+    "bullets_out": 6,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      10.7
+     ],
+     "you know": [
+      12.8,
+      2.7
+     ],
+     "kind of": [
+      6.8,
+      5.2
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.7
+     ],
+     "actually": [
+      0.9,
+      1.0
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.2
+     ],
+     "so": [
+      7.8,
+      5.0
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21093
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "fe7e348aef40be13f458993827be950bfa4a724b8c09bd3f073391fb74c29c8b",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "091b2c740650f3fbab2d02465e5b0a5ed4deb96494dc798bf784dabd2ce7a092"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "full",
+    "epochs": 1,
+    "train_minutes": 10.99,
+    "valid_loss": 0.02787
+   },
+   "voiceour_bench_dev": {
+    "2-48": {
+     "p50_ms": 31.9,
+     "p95_ms": 102,
+     "load_ms": 180.1,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "2-96": {
+     "p50_ms": 30.1,
+     "p95_ms": 102.2,
+     "load_ms": 181,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "default": {
+     "p50_ms": 43.8,
+     "p95_ms": 130.2,
+     "load_ms": 195.1,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "none": {
+     "p50_ms": 64.4,
+     "p95_ms": 226.6,
+     "load_ms": 187.6,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    }
+   }
+  },
+  "ft-q3-0.6b-full-v3lc": {
+   "arm": "ft-q3-0.6b-full-v3lc",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-full-v3lc",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 68,
+     "joint": 60,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 62,
+     "meaning": 72,
+     "joint": 62,
+     "paired_joint": 26
+    },
+    "guard": {
+     "changed": 34,
+     "accepted": 68,
+     "refused": 4,
+     "refusals": {
+      "omission": 2,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 68.6,
+     "p95": 323.6,
+     "bucket_p50": {
+      "<=20": 60.7,
+      "21-60": 84.4,
+      "61-120": 237.7,
+      ">120": 440.7
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 19,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 383,
+    "exact_delivered": 383,
+    "changed": 455,
+    "changed_accepted": 446,
+    "refusals": {
+     "omission": 5,
+     "questions": 2,
+     "novelty": 1,
+     "numbers": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 78,
+    "exact_delivered": 79,
+    "changed": 109,
+    "changed_accepted": 102,
+    "refusals": {
+     "questions": 5,
+     "omission": 2
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.5283,
+     "wer": 0.096
+    },
+    "delivered": {
+     "exact": 0.4883,
+     "wer": 0.1219
+    },
+    "guard_accepted": 540
+   },
+   "judged": {
+    "rows": 556,
+    "minor": 29,
+    "exact": 383,
+    "ok": 121,
+    "harm_split": 6,
+    "undelivered_edit": 12,
+    "harm_all_judges": 5,
+    "harm_types": {
+     "broken": 6,
+     "lost_qualifier": 4
+    }
+   },
+   "heldout": {
+    "arm": "ft-q3-0.6b-full-v3lc",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 50,
+     "meaning": 55,
+     "joint": 49,
+     "paired_joint": 21,
+     "cases": 60,
+     "positive_joint": 21,
+     "preservation_joint": 28
+    },
+    "delivered": {
+     "cleanup": 48,
+     "meaning": 55,
+     "joint": 47,
+     "paired_joint": 19,
+     "cases": 60,
+     "positive_joint": 19,
+     "preservation_joint": 28
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 32,
+     "accepted_changed": 30,
+     "refusals": {
+      "numbers": 1,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 108.8,
+     "p95": 429.6
+    }
+   },
+   "challenge": {
+    "arm": "ft-q3-0.6b-full-v3lc",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 108,
+     "meaning": 116,
+     "joint": 104,
+     "paired_joint": 45,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 96,
+     "meaning": 117,
+     "joint": 93,
+     "paired_joint": 34,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 56,
+     "accepted_changed": 44,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 3,
+      "numbers": 2,
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 104.8,
+     "p95": 204.1
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 344,
+    "delivered": 283,
+    "accept_share": 0.823,
+    "refusals": {
+     "omission": 33,
+     "questions": 10,
+     "identifiers": 7,
+     "names": 4,
+     "negations": 4,
+     "novelty": 2,
+     "numbers": 1
+    },
+    "multiline_out": 17,
+    "bullets_out": 5,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      10.2
+     ],
+     "you know": [
+      12.8,
+      3.8
+     ],
+     "kind of": [
+      6.8,
+      4.7
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.7
+     ],
+     "actually": [
+      0.9,
+      1.0
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.2
+     ],
+     "so": [
+      7.8,
+      5.0
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21122
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "9c699aaedc89d3fa2924dcf821dbe13c6801b4b29c513e12a1557da17bb0e678",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "9a74f892a472a754f68002e9e5ef9637e036ed5584a23374b177216f3e125aad"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "full",
+    "epochs": 1,
+    "train_minutes": 3.6,
+    "valid_loss": 0.0282
+   },
+   "voiceour_bench_dev": {
+    "2-48": {
+     "p50_ms": 31.2,
+     "p95_ms": 100.7,
+     "load_ms": 185.1,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "default": {
+     "p50_ms": 43.7,
+     "p95_ms": 129.4,
+     "load_ms": 193,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    }
+   }
+  },
+  "ft-q3-0.6b-full-v2": {
+   "arm": "ft-q3-0.6b-full-v2",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-full-v2",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 61,
+     "meaning": 65,
+     "joint": 58,
+     "paired_joint": 24
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 71,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "guard": {
+     "changed": 37,
+     "accepted": 66,
+     "refused": 6,
+     "refusals": {
+      "omission": 4,
+      "names": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 69.8,
+     "p95": 328.5,
+     "bucket_p50": {
+      "<=20": 61.4,
+      "21-60": 84.8,
+      "61-120": 244.3,
+      ">120": 441.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 19,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 377,
+    "exact_delivered": 377,
+    "changed": 456,
+    "changed_accepted": 446,
+    "refusals": {
+     "omission": 6,
+     "questions": 2,
+     "novelty": 1,
+     "numbers": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 66,
+    "exact_delivered": 72,
+    "changed": 114,
+    "changed_accepted": 95,
+    "refusals": {
+     "omission": 11,
+     "questions": 7,
+     "novelty": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.4433,
+     "wer": 0.128
+    },
+    "delivered": {
+     "exact": 0.4183,
+     "wer": 0.1472
+    },
+    "guard_accepted": 552
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 377,
+    "undelivered_edit": 12,
+    "ok": 120,
+    "minor": 34,
+    "harm_split": 8,
+    "harm_all_judges": 5,
+    "harm_types": {
+     "broken": 4,
+     "lost_qualifier": 4,
+     "wrong_correction": 2
+    }
+   },
+   "heldout": {
+    "arm": "ft-q3-0.6b-full-v2",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 49,
+     "meaning": 55,
+     "joint": 48,
+     "paired_joint": 21,
+     "cases": 60,
+     "positive_joint": 21,
+     "preservation_joint": 27
+    },
+    "delivered": {
+     "cleanup": 48,
+     "meaning": 56,
+     "joint": 47,
+     "paired_joint": 20,
+     "cases": 60,
+     "positive_joint": 20,
+     "preservation_joint": 27
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 31,
+     "accepted_changed": 28,
+     "refusals": {
+      "omission": 2,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 111.6,
+     "p95": 444.5
+    }
+   },
+   "challenge": {
+    "arm": "ft-q3-0.6b-full-v2",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 109,
+     "meaning": 116,
+     "joint": 105,
+     "paired_joint": 46,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 96,
+     "meaning": 117,
+     "joint": 93,
+     "paired_joint": 34,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 57,
+     "accepted_changed": 44,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 3,
+      "numbers": 2,
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 107.7,
+     "p95": 209.5
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 345,
+    "delivered": 278,
+    "accept_share": 0.806,
+    "refusals": {
+     "omission": 41,
+     "questions": 13,
+     "names": 4,
+     "negations": 4,
+     "identifiers": 4,
+     "novelty": 1
+    },
+    "multiline_out": 29,
+    "bullets_out": 12,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      10.7
+     ],
+     "you know": [
+      12.8,
+      4.0
+     ],
+     "kind of": [
+      6.8,
+      4.9
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.7
+     ],
+     "actually": [
+      0.9,
+      0.9
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.5
+     ],
+     "so": [
+      7.8,
+      5.1
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21124
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "29e181d5995dc7a363dff71bd3d7a8267b33d79ff46a5a8b015ffa4a8a0bd267",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "a92c34e3eadf47af2377f5407cb3eb50871fd66a2365588e70475404993de1cc"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "full",
+    "epochs": 1,
+    "train_minutes": 4.42,
+    "valid_loss": 0.02785
+   },
+   "voiceour_bench_dev": {
+    "2-128": {
+     "p50_ms": 29.9,
+     "p95_ms": 101.8,
+     "load_ms": 190.4,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "2-48": {
+     "p50_ms": 32.2,
+     "p95_ms": 104.5,
+     "load_ms": 214.3,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "2-64": {
+     "p50_ms": 31.7,
+     "p95_ms": 110.6,
+     "load_ms": 339.6,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "2-8": {
+     "p50_ms": 61,
+     "p95_ms": 188.6,
+     "load_ms": 8107.6,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "2-96": {
+     "p50_ms": 30.2,
+     "p95_ms": 102.3,
+     "load_ms": 303,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "3-12": {
+     "p50_ms": 52.3,
+     "p95_ms": 138.7,
+     "load_ms": 401.2,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "3-48": {
+     "p50_ms": 34.1,
+     "p95_ms": 99.8,
+     "load_ms": 319.8,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "3-8": {
+     "p50_ms": 62,
+     "p95_ms": 178.4,
+     "load_ms": 377.9,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "3-96": {
+     "p50_ms": 33,
+     "p95_ms": 102,
+     "load_ms": 184.1,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "default": {
+     "p50_ms": 44.5,
+     "p95_ms": 132.6,
+     "load_ms": 353.5,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    },
+    "none": {
+     "p50_ms": 67.5,
+     "p95_ms": 243.7,
+     "load_ms": 233.4,
+     "deterministic": true,
+     "outputs_identical_to_llama_cpp": 72
+    }
+   }
+  },
+  "ft-q3-0.6b-lora-v3": {
+   "arm": "ft-q3-0.6b-lora-v3",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-lora-v3",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 68,
+     "joint": 60,
+     "paired_joint": 24
+    },
+    "delivered": {
+     "cleanup": 60,
+     "meaning": 70,
+     "joint": 60,
+     "paired_joint": 24
+    },
+    "guard": {
+     "changed": 34,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 69.7,
+     "p95": 331.5,
+     "bucket_p50": {
+      "<=20": 63.9,
+      "21-60": 87.0,
+      "61-120": 243.5,
+      ">120": 443.0
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 20,
+     "accepted": 36,
+     "refused": 0,
+     "refusals": {}
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 367,
+    "exact_delivered": 367,
+    "changed": 456,
+    "changed_accepted": 447,
+    "refusals": {
+     "omission": 7,
+     "numbers": 1,
+     "questions": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 74,
+    "exact_delivered": 75,
+    "changed": 109,
+    "changed_accepted": 102,
+    "refusals": {
+     "questions": 5,
+     "omission": 2
+    }
+   },
+   "artifact": {
+    "gguf_sha256": "b811ad15f4d35c87aa3c675d916383a60f71bb073a75eb057584e55df5f30c22",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "0776af0e96c61a345ff32bb4e0f1bcc8027f1acebf3ff9da726b17c54d21562f"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "lora",
+    "epochs": 1,
+    "train_minutes": 16.45,
+    "valid_loss": 0.02979
+   }
+  },
+  "ft-q3-0.6b-lora-v2-e1": {
+   "arm": "ft-q3-0.6b-lora-v2-e1",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-lora-v2-e1",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 62,
+     "meaning": 68,
+     "joint": 60,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 72,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "guard": {
+     "changed": 34,
+     "accepted": 68,
+     "refused": 4,
+     "refusals": {
+      "omission": 3,
+      "negations": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 69.5,
+     "p95": 328.7,
+     "bucket_p50": {
+      "<=20": 62.6,
+      "21-60": 85.3,
+      "61-120": 242.1,
+      ">120": 446.7
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 20,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 366,
+    "exact_delivered": 366,
+    "changed": 456,
+    "changed_accepted": 441,
+    "refusals": {
+     "omission": 9,
+     "questions": 2,
+     "novelty": 2,
+     "negations": 1,
+     "numbers": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 65,
+    "exact_delivered": 68,
+    "changed": 114,
+    "changed_accepted": 95,
+    "refusals": {
+     "omission": 11,
+     "questions": 8
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.4533,
+     "wer": 0.1227
+    },
+    "delivered": {
+     "exact": 0.425,
+     "wer": 0.1446
+    },
+    "guard_accepted": 551
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 366,
+    "undelivered_edit": 17,
+    "minor": 52,
+    "ok": 104,
+    "harm_split": 11,
+    "harm_all_judges": 6,
+    "harm_types": {
+     "broken": 8,
+     "lost_qualifier": 2,
+     "wrong_correction": 2
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 341,
+    "delivered": 253,
+    "accept_share": 0.742,
+    "refusals": {
+     "omission": 58,
+     "questions": 13,
+     "names": 4,
+     "negations": 4,
+     "identifiers": 4,
+     "novelty": 3,
+     "length": 2
+    },
+    "multiline_out": 5,
+    "bullets_out": 3,
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      11.6
+     ],
+     "you know": [
+      12.8,
+      4.5
+     ],
+     "kind of": [
+      6.8,
+      4.4
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      0.8
+     ],
+     "actually": [
+      0.9,
+      0.9
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      0.4
+     ],
+     "so": [
+      7.8,
+      5.2
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21143
+    ]
+   },
+   "artifact": {
+    "gguf_sha256": "31d4939de93d0e04c01c6b6e506353b779a6e8247293f5a5d1295dbfc17a7ba6",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "745bfba364733f8fb95459e4a43c442fec1f000238c746fe4f7cd9b90a9ef352"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "lora",
+    "epochs": 1,
+    "train_minutes": 6.5,
+    "valid_loss": 0.03179
+   }
+  },
+  "ft-q3-0.6b-lora-v2-e2": {
+   "arm": "ft-q3-0.6b-lora-v2-e2",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-lora-v2-e2",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 61,
+     "meaning": 68,
+     "joint": 59,
+     "paired_joint": 24
+    },
+    "delivered": {
+     "cleanup": 59,
+     "meaning": 70,
+     "joint": 59,
+     "paired_joint": 24
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 68.0,
+     "p95": 321.6,
+     "bucket_p50": {
+      "<=20": 61.8,
+      "21-60": 83.4,
+      "61-120": 234.7,
+      ">120": 430.8
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 19,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 362,
+    "exact_delivered": 362,
+    "changed": 458,
+    "changed_accepted": 447,
+    "refusals": {
+     "omission": 8,
+     "numbers": 1,
+     "novelty": 1,
+     "questions": 1
+    }
+   },
+   "artifact": {
+    "gguf_sha256": "c7ce0ee3bf84bb74f08f0aecc22c53efdbdd0c165254068eb6db36d5f77d1c10",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "a6ed904f51df6059c66c05e4a44533b8a41a0eee953652e5412813930e16441b"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "lora",
+    "epochs": 2,
+    "train_minutes": 10.37,
+    "valid_loss": 0.02871
+   }
+  },
+  "ft-q3-0.6b-lora-v2": {
+   "arm": "ft-q3-0.6b-lora-v2",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-lora-v2",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 63,
+     "meaning": 69,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 71,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "guard": {
+     "changed": 33,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 70.0,
+     "p95": 331.1,
+     "bucket_p50": {
+      "<=20": 62.8,
+      "21-60": 85.1,
+      "61-120": 245.1,
+      ">120": 444.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 19,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 360,
+    "exact_delivered": 360,
+    "changed": 459,
+    "changed_accepted": 448,
+    "refusals": {
+     "omission": 9,
+     "novelty": 1,
+     "questions": 1
+    }
+   },
+   "kanso": {
+    "raw": {
+     "exact": 0.4383,
+     "wer": 0.1294
+    },
+    "delivered": {
+     "exact": 0.4133,
+     "wer": 0.1492
+    },
+    "guard_accepted": 552
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 360,
+    "undelivered_edit": 14,
+    "minor": 35,
+    "ok": 131,
+    "harm_split": 10,
+    "harm_all_judges": 6,
+    "harm_types": {
+     "broken": 8,
+     "lost_qualifier": 2,
+     "changed_force": 2
+    }
+   },
+   "artifact": {
+    "gguf_sha256": "421db3f9e02c805cf2ab3d0912e7fc9d71509a1ce7a8c64064b0f9f02077e6ef",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "46fdaca99d160e7d923f2ced1b0c171e16c2c59b6ad0e1cb702734451d117fa0"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "lora",
+    "epochs": 3,
+    "train_minutes": 22.21,
+    "valid_loss": 0.0321
+   }
+  },
+  "ft-q3-1.7b-lora-v2": {
+   "arm": "ft-q3-1.7b-lora-v2",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 2165039456,
+   "prompt_version": "ft-q3-1.7b-lora-v2",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 60,
+     "meaning": 71,
+     "joint": 60,
+     "paired_joint": 24
+    },
+    "delivered": {
+     "cleanup": 61,
+     "meaning": 72,
+     "joint": 61,
+     "paired_joint": 25
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 71,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 106.2,
+     "p95": 489.9,
+     "bucket_p50": {
+      "<=20": 94.7,
+      "21-60": 129.1,
+      "61-120": 359.7,
+      ">120": 669.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 20,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "omission": 1
+     }
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 364,
+    "exact_delivered": 364,
+    "changed": 460,
+    "changed_accepted": 448,
+    "refusals": {
+     "omission": 8,
+     "questions": 2,
+     "novelty": 1,
+     "negations": 1
+    }
+   },
+   "contrast_test": {
+    "rows": 140,
+    "exact_raw": 71,
+    "exact_delivered": 74,
+    "changed": 112,
+    "changed_accepted": 98,
+    "refusals": {
+     "questions": 8,
+     "omission": 6
+    }
+   },
+   "artifact": {
+    "gguf_sha256": "1bafe7720551bc6baf2a52d86d2b0c109ea092168c058dbdb4b89f4130862ce3",
+    "gguf_bytes": 2165039456,
+    "prompt_sha256": "af8c02c43b5e1847f25c65471894d762f0ac0f6ec3ee8efb4823cb6b2deef35c"
+   },
+   "training": {
+    "base": "Qwen3-1.7B",
+    "method": "lora",
+    "epochs": 1,
+    "train_minutes": 9.9,
+    "valid_loss": 0.02717
+   }
+  },
+  "ft-q3-0.6b-lora-v2half": {
+   "arm": "ft-q3-0.6b-lora-v2half",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-lora-v2half",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 58,
+     "meaning": 66,
+     "joint": 57,
+     "paired_joint": 21
+    },
+    "delivered": {
+     "cleanup": 59,
+     "meaning": 69,
+     "joint": 59,
+     "paired_joint": 23
+    },
+    "guard": {
+     "changed": 36,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 3
+     }
+    },
+    "latency_ms": {
+     "p50": 67.7,
+     "p95": 320.0,
+     "bucket_p50": {
+      "<=20": 59.3,
+      "21-60": 83.9,
+      "61-120": 234.8,
+      ">120": 435.7
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 31
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 21,
+     "accepted": 34,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "novelty": 1
+     }
+    }
+   },
+   "artifact": {
+    "gguf_sha256": "a9f825f934cd521f8454f46ab86b903f36f6e809513f1014285d2ee5603446d4",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "18d35e3410ed8effb5d444c847ff9b8dcd86704c087bbfe1c19fe1619f218699"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "lora",
+    "epochs": 1,
+    "train_minutes": 1.34,
+    "valid_loss": 0.0345
+   }
+  },
+  "ft-q3-0.6b-lora-w2only": {
+   "arm": "ft-q3-0.6b-lora-w2only",
+   "model_file": "model-q8.gguf",
+   "model_bytes": 804753760,
+   "prompt_version": "ft-q3-0.6b-lora-w2only",
+   "render": "chatml",
+   "server_args": "",
+   "dev": {
+    "raw": {
+     "cleanup": 58,
+     "meaning": 69,
+     "joint": 56,
+     "paired_joint": 21
+    },
+    "delivered": {
+     "cleanup": 56,
+     "meaning": 71,
+     "joint": 56,
+     "paired_joint": 21
+    },
+    "guard": {
+     "changed": 34,
+     "accepted": 69,
+     "refused": 3,
+     "refusals": {
+      "omission": 2,
+      "novelty": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 68.9,
+     "p95": 328.2,
+     "bucket_p50": {
+      "<=20": 61.1,
+      "21-60": 85.6,
+      "61-120": 237.6,
+      ">120": 456.5
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 30
+    },
+    "delivered": {
+     "pass": 31
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 33,
+     "refused": 3,
+     "refusals": {
+      "omission": 1,
+      "negations": 1,
+      "novelty": 1
+     }
+    }
+   },
+   "artifact": {
+    "gguf_sha256": "bfc0f0dbc01fc87fefdcc1fd489bcf41d2428a0ffc22ec6f6e43a533969f0420",
+    "gguf_bytes": 804753760,
+    "prompt_sha256": "9e19c3b801dae5c1239172dac06311f632d21f369926312af1e63b15fb06cd9d"
+   },
+   "training": {
+    "base": "Qwen3-0.6B",
+    "method": "lora",
+    "epochs": 1,
+    "train_minutes": 1.19,
+    "valid_loss": 0.03599
+   }
+  }
+ },
+ "finalists": {
+  "gemma4-e4b-p4": {
+   "arm": "stk-gemma4-e4b-p4-ngram-lat",
+   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+   "model_bytes": 8192953472,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 65,
+     "meaning": 70,
+     "joint": 64,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 65,
+     "meaning": 72,
+     "joint": 65,
+     "paired_joint": 29
+    },
+    "guard": {
+     "changed": 35,
+     "accepted": 70,
+     "refused": 2,
+     "refusals": {
+      "omission": 1,
+      "names": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 115.7,
+     "p95": 338.3,
+     "bucket_p50": {
+      "<=20": 103.1,
+      "21-60": 130.2,
+      "61-120": 211.3,
+      ">120": 499.3
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 35
+    },
+    "delivered": {
+     "pass": 34
+    },
+    "guard": {
+     "changed": 24,
+     "accepted": 35,
+     "refused": 1,
+     "refusals": {
+      "novelty": 1
+     }
+    }
+   },
+   "configuration_arm": "stk-gemma4-e4b-p4-ngram-lat",
+   "heldout": {
+    "arm": "fin-gemma4-e4b-p4",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 51,
+     "meaning": 59,
+     "joint": 51,
+     "paired_joint": 21,
+     "cases": 60,
+     "positive_joint": 22,
+     "preservation_joint": 29
+    },
+    "delivered": {
+     "cleanup": 48,
+     "meaning": 60,
+     "joint": 48,
+     "paired_joint": 18,
+     "cases": 60,
+     "positive_joint": 19,
+     "preservation_joint": 29
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 31,
+     "accepted_changed": 26,
+     "refusals": {
+      "omission": 4,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 148.9,
+     "p95": 425.0
+    }
+   },
+   "challenge": {
+    "arm": "fin-gemma4-e4b-p4",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 115,
+     "meaning": 115,
+     "joint": 110,
+     "paired_joint": 51,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 102,
+     "meaning": 115,
+     "joint": 97,
+     "paired_joint": 38,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 66,
+     "accepted_changed": 53,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 2,
+      "numbers": 2,
+      "omission": 2,
+      "novelty": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 134.5,
+     "p95": 247.8
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 357,
+    "delivered": 205,
+    "accept_share": 0.574,
+    "refusals": {
+     "omission": 84,
+     "questions": 21,
+     "novelty": 18,
+     "identifiers": 14,
+     "names": 6,
+     "negations": 6,
+     "numbers": 3
+    },
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      17.3
+     ],
+     "you know": [
+      12.8,
+      7.6
+     ],
+     "kind of": [
+      6.8,
+      6.1
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      2.0
+     ],
+     "actually": [
+      0.9,
+      0.9
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      1.2
+     ],
+     "so": [
+      7.8,
+      6.0
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21500
+    ]
+   },
+   "judged": {
+    "rows": 556,
+    "minor": 63,
+    "exact": 263,
+    "undelivered_edit": 50,
+    "ok": 168,
+    "harm_split": 6,
+    "harm_all_judges": 6,
+    "harm_types": {
+     "lost_qualifier": 8,
+     "changed_word": 2,
+     "wrong_correction": 2
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 262,
+    "exact_delivered": 263,
+    "changed": 459,
+    "changed_accepted": 412,
+    "refusals": {
+     "omission": 31,
+     "numbers": 6,
+     "questions": 3,
+     "negations": 3,
+     "novelty": 3,
+     "identifiers": 1
+    }
+   }
+  },
+  "qwen4-ud-q4_k_xl": {
+   "arm": "stk-qwen4-q4kxl-p4-simple-lat",
+   "model_file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+   "model_bytes": 24719106144,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 64,
+     "meaning": 68,
+     "joint": 62,
+     "paired_joint": 28
+    },
+    "delivered": {
+     "cleanup": 63,
+     "meaning": 72,
+     "joint": 63,
+     "paired_joint": 28
+    },
+    "guard": {
+     "changed": 40,
+     "accepted": 67,
+     "refused": 5,
+     "refusals": {
+      "omission": 5
+     }
+    },
+    "latency_ms": {
+     "p50": 231.9,
+     "p95": 582.1,
+     "bucket_p50": {
+      "<=20": 211.1,
+      "21-60": 255.8,
+      "61-120": 428.6,
+      ">120": 871.6
+     }
+    },
+    "deterministic": true
+   },
+   "configuration_arm": "stk-qwen4-q4kxl-p4-simple-lat",
+   "heldout": {
+    "arm": "fin-qwen4-stock",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 45,
+     "meaning": 53,
+     "joint": 44,
+     "paired_joint": 17,
+     "cases": 60,
+     "positive_joint": 23,
+     "preservation_joint": 21
+    },
+    "delivered": {
+     "cleanup": 41,
+     "meaning": 55,
+     "joint": 40,
+     "paired_joint": 14,
+     "cases": 60,
+     "positive_joint": 18,
+     "preservation_joint": 22
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 38,
+     "accepted_changed": 29,
+     "refusals": {
+      "omission": 4,
+      "numbers": 2,
+      "questions": 2,
+      "negations": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 285.0,
+     "p95": 708.2
+    }
+   },
+   "challenge": {
+    "arm": "fin-qwen4-stock",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 112,
+     "meaning": 116,
+     "joint": 109,
+     "paired_joint": 50,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 99,
+     "meaning": 116,
+     "joint": 96,
+     "paired_joint": 37,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 59,
+     "accepted_changed": 46,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 2,
+      "numbers": 2,
+      "omission": 2,
+      "novelty": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 257.3,
+     "p95": 347.8
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 357,
+    "delivered": 205,
+    "accept_share": 0.574,
+    "refusals": {
+     "omission": 96,
+     "questions": 15,
+     "novelty": 13,
+     "identifiers": 13,
+     "negations": 8,
+     "names": 4,
+     "numbers": 3
+    },
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      14.7
+     ],
+     "you know": [
+      12.8,
+      7.0
+     ],
+     "kind of": [
+      6.8,
+      5.7
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      1.6
+     ],
+     "actually": [
+      0.9,
+      0.9
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      1.1
+     ],
+     "so": [
+      7.8,
+      5.9
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21388
+    ]
+   }
+  },
+  "qwen4-128-experts": {
+   "arm": "cut-q4kxl-e128-p4-simple",
+   "model_file": "qwen4-q4kxl-e128-00001-of-00002.gguf",
+   "model_bytes": 13703815264,
+   "prompt_version": "polish-1",
+   "render": "jinja",
+   "server_args": "--reasoning off --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8",
+   "dev": {
+    "raw": {
+     "cleanup": 63,
+     "meaning": 66,
+     "joint": 61,
+     "paired_joint": 27
+    },
+    "delivered": {
+     "cleanup": 63,
+     "meaning": 71,
+     "joint": 63,
+     "paired_joint": 27
+    },
+    "guard": {
+     "changed": 42,
+     "accepted": 66,
+     "refused": 6,
+     "refusals": {
+      "omission": 3,
+      "numbers": 1,
+      "identifiers": 2
+     }
+    },
+    "latency_ms": {
+     "p50": 238.0,
+     "p95": 621.8,
+     "bucket_p50": {
+      "<=20": 212.1,
+      "21-60": 277.8,
+      "61-120": 433.3,
+      ">120": 916.4
+     }
+    },
+    "deterministic": true
+   },
+   "agent36": {
+    "raw": {
+     "pass": 35
+    },
+    "delivered": {
+     "pass": 35
+    },
+    "guard": {
+     "changed": 22,
+     "accepted": 36,
+     "refused": 0,
+     "refusals": {}
+    }
+   },
+   "configuration_arm": "cut-q4kxl-e128-p4-simple",
+   "heldout": {
+    "arm": "fin-qwen4-e128",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 42,
+     "meaning": 53,
+     "joint": 41,
+     "paired_joint": 14,
+     "cases": 60,
+     "positive_joint": 22,
+     "preservation_joint": 19
+    },
+    "delivered": {
+     "cleanup": 38,
+     "meaning": 55,
+     "joint": 37,
+     "paired_joint": 11,
+     "cases": 60,
+     "positive_joint": 17,
+     "preservation_joint": 20
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 41,
+     "accepted_changed": 32,
+     "refusals": {
+      "omission": 4,
+      "numbers": 2,
+      "questions": 2,
+      "negations": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 288.0,
+     "p95": 699.6
+    }
+   },
+   "challenge": {
+    "arm": "fin-qwen4-e128",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 114,
+     "meaning": 114,
+     "joint": 108,
+     "paired_joint": 49,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 100,
+     "meaning": 116,
+     "joint": 96,
+     "paired_joint": 38,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 63,
+     "accepted_changed": 48,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 3,
+      "omission": 3,
+      "numbers": 2,
+      "novelty": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 258.8,
+     "p95": 371.4
+    }
+   },
+   "owner_dictations": {
+    "rows": 427,
+    "changed": 366,
+    "delivered": 212,
+    "accept_share": 0.579,
+    "refusals": {
+     "omission": 89,
+     "identifiers": 20,
+     "novelty": 17,
+     "questions": 14,
+     "negations": 7,
+     "names": 4,
+     "numbers": 3
+    },
+    "filler_per_1000w_in_vs_delivered": {
+     "like": [
+      23.2,
+      15.3
+     ],
+     "you know": [
+      12.8,
+      7.6
+     ],
+     "kind of": [
+      6.8,
+      5.6
+     ],
+     "sort of": [
+      0.1,
+      0.1
+     ],
+     "i mean": [
+      0.0,
+      0.0
+     ],
+     "basically": [
+      3.0,
+      1.7
+     ],
+     "actually": [
+      0.9,
+      0.9
+     ],
+     "um": [
+      0.0,
+      0.0
+     ],
+     "uh": [
+      0.0,
+      0.0
+     ],
+     "okay": [
+      2.8,
+      1.1
+     ],
+     "so": [
+      7.8,
+      6.2
+     ]
+    },
+    "words_in_vs_delivered": [
+     22312,
+     21442
+    ]
+   },
+   "judged": {
+    "rows": 556,
+    "exact": 289,
+    "undelivered_edit": 44,
+    "ok": 141,
+    "minor": 75,
+    "harm_split": 4,
+    "harm_all_judges": 3,
+    "harm_types": {
+     "broken": 3,
+     "lost_qualifier": 2,
+     "other": 1
+    }
+   },
+   "authored_test": {
+    "rows": 556,
+    "exact_raw": 289,
+    "exact_delivered": 289,
+    "changed": 460,
+    "changed_accepted": 419,
+    "refusals": {
+     "omission": 28,
+     "novelty": 4,
+     "negations": 3,
+     "numbers": 2,
+     "identifiers": 2,
+     "questions": 1,
+     "length": 1
+    }
+   }
+  }
+ },
+ "references_rescored": {
+  "ref-q3-14b-inhouse": {
+   "heldout": {
+    "arm": "ref-q3-14b-inhouse",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 43,
+     "meaning": 54,
+     "joint": 42,
+     "paired_joint": 15,
+     "cases": 60,
+     "positive_joint": 15,
+     "preservation_joint": 27
+    },
+    "delivered": {
+     "cleanup": 42,
+     "meaning": 56,
+     "joint": 41,
+     "paired_joint": 14,
+     "cases": 60,
+     "positive_joint": 14,
+     "preservation_joint": 27
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 27,
+     "accepted_changed": 24,
+     "refusals": {
+      "omission": 2,
+      "numbers": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 424.1,
+     "p95": 1260
+    }
+   },
+   "challenge": {
+    "arm": "ref-q3-14b-inhouse",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 110,
+     "meaning": 117,
+     "joint": 107,
+     "paired_joint": 48,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 98,
+     "meaning": 117,
+     "joint": 95,
+     "paired_joint": 36,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 61,
+     "accepted_changed": 46,
+     "refusals": {
+      "negations": 6,
+      "identifiers": 3,
+      "omission": 3,
+      "numbers": 2,
+      "novelty": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 408,
+     "p95": 557.2
+    }
+   }
+  },
+  "ref-q3-4b-inhouse": {
+   "heldout": {
+    "arm": "ref-q3-4b-inhouse",
+    "set": "heldout",
+    "raw": {
+     "cleanup": 44,
+     "meaning": 51,
+     "joint": 42,
+     "paired_joint": 16,
+     "cases": 60,
+     "positive_joint": 18,
+     "preservation_joint": 24
+    },
+    "delivered": {
+     "cleanup": 44,
+     "meaning": 57,
+     "joint": 43,
+     "paired_joint": 14,
+     "cases": 60,
+     "positive_joint": 16,
+     "preservation_joint": 27
+    },
+    "guard": {
+     "rows": 60,
+     "changed": 36,
+     "accepted_changed": 26,
+     "refusals": {
+      "omission": 7,
+      "length": 1,
+      "identifiers": 1,
+      "questions": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 215.8,
+     "p95": 635.5
+    }
+   },
+   "challenge": {
+    "arm": "ref-q3-4b-inhouse",
+    "set": "challenge",
+    "raw": {
+     "cleanup": 107,
+     "meaning": 112,
+     "joint": 101,
+     "paired_joint": 41,
+     "cases": 120
+    },
+    "delivered": {
+     "cleanup": 98,
+     "meaning": 117,
+     "joint": 95,
+     "paired_joint": 35,
+     "cases": 120
+    },
+    "guard": {
+     "rows": 120,
+     "changed": 80,
+     "accepted_changed": 64,
+     "refusals": {
+      "negations": 6,
+      "omission": 5,
+      "numbers": 4,
+      "novelty": 1
+     }
+    },
+    "latency_ms": {
+     "p50": 205.5,
+     "p95": 454.1
+    }
+   }
+  }
+ },
+ "training_recipe": "MLX; chat rendering with the system line 'Polish the dictation.', an empty thinking block and loss on the answer and end-of-turn token; one epoch, Adam, 3% warm-up, cosine decay to 10%; LoRA rank 32 on all block linears at 2e-4 or all weights at 2e-5; llama.cpp converter and Q8_0",
+ "in_house_note": "voiceour_bench_dev entries are `voiceour-bench polish --chat <prompt> --model <gguf> --ctx 4096 --reps 3` runs; the key is the draft setting (default = n2-m24, none, or n-m)",
+ "training_data": {
+  "method": "synthetic pairs written by worker agents (GPT-6.3 for 93 topic files, Claude Sonnet 5.5 for 83) against three lab specifications, with the guard and overlap checks run on every pair during authoring; no owner dictation and no teacher-model output",
+  "files": {
+   "wave1": 80,
+   "wave2": 60,
+   "wave3": 36,
+   "wave3_used": 35
+  },
+  "v2": {
+   "files": 140,
+   "rows_authored": 8970,
+   "train": 8103,
+   "train_after_dev_screen": 8062,
+   "valid": 280,
+   "test": 560,
+   "test_scored": 556
+  },
+  "v3": {
+   "files": 175,
+   "rows_authored": 11201,
+   "rows_accepted": 11188,
+   "dropped_sealed_overlap": 29,
+   "train": 10109,
+   "train_after_dev_screen": 10062,
+   "valid": 350,
+   "test": 700,
+   "contrast_test": 140
+  },
+  "style_per_1000_words_real_wave1_wave2": {
+   "like": [
+    23.3,
+    14.3,
+    20.3
+   ],
+   "you know": [
+    12.9,
+    7.2,
+    10.7
+   ]
+  },
+  "label_audit_324_pairs": {
+   "sonnet": {
+    "ok": 314,
+    "minor": 9,
+    "harm": 1
+   },
+   "gpt": {
+    "ok": 215,
+    "minor": 56,
+    "harm": 53,
+    "harm_lost_qualifier": 51
+   },
+   "harm_for_both_judges": 0
+  },
+  "provenance_note": "the pairs were written by commercial models through subscriptions; check the providers' terms before publishing the data or a model trained on it"
+ },
+ "guard": {
+  "changes": "three changes on 2026-12-13 with replay evidence in docs/benchmarks.md (Polish guard changes)",
+  "mutation_test": {
+   "references": 11159,
+   "mutants": 50333,
+   "accepted_share_by_mutation": {
+    "change_number": 0.0,
+    "drop_content_word": 0.1284,
+    "drop_contracted_negation": 0.0425,
+    "drop_hedge": 0.0892,
+    "drop_last_sentence": 0.0021,
+    "drop_leading_condition": 0.0155,
+    "drop_list_item": 0.0184,
+    "drop_negation": 0.0317,
+    "drop_paragraph": 0.0,
+    "drop_repeated_content_word": 0.9456,
+    "drop_sentence": 0.0046,
+    "drop_trailing_clause": 0.0067,
+    "question_to_statement": 0.2089,
+    "replace_word_with_other_source_word": 0.1195,
+    "swap_names": 0.9525
+   }
+  },
+  "rejected_rules": {
+   "far_duplicate_drop_w25": {
+    "references_refused": 26,
+    "of": 8943,
+    "owner_student_deliveries_refused": 1,
+    "of_deliveries": 254
+   },
+   "literal_like_between_be_and_determiner": {
+    "references_refused": 350,
+    "of": 11159,
+    "confirmed_harms_caught": 2
+   }
+  }
+ },
+ "judged_review": {
+  "method": "delivered rewrites on the authored test that differ from the reference, judged blind against the input by GPT-6.3 and Claude Sonnet 5.5 as ok, minor or harm; 'harm_all_judges' needs both",
+  "rows": 556
+ },
+ "limits": [
+  "one Mac, one seed, one pass per quality arm",
+  "all sets except Kanso and the owner counts are synthetic; the authored and contrast tests share authors with the training data",
+  "judges are models; no human rating of owner dictations",
+  "the guard is heuristic",
+  "students trained on English recognizer text with punctuation"
+ ]
+}

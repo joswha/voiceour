@@ -789,3 +789,47 @@ anywhere in the 12 tokens before the cue. A Qwen3-0.6B model fine-tuned on the s
 of 560 held-back pairs, and two blind model judges marked both harmful; the narrowed window refuses both and moves
 no other verdict on those 560 outputs. Its cost is six synthetic pairs whose article already stands inside the
 retracted phrase (“half a core, no wait, a quarter core”) and one delivered rewrite of the 14B run.
+
+## Polish model screen and student — 2026-12-13
+
+Newer models for the [polish seam](text-pipeline.md#polish) on the same Mac. Screening ran on upstream llama.cpp
+v1.1.1 behind a lab harness that reproduces all 216 frozen `voiceour-bench polish` outputs of the two Qwen3 arms;
+the students also ran in `voiceour-bench polish`. Sets and scores as in the
+[prototype section](#local-polish-prototype--2026-12-12), with the guard at this commit. Held-out and challenge ran
+once per frozen arm; the two reference rows are the frozen outputs of 2026-12-12, rescored.
+
+| arm | dev delivered | held-out delivered | challenge delivered | agent36 delivered | owner rewrites delivered | dev p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-14B Q8_0 + `polish-1` (reference) | 61/72/61/25 | 42/56/41/14 | 98/117/95/36 | 31/36 | 216 | 340 / 1,201 |
+| Qwen3-4B-Instruct-2507 Q8_0 + its `polish-1` file (reference) | 59/71/58/23 | 44/57/43/14 | 98/117/95/35 | 32/36 | 175 | 164 / 555 |
+| Gemma 4 E4B Q8_0, 4B prompt † | 65/72/65/29 | 48/60/48/18 | 102/115/97/38 | 34/36 | 205 | 116 / 338 |
+| Qwen4-35B-A3B UD-Q4_K_XL, 4B prompt † | 63/72/63/28 | 41/55/40/14 | 99/116/96/37 | 33/36 | 205 | 232 / 582 |
+| Qwen4 with 128 of 256 experts per layer † | 63/71/63/27 | 38/55/37/11 | 100/116/96/38 | 35/36 | 212 | 238 / 622 |
+| Qwen3-1.7B student Q8_0 + `polish-s1` | 64/72/64/28 | 49/57/48/19 | 97/117/94/35 | 31/36 | 281 | 70.5 / 204.6 |
+| Qwen3-0.6B student Q8_0 + `polish-s1` | 62/72/62/26 | 47/56/46/19 | 95/117/92/33 | 31/36 | 285 | 43.8 / 130.2 |
+
+† llama.cpp with short n-gram drafts (Qwen4 also with a primed prefix); the sidecar cannot load these models. The
+other rows are `voiceour-bench polish` with its default drafts.
+
+- **Students.** Full fine-tunes of Qwen3 on about 10,000 synthetic pairs that worker agents wrote with the guard in
+  the loop: one epoch, minutes of training. They load through `VOICEOUR_POLISH_MODEL` with
+  [`polish-s1-q3-student.json`](../bench/polish/prompts/polish-s1-q3-student.json) and reproduce their llama.cpp
+  outputs in the in-house runner. With 48-token drafts they take 49.6/159.3 ms and 31.9/102 ms.
+- **Judged review.** On 556 held-back synthetic pairs, two model judges confirmed a harm in 2 deliveries of the
+  1.7B student and 3 of the 0.6B, against 5 for the Qwen3-14B, 3 for the 4B and 6 for Gemma 4 E4B. Exact matches
+  with the reference: 376 and 370 against 202, 202 and 263.
+- **Owner dictations.** Counts only. The guard accepts 83–84% of the students' rewrites, 74% of the 14B's and 57–58%
+  of Gemma's and Qwen4's. “Like” per 1,000 delivered words: 10.3–10.7 for the students, 16.2 for the 14B, 23.2 in
+  the input.
+- **Qwen4.** From Q8_0 down to IQ1_S, dev delivered joint moves from 65 to 62. Six of eight active experts score
+  64, four score 54; a zeroed n-gram table scores 48. Pruning by routing usage holds the development sets at half
+  the experts and fails held-out; 64 experts chosen at random produce runaway text.
+- **Speculation.** Upstream `ngram-simple` drafts (n 3, m 8) halve p50 on llama.cpp with identical outputs:
+  Qwen3-14B 494 → 241 ms, Qwen3-4B 208 → 112 ms.
+- **Specialists.** Muesli, Utter, S1-mini and cleanup-1 score 35–45 delivered joint on dev.
+- **Limits.** One Mac, one seed, synthetic sets, model judges, no human rating and no live dictation. The owner
+  counts measure delivery, not correctness.
+
+The [research record](../research/polish-students-2026-12-13.md) has the screen tables, the Qwen4 cuts, the data
+method, the student ladder, the judged review and the guard mutation test.
+[Results](../benchmarks/results/20261213-polish-models.json) carry pins and counts.
