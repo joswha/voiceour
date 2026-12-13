@@ -17,7 +17,7 @@
   "power": "AC; every model run held /tmp/voiceour-gpu.lock"
  },
  "pins": {
-  "base_git": "d6993ebb53fd41b968a71f9eed3a1125ce736fdb",
+  "base_git": "aba9f12c8ffc54836a2000a766c2750b44367634",
   "llama_cpp": {
    "tag": "v1.1.1",
    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
@@ -7427,6 +7427,29 @@
      "p95": 454.1
     }
    }
+  }
+ },
+ "student_latency_llama_cpp_dev_ms": {
+  "note": "three passes, p50/p95, plain and with --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 8; outputs identical to the scored arm on 72/72 cases",
+  "ft-q3-0.6b-full-v3lc": {
+   "plain": [
+    60.3,
+    310.9
+   ],
+   "ngram_simple_n3_m8": [
+    25.3,
+    80.1
+   ]
+  },
+  "ft-q3-1.7b-full-v3": {
+   "plain": [
+    90.6,
+    466.9
+   ],
+   "ngram_simple_n3_m8": [
+    38.5,
+    119.4
+   ]
   }
  },
  "training_recipe": "MLX; chat rendering with the system line 'Polish the dictation.', an empty thinking block and loss on the answer and end-of-turn token; one epoch, Adam, 3% warm-up, cosine decay to 10%; LoRA rank 32 on all block linears at 2e-4 or all weights at 2e-5; llama.cpp converter and Q8_0",

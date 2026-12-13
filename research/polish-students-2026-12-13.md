@@ -207,7 +207,8 @@ training minutes count optimizer steps and rise when other jobs share the GPU.
   drafts: 43.8/130.2 ms for the 0.6B (`v3`) and 70.5/204.6 ms for the 1.7B, deterministic, load about 200 ms, peak
   footprint 344 MB for the 0.6B. Longer drafts suit a model that copies most of its input: n2-m48 gives 31.9/102 ms
   and 49.6/159.3 ms, n2-m96 30.1/102 ms and 47/160.5 ms; without drafts the 0.6B takes 64.4/226.6 ms. Outputs are
-  identical in every setting.
+  identical in every setting. On llama.cpp, short n-gram drafts take the raw-style 0.6B from 60.3/310.9 to
+  25.3/80.1 ms and the 1.7B from 90.6/466.9 to 38.5/119.4 ms, also with identical outputs.
 - **Files.** `~/polish-lab/q4/final/` holds the Q8_0 GGUFs with checksums: `voiceour-polish-1.7b-v3-q8_0.gguf`
   (sha256 `65c558f5…`), `voiceour-polish-0.6b-v3-q8_0.gguf` (`fe7e348a…`), the raw-style variant
   `voiceour-polish-0.6b-v3lc-q8_0.gguf` (`9c699aae…`) and `voiceour-polish-0.6b-v2-q8_0.gguf` (`29e181d5…`). All use
