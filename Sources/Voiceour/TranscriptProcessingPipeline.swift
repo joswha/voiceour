@@ -150,7 +150,7 @@ extension DictationCoordinator {
         }
     }
 
-    /// Only cancellation can abort delivery. A refusal or failure records why the
+    /// Only cancellation can abort delivery. A refusal the repair cannot rescue, or a failure, records why the
     /// deterministic text won, never the rejected candidate or a raw error message.
     private func requestPolish(
         _ source: String, using polisher: any TranscriptPolishing, activeTerms: [ProtectedTerm]
@@ -178,20 +178,29 @@ extension DictationCoordinator {
             return (source, PolishRecord(outcome: .failed, failure: failure, ms: elapsedMs()))
         }
 
-        // The guard is pure text work whose cost grows with the dictation; it stays off the
+        // The guard and the repair are pure text work whose cost grows with the dictation; they stay off the
         // main actor so a long transcript cannot stall the UI or Escape.
         let output = candidate.text
         let surfaces = activeTerms.map(\.canonical)
-        let refusal = await Task.detached(priority: .userInitiated) {
-            PolishGuard.refusal(source: source, output: output, protectedSurfaces: surfaces)
+        let decision = await Task.detached(priority: .userInitiated) {
+            let refusal = PolishGuard.refusal(source: source, output: output, protectedSurfaces: surfaces)
+            // A refused rewrite can still be delivered once the edits the guard objects to are put back.
+            let repaired = refusal.flatMap { _ in
+                PolishRepair.repaired(source: source, output: output, protectedSurfaces: surfaces)?.text
+            }
+            return (refusal: refusal, repaired: repaired)
         }.value
-        let outcome: PolishRecord.Outcome =
-            refusal != nil ? .refused : (candidate.text == source ? .unchanged : .applied)
+        let outcome: PolishRecord.Outcome
+        if decision.refusal == nil {
+            outcome = output == source ? .unchanged : .applied
+        } else {
+            outcome = decision.repaired == nil ? .refused : .applied
+        }
         let record = PolishRecord(
-            outcome: outcome, refusal: refusal, model: candidate.model, promptVersion: candidate.promptVersion,
-            ms: elapsedMs(), source: outcome == .applied ? source : nil
+            outcome: outcome, refusal: decision.refusal, model: candidate.model, promptVersion: candidate.promptVersion,
+            ms: elapsedMs(), source: outcome == .applied ? source : nil, repaired: decision.repaired.map { _ in true }
         )
-        return (outcome == .applied ? candidate.text : source, record)
+        return (outcome == .applied ? decision.repaired ?? output : source, record)
     }
 
     func processStop(generation: AsyncGenerationGate.Token, stopReleaseStarted: Date) async {

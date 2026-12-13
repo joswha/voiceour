@@ -594,6 +594,46 @@ struct DictationCoordinatorTests {
         #expect(record.failure == nil)
     }
 
+    private static let printerSource =
+        "So the printer on the second floor is jammed again. Can you basically ask facilities to look at it before "
+        + "the meeting"
+
+    @Test func aRefusedRewriteWithOneBadEditIsDeliveredRepaired() async throws {
+        let candidate =
+            "The printer on the second floor is jammed again. Can you ask facilities to look at it before the meeting "
+            + "tomorrow?"
+        let repaired =
+            "The printer on the second floor is jammed again. Can you basically ask facilities to look at it before "
+            + "the meeting"
+        let result = try await processTranscript(
+            Self.printerSource, glossary: [], polisher: ScriptedPolisher(.success(candidate)))
+        #expect(result.insertedText == repaired)
+        #expect(result.text == repaired)
+        #expect(result.session.text == repaired)
+        let record = try #require(result.session.polish)
+        #expect(record.outcome == .applied)
+        #expect(record.refusal == .novelty)
+        #expect(record.repaired == true)
+        #expect(record.source == Self.printerSource)
+        #expect(record.model == "local.gguf")
+        #expect(record.failure == nil)
+    }
+
+    @Test func aRefusedRewriteWhoseRepairGivesBackTheSourceDeliversTheSource() async throws {
+        let candidate =
+            "So the printer on the third floor is jammed again. Can you basically ask facilities to look at it before "
+            + "the meeting"
+        let result = try await processTranscript(
+            Self.printerSource, glossary: [], polisher: ScriptedPolisher(.success(candidate)))
+        #expect(result.insertedText == Self.printerSource)
+        #expect(result.session.text == Self.printerSource)
+        let record = try #require(result.session.polish)
+        #expect(record.outcome == .refused)
+        #expect(record.refusal == .novelty)
+        #expect(record.repaired == nil)
+        #expect(record.source == nil)
+    }
+
     @Test(arguments: [
         (SidecarASRClientError.unexpectedMessage("unexpected reply"), "error"),
         (.timeout, "timeout"),

@@ -48,13 +48,14 @@ public enum PolishPolicy: Sendable {
 /// What polish did to one delivered dictation; stored on its History row with default camelCase keys.
 public struct PolishRecord: Codable, Equatable, Sendable {
     /// A completed request can change the text, leave it alone or fail the guard. A failed request has no candidate.
+    /// A refused candidate that `PolishRepair` rescues is `applied`, with `repaired` set.
     public enum Outcome: String, Codable, Sendable {
         case applied, unchanged, refused, failed
     }
 
     /// How the polish attempt ended.
     public var outcome: Outcome
-    /// The guard's first objection, only for a refused candidate.
+    /// The guard's first objection to the candidate: for a refused candidate, and for a repaired one.
     public var refusal: PolishGuard.Refusal?
     /// The failure category ("timeout", "unavailable" or "error"), only when the request failed.
     public var failure: String?
@@ -66,6 +67,8 @@ public struct PolishRecord: Codable, Equatable, Sendable {
     public var ms: Int?
     /// The deterministic text before polish, only when the rewrite was applied.
     public var source: String?
+    /// True only when the guard refused the candidate and the applied text is its accepted repair; nil otherwise.
+    public var repaired: Bool?
 
     /// Records the outcome and the fields available for that outcome.
     public init(
@@ -75,7 +78,8 @@ public struct PolishRecord: Codable, Equatable, Sendable {
         model: String? = nil,
         promptVersion: String? = nil,
         ms: Int? = nil,
-        source: String? = nil
+        source: String? = nil,
+        repaired: Bool? = nil
     ) {
         self.outcome = outcome
         self.refusal = refusal
@@ -84,5 +88,6 @@ public struct PolishRecord: Codable, Equatable, Sendable {
         self.promptVersion = promptVersion
         self.ms = ms
         self.source = source
+        self.repaired = repaired
     }
 }

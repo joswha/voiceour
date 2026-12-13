@@ -34,6 +34,7 @@ struct TranscriptPolishTests {
 
     @Test(arguments: [
         PolishRecord(outcome: .applied, model: "local", promptVersion: "brief", ms: 17, source: "So, bake it."),
+        PolishRecord(outcome: .applied, refusal: .novelty, ms: 30, source: "So, bake it today.", repaired: true),
         PolishRecord(outcome: .unchanged),
         PolishRecord(outcome: .refused, refusal: .identifiers, model: "small", ms: 45),
         PolishRecord(outcome: .failed, failure: "timeout", ms: 5_000),
@@ -47,6 +48,7 @@ struct TranscriptPolishTests {
         let fields = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         #expect(fields["promptVersion"] as? String == record.promptVersion)
         #expect(fields["refusal"] as? String == record.refusal?.rawValue)
+        #expect(fields["repaired"] as? Bool == record.repaired)
         #expect(fields.keys.contains("source") == (record.outcome == .applied))
     }
 
