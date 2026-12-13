@@ -216,12 +216,13 @@ training minutes count optimizer steps and rise when other jobs share the GPU.
   and 49.6/159.3 ms, n2-m96 30.1/102 ms and 47/160.5 ms; without drafts the 0.6B takes 64.4/226.6 ms. Outputs are
   identical in every setting. On llama.cpp, short n-gram drafts take the raw-style 0.6B from 60.3/310.9 to
   25.3/80.1 ms and the 1.7B from 90.6/466.9 to 38.5/119.4 ms, also with identical outputs.
-- **Files.** `~/polish-lab/q4/final/` holds the Q8_0 GGUFs with checksums: `voiceour-polish-1.7b-v3-q8_0.gguf`
-  (sha256 `65c558f5…`), `voiceour-polish-0.6b-v3-q8_0.gguf` (`fe7e348a…`), the raw-style variants
+- **Files.** `~/polish-lab/q4/final/` holds the adopted Q8_0 GGUF, `voiceour-polish-1.7b-v3-q8_0.gguf` (sha256
+  `65c558f5…`). The other files of this record were deleted on the owner's decision on 2026-12-13, with these
+  checksums: `voiceour-polish-0.6b-v3-q8_0.gguf` (`fe7e348a…`), the raw-style variants
   `voiceour-polish-1.7b-v3lc-q8_0.gguf` (`72987e08…`; 71.1/207.7 ms and identical outputs in the app's runtime)
   and `voiceour-polish-0.6b-v3lc-q8_0.gguf` (`9c699aae…`), and `voiceour-polish-0.6b-v2-q8_0.gguf`
   (`29e181d5…`). All use [`polish-s1-q3-student.json`](../bench/polish/prompts/polish-s1-q3-student.json). To run
-  one in the app, set `VOICEOUR_POLISH_MODEL` to the GGUF and `VOICEOUR_POLISH_PROMPT` to that file
+  the adopted file in the app, set `VOICEOUR_POLISH_MODEL` to the GGUF and `VOICEOUR_POLISH_PROMPT` to that file
   ([environment seams](../docs/runtime.md#environment-seams)).
 - **Not trained.** Qwen3.5 bases (MLX trains their recurrent layers at about 300 tokens per second, a tenth of
   Qwen3-0.6B), a Qwen3-4B student, and Gemma 4 E4B: after one training step its weights reloaded exactly, but MLX

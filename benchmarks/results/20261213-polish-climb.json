@@ -4,6 +4,7 @@
   "adopted": "The owner's launch configuration names voiceour-polish-1.7b-v3-q8_0.gguf (ft-q3-1.7b-full-v3) with polish-s1-q3-student.json since 2026-12-13 09:36, through VOICEOUR_POLISH_MODEL and VOICEOUR_POLISH_PROMPT in the repository .env. Offscreen checks only.",
   "finalist": "ft-q3-1.7b-full-v4-s2 (Qwen3-1.7B, full fine-tune on data v4, seed 42) is the only arm that passes the six pre-registered criteria. Its one sealed run ties the adopted student (held-out 48 and 48, challenge 94 and 94 delivered joint). It is the better of two seeds. No switch was made.",
   "wave5": "Students on data v5/v5c reach climb 380-385 and dev 67-69 on three 1.7B runs and cut the owner's request frames, and deliver 251-267 owner rewrites against 281; they fail criterion 4.",
+  "files": "The owner keeps the adopted student. The files of the passing arm, of the wave-5 variant and of the raw-style variant were deleted from the lab on 2026-12-13 with their FP32 weights; pins.model_files keeps sizes and digests. A copy needs a new training run from the kept data and run configuration.",
   "repair": "A deterministic repair after a guard refusal raises the adopted student's owner deliveries from 281 to 333. Its Swift port, PolishRepair, has exact parity with the prototype and landed on the owner's decision after the round's measurements (docs/text-pipeline.md, Repair).",
   "guard": "Two guard variants measured, none landed: frames (accepts more, no effect on today's models and speech) and tight (not recommended). Both are kept as patches in the lab.",
   "unchanged": "PolishGuard's rules, the sidecar and the built-in prompt are unchanged by this round. The repair step is its one change to the app."
@@ -29,22 +30,26 @@
    {
     "file": "voiceour-polish-1.7b-v3-q8_0.gguf",
     "bytes": 2165039456,
-    "sha256": "65c558f522d360a0aa66fd1749720258eba6d1a696cbc2a1e8467c160589a643"
+    "sha256": "65c558f522d360a0aa66fd1749720258eba6d1a696cbc2a1e8467c160589a643",
+    "state": "adopted; kept in the lab"
    },
    {
     "file": "voiceour-polish-1.7b-v3lc-q8_0.gguf",
     "bytes": 2165039456,
-    "sha256": "72987e081913aa0b2b8b64f6656a16a4e930a6b2860aa21e6e4586e178dcf83f"
+    "sha256": "72987e081913aa0b2b8b64f6656a16a4e930a6b2860aa21e6e4586e178dcf83f",
+    "state": "deleted 2026-12-13"
    },
    {
     "file": "voiceour-polish-1.7b-v4-q8_0.gguf",
     "bytes": 2165039456,
-    "sha256": "262761e23153c92c298e86157a7dde419a8caafa68bd6f95f4d78fa4dc03fe9c"
+    "sha256": "262761e23153c92c298e86157a7dde419a8caafa68bd6f95f4d78fa4dc03fe9c",
+    "state": "deleted 2026-12-13"
    },
    {
     "file": "voiceour-polish-1.7b-v5c-q8_0.gguf",
     "bytes": 2165039456,
-    "sha256": "63010fba860dc29f60ddf49ca6dc7ee3867857270842615fb820d4ec18dc7130"
+    "sha256": "63010fba860dc29f60ddf49ca6dc7ee3867857270842615fb820d4ec18dc7130",
+    "state": "deleted 2026-12-13"
    }
   ],
   "training_data_sha256": {

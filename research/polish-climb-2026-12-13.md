@@ -135,9 +135,9 @@ reproduced by `voiceour-bench polish` at 74.0/228.1 ms p50/p95 with the default 
 | 1.7B v4, seed 42 | 51/57/51/22 | 48/57/48/19 | 109/115/105/46 | 98/116/94/35 |
 
 Delivered joint is equal on both sealed sets. The rule names this arm; the independent sets and the owner counts
-show no gain over the adopted student, and it is the better of two seeds. The file is staged as
-`voiceour-polish-1.7b-v4-q8_0.gguf` in the lab; the app's launch configuration still names the adopted student. The
-wave-5 students are not finalists and had no sealed run.
+show no gain over the adopted student, and it is the better of two seeds. The owner keeps the adopted student: the
+file of this arm and the wave-5 file were deleted from the lab after the round, and the results file keeps their
+digests. The wave-5 students are not finalists and had no sealed run.
 
 ## Training data
 
@@ -328,9 +328,9 @@ Decisions for the owner, in the order of their effect on real dictations:
 1. **The repair step** is landed on the owner's decision. It is the largest measured gain on the owner's dictations
    (281 → 333 delivered) and the only change here that alters what the app delivers. Still open: a mark in the
    Journal for a repaired rewrite, a switch, and the [limits](../docs/text-pipeline.md#repair) of repaired text.
-2. **Which student?** The adopted one stays a sound choice. The data-v4 seed-42 file passes the rule and ties on the
-   sealed sets. A wave-5 file (`voiceour-polish-1.7b-v5c-q8_0.gguf`, seed 41) cuts the owner's request frames and
-   delivers 14 fewer rewrites today, 318 with the repair step.
+2. **Which student?** Decided: the owner keeps the adopted one. The data-v4 seed-42 arm passes the rule and ties on
+   the sealed sets; a wave-5 arm (data v5c, seed 41) cuts the owner's request frames and delivers 14 fewer rewrites,
+   318 with the repair step. Their files are deleted; the data and the run configurations stay in the lab.
 3. **Approximators**: the contract drops "kind of" before a quantity; a student that keeps them was trained for
    comparison (climb 365, authored 339 against references that drop them).
 4. **The frame variant of the guard**: safe by every check here, without effect on today's models and speech.
