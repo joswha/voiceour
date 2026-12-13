@@ -275,7 +275,11 @@ struct DiagnosticsReportTests {
         typeSafeKeys: TypeSafeKeySource? = nil,
         polisher: (any TranscriptPolishing)? = nil
     ) -> DictationCoordinator {
-        DictationCoordinator(
+        // Never the real `~/Library/Application Support` files: the coordinator reads
+        // the ledger at init and moves an unreadable one aside.
+        let scratch = FileManager.default.temporaryDirectory
+            .appendingPathComponent("voiceour-diagnostics-tests-\(UUID().uuidString)")
+        return DictationCoordinator(
             recorder: FakeRecorder(),
             asr: FakeASR(behavior: .text("unused"), backendHealth: health),
             tracker: FakeTracker(),
@@ -284,12 +288,9 @@ struct DiagnosticsReportTests {
             hotkey: FakeHotkey(),
             settings: settings ?? VoiceCore.Settings(asrBackend: backend),
             activeASRBackend: backend,
-            settingsStore: SettingsStore(),
-            recentSessionStore: RecentSessionStore(
-                url: FileManager.default.temporaryDirectory
-                    .appendingPathComponent("voiceour-diagnostics-tests-\(UUID().uuidString)")
-                    .appendingPathComponent("recent-sessions.json")
-            ),
+            settingsStore: SettingsStore(url: scratch.appendingPathComponent("settings.json")),
+            recentSessionStore: RecentSessionStore(url: scratch.appendingPathComponent("recent-sessions.json")),
+            dictationStatsStore: DictationStatsStore(url: scratch.appendingPathComponent("dictation-activity.json")),
             typeSafeKeys: typeSafeKeys,
             recentSessionSnapshotSave: { store, sessions in try store.save(sessions) },
             audioMuter: NoOpSystemAudioMuter(),

@@ -3256,7 +3256,14 @@ struct DictationCoordinatorTests {
             hotkey: hotkey,
             settings: settings,
             activeASRBackend: activeASRBackend,
-            settingsStore: settingsStore ?? SettingsStore(),
+            // Never the real `~/Library/Application Support` settings: a delivered
+            // dictation completes the first run, and that saves.
+            settingsStore: settingsStore
+                ?? SettingsStore(
+                    url: FileManager.default.temporaryDirectory
+                        .appendingPathComponent("voiceour-coordinator-tests-\(UUID().uuidString)")
+                        .appendingPathComponent("settings.json")
+                ),
             recentSessionStore: recentSessionStore
                 ?? RecentSessionStore(
                     url: FileManager.default.temporaryDirectory

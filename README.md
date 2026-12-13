@@ -322,9 +322,9 @@ make check
 ```
 
 - `make build` treats every Swift, C, and C++ warning as an error.
-- `make test` runs the Swift suites, harness suites included, on the fake backend.
+- `make test` runs the Swift suites, harness suites included, on the fake backend, against an empty scratch support directory; a test that leaves a file there fails the target.
 - `make check-docs` checks that README.md and NOTICE match the compiled Granite model pin and that every `make` target and script path a live doc names exists.
-- `make self-test` launches the debug app with `--self-test`, which checks cleanup output and target classification.
+- `make self-test` launches the debug app with `--self-test`, which checks cleanup output and target classification, against a scratch support directory.
 - `make ui-flow` runs the semantic UI journeys, and `make ui-mercury-bench` enforces the recording island's quality and speed gates.
 - `make bench-smoke` runs the offline benchmark path on the fake backend.
 

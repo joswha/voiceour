@@ -151,10 +151,17 @@ check: build format-check check-docs lint-python test ui-flow ui-mercury-bench t
 	@printf 'check: gate passed\n'
 
 # The UI harness test suites are compiled out unless UI_HARNESS is defined, so
-# `swift test` on its own will not find them.
+# `swift test` on its own will not find them. The suites get an empty scratch
+# support directory and must leave it empty: a store built on its default URL
+# would otherwise write the developer's own settings, history or memory.
 ## test: the native polish selector and Swift suites, harness suites included
 test: test-polish-selector
-	swift test $(SWIFT_FLAGS) -Xswiftc -DUI_HARNESS
+	@set -eu; dir=$$(mktemp -d); trap 'rm -rf "$$dir"' EXIT; \
+	  VOICEOUR_SUPPORT_DIR="$$dir" swift test $(SWIFT_FLAGS) -Xswiftc -DUI_HARNESS; \
+	  if [ -n "$$(ls -A "$$dir")" ]; then \
+	    printf 'test: a test wrote the app support directory: %s\n' "$$(ls -A "$$dir" | tr '\n' ' ')" >&2; \
+	    exit 1; \
+	  fi
 
 ## test-polish-selector: compare both selected token ids and both float scores with scalar selection
 test-polish-selector:
@@ -164,7 +171,8 @@ test-polish-selector:
 
 ## self-test: launch-path check on the fake backend; no model, no permission, no window
 self-test: build
-	$(DEBUG_BINARY) --self-test
+	@set -eu; dir=$$(mktemp -d); trap 'rm -rf "$$dir"' EXIT; \
+	  VOICEOUR_SUPPORT_DIR="$$dir" $(DEBUG_BINARY) --self-test
 
 # swift-format ships with the Swift 6 toolchain, so a contributor installs nothing.
 # Configuration is .swift-format at the repo root.

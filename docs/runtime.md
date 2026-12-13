@@ -142,7 +142,7 @@ Overrides apply to one run, never persist settings.
 | `VOICEOUR_MODEL_CACHE` | Sidecar, Granite: caller-owned single directory; no subdirectory or pruning. |
 | `VOICEOUR_POLISH_MODEL` | Absolute path to a local Qwen3 GGUF. Only a non-empty value in the app's launch environment injects `TranscriptPolishing`; otherwise the app sends no `polish` request. The sidecar loads the named file. The built-in prompt expects Qwen3-14B Q8_0 ([asr.md](asr.md#model-contract-and-vendor-rules)). |
 | `VOICEOUR_POLISH_PROMPT` | Sidecar only: optional path to a [prompt JSON file](benchmarks.md#local-polish-pass-screen--2026-11-21) replacing the built-in rewrite prompt; REQUIRED for any model other than Qwen3-14B (`bench/polish/prompts/` holds the frozen files). Does not enable polish. |
-| `VOICEOUR_SUPPORT_DIR` | App: exact support-directory replacement. |
+| `VOICEOUR_SUPPORT_DIR` | App: exact support-directory replacement. `make test` and `make self-test` set it to an empty scratch directory, so neither touches the developer's own support files; `make test` fails when a test leaves a file there. |
 | `VOICEOUR_PRELOAD` | Sidecar: `1` starts preload; app always sets it. |
 | `VOICEOUR_IDLE_UNLOAD_MS` | Sidecar: default 1,800,000 ms; ≤0 disables idle release. |
 | `VOICEOUR_ASR_LOG` | Sidecar, Granite native logs: `debug`, `warn`, `error`, `none`; default info. |
