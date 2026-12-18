@@ -15,6 +15,11 @@ shipping baseline, not the previous experiment's winner.
 The [last separated sample](../docs/benchmarks.md#agentbench-w4-blind-path-selection--2026-12-18)
 exhausts the eligible single-label takes of this pinned speaker under the study's exclusions.
 
+[W5](prereg/agentbench-w5.md) fixes the three measurable endpoints, splits the public
+VoiceCodeBench yardstick by speaker and separates recognition from rendering.
+[W6](prereg/agentbench-w6.md) corrects W5's WER reference and freezes the confirmation of a
+recognizer trained to write the dictated script.
+
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
 a different recognizer and a separate, historical experiment series.

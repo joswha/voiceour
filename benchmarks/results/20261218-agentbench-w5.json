@@ -1,0 +1,2586 @@
+{
+  "protocol": "research/prereg/agentbench-w5.md",
+  "shipping_model_changed": false,
+  "reference_correction": "The leaderboard's WER reference is the acoustic script; see agentbench-w6.md.",
+  "model_sha256": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+  "renderer_sha256": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+  "scorer_sha256": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+  "inputs": {
+    "dev": {
+      "manifest_sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "audio_manifest_sha256": "1593031ff418755f76fa96c3b9f971b976536db33afec2cf355165328e7dc704",
+      "rows": 91,
+      "speakers": 26,
+      "seconds": 5959.685
+    },
+    "sealed": {
+      "manifest_sha256": "8920a5b78a2d1ab5f6f782f978a983f71b36ff46de18202226f8f4708a3e440d",
+      "audio_manifest_sha256": "91dee8ea1bb1f84703f930efa934ca47fbdc0cda4bd263e3bf1d06dbdbd388c7",
+      "rows": 209,
+      "speakers": 59,
+      "seconds": 14152.151
+    }
+  },
+  "outputs": {
+    "dev.factory.jsonl": "d69803a8a42723e8d592cf3c2b6c56fd401028ff21b28c9f37086952803c7ef7",
+    "dev.raw.jsonl": "c86fdd4ccbca76bfa10cbcf6ebfae712200dc23b0c04f28265189b6f6bbc3fdf",
+    "sealed.factory.jsonl": "8e5f727912df544540478b53fc64b8332f68732833a12ddd50b177a324073164",
+    "sealed.raw.jsonl": "1c75c326bfcd657ddfd650989503a29faab0008ae87bc1c8efe66fa1f3d3516b"
+  },
+  "parts": {
+    "dev": {
+      "B": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.56,
+            "wer": 0.10558164739884393,
+            "ins": 65,
+            "del": 543,
+            "sub": 561,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.64,
+            "wer": 0.09635848872400664,
+            "ins": 403,
+            "del": 57,
+            "sub": 527,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 113,
+        "recovered": 291,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 16
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 14,
+            "exact": 1,
+            "recovered": 10
+          },
+          "acronym_or_initialism": {
+            "entities": 25,
+            "exact": 3,
+            "recovered": 20
+          },
+          "cli_flag": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 7
+          },
+          "code_symbol": {
+            "entities": 11,
+            "exact": 0,
+            "recovered": 7
+          },
+          "command": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 2
+          },
+          "currency_amount": {
+            "entities": 28,
+            "exact": 11,
+            "recovered": 25
+          },
+          "date": {
+            "entities": 23,
+            "exact": 16,
+            "recovered": 19
+          },
+          "domain_term": {
+            "entities": 6,
+            "exact": 5,
+            "recovered": 6
+          },
+          "email_address": {
+            "entities": 16,
+            "exact": 0,
+            "recovered": 1
+          },
+          "environment_variable": {
+            "entities": 9,
+            "exact": 0,
+            "recovered": 6
+          },
+          "file_path": {
+            "entities": 15,
+            "exact": 0,
+            "recovered": 5
+          },
+          "ip_address": {
+            "entities": 10,
+            "exact": 7,
+            "recovered": 7
+          },
+          "measurement": {
+            "entities": 15,
+            "exact": 5,
+            "recovered": 14
+          },
+          "percentage": {
+            "entities": 20,
+            "exact": 18,
+            "recovered": 18
+          },
+          "person_or_team_name": {
+            "entities": 5,
+            "exact": 3,
+            "recovered": 4
+          },
+          "phone_extension": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 9
+          },
+          "phone_number": {
+            "entities": 17,
+            "exact": 10,
+            "recovered": 13
+          },
+          "plain_number": {
+            "entities": 21,
+            "exact": 19,
+            "recovered": 20
+          },
+          "port_number": {
+            "entities": 12,
+            "exact": 10,
+            "recovered": 11
+          },
+          "postal_address": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 5
+          },
+          "product_code": {
+            "entities": 28,
+            "exact": 0,
+            "recovered": 17
+          },
+          "reference_id": {
+            "entities": 43,
+            "exact": 0,
+            "recovered": 25
+          },
+          "spelled_sequence": {
+            "entities": 29,
+            "exact": 0,
+            "recovered": 18
+          },
+          "time": {
+            "entities": 16,
+            "exact": 0,
+            "recovered": 14
+          },
+          "url": {
+            "entities": 21,
+            "exact": 0,
+            "recovered": 0
+          },
+          "version": {
+            "entities": 8,
+            "exact": 5,
+            "recovered": 8
+          }
+        },
+        "bench_word_errors_vs_canonical": 1159,
+        "bench_reference_words": 10456,
+        "exact_lost_against_input": 0
+      },
+      "B_factory": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 11.55,
+            "wer": 0.11551661849710983,
+            "ins": 53,
+            "del": 664,
+            "sub": 562,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 8.44,
+            "wer": 0.084447915649712,
+            "ins": 275,
+            "del": 62,
+            "sub": 528,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 117,
+        "recovered": 276,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 13
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 14,
+            "exact": 1,
+            "recovered": 9
+          },
+          "acronym_or_initialism": {
+            "entities": 25,
+            "exact": 3,
+            "recovered": 20
+          },
+          "cli_flag": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 0
+          },
+          "code_symbol": {
+            "entities": 11,
+            "exact": 4,
+            "recovered": 5
+          },
+          "command": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 0
+          },
+          "currency_amount": {
+            "entities": 28,
+            "exact": 11,
+            "recovered": 25
+          },
+          "date": {
+            "entities": 23,
+            "exact": 16,
+            "recovered": 19
+          },
+          "domain_term": {
+            "entities": 6,
+            "exact": 5,
+            "recovered": 6
+          },
+          "email_address": {
+            "entities": 16,
+            "exact": 0,
+            "recovered": 0
+          },
+          "environment_variable": {
+            "entities": 9,
+            "exact": 0,
+            "recovered": 6
+          },
+          "file_path": {
+            "entities": 15,
+            "exact": 0,
+            "recovered": 5
+          },
+          "ip_address": {
+            "entities": 10,
+            "exact": 7,
+            "recovered": 7
+          },
+          "measurement": {
+            "entities": 15,
+            "exact": 5,
+            "recovered": 14
+          },
+          "percentage": {
+            "entities": 20,
+            "exact": 18,
+            "recovered": 18
+          },
+          "person_or_team_name": {
+            "entities": 5,
+            "exact": 3,
+            "recovered": 4
+          },
+          "phone_extension": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 9
+          },
+          "phone_number": {
+            "entities": 17,
+            "exact": 10,
+            "recovered": 13
+          },
+          "plain_number": {
+            "entities": 21,
+            "exact": 19,
+            "recovered": 20
+          },
+          "port_number": {
+            "entities": 12,
+            "exact": 10,
+            "recovered": 11
+          },
+          "postal_address": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 5
+          },
+          "product_code": {
+            "entities": 28,
+            "exact": 0,
+            "recovered": 17
+          },
+          "reference_id": {
+            "entities": 43,
+            "exact": 0,
+            "recovered": 25
+          },
+          "spelled_sequence": {
+            "entities": 29,
+            "exact": 0,
+            "recovered": 17
+          },
+          "time": {
+            "entities": 16,
+            "exact": 0,
+            "recovered": 13
+          },
+          "url": {
+            "entities": 21,
+            "exact": 0,
+            "recovered": 0
+          },
+          "version": {
+            "entities": 8,
+            "exact": 5,
+            "recovered": 8
+          }
+        },
+        "bench_word_errors_vs_canonical": 1052,
+        "bench_reference_words": 10456,
+        "exact_lost_against_input": 0
+      },
+      "R": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 13.57,
+            "wer": 0.13565751445086704,
+            "ins": 62,
+            "del": 832,
+            "sub": 608,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 5.94,
+            "wer": 0.05935761007517329,
+            "ins": 105,
+            "del": 45,
+            "sub": 458,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 249,
+        "recovered": 299,
+        "complete_recordings": {
+          "exact": 5,
+          "recovered": 17
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 14,
+            "exact": 10,
+            "recovered": 10
+          },
+          "acronym_or_initialism": {
+            "entities": 25,
+            "exact": 4,
+            "recovered": 19
+          },
+          "cli_flag": {
+            "entities": 10,
+            "exact": 6,
+            "recovered": 7
+          },
+          "code_symbol": {
+            "entities": 11,
+            "exact": 7,
+            "recovered": 7
+          },
+          "command": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 2
+          },
+          "currency_amount": {
+            "entities": 28,
+            "exact": 25,
+            "recovered": 25
+          },
+          "date": {
+            "entities": 23,
+            "exact": 18,
+            "recovered": 20
+          },
+          "domain_term": {
+            "entities": 6,
+            "exact": 5,
+            "recovered": 6
+          },
+          "email_address": {
+            "entities": 16,
+            "exact": 1,
+            "recovered": 1
+          },
+          "environment_variable": {
+            "entities": 9,
+            "exact": 6,
+            "recovered": 6
+          },
+          "file_path": {
+            "entities": 15,
+            "exact": 3,
+            "recovered": 5
+          },
+          "ip_address": {
+            "entities": 10,
+            "exact": 7,
+            "recovered": 7
+          },
+          "measurement": {
+            "entities": 15,
+            "exact": 14,
+            "recovered": 14
+          },
+          "percentage": {
+            "entities": 20,
+            "exact": 19,
+            "recovered": 19
+          },
+          "person_or_team_name": {
+            "entities": 5,
+            "exact": 3,
+            "recovered": 4
+          },
+          "phone_extension": {
+            "entities": 10,
+            "exact": 8,
+            "recovered": 9
+          },
+          "phone_number": {
+            "entities": 17,
+            "exact": 13,
+            "recovered": 13
+          },
+          "plain_number": {
+            "entities": 21,
+            "exact": 19,
+            "recovered": 20
+          },
+          "port_number": {
+            "entities": 12,
+            "exact": 10,
+            "recovered": 11
+          },
+          "postal_address": {
+            "entities": 14,
+            "exact": 2,
+            "recovered": 5
+          },
+          "product_code": {
+            "entities": 28,
+            "exact": 14,
+            "recovered": 17
+          },
+          "reference_id": {
+            "entities": 43,
+            "exact": 17,
+            "recovered": 25
+          },
+          "spelled_sequence": {
+            "entities": 29,
+            "exact": 13,
+            "recovered": 18
+          },
+          "time": {
+            "entities": 16,
+            "exact": 12,
+            "recovered": 14
+          },
+          "url": {
+            "entities": 21,
+            "exact": 5,
+            "recovered": 7
+          },
+          "version": {
+            "entities": 8,
+            "exact": 8,
+            "recovered": 8
+          }
+        },
+        "bench_word_errors_vs_canonical": 708,
+        "bench_reference_words": 10456,
+        "exact_lost_against_input": 0
+      },
+      "script": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 0.0,
+            "wer": 0.0,
+            "ins": 0,
+            "del": 0,
+            "sub": 0,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.0,
+            "wer": 0.09997071170555501,
+            "ins": 835,
+            "del": 11,
+            "sub": 178,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 41,
+        "recovered": 440,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 91
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 14
+          },
+          "acronym_or_initialism": {
+            "entities": 25,
+            "exact": 0,
+            "recovered": 25
+          },
+          "cli_flag": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 10
+          },
+          "code_symbol": {
+            "entities": 11,
+            "exact": 0,
+            "recovered": 11
+          },
+          "command": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 14
+          },
+          "currency_amount": {
+            "entities": 28,
+            "exact": 0,
+            "recovered": 28
+          },
+          "date": {
+            "entities": 23,
+            "exact": 0,
+            "recovered": 23
+          },
+          "domain_term": {
+            "entities": 6,
+            "exact": 6,
+            "recovered": 6
+          },
+          "email_address": {
+            "entities": 16,
+            "exact": 0,
+            "recovered": 16
+          },
+          "environment_variable": {
+            "entities": 9,
+            "exact": 0,
+            "recovered": 9
+          },
+          "file_path": {
+            "entities": 15,
+            "exact": 0,
+            "recovered": 15
+          },
+          "ip_address": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 10
+          },
+          "measurement": {
+            "entities": 15,
+            "exact": 0,
+            "recovered": 15
+          },
+          "percentage": {
+            "entities": 20,
+            "exact": 0,
+            "recovered": 20
+          },
+          "person_or_team_name": {
+            "entities": 5,
+            "exact": 5,
+            "recovered": 5
+          },
+          "phone_extension": {
+            "entities": 10,
+            "exact": 0,
+            "recovered": 10
+          },
+          "phone_number": {
+            "entities": 17,
+            "exact": 0,
+            "recovered": 17
+          },
+          "plain_number": {
+            "entities": 21,
+            "exact": 1,
+            "recovered": 21
+          },
+          "port_number": {
+            "entities": 12,
+            "exact": 0,
+            "recovered": 12
+          },
+          "postal_address": {
+            "entities": 14,
+            "exact": 0,
+            "recovered": 14
+          },
+          "product_code": {
+            "entities": 28,
+            "exact": 0,
+            "recovered": 28
+          },
+          "reference_id": {
+            "entities": 43,
+            "exact": 0,
+            "recovered": 43
+          },
+          "spelled_sequence": {
+            "entities": 29,
+            "exact": 29,
+            "recovered": 29
+          },
+          "time": {
+            "entities": 16,
+            "exact": 0,
+            "recovered": 16
+          },
+          "url": {
+            "entities": 21,
+            "exact": 0,
+            "recovered": 21
+          },
+          "version": {
+            "entities": 8,
+            "exact": 0,
+            "recovered": 8
+          }
+        },
+        "bench_word_errors_vs_canonical": 1823,
+        "bench_reference_words": 10456,
+        "exact_lost_against_input": 0
+      },
+      "ceiling": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.25,
+            "wer": 0.09248554913294797,
+            "ins": 11,
+            "del": 835,
+            "sub": 178,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 0.0,
+            "wer": 0.0,
+            "ins": 0,
+            "del": 0,
+            "sub": 0,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 434,
+        "recovered": 440,
+        "complete_recordings": {
+          "exact": 85,
+          "recovered": 91
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 14,
+            "exact": 14,
+            "recovered": 14
+          },
+          "acronym_or_initialism": {
+            "entities": 25,
+            "exact": 25,
+            "recovered": 25
+          },
+          "cli_flag": {
+            "entities": 10,
+            "exact": 10,
+            "recovered": 10
+          },
+          "code_symbol": {
+            "entities": 11,
+            "exact": 11,
+            "recovered": 11
+          },
+          "command": {
+            "entities": 14,
+            "exact": 14,
+            "recovered": 14
+          },
+          "currency_amount": {
+            "entities": 28,
+            "exact": 28,
+            "recovered": 28
+          },
+          "date": {
+            "entities": 23,
+            "exact": 23,
+            "recovered": 23
+          },
+          "domain_term": {
+            "entities": 6,
+            "exact": 6,
+            "recovered": 6
+          },
+          "email_address": {
+            "entities": 16,
+            "exact": 16,
+            "recovered": 16
+          },
+          "environment_variable": {
+            "entities": 9,
+            "exact": 9,
+            "recovered": 9
+          },
+          "file_path": {
+            "entities": 15,
+            "exact": 15,
+            "recovered": 15
+          },
+          "ip_address": {
+            "entities": 10,
+            "exact": 10,
+            "recovered": 10
+          },
+          "measurement": {
+            "entities": 15,
+            "exact": 15,
+            "recovered": 15
+          },
+          "percentage": {
+            "entities": 20,
+            "exact": 20,
+            "recovered": 20
+          },
+          "person_or_team_name": {
+            "entities": 5,
+            "exact": 5,
+            "recovered": 5
+          },
+          "phone_extension": {
+            "entities": 10,
+            "exact": 10,
+            "recovered": 10
+          },
+          "phone_number": {
+            "entities": 17,
+            "exact": 17,
+            "recovered": 17
+          },
+          "plain_number": {
+            "entities": 21,
+            "exact": 18,
+            "recovered": 21
+          },
+          "port_number": {
+            "entities": 12,
+            "exact": 12,
+            "recovered": 12
+          },
+          "postal_address": {
+            "entities": 14,
+            "exact": 14,
+            "recovered": 14
+          },
+          "product_code": {
+            "entities": 28,
+            "exact": 28,
+            "recovered": 28
+          },
+          "reference_id": {
+            "entities": 43,
+            "exact": 43,
+            "recovered": 43
+          },
+          "spelled_sequence": {
+            "entities": 29,
+            "exact": 29,
+            "recovered": 29
+          },
+          "time": {
+            "entities": 16,
+            "exact": 16,
+            "recovered": 16
+          },
+          "url": {
+            "entities": 21,
+            "exact": 18,
+            "recovered": 21
+          },
+          "version": {
+            "entities": 8,
+            "exact": 8,
+            "recovered": 8
+          }
+        },
+        "bench_word_errors_vs_canonical": 0,
+        "bench_reference_words": 10456,
+        "exact_lost_against_input": 0
+      }
+    },
+    "sealed": {
+      "B": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.59,
+            "wer": 0.09589998446963814,
+            "ins": 200,
+            "del": 1158,
+            "sub": 1112,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.1,
+            "wer": 0.0910387648934385,
+            "ins": 1043,
+            "del": 117,
+            "sub": 1010,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 250,
+        "recovered": 685,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 22
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 51,
+            "exact": 3,
+            "recovered": 34
+          },
+          "acronym_or_initialism": {
+            "entities": 60,
+            "exact": 3,
+            "recovered": 48
+          },
+          "cli_flag": {
+            "entities": 34,
+            "exact": 0,
+            "recovered": 19
+          },
+          "code_symbol": {
+            "entities": 24,
+            "exact": 0,
+            "recovered": 21
+          },
+          "command": {
+            "entities": 36,
+            "exact": 0,
+            "recovered": 9
+          },
+          "currency_amount": {
+            "entities": 47,
+            "exact": 10,
+            "recovered": 36
+          },
+          "date": {
+            "entities": 66,
+            "exact": 58,
+            "recovered": 64
+          },
+          "domain_term": {
+            "entities": 14,
+            "exact": 10,
+            "recovered": 11
+          },
+          "email_address": {
+            "entities": 49,
+            "exact": 0,
+            "recovered": 3
+          },
+          "environment_variable": {
+            "entities": 26,
+            "exact": 0,
+            "recovered": 19
+          },
+          "file_path": {
+            "entities": 36,
+            "exact": 0,
+            "recovered": 9
+          },
+          "ip_address": {
+            "entities": 15,
+            "exact": 10,
+            "recovered": 10
+          },
+          "measurement": {
+            "entities": 46,
+            "exact": 19,
+            "recovered": 44
+          },
+          "percentage": {
+            "entities": 30,
+            "exact": 28,
+            "recovered": 28
+          },
+          "person_or_team_name": {
+            "entities": 13,
+            "exact": 8,
+            "recovered": 13
+          },
+          "phone_extension": {
+            "entities": 20,
+            "exact": 2,
+            "recovered": 18
+          },
+          "phone_number": {
+            "entities": 43,
+            "exact": 26,
+            "recovered": 36
+          },
+          "plain_number": {
+            "entities": 44,
+            "exact": 41,
+            "recovered": 43
+          },
+          "port_number": {
+            "entities": 18,
+            "exact": 16,
+            "recovered": 16
+          },
+          "postal_address": {
+            "entities": 26,
+            "exact": 0,
+            "recovered": 11
+          },
+          "product_code": {
+            "entities": 62,
+            "exact": 0,
+            "recovered": 34
+          },
+          "reference_id": {
+            "entities": 107,
+            "exact": 1,
+            "recovered": 51
+          },
+          "spelled_sequence": {
+            "entities": 68,
+            "exact": 0,
+            "recovered": 50
+          },
+          "time": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 37
+          },
+          "url": {
+            "entities": 41,
+            "exact": 0,
+            "recovered": 1
+          },
+          "version": {
+            "entities": 22,
+            "exact": 15,
+            "recovered": 20
+          }
+        },
+        "bench_word_errors_vs_canonical": 2593,
+        "bench_reference_words": 24338,
+        "exact_lost_against_input": 0
+      },
+      "B_factory": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.62,
+            "wer": 0.10622767510482994,
+            "ins": 159,
+            "del": 1460,
+            "sub": 1117,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 7.82,
+            "wer": 0.07824299379090452,
+            "ins": 717,
+            "del": 134,
+            "sub": 1014,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 265,
+        "recovered": 655,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 18
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 51,
+            "exact": 3,
+            "recovered": 33
+          },
+          "acronym_or_initialism": {
+            "entities": 60,
+            "exact": 3,
+            "recovered": 48
+          },
+          "cli_flag": {
+            "entities": 34,
+            "exact": 0,
+            "recovered": 0
+          },
+          "code_symbol": {
+            "entities": 24,
+            "exact": 15,
+            "recovered": 19
+          },
+          "command": {
+            "entities": 36,
+            "exact": 0,
+            "recovered": 3
+          },
+          "currency_amount": {
+            "entities": 47,
+            "exact": 10,
+            "recovered": 36
+          },
+          "date": {
+            "entities": 66,
+            "exact": 58,
+            "recovered": 65
+          },
+          "domain_term": {
+            "entities": 14,
+            "exact": 10,
+            "recovered": 11
+          },
+          "email_address": {
+            "entities": 49,
+            "exact": 0,
+            "recovered": 3
+          },
+          "environment_variable": {
+            "entities": 26,
+            "exact": 0,
+            "recovered": 19
+          },
+          "file_path": {
+            "entities": 36,
+            "exact": 0,
+            "recovered": 8
+          },
+          "ip_address": {
+            "entities": 15,
+            "exact": 10,
+            "recovered": 10
+          },
+          "measurement": {
+            "entities": 46,
+            "exact": 19,
+            "recovered": 44
+          },
+          "percentage": {
+            "entities": 30,
+            "exact": 28,
+            "recovered": 28
+          },
+          "person_or_team_name": {
+            "entities": 13,
+            "exact": 8,
+            "recovered": 13
+          },
+          "phone_extension": {
+            "entities": 20,
+            "exact": 2,
+            "recovered": 18
+          },
+          "phone_number": {
+            "entities": 43,
+            "exact": 26,
+            "recovered": 36
+          },
+          "plain_number": {
+            "entities": 44,
+            "exact": 41,
+            "recovered": 43
+          },
+          "port_number": {
+            "entities": 18,
+            "exact": 16,
+            "recovered": 16
+          },
+          "postal_address": {
+            "entities": 26,
+            "exact": 0,
+            "recovered": 11
+          },
+          "product_code": {
+            "entities": 62,
+            "exact": 0,
+            "recovered": 34
+          },
+          "reference_id": {
+            "entities": 107,
+            "exact": 1,
+            "recovered": 51
+          },
+          "spelled_sequence": {
+            "entities": 68,
+            "exact": 0,
+            "recovered": 49
+          },
+          "time": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 37
+          },
+          "url": {
+            "entities": 41,
+            "exact": 0,
+            "recovered": 0
+          },
+          "version": {
+            "entities": 22,
+            "exact": 15,
+            "recovered": 20
+          }
+        },
+        "bench_word_errors_vs_canonical": 2302,
+        "bench_reference_words": 24338,
+        "exact_lost_against_input": 0
+      },
+      "R": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 12.6,
+            "wer": 0.12602888647305482,
+            "ins": 189,
+            "del": 1843,
+            "sub": 1214,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 5.39,
+            "wer": 0.05386809867427421,
+            "ins": 334,
+            "del": 90,
+            "sub": 860,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 535,
+        "recovered": 687,
+        "complete_recordings": {
+          "exact": 12,
+          "recovered": 24
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 51,
+            "exact": 22,
+            "recovered": 34
+          },
+          "acronym_or_initialism": {
+            "entities": 60,
+            "exact": 3,
+            "recovered": 48
+          },
+          "cli_flag": {
+            "entities": 34,
+            "exact": 15,
+            "recovered": 19
+          },
+          "code_symbol": {
+            "entities": 24,
+            "exact": 19,
+            "recovered": 20
+          },
+          "command": {
+            "entities": 36,
+            "exact": 2,
+            "recovered": 9
+          },
+          "currency_amount": {
+            "entities": 47,
+            "exact": 35,
+            "recovered": 36
+          },
+          "date": {
+            "entities": 66,
+            "exact": 60,
+            "recovered": 64
+          },
+          "domain_term": {
+            "entities": 14,
+            "exact": 10,
+            "recovered": 11
+          },
+          "email_address": {
+            "entities": 49,
+            "exact": 3,
+            "recovered": 3
+          },
+          "environment_variable": {
+            "entities": 26,
+            "exact": 14,
+            "recovered": 19
+          },
+          "file_path": {
+            "entities": 36,
+            "exact": 4,
+            "recovered": 9
+          },
+          "ip_address": {
+            "entities": 15,
+            "exact": 10,
+            "recovered": 10
+          },
+          "measurement": {
+            "entities": 46,
+            "exact": 40,
+            "recovered": 44
+          },
+          "percentage": {
+            "entities": 30,
+            "exact": 28,
+            "recovered": 28
+          },
+          "person_or_team_name": {
+            "entities": 13,
+            "exact": 8,
+            "recovered": 13
+          },
+          "phone_extension": {
+            "entities": 20,
+            "exact": 13,
+            "recovered": 18
+          },
+          "phone_number": {
+            "entities": 43,
+            "exact": 37,
+            "recovered": 36
+          },
+          "plain_number": {
+            "entities": 44,
+            "exact": 41,
+            "recovered": 43
+          },
+          "port_number": {
+            "entities": 18,
+            "exact": 16,
+            "recovered": 15
+          },
+          "postal_address": {
+            "entities": 26,
+            "exact": 3,
+            "recovered": 11
+          },
+          "product_code": {
+            "entities": 62,
+            "exact": 25,
+            "recovered": 34
+          },
+          "reference_id": {
+            "entities": 107,
+            "exact": 38,
+            "recovered": 51
+          },
+          "spelled_sequence": {
+            "entities": 68,
+            "exact": 34,
+            "recovered": 49
+          },
+          "time": {
+            "entities": 44,
+            "exact": 29,
+            "recovered": 36
+          },
+          "url": {
+            "entities": 41,
+            "exact": 6,
+            "recovered": 7
+          },
+          "version": {
+            "entities": 22,
+            "exact": 20,
+            "recovered": 20
+          }
+        },
+        "bench_word_errors_vs_canonical": 1532,
+        "bench_reference_words": 24338,
+        "exact_lost_against_input": 0
+      },
+      "script": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 0.0,
+            "wer": 0.0,
+            "ins": 0,
+            "del": 0,
+            "sub": 0,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.09,
+            "wer": 0.10089780164457124,
+            "ins": 1945,
+            "del": 47,
+            "sub": 413,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 95,
+        "recovered": 1042,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 209
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 51,
+            "exact": 0,
+            "recovered": 51
+          },
+          "acronym_or_initialism": {
+            "entities": 60,
+            "exact": 1,
+            "recovered": 60
+          },
+          "cli_flag": {
+            "entities": 34,
+            "exact": 0,
+            "recovered": 34
+          },
+          "code_symbol": {
+            "entities": 24,
+            "exact": 0,
+            "recovered": 24
+          },
+          "command": {
+            "entities": 36,
+            "exact": 1,
+            "recovered": 36
+          },
+          "currency_amount": {
+            "entities": 47,
+            "exact": 0,
+            "recovered": 47
+          },
+          "date": {
+            "entities": 66,
+            "exact": 0,
+            "recovered": 66
+          },
+          "domain_term": {
+            "entities": 14,
+            "exact": 12,
+            "recovered": 14
+          },
+          "email_address": {
+            "entities": 49,
+            "exact": 0,
+            "recovered": 49
+          },
+          "environment_variable": {
+            "entities": 26,
+            "exact": 0,
+            "recovered": 26
+          },
+          "file_path": {
+            "entities": 36,
+            "exact": 0,
+            "recovered": 36
+          },
+          "ip_address": {
+            "entities": 15,
+            "exact": 0,
+            "recovered": 15
+          },
+          "measurement": {
+            "entities": 46,
+            "exact": 0,
+            "recovered": 46
+          },
+          "percentage": {
+            "entities": 30,
+            "exact": 0,
+            "recovered": 30
+          },
+          "person_or_team_name": {
+            "entities": 13,
+            "exact": 13,
+            "recovered": 13
+          },
+          "phone_extension": {
+            "entities": 20,
+            "exact": 0,
+            "recovered": 20
+          },
+          "phone_number": {
+            "entities": 43,
+            "exact": 0,
+            "recovered": 43
+          },
+          "plain_number": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 44
+          },
+          "port_number": {
+            "entities": 18,
+            "exact": 0,
+            "recovered": 18
+          },
+          "postal_address": {
+            "entities": 26,
+            "exact": 0,
+            "recovered": 26
+          },
+          "product_code": {
+            "entities": 62,
+            "exact": 0,
+            "recovered": 62
+          },
+          "reference_id": {
+            "entities": 107,
+            "exact": 0,
+            "recovered": 107
+          },
+          "spelled_sequence": {
+            "entities": 68,
+            "exact": 68,
+            "recovered": 68
+          },
+          "time": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 44
+          },
+          "url": {
+            "entities": 41,
+            "exact": 0,
+            "recovered": 41
+          },
+          "version": {
+            "entities": 22,
+            "exact": 0,
+            "recovered": 22
+          }
+        },
+        "bench_word_errors_vs_canonical": 4543,
+        "bench_reference_words": 24338,
+        "exact_lost_against_input": 0
+      },
+      "ceiling": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.19,
+            "wer": 0.09193974219599317,
+            "ins": 45,
+            "del": 1912,
+            "sub": 411,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 0.26,
+            "wer": 0.002643060916261118,
+            "ins": 40,
+            "del": 9,
+            "sub": 14,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 982,
+        "recovered": 1039,
+        "complete_recordings": {
+          "exact": 153,
+          "recovered": 206
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 51,
+            "exact": 51,
+            "recovered": 51
+          },
+          "acronym_or_initialism": {
+            "entities": 60,
+            "exact": 54,
+            "recovered": 60
+          },
+          "cli_flag": {
+            "entities": 34,
+            "exact": 31,
+            "recovered": 34
+          },
+          "code_symbol": {
+            "entities": 24,
+            "exact": 23,
+            "recovered": 23
+          },
+          "command": {
+            "entities": 36,
+            "exact": 25,
+            "recovered": 36
+          },
+          "currency_amount": {
+            "entities": 47,
+            "exact": 47,
+            "recovered": 47
+          },
+          "date": {
+            "entities": 66,
+            "exact": 66,
+            "recovered": 66
+          },
+          "domain_term": {
+            "entities": 14,
+            "exact": 12,
+            "recovered": 14
+          },
+          "email_address": {
+            "entities": 49,
+            "exact": 48,
+            "recovered": 49
+          },
+          "environment_variable": {
+            "entities": 26,
+            "exact": 26,
+            "recovered": 26
+          },
+          "file_path": {
+            "entities": 36,
+            "exact": 36,
+            "recovered": 36
+          },
+          "ip_address": {
+            "entities": 15,
+            "exact": 15,
+            "recovered": 15
+          },
+          "measurement": {
+            "entities": 46,
+            "exact": 38,
+            "recovered": 46
+          },
+          "percentage": {
+            "entities": 30,
+            "exact": 30,
+            "recovered": 30
+          },
+          "person_or_team_name": {
+            "entities": 13,
+            "exact": 13,
+            "recovered": 13
+          },
+          "phone_extension": {
+            "entities": 20,
+            "exact": 20,
+            "recovered": 20
+          },
+          "phone_number": {
+            "entities": 43,
+            "exact": 43,
+            "recovered": 43
+          },
+          "plain_number": {
+            "entities": 44,
+            "exact": 37,
+            "recovered": 44
+          },
+          "port_number": {
+            "entities": 18,
+            "exact": 18,
+            "recovered": 18
+          },
+          "postal_address": {
+            "entities": 26,
+            "exact": 24,
+            "recovered": 26
+          },
+          "product_code": {
+            "entities": 62,
+            "exact": 62,
+            "recovered": 62
+          },
+          "reference_id": {
+            "entities": 107,
+            "exact": 104,
+            "recovered": 107
+          },
+          "spelled_sequence": {
+            "entities": 68,
+            "exact": 64,
+            "recovered": 68
+          },
+          "time": {
+            "entities": 44,
+            "exact": 41,
+            "recovered": 42
+          },
+          "url": {
+            "entities": 41,
+            "exact": 32,
+            "recovered": 41
+          },
+          "version": {
+            "entities": 22,
+            "exact": 22,
+            "recovered": 22
+          }
+        },
+        "bench_word_errors_vs_canonical": 88,
+        "bench_reference_words": 24338,
+        "exact_lost_against_input": 4
+      }
+    },
+    "all": {
+      "B": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.88,
+            "wer": 0.09881068752036494,
+            "ins": 265,
+            "del": 1701,
+            "sub": 1673,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.26,
+            "wer": 0.09263769476803897,
+            "ins": 1446,
+            "del": 174,
+            "sub": 1537,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 363,
+        "recovered": 976,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 38
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 65,
+            "exact": 4,
+            "recovered": 44
+          },
+          "acronym_or_initialism": {
+            "entities": 85,
+            "exact": 6,
+            "recovered": 68
+          },
+          "cli_flag": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 26
+          },
+          "code_symbol": {
+            "entities": 35,
+            "exact": 0,
+            "recovered": 28
+          },
+          "command": {
+            "entities": 50,
+            "exact": 0,
+            "recovered": 11
+          },
+          "currency_amount": {
+            "entities": 75,
+            "exact": 21,
+            "recovered": 61
+          },
+          "date": {
+            "entities": 89,
+            "exact": 74,
+            "recovered": 83
+          },
+          "domain_term": {
+            "entities": 20,
+            "exact": 15,
+            "recovered": 17
+          },
+          "email_address": {
+            "entities": 65,
+            "exact": 0,
+            "recovered": 4
+          },
+          "environment_variable": {
+            "entities": 35,
+            "exact": 0,
+            "recovered": 25
+          },
+          "file_path": {
+            "entities": 51,
+            "exact": 0,
+            "recovered": 14
+          },
+          "ip_address": {
+            "entities": 25,
+            "exact": 17,
+            "recovered": 17
+          },
+          "measurement": {
+            "entities": 61,
+            "exact": 24,
+            "recovered": 58
+          },
+          "percentage": {
+            "entities": 50,
+            "exact": 46,
+            "recovered": 46
+          },
+          "person_or_team_name": {
+            "entities": 18,
+            "exact": 11,
+            "recovered": 17
+          },
+          "phone_extension": {
+            "entities": 30,
+            "exact": 2,
+            "recovered": 27
+          },
+          "phone_number": {
+            "entities": 60,
+            "exact": 36,
+            "recovered": 49
+          },
+          "plain_number": {
+            "entities": 65,
+            "exact": 60,
+            "recovered": 63
+          },
+          "port_number": {
+            "entities": 30,
+            "exact": 26,
+            "recovered": 27
+          },
+          "postal_address": {
+            "entities": 40,
+            "exact": 0,
+            "recovered": 16
+          },
+          "product_code": {
+            "entities": 90,
+            "exact": 0,
+            "recovered": 51
+          },
+          "reference_id": {
+            "entities": 150,
+            "exact": 1,
+            "recovered": 76
+          },
+          "spelled_sequence": {
+            "entities": 97,
+            "exact": 0,
+            "recovered": 68
+          },
+          "time": {
+            "entities": 60,
+            "exact": 0,
+            "recovered": 51
+          },
+          "url": {
+            "entities": 62,
+            "exact": 0,
+            "recovered": 1
+          },
+          "version": {
+            "entities": 30,
+            "exact": 20,
+            "recovered": 28
+          }
+        },
+        "bench_word_errors_vs_canonical": 3752,
+        "bench_reference_words": 34794,
+        "exact_lost_against_input": 0
+      },
+      "B_factory": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.9,
+            "wer": 0.10902031063321387,
+            "ins": 212,
+            "del": 2124,
+            "sub": 1679,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 8.01,
+            "wer": 0.0801079843892133,
+            "ins": 992,
+            "del": 196,
+            "sub": 1542,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 382,
+        "recovered": 931,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 31
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 65,
+            "exact": 4,
+            "recovered": 42
+          },
+          "acronym_or_initialism": {
+            "entities": 85,
+            "exact": 6,
+            "recovered": 68
+          },
+          "cli_flag": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 0
+          },
+          "code_symbol": {
+            "entities": 35,
+            "exact": 19,
+            "recovered": 24
+          },
+          "command": {
+            "entities": 50,
+            "exact": 0,
+            "recovered": 3
+          },
+          "currency_amount": {
+            "entities": 75,
+            "exact": 21,
+            "recovered": 61
+          },
+          "date": {
+            "entities": 89,
+            "exact": 74,
+            "recovered": 84
+          },
+          "domain_term": {
+            "entities": 20,
+            "exact": 15,
+            "recovered": 17
+          },
+          "email_address": {
+            "entities": 65,
+            "exact": 0,
+            "recovered": 3
+          },
+          "environment_variable": {
+            "entities": 35,
+            "exact": 0,
+            "recovered": 25
+          },
+          "file_path": {
+            "entities": 51,
+            "exact": 0,
+            "recovered": 13
+          },
+          "ip_address": {
+            "entities": 25,
+            "exact": 17,
+            "recovered": 17
+          },
+          "measurement": {
+            "entities": 61,
+            "exact": 24,
+            "recovered": 58
+          },
+          "percentage": {
+            "entities": 50,
+            "exact": 46,
+            "recovered": 46
+          },
+          "person_or_team_name": {
+            "entities": 18,
+            "exact": 11,
+            "recovered": 17
+          },
+          "phone_extension": {
+            "entities": 30,
+            "exact": 2,
+            "recovered": 27
+          },
+          "phone_number": {
+            "entities": 60,
+            "exact": 36,
+            "recovered": 49
+          },
+          "plain_number": {
+            "entities": 65,
+            "exact": 60,
+            "recovered": 63
+          },
+          "port_number": {
+            "entities": 30,
+            "exact": 26,
+            "recovered": 27
+          },
+          "postal_address": {
+            "entities": 40,
+            "exact": 0,
+            "recovered": 16
+          },
+          "product_code": {
+            "entities": 90,
+            "exact": 0,
+            "recovered": 51
+          },
+          "reference_id": {
+            "entities": 150,
+            "exact": 1,
+            "recovered": 76
+          },
+          "spelled_sequence": {
+            "entities": 97,
+            "exact": 0,
+            "recovered": 66
+          },
+          "time": {
+            "entities": 60,
+            "exact": 0,
+            "recovered": 50
+          },
+          "url": {
+            "entities": 62,
+            "exact": 0,
+            "recovered": 0
+          },
+          "version": {
+            "entities": 30,
+            "exact": 20,
+            "recovered": 28
+          }
+        },
+        "bench_word_errors_vs_canonical": 3354,
+        "bench_reference_words": 34794,
+        "exact_lost_against_input": 0
+      },
+      "R": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 12.89,
+            "wer": 0.1289236450526773,
+            "ins": 251,
+            "del": 2675,
+            "sub": 1822,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 5.55,
+            "wer": 0.055518060975967606,
+            "ins": 439,
+            "del": 135,
+            "sub": 1318,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 784,
+        "recovered": 986,
+        "complete_recordings": {
+          "exact": 17,
+          "recovered": 41
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 65,
+            "exact": 32,
+            "recovered": 44
+          },
+          "acronym_or_initialism": {
+            "entities": 85,
+            "exact": 7,
+            "recovered": 67
+          },
+          "cli_flag": {
+            "entities": 44,
+            "exact": 21,
+            "recovered": 26
+          },
+          "code_symbol": {
+            "entities": 35,
+            "exact": 26,
+            "recovered": 27
+          },
+          "command": {
+            "entities": 50,
+            "exact": 2,
+            "recovered": 11
+          },
+          "currency_amount": {
+            "entities": 75,
+            "exact": 60,
+            "recovered": 61
+          },
+          "date": {
+            "entities": 89,
+            "exact": 78,
+            "recovered": 84
+          },
+          "domain_term": {
+            "entities": 20,
+            "exact": 15,
+            "recovered": 17
+          },
+          "email_address": {
+            "entities": 65,
+            "exact": 4,
+            "recovered": 4
+          },
+          "environment_variable": {
+            "entities": 35,
+            "exact": 20,
+            "recovered": 25
+          },
+          "file_path": {
+            "entities": 51,
+            "exact": 7,
+            "recovered": 14
+          },
+          "ip_address": {
+            "entities": 25,
+            "exact": 17,
+            "recovered": 17
+          },
+          "measurement": {
+            "entities": 61,
+            "exact": 54,
+            "recovered": 58
+          },
+          "percentage": {
+            "entities": 50,
+            "exact": 47,
+            "recovered": 47
+          },
+          "person_or_team_name": {
+            "entities": 18,
+            "exact": 11,
+            "recovered": 17
+          },
+          "phone_extension": {
+            "entities": 30,
+            "exact": 21,
+            "recovered": 27
+          },
+          "phone_number": {
+            "entities": 60,
+            "exact": 50,
+            "recovered": 49
+          },
+          "plain_number": {
+            "entities": 65,
+            "exact": 60,
+            "recovered": 63
+          },
+          "port_number": {
+            "entities": 30,
+            "exact": 26,
+            "recovered": 26
+          },
+          "postal_address": {
+            "entities": 40,
+            "exact": 5,
+            "recovered": 16
+          },
+          "product_code": {
+            "entities": 90,
+            "exact": 39,
+            "recovered": 51
+          },
+          "reference_id": {
+            "entities": 150,
+            "exact": 55,
+            "recovered": 76
+          },
+          "spelled_sequence": {
+            "entities": 97,
+            "exact": 47,
+            "recovered": 67
+          },
+          "time": {
+            "entities": 60,
+            "exact": 41,
+            "recovered": 50
+          },
+          "url": {
+            "entities": 62,
+            "exact": 11,
+            "recovered": 14
+          },
+          "version": {
+            "entities": 30,
+            "exact": 28,
+            "recovered": 28
+          }
+        },
+        "bench_word_errors_vs_canonical": 2240,
+        "bench_reference_words": 34794,
+        "exact_lost_against_input": 0
+      },
+      "script": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 0.0,
+            "wer": 0.0,
+            "ins": 0,
+            "del": 0,
+            "sub": 0,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.06,
+            "wer": 0.10061914962293494,
+            "ins": 2780,
+            "del": 58,
+            "sub": 591,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 136,
+        "recovered": 1482,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 300
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 65,
+            "exact": 0,
+            "recovered": 65
+          },
+          "acronym_or_initialism": {
+            "entities": 85,
+            "exact": 1,
+            "recovered": 85
+          },
+          "cli_flag": {
+            "entities": 44,
+            "exact": 0,
+            "recovered": 44
+          },
+          "code_symbol": {
+            "entities": 35,
+            "exact": 0,
+            "recovered": 35
+          },
+          "command": {
+            "entities": 50,
+            "exact": 1,
+            "recovered": 50
+          },
+          "currency_amount": {
+            "entities": 75,
+            "exact": 0,
+            "recovered": 75
+          },
+          "date": {
+            "entities": 89,
+            "exact": 0,
+            "recovered": 89
+          },
+          "domain_term": {
+            "entities": 20,
+            "exact": 18,
+            "recovered": 20
+          },
+          "email_address": {
+            "entities": 65,
+            "exact": 0,
+            "recovered": 65
+          },
+          "environment_variable": {
+            "entities": 35,
+            "exact": 0,
+            "recovered": 35
+          },
+          "file_path": {
+            "entities": 51,
+            "exact": 0,
+            "recovered": 51
+          },
+          "ip_address": {
+            "entities": 25,
+            "exact": 0,
+            "recovered": 25
+          },
+          "measurement": {
+            "entities": 61,
+            "exact": 0,
+            "recovered": 61
+          },
+          "percentage": {
+            "entities": 50,
+            "exact": 0,
+            "recovered": 50
+          },
+          "person_or_team_name": {
+            "entities": 18,
+            "exact": 18,
+            "recovered": 18
+          },
+          "phone_extension": {
+            "entities": 30,
+            "exact": 0,
+            "recovered": 30
+          },
+          "phone_number": {
+            "entities": 60,
+            "exact": 0,
+            "recovered": 60
+          },
+          "plain_number": {
+            "entities": 65,
+            "exact": 1,
+            "recovered": 65
+          },
+          "port_number": {
+            "entities": 30,
+            "exact": 0,
+            "recovered": 30
+          },
+          "postal_address": {
+            "entities": 40,
+            "exact": 0,
+            "recovered": 40
+          },
+          "product_code": {
+            "entities": 90,
+            "exact": 0,
+            "recovered": 90
+          },
+          "reference_id": {
+            "entities": 150,
+            "exact": 0,
+            "recovered": 150
+          },
+          "spelled_sequence": {
+            "entities": 97,
+            "exact": 97,
+            "recovered": 97
+          },
+          "time": {
+            "entities": 60,
+            "exact": 0,
+            "recovered": 60
+          },
+          "url": {
+            "entities": 62,
+            "exact": 0,
+            "recovered": 62
+          },
+          "version": {
+            "entities": 30,
+            "exact": 0,
+            "recovered": 30
+          }
+        },
+        "bench_word_errors_vs_canonical": 6366,
+        "bench_reference_words": 34794,
+        "exact_lost_against_input": 0
+      },
+      "ceiling": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.21,
+            "wer": 0.0921038340393179,
+            "ins": 56,
+            "del": 2747,
+            "sub": 589,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 0.18,
+            "wer": 0.00184864579359723,
+            "ins": 40,
+            "del": 9,
+            "sub": 14,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 1416,
+        "recovered": 1479,
+        "complete_recordings": {
+          "exact": 238,
+          "recovered": 297
+        },
+        "by_entity_type": {
+          "account_or_record_number": {
+            "entities": 65,
+            "exact": 65,
+            "recovered": 65
+          },
+          "acronym_or_initialism": {
+            "entities": 85,
+            "exact": 79,
+            "recovered": 85
+          },
+          "cli_flag": {
+            "entities": 44,
+            "exact": 41,
+            "recovered": 44
+          },
+          "code_symbol": {
+            "entities": 35,
+            "exact": 34,
+            "recovered": 34
+          },
+          "command": {
+            "entities": 50,
+            "exact": 39,
+            "recovered": 50
+          },
+          "currency_amount": {
+            "entities": 75,
+            "exact": 75,
+            "recovered": 75
+          },
+          "date": {
+            "entities": 89,
+            "exact": 89,
+            "recovered": 89
+          },
+          "domain_term": {
+            "entities": 20,
+            "exact": 18,
+            "recovered": 20
+          },
+          "email_address": {
+            "entities": 65,
+            "exact": 64,
+            "recovered": 65
+          },
+          "environment_variable": {
+            "entities": 35,
+            "exact": 35,
+            "recovered": 35
+          },
+          "file_path": {
+            "entities": 51,
+            "exact": 51,
+            "recovered": 51
+          },
+          "ip_address": {
+            "entities": 25,
+            "exact": 25,
+            "recovered": 25
+          },
+          "measurement": {
+            "entities": 61,
+            "exact": 53,
+            "recovered": 61
+          },
+          "percentage": {
+            "entities": 50,
+            "exact": 50,
+            "recovered": 50
+          },
+          "person_or_team_name": {
+            "entities": 18,
+            "exact": 18,
+            "recovered": 18
+          },
+          "phone_extension": {
+            "entities": 30,
+            "exact": 30,
+            "recovered": 30
+          },
+          "phone_number": {
+            "entities": 60,
+            "exact": 60,
+            "recovered": 60
+          },
+          "plain_number": {
+            "entities": 65,
+            "exact": 55,
+            "recovered": 65
+          },
+          "port_number": {
+            "entities": 30,
+            "exact": 30,
+            "recovered": 30
+          },
+          "postal_address": {
+            "entities": 40,
+            "exact": 38,
+            "recovered": 40
+          },
+          "product_code": {
+            "entities": 90,
+            "exact": 90,
+            "recovered": 90
+          },
+          "reference_id": {
+            "entities": 150,
+            "exact": 147,
+            "recovered": 150
+          },
+          "spelled_sequence": {
+            "entities": 97,
+            "exact": 93,
+            "recovered": 97
+          },
+          "time": {
+            "entities": 60,
+            "exact": 57,
+            "recovered": 58
+          },
+          "url": {
+            "entities": 62,
+            "exact": 50,
+            "recovered": 62
+          },
+          "version": {
+            "entities": 30,
+            "exact": 30,
+            "recovered": 30
+          }
+        },
+        "bench_word_errors_vs_canonical": 88,
+        "bench_reference_words": 34794,
+        "exact_lost_against_input": 4
+      }
+    }
+  },
+  "safety": {
+    "general": {
+      "rows": 1880,
+      "changed": 29,
+      "raised": 0,
+      "lowered": 1,
+      "word_errors_added": -2
+    },
+    "nonspeech": {
+      "rows": 24,
+      "blank_before": 23,
+      "blank_after": 23
+    },
+    "controls": {
+      "controls.jsonl": {
+        "forbidden_forms": 32,
+        "forbidden_hits": 0
+      },
+      "contrasts.jsonl": {
+        "forbidden_forms": 100,
+        "forbidden_hits": 0
+      }
+    },
+    "render_timing": {
+      "dictations": 1326,
+      "p95_ms": 0.3255420015193522
+    }
+  },
+  "decision": {
+    "gates": {
+      "word_errors_removed_25_percent": true,
+      "exact_unrecovered_removed_25_percent": true,
+      "entities_lost_at_most_1_percent": true,
+      "nonspeech_stays_blank": true,
+      "no_general_row_raised": true,
+      "no_forbidden_hit": true,
+      "p95_at_most_1_ms": true
+    },
+    "renderer_merits_product_design": true,
+    "script_ceiling_passes": true,
+    "limit": "verbatim recognition",
+    "calibrated_unrecovered_removed_25_percent": false
+  }
+}

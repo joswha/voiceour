@@ -375,6 +375,47 @@ Omit `--download` for offline replay. Run once per new output path. The source b
 missing or replaced files cannot reproduce the pinned snapshot. No audio, transcripts or judge calls
 are involved. This is separate from the local technical split and the historical GPT verifier.
 
+### W5: recognition against rendering
+
+Use the [W5 protocol](../research/prereg/agentbench-w5.md). `vcb.py` fetches all 300 VoiceCodeBench
+recordings at the leaderboard's scoring revision (1.96 GB), averages stereo channels, resamples to
+16 kHz and splits speakers into `dev` and `sealed`. Read rows on `dev` only. The dataset is test-only
+and its audio licence forbids voice cloning: never train or condition a model on it.
+
+```sh
+V5=.build/agentbench/w5/base
+S=.build/asr-screen-20261212/results
+uv --no-config run --project bench --with soxr==1.0.0 python bench/agentbench/vcb.py --download
+for part in dev sealed; do
+  .build/release/voiceour-bench pipeline --backend granite \
+    --input "$D/vcb300/$part.jsonl" --output "$V5/$part.raw.jsonl"
+  .build/release/voiceour-bench pipeline --backend granite \
+    --input "$D/vcb300/$part.jsonl" --output "$V5/$part.factory.jsonl" \
+    --vocabulary bench/agentbench/factory.json
+done
+HF_HUB_DISABLE_IMPLICIT_TOKEN=1 ab vcb_score fetch
+ab vcb_score parity --output .build/agentbench/w5/score/parity.json
+ab vcb_score calibrate --output .build/agentbench/w5/score/calibrate.json
+ab render eval --manifest "$D/vcb300/dev.jsonl"
+ab render safety
+ab wave5 "$V5" --general "$S/granite-470m-prod.speech.jsonl" \
+  --nonspeech "$S/granite-470m-prod.nonspeech.jsonl" \
+  --screen benchmarks/data/asr-screen-20261212/speech.manifest.jsonl --output "$V5/summary.json"
+uv --no-config run --project bench --with whisper-normalizer==1.0.1 \
+  python bench/agentbench/general_errors.py --output .build/agentbench/w5/general/summary.json
+```
+
+`vcb_score.py` reproduces the leaderboard's normalizer and compound-merging alignment, from
+`open_asr_leaderboard` and `kaldialign` (both Apache-2.0). **Its WER reference is the `acoustic`
+script**, as on the leaderboard. `fetch` keeps the published runs' public transcripts and verdict
+files locally (119 MB), pinned in `vcb_runs.json`. `parity` reproduces every published WER.
+`calibrate` compares the deterministic `recovered` count with the published verdicts. `score`
+reports both WERs and both entity counts for one transcript file. `render.py` is the deterministic
+renderer of dictated structure; `eval --show` refuses rows outside `dev`. `wave5.py` refuses any
+renderer other than the one frozen before `sealed` was opened, and times it once per run folder.
+`general_errors.py` explains the incumbent's errors on the general reference. It needs the
+normalizer version that scored the published record; the bench lock resolves an older one.
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.
@@ -1402,3 +1443,75 @@ remained** in the pinned Tech Sentences splits under the session, family and sen
 Do not recycle opened clips as a blind test. The next comparison needs independently licensed,
 spontaneous developer instructions from multiple speakers and devices. Keep the distinction between
 recovering what was said and rendering a command that the receiving agent can execute.
+
+## AgentBench W5: recognition or rendering — 2026-12-18
+
+**Rendering is not the limit; verbatim recognition is.** A deterministic renderer on a perfect
+script reaches 0.26% WER against the canonical text and 982 of 1,042 exact values on `sealed`.
+On shipping Granite's raw text it reaches 5.39% and 535. The renderer passed its gates.
+[Protocol](../research/prereg/agentbench-w5.md) · [Commands](#w5-recognition-against-rendering) ·
+[Evidence](../benchmarks/results/20261218-agentbench-w5.json).
+
+**Instrument correction.** The leaderboard scores WER against the `acoustic` script, not the
+canonical text as the protocol assumed. With that reference, its normalizer and its alignment the
+scorer reproduces all 65 published runs exactly, edit counts included. So the published WER judges
+verbatim raw output, and a transcript equal to the script scores 0%. The `recovered` count agrees
+with the official verdicts on 98.1% of `dev` decisions, where it was tuned, and on 97.7% of
+`sealed` decisions. It reads low: the best published run counts 1,331 against an official 1,337.
+It is an estimate, never an official score.
+
+| Text, `sealed` (209 recordings, 1,042 entities) | Leaderboard WER | WER vs canonical | Exact | Recovered |
+| --- | ---: | ---: | ---: | ---: |
+| B: Granite raw | 9.59% | 9.10% | 250 | 685 |
+| B: factory delivery | 10.62% | 7.82% | 265 | 655 |
+| R: renderer on B's raw text | 12.60% | 5.39% | 535 | 687 |
+| The script as transcript | 0.00% | 10.09% | 95 | 1,042 |
+| Ceiling: renderer on the script | 9.19% | 0.26% | 982 | 1,039 |
+
+Native Q8 Granite scores 9.88% leaderboard WER on all 300 recordings, with 976 recovered. Its
+published full-precision run scores 10.86% with 860 judged entities, estimated here at 837.
+
+- **Renderer gates.** Under the preregistered bench normalization R removed 40.9% of B's word
+  errors against the canonical text (2,593 to 1,532) and 36.0% of the values without an exact match
+  (792 to 507), and lost none. It changed 29 of 1,880 general transcripts and raised no row's edit
+  distance. No non-speech control changed, none of 132 forbidden forms appeared, and one call took
+  0.33 ms at p95 on 10–40 word dictations. By the calibrated count R changes little (685 to 687):
+  the judge already credits an unambiguous spoken form. The protocol did not foresee this. The exact
+  count is the one that measures a delivered value.
+- **Ceiling.** On the script the renderer left 88 word errors in 24,338 words and lost four spelled
+  sequences. It was designed on two thirds of the `dev` speakers; its first look at the other third
+  gave 0.55% and 154 of 167 values, before those rows were used.
+- **Limits.** The renderer drops `port` and `area code` and writes `ext`, because the canonical
+  layer does. Product design must decide whether delivered text should. Safety was measured on
+  today's Granite transcripts; a recognizer with another output style needs the checks again.
+
+### General reference: where the word errors are
+
+The analysis reproduces 5.52% for shipping Granite only with whisper-normalizer 1.0.1, the version
+that scored the published record. The bench lock resolves 0.1.12, under which the same transcripts
+read 5.55%. Compare arms under one version.
+[Counts](../benchmarks/results/20261218-agentbench-general.json).
+
+| Cause of Granite's 1,705 word edits | Macro points |
+| --- | ---: |
+| Suspected reference error: at least four of the five strongest other arms write Granite's words | 1.72 |
+| Ordinary content words | 1.11 |
+| Names and rare words | 0.54 |
+| Compounding and spelling variants | 0.45 |
+| Function words and contractions | 0.43 |
+| Fillers, disfluencies and partial words | 0.40 |
+| Non-word output | 0.36 |
+| Number and abbreviation residue | 0.32 |
+| Bursts of three or more words | 0.18 |
+
+- Errors that all seven other recognizers also make cost 3.20 points. Errors unique to Granite cost
+  0.39. Errors that fewer than half of the others make cost 1.09; no measured model of any size is
+  below 0.83 on that measure.
+- The best arm per corpus averages 4.85%. A word-level vote of all seven others reaches 4.58% in its
+  best case, and that figure uses the reference to align the arms.
+- Redrawing speakers and sessions gives a standard error of 0.32 points. A confirmation on another
+  draw must be paired against Granite on the same rows.
+- **Reading.** Passing below 5.00% on this reference needs the avoidable errors at or below 0.57
+  points. The evidence does not show a route to that for one on-device recognizer. Three levers
+  remain worth a measurement: non-word output, names and rare words, and training toward a
+  multi-model vote.
