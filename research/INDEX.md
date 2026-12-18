@@ -1,3 +1,15 @@
+# Voiceour speech recognition research
+
+[AgentBench H0](prereg/agentbench-h0.md) defines the first-use technical dictation
+objective, the 10× error-reduction ladder, independent general-speech and latency
+gates and the first comparison. [Benchmarks](../docs/benchmarks.md) owns the
+measurement record. [README](../README.md#model-and-network-contract) owns shipping
+behavior.
+
+The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
+measures an explicitly supplied vocabulary. The Parakeet records below describe
+a different recognizer and a separate, historical experiment series.
+
 # Three-bets research session — index
 
 Branch `autoresearch/research-all-those-three-bets-you-have-unlimited-20260831`.
@@ -5,11 +17,11 @@ Branch `autoresearch/research-all-those-three-bets-you-have-unlimited-20260831`.
 The remainder of this index is the chronological experiment ledger; older sections
 retain their then-current metrics and are not the final product recommendation.
 
-**Next phase contract: `research/next-program.md`.** It is authoritative for the four
-workstreams (`data-foundation`, `precision-recall`, `single-model`, `runtime-speed`),
-their artifact roots, the evidence-packet schema, shared metric identifiers, global
-gates, run budgets, and exclusive-hardware ownership of the S/A-tier program that
-follows this session. It carries durable interfaces only: live program status — track
+**September contract: `research/next-program.md`.** Its four
+workstreams
+(`data-foundation`, `precision-recall`, `single-model`, `runtime-speed`),
+artifact roots, evidence packets, gates and budgets belong to that series.
+Live program status — track
 states, owners, current sprint, blockers, decision ledger, session handoff — lives only
 in the Obsidian control plane `projects/voiceour/concepts/asr-research-program.md`
 (vault `/Users/vlad/Documents/ObsidianVault`), never in this repository.
