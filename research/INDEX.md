@@ -11,6 +11,9 @@ last two encoder blocks. [W2](prereg/agentbench-w2.md) tests compact alternative
 and a public spelling prior on recurring terms. Both use matched recordings and the original
 shipping baseline, not the previous experiment's winner.
 [W3](prereg/agentbench-w3.md) measures which missing sequences survive bounded acoustic search.
+[W4](prereg/agentbench-w4.md) tests selection of those sequences with a public spelling prior.
+The [last separated sample](../docs/benchmarks.md#agentbench-w4-blind-path-selection--2026-12-18)
+exhausts the eligible single-label takes of this pinned speaker under the study's exclusions.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe

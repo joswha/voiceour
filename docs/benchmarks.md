@@ -350,6 +350,23 @@ list or language model enters search. The scorer reconstructs the native greedy 
 token IDs and requires exact text parity against the unhinted sidecar on every row. It scores
 the first path, never the per-row winner. Keep all paths local.
 
+### W4: blind path selection
+
+Use the W2 evidence directory (including its frozen table) and the W3 input manifests. No path,
+target list or output from another clip is an inference input.
+
+```sh
+R4=.build/agentbench/w4
+ab rescore prepare
+ab rescore measure "$R4" --w2 "$R2"
+ab rescore score "$R4" --w2 "$R2" --output "$R4/summary.json"
+```
+
+The W2 spelling decision takes precedence. Only when it abstains can the first eligible acoustic
+alternative supply a different sequence. Verify the decision by regenerating it from token IDs and
+the public table. The timing charge shares decode, factory and spelling work with the control,
+adds search and path decoding on every row and charges an extra render only if required.
+
 ### Published entity comparison
 
 `ab vcb_board --download --output .build/agentbench/board.json` downloads only the small public
@@ -1358,3 +1375,30 @@ evaluation sessions. All 44 appeared in earlier training partitions; this probe 
 unadapted model. No first-use or multilingual improvement is implied.
 [Protocol](../research/prereg/agentbench-w3.md) · [Commands](#w3-ctc-path-coverage) ·
 [Evidence](../benchmarks/results/20261218-agentbench-w3.json).
+
+## AgentBench W4: blind path selection — 2026-12-18
+
+**Reject this selector.** It changed six technical rows beyond spelling alone, fixing two targets
+and losing two. On 69 recordings the original factory result missed 44 terms, the spelling control
+37 and the selector 37. H1 needed at most 22 misses and H4 at most four.
+[Protocol](../research/prereg/agentbench-w4.md) · [Commands](#w4-blind-path-selection) ·
+[Evidence](../benchmarks/results/20261218-agentbench-w4.json).
+
+| First use | Hits / 69 | Fixed / lost versus B | Raw general | Final general | Unsupported general rows | p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B: original Granite | 25 | — | 6.67% | 7.17% | — | 21.41 / 23.16 |
+| O: spelling only | 32 | 7 / 0 | 6.67% | 7.17% | 3 | 21.76 / 23.94 |
+| R: spelling and beam | 32 | 9 / 2 | 6.62% | 7.13% | 4 | 24.29 / 27.76 |
+
+These are component sums over the short technical clips, not stop-to-delivery times. The selector
+cost more than 1.1× B without halving misses. It changed five of 180 general transcripts. Four failed
+the strict case-sensitive reference check; this is not human adjudication. Neither experimental arm
+introduced a new multiword deletion, forbidden hit or nonblank noise row. Both lost a correct syntax
+target. The small WER change did not establish a general gain.
+
+The last eligible recordings came from 25 sessions, all previously used for training but not for
+evaluation. No W4 arm trained on them. After these four waves **no unused eligible single-label take
+remained** in the pinned Tech Sentences splits under the session, family and sentence exclusions.
+Do not recycle opened clips as a blind test. The next comparison needs independently licensed,
+spontaneous developer instructions from multiple speakers and devices. Keep the distinction between
+recovering what was said and rendering a command that the receiving agent can execute.

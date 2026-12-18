@@ -32,9 +32,14 @@ PINS = {
 }
 
 
-def prepare():
+def sample(root, tag, offset, *, limit=None, after_search=False):
     previous = {**reserve.USED, "reserve": (common.RESERVE, "reserve-", reserve.MANIFEST_SHA256),
                 "common": (common.ROOT / "eval.jsonl", "common-", common.PINS["eval"])}
+    earlier_general = [DATA / "regression/general.jsonl", SETS["general"], common.ROOT / "general.jsonl"]
+    if after_search:
+        previous["search"] = (SAMPLES["technical"], "search-", PINS["technical"])
+        earlier_general.append(SAMPLES["general"])
+    seed = f"{tag}-v1"
     provider = {r["id"]: r for name in ("train", "test")
                 for r in map(json.loads, tech.pinned(f"meta/{name}.jsonl").splitlines())}
     sessions, trained, sentences, families, audio = set(), set(), set(), set(), set()
@@ -48,7 +53,7 @@ def prepare():
             families.update(tech.family(take["target_terms"]))
             audio.add(row["audio_sha256"])
     selected = []
-    for r in sorted(provider.values(), key=lambda r: hashlib.sha256(f"search-v1:{r['id']}".encode()).digest()):
+    for r in sorted(provider.values(), key=lambda r: hashlib.sha256(f"{seed}:{r['id']}".encode()).digest()):
         if not r.get("session_id") or r["session_id"] in sessions or tech.exclusion(r):
             continue
         keys = tech.family(r["target_terms"])
@@ -56,14 +61,14 @@ def prepare():
             selected.append(r)
             sentences.update(tech.sentence(r))
             families.update(keys)
-        if len(selected) == 128:
+        if len(selected) == limit:
             break
     rows = []
     with ThreadPoolExecutor(max_workers=6) as pool:
         for r, source in zip(selected, pool.map(tech.source_audio, selected), strict=True):
-            path = ROOT / "audio" / f"{r['id']}.wav"
+            path = root / "audio" / f"{r['id']}.wav"
             row = {
-                "id": f"search-{r['id']}", "reference": r["text"], "split": "technical",
+                "id": f"{tag}-{r['id']}", "reference": r["text"], "split": "technical",
                 "audio_path": str(path), "audio_s": tech.convert(r, source, path), **_audio_identity(path),
                 "target_terms": tech.usable_terms(r), "forbidden_terms": [], "source_sha256": digest(source),
                 "speaker_id": f"tech-sentences:{r['speaker_id']}", "session_id": r["session_id"],
@@ -78,20 +83,26 @@ def prepare():
     if digest(screen) != record["source_sha256"]:
         raise ValueError("different December screen")
     full = read_jsonl(screen)
-    regression = [r for key in INDICES for r in [r for r in full if r["split"] == key][7::10]]
+    regression = [r for key in INDICES for r in [r for r in full if r["split"] == key][offset::10]]
     validate_manifest(regression)
-    for path in (DATA / "regression/general.jsonl", SETS["general"], common.ROOT / "general.jsonl"):
+    for path in earlier_general:
         audio.update(r["audio_sha256"] for r in read_jsonl(path))
     if len(regression) != 180 or not audio.isdisjoint(r["audio_sha256"] for r in regression):
-        raise ValueError("incomplete or overlapping W3 controls")
+        raise ValueError(f"incomplete or overlapping {tag} controls")
+    used = {r["session_id"] for r in rows}
+    ranks = f"{offset}, {10 + offset}, ..., {190 + offset} per split"
+    receipt = {"seed": seed, "sessions": len(used), "shared_training_sessions": len(used & trained),
+               "attribution": tech.ATTRIBUTION, "general": {**record, "ranks": ranks}}
+    return rows, regression, receipt
+
+
+def prepare():
+    rows, regression, receipt = sample(ROOT, "search", 7, limit=128)
     write_pinned(SAMPLES["technical"], rows, PINS["technical"])
     write_pinned(SAMPLES["general"], regression, PINS["general"])
-    used = {r["session_id"] for r in rows}
-    receipt = {"seed": "search-v1", "sessions": len(used), "shared_training_sessions": len(used & trained),
-               "attribution": tech.ATTRIBUTION, "general": {**record, "ranks": "7, 17, ..., 197 per split"},
-               "sha256": PINS}
+    receipt["sha256"] = PINS
     (ROOT / "provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    print(len(rows), len(used), receipt["sha256"])
+    print(len(rows), receipt["sessions"], PINS)
 
 
 def decoder():
@@ -147,23 +158,27 @@ def letters(text, term):
     return bool(needle) and needle in key(text)
 
 
-def evidence(run, name, path, text):
-    raw, beam = run / f"{name}.raw.jsonl", run / f"{name}.beam.jsonl"
-    rows, greedy, _ = incumbent(path, raw)
+def read_beam(beam, path, rows, greedy, text):
     meta, *items = read_jsonl(beam)
     pins = identity(path)
     if meta != {"type": "granite_beam_meta", "model_sha256": STOCK["model_sha256"], "blank": "0",
                 "width": "32", "symbols": "8", "manifest_sha256": pins["manifest_sha256"],
                 "audio_manifest_sha256": pins["audio_manifest_sha256"]}:
-        raise ValueError(f"{name}: incorrect beam inputs")
-    choices = []
+        raise ValueError(f"{beam}: incorrect beam inputs")
     for row, original, item in zip(rows, greedy, items, strict=True):
         if not (row["id"] == item["id"] and original == item["text"] == text(item["greedy"])):
-            raise ValueError(f"{name}: unmatched greedy path for {row['id']}")
+            raise ValueError(f"{beam}: unmatched greedy path for {row['id']}")
         paths = item["paths"]
         if not 1 <= len(paths) <= 32 or len({tuple(ids) for ids in paths}) != len(paths) or any(0 in p for p in paths):
-            raise ValueError(f"{name}: malformed CTC paths")
-        choices.append([text(ids) for ids in paths])
+            raise ValueError(f"{beam}: malformed CTC paths")
+    return pins, meta, items
+
+
+def evidence(run, name, path, text):
+    raw, beam = run / f"{name}.raw.jsonl", run / f"{name}.beam.jsonl"
+    rows, greedy, _ = incumbent(path, raw)
+    pins, meta, items = read_beam(beam, path, rows, greedy, text)
+    choices = [[text(ids) for ids in item["paths"]] for item in items]
     top = [c[0] for c in choices]
     result = {"inputs": pins, "raw_sha256": digest(raw), "beam_sha256": digest(beam),
               "changed_rows": sum(a != b for a, b in zip(greedy, top, strict=True))}
@@ -190,7 +205,7 @@ def evidence(run, name, path, text):
 
 def score(run):
     receipt = json.loads((run / "inputs.json").read_bytes())
-    if receipt["selection"]["sha256"] != {n: digest(p) for n, p in SAMPLES.items()}:
+    if not receipt["selection"]["sha256"] == PINS == {n: digest(p) for n, p in SAMPLES.items()}:
         raise ValueError("sample changed after measurement")
     text = decoder()
     results = {n: evidence(run, n, p, text) for n, p in SAMPLES.items()}

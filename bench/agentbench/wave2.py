@@ -113,15 +113,19 @@ def measure(run, arm):
     for name, source in COHORTS.items():
         prefix = folder / name
         rows, raw = recognize(arm, source, prefix)
-        spellings = []
-        for row, text in zip(rows, raw, strict=True):
-            start = time.perf_counter_ns()
-            spelling = decoder.render(text)
-            elapsed = (time.perf_counter_ns() - start) // 1_000
-            spellings.append({"id": row["id"], "text": text, "spelling": spelling, "lookup_us": elapsed})
-        path = prefix.with_suffix(".spellings.jsonl")
-        _write_jsonl(path, spellings)
-        invoke(path, prefix.with_suffix(".stage.jsonl"), "text-stage", "--glossary", FACTORY)
+        spelling_pass(prefix, rows, raw, decoder)
+
+
+def spelling_pass(prefix, rows, raw, decoder):
+    spellings = []
+    for row, text in zip(rows, raw, strict=True):
+        start = time.perf_counter_ns()
+        spelling = decoder.render(text)
+        elapsed = (time.perf_counter_ns() - start) // 1_000
+        spellings.append({"id": row["id"], "text": text, "spelling": spelling, "lookup_us": elapsed})
+    path = prefix.with_suffix(".spellings.jsonl")
+    _write_jsonl(path, spellings)
+    invoke(path, prefix.with_suffix(".stage.jsonl"), "text-stage", "--glossary", FACTORY)
 
 
 def native(rows, raw, source, prefix):

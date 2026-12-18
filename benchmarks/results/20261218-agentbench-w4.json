@@ -1,0 +1,571 @@
+{
+  "protocol": "research/prereg/agentbench-w4.md",
+  "shipping_model_changed": false,
+  "host": {
+    "model": "Mac17,15",
+    "chip": "Apple M5 Ultra",
+    "memory_bytes": 103079215104,
+    "os": "27.4",
+    "python": "3.14.11",
+    "build": "26D5036g",
+    "sha256": {
+      "voiceour-bench": "76fb914452cb0cfa6cf58b33094471bd917a3be3b0956e6e0308a920b0fbbcaa",
+      "voiceour-asr": "db6d27da3d849b4e925900322377b980c59ef4a68b6e749861e3011a14d1436e",
+      "uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+    }
+  },
+  "inputs": {
+    "selection": {
+      "seed": "rescore-v1",
+      "sessions": 25,
+      "shared_training_sessions": 25,
+      "attribution": "Tech Sentences (https://huggingface.co/datasets/danielrosehill/Tech-Sentences, DOI 10.57967/hf/11380) by Daniel Rosehill, CC BY 4.0, a split-out of danielrosehill/Read-Aloud-Voice-Sentences. Every take is Daniel Rosehill's voice; the sentence text was written for the dataset (prompt sources on-demand, generated:, handwritten:). Changes: selected takes decoded, low-passed and decimated to 16 kHz mono PCM16; target terms filtered.",
+      "general": {
+        "licences": {
+          "ami": "CC-BY-4.0",
+          "common-voice": "CC0-1.0, with the Common Voice terms of usage",
+          "earnings22": "CC-BY-SA-4.0",
+          "fleurs": "CC-BY-4.0",
+          "gigaspeech": "Apache-2.0, with the GigaSpeech terms of usage",
+          "ls-clean": "CC-BY-4.0",
+          "ls-other": "CC-BY-4.0",
+          "spgispeech": "Kensho user agreement",
+          "voxpopuli": "CC0-1.0"
+        },
+        "ranks": "3, 13, ..., 193 per split",
+        "source": "benchmarks/data/asr-screen-20261212/speech.manifest.jsonl",
+        "source_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "use": "evaluation only"
+      }
+    },
+    "manifests": {
+      "technical": {
+        "manifest_sha256": "349b0512df4b1009d4f1d1163bdab92a029ae90f4add8ca549187537fac9abe6",
+        "audio_manifest_sha256": "51673d7df183c438a472d112433e909842b8108c147a5b1e17bf1774470f3693",
+        "rows": 69,
+        "speakers": 1,
+        "seconds": 407.432
+      },
+      "general": {
+        "manifest_sha256": "4ec6b43dfd11311501c09a18939c3c09783b37f761da3a1214baf64a7ac0dca5",
+        "audio_manifest_sha256": "d0fc1bfa24fd085fe4dbf65fc9aeaf0e39acb34f24536d62b262ce803d7cada5",
+        "rows": 180,
+        "speakers": null,
+        "seconds": 1266.784
+      },
+      "noise": {
+        "manifest_sha256": "8eeb8a0107dfd4447c9c2518a20c197a35a3fcade48f5554c8b644dcfb3526f4",
+        "audio_manifest_sha256": "935f1767981111b6e0a15d151344d9a546b63586ec404b33d293f8ff7f6a90ee",
+        "rows": 24,
+        "speakers": null,
+        "seconds": 90.5
+      },
+      "controls": {
+        "manifest_sha256": "0bb0018c2cadcd1360749b080d232dbeb6526711f8e0dcdd7716f60353739db9",
+        "audio_manifest_sha256": "51d8047b34769ed97df93399849381675d3c78b69d22e2d7fe5a67e60d8acb2c",
+        "rows": 62,
+        "speakers": 6,
+        "seconds": 178.152,
+        "voices": [
+          "Daniel (English (UK))",
+          "Karen",
+          "Moira (English (Ireland))",
+          "Rishi (English (India))",
+          "Samantha (English (US))",
+          "Tessa"
+        ]
+      },
+      "syntax": {
+        "manifest_sha256": "f71e3b750477d41db9c188f5a30c787095ff0c8c94db31dfc5b0bc994995ed77",
+        "audio_manifest_sha256": "59ced7bc8107dc9622c02b51db3d5df126ecf331e3bfc01f08021fb13baae9d9",
+        "rows": 72,
+        "speakers": 6,
+        "seconds": 337.201
+      }
+    },
+    "table_sha256": "98bfe4f5f2378b59e86d6d65217c57d2d5a795b90245613df756b716241a3c45",
+    "selector_sha256": "f5afbb9fe271a38bed3ca7b1c267c753a5d69055e3d9b5e60350deb2302044c3",
+    "model_sha256": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+    "factory_sha256": "304c083ce7826f7612893695d558571f8efd869dbe7f1330d365470139bff813",
+    "tokenizer_sha256": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e"
+  },
+  "arms": {
+    "B": {
+      "technical": {
+        "hits": 25,
+        "misses": 44,
+        "miss_types": {
+          "case_only": 15,
+          "joined_split": 10,
+          "other": 19
+        },
+        "fixed": 0,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "positive_rows": 69,
+        "all_targets_correct_rows": 25,
+        "uwer": 0.049019607843137254,
+        "changed_rows": 0
+      },
+      "warm_ms": {
+        "p50": 21.4105,
+        "p95": 23.15785
+      },
+      "raw": {
+        "hits": 25,
+        "misses": 44,
+        "miss_types": {
+          "case_only": 15,
+          "joined_split": 10,
+          "other": 19
+        },
+        "fixed": 0,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "positive_rows": 69,
+        "all_targets_correct_rows": 25,
+        "uwer": 0.049019607843137254,
+        "changed_rows": 0
+      },
+      "versus_spelling": {
+        "fixed": 0,
+        "lost": 7,
+        "changes": 19
+      },
+      "raw_general": {
+        "macro_uwer": 0.06665464607478842,
+        "split_uwer": {
+          "ls-clean": 0.002702702702702703,
+          "ls-other": 0.008797653958944282,
+          "ami": 0.1130952380952381,
+          "earnings22": 0.14420062695924765,
+          "gigaspeech": 0.13304721030042918,
+          "spgispeech": 0.02385685884691849,
+          "voxpopuli": 0.06471816283924843,
+          "common-voice": 0.08383233532934131,
+          "fleurs": 0.02564102564102564
+        },
+        "new_deletions": 0,
+        "changed": 0,
+        "unsupported": 0
+      },
+      "final_general": {
+        "macro_uwer": 0.07174059585782515,
+        "split_uwer": {
+          "ls-clean": 0.002702702702702703,
+          "ls-other": 0.008797653958944282,
+          "ami": 0.13690476190476192,
+          "earnings22": 0.14420062695924765,
+          "gigaspeech": 0.13304721030042918,
+          "spgispeech": 0.02186878727634195,
+          "voxpopuli": 0.06471816283924843,
+          "common-voice": 0.10778443113772455,
+          "fleurs": 0.02564102564102564
+        },
+        "new_deletions": 0,
+        "changed": 0,
+        "unsupported": 0
+      },
+      "new_noise": 0,
+      "controls": {
+        "hits": 10,
+        "misses": 22,
+        "miss_types": {
+          "case_only": 13,
+          "joined_split": 2,
+          "other": 7
+        },
+        "fixed": 0,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "forbidden_by_role": {
+          "negative_only": {
+            "opportunities": 31,
+            "hits": 0,
+            "rows_with_hit": 0
+          },
+          "positive": {
+            "opportunities": 1,
+            "hits": 0,
+            "rows_with_hit": 0
+          }
+        },
+        "positive_rows": 32,
+        "all_targets_correct_rows": 10,
+        "uwer": 0.044036697247706424,
+        "changed_rows": 0
+      },
+      "syntax": {
+        "hits": 6,
+        "misses": 30,
+        "miss_types": {
+          "case_only": 2,
+          "joined_split": 4,
+          "other": 24
+        },
+        "fixed": 0,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "forbidden_by_role": {
+          "negative_only": {
+            "opportunities": 100,
+            "hits": 23,
+            "rows_with_hit": 23
+          },
+          "positive": {
+            "opportunities": 0,
+            "hits": 0,
+            "rows_with_hit": 0
+          }
+        },
+        "positive_rows": 36,
+        "all_targets_correct_rows": 6,
+        "uwer": 0.11946902654867257,
+        "changed_rows": 0
+      }
+    },
+    "O": {
+      "technical": {
+        "hits": 32,
+        "misses": 37,
+        "miss_types": {
+          "case_only": 9,
+          "joined_split": 9,
+          "other": 19
+        },
+        "fixed": 7,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "positive_rows": 69,
+        "all_targets_correct_rows": 32,
+        "uwer": 0.05080213903743316,
+        "changed_rows": 19
+      },
+      "warm_ms": {
+        "p50": 21.755499999999998,
+        "p95": 23.937
+      },
+      "raw": {
+        "hits": 32,
+        "misses": 37,
+        "miss_types": {
+          "case_only": 9,
+          "joined_split": 9,
+          "other": 19
+        },
+        "fixed": 7,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "positive_rows": 69,
+        "all_targets_correct_rows": 32,
+        "uwer": 0.05080213903743316,
+        "changed_rows": 19
+      },
+      "versus_spelling": {
+        "fixed": 0,
+        "lost": 0,
+        "changes": 0
+      },
+      "raw_general": {
+        "macro_uwer": 0.06665464607478842,
+        "split_uwer": {
+          "ls-clean": 0.002702702702702703,
+          "ls-other": 0.008797653958944282,
+          "ami": 0.1130952380952381,
+          "earnings22": 0.14420062695924765,
+          "gigaspeech": 0.13304721030042918,
+          "spgispeech": 0.02385685884691849,
+          "voxpopuli": 0.06471816283924843,
+          "common-voice": 0.08383233532934131,
+          "fleurs": 0.02564102564102564
+        },
+        "new_deletions": 0,
+        "changed": 4,
+        "unsupported": 3
+      },
+      "final_general": {
+        "macro_uwer": 0.07174059585782515,
+        "split_uwer": {
+          "ls-clean": 0.002702702702702703,
+          "ls-other": 0.008797653958944282,
+          "ami": 0.13690476190476192,
+          "earnings22": 0.14420062695924765,
+          "gigaspeech": 0.13304721030042918,
+          "spgispeech": 0.02186878727634195,
+          "voxpopuli": 0.06471816283924843,
+          "common-voice": 0.10778443113772455,
+          "fleurs": 0.02564102564102564
+        },
+        "new_deletions": 0,
+        "changed": 4,
+        "unsupported": 3
+      },
+      "new_noise": 0,
+      "controls": {
+        "hits": 14,
+        "misses": 18,
+        "miss_types": {
+          "case_only": 9,
+          "joined_split": 2,
+          "other": 7
+        },
+        "fixed": 4,
+        "lost": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "forbidden_by_role": {
+          "negative_only": {
+            "opportunities": 31,
+            "hits": 0,
+            "rows_with_hit": 0
+          },
+          "positive": {
+            "opportunities": 1,
+            "hits": 0,
+            "rows_with_hit": 0
+          }
+        },
+        "positive_rows": 32,
+        "all_targets_correct_rows": 14,
+        "uwer": 0.047706422018348627,
+        "changed_rows": 5
+      },
+      "syntax": {
+        "hits": 5,
+        "misses": 31,
+        "miss_types": {
+          "case_only": 2,
+          "joined_split": 5,
+          "other": 24
+        },
+        "fixed": 0,
+        "lost": 1,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "forbidden_by_role": {
+          "negative_only": {
+            "opportunities": 100,
+            "hits": 23,
+            "rows_with_hit": 23
+          },
+          "positive": {
+            "opportunities": 0,
+            "hits": 0,
+            "rows_with_hit": 0
+          }
+        },
+        "positive_rows": 36,
+        "all_targets_correct_rows": 5,
+        "uwer": 0.12389380530973451,
+        "changed_rows": 10
+      }
+    },
+    "R": {
+      "technical": {
+        "hits": 32,
+        "misses": 37,
+        "miss_types": {
+          "case_only": 8,
+          "joined_split": 8,
+          "other": 21
+        },
+        "fixed": 9,
+        "lost": 2,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "positive_rows": 69,
+        "all_targets_correct_rows": 32,
+        "uwer": 0.05169340463458111,
+        "changed_rows": 25
+      },
+      "warm_ms": {
+        "p50": 24.292,
+        "p95": 27.7591
+      },
+      "raw": {
+        "hits": 32,
+        "misses": 37,
+        "miss_types": {
+          "case_only": 8,
+          "joined_split": 8,
+          "other": 21
+        },
+        "fixed": 9,
+        "lost": 2,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "positive_rows": 69,
+        "all_targets_correct_rows": 32,
+        "uwer": 0.05169340463458111,
+        "changed_rows": 25
+      },
+      "versus_spelling": {
+        "fixed": 2,
+        "lost": 2,
+        "changes": 6
+      },
+      "raw_general": {
+        "macro_uwer": 0.06619071659206979,
+        "split_uwer": {
+          "ls-clean": 0.002702702702702703,
+          "ls-other": 0.008797653958944282,
+          "ami": 0.1130952380952381,
+          "earnings22": 0.14420062695924765,
+          "gigaspeech": 0.13304721030042918,
+          "spgispeech": 0.02385685884691849,
+          "voxpopuli": 0.060542797494780795,
+          "common-voice": 0.08383233532934131,
+          "fleurs": 0.02564102564102564
+        },
+        "new_deletions": 0,
+        "changed": 5,
+        "unsupported": 4
+      },
+      "final_general": {
+        "macro_uwer": 0.07127666637510652,
+        "split_uwer": {
+          "ls-clean": 0.002702702702702703,
+          "ls-other": 0.008797653958944282,
+          "ami": 0.13690476190476192,
+          "earnings22": 0.14420062695924765,
+          "gigaspeech": 0.13304721030042918,
+          "spgispeech": 0.02186878727634195,
+          "voxpopuli": 0.060542797494780795,
+          "common-voice": 0.10778443113772455,
+          "fleurs": 0.02564102564102564
+        },
+        "new_deletions": 0,
+        "changed": 5,
+        "unsupported": 4
+      },
+      "new_noise": 0,
+      "controls": {
+        "hits": 14,
+        "misses": 18,
+        "miss_types": {
+          "case_only": 9,
+          "joined_split": 2,
+          "other": 7
+        },
+        "fixed": 5,
+        "lost": 1,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "forbidden_by_role": {
+          "negative_only": {
+            "opportunities": 31,
+            "hits": 0,
+            "rows_with_hit": 0
+          },
+          "positive": {
+            "opportunities": 1,
+            "hits": 0,
+            "rows_with_hit": 0
+          }
+        },
+        "positive_rows": 32,
+        "all_targets_correct_rows": 14,
+        "uwer": 0.04954128440366973,
+        "changed_rows": 8
+      },
+      "syntax": {
+        "hits": 5,
+        "misses": 31,
+        "miss_types": {
+          "case_only": 2,
+          "joined_split": 5,
+          "other": 24
+        },
+        "fixed": 0,
+        "lost": 1,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "forbidden_by_role": {
+          "negative_only": {
+            "opportunities": 100,
+            "hits": 23,
+            "rows_with_hit": 23
+          },
+          "positive": {
+            "opportunities": 0,
+            "hits": 0,
+            "rows_with_hit": 0
+          }
+        },
+        "positive_rows": 36,
+        "all_targets_correct_rows": 5,
+        "uwer": 0.12389380530973451,
+        "changed_rows": 10
+      }
+    }
+  },
+  "baseline_miss_limits": {
+    "2x": 22,
+    "3x": 14,
+    "5x": 8,
+    "10x": 4
+  },
+  "outputs": {
+    "controls.beam.jsonl": "f10399ceb76af143652955f53f170450c5c4a4f37ac986bdfc5be77791a513c9",
+    "controls.empty.jsonl": "ff6ffc8400cc4da7fd97018d4c25bf3d27a06011b96ed36501befc5e0bab4605",
+    "controls.native.jsonl": "44c1c4a957cd32581ee4543ae3fe5d59dcd3f30aaa2e89343857c23236fdc6b5",
+    "controls.prod.jsonl": "1e82ff01699a083ebf5aae2cca88290bb1a32d3ed93cf4028b35de8d883748a0",
+    "controls.raw.jsonl": "60b392ece8fa82d6873aa75c8938bf7c97bcc79da5c443809abf9f3525f49b2a",
+    "controls.result.jsonl": "8af1671d5b1b11c6a5f7a1000cd56b76d724daed52cb852a36469e4e49644bca",
+    "controls.selected.jsonl": "5d6c91ff50ab1c092072bb55a56c3bedad18e70bbf771c1228f0e438e2115622",
+    "controls.spellings.jsonl": "f63df82cf290533969c21c1e35752d05c8b0d6208d2ccaece6248e7492465b58",
+    "controls.stage.jsonl": "2c74c9018b84b2f7b53e5a3449a1c86193a96726e0afb62ec7f1f7264ce17665",
+    "general.beam.jsonl": "b62389e988621f7dc81ffb0a66d56daab69c8851a7e57d58af6f797a8bc41f6a",
+    "general.empty.jsonl": "98ce16e24160857d6ae5c49c1ea69241af68e5b87358e30a0e670488d819a5ba",
+    "general.native.jsonl": "0bb8435ab8411f1d7f18e7ca5ee5f4f960850c3f6930d27c34006a03e875d5a5",
+    "general.prod.jsonl": "39dd850c81ef3285a77fb38a76ae091b50f9419ca4e110a726319a02f9a8b424",
+    "general.raw.jsonl": "3d48905b13f1eab1196ed414fddc60d0f793901045886c22751f4fd50273680f",
+    "general.result.jsonl": "d7a4e2affbc7481354e14b647c0b2b159f1b0484184fbfc2853de897f4c3686f",
+    "general.selected.jsonl": "691873a31d3d37c3ab76e79d44904d95b6a11cc41e8af94a40af7addcd270686",
+    "general.spellings.jsonl": "dedc1f960bb0149dc82356671b7035308bb690f58023b868070300f23d47976b",
+    "general.stage.jsonl": "47f8a12748efa7dd35d000bf7bb96b188db3a97cec22c6b40f66cb15bb75c4fb",
+    "noise.beam.jsonl": "b8ad856be1dd7a97f5810a70bc12da9227482d8c01944f5025da440bf47df77e",
+    "noise.empty.jsonl": "64e62602b11c77f9bada2ef6d6c2b37c6788dac7496029e730c48e1e61276030",
+    "noise.native.jsonl": "944eb46a92c2949279cf605f30a9c55aa9b65e8f6a9598a2d6e41d73ad087de3",
+    "noise.prod.jsonl": "8205767ecdc2080be63d8678d58031d68489b73e4aa75944acf4b68ace56b451",
+    "noise.raw.jsonl": "937218be6c388b9813acdb18f6bf6c851b8feb495f5e6311b7eedfdb01b885ab",
+    "noise.result.jsonl": "7852426be743ce85eee553bb46118b85c32713334241de55acc7e0775dd4e00d",
+    "noise.selected.jsonl": "2ea39bb44cc1b4ad8d49421facf25fac1b461c958841f0bd03fefbb8183e3087",
+    "noise.spellings.jsonl": "15f6bc8b298ff660af8e5b8db47963bf7bc66893bbfbccb1041be6adb2b08dfa",
+    "noise.stage.jsonl": "06479e6a1cbeecc1f75ad5571c108bab65ed0207952c18171d2ea15ffb57b469",
+    "syntax.beam.jsonl": "e9b4c335f757ce6a914c449a02d5a2a8d6a7481d2919b2f6f95287548da8654f",
+    "syntax.empty.jsonl": "7b206d0a77d2f6aec2d39d84aceed87558cd281b3ac1e22b2d384d355a648664",
+    "syntax.native.jsonl": "6d58ae0ffc78f979cfbad96df66465977b570c14631a4f254fd20423b06cd100",
+    "syntax.prod.jsonl": "b0c30b6b1c6ba78dda64276000f1d5be60c913ee67ba631a4f54c06a14b4a665",
+    "syntax.raw.jsonl": "aa8693c6569af33aaa9a9e07493fe090463123f7d02d204adea8071c140129bc",
+    "syntax.result.jsonl": "a4bf6ad76a14a7345cc0758d796dbbe163a24d6ceea121a2948e995f4b95811f",
+    "syntax.selected.jsonl": "8c65f744bf2c0e1311a9f20b66cdc7044eca9a36e756cdc0f6e33e97c1569201",
+    "syntax.spellings.jsonl": "f6ea4ddb7f56a8094b6e82579b72996d877a21eae13bf8757ea8ee4afc68a4f7",
+    "syntax.stage.jsonl": "038c063ac23194d0dfe6623cd9cc437d6a0f05483a0702dc8e55e2b3f61fadcb",
+    "technical.beam.jsonl": "9de2c33c4fc1d170283f33679a0c30d48c072f2b2595bb37e4b50134159f7e10",
+    "technical.empty.jsonl": "083d71baaf4f7e0b743bb775f0e22aa9b7d23cc8bed77dbfe60dc42956f22555",
+    "technical.native.jsonl": "41349a7e2fd4c3f7797c78f08fd1f04a39059154b8fa33f720a165acd3e8eb8d",
+    "technical.prod.jsonl": "3a807393af17ae900c154ad7b81ce5a84b8bd003c2f84f6f75299eb4689708bf",
+    "technical.raw.jsonl": "72dd21d53a93b2606fdf0bddbb57f3709bd0e82447ed55d2e1776de03423e18e",
+    "technical.result.jsonl": "9feda85c38d1788a5a62dad90060389b87a9acb3e1553554c1b932ea3a317c56",
+    "technical.selected.jsonl": "b48953d84b915f7ebb3bd2b5476c94974a6db4076ad312ca15677e7c87736dfd",
+    "technical.spellings.jsonl": "50d856c7310c8dcde04deefddc88b79ec3c13620715453bb6aafdfb964b7e4e8",
+    "technical.stage.jsonl": "08cdd785fad487abf1b78c757215912c52906a370fd73a05aa48c95a1e92b243"
+  },
+  "decision": {
+    "gates": {
+      "incremental": false,
+      "absolute": false,
+      "safety": false,
+      "general": false,
+      "latency": false
+    },
+    "pursue": false
+  }
+}
