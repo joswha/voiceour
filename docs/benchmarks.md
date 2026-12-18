@@ -296,6 +296,42 @@ or internal capitals are decoded, low-passed and resampled. Its contributor IDs 
 December screen. Check **all** audio for overlaps, including the separately acquired proxy, before
 scoring. `syntax.py` acts only on raw text in a separate diagnostic.
 
+### W2: common software terms
+
+Use the [W2 protocol](../research/prereg/agentbench-w2.md) and W1 inputs. The reserve must precede
+the common-term selection so that it stays separate. `ai_news.py` copies the twelve embedded WAVs
+unchanged from Ronan McGovern's [AI-Terms (Public)](https://huggingface.co/datasets/Trelis/ai-terms-public),
+Trelis Research, 2026 (CC BY 4.0). The author read rewritten news scripts. The source card credits
+Swyx and smol.ai for topics. Check offsets against the script and collapse repeated labels per recording.
+This exact score is not Trelis's entity CER. Keep the downloaded licence files and attribution with each
+source. `prior.py` counts written forms in public developer documentation, not speech transcripts.
+The initial download uses GitHub trees and raw files as well as archives. Preserve the local cache
+under `.build/agentbench/w2/prior/` to replay without the unauthenticated API quota. The source list,
+attributions and licence notices belong with the generated table, not in an app bundle.
+
+```sh
+R2=.build/agentbench/w2/evidence
+ab reserve
+ab common
+ab ai_news
+ab prior --download
+ab challenger fetch --arm cohere-transcribe-2-nano --arm qwen3-asr-0.6b
+wtwo() {
+  uv --no-config run --project bench --isolated --python 3.12 \
+    --with transcribe-cpp==0.6.0 --with sherpa-onnx==2.0.4 python bench/agentbench/wave2.py "$@"
+}
+wtwo freeze "$R2"
+wtwo B "$R2"
+wtwo N "$R2"
+wtwo Q "$R2"
+wtwo score "$R2" --output "$R2/summary.json"
+```
+
+`B` includes factory spotting. `N` and `Q` run unhinted and replay factory text stages without
+CTC spots. The additional `+O` configuration can change case or separators, never the order or
+identity of letters and digits. Abstain on any row changed by factory spotting. The timing charge
+includes the lookup and any required extra text stage. Warm p50 and p95 exclude the first row.
+
 ### Published entity comparison
 
 `ab vcb_board --download --output .build/agentbench/board.json` downloads only the small public
@@ -1235,3 +1271,52 @@ the first two runs. Its [26.6B English model](https://huggingface.co/SperoAI/ode
 the deployment budget. The public Granite run is not our quantized binary. Neither its 622 misses nor
 Odesa's 145 establish an H4 ratio. The low recovery of paths and commands points to a recognition
 problem as well as a rendering problem. [Replay](#published-entity-comparison).
+
+## AgentBench W2: common software terms — 2026-12-18
+
+**Keep Granite.** Cohere Nano plus spelling reduced first-use misses by **40.4%**, from 141 to 84.
+H1 would require at most 70 misses and H4 at most 14. Even the best count failed safety and speed.
+[Protocol](../research/prereg/agentbench-w2.md) · [Commands](#w2-common-software-terms) ·
+[Comparisons and digests](../benchmarks/results/20261218-agentbench-w2.json).
+
+Common means one exact name in at least five eligible sessions of this public speaker, not the
+frequency among developers. These are 192 different families from 63 sessions. No previously used
+take or sentence recurs. Earlier technical evaluation sessions and label families were excluded.
+Past training sets contain 129 of the labels and share 60 sessions, but **no W2 model or spelling
+table uses those sets for training**. Only 15 reserve clips from 11 sessions qualified under the
+stricter exclusions against all prior technical samples. Do not compare these scores with W1 as a trend.
+
+| First use | Common / 192 | Fixed / lost | Reserve / 15 | AI news / 62 | Raw general | Final general | p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Granite | 51 | — | 4 | 33 | 5.85% | 5.83% | 20.63 / 22.43 |
+| Granite + O | 74 | 26 / 3 | 5 | 39 | 5.85% | 5.83% | 20.81 / 22.89 |
+| Cohere Nano | 102 | 61 / 10 | 6 | 41 | 6.11% | 6.00% | 36.35 / 47.63 |
+| Cohere Nano + O | 108 | 69 / 12 | 7 | 42 | 6.07% | 5.95% | 36.37 / 47.65 |
+| Qwen3-ASR 0.6B | 84 | 48 / 15 | 3 | 33 | 7.80% | 7.83% | 82.01 / 125.56 |
+| Qwen3-ASR 0.6B + O | 91 | 56 / 16 | 4 | 35 | 7.75% | 7.79% | 82.03 / 125.61 |
+
+General is another 180-row, nine-split macro U-WER probe. The probes share some speakers and
+recording groups, not audio. Raw here is the recognizer before factory text stages, including the
+spelling decision when enabled. Raw and final hit counts on the primary clips were identical.
+Times are component sums with microsecond resolution on the short common-term clips. All three
+models fit 750 MB, but the matched 2× ceiling was 44.865 ms, tighter than the absolute 50 ms.
+
+- **O** used 230,938 written forms counted in 27,009 documents from 84 repositories plus the W1
+  catalogue. The 44,067-entry table used 1,483,134 bytes. Of Granite's 141 misses, only 76 had the
+  right letters and digits in order even ignoring all boundaries. Only 30 of those also had the right
+  spelling in the table. On Nano these counts were 45 and 14 of 90. O fixed 9 and lost 3 of Nano's
+  decisions; it also introduced two unsupported general edits and lost a literal identifier. On
+  Granite it introduced three unsupported general edits. Normalized WER missed these case errors.
+- **General and safety.** Both alternate recognizers failed the paired raw gate. Qwen added four
+  multiword deletion hazards; Nano added none here but scored worse on pooled WER. Both activated a
+  forbidden path-like spelling on ordinary speech. Nano produced speech on two new non-speech rows
+  (short silence and a tone); Granite had one different nonblank silence row. Qwen had none.
+- **Transfer.** AI news has another human speaker and 12 longer segments, not 12 independent speakers.
+  Two repeated annotations collapsed; none were dropped for offsets or boundaries. Of the 62 targets,
+  31 were labelled technical, nearly all lowercase. On the other 31 names Granite delivered 10, Nano
+  16 and Qwen 9; with O the counts were 15, 18 and 12. Neither speaker is spontaneous developer speech.
+
+**Decision for the next experiment:** separate spelling from recognition failures. A spelling table
+that preserves the recognized letters cannot reach H4 here even with perfect selection. Test whether
+a compact acoustic decoder can recover the missing sequences before spending more latency on ranking
+names. Require new speakers and spontaneous instructions before making a general claim.

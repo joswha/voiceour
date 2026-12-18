@@ -174,6 +174,19 @@ ARMS = {
             ),
         ),
     ),
+    # Apache-2.0. The largest Qwen3-ASR 0.6B quantization within the 750 MB target.
+    "qwen3-asr-0.6b": Arm(
+        transcribe_cpp_engine,
+        "handy-computer/Qwen3-ASR-0.6B-gguf",
+        "7e7c69a577fa2725dfedbe34b5e999336e30a19b",
+        (
+            Pin(
+                "Qwen3-ASR-0.6B-Q6_K.gguf",
+                690_417_824,
+                "3b051f108f03c0c91bbe1a3b2c1ee15e3ed51e4caec2a48751b01f2a21441cc3",
+            ),
+        ),
+    ),
 }
 
 
@@ -314,7 +327,8 @@ def run(name: str, manifest: Path, output: Path, threads: int) -> None:
             samples = load_audio(clip)
             begin = time.perf_counter_ns()
             text, error = decode(transcribe, samples)
-            asr_ms = elapsed_ms(begin)
+            asr_us = (time.perf_counter_ns() - begin) // 1_000
+            asr_ms = asr_us // 1_000
             errors += error is not None
             row = {
                 "type": "row",
@@ -322,6 +336,7 @@ def run(name: str, manifest: Path, output: Path, threads: int) -> None:
                 "raw_transcript": text,
                 "cleaned_text": text,
                 "final_text": text,
+                "asr_us": asr_us,
                 "timings_ms": {"asr": asr_ms, "asr_load": None, "asr_inference": asr_ms, "cleanup": 0, "total": asr_ms},
                 "audio_s": clip.audio_s,
                 "error": error,
