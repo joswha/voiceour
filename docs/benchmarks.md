@@ -133,6 +133,108 @@ Rows carry the canonical term, its id and class, whether the term is expected in
 
 One macOS voice synthesizes every utterance, so the tier is an engineering smoke test. Promoting a vocabulary mechanism needs held-out real speakers, microphones, acoustic conditions, and hard negatives.
 
+## AgentBench: first-use technical dictation
+
+[Protocol and decision rules](../research/prereg/agentbench-h0.md). [Model contract](../README.md#model-and-network-contract).
+Run from the root, offscreen, with the app closed and the pinned model already cached. This research path
+never records, plays speech, reads History or installs a model in the app. No microphone or live paste.
+Use fresh run, training and comparison directories. Do not overlap hardware runs.
+
+### Prepare the pilot
+
+The following preparation includes public downloads. `tech.py` selects one take per term family and checks
+the manifests it reconstructs. The [Tech Sentences](https://huggingface.co/datasets/danielrosehill/Tech-Sentences)
+speaker is Daniel Rosehill (CC BY 4.0, [DOI](https://doi.org/10.57967/hf/11380)); the pilot filters labels
+and converts the selected audio to 16 kHz mono PCM16. Keep `tech/provenance.json` with the local files.
+[VoiceCodeBench](https://huggingface.co/datasets/besimple-ai/voice-code-bench) is test only. Keep BeSimple AI's
+[licence](https://huggingface.co/datasets/besimple-ai/voice-code-bench/blob/main/LICENSE) with its recordings and
+derivatives. Never use them for voice cloning. `structured.py` selects its entire technical domain, resamples
+with SoXR HQ, and retrieves the published comparison transcripts, not a hosted verifier.
+
+```sh
+swift build -c release --product voiceour-asr
+swift build -c release --product voiceour-bench
+D=benchmarks/data/agentbench
+R=.build/agentbench/h0
+H=.build/agentbench/comparison
+T=.build/agentbench/fit/h0
+MID=.build/agentbench/mid/granite-mid.gguf
+BASE="$HOME/Library/Caches/Voiceour/granite-speech-5.0-470m-turboctc-q8_0/granite-speech-5.0-470m-turboctc-Q8_0.gguf"
+FIT="$T/granite-speech-5.0-470m-turboctc-research-Q8_0.gguf"
+ab() { uv --no-config run --project bench python "bench/agentbench/$1.py" "${@:2}"; }
+ab tech
+ab agent_requests
+uv --no-config run --project bench --with soxr==1.0.0 python bench/agentbench/structured.py --download
+ab controls --output "$D/controls/controls.jsonl"
+ab regression --download
+ab challenger fetch
+```
+
+In Bash or zsh keep these variables and functions for the following commands. `controls.py` uses `say`
+to files only. Synthetic audio can differ across OS builds. `regression.py` without `--download` uses the
+local December 12 screen instead. Both routes require identical IDs, references and audio digests. Relative
+audio paths can differ, so use one route for every arm of a given run.
+
+### Measure and train
+
+`native.py` measures the sidecar without hints, then separately with `factory.json`, the five defaults from
+`Settings.defaultGlossary` at the freeze. An in-process run with `granite-spot` must agree on raw text and
+on the final text at the frozen point wherever both are measured. A candidate GGUF goes only to that native
+probe with `--model`, never to the sidecar cache. `--diagnose` is the **only** run with evaluation spellings
+as targets. It measures opportunity, not recognition. Truncating the encoder just before self-conditioning
+reconstructs the intermediate readout in a separate graph. It does not measure overhead inside the full graph.
+
+```sh
+ab native "$R"
+ab native "$R" --cohorts requests
+export GGML_METAL_NO_RESIDENCY=1
+for arm in ribbon-1 parakeet-tdt-0.6b-v3 cohere-transcribe-2-nano qwen3-asr-1.7b; do
+  for group in general dev requests; do
+    src="$D/tech/$group.jsonl"
+    if [ "$group" = general ]; then src="$D/regression/general.jsonl"; fi
+    uv --no-config run --project bench --isolated --python 3.12 \
+      --with sherpa-onnx==2.0.4 --with transcribe-cpp==0.6.0 \
+      python bench/agentbench/challenger.py run --arm "$arm" --input "$src" --output "$H/$arm.$group.jsonl"
+  done
+done
+uv --no-config run --no-project --python 3.14 --with gguf==0.19.0 \
+  python bench/agentbench/intermediate.py build "$MID" --model "$BASE"
+ab native "$R" --diagnose "$MID"
+ab lexicon "$R" --download
+fit_env() {
+  HF_HOME=benchmarks/data/hf-cache HF_HUB_OFFLINE=1 uv --no-config run --no-project \
+    --python 3.14 --exclude-newer 2026-12-18T00:00:00Z --with torch==2.11.0 --with torchaudio==2.11.1 \
+    --with transformers==5.27.1 --with gguf==0.19.0 python "$@"
+}
+fit_env bench/agentbench/train.py fetch
+OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 fit_env bench/agentbench/train.py fit \
+  --manifest "$D/tech/train.jsonl" --held-out "$D/tech/dev.jsonl" "$D/controls/controls.jsonl" \
+  "$D/regression/general.jsonl" "$D/regression/noise.jsonl" "$D/vcb/technical.jsonl" \
+  "$D/tech/requests.jsonl" --out "$T" --threads 1
+fit_env bench/agentbench/export.py --run "$T" --base-gguf "$BASE"
+ab native "$R" --fit "$FIT"
+ab native "$R" --fit "$FIT" --cohorts requests
+ab analyze "$R" --fit "$FIT" --middle "$MID" --challengers "$H" --output "$R/summary.json"
+```
+
+`challenger.py` pins each model and names the runtime. Ribbon 1 is an AGPL-3.0 research comparator, not
+a shipping dependency. `lexicon.py` runs a separate spelling control using the historical research terms
+and [CSpell software terms](https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/software-terms)
+(MIT, Street Side Software; retain the downloaded licence). It uses neither the per-clip targets nor user terms.
+Training uses only the IBM checkpoint and training rows. The fit, exported head, and model hashes are linked
+in the aggregate. Keep the two GGUFs, caches, audio, detailed reports and transcripts out of Git.
+
+`agent_requests.py` selects a separate descriptive sample from `ai_interactions` tags in the same
+public dataset, **not** another copy of its AI subset. This check was added after the main sample
+was drawn and the first fit started. It excludes both H0 speech sets' sessions, sentences, audio and term
+family keys and any target mentioned in their references. Like the other held-out manifests its IDs and
+audio hashes serve only to check for contamination, never as training examples. It does not enter the H0 decision.
+
+For individual pipeline runs, `ab score "$D/tech/dev.jsonl" "$R/dev.pipeline.jsonl"` measures raw text.
+`ab score "$D/tech/dev.jsonl" "$R/dev.factory.jsonl" --field final_text` measures first use. Add `--output`
+and a new JSON path to retain per-label decisions locally. Neither this exact-string score nor the
+all-targets-correct count uses a judge. A lower WER can accompany worse technical spelling.
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.
@@ -900,3 +1002,86 @@ one change to the app.
 The [research record](../research/polish-climb-2026-12-13.md) has the rule, the student and owner tables, the data
 method, the repair and guard evidence, the screens and the open decisions.
 [Results](../benchmarks/results/20261213-polish-climb.json) carry pins and counts.
+
+## AgentBench first-use screen — 2026-12-18
+
+**Keep the shipping recognizer.** Neither a trained Granite head nor a second readout of its encoder
+passed the [frozen research criteria](../research/prereg/agentbench-h0.md). This is H0, not H1 or a
+leadership claim. [Commands and rights](#agentbench-first-use-technical-dictation) ·
+[Aggregate results, pins and rejection reasons](../benchmarks/results/20261218-agentbench-h0.json).
+
+### First use versus raw recognition
+
+On the rare-term set the factory configuration got **17 of 96** exact, the same count as raw recognition.
+Of 79 misses, 33 differed only in case, 11 in composition (possibly also case), and 35 did not match
+either way. These are string comparisons, not diagnoses of the speaker's pronunciation. At this baseline,
+H1 would require at least 57 exact hits and H4 at least 89 on the same 96 opportunities, before replication.
+
+All systems below received audio without hints. The two term columns count exact, case-sensitive raw hits.
+Technical WER and p95 use the 96 rare-term clips. General is macro raw U-WER on the **180-row probe**,
+not the 1,800-row reference. The last column counts new multiword deletion hazards from the paired gate.
+
+| Recognizer | Rare / 96 | AI-tagged / 52 | Technical WER | General | Warm p95 | New deletions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Granite 470M Q8_0 | 17 | 13 | 6.69% | 5.66% | 21 ms | — |
+| Granite with trained projection, Q8_0 | 14 | 13 | 7.75% | 5.65% | 21 ms | 1 |
+| Parakeet TDT v3 int8 | 35 | 13 | 7.25% | 6.49% | 146 ms | 3 |
+| Ribbon 1 verbatim hybrid int8 | 38 | 19 | 5.77% | 6.11% | 163 ms | 6 |
+| Cohere Transcribe 2 Nano Q8_0 | 45 | 23 | 5.28% | 6.01% | 50 ms | 1 |
+| Qwen3-ASR 1.7B Q8_0 | 48 | 24 | 5.42% | 5.44% | 168 ms | 4 |
+
+One M5 Ultra, 96 GB, macOS 27.4, AC. Durations exclude the first measured clip per arm. Granite times
+the native in-process decode before spotting; stock sidecar ASR p95 was 22 ms. The two TDT exports used
+four CPU threads in sherpa-onnx. The other challengers used transcribe.cpp on Metal. These are single-pass
+runtime measurements, not controlled cross-engine speedups, Core ML results, or stop-to-delivery times.
+All five alternatives failed the paired general-speech gate on 141 clusters in nine strata. The gate uses
+pooled word counts, not the table's equally weighted split means. No runtime errors occurred.
+
+- **Separation.** The source card describes a term-disjoint test split. At the pinned revision 1,617 of
+  2,079 distinct test labels also appear among train labels, and 284 of 293 test sessions occur in train.
+  The selected 256 training and 96 evaluation recordings share no session, sentence, audio digest or
+  term-family key. No selected target occurs in the other split's references. They share the same speaker,
+  both devices and nine microphone models. The filtering favors unusual names; it does not estimate
+  typical dictation accuracy or rule out exposure during model pretraining.
+- **Delegation.** Only two of the 96 clips had the `ai_interactions` tag. The separate 52-clip check covers
+  24 other sessions from the same speaker. Tags include nontechnical names. Both sets are read speech with
+  one scored term per clip, not spontaneous instructions or complete measures of intent.
+- **Selection limit.** At least one of the five unadapted raw outputs contained the exact term on 62 clips.
+  Even perfect selection among those spellings leaves 34 misses. The 1,015-entry supplemental case map
+  covered a word of only two target spellings. It fixed both (`CouchDB`, `DDoS mitigation`) without losing
+  a hit or editing general speech, short of the 25% reduction required. The map mixes two sources and
+  overlaps the controls; this is not an independent test of CSpell or of dictionary-free recognition.
+
+### Training and acoustic probes
+
+- **Projection: reject.** With 22.9 minutes of training speech, three epochs (96 updates) reduced the
+  training loss from 2.177 to 1.844 nats per target token. The first eight-thread job expired during
+  final scoring, before saving a model. The recorded run repeated the same optimization on one CPU
+  thread with all 256 clips, adding the supplemental manifest to the exclusion check. Training used
+  IBM's floating-point model. Export changed 6,090 rows of the shared Q8_0 projection and its F32 bias
+  vector, keeping the artifact at 505,663,136 bytes. The native candidate gained no rare-term hit and
+  lost `georeferencing`, `Idemia` and `zram`. It needed at most 59 misses to advance; it had 82.
+- **Controls.** Factory text scored 10/32 synthetic targets; the fit scored 11/32. Both avoided all 32
+  explicitly forbidden surfaces across 31 contrast pairs. Both wrote text on the same one of 24
+  non-speech clips (eight seconds of silence). This does not exclude other false substitutions.
+- **Intermediate predictions: reject as the next selector.** The eight-block readout alone gained three
+  greedy hits but lost eight. With all answer spellings supplied for diagnosis, 69 of the 79 final misses
+  were eligible for spotting. The final head offered 53 candidates; the middle head added five, short of
+  eight required. A candidate anywhere in the row need not be the right span. No reference needed more
+  than half its utterance's CTC frames; local timing pressure remains unmeasured.
+
+### Structured instructions
+
+On 55 VoiceCodeBench technical recordings from 42 speakers, raw Granite wrote 46/260 values literally,
+including 0/40 flags and 0/27 paths. Of the 214 misses, 51 contained the annotated spoken form when
+case was ignored, including 22 flags. A spoken form is not a usable written flag. Positions and repeated
+mentions are not scored. On the same recording IDs the released Whisper large-v3, Scribe v2 and GPT Live
+Transcribe streaming outputs contained 52, 93 and 14 literal values respectively. Their input preprocessing
+is not controlled against our resampling. These figures are **not** published entity recovery scores.
+
+**Next decision.** Prioritize generation of missing technical spellings over reranking these five strings.
+Compare broader technical training with general-speech replay against a pronunciation-conditioned term
+head. Use independently sourced spellings, ordinary-speech contrasts, new speakers and fresh term families.
+Measure spoken-syntax rendering separately. Do not tune a replacement on either opened cohort or relax
+the product's protections. Qualification still needs spontaneous multi-speaker dictation, full general and
+multilingual evaluation, energy, cold start, stop-to-delivery and another Apple Silicon generation.
