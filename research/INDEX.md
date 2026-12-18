@@ -6,6 +6,11 @@ gates and the first comparison. [Benchmarks](../docs/benchmarks.md) owns the
 measurement record. [README](../README.md#model-and-network-contract) owns shipping
 behavior.
 
+[W1](prereg/agentbench-w1.md) compares blind technical-name retrieval with adaptation of the
+last two encoder blocks. [W2](prereg/agentbench-w2.md) tests compact alternative recognizers
+and a public spelling prior on recurring terms. Both use matched recordings and the original
+shipping baseline, not the previous experiment's winner.
+
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
 a different recognizer and a separate, historical experiment series.

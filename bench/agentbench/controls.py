@@ -70,8 +70,8 @@ def check_pair(pair: dict) -> None:
         raise ValueError(f"{name}: the confusable forbids none of the term targets {targets}")
 
 
-def load_pairs() -> list[dict]:
-    pairs = [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines()]
+def load_pairs(cases: Path = CASES) -> list[dict]:
+    pairs = [json.loads(line) for line in cases.read_text(encoding="utf-8").splitlines()]
     for pair in pairs:
         check_pair(pair)
     names = [pair["pair_id"] for pair in pairs]
@@ -119,10 +119,12 @@ def manifest_rows(pairs: list[dict], voices: list[str]) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="new manifest path inside the repository")
-    manifest = parser.parse_args().output.resolve()
+    parser.add_argument("--cases", type=Path, default=CASES, help="contrast pairs in the controls.jsonl format")
+    args = parser.parse_args()
+    manifest = args.output.resolve()
     root = repo_root()
     relative = manifest.relative_to(root)  # audio_path must be repo-relative
-    pairs = load_pairs()
+    pairs = load_pairs(args.cases)
     listing = subprocess.run(["say", "-v", "?"], capture_output=True, text=True, check=True).stdout
     rows = manifest_rows(pairs, resolve_voices(listing))
     if manifest.exists():

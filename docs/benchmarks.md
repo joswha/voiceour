@@ -167,7 +167,7 @@ ab agent_requests
 uv --no-config run --project bench --with soxr==1.0.0 python bench/agentbench/structured.py --download
 ab controls --output "$D/controls/controls.jsonl"
 ab regression --download
-ab challenger fetch
+ab challenger fetch --arm ribbon-1 --arm parakeet-tdt-0.6b-v3 --arm cohere-transcribe-2-nano --arm qwen3-asr-1.7b
 ```
 
 In Bash or zsh keep these variables and functions for the following commands. `controls.py` uses `say`
@@ -234,6 +234,75 @@ For individual pipeline runs, `ab score "$D/tech/dev.jsonl" "$R/dev.pipeline.jso
 `ab score "$D/tech/dev.jsonl" "$R/dev.factory.jsonl" --field final_text` measures first use. Add `--output`
 and a new JSON path to retain per-label decisions locally. Neither this exact-string score nor the
 all-targets-correct count uses a judge. A lower WER can accompany worse technical spelling.
+
+### W1: transfer and blind retrieval
+
+Use the [W1 protocol](../research/prereg/agentbench-w1.md), the pilot's shell functions, release binaries,
+training checkpoint, and **local December screen**. Keep the source notices, `sources.tsv` and
+provenance with the downloaded inputs. `catalog.py` assembles spellings
+from pinned public lists, including CSpell, Homebrew, GitHub Explore and tldr-pages. It does not import
+the historical repair vocabulary. `phones.py` ranks at most 16 names per raw hypothesis by spelling,
+spacing and pronunciation. The list excludes case collisions, ordinary words, short names and factory terms.
+
+```sh
+W="$D/w1"
+R1=.build/agentbench/w1/evidence
+ab fresh
+ab replay
+ab transfer
+ab speakers --download
+ab catalog --download
+ab contrasts
+ab controls --cases bench/agentbench/contrasts.jsonl --output "$W/contrasts/controls.jsonl"
+ab wave1 freeze "$R1"
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 GGML_METAL_NO_RESIDENCY=1
+fit_env bench/agentbench/upper.py --technical "$W/fresh/train.jsonl" --replay "$W/replay/train.jsonl" \
+  --held-out "$W/fresh/eval.jsonl" "$W/fresh/transfer.jsonl" "$W/replay/general.jsonl" \
+  "$D/controls/controls.jsonl" "$D/regression/noise.jsonl" "$W/contrasts/controls.jsonl" \
+  --base-gguf "$BASE" --out "$R1/upper"
+ab wave1 base "$R1"
+ab wave1 upper "$R1"
+for arm in cohere-transcribe-2-nano qwen3-asr-1.7b; do
+  for group in fresh transfer speakers general; do
+    case "$group" in
+      general) src="$W/replay/general.jsonl" ;;
+      transfer) src="$W/fresh/transfer.jsonl" ;;
+      *) src="$W/$group/eval.jsonl" ;;
+    esac
+    uv --no-config run --project bench --isolated --python 3.12 --with transcribe-cpp==0.6.0 \
+      --with sherpa-onnx==2.0.4 python bench/agentbench/challenger.py run \
+      --arm "$arm" --input "$src" --output "$R1/$arm.$group.jsonl"
+  done
+done
+ab wave1_score "$R1" --output "$R1/summary.json"
+```
+
+`granite-spot --shortlists <file>` accepts one `{id, raw_sha256, terms}` per input in order. The hash
+covers the exact greedy UTF-8 bytes. `granite_shortlist_meta` pins the inputs. Each row reports the
+factory and augmented decisions from one decode. Only acoustic spotting sees the temporary terms.
+Charge Python retrieval and native decision time on the same row. The separate hypothesis pass is
+for offline binding; these component sums are **not** end-to-end app measurements.
+`text-stage --input <rows> --output <results> --glossary <terms>` replays the factory stages without
+spots for decoders that have none. Each row supplies `id`, `text` and an independent `spelling`.
+The original text's language gates the alternative. The report binds both input files by digest.
+
+`fresh.py` and `transfer.py` use the pilot's Tech Sentences rights and conversion. The latter is a
+descriptive sample of training labels in other sessions, never part of the unfamiliar-family decision.
+Replay uses [FLEURS](https://huggingface.co/datasets/google/fleurs) English train (Conneau et al., 2022,
+CC BY 4.0), converted to PCM16. The proxy uses English Common Voice 9.0 test, Mozilla contributors, CC0
+with the Common Voice usage terms, via [Open ASR](https://huggingface.co/datasets/hf-audio/open-asr-leaderboard).
+Retain the source card and never try to identify speakers. MP3 prompts with acronyms
+or internal capitals are decoded, low-passed and resampled. Its contributor IDs do not occur in the
+December screen. Check **all** audio for overlaps, including the separately acquired proxy, before
+scoring. `syntax.py` acts only on raw text in a separate diagnostic.
+
+### Published entity comparison
+
+`ab vcb_board --download --output .build/agentbench/board.json` downloads only the small public
+VoiceCodeBench summaries named by the [snapshot](../benchmarks/results/20261218-agentbench-external.json).
+Omit `--download` for offline replay. Run once per new output path. The source bucket is mutable:
+missing or replaced files cannot reproduce the pinned snapshot. No audio, transcripts or judge calls
+are involved. This is separate from the local technical split and the historical GPT verifier.
 
 ## Adding a tier
 
@@ -1085,3 +1154,84 @@ head. Use independently sourced spellings, ordinary-speech contrasts, new speake
 Measure spoken-syntax rendering separately. Do not tune a replacement on either opened cohort or relax
 the product's protections. Qualification still needs spontaneous multi-speaker dictation, full general and
 multilingual evaluation, energy, cold start, stop-to-delivery and another Apple Silicon generation.
+
+## AgentBench W1: untaught terms — 2026-12-18
+
+**Reject all three changes.** The best arm reduced first-use misses from 102 to 89, not to the 76
+required for another trial. H1 needs at most 51 misses and H4 at most 10 on these same rows.
+[Protocol](../research/prereg/agentbench-w1.md) · [Commands](#w1-transfer-and-blind-retrieval) ·
+[Counts, digests and gates](../benchmarks/results/20261218-agentbench-w1.json).
+
+The 128 new test labels came from 61 sessions of the same Tech Sentences speaker as H0. Of these
+recordings, 126 were prompts for a target word. None reused known H0 sessions, sentences or audio.
+Eight H0 training takes lacked a session ID. The adaptation set excluded evaluation sessions,
+sentences and families. **Transfer** is an additional, non-preregistered diagnostic: 38 training
+labels in new utterances across 26 other sessions. **Proxy** is the preregistered transfer check:
+85 acronyms or internally capitalized names across 82 clips and 82 contributor IDs. Just 17 of those
+opportunities are technical. Fourteen of 85 targets occurred in the adaptation scripts, ignoring case.
+This tests transfer across speakers, not new terminology. Neither diagnostic contributes to the primary score.
+
+| First-use configuration | New / 128 | Fixed / lost | Transfer / 38 | Proxy / 85 | Raw general | Final general | p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B: shipping Granite | 26 | — | 8 | 0 | 5.67% | 6.32% | 20.48 / 21.33 |
+| C: catalogue spotting | 38 | 13 / 1 | 15 | 2 | 5.67% | 6.35% | 21.64 / 23.30 |
+| U: adapted upper blocks | 26 | 4 / 4 | 8 | 0 | 6.01% | 6.85% | 20.50 / 21.56 |
+| U+C: both | 39 | 16 / 3 | 17 | 10 | 6.01% | 6.88% | 21.60 / 24.00 |
+
+General is nine-split macro U-WER on 180 different controls, not the full December reference. Timings
+are warm component sums on the primary clips on one M5 Ultra. The augmented stage always ran second
+on the same logits, so its time may be optimistic. The combination exceeded 1.1× B without halving
+misses. None introduced a new non-speech activation on the 24 controls.
+
+The original freeze recorded the manifests. The independent catalogue was finalized after unhinted
+rival files existed but before Granite retrieval; its authors saw no labels or outputs. Both native
+arms recorded the same catalogue and query digests. The replay verifies each ordered suggestion list.
+The reproduction command also freezes the method files before inference.
+
+- **Knowledge versus selection.** Of B's 102 misses, 48 differed only in case, 15 in composition and
+  39 otherwise. The 44 independent sources contained 54,235 spellings, 44,025 after filtering.
+  Only 28 misses had the exact spelling even before filtering. The index retained 20, retrieved 16 and
+  supplied word-aligned acoustic evidence for 13. C recovered 13 but changed 12 general rows, including
+  10 without case-sensitive reference support. The table occupied 585,984 bytes on disk; building the
+  Python index took 454–485 ms and grew process peak memory by 77–81 MB. C's search p95 was 1.75 ms.
+  Even the post-hoc union of every measured raw and factory-stage output contained only 75 of the
+  128 targets. Selecting existing spellings without generating new ones cannot reach H1 here.
+- **Upper blocks.** All 1,024 technical and 256 English replay recordings contributed. The split and
+  complete forward agreed on the checked clip. Training CTC loss fell from 2.114 to 1.167 nats/token.
+  Substituting the eight exported tensors gave 1.167 in the floating-point graph, not a native score.
+  No net gain transferred even to the training labels (two fixes and two losses). The adapted model
+  added one raw deletion hazard, two delivered deletion rows and a forbidden syntax activation.
+- **Unhinted alternatives.** Cohere Nano and Qwen3-ASR 1.7B got 55 and 53 of the 128 raw targets
+  respectively, at 40 and 131.7 ms decode p95. Their general scores were 5.81% and 5.95%. Both failed
+  the paired gate, with three and five new deletion hazards. On the proxy they got 49 and 47 of 85.
+  Granite missed every proxy target, 58 only by case. This is a spelling-sensitive sample by design.
+- **Spoken syntax.** Raw, factory and the independent parser on raw got 1, 6 and 14 of 36. The parser
+  delivered 4 flags, 2 paths and 8 identifiers. It changed no general text and activated none of the
+  100 forbidden forms. Nine fixes cost one lost hit, so it failed. Development repairs to the parser
+  included a missing declaration and compound path handling after file synthesis began, before any
+  recognition of these pairs. Neither used the contrast recordings or their recognition outputs.
+
+These are development results on public read speech and file-only synthetic controls. They do not
+establish performance on spontaneous developer dictation or authorize a product change.
+
+## Published VoiceCodeBench recovery — 2026-12-18
+
+The [Open ASR results bucket](https://huggingface.co/buckets/hf-audio/asr_leaderboard_h200) had
+65 standard `voice-code-bench_default_test.summary.json` runs. The [snapshot](../benchmarks/results/20261218-agentbench-external.json)
+keeps 61 with Granite's exact Qwen3.8-27B verifier configuration and excludes four with another digest.
+All used 300 recordings and 1,482 entities at the [scoring revision](https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md).
+The table gives **published recovery**, not local execution or exact spelling. CTEM accepts an
+unambiguous spoken form even when it cannot be pasted as written.
+
+| Published run | Recovered / 1,482 | CTEM | Complete / 300 | Flags / 44 | Commands / 50 | Paths / 51 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Granite Speech 5.0 470M TurboCTC | 860 | 58.03% | 22 | 15 | 8 | 2 |
+| Qwen3-ASR 0.6B HF | 1,198 | 80.84% | 129 | 34 | 14 | 20 |
+| Ribbon 1 | 1,307 | 88.19% | 170 | 40 | 35 | 33 |
+| Odesa-1 Fast | 1,337 | 90.22% | 193 | 39 | 32 | 36 |
+
+Odesa had the highest count in this snapshot, not an established lead: three entities separated
+the first two runs. Its [26.6B English model](https://huggingface.co/SperoAI/odesa-1-fast) is outside
+the deployment budget. The public Granite run is not our quantized binary. Neither its 622 misses nor
+Odesa's 145 establish an H4 ratio. The low recovery of paths and commands points to a recognition
+problem as well as a rendering problem. [Replay](#published-entity-comparison).

@@ -174,12 +174,12 @@ def general(rows: list[dict], texts: list[str]) -> dict:
     return {"macro_uwer": mean(scores.values()), "split_uwer": scores}
 
 
-def paired_gate(incumbent: Path, candidate: Path, field: str) -> dict:
+def paired_gate(incumbent: Path, candidate: Path, field: str, *, manifest: Path = COHORTS["general"]) -> dict:
     config = GateConfig(
         cluster_fields=("gate_cluster",), stratum_fields=("split",),
         incumbent_text_field=field, candidate_text_field=field,
     )
-    gate = evaluate_files(COHORTS["general"], incumbent, candidate, config=config)
+    gate = evaluate_files(manifest, incumbent, candidate, config=config)
     return {
         "clusters": gate["counts"]["clusters"],
         "decision": gate["decision"]["status"],
@@ -344,7 +344,8 @@ def main() -> None:
     dev = read_jsonl(COHORTS["dev"])
     before = targets(dev, raw)
     union = before.copy()
-    for arm, pins in ARMS.items():
+    for arm in ("ribbon-1", "parakeet-tdt-0.6b-v3", "cohere-transcribe-2-nano", "qwen3-asr-1.7b"):
+        pins = ARMS[arm]
         path = args.challengers / f"{arm}.dev.jsonl"
         general_path = args.challengers / f"{arm}.general.jsonl"
         agent_path = args.challengers / f"{arm}.requests.jsonl"

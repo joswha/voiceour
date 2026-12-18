@@ -1,0 +1,962 @@
+{
+  "scope": "Published summary statistics only. Neither local runs nor exact-spelling counts.",
+  "bucket": "hf-audio/asr_leaderboard_h200",
+  "filename": "{run}/MODEL_{run}_DATASET_besimple-ai-voice-code-bench_default_test.summary.json",
+  "dataset": "besimple-ai/voice-code-bench",
+  "dataset_revision": "bef2824f83ef1c796f3e79731a3b0741708730df",
+  "recordings": 300,
+  "entities": 1482,
+  "judge": {
+    "id": "qwen3_8_27b_full_and_segments_v1",
+    "model": "Qwen/Qwen3.8-27B",
+    "config_digest": "c6d8bcc694e3d3df87a2a7bbce6935c359776e7b21cac0cae2f3e318e0393a0a",
+    "revision": "8c0b3d30f3ae96f5c7f774de704bf0ada83e422a"
+  },
+  "entity_types": [
+    "acronym_or_initialism",
+    "cli_flag",
+    "code_symbol",
+    "command",
+    "domain_term",
+    "file_path",
+    "version"
+  ],
+  "type_totals": [
+    85,
+    44,
+    35,
+    50,
+    20,
+    51,
+    30
+  ],
+  "matched": {
+    "SperoAI-odesa-1-fast": {
+      "model_id": "bezzam/odesa-1-fast",
+      "correct": 1337,
+      "complete_tasks": 193,
+      "correct_by_type": [
+        82,
+        39,
+        34,
+        32,
+        20,
+        36,
+        29
+      ]
+    },
+    "oruk-oruk-fourier-2b": {
+      "model_id": "oruk/oruk-fourier-2b",
+      "correct": 1334,
+      "complete_tasks": 186,
+      "correct_by_type": [
+        83,
+        41,
+        33,
+        32,
+        18,
+        30,
+        29
+      ]
+    },
+    "AISpeech-aispeech-ASR-1206-hf": {
+      "model_id": "AISpeech/aispeech-ASR-1206-hf",
+      "correct": 1333,
+      "complete_tasks": 183,
+      "correct_by_type": [
+        83,
+        40,
+        33,
+        35,
+        19,
+        34,
+        29
+      ]
+    },
+    "Musci-research-Musci-ASR-qwen-1019-hf": {
+      "model_id": "Musci-research/Musci-ASR-qwen-1019-hf",
+      "correct": 1332,
+      "complete_tasks": 187,
+      "correct_by_type": [
+        82,
+        41,
+        33,
+        32,
+        17,
+        31,
+        29
+      ]
+    },
+    "SperoAI-odesa-1-mini": {
+      "model_id": "bezzam/odesa-1-mini",
+      "correct": 1329,
+      "complete_tasks": 187,
+      "correct_by_type": [
+        83,
+        41,
+        33,
+        30,
+        18,
+        30,
+        29
+      ]
+    },
+    "OpenWhispr-ribbon-1": {
+      "model_id": "OpenWhispr/ribbon-1",
+      "correct": 1307,
+      "complete_tasks": 170,
+      "correct_by_type": [
+        84,
+        40,
+        31,
+        35,
+        18,
+        33,
+        29
+      ]
+    },
+    "mistralai-Voxtral-Small-24B-2507": {
+      "model_id": "mistralai/Voxtral-Small-24B-2507",
+      "correct": 1305,
+      "complete_tasks": 169,
+      "correct_by_type": [
+        84,
+        37,
+        30,
+        21,
+        19,
+        26,
+        28
+      ]
+    },
+    "AISpeech-aispeech-ASR-pro-1212-hf": {
+      "model_id": "AISpeech/aispeech-ASR-pro-1212-hf",
+      "correct": 1300,
+      "complete_tasks": 174,
+      "correct_by_type": [
+        83,
+        41,
+        31,
+        34,
+        19,
+        27,
+        28
+      ]
+    },
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+      "correct": 1292,
+      "complete_tasks": 160,
+      "correct_by_type": [
+        80,
+        37,
+        31,
+        27,
+        19,
+        33,
+        28
+      ]
+    },
+    "oruk-orukqwen-asr-1.7b": {
+      "model_id": "oruk/orukqwen-asr-1.7b",
+      "correct": 1287,
+      "complete_tasks": 165,
+      "correct_by_type": [
+        83,
+        38,
+        30,
+        26,
+        19,
+        29,
+        28
+      ]
+    },
+    "Nondual-Observer-Whisper-Large-v3-DOT-Cuckoo": {
+      "model_id": "Nondual-Observer/Whisper-Large-v3-DOT-Cuckoo",
+      "correct": 1282,
+      "complete_tasks": 154,
+      "correct_by_type": [
+        84,
+        38,
+        33,
+        21,
+        17,
+        27,
+        29
+      ]
+    },
+    "Edge0-ARK-ASR-3B": {
+      "model_id": "Edge0/ARK-ASR-3B",
+      "correct": 1281,
+      "complete_tasks": 154,
+      "correct_by_type": [
+        81,
+        39,
+        31,
+        28,
+        18,
+        28,
+        28
+      ]
+    },
+    "openai-whisper-large-v3-turbo": {
+      "model_id": "openai/whisper-large-v3-turbo",
+      "correct": 1271,
+      "complete_tasks": 160,
+      "correct_by_type": [
+        84,
+        33,
+        28,
+        17,
+        17,
+        20,
+        29
+      ]
+    },
+    "nvidia-parakeet-tdt-0.6b-v2": {
+      "model_id": "nvidia/parakeet-tdt-0.6b-v2",
+      "correct": 1270,
+      "complete_tasks": 152,
+      "correct_by_type": [
+        81,
+        37,
+        32,
+        26,
+        17,
+        29,
+        29
+      ]
+    },
+    "Reson8-Rumble-2-Flash": {
+      "model_id": "Reson8/Rumble-2-Flash",
+      "correct": 1264,
+      "complete_tasks": 150,
+      "correct_by_type": [
+        80,
+        40,
+        31,
+        19,
+        20,
+        25,
+        28
+      ]
+    },
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "correct": 1264,
+      "complete_tasks": 150,
+      "correct_by_type": [
+        79,
+        34,
+        29,
+        23,
+        19,
+        35,
+        28
+      ]
+    },
+    "mistralai-Voxtral-Mini-3B-2507": {
+      "model_id": "mistralai/Voxtral-Mini-3B-2507",
+      "correct": 1255,
+      "complete_tasks": 156,
+      "correct_by_type": [
+        84,
+        35,
+        26,
+        13,
+        19,
+        24,
+        27
+      ]
+    },
+    "moondream-parakeet-ultra": {
+      "model_id": "moondream/parakeet-ultra",
+      "correct": 1251,
+      "complete_tasks": 149,
+      "correct_by_type": [
+        85,
+        29,
+        31,
+        13,
+        18,
+        22,
+        29
+      ]
+    },
+    "FluidVoice-Labs-fluid-speech-pro": {
+      "model_id": "FluidVoice-Labs/fluid-speech-pro",
+      "correct": 1243,
+      "complete_tasks": 145,
+      "correct_by_type": [
+        84,
+        38,
+        32,
+        22,
+        18,
+        22,
+        29
+      ]
+    },
+    "mistralai-Voxtral-Mini-4B-Realtime-2602": {
+      "model_id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "correct": 1240,
+      "complete_tasks": 145,
+      "correct_by_type": [
+        83,
+        38,
+        30,
+        19,
+        17,
+        29,
+        26
+      ]
+    },
+    "bosonai-higgs-audio-v3-stt": {
+      "model_id": "bosonai/higgs-audio-v3-stt",
+      "correct": 1235,
+      "complete_tasks": 150,
+      "correct_by_type": [
+        81,
+        35,
+        28,
+        20,
+        18,
+        25,
+        26
+      ]
+    },
+    "microsoft-VibeVoice-ASR-HF": {
+      "model_id": "microsoft/VibeVoice-ASR-HF",
+      "correct": 1233,
+      "complete_tasks": 148,
+      "correct_by_type": [
+        80,
+        34,
+        25,
+        12,
+        19,
+        18,
+        27
+      ]
+    },
+    "nvidia-canary-qwen-2.5b": {
+      "model_id": "nvidia/canary-qwen-2.5b",
+      "correct": 1233,
+      "complete_tasks": 128,
+      "correct_by_type": [
+        81,
+        37,
+        33,
+        23,
+        18,
+        27,
+        29
+      ]
+    },
+    "TheStageAI-thewhisper-large-v3-turbo": {
+      "model_id": "TheStageAI/thewhisper-large-v3-turbo",
+      "correct": 1232,
+      "complete_tasks": 135,
+      "correct_by_type": [
+        82,
+        16,
+        31,
+        9,
+        18,
+        27,
+        29
+      ]
+    },
+    "FermionResearch-Phonon-2.5": {
+      "model_id": "FermionResearch/Phonon-2.5",
+      "correct": 1230,
+      "complete_tasks": 138,
+      "correct_by_type": [
+        84,
+        27,
+        30,
+        16,
+        17,
+        23,
+        27
+      ]
+    },
+    "Edge0-ARK-ASR-0.6B": {
+      "model_id": "Edge0/ARK-ASR-0.6B",
+      "correct": 1225,
+      "complete_tasks": 141,
+      "correct_by_type": [
+        77,
+        38,
+        27,
+        25,
+        16,
+        29,
+        28
+      ]
+    },
+    "FermionResearch-Phonon-2.5-English": {
+      "model_id": "FermionResearch/Phonon-2.5-English",
+      "correct": 1217,
+      "complete_tasks": 135,
+      "correct_by_type": [
+        83,
+        31,
+        28,
+        19,
+        18,
+        24,
+        29
+      ]
+    },
+    "SperoAI-odesa-1-pro": {
+      "model_id": "SperoAI/odesa-1-pro",
+      "correct": 1211,
+      "complete_tasks": 116,
+      "correct_by_type": [
+        83,
+        39,
+        32,
+        29,
+        20,
+        27,
+        24
+      ]
+    },
+    "HojoAI-Hojo-ASR-V1": {
+      "model_id": "HojoAI/Hojo-ASR-V1",
+      "correct": 1198,
+      "complete_tasks": 118,
+      "correct_by_type": [
+        82,
+        38,
+        30,
+        25,
+        18,
+        29,
+        25
+      ]
+    },
+    "Qwen-Qwen3-ASR-0.6B-hf": {
+      "model_id": "Qwen/Qwen3-ASR-0.6B-hf",
+      "correct": 1198,
+      "complete_tasks": 129,
+      "correct_by_type": [
+        78,
+        34,
+        25,
+        14,
+        19,
+        20,
+        26
+      ]
+    },
+    "Banafo-Kroko-ASR-XL-EN-Offline": {
+      "model_id": "Banafo/Kroko-ASR-XL-EN-Offline",
+      "correct": 1197,
+      "complete_tasks": 119,
+      "correct_by_type": [
+        77,
+        38,
+        30,
+        25,
+        18,
+        23,
+        26
+      ]
+    },
+    "OpenMOSS-Team-MOSS-Transcribe-Diarize": {
+      "model_id": "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+      "correct": 1196,
+      "complete_tasks": 119,
+      "correct_by_type": [
+        81,
+        40,
+        31,
+        19,
+        19,
+        15,
+        27
+      ]
+    },
+    "HojoAI-Hojo-ASR-V1.5": {
+      "model_id": "HojoAI/Hojo-ASR-V1.5",
+      "correct": 1188,
+      "complete_tasks": 112,
+      "correct_by_type": [
+        81,
+        38,
+        33,
+        20,
+        18,
+        27,
+        26
+      ]
+    },
+    "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr": {
+      "model_id": "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr",
+      "correct": 1188,
+      "complete_tasks": 99,
+      "correct_by_type": [
+        80,
+        30,
+        31,
+        21,
+        17,
+        23,
+        26
+      ]
+    },
+    "ishiki-labs-ishiki-asr-1.0": {
+      "model_id": "ishiki-labs/ishiki-asr-1.0",
+      "correct": 1182,
+      "complete_tasks": 121,
+      "correct_by_type": [
+        82,
+        39,
+        31,
+        23,
+        18,
+        23,
+        27
+      ]
+    },
+    "CohereLabs-cohere-transcribe-03-2026": {
+      "model_id": "CohereLabs/cohere-transcribe-03-2026",
+      "correct": 1180,
+      "complete_tasks": 114,
+      "correct_by_type": [
+        80,
+        38,
+        32,
+        26,
+        18,
+        24,
+        29
+      ]
+    },
+    "google-gemma-4-E4B-it": {
+      "model_id": "google/gemma-4-E4B-it",
+      "correct": 1152,
+      "complete_tasks": 102,
+      "correct_by_type": [
+        73,
+        33,
+        24,
+        22,
+        18,
+        36,
+        25
+      ]
+    },
+    "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr": {
+      "model_id": "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr",
+      "correct": 1151,
+      "complete_tasks": 93,
+      "correct_by_type": [
+        79,
+        30,
+        29,
+        18,
+        18,
+        20,
+        25
+      ]
+    },
+    "SpeedAudio261119-SpeedASR-v1-65M": {
+      "model_id": "SpeedAudio261119/SpeedASR-v1-65M",
+      "correct": 1148,
+      "complete_tasks": 91,
+      "correct_by_type": [
+        77,
+        37,
+        31,
+        19,
+        17,
+        23,
+        28
+      ]
+    },
+    "OpenLLM-France-Luciole-8B-Audio-1.0": {
+      "model_id": "OpenLLM-France/Luciole-8B-Audio-1.0",
+      "correct": 1141,
+      "complete_tasks": 93,
+      "correct_by_type": [
+        78,
+        39,
+        26,
+        20,
+        19,
+        19,
+        26
+      ]
+    },
+    "qvac-TranscribePsy-250M-EU-sub": {
+      "model_id": "qvac/TranscribePsy-250M-EU-sub",
+      "correct": 1136,
+      "complete_tasks": 111,
+      "correct_by_type": [
+        82,
+        5,
+        25,
+        7,
+        17,
+        26,
+        26
+      ]
+    },
+    "nvidia-canary-1b-v2": {
+      "model_id": "nvidia/canary-1b-v2",
+      "correct": 1124,
+      "complete_tasks": 91,
+      "correct_by_type": [
+        79,
+        30,
+        29,
+        16,
+        16,
+        22,
+        26
+      ]
+    },
+    "nvidia-nemotron-speech-streaming-en-0.6b": {
+      "model_id": "nvidia/nemotron-speech-streaming-en-0.6b",
+      "correct": 1120,
+      "complete_tasks": 85,
+      "correct_by_type": [
+        81,
+        35,
+        23,
+        16,
+        17,
+        8,
+        26
+      ]
+    },
+    "Edge0-Audio8-ASR-0.1B": {
+      "model_id": "Edge0/Audio8-ASR-0.1B",
+      "correct": 1117,
+      "complete_tasks": 96,
+      "correct_by_type": [
+        78,
+        32,
+        26,
+        15,
+        15,
+        14,
+        26
+      ]
+    },
+    "ibm-granite-granite-speech-4.1-2b": {
+      "model_id": "ibm-granite/granite-speech-4.1-2b",
+      "correct": 1093,
+      "complete_tasks": 77,
+      "correct_by_type": [
+        74,
+        37,
+        30,
+        20,
+        19,
+        22,
+        25
+      ]
+    },
+    "ibm-granite-granite-speech-5.0-2b": {
+      "model_id": "ibm-granite/granite-speech-5.0-2b",
+      "correct": 1081,
+      "complete_tasks": 70,
+      "correct_by_type": [
+        68,
+        33,
+        32,
+        16,
+        18,
+        24,
+        26
+      ]
+    },
+    "ibm-granite-granite-4.0-1b-speech": {
+      "model_id": "ibm-granite/granite-4.0-1b-speech",
+      "correct": 1079,
+      "complete_tasks": 88,
+      "correct_by_type": [
+        67,
+        38,
+        23,
+        16,
+        18,
+        25,
+        27
+      ]
+    },
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search": {
+      "model_id": "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search",
+      "correct": 1075,
+      "complete_tasks": 80,
+      "correct_by_type": [
+        75,
+        31,
+        28,
+        13,
+        15,
+        12,
+        21
+      ]
+    },
+    "TelegramMessenger-TinyASR": {
+      "model_id": "TelegramMessenger/TinyASR",
+      "correct": 1052,
+      "complete_tasks": 82,
+      "correct_by_type": [
+        80,
+        21,
+        25,
+        5,
+        14,
+        16,
+        26
+      ]
+    },
+    "FunAudioLLM-Fun-ASR-Nano-2512-hf": {
+      "model_id": "FunAudioLLM/Fun-ASR-Nano-2512-hf",
+      "correct": 1034,
+      "complete_tasks": 76,
+      "correct_by_type": [
+        76,
+        29,
+        24,
+        13,
+        18,
+        19,
+        16
+      ]
+    },
+    "hf-audio-omniasr-llm-7b-v2": {
+      "model_id": "hf-audio/omniasr-llm-7b-v2",
+      "correct": 973,
+      "complete_tasks": 48,
+      "correct_by_type": [
+        81,
+        28,
+        26,
+        2,
+        15,
+        0,
+        17
+      ]
+    },
+    "nvidia-nemotron-3.5-asr-streaming-0.6b": {
+      "model_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "correct": 886,
+      "complete_tasks": 34,
+      "correct_by_type": [
+        77,
+        22,
+        24,
+        3,
+        16,
+        2,
+        6
+      ]
+    },
+    "ai-sage-GigaAM-Multilingual-v2": {
+      "model_id": "ai-sage/GigaAM-Multilingual-v2",
+      "correct": 880,
+      "complete_tasks": 40,
+      "correct_by_type": [
+        74,
+        11,
+        25,
+        4,
+        19,
+        8,
+        15
+      ]
+    },
+    "ibm-granite-granite-speech-5.0-470m-turboctc": {
+      "model_id": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "correct": 860,
+      "complete_tasks": 22,
+      "correct_by_type": [
+        66,
+        15,
+        26,
+        8,
+        18,
+        2,
+        24
+      ]
+    },
+    "ibm-granite-granite-speech-5.0-470m-turboctc-nc": {
+      "model_id": "ibm-granite/granite-speech-5.0-470m-turboctc-nc",
+      "correct": 859,
+      "complete_tasks": 25,
+      "correct_by_type": [
+        64,
+        33,
+        27,
+        11,
+        16,
+        3,
+        23
+      ]
+    },
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search": {
+      "model_id": "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search",
+      "correct": 831,
+      "complete_tasks": 25,
+      "correct_by_type": [
+        65,
+        21,
+        22,
+        7,
+        14,
+        4,
+        11
+      ]
+    },
+    "hf-audio-omniasr-ctc-7b-v2": {
+      "model_id": "hf-audio/omniasr-ctc-7b-v2",
+      "correct": 823,
+      "complete_tasks": 29,
+      "correct_by_type": [
+        78,
+        3,
+        18,
+        0,
+        14,
+        0,
+        7
+      ]
+    },
+    "futo-org-asr4all-l": {
+      "model_id": "futo-org/asr4all-l",
+      "correct": 797,
+      "complete_tasks": 12,
+      "correct_by_type": [
+        53,
+        31,
+        20,
+        6,
+        14,
+        7,
+        1
+      ]
+    },
+    "ibm-granite-granite-speech-4.1-2b-nar": {
+      "model_id": "ibm-granite/granite-speech-4.1-2b-nar",
+      "correct": 797,
+      "complete_tasks": 23,
+      "correct_by_type": [
+        64,
+        28,
+        29,
+        13,
+        17,
+        12,
+        29
+      ]
+    },
+    "espnet-owsm_ctc_v4_1B": {
+      "model_id": "espnet/owsm_ctc_v4_1B",
+      "correct": 740,
+      "complete_tasks": 15,
+      "correct_by_type": [
+        55,
+        24,
+        26,
+        5,
+        17,
+        8,
+        26
+      ]
+    },
+    "abr-ai-niagara-84m-batch.en": {
+      "model_id": "abr-ai/niagara-84m-batch.en",
+      "correct": 674,
+      "complete_tasks": 6,
+      "correct_by_type": [
+        64,
+        31,
+        18,
+        4,
+        13,
+        5,
+        14
+      ]
+    }
+  },
+  "excluded_other_judge_config": {
+    "Qwen-Qwen3-ASR-1.7B-hf": "7fdecf7970d1ee05d55e04dc3a50d5e0180c465f105ab8572e511d027ec6d510",
+    "nvidia-parakeet-tdt-0.6b-v3": "7fdecf7970d1ee05d55e04dc3a50d5e0180c465f105ab8572e511d027ec6d510",
+    "openai-whisper-large-v3": "7fdecf7970d1ee05d55e04dc3a50d5e0180c465f105ab8572e511d027ec6d510",
+    "salesforce-sovereign-intelligence-SOV-Transcribe-1": "7fdecf7970d1ee05d55e04dc3a50d5e0180c465f105ab8572e511d027ec6d510"
+  },
+  "summary_sha256": {
+    "AISpeech-aispeech-ASR-1206-hf": "68cb330ee1ba8fb6521fb2e42414a92b03ef7cd6688f5532654d5badd1d1e56b",
+    "AISpeech-aispeech-ASR-pro-1212-hf": "ba4c180bf4974207d031ab5793e047080c1815c8e58323d6a82647e148c10e77",
+    "Banafo-Kroko-ASR-XL-EN-Offline": "adfdac551cf92a573785ec47b389674e494a3a026e90085f38c716fa0b8fa8ca",
+    "CohereLabs-cohere-transcribe-03-2026": "dcc07a5286e81cb6d8fa37b537df3f709445b70e47a5420757b0d1525a1e9eee",
+    "Edge0-ARK-ASR-0.6B": "c3e7c2e6822e432725f7e14143778e1a94ad8f99eb9c238514352565167a7d54",
+    "Edge0-ARK-ASR-3B": "7179621f6ded25879b29ae072aaf80d2f252a5d6bd4b0cf3d9979ef4cf4c9c90",
+    "Edge0-Audio8-ASR-0.1B": "1e0d81c78e4bd90109629fe5304987d2c13cc3a06e026c61571677149fcd38ad",
+    "FermionResearch-Phonon-2.5-English": "4da3ccd60db5f6f3d88c367e3ead402d173bef0879dcb8f448511f9f12f281fa",
+    "FermionResearch-Phonon-2.5": "b8693ff76ae0473957ea5f063d0334fd1e8280577f9370f0d32d4b9140636360",
+    "FluidVoice-Labs-fluid-speech-pro": "f6e6ed422fe8e21eda2811471a0a3ecc2f6e4e4eaea5287d94cb35d29adb7349",
+    "FunAudioLLM-Fun-ASR-Nano-2512-hf": "e4cf8d903efd4ec8757829e275484aa26578e5341c641058fd6d606c63bd8a5e",
+    "HojoAI-Hojo-ASR-V1.5": "47b231bcba09f3071ae2294159f4d1c478e370fd13539aaf2fdddbd49d5e1a00",
+    "HojoAI-Hojo-ASR-V1": "e2325922e88d8fcbbee80b9ca0d9eb88d72bc268f8d7570723c057e20f6a13a5",
+    "Musci-research-Musci-ASR-qwen-1019-hf": "faaa792950f545dabf906aa387da404afa3f5bb01f3d2045386a13678eb33a94",
+    "Nondual-Observer-Whisper-Large-v3-DOT-Cuckoo": "1b38fb8d974bbbc036d3769e98c0ad728f6755ae21869199b79fca127a0df03f",
+    "OpenLLM-France-Luciole-8B-Audio-1.0": "f2b7ad91b5fae750f6e4e039326054a1b4658bf853d3edcf7839b2e3c5df4651",
+    "OpenMOSS-Team-MOSS-Transcribe-Diarize": "4656f44f6f2d0b3747ce0db2620410cf73ff48eb44e3c86e0667a8b8e3f4c3bd",
+    "OpenWhispr-ribbon-1": "610b13b39598e39b8aec63a83ebc238063ac19d8479f626ea790b8989f4c1ad1",
+    "Qwen-Qwen3-ASR-0.6B-hf": "fe94b7021be3612bb0f9b72c80d3cf26a1afbf986aa7f28c2bafadc6fed7a6dc",
+    "Qwen-Qwen3-ASR-1.7B-hf": "91e9038b773a681ce2c18152b5563f0173b37731dd728b40c5eea7307da693fb",
+    "Reson8-Rumble-2-Flash": "6a4cb5a25e8aaa7a56d17dab117bed6d59eda24fb5ee379859c87dbf8344a507",
+    "SpeedAudio261119-SpeedASR-v1-65M": "e1f295023023f8ea237897cbd1638b9265f2d716052019eefd2d0fe02fca64b6",
+    "SperoAI-odesa-1-fast": "6dfbd347af354b42413e857cd41086db1168f3b7661d7eef301f8082d85a9477",
+    "SperoAI-odesa-1-mini": "6d0c869c52ef1da379fcd344cc513edea363c8ced0b120747ac00a254ef326f7",
+    "SperoAI-odesa-1-pro": "3270c5d9cc3a5adacec7ac375a7ff2f8a6aa9d1ca8c1bda4543f7b3cd2d65c3e",
+    "TelegramMessenger-TinyASR": "c883cd1bee8138e3196afe65a8285914b161c6a650f4e72262a82e39880994ae",
+    "TheStageAI-thewhisper-large-v3-turbo": "ef143b88627fc330a1e2c452c7c6a8b0b307ab4e00948912173b016fc6a27e01",
+    "abr-ai-niagara-84m-batch.en": "5b3e9cd0c3aa6ecc7b28667bd88a930dba1a815205ee4f3f842d705183b740e2",
+    "ai-sage-GigaAM-Multilingual-v2": "45a8835ad4f99771a09842de64144de728aa07968f975fdf1c04eb5c3e5952d2",
+    "bosonai-higgs-audio-v3-stt": "7cd52db2b05309fff13c3c2331a3f48868b557a29adccda63c3db9d32a68c344",
+    "espnet-owsm_ctc_v4_1B": "8ec5cb722f9b74d3a43371cbe8c8b32b8995cb48c7eb6dd5a6c820db73f5b790",
+    "futo-org-asr4all-l": "f3d8f4d3423673c12910cf1effded846a77d84e678dd6ab3499707111a45dc7e",
+    "google-gemma-4-E4B-it": "86a5d835aca730836897171ef3d3cc5867c99a93f2482847f480aa9c10aef67f",
+    "hf-audio-omniasr-ctc-7b-v2": "d0f33d405631eb575674e5d6dc6a88e2a147f35a73a4135200a291e4f89544da",
+    "hf-audio-omniasr-llm-7b-v2": "e7486c11b5a6587589709d0a4fb4f7abe6a0f08008f582391c6829673d3c38c9",
+    "ibm-granite-granite-4.0-1b-speech": "76f6966da546aef30af2029b91806d87e4b82509ddebcb589dbd959d162e945d",
+    "ibm-granite-granite-speech-4.1-2b-nar": "db3207f168d21ec2563781fa99318df09f15490cc98e66ce3a031f4e8de67c27",
+    "ibm-granite-granite-speech-4.1-2b": "19f0dd4d7166ec39c5762972831c9b5d1dab5ac1a3b1776b5a88c852c8b87c3e",
+    "ibm-granite-granite-speech-5.0-2b": "046adb3dda835abbd53e1b0db2ff22e0f3820625c4dc6c35c756538bf8759b11",
+    "ibm-granite-granite-speech-5.0-470m-turboctc-nc": "10d05db5460434f1d1f6608edb8cf3210b4423bca33306ab70b04e6e68d39d6d",
+    "ibm-granite-granite-speech-5.0-470m-turboctc": "f24dc463519e33607d50af356565b275ccb3394cce7352c6b9746d2fd620e9aa",
+    "ishiki-labs-ishiki-asr-1.0": "e32514585250b21beefce53ba9104fcf13f9c46c6362a2511317946fa04933ed",
+    "microsoft-VibeVoice-ASR-HF": "f878b2e59585abf56cd1a6d0ff305910f55326456e471933286937b1b8975ba0",
+    "mistralai-Voxtral-Mini-3B-2507": "c74bb8b438eebab627df28407b6476405007595b95cb2f29bac2245537d291f3",
+    "mistralai-Voxtral-Mini-4B-Realtime-2602": "e614d521cb83c5e20844e909acd6288f154d0d7a73674097057d16d8f329ad02",
+    "mistralai-Voxtral-Small-24B-2507": "d65cfb9a9a1cf1c26d402e575a6bc4066639f1cd0ad75a402189206c18f32aa0",
+    "moondream-parakeet-ultra": "56b59ccfcf7efe4107fc8ffda98e83cdf9358d19258e1d1b2ce7762823a5a417",
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8": "3df70476cf06ce31cb169f6bf521ce72e6a0e08154f4617046958adc4bd1c3ce",
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": "1864ed2592a215604033ea19008bd640a4e1dd487966f298f9ebe7eb13232387",
+    "nvidia-canary-1b-v2": "064a0425d0c3bd7925754633a19d911e875378f01527f955bf6edd33636673c7",
+    "nvidia-canary-qwen-2.5b": "cfa8b49e9f47cd4a60a6025d88f7b29fe7240e22b16f021ce99378cd35b9dedb",
+    "nvidia-nemotron-3.5-asr-streaming-0.6b": "6e75beb416302b598b662d8dd5ca3b7089bc7600262d688a20911b0a2e8040a2",
+    "nvidia-nemotron-speech-streaming-en-0.6b": "98607b46eaafd09b671cf4d58d2cc7ebfdd42267f1a4bb73713aaaa065bfc65d",
+    "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr": "591ebbbaf469425beeee524039bc4d29abf07afdbd665abed59bb789dde3a04d",
+    "nvidia-parakeet-tdt-0.6b-v2": "82e08ec568fadcb816c33341de81feb6c0eb48f84b95798f693517a31a90a2f3",
+    "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr": "74682ef510057949abfdc3ae38cd07c232ce177cf2067ba429f0008da7e2da77",
+    "nvidia-parakeet-tdt-0.6b-v3": "24286eac85390ae6eb7ff0f1eb764d3e9b2a0f8fbec54012979265c585d787b8",
+    "openai-whisper-large-v3-turbo": "e322e6e055edd932410d1685d590990fda4e67301a5e0b9b270ebe676503dc6a",
+    "openai-whisper-large-v3": "a9b6d0e00230ebb32afd962e4a69f6d3a8ed6d28050200cf51e6a484f90bdc72",
+    "oruk-oruk-fourier-2b": "ff2975b72a54d91903f231630f905635f971dd15e0331f1587edacfabf10e0f6",
+    "oruk-orukqwen-asr-1.7b": "6ac28fdd48c7558134c962d1d628e480107c048cef5942ce99bccdda1bb81bc2",
+    "qvac-TranscribePsy-250M-EU-sub": "6c451d41c45ba2a08e0ec57b5fa0d5791550d6a2d663135a475b83c2d25c1adc",
+    "salesforce-sovereign-intelligence-SOV-Transcribe-1": "1491eaae9b9164ee1c19f733447346f14af37961278a2b642087d6c483418481",
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search": "0489a2144309e0eb1a56862eafd94c40cba7a083587a9576fdda63800d5f7480",
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search": "7564d416a1d3ea7fd0ebeb01b6911cfa854f0a32a4911ccc392ec117098842a1"
+  }
+}

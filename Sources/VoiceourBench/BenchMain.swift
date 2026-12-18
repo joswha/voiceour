@@ -20,6 +20,8 @@ struct VoiceourBenchMain {
                 try GraniteSpotCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "granite-tokenize" {
                 try GraniteTokenizeCommand.parse(Array(arguments.dropFirst())).run()
+            } else if arguments.first == "text-stage" {
+                try TextStageCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "detect-language" {
                 try DetectLanguageCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "polish" {
@@ -130,8 +132,9 @@ enum BenchCLI {
           voiceour-bench repair-verify --fixtures <directory>
               [--vocabulary <repair.vocabulary.json>] [--repetitions 20]
           voiceour-bench granite-spot --input <manifest.jsonl> --output <rows.jsonl>
-              [--glossary <repair.vocabulary.json>] [--model <granite.gguf>]
+              [--glossary <repair.vocabulary.json>] [--model <granite.gguf>] [--shortlists <retrieved.jsonl>]
           voiceour-bench granite-tokenize --input <texts.jsonl> --output <ids.jsonl> [--model <granite.gguf>]
+          voiceour-bench text-stage --input <texts.jsonl> --output <results.jsonl> --glossary <terms.json>
           voiceour-bench detect-language --input <texts.jsonl> --output <languages.jsonl>
           voiceour-bench polish --input <cases.jsonl> --output <out_dir> --model <qwen3.gguf>
               [--chat <prompt.json|builtin> [--no-prefix-reuse]] [--ctx 2048]

@@ -13,6 +13,7 @@ struct GraniteSpotCommand {
     var output: URL
     var glossary: URL
     var model: URL?
+    var shortlists: URL?
 
     /// The preregistered grid, `total` outermost, then `perToken`, then `ordinaryScale`.
     static let totals: [Double] = [0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8]
@@ -29,6 +30,7 @@ struct GraniteSpotCommand {
         var output: URL?
         var glossary = BenchCLI.fileURL("bench/autoresearch/repair.vocabulary.json")
         var model: URL?
+        var shortlists: URL?
         var index = arguments.startIndex
         while index < arguments.endIndex {
             let parsed = BenchCLI.splitOption(arguments[index])
@@ -38,17 +40,23 @@ struct GraniteSpotCommand {
             case "--glossary":
                 glossary = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
             case "--model": model = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
+            case "--shortlists":
+                shortlists = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
             default: throw BenchError.usage("unknown option: \(arguments[index])")
             }
             index = arguments.index(after: index)
         }
         guard let input else { throw BenchError.usage("granite-spot requires --input") }
         guard let output else { throw BenchError.usage("granite-spot requires --output") }
-        return GraniteSpotCommand(input: input, output: output, glossary: glossary, model: model)
+        return GraniteSpotCommand(
+            input: input, output: output, glossary: glossary, model: model, shortlists: shortlists)
     }
 
     func run() throws {
         let modelURL = model ?? ModelCache.granite().modelURL
+        if let shortlists {
+            return try replay(shortlists: shortlists, modelURL: modelURL)
+        }
         let context = try GraniteContext(modelPath: modelURL.path)
         let setup = SpotSetup(glossary: try BenchGlossary.load(glossary), encoder: try context.makeEncoder())
         let writer = try JSONLWriter(url: output)
