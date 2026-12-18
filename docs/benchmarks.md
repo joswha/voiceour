@@ -332,6 +332,24 @@ CTC spots. The additional `+O` configuration can change case or separators, neve
 identity of letters and digits. Abstain on any row changed by factory spotting. The timing charge
 includes the lookup and any required extra text stage. Warm p50 and p95 exclude the first row.
 
+### W3: CTC path coverage
+
+After W2 preparation, with the original IBM `tokenizer.json` and a fresh directory:
+
+```sh
+R3=.build/agentbench/w3
+ab search prepare
+ab search measure "$R3"
+ab search score "$R3" --output "$R3/summary.json"
+```
+
+`granite-beam --input <manifest> --output <paths>` reads the original model's logits in place.
+It retains blank and the eight best nonblank symbols per frame. Sum equivalent CTC alignments,
+distinguishing repeats with and without a blank, and keep the 32 highest-mass prefixes. No name
+list or language model enters search. The scorer reconstructs the native greedy output from
+token IDs and requires exact text parity against the unhinted sidecar on every row. It scores
+the first path, never the per-row winner. Keep all paths local.
+
 ### Published entity comparison
 
 `ab vcb_board --download --output .build/agentbench/board.json` downloads only the small public
@@ -1320,3 +1338,23 @@ models fit 750 MB, but the matched 2× ceiling was 44.865 ms, tighter than the a
 that preserves the recognized letters cannot reach H4 here even with perfect selection. Test whether
 a compact acoustic decoder can recover the missing sequences before spending more latency on ranking
 names. Require new speakers and spontaneous instructions before making a general claim.
+
+## AgentBench W3: acoustic search — 2026-12-18
+
+**Test a scorer, not the top prefix alone.** On 128 new technical recordings, greedy and the
+highest-mass prefix both got 36 exact targets. The latter changed two transcripts but fixed
+no terms. The **union** of greedy and the 32 alternatives contained 21 of the 92 missing spellings.
+This is hindsight, not 21 corrections. Even perfect path selection alone would leave 71 misses.
+
+Ignoring boundaries, case and non-alphanumeric characters, the greedy transcript lacked the letters
+and digits of 29 targets. Search exposed 16 of those 29, passing the second feasibility bar. Matching
+across unrelated words is possible. The diagnostic overstates usable coverage by design.
+
+Warm primary p95 rose from 21.10 to 24.04 ms including prefix search, before path detokenization,
+IPC or text stages. Search alone took 2.02/3.30 ms p50/p95. On another 180 general clips, raw
+macro U-WER moved from 4.98% to 4.92%; the paired gate rejected a benefit claim. No new multiword
+deletion or nonblank noise control appeared. The 44 sessions did not overlap prior technical
+evaluation sessions. All 44 appeared in earlier training partitions; this probe uses only the
+unadapted model. No first-use or multilingual improvement is implied.
+[Protocol](../research/prereg/agentbench-w3.md) · [Commands](#w3-ctc-path-coverage) ·
+[Evidence](../benchmarks/results/20261218-agentbench-w3.json).

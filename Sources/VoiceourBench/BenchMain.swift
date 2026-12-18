@@ -18,12 +18,16 @@ struct VoiceourBenchMain {
                 try RepairVerificationCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "granite-spot" {
                 try GraniteSpotCommand.parse(Array(arguments.dropFirst())).run()
+            } else if arguments.first == "granite-beam" {
+                let paths = try BenchCLI.inputOutput(arguments)
+                try GraniteBeamCommand(input: paths.input, output: paths.output).run()
             } else if arguments.first == "granite-tokenize" {
                 try GraniteTokenizeCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "text-stage" {
                 try TextStageCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "detect-language" {
-                try DetectLanguageCommand.parse(Array(arguments.dropFirst())).run()
+                let paths = try BenchCLI.inputOutput(arguments)
+                try DetectLanguageCommand(input: paths.input, output: paths.output).run()
             } else if arguments.first == "polish" {
                 try PolishCommand.parse(Array(arguments.dropFirst())).run()
             } else {
@@ -133,6 +137,7 @@ enum BenchCLI {
               [--vocabulary <repair.vocabulary.json>] [--repetitions 20]
           voiceour-bench granite-spot --input <manifest.jsonl> --output <rows.jsonl>
               [--glossary <repair.vocabulary.json>] [--model <granite.gguf>] [--shortlists <retrieved.jsonl>]
+          voiceour-bench granite-beam --input <manifest.jsonl> --output <paths.jsonl>
           voiceour-bench granite-tokenize --input <texts.jsonl> --output <ids.jsonl> [--model <granite.gguf>]
           voiceour-bench text-stage --input <texts.jsonl> --output <results.jsonl> --glossary <terms.json>
           voiceour-bench detect-language --input <texts.jsonl> --output <languages.jsonl>
@@ -203,6 +208,26 @@ enum BenchCLI {
             timeoutMs: timeoutMs,
             vocabulary: vocabulary
         )
+    }
+
+    static func inputOutput(_ arguments: [String]) throws -> (input: URL, output: URL) {
+        guard let command = arguments.first else { throw BenchError.usage("missing command") }
+        var input: URL?
+        var output: URL?
+        var index = arguments.index(after: arguments.startIndex)
+        while index < arguments.endIndex {
+            let parsed = BenchCLI.splitOption(arguments[index])
+            switch parsed.name {
+            case "--input": input = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
+            case "--output": output = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
+            default: throw BenchError.usage("unknown option: \(arguments[index])")
+            }
+            index = arguments.index(after: index)
+        }
+        guard let input, let output else {
+            throw BenchError.usage("\(command) requires --input and --output")
+        }
+        return (input, output)
     }
 
     static func splitOption(_ argument: String) -> (name: String, inlineValue: String?) {

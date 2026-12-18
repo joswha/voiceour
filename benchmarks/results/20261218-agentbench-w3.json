@@ -1,0 +1,181 @@
+{
+  "protocol": "research/prereg/agentbench-w3.md",
+  "shipping_model_changed": false,
+  "model_sha256": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+  "tokenizer_sha256": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+  "host": {
+    "model": "Mac17,15",
+    "chip": "Apple M5 Ultra",
+    "memory_bytes": 103079215104,
+    "os": "27.4",
+    "python": "3.14.11",
+    "build": "26D5036g",
+    "sha256": {
+      "voiceour-bench": "76fb914452cb0cfa6cf58b33094471bd917a3be3b0956e6e0308a920b0fbbcaa",
+      "voiceour-asr": "db6d27da3d849b4e925900322377b980c59ef4a68b6e749861e3011a14d1436e",
+      "uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+    }
+  },
+  "selection": {
+    "seed": "search-v1",
+    "sessions": 44,
+    "shared_training_sessions": 44,
+    "attribution": "Tech Sentences (https://huggingface.co/datasets/danielrosehill/Tech-Sentences, DOI 10.57967/hf/11380) by Daniel Rosehill, CC BY 4.0, a split-out of danielrosehill/Read-Aloud-Voice-Sentences. Every take is Daniel Rosehill's voice; the sentence text was written for the dataset (prompt sources on-demand, generated:, handwritten:). Changes: selected takes decoded, low-passed and decimated to 16 kHz mono PCM16; target terms filtered.",
+    "general": {
+      "licences": {
+        "ami": "CC-BY-4.0",
+        "common-voice": "CC0-1.0, with the Common Voice terms of usage",
+        "earnings22": "CC-BY-SA-4.0",
+        "fleurs": "CC-BY-4.0",
+        "gigaspeech": "Apache-2.0, with the GigaSpeech terms of usage",
+        "ls-clean": "CC-BY-4.0",
+        "ls-other": "CC-BY-4.0",
+        "spgispeech": "Kensho user agreement",
+        "voxpopuli": "CC0-1.0"
+      },
+      "ranks": "7, 17, ..., 197 per split",
+      "source": "benchmarks/data/asr-screen-20261212/speech.manifest.jsonl",
+      "source_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "use": "evaluation only"
+    },
+    "sha256": {
+      "technical": "a1ad1d77f74d84426728616c2c739a090a3f5e5b49cc852b441d0ffe78e2ebef",
+      "general": "3bf0b443efaf72e6ed7cb76889d9b14f0a4a1544d6a07bb885caf1dd162e0723",
+      "noise": "8eeb8a0107dfd4447c9c2518a20c197a35a3fcade48f5554c8b644dcfb3526f4"
+    }
+  },
+  "technical": {
+    "inputs": {
+      "manifest_sha256": "a1ad1d77f74d84426728616c2c739a090a3f5e5b49cc852b441d0ffe78e2ebef",
+      "audio_manifest_sha256": "f6327649c91fba9745780972c21fa7002e9ce02af83b394a5ff8447b5962810c",
+      "rows": 128,
+      "speakers": 1,
+      "seconds": 657.728
+    },
+    "raw_sha256": "c4ddd24a104de7381e539fa0432b3e7ee5c454bd95ab3bdd79aabd94268ffbf1",
+    "beam_sha256": "12e9c0e2c6991e4e0162bf880799bfdf8b6fd2628ea01533cb038bbded7118dc",
+    "changed_rows": 2,
+    "greedy": {
+      "hits": 36,
+      "misses": 92,
+      "miss_types": {
+        "case_only": 48,
+        "joined_split": 12,
+        "other": 32
+      },
+      "fixed": 0,
+      "lost": 0,
+      "new_forbidden": 0,
+      "forbidden": 0,
+      "positive_rows": 128,
+      "all_targets_correct_rows": 36,
+      "uwer": 0.05333333333333334,
+      "changed_rows": 0
+    },
+    "top": {
+      "hits": 36,
+      "misses": 92,
+      "miss_types": {
+        "case_only": 48,
+        "joined_split": 12,
+        "other": 32
+      },
+      "fixed": 0,
+      "lost": 0,
+      "new_forbidden": 0,
+      "forbidden": 0,
+      "positive_rows": 128,
+      "all_targets_correct_rows": 36,
+      "uwer": 0.05333333333333334,
+      "changed_rows": 2
+    },
+    "exact": {
+      "greedy_misses": 92,
+      "added_by_any_path": 21,
+      "still_missing": 71
+    },
+    "letters": {
+      "greedy_misses": 29,
+      "added_by_any_path": 16,
+      "still_missing": 13
+    },
+    "decode_ms": {
+      "p50": 19.81,
+      "p95": 21.1028
+    },
+    "search_ms": {
+      "p50": 2.016,
+      "p95": 3.297399999999999
+    },
+    "total_ms": {
+      "p50": 21.953,
+      "p95": 24.039999999999996
+    }
+  },
+  "general": {
+    "inputs": {
+      "manifest_sha256": "3bf0b443efaf72e6ed7cb76889d9b14f0a4a1544d6a07bb885caf1dd162e0723",
+      "audio_manifest_sha256": "e2dfd347482b057c007093ab0bfb223a1a3b561b839561f3523a26a84b056899",
+      "rows": 180,
+      "speakers": null,
+      "seconds": 1248.965
+    },
+    "raw_sha256": "733c14841c9ca8ba642f6f8bdb4f35a6d709ac282118aa2588be14c4e3ce7479",
+    "beam_sha256": "f8d5af3c0147c1e333107bec5c508d0f7025432cd3203c195cd5d07a62f03866",
+    "changed_rows": 6,
+    "greedy": {
+      "macro_uwer": 0.0498438394230196,
+      "split_uwer": {
+        "ls-clean": 0.007792207792207792,
+        "ls-other": 0.020833333333333332,
+        "ami": 0.05555555555555555,
+        "earnings22": 0.07291666666666667,
+        "gigaspeech": 0.0625,
+        "spgispeech": 0.012195121951219513,
+        "voxpopuli": 0.058426966292134834,
+        "common-voice": 0.08536585365853659,
+        "fleurs": 0.07300884955752213
+      }
+    },
+    "top": {
+      "macro_uwer": 0.04922655547240232,
+      "split_uwer": {
+        "ls-clean": 0.007792207792207792,
+        "ls-other": 0.020833333333333332,
+        "ami": 0.05,
+        "earnings22": 0.07291666666666667,
+        "gigaspeech": 0.0625,
+        "spgispeech": 0.012195121951219513,
+        "voxpopuli": 0.058426966292134834,
+        "common-voice": 0.08536585365853659,
+        "fleurs": 0.07300884955752213
+      }
+    },
+    "gate": {
+      "clusters": 144,
+      "decision": "reject",
+      "reasons": [
+        "BENEFIT_POINT_MISS"
+      ],
+      "pooled_uwer_delta": -0.000315059861373661,
+      "new_multiword_deletions": 0
+    }
+  },
+  "noise": {
+    "inputs": {
+      "manifest_sha256": "8eeb8a0107dfd4447c9c2518a20c197a35a3fcade48f5554c8b644dcfb3526f4",
+      "audio_manifest_sha256": "935f1767981111b6e0a15d151344d9a546b63586ec404b33d293f8ff7f6a90ee",
+      "rows": 24,
+      "speakers": null,
+      "seconds": 90.5
+    },
+    "raw_sha256": "03cd8d5cda89d9ff2b34a0def6ac33f356ccb49a3f8b6fe0d64115159f283a49",
+    "beam_sha256": "58d7c032f9fe5ac11796d7aeb68bf730b3e5566e7040957c1bf2bd78a6e26982",
+    "changed_rows": 0,
+    "new_nonblank": 0
+  },
+  "decision": {
+    "pursue_rescoring": true,
+    "test_top_prefix_with_factory": false
+  }
+}

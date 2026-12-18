@@ -345,23 +345,6 @@ struct DetectLanguageCommand {
     var input: URL
     var output: URL
 
-    static func parse(_ arguments: [String]) throws -> DetectLanguageCommand {
-        var input: URL?
-        var output: URL?
-        var index = arguments.startIndex
-        while index < arguments.endIndex {
-            let parsed = BenchCLI.splitOption(arguments[index])
-            switch parsed.name {
-            case "--input": input = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
-            case "--output": output = BenchCLI.fileURL(try BenchCLI.value(for: parsed, in: arguments, index: &index))
-            default: throw BenchError.usage("unknown option: \(arguments[index])")
-            }
-            index = arguments.index(after: index)
-        }
-        guard let input, let output else { throw BenchError.usage("detect-language requires --input and --output") }
-        return DetectLanguageCommand(input: input, output: output)
-    }
-
     func run() throws {
         let reader = try JSONLLineReader(url: input)
         let writer = try JSONLWriter(url: output)

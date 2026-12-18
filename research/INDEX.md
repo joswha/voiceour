@@ -10,6 +10,7 @@ behavior.
 last two encoder blocks. [W2](prereg/agentbench-w2.md) tests compact alternative recognizers
 and a public spelling prior on recurring terms. Both use matched recordings and the original
 shipping baseline, not the previous experiment's winner.
+[W3](prereg/agentbench-w3.md) measures which missing sequences survive bounded acoustic search.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
