@@ -1,0 +1,17 @@
+# AgentBench W3: are the missing letter sequences in a small acoustic beam?
+
+In [W2](../../docs/benchmarks.md#agentbench-w2-common-software-terms--2026-12-18), only 76 of Granite's 141 misses retained the target's letters and digits in order even without boundaries. A casing table cannot restore the rest. Test a more basic hypothesis before training a language scorer: does a small unhinted CTC search expose those sequences at all? This is a raw-recognition diagnostic, **not** a first-use score or a new interpretation of [H4](agentbench-h0.md).
+
+## Freeze
+
+- Use the original [Granite Q8_0](../../README.md#model-and-network-contract) and the existing native logits, no other recognizer, personal or public terms, language hint, rewrite, external model or prompt. Use the same audio as the native production-path raw baseline. Reject a greedy text mismatch on any row, including a mismatch between the pinned tokenizer's reconstruction and native text.
+- At each frame retain blank and the eight highest nonblank logits. Accumulate CTC path probability by token prefix, separately for blank and nonblank endings, including repeated tokens separated by blanks. Prune to 32 prefixes each frame, no length bonus. Evaluate the top prefix alone. Count any of the 32 outputs and greedy together only as a **hindsight ceiling**, never as a system. No width sweep or reference in search.
+- Target 128 more Tech Sentences utterances using [H0 eligibility](../../bench/agentbench/tech.py). Use both provider splits. Require one usable label, known session outside all H0, W1 and W2 technical **evaluation** sessions, and no repeated take, sentence, audio or labelled family from **any** of their technical partitions, including training. No training here: earlier training sessions can recur. One take per family in SHA-256 order with seed `search-v1`; use all if fewer. Keep the same attribution and audio conversion. This remains one public reader, not new-speaker evidence.
+- General control: positions 7, 17, …, 197 per natural split of the December screen. Reject any audio shared with the three prior general probes. Use the 24 non-speech controls too. Preserve all recordings, logits, paths and detailed outputs outside Git.
+
+## Decision
+
+Count exact [H0 whole-token](agentbench-h0.md#decision-and-endpoints) hits, fixed and lost opportunities and macro raw general U-WER. Separately, strip everything except case-folded alphanumerics from the entire utterance and each target and check substring presence. This deliberately overstates recoverability: it permits unrelated words spanning boundaries. Report the extra opportunities relative to greedy at each definition. Do not select per-row outputs for WER.
+
+- A follow-on scorer over this beam needs **both** at least 10% of greedy exact misses newly available verbatim and at least 25% of missing letter sequences newly available ignoring boundaries. Otherwise reject this search space, even with an ideal selector.
+- The first prefix alone needs ≥25% fewer raw misses, no newly nonblank noise, no new general multiword deletion and ≤0.35 percentage points extra general macro U-WER to justify factory integration. Also require ≤50 ms and ≤2× matched greedy p95; above 1.1× require half the misses. Charge native decode and search on each primary row, excluding the first. Post-run Python path detokenization, IPC and the text stages are excluded: this is an optimistic cost screen, not proof of product latency. No change to shipping.
