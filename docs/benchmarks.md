@@ -443,8 +443,21 @@ ab pool --download
 ab pool --accents --download
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 fit_env bench/agentbench/full.py map --base-gguf "$BASE"
-fit_env bench/agentbench/full.py train --technical "$W/wshort1.jsonl" "$W/tech1.jsonl" \
-  --replay "$D/pool/pool.jsonl" --held-out "$D/vcb300/dev.jsonl" "$D/vcb300/sealed.jsonl" \
+fit_env bench/agentbench/full.py decode --manifest "$D/pool/pool.jsonl" \
+  --output "$F/pool.stock.jsonl" --stock --device mps --batch 16
+fit_env bench/agentbench/full.py decode --manifest "$W/wshort1.jsonl" \
+  --output "$F/diag/wshort1.a1.jsonl" --run "$F/runs/a1" --device mps
+ab mix screen --max-clip-wer 0.25 --max-voice-wer 0.15 --out "$F/train" \
+  --set wshort1="$W/wshort1.jsonl"="$F/diag/wshort1.a1.jsonl"
+ab mix voices --manifest "$W/tech1.jsonl" --bad-voices "$F/train/bad-voices.json" \
+  --output "$F/train/tech1-f.jsonl"
+ab mix plain --manifest "$D/tech/train.jsonl" "$D/w1/fresh/train.jsonl" \
+  --output "$F/train/techreal.jsonl"
+ab mix teach --pool "$D/pool/pool.jsonl" --decode "$F/pool.stock.jsonl" --max-seconds 30 \
+  --pseudo "$F/train/pseudo-a30.jsonl" --replay "$F/train/kl-b30.jsonl"
+fit_env bench/agentbench/full.py train --technical "$F/train/wshort1-f.jsonl" \
+  "$F/train/tech1-f.jsonl" "$F/train/techreal.jsonl" "$F/train/pseudo-a30.jsonl" \
+  --replay "$F/train/kl-b30.jsonl" --held-out "$D/vcb300/dev.jsonl" "$D/vcb300/sealed.jsonl" \
   benchmarks/data/asr-screen-20261212/speech.manifest.jsonl \
   --blocks 12-15 --epochs 3 --lr 3e-5 --batch 8 --replay-batch 8 --kl-weight 0.5 \
   --half-cache --cache-dir "$F/cache" --device mps --out "$F/runs/c1"
@@ -474,6 +487,15 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   labels are unused. `--accents` builds 71 hours of labelled accented English from 660 speakers
   (OpenSLR 70 and 83, VCTK, EdAcc, NCHLT, speechocean762; CC BY or CC BY-SA) and a 39-minute check
   set of 60 other speakers. Both verify against pinned manifests when run without `--download`.
+- **Selection.** `mix.py` runs no recognizer: it reads what `full.py decode` wrote. `screen` scores
+  every synthetic clip against its script with a run that trained on none of the screened clips
+  (`a1` above trained on one earlier tranche). It drops a voice whose clips read above the voice
+  limit, and a clip above the clip limit: such clips are mispronounced, and the untouched base
+  fails on them with the same wrong words. `voices` applies that list of voices to another
+  manifest. `plain` keeps the real technical rows whose reference holds no symbol or digit inside
+  a word. `teach` halves the general pool: one half learns by CTC from the base's own transcript,
+  the other is the replay. `numerals` and `correct` write other targets: amounts as written
+  numerals, and the base's transcript corrected by the clip's reference.
 - **Training.** `full.py map` regenerates all 520 tensors of the pinned GGUF from IBM's checkpoint
   and compares bytes. `train` trains blocks K–15 and leaves the rest frozen: CTC on the
   `--technical` rows, and on the `--replay` rows the KL divergence from the base's posterior.
