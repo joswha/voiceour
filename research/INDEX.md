@@ -18,7 +18,9 @@ exhausts the eligible single-label takes of this pinned speaker under the study'
 [W5](prereg/agentbench-w5.md) fixes the three measurable endpoints, splits the public
 VoiceCodeBench yardstick by speaker and separates recognition from rendering.
 [W6](prereg/agentbench-w6.md) corrects W5's WER reference and freezes the confirmation of a
-recognizer trained to write the dictated script.
+recognizer trained to write the dictated script. [W7](prereg/agentbench-w7.md) adds labelled
+speech, the projection rows IBM left untrained and a decoder fused with a token language model,
+and reads the three endpoints for each arm.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
