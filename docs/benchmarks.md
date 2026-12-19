@@ -518,8 +518,9 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   after every clip and batch. PyTorch's Metal backend keeps a compiled graph per tensor shape,
   8 MB a clip length for four blocks and outside every allocator limit: unpadded, one decode of
   4,000 clips took over 100 GB and stopped the host. Padding changes no real frame: on the real
-  model the padded and unpadded states of twelve clips were equal bit for bit. Run one such job at
-  a time.
+  model the padded and unpadded states of twelve clips were equal bit for bit. `--max-frames N`
+  sends long clips in smaller batches: eight clips of two minutes need 11 GB of tensors under that
+  cap, and a run with them stopped there. Run one such job at a time, and no other GPU job beside it.
 
 ## Adding a tier
 

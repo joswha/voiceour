@@ -70,6 +70,17 @@ def test_bucketed_epochs_batch_clips_of_like_length_and_only_reorder_the_batches
     assert plans[0] != full.epoch_plan(0, technical, replay, 2, 2, 8, True)
 
 
+def test_a_frame_budget_sends_long_clips_in_smaller_batches():
+    frames = [10, 100, 40, 10, 10, 40, 10]
+    assert full.by_length(frames, 4, True, 80) == [[0, 3, 4, 6], [2, 5], [1]]  # 3 x 40 and 2 x 100 would pass 80
+    assert full.by_length(frames, 4, True) == [[0, 3, 4, 6], [2, 5, 1]] == full.by_length(frames, 4, True, 400)
+    assert full.by_length(frames, 4, False, 80) == [[0, 1, 2, 3], [4, 5, 6]] and full.by_length([], 4, True, 80) == []
+    plans = [full.epoch_plan(epoch, frames, [9, 50, 9], 4, 2, 7, True, 80) for epoch in range(2)]
+    for plan in plans:  # an epoch is as many steps as the budget cuts technical batches
+        assert sorted(clips for clips, _ in plan) == [[0, 3, 4, 6], [1], [2, 5]]
+    assert sorted(clips for plan in plans for _, clips in plan) == [[0, 2]] * 3 + [[1]] * 3
+
+
 def test_greedy_paths_merge_repeats_before_dropping_blanks():
     assert full.collapse([0, 5, 5, 0, 5, 7, 7, 0, 0], 0) == [5, 5, 7]
 

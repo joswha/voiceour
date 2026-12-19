@@ -6,7 +6,7 @@
         --epochs N --lr X --batch B --device cpu|mps --out NEW_DIR [--head | --head-rows MAP.json
         [--head-rows-bias -6] [--head-rows-late]] [--self-conditioning] [--replay-batch 2] [--kl-weight 0.2]
         [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1] [--seed 20261218]
-        [--threads 4] [--no-bucket] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
+        [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
         [--device cpu|mps] [--batch 8] [--threads 4] [--half]
@@ -81,7 +81,9 @@ multiple of FRAME_STEP final frames: the backend compiles and keeps a graph for 
 for four blocks and outside every limit, and clips come in thousands of lengths. Unrounded, one decode of 4,000
 clips took over 100 GB and stopped the machine. The start-up recheck alone runs its few clips unpadded.
 
-Batches are cut once from each kind's clips sorted by cached frame count, so a batch pads little. An epoch shuffles
+Batches are cut once from each kind's clips sorted by cached frame count, so a batch pads little. `--max-frames N`
+also closes a batch before its clips times its longest clip's frames would pass N, so long clips ride in smaller
+batches: a batch's memory grows with that product, and its attention with the square of its length. An epoch shuffles
 the order of the technical batches by seed and epoch; the replay batches are taken in turn, across epochs, in an
 order reshuffled each time they run out. `--no-bucket` instead reshuffles the technical clips themselves each epoch
 and takes the replay clips in their one shuffled order. Either way replay clips beyond the schedule's need are never
@@ -590,10 +592,21 @@ def learning_rate(step, steps, peak, warmup):
     return peak * min((step + 1) / rise, (steps - step) / max(steps - rise, 1))
 
 
-def by_length(frames, size, bucket):
-    """Clip indices cut into batches of `size`: by ascending frame count when `bucket`, so a batch pads little."""
+def by_length(frames, size, bucket, budget=0):
+    """Clip indices cut into batches of at most `size`: by ascending frame count when `bucket`, so a batch pads little.
+
+    With a `budget`, a bucketed batch also closes before its clips times its longest clip's frames would pass it:
+    long clips ride in smaller batches, and a clip over the budget rides alone.
+    """
     order = sorted(range(len(frames)), key=frames.__getitem__) if bucket else range(len(frames))
-    return [list(order[start : start + size]) for start in range(0, len(frames), size)]
+    if not (bucket and budget):
+        return [list(order[start : start + size]) for start in range(0, len(frames), size)]
+    batches = []
+    for index in order:  # ascending, so the clip that arrives is its batch's longest
+        if not batches or len(batches[-1]) == size or (len(batches[-1]) + 1) * frames[index] > budget:
+            batches.append([])
+        batches[-1].append(index)
+    return batches
 
 
 def shuffled(items, key):
@@ -603,24 +616,26 @@ def shuffled(items, key):
     return items
 
 
-def epoch_plan(epoch, technical, replay, batch, replay_batch, seed, bucket):
+def epoch_plan(epoch, technical, replay, batch, replay_batch, seed, bucket, budget=0):
     """Each step's technical and replay clip indices in epoch `epoch`, counted from 0.
 
     `technical` and `replay` hold each clip's cached frame count. With `bucket`, each kind is sorted by frame count
-    and cut into batches once: the epoch shuffles the order of the technical batches by `seed`, and the replay
-    batches are taken in turn, across epochs, in an order reshuffled each time they run out. Without it, the
-    technical clips are shuffled by `seed` and the epoch and taken `batch` a step, and each step takes the next
-    `replay_batch` replay clips in their order, across epochs, starting over when they run out.
+    and cut into batches once, within `budget` frames a batch if one is given: the epoch shuffles the order of the
+    technical batches by `seed`, and the replay batches are taken in turn, across epochs, in an order reshuffled
+    each time they run out. Without it, the technical clips are shuffled by `seed` and the epoch and taken `batch`
+    a step, and each step takes the next `replay_batch` replay clips in their order, across epochs, starting over
+    when they run out.
     """
-    steps = math.ceil(len(technical) / batch)
     if not bucket:
+        steps = math.ceil(len(technical) / batch)
         order = shuffled(range(len(technical)), f"{seed}:{epoch}")
         return [(order[batch * step : batch * (step + 1)],
                  [(replay_batch * (epoch * steps + step) + offset) % len(replay) for offset in range(replay_batch)])
                 for step in range(steps)]
-    replay_batches, rounds, plan = by_length(replay, replay_batch, True), {}, []
-    for step, clips in enumerate(shuffled(by_length(technical, batch, True), f"{seed}:{epoch}")):
-        turn, position = divmod(epoch * steps + step, len(replay_batches))
+    technical_batches = by_length(technical, batch, True, budget)
+    replay_batches, rounds, plan = by_length(replay, replay_batch, True, budget), {}, []
+    for step, clips in enumerate(shuffled(technical_batches, f"{seed}:{epoch}")):
+        turn, position = divmod(epoch * len(technical_batches) + step, len(replay_batches))
         if turn not in rounds:
             rounds[turn] = shuffled(replay_batches, f"{seed}:replay:{turn}")
         plan.append((clips, rounds[turn][position]))
@@ -800,13 +815,14 @@ def fit(encoder, base_head, parameters, technical, replay, settings, state_path,
     first, blank, kl_weight = settings["cached_block"], settings["blank"], settings["kl_weight"]
     temperature = settings["replay_temperature"]
     frames = [state.shape[1] for _, state, _ in technical], [state.shape[1] for state, _, _ in replay]
-    per_epoch = math.ceil(len(technical) / settings["batch"])
+    budget = settings.get("max_frames", 0)
+    per_epoch = len(by_length(frames[0], settings["batch"], settings["bucket"], budget))
     steps = settings["epochs"] * per_epoch
     for epoch in range(len(epochs), settings["epochs"]):
         started = since = time.perf_counter()
         total, recent, largest = Counter(), Counter(), 0.0
         plan = epoch_plan(epoch, *frames, settings["batch"], settings["replay_batch"], settings["seed"],
-                          settings["bucket"])
+                          settings["bucket"], budget)
         for n, (technical_batch, replay_batch) in enumerate(plan):
             lr = learning_rate(epoch * per_epoch + n, steps, settings["lr"], settings["warmup"])
             for group in optimizer.param_groups:
@@ -857,7 +873,7 @@ def by_clip(losses, clips, frames, settings):
 
     values = [0.0] * len(clips)
     with torch.no_grad():
-        for indices in by_length(frames, settings["batch"], settings["bucket"]):
+        for indices in by_length(frames, settings["batch"], settings["bucket"], settings.get("max_frames", 0)):
             for i, value in zip(indices, losses([clips[i] for i in indices]).tolist(), strict=True):
                 values[i] = value
             release(settings.get("device"))
@@ -1088,6 +1104,8 @@ def run(args):
     if args.head_rows_late and args.blocks <= BLOCKS // 2:
         raise Refused(f"--head-rows-late is for blocks above {BLOCKS // 2}: from there down the cache is block K's "
                       "either way, and the rows learn from both uses of the projection")
+    if args.max_frames and args.no_bucket:
+        raise Refused("--max-frames cuts bucketed batches: it does not go with --no-bucket")
     device = device_for(args.device, args.threads)
     torch.manual_seed(args.seed)
     started = time.perf_counter()
@@ -1113,6 +1131,8 @@ def run(args):
         "replay_temperature": args.replay_temperature, "seed": args.seed, "device": args.device,
         "manifests": [hashlib.sha256(data).hexdigest() for data in manifests.values()],
     }
+    if args.max_frames:  # a key of its own, as below
+        settings["max_frames"] = args.max_frames
     if pairs:  # keys of their own: without the map a run keeps the settings an older state.pt recorded
         settings.update(head_rows=hashlib.sha256(json.dumps(pairs).encode()).hexdigest(), head_rows_bias=start_bias,
                         head_rows_late=args.head_rows_late)
@@ -1184,7 +1204,8 @@ def run(args):
             raise Refused("the split forward does not reproduce the Hugging Face forward")
         if not found["cache"] <= CACHE_TOLERANCE:
             raise Refused(f"the cached block inputs are not what this model computes; remove {folder}")
-        steps = args.epochs * math.ceil(len(technical) / args.batch)
+        steps = args.epochs * len(by_length([state.shape[1] for _, state, _ in technical], args.batch,
+                                            not args.no_bucket, args.max_frames or 0))
         random.Random(args.seed).shuffle(replay_rows)
         for row in replay_rows:
             entry = {"id": row["id"], "role": "replay"}
@@ -1448,6 +1469,9 @@ def main(argv=None):
     train_command.add_argument("--replay-batch", type=positive, default=2, help="replay clips per step")
     train_command.add_argument("--no-bucket", action="store_true",
                                help="batch clips in shuffled order instead of by cached frame count")
+    train_command.add_argument("--max-frames", type=positive,
+                               help="frames a bucketed batch may hold, as its clips times its longest clip's cached "
+                                    "frames: long clips then ride in smaller batches")
     train_command.add_argument("--half-cache", action="store_true",
                                help="hold cached block inputs as float16, widened on use: at K=8 the cache takes 92 MB "
                                     "of RAM per hour of audio instead of 184 MB; replay clips keep 184 MB per hour "
