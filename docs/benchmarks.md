@@ -617,6 +617,52 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   arm; with `--sealed` it refuses any files but the candidate that `FROZEN` names in the tool.
   `explore` is `wave6.py explore` under this protocol's name.
 
+  The W8 confirmation of the run `x1k8`. `full.py decode` and `beam.py decode` write one cohort at
+  a time; `sealed` is decoded only after the candidate's digests and both settings are committed
+  as `FROZEN`.
+
+  ```sh
+  F=.build/agentbench/w7
+  C=.build/agentbench/w8/confirm
+  LM="$D/lm/tokens-routes.npz"
+  GENERAL=benchmarks/data/asr-screen-20261212/speech.manifest.jsonl
+  floats() {  # NAME MANIFEST: both recognizers' greedy text and posteriors of one cohort
+    fit_env bench/agentbench/full.py decode --run "$F/runs/x1k8" --manifest "$2" \
+      --output "$C/V.float/$1.jsonl" --device mps --lattice "$C/lattice/V-$1"
+    fit_env bench/agentbench/full.py decode --stock --manifest "$2" \
+      --output "$C/B.float/$1.jsonl" --device mps --lattice "$C/lattice/B-$1"
+  }
+  fused() {  # NAME MANIFEST: those posteriors through the fused decoder, each at its own setting
+    ab beam decode --lm "$LM" --beam 16 --lattice "$C/lattice/V-$1" --manifest "$2" \
+      --output "$C/V+LM/$1.jsonl" --alpha 0.2 --beta 1 --gamma 1
+    ab beam decode --lm "$LM" --beam 16 --lattice "$C/lattice/B-$1" --manifest "$2" \
+      --output "$C/B+LM/$1.jsonl" --alpha 0.3 --beta 2 --gamma 1.5
+  }
+  ab wave8 cohorts | while read -r name manifest; do floats "$name" "$manifest"; done
+  for arm in B V; do
+    ab beam tune --lattice "$C/lattice/$arm-dev" --manifest "$D/vcb300/dev.jsonl" \
+      --instrument dev --lm "$LM" --beams 16 --output "$C/tune-$arm-dev.json"
+    ab beam tune --lattice "$C/lattice/$arm-general" --manifest "$GENERAL" \
+      --instrument general --lm "$LM" --beams 16 --output "$C/tune-$arm-general.json"
+    ab wave8 setting --dev "$C/tune-$arm-dev.json" --general "$C/tune-$arm-general.json"
+  done
+  ab wave8 cohorts | while read -r name manifest; do fused "$name" "$manifest"; done
+  for arm in B.float V.float B+LM V+LM; do ab wave8 stage "$C" "$arm"; done
+  fit_env bench/agentbench/full.py export --run "$F/runs/x1k8" --base-gguf "$BASE"
+  OPEN=$(ab wave8 cohorts | cut -d' ' -f1)
+  ab wave8 measure "$C" B --cohorts $OPEN
+  ab wave8 measure "$C" V --model "$F/runs/x1k8/candidate.gguf" --cohorts $OPEN
+  floats sealed "$D/vcb300/sealed.jsonl"
+  fused sealed "$D/vcb300/sealed.jsonl"
+  ab wave8 measure "$C" B --cohorts sealed
+  ab wave8 measure "$C" V --model "$F/runs/x1k8/candidate.gguf" --cohorts sealed
+  ab wave8 score "$C" --model "$F/runs/x1k8/candidate.gguf" \
+    --weights "$F/runs/x1k8/weights.safetensors" --lm "$LM" --alpha 0.2 --beta 1 --gamma 1 \
+    --base-setting 0.3 2 1.5 --tuned "$C/tune-V-dev.json" "$C/tune-V-general.json" --sealed \
+    --output "$C/w8.json"
+  ab wave8 explore "$F/runs" --notes "$F/notes.json" --output "$C/explore.json"
+  ```
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.
