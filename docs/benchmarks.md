@@ -504,8 +504,16 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   `--replay-temperature` sharpens that posterior. `--cache-dir` keeps each clip's input to block K on
   disk for later runs. Held-out manifests are read only for identity: a training clip that shares
   an audio digest with one refuses. `decode` writes the floating-point model's greedy text, for
-  exploration. `export` writes a Q8_0 GGUF that differs from the pin only in the trained tensors;
-  only that file is measured natively.
+  exploration, and with `--lattice` the 24 most probable tokens of every frame. `export` writes a
+  Q8_0 GGUF that differs from the pin only in the trained tensors; only that file is measured
+  natively.
+- **Fused decoding.** `beam.py decode` searches such a lattice by CTC prefix beam search, alone or
+  fused with a 4-gram over the recognizer's own 16,384 tokens. `build-lm` builds that model, 187 MB,
+  from a pinned partition of the English Wikipedia and from generated dictation text of seeds no
+  training run uses; it leaves out every line that shares text with a `dev` script or a reference
+  of the general screen, and never reads `sealed`. `tune` picks the model weight and the word and
+  token bonuses on one half of an instrument and scores the other half. This is a Python decoder
+  over the floating-point model: no number from it is the native engine's.
 - **Untrained tokens.** IBM's checkpoint never trained about 3,300 of the 16,384 rows of the tied
   CTC projection. Among them is every capital letter that continues a word, except `C`, and the
   spelled `Q`. So the recognizer cannot write `API`, `MongoDB` or `GitHub`, whatever its blocks

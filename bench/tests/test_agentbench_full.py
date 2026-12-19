@@ -199,6 +199,18 @@ def test_a_padded_batch_decodes_every_clip_as_it_decodes_alone(torch, model, hal
     assert half or alone == whole
 
 
+def test_a_lattice_holds_the_most_probable_tokens_of_each_frame_of_a_clip(torch, model):
+    features = clips(torch, (37, 9))
+    for scores, alone in zip(full.frame_scores(model.encoder, features, "cpu", True),
+                             (model(input_features=clip).logits[0] for clip in features), strict=True):
+        assert scores.shape == alone.shape  # a padded batch gives a clip its own frames, and no more
+        ids, logp = full.lattice(scores, 3)
+        assert ids.dtype == np.uint16 and logp.dtype == np.float16 and ids.shape == logp.shape == (len(alone), 3)
+        best = alone.log_softmax(-1).topk(3)
+        assert ids.tolist() == best.indices.tolist() and np.allclose(logp, best.values.numpy(), atol=5e-3)  # float16
+        assert full.collapse(ids[:, 0].tolist(), 0) == full.collapse(alone.argmax(-1).tolist(), 0)
+
+
 @pytest.mark.parametrize("first", [0, 1, 2, 3])
 def test_a_clip_padded_to_a_stride_keeps_the_frames_it_has_alone(torch, model, first):
     encoder = model.encoder

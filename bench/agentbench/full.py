@@ -9,7 +9,7 @@
         [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
-        [--device cpu|mps] [--batch 8] [--threads 4] [--half]
+        [--device cpu|mps] [--batch 8] [--threads 4] [--half] [--lattice NEW_DIR [--top 24]]
 
 $ENV is `train.py`'s, from the repository root, after `train.py fetch`. PINNED.gguf is the README's pinned Q8_0 file
 and is only read; `map` defaults to the app cache's copy.
@@ -110,8 +110,9 @@ checkpoint, or of a run's `weights.safetensors` over it, from padded batches of 
 masking. Each clip must have the manifest's size and digest. The text is the native sidecar's detokenization of the
 collapsed path. The model is the F32 Hugging Face one with its own frontend, not the Q8_0 native decoder: measure an
 exported GGUF with `native.py --model`. `--half` runs the model in F16: its logits move by a few hundredths, more
-than the closest calls between two tokens, so its text can differ from F32's. Research only: never ship or cache any
-result.
+than the closest calls between two tokens, so its text can differ from F32's. `--lattice NEW_DIR` also writes each
+row's NEW_DIR/ID.npz for `beam.py`: `ids`, the `--top` most probable tokens of every frame, the most probable first,
+as uint16, and `logp`, their natural-log probabilities, as float16. Research only: never ship or cache any result.
 """
 import argparse
 import copy
@@ -1392,16 +1393,26 @@ def decode_rows(lines):
     return rows
 
 
-def greedy_paths(encoder, states, blank, device, features=False):
-    """Each clip's collapsed greedy CTC path, from one padded batch of the clips' block-0 inputs.
+def frame_scores(encoder, states, device, features=False):
+    """Each clip's frame logits over the vocabulary, from one padded batch of the clips' block-0 inputs.
 
     With `features` the clips come as input features instead, and the input projection runs on the padded batch.
     """
     batch, mask = collate(states, device, stride(encoder, 0, device))
     batch = batch.to(encoder.out.weight.dtype)
     hidden, mask = blocks(encoder, encoder.input_linear(batch) if features else batch, mask, 0, len(encoder.layers))
-    labels, frames = encoder.out(hidden).argmax(-1).tolist(), mask.sum(1).tolist()
-    return [collapse(path[:count], blank) for path, count in zip(labels, frames, strict=True)]
+    return [scores[:count] for scores, count in zip(encoder.out(hidden), mask.sum(1).tolist(), strict=True)]
+
+
+def greedy_paths(encoder, states, blank, device, features=False):
+    """Each clip's collapsed greedy CTC path, from one padded batch as `frame_scores` takes it."""
+    return [collapse(scores.argmax(-1).tolist(), blank) for scores in frame_scores(encoder, states, device, features)]
+
+
+def lattice(scores, top):
+    """A clip's `top` most probable tokens per frame, the most probable first, and their natural-log probabilities."""
+    best = scores.float().log_softmax(-1).cpu().topk(top)
+    return best.indices.numpy().astype(np.uint16), best.values.numpy().astype(np.float16)
 
 
 def decode(args):
@@ -1409,7 +1420,11 @@ def decode(args):
 
     if args.output.exists():
         raise Refused(f"{args.output} exists")
+    if args.lattice and args.lattice.exists() and any(args.lattice.iterdir()):
+        raise Refused(f"{args.lattice} is not empty")
     rows = decode_rows(args.manifest.read_text().splitlines())
+    if args.lattice and (unnamed := [row["id"] for row in rows if "/" in row["id"] or row["id"] in (".", "..")]):
+        raise Refused(f"--lattice names a file by each id, and {unnamed[0]!r} is not a file name")
     device = device_for(args.device, args.threads)
     processor, model = load(device)
     if args.run:
@@ -1421,6 +1436,8 @@ def decode(args):
     encoder, blank = model.encoder, model.config.pad_token_id
     text = detokenizer(json.loads((DEFAULT_CHECKPOINT / "tokenizer.json").read_bytes()))
     texts, started = {}, time.perf_counter()
+    if args.lattice:
+        args.lattice.mkdir(parents=True, exist_ok=True)
     with torch.inference_mode():
         for indices in by_length([row["audio_bytes"] for row in rows], args.batch, True):
             states = []
@@ -1430,8 +1447,11 @@ def decode(args):
                 except (wave.Error, EOFError, ValueError) as error:
                     raise Refused(f"row {rows[i]['id']!r}: audio: {error}") from None
                 states.append(clip_features(processor, samples, "cpu"))
-            for i, path in zip(indices, greedy_paths(encoder, states, blank, device, True), strict=True):
-                texts[i] = text(path)
+            for i, scores in zip(indices, frame_scores(encoder, states, device, True), strict=True):
+                texts[i] = text(collapse(scores.argmax(-1).tolist(), blank))
+                if args.lattice:
+                    ids, logp = lattice(scores, args.top)
+                    np.savez_compressed(args.lattice / f"{rows[i]['id']}.npz", ids=ids, logp=logp)
             release(device)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     part = args.output.with_name(args.output.name + ".part")
@@ -1507,6 +1527,9 @@ def main(argv=None):
     decode_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
     decode_command.add_argument("--half", action="store_true",
                                 help="run the model in float16; the text can differ from float32's")
+    decode_command.add_argument("--lattice", type=Path,
+                                help="new directory for each row's ID.npz: the top tokens of every frame for beam.py")
+    decode_command.add_argument("--top", type=positive, default=24, help="tokens a lattice keeps per frame")
     args = parser.parse_args(argv)
     try:
         if args.command == "map":
