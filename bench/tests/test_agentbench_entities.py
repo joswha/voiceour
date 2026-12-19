@@ -534,6 +534,26 @@ def test_plurals_change_only_folder_and_route_words_and_in_every_layer_alike():
     assert set(kinds) == {"url", "file_path", "command"}
 
 
+def test_hosts_change_only_host_labels_and_a_natural_speaker_says_their_two_words():
+    entities.host_words.cache_clear()  # another test may have read smaller carrier files
+    words = set(entities.host_words())
+    assert len(words) > 1000 and not words & (entities.RESERVED | set(entities.ONES) | {"the", "and", "period"})
+    settings = (33, 1500, False, 0.3, True, 0.15, True, True)  # wide, natural and plural items
+    plain, wide = entities.generate(*settings), entities.generate(*settings, hosts=True)
+    kinds = Counter()
+    for a, b in zip(plain, wide, strict=True):
+        assert "-h-" in b["id"] and b["id"].replace("-h-", "-") == a["id"]
+        for one, other in zip(a["entities"], b["entities"], strict=True):
+            kinds[one["type"]] += one != other
+            if one != other and one["type"] == "url":
+                label = other["canonical"].split(".")[1]
+                cuts = [n for n in range(3, len(label) - 2) if label[:n] in words and label[n:] in words]
+                assert f" {label} " in other["acoustic"]  # written as one label, said as its two words
+                assert any(f" {label[:n]} {label[n:]} " in b["spoken"] for n in cuts), b["spoken"]
+    assert {kind for kind, count in kinds.items() if count} == {"url", "email_address"} and kinds["url"] > 20
+    entities.host_words.cache_clear()
+
+
 def test_a_natural_spoken_layer_holds_no_word_of_the_tables():
     misread = entities.PROGRAMS.keys() | entities.CODES.keys()
     items = entities.generate(25, 3000, variety=0.3, natural=True) + entities.generate(25, 300, True, 0.3, natural=True)

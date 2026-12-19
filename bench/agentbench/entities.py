@@ -23,6 +23,11 @@ one. A natural id says `-n`. Its item is drawn as the one whose id lacks it, so 
 writes `incident slash`. The choice is drawn apart from the item's generator: a plural id says `-m`, and its item
 is the one whose id lacks it but for those words, in all three layers.
 
+`--hosts` draws the two words of a host label, in a URL and in an e-mail address, from `host_words`: the lowercase
+words of the carrier files of three to seven letters, without their most frequent, which are function words.
+Without it both come from the 400 nouns of `WORDS`, and a recognizer trained on those labels hears `dot` in a label
+that ends in `dock`. A host id says `-h`; the draw is apart from the item's generator, as for `--plurals`.
+
 `--wide` adds the authored sentences of `carriers/<domain>.txt` to the built-in tables: one sentence per line, a
 template when it holds a `{slot}`, otherwise a context sentence. Half the sentences of a long wide item carry no
 value, as in the dev recordings, and a third of a short one. A wide id says `-w`, and its item also depends on
@@ -65,6 +70,7 @@ Script conventions. Given its entity type, a script names one written value:
 """
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -753,15 +759,36 @@ def plural(word: str) -> str:
     return word[:-1] + "ies" if word.endswith("y") and word[-2] not in "aeiou" else word + "s"
 
 
+COMMON = 150  # the carrier files' most frequent words of a label's length: `the`, `and`, `for`, `that`
+
+
+@functools.cache
+def host_words() -> tuple[str, ...]:
+    """The words a host label may join: lowercase words of the carrier files, three to seven letters and used at
+    least twice, without the COMMON most frequent and without a word that a script says for a symbol or a number."""
+    counts: Counter[str] = Counter()
+    for path in sorted(CARRIERS.glob("*.txt")):
+        text = re.sub(r"\{[a-z]+\}", " ", path.read_text())
+        counts.update(re.findall(r"(?<![A-Za-z'])[a-z]{3,7}(?![A-Za-z'])", text))
+    barred = RESERVED | {*ONES, *TENS, *ORDINALS, "hundred", "thousand", "million", "double", "triple", "period"}
+    ranked = [word for word, count in counts.most_common() if count >= 2]
+    return tuple(sorted(word for word in ranked[COMMON:] if word not in barred))
+
+
 class Voice:
     """One speaker for one item: seeded choices, each counted by style. `free` draws from the wider inventory.
     `natural` seeds how the speaker says the words that are not pronounced as written; empty reads them as written.
-    `plurals` seeds which folders and routes are plural; empty leaves every one singular."""
+    `plurals` seeds which folders and routes are plural; empty leaves every one singular. `hosts` seeds the words of
+    host labels from `host_words`; empty keeps the generator's own."""
 
-    def __init__(self, rng: random.Random, free: bool, domain: str, natural: str = "", plurals: str = ""):
-        self.rng, self.free, self.domain, self.natural, self.plurals = rng, free, domain, natural, plurals
+    def __init__(
+        self, rng: random.Random, free: bool, domain: str, natural: str = "", plurals: str = "", hosts: str = ""
+    ):
+        self.rng, self.free, self.domain, self.natural, self.plurals, self.hosts = (
+            rng, free, domain, natural, plurals, hosts)
         self.styles: Counter[str] = Counter()
         self.habits: dict[str, str] = {}
+        self.parts: dict[str, str] = {}  # a wide host label as written, to its two words
 
     def pick(self, key: str):
         dev, free = STYLES[key]
@@ -791,6 +818,14 @@ class Voice:
             return word
         self.styles["folder: plural"] += 1
         return plural(word)
+
+    def pair(self, a: str, b: str) -> tuple[str, str]:
+        """The two words of a host label: `a` and `b`, or with `hosts` two of `host_words`, drawn apart from `rng`."""
+        if self.hosts:
+            a, b = random.Random(f"{self.hosts} host {a} {b}").sample(host_words(), 2)
+            self.parts[a + b] = f"{a} {b}"
+            self.styles["host: wide"] += 1
+        return a, b
 
     def chance(self, share: float) -> bool:
         return self.rng.random() < share
@@ -911,7 +946,7 @@ def email(v: Voice) -> Entity:
         name = " ".join(" ".join(letter_words(v, run)) if run.isalpha() else v.symbol(run) for run in runs)
     else:
         name = spell(v, local)
-    a, b = v.rng.sample(WORDS, 2)
+    a, b = v.pair(*v.rng.sample(WORDS, 2))
     shape = v.pick("email domain")
     if shape == "hyphenated":
         label, said = f"{a}-{b}", f"{a} {v.symbol('-')} {b}"
@@ -970,7 +1005,7 @@ def address(v: Voice) -> Entity:
 
 def url(v: Voice, query: bool = False) -> Entity:
     a, b, c, d = v.rng.sample(WORDS, 4)
-    host = f"{v.rng.choice(SUBDOMAINS)}.{a}{b}.example.{v.rng.choice(('org', 'net', 'com'))}"
+    host = f"{v.rng.choice(SUBDOMAINS)}.{''.join(v.pair(a, b))}.example.{v.rng.choice(('org', 'net', 'com'))}"
     shape = v.pick("url path")
     record = f"{(c[:3] if v.chance(0.7) else c).upper()}-{v.digits(v.rng.choice((1, 2, 4, 4, 4)))}"
     if shape == "number":
@@ -1356,6 +1391,8 @@ def pronounce(v: Voice, kind: str, text: str) -> str:
             return v.says(word, ways)
         if kind in ("url", "file_path") and len(word) == 3 and NUMBERED.match(text, found.end()):
             return word.lower() if word.lower() in EVERYDAY else " ".join(word.upper())
+        if kind == "url" and word in v.parts:
+            return v.parts[word]
         if kind == "url" and word not in NOUNS:
             cut = next((n for n in range(4, len(word) - 3) if word[:n] in NOUNS and word[n:] in NOUNS), 0)
             return f"{word[:cut]} {word[cut:]}" if cut else word
@@ -1504,8 +1541,8 @@ def authored() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
 
 
 def compose(
-    name: str, mode: dict, variety: float, wide: bool, prose: float, natural: bool, plurals: bool, templates: dict,
-    context: dict,
+    name: str, mode: dict, variety: float, wide: bool, prose: float, natural: bool, plurals: bool, hosts: bool,
+    templates: dict, context: dict,
 ) -> tuple[dict, Counter]:
     """The item with the id `name`, and the count of its wording choices.
 
@@ -1513,15 +1550,17 @@ def compose(
     rest is redrawn until the item holds its entities within its mode's duration. A prose item holds context
     sentences only. A wide item may open with a context sentence, and takes another first sentence after forty
     draws: an authored template can be too long for the short mode. A natural item is drawn as the one whose id
-    lacks `-n`, and a plural item as the one whose id lacks `-m`.
+    lacks `-n`, a plural item as the one whose id lacks `-m` and a host item as the one whose id lacks `-h`. The
+    readings and the plurals of a host item are those of the id without `-h`.
     """
-    rng = random.Random(name.replace("-m-", "-", 1).replace("-n-", "-", 1))
+    twin = name.replace("-h-", "-", 1)
+    rng = random.Random(twin.replace("-m-", "-", 1).replace("-n-", "-", 1))
     domain, free = weighted(rng, DOMAINS), rng.random() < variety
     plain = prose > 0 and rng.random() < prose
     first = "" if plain else rng.choice(templates[domain])
     draws = 0
     while True:
-        v = Voice(rng, free, domain, name if natural else "", name if plurals else "")
+        v = Voice(rng, free, domain, twin if natural else "", twin if plurals else "", name if hosts else "")
         draws += 1
         if plain:
             lines = rng.sample(context[domain], rng.randint(*mode["prose"]))
@@ -1556,44 +1595,47 @@ def compose(
 
 def names(
     seed: int, count: int, long: bool, variety: float, wide: bool = False, prose: float = 0.0, natural: bool = False,
-    plurals: bool = False,
+    plurals: bool = False, hosts: bool = False,
 ) -> list[str]:
     """Stable item ids. An id alone seeds its item, so a longer run of the same settings extends a shorter one,
     and runs of different settings can be mixed."""
-    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural + "-m" * plurals
+    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural + "-m" * plurals + "-h" * hosts
     share = f"-p{round(prose * 100)}" if prose else ""
     return [f"{kind}-s{seed}-v{round(variety * 100)}{share}-{n:06d}" for n in range(count)]
 
 
 def drawn(
-    seed: int, count: int, long: bool, variety: float, wide: bool, prose: float, natural: bool, plurals: bool
+    seed: int, count: int, long: bool, variety: float, wide: bool, prose: float, natural: bool, plurals: bool,
+    hosts: bool,
 ) -> list[tuple[dict, Counter]]:
     """Each item with the count of its wording choices."""
     if prose and long and not wide:
         raise ValueError("long prose items need wide: the built-in context sentences of a domain fill under 35 s")
     tables = authored() if wide else (TEMPLATES, CONTEXT)
     mode = LONG if long else SHORT
-    ids = names(seed, count, long, variety, wide, prose, natural, plurals)
-    return [compose(name, mode, variety, wide, prose, natural, plurals, *tables) for name in ids]
+    ids = names(seed, count, long, variety, wide, prose, natural, plurals, hosts)
+    return [compose(name, mode, variety, wide, prose, natural, plurals, hosts, *tables) for name in ids]
 
 
 def generate(
     seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
-    natural: bool = False, plurals: bool = False,
+    natural: bool = False, plurals: bool = False, hosts: bool = False,
 ) -> list[dict]:
     """`count` items: one to four entities and 5-25 s, or with `long` four to eight and 35-120 s like the benchmark.
     `wide` also draws the authored carrier files. `prose` is the share of items that are context sentences only.
-    `natural` says the words of the `spoken` layer that are not pronounced as written the way people do, and
-    `plurals` writes folders and routes in the plural as often as not."""
-    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural, plurals)]
+    `natural` says the words of the `spoken` layer that are not pronounced as written the way people do,
+    `plurals` writes folders and routes in the plural as often as not, and `hosts` draws host labels from the
+    carrier files' words."""
+    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural, plurals, hosts)]
 
 
 def inventory(
     seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
-    natural: bool = False, plurals: bool = False,
+    natural: bool = False, plurals: bool = False, hosts: bool = False,
 ) -> Counter:
     """How often each wording was chosen in the items `generate` returns for the same arguments."""
-    return sum((styles for _, styles in drawn(seed, count, long, variety, wide, prose, natural, plurals)), Counter())
+    found = drawn(seed, count, long, variety, wide, prose, natural, plurals, hosts)
+    return sum((styles for _, styles in found), Counter())
 
 
 if __name__ == "__main__":
@@ -1611,10 +1653,12 @@ if __name__ == "__main__":
     parser.add_argument("--prose", type=float, default=0.0, help="share of items with context sentences only, 0 to 1")
     parser.add_argument("--natural", action="store_true", help="in `spoken`, say tools and letter codes as people do")
     parser.add_argument("--plurals", action="store_true", help="write folders and routes in the plural as often as not")
+    parser.add_argument("--hosts", action="store_true", help="draw host labels from the carrier files' words")
     parser.add_argument("--holding", nargs="+", metavar="TYPE",
                         help="write only the drawn items that hold a value of one of these entity types")
     args = parser.parse_args()
-    items = generate(args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural, args.plurals)
+    items = generate(
+        args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural, args.plurals, args.hosts)
     if args.holding:
         items = [item for item in items if any(entity["type"] in args.holding for entity in item["entities"])]
     args.output.parent.mkdir(parents=True, exist_ok=True)

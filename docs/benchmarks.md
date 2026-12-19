@@ -480,10 +480,12 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   pronounced as written the way people do, `kubectl` as "kube control" or an extension letter by
   letter, where a synthesizer shown the word reads one of its own. `--plurals` writes folders and
   routes in the plural as often as not: without it every path word is a singular noun, and a
-  recognizer trained on the scripts writes `incident slash` for `incidents slash`. `--holding`
-  writes only the items that hold a value of the named types. `techtext.py` writes sentences
-  that name public software from the W2 prior and the W1 catalogue. With `--silent-marks` no reading
-  says a punctuation mark, so a spoken word never has a symbol as its target.
+  recognizer trained on the scripts writes `incident slash` for `incidents slash`. `--hosts` joins
+  the two words of a host label from 1,483 words of the carrier files instead of the generator's
+  400 nouns. `--holding` writes only the items that hold a value of the named types. `techtext.py`
+  writes sentences that name public software from the W2 prior and the W1 catalogue. With
+  `--silent-marks` no reading says a punctuation mark, so a spoken word never has a symbol as its
+  target.
 - **Voices.** `voices.py` writes files and plays nothing. Its voices are Piper
   `en_US-libritts-high` (MIT, 904 speakers), the Coqui VCTK VITS model (Apache-2.0, 108) and
   Kokoro-82M (Apache-2.0, 28). macOS system voices are licensed for personal, non-commercial use:
