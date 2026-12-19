@@ -10,6 +10,14 @@ transcript a recognizer is trained to write. `spoken` is the script with every n
 synthesizer. Carrier text is the same in all three, and `entities` lists the values in order. An item's `id`
 seeds it, so the same seed and settings give the same items in any process and any count.
 
+`--natural` changes the `spoken` layer alone: it says the words that are not pronounced as written the way people
+do. A synthesizer shown `pytest`, `kubectl` or `etc` reads a word of its own, and names the letters of `ts` in one
+breath. A natural item says each such word one way, drawn from `PROGRAMS` and `CODES`: a tool name anywhere, an
+extension, a directory or a short command word inside a value. In a URL or a file path, three letters before a
+dash or an underscore and a number are a record prefix, spelled unless they are one of `EVERYDAY`, and in a URL a
+label of two nouns is said as two words. Letters are spaced capitals, which the voices' front end reads one by
+one. A natural id says `-n`. Its item is drawn as the one whose id lacks it, so every other field is that item's.
+
 `--wide` adds the authored sentences of `carriers/<domain>.txt` to the built-in tables: one sentence per line, a
 template when it holds a `{slot}`, otherwise a context sentence. Half the sentences of a long wide item carry no
 value, as in the dev recordings, and a third of a short one. A wide id says `-w`, and its item also depends on
@@ -276,6 +284,33 @@ COMMANDS = [
     "bun test --timeout {n}", "deno task {w}", "swift test --filter {P}Tests", "go build -o {w} cmd/{w}/main.go",
     "iptables -A {W} -s {ip} -j {W} --comment {id}",
 ]
+# How people say the script words that are not pronounced as written, by weight. A synthesizer shown the word reads
+# a word of its own (`pytest` as "pie dist", `etc` as "et cetera") or names the letters in one breath. Letters are
+# spaced capitals. A natural speaker says PROGRAMS so anywhere and CODES inside a value.
+PROGRAMS = {word: {" ".join(word.upper()): 1} for word in "npm pnpm ssh scp ufw gh uv".split()} | {
+    "kubectl": {"kube control": 5, "kube C T L": 3, "kube cuddle": 2},
+    "systemctl": {"system control": 3, "system C T L": 2}, "chmod": {"C H mod": 3, "change mod": 1},
+    "psql": {"P S Q L": 1, "P sequel": 1}, "iptables": {"I P tables": 1}, "pytest": {"pie test": 1},
+    "vitest": {"vee test": 1, "vite test": 1}, "deno": {"dee no": 1}, "sudo": {"sue doo": 1},
+    "nginx": {"engine X": 1}, "wget": {"W get": 1},
+}
+LETTERED = "ts tsx js rb rs sh md csv pdf html css xlsx gz pr db ip srv".split()
+CODES = {word: {" ".join(word.upper()): 1} for word in LETTERED} | {
+    "py": {"P Y": 4, "pie": 1}, "json": {"jason": 1}, "sql": {"S Q L": 3, "sequel": 2},
+    "txt": {"T X T": 3, "text": 2}, "etc": {"E T C": 2, "et see": 1, "et cetera": 1},
+    "src": {"S R C": 3, "source": 2}, "pkg": {"P K G": 3, "package": 2}, "cmd": {"C M D": 3, "command": 2},
+}
+# Three-letter heads of WORDS that are everyday words. A record prefix that is one of them is said; any other is
+# spelled, as people spell a prefix that is no word.
+EVERYDAY = frozenset(
+    "age ale app arc bad ban bar bat bin bud bun cab cam can car cat con dev dig doc end env eve fig fin fir fix "
+    "for fun his key lab lay led len lib log man map mat men met mix mod net nod not off opt out own pal pan par pat "
+    "pay pen per pip pro pub ran red ref rep rev rob run sea set she sit sub sum tab tar tea the tie top tow use var "
+    "war web win".split()
+)
+NOUNS = frozenset(WORDS)
+ALPHA = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]+(?![A-Za-z0-9])")  # a word of letters alone
+NUMBERED = re.compile(rf" (?:dash|hyphen|underscore) (?:\d|(?:{'|'.join(ONES[:10])}|oh)\b)")  # after a record prefix
 TERMS = {
     "contact_routing": [
         "warm transfer queue", "priority callback window", "identity verification step", "overflow routing rule",
@@ -702,10 +737,11 @@ class Entity(NamedTuple):
 
 
 class Voice:
-    """One speaker for one item: seeded choices, each counted by style. `free` draws from the wider inventory."""
+    """One speaker for one item: seeded choices, each counted by style. `free` draws from the wider inventory.
+    `natural` seeds how the speaker says the words that are not pronounced as written; empty reads them as written."""
 
-    def __init__(self, rng: random.Random, free: bool, domain: str):
-        self.rng, self.free, self.domain = rng, free, domain
+    def __init__(self, rng: random.Random, free: bool, domain: str, natural: str = ""):
+        self.rng, self.free, self.domain, self.natural = rng, free, domain, natural
         self.styles: Counter[str] = Counter()
         self.habits: dict[str, str] = {}
 
@@ -724,6 +760,12 @@ class Voice:
     def symbol(self, mark: str, dot: str = "dot") -> str:
         key = dot if mark == "." else VARIED.get(mark)
         return self.habit(key) if key else SYMBOLS[mark]
+
+    def says(self, word: str, ways: dict) -> str:
+        """The speaker's one way of saying `word`. It is drawn apart from `rng`, so no other layer depends on it."""
+        way = weighted(random.Random(f"{self.natural} says {word}"), ways)
+        self.styles[f"said {word}: {way}"] += 1
+        return way
 
     def chance(self, share: float) -> bool:
         return self.rng.random() < share
@@ -1274,14 +1316,35 @@ def read_out(v: Voice, numeral: str, how: str = "plain") -> str:
     return cardinal(n) if style == "cardinal" else " ".join(digit_words(numeral))
 
 
+def pronounce(v: Voice, kind: str, text: str) -> str:
+    """`text` with each word that is not pronounced as written said the speaker's way: a script of `kind`, or
+    carrier text when `kind` is empty. A record prefix is spelled unless it is an everyday word, and a URL label
+    of two nouns is parted. Nothing here draws from the item's generator."""
+
+    def reading(found: re.Match) -> str:
+        word = found.group()
+        if ways := PROGRAMS.get(word) or (kind and CODES.get(word)):
+            return v.says(word, ways)
+        if kind in ("url", "file_path") and len(word) == 3 and NUMBERED.match(text, found.end()):
+            return word.lower() if word.lower() in EVERYDAY else " ".join(word.upper())
+        if kind == "url" and word not in NOUNS:
+            cut = next((n for n in range(4, len(word) - 3) if word[:n] in NOUNS and word[n:] in NOUNS), 0)
+            return f"{word[:cut]} {word[cut:]}" if cut else word
+        return word
+
+    return ALPHA.sub(reading, text)
+
+
 def say(v: Voice, kind: str, script: str) -> str:
-    """The script as it is said aloud, for a synthesizer: every numeral read out, the rest unchanged."""
+    """The script as it is said aloud, for a synthesizer: every numeral read out and, by a natural speaker, every
+    word that is not pronounced as written renamed. The rest is unchanged."""
     words = script.split()
     if kind == "date":
         return f"{words[0]} {read_out(v, words[1], 'day')} {read_out(v, words[2], 'year')}"
     if kind == "postal_address":
         words[-1] = read_out(v, words[-1], "single")
-    return " ".join(re.sub(r"\d+", lambda numeral: f" {read_out(v, numeral.group())} ", " ".join(words)).split())
+    said = pronounce(v, kind, " ".join(words)) if v.natural else " ".join(words)
+    return " ".join(re.sub(r"\d+", lambda numeral: f" {read_out(v, numeral.group())} ", said).split())
 
 
 def sentence(v: Voice, template: str) -> tuple[dict, list[dict]]:
@@ -1289,7 +1352,7 @@ def sentence(v: Voice, template: str) -> tuple[dict, list[dict]]:
     layers, found = ["", "", ""], []
     for n, part in enumerate(re.split(r"\{(\w+)\}", template)):
         if n % 2 == 0:
-            layers = [layer + part for layer in layers]
+            layers = [layers[0] + part, layers[1] + part, layers[2] + (pronounce(v, "", part) if v.natural else part)]
             continue
         entity = MAKERS[part](v)
         script = restate(v, entity)
@@ -1411,21 +1474,24 @@ def authored() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     return templates, context
 
 
-def compose(name: str, mode: dict, variety: float, wide: bool, prose: float, templates: dict, context: dict):
-    """The item `name` seeds, and the count of its wording choices.
+def compose(
+    name: str, mode: dict, variety: float, wide: bool, prose: float, natural: bool, templates: dict, context: dict
+) -> tuple[dict, Counter]:
+    """The item with the id `name`, and the count of its wording choices.
 
     Domain, speaker and one sentence are drawn once, so a long value is as likely to appear as a short one. The
     rest is redrawn until the item holds its entities within its mode's duration. A prose item holds context
     sentences only. A wide item may open with a context sentence, and takes another first sentence after forty
-    draws: an authored template can be too long for the short mode.
+    draws: an authored template can be too long for the short mode. A natural item is drawn as the one whose id
+    lacks `-n`.
     """
-    rng = random.Random(name)
+    rng = random.Random(name.replace("-n-", "-", 1))
     domain, free = weighted(rng, DOMAINS), rng.random() < variety
     plain = prose > 0 and rng.random() < prose
     first = "" if plain else rng.choice(templates[domain])
     draws = 0
     while True:
-        v = Voice(rng, free, domain)
+        v = Voice(rng, free, domain, name if natural else "")
         draws += 1
         if plain:
             lines = rng.sample(context[domain], rng.randint(*mode["prose"]))
@@ -1458,37 +1524,44 @@ def compose(name: str, mode: dict, variety: float, wide: bool, prose: float, tem
             return item, v.styles
 
 
-def names(seed: int, count: int, long: bool, variety: float, wide: bool = False, prose: float = 0.0) -> list[str]:
+def names(
+    seed: int, count: int, long: bool, variety: float, wide: bool = False, prose: float = 0.0, natural: bool = False
+) -> list[str]:
     """Stable item ids. An id alone seeds its item, so a longer run of the same settings extends a shorter one,
     and runs of different settings can be mixed."""
-    kind = ("long" if long else "short") + "-w" * wide
+    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural
     share = f"-p{round(prose * 100)}" if prose else ""
     return [f"{kind}-s{seed}-v{round(variety * 100)}{share}-{n:06d}" for n in range(count)]
 
 
-def drawn(seed: int, count: int, long: bool, variety: float, wide: bool, prose: float) -> list[tuple[dict, Counter]]:
+def drawn(
+    seed: int, count: int, long: bool, variety: float, wide: bool, prose: float, natural: bool
+) -> list[tuple[dict, Counter]]:
     """Each item with the count of its wording choices."""
     if prose and long and not wide:
         raise ValueError("long prose items need wide: the built-in context sentences of a domain fill under 35 s")
     tables = authored() if wide else (TEMPLATES, CONTEXT)
     mode = LONG if long else SHORT
-    ids = names(seed, count, long, variety, wide, prose)
-    return [compose(name, mode, variety, wide, prose, *tables) for name in ids]
+    ids = names(seed, count, long, variety, wide, prose, natural)
+    return [compose(name, mode, variety, wide, prose, natural, *tables) for name in ids]
 
 
 def generate(
-    seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0
+    seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
+    natural: bool = False,
 ) -> list[dict]:
     """`count` items: one to four entities and 5-25 s, or with `long` four to eight and 35-120 s like the benchmark.
-    `wide` also draws the authored carrier files. `prose` is the share of items that are context sentences only."""
-    return [item for item, _ in drawn(seed, count, long, variety, wide, prose)]
+    `wide` also draws the authored carrier files. `prose` is the share of items that are context sentences only.
+    `natural` says the words of the `spoken` layer that are not pronounced as written the way people do."""
+    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural)]
 
 
 def inventory(
-    seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0
+    seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
+    natural: bool = False,
 ) -> Counter:
     """How often each wording was chosen in the items `generate` returns for the same arguments."""
-    return sum((styles for _, styles in drawn(seed, count, long, variety, wide, prose)), Counter())
+    return sum((styles for _, styles in drawn(seed, count, long, variety, wide, prose, natural)), Counter())
 
 
 if __name__ == "__main__":
@@ -1504,8 +1577,9 @@ if __name__ == "__main__":
     parser.add_argument("--variety", type=float, default=0.0, help="share of items from the freer speaker")
     parser.add_argument("--wide", action="store_true", help="also draw the authored sentences of carriers/<domain>.txt")
     parser.add_argument("--prose", type=float, default=0.0, help="share of items with context sentences only, 0 to 1")
+    parser.add_argument("--natural", action="store_true", help="in `spoken`, say tools and letter codes as people do")
     args = parser.parse_args()
-    items = generate(args.seed, args.count, args.long, args.variety, args.wide, args.prose)
+    items = generate(args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in items))
     kinds = Counter(entity["type"] for item in items for entity in item["entities"])

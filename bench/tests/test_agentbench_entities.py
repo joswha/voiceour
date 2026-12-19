@@ -13,6 +13,7 @@ import random
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -22,11 +23,32 @@ sys.path.insert(0, str(SCRIPT.parent))
 import entities  # noqa: E402
 from entities import CITIES, ONES, ORDINALS, TENS, UNITS, ZONES  # noqa: E402
 
-PINNED = [  # sha256 of the JSONL written without --wide on 2026-12-18, by (seed, count, long, variety)
+# sha256 of the JSONL a seed wrote before `--natural` existed, by (seed, count, long, variety, wide, prose). The wide
+# ones draw the small carrier files of `carriers`.
+PINNED = [
     ((1, 400, False, 0.0), "04b50c325a9b4463fb437e0427076c12476dfef7ee8c9f2ceee13c83fff8c5ed"),
     ((2, 120, True, 0.0), "f6edb39de7aefeea9e24a1db63dd53b35a38c0a0cafbb3f45b362f054fe1897a"),
     ((3, 300, False, 0.5), "26435b9afccfa30db4e02f36356072ae67f1f83f5e23a6d379edd3fbaf593eac"),
     ((4, 100, True, 1.0), "64ca462428516fdeb7773ac379e936e7ecc4807318d1f1e3b33ed04d09d98f66"),
+    ((5, 300, False, 0.3, True, 0.15), "89817b3ef8ce182f0a2093f40816b14b761f36cca56acea73a9c5093c118e0c3"),
+    ((6, 80, True, 0.3, True, 0.1), "7be0a00d049dca11b1ae63e343b704610e97b5d446829bc86ebdc534020fdeae"),
+]
+SAID = [  # a kind of text, the text, and how a natural speaker says it; an empty kind is carrier text
+    ("url", "status dot relayvault dot example dot com slash orders slash com dash four oh two",
+     "status dot relay vault dot example dot com slash orders slash C O M dash four oh two"),
+    ("url", "slash returns slash led hyphen seven slash label", "slash returns slash led hyphen seven slash label"),
+    ("file_path", "tools slash qua underscore 2031 dot go", "tools slash Q U A underscore 2031 dot go"),
+    ("file_path", "docs slash VEN dash 20317 dot csv, dash, not underscore",
+     "docs slash V E N dash 20317 dot C S V, dash, not underscore"),
+    ("file_path", "docs slash PAY dash 20317 dot lock", "docs slash pay dash 20317 dot lock"),
+    ("command", "ufw deny from 10 dot 0 dot 0 dot 7 to any port 8080",
+     "U F W deny from 10 dot 0 dot 0 dot 7 to any port 8080"),
+    ("command", "node tools slash relay dot js double dash format json",
+     "node tools slash relay dot J S double dash format jason"),
+    ("command", "uv run pytest dash q tests slash test underscore relay dot rb",
+     "U V run pie test dash q tests slash test underscore relay dot R B"),
+    ("", "Restart nginx, rerun pytest, then check the db, the logs, etc.",
+     "Restart engine X, rerun pie test, then check the db, the logs, etc."),
 ]
 BROKEN = [  # an authored line and the rule it breaks
     ("finance_billing", "Post the accrual of {money} after the dash in the memo.", "reserved word 'dash'"),
@@ -349,7 +371,7 @@ def test_a_seed_fixes_the_items_in_any_process(tmp_path):
 
 
 @pytest.mark.parametrize(("settings", "digest"), PINNED)
-def test_without_wide_a_seed_writes_the_bytes_it_always_wrote(settings, digest):
+def test_without_natural_a_seed_writes_the_bytes_it_always_wrote(carriers, settings, digest):
     lines = "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in entities.generate(*settings))
     assert hashlib.sha256(lines.encode()).hexdigest() == digest
 
@@ -462,8 +484,57 @@ def test_the_authored_files_give_the_same_wide_items_in_any_process(tmp_path):
     outputs = []
     for hash_seed in ("1", "2"):
         output = tmp_path / f"{hash_seed}.jsonl"
-        command = [sys.executable, str(SCRIPT), "--seed", "7", "--count", "60", "--wide", "--prose", "0.3"]
+        command = [sys.executable, str(SCRIPT), "--seed", "7", "--count", "60", "--wide", "--prose", "0.3", "--natural"]
         subprocess.run([*command, "--output", str(output)], check=True, capture_output=True,
                        env={**os.environ, "PYTHONHASHSEED": hash_seed})
         outputs.append(output.read_bytes())
     assert outputs[0] == outputs[1]
+
+
+@pytest.mark.parametrize(("kind", "text", "said"), SAID)
+def test_a_natural_speaker_says_a_word_as_people_do(kind, text, said):
+    voice = entities.Voice(random.Random(0), False, "technical_it_dev", "one speaker")
+    assert entities.pronounce(voice, kind, text) == said
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [(21, 600, False, 0.3), (22, 150, True, 0.3), (23, 800, False, 0.3, True, 0.15), (24, 150, True, 0.3, True, 0.1)],
+)
+def test_natural_changes_the_spoken_layer_and_the_id_alone(settings):
+    plain, natural = entities.generate(*settings), entities.generate(*settings, natural=True)
+    changed = 0
+    for a, b in zip(plain, natural, strict=True):
+        assert "-n-" in b["id"] and b["id"].replace("-n-", "-") == a["id"]
+        assert all(a[key] == b[key] for key in a.keys() - {"id", "spoken", "sentences"})
+        for one, other in zip(a["sentences"], b["sentences"], strict=True):
+            assert (one["canonical"], one["acoustic"]) == (other["canonical"], other["acoustic"])
+            assert not re.search(r"\d", other["spoken"]), "a numeral is left for the synthesizer to guess"
+        assert b["spoken"] == " ".join(part["spoken"] for part in b["sentences"])
+        changed += a["spoken"] != b["spoken"]
+    assert changed
+
+
+def test_a_natural_spoken_layer_holds_no_word_of_the_tables():
+    misread = entities.PROGRAMS.keys() | entities.CODES.keys()
+    items = entities.generate(25, 3000, variety=0.3, natural=True) + entities.generate(25, 300, True, 0.3, natural=True)
+    for item in items:
+        assert not misread & set(entities.ALPHA.findall(item["spoken"])), item["spoken"]
+
+
+def test_a_natural_speaker_says_a_word_one_way_and_speakers_differ():
+    heard = Counter()
+    for speaker in range(200):
+        voice = entities.Voice(random.Random(0), False, "technical_it_dev", f"speaker {speaker}")
+        said = entities.pronounce(voice, "command", "python relay dot py vault dot py double dash output ledger dot py")
+        ways = set(re.findall(r"dot (P Y|pie)", said))
+        assert len(ways) == 1, said
+        heard.update(ways)
+    assert heard["P Y"] > heard["pie"] > 0
+
+
+def test_every_natural_reading_names_letters_as_spaced_capitals():
+    """The voices' front end reads a lone capital as a letter name and any longer word as a word."""
+    for ways in (*entities.PROGRAMS.values(), *entities.CODES.values()):
+        for way in ways:
+            assert all(word.islower() or (len(word) == 1 and word.isupper()) for word in way.split()), way

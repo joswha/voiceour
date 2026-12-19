@@ -472,9 +472,11 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   synthesizer. `--wide` adds the authored sentences of `bench/agentbench/carriers/`, eight workplace
   domains with 2,016 templates and 1,213 sentences without a value in all; `check` applies the
   authors' rules to those files and loading refuses a file that breaks one. `--prose` is the share
-  of items without any value. `techtext.py` writes sentences that name public software from the W2
-  prior and the W1 catalogue. With `--silent-marks` no reading says a punctuation mark, so a spoken
-  word never has a symbol as its target.
+  of items without any value. `--natural` changes `spoken` alone: it says a word that is not
+  pronounced as written the way people do, `kubectl` as "kube control" or an extension letter by
+  letter, where a synthesizer shown the word reads one of its own. `techtext.py` writes sentences
+  that name public software from the W2 prior and the W1 catalogue. With `--silent-marks` no reading
+  says a punctuation mark, so a spoken word never has a symbol as its target.
 - **Voices.** `voices.py` writes files and plays nothing. Its voices are Piper
   `en_US-libritts-high` (MIT, 904 speakers), the Coqui VCTK VITS model (Apache-2.0, 108) and
   Kokoro-82M (Apache-2.0, 28). macOS system voices are licensed for personal, non-commercial use:
