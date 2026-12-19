@@ -1,0 +1,3893 @@
+{
+  "protocol": "research/prereg/agentbench-w6.md",
+  "shipping_model_changed": false,
+  "sealed_opened": true,
+  "inputs": {
+    "dev": {
+      "manifest_sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "audio_manifest_sha256": "1593031ff418755f76fa96c3b9f971b976536db33afec2cf355165328e7dc704",
+      "rows": 91,
+      "speakers": 26,
+      "seconds": 5959.685
+    },
+    "sealed": {
+      "manifest_sha256": "8920a5b78a2d1ab5f6f782f978a983f71b36ff46de18202226f8f4708a3e440d",
+      "audio_manifest_sha256": "91dee8ea1bb1f84703f930efa934ca47fbdc0cda4bd263e3bf1d06dbdbd388c7",
+      "rows": 209,
+      "speakers": 59,
+      "seconds": 14152.151
+    },
+    "general": {
+      "manifest_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "audio_manifest_sha256": "5618fec03d1900ffa080a5a0392ce37ab0116e3db25eaf28607a0788e6fc0a65",
+      "rows": 1880,
+      "speakers": null,
+      "seconds": 12763.652
+    },
+    "fresh": {
+      "manifest_sha256": "2d79c1c7115a73c05e7ed8d29d08bb5ff90427b3730484a1f9c056ae661b6168",
+      "audio_manifest_sha256": "1269f47551bf0bfe4ff39aadf78a8e46e7abbb63088d8f543bbdabb6fd82b951",
+      "rows": 128,
+      "speakers": 1,
+      "seconds": 585.947
+    },
+    "common": {
+      "manifest_sha256": "8b970ef31118308ee515a6719372fea946a976b73b96954d967fac2ff7d3684d",
+      "audio_manifest_sha256": "977082e84efac9259e7d2a79d82c289420be6fc27ff9af244a9bd7654a8d7688",
+      "rows": 192,
+      "speakers": 1,
+      "seconds": 914.127
+    },
+    "reserve": {
+      "manifest_sha256": "8d8fa9d3f50830c8e8c05dae6a1f392cdc7573c61490263c50d33e21f9661aa4",
+      "audio_manifest_sha256": "c846d9dcecbfbd6d8558b854442e70a0e50fc245f0f04b41c78c7c436e5b8ec5",
+      "rows": 15,
+      "speakers": 1,
+      "seconds": 77.212
+    },
+    "search": {
+      "manifest_sha256": "a1ad1d77f74d84426728616c2c739a090a3f5e5b49cc852b441d0ffe78e2ebef",
+      "audio_manifest_sha256": "f6327649c91fba9745780972c21fa7002e9ce02af83b394a5ff8447b5962810c",
+      "rows": 128,
+      "speakers": 1,
+      "seconds": 657.728
+    },
+    "rescore": {
+      "manifest_sha256": "349b0512df4b1009d4f1d1163bdab92a029ae90f4add8ca549187537fac9abe6",
+      "audio_manifest_sha256": "51673d7df183c438a472d112433e909842b8108c147a5b1e17bf1774470f3693",
+      "rows": 69,
+      "speakers": 1,
+      "seconds": 407.432
+    },
+    "transfer": {
+      "manifest_sha256": "cf7d28aa3d6c285f6808acce351f94fe1d535b8e74740b672f1ddad2eaf6f750",
+      "audio_manifest_sha256": "1e04df7eeea6176d9205173e3e52534bb98fa81a39d8627d185dbe303d2a0958",
+      "rows": 38,
+      "speakers": 1,
+      "seconds": 187.152
+    },
+    "speakers": {
+      "manifest_sha256": "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b",
+      "audio_manifest_sha256": "4b3df11b135cc4a435547d23cc4743f22f63244fa63954600fa898de4e262130",
+      "rows": 82,
+      "speakers": 82,
+      "seconds": 543.792
+    },
+    "news": {
+      "manifest_sha256": "e333c8aa65b585b8e77e1b31efc1a4a98938bd4c7d0a72f1df5d23f81cf2623f",
+      "audio_manifest_sha256": "a41a07b1bb462f91483c31f8b66967f0e6ceb34cd948df8521a74348de2628e9",
+      "rows": 12,
+      "speakers": 1,
+      "seconds": 266.729
+    },
+    "controls": {
+      "manifest_sha256": "0bb0018c2cadcd1360749b080d232dbeb6526711f8e0dcdd7716f60353739db9",
+      "audio_manifest_sha256": "51d8047b34769ed97df93399849381675d3c78b69d22e2d7fe5a67e60d8acb2c",
+      "rows": 62,
+      "speakers": 6,
+      "seconds": 178.152,
+      "voices": [
+        "Daniel (English (UK))",
+        "Karen",
+        "Moira (English (Ireland))",
+        "Rishi (English (India))",
+        "Samantha (English (US))",
+        "Tessa"
+      ]
+    },
+    "syntax": {
+      "manifest_sha256": "f71e3b750477d41db9c188f5a30c787095ff0c8c94db31dfc5b0bc994995ed77",
+      "audio_manifest_sha256": "59ced7bc8107dc9622c02b51db3d5df126ecf331e3bfc01f08021fb13baae9d9",
+      "rows": 72,
+      "speakers": 6,
+      "seconds": 337.201
+    },
+    "noise": {
+      "manifest_sha256": "8eeb8a0107dfd4447c9c2518a20c197a35a3fcade48f5554c8b644dcfb3526f4",
+      "audio_manifest_sha256": "935f1767981111b6e0a15d151344d9a546b63586ec404b33d293f8ff7f6a90ee",
+      "rows": 24,
+      "speakers": null,
+      "seconds": 90.5
+    }
+  },
+  "factory_sha256": "304c083ce7826f7612893695d558571f8efd869dbe7f1330d365470139bff813",
+  "scorer_sha256": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+  "renderer_sha256": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+  "published_best": {
+    "wer_percent": 3.1,
+    "recovered": 1337
+  },
+  "arms": {
+    "B": {
+      "model_sha256": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "host": {
+        "model": "Mac17,15",
+        "chip": "Apple M5 Ultra",
+        "memory_bytes": 103079215104,
+        "os": "27.4",
+        "python": "3.14.11",
+        "build": "26D5036g",
+        "sha256": {
+          "voiceour-bench": "76fb914452cb0cfa6cf58b33094471bd917a3be3b0956e6e0308a920b0fbbcaa",
+          "voiceour-asr": "db6d27da3d849b4e925900322377b980c59ef4a68b6e749861e3011a14d1436e",
+          "uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+        }
+      },
+      "vcb": {
+        "raw": {
+          "overall": {
+            "rows": 300,
+            "wer": {
+              "leaderboard": {
+                "percent": 9.88,
+                "wer": 0.09881068752036494,
+                "ins": 265,
+                "del": 1701,
+                "sub": 1673,
+                "reference_words": 36828,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 9.26,
+                "wer": 0.09263769476803897,
+                "ins": 1446,
+                "del": 174,
+                "sub": 1537,
+                "reference_words": 34079,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 1482,
+            "exact": 363,
+            "recovered": 976,
+            "complete_recordings": {
+              "exact": 0,
+              "recovered": 38
+            }
+          },
+          "by_domain": {
+            "contact_routing": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.14,
+                  "wer": 0.09140568099053169,
+                  "ins": 69,
+                  "del": 178,
+                  "sub": 255,
+                  "reference_words": 5492,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.69,
+                  "wer": 0.08694001518602885,
+                  "ins": 141,
+                  "del": 32,
+                  "sub": 285,
+                  "reference_words": 5268,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 213,
+              "exact": 39,
+              "recovered": 134,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 1
+              }
+            },
+            "dense_mixed_stress": {
+              "rows": 20,
+              "wer": {
+                "leaderboard": {
+                  "percent": 11.92,
+                  "wer": 0.11920752182672935,
+                  "ins": 9,
+                  "del": 217,
+                  "sub": 129,
+                  "reference_words": 2978,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 6.93,
+                  "wer": 0.06932153392330384,
+                  "ins": 66,
+                  "del": 14,
+                  "sub": 108,
+                  "reference_words": 2712,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 152,
+              "exact": 43,
+              "recovered": 115,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "education_workplace": {
+              "rows": 25,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.85,
+                  "wer": 0.12854181064270906,
+                  "ins": 24,
+                  "del": 163,
+                  "sub": 185,
+                  "reference_words": 2894,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.68,
+                  "wer": 0.0967503692762186,
+                  "ins": 58,
+                  "del": 20,
+                  "sub": 184,
+                  "reference_words": 2708,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 119,
+              "exact": 19,
+              "recovered": 67,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 2
+              }
+            },
+            "finance_billing": {
+              "rows": 40,
+              "wer": {
+                "leaderboard": {
+                  "percent": 6.81,
+                  "wer": 0.06810740013097577,
+                  "ins": 21,
+                  "del": 125,
+                  "sub": 166,
+                  "reference_words": 4581,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 7.59,
+                  "wer": 0.07594054807245704,
+                  "ins": 177,
+                  "del": 12,
+                  "sub": 138,
+                  "reference_words": 4306,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 190,
+              "exact": 51,
+              "recovered": 135,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "healthcare_admin": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 6.58,
+                  "wer": 0.06579954093343535,
+                  "ins": 27,
+                  "del": 102,
+                  "sub": 129,
+                  "reference_words": 3921,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 6.28,
+                  "wer": 0.06278026905829596,
+                  "ins": 70,
+                  "del": 16,
+                  "sub": 152,
+                  "reference_words": 3791,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 52,
+              "recovered": 136,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 12
+              }
+            },
+            "legal_insurance_government": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.62,
+                  "wer": 0.09617850730956655,
+                  "ins": 76,
+                  "del": 148,
+                  "sub": 151,
+                  "reference_words": 3899,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.49,
+                  "wer": 0.05491868834977339,
+                  "ins": 80,
+                  "del": 11,
+                  "sub": 115,
+                  "reference_words": 3751,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 63,
+              "recovered": 125,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 9
+              }
+            },
+            "retail_logistics_order": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.94,
+                  "wer": 0.09941102980546136,
+                  "ins": 19,
+                  "del": 284,
+                  "sub": 254,
+                  "reference_words": 5603,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.73,
+                  "wer": 0.08728943338437979,
+                  "ins": 173,
+                  "del": 41,
+                  "sub": 242,
+                  "reference_words": 5224,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 214,
+              "exact": 50,
+              "recovered": 132,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 2
+              }
+            },
+            "technical_it_dev": {
+              "rows": 55,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.17,
+                  "wer": 0.12171581769436997,
+                  "ins": 20,
+                  "del": 484,
+                  "sub": 404,
+                  "reference_words": 7460,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 16.17,
+                  "wer": 0.16173445165374267,
+                  "ins": 681,
+                  "del": 28,
+                  "sub": 313,
+                  "reference_words": 6319,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 260,
+              "exact": 46,
+              "recovered": 132,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 6
+              }
+            }
+          },
+          "by_part": {
+            "dev": {
+              "rows": 91,
+              "wer": {
+                "leaderboard": {
+                  "percent": 10.56,
+                  "wer": 0.10558164739884393,
+                  "ins": 65,
+                  "del": 543,
+                  "sub": 561,
+                  "reference_words": 11072,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.64,
+                  "wer": 0.09635848872400664,
+                  "ins": 403,
+                  "del": 57,
+                  "sub": 527,
+                  "reference_words": 10243,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 440,
+              "exact": 113,
+              "recovered": 291,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 16
+              }
+            },
+            "sealed": {
+              "rows": 209,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.59,
+                  "wer": 0.09589998446963814,
+                  "ins": 200,
+                  "del": 1158,
+                  "sub": 1112,
+                  "reference_words": 25756,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.1,
+                  "wer": 0.0910387648934385,
+                  "ins": 1043,
+                  "del": 117,
+                  "sub": 1010,
+                  "reference_words": 23836,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 1042,
+              "exact": 250,
+              "recovered": 685,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 22
+              }
+            }
+          },
+          "by_entity_type": {
+            "account_or_record_number": {
+              "entities": 65,
+              "exact": 4,
+              "recovered": 44
+            },
+            "acronym_or_initialism": {
+              "entities": 85,
+              "exact": 6,
+              "recovered": 68
+            },
+            "cli_flag": {
+              "entities": 44,
+              "exact": 0,
+              "recovered": 26
+            },
+            "code_symbol": {
+              "entities": 35,
+              "exact": 0,
+              "recovered": 28
+            },
+            "command": {
+              "entities": 50,
+              "exact": 0,
+              "recovered": 11
+            },
+            "currency_amount": {
+              "entities": 75,
+              "exact": 21,
+              "recovered": 61
+            },
+            "date": {
+              "entities": 89,
+              "exact": 74,
+              "recovered": 83
+            },
+            "domain_term": {
+              "entities": 20,
+              "exact": 15,
+              "recovered": 17
+            },
+            "email_address": {
+              "entities": 65,
+              "exact": 0,
+              "recovered": 4
+            },
+            "environment_variable": {
+              "entities": 35,
+              "exact": 0,
+              "recovered": 25
+            },
+            "file_path": {
+              "entities": 51,
+              "exact": 0,
+              "recovered": 14
+            },
+            "ip_address": {
+              "entities": 25,
+              "exact": 17,
+              "recovered": 17
+            },
+            "measurement": {
+              "entities": 61,
+              "exact": 24,
+              "recovered": 58
+            },
+            "percentage": {
+              "entities": 50,
+              "exact": 46,
+              "recovered": 46
+            },
+            "person_or_team_name": {
+              "entities": 18,
+              "exact": 11,
+              "recovered": 17
+            },
+            "phone_extension": {
+              "entities": 30,
+              "exact": 2,
+              "recovered": 27
+            },
+            "phone_number": {
+              "entities": 60,
+              "exact": 36,
+              "recovered": 49
+            },
+            "plain_number": {
+              "entities": 65,
+              "exact": 60,
+              "recovered": 63
+            },
+            "port_number": {
+              "entities": 30,
+              "exact": 26,
+              "recovered": 27
+            },
+            "postal_address": {
+              "entities": 40,
+              "exact": 0,
+              "recovered": 16
+            },
+            "product_code": {
+              "entities": 90,
+              "exact": 0,
+              "recovered": 51
+            },
+            "reference_id": {
+              "entities": 150,
+              "exact": 1,
+              "recovered": 76
+            },
+            "spelled_sequence": {
+              "entities": 97,
+              "exact": 0,
+              "recovered": 68
+            },
+            "time": {
+              "entities": 60,
+              "exact": 0,
+              "recovered": 51
+            },
+            "url": {
+              "entities": 62,
+              "exact": 0,
+              "recovered": 1
+            },
+            "version": {
+              "entities": 30,
+              "exact": 20,
+              "recovered": 28
+            }
+          }
+        },
+        "factory": {
+          "overall": {
+            "rows": 300,
+            "wer": {
+              "leaderboard": {
+                "percent": 10.9,
+                "wer": 0.10902031063321387,
+                "ins": 212,
+                "del": 2124,
+                "sub": 1679,
+                "reference_words": 36828,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 8.01,
+                "wer": 0.0801079843892133,
+                "ins": 992,
+                "del": 196,
+                "sub": 1542,
+                "reference_words": 34079,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 1482,
+            "exact": 382,
+            "recovered": 931,
+            "complete_recordings": {
+              "exact": 0,
+              "recovered": 31
+            }
+          },
+          "by_domain": {
+            "contact_routing": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.34,
+                  "wer": 0.09340859431900947,
+                  "ins": 70,
+                  "del": 187,
+                  "sub": 256,
+                  "reference_words": 5492,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.6,
+                  "wer": 0.08599088838268792,
+                  "ins": 133,
+                  "del": 32,
+                  "sub": 288,
+                  "reference_words": 5268,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 213,
+              "exact": 39,
+              "recovered": 133,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 0
+              }
+            },
+            "dense_mixed_stress": {
+              "rows": 20,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.83,
+                  "wer": 0.12827400940228342,
+                  "ins": 9,
+                  "del": 244,
+                  "sub": 129,
+                  "reference_words": 2978,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.9,
+                  "wer": 0.058997050147492625,
+                  "ins": 39,
+                  "del": 14,
+                  "sub": 107,
+                  "reference_words": 2712,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 152,
+              "exact": 47,
+              "recovered": 112,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "education_workplace": {
+              "rows": 25,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.61,
+                  "wer": 0.12612301313061505,
+                  "ins": 15,
+                  "del": 169,
+                  "sub": 181,
+                  "reference_words": 2894,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.08,
+                  "wer": 0.09084194977843427,
+                  "ins": 43,
+                  "del": 20,
+                  "sub": 183,
+                  "reference_words": 2708,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 119,
+              "exact": 19,
+              "recovered": 67,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 2
+              }
+            },
+            "finance_billing": {
+              "rows": 40,
+              "wer": {
+                "leaderboard": {
+                  "percent": 8.54,
+                  "wer": 0.08535254311285745,
+                  "ins": 20,
+                  "del": 204,
+                  "sub": 167,
+                  "reference_words": 4581,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.78,
+                  "wer": 0.057826288899210404,
+                  "ins": 98,
+                  "del": 13,
+                  "sub": 138,
+                  "reference_words": 4306,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 190,
+              "exact": 65,
+              "recovered": 131,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "healthcare_admin": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 6.91,
+                  "wer": 0.06911502167814333,
+                  "ins": 27,
+                  "del": 110,
+                  "sub": 134,
+                  "reference_words": 3921,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 6.52,
+                  "wer": 0.06515431284621472,
+                  "ins": 68,
+                  "del": 22,
+                  "sub": 157,
+                  "reference_words": 3791,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 52,
+              "recovered": 134,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 11
+              }
+            },
+            "legal_insurance_government": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 8.75,
+                  "wer": 0.08745832264683252,
+                  "ins": 38,
+                  "del": 153,
+                  "sub": 150,
+                  "reference_words": 3899,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.51,
+                  "wer": 0.04505465209277526,
+                  "ins": 39,
+                  "del": 13,
+                  "sub": 117,
+                  "reference_words": 3751,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 63,
+              "recovered": 126,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 9
+              }
+            },
+            "retail_logistics_order": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 10.42,
+                  "wer": 0.1042298768516866,
+                  "ins": 19,
+                  "del": 312,
+                  "sub": 253,
+                  "reference_words": 5603,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.21,
+                  "wer": 0.08212098009188361,
+                  "ins": 146,
+                  "del": 42,
+                  "sub": 241,
+                  "reference_words": 5224,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 214,
+              "exact": 50,
+              "recovered": 131,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 2
+              }
+            },
+            "technical_it_dev": {
+              "rows": 55,
+              "wer": {
+                "leaderboard": {
+                  "percent": 15.66,
+                  "wer": 0.15656836461126006,
+                  "ins": 14,
+                  "del": 745,
+                  "sub": 409,
+                  "reference_words": 7460,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 12.3,
+                  "wer": 0.1229624940655167,
+                  "ins": 426,
+                  "del": 40,
+                  "sub": 311,
+                  "reference_words": 6319,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 260,
+              "exact": 47,
+              "recovered": 97,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 1
+              }
+            }
+          },
+          "by_part": {
+            "dev": {
+              "rows": 91,
+              "wer": {
+                "leaderboard": {
+                  "percent": 11.55,
+                  "wer": 0.11551661849710983,
+                  "ins": 53,
+                  "del": 664,
+                  "sub": 562,
+                  "reference_words": 11072,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.44,
+                  "wer": 0.084447915649712,
+                  "ins": 275,
+                  "del": 62,
+                  "sub": 528,
+                  "reference_words": 10243,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 440,
+              "exact": 117,
+              "recovered": 276,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 13
+              }
+            },
+            "sealed": {
+              "rows": 209,
+              "wer": {
+                "leaderboard": {
+                  "percent": 10.62,
+                  "wer": 0.10622767510482994,
+                  "ins": 159,
+                  "del": 1460,
+                  "sub": 1117,
+                  "reference_words": 25756,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 7.82,
+                  "wer": 0.07824299379090452,
+                  "ins": 717,
+                  "del": 134,
+                  "sub": 1014,
+                  "reference_words": 23836,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 1042,
+              "exact": 265,
+              "recovered": 655,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 18
+              }
+            }
+          },
+          "by_entity_type": {
+            "account_or_record_number": {
+              "entities": 65,
+              "exact": 4,
+              "recovered": 42
+            },
+            "acronym_or_initialism": {
+              "entities": 85,
+              "exact": 6,
+              "recovered": 68
+            },
+            "cli_flag": {
+              "entities": 44,
+              "exact": 0,
+              "recovered": 0
+            },
+            "code_symbol": {
+              "entities": 35,
+              "exact": 19,
+              "recovered": 24
+            },
+            "command": {
+              "entities": 50,
+              "exact": 0,
+              "recovered": 3
+            },
+            "currency_amount": {
+              "entities": 75,
+              "exact": 21,
+              "recovered": 61
+            },
+            "date": {
+              "entities": 89,
+              "exact": 74,
+              "recovered": 84
+            },
+            "domain_term": {
+              "entities": 20,
+              "exact": 15,
+              "recovered": 17
+            },
+            "email_address": {
+              "entities": 65,
+              "exact": 0,
+              "recovered": 3
+            },
+            "environment_variable": {
+              "entities": 35,
+              "exact": 0,
+              "recovered": 25
+            },
+            "file_path": {
+              "entities": 51,
+              "exact": 0,
+              "recovered": 13
+            },
+            "ip_address": {
+              "entities": 25,
+              "exact": 17,
+              "recovered": 17
+            },
+            "measurement": {
+              "entities": 61,
+              "exact": 24,
+              "recovered": 58
+            },
+            "percentage": {
+              "entities": 50,
+              "exact": 46,
+              "recovered": 46
+            },
+            "person_or_team_name": {
+              "entities": 18,
+              "exact": 11,
+              "recovered": 17
+            },
+            "phone_extension": {
+              "entities": 30,
+              "exact": 2,
+              "recovered": 27
+            },
+            "phone_number": {
+              "entities": 60,
+              "exact": 36,
+              "recovered": 49
+            },
+            "plain_number": {
+              "entities": 65,
+              "exact": 60,
+              "recovered": 63
+            },
+            "port_number": {
+              "entities": 30,
+              "exact": 26,
+              "recovered": 27
+            },
+            "postal_address": {
+              "entities": 40,
+              "exact": 0,
+              "recovered": 16
+            },
+            "product_code": {
+              "entities": 90,
+              "exact": 0,
+              "recovered": 51
+            },
+            "reference_id": {
+              "entities": 150,
+              "exact": 1,
+              "recovered": 76
+            },
+            "spelled_sequence": {
+              "entities": 97,
+              "exact": 0,
+              "recovered": 66
+            },
+            "time": {
+              "entities": 60,
+              "exact": 0,
+              "recovered": 50
+            },
+            "url": {
+              "entities": 62,
+              "exact": 0,
+              "recovered": 0
+            },
+            "version": {
+              "entities": 30,
+              "exact": 20,
+              "recovered": 28
+            }
+          }
+        },
+        "rendered": {
+          "overall": {
+            "rows": 300,
+            "wer": {
+              "leaderboard": {
+                "percent": 12.89,
+                "wer": 0.1289236450526773,
+                "ins": 251,
+                "del": 2675,
+                "sub": 1822,
+                "reference_words": 36828,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 5.55,
+                "wer": 0.055518060975967606,
+                "ins": 439,
+                "del": 135,
+                "sub": 1318,
+                "reference_words": 34079,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 1482,
+            "exact": 784,
+            "recovered": 986,
+            "complete_recordings": {
+              "exact": 17,
+              "recovered": 41
+            }
+          },
+          "by_domain": {
+            "contact_routing": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 11.31,
+                  "wer": 0.11307356154406409,
+                  "ins": 59,
+                  "del": 230,
+                  "sub": 332,
+                  "reference_words": 5492,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.79,
+                  "wer": 0.05789673500379651,
+                  "ins": 69,
+                  "del": 21,
+                  "sub": 215,
+                  "reference_words": 5268,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 213,
+              "exact": 101,
+              "recovered": 133,
+              "complete_recordings": {
+                "exact": 1,
+                "recovered": 1
+              }
+            },
+            "dense_mixed_stress": {
+              "rows": 20,
+              "wer": {
+                "leaderboard": {
+                  "percent": 13.73,
+                  "wer": 0.13734049697783748,
+                  "ins": 10,
+                  "del": 265,
+                  "sub": 134,
+                  "reference_words": 2978,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.83,
+                  "wer": 0.04830383480825959,
+                  "ins": 19,
+                  "del": 12,
+                  "sub": 100,
+                  "reference_words": 2712,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 152,
+              "exact": 96,
+              "recovered": 115,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "education_workplace": {
+              "rows": 25,
+              "wer": {
+                "leaderboard": {
+                  "percent": 13.89,
+                  "wer": 0.13890808569454044,
+                  "ins": 25,
+                  "del": 186,
+                  "sub": 191,
+                  "reference_words": 2894,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 7.42,
+                  "wer": 0.0742245199409158,
+                  "ins": 39,
+                  "del": 14,
+                  "sub": 148,
+                  "reference_words": 2708,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 119,
+              "exact": 51,
+              "recovered": 69,
+              "complete_recordings": {
+                "exact": 1,
+                "recovered": 3
+              }
+            },
+            "finance_billing": {
+              "rows": 40,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.65,
+                  "wer": 0.09648548351888234,
+                  "ins": 20,
+                  "del": 255,
+                  "sub": 167,
+                  "reference_words": 4581,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.55,
+                  "wer": 0.04551788202508128,
+                  "ins": 46,
+                  "del": 12,
+                  "sub": 138,
+                  "reference_words": 4306,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 190,
+              "exact": 110,
+              "recovered": 135,
+              "complete_recordings": {
+                "exact": 1,
+                "recovered": 3
+              }
+            },
+            "healthcare_admin": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 8.42,
+                  "wer": 0.08416220351951033,
+                  "ins": 27,
+                  "del": 133,
+                  "sub": 170,
+                  "reference_words": 3921,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 3.82,
+                  "wer": 0.038248483249802165,
+                  "ins": 36,
+                  "del": 12,
+                  "sub": 97,
+                  "reference_words": 3791,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 117,
+              "recovered": 136,
+              "complete_recordings": {
+                "exact": 8,
+                "recovered": 12
+              }
+            },
+            "legal_insurance_government": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.8,
+                  "wer": 0.0979738394460118,
+                  "ins": 73,
+                  "del": 149,
+                  "sub": 160,
+                  "reference_words": 3899,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.04,
+                  "wer": 0.050386563583044525,
+                  "ins": 74,
+                  "del": 9,
+                  "sub": 106,
+                  "reference_words": 3751,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 107,
+              "recovered": 127,
+              "complete_recordings": {
+                "exact": 4,
+                "recovered": 9
+              }
+            },
+            "retail_logistics_order": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.58,
+                  "wer": 0.12582545065143674,
+                  "ins": 24,
+                  "del": 418,
+                  "sub": 263,
+                  "reference_words": 5603,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.38,
+                  "wer": 0.05379019908116386,
+                  "ins": 36,
+                  "del": 31,
+                  "sub": 214,
+                  "reference_words": 5224,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 214,
+              "exact": 91,
+              "recovered": 135,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "technical_it_dev": {
+              "rows": 55,
+              "wer": {
+                "leaderboard": {
+                  "percent": 19.53,
+                  "wer": 0.1953083109919571,
+                  "ins": 13,
+                  "del": 1039,
+                  "sub": 405,
+                  "reference_words": 7460,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 7.03,
+                  "wer": 0.07026428232315239,
+                  "ins": 120,
+                  "del": 24,
+                  "sub": 300,
+                  "reference_words": 6319,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 260,
+              "exact": 111,
+              "recovered": 136,
+              "complete_recordings": {
+                "exact": 2,
+                "recovered": 7
+              }
+            }
+          },
+          "by_part": {
+            "dev": {
+              "rows": 91,
+              "wer": {
+                "leaderboard": {
+                  "percent": 13.57,
+                  "wer": 0.13565751445086704,
+                  "ins": 62,
+                  "del": 832,
+                  "sub": 608,
+                  "reference_words": 11072,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.94,
+                  "wer": 0.05935761007517329,
+                  "ins": 105,
+                  "del": 45,
+                  "sub": 458,
+                  "reference_words": 10243,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 440,
+              "exact": 249,
+              "recovered": 299,
+              "complete_recordings": {
+                "exact": 5,
+                "recovered": 17
+              }
+            },
+            "sealed": {
+              "rows": 209,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.6,
+                  "wer": 0.12602888647305482,
+                  "ins": 189,
+                  "del": 1843,
+                  "sub": 1214,
+                  "reference_words": 25756,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.39,
+                  "wer": 0.05386809867427421,
+                  "ins": 334,
+                  "del": 90,
+                  "sub": 860,
+                  "reference_words": 23836,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 1042,
+              "exact": 535,
+              "recovered": 687,
+              "complete_recordings": {
+                "exact": 12,
+                "recovered": 24
+              }
+            }
+          },
+          "by_entity_type": {
+            "account_or_record_number": {
+              "entities": 65,
+              "exact": 32,
+              "recovered": 44
+            },
+            "acronym_or_initialism": {
+              "entities": 85,
+              "exact": 7,
+              "recovered": 67
+            },
+            "cli_flag": {
+              "entities": 44,
+              "exact": 21,
+              "recovered": 26
+            },
+            "code_symbol": {
+              "entities": 35,
+              "exact": 26,
+              "recovered": 27
+            },
+            "command": {
+              "entities": 50,
+              "exact": 2,
+              "recovered": 11
+            },
+            "currency_amount": {
+              "entities": 75,
+              "exact": 60,
+              "recovered": 61
+            },
+            "date": {
+              "entities": 89,
+              "exact": 78,
+              "recovered": 84
+            },
+            "domain_term": {
+              "entities": 20,
+              "exact": 15,
+              "recovered": 17
+            },
+            "email_address": {
+              "entities": 65,
+              "exact": 4,
+              "recovered": 4
+            },
+            "environment_variable": {
+              "entities": 35,
+              "exact": 20,
+              "recovered": 25
+            },
+            "file_path": {
+              "entities": 51,
+              "exact": 7,
+              "recovered": 14
+            },
+            "ip_address": {
+              "entities": 25,
+              "exact": 17,
+              "recovered": 17
+            },
+            "measurement": {
+              "entities": 61,
+              "exact": 54,
+              "recovered": 58
+            },
+            "percentage": {
+              "entities": 50,
+              "exact": 47,
+              "recovered": 47
+            },
+            "person_or_team_name": {
+              "entities": 18,
+              "exact": 11,
+              "recovered": 17
+            },
+            "phone_extension": {
+              "entities": 30,
+              "exact": 21,
+              "recovered": 27
+            },
+            "phone_number": {
+              "entities": 60,
+              "exact": 50,
+              "recovered": 49
+            },
+            "plain_number": {
+              "entities": 65,
+              "exact": 60,
+              "recovered": 63
+            },
+            "port_number": {
+              "entities": 30,
+              "exact": 26,
+              "recovered": 26
+            },
+            "postal_address": {
+              "entities": 40,
+              "exact": 5,
+              "recovered": 16
+            },
+            "product_code": {
+              "entities": 90,
+              "exact": 39,
+              "recovered": 51
+            },
+            "reference_id": {
+              "entities": 150,
+              "exact": 55,
+              "recovered": 76
+            },
+            "spelled_sequence": {
+              "entities": 97,
+              "exact": 47,
+              "recovered": 67
+            },
+            "time": {
+              "entities": 60,
+              "exact": 41,
+              "recovered": 50
+            },
+            "url": {
+              "entities": 62,
+              "exact": 11,
+              "recovered": 14
+            },
+            "version": {
+              "entities": 30,
+              "exact": 28,
+              "recovered": 28
+            }
+          }
+        }
+      },
+      "dev": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.56,
+            "wer": 0.10558164739884393,
+            "ins": 65,
+            "del": 543,
+            "sub": 561,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.64,
+            "wer": 0.09635848872400664,
+            "ins": 403,
+            "del": 57,
+            "sub": 527,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 113,
+        "recovered": 291,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 16
+        }
+      },
+      "sealed": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.59,
+            "wer": 0.09589998446963814,
+            "ins": 200,
+            "del": 1158,
+            "sub": 1112,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.1,
+            "wer": 0.0910387648934385,
+            "ins": 1043,
+            "del": 117,
+            "sub": 1010,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 250,
+        "recovered": 685,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 22
+        }
+      },
+      "all": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 9.88,
+            "wer": 0.09881068752036494,
+            "ins": 265,
+            "del": 1701,
+            "sub": 1673,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.26,
+            "wer": 0.09263769476803897,
+            "ins": 1446,
+            "del": 174,
+            "sub": 1537,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 363,
+        "recovered": 976,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 38
+        }
+      },
+      "general": {
+        "raw": {
+          "macro_uwer": 0.055537744292458224,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04420866489832007,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.030159058045858295,
+            "voxpopuli": 0.05973501010554682
+          }
+        },
+        "factory": {
+          "macro_uwer": 0.05949928574408176,
+          "split_uwer": {
+            "ami": 0.08578143360752057,
+            "common-voice": 0.07237892496008515,
+            "earnings22": 0.09605185621685328,
+            "fleurs": 0.04487179487179487,
+            "gigaspeech": 0.10600706713780919,
+            "jargon-tts": 0.08269230769230769,
+            "ls-clean": 0.010732492621411323,
+            "ls-other": 0.030171073094867808,
+            "spgispeech": 0.029539351373683125,
+            "voxpopuli": 0.05995957781271053
+          }
+        }
+      },
+      "noise": {
+        "nonblank_raw": 1,
+        "nonblank_final": 1
+      },
+      "technical": {
+        "fresh": {
+          "hits": 26,
+          "misses": 102,
+          "miss_types": {
+            "case_only": 48,
+            "joined_split": 15,
+            "other": 39
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 128,
+          "all_targets_correct_rows": 26,
+          "uwer": 0.06780735107731306,
+          "changed_rows": 0,
+          "raw_uwer": 0.06844106463878327
+        },
+        "common": {
+          "hits": 51,
+          "misses": 141,
+          "miss_types": {
+            "case_only": 54,
+            "joined_split": 17,
+            "other": 70
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 192,
+          "all_targets_correct_rows": 51,
+          "uwer": 0.07581227436823104,
+          "changed_rows": 0,
+          "raw_uwer": 0.07661452065784195
+        },
+        "reserve": {
+          "hits": 4,
+          "misses": 11,
+          "miss_types": {
+            "case_only": 3,
+            "joined_split": 2,
+            "other": 6
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 15,
+          "all_targets_correct_rows": 4,
+          "uwer": 0.07655502392344497,
+          "changed_rows": 0,
+          "raw_uwer": 0.07655502392344497
+        },
+        "search": {
+          "hits": 36,
+          "misses": 92,
+          "miss_types": {
+            "case_only": 48,
+            "joined_split": 12,
+            "other": 32
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 128,
+          "all_targets_correct_rows": 36,
+          "uwer": 0.05333333333333334,
+          "changed_rows": 0,
+          "raw_uwer": 0.05333333333333334
+        },
+        "rescore": {
+          "hits": 25,
+          "misses": 44,
+          "miss_types": {
+            "case_only": 15,
+            "joined_split": 10,
+            "other": 19
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 69,
+          "all_targets_correct_rows": 25,
+          "uwer": 0.049019607843137254,
+          "changed_rows": 0,
+          "raw_uwer": 0.049019607843137254
+        },
+        "transfer": {
+          "hits": 8,
+          "misses": 30,
+          "miss_types": {
+            "case_only": 13,
+            "joined_split": 5,
+            "other": 12
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 38,
+          "all_targets_correct_rows": 8,
+          "uwer": 0.061068702290076333,
+          "changed_rows": 0,
+          "raw_uwer": 0.061068702290076333
+        },
+        "speakers": {
+          "hits": 0,
+          "misses": 85,
+          "miss_types": {
+            "case_only": 58,
+            "joined_split": 9,
+            "other": 18
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "by_split": {
+            "general": {
+              "opportunities": 52,
+              "hits": 0,
+              "misses": 52,
+              "miss_rate": 1.0,
+              "misses_by_kind": {
+                "case_only": 32,
+                "joined_split": 8,
+                "other": 12
+              }
+            },
+            "tech-product": {
+              "opportunities": 16,
+              "hits": 0,
+              "misses": 16,
+              "miss_rate": 1.0,
+              "misses_by_kind": {
+                "case_only": 13,
+                "joined_split": 1,
+                "other": 2
+              }
+            },
+            "technical": {
+              "opportunities": 17,
+              "hits": 0,
+              "misses": 17,
+              "miss_rate": 1.0,
+              "misses_by_kind": {
+                "case_only": 13,
+                "joined_split": 0,
+                "other": 4
+              }
+            }
+          },
+          "positive_rows": 82,
+          "all_targets_correct_rows": 0,
+          "uwer": 0.10532407407407407,
+          "changed_rows": 0,
+          "raw_uwer": 0.10416666666666667
+        },
+        "news": {
+          "hits": 33,
+          "misses": 29,
+          "miss_types": {
+            "case_only": 9,
+            "joined_split": 7,
+            "other": 13
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 12,
+          "all_targets_correct_rows": 1,
+          "uwer": 0.05965909090909091,
+          "changed_rows": 0,
+          "raw_uwer": 0.05965909090909091
+        }
+      },
+      "controls": {
+        "controls": {
+          "hits": 10,
+          "misses": 22,
+          "miss_types": {
+            "case_only": 13,
+            "joined_split": 2,
+            "other": 7
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "forbidden_by_role": {
+            "negative_only": {
+              "opportunities": 31,
+              "hits": 0,
+              "rows_with_hit": 0
+            },
+            "positive": {
+              "opportunities": 1,
+              "hits": 0,
+              "rows_with_hit": 0
+            }
+          },
+          "positive_rows": 32,
+          "all_targets_correct_rows": 10,
+          "uwer": 0.044036697247706424,
+          "changed_rows": 0,
+          "raw_uwer": 0.047706422018348627
+        },
+        "syntax": {
+          "hits": 6,
+          "misses": 30,
+          "miss_types": {
+            "case_only": 2,
+            "joined_split": 4,
+            "other": 24
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 23,
+          "forbidden_by_role": {
+            "negative_only": {
+              "opportunities": 100,
+              "hits": 23,
+              "rows_with_hit": 23
+            },
+            "positive": {
+              "opportunities": 0,
+              "hits": 0,
+              "rows_with_hit": 0
+            }
+          },
+          "positive_rows": 36,
+          "all_targets_correct_rows": 6,
+          "uwer": 0.11946902654867257,
+          "changed_rows": 0,
+          "raw_uwer": 0.1338495575221239
+        }
+      },
+      "latency_ms": {
+        "p50": 20.847,
+        "p95": 22.6174
+      }
+    },
+    "V": {
+      "model_sha256": "335cd04489e41e1fa9f71dba2d9ea19849a88ccdaa7ec7e6e76ac2b6e7e89a84",
+      "host": {
+        "model": "Mac17,15",
+        "chip": "Apple M5 Ultra",
+        "memory_bytes": 103079215104,
+        "os": "27.4",
+        "python": "3.14.11",
+        "build": "26D5036g",
+        "sha256": {
+          "voiceour-bench": "76fb914452cb0cfa6cf58b33094471bd917a3be3b0956e6e0308a920b0fbbcaa",
+          "voiceour-asr": "db6d27da3d849b4e925900322377b980c59ef4a68b6e749861e3011a14d1436e",
+          "uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+        }
+      },
+      "vcb": {
+        "raw": {
+          "overall": {
+            "rows": 300,
+            "wer": {
+              "leaderboard": {
+                "percent": 3.68,
+                "wer": 0.036792657760399694,
+                "ins": 209,
+                "del": 143,
+                "sub": 1003,
+                "reference_words": 36828,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 13.84,
+                "wer": 0.13841368584758942,
+                "ins": 2977,
+                "del": 174,
+                "sub": 1566,
+                "reference_words": 34079,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 1482,
+            "exact": 130,
+            "recovered": 1229,
+            "complete_recordings": {
+              "exact": 0,
+              "recovered": 133
+            }
+          },
+          "by_domain": {
+            "contact_routing": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 3.53,
+                  "wer": 0.035324107793153675,
+                  "ins": 14,
+                  "del": 29,
+                  "sub": 151,
+                  "reference_words": 5492,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 11.75,
+                  "wer": 0.11750189825360668,
+                  "ins": 256,
+                  "del": 52,
+                  "sub": 311,
+                  "reference_words": 5268,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 213,
+              "exact": 54,
+              "recovered": 170,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 16
+              }
+            },
+            "dense_mixed_stress": {
+              "rows": 20,
+              "wer": {
+                "leaderboard": {
+                  "percent": 2.32,
+                  "wer": 0.023169912693082606,
+                  "ins": 6,
+                  "del": 11,
+                  "sub": 52,
+                  "reference_words": 2978,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 14.12,
+                  "wer": 0.14122418879056048,
+                  "ins": 272,
+                  "del": 11,
+                  "sub": 100,
+                  "reference_words": 2712,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 152,
+              "exact": 3,
+              "recovered": 144,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 13
+              }
+            },
+            "education_workplace": {
+              "rows": 25,
+              "wer": {
+                "leaderboard": {
+                  "percent": 4.49,
+                  "wer": 0.044920525224602624,
+                  "ins": 15,
+                  "del": 10,
+                  "sub": 105,
+                  "reference_words": 2894,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 13.77,
+                  "wer": 0.1377400295420975,
+                  "ins": 202,
+                  "del": 11,
+                  "sub": 160,
+                  "reference_words": 2708,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 119,
+              "exact": 5,
+              "recovered": 96,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 8
+              }
+            },
+            "finance_billing": {
+              "rows": 40,
+              "wer": {
+                "leaderboard": {
+                  "percent": 3.97,
+                  "wer": 0.0397293167430692,
+                  "ins": 31,
+                  "del": 22,
+                  "sub": 129,
+                  "reference_words": 4581,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 10.96,
+                  "wer": 0.1096144914073386,
+                  "ins": 297,
+                  "del": 20,
+                  "sub": 155,
+                  "reference_words": 4306,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 190,
+              "exact": 12,
+              "recovered": 153,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 13
+              }
+            },
+            "healthcare_admin": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 2.45,
+                  "wer": 0.02448355011476664,
+                  "ins": 20,
+                  "del": 13,
+                  "sub": 63,
+                  "reference_words": 3921,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.23,
+                  "wer": 0.08230018464785017,
+                  "ins": 154,
+                  "del": 12,
+                  "sub": 146,
+                  "reference_words": 3791,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 29,
+              "recovered": 153,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 25
+              }
+            },
+            "legal_insurance_government": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 4.33,
+                  "wer": 0.043344447294177996,
+                  "ins": 79,
+                  "del": 9,
+                  "sub": 81,
+                  "reference_words": 3899,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.86,
+                  "wer": 0.09864036256998134,
+                  "ins": 222,
+                  "del": 14,
+                  "sub": 134,
+                  "reference_words": 3751,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 10,
+              "recovered": 159,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 30
+              }
+            },
+            "retail_logistics_order": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 3.78,
+                  "wer": 0.03783687310369445,
+                  "ins": 17,
+                  "del": 29,
+                  "sub": 166,
+                  "reference_words": 5603,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 13.28,
+                  "wer": 0.13284839203675344,
+                  "ins": 424,
+                  "del": 38,
+                  "sub": 232,
+                  "reference_words": 5224,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 214,
+              "exact": 15,
+              "recovered": 175,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 17
+              }
+            },
+            "technical_it_dev": {
+              "rows": 55,
+              "wer": {
+                "leaderboard": {
+                  "percent": 4.06,
+                  "wer": 0.04061662198391421,
+                  "ins": 27,
+                  "del": 20,
+                  "sub": 256,
+                  "reference_words": 7460,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 23.64,
+                  "wer": 0.2364298148441209,
+                  "ins": 1150,
+                  "del": 16,
+                  "sub": 328,
+                  "reference_words": 6319,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 260,
+              "exact": 2,
+              "recovered": 179,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 11
+              }
+            }
+          },
+          "by_part": {
+            "dev": {
+              "rows": 91,
+              "wer": {
+                "leaderboard": {
+                  "percent": 4.17,
+                  "wer": 0.04172687861271676,
+                  "ins": 60,
+                  "del": 48,
+                  "sub": 354,
+                  "reference_words": 11072,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 14.34,
+                  "wer": 0.14341501513228547,
+                  "ins": 890,
+                  "del": 51,
+                  "sub": 528,
+                  "reference_words": 10243,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 440,
+              "exact": 39,
+              "recovered": 367,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 37
+              }
+            },
+            "sealed": {
+              "rows": 209,
+              "wer": {
+                "leaderboard": {
+                  "percent": 3.47,
+                  "wer": 0.03467153284671533,
+                  "ins": 149,
+                  "del": 95,
+                  "sub": 649,
+                  "reference_words": 25756,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 13.63,
+                  "wer": 0.1362644739050176,
+                  "ins": 2087,
+                  "del": 123,
+                  "sub": 1038,
+                  "reference_words": 23836,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 1042,
+              "exact": 91,
+              "recovered": 862,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 96
+              }
+            }
+          },
+          "by_entity_type": {
+            "account_or_record_number": {
+              "entities": 65,
+              "exact": 0,
+              "recovered": 51
+            },
+            "acronym_or_initialism": {
+              "entities": 85,
+              "exact": 3,
+              "recovered": 74
+            },
+            "cli_flag": {
+              "entities": 44,
+              "exact": 0,
+              "recovered": 37
+            },
+            "code_symbol": {
+              "entities": 35,
+              "exact": 0,
+              "recovered": 27
+            },
+            "command": {
+              "entities": 50,
+              "exact": 0,
+              "recovered": 26
+            },
+            "currency_amount": {
+              "entities": 75,
+              "exact": 0,
+              "recovered": 72
+            },
+            "date": {
+              "entities": 89,
+              "exact": 0,
+              "recovered": 87
+            },
+            "domain_term": {
+              "entities": 20,
+              "exact": 14,
+              "recovered": 16
+            },
+            "email_address": {
+              "entities": 65,
+              "exact": 0,
+              "recovered": 43
+            },
+            "environment_variable": {
+              "entities": 35,
+              "exact": 0,
+              "recovered": 30
+            },
+            "file_path": {
+              "entities": 51,
+              "exact": 0,
+              "recovered": 17
+            },
+            "ip_address": {
+              "entities": 25,
+              "exact": 0,
+              "recovered": 22
+            },
+            "measurement": {
+              "entities": 61,
+              "exact": 8,
+              "recovered": 58
+            },
+            "percentage": {
+              "entities": 50,
+              "exact": 1,
+              "recovered": 42
+            },
+            "person_or_team_name": {
+              "entities": 18,
+              "exact": 11,
+              "recovered": 15
+            },
+            "phone_extension": {
+              "entities": 30,
+              "exact": 0,
+              "recovered": 27
+            },
+            "phone_number": {
+              "entities": 60,
+              "exact": 0,
+              "recovered": 57
+            },
+            "plain_number": {
+              "entities": 65,
+              "exact": 5,
+              "recovered": 63
+            },
+            "port_number": {
+              "entities": 30,
+              "exact": 0,
+              "recovered": 29
+            },
+            "postal_address": {
+              "entities": 40,
+              "exact": 0,
+              "recovered": 16
+            },
+            "product_code": {
+              "entities": 90,
+              "exact": 0,
+              "recovered": 82
+            },
+            "reference_id": {
+              "entities": 150,
+              "exact": 0,
+              "recovered": 140
+            },
+            "spelled_sequence": {
+              "entities": 97,
+              "exact": 88,
+              "recovered": 95
+            },
+            "time": {
+              "entities": 60,
+              "exact": 0,
+              "recovered": 53
+            },
+            "url": {
+              "entities": 62,
+              "exact": 0,
+              "recovered": 22
+            },
+            "version": {
+              "entities": 30,
+              "exact": 0,
+              "recovered": 28
+            }
+          }
+        },
+        "factory": {
+          "overall": {
+            "rows": 300,
+            "wer": {
+              "leaderboard": {
+                "percent": 11.67,
+                "wer": 0.11665037471489084,
+                "ins": 120,
+                "del": 2510,
+                "sub": 1666,
+                "reference_words": 36828,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 8.9,
+                "wer": 0.08896974676486986,
+                "ins": 924,
+                "del": 377,
+                "sub": 1731,
+                "reference_words": 34079,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 1482,
+            "exact": 152,
+            "recovered": 935,
+            "complete_recordings": {
+              "exact": 0,
+              "recovered": 50
+            }
+          },
+          "by_domain": {
+            "contact_routing": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.6,
+                  "wer": 0.0959577567370721,
+                  "ins": 18,
+                  "del": 261,
+                  "sub": 248,
+                  "reference_words": 5492,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.32,
+                  "wer": 0.09320425208807896,
+                  "ins": 63,
+                  "del": 78,
+                  "sub": 350,
+                  "reference_words": 5268,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 213,
+              "exact": 45,
+              "recovered": 97,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 0
+              }
+            },
+            "dense_mixed_stress": {
+              "rows": 20,
+              "wer": {
+                "leaderboard": {
+                  "percent": 16.02,
+                  "wer": 0.16017461383478845,
+                  "ins": 6,
+                  "del": 316,
+                  "sub": 155,
+                  "reference_words": 2978,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 7.52,
+                  "wer": 0.0752212389380531,
+                  "ins": 39,
+                  "del": 40,
+                  "sub": 125,
+                  "reference_words": 2712,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 152,
+              "exact": 6,
+              "recovered": 109,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 3
+              }
+            },
+            "education_workplace": {
+              "rows": 25,
+              "wer": {
+                "leaderboard": {
+                  "percent": 13.1,
+                  "wer": 0.13096060815480304,
+                  "ins": 4,
+                  "del": 215,
+                  "sub": 160,
+                  "reference_words": 2894,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.9,
+                  "wer": 0.08899556868537666,
+                  "ins": 40,
+                  "del": 24,
+                  "sub": 177,
+                  "reference_words": 2708,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 119,
+              "exact": 4,
+              "recovered": 85,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 4
+              }
+            },
+            "finance_billing": {
+              "rows": 40,
+              "wer": {
+                "leaderboard": {
+                  "percent": 10.06,
+                  "wer": 0.10063304955249945,
+                  "ins": 22,
+                  "del": 253,
+                  "sub": 186,
+                  "reference_words": 4581,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 7.18,
+                  "wer": 0.07176033441709243,
+                  "ins": 101,
+                  "del": 45,
+                  "sub": 163,
+                  "reference_words": 4306,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 190,
+              "exact": 27,
+              "recovered": 133,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 6
+              }
+            },
+            "healthcare_admin": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 7.01,
+                  "wer": 0.07013516959959194,
+                  "ins": 17,
+                  "del": 155,
+                  "sub": 103,
+                  "reference_words": 3921,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 6.65,
+                  "wer": 0.06647322606172514,
+                  "ins": 52,
+                  "del": 43,
+                  "sub": 157,
+                  "reference_words": 3791,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 25,
+              "recovered": 133,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 12
+              }
+            },
+            "legal_insurance_government": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 10.54,
+                  "wer": 0.10541164401128494,
+                  "ins": 27,
+                  "del": 235,
+                  "sub": 149,
+                  "reference_words": 3899,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 6.11,
+                  "wer": 0.061050386563583046,
+                  "ins": 30,
+                  "del": 61,
+                  "sub": 138,
+                  "reference_words": 3751,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 8,
+              "recovered": 142,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 20
+              }
+            },
+            "retail_logistics_order": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 11.55,
+                  "wer": 0.11547385329287882,
+                  "ins": 14,
+                  "del": 352,
+                  "sub": 281,
+                  "reference_words": 5603,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.67,
+                  "wer": 0.09666921898928024,
+                  "ins": 160,
+                  "del": 66,
+                  "sub": 279,
+                  "reference_words": 5224,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 214,
+              "exact": 11,
+              "recovered": 144,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 5
+              }
+            },
+            "technical_it_dev": {
+              "rows": 55,
+              "wer": {
+                "leaderboard": {
+                  "percent": 15.0,
+                  "wer": 0.15,
+                  "ins": 12,
+                  "del": 723,
+                  "sub": 384,
+                  "reference_words": 7460,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 12.68,
+                  "wer": 0.1267605633802817,
+                  "ins": 439,
+                  "del": 20,
+                  "sub": 342,
+                  "reference_words": 6319,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 260,
+              "exact": 26,
+              "recovered": 92,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 0
+              }
+            }
+          },
+          "by_part": {
+            "dev": {
+              "rows": 91,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.46,
+                  "wer": 0.12463872832369942,
+                  "ins": 38,
+                  "del": 791,
+                  "sub": 551,
+                  "reference_words": 11072,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 9.58,
+                  "wer": 0.0957727228351069,
+                  "ins": 269,
+                  "del": 134,
+                  "sub": 578,
+                  "reference_words": 10243,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 440,
+              "exact": 49,
+              "recovered": 277,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 14
+              }
+            },
+            "sealed": {
+              "rows": 209,
+              "wer": {
+                "leaderboard": {
+                  "percent": 11.32,
+                  "wer": 0.11321633794067401,
+                  "ins": 82,
+                  "del": 1719,
+                  "sub": 1115,
+                  "reference_words": 25756,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 8.6,
+                  "wer": 0.08604631649605639,
+                  "ins": 655,
+                  "del": 243,
+                  "sub": 1153,
+                  "reference_words": 23836,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 1042,
+              "exact": 103,
+              "recovered": 658,
+              "complete_recordings": {
+                "exact": 0,
+                "recovered": 36
+              }
+            }
+          },
+          "by_entity_type": {
+            "account_or_record_number": {
+              "entities": 65,
+              "exact": 0,
+              "recovered": 39
+            },
+            "acronym_or_initialism": {
+              "entities": 85,
+              "exact": 3,
+              "recovered": 71
+            },
+            "cli_flag": {
+              "entities": 44,
+              "exact": 0,
+              "recovered": 0
+            },
+            "code_symbol": {
+              "entities": 35,
+              "exact": 18,
+              "recovered": 24
+            },
+            "command": {
+              "entities": 50,
+              "exact": 0,
+              "recovered": 4
+            },
+            "currency_amount": {
+              "entities": 75,
+              "exact": 0,
+              "recovered": 72
+            },
+            "date": {
+              "entities": 89,
+              "exact": 0,
+              "recovered": 86
+            },
+            "domain_term": {
+              "entities": 20,
+              "exact": 14,
+              "recovered": 16
+            },
+            "email_address": {
+              "entities": 65,
+              "exact": 0,
+              "recovered": 3
+            },
+            "environment_variable": {
+              "entities": 35,
+              "exact": 0,
+              "recovered": 30
+            },
+            "file_path": {
+              "entities": 51,
+              "exact": 0,
+              "recovered": 13
+            },
+            "ip_address": {
+              "entities": 25,
+              "exact": 0,
+              "recovered": 0
+            },
+            "measurement": {
+              "entities": 61,
+              "exact": 8,
+              "recovered": 58
+            },
+            "percentage": {
+              "entities": 50,
+              "exact": 1,
+              "recovered": 41
+            },
+            "person_or_team_name": {
+              "entities": 18,
+              "exact": 11,
+              "recovered": 15
+            },
+            "phone_extension": {
+              "entities": 30,
+              "exact": 0,
+              "recovered": 20
+            },
+            "phone_number": {
+              "entities": 60,
+              "exact": 0,
+              "recovered": 11
+            },
+            "plain_number": {
+              "entities": 65,
+              "exact": 5,
+              "recovered": 58
+            },
+            "port_number": {
+              "entities": 30,
+              "exact": 0,
+              "recovered": 14
+            },
+            "postal_address": {
+              "entities": 40,
+              "exact": 0,
+              "recovered": 15
+            },
+            "product_code": {
+              "entities": 90,
+              "exact": 0,
+              "recovered": 71
+            },
+            "reference_id": {
+              "entities": 150,
+              "exact": 0,
+              "recovered": 124
+            },
+            "spelled_sequence": {
+              "entities": 97,
+              "exact": 67,
+              "recovered": 71
+            },
+            "time": {
+              "entities": 60,
+              "exact": 0,
+              "recovered": 52
+            },
+            "url": {
+              "entities": 62,
+              "exact": 0,
+              "recovered": 0
+            },
+            "version": {
+              "entities": 30,
+              "exact": 25,
+              "recovered": 27
+            }
+          }
+        },
+        "rendered": {
+          "overall": {
+            "rows": 300,
+            "wer": {
+              "leaderboard": {
+                "percent": 12.43,
+                "wer": 0.12433474530248724,
+                "ins": 205,
+                "del": 2817,
+                "sub": 1557,
+                "reference_words": 36828,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 4.15,
+                "wer": 0.04146248422782359,
+                "ins": 266,
+                "del": 139,
+                "sub": 1008,
+                "reference_words": 34079,
+                "recordings_scored": 300,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 1482,
+            "exact": 1131,
+            "recovered": 1237,
+            "complete_recordings": {
+              "exact": 93,
+              "recovered": 139
+            }
+          },
+          "by_domain": {
+            "contact_routing": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 10.8,
+                  "wer": 0.10797523670793882,
+                  "ins": 43,
+                  "del": 254,
+                  "sub": 296,
+                  "reference_words": 5492,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.08,
+                  "wer": 0.04081245254365983,
+                  "ins": 33,
+                  "del": 25,
+                  "sub": 157,
+                  "reference_words": 5268,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 213,
+              "exact": 156,
+              "recovered": 170,
+              "complete_recordings": {
+                "exact": 7,
+                "recovered": 16
+              }
+            },
+            "dense_mixed_stress": {
+              "rows": 20,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.73,
+                  "wer": 0.12726662189388852,
+                  "ins": 7,
+                  "del": 273,
+                  "sub": 99,
+                  "reference_words": 2978,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 2.69,
+                  "wer": 0.02691740412979351,
+                  "ins": 10,
+                  "del": 10,
+                  "sub": 53,
+                  "reference_words": 2712,
+                  "recordings_scored": 20,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 152,
+              "exact": 137,
+              "recovered": 145,
+              "complete_recordings": {
+                "exact": 9,
+                "recovered": 14
+              }
+            },
+            "education_workplace": {
+              "rows": 25,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.3,
+                  "wer": 0.12301313061506565,
+                  "ins": 6,
+                  "del": 195,
+                  "sub": 155,
+                  "reference_words": 2894,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.69,
+                  "wer": 0.04689807976366322,
+                  "ins": 11,
+                  "del": 12,
+                  "sub": 104,
+                  "reference_words": 2708,
+                  "recordings_scored": 25,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 119,
+              "exact": 91,
+              "recovered": 105,
+              "complete_recordings": {
+                "exact": 6,
+                "recovered": 14
+              }
+            },
+            "finance_billing": {
+              "rows": 40,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.98,
+                  "wer": 0.09975987775594848,
+                  "ins": 23,
+                  "del": 275,
+                  "sub": 159,
+                  "reference_words": 4581,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.41,
+                  "wer": 0.04412447747329308,
+                  "ins": 39,
+                  "del": 22,
+                  "sub": 129,
+                  "reference_words": 4306,
+                  "recordings_scored": 40,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 190,
+              "exact": 146,
+              "recovered": 154,
+              "complete_recordings": {
+                "exact": 13,
+                "recovered": 14
+              }
+            },
+            "healthcare_admin": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 7.52,
+                  "wer": 0.075235909206835,
+                  "ins": 18,
+                  "del": 137,
+                  "sub": 140,
+                  "reference_words": 3921,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 2.8,
+                  "wer": 0.02796096016882089,
+                  "ins": 28,
+                  "del": 12,
+                  "sub": 66,
+                  "reference_words": 3791,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 146,
+              "recovered": 154,
+              "complete_recordings": {
+                "exact": 18,
+                "recovered": 25
+              }
+            },
+            "legal_insurance_government": {
+              "rows": 35,
+              "wer": {
+                "leaderboard": {
+                  "percent": 9.23,
+                  "wer": 0.09233136701718389,
+                  "ins": 72,
+                  "del": 146,
+                  "sub": 142,
+                  "reference_words": 3899,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.16,
+                  "wer": 0.04158890962410024,
+                  "ins": 70,
+                  "del": 6,
+                  "sub": 80,
+                  "reference_words": 3751,
+                  "recordings_scored": 35,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 167,
+              "exact": 150,
+              "recovered": 158,
+              "complete_recordings": {
+                "exact": 26,
+                "recovered": 29
+              }
+            },
+            "retail_logistics_order": {
+              "rows": 45,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.19,
+                  "wer": 0.1218989826878458,
+                  "ins": 25,
+                  "del": 437,
+                  "sub": 221,
+                  "reference_words": 5603,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 3.94,
+                  "wer": 0.03943338437978561,
+                  "ins": 15,
+                  "del": 29,
+                  "sub": 162,
+                  "reference_words": 5224,
+                  "recordings_scored": 45,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 214,
+              "exact": 148,
+              "recovered": 173,
+              "complete_recordings": {
+                "exact": 7,
+                "recovered": 16
+              }
+            },
+            "technical_it_dev": {
+              "rows": 55,
+              "wer": {
+                "leaderboard": {
+                  "percent": 19.52,
+                  "wer": 0.19517426273458446,
+                  "ins": 11,
+                  "del": 1100,
+                  "sub": 345,
+                  "reference_words": 7460,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 5.38,
+                  "wer": 0.05380598195917075,
+                  "ins": 60,
+                  "del": 23,
+                  "sub": 257,
+                  "reference_words": 6319,
+                  "recordings_scored": 55,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 260,
+              "exact": 157,
+              "recovered": 178,
+              "complete_recordings": {
+                "exact": 7,
+                "recovered": 11
+              }
+            }
+          },
+          "by_part": {
+            "dev": {
+              "rows": 91,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.91,
+                  "wer": 0.1290643063583815,
+                  "ins": 49,
+                  "del": 860,
+                  "sub": 520,
+                  "reference_words": 11072,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.47,
+                  "wer": 0.04471346285267988,
+                  "ins": 62,
+                  "del": 43,
+                  "sub": 353,
+                  "reference_words": 10243,
+                  "recordings_scored": 91,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 440,
+              "exact": 345,
+              "recovered": 371,
+              "complete_recordings": {
+                "exact": 30,
+                "recovered": 41
+              }
+            },
+            "sealed": {
+              "rows": 209,
+              "wer": {
+                "leaderboard": {
+                  "percent": 12.23,
+                  "wer": 0.12230159962727132,
+                  "ins": 156,
+                  "del": 1957,
+                  "sub": 1037,
+                  "reference_words": 25756,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                },
+                "canonical": {
+                  "percent": 4.01,
+                  "wer": 0.04006544722268837,
+                  "ins": 204,
+                  "del": 96,
+                  "sub": 655,
+                  "reference_words": 23836,
+                  "recordings_scored": 209,
+                  "recordings_excluded": 0
+                }
+              },
+              "entities": 1042,
+              "exact": 786,
+              "recovered": 866,
+              "complete_recordings": {
+                "exact": 63,
+                "recovered": 98
+              }
+            }
+          },
+          "by_entity_type": {
+            "account_or_record_number": {
+              "entities": 65,
+              "exact": 48,
+              "recovered": 60
+            },
+            "acronym_or_initialism": {
+              "entities": 85,
+              "exact": 62,
+              "recovered": 73
+            },
+            "cli_flag": {
+              "entities": 44,
+              "exact": 31,
+              "recovered": 37
+            },
+            "code_symbol": {
+              "entities": 35,
+              "exact": 24,
+              "recovered": 26
+            },
+            "command": {
+              "entities": 50,
+              "exact": 15,
+              "recovered": 27
+            },
+            "currency_amount": {
+              "entities": 75,
+              "exact": 72,
+              "recovered": 72
+            },
+            "date": {
+              "entities": 89,
+              "exact": 88,
+              "recovered": 88
+            },
+            "domain_term": {
+              "entities": 20,
+              "exact": 14,
+              "recovered": 16
+            },
+            "email_address": {
+              "entities": 65,
+              "exact": 42,
+              "recovered": 43
+            },
+            "environment_variable": {
+              "entities": 35,
+              "exact": 30,
+              "recovered": 31
+            },
+            "file_path": {
+              "entities": 51,
+              "exact": 14,
+              "recovered": 18
+            },
+            "ip_address": {
+              "entities": 25,
+              "exact": 22,
+              "recovered": 22
+            },
+            "measurement": {
+              "entities": 61,
+              "exact": 52,
+              "recovered": 58
+            },
+            "percentage": {
+              "entities": 50,
+              "exact": 40,
+              "recovered": 42
+            },
+            "person_or_team_name": {
+              "entities": 18,
+              "exact": 11,
+              "recovered": 15
+            },
+            "phone_extension": {
+              "entities": 30,
+              "exact": 27,
+              "recovered": 27
+            },
+            "phone_number": {
+              "entities": 60,
+              "exact": 56,
+              "recovered": 57
+            },
+            "plain_number": {
+              "entities": 65,
+              "exact": 49,
+              "recovered": 63
+            },
+            "port_number": {
+              "entities": 30,
+              "exact": 27,
+              "recovered": 28
+            },
+            "postal_address": {
+              "entities": 40,
+              "exact": 11,
+              "recovered": 16
+            },
+            "product_code": {
+              "entities": 90,
+              "exact": 82,
+              "recovered": 82
+            },
+            "reference_id": {
+              "entities": 150,
+              "exact": 134,
+              "recovered": 140
+            },
+            "spelled_sequence": {
+              "entities": 97,
+              "exact": 89,
+              "recovered": 95
+            },
+            "time": {
+              "entities": 60,
+              "exact": 47,
+              "recovered": 51
+            },
+            "url": {
+              "entities": 62,
+              "exact": 16,
+              "recovered": 22
+            },
+            "version": {
+              "entities": 30,
+              "exact": 28,
+              "recovered": 28
+            }
+          }
+        }
+      },
+      "dev": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 4.17,
+            "wer": 0.04172687861271676,
+            "ins": 60,
+            "del": 48,
+            "sub": 354,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 14.34,
+            "wer": 0.14341501513228547,
+            "ins": 890,
+            "del": 51,
+            "sub": 528,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 367,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 37
+        }
+      },
+      "sealed": {
+        "rows": 209,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.47,
+            "wer": 0.03467153284671533,
+            "ins": 149,
+            "del": 95,
+            "sub": 649,
+            "reference_words": 25756,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.63,
+            "wer": 0.1362644739050176,
+            "ins": 2087,
+            "del": 123,
+            "sub": 1038,
+            "reference_words": 23836,
+            "recordings_scored": 209,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1042,
+        "exact": 91,
+        "recovered": 862,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 96
+        }
+      },
+      "all": {
+        "rows": 300,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.68,
+            "wer": 0.036792657760399694,
+            "ins": 209,
+            "del": 143,
+            "sub": 1003,
+            "reference_words": 36828,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.84,
+            "wer": 0.13841368584758942,
+            "ins": 2977,
+            "del": 174,
+            "sub": 1566,
+            "reference_words": 34079,
+            "recordings_scored": 300,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 1482,
+        "exact": 130,
+        "recovered": 1229,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 133
+        }
+      },
+      "general": {
+        "raw": {
+          "macro_uwer": 0.06060838945313,
+          "split_uwer": {
+            "ami": 0.07226792009400705,
+            "common-voice": 0.08036189462480042,
+            "earnings22": 0.0966411314083677,
+            "fleurs": 0.047082228116710874,
+            "gigaspeech": 0.1088339222614841,
+            "jargon-tts": 0.1,
+            "ls-clean": 0.011269117252481888,
+            "ls-other": 0.03110419906687403,
+            "spgispeech": 0.0334641602974592,
+            "voxpopuli": 0.06445093195598472
+          }
+        },
+        "factory": {
+          "macro_uwer": 0.06471385528731045,
+          "split_uwer": {
+            "ami": 0.0898942420681551,
+            "common-voice": 0.08302288451303885,
+            "earnings22": 0.10430170889805539,
+            "fleurs": 0.04774535809018567,
+            "gigaspeech": 0.11118963486454653,
+            "jargon-tts": 0.1,
+            "ls-clean": 0.012878991145693587,
+            "ls-other": 0.03545878693623639,
+            "spgispeech": 0.03325759140673414,
+            "voxpopuli": 0.06467549966314844
+          }
+        },
+        "raw_gate": {
+          "clusters": 911,
+          "decision": "reject",
+          "reasons": [
+            "DELETION_HAZARD",
+            "UWER_POINT_INFERIOR",
+            "BENEFIT_POINT_MISS"
+          ],
+          "pooled_uwer_delta": 0.0048307692307692305,
+          "new_multiword_deletions": 13
+        },
+        "factory_gate": {
+          "clusters": 911,
+          "decision": "reject",
+          "reasons": [
+            "DELETION_HAZARD",
+            "UWER_POINT_INFERIOR",
+            "BENEFIT_POINT_MISS"
+          ],
+          "pooled_uwer_delta": 0.005015384615384615,
+          "new_multiword_deletions": 18
+        }
+      },
+      "noise": {
+        "nonblank_raw": 1,
+        "nonblank_final": 1,
+        "new_raw": 0,
+        "new_final": 0
+      },
+      "technical": {
+        "fresh": {
+          "hits": 23,
+          "misses": 105,
+          "miss_types": {
+            "case_only": 37,
+            "joined_split": 5,
+            "other": 63
+          },
+          "fixed": 3,
+          "lost": 6,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 128,
+          "all_targets_correct_rows": 23,
+          "uwer": 0.08555133079847908,
+          "changed_rows": 92,
+          "raw_uwer": 0.08681875792141952
+        },
+        "common": {
+          "hits": 57,
+          "misses": 135,
+          "miss_types": {
+            "case_only": 41,
+            "joined_split": 13,
+            "other": 81
+          },
+          "fixed": 18,
+          "lost": 12,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 192,
+          "all_targets_correct_rows": 57,
+          "uwer": 0.0842358604091456,
+          "changed_rows": 140,
+          "raw_uwer": 0.08543922984356198
+        },
+        "reserve": {
+          "hits": 3,
+          "misses": 12,
+          "miss_types": {
+            "case_only": 2,
+            "joined_split": 2,
+            "other": 8
+          },
+          "fixed": 1,
+          "lost": 2,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 15,
+          "all_targets_correct_rows": 3,
+          "uwer": 0.09569377990430622,
+          "changed_rows": 13,
+          "raw_uwer": 0.09569377990430622
+        },
+        "search": {
+          "hits": 34,
+          "misses": 94,
+          "miss_types": {
+            "case_only": 34,
+            "joined_split": 14,
+            "other": 46
+          },
+          "fixed": 6,
+          "lost": 8,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 128,
+          "all_targets_correct_rows": 34,
+          "uwer": 0.07277777777777777,
+          "changed_rows": 91,
+          "raw_uwer": 0.07388888888888889
+        },
+        "rescore": {
+          "hits": 18,
+          "misses": 51,
+          "miss_types": {
+            "case_only": 20,
+            "joined_split": 5,
+            "other": 26
+          },
+          "fixed": 4,
+          "lost": 11,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 69,
+          "all_targets_correct_rows": 18,
+          "uwer": 0.05525846702317291,
+          "changed_rows": 53,
+          "raw_uwer": 0.05525846702317291
+        },
+        "transfer": {
+          "hits": 11,
+          "misses": 27,
+          "miss_types": {
+            "case_only": 10,
+            "joined_split": 1,
+            "other": 16
+          },
+          "fixed": 4,
+          "lost": 1,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 38,
+          "all_targets_correct_rows": 11,
+          "uwer": 0.06679389312977099,
+          "changed_rows": 26,
+          "raw_uwer": 0.06679389312977099
+        },
+        "speakers": {
+          "hits": 0,
+          "misses": 85,
+          "miss_types": {
+            "case_only": 51,
+            "joined_split": 4,
+            "other": 30
+          },
+          "fixed": 0,
+          "lost": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "by_split": {
+            "general": {
+              "opportunities": 52,
+              "hits": 0,
+              "misses": 52,
+              "miss_rate": 1.0,
+              "misses_by_kind": {
+                "case_only": 31,
+                "joined_split": 4,
+                "other": 17
+              }
+            },
+            "tech-product": {
+              "opportunities": 16,
+              "hits": 0,
+              "misses": 16,
+              "miss_rate": 1.0,
+              "misses_by_kind": {
+                "case_only": 11,
+                "joined_split": 0,
+                "other": 5
+              }
+            },
+            "technical": {
+              "opportunities": 17,
+              "hits": 0,
+              "misses": 17,
+              "miss_rate": 1.0,
+              "misses_by_kind": {
+                "case_only": 9,
+                "joined_split": 0,
+                "other": 8
+              }
+            }
+          },
+          "positive_rows": 82,
+          "all_targets_correct_rows": 0,
+          "uwer": 0.11805555555555555,
+          "changed_rows": 47,
+          "raw_uwer": 0.11921296296296297
+        },
+        "news": {
+          "hits": 33,
+          "misses": 29,
+          "miss_types": {
+            "case_only": 7,
+            "joined_split": 6,
+            "other": 16
+          },
+          "fixed": 2,
+          "lost": 2,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "positive_rows": 12,
+          "all_targets_correct_rows": 1,
+          "uwer": 0.07386363636363637,
+          "changed_rows": 11,
+          "raw_uwer": 0.07386363636363637
+        }
+      },
+      "controls": {
+        "controls": {
+          "hits": 10,
+          "misses": 22,
+          "miss_types": {
+            "case_only": 11,
+            "joined_split": 0,
+            "other": 11
+          },
+          "fixed": 1,
+          "lost": 1,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "forbidden_by_role": {
+            "negative_only": {
+              "opportunities": 31,
+              "hits": 0,
+              "rows_with_hit": 0
+            },
+            "positive": {
+              "opportunities": 1,
+              "hits": 0,
+              "rows_with_hit": 0
+            }
+          },
+          "positive_rows": 32,
+          "all_targets_correct_rows": 10,
+          "uwer": 0.045871559633027525,
+          "changed_rows": 17,
+          "raw_uwer": 0.05321100917431193
+        },
+        "syntax": {
+          "hits": 4,
+          "misses": 32,
+          "miss_types": {
+            "case_only": 2,
+            "joined_split": 2,
+            "other": 28
+          },
+          "fixed": 0,
+          "lost": 2,
+          "new_forbidden": 1,
+          "forbidden": 23,
+          "forbidden_by_role": {
+            "negative_only": {
+              "opportunities": 100,
+              "hits": 23,
+              "rows_with_hit": 23
+            },
+            "positive": {
+              "opportunities": 0,
+              "hits": 0,
+              "rows_with_hit": 0
+            }
+          },
+          "positive_rows": 36,
+          "all_targets_correct_rows": 4,
+          "uwer": 0.14601769911504425,
+          "changed_rows": 36,
+          "raw_uwer": 0.1902654867256637
+        }
+      },
+      "latency_ms": {
+        "p50": 21.512,
+        "p95": 23.998
+      }
+    }
+  },
+  "decision": {
+    "gates": {
+      "sealed_wer": true,
+      "sealed_entities": true,
+      "general": false,
+      "noise": true,
+      "first_use": false,
+      "controls": false,
+      "latency": true
+    },
+    "merits_native_work": false,
+    "local_state_of_the_art_estimate": false
+  }
+}

@@ -464,6 +464,10 @@ fit_env bench/agentbench/full.py train --technical "$F/train/wshort1-f.jsonl" \
 fit_env bench/agentbench/full.py decode --manifest "$D/vcb300/dev.jsonl" \
   --output "$F/runs/c1/dev.jsonl" --run "$F/runs/c1" --device mps
 fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
+ab wave6 measure "$F/confirm" B
+ab wave6 measure "$F/confirm" V --model "$F/runs/c1/candidate.gguf"
+ab wave6 score "$F/confirm" V --model "$F/runs/c1/candidate.gguf" --sealed --output "$F/confirm/w6.json"
+ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
 ```
 
 - **Scripts.** `entities.py` writes instructions to an agent with random values of all 26 entity
@@ -535,6 +539,11 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   model the padded and unpadded states of twelve clips were equal bit for bit. `--max-frames N`
   sends long clips in smaller batches: eight clips of two minutes need 11 GB of tensors under that
   cap, and a run with them stopped there. Run one such job at a time, and no other GPU job beside it.
+- **Confirmation.** `wave6.py measure` decodes every cohort natively for one arm, twice: the second
+  pass is the timed one. `score` reads completed files, writes no row text and refuses a candidate's
+  `sealed` output without `--sealed`; with it, it also writes the gate decision. `explore` lists each
+  run folder's floating-point scores on `dev`, the general reference and the technical cohorts, and
+  the configurations that left no text to score, by their note.
 
 ## Adding a tier
 
@@ -1635,3 +1644,77 @@ read 5.55%. Compare arms under one version.
   points. The evidence does not show a route to that for one on-device recognizer. Three levers
   remain worth a measurement: non-word output, names and rare words, and training toward a
   multi-model vote.
+
+## AgentBench W6: verbatim recognizer — 2026-12-19
+
+**A recognizer trained on synthetic and public speech alone writes the dictated script: 3.47%
+leaderboard WER on `sealed`, natively, where shipping Granite scores 9.59%.** It fails the general,
+first-use and control gates, so it merits no product work.
+[Protocol](../research/prereg/agentbench-w6.md) · [Commands](#w6-verbatim-recognizer) ·
+[Confirmation](../benchmarks/results/20261219-agentbench-w6.json) ·
+[Exploration](../benchmarks/results/20261219-agentbench-w6-exploration.json).
+
+The candidate `c1` trains Granite's blocks 12–15 for three epochs, 51 minutes, on 21,256 clips: 46 hours
+of synthetic dictation, 4.3 hours of synthetic and 1.6 hours of real speech that names software, and
+16.5 hours of general speech with the base's own transcript as target. Another 16.4 hours of general
+speech hold it to the base's posterior. V is its Q8_0 file, the pin's size, in the native engine with
+greedy decoding; B is shipping Granite. `sealed` was opened once, after
+[W7](../research/prereg/agentbench-w7.md) was committed.
+
+| Raw text | `dev` (440 entities) | `sealed` (1,042) | All 300 (1,482) |
+| --- | ---: | ---: | ---: |
+| B: leaderboard WER | 10.56% | 9.59% | 9.88% |
+| V: leaderboard WER | 4.17% | 3.47% | 3.68% |
+| B: word errors | 1,169 | 2,470 | 3,639 |
+| V: word errors | 462 | 893 | 1,355 |
+| B: recovered entities | 291 | 685 | 976 |
+| V: recovered entities | 367 | 862 | 1,229 |
+
+| Delivered text: raw through the W5 renderer, all 300 | WER vs canonical | Exact | Recovered |
+| --- | ---: | ---: | ---: |
+| B | 5.55% | 784 | 986 |
+| V | 4.15% | 1,131 | 1,237 |
+
+- **`sealed` WER: pass.** 3.47%, and 893 word errors against 2,470: 63.8% fewer.
+- **`sealed` entities: pass.** 862 of 1,042 recovered, 82.7% against 65.7%.
+- **General speech: fail.** Raw macro U-WER 6.06% against 5.55%, and every corpus is worse. The paired
+  gate rejects with 13 new multiword deletions. The non-speech controls are unchanged: one of 24 is
+  nonblank for both arms.
+- **First-use technical dictation: fail.** Exact misses after the factory stages rise on four of
+  eight cohorts (fresh 102 to 105, reserve 11 to 12, search 92 to 94, rescore 44 to 51), fall on two
+  (common 141 to 135, transfer 30 to 27) and stay on two. Raw U-WER rises on all eight. One new
+  forbidden form appears on the syntax controls.
+- **Latency: pass.** Warm p95 on short dictation 24.0 ms against 22.6 ms, 1.06 times; measured in the
+  reverse order, 23.1 ms against 22.7 ms. Another session loaded the host during both passes.
+
+**Endpoints.** The jargon endpoint's leaderboard half is met natively: 3.68% on all 300 recordings.
+Its cohort half is not: V's raw U-WER is 5.53% to 11.92% on the eight technical cohorts, each above
+B's. The state-of-the-art estimate is not reached: 3.68% against 3.10%, and 1,229 recovered against
+1,337. URLs (22 of 62), file paths (17 of 51), postal addresses (16 of 40) and commands (26 of 50) hold
+122 of the 253 values not recovered. General speech moves away from its endpoint.
+
+| Exploration on `dev`, floating point, greedy | WER | Recovered of 440 | General macro U-WER |
+| --- | ---: | ---: | ---: |
+| Stock checkpoint | 10.59% | 287 | 5.537% |
+| a1: 2,400 dictation clips | 4.67% | 350 | 6.600% |
+| a2: 5,200 clips with long ones, replay weight 0.95 | 5.23% | 318 | 6.027% |
+| a3: 7,200 dictation clips | 4.15% | 374 | 6.354% |
+| a4: a3 with amounts written as numerals | 4.31% | 362 | 6.308% |
+| a5: a3 and the base's transcripts of 6,000 general clips | 4.43% | 358 | 5.902% |
+| c1: screened voices, authored carriers, software names, a5's general clips | 4.16% | 366 | 6.057% |
+| c1 through prefix beam search fused with the token 4-gram | 3.72% | 377 | 5.763% |
+
+- **A plateau.** Three times the dictation, eight workplace domains of authored carrier sentences
+  and a voice screen moved `dev` WER by hundredths. Interpolation toward the base, low-rank
+  truncation and weight averages gave no variant better on both instruments; the record lists each.
+- **Where the errors are.** Words inside entity spans fall from 42% wrong to 8%; carrier words stay
+  at 4.2%, where the best published runs have 2.2%. On `dev` the candidate writes `incident slash`
+  for `incidents slash` and misreads tool names that a synthesizer mispronounced in training. It
+  writes none of the 20 capital words of the scripts: `ID` needs a token IBM never trained and comes
+  out as `I D`, which the scorer joins to a spelled identifier after it.
+- **Decoder.** The fused search removes a tenth of c1's `dev` word errors and recovers 11 more
+  entities at settings tuned on another run. It is not part of V.
+- **Limits.** `recovered` is the calibrated estimate and reads low; only the leaderboard's judge
+  gives an official entity score. The factory stages are not made for a verbatim script: V's
+  factory text scores 11.67% leaderboard WER, so V's delivered text is the renderer's. Four starts
+  of the candidate with 905 long clips stopped at the Metal memory cap; `c1` trained without them.
