@@ -38,6 +38,11 @@ def test_a_recipe_is_fixed_by_its_seed_and_always_changes_the_clip():
     assert max(channels) == 1
     used = {step for chain in chains for step, _ in chain}
     assert used == {"speed", "reverb", "noise", "lowpass", "telephone", "eq", "highpass", "clip", "codec", "level"}
+    still = [augment.recipe(f"7:clip-{n}:0", speed=False) for n in range(400)]
+    assert not any(step == "speed" for chain in still for step, _ in chain)
+    for chain, kept in zip(chains, still, strict=True):
+        rest = [step for step in chain if step[0] != "speed"]
+        assert kept == rest or (len(rest) == 1 and [step for step, _ in kept] == ["eq", "level"])
 
 
 def test_lowpass_and_highpass_keep_their_passband_and_cut_the_rest():
@@ -109,12 +114,15 @@ def test_clipping_flattens_peaks_and_level_sets_the_peak():
     assert float(np.abs(augment.levelled(tone(300), -12.0)).max()) == pytest.approx(10 ** (-12 / 20), rel=1e-5)
 
 
-@pytest.mark.parametrize("kind", sorted(augment.CODECS))
-def test_a_codec_returns_the_clip_at_its_rate_and_about_its_length(kind):
-    clean = tone(800, seconds=1.5)
-    out = augment.coded(clean, kind, 0.9)
-    assert abs(len(out) - len(clean)) <= RATE // 10
-    assert band_power(out, 700, 900) > 0.5 * band_power(out, 0, 8000)
+@pytest.mark.parametrize(("kind", "compression"), [("mp3", 0.7), ("mp3", 0.95), ("opus", 0.7), ("opus", 0.95)])
+def test_a_codec_returns_the_clip_in_its_place_and_at_its_length(kind, compression):
+    clean = 0.2 * tone(800, seconds=1.5)
+    clean[9000:9400] += 0.5 * np.random.default_rng(2).standard_normal(400).astype(np.float32)  # one burst to place
+    out = augment.coded(clean, kind, compression)
+    assert len(out) == len(clean) and out.dtype == np.float32
+    match = np.correlate(out, clean[9000:9400], mode="valid")
+    assert abs(int(np.argmax(np.abs(match))) - 9000) <= 8
+    assert band_power(out, 700, 900) > 0.2 * band_power(out, 0, 8000)
 
 
 def source(folder, name, hertz):
@@ -168,3 +176,13 @@ def test_a_run_refuses_an_existing_manifest_a_copy_as_source_and_a_repeated_id(t
         run(tmp_path, copies)
     with pytest.raises(SystemExit, match="repeat an id"):
         run(tmp_path, rows + rows)
+
+
+def test_replay_copies_keep_their_length_and_name_their_source_as_teacher(tmp_path):
+    rows = [source(tmp_path, f"clip-{n}", 400 + 100 * n) for n in range(12)]
+    copies = run(tmp_path, rows, "--replay")
+    assert len(copies) == 12
+    for copy, origin in zip(copies, rows, strict=True):
+        assert copy["teacher"] == {key: origin[key] for key in ("audio_path", "audio_bytes", "audio_sha256")}
+        assert sf.info(copy["audio_path"]).frames == sf.info(origin["audio_path"]).frames
+        assert all(step != "speed" for step, _ in copy["augment"]) and copy["audio_sha256"] != origin["audio_sha256"]

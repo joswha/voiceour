@@ -3,13 +3,14 @@
 
     $ENV python bench/agentbench/full.py map [--base-gguf PINNED.gguf] [--table TABLE.jsonl]
     $ENV python bench/agentbench/full.py train --technical FILE... --replay FILE --held-out FILE... --blocks K-15
-        --epochs N --lr X --batch B --device cpu|mps --out NEW_DIR [--head | --head-rows MAP.json
+        --epochs N --lr X --batch B --device cpu|mps|cuda --out NEW_DIR [--head | --head-rows MAP.json
         [--head-rows-bias -6] [--head-rows-late]] [--self-conditioning] [--replay-batch 2] [--kl-weight 0.2]
         [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1] [--seed 20261218]
-        [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
+        [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR [--on-disk]] [--progress 50]
+        [--resume]
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
-        [--device cpu|mps] [--batch 8] [--threads 4] [--half] [--lattice NEW_DIR [--top 24]]
+        [--device cpu|mps|cuda] [--batch 8] [--threads 4] [--half] [--lattice NEW_DIR [--top 24]]
 
 $ENV is `train.py`'s, from the repository root, after `train.py fetch`. PINNED.gguf is the README's pinned Q8_0 file
 and is only read; `map` defaults to the app cache's copy.
@@ -58,7 +59,10 @@ and widens it on use; a replay clip also keeps the base's final hidden state, 18
 keeps both on disk for later runs, one file per clip under a folder for the block, type, device, IBM's files and
 this code's version of the computation. An entry is used only if it was written under that key and this clip's
 audio digest and holds the frame counts the clip's length implies and the bytes whose digest it recorded; anything
-else is computed again and written whole. Every clip's audio is still checked against its manifest row.
+else is computed again and written whole. Every clip's audio is still checked against its manifest row. `--on-disk`
+leaves the cached tensors in those files and reads a clip's at each use, so a run's memory no longer grows with its
+hours of audio: the start-up pass verifies every entry once, and a later read refuses an entry that is gone or holds
+another shape or type.
 
 A step forwards a zero-padded batch of `--batch` technical clips and then one of `--replay-batch` replay clips, each
 with a mask of real frames: Hugging Face's blocks keep padded frames out of every real frame's attention and
@@ -70,9 +74,17 @@ must also give back its cached base posterior in training's batches. The base lo
 from those batches too. The objective is (1 - kl_weight) x CTC negative log-likelihood per technical target token +
 kl_weight x KL(base || new) per replay frame, base being the checkpoint's posterior on that clip. A
 `--replay-temperature` below 1 divides the base's logits by it in that term, so training holds the base's choice in
-each frame with a margin; the start-up check and every reported KL keep the untouched posterior. CTC always runs on
-the CPU, over the whole vocabulary, because MPS has no CTC kernel. AdamW, linear warmup then linear decay, gradient
-norm clipping. A non-finite loss or gradient refuses.
+each frame with a margin; the start-up check and every reported KL keep the untouched posterior. CTC runs over the
+whole vocabulary, on the CPU unless the device is CUDA: MPS has no CTC kernel. AdamW, linear warmup then linear
+decay, gradient norm clipping. A non-finite loss or gradient refuses.
+
+A replay row may name a `teacher`: an object with the `audio_path`, `audio_bytes` and `audio_sha256` of another
+clip. Such a row is a changed copy of that clip, as `augment.py --replay` writes them: the row's own audio gives the
+block input, and the base's posterior on the teacher's audio is what the new model is held to. So the model learns
+to read a noisy, band-limited or coded recording as the base reads the clean one, from speech that needs no label.
+The two clips must give the same number of frames, and a teacher whose audio is held out refuses. A taught clip is
+away from its teacher's posterior before any step, so the start-up check of the replay cache reads the plain clips
+only; the record counts the taught clips and gives their KL before training as `taught_kl_per_frame`.
 
 On MPS, `train` and `decode` hold memory in three ways. They cap the Metal allocator at 0.3 of the memory macOS
 recommends for it, with a soft limit at 0.2, unless PYTORCH_MPS_HIGH_WATERMARK_RATIO or PYTORCH_MPS_LOW_WATERMARK_RATIO
@@ -80,6 +92,10 @@ is set. They free its idle buffers after every clip and batch. And they pad ever
 multiple of FRAME_STEP final frames: the backend compiles and keeps a graph for every tensor shape, 8 MB a length
 for four blocks and outside every limit, and clips come in thousands of lengths. Unrounded, one decode of 4,000
 clips took over 100 GB and stopped the machine. The start-up recheck alone runs its few clips unpadded.
+
+On CUDA none of the three applies: the allocator keeps no graph per shape, so a batch is padded to its longest clip
+only, as on the CPU. CTC runs on the card, and the start-up recheck holds it to the CPU's value clip by clip. A
+device's disk cache is its own, and a run's record names the CUDA version and the card.
 
 Batches are cut once from each kind's clips sorted by cached frame count, so a batch pads little. `--max-frames N`
 also closes a batch before its clips times its longest clip's frames would pass N, so long clips ride in smaller
@@ -172,6 +188,7 @@ BYPASS = "encoder.out_mid.weight"  # one column per token; HEAD_WEIGHT and HEAD_
 BATCH_TOLERANCE = 1e-3
 COMPARE_BYTES = 1 << 26
 PROGRESS_STEPS, PROGRESS_CLIPS = 50, 500  # between progress lines while training and while caching
+DEVICES = ("cpu", "mps", "cuda")
 METAL_SHARES = (0.2, 0.3)  # the Metal allocator's soft and hard limits, of the memory macOS recommends for it
 FRAME_STEP = 16  # final-rate frames to whose multiple a clip or batch is padded on MPS
 HEAD_ROWS_BIAS = -6.0  # a head-rows target's bias starts this far under its source's: exp(-6) of its probability
@@ -709,7 +726,7 @@ def clip_hidden(encoder, state, first, device, step=1):
     import torch
 
     frames = state.shape[1]
-    state = widen(state, step).to(device, torch.float32)
+    state = widen(held(state), step).to(device, torch.float32)
     mask = torch.arange(state.shape[1], device=device)[None, :] < frames
     hidden, mask = blocks(encoder, state, mask, first, len(encoder.layers))
     return hidden[:, : int(mask.sum())]
@@ -724,7 +741,8 @@ def collate(states, device, step=1, frames=0):
     import torch
 
     counts = torch.tensor([state.shape[1] for state in states], device=device)
-    batch = widen(torch.nn.utils.rnn.pad_sequence([state[0] for state in states], batch_first=True), step, frames)
+    clips = [held(state)[0] for state in states]
+    batch = widen(torch.nn.utils.rnn.pad_sequence(clips, batch_first=True), step, frames)
     return batch.to(device, torch.float32), torch.arange(batch.shape[1], device=device)[None, :] < counts[:, None]
 
 
@@ -750,14 +768,17 @@ def base_posteriors(base_head, hidden, device, temperature=1.0, frames=0):
 def ctc_sums(log_probs, frames, targets, blank):
     """Each clip's summed CTC negative log-likelihood over its first `frames` of padded (B, T, V) log-probabilities.
 
-    The loss runs on the CPU because MPS has no CTC kernel; the gradient returns through the copy. Every column goes:
-    PyTorch's CTC gradient is right only under a softmax over all the classes it is given.
+    The loss runs where the batch is on CUDA, and otherwise on the CPU: MPS has no CTC kernel, and there the
+    gradient returns through the copy. Every column goes: PyTorch's CTC gradient is right only under a softmax over
+    all the classes it is given.
     """
     import torch
 
+    place = log_probs.device if log_probs.device.type == "cuda" else torch.device("cpu")
     return torch.nn.functional.ctc_loss(
-        log_probs.transpose(0, 1).cpu(), torch.tensor(list(chain.from_iterable(targets))), frames.cpu(),
-        torch.tensor([len(ids) for ids in targets]), blank=blank, reduction="none", zero_infinity=False)
+        log_probs.transpose(0, 1).to(place), torch.tensor(list(chain.from_iterable(targets)), device=place),
+        frames.to(place), torch.tensor([len(ids) for ids in targets], device=place), blank=blank, reduction="none",
+        zero_infinity=False)
 
 
 def kl_sums(log_probs, mask, base):
@@ -829,15 +850,18 @@ def fit(encoder, base_head, parameters, technical, replay, settings, state_path,
             for group in optimizer.param_groups:
                 group["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
-            clips = [technical[i] for i in technical_batch]
-            tokens = sum(len(ids) for ids, _, _ in clips)
-            nll = descend(technical_nll(encoder, clips, first, blank, device), (1 - kl_weight) / tokens)
+            spoken = [technical[i] for i in technical_batch]
+            tokens = sum(len(ids) for ids, _, _ in spoken)
+            nll = descend(technical_nll(encoder, spoken, first, blank, device), (1 - kl_weight) / tokens)
             clips = [replay[i] for i in replay_batch]
             kl_frames = sum(hidden.shape[1] for _, hidden, _ in clips)
             kl = descend(replay_kl(encoder, base_head, clips, first, device, temperature), kl_weight / kl_frames)
             norm = torch.nn.utils.clip_grad_norm_(values, settings["max_grad_norm"]).item()
             if not all(map(math.isfinite, (nll, kl, norm))):
-                raise Refused(f"epoch {epoch + 1}, step {n + 1}: the loss or its gradient is not finite")
+                raise Refused(
+                    f"epoch {epoch + 1}, step {n + 1}: the loss or its gradient is not finite: CTC {nll}, KL {kl}, "
+                    f"gradient norm {norm}; technical clips {[entry['id'] for _, _, entry in spoken]}, "
+                    f"replay clips {[entry['id'] for _, _, entry in clips]}")
             optimizer.step()
             release(device)
             step = {"nll": nll, "kl": kl, "tokens": tokens, "frames": kl_frames,
@@ -942,6 +966,8 @@ def device_for(name, threads):
 
     if name == "mps" and not torch.backends.mps.is_available():
         raise Refused("this machine offers no MPS device")
+    if name == "cuda" and not torch.cuda.is_available():
+        raise Refused("this machine offers no CUDA device")
     torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(name == "cpu")
@@ -955,6 +981,13 @@ def release(device):
 
     if str(device) == "mps":
         torch.mps.empty_cache()
+
+
+def accelerator(name):
+    """What a record tells of the card a CUDA run used: the CUDA version and the card's name. Nothing elsewhere."""
+    import torch
+
+    return {"cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0)} if name == "cuda" else {}
 
 
 def load(device):
@@ -1019,6 +1052,34 @@ def cache_read(path, key, wanted):
     return tensors
 
 
+class OnDisk:
+    """A cached tensor left in its disk entry: its shape, type and size now, its values when `held` reads them."""
+
+    def __init__(self, path, name, shape, dtype):
+        self.path, self.name, self.shape, self.dtype = path, name, tuple(shape), dtype
+
+    @property
+    def nbytes(self):
+        return math.prod(self.shape) * self.dtype.itemsize
+
+
+def held(tensor):
+    """`tensor` itself, or its values from the disk entry where `--on-disk` left them. The run verified the entry's
+    bytes when it cached the clip; here an entry that is gone, torn or of another shape or type refuses."""
+    if not isinstance(tensor, OnDisk):
+        return tensor
+    from safetensors import SafetensorError, safe_open
+
+    try:
+        with safe_open(tensor.path, framework="pt") as entry:
+            value = entry.get_tensor(tensor.name)
+    except (FileNotFoundError, SafetensorError) as error:
+        raise Refused(f"{tensor.path} went missing or tore during the run: {error}") from None
+    if (tuple(value.shape), value.dtype) != (tensor.shape, tensor.dtype):
+        raise Refused(f"{tensor.path} changed during the run")
+    return value
+
+
 def cache_write(path, key, tensors):
     """Publish the disk entry at `path` whole: a reader sees the previous file or all of the new one."""
     from safetensors.torch import save_file
@@ -1047,8 +1108,8 @@ def clip_tensors(encoder, features, first, kind, with_hidden, device, slot=None)
             wanted["hidden"] = ((1, leaving, encoder.config.hidden_size), torch.float32)
         tensors = cache_read(path, key, wanted)
     hit = tensors is not None and len(tensors) == 1 + with_hidden
-    if tensors is None:
-        tensors = {"state": block_input(encoder, features(), first, stride(encoder, 0, device)).to("cpu", kind)}
+    if tensors is None:  # cast on the CPU: an MPS tensor cast as it crosses can arrive with other values
+        tensors = {"state": block_input(encoder, features(), first, stride(encoder, 0, device)).cpu().to(kind)}
     if with_hidden and "hidden" not in tensors:
         tensors["hidden"] = clip_hidden(
             encoder, tensors["state"], first, device, stride(encoder, first, device)).cpu()
@@ -1078,7 +1139,8 @@ def recheck(model, processor, clips, rows, first, blank, kind, device):
         logits = encoder.out(clip_hidden(encoder, exact, first, device))
         kept = encoder.out(clip_hidden(encoder, state, first, device))
         found = {"split_forward": (logits - model(input_features=features).logits).abs().max(),
-                 "cache": (exact.to("cpu", kind).float() - state.float()).abs().max() / exact.abs().max().cpu(),
+                 "cache": (exact.cpu().to(kind).float() - held(state).float()).abs().max()
+                          / exact.abs().max().cpu(),
                  "cache_rounding": (kept - logits).abs().max()}
         for name, value in found.items():
             worst[name] = max(worst[name], value.item())
@@ -1087,6 +1149,24 @@ def recheck(model, processor, clips, rows, first, blank, kind, device):
     worst["padding"] = max(abs(nll / len(ids) - value)
                            for (ids, _, _), nll, value in zip(clips, together, alone, strict=True))
     return dict(worst)
+
+
+def teachers(replay_rows, held_out_lines):
+    """How many replay rows name a `teacher`. One that is malformed, or whose audio a held-out row has, refuses."""
+    apart = {json.loads(line)["audio_sha256"] for line in held_out_lines if line.strip()}
+    count = 0
+    for row in replay_rows:
+        if (teacher := row.get("teacher")) is None:
+            continue
+        shaped = (isinstance(teacher, dict) and isinstance(teacher.get("audio_path"), str)
+                  and type(teacher.get("audio_bytes")) is int and isinstance(teacher.get("audio_sha256"), str)
+                  and re.fullmatch("[0-9a-f]{64}", teacher["audio_sha256"]))
+        if not shaped:
+            raise Refused(f"replay row {row['id']!r}: a teacher needs audio_path, audio_bytes and audio_sha256")
+        if teacher["audio_sha256"] in apart:
+            raise Refused(f"replay row {row['id']!r}: its teacher's audio is held out")
+        count += 1
+    return count
 
 
 def run(args):
@@ -1107,6 +1187,8 @@ def run(args):
                       "either way, and the rows learn from both uses of the projection")
     if args.max_frames and args.no_bucket:
         raise Refused("--max-frames cuts bucketed batches: it does not go with --no-bucket")
+    if args.on_disk and not args.cache_dir:
+        raise Refused("--on-disk leaves the cached tensors in --cache-dir's files: name that directory")
     device = device_for(args.device, args.threads)
     torch.manual_seed(args.seed)
     started = time.perf_counter()
@@ -1115,6 +1197,7 @@ def run(args):
     technical_rows, replay_rows, held_out = inputs(
         [line for path in args.technical for line in lines[path]], lines[args.replay],
         [line for path in args.held_out for line in lines[path]])
+    taught_rows = teachers(replay_rows, [line for path in args.held_out for line in lines[path]])
     processor, model = load(device)
     encoder, tokenizer, blank = model.encoder, processor.tokenizer, model.config.pad_token_id
     special = {blank, *tokenizer.all_special_ids}
@@ -1167,7 +1250,24 @@ def run(args):
         disk["hits" if hit else "misses"] += 1
         if not hit:
             release(device)
+        if args.on_disk:  # the entry holds them now, verified or just written: keep only where and what
+            return {name: OnDisk(slot[0], name, value.shape, value.dtype) for name, value in tensors.items()}
         return tensors
+
+    def replayed(row, entry):
+        """A replay clip's block input and the base's final hidden state for it. A row with a `teacher` takes the
+        hidden state from the teacher's audio: the clean clip that a changed copy must still be read as."""
+        if "teacher" not in row:
+            return cache(row, entry, True)
+        own = cache(row, entry, False)
+        clean = own and cache({**row["teacher"], "id": row["id"]}, entry, True)
+        if not clean:
+            return None
+        if clean["hidden"].shape[1] != own["state"].shape[1] >> sum(layer >= first for layer in layers):
+            entry.update(status="skipped", reason="teacher: its clip has another number of frames")
+            return None
+        entry["taught"] = True
+        return {"state": own["state"], "hidden": clean["hidden"]}
 
     report, technical, replay = [], [], []
     with torch.no_grad():  # not inference_mode: the cached states feed autograd later
@@ -1213,7 +1313,7 @@ def run(args):
             report.append(entry)
             if len(replay) == args.replay_batch * steps:
                 entry["status"] = "unused"
-            elif (cached := cache(row, entry, True)) is not None:
+            elif (cached := replayed(row, entry)) is not None:
                 entry.update(status="replayed", frames=cached["hidden"].shape[1])
                 replay.append((cached["state"], cached["hidden"], entry))
         if not replay:
@@ -1221,13 +1321,21 @@ def run(args):
         kl = replay_losses(encoder, base_head, replay, settings, device)
     for (_, hidden, entry), value in zip(replay, kl, strict=True):
         entry["base_kl_per_frame"] = value / hidden.shape[1]
-    found["base_kl"] = max(abs(entry["base_kl_per_frame"]) for _, _, entry in replay)
+        if not math.isfinite(value):  # a maximum would pass over it
+            raise Refused(f"replay row {entry['id']!r}: its cached tensors give no finite KL divergence")
+    # A taught clip starts away from its teacher's posterior by design: only the plain clips prove the cache.
+    found["base_kl"] = max((abs(entry["base_kl_per_frame"]) for _, _, entry in replay if "taught" not in entry),
+                           default=0.0)
     if not max(found["padding"], found["base_kl"]) <= BATCH_TOLERANCE:
         raise Refused(f"padded batches do not reproduce the unpadded clips, or cached tensors are stale: {found}")
     base_loss = {
         "ctc_per_token": sum(entry["base_nll_per_token"] * len(ids) for ids, _, entry in technical)
                          / sum(len(ids) for ids, _, _ in technical),
         "kl_per_frame": sum(kl) / sum(hidden.shape[1] for _, hidden, _ in replay)}
+    if taught_rows:
+        taught = [(value, hidden.shape[1]) for (_, hidden, entry), value in zip(replay, kl, strict=True)
+                  if "taught" in entry]
+        base_loss["taught_kl_per_frame"] = sum(value for value, _ in taught) / max(sum(n for _, n in taught), 1)
     cached_at = time.perf_counter()
     print(f"cached block {first}'s input for {len(technical)} of {len(technical_rows)} technical and {len(replay)} "
           f"of {len(replay_rows)} replay clips in {cached_at - started:.0f}s, {disk['hits']} of them off the disk",
@@ -1293,12 +1401,13 @@ def run(args):
                  "technical": {"train": len(technical_rows), "trained": len(technical),
                                "skipped": skipped("technical")},
                  "replay": {"train": len(replay_rows), "replayed": len(replay), "draws": args.replay_batch * steps,
+                            "taught": sum("taught" in entry for _, _, entry in replay),
                             "unused": sum(entry["status"] == "unused" for entry in report),
                             "skipped": skipped("replay")}},
         "checkpoint": {"repo": IBM_REPO, "revision": IBM_REVISION, "sha256": CHECKPOINT_SHA256},
         "script_sha256": file_sha256(__file__),
         "environment": {"python": platform.python_version(), "platform": platform.platform(),
-                        "threads": args.threads,
+                        "threads": args.threads, **accelerator(args.device),
                         **{name: os.environ.get(name) for name in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")},
                         **{name: version(name) for name in ("torch", "transformers", "numpy", "gguf", "safetensors")}},
         "settings": {**settings,
@@ -1322,7 +1431,7 @@ def run(args):
         "padded_batch": {"technical_clips_rechecked": len(sample),
                          "max_abs_nll_per_token_difference": found["padding"],
                          "max_base_kl_per_frame": found["base_kl"]},
-        "cache": {"dtype": "float16" if args.half_cache else "float32",
+        "cache": {"dtype": "float16" if args.half_cache else "float32", "on_disk": args.on_disk,
                   "bytes": sum(state.nbytes for _, state, _ in technical)
                            + sum(state.nbytes + hidden.nbytes for state, hidden, _ in replay),
                   "max_abs_logit_difference_from_exact": found["cache_rounding"],
@@ -1500,6 +1609,9 @@ def main(argv=None):
                                help="keep every clip's cached tensors in this directory and reuse them in later runs: "
                                     "per hour of audio at K=8, 184 MB of block inputs, or 92 MB with --half-cache, "
                                     "and for replay clips 184 MB of hidden states")
+    train_command.add_argument("--on-disk", action="store_true",
+                               help="with --cache-dir: leave the cached tensors in its files and read a clip's at "
+                                    "each use, so memory does not grow with the hours of audio")
     train_command.add_argument("--progress", type=positive, default=PROGRESS_STEPS,
                                help="steps between progress lines: loss, KL, learning rate and clips per second")
     train_command.add_argument("--kl-weight", type=fraction, default=0.2, help="weight of the replay KL")
@@ -1509,7 +1621,7 @@ def main(argv=None):
     train_command.add_argument("--weight-decay", type=float, default=0.0)
     train_command.add_argument("--max-grad-norm", type=float, default=1.0)
     train_command.add_argument("--seed", type=int, default=20261218)
-    train_command.add_argument("--device", choices=("cpu", "mps"), default="cpu")
+    train_command.add_argument("--device", choices=DEVICES, default="cpu")
     train_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
     train_command.add_argument("--resume", action="store_true", help="continue the run in --out from its state.pt")
     train_command.add_argument("--out", type=Path, required=True, help="run directory; new or empty unless --resume")
@@ -1523,7 +1635,7 @@ def main(argv=None):
     weights.add_argument("--run", type=Path, help="a complete `full.py train` run directory")
     weights.add_argument("--stock", action="store_true", help="IBM's checkpoint as it is")
     decode_command.add_argument("--batch", type=positive, default=8, help="clips per padded batch")
-    decode_command.add_argument("--device", choices=("cpu", "mps"), default="cpu")
+    decode_command.add_argument("--device", choices=DEVICES, default="cpu")
     decode_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
     decode_command.add_argument("--half", action="store_true",
                                 help="run the model in float16; the text can differ from float32's")

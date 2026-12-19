@@ -517,7 +517,9 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   says the same words through a drawn chain of changes: speed, a room, steady noise, a low-pass, the
   telephone band or an equalizer, a high-pass, clipping, an MP3 or Opus codec, and a level. The
   chain is fixed by `--seed`, the row's id and the copy's number, and each output row names its
-  source and its chain. It runs no recognizer and never takes a held-out manifest.
+  source and its chain. It runs no recognizer and never takes a held-out manifest. `--replay` writes
+  copies for the replay side instead: no speed change, so a copy keeps its source's timing sample
+  for sample, and each row names its source's audio as `teacher`.
 
   ```sh
   uv --no-config run --project bench --with soxr==1.0.0 python bench/agentbench/augment.py \
@@ -543,19 +545,27 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
 - **Training.** `full.py map` regenerates all 520 tensors of the pinned GGUF from IBM's checkpoint
   and compares bytes. `train` trains blocks K–15 and leaves the rest frozen: CTC on the
   `--technical` rows, and on the `--replay` rows the KL divergence from the base's posterior.
-  `--replay-temperature` sharpens that posterior. `--cache-dir` keeps each clip's input to block K on
-  disk for later runs. Held-out manifests are read only for identity: a training clip that shares
-  an audio digest with one refuses. `decode` writes the floating-point model's greedy text, for
-  exploration, and with `--lattice` the 24 most probable tokens of every frame. `export` writes a
-  Q8_0 GGUF that differs from the pin only in the trained tensors; only that file is measured
-  natively.
+  `--replay-temperature` sharpens that posterior. A replay row that names a `teacher` is a changed
+  copy of that clip: its own audio is the input, and the base's posterior on the clean clip is the
+  target. `--cache-dir` keeps each clip's input to block K on disk for later runs, and `--on-disk`
+  leaves it there while training, so memory does not grow with the hours of audio: a run over
+  61,000 clips held 3 GB beside 24 GB of cache files. `--device` is `cpu`, `mps` or `cuda`; on CUDA
+  the stock checkpoint decodes all 3,337 open clips to the text it gives on MPS. Held-out manifests
+  are read only for identity: a training clip that shares an audio digest with one refuses. `decode`
+  writes the floating-point model's greedy text, for exploration, and with `--lattice` the 24 most
+  probable tokens of every frame. `export` writes a Q8_0 GGUF that differs from the pin only in the
+  trained tensors; only that file is measured natively.
 - **Fused decoding.** `beam.py decode` searches such a lattice by CTC prefix beam search, alone or
   fused with a 4-gram over the recognizer's own 16,384 tokens. `build-lm` builds that model, 186 MB,
   from a pinned partition of the English Wikipedia and from generated dictation text of seeds no
   training run uses; it leaves out every line that shares text with a `dev` script or a reference
-  of the general screen, and never reads `sealed`. `tune` picks the model weight and the word and
-  token bonuses on one half of an instrument and scores the other half. This is a Python decoder
-  over the floating-point model: no number from it is the native engine's.
+  of the general screen, and never reads `sealed`. `--mix routes` draws half of the dictation items
+  with folders and routes in the plural as often as not and with host labels of the carrier files'
+  words, as `tokens-routes.npz`, 188 MB: the other mixes hold every folder and route in the
+  singular, and a search fused with them prefers `incident slash` to `incidents slash`. `tune` picks
+  the model weight and the word and token bonuses on one half of an instrument and scores the other
+  half. This is a Python decoder over the floating-point model: no number from it is the native
+  engine's.
 - **Untrained tokens.** IBM's checkpoint never trained about 3,300 of the 16,384 rows of the tied
   CTC projection. Among them is every capital letter that continues a word, except `C`, and the
   spelled `Q`. So the recognizer cannot write `API`, `MongoDB` or `GitHub`, whatever its blocks
@@ -573,6 +583,9 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   model the padded and unpadded states of twelve clips were equal bit for bit. `--max-frames N`
   sends long clips in smaller batches: eight clips of two minutes need 11 GB of tensors under that
   cap, and a run with them stopped there. Run one such job at a time, and no other GPU job beside it.
+  `full.py` moves a block input to the CPU before it narrows it to float16: on PyTorch 2.11.0 a
+  slice of a 64 KiB Metal tensor that is narrowed as it crosses arrives with other values in most
+  attempts, and a clip under 16 final frames is such a slice.
   A synthesis worker is not small either. On dictation clips with the three voice models a worker
   held 2.3 GB after two minutes, 3.4 GB after fourteen and 4.2 GB after 45; the cause is not found.
   Replaced after 48 clips, eight workers peak at 18.6 GB together. Twenty workers that were never
@@ -584,9 +597,10 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   run folder's floating-point scores on `dev`, the general reference and the technical cohorts, and
   the configurations that left no text to score, by their note. `score` also scores the renderer's
   text on general speech and on the non-speech controls. Its decision follows the protocol's wording
-  for general speech and reports the not-inferior reading beside it. `wave7.py` holds two conditions
+  for general speech and reports the not-inferior reading beside it. `wave7.py` holds three conditions
   of the W7 protocol that this decision does not check, as functions that no command calls yet: the
-  size of the recognizer and the language model, and the interval of `sealed` against `dev`.
+  size of the recognizer and the language model, the interval of `sealed` against `dev`, and the one
+  decoder setting that serves all audio, from the `tune` reports of `dev` and of general speech.
 
 ## Adding a tier
 

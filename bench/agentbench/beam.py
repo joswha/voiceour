@@ -2,7 +2,7 @@
 """Decode dumped CTC posteriors by prefix beam search, alone or fused with a token n-gram language model.
 
     uv --no-config run --project bench --with tokenizers==1.0.0 python bench/agentbench/beam.py build-lm
-        [--mix base|wide] [--output LM.npz] [--order 4] [--cutoffs 1 2 3 3] [--jobs 4]
+        [--mix base|wide|routes] [--output LM.npz] [--order 4] [--cutoffs 1 2 3 3] [--jobs 4]
     uv --no-config run --project bench python bench/agentbench/beam.py decode --lattice DIR --manifest FILE
         --output OUT.jsonl [--lm FILE] [--alpha A] [--beta B] [--gamma G] [--beam N] [--floor F] [--jobs J]
     uv --no-config run --project bench python bench/agentbench/beam.py tune --lattice DIR --manifest FILE
@@ -54,7 +54,7 @@ the order below the one in work whole, for look-ups: its keys, probabilities and
 165 million tokens, `build-lm --jobs 2` took 172 s and its largest process held 3.7 GB.
 
 Text. A model is a derivative of what `build-lm` fetches and generates, and the notice beside it lists both:
-`tokens.npz` and `NOTICE` for the mix `base`, `tokens-wide.npz` and `NOTICE-wide` for `wide`.
+`tokens.npz` and `NOTICE` for the mix `base`, `tokens-MIX.npz` and `NOTICE-MIX` for `wide` and `routes`.
 
 - General English, as SOURCES pins by URL and SHA-256: the first partition of the 1 November 2023 English Wikipedia
   dump (CC BY-SA 4.0). `written` keeps prose paragraphs in the characters the recognizer writes, which are letters,
@@ -64,6 +64,8 @@ Text. A model is a derivative of what `build-lm` fetches and generates, and the 
   and short, and the `canonical` text of `techtext.py`. `base` draws the carrier sentences built into `entities.py`.
   `wide` draws its `wide=True, prose=0.15` items instead, which add the authored files of `carriers/` and items
   without a value, in as many items as give the token volume of `base`; the Wikipedia and techtext text is the same.
+  `routes` is `wide` with half of its items drawn with `plurals=True, hosts=True`: `base` and `wide` hold every
+  folder and route in the singular, and a search fused with them prefers `incident slash` to `incidents slash`.
 
 One line of the model is one paragraph or item, so sentences follow each other as they do in a dictation. No line
 shares GUARD[1] consecutive words with a VoiceCodeBench dev script or reference or with a reference of the general
@@ -131,6 +133,16 @@ MIXES = {  # a model's generated text, as source: (module, layer, seed, items, k
         "entities-long": ("entities", "acoustic", 930_000, 50_595,
                           {"long": True, "variety": 0.3, "wide": True, "prose": 0.15}),
         "entities-short": ("entities", "acoustic", 940_000, 127_437, {"variety": 0.3, "wide": True, "prose": 0.15}),
+        "techtext": ("techtext", "canonical", 920_000, 200_000, {}),
+    },
+    "routes": {  # `wide`, half of its items with plural folders and routes and host labels of the carriers' words
+        "entities-long": ("entities", "acoustic", 930_000, 25_298,
+                          {"long": True, "variety": 0.3, "wide": True, "prose": 0.15}),
+        "entities-short": ("entities", "acoustic", 940_000, 63_719, {"variety": 0.3, "wide": True, "prose": 0.15}),
+        "entities-long-routes": ("entities", "acoustic", 950_000, 25_297, {
+            "long": True, "variety": 0.3, "wide": True, "prose": 0.15, "plurals": True, "hosts": True}),
+        "entities-short-routes": ("entities", "acoustic", 960_000, 63_718, {
+            "variety": 0.3, "wide": True, "prose": 0.15, "plurals": True, "hosts": True}),
         "techtext": ("techtext", "canonical", 920_000, 200_000, {}),
     },
 }

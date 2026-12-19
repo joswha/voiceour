@@ -34,3 +34,31 @@ def test_the_gain_over_the_incumbent_fails_only_when_its_whole_interval_on_seale
     assert not lost["gain_holds"] and lost["interval95"][1] < 0 and round(lost["dev"], 1) == 59.2
     kept = wave7.gain_gap(dev, [(10, 4)] * 115 + [(12, 5)] * 94, draws=2000)  # the same mix of recordings
     assert kept["gain_holds"] and abs(kept["difference"]) < 0.1 and kept["interval95"][0] < 0 < kept["interval95"][1]
+
+
+def report(greedy, grid, beam=16):
+    """A `beam.py tune` report with these tuning-half errors: greedy's, and each fusion's at the first beam."""
+    runs = [{"fusion": list(fusion), "beam": beam, "halves": [{"wer": wer}, {"wer": 99.0}]} for fusion, wer in grid]
+    return {"plain": [{"beam": 0, "halves": [{"wer": greedy}, {"wer": 99.0}]}, {"beam": beam, "halves": [{}, {}]}],
+            "grid": [*runs, {"fusion": list(grid[0][0]), "beam": 8, "halves": [{"wer": 0.1}, {"wer": 0.1}]}]}
+
+
+def test_one_decoder_setting_is_the_lowest_sum_of_the_two_tuning_ratios():
+    low, mid, high = (0.2, 0.0, 1.5), (0.3, 1.0, 1.5), (0.5, 1.0, 2.0)
+    dev = report(4.0, [(low, 3.8), (mid, 3.4), (high, 3.2)])  # ratios 0.95, 0.85, 0.80
+    general = report(6.0, [(low, 5.4), (mid, 5.7), (high, 6.6)])  # ratios 0.90, 0.95, 1.10
+    chosen = wave7.fused_setting(dev, general)
+    assert (chosen["alpha"], chosen["beta"], chosen["gamma"], chosen["beam"]) == (*mid, 16)
+    assert chosen["settings"] == 3 and round(chosen["dev_ratio"] + chosen["general_ratio"], 6) == 1.8
+    tie = wave7.fused_setting(report(4.0, [(mid, 3.6), (low, 3.6)]), report(6.0, [(mid, 5.4), (low, 5.4)]))
+    assert tie["alpha"] == 0.2  # a tie goes to the smaller setting
+    only = wave7.fused_setting(dev, report(6.0, [(high, 6.6), ((0.9, 0.0, 0.0), 1.0)]))
+    assert only["alpha"] == 0.5 and only["settings"] == 1  # a setting one grid lacks is no candidate
+    for bad, message in ((report(6.0, [((0.9, 0.0, 0.0), 1.0)]), "share no setting"),
+                         (report(6.0, [(low, 5.4)], beam=8), "beams 16 and 8")):
+        try:
+            wave7.fused_setting(dev, bad)
+        except ValueError as error:
+            assert message in str(error)
+        else:
+            raise AssertionError("no refusal")

@@ -1,6 +1,7 @@
 """`full.py`'s plans run anywhere; its model and GGUF tests need train.py's $ENV plus pytest, and skip without it."""
 import argparse
 import copy
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -228,8 +229,30 @@ def test_a_batch_grows_to_a_multiple_of_the_stride_behind_its_mask(torch, model)
     batch, mask = full.collate(states, "cpu", 4)
     assert batch.shape == (2, 8, 3) and mask.sum(1).tolist() == [5, 2] and batch[~mask].abs().sum() == 0
     assert full.collate(states, "cpu")[0].shape == (2, 5, 3) and full.collate(states, "cpu", 4, 9)[0].shape[1] == 9
-    assert full.stride(model.encoder, 0, "cpu") == full.stride(model.encoder, 2, "cpu") == 1
+    assert full.stride(model.encoder, 0, "cpu") == full.stride(model.encoder, 2, "cuda") == 1
     assert full.stride(model.encoder, 0, "mps") == 4 * full.stride(model.encoder, 2, "mps") == 4 * full.FRAME_STEP
+
+
+def test_a_device_this_machine_lacks_refuses_and_only_cuda_adds_to_the_record(torch):
+    assert full.accelerator("cpu") == full.accelerator("mps") == {}
+    if torch.cuda.is_available():
+        assert set(full.accelerator("cuda")) == {"cuda", "gpu"}
+    else:
+        with pytest.raises(Refused, match="no CUDA device"):
+            full.device_for("cuda", 1)
+
+
+def test_a_teacher_must_be_whole_and_never_held_out():
+    clean = {"audio_path": "audio/clean.wav", "audio_bytes": 64044, "audio_sha256": "a" * 64}
+    rows = [{"id": "plain"}, {"id": "copy", "teacher": clean}]
+    held = [json.dumps({"id": "h", "split": "test", "audio_sha256": "b" * 64}), ""]
+    assert full.teachers(rows, held) == 1 and full.teachers(rows[:1], held) == 0
+    for broken in ("audio/clean.wav", {**clean, "audio_bytes": "64044"}, {**clean, "audio_sha256": "A" * 64},
+                   {key: clean[key] for key in ("audio_bytes", "audio_sha256")}, {**clean, "audio_bytes": True}):
+        with pytest.raises(Refused, match="a teacher needs"):
+            full.teachers([{"id": "copy", "teacher": broken}], held)
+    with pytest.raises(Refused, match="its teacher's audio is held out"):
+        full.teachers(rows, [json.dumps({"id": "h", "split": "test", "audio_sha256": "a" * 64})])
 
 
 def test_a_disk_entry_is_reused_only_for_its_key_its_frames_and_its_bytes(torch, model, tmp_path):
@@ -370,6 +393,44 @@ def test_a_resumed_run_ends_where_an_uninterrupted_one_does(torch, model, tmp_pa
         assert torch.equal(value, expected)
     assert not torch.equal(straight.layers[3].norm_out.weight, model.encoder.layers[3].norm_out.weight)
     assert torch.equal(straight.layers[1].norm_out.weight, model.encoder.layers[1].norm_out.weight)
+
+
+def test_a_step_that_is_not_finite_names_its_term_and_its_clips(torch, model, tmp_path):
+    technical, replay = cached(torch, model)
+    technical = [(ids, state, {"id": f"spoken-{n}"}) for n, (ids, state, _) in enumerate(technical)]
+    broken = replay[1][0].clone()
+    broken[0, 0, 0] = float("inf")  # what a damaged cache entry holds
+    replay = [(replay[0][0], replay[0][1], {"id": "sound"}), (broken, replay[1][1], {"id": "broken"})]
+    told = r"not finite: CTC \d.*KL nan.*technical clips \['spoken-.*replay clips \['broken'\]"
+    with pytest.raises(Refused, match=told):
+        train(model, (technical, replay), tmp_path / "state.pt")
+    assert not (tmp_path / "state.pt").exists()
+
+
+def test_tensors_left_on_disk_train_as_tensors_in_memory_do(torch, model, tmp_path):
+    technical, replay = cached(torch, model)
+    epochs, straight = train(model, (technical, replay), tmp_path / "memory.pt")
+
+    def stored(name, tensors):
+        path = tmp_path / f"{name}.safetensors"
+        full.cache_write(path, "key", tensors)
+        return {key: full.OnDisk(path, key, value.shape, value.dtype) for key, value in tensors.items()}
+
+    left = [(ids, stored(f"t{n}", {"state": state})["state"], {}) for n, (ids, state, _) in enumerate(technical)]
+    kept = [stored(f"r{n}", {"state": state, "hidden": hidden}) for n, (state, hidden, _) in enumerate(replay)]
+    assert (left[0][1].shape, left[0][1].nbytes) == (tuple(technical[0][1].shape), technical[0][1].nbytes)
+    again, lazy = train(model, (left, [(entry["state"], entry["hidden"], {}) for entry in kept]), tmp_path / "disk.pt")
+    assert [epoch["ctc_per_token"] for epoch in again] == [epoch["ctc_per_token"] for epoch in epochs]
+    assert [epoch["kl_per_frame"] for epoch in again] == [epoch["kl_per_frame"] for epoch in epochs]
+    for value, expected in zip(lazy.parameters(), straight.parameters(), strict=True):
+        assert torch.equal(value, expected)
+
+    (tmp_path / "t0.safetensors").unlink()
+    with pytest.raises(Refused, match="went missing"):
+        full.held(left[0][1])
+    full.cache_write(tmp_path / "t1.safetensors", "key", {"state": technical[1][1][:, :-1]})
+    with pytest.raises(Refused, match="changed during the run"):
+        full.held(left[1][1])
 
 
 def projection(encoder):

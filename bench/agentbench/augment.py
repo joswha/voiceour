@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Write acoustically changed copies of synthetic training clips: rooms, microphones, noise and codecs.
+"""Write acoustically changed copies of training clips: rooms, microphones, noise and codecs.
 
     RUN="uv --no-config run --project bench --with soxr==1.0.0 python bench/agentbench/augment.py"
     $RUN --manifest FILE [FILE ...] --output DIR --out-manifest NEW.jsonl --seed N [--copies 1] [--workers W]
-        [--limit N]
+        [--limit N] [--replay]
 
 Run from the repository root. A synthesizer speaks into nothing: full band, no room, no noise, one level. A
 recording of a person has a room, a microphone, a noise floor and often a codec, and a recognizer trained on the
@@ -22,13 +22,20 @@ order applied:
   gain of -9 to +9 dB at each of 125, 500, 2000, 4000 and 8000 Hz, joined by straight lines over the octaves (37%).
 - `highpass`, 20%: at 120-500 Hz, as a small microphone cuts.
 - `clip`, 15%: the peaks 2-10 dB over full scale, cut flat.
-- `codec`, 20%: MP3 or Opus at a low bit rate, encoded and decoded in memory.
+- `codec`, 20%: MP3 or Opus at a low bit rate, encoded and decoded in memory. A codec's delay is taken out again, so
+  that only `speed` moves a clip in time or changes its length.
 - `level`, always: the peak set 1-20 dB below full scale.
 
 Each output row is its source row with a new `id` (`ID.xSEED-COPY`), `audio_path`, `audio_sha256`, `audio_bytes`
-and `audio_s`, and with `source_id`, `source_sha256` and `augment`, the chain with its drawn values. The clips are
-16 kHz mono PCM16 WAV in DIR. The manifest appears only when every clip is written, and an existing one refuses. A
-row that is itself a copy refuses: changes are drawn once, from a clean clip.
+and `audio_s`, and with `source_id` and `source_sha256`, the row it was copied from, and `augment`, the chain with
+its drawn values. A real-speech row may hold a `source_id` of its own, its corpus's: the copy's replaces it, and the
+clean row still has it. The clips are 16 kHz mono PCM16 WAV in DIR. The manifest appears only when every clip is
+written, and an existing one refuses. A row with an `augment` chain is a copy and refuses: changes are drawn once,
+from a clean clip.
+
+`--replay` writes copies for the replay side of `full.py train`, where no label is read. It leaves `speed` out, so
+a copy has its source's length and timing sample for sample, and each row names its source's audio as `teacher`:
+the trainer then holds the new model on the copy to the base's posterior on the clean clip.
 
 Research only. The copies are training data: never give this tool a held-out manifest.
 """
@@ -62,8 +69,9 @@ CODECS = {"mp3": {"format": "MP3", "subtype": "MPEG_LAYER_III", "bitrate_mode": 
 Chain = list[tuple[str, dict]]
 
 
-def recipe(seed: str) -> Chain:
-    """The chain of changes for the copy that `seed` names, in the order they are applied."""
+def recipe(seed: str, speed: bool = True) -> Chain:
+    """The chain of changes for the copy that `seed` names, in the order they are applied; without `speed` the
+    same draws with that change left out."""
     draw = random.Random(seed)
 
     def gains() -> dict:
@@ -71,7 +79,9 @@ def recipe(seed: str) -> Chain:
 
     chain: Chain = []
     if draw.random() < 0.2:
-        chain.append(("speed", {"factor": round(draw.uniform(0.9, 1.12), 3)}))
+        factor = round(draw.uniform(0.9, 1.12), 3)
+        if speed:
+            chain.append(("speed", {"factor": factor}))
     if draw.random() < 0.3:
         room = {"rt60_s": round(draw.uniform(0.15, 0.7), 2), "direct_db": round(draw.uniform(0, 12), 1)}
         chain.append(("reverb", room))
@@ -182,16 +192,26 @@ def clipped(samples: np.ndarray, over_db: float) -> np.ndarray:
     return np.clip(samples / peak(samples) * 10 ** (over_db / 20), -1.0, 1.0).astype(np.float32)
 
 
+def aligned(source: np.ndarray, other: np.ndarray) -> np.ndarray:
+    """`other` moved to start where `source` does, and cut or padded to its length. A codec delays what it returns:
+    the delay is where the two match best."""
+    size = 1 << (len(source) + len(other) - 1).bit_length()
+    match = np.fft.irfft(np.fft.rfft(other, size) * np.conj(np.fft.rfft(source, size)), size)
+    delay = int(np.argmax(match[: SAMPLE_RATE // 4]))
+    moved = other[delay : delay + len(source)]
+    return np.pad(moved, (0, len(source) - len(moved))).astype(np.float32)
+
+
 def coded(samples: np.ndarray, kind: str, compression: float) -> np.ndarray:
-    """`samples` through a lossy codec, harsher as `compression` nears 1; scaled first so that the codec's own
-    overshoot does not clip."""
+    """`samples` through a lossy codec, harsher as `compression` nears 1, with the codec's delay taken out; scaled
+    first so that the codec's own overshoot does not clip."""
     packed = io.BytesIO()
     sf.write(packed, samples / peak(samples) * 0.7, SAMPLE_RATE, compression_level=compression, **CODECS[kind])
     packed.seek(0)
     decoded, rate = sf.read(packed, dtype="float32")
     if rate != SAMPLE_RATE:
         raise SystemExit(f"the {kind} codec returned {rate} Hz")
-    return decoded[: len(samples) + SAMPLE_RATE // 10]
+    return aligned(samples, decoded)
 
 
 def levelled(samples: np.ndarray, peak_db: float) -> np.ndarray:
@@ -225,19 +245,24 @@ def write(path: Path, samples: np.ndarray) -> None:
     partial.replace(path)
 
 
-def write_copy(task: tuple[dict, str, str, str]) -> dict:
+def write_copy(task: tuple[dict, str, str, str, bool]) -> dict:
     """Write one copy unless it is on disk already, and return its manifest row."""
-    row, name, target, seed = task
-    chain = recipe(seed)
+    row, name, target, seed, replay = task
+    chain = recipe(seed, speed=not replay)
     path = Path(target)
     if not path.exists():
         samples, rate = sf.read(row["audio_path"], dtype="float32")
         if rate != SAMPLE_RATE or samples.ndim != 1:
             raise SystemExit(f"{row['audio_path']} is not {SAMPLE_RATE} Hz mono")
         write(path, changed(samples, chain, seed))
-    return {**row, "id": name, "audio_path": target, **_audio_identity(path),
+    clip = {**row, "id": name, "audio_path": target, **_audio_identity(path),
             "audio_s": round(sf.info(path).duration, 3), "source_id": row["id"],
             "source_sha256": row["audio_sha256"], "augment": [[step, values] for step, values in chain]}
+    if replay:
+        if sf.info(path).frames != sf.info(row["audio_path"]).frames:
+            raise SystemExit(f"{name} is not as long as its source: a replay copy must be")
+        clip["teacher"] = {key: row[key] for key in ("audio_path", "audio_bytes", "audio_sha256")}
+    return clip
 
 
 def copies(tasks: list[tuple], workers: int) -> Iterator[dict]:
@@ -257,11 +282,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--copies", type=int, default=1)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--limit", type=int, help="only the first LIMIT rows of the manifests together")
+    parser.add_argument("--replay", action="store_true",
+                        help="copies for the replay side: no speed change, and each row names its source as teacher")
     args = parser.parse_args(argv)
     if args.out_manifest.exists():
         raise SystemExit(f"{args.out_manifest} exists")
     rows = [row for path in args.manifest for row in read_jsonl(path)][: args.limit]
-    if again := [row["id"] for row in rows if "source_id" in row]:
+    if again := [row["id"] for row in rows if "augment" in row]:
         raise SystemExit(f"{len(again)} rows are copies already, first {again[0]}")
     if len({row["id"] for row in rows}) != len(rows):
         raise SystemExit("the manifests repeat an id")
@@ -270,7 +297,8 @@ def main(argv: list[str] | None = None) -> None:
     for row in rows:
         for n in range(args.copies):
             name = f"{row['id']}.x{args.seed}-{n}"
-            tasks.append((row, name, str(args.output / f"{name}.wav"), f"{args.seed}:{row['id']}:{n}"))
+            task = (row, name, str(args.output / f"{name}.wav"), f"{args.seed}:{row['id']}:{n}", args.replay)
+            tasks.append(task)
     partial = args.out_manifest.with_name(args.out_manifest.name + ".partial")
     seconds, steps = 0.0, Counter()
     with partial.open("w", encoding="utf-8") as handle:

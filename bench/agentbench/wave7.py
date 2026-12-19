@@ -66,3 +66,27 @@ def gain_gap(dev: list[tuple[int, int]], sealed: list[tuple[int, int]], draws: i
     """The paired reading, reported only. The gain holds unless its whole interval on `sealed` lies below `dev`'s."""
     found = gap(dev, sealed, gain, draws, seed)
     return {**found, "gain_holds": found["interval95"][1] >= 0}
+
+
+def fused_setting(dev: dict, general: dict) -> dict:
+    """The protocol's one decoder setting, from the `beam.py tune` reports of one recognizer on `dev` and on the
+    general reference: of the settings both grids hold at their first beam, the one with the lowest sum of two
+    ratios on the tuning halves, `dev` leaderboard WER over greedy's and general macro U-WER over greedy's. A tie
+    goes to the smaller alpha, then beta, then gamma. A recognizer is not told what kind of speech it hears, so one
+    setting serves both; `tune`'s own choice, per instrument, is not this one."""
+    def tuned(report: dict) -> tuple[int, float, dict]:
+        beam = report["grid"][0]["beam"]
+        greedy = next(run for run in report["plain"] if run["beam"] == 0)["halves"][0]["wer"]
+        return beam, greedy, {tuple(run["fusion"]): run["halves"][0]["wer"]
+                              for run in report["grid"] if run["beam"] == beam}
+
+    (beam, dev_greedy, dev_grid), (other, general_greedy, general_grid) = tuned(dev), tuned(general)
+    if beam != other:
+        raise ValueError(f"the two grids use beams {beam} and {other}")
+    shared = sorted(dev_grid.keys() & general_grid.keys())
+    if not shared:
+        raise ValueError("the two grids share no setting")
+    ratios = {fusion: (dev_grid[fusion] / dev_greedy, general_grid[fusion] / general_greedy) for fusion in shared}
+    alpha, beta, gamma = best = min(shared, key=lambda fusion: (sum(ratios[fusion]), fusion))
+    return {"alpha": alpha, "beta": beta, "gamma": gamma, "beam": beam, "settings": len(shared),
+            "dev_ratio": ratios[best][0], "general_ratio": ratios[best][1]}
