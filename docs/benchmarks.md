@@ -508,7 +508,22 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   Kokoro-82M (Apache-2.0, 28). macOS system voices are licensed for personal, non-commercial use:
   `--say` adds them, and no training set may hold them. `--shares`, `--exclude-voices`,
   `--pace pauses` and `--vits-noise` change the mix, the pacing and the LibriTTS sampling noise. A
-  rate below 1 slows a voice; people dictate at about 2.1 script words a second.
+  rate below 1 slows a voice; people dictate at about 2.1 script words a second. `--workers W`
+  speaks in W processes and replaces each after 48 clips, because a worker's memory grows with
+  every clip it speaks.
+- **Acoustic copies.** A synthesizer speaks into nothing: full band, no room, no noise, one level.
+  The `dev` recordings are not like that: one speaker's energy ends near 2.5 kHz, others carry hiss
+  or a bright microphone. `augment.py` writes, for each row of a synthetic manifest, a copy that
+  says the same words through a drawn chain of changes: speed, a room, steady noise, a low-pass, the
+  telephone band or an equalizer, a high-pass, clipping, an MP3 or Opus codec, and a level. The
+  chain is fixed by `--seed`, the row's id and the copy's number, and each output row names its
+  source and its chain. It runs no recognizer and never takes a held-out manifest.
+
+  ```sh
+  uv --no-config run --project bench --with soxr==1.0.0 python bench/agentbench/augment.py \
+    --manifest "$F/train/short2-f.jsonl" --output "$D/w7/audio/noisy1-short2" \
+    --out-manifest "$D/w7/noisy1-short2.jsonl" --seed 7101 --workers 4
+  ```
 - **Real speech.** `pool.py` builds the general pool: 12,600 clips and 44 hours of the train
   portions of LibriSpeech, AMI, VoxPopuli, People's Speech and FLEURS, apart from the December
   screen by speaker, recording and sentence. The frozen base recognizer supervises on it, so its
@@ -558,10 +573,11 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   model the padded and unpadded states of twelve clips were equal bit for bit. `--max-frames N`
   sends long clips in smaller batches: eight clips of two minutes need 11 GB of tensors under that
   cap, and a run with them stopped there. Run one such job at a time, and no other GPU job beside it.
-  A synthesis worker is not small either. On dictation clips with the three voice models each worker
-  held 2.3 GB after two minutes and 3.4 GB after fourteen, and it still grew; the cause is not
-  found. Twenty workers beside one training run took the host to 12 GB of swap, and the watchdog
-  stopped the run. Synthesize and train in sequence.
+  A synthesis worker is not small either. On dictation clips with the three voice models a worker
+  held 2.3 GB after two minutes, 3.4 GB after fourteen and 4.2 GB after 45; the cause is not found.
+  Replaced after 48 clips, eight workers peak at 18.6 GB together. Twenty workers that were never
+  replaced, beside one training run, took the host to 12 GB of swap, and the watchdog stopped the
+  run. On one machine, synthesize and train in sequence.
 - **Confirmation.** `wave6.py measure` decodes every cohort natively for one arm, twice: the second
   pass is the timed one. `score` reads completed files, writes no row text and refuses a candidate's
   `sealed` output without `--sealed`; with it, it also writes the gate decision. `explore` lists each

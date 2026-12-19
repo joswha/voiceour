@@ -126,6 +126,7 @@ MARKS = ",;:.!?"
 # The one backend whose model takes its sampling noise from the caller; see the module docstring for VCTK.
 NOISE_BACKEND = "libritts"
 Noise = tuple[float, float] | None  # the scale of the acoustic noise and the width of the duration noise
+RECYCLE = 48  # clips a worker speaks before a fresh process replaces it
 
 
 @dataclass(frozen=True)
@@ -701,11 +702,15 @@ def speak(task: tuple[str, str | list[str], str, float, str, bool, Noise]) -> tu
 
 
 def clips(tasks: list[tuple], workers: int) -> Iterator[tuple[dict, float]]:
+    """Each task's clip and seconds, in order. A worker's memory grows with every clip it speaks, so the workers
+    are replaced by fresh processes after `RECYCLE` clips each."""
     if workers == 1:
         yield from map(speak, tasks)
-    else:
+        return
+    span = workers * RECYCLE
+    for start in range(0, len(tasks), span):
         with ProcessPoolExecutor(workers) as pool:
-            yield from pool.map(speak, tasks, chunksize=4)
+            yield from pool.map(speak, tasks[start : start + span], chunksize=4)
 
 
 def script(row: dict, field: str) -> str | list[str]:
@@ -804,8 +809,8 @@ def main(argv: list[str] | None = None) -> None:
     run.add_argument("--vits-noise", type=vits_noise, help=noise)
     run.add_argument("--limit", type=int)
     run.add_argument("--workers", type=int, default=1,
-                     help="processes; each holds the models it meets and grows as it runs: on dictation clips "
-                          "2.3 GB after two minutes and 3.4 GB after fourteen")
+                     help="processes; each holds the models it meets and grows as it speaks, 2.3 GB after two "
+                          f"minutes and 4.2 GB after 45, so each is replaced after {RECYCLE} clips")
     run.add_argument("--say", action="store_true", help="also use macOS voices: personal, non-commercial use only")
     args = parser.parse_args(argv)
     {"list": show, "fetch": fetch, "synth": lambda: synth(args)}[args.command]()
