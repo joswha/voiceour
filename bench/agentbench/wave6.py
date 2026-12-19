@@ -146,11 +146,15 @@ def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) ->
         summary[name] = summary["vcb"]["raw"]["by_part"][name]
     summary["all"] = summary["vcb"]["raw"]["overall"]
     general = read_jsonl(COHORTS["general"])
+    for name in ("general", "noise"):  # delivered text is the raw text through the W5 renderer
+        for row in data[name][1:]:
+            row["rendered"] = render.render(row["raw"])
     summary["general"] = {field: macro(general, [r[field] for r in data["general"][1:]])
-                          for field in ("raw", "factory")}
+                          for field in ("raw", "factory", "rendered")}
     noise = data["noise"][1:]
     summary["noise"] = {"nonblank_raw": sum(bool(r["raw"].strip()) for r in noise),
-                        "nonblank_final": sum(bool(r["factory"].strip()) for r in noise)}
+                        "nonblank_final": sum(bool(r["factory"].strip()) for r in noise),
+                        "nonblank_rendered": sum(bool(r["rendered"].strip()) for r in noise)}
     summary["technical"], summary["controls"] = {}, {}
     for name in (*TECHNICAL, *CONTROLS):
         cohort = read_jsonl(COHORTS[name])
@@ -165,9 +169,12 @@ def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) ->
     if base:
         summary["general"]["raw_gate"] = gate(base["general"], data["general"], "raw")
         summary["general"]["factory_gate"] = gate(base["general"], data["general"], "factory")
+        summary["general"]["rendered_gate"] = gate(base["general"], data["general"], "rendered")
         pairs = list(zip(base["noise"][1:], noise, strict=True))
         summary["noise"]["new_raw"] = sum(bool(v["raw"].strip()) and not b["raw"].strip() for b, v in pairs)
         summary["noise"]["new_final"] = sum(bool(v["factory"].strip()) and not b["factory"].strip() for b, v in pairs)
+        summary["noise"]["new_rendered"] = sum(
+            bool(v["rendered"].strip()) and not b["rendered"].strip() for b, v in pairs)
     return summary, data
 
 

@@ -1703,9 +1703,12 @@ greedy decoding; B is shipping Granite. `sealed` was opened once, after
 - **General speech: fail.** Raw macro U-WER 6.06% against 5.55%, and every corpus is worse. The paired
   gate rejects with 13 new multiword deletions. Factory text scores 6.47% against 5.95% with 18. The
   non-speech controls are unchanged: one of 24 is nonblank for both arms. The protocol asks for
-  delivered text under the same checks; the renderer's text was not scored on general speech or on
-  the controls. The protocol's two clauses conflict: its paired gate passes only with a 0.5-point
-  benefit, so it rejects shipping Granite against itself. V fails either reading.
+  delivered text under the same checks, and the confirmation record does not hold it. Scored
+  afterwards from the same decodes, in a [record of the open cohorts
+  only](../benchmarks/results/20261219-agentbench-w6-open.json), the renderer's text gives 6.08%
+  against 5.55%: the paired gate rejects it with 13 new multiword deletions, and no non-speech
+  control becomes nonblank. The protocol's two clauses conflict: its paired gate passes only with a
+  0.5-point benefit, so it rejects shipping Granite against itself. V fails either reading.
 - **First-use technical dictation: fail.** Exact misses after the factory stages rise on four of
   eight cohorts (fresh 102 to 105, reserve 11 to 12, search 92 to 94, rescore 44 to 51), fall on two
   (common 141 to 135, transfer 30 to 27) and stay on two. Raw U-WER rises on all eight. One new
