@@ -1761,6 +1761,12 @@ its endpoint.
   holds its results, and only local file times place the `sealed` decode after W7's commit.
   `score --sealed` can be repeated; it ran once. The record holds no model size: the candidate file
   is 505,663,136 bytes, the pin's. The decision does not test whether `sealed` is as good as `dev`.
+- **Deviations from the protocol.** The first-use rule was applied to eight technical cohorts; H0's
+  two labelled cohorts, 96 and 52 rows, were not measured. Entity types and domains are broken down
+  over all 300 recordings, not for `dev` and `sealed` apart. Exploration scored the technical
+  cohorts for three runs, where the protocol names `dev` and the general reference. The candidate
+  also learns by CTC from the base's own transcripts of 6,000 general clips, beyond the teacher's
+  posterior that the protocol names; no label is used.
 - **Corrections to W7's background.** That protocol stays as written. Three of its figures are
   wrong: the general macro rises by 0.36 to 1.06 points, not 0.37; the candidate's general macro
   is 6.057%, not 6.058%; `dev` has 26 speakers, not 27.
