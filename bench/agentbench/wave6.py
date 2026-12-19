@@ -181,10 +181,11 @@ def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) ->
 def explore(folder: Path, notes: Path | None) -> tuple[list[dict], dict]:
     """One row per run folder under `folder` that holds `dev.jsonl`: what trained it and its floating-point scores.
 
-    A trained run has `full.py`'s record.json. A folder without one was derived from trained weights or decoded
-    another way, and `notes`, a JSON object by folder name, says how. `general.jsonl` and the technical cohorts'
-    `c.NAME.jsonl` are scored when present. A note that names no scored folder is a configuration that left no
-    text to score, a run that stopped or a variant reported in the note itself: those come back second.
+    A trained run has `full.py`'s record.json, and the mean of runs `full.py mean`'s, which lists them. A folder
+    without one was derived from trained weights or decoded another way, and `notes`, a JSON object by folder
+    name, says how. `general.jsonl` and the technical cohorts' `c.NAME.jsonl` are scored when present. A note that
+    names no scored folder is a configuration that left no text to score, a run that stopped or a variant reported
+    in the note itself: those come back second.
     """
     said = json.loads(notes.read_bytes()) if notes else {}
     dev, general = read_jsonl(VCB["dev"]), read_jsonl(COHORTS["general"])
@@ -195,8 +196,12 @@ def explore(folder: Path, notes: Path | None) -> tuple[list[dict], dict]:
             return [found[r["id"]] for r in cohort]
 
         row = {"run": run.name, **({"note": said[run.name]} if run.name in said else {})}
-        if (run / "record.json").exists():
-            record = json.loads((run / "record.json").read_bytes())
+        record = json.loads((run / "record.json").read_bytes()) if (run / "record.json").exists() else {}
+        if "mean_of" in record:  # `full.py mean`: the mean of other runs' trained tensors
+            row["mean_of"] = [{"run": Path(part["run"]).name, "weights_sha256": part["weights_sha256"]}
+                              for part in record["mean_of"]]
+            row["weights_sha256"] = record["weights"]["sha256"]
+        elif record:
             status = Counter(r["status"] for r in read_jsonl(run / "rows.jsonl"))
             row["trained"] = {
                 "technical": [{"file": Path(m["path"]).name, "sha256": m["sha256"]}

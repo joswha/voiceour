@@ -554,6 +554,41 @@ def test_hosts_change_only_host_labels_and_a_natural_speaker_says_their_two_word
     entities.host_words.cache_clear()
 
 
+def test_apart_parts_only_a_urls_host_label_and_its_script_names_the_same_value():
+    settings = (33, 1500, False, 0.3, True, 0.15, True, True, True)  # wide, natural, plural and host items
+    whole, apart = entities.generate(*settings), entities.generate(*settings, apart=True)
+    parted = 0
+    for a, b in zip(whole, apart, strict=True):
+        assert "-a-" in b["id"] and b["id"].replace("-a-", "-") == a["id"]
+        assert all(a[key] == b[key] for key in a.keys() - {"id", "acoustic", "spoken", "entities", "sentences"})
+        for one, other in zip(a["entities"], b["entities"], strict=True):
+            assert (one["type"], one["canonical"]) == (other["type"], other["canonical"])
+            if one["type"] != "url":
+                assert one == other
+                continue
+            label = one["canonical"].split("/")[2].split(".")[1]
+            assert f" {label} " in one["acoustic"] and f" {label} " not in other["acoustic"]
+            assert other["acoustic"].replace(" ", "") == one["acoustic"].replace(" ", "")
+            assert read("url", other["acoustic"]) == other["canonical"]
+            parted += 1
+        for layer in ("acoustic", "spoken"):  # the same letters, and a natural speaker already said the two words
+            assert b[layer].replace(" ", "") == a[layer].replace(" ", "")
+            assert b[layer] == " ".join(sentence[layer] for sentence in b["sentences"])
+        assert a["spoken"] == b["spoken"]
+    assert parted > 50
+    entities.host_words.cache_clear()
+
+
+def test_an_id_alone_gives_its_item_whatever_run_it_came_from():
+    runs = [entities.generate(41, 30, variety=0.3), entities.generate(42, 30, True, 0.5, True, 0.1, True),
+            entities.generate(43, 30, False, 0.3, True, 0.15, True, True, True, True)]
+    mixed = [item for trio in zip(*runs, strict=True) for item in trio]
+    assert entities.named(item["id"] for item in mixed) == mixed
+    with pytest.raises(ValueError, match="not an item id"):
+        entities.named(["short-s41-v30-7"])
+    entities.host_words.cache_clear()
+
+
 def test_a_natural_spoken_layer_holds_no_word_of_the_tables():
     misread = entities.PROGRAMS.keys() | entities.CODES.keys()
     items = entities.generate(25, 3000, variety=0.3, natural=True) + entities.generate(25, 300, True, 0.3, natural=True)

@@ -7,6 +7,7 @@
     $RUN plain --manifest FILE [FILE ...] --output NEW.jsonl [--decode FILE]
     $RUN teach --pool FILE --decode FILE --pseudo NEW.jsonl --replay NEW.jsonl [--max-seconds S]
     $RUN numerals --text FILE --manifest FILE --output NEW.jsonl
+    $RUN apart --manifest FILE --output NEW.jsonl
     $RUN correct --pool FILE --decode FILE --output NEW.jsonl [--max-uwer 0.5] [--tags [TAG ...]]
     $RUN sample --manifest FILE --per-corpus N --output NEW.jsonl [--whole CORPUS ...] [--ids FILE]
         [--max-seconds S] [--seed 0]
@@ -64,6 +65,13 @@ A value is written so only when `vcb_score.word_errors` counts no error between 
 and a row whose rewritten reference scores any error against its script keeps the script. Every row is written,
 with `split: "train"`.
 
+`apart` rewrites a synthetic manifest's references with each URL's host label as its two words, `dot tool harbor
+dot`, as `entities.py --apart` writes it. A row's item is the one its `id` names, or its `source_id` when the row
+is an acoustic copy: `entities.named` draws it again, so no file of items is read, and an id that names none
+refuses, as does one that is apart already. The reference must hold each URL's script after the earlier ones. A
+row whose new reference scores any error against the old one under `vcb_score.word_errors` keeps the old one.
+Every row is written, with its other fields.
+
 `correct` writes the base recognizer's transcript of a real clip, changed only where the clip's reference
 disagrees. Errors are U-WER's: jiwer's, over the reference's words, after `english_normalize`. Words are aligned
 without case or the punctuation at their edges. Where the aligned words are the same, or normalize to the same
@@ -94,6 +102,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import entities
 import jiwer
 from entities import UNITS
 from vcb_score import leaderboard_normalize, word_errors
@@ -504,6 +513,50 @@ def numerals_command(args):
             f"dictated, {counts['refused']} refusals by the scorer")
 
 
+# ---- Synthetic speech: host labels --------------------------------------------------------------------------
+
+def apart_id(name):
+    """The id of the apart item of the item `name`."""
+    found = entities.ID.fullmatch(name)
+    if not found:
+        raise Refused(f"{name!r} is not an item id")
+    if "a" in found.group(2).split("-"):
+        raise Refused(f"{name!r} is apart already")
+    return f"{name[:found.end(2)]}-a{name[found.end(2):]}"
+
+
+def parted(reference, item, apart):
+    """`reference` with each URL of `item` as `apart`, its apart item, writes it, and how many it changed."""
+    cursor, changed = 0, 0
+    for n, (one, other) in enumerate(zip(item["entities"], apart["entities"], strict=True), 1):
+        if one == other:
+            continue
+        at = reference.find(one["acoustic"], cursor)
+        if at < 0:
+            raise Refused(f"the reference of {item['id']!r} does not hold its value {n} after the earlier ones")
+        reference = reference[:at] + other["acoustic"] + reference[at + len(one["acoustic"]):]
+        cursor, changed = at + len(other["acoustic"]), changed + 1
+    return reference, changed
+
+
+def apart_command(args):
+    new(args.output)
+    rows = manifest(args.manifest)
+    ids = [row.get("source_id") or row["id"] for row in rows]
+    twins = entities.named(map(apart_id, ids))
+    out, counts = [], Counter()
+    for row, item, twin in zip(rows, entities.named(ids), twins, strict=True):
+        text, changed = parted(row["reference"], item, twin)
+        if changed and not same_words(row["reference"], text):
+            text, changed = row["reference"], 0
+            counts["refused"] += 1
+        counts.update(labels=changed, clips=bool(changed))
+        out.append({**row, "reference": text})
+    write(args.output, jsonl(out))
+    return (f"apart: {size(out)}; {counts['labels']} host labels written as two words in {counts['clips']} clips, "
+            f"{counts['refused']} clips refused by the scorer")
+
+
 # ---- Command line -------------------------------------------------------------------------------------------
 
 def triple(text):
@@ -543,6 +596,9 @@ def main(argv=None):
     command.add_argument("--text", type=Path, required=True, help="the manifest's items: acoustic and entities")
     command.add_argument("--manifest", type=Path, required=True, help="synthetic rows whose reference is acoustic")
     command.add_argument("--output", type=Path, required=True, help="new manifest")
+    command = commands.add_parser("apart", help="write each URL's host label as its two words")
+    command.add_argument("--manifest", type=Path, required=True, help="synthetic rows of generated items")
+    command.add_argument("--output", type=Path, required=True, help="new manifest")
     command = commands.add_parser("correct", help="the base's transcript, changed where the reference disagrees")
     command.add_argument("--pool", type=Path, required=True, help="real-speech manifest with corpus")
     command.add_argument("--decode", type=Path, required=True, help="the base recognizer's decode of the pool")
@@ -561,7 +617,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         print({"screen": screen_command, "voices": voices_command, "plain": plain_command, "teach": teach_command,
-               "numerals": numerals_command, "correct": correct_command, "sample": sample_command}[args.command](args))
+               "numerals": numerals_command, "apart": apart_command, "correct": correct_command,
+               "sample": sample_command}[args.command](args))
     except Refused as error:
         print(f"mix.py: {error}", file=sys.stderr)
         return 2

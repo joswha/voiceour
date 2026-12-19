@@ -609,3 +609,31 @@ def test_a_head_rows_export_keeps_unmapped_rows_and_tells_what_a_copied_column_m
     assert not proof["unmapped_weight_rows_identical"] and not proof["unmapped_bias_entries_identical"]
     assert proof["changed_weight_rows"] == proof["changed_bias_entries"] == 3
     assert proof["bypass"]["changed_blocks_without_a_mapped_column"] == 32
+
+
+def test_the_mean_of_runs_is_a_run_that_names_them(torch, tmp_path):
+    save_file = pytest.importorskip("safetensors.torch").save_file
+
+    def run(name, weight, bias, **record):
+        folder = tmp_path / name
+        folder.mkdir()
+        save_file({"encoder.a.weight": torch.tensor(weight), "encoder.a.bias": torch.tensor(bias)},
+                  folder / full.WEIGHTS)
+        folder.joinpath(full.RECORD).write_text(json.dumps({
+            "weights": {"sha256": full.file_sha256(folder / full.WEIGHTS)}, "settings": {"seed": len(name)},
+            "checkpoint": {"revision": full.IBM_REVISION}, **record}))
+        return folder
+
+    one, two = run("one", [[1.0, 2.0]], [0.5]), run("other", [[3.0, 5.0]], [1.5])
+    full.mean_runs([one, two], tmp_path / "mean")
+    record, mean = full.run_weights(tmp_path / "mean")  # a run as `export` and `decode` read one
+    assert mean["encoder.a.weight"].tolist() == [[2.0, 3.5]] and mean["encoder.a.bias"].tolist() == [1.0]
+    assert [part["weights_sha256"] for part in record["mean_of"]] == [
+        full.file_sha256(folder / full.WEIGHTS) for folder in (one, two)]
+    assert [part["settings"] for part in record["mean_of"]] == [{"seed": 3}, {"seed": 5}]
+    for runs, out, message in (([one, two], "mean", "exists"), ([one], "single", "two runs or more"),
+                               ([one, run("wide", [[1.0, 2.0, 3.0]], [0.5])], "shapes", "other tensors"),
+                               ([one, run("rows", [[1.0, 2.0]], [0.5], head_rows={"rows": []})], "head", "head rows")):
+        with pytest.raises(Refused, match=message):
+            full.mean_runs(runs, tmp_path / out)
+        assert out == "mean" or not (tmp_path / out).exists()

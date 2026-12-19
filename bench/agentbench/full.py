@@ -8,6 +8,7 @@
         [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1] [--seed 20261218]
         [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR [--on-disk]] [--progress 50]
         [--resume]
+    $ENV python bench/agentbench/full.py mean --runs DIR DIR... --out NEW_DIR
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
         [--device cpu|mps|cuda] [--batch 8] [--threads 4] [--half] [--lattice NEW_DIR [--top 24]]
@@ -120,6 +121,12 @@ give the pin byte for byte. For a head-rows run it also proves, from the file re
 and bias entry outside the map holds the pin's bytes. The bypass is Q8_0 along rows of one value per token, 32 tokens
 to a scale, so a copied column can move the stored values of the other columns in its block: export.json counts the
 blocks changed and gives the largest such move.
+
+`mean` writes NEW_DIR as a run whose trained tensors are the mean of several complete runs' tensors: runs of the
+same blocks from IBM's checkpoint, whatever their data, seed or host. Its record names each run's record and weights
+by digest, and `export` and `decode` take the folder as any run's. Two runs of one recipe differ on the `dev`
+recordings by a tenth of a point of WER; their mean scored between them there and below both on general speech. A
+run that trained head rows has no mean here.
 
 `decode` writes `{"id", "text"}` for every manifest row, in the manifest's order: the greedy CTC path of the stock
 checkpoint, or of a run's `weights.safetensors` over it, from padded batches of clips of similar length under the same
@@ -424,6 +431,37 @@ def run_weights(run):
     if record["weights"]["sha256"] != file_sha256(weights_path) or record["checkpoint"]["revision"] != IBM_REVISION:
         raise Refused(f"{record_path} does not name {weights_path} trained from the pinned checkpoint")
     return record, load_file(weights_path)
+
+
+def mean_runs(runs, out):
+    """Write `out`: a run whose trained tensors are the mean of the complete `runs`' tensors."""
+    from safetensors.torch import save_file
+
+    if out.exists():
+        raise Refused(f"{out} exists")
+    if len(runs) < 2:
+        raise Refused("a mean needs two runs or more")
+    found = [run_weights(run) for run in runs]
+    names = list(found[0][1])
+    if any(set(weights) != set(names) or any(weights[name].shape != found[0][1][name].shape for name in names)
+           for _, weights in found):
+        raise Refused("the runs trained other tensors")
+    if any(record.get("head_rows") for record, _ in found):
+        raise Refused("a run that trained head rows has no mean here")
+    out.mkdir(parents=True)
+    save_file({name: (sum(weights[name].double() for _, weights in found) / len(found)).float() for name in names},
+              out / WEIGHTS, metadata={"ibm_checkpoint": f"{IBM_REPO}@{IBM_REVISION}"})
+    summary = {
+        "research_only": True,
+        "mean_of": [{"run": str(run), "record_sha256": file_sha256(run / RECORD),
+                     "weights_sha256": record["weights"]["sha256"], "settings": record.get("settings")}
+                    for run, (record, _) in zip(runs, found, strict=True)],
+        "weights": {"path": str(out / WEIGHTS), "sha256": file_sha256(out / WEIGHTS)},
+        "checkpoint": {"repo": IBM_REPO, "revision": IBM_REVISION, "sha256": CHECKPOINT_SHA256},
+        "script_sha256": file_sha256(__file__),
+    }
+    (out / RECORD).write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"wrote {out / WEIGHTS} and {out / RECORD}: the mean of {len(runs)} runs", file=sys.stderr)
 
 
 def export_run(run, base_gguf):
@@ -1625,6 +1663,9 @@ def main(argv=None):
     train_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
     train_command.add_argument("--resume", action="store_true", help="continue the run in --out from its state.pt")
     train_command.add_argument("--out", type=Path, required=True, help="run directory; new or empty unless --resume")
+    mean_command = commands.add_parser("mean", help="write a run whose tensors are the mean of several runs'")
+    mean_command.add_argument("--runs", type=Path, nargs="+", required=True, help="complete run directories")
+    mean_command.add_argument("--out", type=Path, required=True, help="new run directory")
     export_command = commands.add_parser("export", help="write the run's tensors into a copy of the pinned GGUF")
     export_command.add_argument("--run", type=Path, required=True, help="a complete `full.py train` run directory")
     export_command.add_argument("--base-gguf", type=Path, required=True, help="the pinned Granite Q8_0 GGUF")
@@ -1650,6 +1691,8 @@ def main(argv=None):
             run(args)
         elif args.command == "decode":
             decode(args)
+        elif args.command == "mean":
+            mean_runs(args.runs, args.out)
         else:
             export_run(args.run, args.base_gguf)
     except Refused as error:

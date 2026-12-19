@@ -190,3 +190,29 @@ def test_numerals_are_written_only_for_values_the_scorer_reads_the_same():
     assert counts == {"written": 4, "kept": 3, "refused": 1}  # the scorer reads `38.0` as another number
     with pytest.raises(mix.Refused, match="value 2"):
         mix.numerals({"id": "i", "acoustic": "forty two then seven", "entities": [values[0], values[0]]})
+
+
+def test_apart_writes_a_urls_host_label_as_two_words_for_an_item_and_for_its_copy(tmp_path, capsys):
+    import entities
+
+    items = [item for item in entities.generate(51, 400, variety=0.3) if item["entities"]]
+    linked = next(item for item in items if any(entity["type"] == "url" for entity in item["entities"]))
+    other = next(item for item in items if all(entity["type"] != "url" for entity in item["entities"]))
+    rows = [clip(linked["id"], reference=linked["acoustic"]), clip(other["id"], reference=other["acoustic"]),
+            clip(f"{linked['id']}.x1-0", reference=linked["acoustic"], source_id=linked["id"])]
+    save(tmp_path / "in.jsonl", rows)
+    assert mix.main(["apart", "--manifest", str(tmp_path / "in.jsonl"), "--output", str(tmp_path / "out.jsonl")]) == 0
+    assert "2 host labels written as two words in 2 clips, 0 clips refused" in capsys.readouterr().out
+    out = load(tmp_path / "out.jsonl")
+    label = next(e for e in linked["entities"] if e["type"] == "url")["canonical"].split("/")[2].split(".")[1]
+    assert f" {label} " in linked["acoustic"] and f" {label} " not in out[0]["reference"]
+    assert out[0]["reference"].replace(" ", "") == linked["acoustic"].replace(" ", "")
+    assert mix.word_errors(linked["acoustic"], out[0]["reference"])[:3] == (0, 0, 0)
+    assert out[2] == {**rows[2], "reference": out[0]["reference"]} and out[1] == rows[1]
+
+    for bad, message in (([clip("pool-ami-7")], "not an item id"), ([clip(out[0]["id"].replace("-s51", "-a-s51"))],
+                         "apart already"), ([clip(linked["id"], reference="Send it.")], "does not hold its value")):
+        save(tmp_path / "bad.jsonl", bad)
+        arguments = ["apart", "--manifest", str(tmp_path / "bad.jsonl"), "--output", str(tmp_path / "no.jsonl")]
+        assert mix.main(arguments) == 2
+        assert message in capsys.readouterr().err and not (tmp_path / "no.jsonl").exists()

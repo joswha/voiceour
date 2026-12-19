@@ -28,6 +28,12 @@ words of the carrier files of three to seven letters, without their most frequen
 Without it both come from the 400 nouns of `WORDS`, and a recognizer trained on those labels hears `dot` in a label
 that ends in `dock`. A host id says `-h`; the draw is apart from the item's generator, as for `--plurals`.
 
+`--apart` writes a URL's host label as its two words, in `acoustic` and in `spoken`: `dot tool harbor dot`, as the
+script of an e-mail address always wrote a compound domain. The parts join by the conventions below, so the script
+names the same value, and the leaderboard's alignment merges the two words. A recognizer trained on the one-word
+label writes an unseen label as pieces of no word: `twoharbard`. An apart id says `-a`, and its item is the one
+whose id lacks it but for those labels: its length is still counted with one-word labels.
+
 `--wide` adds the authored sentences of `carriers/<domain>.txt` to the built-in tables: one sentence per line, a
 template when it holds a `{slot}`, otherwise a context sentence. Half the sentences of a long wide item carry no
 value, as in the dev recordings, and a third of a short one. A wide id says `-w`, and its item also depends on
@@ -78,6 +84,7 @@ import random
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from string import ascii_uppercase
 from typing import NamedTuple
@@ -779,16 +786,20 @@ class Voice:
     """One speaker for one item: seeded choices, each counted by style. `free` draws from the wider inventory.
     `natural` seeds how the speaker says the words that are not pronounced as written; empty reads them as written.
     `plurals` seeds which folders and routes are plural; empty leaves every one singular. `hosts` seeds the words of
-    host labels from `host_words`; empty keeps the generator's own."""
+    host labels from `host_words`; empty keeps the generator's own. `apart` writes a URL's host label as its two
+    words."""
 
     def __init__(
-        self, rng: random.Random, free: bool, domain: str, natural: str = "", plurals: str = "", hosts: str = ""
+        self, rng: random.Random, free: bool, domain: str, natural: str = "", plurals: str = "", hosts: str = "",
+        apart: bool = False,
     ):
-        self.rng, self.free, self.domain, self.natural, self.plurals, self.hosts = (
-            rng, free, domain, natural, plurals, hosts)
+        self.rng, self.free, self.domain, self.natural, self.plurals, self.hosts, self.apart = (
+            rng, free, domain, natural, plurals, hosts, apart)
         self.styles: Counter[str] = Counter()
         self.habits: dict[str, str] = {}
         self.parts: dict[str, str] = {}  # a wide host label as written, to its two words
+        self.labels: dict[str, str] = {}  # a URL's script, to the same script with its host label in two words
+        self.spare = 0  # words that `apart` added to the scripts
 
     def pick(self, key: str):
         dev, free = STYLES[key]
@@ -1005,7 +1016,8 @@ def address(v: Voice) -> Entity:
 
 def url(v: Voice, query: bool = False) -> Entity:
     a, b, c, d = v.rng.sample(WORDS, 4)
-    host = f"{v.rng.choice(SUBDOMAINS)}.{''.join(v.pair(a, b))}.example.{v.rng.choice(('org', 'net', 'com'))}"
+    sub, label, end = v.rng.choice(SUBDOMAINS), v.pair(a, b), v.rng.choice(("org", "net", "com"))
+    host = f"{sub}.{''.join(label)}.example.{end}"
     shape = v.pick("url path")
     record = f"{(c[:3] if v.chance(0.7) else c).upper()}-{v.digits(v.rng.choice((1, 2, 4, 4, 4)))}"
     if shape == "number":
@@ -1030,7 +1042,9 @@ def url(v: Voice, query: bool = False) -> Entity:
         script += " question mark " + " ampersand ".join(
             f"{key} equals {' '.join(digit_words(value)) if value.isdigit() else value}" for key, value in pairs
         )
-    return Entity("url", link, " ".join(with_oh(v, script.split(), "url")))
+    script = " ".join(with_oh(v, script.split(), "url"))
+    v.labels[script] = script.replace(f" {''.join(label)} ", f" {' '.join(label)} ", 1)
+    return Entity("url", link, script)
 
 
 def ip(v: Voice) -> Entity:
@@ -1422,6 +1436,10 @@ def sentence(v: Voice, template: str) -> tuple[dict, list[dict]]:
             continue
         entity = MAKERS[part](v)
         script = restate(v, entity)
+        if v.apart and entity.acoustic in v.labels:
+            apart = script.replace(entity.acoustic, v.labels[entity.acoustic])
+            v.spare += len(apart.split()) - len(script.split())
+            script = apart
         found.append({"type": entity.type, "canonical": entity.canonical, "acoustic": script})
         layers = [layers[0] + entity.canonical, layers[1] + script, layers[2] + say(v, entity.type, script)]
     return dict(zip(("canonical", "acoustic", "spoken"), layers, strict=True)), found
@@ -1542,7 +1560,7 @@ def authored() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
 
 def compose(
     name: str, mode: dict, variety: float, wide: bool, prose: float, natural: bool, plurals: bool, hosts: bool,
-    templates: dict, context: dict,
+    apart: bool, templates: dict, context: dict,
 ) -> tuple[dict, Counter]:
     """The item with the id `name`, and the count of its wording choices.
 
@@ -1550,17 +1568,19 @@ def compose(
     rest is redrawn until the item holds its entities within its mode's duration. A prose item holds context
     sentences only. A wide item may open with a context sentence, and takes another first sentence after forty
     draws: an authored template can be too long for the short mode. A natural item is drawn as the one whose id
-    lacks `-n`, a plural item as the one whose id lacks `-m` and a host item as the one whose id lacks `-h`. The
-    readings and the plurals of a host item are those of the id without `-h`.
+    lacks `-n`, a plural item as the one whose id lacks `-m`, a host item as the one whose id lacks `-h` and an
+    apart item as the one whose id lacks `-a`. The readings and the plurals of a host item are those of the id
+    without `-h`, and an apart item's seconds are those of its one-word labels.
     """
-    twin = name.replace("-h-", "-", 1)
+    whole = name.replace("-a-", "-", 1)
+    twin = whole.replace("-h-", "-", 1)
     rng = random.Random(twin.replace("-m-", "-", 1).replace("-n-", "-", 1))
     domain, free = weighted(rng, DOMAINS), rng.random() < variety
     plain = prose > 0 and rng.random() < prose
     first = "" if plain else rng.choice(templates[domain])
     draws = 0
     while True:
-        v = Voice(rng, free, domain, twin if natural else "", twin if plurals else "", name if hosts else "")
+        v = Voice(rng, free, domain, twin if natural else "", twin if plurals else "", whole if hosts else "", apart)
         draws += 1
         if plain:
             lines = rng.sample(context[domain], rng.randint(*mode["prose"]))
@@ -1584,7 +1604,7 @@ def compose(
             sentences.append(layers)
             entities += found
         text = {layer: " ".join(part[layer] for part in sentences) for layer in ("canonical", "acoustic", "spoken")}
-        seconds = round(len(text["acoustic"].split()) / RATE, 1)
+        seconds = round((len(text["acoustic"].split()) - v.spare) / RATE, 1)
         if mode["seconds"][0] <= seconds <= mode["seconds"][1]:
             item = {
                 "id": name, "domain": domain, "voice": "free" if free else "dev", "seconds": seconds, **text,
@@ -1595,47 +1615,68 @@ def compose(
 
 def names(
     seed: int, count: int, long: bool, variety: float, wide: bool = False, prose: float = 0.0, natural: bool = False,
-    plurals: bool = False, hosts: bool = False,
+    plurals: bool = False, hosts: bool = False, apart: bool = False,
 ) -> list[str]:
     """Stable item ids. An id alone seeds its item, so a longer run of the same settings extends a shorter one,
     and runs of different settings can be mixed."""
-    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural + "-m" * plurals + "-h" * hosts
+    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural + "-m" * plurals + "-h" * hosts + "-a" * apart
     share = f"-p{round(prose * 100)}" if prose else ""
     return [f"{kind}-s{seed}-v{round(variety * 100)}{share}-{n:06d}" for n in range(count)]
 
 
 def drawn(
     seed: int, count: int, long: bool, variety: float, wide: bool, prose: float, natural: bool, plurals: bool,
-    hosts: bool,
+    hosts: bool, apart: bool,
 ) -> list[tuple[dict, Counter]]:
     """Each item with the count of its wording choices."""
     if prose and long and not wide:
         raise ValueError("long prose items need wide: the built-in context sentences of a domain fill under 35 s")
     tables = authored() if wide else (TEMPLATES, CONTEXT)
     mode = LONG if long else SHORT
-    ids = names(seed, count, long, variety, wide, prose, natural, plurals, hosts)
-    return [compose(name, mode, variety, wide, prose, natural, plurals, hosts, *tables) for name in ids]
+    ids = names(seed, count, long, variety, wide, prose, natural, plurals, hosts, apart)
+    return [compose(name, mode, variety, wide, prose, natural, plurals, hosts, apart, *tables) for name in ids]
 
 
 def generate(
     seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
-    natural: bool = False, plurals: bool = False, hosts: bool = False,
+    natural: bool = False, plurals: bool = False, hosts: bool = False, apart: bool = False,
 ) -> list[dict]:
     """`count` items: one to four entities and 5-25 s, or with `long` four to eight and 35-120 s like the benchmark.
     `wide` also draws the authored carrier files. `prose` is the share of items that are context sentences only.
     `natural` says the words of the `spoken` layer that are not pronounced as written the way people do,
-    `plurals` writes folders and routes in the plural as often as not, and `hosts` draws host labels from the
-    carrier files' words."""
-    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural, plurals, hosts)]
+    `plurals` writes folders and routes in the plural as often as not, `hosts` draws host labels from the
+    carrier files' words, and `apart` writes a URL's host label as its two words."""
+    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural, plurals, hosts, apart)]
 
 
 def inventory(
     seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
-    natural: bool = False, plurals: bool = False, hosts: bool = False,
+    natural: bool = False, plurals: bool = False, hosts: bool = False, apart: bool = False,
 ) -> Counter:
     """How often each wording was chosen in the items `generate` returns for the same arguments."""
-    found = drawn(seed, count, long, variety, wide, prose, natural, plurals, hosts)
+    found = drawn(seed, count, long, variety, wide, prose, natural, plurals, hosts, apart)
     return sum((styles for _, styles in found), Counter())
+
+
+ID = re.compile(r"(long|short)((?:-[wnmha])*)-s\d+-v(\d+)(?:-p(\d+))?-\d{6}")
+
+
+def named(ids: Iterable[str]) -> list[dict]:
+    """The items with these ids, of whatever runs: an id tells every setting of its run but a share that is not a
+    whole percentage."""
+    tables, items = {}, []
+    for name in ids:
+        if not (found := ID.fullmatch(name)):
+            raise ValueError(f"{name!r} is not an item id")
+        length, flags, variety, prose = found.groups()
+        marks = flags.split("-")
+        wide = "w" in marks
+        if wide not in tables:
+            tables[wide] = authored() if wide else (TEMPLATES, CONTEXT)
+        items.append(compose(
+            name, LONG if length == "long" else SHORT, int(variety) / 100, wide, int(prose or 0) / 100,
+            "n" in marks, "m" in marks, "h" in marks, "a" in marks, *tables[wide])[0])
+    return items
 
 
 if __name__ == "__main__":
@@ -1654,11 +1695,13 @@ if __name__ == "__main__":
     parser.add_argument("--natural", action="store_true", help="in `spoken`, say tools and letter codes as people do")
     parser.add_argument("--plurals", action="store_true", help="write folders and routes in the plural as often as not")
     parser.add_argument("--hosts", action="store_true", help="draw host labels from the carrier files' words")
+    parser.add_argument("--apart", action="store_true", help="write a URL's host label as its two words")
     parser.add_argument("--holding", nargs="+", metavar="TYPE",
                         help="write only the drawn items that hold a value of one of these entity types")
     args = parser.parse_args()
     items = generate(
-        args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural, args.plurals, args.hosts)
+        args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural, args.plurals, args.hosts,
+        args.apart)
     if args.holding:
         items = [item for item in items if any(entity["type"] in args.holding for entity in item["entities"])]
     args.output.parent.mkdir(parents=True, exist_ok=True)

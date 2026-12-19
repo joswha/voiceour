@@ -499,9 +499,13 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   routes in the plural as often as not: without it every path word is a singular noun, and a
   recognizer trained on the scripts writes `incident slash` for `incidents slash`. `--hosts` joins
   the two words of a host label from 1,483 words of the carrier files instead of the generator's
-  400 nouns. `--holding` writes only the items that hold a value of the named types. `techtext.py`
-  writes sentences that name public software from the W2 prior and the W1 catalogue. With
-  `--silent-marks` no reading says a punctuation mark, so a spoken word never has a symbol as its
+  400 nouns. `--apart` writes a URL's host label as its two words, `dot tool harbor dot`, as the
+  script of an e-mail address writes a compound domain: the script names the same value, the
+  leaderboard's alignment merges the two words, and a recognizer trained on the one-word label
+  writes an unseen label as pieces of no word, `twoharbard`. `--holding` writes only the items that
+  hold a value of the named types. `techtext.py` writes sentences that name public software from
+  the W2 prior and the W1 catalogue. With `--silent-marks` no reading says a punctuation mark, so
+  a spoken word never has a symbol as its
   target.
 - **Voices.** `voices.py` writes files and plays nothing. Its voices are Piper
   `en_US-libritts-high` (MIT, 904 speakers), the Coqui VCTK VITS model (Apache-2.0, 108) and
@@ -540,8 +544,10 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   manifest. `plain` keeps the real technical rows whose reference holds no symbol or digit inside
   a word. `teach` halves the general pool: one half learns by CTC from the base's own transcript,
   the other is the replay. `numerals` and `correct` write other targets: amounts as written
-  numerals, and the base's transcript corrected by the clip's reference. `sample` keeps a fixed
-  number of rows of each corpus of a real manifest.
+  numerals, and the base's transcript corrected by the clip's reference. `apart` rewrites the
+  references of clips that exist with each URL's host label as its two words: it draws every item
+  again from its id, and keeps a reference that the leaderboard's scorer would count an error
+  against. `sample` keeps a fixed number of rows of each corpus of a real manifest.
 - **Training.** `full.py map` regenerates all 520 tensors of the pinned GGUF from IBM's checkpoint
   and compares bytes. `train` trains blocks K–15 and leaves the rest frozen: CTC on the
   `--technical` rows, and on the `--replay` rows the KL divergence from the base's posterior.
@@ -553,8 +559,10 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   the stock checkpoint decodes all 3,337 open clips to the text it gives on MPS. Held-out manifests
   are read only for identity: a training clip that shares an audio digest with one refuses. `decode`
   writes the floating-point model's greedy text, for exploration, and with `--lattice` the 24 most
-  probable tokens of every frame. `export` writes a Q8_0 GGUF that differs from the pin only in the
-  trained tensors; only that file is measured natively.
+  probable tokens of every frame. `mean` writes a run whose trained tensors are the mean of several
+  runs' tensors: two runs of one recipe differ on `dev` by a tenth of a point of WER, and their
+  mean scored between them there and below both on general speech. `export` writes a Q8_0 GGUF
+  that differs from the pin only in the trained tensors; only that file is measured natively.
 - **Fused decoding.** `beam.py decode` searches such a lattice by CTC prefix beam search, alone or
   fused with a 4-gram over the recognizer's own 16,384 tokens. `build-lm` builds that model, 186 MB,
   from a pinned partition of the English Wikipedia and from generated dictation text of seeds no
@@ -562,7 +570,8 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   of the general screen, and never reads `sealed`. `--mix routes` draws half of the dictation items
   with folders and routes in the plural as often as not and with host labels of the carrier files'
   words, as `tokens-routes.npz`, 188 MB: the other mixes hold every folder and route in the
-  singular, and a search fused with them prefers `incident slash` to `incidents slash`. `tune` picks
+  singular, and a search fused with them prefers `incident slash` to `incidents slash`. `--mix apart`
+  is `routes` with every URL's host label as its two words, as `tokens-apart.npz`. `tune` picks
   the model weight and the word and token bonuses on one half of an instrument and scores the other
   half. This is a Python decoder over the floating-point model: no number from it is the native
   engine's.
@@ -598,9 +607,15 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   the configurations that left no text to score, by their note. `score` also scores the renderer's
   text on general speech and on the non-speech controls. Its decision follows the protocol's wording
   for general speech and reports the not-inferior reading beside it. `wave7.py` holds three conditions
-  of the W7 protocol that this decision does not check, as functions that no command calls yet: the
-  size of the recognizer and the language model, the interval of `sealed` against `dev`, and the one
-  decoder setting that serves all audio, from the `tune` reports of `dev` and of general speech.
+  of the W7 protocol that this decision does not check: the size of the recognizer and the language
+  model, the interval of `sealed` against `dev`, and the one decoder setting that serves all audio,
+  from the `tune` reports of `dev` and of general speech. `wave8.py` reads the W8 protocol's six
+  arms. `measure` is `wave6.py measure` and one native pass over the accented check set. `cohorts`
+  lists each cohort's manifest for the floating-point decodes, `stage` runs the app's text stages
+  over a floating-point arm's text, and `setting` prints the one decoder setting. `score` writes
+  every arm's scores, the native gates, the fused decoder's gates and the three endpoints for each
+  arm; with `--sealed` it refuses any files but the candidate that `FROZEN` names in the tool.
+  `explore` is `wave6.py explore` under this protocol's name.
 
 ## Adding a tier
 
