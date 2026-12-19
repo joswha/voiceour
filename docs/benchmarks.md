@@ -663,6 +663,19 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   ab wave8 explore "$F/runs" --notes "$F/notes.json" --output "$C/explore.json"
   ```
 
+  `wave9.py score` simulates the W9 protocol's switched recognizer from those two native arms'
+  files: one file with the pin's tensors and the candidate's trained ones, which delivers the
+  candidate's text when the W5 renderer changes shipping Granite's raw text. It selects rows and
+  decodes nothing: the candidate's file equals the pin outside blocks 8–15, so each text is one of
+  the two arms'. Its time is an account, and its size is the pin's and the changed tensors' bytes
+  from `full.py export`'s record. With `--sealed` it refuses any candidate or renderer but the
+  frozen ones, and writes W6's decision with both readings of the general gate.
+
+  ```sh
+  ab wave9 score "$C" --model "$F/runs/x1k8/candidate.gguf" --export "$F/runs/x1k8/export.json" \
+    --sealed --output "$C/w9.json"
+  ```
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.

@@ -22,7 +22,8 @@ recognizer trained to write the dictated script. [W7](prereg/agentbench-w7.md) a
 speech, the projection rows IBM left untrained and a decoder fused with a token language model,
 and reads the three endpoints for each arm. [W8](prereg/agentbench-w8.md) freezes the
 confirmation of a recognizer trained from block 8 with acoustically changed copies of its
-dictation clips.
+dictation clips. [W9](prereg/agentbench-w9.md) freezes the confirmation of a recognizer that
+holds that candidate's upper blocks beside the shipping ones and switches between them.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe

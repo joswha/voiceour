@@ -136,7 +136,13 @@ def decide(b: dict, v: dict) -> dict:
 
 def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) -> tuple[dict, dict]:
     data = {name: load(folder, name, model_hash) for name in COHORTS if sealed or name != "sealed"}
-    summary = {"model_sha256": model_hash, "host": json.loads((folder / "dev.host.json").read_bytes())["host"]}
+    return summarized(data, model_hash, json.loads((folder / "dev.host.json").read_bytes())["host"], base), data
+
+
+def summarized(data: dict, model_hash: str, machine: dict, base: dict | None) -> dict:
+    """An arm's summary from its loaded rows of every cohort. `base` holds the incumbent's rows: the paired gates,
+    the first-use reference and the new non-speech text are read against them. None for the incumbent itself."""
+    summary = {"model_sha256": model_hash, "host": machine}
     parts = [name for name in VCB if name in data]
     rows = [r for name in parts for r in read_jsonl(VCB[name])]
     heard = [r for name in parts for r in data[name][1:]]
@@ -175,7 +181,7 @@ def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) ->
         summary["noise"]["new_final"] = sum(bool(v["factory"].strip()) and not b["factory"].strip() for b, v in pairs)
         summary["noise"]["new_rendered"] = sum(
             bool(v["rendered"].strip()) and not b["rendered"].strip() for b, v in pairs)
-    return summary, data
+    return summary
 
 
 def explore(folder: Path, notes: Path | None) -> tuple[list[dict], dict]:
