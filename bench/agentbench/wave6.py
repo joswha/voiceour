@@ -100,7 +100,14 @@ def gate(base: list[dict], candidate: list[dict], field: str) -> dict:
 
 
 def decide(b: dict, v: dict) -> dict:
-    """The W6 gates. `b` and `v` are the two arms' summaries on the same audio."""
+    """The W6 gates. `b` and `v` are the two arms' summaries on the same audio.
+
+    The protocol asks of general speech both a macro U-WER at most 0.10 points above B's and that the paired gate
+    passes. That gate is a promotion gate: it rejects without a 0.5-point benefit, so shipping Granite against
+    itself is rejected and the two clauses cannot hold together for a candidate that is only not worse. `gates`
+    keeps the protocol's wording, and decides. `general_not_inferior` is reported beside it and decides nothing:
+    the macro tolerance, no new multiword deletion, and no reason to reject but the missed benefit.
+    """
     def errors(arm):
         return sum(arm["sealed"]["wer"]["leaderboard"][kind] for kind in ("ins", "del", "sub"))
 
@@ -119,7 +126,12 @@ def decide(b: dict, v: dict) -> dict:
         "latency": v["latency_ms"]["p95"] <= min(50.0, 1.1 * b["latency_ms"]["p95"]),
     }
     best = v["all"]["wer"]["leaderboard"]["percent"] < SOTA["wer_percent"] and v["all"]["recovered"] > SOTA["recovered"]
-    return {"gates": gates, "merits_native_work": all(gates.values()), "local_state_of_the_art_estimate": best}
+    paired = v["general"]["raw_gate"]
+    not_inferior = (v["general"]["raw"]["macro_uwer"] <= b["general"]["raw"]["macro_uwer"] + 0.001
+                    and not paired["new_multiword_deletions"]
+                    and not set(paired["reasons"]) - {"BENEFIT_POINT_MISS"})
+    return {"gates": gates, "merits_native_work": all(gates.values()), "local_state_of_the_art_estimate": best,
+            "general_not_inferior": not_inferior}
 
 
 def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) -> tuple[dict, dict]:

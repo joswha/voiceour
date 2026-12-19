@@ -1,4 +1,5 @@
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -16,7 +17,8 @@ def part(errors, recovered, words=20000, entities=1000):
 def arm(sealed, macro, p95, whole=None):
     return {
         "sealed": sealed, "all": whole or sealed,
-        "general": {"raw": {"macro_uwer": macro}, "raw_gate": {"decision": "pass", "new_multiword_deletions": 0}},
+        "general": {"raw": {"macro_uwer": macro},
+                    "raw_gate": {"decision": "pass", "reasons": [], "new_multiword_deletions": 0}},
         "noise": {"new_raw": 0, "new_final": 0},
         "technical": {name: {"misses": 10} for name in wave6.TECHNICAL},
         "controls": {name: {"new_forbidden": 0} for name in wave6.CONTROLS},
@@ -68,3 +70,25 @@ def test_latency_also_has_an_absolute_limit_and_the_estimate_needs_both_publishe
     assert not wave6.decide(B, V | {"all": best})["local_state_of_the_art_estimate"]
     assert wave6.decide(B, V | {"all": part(1140, 1338, 36900, 1482)})["local_state_of_the_art_estimate"]
     assert not wave6.decide(B, V | {"all": part(1140, 1337, 36900, 1482)})["local_state_of_the_art_estimate"]
+
+
+def paired(candidate, *reasons, deletions=0, macro=None):
+    general = {"raw": {"macro_uwer": candidate["general"]["raw"]["macro_uwer"] if macro is None else macro},
+               "raw_gate": {"decision": "reject", "reasons": list(reasons), "new_multiword_deletions": deletions}}
+    return candidate | {"general": general}
+
+
+def test_the_protocols_wording_rejects_the_incumbent_against_itself_and_the_other_reading_is_only_reported():
+    same = wave6.decide(B, paired(V, "BENEFIT_POINT_MISS", macro=0.0550))  # no worse, and no 0.5-point benefit
+    assert not same["gates"]["general"] and not same["merits_native_work"] and same["general_not_inferior"]
+    assert not wave6.decide(B, paired(V, "BENEFIT_POINT_MISS", "UWER_POINT_INFERIOR"))["general_not_inferior"]
+    assert not wave6.decide(B, paired(V, "BENEFIT_POINT_MISS", "DELETION_HAZARD", deletions=1))["general_not_inferior"]
+    assert not wave6.decide(B, paired(V, "BENEFIT_POINT_MISS", macro=0.0561))["general_not_inferior"]  # 0.11 points
+
+
+def test_the_committed_w6_record_keeps_its_decision_and_fails_both_readings():
+    path = Path(__file__).resolve().parents[2] / "benchmarks/results/20261219-agentbench-w6.json"
+    record = json.loads(path.read_bytes())
+    found = wave6.decide(record["arms"]["B"], record["arms"]["V"])
+    assert {key: found[key] for key in record["decision"]} == record["decision"]
+    assert not found["gates"]["general"] and not found["general_not_inferior"]

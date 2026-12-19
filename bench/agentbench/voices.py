@@ -803,7 +803,9 @@ def main(argv: list[str] | None = None) -> None:
     noise = f"SCALE,WIDTH: the acoustic and duration noise of the {NOISE_BACKEND} voice, 0.667,0.8 when left out"
     run.add_argument("--vits-noise", type=vits_noise, help=noise)
     run.add_argument("--limit", type=int)
-    run.add_argument("--workers", type=int, default=1, help="processes; each loads the models it meets, about 1 GB")
+    run.add_argument("--workers", type=int, default=1,
+                     help="processes; each holds the models it meets and grows as it runs: on dictation clips "
+                          "2.3 GB after two minutes and 3.4 GB after fourteen")
     run.add_argument("--say", action="store_true", help="also use macOS voices: personal, non-commercial use only")
     args = parser.parse_args(argv)
     {"list": show, "fetch": fetch, "synth": lambda: synth(args)}[args.command]()

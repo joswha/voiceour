@@ -429,34 +429,48 @@ F=.build/agentbench/w6
 SAY="uv --no-config run --project bench --isolated --python 3.12 --with sherpa-onnx==2.0.4 \
   --with espeakng-loader==0.2.4 --with soxr==1.0.0 python bench/agentbench/voices.py"
 ab entities check
+for n in 1 2 3 4; do ab entities --seed 610$n --count 2400 --variety 0.3 --output "$W/text/short$n.jsonl"; done
+for n in 1 2 3; do ab entities --seed 620$n --count 200 --long --variety 0.3 --output "$W/text/long$n.jsonl"; done
 ab entities --seed 6201 --count 4000 --variety 0.3 --wide --prose 0.15 --output "$W/text/wshort1.jsonl"
-ab entities --seed 6202 --count 400 --long --variety 0.3 --wide --prose 0.1 --output "$W/text/wlong1.jsonl"
 ab techtext --silent-marks --seed 71 --count 3000 --output "$W/text/tech1.jsonl"
 $SAY fetch
-$SAY synth --input "$W/text/wshort1.jsonl" --field spoken --reference acoustic \
-  --output "$W/audio/wshort1" --manifest "$W/wshort1.jsonl" \
-  --rates 0.5,0.58,0.66,0.75,0.85,0.95 --workers 6
+FAST=0.92,0.96,1.0,1.05,1.1
+SLOW=0.5,0.58,0.66,0.75,0.85,0.95
+for n in short1 long1 short2 short3 short4 long2 long3 wshort1; do
+  case $n in short1|long1) rates=$FAST ;; *) rates=$SLOW ;; esac
+  $SAY synth --input "$W/text/$n.jsonl" --field spoken --reference acoustic \
+    --output "$W/audio/$n" --manifest "$W/$n.jsonl" --rates $rates --workers 4
+done
 $SAY synth --input "$W/text/tech1.jsonl" --field acoustic --reference canonical \
   --output "$W/audio/tech1" --manifest "$W/tech1.jsonl" \
-  --rates 0.62,0.7,0.78,0.86,0.94,1.0 --workers 6
+  --rates 0.62,0.7,0.78,0.86,0.94,1.0 --workers 4
 ab pool --download
 ab pool --accents --download
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 fit_env bench/agentbench/full.py map --base-gguf "$BASE"
 fit_env bench/agentbench/full.py decode --manifest "$D/pool/pool.jsonl" \
   --output "$F/pool.stock.jsonl" --stock --device mps --batch 16
-fit_env bench/agentbench/full.py decode --manifest "$W/wshort1.jsonl" \
-  --output "$F/diag/wshort1.a1.jsonl" --run "$F/runs/a1" --device mps
-ab mix screen --max-clip-wer 0.25 --max-voice-wer 0.15 --out "$F/train" \
-  --set wshort1="$W/wshort1.jsonl"="$F/diag/wshort1.a1.jsonl"
+fit_env bench/agentbench/full.py decode --manifest "$W/tech1.jsonl" \
+  --output "$F/diag/tech1.stock.jsonl" --stock --device mps
+SETS=""
+for n in short2 short3 short4 long1 long2 long3 wshort1; do
+  fit_env bench/agentbench/full.py decode --manifest "$W/$n.jsonl" \
+    --output "$F/diag/$n.a1.jsonl" --run "$F/runs/a1" --device mps
+  SETS="$SETS $n=$W/$n.jsonl=$F/diag/$n.a1.jsonl"
+done
+ab mix screen --max-clip-wer 0.25 --max-voice-wer 0.15 --out "$F/train" --set $SETS
+ab mix voices --manifest "$W/short1.jsonl" --bad-voices "$F/train/bad-voices.json" \
+  --output "$F/train/short1-v.jsonl"
 ab mix voices --manifest "$W/tech1.jsonl" --bad-voices "$F/train/bad-voices.json" \
-  --output "$F/train/tech1-f.jsonl"
+  --decode "$F/diag/tech1.stock.jsonl" --max-uwer 0.5 --output "$F/train/tech1-f.jsonl"
 ab mix plain --manifest "$D/tech/train.jsonl" "$D/w1/fresh/train.jsonl" \
   --output "$F/train/techreal.jsonl"
 ab mix teach --pool "$D/pool/pool.jsonl" --decode "$F/pool.stock.jsonl" --max-seconds 30 \
   --pseudo "$F/train/pseudo-a30.jsonl" --replay "$F/train/kl-b30.jsonl"
-fit_env bench/agentbench/full.py train --technical "$F/train/wshort1-f.jsonl" \
-  "$F/train/tech1-f.jsonl" "$F/train/techreal.jsonl" "$F/train/pseudo-a30.jsonl" \
+fit_env bench/agentbench/full.py train --technical "$F/train/short1-v.jsonl" \
+  "$F/train/short2-f.jsonl" "$F/train/short3-f.jsonl" "$F/train/short4-f.jsonl" \
+  "$F/train/wshort1-f.jsonl" "$F/train/tech1-f.jsonl" "$F/train/techreal.jsonl" \
+  "$F/train/pseudo-a30.jsonl" \
   --replay "$F/train/kl-b30.jsonl" --held-out "$D/vcb300/dev.jsonl" "$D/vcb300/sealed.jsonl" \
   benchmarks/data/asr-screen-20261212/speech.manifest.jsonl \
   --blocks 12-15 --epochs 3 --lr 3e-5 --batch 8 --replay-batch 8 --kl-weight 0.5 \
@@ -464,8 +478,11 @@ fit_env bench/agentbench/full.py train --technical "$F/train/wshort1-f.jsonl" \
 fit_env bench/agentbench/full.py decode --manifest "$D/vcb300/dev.jsonl" \
   --output "$F/runs/c1/dev.jsonl" --run "$F/runs/c1" --device mps
 fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
+OPEN="dev general fresh common reserve search rescore transfer speakers news controls syntax noise"
 ab wave6 measure "$F/confirm" B
-ab wave6 measure "$F/confirm" V --model "$F/runs/c1/candidate.gguf"
+ab wave6 measure "$F/confirm" V --model "$F/runs/c1/candidate.gguf" --cohorts $OPEN
+ab wave6 score "$F/confirm" V --model "$F/runs/c1/candidate.gguf" --output "$F/confirm/open.json"
+ab wave6 measure "$F/confirm" V --model "$F/runs/c1/candidate.gguf" --cohorts sealed
 ab wave6 score "$F/confirm" V --model "$F/runs/c1/candidate.gguf" --sealed --output "$F/confirm/w6.json"
 ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
 ```
@@ -518,7 +535,7 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   Q8_0 GGUF that differs from the pin only in the trained tensors; only that file is measured
   natively.
 - **Fused decoding.** `beam.py decode` searches such a lattice by CTC prefix beam search, alone or
-  fused with a 4-gram over the recognizer's own 16,384 tokens. `build-lm` builds that model, 187 MB,
+  fused with a 4-gram over the recognizer's own 16,384 tokens. `build-lm` builds that model, 186 MB,
   from a pinned partition of the English Wikipedia and from generated dictation text of seeds no
   training run uses; it leaves out every line that shares text with a `dev` script or a reference
   of the general screen, and never reads `sealed`. `tune` picks the model weight and the word and
@@ -541,6 +558,10 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   model the padded and unpadded states of twelve clips were equal bit for bit. `--max-frames N`
   sends long clips in smaller batches: eight clips of two minutes need 11 GB of tensors under that
   cap, and a run with them stopped there. Run one such job at a time, and no other GPU job beside it.
+  A synthesis worker is not small either. On dictation clips with the three voice models each worker
+  held 2.3 GB after two minutes and 3.4 GB after fourteen, and it still grew; the cause is not
+  found. Twenty workers beside one training run took the host to 12 GB of swap, and the watchdog
+  stopped the run. Synthesize and train in sequence.
 - **Confirmation.** `wave6.py measure` decodes every cohort natively for one arm, twice: the second
   pass is the timed one. `score` reads completed files, writes no row text and refuses a candidate's
   `sealed` output without `--sealed`; with it, it also writes the gate decision. `explore` lists each
@@ -1680,22 +1701,32 @@ greedy decoding; B is shipping Granite. `sealed` was opened once, after
 - **`sealed` WER: pass.** 3.47%, and 893 word errors against 2,470: 63.8% fewer.
 - **`sealed` entities: pass.** 862 of 1,042 recovered, 82.7% against 65.7%.
 - **General speech: fail.** Raw macro U-WER 6.06% against 5.55%, and every corpus is worse. The paired
-  gate rejects with 13 new multiword deletions. The non-speech controls are unchanged: one of 24 is
-  nonblank for both arms.
+  gate rejects with 13 new multiword deletions. Factory text scores 6.47% against 5.95% with 18. The
+  non-speech controls are unchanged: one of 24 is nonblank for both arms. The protocol asks for
+  delivered text under the same checks; the renderer's text was not scored on general speech or on
+  the controls. The protocol's two clauses conflict: its paired gate passes only with a 0.5-point
+  benefit, so it rejects shipping Granite against itself. V fails either reading.
 - **First-use technical dictation: fail.** Exact misses after the factory stages rise on four of
   eight cohorts (fresh 102 to 105, reserve 11 to 12, search 92 to 94, rescore 44 to 51), fall on two
   (common 141 to 135, transfer 30 to 27) and stay on two. Raw U-WER rises on all eight. One new
-  forbidden form appears on the syntax controls.
-- **Latency: pass.** Warm p95 on short dictation 24.0 ms against 22.6 ms, 1.06 times; measured in the
-  reverse order, 23.1 ms against 22.7 ms. Another session loaded the host during both passes.
+  forbidden form appears on the syntax controls. The two cohorts that improve share their speaker
+  and most of their target terms with the 1,099 real rows V trained on; no audio or sentence is
+  shared.
+- **Latency: the first pass failed; the matched passes hold.** The first timed pass gave warm p95
+  53.8 ms for V against 46.1 ms for B, 1.17 times and above 50 ms. Its arms were timed 70 minutes
+  apart while this session's own training and decoding jobs used the GPU. Both arms were then timed
+  back to back: 24.0 ms against 22.6 ms, 1.06 times, and in the reverse order 23.1 ms against
+  22.7 ms. The record's decision uses the back-to-back pass. Transcripts are identical in all
+  passes.
 
 **Endpoints.** The jargon endpoint's leaderboard half is met natively: 3.68% on all 300 recordings.
 Its cohort half is not: V's raw U-WER is 5.53% to 11.92% on the eight technical cohorts, each above
 B's. The state-of-the-art estimate is not reached: 3.68% against 3.10%, and 1,229 recovered against
-1,337. URLs (22 of 62), file paths (17 of 51), postal addresses (16 of 40) and commands (26 of 50) hold
-122 of the 253 values not recovered. General speech moves away from its endpoint.
+1,337. Four types hold 122 of the 253 values not recovered: URLs (22 of 62 recovered), file paths
+(17 of 51), postal addresses (16 of 40) and commands (26 of 50). General speech moves away from
+its endpoint.
 
-| Exploration on `dev`, floating point, greedy | WER | Recovered of 440 | General macro U-WER |
+| Exploration on `dev`, floating point | WER | Recovered of 440 | General macro U-WER |
 | --- | ---: | ---: | ---: |
 | Stock checkpoint | 10.59% | 287 | 5.537% |
 | a1: 2,400 dictation clips | 4.67% | 350 | 6.600% |
@@ -1704,13 +1735,16 @@ B's. The state-of-the-art estimate is not reached: 3.68% against 3.10%, and 1,22
 | a4: a3 with amounts written as numerals | 4.31% | 362 | 6.308% |
 | a5: a3 and the base's transcripts of 6,000 general clips | 4.43% | 358 | 5.902% |
 | c1: screened voices, authored carriers, software names, a5's general clips | 4.16% | 366 | 6.057% |
-| c1 through prefix beam search fused with the token 4-gram | 3.72% | 377 | 5.763% |
+| c1 through prefix beam search fused with the token 4-gram, one setting per instrument | 3.72% | 377 | 5.763% |
 
-- **A plateau.** Three times the dictation, eight workplace domains of authored carrier sentences
-  and a voice screen moved `dev` WER by hundredths. Interpolation toward the base, low-rank
-  truncation and weight averages gave no variant better on both instruments; the record lists each.
-- **Where the errors are.** Words inside entity spans fall from 42% wrong to 8%; carrier words stay
-  at 4.2%, where the best published runs have 2.2%. On `dev` the candidate writes `incident slash`
+- **A plateau.** Tripling the dictation took `dev` WER from 4.67% to 4.15% (a1 to a3). From there
+  1.6 times the clips, eight workplace domains of authored carrier sentences, a voice screen and
+  speech that names software moved it to 4.16%. The mean of a3's and a5's weights scores 4.12% and
+  5.949%, better than the candidate on both instruments, with one entity fewer; the candidate was
+  chosen as the single trained run. The record lists every derived variant.
+- **Where the errors are.** Words inside entity spans fall from 42% wrong to 8%. Carrier words are
+  4.05% wrong for the candidate and 4.00% for the stock model, where the best published runs have
+  2.2%; the earlier mixes had 4.2%. On `dev` the candidate writes `incident slash`
   for `incidents slash` and misreads tool names that a synthesizer mispronounced in training. It
   writes none of the 20 capital words of the scripts: `ID` needs a token IBM never trained and comes
   out as `I D`, which the scorer joins to a spelled identifier after it.
@@ -1720,3 +1754,10 @@ B's. The state-of-the-art estimate is not reached: 3.68% against 3.10%, and 1,22
   gives an official entity score. The factory stages are not made for a verbatim script: V's
   factory text scores 11.67% leaderboard WER, so V's delivered text is the renderer's. Four starts
   of the candidate with 905 long clips stopped at the Metal memory cap; `c1` trained without them.
+  Git does not prove the order of events: the candidate's digests first appear in the commit that
+  holds its results, and only local file times place the `sealed` decode after W7's commit.
+  `score --sealed` can be repeated; it ran once. The record holds no model size: the candidate file
+  is 505,663,136 bytes, the pin's. The decision does not test whether `sealed` is as good as `dev`.
+- **Corrections to W7's background.** That protocol stays as written. Three of its figures are
+  wrong: the general macro rises by 0.36 to 1.06 points, not 0.37; the candidate's general macro
+  is 6.057%, not 6.058%; `dev` has 26 speakers, not 27.
