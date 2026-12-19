@@ -77,7 +77,7 @@ def test_sealed_opens_only_for_the_frozen_candidate_and_before_any_file_is_read(
     setting = {"alpha": 0.3, "beta": 1.0, "gamma": 1.5, "beam": 16}
     base = {**setting, "beta": 2.0}
     given = wave8.frozen(*files, setting, base)
-    assert not given["is_the_frozen_candidate"]  # nothing is frozen
+    assert not given["is_the_frozen_candidate"]  # these are not the frozen files
     with pytest.raises(wave8.Refused, match="FROZEN names"):
         wave8.score(tmp_path / "no such run", *files, setting, base, True, [])
     monkeypatch.setattr(wave8, "FROZEN", {key: given[key] for key in given if key != "is_the_frozen_candidate"})

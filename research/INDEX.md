@@ -20,7 +20,9 @@ VoiceCodeBench yardstick by speaker and separates recognition from rendering.
 [W6](prereg/agentbench-w6.md) corrects W5's WER reference and freezes the confirmation of a
 recognizer trained to write the dictated script. [W7](prereg/agentbench-w7.md) adds labelled
 speech, the projection rows IBM left untrained and a decoder fused with a token language model,
-and reads the three endpoints for each arm.
+and reads the three endpoints for each arm. [W8](prereg/agentbench-w8.md) freezes the
+confirmation of a recognizer trained from block 8 with acoustically changed copies of its
+dictation clips.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe

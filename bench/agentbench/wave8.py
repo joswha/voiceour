@@ -58,8 +58,13 @@ STAGED = (*wave6.TECHNICAL, *wave6.CONTROLS, "noise")  # the cohorts whose text 
 FLOAT = {"B.float": "B+LM", "V.float": "V+LM"}  # a greedy arm and the fused arm of the same posteriors
 GOALS = {"wer_percent": 5.0, "cohort_uwer": 0.05, "general_macro_uwer": 0.05}  # each endpoint lies below its value
 TAG = re.compile(r"<[^<>\s]+>")  # a noise mark in a reference of the accented check set
-FROZEN = None  # {"gguf_sha256", "weights_sha256", "lm_sha256", "setting", "base_setting"}: a setting is
-# {"alpha", "beta", "gamma", "beam"}, the candidate's and the stock checkpoint's, each by the protocol's rule
+FROZEN = {  # the protocol's candidate: the run x1k8, tokens-routes.npz, and each recognizer's setting by its rule
+    "gguf_sha256": "4b61bbbd02aae83696d3be1cb2fc158fe9c27f5224b0bbc9423ece143e5e0ea1",
+    "weights_sha256": "70af098e1176029c3ef17c0d293362ab521a8f58c91836827c26269d345d61a9",
+    "lm_sha256": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "setting": {"alpha": 0.2, "beta": 1.0, "gamma": 1.0, "beam": 16},
+    "base_setting": {"alpha": 0.3, "beta": 2.0, "gamma": 1.5, "beam": 16},
+}
 
 
 class Refused(ValueError):
