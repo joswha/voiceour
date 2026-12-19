@@ -1999,3 +1999,68 @@ arm of the candidate is above it.
   on the machine: this session's jobs were stopped, another session's were not. Entity types and
   domains are broken down over all 300 recordings, not for `dev` and `sealed` apart. The run
   `v2k8` finished after the candidate was frozen and `sealed` was opened.
+
+## AgentBench W9: switched recognizer — 2026-12-20
+
+**A recognizer that holds V8's upper blocks beside the shipping ones, and uses them when the
+renderer finds spoken structure, scores 3.65% leaderboard WER on all 300 recordings and leaves
+general speech at 5.59% against 5.55%.** Every W6 gate holds for it when the not-inferior reading
+of the general gate decides. The protocol's wording rejects it, as it rejects shipping Granite
+against itself, so the decision is that it merits no product work until the owner rules on the
+reading. It is a simulation: no switched engine exists.
+[Protocol](../research/prereg/agentbench-w9.md) · [Commands](#w6-verbatim-recognizer) ·
+[Confirmation](../benchmarks/results/20261220-agentbench-w9.json) ·
+[Open cohorts](../benchmarks/results/20261220-agentbench-w9-open.json).
+
+S is one file: the pin's tensors and a second copy of the 240 tensors that W8's candidate trained,
+all in blocks 8–15. It decodes with IBM's upper blocks. When the W5 renderer changes that raw
+text, it runs V8's upper blocks on the same lower-block states and delivers their text. Both
+files hold the same bytes outside those tensors, so each text S delivers is B's or V8's native
+text of the clip, and the record selects rows of the files W8 decoded: no audio was decoded again.
+`sealed` was read once for S, after the protocol and the frozen parts were pushed.
+
+| Raw text: leaderboard WER, recovered entities | `dev` (440) | `sealed` (1,042) | All 300 (1,482) |
+| --- | ---: | ---: | ---: |
+| B, native | 10.56%, 291 | 9.59%, 685 | 9.88%, 976 |
+| V8, native | 4.03%, 375 | 3.38%, 880 | 3.57%, 1,255 |
+| S, switched | 4.03%, 375 | 3.48%, 877 | 3.65%, 1,252 |
+
+| Arm | Delivered text, all 300: WER vs canonical | Exact | Recovered | General macro U-WER | Accented check set |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B, native | 5.55% | 784 | 986 | 5.55% | 13.86% |
+| V8, native | 3.95% | 1,164 | 1,265 | 6.21% | 14.56% |
+| S, switched | 4.00% | 1,158 | 1,261 | 5.59% | 13.86% |
+
+- **What switches.** All 91 `dev` recordings and 205 of 209 `sealed` ones. Of general speech 29 of
+  1,880 clips, of the eight technical cohorts 4 of 664 rows, of the accented check set 6 of 544,
+  of the two control sets 1 of 62 and 21 of 72, and no non-speech control.
+- **`sealed` WER: pass.** 3.48%, and 897 word errors against 2,470: 63.7% fewer.
+- **`sealed` entities: pass.** 877 of 1,042 recovered, 84.2% against 65.7%.
+- **General speech: fail by the protocol's wording, pass by the not-inferior reading.** Raw macro
+  U-WER 5.59% against 5.55%. The paired gate rejects for the missed 0.5-point benefit alone,
+  without a new multiword deletion; factory text reads the same at 5.98% against 5.95%. The
+  renderer's text, 5.58% against 5.55%, has one new multiword deletion. One of 24 non-speech
+  controls is nonblank for both arms.
+- **First-use technical dictation: pass.** Exact misses after the factory stages equal B's on all
+  eight cohorts.
+- **Controls: pass.** No new forbidden form on either set.
+- **Latency: pass, by an account.** None of the 517 rows of the latency population switches, so
+  S's warm p95 is B's 43.3 ms and the renderer's time: 44.1 ms. On a switched row the account
+  charges half of V8's decode time for the second upper half.
+- **Size.** 739,955,424 bytes: under 1 GB, and not the pin's size.
+
+**Endpoints.** The jargon endpoint's leaderboard half is met: 3.65% on all 300 recordings. The
+rest stand where B and V8 leave them: one technical cohort under 5.00% after the renderer, 3.65%
+and 1,252 entities against the published 3.10% and 1,337, and general speech at 5.59%.
+
+- **What it shows.** One set of weights does not serve both kinds of speech: V8 fails the
+  general, first-use and control gates, and no training run of W6 to W8 held general speech. Two
+  upper halves and a deterministic switch do. Exact values in delivered text rise from 784 to
+  1,158 of 1,482 while general speech moves by 0.03 points.
+- **Limits.** The text is exact and the engine is not built: native engine work is outside this
+  research. The latency gate reads an account, and its half is an estimate. A dictation that
+  switches costs about half a decode more, and nearly every `dev` and `sealed` recording switches.
+  Four `sealed` recordings do not switch and keep B's text: S has 27 more word errors there than
+  V8 and three entities fewer. The 29 general clips that switch cost 0.03 points. The fused
+  decoder is not part of S. Whether one file with two upper halves counts as one resident
+  recognizer is the owner's ruling, as is the reading of the general gate.
