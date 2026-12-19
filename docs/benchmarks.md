@@ -1865,3 +1865,121 @@ its endpoint.
 - **Corrections to W7's background.** That protocol stays as written. Three of its figures are
   wrong: the general macro rises by 0.36 to 1.06 points, not 0.37; the candidate's general macro
   is 6.057%, not 6.058%; `dev` has 26 speakers, not 27.
+
+## AgentBench W8: deeper recognizer, fused decoder — 2026-12-19
+
+**Trained from block 8 with acoustically changed copies of its dictation clips, the recognizer
+scores 3.57% leaderboard WER on all 300 recordings natively and 3.14% through the fused decoder,
+where the best published run scores 3.10%.** It recovers 1,298 of 1,482 entities against that
+run's 1,337, so the state-of-the-art estimate is not reached. It fails the general, first-use and
+control gates as W6's candidate did, so it merits no product work. The fused decoder passes its
+four gates.
+[Protocol](../research/prereg/agentbench-w8.md) · [Commands](#w6-verbatim-recognizer) ·
+[Confirmation](../benchmarks/results/20261219-agentbench-w8.json) ·
+[Exploration](../benchmarks/results/20261219-agentbench-w8-exploration.json).
+
+The candidate `x1k8` trains Granite's blocks 8–15 for two epochs, 82 minutes, on 32,881 clips: the
+21,256 clips of W6's candidate and one acoustically changed copy of each of its 11,625 synthetic
+dictation clips. 6,000 general clips hold it to the base's posterior. V8 is its Q8_0 file, the
+pin's size, in the native engine with greedy decoding; B is shipping Granite. The `.float` arms are
+the greedy text of the floating-point models. The `+LM` arms are their posteriors through
+`beam.py` with `tokens-routes.npz`, each at the one setting W7's rule gives it: 0.2 / 1 / 1 for
+the candidate, 0.3 / 2 / 1.5 for the stock checkpoint. `sealed` was opened once, after the
+protocol, the candidate's digests and both settings were pushed.
+
+| Raw text: leaderboard WER, recovered entities | `dev` (440) | `sealed` (1,042) | All 300 (1,482) |
+| --- | ---: | ---: | ---: |
+| B, native | 10.56%, 291 | 9.59%, 685 | 9.88%, 976 |
+| V8, native | 4.03%, 375 | 3.38%, 880 | 3.57%, 1,255 |
+| B.float | 10.59%, 287 | 9.53%, 690 | 9.85%, 977 |
+| V8.float | 3.98%, 377 | 3.37%, 881 | 3.56%, 1,258 |
+| B+LM | 9.62%, 304 | 8.72%, 739 | 8.99%, 1,043 |
+| V8+LM | 3.45%, 388 | 3.00%, 910 | 3.14%, 1,298 |
+
+| Arm | Delivered text, all 300: WER vs canonical | Exact | Recovered | General macro U-WER | Accented check set |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B, native | 5.55% | 784 | 986 | 5.55% | 13.86% |
+| V8, native | 3.95% | 1,164 | 1,265 | 6.21% | 14.56% |
+| B+LM | 5.02% | 850 | 1,050 | 5.59% | 13.73% |
+| V8+LM | 3.49% | 1,198 | 1,309 | 5.81% | 13.91% |
+
+W6's gates, for V8 against B:
+
+- **`sealed` WER: pass.** 3.38%, and 870 word errors against 2,470: 64.8% fewer.
+- **`sealed` entities: pass.** 880 of 1,042 recovered, 84.5% against 65.7%.
+- **General speech: fail.** Raw macro U-WER 6.21% against 5.55%, and every corpus is worse. The
+  paired gate rejects with 21 new multiword deletions. Factory text scores 6.65% against 5.95% with
+  29, the renderer's text 6.22% against 5.55% with 21. The not-inferior reading fails as well. One
+  of 24 non-speech controls is nonblank for both arms.
+- **First-use technical dictation: fail.** Exact misses after the factory stages rise on five of
+  eight cohorts (fresh 102 to 104, common 141 to 143, reserve 11 to 13, search 92 to 93, rescore
+  44 to 50), fall on one (transfer 30 to 29) and stay on two. Raw U-WER rises on all eight. One new
+  forbidden form appears on each of the two control sets.
+- **Latency: pass.** Warm p95 34.3 ms against 43.3 ms for B, both arms timed back to back. This
+  session's training job was suspended for that pass and another session's jobs ran on the
+  machine; W6's quiet pass gave 24.0 ms and 22.6 ms. The first pass ran beside the training job
+  and is not used. Transcripts are identical in both passes.
+- **Size: pass.** 505,663,136 bytes, the pin's.
+
+W7's gates, for V8+LM against V8.float:
+
+- **`sealed`: pass.** 773 word errors against 869, 11.0% fewer, and 910 recovered entities
+  against 881.
+- **General speech: pass.** 5.81% against 6.18%, and no non-speech control gains text.
+- **Technical cohorts: pass.** Exact misses after the app's text stages fall on seven cohorts
+  (fresh 104 to 102, common 143 to 129, reserve 13 to 11, search 93 to 84, rescore 50 to 44,
+  transfer 29 to 27, news 29 to 27) and stay at 85 on speakers. No new forbidden form appears.
+- **Size: pass.** 694 MB with the 188 MB language model.
+
+The decoder is a Python search over the floating-point model: 0.004 s per second of `dev` audio
+and 0.030 s per second of general speech at beam 16. On the stock checkpoint it removes 8.5% of
+the `sealed` word errors, 2,245 against 2,454, raises general macro U-WER from 5.54% to 5.59% and
+leaves text on one more non-speech control.
+
+**Endpoints.** The jargon endpoint's leaderboard half is met natively: 3.57% on all 300 recordings.
+Its cohort half is not. After the renderer no technical cohort is under 5.00% for V8 (5.70% to
+13.89%) or for V8+LM (5.61% to 12.85%); shipping Granite has one, `rescore` at 4.90%. The
+state-of-the-art estimate is not reached, and only in research decoding does it come near:
+V8+LM's 3.14% is 14 word errors of 36,828 words above 3.10%, and its 1,298 recovered entities are
+39 below 1,337. `sealed` is not worse than `dev` for any arm. Six types hold 128 of V8+LM's 184
+values not recovered: URLs (27 of 62 recovered), file paths (29 of 51), postal addresses (19 of
+40), e-mail addresses (45 of 65), account or record numbers (49 of 65) and commands (36 of 50).
+General speech is under 5.00% for no arm: the stock checkpoint's 5.54% is the lowest, and every
+arm of the candidate is above it.
+
+| Exploration on `dev`, floating point | WER | Recovered of 440 | General macro U-WER |
+| --- | ---: | ---: | ---: |
+| Stock checkpoint | 10.59% | 287 | 5.537% |
+| d1: W7's first mix, 26 head rows and labelled real speech | 4.23% | 370 | 6.226% |
+| g1: labelled real speech alone | 9.44% | 173 | 6.081% |
+| r1: replay drawn once from 67,866 clips | 4.09% | 376 | 6.761% |
+| g2m: changed replay copies taught by the base on the clean clip | 11.74% | 252 | 6.071% |
+| x1: W6's candidate's clips and a changed copy of each dictation clip | 4.14% | 371 | 6.162% |
+| x1k8: x1 from block 8, the candidate | 3.98% | 377 | 6.178% |
+| v1: 13,449 more dictation clips, their copies, 41,697 replay clips | 3.91% | 373 | 6.208% |
+| v2: v1 with every URL's host label as two words | 4.04% | 369 | 6.185% |
+| Mean of v1 and v2 | 3.98% | 373 | 6.085% |
+| x1k8 fused with `tokens-routes.npz`, one setting per instrument | 3.51% | 387 | 5.808% |
+
+- **What moved `dev`.** Depth: the same clips from block 8 instead of block 12 take WER from 4.14%
+  to 3.98% and entities from 371 to 377. The changed copies alone leave W6's candidate where it
+  was, 4.14% and 371 against 4.16% and 366. More dictation, a larger replay and host labels apart
+  stay inside the difference between two runs of one recipe: `v1` and `v2` differ in the targets
+  of 4,318 of 59,779 clips and by 0.12 points when fused.
+- **Nothing holds general speech.** Every trained run scores 6.07% to 6.76% against 5.54%:
+  labelled real speech, a replay eleven times as large, and replay copies taught by the clean
+  clip included. A second pass in which a public language model chooses among the search's four
+  best prefixes at each pause lowers `dev` WER from 3.57% to 3.38% and leaves the stock
+  checkpoint's general macro U-WER at 5.41%; the prefix nearest the reference would score 4.11%.
+- **W7's additions do not help.** The 26 head rows and labelled real speech leave `dev` where W6's
+  candidate was, so W7 froze no candidate.
+- **Limits.** `recovered` is the calibrated estimate and reads low; only the leaderboard's judge
+  gives an official entity score. `score --sealed` can be repeated; it ran once. Commit `839d061`
+  holds the candidate's digests and both settings, and the record came after it; only local file
+  times place the `sealed` decodes between the two. The latency pass did not have the machine to
+  itself.
+- **Deviations from the protocol.** The protocol asks for the latency pass when no other job runs
+  on the machine: this session's jobs were stopped, another session's were not. Entity types and
+  domains are broken down over all 300 recordings, not for `dev` and `sealed` apart. Two runs from
+  block 8 with host labels apart were unfinished when the candidate was frozen and when `sealed`
+  was opened.
