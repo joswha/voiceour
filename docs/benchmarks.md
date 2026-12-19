@@ -1959,18 +1959,22 @@ arm of the candidate is above it.
 | v1: 13,449 more dictation clips, their copies, 41,697 replay clips | 3.91% | 373 | 6.208% |
 | v2: v1 with every URL's host label as two words | 4.04% | 369 | 6.185% |
 | Mean of v1 and v2 | 3.98% | 373 | 6.085% |
+| v2k8: v2 from block 8, finished after the candidate was frozen | 4.04% | 377 | 6.837% |
 | x1k8 fused with `tokens-routes.npz`, one setting per instrument | 3.51% | 387 | 5.808% |
 
 - **What moved `dev`.** Depth: the same clips from block 8 instead of block 12 take WER from 4.14%
   to 3.98% and entities from 371 to 377. The changed copies alone leave W6's candidate where it
   was, 4.14% and 371 against 4.16% and 366. More dictation, a larger replay and host labels apart
   stay inside the difference between two runs of one recipe: `v1` and `v2` differ in the targets
-  of 4,318 of 59,779 clips and by 0.12 points when fused.
-- **Nothing holds general speech.** Every trained run scores 6.07% to 6.76% against 5.54%:
+  of 4,318 of 59,779 clips and by 0.12 points when fused. From block 8 that larger mix (`v2k8`)
+  is no better than the candidate on `dev`, 4.04% and 377, and worse on general speech.
+- **Nothing holds general speech.** Every trained run scores 6.07% to 6.84% against 5.54%:
   labelled real speech, a replay eleven times as large, and replay copies taught by the clean
-  clip included. A second pass in which a public language model chooses among the search's four
-  best prefixes at each pause lowers `dev` WER from 3.57% to 3.38% and leaves the stock
-  checkpoint's general macro U-WER at 5.41%; the prefix nearest the reference would score 4.11%.
+  clip included. Moving the candidate's trained tensors half way to IBM's leaves general speech at
+  5.73% and recovers 263 entities on `dev`, fewer than the base. A second pass in which a public
+  language model chooses among the search's four best prefixes at each pause lowers `dev` WER from
+  3.57% to 3.38% and leaves the stock checkpoint's general macro U-WER at 5.41%; the prefix
+  nearest the reference would score 4.11%.
 - **W7's additions do not help.** The 26 head rows and labelled real speech leave `dev` where W6's
   candidate was, so W7 froze no candidate.
 - **Limits.** `recovered` is the calibrated estimate and reads low; only the leaderboard's judge
@@ -1980,6 +1984,5 @@ arm of the candidate is above it.
   itself.
 - **Deviations from the protocol.** The protocol asks for the latency pass when no other job runs
   on the machine: this session's jobs were stopped, another session's were not. Entity types and
-  domains are broken down over all 300 recordings, not for `dev` and `sealed` apart. Two runs from
-  block 8 with host labels apart were unfinished when the candidate was frozen and when `sealed`
-  was opened.
+  domains are broken down over all 300 recordings, not for `dev` and `sealed` apart. The run
+  `v2k8` finished after the candidate was frozen and `sealed` was opened.

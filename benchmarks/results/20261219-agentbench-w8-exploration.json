@@ -1466,6 +1466,293 @@
       }
     },
     {
+      "run": "v2k8",
+      "note": "v2's mix, order and settings from block 8 on the Mac: blocks 8-15, 1 epoch, 41,697 replay clips, cache on disk. It finished after the W8 candidate was frozen and after its sealed part was read.",
+      "trained": {
+        "technical": [
+          {
+            "file": "short1-v.jsonl",
+            "sha256": "51081053e5578df6efbbefda5304d59d8a0043538cd556b7830d31bb70941d32"
+          },
+          {
+            "file": "short2-f.jsonl",
+            "sha256": "2fb2f10a3178309c1fdb8b42928541403191df77eafa1dceacaea04c54a6b427"
+          },
+          {
+            "file": "short3-f.jsonl",
+            "sha256": "1b1bf760b5cef0d17e8d463fe61cad3eefe38cc68d7d35e900f448a9dc850768"
+          },
+          {
+            "file": "short4-f.jsonl",
+            "sha256": "ee1e631f86a8511da7678056ac4efc9e5b612132d10d95fb3440854c59ac0786"
+          },
+          {
+            "file": "wshort1-f.jsonl",
+            "sha256": "e3e7ee69b78632a16d1fa5307615b2cfab17f94d662287d203ecf1b547b98d3d"
+          },
+          {
+            "file": "tech1-f.jsonl",
+            "sha256": "ca3d7a04dc6711e03bfd0f1742dfbdf5d752402434ce55ff0e84b7beaf4357cd"
+          },
+          {
+            "file": "techreal.jsonl",
+            "sha256": "c8726a062b6a29796f3ccef2af7a325cf3486d7a41c8fd4f2b2150dcd3f4a47b"
+          },
+          {
+            "file": "pseudo-a30.jsonl",
+            "sha256": "fe1c9982461db9778bc946fc59eef97b964028e0fe527969fb39283a3f50fb99"
+          },
+          {
+            "file": "noisy1-short1.jsonl",
+            "sha256": "462108b557d253b647e6a64fcaae30ea8cc832aada2124c533ae21e19c7e1716"
+          },
+          {
+            "file": "noisy1-short2.jsonl",
+            "sha256": "e08caa949d2553e2b66ade971e2db86cec62e62f30f56b3645b8b1d5ceb7cb99"
+          },
+          {
+            "file": "noisy1-short3.jsonl",
+            "sha256": "50764a4b8703bc59a5a35c6d3584fca49a0ae0603e58c1100f14e449fd90e7da"
+          },
+          {
+            "file": "noisy1-short4.jsonl",
+            "sha256": "90f6b17034d972e0544254f14d856f2c997b18f8c133e54aeb3aef8386c5bcc2"
+          },
+          {
+            "file": "noisy1-wshort1.jsonl",
+            "sha256": "06cef64858d1f863fba1ce663f7da1dd66cc4f3f336f32a76d3129d5db51af74"
+          },
+          {
+            "file": "focus1-f.jsonl",
+            "sha256": "e8f008c23b7f23b2fa9b3891e1af77c4fea24e457a7b03cdaf277d2709c40bd1"
+          },
+          {
+            "file": "noisy1-focus1-f.jsonl",
+            "sha256": "3cfc4d7bf409e81546c987bdbd42659d75bd41624d539c88279b057ec32b98fe"
+          },
+          {
+            "file": "focus2-f.jsonl",
+            "sha256": "cb9fe4dd005d527c612015149b0ac2d6ec40fe516f9390e5b5cadf18439d5465"
+          },
+          {
+            "file": "noisy1-focus2-f.jsonl",
+            "sha256": "f8d0050f239a2c70cd3bc86e85952ea9e43a79b2b26514519f60dd1cebb48d2e"
+          },
+          {
+            "file": "wshort2n-f.jsonl",
+            "sha256": "18b978b98c44fe356e9902794c1f8a3213e2df1fb869be3a440097a23d394ce0"
+          },
+          {
+            "file": "noisy1-wshort2n4k-f.jsonl",
+            "sha256": "8d66c69e12515a8c8ea3470787cf3e1d5c9676c79f91187746a8364dba50ccad"
+          },
+          {
+            "file": "wshort3n-f.jsonl",
+            "sha256": "5c1671d8f927ce8085d78b79c0a79517080dd945414733615b4756e01ef19861"
+          },
+          {
+            "file": "noisy1-wshort3n-f.jsonl",
+            "sha256": "92557f1e3b9feed463ffcd9ddef6493013c061f4d3e91aa96f4c2c4f1dd5ba6b"
+          },
+          {
+            "file": "focus3a-f.jsonl",
+            "sha256": "0e53984d01cd3e1bbf79a9fec428c3f37304fa9be62a7445a1da265f21058806"
+          },
+          {
+            "file": "noisy1-focus3a-f.jsonl",
+            "sha256": "6185454a43d7024e5784d37981c2dc82c17f2e8f0858c93b76fe3512de15e09d"
+          },
+          {
+            "file": "focus3b-f.jsonl",
+            "sha256": "87e88b79bdd2f39e7643d01504b90a3b756bf6f610ea04392d7575ff677fddee"
+          },
+          {
+            "file": "noisy1-focus3b-f.jsonl",
+            "sha256": "ac73e5f0028502258bb3a7a1371e7e0a5f9d8b00ae4093719fe706c1825b9d66"
+          }
+        ],
+        "replay": {
+          "file": "replay-v1.jsonl",
+          "sha256": "6134fd13027883cde30c2f849a4d0de581252668bc43651b9a1a184ea61b5f10"
+        },
+        "clips": {
+          "trained": 59779,
+          "replayed": 41697
+        },
+        "settings": {
+          "blocks": [
+            8,
+            15
+          ],
+          "epochs": 1,
+          "lr": 3e-05,
+          "batch": 8,
+          "replay_batch": 8,
+          "kl_weight": 0.5,
+          "replay_temperature": 1.0,
+          "seed": 20261218
+        },
+        "epochs": [
+          {
+            "ctc_per_token": 0.24208230114476012,
+            "kl_per_frame": 0.10441096285133182
+          }
+        ],
+        "weights_sha256": "07617fbc4e0b4214ab3ccb11df33d56c7a5d0ddf60a1ad86c6b9442b7fe58ad5",
+        "script_sha256": "91a5f159842e01074b00124d3badc20e3e6e3c64b46a0739ff9aa3ee2b53f433"
+      },
+      "dev": {
+        "leaderboard_wer": {
+          "percent": 4.04,
+          "wer": 0.0403721098265896,
+          "ins": 69,
+          "del": 44,
+          "sub": 334,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 377,
+        "exact": 36,
+        "entities": 440
+      },
+      "general": {
+        "macro_uwer": 0.06837207937438312,
+        "split_uwer": {
+          "ami": 0.08166862514688601,
+          "common-voice": 0.09419904204364024,
+          "earnings22": 0.10931054802592811,
+          "fleurs": 0.05968169761273209,
+          "gigaspeech": 0.111660777385159,
+          "jargon-tts": 0.09615384615384616,
+          "ls-clean": 0.015562114301046419,
+          "ls-other": 0.038569206842923795,
+          "spgispeech": 0.03552984920470977,
+          "voxpopuli": 0.06916685380642264
+        }
+      },
+      "cohorts": {
+        "fresh": {
+          "raw_uwer": 0.09378960709759189,
+          "raw_hits": 19,
+          "targets": 128
+        },
+        "common": {
+          "raw_uwer": 0.10108303249097472,
+          "raw_hits": 46,
+          "targets": 192
+        },
+        "reserve": {
+          "raw_uwer": 0.10047846889952153,
+          "raw_hits": 1,
+          "targets": 15
+        },
+        "search": {
+          "raw_uwer": 0.08722222222222223,
+          "raw_hits": 26,
+          "targets": 128
+        },
+        "rescore": {
+          "raw_uwer": 0.07308377896613191,
+          "raw_hits": 21,
+          "targets": 69
+        },
+        "transfer": {
+          "raw_uwer": 0.0916030534351145,
+          "raw_hits": 7,
+          "targets": 38
+        },
+        "speakers": {
+          "raw_uwer": 0.15625,
+          "raw_hits": 0,
+          "targets": 85
+        },
+        "news": {
+          "raw_uwer": 0.08948863636363637,
+          "raw_hits": 31,
+          "targets": 62
+        },
+        "controls": {
+          "raw_uwer": 0.05871559633027523,
+          "raw_hits": 8,
+          "targets": 32
+        },
+        "syntax": {
+          "raw_uwer": 0.18252212389380532,
+          "raw_hits": 0,
+          "targets": 36
+        }
+      }
+    },
+    {
+      "run": "v2k8-lm",
+      "note": "v2k8's posteriors through beam.py, settings as d1-lm",
+      "dev": {
+        "leaderboard_wer": {
+          "percent": 3.57,
+          "wer": 0.03567557803468208,
+          "ins": 68,
+          "del": 36,
+          "sub": 291,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 381,
+        "exact": 36,
+        "entities": 440
+      },
+      "general": {
+        "macro_uwer": 0.05967260561219527,
+        "split_uwer": {
+          "ami": 0.07579318448883667,
+          "common-voice": 0.0745077168706759,
+          "earnings22": 0.09840895698291102,
+          "fleurs": 0.046419098143236075,
+          "gigaspeech": 0.10341578327444052,
+          "jargon-tts": 0.08076923076923077,
+          "ls-clean": 0.008854306412664341,
+          "ls-other": 0.03390357698289269,
+          "spgispeech": 0.02995248915513324,
+          "voxpopuli": 0.065798338198967
+        }
+      }
+    },
+    {
+      "run": "v2k8-lma",
+      "note": "v2k8's posteriors through beam.py, beam 16: dev at 0.3 / 1 / 1.5, general at 0.2 / 0 / 1.5, tokens-apart.npz",
+      "dev": {
+        "leaderboard_wer": {
+          "percent": 3.57,
+          "wer": 0.03567557803468208,
+          "ins": 68,
+          "del": 36,
+          "sub": 291,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 381,
+        "exact": 36,
+        "entities": 440
+      },
+      "general": {
+        "macro_uwer": 0.059749935414823145,
+        "split_uwer": {
+          "ami": 0.07638072855464159,
+          "common-voice": 0.07503991484832358,
+          "earnings22": 0.09752504419563936,
+          "fleurs": 0.046419098143236075,
+          "gigaspeech": 0.10365135453474676,
+          "jargon-tts": 0.075,
+          "ls-clean": 0.008854306412664341,
+          "ls-other": 0.03390357698289269,
+          "spgispeech": 0.02995248915513324,
+          "voxpopuli": 0.0660229059061307
+        }
+      }
+    },
+    {
       "run": "x1",
       "note": "c1's mix and one acoustically changed copy of each of its 11,625 dictation clips (augment.py at commit 44964a5, seed 7101); blocks 12-15, 2 epochs, replay batch 8",
       "trained": {
@@ -2125,6 +2412,7 @@
   "unscored": {
     "a7": "a3's mix with blocks 8-15 (7,200 dictation clips, replay kl-b30, 3 epochs, lr 3e-5, kl 0.5): epoch 1 ended at 0.4451 nats per token and KL 0.118 nats per frame; the host watchdog stopped it in epoch 2 at 11:59 when swap reached 12.2 GB, because this session ran 20 synthesis workers beside it. No score exists. Its state after epoch 1 is kept for a resume under the same settings.",
     "a second pass that chooses at pauses, 135 M": "x1k8's posteriors with tokens-routes.npz at 0.3 / 1 / 1.5 through a search that commits at each pause (two frames whose blank probability is 0.9 or more, at least 25 frames after the last) and there lets HuggingFaceTB/SmolLM2-135M choose among the 4 best prefixes, by the search's rank plus lambda times the model's log-probability of the last 64 committed words and the candidate's: dev WER 3.57 and 383 entities when the search's own best is kept, 3.38 and 385 at lambda 0.15, 3.43 and 380 at 0.3, 3.55 and 373 at 0.5; the candidate nearest the script at each pause would score 2.19 and 389. On the stock checkpoint's general posteriors at 0.2 / 0 / 1.5: macro U-WER 5.402 kept, 5.412 at 0.15, 5.459 at 0.3, 5.554 at 0.5; nearest the reference 4.11.",
-    "a second pass that chooses at pauses, 1.7 B": "the same second pass with HuggingFaceTB/SmolLM2-1.7B, a model larger than the size limit: dev 3.40 and 384 at lambda 0.15, 3.31 and 382 at 0.3; general 5.413 at lambda 0.1. Neither model lowers general macro U-WER."
+    "a second pass that chooses at pauses, 1.7 B": "the same second pass with HuggingFaceTB/SmolLM2-1.7B, a model larger than the size limit: dev 3.40 and 384 at lambda 0.15, 3.31 and 382 at 0.3; general 5.413 at lambda 0.1. Neither model lowers general macro U-WER.",
+    "x1k8 moved toward the base": "x1k8's trained tensors moved toward IBM's, share s of x1k8 and 1 - s of the base, greedy: s 0.5: dev WER 5.46, 263 entities, general macro U-WER 5.730; s 0.7: 4.43, 347, 5.750; s 0.85: 3.96, 364, 5.943; x1k8 itself 3.98, 377, 6.178 and the base 10.59, 287, 5.537. No share holds both: general speech stays 0.19 points above the base at half way, where fewer entities are recovered than by the base."
   }
 }
