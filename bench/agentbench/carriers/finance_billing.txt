@@ -1,0 +1,421 @@
+# finance_billing: templates
+Pull invoice {ref} from the payables queue and tell me why it's still on hold.
+The vendor billed us {money} for freight, but the purchase order only allows about half of that.
+Short pay invoice {ref} by {money} and send the supplier a note explaining the deduction.
+Take the early payment discount of {percent} on anything from that supplier we pay this week.
+Code the catering bill to {acronym} and break the gratuity out as a separate line.
+Somebody keyed invoice {ref} twice, so cancel the duplicate before the check run picks it up.
+The match failed on {ref} because the receiving slip shows {number} cartons and the bill shows more.
+Hold every invoice over {money} for a second approver until the new signing policy is published.
+Vendor {account} sent a credit memo for {money}, so net it against their oldest open bill.
+The remittance advice should list invoice {ref} and the discount taken, nothing else.
+Purchase order {ref} has {money} left on it, which won't cover the final shipment.
+Stop payment on check {ref} and issue a replacement for the same amount.
+Customer {account} is seriously past due, so send the second dunning letter and copy their sales rep.
+Apply the lockbox deposit of {money} to account {account} and leave the remainder unapplied.
+Write off the last {money} on {ref} as uncollectible and get the controller to initial it.
+Charge interest at {percent} on balances older than a quarter and show it as its own line.
+The customer disputes {money} of the bill, so park that portion and collect the rest.
+Offer the client a payment plan of {number} installments if they clear the oldest invoice first.
+Move account {account} to the collections agency queue and stop the automated reminders.
+Their chargeback under {ref} was for {money}, and the card processor wants our evidence by Friday.
+Deposit {ref} bounced, so reverse the cash receipt and add the bank's fee to the customer's balance.
+Credit memo {ref} was applied to the wrong customer, so unapply it and start over.
+Refund {money} to the original card and email the customer once the processor confirms.
+The refund on order {ref} went out as {money}, which is more than they paid, so claw back the difference.
+Issue a partial credit of {percent} against the subscription renewal instead of a cash refund.
+Reverse the duplicate refund on {ref} before the settlement file closes tonight.
+Our fee schedule says {money} per returned payment, so add that to their next bill.
+Post a reclass of {money} from office supplies to software subscriptions and reference the original voucher.
+Journal entry {ref} doesn't balance, the debits are {money} higher than the credits.
+Create a reversing entry for {ref} dated the first day of next period.
+Move the {term} out of the holding account and onto its proper line of the balance sheet.
+Ledger account {account} shows a credit balance of {money}, which can't be right for an asset.
+Tag the entry with reason code {acronym} so the auditors can trace it later.
+The opening balance for {account} should carry forward as {money}, so fix the rollover.
+Is {account} the clearing account or the real revenue account?
+Nobody has reconciled {account} since the spring, and the balance keeps growing.
+Reconcile the operating bank account through yesterday and list any item older than {number} days.
+The bank shows a deposit of {money} that never hit our books, so find out which customer sent it.
+Clear the outstanding check for {money} now that it has finally posted.
+The subledger and the control account differ by {money}, and I suspect it's a timing issue.
+Tie the merchant settlement report to the deposits and flag any fee above {percent}.
+Petty cash is short by {money}, so count the drawer again with the custodian present.
+The stale check for {money} needs to be voided and reported as unclaimed property.
+Trim the travel budget by {percent} and move the savings into training.
+Marketing is {money} over plan this quarter, so freeze new purchase requests from them.
+Raise the headcount forecast to {number} people and rerun the benefits load.
+Assume revenue grows {percent} next year and wages climb by {percent} over the same stretch.
+Load the approved budget into the planning workbook at {path} and lock the input tab.
+The variance on the facilities line is {percent}, which needs a written explanation.
+Department {acronym} asked for an extra {money} for licenses, so log it as an unbudgeted request.
+Gross margin slipped to {percent}, mostly because of the freight surcharge.
+Process an off cycle paycheck of {money} for the employee whose hours were missed.
+Withhold {percent} for state tax on the bonus run and use the supplemental rate for federal.
+The garnishment order limits the deduction to {percent} of disposable earnings.
+Add {number} hours of overtime to the timesheet and recalculate gross pay.
+The new hire's last name is spelled {spelled}, and the direct deposit won't go through until payroll matches the bank.
+Change the retirement contribution to {percent} beginning with the next pay period.
+Payroll register {ref} is short by {money} compared with the bank debit.
+Pay the contractor {money} for the milestone and hold back {percent} as retainage.
+Commission is {percent} of collected revenue, paid the month after the cash comes in.
+Reject expense report {ref} because the hotel folio is missing.
+Reimburse the mileage claim at the new rate and limit meals to {money} a day.
+The corporate card statement lists a charge of {money} with no receipt attached.
+Approve the cardholder's request to raise the limit to {money} for the conference.
+Expense reports above {money} need the director's sign off as well as the manager's.
+Flag any per diem claim that exceeds the policy by more than {percent}.
+The purchase card limit per transaction is {money}, and this order would break it.
+Charge sales tax at {percent} on the hardware and treat the installation labor as exempt.
+The estimated tax payment of {money} is due soon, so schedule the transfer now.
+File the exemption certificate under customer {account} and stop taxing their orders.
+Use tax on the out of state purchase works out to {money}, so accrue it this month.
+The property tax bill went up {percent}, so update the monthly escrow accrual.
+Our effective tax rate came in at {percent}, well above the forecast.
+Use tax code {acronym} for the consulting line and leave the others alone.
+Send a wire for {money} to the escrow agent and get a callback verification first.
+The beneficiary on the wire is spelled {spelled}, and the bank rejects anything that doesn't match exactly.
+Sweep anything above {money} from the operating account into the money market fund each night.
+The wire fee is {money} per transfer, so batch the small ones together.
+Draw {money} on the credit line and repay it when the receivable from {account} lands.
+Convert the euro balance at today's rate and book the gain or loss under {acronym}.
+Interest on the revolver resets to {percent} next month.
+The loan payment of {money} splits into principal and interest, so don't expense the whole thing.
+Accrue {money} for the unbilled legal work and reverse it when the invoice arrives.
+Book the {term} before the period locks.
+Amortize the annual insurance premium of {money} evenly over the policy year.
+Depreciate the new forklift over {number} months using the straight line method.
+Release {percent} of the bonus accrual now that the plan year has ended.
+Defer {money} of the annual license fee since the service period runs into next year.
+The {term} is still open on the close checklist, so who owns it?
+Recognize {percent} of the contract value now and defer the rest until delivery.
+Entity {acronym} owes the parent company {money}, so book the intercompany payable.
+The auditors picked {number} disbursements for testing and want the support by Thursday.
+Pull the approval trail for {ref} and put it in the audit folder.
+Sample {percent} of the journal entries posted by people outside accounting.
+Give the external auditor read only access to {path} and nothing above that folder.
+Audit request {ref} asks for the bank confirmation and the authorized signer list.
+They found an unsupported entry for {money}, so dig up whatever backup exists.
+Set the materiality threshold to {money} for this review.
+Raise the hourly billing rate to {money} for the senior consultants.
+The processing fee on card payments is {percent}, so pass it through on invoices over {money}.
+Cut the management fee to {percent} for the remainder of the engagement.
+Waive the setup fee of {money} for this client and note who approved it.
+Late payment interest accrues at {percent} a month under the contract.
+The retainer is {money} a month, and unused hours don't roll over.
+Prorate the subscription at {percent} since they joined partway through the cycle.
+Knock {percent} off the list price for the nonprofit and show the discount on its own line.
+The landlord raised the rent by {percent}, effective with the next lease year.
+Regenerate the statement for {account} because the opening balance was wrong.
+Mail a paper statement to member {account} and turn off the electronic copy.
+The closing balance on the statement reads {money}, but the portal shows something different.
+Statement {ref} never reached the customer, so resend it to the billing contact.
+Update the billing address on {account} before the next cycle runs.
+Open {path} and unhide the tab with the exchange rates.
+Save the aging report to {path} and overwrite last week's copy.
+The lookup in {path} breaks whenever a vendor number has leading spaces.
+Sort the export by {snake} and drop any row where the amount is blank.
+Rename the column {snake} to something the tax team will recognize.
+Add a column called {snake} right after the invoice date.
+The field {snake} comes through as text, so cast it to a decimal before you sum it.
+Join the payments table to the invoices table on {snake} and count the orphans.
+Filter the ledger extract where {snake} is empty and send me the count.
+Diff the two exports under {path} and show me only the rows where {snake} changed.
+Write the unmatched items to {path} with a header row.
+Append today's rates to {path} instead of replacing the file.
+Archive everything under {path} once the quarter is signed off.
+The macro in {path} still refers to last year's fiscal calendar.
+Import the bank file from {path} and stop if the row count isn't {number}.
+Copy the signed tax return into {path} and name it by fiscal year.
+The pivot table in {path} double counts the reversals.
+Back up {path} before you paste in the new price list.
+Compare {snake} with the amount on the bank line and show anything that's off by more than {money}.
+Sum {snake} by cost center and paste the totals into the board deck.
+Null values in {snake} are breaking the tax calculation.
+Map the bank's {snake} field to our memo line during the import.
+The script reads its bank credentials from {env}, so don't hard code them.
+Unset {env} when you're done so the next run doesn't pick up the test database.
+Check whether {env} is set in the scheduler, because the nightly export wrote to the wrong folder.
+Run {command} and tell me whether the trial balance still ties.
+Try {command} against the staging ledger first and show me the output.
+Run the reconciliation script with {flag} so it only reports and doesn't post anything.
+Add {flag} to the nightly job and see whether the rounding differences go away.
+The function {camel} rounds each line before summing, which is why we're off by pennies.
+Change {camel} so it treats credits as negative amounts.
+Have a look at {camel} in the payroll export, I think it skips terminated employees.
+Upgrade the tax engine to {version} before the new rates take effect.
+The rate file moved to {version}, and the old layout no longer loads.
+Roll the billing service back to {version} until the proration bug is fixed.
+Chart of accounts {version} retires the old travel codes, so remap anything still using them.
+Template {version} of the expense form adds a field for the project code.
+The job needs {env} aimed at the read replica so it doesn't slow down posting.
+Use {flag} when you rerun the accrual job so it skips periods that are already closed.
+Bump the depreciation module to {version} and recheck the opening values.
+The payroll provider's file layout changes with {version}, so test an upload before the real run.
+Pin the currency library at {version} because the newer release rounds differently.
+Route the approval to queue {acronym} since the amount is above the manager limit.
+Set the payment status to {acronym} and release the hold.
+Charge {percent} of it to project {acronym} and the remainder to overhead.
+The bank returned the payment with reason {acronym}, which usually means a closed account.
+Spell the payee {spelled} on the check, exactly as it appears on the tax form.
+The approver's surname is {spelled}, and the workflow can't find her under any other spelling.
+Add a new vendor contact, last name {spelled}, and send the tax form request to them.
+Search the payroll master for {spelled} because the paycheck came back undeliverable.
+Print {number} checks from the next block of stock and log the starting serial.
+Only {number} of the invoices in the batch have a purchase order attached.
+The export should have {number} rows, so something got dropped along the way.
+We issued {number} credit notes last month, far more than usual.
+Count how many vendors have more than {number} open invoices.
+Bill the client for {number} hours at the blended rate.
+Explain the {term} to the new analyst before she touches the close.
+Put the {term} on the agenda for the controller's review.
+Where does the {term} show up on the cash flow statement?
+Don't release the {term} until the supporting schedule is signed.
+Add a line for the {term} in the monthly close package.
+I need the workpaper for the {term} cross referenced to the trial balance.
+The grant covers {percent} of salaries, so allocate the remaining cost to the general fund.
+Split the rent so {percent} lands on the warehouse and the balance on the office.
+Their deposit of {money} should sit in customer prepayments until we ship.
+Round the allocation to whole dollars and push the leftover cents to account {account}.
+Increase the allowance for doubtful accounts to {percent} of the oldest aging bucket.
+Close out {ref} now that the last invoice has been paid in full.
+Attach the bank confirmation to {ref} and mark the wire as settled.
+Ticket {ref} is the request to open a new cost center for the research group.
+Look up batch {ref} and tell me how many payments it contained.
+Freeze account {account} until the ownership change is documented.
+Merge the duplicate vendor record {account} into the surviving record and carry the payment history over.
+Run {command} from the reporting folder and save whatever it prints to {path}.
+Before the close, execute {command} and confirm the exit status is clean.
+Whenever the bank layout changes, {command} has to be run again to rebuild the mapping.
+Pass {flag} to the importer and write the rejects to {path}.
+Without {flag}, the aging script includes customers we've already written off.
+Export {env} in your shell, then kick off the consolidation.
+The fiscal calendar comes from {env}, which is still set to last year.
+Leave {env} blank on your laptop so the tool falls back to the demo ledger.
+Print {env} and make sure it names the production ledger before you post.
+Somebody renamed {camel} in the billing module, and now the invoice generator fails.
+Inside {camel}, the tax is computed on the discounted price, which is what we want.
+Step through {camel} with the sample invoice and watch where the freight gets dropped.
+Call {camel} once per entity, otherwise the eliminations get counted twice.
+The helper {camel} reads {snake} from every row, so a missing column stops the whole run.
+Tax table {version} ships with the corrected county rates, so load it into {path}.
+After the move to {version}, the general ledger export gained a column named {snake}.
+Stay on {version} of the consolidation workbook until the regional controllers have tested the next release.
+Which release are we running, {version} or something older?
+The notes for {version} mention a fix to how partial payments are aged.
+Drop the {snake} column from the vendor extract before it goes to the outside accountants.
+Group the receipts by {snake} and subtotal each currency separately.
+Schedule the {term} for review with the tax partner next week.
+Our treatment of the {term} changed this year, so add a footnote to the package.
+Ask the regional controller how they documented the {term} last quarter.
+Walk the interns through the {term} using a real example from the ledger.
+Flag the remittance as {acronym} and return it to the lockbox team.
+Subsidiary {acronym} closes its books a week later than everyone else.
+Fund {acronym} is restricted, so none of it can cover general overhead.
+Ledger segment {acronym} was retired, yet {number} open orders still use it.
+Payment method {acronym} takes longer to settle than a wire.
+There are {number} unreconciled lines in {path}, mostly small card charges.
+Roughly {number} employees changed their withholding this month.
+The warehouse counted {number} units, and the perpetual inventory says otherwise.
+Save a dated copy of the trial balance in {path} before any adjustments post.
+Everything the auditors asked for is sitting in {path}, apart from the lease schedules.
+Redirect the nightly bank download to {path} since the old share is full.
+Nothing in {path} should be edited by hand, because the close script regenerates it.
+Whoever owns {path} needs to fix the broken links on the summary tab.
+Paste the corrected rates into {path} and recalculate the whole workbook.
+Wire reference {ref} came back from the bank with the beneficiary spelled {spelled}.
+The signer on the new account spells her name {spelled}, so order the checks that way.
+Invoice {ref} bills {number} licenses, though the contract covers fewer.
+Member {account} overpaid by {money}, so ask whether they'd like a refund or a credit.
+Sub account {account} rolls up to the wrong parent in the consolidation.
+If the vendor's statement still shows invoice {ref} as unpaid after the check clears, send them the remittance detail and ask them to apply the {money} to the right bill.
+Before you post the allocation, open {path} and make sure the department shares add up to the whole amount, because last month they came up {percent} short.
+When the customer on account {account} finally pays, apply the cash to the oldest invoice first, then to the finance charges, and tell me if more than {money} is left over.
+I ran the aging script with {flag} this morning and it finished without errors, but the totals in {path} are lower than the ledger by exactly {money}.
+The contract says we bill {percent} at signing, another {percent} at delivery, and the remainder after acceptance, so the first invoice should come to {money}.
+Since the tax engine was upgraded to {version}, every invoice shipped to that county has been charged {percent}, and I need to know whether that's the correct rate.
+Go back through the last {number} pay runs and list every employee whose {snake} value changed, because somebody edited the deduction table without telling payroll.
+Unless the auditors object, we'll treat the {term} the same way we did last year and document the reasoning in a short memo attached to {ref}.
+The treasurer wants to know why the transfer coded {acronym} left the operating account before the approval under {ref} was signed, so pull the timestamps from the bank portal.
+Once {env} is set to the archive bucket, run {command} and wait for it to finish before anyone opens the consolidation workbook.
+The intern entered the supplier's name as it sounded, but the tax form spells it {spelled}, and the year end information return has to match the form exactly.
+Have someone trace how {camel} decides which exchange rate to use, because the foreign invoices booked last week were converted at a rate that's {percent} off.
+The bank charged {money} in analysis fees last month, which is far more than the earnings credit covers, so ask our relationship manager for a breakdown by service.
+For the insurance audit, they need total payroll by class, so export the register to {path}, subtotal it by {snake}, and leave out the officers' wages.
+Customer {account} has a credit limit of {money}, and with the order that just came in they'd be over it, so ask the credit manager before it ships.
+Void check {ref} and reprint it.
+Pay {money} toward the oldest invoice.
+Who approved the write off on {ref}?
+Tax it at {percent}, no exceptions.
+Unlock {path} so I can edit it.
+Does {account} still carry a balance?
+Print {number} copies for the audit committee.
+Send {money} back to the customer.
+Recheck {snake} before the file goes out.
+Cap the discount at {percent} this quarter.
+
+# finance_billing: context
+The books for last month are closed, so anything new has to go into the current period.
+I don't want that payment leaving the bank until treasury has confirmed the instructions by phone.
+Check whether the vendor already cashed the first check before you issue another.
+The controller asked for a plain explanation of the variance, not another spreadsheet.
+We're in the quiet week before quarter end, so this is a good time to clean up old suspense items.
+Somebody changed the formula on the summary tab, and now none of the subtotals agree.
+Please leave the prior year alone, the auditors have already signed off on it.
+If the customer calls about the late fee, say we're looking into it and don't promise a waiver.
+Payroll has to be funded a full business day before payday, otherwise the deposits bounce.
+That supplier always sends the invoice before the goods arrive, so wait for the receiving report.
+I can't approve my own expense report, so route it to my manager.
+The bank feed drops over the weekend and catches up on Monday morning.
+Keep the receipts in the same order as the lines on the report.
+Once the wire is sent there's no pulling it back, so read the instructions twice.
+Nobody outside accounting should be able to edit the chart of accounts.
+We agreed to stop paying by paper check wherever the vendor accepts electronic transfer.
+The tax return is on extension, but the payment itself was still due in the spring.
+When the export finishes, compare the row count with what the ledger reports.
+A refund always goes back to the original form of payment unless the card has expired.
+Ask purchasing whether the price increase was ever approved.
+The script only reads data, it never writes to the ledger.
+Double check the decimal places, because the bank file expects cents without a separator.
+I'd rather miss the deadline by a day than send the board a figure I can't support.
+Whoever prepares the reconciliation can't also be the reviewer.
+Let the accrual reverse on its own next month and don't touch it by hand.
+The customer paid by check and by card for the same order, so they are owed money.
+Why is the same reimbursement showing up in both pay runs?
+Did anyone tell the vendor we changed our remittance address?
+Are we still waiting on the bank to release the hold?
+Has the budget owner seen this overrun yet?
+The lease has an escalation clause, which is why the rent jumps every spring.
+Foreign invoices get translated at the rate on the day they're booked.
+Round only at the very end, never line by line.
+Our fiscal year doesn't follow the calendar, so be careful with anything labeled annual.
+The petty cash box gets counted by a pair of people, and both of them sign the sheet.
+I'll forward the approval chain so you can attach it to the voucher.
+Remember that credits show as negative amounts in this export.
+There's a freeze on new vendors until procurement finishes its review.
+If the totals tie, go ahead and post without waiting for me.
+This client is always slow to pay, but they've never actually defaulted.
+Treasury wants a cash forecast every Monday before the markets open.
+Before you delete the old tab, make sure nothing else links to it.
+The interest calculation uses actual days elapsed, not a flat monthly fraction.
+You'll find the signed contract in the shared drive under the customer's name.
+Depreciation runs automatically on the last night of the period.
+Finance needs the timesheets approved by noon, or the hourly staff get paid late.
+Don't email bank details to anyone, read them over the phone instead.
+The year end bonus is taxed differently from regular wages.
+Unless the receipt is itemized, the meal can't be reimbursed.
+Until the dispute is settled, exclude that invoice from the aging totals.
+It looks like the vendor raised their rates without telling us.
+My guess is that the deposit was recorded under the parent company by mistake.
+Every manual journal needs a description that a stranger could understand.
+These two reports should agree to the penny, and they never do.
+Tell the sales team that the credit hold stays until the overdue balance is cleared.
+Stop the recurring charge before the next billing cycle starts.
+Hand the collections call to someone who knows the account history.
+Make a backup copy of the workbook before you run the macro.
+Print the trial balance and bring it to the close meeting.
+Look for any payment that went out on a weekend, because that shouldn't happen.
+Wait for the second signature before you release the batch.
+Find out who authorized the rush payment and whether they had the authority.
+Go through the open purchase orders and close the ones that are fully received.
+Send the remittance details to the supplier's accounts receivable mailbox.
+Walk me through how the allocation works, because the result looks lopsided.
+Summarize the largest variances in a few sentences for the leadership update.
+Draft a polite reminder for customers whose invoices came due last week.
+Compare this month's utility bills with the same month a year ago.
+Clean up the vendor master by merging records that share a tax identifier.
+Separate the reimbursable expenses from the ones the client won't cover.
+Schedule the payment for the due date, not earlier, so we keep the cash a little longer.
+Verify the routing details with a known contact, not with the person who emailed the change.
+I think the bank charged us an overdraft fee even though the transfer arrived the same day.
+I'm worried the script is pulling from last year's ledger.
+I'll need the supporting schedules before I can sign the tax filing.
+I've asked the bank for copies of the cleared checks.
+I haven't heard back from the auditors about the inventory count.
+We can't book revenue until the customer has formally accepted the work.
+We've been overpaying that subscription since the seat count dropped.
+We're short on cash this week, so prioritize payroll and rent.
+We should move the recurring entries to a template so nobody retypes them.
+It's fine to estimate the utility accrual from last month's bill.
+It's the third time this vendor has sent a bill without a purchase order.
+That's the old remittance address, and checks mailed there come back.
+That column is hidden for a reason, so leave it hidden.
+There shouldn't be any activity in a closed period.
+There's a note from the previous bookkeeper explaining the odd balance.
+This workbook is the only copy of the fixed asset register, so be gentle with it.
+This is a correction to how it's coded, the cash already moved.
+Those charges belong to the other subsidiary.
+Some of the receipts are in a foreign currency and need converting.
+Most of the difference comes from invoices that arrived after the cutoff.
+Any payment to a new bank account needs a callback to the vendor.
+All of the journal entries from that afternoon were posted by the same user.
+Each department head has to confirm their accruals in writing.
+Both signers are traveling, so the checks will wait until they return.
+Neither the invoice nor the contract mentions a shipping charge.
+After the close, lock the period so nothing else can sneak in.
+As soon as the deposit clears, release the order from credit hold.
+Because the statement cuts off midmonth, the balances won't line up with ours.
+Even a small rounding difference will stop the consolidation from balancing.
+For now, park it in the clearing account and leave a comment.
+From what I can see, the customer paid the wrong entity.
+In the meantime, don't accept any more orders on that account.
+Instead of voiding the whole batch, just pull the bad payment out.
+Just so you know, the tax authority already sent a second notice.
+Last quarter we forgot to accrue the audit fee, so let's not repeat that.
+Next month the new approval limits apply.
+No vendor gets paid without a tax form on file.
+Not every credit on the statement is a customer payment, some are interest.
+On the summary tab, hide the helper columns before you share it.
+Our auditors want every reconciliation dated and initialed.
+Payment terms are printed at the bottom of each invoice.
+Right now the two systems disagree about who the customer is.
+Since the vendor is overseas, the bank will take a few days to deliver the funds.
+So far nothing in the sample looks unusual.
+Sometimes the processor nets its fees out of the deposit, which hides the gross sales.
+Take the freight out of the unit cost and show it separately.
+Then rerun the export and see whether the totals move.
+They paid in full, but the cash got applied to an older invoice.
+Try the import again after the overnight batch has finished.
+Under our policy, alcohol is never reimbursable.
+What happens to the accrual if the vendor never bills us?
+Which bank account does the rent come out of?
+Who signs off on write offs now that the credit manager has left?
+Would it be simpler to bill them quarterly?
+You can ignore the warning about the locked cells.
+You don't need to restate anything, just disclose it in the notes.
+Your summary should say which figures are estimates.
+Could you check whether the reimbursement was taxable?
+How long does the bank take to return a rejected payment?
+Give the client a credit on the next bill.
+Open the prior month's close binder and see how they handled it then.
+Annual subscriptions get expensed a month at a time.
+Bank holidays push the settlement out by a day.
+Cash basis and accrual basis reports will never show the same profit.
+Inventory was counted on the last day of the year, and the adjustment is still pending.
+Vendors keep asking when the check run happens.
+Tuition assistance over the annual limit becomes taxable income for the employee.
+Expect the bank to ask for a board resolution before adding a signer.
+Shipping and handling belong in cost of goods, not in office expense.
+Month end close takes about a week when nothing goes wrong.
+Dividends were declared but haven't been paid, so they sit in liabilities.
+Loan covenants require us to send the lender financial statements every quarter.
+The reason the two reports never agree is that one counts invoices by the date they were entered and the other by the date printed on the bill.
+If you find a payment that doesn't match any open invoice, leave it unapplied on the customer's account and write down what you tried, so the next person doesn't start from scratch.
+Before anyone talks to the bank about the fraud claim, gather the check images, the positive pay report, and the name of whoever approved the vendor change.
+When a department asks to move money between budget lines, the request needs the budget owner's approval and a sentence explaining why the original plan no longer fits.
+We switched payroll providers in the middle of the year, which means the year end wage forms have to combine totals from both systems without counting anyone twice.
+The owner wants to see cash in the bank, what's owed to us, and what we owe, all on a single page, every Friday before lunch.
+I know the amount is tiny, but an unexplained difference in a bank reconciliation is how bigger problems stay hidden, so please run it down.
+Although the vendor offered a discount for paying early, our cash is tight enough this month that I'd rather pay on the normal due date.
+Hold that payment until I say otherwise.
+The numbers finally tie out this morning.
+Did the customer's deposit clear yet?
+Please leave the locked period alone.
+Payday falls on a holiday this month.
+Nobody approved that purchase in advance.
+Ask treasury before you move any cash.
+The receipt is too faded to read.
+Post it and send me the voucher.
+Is the ledger open for adjustments?
+Rent goes out on the first business day.
+Tomorrow is the last day to accrue.

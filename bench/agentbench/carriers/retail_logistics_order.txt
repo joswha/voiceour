@@ -1,0 +1,355 @@
+# retail_logistics_order carriers: templates carry {slot}s, context sentences carry none.
+
+# orders
+Order {ref} was placed twice by accident, so cancel the duplicate before the warehouse picks it.
+Somebody keyed the wrong quantity, and the customer actually wanted {number} of the folding chairs.
+Swap item {product} on the order for the newer model and keep the promotional price.
+The buyer's last name is spelled {spelled}, and the confirmation went out with a typo.
+Put order {ref} on hold with code {acronym} until fraud review clears the payment.
+Ship the gift to {address} instead, and leave the billing details untouched.
+Customers can edit their order at {url} until the pick ticket prints.
+Her preorder for {product} should release on {date}, so make sure the payment method is still valid.
+We promised the bulk order of {number} units to the school district at the contract price.
+Add gift wrap to {ref} and charge the usual fee of {money}.
+The special order desk can be reached on {phone} if the upholstery fabric gets discontinued.
+Mark the line for {product} as backordered and offer the shopper a comparable substitute.
+Drop ship order {ref} goes straight from the factory to {address}.
+Queue {acronym} has {number} orders stuck waiting for address verification.
+Engraving on the gift should read {spelled}, and the proof is at {url}.
+Monogram on the towels should be spelled {spelled}, per the note on order {ref}.
+Look at the listing for {product} at {url}, because the photo shows the wrong color.
+Catalog page {url} still advertises {product}, which was discontinued last season.
+
+# shipments and tracking
+Tracking for the pallet lives at {url}, and it hasn't updated since the terminal scan.
+Shipment {ref} left the distribution center yesterday, yet the carrier shows no pickup.
+Route anything heavier than {measure} through the freight desk instead of the parcel line.
+The driver needs a delivery appointment during {window}, since the receiving dock closes early.
+Service level {acronym} guarantees overnight arrival, so upgrade the shipment and absorb the difference.
+Paste the proof of delivery link, {url}, into the customer's case notes.
+Consignee on the bill of lading should be spelled {spelled}, so have the carrier correct it.
+That trailer, plate {tag}, has been sitting in the yard since the weekend.
+Reroute the parcel to {address} before it reaches the local sorting hub.
+Expect the container to clear customs around {date}, depending on the inspection backlog.
+Dispatch gave me {phone} for the driver, so text him the gate code.
+Exception code {acronym} on the scan history means the address was undeliverable.
+Our carrier portal at {url} lets you schedule a pickup without calling the terminal.
+Total weight on the manifest is {measure}, which doesn't match what the scale printed.
+Freight quote {ref} expires soon, so book the truck before the rate changes.
+Consolidate the {number} cartons onto a single pallet and wrap it tight.
+Seal {tag} was on the trailer door when it arrived, and it matches the paperwork.
+Look up the less than truckload shipment under carrier code {acronym} and get the delivery estimate.
+Recipient's name is spelled {spelled} and the parcel goes to {address}.
+Check the carrier's site, {url}, for a delivery photo, then ring the customer on {phone}.
+Customs entry {ref} needs the tariff classification for {product} before the goods release.
+Peak season cutoff is {date}, so anything ordered later ships with code {acronym}.
+Rate table at {url} lists the residential surcharge for zone {acronym}.
+Deliver the mattress to {address} during {window}, and include haul away of the old bed.
+White glove delivery to {address} is booked for {date}, pending the stairway measurements.
+Delivery crew will phone ahead on {phone} roughly an hour before the {window} slot.
+Assembly crew arrives during {window} on {date}, so confirm someone will be home.
+Has anyone called {phone} to tell the customer her sectional is delayed?
+
+# returns
+Return authorization {ref} was approved, so email the prepaid label to the shopper.
+Reason code {acronym} means the item arrived damaged, which makes the return free.
+Customers print their return label from {url}, and the link works for a limited time.
+Refund the difference of {money} because the sale price kicked in the day after she bought it.
+Our return window is {measure}, and this purchase is already past it.
+Restock item {product} only if the factory seal is unbroken.
+Deduct the restocking fee of {money} and explain the policy in the email.
+The returned blender, serial {product}, came back without its lid or its cord.
+Returns kiosk at the store accepted {number} packages yesterday, and none have been processed.
+Exchange the boots for the larger size, which is item {product}, and waive the shipping.
+Send the defective unit to the refurbisher at {address} with the inspection sheet inside.
+Disposition code {acronym} tells the returns team to recycle the product rather than resell it.
+Reverse the return under {ref} since scan code {acronym} shows the box never left her porch.
+Reason {acronym} covers buyer's remorse, so the shopper pays the return freight of {money}.
+Would the supplier accept a return of {number} unsold units, or are we stuck with them?
+
+# warehouse and stock counts
+Cycle count found {number} pieces of {product} in the overflow rack that the system never knew about.
+Bin label {tag} is peeling off, so print a replacement before the next count.
+Move the slow sellers up to the mezzanine and slot {product} closer to the packing stations.
+Zone {acronym} is frozen for inventory, so pickers have to skip those aisles today.
+Shrink on item {product} is worse than anything else in the category.
+Replenish the forward pick face for {product} from reserve whenever it falls below {number}.
+Putaway is behind, and pallet {tag} is still blocking the aisle by the charging station.
+Lot {product} is quarantined pending a quality check, so nobody should pick from it.
+Adjust the on hand quantity to {number} after the supervisor signs the variance report.
+Forklift operators stage outbound freight in lane {tag} until the trailer backs in.
+Storage location for item {product} changed, and the handheld still sends pickers to the old bay.
+Warehouse dashboard at {url} shows the wave is only half picked.
+Inventory status {acronym} hides the stock from the website, which is why shoppers can't buy it.
+Reslot anything taller than {measure} onto the bottom beam of the racking.
+Night crew received {number} pallets of patio furniture and ran out of floor space.
+Scan pallet {tag} into zone {acronym} so the putaway task finally closes.
+Count sheet says {number} cases of {product}, though I only see a few on the rack.
+Tote {tag} holds the pieces for order {ref}, and it's parked at the wrong pack station.
+Flag the pallets from lot {product} with hold reason {acronym} until quality signs off.
+Transfer order {ref} moves {number} units of {product} to the outlet store.
+Wave planning released {number} orders into pick zone {acronym} before the morning break.
+Sorter diverted {number} parcels to the reject chute with error {acronym}.
+Pallet {tag} carries {number} bags of pet food from lot {product}.
+Aging report at {url} lists everything in status {acronym} for more than a month.
+Is {product} still in the clearance bin, or did it sell through over the weekend?
+
+# packaging
+Each master carton holds {number} units, so update the case pack on the item record.
+Fragile items like {product} need corner protectors and a layer of bubble wrap.
+Packaging spec for the glassware is posted at {url}, and packers aren't following it.
+Box dimensions can't exceed {measure} on any side or the carrier adds a surcharge.
+Use the insulated liner for {product} because it melts in a hot truck.
+Hazmat class {acronym} requires the battery label on the outside of the carton.
+Tape gun refills are item {product}, and the packing line needs another case.
+Dimensional weight came out to {measure}, so the box is too large for what's inside.
+Print {number} shipping labels on the thermal printer and reload the roll afterward.
+Item {product} ships in a carton measuring {measure}, so it won't fit the parcel locker.
+Oversize surcharge applies above {measure}, and item {product} is right at the limit.
+Kit {product} is built from {number} components, and the bill of materials is at {url}.
+
+# carriers and docks
+Dock door {tag} is assigned to the inbound load from the furniture vendor.
+The yard jockey moved the reefer to the far lot, so phone the gatehouse on {phone}.
+Receiving hours are {window}, and trucks arriving outside that get turned away.
+Carrier {acronym} missed the pickup again, so file a service complaint.
+Driver check in for the appointment on {date} is handled through {url}.
+Liftgate service is required for anything over {measure}, so add it to the freight booking.
+Lumper fee for the unload was {money}, and the carrier wants it reimbursed.
+Schedule the live unload for {window} and warn the dock lead about the oversize crates.
+Bill of lading {ref} lists fewer pallets than the driver actually dropped.
+Ocean carrier posts vessel delays at {url}, so check before promising a date.
+Fuel surcharge went up to {money} per shipment, so revise the landed cost.
+Trailer {tag} arrived with a broken seal, so photograph everything before anyone unloads.
+The broker handling the import entry is spelled {spelled}, and she needs the commercial invoice.
+Carrier {acronym} quoted {money} for the liftgate delivery, which seems steep.
+Send the damage photos to the claims page at {url} and reference freight bill {ref}.
+Receiving logged {number} damaged cartons against carrier {acronym} this week.
+Appointment portal {url} shows door assignments, and our load is booked for {window}.
+Dock scheduler offered {window}, so confirm with the carrier under code {acronym}.
+Recycling vendor collects the baled cardboard during {window}, so clear the compactor area.
+
+# backorders
+Backorder on {product} won't clear until the supplier's next production run.
+Email everyone waiting on {product} that the restock date slipped to {date}.
+Allocation logic gave all {number} units to wholesale and left the web orders short.
+Hold code {acronym} is keeping the backordered lines from releasing even though stock landed.
+Vendor confirmed purchase order {ref} will ship complete on {date}.
+Customers can cancel a backordered item themselves at {url}.
+Partial shipments are allowed on {ref}, so send what we have and follow with the rest.
+Status {acronym} on purchase order {ref} means the vendor acknowledged it but hasn't shipped.
+Expedite the replacement for {product} with service code {acronym} at our expense.
+
+# warranties
+Warranty on the mower covers parts for {measure}, although labor is extra.
+Register the appliance, serial {product}, so the extended protection starts today.
+Claim {ref} for the cracked screen was rejected as accidental damage.
+Technicians book repair visits through {url}, and the earliest slot is next week.
+Replacement part {product} is covered, so order it at no charge to the owner.
+Manufacturer's warranty line is {phone}, and they'll ask for the proof of purchase.
+Protection plan costs {money} at checkout and can't be added afterward.
+Denial code {acronym} on the warranty claim means the serial was already registered to someone else.
+Service center at {address} handles the repairs for the treadmills and the bikes.
+Ownership transfers if the new owner, spelled {spelled}, registers online.
+Send the replacement remote, part {product}, to {address} by ground.
+The installer, spelled {spelled}, can be reached on {phone} to confirm the appointment.
+Trade in value for serial {product} is {money}, according to the buyback page at {url}.
+Recall notice covers lot {product}, and the instructions for stores are posted at {url}.
+
+# store pickup
+Pickup order {ref} is ready, but the notification text never reached the customer.
+Curbside hours are {window}, so tell him the earliest he can swing by.
+Staff at the pickup counter should check identification against the name, spelled {spelled}.
+Locker code page is {url}, and it expires when the parcel goes back to the stockroom.
+Unclaimed orders return to the shelf after {measure}, and the charge is refunded.
+Transfer {number} of the space heaters from the downtown store for a same day pickup.
+Store at {address} has the dresser in stock, so offer pickup there.
+Hold the layaway for the buyer whose surname is spelled {spelled} until the final payment posts.
+Customers reschedule their pickup slot at {url} without needing to call us.
+Whoever answers {phone} at the cross town store can confirm whether {product} is on display.
+Pickup locker bank at {address} is full, so divert the {number} waiting parcels to the service desk.
+Store manager, spelled {spelled}, approved the floor model sale for item {product}.
+Layaway balance of {money} is due by {date}, or the items go back on the floor.
+
+# pricing and refunds
+Price on {product} should have dropped to {money} when the clearance event started.
+Promotion code {acronym} isn't stacking with the loyalty discount at checkout.
+Issue store credit of {money} for the late delivery and apologize on our behalf.
+Markdown schedule is at {url}, and seasonal items take the next cut on {date}.
+Shelf tags for {number} items printed with last week's prices.
+Refund on {ref} bounced because the card was closed, so offer a mailed check.
+Competitor's listing at {url} is cheaper, so honor the price match.
+Tender type {acronym} on the receipt tells you the purchase was made with a gift card.
+Price override needs a manager whenever the discount exceeds {money}.
+Chargeback {ref} arrived for an order the customer swears never showed up.
+Open box unit {product} can sell for {money} as long as the accessories are all there.
+Gift receipt lookup is at {url}, and it works with only the order reference.
+Size chart at {url} lists the inseam as {measure}, which is wrong for the tall fit.
+Endcap display needs {number} facings of {product} before the weekend ad breaks.
+Seasonal reset is scheduled for {date}, and the planogram is posted at {url}.
+Shelf capacity for {product} is {number}, so stop sending full cases to the small stores.
+
+# suppliers
+Supplier contact is spelled {spelled}, and she prefers questions about lead times by email.
+Vendor portal at {url} is where the factory uploads its packing lists.
+Minimum order quantity for {product} is {number}, so combine the store requests.
+Incoming lot {product} failed inspection for loose stitching, so reject the delivery.
+Remit the supplier's invoice {ref} once receiving confirms the count.
+Factory changed the case size, so item {product} now arrives in smaller inner packs.
+Vendor compliance code {acronym} triggers a fine for missing carton labels.
+Samples for the spring line go to {address}, attention the merchandising team.
+Lead time from the overseas mill is {measure}, so place the reorder now.
+Call the sales rep on {phone} and ask why the cost sheet changed.
+Supplier scorecard at {url} shows late deliveries climbing every month.
+Vendor rep, spelled {spelled}, promised the missing hardware kits by {date}.
+Supplier's warehouse at {address} closes for inventory on {date}.
+Vendor chargeback {ref} was issued for {number} cartons that arrived without barcodes.
+Buyer for the garden category wants {number} more pallets of mulch before the holiday.
+
+# context: customers, orders and refunds
+Don't promise a refund until the item is physically back in our hands.
+She's been waiting on this sofa for over a month, so treat her kindly.
+Customers hate split shipments, so try to send everything in a single box.
+Returns without a receipt only qualify for store credit at the lowest recent price.
+Did the customer refuse the delivery, or was nobody home to sign?
+We oversold the doorbuster, and now a lot of people need apology emails.
+Ask the shopper for a photo of the box, including the shipping label and any dents.
+He wants the order canceled, but it already left the building an hour ago.
+Pricing errors in the customer's favor are honored, within reason.
+Shoppers keep asking where their orders are, because the tracking emails land in spam.
+Hold the gift until the holiday, since she doesn't want it arriving early.
+Give the customer a choice between waiting for the backorder and taking a refund.
+Sales tax gets refunded too, so the total should match the original receipt.
+The customer already filed a dispute with her bank, so coordinate with the payments team.
+Who approved selling the display model at half price?
+As long as the tags are attached, the dress can go back to the rack.
+Warranty doesn't cover normal wear, and the customer needs to hear that politely.
+Put a note on the account that he prefers deliveries left with the doorman.
+An empty box arrived at the customer's house, so this is now a theft investigation.
+Everything on that rack is clearance and can't be returned.
+See whether the coupon was applied before the tax or after it.
+Honestly, most of these complaints come down to a late truck.
+Have the cashier void the sale and ring it up again with the right discount.
+Remember to remove the security tag, or the alarm will embarrass the customer at the door.
+Refunds to a debit card can take several business days to show up.
+It was the wrong shade of gray, which is a listing problem, not a picking problem.
+A gift card refund goes back onto a new card, never as cash.
+Explain that curbside orders are brought out only after the customer checks in.
+Under the new policy, opened cosmetics cannot be returned.
+Online prices and shelf prices should agree, and today they don't.
+Do we replace the whole set, or only the chair that arrived broken?
+Assembly instructions were missing from the carton, so email the manual.
+In the meantime, offer free shipping on her next purchase as a goodwill gesture.
+Gift orders shouldn't include a receipt showing prices.
+Try contacting the customer by email, since her voicemail is full.
+Return shipping is on us whenever the mistake was ours.
+People returning online purchases in store still need the confirmation email.
+Forward the complaint to the regional manager, who asked to see anything involving injuries.
+Holiday orders placed after the cutoff need a clear warning about late arrival.
+Why does the website say in stock when the warehouse shows nothing available?
+
+# context: shipping, carriers and delivery
+The truck showed up early and there's nobody on the dock to unload it.
+Let's get the damaged pallets photographed before the driver pulls away.
+That carrier keeps leaving packages at the leasing office instead of the apartment door.
+If the label won't scan, type the tracking digits in by hand.
+Freight claims have a short filing deadline, so don't let this sit over the weekend.
+It looks like the same parcel got scanned at different hubs only minutes apart.
+When a shipment is marked delivered but missing, start by checking with the neighbors.
+I'd hold the ad until we know the container actually made it off the ship.
+Any item with a lithium battery has to travel by ground.
+Could you find out who signed for the delivery at the front desk?
+You might have to call the terminal, because the driver's cell goes straight to voicemail.
+Apparently the shipping label covered the hazard sticker, and the carrier rejected the box.
+Look for water stains on the cartons, because that trailer had a leaking roof.
+There's no sense reshipping until we figure out why the first package came back.
+Read the delivery instructions, since the house sits behind a locked gate.
+Their loading dock has no ramp, so the driver needs a truck with a liftgate.
+Shipping to a mailbox isn't possible for items that require a signature.
+Customs is holding the shipment because the paperwork lists the wrong country of origin.
+Mornings are the worst time to reach the carrier, so try after lunch.
+Load the last stop first so the driver isn't digging through the whole trailer.
+Notify the store when the truck is an hour out so they can staff the unload.
+That address is a construction site, so the driver may not find a mailbox.
+Carriers bill us extra whenever the address has to be corrected after pickup.
+This couch won't fit through a standard doorway, so warn the delivery team.
+Clear the staging lane, because the outbound load has to be on the road by dusk.
+Insurance on the shipment only pays if the damage is noted on the delivery receipt.
+Wait for the driver to hand over the paperwork before you break the seal.
+Because the product is temperature sensitive, it can't spend the weekend in a hot trailer.
+Next time, confirm the apartment number before the order goes to the truck.
+Missing a scan doesn't mean the parcel is lost, it may only have skipped a checkpoint.
+Tighten the straps on that load before it tips in transit.
+Sweep the trailer before loading, because the last haul left nails on the floor.
+Should the rug ship rolled, or is folding it acceptable?
+Have somebody walk the yard and write down which trailers are still loaded.
+
+# context: warehouse floor and counts
+Whenever the scanner beeps twice, the barcode didn't register and you have to rescan.
+Our peak season starts next week, and half the seasonal hires haven't finished training.
+Wrap the pallet again, because the top layer shifted during the ride.
+I can't tell whether the shortage happened at the vendor or somewhere in our own building.
+Check the back room before you tell anyone we're sold out.
+Stack the heavy cartons on the bottom, or the lighter boxes will get crushed.
+Somebody parked a pallet jack in front of the fire exit again.
+Before the auditors arrive, make sure every bin has a readable location label.
+Keep perishable orders out of the regular staging lanes, since they need the cooler.
+The conveyor jammed near the sorter, and maintenance is already on the way.
+Nothing leaves this building without a packing slip tucked inside.
+My handheld died in the middle of the pick, so some of those lines may be unconfirmed.
+Rotate the older stock forward so the freshest dates end up at the back.
+Tell the dock crew to chock the wheels before anyone drives a forklift into that trailer.
+Leave the mispicks in the problem bin, and the lead will sort them out after lunch.
+Weigh the carton again, since the first reading seemed off.
+Make room in receiving, because several trailers are due before noon.
+Was the furniture assembled when it was damaged, or still flat packed?
+Go easy on the tape, since the customer complained it took scissors and a knife to open the last box.
+Every return gets inspected for missing parts before it goes back on the shelf.
+Break down the empty boxes and feed them to the baler when the shift ends.
+We're out of medium cartons, so use the next size up and add extra fill.
+Our freight elevator is down, which means everything upstairs is stuck for now.
+Once the count is finished, release the freeze so picking can start again.
+Please stop stacking returns on the packing tables.
+New hires shouldn't operate the reach truck until they're certified.
+Count by eaches, not by cases, or the numbers will never reconcile.
+Send the oversize stuff through the side door, where the ramp is.
+Don't overfill the totes, because the lids pop open on the conveyor.
+Find a sturdier box, since this crate won't survive another trip.
+Take the weekend backlog first, then work through today's orders in sequence.
+Just restock the shelf from the top rack and I'll fix the system count later.
+Double check the size before printing the label, because exchanges cost us freight both ways.
+Batch the small orders together so the pickers aren't walking the whole building for a single item.
+Use the hand truck for the appliances and get a second person on the stairs.
+No more than a few boxes should ever be stacked on that top shelf.
+Mark the aisle as blocked while the forklift is working overhead.
+Team leads walk the dock at closing to make sure every door is locked.
+Start the cycle count in the aisle with the most adjustments last quarter.
+Empty pallets go back to the supplier, so stack them neatly by the compactor.
+Either the scale needs calibrating or the item weights in the system are wrong.
+Order pickers are stepping over shrink wrap scraps, and somebody is going to trip.
+Frozen goods can't sit on the dock longer than a few minutes.
+Label the totes by store so the driver can unload them in route order.
+Verify the count with a second person whenever the variance is large.
+Only the receiving supervisor can sign for a delivery that's short.
+Whoever packed this forgot the hardware bag, and the bed can't be assembled without it.
+Maybe the pallet was put away under the wrong item, which would explain the phantom stock.
+Plan on extra packers this weekend, since the flash sale usually doubles our volume.
+
+# context: stores and suppliers
+Unless the supplier sends a corrected invoice, accounts payable will keep rejecting it.
+This vendor always shorts us a case or so and hopes nobody counts.
+The store can't sell floor models until a manager tags them.
+Pull the recalled toys off the sales floor first, and worry about the paperwork after.
+I'm fairly sure the supplier swapped the colors on the carton labels.
+Stores are complaining that their replenishment trucks arrive half empty.
+Until the supplier fixes the zipper problem, stop accepting that jacket from them.
+Seasonal patio sets are taking up the space we need for snow blowers.
+Shelves in the frozen aisle are bare because the delivery got stuck in the snow.
+Supplier quality has slipped since they moved production to the new factory.
+We keep finding empty packages on the shelf, which suggests shoplifting.
+Reach out to the vendor about the mislabeled cartons before the next shipment leaves.
+Too many cartons are arriving crushed, and I suspect how the trailers are being loaded.
+Bring the returns cage up front before the store opens.
+Those winter coats were tagged with the wrong season, so they never got marked down.
+Vendors who ship early clog up our dock just as badly as the late ones.
+Our cardboard supplier raised prices, so stop double boxing things that don't need it.

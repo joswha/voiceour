@@ -1,0 +1,317 @@
+# contact_routing: templates
+The number on file is disconnected, so replace it with {phone} and note who gave it to us.
+Before you hang up, read {phone} back to the caller slowly and wait for a clear yes.
+Callers who press the billing option should now ring through to {phone} instead of the old switchboard.
+Add {phone} as the after hours emergency line on the outage notice.
+I tried {phone} twice this afternoon and got a busy tone both times.
+Whoever answers at {phone} needs to know the interpreter is already waiting on the bridge.
+Text the appointment reminder to {phone} since she never checks her inbox.
+Our toll free line changed to {phone}, so the recorded greeting has to be redone tonight.
+Block {phone} from the sales queue because it's a robocaller that keeps tying up the lines.
+Is {phone} a mobile or a landline, because the reminder texts keep bouncing?
+The fax machine at the front desk answers on {phone}, so don't list that as a voice line.
+Swap the pharmacy hotline on the phone tree for {phone} starting tomorrow morning.
+He prefers a call on {phone} during lunch, and never on his work cell.
+When the weekend supervisor is out, overflow calls should roll to {phone}.
+Put {phone} on the laminated card by the reception window so visitors can reach security.
+That voicemail came from {phone}, and I couldn't make out the name at all.
+Conference the caller in with dispatch on {phone} and stay on mute unless they ask you something.
+Caller ID showed {phone}, which doesn't match anything in the directory.
+Publish {phone} as the temporary support line while the main trunk is being repaired.
+My desk phone is forwarding to {phone} this week, so update the roster to show that.
+Send the complaint acknowledgment to {email} within the hour and keep the tone plain and calm.
+Forward the whole chat transcript to {email} so the specialist can read it before calling back.
+The follow up survey should go to {email}, not to the address the caller used last year.
+Add {email} to the outage distribution list and take my old alias off it.
+Nothing has come back from {email} since Monday, so try reaching them by phone instead.
+Bounce notices keep arriving from {email}, which makes me think there's a typo in the contact card.
+Whenever a ticket is reassigned, a notice should automatically go to {email}.
+I'd like the shift swap requests sent to {email} from now on instead of my personal inbox.
+Did the confirmation ever reach {email}, or is it still sitting in the outbox?
+Use {email} as the reply address for every message that leaves the complaints mailbox.
+She asked us to stop calling and write to {email} whenever there's an update.
+Attach the recording consent form and email it to {email} before the interview.
+Set up an auto reply on {email} saying the office is closed for the holiday.
+The interpreter agency confirms bookings through {email}, so send the request there today.
+Remove {email} from the newsletter, because the customer says they unsubscribed months ago.
+For written escalations, the regional manager reads {email} more reliably than her voicemail.
+Copy the summary of today's missed calls to {email} when the evening shift ends.
+Please verify that {email} still belongs to the account holder before sharing any details.
+A password reset link was sent to {email}, yet the caller insists nothing arrived.
+Unless the customer objects, deliver the receipt electronically to {email}.
+The caller gave her surname as {spelled}, which is different from what the badge system shows.
+Search voicemail transcripts for a name spelled {spelled} and tell me how many messages turn up.
+I heard the name as something else, but he spelled it {spelled} for me twice.
+Correct the directory listing so the receptionist's name reads {spelled}.
+On the visitor log, the guest signed in as {spelled}, and security wants that checked against the invitation.
+Whoever took the message wrote the name wrong, and it should be {spelled}.
+Ask the interpreter how the family name is written, since I only have {spelled} from the intake sheet.
+Our new supervisor spells her first name {spelled}, so fix the shift roster before it's printed.
+There are several people with that name, and the person we want spells it {spelled}.
+Verify the caller by asking them to spell their last name, which should come out as {spelled}.
+Print a name plate for the front counter that says {spelled} exactly as written.
+The street name is unusual and is spelled {spelled}, so the driver shouldn't guess.
+Please reissue the visitor pass with the name corrected to {spelled}.
+Does the spelling {spelled} match what the customer typed in the chat window?
+Under the old spelling nothing comes up, so try {spelled} in the contact search.
+Her married name is spelled {spelled}, and both versions should stay searchable.
+The complaint was filed by somebody whose name is spelled {spelled}, according to the handwritten letter.
+Write {spelled} in the authorized contacts list, since he's allowed to speak for the account.
+Because the line was crackling, I asked him to repeat the spelling, and he said {spelled}.
+Greet her by name on the callback, and remember it's spelled {spelled}.
+This isn't ours to fix, so hand the whole thread over to {team} with a short summary.
+{team} covers the phones during lunch, so send overflow there until the regular crew returns.
+Ask {team} whether they can take a live transfer right now or want a scheduled callback.
+Reassign every open complaint from last week to {team} and tell me when the list is empty.
+Loop in {team} on the chat before the customer loses patience and disconnects.
+According to the escalation chart, anything involving a legal threat belongs with {team}.
+I left a detailed voicemail for {team} and haven't heard anything since.
+Once {team} accepts the handoff, close our side of the ticket and thank the caller.
+Has {team} been told that the interpreter line is down until further notice?
+{team} owns the directory, so any change to the listings needs their approval.
+Page {team} right away if the hold time climbs past what the wallboard allows.
+Tonight's outage calls should bypass the general queue and land directly with {team}.
+I rang {team} and nobody picked up, so I parked the call and promised a callback.
+Give {team} a heads up that a frustrated customer is being transferred with the supervisor listening.
+You can reach the mail room at {ext} if the package still hasn't shown up.
+Transfer him to {ext} and announce the call first so she isn't caught off guard.
+The night guard sits at {ext}, and that phone is answered around the clock.
+If you get the greeting, press pound and then dial {ext} to skip the menu.
+My new desk is upstairs by the copier, and the phone there is {ext}.
+Callers choosing the interpreter option should be sent straight to {ext}.
+Reprogram the lobby courtesy phone so it rings {ext} when someone lifts the handset.
+Park the call, then page the duty manager at {ext} to pick it up.
+The conference room speakerphone is listed as {ext} in the old directory, which is wrong.
+Leave the message on {ext} rather than the general mailbox, because nobody empties that one.
+Somebody keeps dialing {ext} by mistake when they want the cafeteria.
+For badge problems after hours, the recording should tell people to try {ext}.
+Forward my line to {ext} whenever my status shows as away.
+The return label should show {address} as the sender, not the warehouse.
+Our front desk moved, so visitors now check in at {address}.
+Ship the replacement headset to {address} and email me the tracking information.
+Confirm with the caller that {address} is still where they receive their mail.
+The courier couldn't find the entrance, so add better directions for {address} to the delivery notes.
+Legal wants the certified letter mailed to {address} with a return receipt requested.
+Update the walk in location on the website to {address} before the weekend rush.
+I believe the customer relocated, and the forwarding address she gave is {address}.
+Send a technician to {address} and tell them to ask for the building manager on arrival.
+Was the parcel really delivered to {address}, or did the driver leave it with a neighbor?
+Everything addressed to the old suite should be redirected to {address} for the next few months.
+Print the envelope with {address} and drop it in the outgoing tray before the last pickup.
+Flowers for the retirement party are going to {address}, and the florist needs a contact at the door.
+Set the wrap up reason to {acronym} when the caller hangs up during verification.
+Calls tagged {acronym} skip the menu and go straight to a senior agent.
+I don't recognize the disposition code {acronym}, so find out what it stands for.
+Change my status to {acronym} while I'm in the coaching session.
+Anything arriving in queue {acronym} overnight should be answered before the day shift logs in.
+The interpreter is only available from {window}, so arrange the callback inside that slot.
+Phones will be down for maintenance from {window}, and the notice needs to say so plainly.
+Staff the chat queue heavily for {window} since that's when the complaints usually spike.
+Promise the caller a ring back at {time} and set a reminder so nobody forgets.
+My shift ends at {time}, so anything unfinished needs a handoff note by then.
+Hold music should switch to the closing announcement at {time} every weekday.
+Call {phone} and ask for {ext} once the operator answers.
+The directory lists her at {phone}, though she says the right way to reach her is {ext}.
+If nobody answers at {ext}, try the mobile, which is {phone}.
+Dial {phone}, wait for the tone, and enter {ext} to get the scheduling desk.
+Replace the contact card details with {phone} for voice and {email} for anything written.
+He left both {phone} and {email}, and said either is fine after work hours.
+The caller's name is spelled {spelled}, and the best number for her is {phone}.
+Create a new directory entry spelled {spelled}, with {email} as the primary contact method.
+I have a visitor here named {spelled} asking for {team}, so let them know.
+Escalate the billing dispute to {team} and send the paper trail to {email}.
+{team} asked that all interpreter requests come through {email} rather than by phone.
+Tell {team} the caller can be reached at {phone} until the office closes.
+Mail the welcome kit to {address} and email the tracking link to {email}.
+The package for {team} was misrouted, so have it redelivered to {address}.
+Her name is spelled {spelled}, and the parcel goes to {address} with no signature needed.
+Verify the caller by confirming the surname {spelled} and the mailing address {address}.
+Label the transfer with {acronym} and warm it over to {team}.
+Anything coded {acronym} gets routed to {ext} on weekends.
+The supervisor on duty from {window} can be reached at {ext}.
+Book the callback for {time} and ring {phone} rather than the office line.
+A callback is promised for {window}, and the number to use is {phone}.
+Send the outage notice to {email} by {time} at the latest.
+The complaint letter came from {address}, and the sender spelled the name {spelled}.
+Add a secondary contact named {spelled}, reachable at {phone}, in case the owner is traveling.
+Change the main greeting so that billing questions go to {ext} and everything else to {team}.
+For the after hours tree, the repairs option should ring {phone} and the last option should drop to voicemail at {ext}.
+Introduce the caller to {team}, spell the name as {spelled}, and then drop off the line.
+I wrote down {email} from the voicemail, but the name sounded like {spelled}, so the address may be wrong.
+Our records show {email}, while the customer swears she registered with {email}.
+The old line {phone} is being retired, and every listing should show {phone} by Friday.
+He moved from {address} to {address}, and statements should only go to the new place.
+Callers get confused between {spelled} and {spelled}, who sit at neighboring desks.
+Split the overflow so half goes to {team} and the rest to {team}.
+Reach the claimant, whose name is spelled {spelled}, at {phone} or by writing to {email}.
+Build a contact card with the name {spelled}, the desk line {ext}, and the inbox {email}.
+Route the chat to {team}, mark it {acronym}, and schedule a check in for {time}.
+The delivery for {spelled} should go to {address}, and the driver can call {phone} from the gate.
+Tell the caller that {team} will ring {phone}, and that the slot we booked is {window}.
+Log the complaint under {acronym}, assign it to {team}, and acknowledge it at {email}.
+When the chat bot can't help, it should offer {phone} and the support inbox {email}.
+Her assistant picks up at {ext}, and written requests go to {email}.
+Put {ext} and {email} in my signature and delete the pager line.
+Does the vendor still use {email}, or should invoices and questions go to {team} now?
+The voicemail greeting for {team} should mention {ext} as the urgent alternative.
+Until the switchboard is fixed, send walk ins to {address} and phone inquiries to {phone}.
+The contact card says {address}, but the envelope came back, so ask {team} for the current location.
+Please spell the recipient as {spelled} on the label and write {ext} underneath for the mail clerk.
+Someone named {spelled} called for you at {time} and didn't want to leave a message.
+I'm covering reception from {window}, so forward the main line to {ext} for that stretch.
+Notify {email} that queue {acronym} will be unstaffed during the fire drill.
+The reason code {acronym} means the caller failed verification, so nothing should be mailed to {address} yet.
+The courier will collect the signed forms at {address}, and the pickup slot is {window}.
+Give the customer {phone} for claims and tell them the adjuster's name is spelled {spelled}.
+Add a note that the daughter, spelled {spelled}, may call on his behalf from {phone}.
+The translator's agency is at {phone}, and their booking code for us is {acronym}.
+Reception at {address} answers on {ext}, in case the driver gets lost.
+Have the mail forwarded from the closed branch to {address}, and tell {team} to expect it.
+The email bounced because the name in it should be spelled {spelled}, so correct it and resend to {email}.
+Invite {email} to the handoff call and dial in the night lead at {ext}.
+Before transferring to {ext}, tell the caller the specialist's name, which is spelled {spelled}.
+The outage hotline is {phone}, and status updates are being mailed out from {email}.
+I can't tell whether the voicemail said {phone} or something close to it, so confirm by writing to {email}.
+If the caller asks for a manager, offer {team} and give {phone} as the direct line.
+Update the emergency contact to the brother, spelled {spelled}, living at {address}.
+Ask {team} to proofread the notice and return it to {email} before lunch.
+She would rather be contacted at {email} than at {phone}, so flip the preference on her profile.
+Register the hearing impaired caller's relay number as {phone} and flag the account for {team}.
+
+# contact_routing: context
+The hold music cut out halfway through, and several callers assumed we had hung up on them.
+Nobody should be transferred blind, so introduce the caller before you step away.
+I'd rather we apologize once and fix it than keep sending vague updates.
+Whenever the queue backs up, the wallboard turns red and the floor lead starts pulling people off breaks.
+Please don't read the security questions aloud where the lobby can hear them.
+She was polite but firm, and she expects a supervisor to ring her today.
+Voicemail fills up over the weekend, so somebody has to clear it first thing Monday.
+Our interpreter dropped off the line, and the caller is still waiting in silence.
+Make the greeting shorter, because people hang up before they hear the options.
+If the caller can't pass verification, explain politely that we're unable to discuss the account.
+The night crew never saw the handoff note, which is why the same question got asked again.
+Let the chat sit open for a few minutes in case the customer comes back with the paperwork.
+Are we recording this line, and does the announcement tell callers that?
+I haven't had a chance to listen to the messages that piled up during the storm.
+Somebody merged the wrong contact cards, and now the history belongs to a stranger.
+Mark the complaint as acknowledged, but leave it unresolved until the refund actually posts.
+The phone tree has too many layers, and elderly callers get lost before they reach a person.
+Once the outage is over, post a short all clear and thank everyone for their patience.
+He's been bounced between departments all morning and just wants a straight answer.
+Check whether the delivery instructions mention the side gate, because drivers keep missing it.
+Can you find out who is supervising the overnight shift this weekend?
+Speak slowly on the callback, since the line was poor and she is hard of hearing.
+The directory is out of date, and half of the listings belong to people who left years ago.
+Unless the caller agrees, we shouldn't leave detailed information on an answering machine.
+Give me a summary of every abandoned call since noon, grouped by menu option.
+Before you escalate, gather the facts so the next person doesn't begin from scratch.
+Callers who speak Spanish should hear that option at the very beginning of the menu.
+I promised a follow up email by tonight, and I'd hate to break that promise.
+The returned envelope had a yellow sticker saying the recipient had moved away.
+There's no reason to transfer this, because we can answer it ourselves in a minute.
+Her tone changed completely once she realized a human was finally listening.
+Keep the customer informed even when there's nothing new to report.
+A couple of agents called in sick, so the afternoon schedule needs reshuffling.
+Find the earliest recording of that conversation and send me the timestamp.
+It turns out the customer never received our letter, which explains the angry voicemail.
+Quietly remind the new hires that muting is not the same as putting someone on hold.
+The receptionist is juggling the switchboard, the visitor log, and the courier deliveries by herself.
+Do we have a script for callers who refuse to give their name?
+Wait until the supervisor approves the wording before the outage notice is published.
+Routing rules changed last night, and nobody updated the cheat sheet taped beside the monitors.
+Offer a callback instead of making him wait, and tell him honestly how long it might take.
+The transcript is garbled in places, so listen to the audio before quoting anything.
+Should the caller want an interpreter, arrange it without making them ask twice.
+I noticed the chat widget disappears on mobile browsers, which may explain the drop in conversations.
+Thank the caller for holding, even if the wait was brief.
+Complaints about rudeness go to the quality reviewer, never back to the agent involved.
+That mailbox isn't monitored on holidays, and the automatic reply ought to say so.
+Tell me which transfers failed today and what the system reported for each of them.
+We owe that gentleman a callback, and it has been sitting unassigned since yesterday.
+Always confirm the spelling aloud, because guessing leads to duplicate records.
+The elevator is broken, so couriers need to use the loading bay behind the building.
+Some callers press every button hoping to reach a live person faster.
+After the merge, check that the notes, preferences, and consent settings all survived.
+My headset keeps cutting out, and callers complain that I sound like I'm underwater.
+Whoever opens tomorrow should test the emergency forwarding before the doors unlock.
+This caller is deaf and uses a relay operator, so allow extra pauses in the conversation.
+It's better to admit we don't know yet than to invent an estimate.
+Customers hate repeating themselves, and the handoff summary exists to prevent exactly that.
+Go through the abandoned chats and see whether any of them deserve a proactive reply.
+Lunch coverage is thin on Fridays, and the phones ring unanswered for long stretches.
+Read the caller the disclosure word for word, and don't paraphrase it.
+An outage upstream is causing static on every outbound line this morning.
+How many people are waiting right now, and what's the longest hold?
+Even when the customer is shouting, keep your voice level and stick to what you can do.
+Nothing in the profile says whether she prefers phone, text, or regular mail.
+Put the conversation on pause and ask the legal desk before promising compensation.
+The package was signed for by someone the customer has never heard of.
+Your summary should say what was tried, what worked, and what remains open.
+Close the duplicate ticket and link the surviving record so the history stays together.
+During the fire alarm, the lines rolled over to the backup site exactly as planned.
+First verify identity, then discuss the balance, and never the other way around.
+Evening callers are mostly people who couldn't get through during business hours.
+Was the announcement recorded by a professional, or did somebody use their own phone?
+Train the weekend temps on the transfer buttons before they take live calls.
+I'm stepping away from the desk, so set my line to go straight to voicemail.
+The chat handoff lost the attachment, and the customer had to upload the photo again.
+Shorten the survey, because almost nobody finishes it after a long call.
+Remember that the branch across town closes early on Wednesdays.
+Angry or not, he's right that we mailed his statement to the wrong apartment.
+Look at yesterday's callbacks and tell me which ones were never attempted.
+Our busiest hour is right after the lunch break, when everyone remembers their errands.
+Does the automated attendant understand spoken requests, or only keypad presses?
+Reception can't see who is calling when the display goes blank.
+Translate the notice into both languages and have a native speaker review the wording.
+Then send the customer a brief note confirming everything we agreed on the phone.
+The escalation path skips a level when the regional office is closed.
+Stop the campaign of reminder texts, since people are replying that they never signed up.
+A caller waited so long that the system dropped her into the general mailbox.
+Without a callback number, there's little we can do except wait for him to ring again.
+Every transferred call should arrive with a sentence or so of background.
+Listen for the beep before speaking, or the first words of your message will be clipped.
+The supervisor wants a daily tally of compliments as well as complaints.
+Postpone the routing change until the holiday rush has passed.
+Because the mailbox greeting still names a former employee, callers think they dialed wrong.
+Try not to interrupt, even when you already know what the answer will be.
+It was a wrong number, though the gentleman kindly told us whose line he had reached.
+Let the courier know the freight entrance is locked after dusk.
+Who approved the new greeting, and where is the signed request?
+Agents shouldn't have to guess which department handles lost keys.
+Paste the internal notes into the handoff, but strip out anything the customer shouldn't read.
+In case the line drops, tell her right away that you'll be the person ringing back.
+Hang on to the envelope, because the postmark proves when it was mailed.
+New arrivals in the lobby should be greeted within a few seconds, even if you're on a call.
+The chatbot keeps looping people back to the main menu instead of offering an agent.
+Reschedule her callback, and apologize that we missed the first attempt.
+Seasonal volume is about to double, and we haven't hired the extra operators yet.
+I can hear an echo whenever the conference bridge has more than a handful of participants.
+Under no circumstances should a caller be left on hold while you go to lunch.
+Suppose the interpreter is late, do we continue in English or rebook?
+They want a written apology, not a discount or another automated message.
+Mention in the notice that text messaging still works while voice service is interrupted.
+Count how many calls were answered within the target and how many overflowed.
+Why does the after hours menu still offer an option that leads nowhere?
+Begin the shift by reading the handoff log, then check the pending callbacks.
+Sometimes the kindest thing is to say plainly that another office has to handle it.
+Most of the misdirected mail comes from an old form that still circulates.
+Double check the apartment and floor, because the building has several entrances.
+You'll find the escalation contacts pinned at the top of the team channel.
+Friendly reminder that personal calls belong on your break, not on the customer lines.
+Pick up the red phone immediately, whatever else you happen to be doing.
+Until the directory sync finishes, new hires won't appear in the search results.
+Document the threat exactly as spoken and alert security without delay.
+Take the caller's word for it this time, and note that the document will follow.
+That customer speaks Vietnamese, and her son usually translates when he's home.
+Urgent cases jump the line, while routine questions wait their turn.
+Have the temp shadow an experienced operator before she handles the switchboard alone.
+Clear the stale alerts from the dashboard so the real problems stand out.
+Anyone who calls about the recall should hear the recorded statement before reaching an agent.
+Draft something sympathetic, because the family is dealing with a bereavement.
+Just because the chat shows as delivered doesn't mean the customer has read it.
+Fridays are when most of the address changes come in, right before people move.
+Ringing the bell at the counter is the only way to get attention when the desk is empty.
+Could you pull the recording and check whether the agent actually offered a callback?
+On reflection, a phone call would settle this faster than another round of emails.
+Each handoff adds delay, so think carefully before passing a caller along.
+Shred the misprinted labels so nobody mails anything to the wrong household.

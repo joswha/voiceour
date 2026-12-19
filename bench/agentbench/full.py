@@ -1,0 +1,1238 @@
+#!/usr/bin/env python3
+"""Train any upper range of Granite Speech 5.0 TurboCTC's encoder blocks; write GGUFs that differ only where trained.
+
+    $ENV python bench/agentbench/full.py map [--base-gguf PINNED.gguf] [--table TABLE.jsonl]
+    $ENV python bench/agentbench/full.py train --technical FILE... --replay FILE --held-out FILE... --blocks K-15
+        --epochs N --lr X --batch B --device cpu|mps --out NEW_DIR [--head] [--self-conditioning] [--replay-batch 2]
+        [--kl-weight 0.2] [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1]
+        [--seed 20261218] [--threads 4] [--no-bucket] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
+    $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
+    $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
+        [--device cpu|mps] [--batch 8] [--threads 4] [--half]
+
+$ENV is `train.py`'s, from the repository root, after `train.py fetch`. PINNED.gguf is the README's pinned Q8_0 file
+and is only read; `map` defaults to the app cache's copy.
+
+`map` is the proof behind the other two. It regenerates every tensor of the pin from IBM's checkpoint and compares
+bytes: a GGUF tensor is its one checkpoint tensor cast to F32, or for `attn.kv.weight` the rows of `k_proj` over
+those of `v_proj`; the GGUF dimensions are the shape reversed over the same row-major bytes, never a transpose;
+every checkpoint matrix is Q8_0 (32 weights and one F16 scale per block along a row) and every other tensor F32. The
+two `frontend.*` tensors have no checkpoint tensor: the published conversion computes them in float64 from the
+processor's settings, and so does `map`. The checkpoint's `num_batches_tracked` counters have no GGUF tensor. It
+prints the counts as JSON, writes one row per GGUF tensor to TABLE.jsonl and exits 1 unless every tensor is exact
+and on that type rule.
+
+`train` takes rows as `upper.py` does: `train` rows of the technical and replay manifests train, every other row
+and every held-out manifest row is held out and read only for `id`, `split` and `audio_sha256`, and a train clip
+whose audio is held out or sits in both roles refuses. Clips and CTC targets are `train.py`'s. The model stays in
+eval mode, so batch-norm statistics never move, and frozen except every parameter of blocks K-15 (0-based), with
+`--head` the tied CTC projection `encoder.out` and with `--self-conditioning` the bypass `encoder.out_mid`. Both act
+between blocks 7 and 8, so training either caches no later than block 8's input.
+
+Each clip's input to the first block a trained tensor can reach is cached once, in RAM, from an unpadded single-clip
+forward. From block 2 on the cache takes 184 MB per hour of audio, or 92 MB with `--half-cache`, which holds it as F16
+and widens it on use; a replay clip also keeps the base's final hidden state, 184 MB per hour more. `--cache-dir`
+keeps both on disk for later runs, one file per clip under a folder for the block, type, device, IBM's files and
+this code's version of the computation. An entry is used only if it was written under that key and this clip's
+audio digest and holds the frame counts the clip's length implies and the bytes whose digest it recorded; anything
+else is computed again and written whole. Every clip's audio is still checked against its manifest row.
+
+A step forwards a zero-padded batch of `--batch` technical clips and then one of `--replay-batch` replay clips, each
+with a mask of real frames: Hugging Face's blocks keep padded frames out of every real frame's attention and
+convolution, CTC reads each clip's real frames only and KL sums over them. No batch's log-probabilities outlive its
+backward pass. Every start recomputes up to eight technical clips, spread over the lengths, from their audio: their
+logits through the cached split must equal the Hugging Face forward's, their cached block inputs the recomputed
+ones, and their losses alone the losses of all of them padded into one batch. Every replay clip's cached block input
+must also give back its cached base posterior in training's batches. The base loss of every technical clip comes
+from those batches too. The objective is (1 - kl_weight) x CTC negative log-likelihood per technical target token +
+kl_weight x KL(base || new) per replay frame, base being the checkpoint's posterior on that clip. A
+`--replay-temperature` below 1 divides the base's logits by it in that term, so training holds the base's choice in
+each frame with a margin; the start-up check and every reported KL keep the untouched posterior. CTC always runs on
+the CPU, over the whole vocabulary, because MPS has no CTC kernel. AdamW, linear warmup then linear decay, gradient
+norm clipping. A non-finite loss or gradient refuses.
+
+On MPS, `train` and `decode` cap the Metal allocator at 0.3 of the memory macOS recommends for it, with a soft limit at
+0.2, unless PYTORCH_MPS_HIGH_WATERMARK_RATIO or PYTORCH_MPS_LOW_WATERMARK_RATIO is set, and free its idle buffers
+after every clip and batch. Clips and batches come in thousands of shapes and PyTorch pools each one: without both
+measures one decode of 4,000 clips took over 100 GB and stopped the machine.
+
+Batches are cut once from each kind's clips sorted by cached frame count, so a batch pads little. An epoch shuffles
+the order of the technical batches by seed and epoch; the replay batches are taken in turn, across epochs, in an
+order reshuffled each time they run out. `--no-bucket` instead reshuffles the technical clips themselves each epoch
+and takes the replay clips in their one shuffled order. Either way replay clips beyond the schedule's need are never
+decoded. `state.pt` holds the tensors, optimizer and losses after every epoch until the run completes; `--resume`
+recomputes the caches and continues from it under the same settings and inputs. On the CPU the algorithms are
+deterministic.
+
+NEW_DIR, new or empty unless resumed, receives `weights.safetensors` (the trained F32 tensors under IBM's names),
+`rows.jsonl` (each train row's status and losses) and, last, `record.json`: inputs, digests, settings, losses per
+epoch, drift per tensor and the loss with every trained matrix rounded as Q8_0 stores it. Only `record.json` marks a
+complete run.
+
+`export` writes DIR/candidate.gguf, a byte copy of the pin in which exactly the tensors whose encoding changed are
+rewritten in place, and DIR/export.json. It refuses unless encoding IBM's own values of those tensors reproduces the
+pin, and unless the file read back holds each new encoding and the pin's bytes everywhere else. Unchanged weights
+give the pin byte for byte.
+
+`decode` writes `{"id", "text"}` for every manifest row, in the manifest's order: the greedy CTC path of the stock
+checkpoint, or of a run's trained tensors over it, from padded batches of clips of similar length under the same
+masking. Each clip must have the manifest's size and digest. The text is the native sidecar's detokenization of the
+collapsed path. The model is the F32 Hugging Face one with its own frontend, not the Q8_0 native decoder: measure an
+exported GGUF with `native.py --model`. `--half` runs the model in F16: its logits move by a few hundredths, more
+than the closest calls between two tokens, so its text can differ from F32's. Research only: never ship or cache any
+result.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import math
+import os
+import platform
+import random
+import re
+import shutil
+import sys
+import time
+import wave
+from collections import Counter
+from importlib.metadata import version
+from itertools import chain, groupby
+from pathlib import Path
+
+import numpy as np
+from train import (
+    CHECKPOINT_SHA256,
+    DEFAULT_CHECKPOINT,
+    IBM_REPO,
+    IBM_REVISION,
+    SAMPLE_RATE,
+    TRAIN_FIELDS,
+    Refused,
+    ctc_min_frames,
+    ctc_nll,
+    file_sha256,
+    positive,
+    read_clip,
+    self_conditioning_depth,
+    verify_checkpoint,
+)
+from upper import SPLIT_TOLERANCE, inputs
+
+DEFAULT_GGUF = (Path.home() / "Library/Caches/Voiceour/granite-speech-5.0-470m-turboctc-q8_0"
+                / "granite-speech-5.0-470m-turboctc-Q8_0.gguf")
+BLOCKS = 16
+BLOCK_MODULES = {  # the GGUF's module under enc.blocks.N -> IBM's under encoder.layers.N
+    "norm_ff1": "norm_feed_forward1", "ff1.linear1": "feed_forward1.linear1", "ff1.linear2": "feed_forward1.linear2",
+    "norm_attn": "norm_self_att", "attn.q": "self_attn.q_proj", "attn.out": "self_attn.o_proj",
+    "attn.rel_pos_emb": "self_attn.rel_pos_emb", "norm_conv": "norm_conv", "conv.pointwise1": "conv.pointwise_lin1",
+    "conv.depthwise": "conv.depthwise_conv", "conv.bn": "conv.norm", "conv.pointwise2": "conv.pointwise_lin2",
+    "norm_ff2": "norm_feed_forward2", "ff2.linear1": "feed_forward2.linear1", "ff2.linear2": "feed_forward2.linear2",
+    "norm_out": "norm_out",
+}
+TOP_MODULES = {"enc.input_linear": "encoder.input_linear", "enc.ctc_proj": "encoder.out",
+               "enc.ctc_bypass": "encoder.out_mid"}
+# Nats per token or frame allowed between padded batches and unpadded clips of the untouched model. A leaked padded
+# frame costs far more; four CPU threads differ by under 1e-6, and MPS is unmeasured.
+BATCH_TOLERANCE = 1e-3
+COMPARE_BYTES = 1 << 26
+PROGRESS_STEPS, PROGRESS_CLIPS = 50, 500  # between progress lines while training and while caching
+METAL_SHARES = (0.2, 0.3)  # the Metal allocator's soft and hard limits, of the memory macOS recommends for it
+CHECK_CLIPS = 8  # technical clips recomputed from their audio at every start
+CACHE_VERSION = 1  # of how cached tensors are computed: a change here leaves every older disk entry unread
+CACHE_TOLERANCE = 1e-2  # largest relative difference allowed between a cached block input and its recomputation
+AUDIO_FIELDS = {key: kind for key, kind in TRAIN_FIELDS.items() if key != "reference"}
+WEIGHTS, STATE, RECORD, CANDIDATE = "weights.safetensors", "state.pt", "record.json", "candidate.gguf"
+
+
+def sources(name):
+    """IBM's tensors behind GGUF tensor `name`, in the order their rows are stacked; none for the frontend's two."""
+    if name.startswith("enc.blocks."):
+        block, rest = name.removeprefix("enc.blocks.").split(".", 1)
+        if rest == "attn.kv.weight":
+            return [f"encoder.layers.{block}.self_attn.{projection}_proj.weight" for projection in "kv"]
+        module, _, leaf = rest.rpartition(".")
+        return [f"encoder.layers.{block}.{BLOCK_MODULES[module]}.{leaf}"]
+    module, _, leaf = name.rpartition(".")
+    return [f"{TOP_MODULES[module]}.{leaf}"] if module in TOP_MODULES else []
+
+
+def frontend_tensors(settings):
+    """The GGUF's mel filterbank and STFT window from the feature extractor's settings.
+
+    They follow the published conversion: torchaudio's HTK filterbank without normalization, as (mels, bins), and
+    its periodic Hann window, evaluated in float64 and rounded once to F32, with negative zeros made positive.
+    """
+    rate, n_fft, mels, length = (settings[key] for key in ("sampling_rate", "n_fft", "num_mel_bins", "win_length"))
+    bins = np.linspace(0.0, float(rate // 2), n_fft // 2 + 1)
+    edges = 700.0 * (10.0 ** (np.linspace(0.0, 2595.0 * np.log10(1.0 + rate / 2 / 700.0), mels + 2) / 2595.0) - 1.0)
+    edges[0], edges[-1] = 0.0, rate / 2
+    slopes, widths = edges[np.newaxis, :] - bins[:, np.newaxis], np.diff(edges)
+    bank = np.maximum(0.0, np.minimum(-slopes[:, :-2] / widths[:-1], slopes[:, 2:] / widths[1:]))
+    window = 0.5 - 0.5 * np.cos(2.0 * np.pi * np.arange(length, dtype=np.float64) / length)
+    return {"frontend.mel_filterbank": np.ascontiguousarray(bank.T).astype(np.float32) + np.float32(0.0),
+            "frontend.window": window.astype(np.float32) + np.float32(0.0)}
+
+
+def same_bytes(a, b):
+    """Whether two contiguous arrays hold the same bytes, compared in bounded pieces."""
+    a, b = a.reshape(-1).view(np.uint8), b.reshape(-1).view(np.uint8)
+    return len(a) == len(b) and all(
+        np.array_equal(a[start : start + COMPARE_BYTES], b[start : start + COMPARE_BYTES])
+        for start in range(0, len(a), COMPARE_BYTES))
+
+
+def stored(value):
+    """`value` as a decoder reads it from the Q8_0 file: matrices rounded to Q8_0, anything else kept."""
+    from gguf import GGMLQuantizationType
+    from gguf.quants import dequantize, quantize
+
+    if value.ndim != 2:
+        return value
+    return dequantize(quantize(value, GGMLQuantizationType.Q8_0), GGMLQuantizationType.Q8_0)
+
+
+def proof(base_gguf, checkpoint):
+    """One row per tensor of `base_gguf`, saying whether `checkpoint` regenerates its bytes, and IBM's unread names."""
+    from gguf import GGMLQuantizationType, GGUFReader
+    from gguf.quants import quantize
+    from safetensors import safe_open
+
+    frontend = frontend_tensors(json.loads((checkpoint / "processor_config.json").read_text())["feature_extractor"])
+    rows = []
+    with safe_open(checkpoint / "model.safetensors", framework="pt") as tensors:
+        unread = set(tensors.keys())
+        for tensor in GGUFReader(base_gguf).tensors:
+            names = sources(tensor.name)
+            unread.difference_update(names)
+            parts = [tensors.get_tensor(name).float().numpy() for name in names]
+            steps = ["computed in float64 from processor_config.json, rounded once to F32"]
+            value = frontend.get(tensor.name)
+            if parts:
+                value = parts[0] if len(parts) == 1 else np.concatenate(parts)
+                steps = ["rows of k_proj over rows of v_proj"] * (len(parts) > 1) + ["cast to F32"]
+            steps.append("GGUF dimensions are the shape reversed over the same row-major bytes")
+            if tensor.tensor_type == GGMLQuantizationType.Q8_0:
+                steps.append("Q8_0 in blocks of 32 along each row")
+            rows.append({
+                "gguf": tensor.name,
+                "type": tensor.tensor_type.name,
+                "dimensions": [int(n) for n in tensor.shape],
+                "sources": names,
+                "source_dtypes": sorted({tensors.get_slice(name).get_dtype() for name in names}),
+                "transform": "; ".join(steps),
+                "bytes": int(tensor.n_bytes),
+                "exact": value is not None and value.shape[::-1] == tuple(tensor.shape)
+                         and same_bytes(quantize(value, tensor.tensor_type), tensor.data),
+                "matrix_from_checkpoint": bool(parts) and value.ndim == 2,
+            })
+    return rows, sorted(unread)
+
+
+def prove(args):
+    from export import PIN_SHA256
+
+    if file_sha256(args.base_gguf) != PIN_SHA256:
+        raise Refused(f"{args.base_gguf} is not the pinned Granite Q8_0 GGUF")
+    verify_checkpoint(DEFAULT_CHECKPOINT)
+    rows, unread = proof(args.base_gguf, DEFAULT_CHECKPOINT)
+    if args.table:
+        args.table.parent.mkdir(parents=True, exist_ok=True)
+        args.table.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    exact = [row for row in rows if row["exact"]]
+
+    def origin(row):
+        return ("processor settings", "one checkpoint tensor", "k_proj and v_proj rows")[len(row["sources"])]
+
+    summary = {
+        "base_gguf": {"path": str(args.base_gguf), "sha256": PIN_SHA256},
+        "checkpoint": {"repo": IBM_REPO, "revision": IBM_REVISION},
+        "gguf_tensors": len(rows),
+        "regenerated_exactly": dict(Counter(row["type"] for row in exact)),
+        "regenerated_exactly_by_origin": dict(Counter(f"{origin(row)}, {row['type']}" for row in exact)),
+        "regenerated_exactly_by_source_dtype": dict(Counter(
+            f"{'+'.join(row['source_dtypes']) or 'none'} to {row['type']}" for row in exact)),
+        "not_regenerated": [row["gguf"] for row in rows if not row["exact"]],
+        "tensors_off_the_type_rule": [
+            row["gguf"] for row in rows if (row["type"] == "Q8_0") != row["matrix_from_checkpoint"]],
+        "checkpoint_tensors_read": sum(len(row["sources"]) for row in rows),
+        "checkpoint_tensors_without_gguf_tensor": unread,
+    }
+    print(json.dumps(summary, indent=2))
+    return not (summary["not_regenerated"] or summary["tensors_off_the_type_rule"])
+
+
+def payloads(tensors, weights):
+    """The base file's encodings, by GGUF name, of the tensors that `weights` changes; `tensors` are the base's.
+
+    `weights` maps IBM's names to arrays. A tensor whose encoding is the base's bytes is not changed. Refuses a name
+    no GGUF tensor reads, a fused tensor without all its sources, a shape other than the base's and non-finite values.
+    """
+    from gguf.quants import quantize
+
+    read = {name for tensor in tensors for name in sources(tensor.name)}
+    if unread := sorted(set(weights) - read):
+        raise Refused(f"no GGUF tensor reads {unread[0]}")
+    changed = {}
+    for tensor in tensors:
+        names = sources(tensor.name)
+        if not any(name in weights for name in names):
+            continue
+        if missing := [name for name in names if name not in weights]:
+            raise Refused(f"{tensor.name} also needs {missing[0]}")
+        parts = [np.ascontiguousarray(weights[name], dtype=np.float32) for name in names]
+        value = parts[0] if len(parts) == 1 else np.concatenate(parts)
+        if value.shape[::-1] != tuple(tensor.shape):
+            raise Refused(f"{tensor.name} needs shape {tuple(int(n) for n in tensor.shape)[::-1]}, not {value.shape}")
+        if not np.isfinite(value).all():
+            raise Refused(f"{tensor.name} would hold non-finite values")
+        payload = quantize(value, tensor.tensor_type)
+        if not same_bytes(payload, tensor.data):
+            changed[tensor.name] = payload
+    return changed
+
+
+def export(base_gguf, weights, out):
+    """Write `out`: a byte copy of `base_gguf` in which each tensor that `weights` changes is re-encoded in place.
+
+    `weights` maps IBM's names to arrays, as `payloads` takes them. Returns each changed tensor's type, size and
+    changed bytes; unchanged weights give a byte copy. Nothing is published unless the file read back holds each
+    changed tensor's encoding and the base's bytes everywhere else.
+    """
+    from gguf import GGUFReader
+
+    base = {tensor.name: tensor for tensor in GGUFReader(base_gguf).tensors}
+    changed = payloads(base.values(), weights)
+    part = out.with_name(out.name + ".part")
+    with base_gguf.open("rb") as source, part.open("xb") as destination:
+        shutil.copyfileobj(source, destination, length=1 << 20)
+    writer = GGUFReader(part, "r+")
+    for tensor in writer.tensors:
+        if tensor.name in changed:
+            tensor.data[...] = changed[tensor.name]
+    writer.data.flush()
+    del writer, tensor
+
+    written = {tensor.name: tensor for tensor in GGUFReader(part).tensors}
+    stock, copied = np.memmap(base_gguf, mode="r"), np.memmap(part, mode="r")
+    edges = [0, *sorted(edge for name in changed
+                        for edge in (base[name].data_offset, base[name].data_offset + base[name].n_bytes)), len(stock)]
+    if not (len(copied) == len(stock)
+            and all(same_bytes(stock[a:z], copied[a:z]) for a, z in zip(edges[::2], edges[1::2], strict=True))
+            and all(same_bytes(written[name].data, payload) for name, payload in changed.items())):
+        part.unlink()
+        raise Refused("the written GGUF is not the base with exactly the changed tensors re-encoded")
+    part.replace(out)
+    return {name: {"type": base[name].tensor_type.name, "bytes": int(base[name].n_bytes),
+                   "changed_bytes": int((written[name].data.view(np.uint8) != base[name].data.view(np.uint8)).sum())}
+            for name in changed}
+
+
+def run_weights(run):
+    """A complete run's record and its trained tensors under IBM's names, once the record vouches for them."""
+    from safetensors.torch import load_file
+
+    record_path, weights_path = run / RECORD, run / WEIGHTS
+    record = json.loads(record_path.read_text())
+    if record["weights"]["sha256"] != file_sha256(weights_path) or record["checkpoint"]["revision"] != IBM_REVISION:
+        raise Refused(f"{record_path} does not name {weights_path} trained from the pinned checkpoint")
+    return record, load_file(weights_path)
+
+
+def export_run(run, base_gguf):
+    from export import PIN_SHA256
+    from gguf import GGUFReader
+    from safetensors import safe_open
+
+    out, note = run / CANDIDATE, run / "export.json"
+    if out.exists() or note.exists():
+        raise Refused(f"{run} already holds an export")
+    record, trained = run_weights(run)
+    if file_sha256(base_gguf) != PIN_SHA256:
+        raise Refused(f"{base_gguf} is not the pinned Granite Q8_0 GGUF")
+    verify_checkpoint(DEFAULT_CHECKPOINT)
+    weights = {name: value.numpy() for name, value in trained.items()}
+    with safe_open(DEFAULT_CHECKPOINT / "model.safetensors", framework="pt") as tensors:
+        ibm = {name: tensors.get_tensor(name).float().numpy() for name in weights}
+    pinned = GGUFReader(base_gguf).tensors
+    if payloads(pinned, ibm):
+        raise Refused("encoding IBM's own tensors does not reproduce the pinned GGUF; see `full.py map`")
+    changed = export(base_gguf, weights, out)
+    summary = {
+        "research_only": True,
+        "gguf": {"path": str(out), "sha256": file_sha256(out), "bytes": out.stat().st_size},
+        "base_gguf": {"path": str(base_gguf), "sha256": PIN_SHA256},
+        "weights": {"path": str(run / WEIGHTS), "sha256": record["weights"]["sha256"]},
+        "record": {"path": str(run / RECORD), "sha256": file_sha256(run / RECORD)},
+        "ibm_revision": IBM_REVISION,
+        "trained_gguf_tensors": sum(any(name in weights for name in sources(tensor.name)) for tensor in pinned),
+        "changed_gguf_tensors": dict(Counter(entry["type"] for entry in changed.values())),
+        "changed_bytes": sum(entry["changed_bytes"] for entry in changed.values()),
+        "changed": changed,
+    }
+    note.write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"wrote {out} and {note}: {len(changed)} of {summary['trained_gguf_tensors']} trained tensors changed",
+          file=sys.stderr)
+
+
+def block_range(text):
+    """`K-15` as K: a range of blocks always ends at the last one."""
+    match = re.fullmatch(rf"(\d+)-{BLOCKS - 1}", text)
+    if not match or int(match[1]) >= BLOCKS:
+        raise argparse.ArgumentTypeError(f"{text} is not K-{BLOCKS - 1} with K from 0 to {BLOCKS - 1}")
+    return int(match[1])
+
+
+def fraction(text):
+    value = float(text)
+    if not 0 <= value <= 1:
+        raise argparse.ArgumentTypeError(f"{text} is not between 0 and 1")
+    return value
+
+
+def temperature(text):
+    value = float(text)
+    if not 0 < value <= 1:
+        raise argparse.ArgumentTypeError(f"{text} is not above 0 and at most 1")
+    return value
+
+
+def trains(name, first, head, self_conditioning):
+    """Whether a run that trains blocks `first`-15 trains IBM's parameter `name`."""
+    _, module, *rest = name.split(".")
+    if module == "layers":
+        return int(rest[0]) >= first
+    return (head and module == "out") or (self_conditioning and module == "out_mid")
+
+
+def cached_block(first, head, self_conditioning, depth):
+    """The block whose input a run caches: the first that a trained tensor can change the input of.
+
+    The tied projection and the bypass act just before block `depth`, so training either reaches every later block.
+    """
+    return min(first, depth) if head or self_conditioning else first
+
+
+def learning_rate(step, steps, peak, warmup):
+    """Linear warmup over the first `warmup` of `steps`, then linear decay short of zero; `step` counts from 0."""
+    rise = max(1, round(warmup * steps))
+    return peak * min((step + 1) / rise, (steps - step) / max(steps - rise, 1))
+
+
+def by_length(frames, size, bucket):
+    """Clip indices cut into batches of `size`: by ascending frame count when `bucket`, so a batch pads little."""
+    order = sorted(range(len(frames)), key=frames.__getitem__) if bucket else range(len(frames))
+    return [list(order[start : start + size]) for start in range(0, len(frames), size)]
+
+
+def shuffled(items, key):
+    """A copy of `items` in the order the string `key` seeds."""
+    items = list(items)
+    random.Random(key).shuffle(items)
+    return items
+
+
+def epoch_plan(epoch, technical, replay, batch, replay_batch, seed, bucket):
+    """Each step's technical and replay clip indices in epoch `epoch`, counted from 0.
+
+    `technical` and `replay` hold each clip's cached frame count. With `bucket`, each kind is sorted by frame count
+    and cut into batches once: the epoch shuffles the order of the technical batches by `seed`, and the replay
+    batches are taken in turn, across epochs, in an order reshuffled each time they run out. Without it, the
+    technical clips are shuffled by `seed` and the epoch and taken `batch` a step, and each step takes the next
+    `replay_batch` replay clips in their order, across epochs, starting over when they run out.
+    """
+    steps = math.ceil(len(technical) / batch)
+    if not bucket:
+        order = shuffled(range(len(technical)), f"{seed}:{epoch}")
+        return [(order[batch * step : batch * (step + 1)],
+                 [(replay_batch * (epoch * steps + step) + offset) % len(replay) for offset in range(replay_batch)])
+                for step in range(steps)]
+    replay_batches, rounds, plan = by_length(replay, replay_batch, True), {}, []
+    for step, clips in enumerate(shuffled(by_length(technical, batch, True), f"{seed}:{epoch}")):
+        turn, position = divmod(epoch * steps + step, len(replay_batches))
+        if turn not in rounds:
+            rounds[turn] = shuffled(replay_batches, f"{seed}:replay:{turn}")
+        plan.append((clips, rounds[turn][position]))
+    return plan
+
+
+def real(state):
+    """The mask of an unpadded batch: every frame is real."""
+    import torch
+
+    return torch.ones(state.shape[:2], dtype=torch.bool, device=state.device)
+
+
+def blocks(encoder, state, mask, first, last):
+    """Run blocks `first` to `last - 1` on a padded batch; returns the state and the mask at its frame rate.
+
+    `state` is the output of block `first - 1`, before the self-conditioning when that comes next, and `mask` marks
+    its real frames. The blocks keep padded frames out of every real frame's attention and convolution, so a clip's
+    real frames come out as they do from the clip alone; its padded frames hold no meaning.
+    """
+    from transformers.models.granite_speech5.modeling_granite_speech5 import downsample_attention_mask
+
+    for index in range(first, last):
+        if index == self_conditioning_depth(encoder):
+            state = state + encoder.out_mid(encoder.out(state).softmax(-1))
+        state = encoder.layers[index](state, attention_mask=mask, position_embeddings=encoder.attention_dists)
+        if index in encoder.config.subsample_layers:
+            mask = downsample_attention_mask(mask)
+    return state, mask
+
+
+def block_input(encoder, features, first):
+    """One unpadded clip's state entering block `first`, as the Hugging Face forward computes it."""
+    state = encoder.input_linear(features)
+    return blocks(encoder, state, real(state), 0, first)[0]
+
+
+def clip_hidden(encoder, state, first, device):
+    """One unpadded clip's final hidden state from its cached block-`first` input."""
+    import torch
+
+    state = state.to(device, torch.float32)
+    return blocks(encoder, state, real(state), first, len(encoder.layers))[0]
+
+
+def collate(states, device):
+    """The zero-padded F32 (B, T, H) batch of per-clip (1, t, H) states on `device`, and its (B, T) mask of real frames.
+
+    States cached as F16 cross to the device at that size and widen there.
+    """
+    import torch
+
+    frames = torch.tensor([state.shape[1] for state in states], device=device)
+    batch = torch.nn.utils.rnn.pad_sequence([state[0] for state in states], batch_first=True)
+    return batch.to(device, torch.float32), torch.arange(batch.shape[1], device=device)[None, :] < frames[:, None]
+
+
+def posteriors(encoder, states, first, device):
+    """Log-probabilities (B, T, V) and the frame mask of a padded batch of cached block-`first` inputs."""
+    batch, mask = collate(states, device)
+    hidden, mask = blocks(encoder, batch, mask, first, len(encoder.layers))
+    return encoder.out(hidden).log_softmax(-1), mask
+
+
+def base_posteriors(base_head, hidden, device, temperature=1.0):
+    """The untouched model's log-probabilities for a padded batch of its cached final hidden states.
+
+    A `temperature` below 1 sharpens them: the logits are divided by it before the softmax.
+    """
+    import torch
+
+    with torch.no_grad():
+        return (base_head(collate(hidden, device)[0]) / temperature).log_softmax(-1)
+
+
+def ctc_sums(log_probs, frames, targets, blank):
+    """Each clip's summed CTC negative log-likelihood over its first `frames` of padded (B, T, V) log-probabilities.
+
+    The loss runs on the CPU because MPS has no CTC kernel; the gradient returns through the copy. Every column goes:
+    PyTorch's CTC gradient is right only under a softmax over all the classes it is given.
+    """
+    import torch
+
+    return torch.nn.functional.ctc_loss(
+        log_probs.transpose(0, 1).cpu(), torch.tensor(list(chain.from_iterable(targets))), frames.cpu(),
+        torch.tensor([len(ids) for ids in targets]), blank=blank, reduction="none", zero_infinity=False)
+
+
+def kl_sums(log_probs, mask, base):
+    """Each clip's KL(base || new) summed over its real frames; `base` holds the base's padded log-probabilities."""
+    import torch
+
+    return (torch.nn.functional.kl_div(log_probs, base, reduction="none", log_target=True).sum(-1) * mask).sum(1)
+
+
+def technical_nll(encoder, clips, first, blank, device):
+    """Each technical clip's summed CTC negative log-likelihood, from one padded batch of (ids, block input, report)."""
+    log_probs, mask = posteriors(encoder, [state for _, state, _ in clips], first, device)
+    return ctc_sums(log_probs, mask.sum(1), [ids for ids, _, _ in clips], blank)
+
+
+def replay_kl(encoder, base_head, clips, first, device, temperature=1.0):
+    """Each replay clip's summed KL(base || new), from one padded batch of (block input, base hidden state, report).
+
+    `temperature` sharpens the base side as `base_posteriors` tells.
+    """
+    log_probs, mask = posteriors(encoder, [state for state, _, _ in clips], first, device)
+    base = base_posteriors(base_head, [hidden for _, hidden, _ in clips], device, temperature)
+    return kl_sums(log_probs, mask, base).cpu()
+
+
+def descend(losses, scale):
+    """Add the gradient of `scale` x the clips' summed `losses` and return that sum; the batch's graph ends here."""
+    total = losses.sum()
+    (scale * total).backward()
+    return total.item()
+
+
+def fit(encoder, base_head, parameters, technical, replay, settings, state_path, device, progress=PROGRESS_STEPS):
+    """Train `parameters` in place as `settings` say; returns each epoch's losses.
+
+    `technical` holds (target ids, block input, row report) and `replay` (block input, base final hidden state, row
+    report), kept on the CPU. A step forwards its technical batch and then its replay batch, each padded only to its
+    own longest clip and gone before the next. `state_path` is rewritten after every epoch and read first when it
+    exists: a run with the same settings continues after its last finished epoch. Every `progress` steps a line
+    tells the losses and speed since the last one.
+    """
+    import torch
+
+    values = list(parameters.values())
+    optimizer = torch.optim.AdamW(values, lr=settings["lr"], weight_decay=settings["weight_decay"])
+    epochs = []
+    if state_path.exists():
+        state = torch.load(state_path, map_location=device)
+        if state["settings"] != settings:
+            raise Refused(f"{state_path} belongs to a run with other settings or inputs")
+        with torch.no_grad():
+            for name, value in parameters.items():
+                value.copy_(state["parameters"][name])
+        optimizer.load_state_dict(state["optimizer"])
+        epochs = state["epochs"]
+    first, blank, kl_weight = settings["cached_block"], settings["blank"], settings["kl_weight"]
+    temperature = settings["replay_temperature"]
+    frames = [state.shape[1] for _, state, _ in technical], [state.shape[1] for state, _, _ in replay]
+    per_epoch = math.ceil(len(technical) / settings["batch"])
+    steps = settings["epochs"] * per_epoch
+    for epoch in range(len(epochs), settings["epochs"]):
+        started = since = time.perf_counter()
+        total, recent, largest = Counter(), Counter(), 0.0
+        plan = epoch_plan(epoch, *frames, settings["batch"], settings["replay_batch"], settings["seed"],
+                          settings["bucket"])
+        for n, (technical_batch, replay_batch) in enumerate(plan):
+            lr = learning_rate(epoch * per_epoch + n, steps, settings["lr"], settings["warmup"])
+            for group in optimizer.param_groups:
+                group["lr"] = lr
+            optimizer.zero_grad(set_to_none=True)
+            clips = [technical[i] for i in technical_batch]
+            tokens = sum(len(ids) for ids, _, _ in clips)
+            nll = descend(technical_nll(encoder, clips, first, blank, device), (1 - kl_weight) / tokens)
+            clips = [replay[i] for i in replay_batch]
+            kl_frames = sum(hidden.shape[1] for _, hidden, _ in clips)
+            kl = descend(replay_kl(encoder, base_head, clips, first, device, temperature), kl_weight / kl_frames)
+            norm = torch.nn.utils.clip_grad_norm_(values, settings["max_grad_norm"]).item()
+            if not all(map(math.isfinite, (nll, kl, norm))):
+                raise Refused(f"epoch {epoch + 1}, step {n + 1}: the loss or its gradient is not finite")
+            optimizer.step()
+            release(device)
+            step = {"nll": nll, "kl": kl, "tokens": tokens, "frames": kl_frames,
+                    "clips": len(technical_batch) + len(replay_batch),
+                    "clipped": int(norm > settings["max_grad_norm"])}
+            total.update(step)
+            recent.update(step)
+            largest = max(largest, norm)
+            if (n + 1) % progress == 0:
+                now = time.perf_counter()
+                print(f"epoch {epoch + 1} step {n + 1}/{per_epoch}: {recent['nll'] / recent['tokens']:.4f} "
+                      f"nats/token, KL {recent['kl'] / recent['frames']:.6f} nats/frame, lr {lr:.3g}, "
+                      f"{recent['clips'] / (now - since):.2f} clips/s", file=sys.stderr)
+                recent.clear()
+                since = now
+        ctc, kl, seconds = total["nll"] / total["tokens"], total["kl"] / total["frames"], time.perf_counter() - started
+        epochs.append({"epoch": epoch + 1, "ctc_per_token": ctc, "kl_per_frame": kl,
+                       "objective": (1 - kl_weight) * ctc + kl_weight * kl, "last_lr": lr,
+                       "max_grad_norm": largest, "clipped_steps": total["clipped"],
+                       "clips_per_second": total["clips"] / seconds, "seconds": seconds})
+        part = state_path.with_name(state_path.name + ".part")
+        torch.save({"settings": settings, "parameters": {name: value.detach() for name, value in parameters.items()},
+                    "optimizer": optimizer.state_dict(), "epochs": epochs}, part)
+        part.replace(state_path)
+        print(f"epoch {epoch + 1}/{settings['epochs']}: {ctc:.4f} nats/token, KL {kl:.6f} nats/frame, "
+              f"{total['clipped']} of {per_epoch} steps clipped, {total['clips'] / seconds:.2f} clips/s",
+              file=sys.stderr)
+    return epochs
+
+
+def by_clip(losses, clips, frames, settings):
+    """Each clip's loss under the current weights: `losses` over training's padded batches of `clips`."""
+    import torch
+
+    values = [0.0] * len(clips)
+    with torch.no_grad():
+        for indices in by_length(frames, settings["batch"], settings["bucket"]):
+            for i, value in zip(indices, losses([clips[i] for i in indices]).tolist(), strict=True):
+                values[i] = value
+            release(settings.get("device"))
+    return values
+
+
+def technical_losses(encoder, technical, settings, device):
+    """Each technical clip's summed CTC negative log-likelihood under the current weights."""
+    return by_clip(lambda clips: technical_nll(encoder, clips, settings["cached_block"], settings["blank"], device),
+                   technical, [state.shape[1] for _, state, _ in technical], settings)
+
+
+def replay_losses(encoder, base_head, replay, settings, device):
+    """Each replay clip's summed KL(base || new) under the current weights."""
+    return by_clip(lambda clips: replay_kl(encoder, base_head, clips, settings["cached_block"], device),
+                   replay, [state.shape[1] for state, _, _ in replay], settings)
+
+
+def score(encoder, base_head, technical, replay, settings, device, key):
+    """CTC nats per technical token and KL nats per replay frame under the current weights, in training's batches.
+
+    Each row's report gets its own value under `key`.
+    """
+    nll = technical_losses(encoder, technical, settings, device)
+    kl = replay_losses(encoder, base_head, replay, settings, device)
+    for (ids, _, entry), value in zip(technical, nll, strict=True):
+        entry[f"{key}_nll_per_token"] = value / len(ids)
+    for (_, hidden, entry), value in zip(replay, kl, strict=True):
+        entry[f"{key}_kl_per_frame"] = value / hidden.shape[1]
+    result = {"ctc_per_token": sum(nll) / sum(len(ids) for ids, _, _ in technical),
+              "kl_per_frame": sum(kl) / sum(hidden.shape[1] for _, hidden, _ in replay)}
+    if not all(map(math.isfinite, result.values())):
+        raise Refused(f"the {key} loss is not finite")
+    return result
+
+
+def drift(trained, base):
+    """How far each of the `trained` arrays moved from its `base`, by name, and all of them together."""
+    tensors, moved, size = {}, 0.0, 0.0
+    for name, value in trained.items():
+        delta = value - base[name]
+        l2, base_l2 = float(np.linalg.norm(delta)), float(np.linalg.norm(base[name]))
+        tensors[name] = {"l2": l2, "relative_l2": l2 / base_l2, "max_abs": float(np.abs(delta).max())}
+        moved, size = moved + l2**2, size + base_l2**2
+    return {"l2": math.sqrt(moved), "relative_l2": math.sqrt(moved / size),
+            "max_abs": max(entry["max_abs"] for entry in tensors.values()), "tensors": tensors}
+
+
+def bound_metal(environ):
+    """Cap the Metal allocator at `METAL_SHARES` of the memory macOS recommends, unless the caller set either limit.
+
+    PyTorch's own limit is 1.7 times that memory, more than the machine has, so an unbounded job swaps until the
+    machine stops. Above the soft limit the allocator frees idle buffers; at the hard one the job fails.
+    """
+    names = ("PYTORCH_MPS_LOW_WATERMARK_RATIO", "PYTORCH_MPS_HIGH_WATERMARK_RATIO")
+    if not any(name in environ for name in names):
+        environ.update(zip(names, map(str, METAL_SHARES), strict=True))
+
+
+def device_for(name, threads):
+    """The torch device `name` with `threads` CPU threads; the CPU computes deterministically."""
+    if name == "mps":
+        bound_metal(os.environ)  # read when the first Metal tensor is made
+    import torch
+
+    if name == "mps" and not torch.backends.mps.is_available():
+        raise Refused("this machine offers no MPS device")
+    torch.set_num_threads(threads)
+    torch.set_num_interop_threads(1)
+    torch.use_deterministic_algorithms(name == "cpu")
+    return torch.device(name)
+
+
+def release(device):
+    """Hand the Metal allocator's idle buffers back. It keeps a pool for every tensor shape it has served, and clips
+    and batches come in thousands of shapes: unreleased, the pools alone outgrow the machine."""
+    import torch
+
+    if str(device) == "mps":
+        torch.mps.empty_cache()
+
+
+def load(device):
+    """IBM's pinned checkpoint as the frozen F32 Hugging Face model in eval mode on `device`, and its processor."""
+    import torch
+    from transformers import AutoProcessor, GraniteSpeech5ForCTC
+
+    verify_checkpoint(DEFAULT_CHECKPOINT)
+    processor = AutoProcessor.from_pretrained(DEFAULT_CHECKPOINT, local_files_only=True)
+    model = GraniteSpeech5ForCTC.from_pretrained(
+        DEFAULT_CHECKPOINT, local_files_only=True, dtype=torch.float32, attn_implementation="eager"
+    )
+    model.eval().requires_grad_(False).to(device)
+    if model.ctc_head.weight is not model.encoder.out.weight or model.ctc_head.bias is not model.encoder.out.bias:
+        raise Refused("the checkpoint's CTC head is not tied to its self-conditioning projection")
+    return processor, model
+
+
+def clip_features(processor, samples, device):
+    """One clip's samples as the model's input features on `device`, extracted alone as the sidecar hears a clip."""
+    features = processor.feature_extractor(samples, sampling_rate=SAMPLE_RATE, return_tensors="pt")
+    return features["input_features"].to(device)
+
+
+def clip_frames(samples, extractor, subsample_layers, first):
+    """Frames that a clip of `samples` samples has entering block `first` and leaving the last block."""
+    stacked = -(-(samples // extractor.hop_length) // extractor.frame_stacking)
+    return stacked >> sum(layer < first for layer in subsample_layers), stacked >> len(subsample_layers)
+
+
+def cache_folder(root, first, kind, device):
+    """The folder and key of the disk cache for block-`first` inputs held as `kind` and computed on `device`.
+
+    The key names all that a cached tensor depends on besides its clip: IBM's files, the block, the type, the device
+    and this code's way of computing it.
+    """
+    checkpoint = hashlib.sha256(json.dumps(CHECKPOINT_SHA256, sort_keys=True).encode()).hexdigest()
+    key = {"version": CACHE_VERSION, "checkpoint": checkpoint, "block": first, "dtype": kind, "device": device}
+    return root / f"v{CACHE_VERSION}-block{first}-{kind}-{device}-{checkpoint[:12]}", key
+
+
+def cache_read(path, key, wanted):
+    """The `wanted` tensors that the disk entry at `path` holds, or None unless the entry can be trusted.
+
+    `wanted` maps `state`, and `hidden` if needed, to its shape and type. An entry counts only if it was written
+    under `key`, holds `state`, and holds each wanted tensor it has in that shape and type with the bytes whose
+    digest it recorded. A missing, torn or foreign file is no entry.
+    """
+    from safetensors import SafetensorError, safe_open
+
+    try:
+        with safe_open(path, framework="pt") as entry:
+            recorded = entry.metadata() or {}
+            if recorded.get("key") != key or "state" not in entry.keys():
+                return None
+            tensors = {name: entry.get_tensor(name) for name in wanted if name in entry.keys()}
+    except (FileNotFoundError, SafetensorError):
+        return None
+    if any((tuple(value.shape), value.dtype) != wanted[name]
+           or hashlib.sha256(value.numpy()).hexdigest() != recorded.get(name) for name, value in tensors.items()):
+        return None
+    return tensors
+
+
+def cache_write(path, key, tensors):
+    """Publish the disk entry at `path` whole: a reader sees the previous file or all of the new one."""
+    from safetensors.torch import save_file
+
+    part = path.with_name(f"{path.name}.{os.getpid()}.part")
+    digests = {name: hashlib.sha256(value.numpy()).hexdigest() for name, value in tensors.items()}
+    save_file(tensors, part, metadata={"key": key, **digests})
+    part.replace(path)
+
+
+def clip_tensors(encoder, features, first, kind, with_hidden, device, slot=None):
+    """One clip's block-`first` input held as `kind`, with the base's final hidden state from it if `with_hidden`.
+
+    `slot` is the clip's disk entry: its path, its key, and the clip's frames entering the block and leaving the
+    last. Whatever a trusted entry holds is reused, and `features`, which computes the clip's features, is called
+    only when the block input itself is missing; anything computed is written back. Returns the tensors and
+    whether the disk held them all. The encoder must be the untouched base.
+    """
+    import torch
+
+    tensors = None
+    if slot:
+        path, key, (entering, leaving) = slot
+        wanted = {"state": ((1, entering, encoder.config.hidden_size), kind)}
+        if with_hidden:
+            wanted["hidden"] = ((1, leaving, encoder.config.hidden_size), torch.float32)
+        tensors = cache_read(path, key, wanted)
+    hit = tensors is not None and len(tensors) == 1 + with_hidden
+    if tensors is None:
+        tensors = {"state": block_input(encoder, features(), first).to("cpu", kind)}
+    if with_hidden and "hidden" not in tensors:
+        tensors["hidden"] = clip_hidden(encoder, tensors["state"], first, device).cpu()
+    if slot and not hit:
+        cache_write(path, key, tensors)
+    return tensors, hit
+
+
+def spread(frames, count):
+    """Up to `count` clip indices evenly spaced over the clips in order of frame count, shortest and longest in."""
+    order = sorted(range(len(frames)), key=frames.__getitem__)
+    count = min(count, len(order))
+    return sorted({order[round(n * (len(order) - 1) / max(count - 1, 1))] for n in range(count)})
+
+
+def recheck(model, processor, clips, rows, first, blank, kind, device):
+    """Recompute `clips`, a few technical clips, from the audio of their `rows`; returns the largest differences.
+
+    `split_forward`: logits through the cached split against the Hugging Face forward's. `cache`: the block input
+    as cached against recomputed, relative to its largest value. `cache_rounding`: logits from the block input as
+    cached against exact. `padding`: each clip's CTC nats per token alone against all of them in one padded batch.
+    """
+    encoder, worst, alone = model.encoder, Counter(), []
+    for (ids, state, _), row in zip(clips, rows, strict=True):
+        features = clip_features(processor, read_clip(row), device)
+        exact = block_input(encoder, features, first)
+        logits = encoder.out(clip_hidden(encoder, exact, first, device))
+        kept = encoder.out(clip_hidden(encoder, state, first, device))
+        found = {"split_forward": (logits - model(input_features=features).logits).abs().max(),
+                 "cache": (exact.to("cpu", kind).float() - state.float()).abs().max() / exact.abs().max().cpu(),
+                 "cache_rounding": (kept - logits).abs().max()}
+        for name, value in found.items():
+            worst[name] = max(worst[name], value.item())
+        alone.append(ctc_nll(kept.cpu(), ids, blank).item() / len(ids))
+    together = technical_nll(encoder, clips, first, blank, device).tolist()
+    worst["padding"] = max(abs(nll / len(ids) - value)
+                           for (ids, _, _), nll, value in zip(clips, together, alone, strict=True))
+    return dict(worst)
+
+
+def run(args):
+    import torch
+    from safetensors.torch import save_file
+
+    if (args.out / RECORD).exists():
+        raise Refused(f"{args.out} already holds a complete run")
+    if not args.resume and args.out.exists() and any(args.out.iterdir()):
+        raise Refused(f"{args.out} is not empty; --resume continues its run")
+    device = device_for(args.device, args.threads)
+    torch.manual_seed(args.seed)
+    started = time.perf_counter()
+    manifests = {path: path.read_bytes() for path in (*args.technical, args.replay, *args.held_out)}
+    lines = {path: data.decode().splitlines() for path, data in manifests.items()}
+    technical_rows, replay_rows, held_out = inputs(
+        [line for path in args.technical for line in lines[path]], lines[args.replay],
+        [line for path in args.held_out for line in lines[path]])
+    processor, model = load(device)
+    encoder, tokenizer, blank = model.encoder, processor.tokenizer, model.config.pad_token_id
+    first = cached_block(args.blocks, args.head, args.self_conditioning, self_conditioning_depth(encoder))
+    settings = {
+        "blocks": [args.blocks, BLOCKS - 1], "head": args.head, "self_conditioning": args.self_conditioning,
+        "cached_block": first, "blank": blank, "epochs": args.epochs, "batch": args.batch,
+        "replay_batch": args.replay_batch, "bucket": not args.no_bucket, "half_cache": args.half_cache,
+        "lr": args.lr, "warmup": args.warmup, "weight_decay": args.weight_decay,
+        "max_grad_norm": args.max_grad_norm, "kl_weight": args.kl_weight,
+        "replay_temperature": args.replay_temperature, "seed": args.seed, "device": args.device,
+        "manifests": [hashlib.sha256(data).hexdigest() for data in manifests.values()],
+    }
+    parameters = {f"encoder.{name}": value for name, value in encoder.named_parameters()
+                  if trains(f"encoder.{name}", args.blocks, args.head, args.self_conditioning)}
+    base = {name: value.detach().to("cpu", copy=True).numpy() for name, value in parameters.items()}
+    base_head = copy.deepcopy(encoder.out) if args.head else encoder.out
+    special = {blank, *tokenizer.all_special_ids}
+    special.update(i for i, token in tokenizer.added_tokens_decoder.items() if token.special)
+    kind = torch.float16 if args.half_cache else torch.float32
+    layers, folder, key, disk = encoder.config.subsample_layers, None, None, Counter()
+    if args.cache_dir:
+        folder, key = cache_folder(args.cache_dir, first, str(kind).removeprefix("torch."), args.device)
+        folder.mkdir(parents=True, exist_ok=True)
+
+    def cache(row, entry, with_hidden):
+        """The clip's cached tensors, off the disk when it holds them, or None once `entry` says why its audio is
+        unusable."""
+        if len(report) % PROGRESS_CLIPS == 0:
+            print(f"caching row {len(report)} after {time.perf_counter() - started:.0f}s", file=sys.stderr)
+        try:
+            samples = read_clip(row)
+        except (wave.Error, EOFError, ValueError) as error:
+            entry.update(status="skipped", reason=f"audio: {error}")
+            return None
+        slot = folder and (folder / f"{row['audio_sha256']}.safetensors",
+                           json.dumps({**key, "audio_sha256": row["audio_sha256"]}, sort_keys=True),
+                           clip_frames(len(samples), processor.feature_extractor, layers, first))
+        tensors, hit = clip_tensors(
+            encoder, lambda: clip_features(processor, samples, device), first, kind, with_hidden, device, slot)
+        disk["hits" if hit else "misses"] += 1
+        if not hit:
+            release(device)
+        return tensors
+
+    report, technical, replay = [], [], []
+    with torch.no_grad():  # not inference_mode: the cached states feed autograd later
+        for row in technical_rows:
+            entry = {"id": row["id"], "role": "technical"}
+            report.append(entry)
+            ids = tokenizer(" ".join(row["reference"].split()), add_special_tokens=False)["input_ids"]
+            entry["tokens"] = len(ids)
+            if not ids or special.intersection(ids):
+                entry.update(status="skipped", reason="reference holds a special token" if ids else "empty reference")
+                continue
+            if (cached := cache(row, entry, False)) is None:
+                continue
+            state = cached["state"]
+            entry.update(frames=state.shape[1] >> sum(layer >= first for layer in layers),
+                         ctc_frames_needed=ctc_min_frames(ids))
+            if entry["ctc_frames_needed"] > entry["frames"]:
+                entry.update(status="skipped", reason="unalignable: needs more CTC frames than the encoder yields")
+                continue
+            technical.append((ids, state, entry))
+        for (ids, _, entry), nll in zip(technical, technical_losses(encoder, technical, settings, device), strict=True):
+            if math.isfinite(nll):
+                entry.update(status="trained", base_nll_per_token=nll / len(ids))
+            else:
+                entry.update(status="skipped", reason="unalignable: the base model gives the reference no probability")
+        technical = [clip for clip in technical if clip[2]["status"] == "trained"]
+        if not technical:
+            raise Refused("no technical row has a usable nonempty target")
+        # A few clips, from audio: the split is the Hugging Face forward, the cache is this model's, padding is inert.
+        sample = [technical[i] for i in spread([state.shape[1] for _, state, _ in technical], CHECK_CLIPS)]
+        by_id = {row["id"]: row for row in technical_rows}
+        found = recheck(model, processor, sample, [by_id[entry["id"]] for _, _, entry in sample], first, blank, kind,
+                        device)
+        if not found["split_forward"] <= SPLIT_TOLERANCE:
+            raise Refused("the split forward does not reproduce the Hugging Face forward")
+        if not found["cache"] <= CACHE_TOLERANCE:
+            raise Refused(f"the cached block inputs are not what this model computes; remove {folder}")
+        steps = args.epochs * math.ceil(len(technical) / args.batch)
+        random.Random(args.seed).shuffle(replay_rows)
+        for row in replay_rows:
+            entry = {"id": row["id"], "role": "replay"}
+            report.append(entry)
+            if len(replay) == args.replay_batch * steps:
+                entry["status"] = "unused"
+            elif (cached := cache(row, entry, True)) is not None:
+                entry.update(status="replayed", frames=cached["hidden"].shape[1])
+                replay.append((cached["state"], cached["hidden"], entry))
+        if not replay:
+            raise Refused("no replay row decodes")
+        kl = replay_losses(encoder, base_head, replay, settings, device)
+    for (_, hidden, entry), value in zip(replay, kl, strict=True):
+        entry["base_kl_per_frame"] = value / hidden.shape[1]
+    found["base_kl"] = max(abs(entry["base_kl_per_frame"]) for _, _, entry in replay)
+    if not max(found["padding"], found["base_kl"]) <= BATCH_TOLERANCE:
+        raise Refused(f"padded batches do not reproduce the unpadded clips, or cached tensors are stale: {found}")
+    base_loss = {
+        "ctc_per_token": sum(entry["base_nll_per_token"] * len(ids) for ids, _, entry in technical)
+                         / sum(len(ids) for ids, _, _ in technical),
+        "kl_per_frame": sum(kl) / sum(hidden.shape[1] for _, hidden, _ in replay)}
+    cached_at = time.perf_counter()
+    print(f"cached block {first}'s input for {len(technical)} of {len(technical_rows)} technical and {len(replay)} "
+          f"of {len(replay_rows)} replay clips in {cached_at - started:.0f}s, {disk['hits']} of them off the disk",
+          file=sys.stderr)
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    for value in parameters.values():
+        value.requires_grad_(True)
+    epochs = fit(encoder, base_head, parameters, technical, replay, settings, args.out / STATE, device, args.progress)
+    for value in parameters.values():
+        value.requires_grad_(False)
+    trained_at = time.perf_counter()
+
+    # Commit the weights before the final scoring. Only record.json marks a complete run. One metadata key, because
+    # safetensors orders several at random and the file's digest must depend on the run alone.
+    weights = args.out / WEIGHTS
+    save_file({name: value.detach().cpu() for name, value in parameters.items()}, weights,
+              metadata={"ibm_checkpoint": f"{IBM_REPO}@{IBM_REVISION}"})
+    moved = drift({name: value.detach().cpu().numpy() for name, value in parameters.items()}, base)
+    final = score(encoder, base_head, technical, replay, settings, device, "final")
+    with torch.no_grad():  # score the values a decoder of the exported Q8_0 file reads for the trained tensors
+        for value in parameters.values():
+            value.copy_(torch.from_numpy(stored(value.cpu().numpy())))
+    rounded = score(encoder, base_head, technical, replay, settings, device, "q8_0")
+    (args.out / "rows.jsonl").write_text("".join(json.dumps(entry) + "\n" for entry in report))
+
+    def pin(path, data=None):
+        return {"path": str(path), "sha256": hashlib.sha256(data).hexdigest() if data else file_sha256(path)}
+
+    def skipped(role):
+        return dict(Counter(entry["reason"].split(":")[0] for entry in report
+                            if entry["role"] == role and entry["status"] == "skipped"))
+
+    summary = {
+        "research_only": True,
+        "command": sys.argv,
+        "weights": pin(weights),
+        "manifests": {"technical": [pin(path, manifests[path]) for path in args.technical],
+                      "replay": pin(args.replay, manifests[args.replay]),
+                      "held_out": [pin(path, manifests[path]) for path in args.held_out]},
+        "rows": {"held_out": held_out,
+                 "technical": {"train": len(technical_rows), "trained": len(technical),
+                               "skipped": skipped("technical")},
+                 "replay": {"train": len(replay_rows), "replayed": len(replay), "draws": args.replay_batch * steps,
+                            "unused": sum(entry["status"] == "unused" for entry in report),
+                            "skipped": skipped("replay")}},
+        "checkpoint": {"repo": IBM_REPO, "revision": IBM_REVISION, "sha256": CHECKPOINT_SHA256},
+        "script_sha256": file_sha256(__file__),
+        "environment": {"python": platform.python_version(), "platform": platform.platform(),
+                        "threads": args.threads,
+                        **{name: os.environ.get(name) for name in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")},
+                        **{name: version(name) for name in ("torch", "transformers", "numpy", "gguf", "safetensors")}},
+        "settings": {**settings,
+                     "trained": "every parameter of the blocks, plus the tied CTC projection and the bypass if set",
+                     "frozen": "everything else; eval mode, so batch-norm statistics stay IBM's",
+                     "objective": "(1 - kl_weight) * CTC NLL per technical token + kl_weight * KL(base || new) per "
+                                  "replay frame; in training the base's logits are divided by replay_temperature",
+                     "optimizer": "adamw", "schedule": "linear", "steps": steps,
+                     "warmup_steps": max(1, round(args.warmup * steps))},
+        "trained_tensors": len(parameters),
+        "trained_values": sum(value.numel() for value in parameters.values()),
+        "split_forward_max_abs_difference": found["split_forward"],
+        "padded_batch": {"technical_clips_rechecked": len(sample),
+                         "max_abs_nll_per_token_difference": found["padding"],
+                         "max_base_kl_per_frame": found["base_kl"]},
+        "cache": {"dtype": "float16" if args.half_cache else "float32",
+                  "bytes": sum(state.nbytes for _, state, _ in technical)
+                           + sum(state.nbytes + hidden.nbytes for state, hidden, _ in replay),
+                  "max_abs_logit_difference_from_exact": found["cache_rounding"],
+                  "max_relative_difference_on_recheck": found["cache"],
+                  "disk": {"folder": str(folder), "key": key, "hits": disk["hits"], "misses": disk["misses"]}
+                          if folder else None},
+        "loss": {"base": base_loss, "final": final, "q8_0": rounded},
+        "epochs": epochs,
+        "drift": moved,
+        "seconds": {"cache": cached_at - started, "train": trained_at - cached_at,
+                    "total": time.perf_counter() - started},
+    }
+    (args.out / RECORD).write_text(json.dumps(summary, indent=2) + "\n")
+    (args.out / STATE).unlink()
+    print(f"wrote {weights} and {args.out / RECORD}", file=sys.stderr)
+
+
+def detokenizer(tokenizer):
+    """Collapsed CTC token ids to text as the native sidecar writes it; `tokenizer` is the checkpoint's tokenizer.json.
+
+    A copy of `search.py`'s `decoder()`, which W3 checked against the sidecar's own text: special tokens vanish,
+    `<0xNN>` tokens are raw bytes, `▁` is a space, whitespace runs collapse, and a path with the no-speech token
+    yields nothing unless a letter or digit came with it.
+    """
+    special = {item["id"] for item in tokenizer["added_tokens"] if item["special"]}
+    vocab = tokenizer["model"]["vocab"]
+    pieces = {}
+    for token, token_id in vocab.items():
+        if token_id in special:
+            pieces[token_id] = b""
+        elif len(token) == 6 and token.startswith("<0x") and token.endswith(">"):
+            pieces[token_id] = bytes.fromhex(token[3:5])
+        else:
+            pieces[token_id] = token.replace("▁", " ").encode()
+    no_speech = vocab["<|nospeech|>"]
+
+    def text(ids):
+        result = b" ".join(b"".join(pieces[i] for i in ids).split()).decode("utf-8", "replace")
+        return "" if no_speech in ids and not any(c.isalnum() for c in result) else result
+
+    return text
+
+
+def collapse(labels, blank):
+    """A frame-wise label path as CTC tokens, as the native decoder collapses it: repeats merge, then blanks drop."""
+    return [label for label, _ in groupby(labels) if label != blank]
+
+
+def decode_rows(lines):
+    """A manifest's rows to decode: each needs a unique string id and its audio's path, size and digest."""
+    rows, ids = [], set()
+    for n, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            raise Refused(f"manifest line {n} is not JSON") from None
+        if not isinstance(row, dict) or any(
+                not isinstance(row.get(key), kind) or isinstance(row[key], bool) for key, kind in AUDIO_FIELDS.items()):
+            raise Refused(f"manifest line {n} needs a string id, audio_path and audio_sha256 and integer audio_bytes")
+        if row["id"] in ids:
+            raise Refused(f"manifest line {n} repeats id {row['id']!r}")
+        ids.add(row["id"])
+        rows.append(row)
+    if not rows:
+        raise Refused("the manifest holds no rows")
+    return rows
+
+
+def greedy_paths(encoder, states, blank, device):
+    """Each clip's collapsed greedy CTC path, from one padded batch of the clips' block-0 inputs."""
+    batch, mask = collate(states, device)
+    hidden, mask = blocks(encoder, batch.to(encoder.out.weight.dtype), mask, 0, len(encoder.layers))
+    labels, frames = encoder.out(hidden).argmax(-1).tolist(), mask.sum(1).tolist()
+    return [collapse(path[:count], blank) for path, count in zip(labels, frames, strict=True)]
+
+
+def decode(args):
+    import torch
+
+    if args.output.exists():
+        raise Refused(f"{args.output} exists")
+    rows = decode_rows(args.manifest.read_text().splitlines())
+    device = device_for(args.device, args.threads)
+    processor, model = load(device)
+    if args.run:
+        with torch.no_grad():
+            for name, value in run_weights(args.run)[1].items():
+                model.get_parameter(name).copy_(value)
+    if args.half:
+        model.half()
+    encoder, blank = model.encoder, model.config.pad_token_id
+    text = detokenizer(json.loads((DEFAULT_CHECKPOINT / "tokenizer.json").read_bytes()))
+    texts, started = {}, time.perf_counter()
+    with torch.inference_mode():
+        for indices in by_length([row["audio_bytes"] for row in rows], args.batch, True):
+            states = []
+            for i in indices:
+                try:
+                    samples = read_clip(rows[i])
+                except (wave.Error, EOFError, ValueError) as error:
+                    raise Refused(f"row {rows[i]['id']!r}: audio: {error}") from None
+                features = clip_features(processor, samples, device).to(encoder.out.weight.dtype)
+                states.append(encoder.input_linear(features))
+            for i, path in zip(indices, greedy_paths(encoder, states, blank, device), strict=True):
+                texts[i] = text(path)
+            release(device)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    part = args.output.with_name(args.output.name + ".part")
+    part.write_text("".join(json.dumps({"id": row["id"], "text": texts[i]}) + "\n" for i, row in enumerate(rows)))
+    part.replace(args.output)
+    print(f"decoded {len(rows)} clips in {time.perf_counter() - started:.0f}s into {args.output}", file=sys.stderr)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    map_command = commands.add_parser("map", help="prove the checkpoint-to-GGUF tensor mapping byte for byte")
+    map_command.add_argument("--base-gguf", type=Path, default=DEFAULT_GGUF, help="the pinned Granite Q8_0 GGUF")
+    map_command.add_argument("--table", type=Path, help="write one JSON row per GGUF tensor here")
+    train_command = commands.add_parser("train", help="train blocks K-15 on technical CTC with general replay")
+    train_command.add_argument("--technical", type=Path, nargs="+", required=True, help="technical manifests (CTC)")
+    train_command.add_argument("--replay", type=Path, required=True, help="general replay manifest (KL to base)")
+    train_command.add_argument("--held-out", type=Path, nargs="+", required=True, help="every held-out manifest")
+    train_command.add_argument("--blocks", type=block_range, required=True, help="K-15: the blocks to train, 0-based")
+    train_command.add_argument("--head", action="store_true", help="also train the tied CTC projection")
+    train_command.add_argument("--self-conditioning", action="store_true", help="also train the bypass")
+    train_command.add_argument("--epochs", type=positive, default=1)
+    train_command.add_argument("--lr", type=float, default=2e-5, help="peak AdamW learning rate")
+    train_command.add_argument("--batch", type=positive, default=8, help="technical clips per step")
+    train_command.add_argument("--replay-batch", type=positive, default=2, help="replay clips per step")
+    train_command.add_argument("--no-bucket", action="store_true",
+                               help="batch clips in shuffled order instead of by cached frame count")
+    train_command.add_argument("--half-cache", action="store_true",
+                               help="hold cached block inputs as float16, widened on use: at K=8 the cache takes 92 MB "
+                                    "of RAM per hour of audio instead of 184 MB; replay clips keep 184 MB per hour "
+                                    "more, the base's F32 hidden states, either way")
+    train_command.add_argument("--cache-dir", type=Path,
+                               help="keep every clip's cached tensors in this directory and reuse them in later runs: "
+                                    "per hour of audio at K=8, 184 MB of block inputs, or 92 MB with --half-cache, "
+                                    "and for replay clips 184 MB of hidden states")
+    train_command.add_argument("--progress", type=positive, default=PROGRESS_STEPS,
+                               help="steps between progress lines: loss, KL, learning rate and clips per second")
+    train_command.add_argument("--kl-weight", type=fraction, default=0.2, help="weight of the replay KL")
+    train_command.add_argument("--replay-temperature", type=temperature, default=1.0,
+                               help="divide the base's logits by this in the replay KL; below 1 sharpens the target")
+    train_command.add_argument("--warmup", type=fraction, default=0.1, help="fraction of steps spent warming up")
+    train_command.add_argument("--weight-decay", type=float, default=0.0)
+    train_command.add_argument("--max-grad-norm", type=float, default=1.0)
+    train_command.add_argument("--seed", type=int, default=20261218)
+    train_command.add_argument("--device", choices=("cpu", "mps"), default="cpu")
+    train_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
+    train_command.add_argument("--resume", action="store_true", help="continue the run in --out from its state.pt")
+    train_command.add_argument("--out", type=Path, required=True, help="run directory; new or empty unless --resume")
+    export_command = commands.add_parser("export", help="write the run's tensors into a copy of the pinned GGUF")
+    export_command.add_argument("--run", type=Path, required=True, help="a complete `full.py train` run directory")
+    export_command.add_argument("--base-gguf", type=Path, required=True, help="the pinned Granite Q8_0 GGUF")
+    decode_command = commands.add_parser("decode", help="write each manifest row's greedy CTC text")
+    decode_command.add_argument("--manifest", type=Path, required=True, help="rows with id and audio identity")
+    decode_command.add_argument("--output", type=Path, required=True, help="new JSONL of id and text")
+    weights = decode_command.add_mutually_exclusive_group(required=True)
+    weights.add_argument("--run", type=Path, help="a complete `full.py train` run directory")
+    weights.add_argument("--stock", action="store_true", help="IBM's checkpoint as it is")
+    decode_command.add_argument("--batch", type=positive, default=8, help="clips per padded batch")
+    decode_command.add_argument("--device", choices=("cpu", "mps"), default="cpu")
+    decode_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
+    decode_command.add_argument("--half", action="store_true",
+                                help="run the model in float16; the text can differ from float32's")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "map":
+            return 0 if prove(args) else 1
+        if args.command == "train":
+            run(args)
+        elif args.command == "decode":
+            decode(args)
+        else:
+            export_run(args.run, args.base_gguf)
+    except Refused as error:
+        print(f"full.py: {error}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

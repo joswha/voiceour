@@ -1,0 +1,372 @@
+# dense_mixed_stress: templates
+Incident {ref} started at {time}, and {percent} of requests are failing.
+Block {ip} on {port} right now and note the change under {ref}.
+Roll back to {version}, run {command}, and tell me whether errors drop below {percent}.
+The host at {ip} stopped answering on {port} around {time}.
+Page {acronym} for {ref}, because the reading just crossed {measure}.
+We lost {number} connections when {camel} threw, so open {ref} for it.
+Set {env} on the canary, restart it, and compare the graphs against {version}.
+About {number} jobs are stuck behind {snake}, and the backlog grows {percent} an hour.
+Run {command} on {ip} and paste the result into {ref}.
+Since {time} the node at {ip} has dropped {percent} of its packets.
+Start the {term} at {time} and keep {port} closed until it ends.
+Check {path} for the stack trace, then link it to {ref} before {time}.
+Deploy {version} with {flag} and watch {method} for regressions.
+Errors from {method} jumped to {number} per minute once {version} shipped.
+Drain {ip}, move its traffic to {ip}, and record the switch in {ref}.
+Somebody left {port} open on {ip}, and the scanner logged {number} probes.
+Ticket {ref} says the fix is {command}, but that failed with code {acronym}.
+Disk usage on {ip} hit {percent}, so run {command} before the volume fills.
+Restart the listener on {port}, then confirm that {number} sessions reconnect.
+The alert for {ref} fired at {time} and again at {time}.
+Unset {env}, rerun {command}, and see whether {percent} of the tests still fail.
+Patch {version} fixes {ref}, and it has to be live by {time}.
+Throttle {ip} to {number} requests and escalate to {acronym} if it keeps climbing.
+Read {path}, find where {snake} gets written, and note it on {ref}.
+Failover to {ip} finished, yet {port} still refuses connections.
+Add {flag} to {command} so it skips the broken shard.
+Between {time} and {time} we served {number} errors, all from {ip}.
+Mark {ref} as {acronym} and attach the output of {command}.
+Usage on {ip} is at {percent}, already past the limit of {measure}.
+Call {method} with the test payload and log the response against {ref}.
+Release {version} raised the failure rate from {percent} to {percent}.
+Open {port} for {ip} only, and close it again at {time}.
+Whoever owns {camel} should join the bridge for {ref} now.
+Rename {snake} in {path} after the freeze, as agreed in {ref}.
+The {term} moved {percent} of traffic to {ip} without a single dropped call.
+Export {env} before you run {command}, or it writes to the wrong region.
+Tail {path} on {ip} and count how many times {acronym} appears.
+Capacity is down {percent} because {number} nodes failed the health check on {port}.
+If {camel} returns null again, reopen {ref} and page {acronym}.
+Pin the service to {version}, drop {flag}, and redeploy before {time}.
+Queue {acronym} holds {number} messages, and the oldest is from {time}.
+Run {command} with {flag} and attach the log to {ref}.
+The probe to {ip} on {port} trips whenever the reading passes {measure}.
+Revert {snake} to its old type and rerun {command} on the replica.
+Timeouts in {method} began at {time}, right after {env} changed.
+Scale the pool behind {port} to {number} workers until {ref} closes.
+Leave {flag} off for the {term}, and write that decision into {ref}.
+Traffic to {ip} fell {percent} at {time}, which matches the provider notice {ref}.
+Copy {path} to the evidence folder and reference it in {ref}.
+Trace {camel} through {method} and tell me which burns the extra {measure}.
+Build {version} failed {number} tests, mostly around {camel}.
+Change {env} back, since it sent {percent} of users to the old cluster.
+Hotfix {version} goes out at {time} if {command} passes.
+Listener {port} serves {number} tenants, so announce the restart under {ref}.
+Give me the count of {acronym} errors in {path} since {time}.
+The firewall rule for {ip} expires {date}, so renew it under {ref}.
+Certificates on {ip} lapse {date}, and {number} services depend on them.
+Kill whatever holds {port}, then start the daemon with {flag}.
+Order {ref} is short {number} units of {product}, so hold the truck.
+Shipment {ref} leaves {date} with {number} cartons of {product}.
+Swap {product} for {product} on order {ref} and reprint the label.
+Lot {product} failed inspection, so quarantine {number} pallets and open {ref}.
+The dock counted {number} units of {product}, while the system shows {number}.
+Reroute {ref} through hub {acronym} and promise delivery by {date}.
+The customer on {ref} wants {money} back for damaged item {product}.
+Carrier {acronym} picks up at {time}, so stage {product} by the door.
+Return {ref} was logged at {measure}, which doesn't match the spec for {product}.
+Recount bin {product}, because the variance is {percent} over {number} picks.
+Backorder {ref} clears when {number} more of {product} arrive on {date}.
+Mark {product} down {percent} and honor the old price on {ref}.
+Freight on {ref} came to {money}, which is {percent} over the quote.
+Release {number} units of {product} to store pickup before {time}.
+Serial {product} is under warranty until {date}, so approve claim {ref}.
+Split {ref} into {number} parcels and insure each for {money}.
+Our supplier shorted us {percent} on {product}, so dispute invoice {ref}.
+Pull {product} from the shelves, log {number} returns, and credit {money} apiece.
+Pallet {product} has sat on the dock since {time}, and {ref} is now late.
+Tracking for {ref} has shown status {acronym} since {date}.
+Expedite {ref}, waive the fee of {money}, and ship {product} today.
+During the {term} nobody moves {product}, not even for {ref}.
+The cycle count found {number} of {product} missing, worth roughly {money}.
+Cancel line {product} on {ref} and refund {money} to the card.
+Replace unit {product} under {ref} and get it out the door by {date}.
+Dock door assignments change at {time}, so load {ref} and {ref} first.
+Order {ref} needs {number} of {product}, and the shelf holds far fewer.
+The restocking fee on {ref} is {percent}, so the refund comes to {money}.
+Vendor account {account} owes us {number} units of {product} from {ref}.
+Hold {product} at customs under {ref} until the duty of {money} is paid.
+Invoice {ref} overcharged account {account} by {money}.
+Reverse {money} on {ref} and apply the {percent} discount we promised.
+Account {account} was billed twice on {date}, so void {ref}.
+Refund {money} to {account} and close {ref} before {time}.
+The late fee on {ref} should be {percent}, not {percent}.
+Write off {money} against {ref} under reason code {acronym}.
+Payment {ref} for {money} bounced on {date}.
+Adjust {ref} from {money} to {money} and resend it today.
+The ledger is off by {money} across {number} entries, starting with {ref}.
+Tax on {ref} was calculated at {percent} when the right rate is {percent}.
+Approve {ref} for {money} only if account {account} is current.
+Run the {term} on account {account} and report anything over {money}.
+Wire {money} to the vendor on {ref} before the cutoff at {time}.
+Credit memo {ref} covers {number} invoices and totals {money}.
+Interest on {account} accrues at {percent} starting {date}.
+Payroll batch {ref} has {number} rejected lines, totaling {money}.
+Split the charge of {money} on {ref} so {percent} lands on the other cost center.
+Customer {account} disputes {ref} and wants {percent} off.
+Place the {term} on {account} until {ref} is paid in full.
+Reissue {ref} with the corrected total of {money} and a due date of {date}.
+Budget line {acronym} is over by {percent}, about {money}.
+Expense report {ref} claims {money}, and the receipts only support {money}.
+Move {number} transactions from {account} to {account} and cite {ref}.
+Chargeback {ref} hit at {time} for {money}.
+The statement for {account} shows a balance of {money} as of {date}.
+Accrue {money} for {ref} this period and reverse it on {date}.
+The rate on {ref} rose {percent} without notice, costing the client {money}.
+Audit sample {ref} covers {number} payments above {money}.
+Deposit {ref} cleared for {money}, so release the hold on {account}.
+Recalculate the commission at {percent} on {money} and correct {ref}.
+Claim {ref} needs approval by {time}, and the estimate is {money}.
+Policy {ref} lapses {date} unless member {account} pays {money}.
+Prior authorization {ref} was denied with code {acronym}, so appeal before {date}.
+Lab order {ref} for member {account} is flagged {acronym}.
+Supply lot {product} expires {date}, and we still hold {number} boxes.
+The hearing on docket {ref} moved to {date} at {time}.
+Grant {ref} was approved at {percent} of the request, which comes to {money}.
+Enrollment under {ref} closes at {time}, and {number} seats remain.
+Refill {ref} for record {account} is due {date}.
+Appeal {ref} must be filed by {date}, and the fee is {money}.
+Benefits case {ref} covers {percent} of the bill for member {account}.
+Device {product} on work order {ref} was recalled, so pull {number} units.
+The adjuster wants photos for {ref} by {time}, and the deductible is {money}.
+Transcript request {ref} for student {account} is stuck in {acronym}.
+Compliance review {ref} sampled {number} files and failed {percent}.
+The pharmacy has {number} doses of {product} left, so rush order {ref}.
+The settlement on {ref} is {money}, payable by {date}.
+Approve overtime under {ref} for {number} people, capped at {money}.
+Notice {ref} goes out {date} to {number} households.
+Record {account} shows status {acronym}, which blocks {ref}.
+The outage on {ip} delayed {number} orders, starting with {ref}.
+Billing job {command} double charged {number} accounts for {money} each.
+After {version} went live, {percent} of invoices lost their {snake} value.
+Scanner {product} at the dock can't reach {ip} on {port}.
+Rerun {command} for account {account} and confirm the balance is {money}.
+The label printer at {ip} jammed after {number} labels, in the middle of order {ref}.
+Checkout calls {method}, which rounds {money} the wrong way on {ref}.
+Set {env} so refunds over {money} need approval from {acronym}.
+The export at {path} lists {number} payments that never posted to {account}.
+The warehouse feed on {port} dropped {percent} of scans for {product}.
+Until {time} the portal at {ip} shows stale totals for {ref}.
+Field {camel} has held the wrong tax rate, {percent}, on every order since {date}.
+Migration {ref} touched {number} rows in {snake} and corrupted {percent}.
+Run {command}, then refund {money} on {ref} if the charge really posted.
+Terminal {product} was last seen on {ip} at {time}.
+The {term} begins {date}, so freeze changes to {path} and {method}.
+Feed release {version} sends {product} without a price, which breaks {ref}.
+Use {flag} when you replay {ref}, or it will bill {money} again.
+The report in {path} shows {percent} of claims paid late in batch {ref}.
+Handheld {product} needs firmware {version} before the {term}.
+Update {snake} for account {account} and rerun the charge of {money}.
+Clinic gateway {ip} lost {port}, so {number} results are queued.
+From {time} to {time} the register on {port} rejected every card.
+The filing for {ref} keeps bouncing with code {acronym} from the server at {ip}.
+Toggle {env} off, and {method} stops retrying payment {ref}.
+Pricing function {camel} gave {percent} off on {product} by mistake.
+Batch {ref} came in at {measure} and still skipped {number} records.
+Sensor {product} reports {measure}, above the limit in {ref}.
+Usage for {account} passed {measure}, so bill the overage of {money}.
+The transfer to {ip} stalls at {measure}, every time since {version}.
+A limit of {measure} applies to {product}, and order {ref} goes over it.
+Keep the {term} going until {time}, then restore {port} and run {command}.
+Record {measure} against {ref} and bill {money} for the difference.
+Start the {term}, run {command}, and keep {port} drained until I say so.
+Roughly {number} units of {product} are tagged {acronym}, and none of them can ship.
+Queue {acronym} is backing up on {port}, with {number} messages waiting.
+The {term} cut inventory of {product} by {percent} in a single afternoon.
+Pass {flag} to {command} and limit it to {number} rows.
+Our reader for {product} talks to {ip} over {port}, and that link is down.
+Set {env} to enable {camel}, then run {command} to verify.
+Release {version} of the scanner firmware misreads {product} about {percent} of the time.
+Either {snake} or {camel} is wrong, because {number} totals don't add up.
+Call {method} for {product} and check that stock comes back as {number}.
+Status {acronym} now covers {percent} of the fleet, so begin the {term}.
+Push {version} to {ip}, bind it to {port}, and smoke test with {command}.
+Reserve {number} of {product} for the {term} and mark them {acronym}.
+Add {flag} so {snake} gets recomputed for all {number} rows.
+Depot {acronym} received {number} of {product} and scanned only {percent}.
+While the {term} runs, send {percent} of calls to {ip} and the rest to {ip}.
+Compare {path} with what {method} returns for {product}.
+With {env} unset, {port} accepts anyone, which the {acronym} audit will flag.
+Upgrade the gateway on {ip} to {version} and reopen {port} afterward.
+The script at {path} needs {flag}, otherwise it skips {product}.
+Team {acronym} approved {number} overrides worth {money} without a second look.
+Heartbeats from {ip} arrive on {port} every few seconds, then stop at {time}.
+Does {camel} still read {env}, or did {version} change that?
+To print {number} labels for {product}, run {command} from the dock terminal.
+Code {acronym} means the {term} is active, so leave {port} alone.
+Check whether {snake} matches {method} for the last {number} orders.
+The rollout of {version} is at {percent}, and {acronym} wants it paused.
+Stock of {product} dropped {percent} overnight, to {number} units.
+Rate limit {port} at {number} calls and log rejects with {acronym}.
+Give {command} the option {flag} and write the result to {path}.
+Unit {product} boots {version} fine, yet {product} hangs at the loader.
+Ship {number} of {product} to the lab and bill {money} to {account}.
+Open {port} on {ip} only long enough to run {command}.
+Half the fleet has {env} set, and those hosts fail {percent} more often.
+Reprice {product} using {camel}, and check that {snake} updates as well.
+End the {term} once {ip} reports healthy on {port}.
+Substitute {product} wherever {product} is out, up to {number} per order.
+Before the {term}, export {snake} to {path} with {command}.
+Raise the order for {product} from {number} to {number} before the {term} starts.
+Devices running {version} reject {flag}, so run {command} the old way.
+Probe {ip} on {port} and expect {acronym} back within a second.
+Hook {method} reads {env}, and {camel} overrides it later.
+Throughput on {port} fell {percent} once usage passed {measure}.
+I know it's a lot, but credit {money} to {account}, void {ref}, and have the corrected invoice out the door before {time}.
+When the bridge asks, say that {number} stores are offline, the fault sits on {ip}, and the next update comes at {time}.
+Before anybody approves {ref}, make sure the quantity really is {number} and the unit price hasn't drifted from {money}.
+Because the recall covers lot {product}, pull every carton from the floor, count them against {ref}, and report the total by {time}.
+Tell the night crew that {port} stays shut, {command} runs hourly, and anything odd goes into {ref}.
+If the insurer calls about {ref}, the figures are {money} billed and {percent} covered, nothing more.
+
+# dense_mixed_stress: context
+Stop what you're doing and join the bridge.
+Who has the pen on this incident right now?
+Read that back to me before you send it.
+We can't approve anything until legal weighs in.
+Give me the short version, then the details.
+I'm handing this over to the night shift in a few minutes.
+Nobody touches the warehouse system while the count is running.
+Tell the customer we're aware and working on it.
+Finance needs those corrections posted before the books close.
+Keep the line open in case the carrier calls back.
+If the numbers don't match, recount before you escalate.
+That approval is still sitting with the director.
+Hold every outbound truck until I clear it.
+Whatever you change, log who asked for it.
+Are we sure the refund hasn't already gone out?
+Get me a status from the dock, the clinic and the help desk.
+Skip the summary and go straight to what's broken.
+The vendor promised a fix, but I haven't seen it land.
+Make sure the supervisor signs before the shipment leaves.
+I need this double checked by somebody who wasn't involved.
+Freeze the batch and don't release it without my say.
+Let the caller know there will be a delay.
+Everything after that step is on hold.
+Has anyone confirmed the patient was notified?
+Put the rollback and the credit on separate tickets.
+We're past the deadline, so ask the clerk for an extension.
+Whoever picks this up next needs the full history.
+Prioritize the hospital order over everything else on the board.
+Don't promise a delivery date we can't keep.
+Check with billing before you void anything.
+I'll take the outage, you take the shipment problem.
+The auditors arrive tomorrow, so nothing gets deleted.
+Somebody mistyped the amount, and now the totals are wrong.
+Give the driver a new manifest and send him on his way.
+Loop in the pharmacy lead before the afternoon run.
+It's urgent, but it still needs a second signature.
+Park that request until the systems are stable again.
+Compare what the scanner says with what's physically on the shelf.
+Tell me the moment the payment clears.
+Our backup site is carrying the load for now.
+Split the work, because none of this can wait in line.
+Did the notice reach the tenants or just the landlord?
+Close the loop with the adjuster today.
+The registrar's office is still waiting on our answer.
+Assume the first report is incomplete.
+Reverse the charge first and explain it to the client afterward.
+Triage by impact, not by who shouts loudest.
+Call me if the courier misses the pickup.
+I've got several fires going and need them ranked.
+Keep the students informed while the portal is down.
+Before you resend it, make sure the old copy is canceled.
+That shelf was counted by hand, so trust it over the system.
+Escalate only if the backlog keeps growing.
+Write the customer apology after the fix, not before.
+The clinic can't see schedules, which makes this the top priority.
+Pause the nightly billing run until we understand the duplicates.
+Who authorized shipping without an inspection?
+Meet the deadline even if the paperwork is ugly.
+Stay on the call while I pull up the record.
+Get the insurer on the phone and keep notes.
+We'll reconcile the cash drawer after the rush.
+Move the perishable goods first and worry about the rest later.
+My manager wants an update before her next meeting.
+Resume normal routing once the backlog is gone.
+Don't close the case just because the alarm stopped.
+The judge's clerk needs the corrected filing this afternoon.
+Start with the oldest complaint in the pile.
+Until the network is back, take orders on paper.
+Hand the warranty questions to the returns desk.
+Quietly verify the figures before we alarm anybody.
+This really can't slip another day.
+Send the revised quote and copy procurement.
+Tell the loading crew to stand by.
+Was the patient's chart updated after the correction?
+Every minute of downtime is costing us sales.
+Draft the outage notice and let me approve the wording.
+Somebody needs to watch the queue while I'm in the review.
+Treat it as a duplicate unless the dates differ.
+Count again, slowly, and have a witness initial the sheet.
+The paperwork and the pallet don't agree.
+I want the approval in writing, not over chat.
+Bring the payroll lead in, because paychecks are affected.
+Let's not fix the symptom twice.
+Ask whether the benefits office already processed it.
+Tag anything suspicious and leave it for the investigator.
+Customers are refreshing the tracking page and seeing nothing.
+Pull the driver's log and the gate camera footage.
+Can the lab rerun the sample this evening?
+Confirm the bank received the instruction before we relax.
+First things first, starting with whatever harms people.
+The store manager is standing at the counter with an angry customer.
+Mark it resolved only when the customer agrees.
+Our supplier's portal is down too, so phone them instead.
+Bump it to the head of the line.
+Redo the estimate with the correct tax jurisdiction.
+Lock the record so nobody overwrites the fix.
+I'd rather over communicate than have people guessing.
+Make a note that the override was a single exception.
+The courthouse closes early, so file it this morning.
+Verify the dosage sheet against the original order before anything is dispensed.
+Nothing ships internationally until customs answers.
+Why is the same complaint open in so many queues?
+Thank the team, then tell them we're not done.
+Roll everything back if the totals still disagree after the rerun.
+Have the invoices reprinted and couriered over.
+Use the emergency procedure, since the normal channel is too slow.
+Find out which shift loaded that trailer.
+Wait for my signal before you flip anything back.
+I'm seeing conflicting reports from the floor and the monitoring screen.
+Sort the failed payments by age and begin at the top.
+The teacher needs grades restored before report cards print.
+Prepare a refund script for the support agents.
+Check the cold storage alarms while you're down there.
+We owe the regulator a written explanation.
+Keep the incident channel free of side conversations.
+Swap in the spare unit and tag the broken hardware for repair.
+See whether the appointment reminders still went out.
+Tell accounts payable to sit tight.
+Chase the missing signature and call me back.
+Cross check the packing slip against the purchase order.
+If the generator kicks in, save your work immediately.
+The dispatcher is overloaded, so route new calls to the backup desk.
+Don't guess at the cause in front of the client.
+Ask the nurse on duty whether the printer is working.
+Reconcile the stockroom after the truck is unloaded.
+Everyone on this call should mute unless they're speaking.
+Let procurement know the shipment arrived short.
+Flag the suspicious login and notify security.
+Apologize once, fix it, and follow up tomorrow.
+Keep a running timeline with who did what.
+Restore service first, then worry about elegance.
+The landlord's attorney is asking for copies.
+Go ahead and reopen the registers, the card reader is back.
+Label the damaged crates and photograph every side.
+Pass along that the evening delivery slot is full.
+Somebody please confirm they heard me.
+When the dust settles, we need a clean list of everything we changed.
+Have the cashier refund it in cash and record the exception.
+The benefits hotline is flooded, so extend the hold message.
+Grab the clipboard from receiving and bring it upstairs.
+Our cutoff for same day dispatch already passed.
+Tell the bank it was a clerical error, not fraud.
+The emergency room is waiting on that delivery.
+Rebook the technician for the earliest slot.
+Nobody warned the branch offices about the maintenance.
+Brief the incoming supervisor before you leave the building.
+Shut the conveyor down until maintenance inspects the belt.
+Forward the subpoena to counsel and touch nothing else.
+Spot check a handful of envelopes before the mail truck comes.

@@ -1,0 +1,362 @@
+# healthcare_admin carriers: templates carry {slot}s, context sentences carry none.
+
+# appointments and scheduling
+Squeeze the new patient consult in at {time} if the dermatologist's morning is still open.
+Our orthopedic clinic only does cast removals during {window}, so rebook her inside that block.
+Cancel the mammogram on {date} and offer the next opening at the women's imaging center.
+Front desk wrote the family name as {spelled}, but the insurance card shows a different spelling.
+Have scheduling ring the interpreter coordinator at {ext} before the visit gets confirmed.
+Push the colonoscopy to {date} at {time}, and resend the bowel prep instructions.
+Pediatrics blocks {window} for sick visits, so don't put a routine physical there.
+I double booked the ultrasound room for {time}, so slide the later patient into the neighboring slot.
+The cardiology follow up lands on {date}, which is a holiday, so pick another weekday.
+Waitlist anyone who asks for an earlier opening than {date} and text them if something frees up.
+Telehealth visits with the psychiatrist run during {window}, so send the video link ahead of that.
+Check whether the surgeon's block on {date} still has room for a short outpatient case.
+Mark him as a no show for the {time} slot and mail the missed visit letter.
+Transport needs to collect the patient by {time} so she reaches dialysis before her chair is given away.
+Clinic hours change on {date}, so update the voicemail greeting and the portal banner.
+Preadmission testing should happen no later than {date}, otherwise the operating room will bump the case.
+Whoever answers at {ext} can tell you if the allergist is running behind this afternoon.
+Arrival for the stress test is {time}, and remind him not to drink coffee that morning.
+Book the lactation consult for {date} and note the mother's preferred name, spelled {spelled}.
+Reserve the procedure suite during {window} on {date} for the pain management injections.
+Eye clinic moved the laser session to {date}, with arrival during {window}.
+Sleep lab has openings during {window}, so offer those to the {number} people on the waitlist.
+Recovery usually takes {measure}, so book the postoperative check after that.
+
+# referrals
+Referral {ref} to neurology expired, so request a fresh one from the primary care office.
+The specialist's office lost the paperwork for {ref}, so fax the whole packet again with a cover sheet.
+Loop in the referral coordinator at {ext} because the endocrinologist isn't in network anymore.
+Outgoing referral {ref} needs the last office note and the imaging report attached before {date}.
+Her rheumatology referral lists the wrong ordering clinician, and the surname should be {spelled}.
+Close out {ref} since the patient already saw the urologist and the consult letter is scanned in.
+Ask the gastroenterology group whether they received {ref}, and get the name of whoever confirms it.
+A referral only stays valid for {measure}, so warn the family to schedule soon.
+The payer approved {number} physical therapy visits under the referral, so track each visit against that cap.
+Put the oncology referral on the urgent worklist and call their intake nurse at {ext}.
+
+# prior authorization
+Prior authorization {ref} was denied for missing documentation, so gather the therapy notes and resubmit.
+The payer wants a peer to peer review before {date}, so find a slot on the surgeon's calendar.
+Approval {ref} covers the MRI through {date}, so the scan has to happen before then.
+Utilization review picked up at {ext} last time, so try that line for the status.
+Start the authorization for the biologic now, since the plan takes up to {measure} to answer.
+Insurance approved only {number} units of the injectable, so adjust the order to match.
+Appeal the denial on {ref} and include the letter of medical necessity from the pulmonologist.
+Our authorization tracker shows {number} requests still pending with the same payer.
+Step therapy requires the patient to fail the generic for {measure} before the brand is covered.
+Without an approval on file by {date}, the infusion has to be rescheduled.
+Coverage for home oxygen lasts {measure}, so calendar the recertification well ahead of {date}.
+Fax claim attachment {ref} to the payer and confirm receipt with their desk at {ext}.
+
+# eligibility
+Eligibility came back inactive as of {date}, so ask the patient for a newer insurance card.
+Verify coverage for the subscriber, whose last name is spelled {spelled}, before she arrives.
+Benefits verification sits at {ext}, and they can confirm whether the deductible has been met.
+Her state coverage renews on {date}, so remind the family to turn in their paperwork.
+Secondary insurance terminated on {date}, so remove it from the account before billing.
+Run a batch eligibility check on all {number} patients scheduled for tomorrow.
+Insurance only pays for a supply of {measure}, so split the prescription into smaller fills.
+
+# prescriptions and refills
+Refill request {ref} came through the portal overnight and the patient is completely out.
+Pharmacy flagged an interaction, so ring the prescriber at {ext} before anything gets dispensed.
+Dispense {number} tablets with no refills and note that a follow up is required first.
+The controlled substance agreement was signed on {date}, so it needs renewing soon.
+Renew the blood pressure medication at {measure} and send it to the mail order pharmacy.
+Substitute lot {product} for the recalled batch and document which patients received the old vials.
+Her insulin pen needles are item {product} in the formulary, so order those instead of the syringes.
+The label printed the prescriber as {spelled}, which isn't anyone who works here.
+Early refill isn't allowed until {date}, so explain that to the caller gently.
+Switch the antibiotic from capsules to liquid at {measure} because the child can't swallow pills.
+Outpatient pharmacy closes at {time}, so the discharge prescriptions must be sent before then.
+The pharmacist wants the taper rewritten as {measure} each morning, so fix the medication list before discharge.
+Please correct the pediatric dose to {measure}, because whoever transcribed it misread the handwriting.
+That inhaler order should read {measure} per puff, so fix the strength on the pharmacy label.
+Extend the antibiotic course by {measure} and send the revised script under {ref}.
+Thyroid medication goes up to {measure} starting {date}, so void the old order first.
+Remind the caregiver that the patch stays on for {measure} and then gets swapped for a fresh one.
+My preceptor says the maximum daily amount is {measure}, so question anything above that.
+Pharmacy buyer at {ext} can tell you when item {product} comes off allocation.
+
+# lab orders and results
+Lab order {ref} is missing a diagnosis code, so the draw station won't release it.
+Critical values go straight to the charge nurse at {ext}, not into the routine inbox.
+Hemoglobin dropped to {measure}, so let the oncology nurse decide about the transfusion.
+The courier picks up specimens at {time}, so anything collected later waits until morning.
+Recollect the culture because the container, lot {product}, was part of a contaminated shipment.
+Pathology expects the biopsy report by {date}, so hold the results visit until then.
+Add a thyroid panel to {ref} if the phlebotomist hasn't drawn the patient yet.
+Urine sample was labeled with the wrong name, and the correct patient is spelled {spelled}.
+Standing lab orders expire on {date}, so ask the nephrologist to renew them.
+Results for accession {ref} posted at {time}, yet nobody acknowledged them.
+Fasting labs need at least {measure} without food, so move her draw to first thing tomorrow.
+Reagent kit {product} expires soon, so run the controls again before using it.
+Glucose came back at {measure}, which is outside the range, so page the covering physician at {ext}.
+Phlebotomy says the minimum sample volume is {measure}, so the tube on {ref} has to be redrawn.
+Her potassium was {measure} this morning, and the hospitalist wants it repeated at {time}.
+The specimen sat unrefrigerated for {measure}, so the lab will probably reject it.
+Was the creatinine really {measure}, or did the analyzer flag that run as an error?
+Newborn screening card {ref} was mailed on {date}, and the state lab hasn't logged it.
+Does the chart show who took the message from {ext} about the abnormal result?
+
+# dosage records
+Sign off on the administration record showing {measure} given at {time}.
+Nights documented the pain medication as {measure}, yet the pump history says otherwise.
+Witness the waste of {measure} from the partial vial and cosign in the cabinet.
+Reconcile the home medication list, especially the entry that reads {measure} with no frequency.
+Late entry, the nebulizer treatment of {measure} was actually given at {time}.
+Scan the wristband first, then the syringe labeled {product}, and only then chart the dose.
+Smart pump serial {product} keeps alarming, so swap it and send the faulty unit to biomed.
+Missed doses over the past {measure} should be listed in the handoff report.
+Vaccine lot {product} went into the left arm, so record the site and the expiration.
+Override the alert only if the weight on file, {measure}, was measured today.
+Chart the patient's weight as {measure} and let the dietitian know it changed since {date}.
+Somebody drew up {measure} of saline for the flush, so document that on the infusion flowsheet.
+According to the growth chart the baby gained {measure} since the well visit on {date}.
+Titrate the drip down by {measure} per protocol and write the new rate on the whiteboard.
+Compounding sheet {ref} calls for {measure} of the antibiotic diluted in sterile water.
+Can you confirm the loading dose was {measure} before I cosign the administration record?
+Total fluid intake for the shift was {measure}, so enter that on the balance sheet.
+Dialysis removed {measure} during the run, so put that figure in the treatment summary.
+Each vial of lot {product} holds {measure}, so work out how many the vaccine clinic needs.
+Give me every patient whose last dose exceeded {measure} so pharmacy can audit the list.
+Tell the infusion suite the premedication is {measure} and it runs before the main bag.
+Enter the contrast volume as {measure} on the radiology worksheet and scan the consent behind it.
+Because she now weighs {measure}, oncology pharmacy at {ext} needs to recalculate the chemotherapy.
+Blood bank released {number} units under crossmatch {ref}, so chart the transfusion start as {time}.
+
+# intake and registration
+Intake packet for the new patient lists an emergency contact spelled {spelled}.
+Registration should collect the copay and update the guarantor before {time}.
+Medical record {ref} belongs to a different person with the same birthday, so merge nothing yet.
+Kiosk check in opens {measure} before the visit, so tell patients not to arrive too early.
+Allergy list on the intake form mentions latex, so order gloves under item {product}.
+New patient paperwork has to be returned by {date} or the slot goes back to the waitlist.
+Her legal first name is spelled {spelled}, although she goes by a nickname at the desk.
+Triage reached the on call resident at {ext} and got verbal orders.
+Average door to provider time last week was {measure}, so put that in the triage report.
+Translate the consent for the family, last name {spelled}, before the anesthesia interview at {time}.
+Transfer center at {ext} is holding a bed for the patient whose surname is spelled {spelled}.
+Bed management at {ext} says the room opens around {time}, so keep her in recovery until then.
+Did the family ever confirm the spelling {spelled} for the baby's birth certificate?
+
+# records requests
+Records request {ref} came from an attorney, so compliance has to approve the release.
+Release of information is staffed during {window}, so walk in requests outside that wait until morning.
+Copy only the visits between {date} and the present, since that's all the authorization covers.
+The requesting clinic's contact is spelled {spelled}, and she wants the films on a disc.
+Health information management answers at {ext} if the subpoena has a deadline.
+We charged for {number} pages on the last request, so bill the same rate this time.
+Immunization history for the school form is due {date}, so print it today.
+Amendment request {ref} asks us to remove a diagnosis, and the physician has to respond in writing.
+Spell the guardian's name {spelled} on consent form {ref}, since the court order uses that version.
+Coroner's office wants the chart for the decedent, spelled {spelled}, and their clerk is at {ext}.
+
+# billing codes and claims
+Claim {ref} bounced because the modifier doesn't match the procedure code.
+Coding queried the surgeon about {ref}, and the operative note still lacks the laterality.
+Rebill the encounter from {date} with the corrected place of service.
+The payer bundles the supply, item {product}, into the visit, so drop that charge line.
+Billing office transferred me to {ext}, where someone explained the remittance.
+Count how many claims were denied for timely filing, because I heard it was {number}.
+Superbill for the encounter on {date} never reached the coders, so track it down.
+Statement {ref} went to an old address and the balance is now in collections by mistake.
+Anesthesia billed {measure} of time, but the record shows the case ended sooner.
+Charge capture missed {number} injections last week, so audit the infusion logs.
+Write off the duplicate charge on {ref} and note which supervisor approved it.
+Tissue implant lot {product} has to be logged against case {ref} before the surgeon leaves.
+
+# discharge paperwork
+Discharge is planned for {date}, so the case manager needs the home health order today.
+Home oxygen vendor promised delivery during {window}, so the patient can't leave before that.
+Print the after visit summary with the follow up on {date} and the wound care steps.
+Skilled nursing accepted the transfer, and their admissions nurse sits at {ext}.
+Durable medical equipment order {ref} covers the walker and the shower chair.
+Discharge instructions say to resume the anticoagulant after {measure}, so highlight that line.
+Ambulance pickup is set for {time}, so have the belongings bagged and the paperwork signed.
+Her daughter, whose name is spelled {spelled}, is the person to call when the ride arrives.
+Readmission within {measure} triggers a review, so document why he came back.
+Social work arranged {number} meals through the community program for the first days at home.
+Isolation after exposure is {measure}, so push the elective surgery past {date}.
+Hospice intake at {ext} asked for {number} days of comfort medications to go home with him.
+Wheelchair van is reserved for {window}, and the driver's dispatcher is reachable at {ext}.
+Chaplain on call, spelled {spelled}, can be paged through the operator at {ext}.
+Poison control opened case {ref}, and the toxicologist will call back on {ext}.
+
+# supplies and equipment
+Reorder item {product} because the dressing cart is down to the last box.
+Central supply delivered {number} cases of gloves, but the invoice bills for more.
+Par level for item {product} should be {number}, so correct the bin card.
+Crash cart check found expired pads, lot {product}, so replace them and reseal the drawer.
+Sterile processing returns the instrument trays during {window}, so plan the afternoon cases around it.
+Recall notice covers catheter kits with lot {product}, so pull them from every unit.
+Purchase order {ref} for the exam table paper hasn't shipped, and the rooms are almost out.
+Biomed tagged the infusion pump with serial {product} as out of service.
+Vaccine fridge alarm went off at {time}, so check the temperature log and call the manufacturer.
+Materials management at {ext} can rush the suture order if surgery runs low.
+Linen delivery comes during {window}, so don't strip the stretchers before then.
+Test strips under item {product} are on backorder until {date}.
+Inventory counted {number} wheelchairs, though the asset list shows fewer.
+Glucometer serial {product} failed quality control, so take it off the floor.
+Stock rotation says anything expiring within {measure} moves to the front of the shelf.
+Loaner pump serial {product} goes back to the vendor on {date}, so clean it and box it up.
+Order {number} boxes of item {product} for the flu clinic and have them delivered by {date}.
+Occupational health scheduled {number} employee screenings during {window}, so staff the desk accordingly.
+Nurse educator, spelled {spelled}, will demo feeding pump model {product} for the night crew.
+Check in the rep, name spelled {spelled}, and log the loaner tray as item {product}.
+Dietary delivered {number} trays to the wrong unit, so phone the kitchen at {ext}.
+Scope serial {product} failed its leak test on {date}, so remove it from the endoscopy schedule.
+Employee health needs the fit test results for {number} new hires, and the mask is model {product}.
+
+# context: front desk, phones and scheduling
+Send the cholesterol results to the patient portal only after the doctor has reviewed them.
+The waiting room is packed, so let people know the clinic is running about half an hour behind.
+Nobody told the family that visiting hours changed on the surgical floor.
+I'm covering the front desk alone today because both registrars called in sick.
+His daughter handles all the paperwork, and she prefers a phone call over a letter.
+Please stop sending appointment reminders to the old cell phone.
+That referral has been sitting in the inbox for a week and nobody has claimed it.
+Once the nurse finishes vitals, room the patient and let the provider know she's ready.
+Her interpreter canceled, so we either find a video interpreter or reschedule the visit.
+It's fine to leave a voicemail, but never mention the diagnosis or the test by name.
+Try the caregiver first, since the patient is hard of hearing and rarely answers.
+This is the third time the fax to the cardiology office has failed.
+Tomorrow's schedule is overbooked, so see who would be willing to switch to a video visit.
+He keeps missing visits, so clinic policy says we send a warning letter.
+Go ahead and waive the no show fee, because the bus line was shut down that day.
+Make a note that the patient prefers morning appointments and needs a ride arranged.
+Dermatology is booked solid for months, though they keep a short cancellation list.
+Appointments made through the call center don't always show the right visit type.
+Too many reminder calls are going out during dinner, and people have complained.
+Should the after hours line forward to the answering service or to the triage nurse?
+Call the mother back, because the school nurse is asking about the inhaler form again.
+Please be gentle with this caller, since she just lost her husband.
+Honestly, the pharmacy hold music is longer than the actual call.
+Remember that the dialysis schedule can't shift, so everything else moves around it.
+Our telehealth platform froze twice this morning, so have a phone number ready as a fallback.
+Just so you know, the audiology booth is closed for repairs all week.
+We're short a medical assistant, so rooming is going to be slow all afternoon.
+Cover the phones for me while I walk this consent down to the operating room.
+
+# context: insurance, billing and coding
+Insurance won't pay unless the authorization is on file before the procedure starts.
+Unless the copay is collected at check in, billing ends up chasing it for months.
+Until the eligibility check goes through, treat him as self pay and offer the estimate.
+My guess is the claim was denied because the diagnosis doesn't support the procedure.
+Our coders are buried this month, so expect a delay on anything that needs a query.
+There's a backlog of unsigned notes, and coding can't bill those encounters until they're closed.
+A lot of these denials trace back to a missing modifier, which is an easy fix.
+Patients get confused when the statement arrives before the insurance has even processed the claim.
+That code is no longer valid, and the clearinghouse will reject the whole batch because of it.
+Mom is worried about the cost, so connect her with a financial counselor before she leaves.
+The lab already credited the duplicate test, so nothing further is owed.
+Coverage switched at the start of the year, which is why the old member card keeps failing.
+I'll draft the appeal letter, but the physician has to review and sign it.
+Why did the eligibility response come back for a completely different plan?
+Even a small typo in the birth date makes the claim reject.
+Billing asked us to stop writing diagnoses in the comment field.
+Explain to him that a referral and an authorization aren't the same thing.
+In my experience the payer answers faster by portal than by phone.
+Does the patient understand that the estimate isn't a final bill?
+Maybe the copay is wrong because the visit was coded as a specialist instead of primary care.
+Any refund has to go back to whoever paid, whether that's the patient or the insurer.
+Was it the patient's spouse or her son who signed the financial agreement?
+Scan the insurance card front and back, then shred the photocopy.
+
+# context: charts, records and privacy
+Before you touch the order, read the pharmacist's comment at the bottom of the screen.
+Whatever you do, don't merge those charts until medical records confirms they're the same person.
+Keep the consent form with the chart, because anesthesia will ask for it first thing.
+Medical records closes early on Fridays, so drop the request off before lunch.
+We can't release anything to the employer without a signed authorization from the patient.
+Night shift documented the fall, but the incident report still needs a manager's signature.
+Parents have to sign for the teenager, though he can answer the confidential questions privately.
+Nothing in the note explains why the medication was stopped, so message the prescriber.
+You'll find the downtime forms in the gray cabinet beside the copier.
+Start with the oldest requests, because several of them are close to the legal deadline.
+Pull the chart for peer review, and don't discuss it with anyone on the unit.
+Everything about this visit is sensitive, so restrict the encounter to the care team.
+I can't tell from this handwriting whether the frequency is daily or weekly.
+Several people have touched this referral, and none of them wrote a note.
+Look for the signed advance directive in the scanned documents before asking the family again.
+Give the hospice nurse access to the chart, but nothing beyond this admission.
+Route anything about medical leave paperwork to the forms desk, not to the nurses.
+Compliance audits these release forms, so the signature and the date both have to be legible.
+Therapy notes are locked from the general record, and that's intentional.
+Sometimes the scanner attaches a document to the wrong encounter, so verify after uploading.
+Before closing the encounter, make sure the visit diagnosis matches what was actually treated.
+Under no circumstances should a result be released to the portal before the provider signs.
+The portal message bounced, which usually means the patient never finished signing up.
+Faxes that arrive after closing aren't seen until the morning huddle.
+Just flag the chart for now, and I'll sort out the duplicate order after rounds.
+Clear the reminder once the mammogram report is filed in the chart.
+
+# context: pharmacy, lab and nursing
+She already fasted this morning, so I'd hate to make her come back for another draw.
+If the pharmacy calls back about the interaction, hand the phone to whichever nurse is free.
+Double check the allergy band, since the armband printer has been smudging all week.
+Did anyone tell the surgeon that the preoperative clearance isn't back yet?
+Stop me if the pharmacy already transferred the prescription to another store.
+Somebody left the specimen fridge open overnight, and the lab manager is furious.
+Label every tube at the bedside, never at the nurses' station.
+Ask whether she wants her results mailed, messaged, or explained in person.
+Was the wound photographed before the dressing change, or do we need another picture?
+Find out why the refill was denied before the patient calls a second time.
+I'd rather over communicate with the nursing home than have another medication mix up.
+Any change to a controlled prescription needs the physician, not a verbal message through us.
+Count the narcotics with the oncoming nurse before either of you leaves the med room.
+Can the patient get his stitches out here, or does he have to return to the surgeon?
+He says he never got the prep instructions, even though the portal shows them as read.
+Vaccines stay in the fridge until the very moment the nurse is ready to give them.
+Have the resident cosign the verbal order before the end of the shift.
+Tell me right away if a critical result lands in the pool inbox with no owner.
+Offer the patient a chaperone and document whether she accepted.
+Could you double check that the correct ear was marked on the surgical consent?
+Leave the bed alarm on, and remind the sitter not to silence it.
+Results aren't final, so don't quote the preliminary numbers to anyone.
+Her pharmacy changed, so remove the old drugstore from the preferred list.
+I would wait for the attending before telling the family anything about the scan.
+Doctors' handwriting on the paper scripts is the reason the pharmacy keeps calling.
+Nursing wants the pharmacy to deliver earlier, since morning doses keep running late.
+Nurses on the unit swear the monitor alarm was never silenced.
+Hold all nonurgent messages until the provider is out of surgery.
+Since the patient left against medical advice, there are no discharge prescriptions to send.
+
+# context: rooms, transport and discharge
+I need the discharge paperwork printed in large type because the patient has low vision.
+Housekeeping still has to turn over the isolation room before the next admission comes up.
+When transport arrives, make sure the oxygen tank is full and the chart goes along.
+Let the charge nurse decide who gets the private room.
+Give the family the parking voucher and directions to the outpatient pavilion.
+Surgery was bumped for an emergency, and the family in the lounge hasn't heard yet.
+Loop the social worker in early, because finding a rehab bed always takes longer than expected.
+As soon as the bed is clean, notify the emergency department that the admission can come up.
+Bring the wheelchair around to the main entrance, where the ride is waiting.
+Take the stairs if the elevator is still reserved for patient transport.
+Mark the room as dirty in the bed board so nobody assigns it by accident.
+Notify infection control that the isolation sign was missing from the door.
+Get a wheelchair accessible room for him, preferably near the elevators.
+Thank the volunteer who walked the lost visitor all the way to radiology.
+Warm blankets are in the cabinet by the recovery bay, if anyone asks.
+
+# context: supplies and equipment
+We ran out of flu vaccine yesterday, and the next shipment hasn't been confirmed.
+Wipe down the kiosk screens, because patients keep complaining that the touch response is sticky.
+Wheel the supply cart back to the clean utility room when you finish restocking.
+Both exam rooms need fresh table paper and the sharps containers are nearly full.
+Check the crash cart seal every morning and initial the checklist hanging on the handle.
+Print a fresh wristband, since the barcode on this one won't scan anymore.
+These gloves tear too easily, so I want to go back to the previous brand.
+Until biomed clears it, tape a sign on the monitor so nobody uses it.
+Our scale in the hallway reads heavy, so use the one in the triage bay.
+Whoever closes tonight needs to lock the sample closet and log the temperature.
+Those pediatric cuffs keep disappearing, so let's label them for the exam rooms they belong to.
+Supply chain blames the manufacturer, yet we still have nothing to dress wounds with.
+Our stock of pregnancy tests is fine, it's the urine cups we're missing.
+Throw away the open saline bottles at the end of the day, even if they look full.
+Empty the biohazard bins before the weekend, because pickup isn't until Tuesday.
+Grab a clean gown and a specimen cup from the supply closet on your way.
+Reprint the labels, since the adhesive on that roll won't stick to the cold tubes.

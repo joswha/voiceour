@@ -1,0 +1,407 @@
+# legal_insurance_government: templates
+Open a new matter for the tenant dispute and cross reference it to case {ref}.
+The answer to the complaint in {ref} is due on {date}, so calendar a reminder a week ahead.
+Opposing counsel's office can be reached at {phone}, and they prefer calls in the morning.
+Serve the subpoena in {ref} by certified mail and keep the return receipt.
+The judge continued the hearing in docket {ref} to {date} at {time}.
+Draft a motion to extend the discovery deadline past {date} and cite the pending document request.
+Number the pages of the production for {ref} and log how many boxes went out.
+The court reporter needs {few} days to deliver the transcript, so order it now.
+We have {few} witnesses to prepare before the deposition on {date}.
+Check the court's portal for any new order in {ref} and save a copy to the file.
+The filing fee for the appeal is {money}, payable to the clerk when the notice goes in.
+Ask the clerk at {phone} whether the judge signed the proposed order.
+Mediation in {ref} is set for {time}, and the mediator wants position statements beforehand.
+The settlement offer in {ref} is {money}, open until {date}.
+Our client would accept {percent} of the claimed damages to avoid a trial.
+Pull the retainer agreement for client {account} and check the hourly rate.
+The conflict check came back clean for {account}, so open the engagement.
+Record {few} hours on matter {ref} for reviewing the lease.
+The statute runs on {date}, so the complaint has to be filed before then, no exceptions.
+Docket the response deadline for {ref} and assign a paralegal to track it.
+Claim {ref} was reported late, so note the date of loss as {date} and ask why they waited.
+Assign claim {ref} to an adjuster who handles water damage.
+The body shop's estimate is {money}, well over the vehicle's value, so treat it as a total loss.
+Set the reserve on {ref} to {money} until the medical bills come in.
+Policy {account} carries a deductible of {money} on wind and hail.
+The insured is responsible for {percent} of the loss under the coinsurance clause.
+Deny the rental car charge on {ref} because the policy has no such coverage.
+Reopen claim {ref} since the contractor found more damage behind the wall.
+Send a reservation of rights letter on {ref} and copy the broker.
+The adjuster's direct line is {phone}, so give that to the claimant.
+Depreciation on the roof comes to {percent}, which is why the first check looks small.
+Pay the undisputed portion of {money} now and keep investigating the rest.
+Fraud indicators on {ref} include {few} prior claims at the same address.
+Subrogate against the other driver's carrier for {money} and track the recovery under {ref}.
+Close the claim without payment and code the reason as {acronym}.
+Under the appraisal clause, each side has {few} weeks to name an appraiser.
+Schedule the property inspection for {date} and tell the homeowner to expect a call.
+The salvage bid came in at {money}, so deduct that from the settlement.
+Policy {account} lapsed on {date} for nonpayment, and the insured wants it reinstated.
+Quote the renewal with an increase of {percent} and explain that the whole territory was rerated.
+Add the teenage driver to policy {account} effective {date}.
+Underwriting wants a new inspection before binding coverage on {account}.
+Cancel policy {account} at the insured's request and refund the unearned premium of {money}.
+The premium on {account} is {money} a year, billed quarterly.
+Apply the bundling discount of {percent} now that they've moved their auto coverage to us.
+Endorse the policy to raise the liability limit, and bill the extra {money} on the next installment.
+Issue a certificate of insurance for {account} naming the landlord as an additional insured.
+The binder expires on {date}, so the full policy has to be issued before then.
+Flag {account} for nonrenewal and mail the notice well ahead of the legal minimum.
+Change the beneficiary on {account} once the signed form arrives.
+Member {account} asked for a copy of the declarations page.
+Class code {acronym} applies to roofers, so the rate will be higher.
+Permit {ref} is waiting on the fire marshal's review.
+The building permit expires on {date} unless they request an inspection first.
+Collect the plan review fee of {money} before routing the drawings to zoning.
+Parcel {account} has an open code violation, so hold the occupancy certificate.
+Contractor license {account} is suspended, so reject the application.
+Schedule the final inspection for permit {ref} on {date} in the morning slot.
+The variance hearing before the zoning board is at {time}, and the neighbors have been notified.
+Zone the lot as {acronym} on the application, which is what the map shows.
+Renew business license {account} and waive the late penalty this once.
+The applicant must post a bond of {money} before any excavation begins.
+The impact fee rises {percent} next fiscal year, so applications filed after {date} pay more.
+File the annual report for entity {account} before {date} to avoid the delinquency fee.
+The comment period on the proposed rule closes on {date}.
+Electronic filing cuts off at {time}, and anything later counts as the next day.
+Stamp the filing received on {date} even though it was scanned later.
+The agency rejected filing {ref} because the signature page was missing.
+Resubmit {ref} with the corrected form and the notarized affidavit.
+Tag the filing with form type {acronym} so it lands in the right queue.
+Ask for {few} more weeks to respond, and cite the volume of records.
+Our response to the audit letter is due {date}, and it has to go by certified mail.
+The administrative hearing for {ref} will be held by video on {date}.
+Confirm the interpreter for the hearing at {time} and send her the case summary.
+The hearing officer upheld the denial in {ref}, so explain the next level of appeal.
+Postpone the hearing on {ref} because the claimant is in the hospital.
+Hearing notices went out to {few} parties, so check that each proof of mailing is in the file.
+Call the appellant at {phone} and confirm she received the hearing packet.
+Application {account} is missing proof of income for the last month.
+The household reports income of {money} a month, which is over the limit for full benefits.
+Approve the application effective {date} and issue the first payment retroactively.
+Benefits drop by {percent} when the oldest child ages out.
+The applicant's caseworker can be reached at {phone} on weekdays.
+Recertification for case {account} is due by {date}, or the benefits stop.
+Establish an overpayment of {money} on case {account} and send the repayment agreement.
+Recover the overpayment at {percent} of each monthly benefit until it's cleared.
+Enroll the family in program {acronym} and close the old case.
+Count {few} people in the household, including the grandmother who moved in.
+The disability determination on {ref} is still pending with the medical consultant.
+Send the {term} to the address on file and note the mailing in the case log.
+Deny the application with reason code {acronym} and include the appeal rights.
+The veteran's claim number is {account}, and the rating decision is dated {date}.
+Unemployment claim {ref} is on hold because the employer contested the separation.
+The weekly benefit amount comes to {money} after the earnings deduction.
+Compliance review {ref} found {few} exceptions, and every last one involves a late disclosure.
+Sample {percent} of last year's closed files for the quality audit.
+The regulator wants the corrective action plan by {date}.
+Licensee {account} failed to file its bond renewal, so open an enforcement case.
+Assess a civil penalty of {money} for each day the violation continued.
+Reduce the fine by {percent} if they correct the violation within the cure period.
+The consent order in {ref} requires quarterly reports for the rest of the license term.
+Score the finding as {acronym} and send it to the supervising examiner.
+Complaint {ref} alleges the agent misquoted the premium.
+The exam under {ref} covers claims handling and complaint logs.
+Send the notice of cancellation for {account} by first class mail and keep proof of mailing.
+The notice of violation gives the owner until {date} to remove the debris.
+Reissue notice {ref} because the first copy had the wrong parcel number.
+Post the public notice for the hearing on {date} in the newspaper of record.
+The tax delinquency notice lists {money} owed, including interest at {percent}.
+A cure notice went to the tenant on {date}, and nothing has been paid since.
+The appeal window on {ref} closes {date}, so the claimant needs to act soon.
+Log the appeal under {ref} and acknowledge it in writing.
+The board reversed the denial and awarded {money} in back benefits.
+Appeal {ref} was filed late, so check whether good cause was shown.
+Forward the appeal record to the review board and note the transmittal date as {date}.
+On appeal the penalty was cut by {percent}, so adjust the balance on {account}.
+The field adjuster will be at the property at {time}, so ask the owner to be there.
+Reassign {few} of the open files from the adjuster who is on leave.
+The clerk of court's number is {phone}, and they close early on Fridays.
+Ask the county recorder at {phone} whether the deed was indexed.
+The independent adjuster billed {money} for the inspection.
+Public records request {ref} asks for all emails about the bridge contract.
+The copying charge for the records comes to {money}, so send an estimate before we start.
+Respond to request {ref} by {date}, which is the statutory deadline.
+Check the {term} before you withhold any personnel pages, and release everything else.
+Redact the member number {account} wherever it appears in the released pages.
+The requester's phone is {phone}, and she asked us to call when the records are ready.
+Certify {few} copies of the judgment for the title company.
+Search the recorder's index for any lien against parcel {account}.
+Request a certified copy of the birth record under {ref} for the passport application.
+Put the {term} at the front of the file where the examiner will see it.
+Has anyone drafted the {term} for the fire loss yet?
+The {term} has to be approved by a supervisor before it goes out.
+Attach a copy of the {term} when you write to the claimant.
+Without the {term}, the reviewer won't move the file forward.
+Calendar a follow up on the {term} for next week.
+Attorney fees are limited to {percent} of the recovery under the fee agreement.
+The lien holder is owed {money}, which comes out of the settlement before the client is paid.
+Policy limits are {money} per occurrence, and the demand exceeds that.
+The claimant's lawyer demanded {money} and gave us until {date} to respond.
+Comparative fault puts our insured at {percent}, so reduce the offer accordingly.
+Interest on the judgment accrues at {percent} a year until it's paid.
+The court ordered restitution of {money}, payable through the clerk's office.
+Back taxes on the parcel total {money}, and the redemption period ends {date}.
+The surety will pay up to {money} on the bond.
+Their income is {percent} of the poverty guideline, which qualifies them for the fee waiver.
+The title search costs {money}, and the client has approved it.
+The homestead exemption lowers the taxable value by {percent}.
+Move the file to queue {acronym} for supervisor review.
+Coverage code {acronym} on the declarations page means flood is excluded.
+Change the case status to {acronym} once the signed release comes back.
+The denial letter cites reason {acronym}, which the claimant doesn't understand.
+Route the application through {acronym} since the applicant is a minor.
+Division {acronym} handles workers' compensation, so transfer the call there.
+Use disposition code {acronym} when the complainant withdraws.
+Leave a voicemail at {phone} saying the release is ready to sign.
+The claimant gave {phone} as her daytime number, so update the contact page.
+Text the tow yard at {phone} and ask what storage is costing each day.
+The notary can be reached at {phone} if we need her on short notice.
+Call {phone} and ask the county assessor to email the parcel map.
+The witness changed his number to {phone}, so correct the contact sheet.
+Try the licensing board at {phone} and ask about reciprocity.
+Dial {phone} for the after hours claims line and report the theft.
+The estate has {few} heirs, and each must sign the release.
+We need {few} forms of identification before the notary will proceed.
+The landlord gave the tenant {few} days to pay or move out.
+There are {few} vehicles on the policy, and only some have collision coverage.
+List the {few} lienholders on the title report in order of priority.
+The clerk's window closes at {time}, so the courier has to leave soon.
+Oral argument begins at {time}, and counsel should check in early.
+Set the recorded statement for {time} and warn the claimant that it will be taped.
+Docket {ref} shows a default entered on {date}, so move to set it aside.
+Link case {ref} to record {account} so the payments show in a single place.
+Tie claim {ref} to member {account} and check coverage on {date}.
+Policy {account} was in force on {date}, which is all the lender needs confirmed.
+Case {account} belongs to a different office, so forward the mail there.
+The grievance under {ref} must be answered in writing by {date}.
+Workers' compensation claim {ref} pays {percent} of the average weekly wage.
+Tax parcel {account} changed hands on {date}, so update the owner of record.
+Our file number is {ref} and theirs is {account}, so put both in the subject line.
+The examiner reopened {ref} after the new medical evidence arrived on {date}.
+Hold order {ref} freezes the account until the garnishment is resolved.
+Voter record {account} shows a change of address on {date}.
+Driver record {account} lists a suspension that ended on {date}.
+Citation {ref} carries a fine of {money} if it's paid before the court date.
+Trust account {account} received the settlement funds on {date}.
+The lease in {ref} renews automatically unless notice is given by {date}.
+Escrow {account} still holds {money} pending the final lien waiver.
+Probate case {ref} needs an inventory filed by {date}.
+Incident report {ref} says the loss happened around {time}.
+The notarized power of attorney for {account} takes effect on {date}.
+Member {account} qualifies for a subsidy of {percent} toward the monthly premium.
+Taxpayer {account} asked for an installment plan on the balance of {money}.
+Raise the reserve by {percent} now that surgery has been scheduled.
+Registration {account} expires at the end of the month, and the renewal fee is {money}.
+Offer {percent} of the appraised value as a first settlement figure and see how they respond.
+The retention rate on public works contracts is {percent} until final acceptance.
+Pension record {account} lists the surviving spouse as the sole beneficiary.
+Property record {account} still shows the previous owner, which is holding up the permit.
+Policyholder {account} filed a complaint with the commissioner's office about the delay.
+Verify that {account} matches the number printed on the benefits card.
+Look up {account} in the licensing database and tell me whether any discipline is on record.
+The loss ratio on that book of business reached {percent}, so underwriting is tightening the guidelines.
+Only {percent} of the applications received this quarter were complete on arrival.
+Mark the complaint as {acronym} and forward it to the ombudsman.
+Bureau {acronym} keeps the vital records, so the request has to go to them.
+Does the {term} need a notary, or is a plain signature enough?
+Nobody told the policyholder about the {term}, which explains the angry call.
+Find last year's {term} and use it as a model for this file.
+Scan the {term} into the case file and shred the paper copy only after you check the image.
+I can't close the file while the {term} is still unsigned.
+Summons {ref} was served on the registered agent, and the answer period started that day.
+Grant application {ref} requests {money} for a senior center roof.
+Add the inspection photos to the exhibit list for {ref} and renumber the tabs.
+Send the lender written confirmation that policy {account} renews on {date}.
+Benefits on case {account} end on {date} unless the family returns the review form.
+If the claimant on {ref} doesn't return the signed medical authorization by {date}, send a second request and warn her that the file may be closed for lack of cooperation.
+Before the mediation, total every medical bill in the file, subtract what the health plan already paid, and tell me whether the remaining specials exceed {money}.
+The mortgage company is listed on policy {account} as loss payee, so any check over {money} for the structure has to be issued jointly to them and the owner.
+Once the judge signs the order in {ref}, we have until {date} to pay the judgment, after which interest starts running at {percent} a year.
+Because the applicant on case {account} reported a new job, recalculate eligibility from the first of next month and send a notice explaining why the amount dropped by {money}.
+The inspector red tagged the furnace under permit {ref}, and the owner can't get the gas turned back on until a licensed contractor signs the correction form.
+When you reach the claims supervisor at {phone}, ask whether the carrier will waive the deductible, since their own insured was cited for running the light.
+The requester narrowed her search to {few} months of inspection reports, which should bring the copying cost down enough that we don't need a deposit.
+Although the license under {account} was renewed on time, the continuing education hours weren't reported, so the board marked the record {acronym} and froze it.
+Unless the {term} reaches the examiner before the conference at {time}, she'll decide on the documents already in the record, and that won't help our side.
+The city attorney agreed to drop the citation in {ref} if the owner pays the abatement cost of {money} and finishes the cleanup by {date}.
+Our reinsurer picks up {percent} of anything above the retention, so report the fire loss to them as soon as the reserve crosses that line.
+The pension office says record {account} shows a break in service, which would reduce the monthly benefit by about {percent} unless she can document the missing years.
+Please tell the family that the burial benefit on {ref} can't be paid until we receive the certified death record and the funeral home's itemized bill.
+Who is the adjuster on {ref}?
+Is {account} still an active policy?
+Trial starts {date}, ready or not.
+Fax the release to {phone} today.
+Docket {ref} was dismissed last week.
+Stamp it {acronym} and file it.
+Bring {few} copies to the hearing.
+They offered {money} to settle everything.
+Coverage on {account} ended on {date}.
+Did the {term} ever get mailed?
+
+# legal_insurance_government: context
+The claimant has a lawyer now, so every contact goes through that office.
+Nothing leaves this office without a second person reading it first.
+Court holidays don't extend a deadline unless the rule says so.
+The adjuster already inspected the roof, and the photos are in the file.
+Don't give legal advice over the phone, just explain the process.
+Privileged documents stay out of the production, even if the other side complains.
+We can't discuss the case with a relative unless there's a signed authorization.
+The clerk won't accept a filing with a missing signature block.
+If the insured calls again, tell her the check was mailed and say nothing more specific.
+Keep the original envelope, because the postmark proves when it was sent.
+A denial has to state the exact policy language we relied on.
+Once the release is signed, the claim is finished for good.
+The examiner reads the newest document first, so put the summary on top.
+I'd like the whole file scanned before it goes to storage.
+Mark anything with medical details as confidential before it's shared.
+The applicant doesn't read English well, so send the notice in both languages.
+Somebody misfiled the affidavit under the wrong matter last week.
+Wait for the certified mail receipt before you count the notice period.
+The judge is strict about page limits, so trim the brief.
+Proof of service has to be filed the same day as the motion.
+When the appeal period ends, the decision becomes final.
+Until coverage is confirmed, don't authorize any repairs.
+Unless the owner objects in writing, the inspection goes ahead.
+Before you release any record, check it against the exemption list.
+After the hearing, write up what the officer said while it's fresh.
+Because the loss happened out of state, a different statute applies.
+Ask the supervisor whether this needs a formal legal hold.
+Tell the contractor that payment goes to the policyholder, not to him.
+Remind the client that the deposition is under oath.
+Explain to the caller that a permit is not the same as an inspection approval.
+Verify the notary's commission hasn't expired.
+Scan both sides of the license, since the restrictions are printed on the back.
+Translate the denial into plain language for the family.
+Compare the signature on the application with the signature on the identification card.
+Draft a short cover letter for the records and leave the fee paragraph out.
+Redact the names of minors wherever they appear.
+Index the exhibits in the order they'll be offered.
+Return the uncashed check to the carrier with a note.
+Notify the lender that the policy has been canceled.
+Summarize the witness statements without adding your own conclusions.
+Has the county posted the agenda for the zoning meeting?
+Did the insured ever send the photos of the damage?
+Who has the original deed right now?
+Why was the application denied without an interview?
+Is the tenant still living in the unit?
+Are there other claims from the same storm in that neighborhood?
+Can the hearing be moved to a room with wheelchair access?
+What does the ordinance say about fences on corner lots?
+Which agency actually issues that license?
+Should the notice go to the tenant, the landlord, or both?
+Could you find out whether the court accepts electronic signatures?
+Would the board consider a late appeal if the notice was never delivered?
+How did the other driver describe the collision?
+Where is the sworn statement that the agent took at the scene?
+I don't see a police report anywhere in the file.
+I think the wrong version of the endorsement was attached.
+I've left several messages for the claimant, and none was returned.
+I'm not comfortable closing this while the lien search is outstanding.
+I'll sign the certification after I've read the entire record.
+I need to know who took the recorded statement.
+We owe the requester an answer even if there are no responsive records.
+We're required to keep closed files for the full retention period.
+We've already granted this applicant a courtesy extension.
+We can't backdate coverage, no matter how the agent phrased it.
+We don't release juvenile records to anyone without a court order.
+It's the underwriter's call whether the risk is acceptable.
+It looks like the policyholder moved without updating the garaging address.
+It wasn't our insured's fault, according to the traffic camera.
+That exclusion only applies to commercial use of the vehicle.
+That office moved across town, so mail sent to the old building is returned.
+There's a typo in the legal description of the property.
+There was no coverage in force on the day of the accident.
+This applicant has been waiting since the winter for a decision.
+This agency doesn't take payment over the phone.
+These forms change every year, so download a fresh copy.
+Those photographs were taken long after the storm.
+Some counties still require a wet signature on recorded documents.
+Most appeals are decided on the paper record alone.
+Many applicants forget to sign the last page.
+Any change to the named insured needs underwriting approval.
+All communications with the adjuster should be logged in the claim notes.
+Each exhibit needs a label and a short description.
+Both drivers gave different accounts of the light.
+Neither party showed up for the scheduled mediation.
+Every denial letter must explain how to appeal.
+No payment goes out while a fraud referral is open.
+Not all water damage is covered, and slow seepage usually isn't.
+On a total loss, the owner signs the title over to the carrier.
+Our deadline is counted in calendar days, not business days.
+The other carrier accepted full responsibility in writing.
+The inspector failed the framing and left a correction notice on site.
+The homeowner did the electrical work himself and never pulled a permit.
+The statute was amended last session, so the old form is obsolete.
+The tenant claims she never received the eviction papers.
+The witness list is confidential until the judge rules otherwise.
+The council tabled the ordinance until the next session.
+The agent bound coverage without authority, which is a separate problem.
+The translation has to be certified, or the court will reject it.
+A clerk can explain procedure but can't tell anyone what to file.
+A stay of enforcement doesn't stop interest from building.
+An incomplete application doesn't hold the applicant's place in line.
+Adjusters in the field are overloaded since the flooding.
+Applicants can bring a friend or an advocate to the interview.
+As far as I can tell, the easement was never recorded.
+At the hearing, each side gets the same amount of time.
+By law, we have to acknowledge the complaint promptly.
+Coverage follows the car, not the driver, in most situations.
+Do not shred anything related to that lawsuit.
+Even a verbal threat to sue should be reported to the legal department.
+For a records request, the requester's reason doesn't matter.
+From the photos, it looks like old wear and not storm damage.
+Give the family a plain list of the documents they still owe us.
+Hand delivery is the safest way to meet a same day deadline.
+If nobody answers at the property, the inspector leaves a door tag.
+In this state, the insurer has a fixed number of days to accept or deny.
+Just log the complaint and let the investigator decide whether it has merit.
+Late premiums are accepted during the grace period without a new application.
+Let the supervisor know that the claimant is threatening to go to the press.
+Make it clear in the letter that this decision can be appealed.
+My understanding is that the permit transfers with the property.
+Notarized copies cost extra and take longer.
+Only the named beneficiary can ask about the proceeds.
+Please read the denial aloud to me before it's mailed.
+Put a litigation hold on the adjuster's mailbox.
+Court records under seal can be opened only with the judge's permission.
+Since the fire, the family has been staying in a hotel.
+So far the investigator has found nothing suspicious.
+Sometimes the recorder's office takes weeks to return the original.
+State law requires the notice to be in large print.
+Take the caller's statement exactly as she gives it.
+Their attorney wants everything in writing from now on.
+They missed the deadline, but the delay was caused by our own mailing error.
+Time spent waiting at the courthouse is billable.
+Try to resolve the complaint informally before it becomes a formal grievance.
+Underwriting declined the risk because of the prior losses.
+Use the agency's own form, since they reject anything else.
+Whoever answers the claims line should never admit fault.
+You can tell the applicant that the review is underway.
+Your notes may be read by a judge someday, so stick to facts.
+Zoning approval comes before the building department will even look at the plans.
+Guardianship papers have to be on file before we speak with the nephew.
+Flood coverage is a separate policy, and most homeowners don't realize that.
+Bring the whole binder to the settlement conference.
+Jurors are never contacted by anyone from this office.
+When a claimant says she never got the letter, check the address we used, the date it was mailed, and whether the envelope came back before you answer.
+Even though the policyholder is upset about the delay, we can't pay the contractor directly unless she signs a direction to pay and the mortgage company agrees.
+If the applicant shows up without an appointment, take the documents anyway, give her a dated receipt, and explain that the interview still has to be scheduled.
+The board meets only once a month, so a request that misses the agenda deadline waits until the following meeting no matter how urgent the applicant says it is.
+Before you tell anyone a record doesn't exist, search the archived boxes as well as the database, because the older files were never scanned.
+Opposing counsel asked for more time, and I'm inclined to agree as long as they put it in a stipulation that the judge can sign.
+Since the storm, the governor's emergency order has suspended cancellations for nonpayment, so those notices can't be mailed until the order is lifted.
+The widow doesn't need a lawyer to claim the survivor benefit, but she does need the marriage record and proof that the premiums were current.
+The statute of limitations hasn't run yet.
+Nobody has signed the release yet.
+Check the docket again tomorrow morning.
+The permit is posted in the window.
+Was the notice sent by certified mail?
+Her appeal was denied this morning.
+Fault hasn't been decided in this case.
+Keep the claimant's file under lock.
+Liability is still being investigated by counsel.
+The clerk rejected the filing again.
+Premiums are due on the first.
+Does the ordinance apply to rentals?

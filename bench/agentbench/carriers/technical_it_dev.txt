@@ -1,0 +1,444 @@
+# technical_it_dev: templates
+Before you merge anything, run {command} and make sure the exit code is clean.
+Paste the output of {command} into the incident channel so everybody sees the same thing.
+I ran {command} on my laptop and it hung, so try it inside the container instead.
+Could you wrap {command} in a retry so a flaky network doesn't fail the whole pipeline?
+Whenever the cache gets stale, {command} is what clears it.
+Kick off {command} on the bastion host and tail the log while it works.
+The runbook says to execute {command} after every failover, and nobody did that last night.
+Once the image is built, run {command} against it to scan for known vulnerabilities.
+Open a shell on the replica and type {command} exactly as written.
+Our nightly cron entry is {command}, and I want it moved to the scheduler.
+Dry run {command} first, because it rewrites the whole index.
+Time how long {command} takes with a cold cache versus a warm one.
+Add {command} as a pre commit hook so formatting never reaches review.
+Instead of clicking through the console, script it with {command} and check the script in.
+If {command} prints any warnings, copy them into the ticket word for word.
+Somebody ran {command} as root yesterday, which explains the broken file permissions.
+Use {command} to list the running pods, then describe whichever keeps crashing.
+Document {command} in the readme under the troubleshooting heading.
+To reproduce the crash, run {command} twice in a row without clearing the temp folder.
+The quickest way to seed the database is {command}, so put that in the onboarding notes.
+Stop using {command} by hand and let the pipeline handle it.
+My guess is that {command} is leaking file handles, so profile it under load.
+After the restore completes, verify the row counts with {command} and compare them to the snapshot.
+Chain {command} with {command} in the makefile so they always run together.
+Does {command} still work now that we've moved to the new registry?
+Replace the old wrapper script with a plain {command} call and delete the wrapper.
+Ask the on call engineer whether {command} is safe to run during business hours.
+Each morning the agent should run {command} and summarize whatever changed since yesterday.
+Let's alias {command} to something shorter in the shared shell profile.
+Turn on {flag} for the integration suite so we finally see the slow tests.
+Without {flag} the compiler swallows that warning, which is how the bug slipped through.
+The installer needs {flag} when it runs unattended on a build agent.
+Try the migration again with {flag} set, and capture the verbose output.
+Nobody remembers why {flag} is in the launch script, so find the commit that added it.
+Remove {flag} once the certificate problem is solved, because it disables verification.
+Passing {flag} makes the linter rewrite files in place, so commit your work first.
+Does the new release still honor {flag}, or was it renamed?
+Append {flag} to the container entry command and rebuild the image.
+Combine {flag} with {flag} to get machine readable output without the banner.
+Our wrapper silently drops {flag}, so forward every unknown argument to the underlying tool.
+Only use {flag} on your own sandbox, never against the shared cluster.
+With {flag} enabled the profiler writes a trace file next to the binary.
+Make {flag} the default in the config file so people stop forgetting it.
+The help text for {flag} is wrong, so correct it and add an example.
+Benchmark the encoder with {flag} and tell me whether throughput improves.
+I think {flag} conflicts with {flag}, so the parser should reject that combination.
+Set {flag} in the cron wrapper so the backup skips temporary tables.
+Keep {flag} out of the production manifest, since it exposes debug handlers.
+When the scan runs with {flag} it ignores vendored code, which is what we want.
+Explain what {flag} actually does, because the documentation is a single vague line.
+I always forget {flag}, and then the tool prompts for confirmation in the pipeline.
+Give the script {flag} when you only want a summary.
+Under {flag} the server reloads on every file change, which is handy during development.
+Skip {flag} this time, since we do want the cache.
+Open {path} and tell me who last changed the timeout setting.
+The secret should never have been written to {path}, so scrub it and rotate the key.
+Move the helper out of {path} and into the shared utilities folder.
+Somewhere in {path} there's a loop that never releases the connection.
+Back up {path} before the upgrade overwrites it.
+Format {path} with the project style and leave every other file alone.
+Why does the container mount {path} as read only?
+Tail {path} on the primary and grep for authentication failures.
+Generate the client from the schema in {path} and commit the result.
+The stack trace ends in {path}, right where we parse the response headers.
+Add {path} to the ignore file so build output stops showing up in reviews.
+Split {path} into smaller modules, since nobody can review a file that long.
+Copy {path} from the old server to the new one and preserve the ownership.
+Logs rotate into {path}, and the disk fills up whenever compression falls behind.
+Make sure {path} exists before the service starts, or it crashes on the first write.
+Diff the staging copy of {path} against production and list every changed key.
+There's a hard coded password in {path}, and it needs to come out today.
+Whoever owns {path} should review this, so add them to the pull request.
+Load the fixtures from {path} instead of calling the live API.
+Add a unit test beside {path} that exercises the error branch.
+The linter complains about {path} because of an unused import near the top.
+Symlink {path} to {path} so both tools find the same certificate bundle.
+Templates render from {path}, so that's where the typo must be.
+Ping {ip} from the jump box and tell me how much packet loss you see.
+The firewall rule for {ip} expired, which is why the partner can't connect.
+Resolve the hostname and confirm it still maps to {ip}.
+Our database replica moved to {ip}, so update the connection string.
+Trace the route to {ip} and find the hop where latency jumps.
+Requests coming from {ip} look like a scraper, so throttle them for now.
+Add a static route for {ip} through the private gateway.
+Who owns {ip}, and why is it scanning our subnet?
+Allow {ip} through the security group for the vendor's maintenance session.
+The load balancer still lists {ip} as healthy even though the host is powered off.
+Fail the virtual address over from {ip} to {ip} and watch the replication lag.
+Capture packets between the proxy and {ip} for a few minutes during the next spike.
+Reserve {ip} for the new cache node so the address never changes.
+Since the name server at {ip} stopped answering, half the lookups time out.
+Log in to {ip} and check whether the disk is full.
+Drop the reverse lookup record for {ip}, because that machine was decommissioned.
+Every alert in the last hour traces back to {ip}.
+Nothing is listening on {port}, so the readiness probe never passes.
+Expose {port} on the sidecar and keep the admin interface private.
+Open {port} in the firewall for the staging subnet only.
+The debugger attaches on {port}, so forward that through the tunnel.
+Is {port} still reserved for the legacy message broker?
+Change the listener from {port} to {port} and update the service definition.
+Scan the host and tell me which process holds {port}.
+Close {port} to the public internet, because only the proxy should reach it.
+Our health endpoint answers on {port}, separate from customer traffic.
+Connect to {ip} on {port} and see whether the handshake completes.
+Redirect plain traffic arriving on {port} to the encrypted listener.
+The metrics exporter and the app both want {port}, so move the exporter.
+Have the database client reach {ip} over {port} and run a trivial query.
+Tunnel {port} from the bastion to your laptop so you can reach the admin panel.
+Unless {port} is free, the dev server picks a random number and breaks the callback address.
+Bind the mock server to {port} during tests so it never collides with the real thing.
+Replicas talk to each other on {port}, and that traffic must stay inside the private network.
+Whatever is hammering {port} on the cache node, it isn't any of our own services.
+Move the admin listener off {port}, since the scanner flags it every week.
+Verify that the firewall forwards {port} to the right backend after the change.
+Bookmark {url} in the team wiki as the canonical status page.
+The webhook should post to {url} whenever a build goes red.
+Request {url} from inside the cluster and show me the response headers.
+Our artifact repository moved to {url}, so fix the publishing step.
+Download the installer from {url} and verify its checksum before running it.
+Swap the callback address to {url} in the identity provider settings.
+The API reference at {url} is out of date, so regenerate it from the schema.
+Register {url} as an allowed origin, or the browser blocks the request.
+Clone the repository from {url} and check out the latest tag.
+Monitoring should hit {url} every minute and page us after repeated failures.
+Whenever {url} returns a server error, the client retries forever.
+Put {url} behind single sign on before we share it with contractors.
+Mirror everything under {url} to our internal registry in case upstream disappears.
+Customers reach the sandbox at {url}, and it has been down since lunch.
+Proxy requests for {url} through the gateway so we get proper access logs.
+Link {url} from the pull request description so reviewers can try the preview.
+Read the connection string from {env} rather than the config file.
+The worker crashes at boot whenever {env} is missing, so give it a sensible default.
+Unset {env} in your terminal, because it overrides the profile you selected.
+Print the value of {env} at startup, masked, so we know which key is loaded.
+Add {env} to the secrets manager and reference it from the deployment.
+Is {env} defined in the pipeline, or only on my machine?
+Somebody renamed {env} to {env} without updating the chart.
+The feature toggles on when {env} is present, regardless of its value.
+Export {env} in the entry script before the application launches.
+Tests shouldn't depend on {env}, so inject the setting through a fixture.
+Grep the whole repository for {env} and list every service that reads it.
+Rotate the token stored in {env} and redeploy every consumer.
+Roll the cluster back to {version} while we investigate the memory leak.
+Which change between {version} and {version} doubled the startup time?
+The client library dropped support for anything older than {version}.
+Bump the chart to {version} and regenerate the changelog.
+Staging is on {version} already, but production lags a release behind.
+Hold the database engine at {version} until the extension is compatible.
+Customers on {version} hit the crash, and everyone newer is fine.
+Build the installer for {version} and sign it with the release key.
+Our base image jumped to {version} overnight, and the compiler broke.
+Backport the security patch to {version} for the long term support line.
+Draft release notes for {version} from the merged pull requests.
+After {version} ships, delete the compatibility shim.
+Add a null check at the top of {camel} so it stops throwing on empty payloads.
+Why does {camel} get called on every render?
+Inline {camel}, since it has a single caller and hides what really happens.
+The field {camel} comes back empty from the API, though the database has a value.
+Wrap {camel} in a try block and log the original exception.
+Memoize {camel}, because the profiler shows it eating most of the request.
+Find where {camel} is assigned and make it immutable.
+Give {camel} a clearer name, something that says it returns a promise.
+Unit tests for {camel} pass locally and fail in the pipeline.
+Change {camel} so it accepts an optional timeout argument.
+Break {camel} apart, moving validation ahead of the network call.
+The handler named {camel} swallows errors, and that's why the dashboard looks healthy.
+Mark {camel} as deprecated and steer callers toward {camel}.
+Mock {method} in the test so it never touches the real queue.
+Every call to {method} opens a new connection, which exhausts the pool.
+Add logging around {method} to capture the arguments it receives.
+{method} returns stale data after a write, so invalidate the cache there.
+Stub out {method} and see whether the memory growth goes away.
+Await {method} properly, because right now the error vanishes silently.
+The docs claim {method} is thread safe, and the crash dump says otherwise.
+Swap the direct database call for {method} so authorization is enforced.
+Set a breakpoint on {method} and inspect the request object.
+Does {method} hold the lock while it waits on the network?
+Guard {method} with a circuit breaker so a slow dependency can't stall us.
+Benchmarks show {method} is slower than {method} for large batches.
+Rebase {branch} onto main and force nothing, just report the conflicts.
+Merge {branch} into the release line after the checks turn green.
+Delete {branch} now that the pull request is closed.
+Protect {branch} so that nobody pushes without a review.
+Check out {branch} and run the smoke tests against the preview environment.
+Compare {branch} with {branch} and summarize what the second adds.
+The pipeline for {branch} has been stuck in the queue all afternoon.
+Squash the commits on {branch} into a single change with a proper message.
+Deploy {branch} to the review environment so design can look at it.
+Bisect between {hash} and {hash} to find where the latency regressed.
+Show me the diff for {hash} and who approved it.
+Production is running {hash}, which is older than I expected.
+Tag {hash} as the release candidate and notify the testers.
+Reset the preview environment to {hash} and rerun the failing scenario.
+The regression first appears in {hash}, so read that change carefully.
+Was {hash} ever deployed, or did it only reach staging?
+Build the image from {hash} and label it with the commit.
+Apply the fix from {hash} to the maintenance line.
+Downgrade to {package} until the maintainers fix the regression.
+The audit flags {package} for a known vulnerability, so patch it this week.
+Install {package} in a clean virtual environment and see whether the import works.
+Vendor {package} into the repository, since the registry keeps having outages.
+Our build pulls {package} transitively, and that's what drags in the old parser.
+Lock {package} in the manifest and stop floating on the latest tag.
+Replace {package} with {package} because the first is no longer maintained.
+Run the formatter across {glob} and commit the result separately.
+Exclude {glob} from the coverage report, because those are generated files.
+Search {glob} for any leftover debug prints.
+Archive whatever matches {glob} and upload it as a build artifact.
+The watcher should trigger on {glob} and ignore everything else.
+Count the lines in {glob} and tell me which file is the largest.
+Tests under {glob} take forever, so mark them as slow.
+Restrict the code owner rule to {glob} so the platform team isn't spammed.
+Put {assign} in the environment file for local development.
+Launch the container with {assign} so it talks to the test database.
+The job only succeeds when {assign} is exported first.
+Prefix the command with {assign} to silence the telemetry.
+Hard code nothing, just pass {assign} through the deployment manifest.
+Override the default by adding {assign} to the pipeline variables.
+With {assign} the scheduler runs in single node mode, which is fine for debugging.
+Try {assign} on the canary and compare the error rate with the control group.
+Split {pascal} into an interface and a concrete implementation.
+Make {pascal} inherit from the base repository instead of duplicating the queries.
+Instances of {pascal} are never garbage collected, so look for a dangling listener.
+Write a factory for {pascal} so tests can build it without a live connection.
+The exception type {pascal} isn't caught anywhere, and it kills the worker.
+Move {pascal} into the domain layer, since it has nothing to do with transport.
+Register {pascal} with the dependency container as a singleton.
+Rename {pascal} to {pascal} and keep an alias for a release.
+Add an index on {snake}, because that query scans the entire table.
+The column {snake} allows nulls, and the application assumes it never does.
+Backfill {snake} for the old rows before making it required.
+Group the report by {snake} and sort it by the most recent timestamp.
+Our serializer emits {snake}, while the mobile client expects a different key.
+Drop {snake} from the response, since nobody consumes it anymore.
+Call {snake} from the cleanup task and log how many rows it removes.
+Validate {snake} at the boundary so garbage never reaches the database.
+Open {query} and check whether the pagination token is honored.
+The search page at {query} returns duplicates, so look at the sort order.
+Load test {query} and record the slowest response.
+Share {query} with the support team so they see the same filtered view.
+Hitting {query} twice gives different totals, which smells like a caching bug.
+Save the response from {query} as a fixture for the contract tests.
+Our logs for the failed request are at {query}, already filtered by trace.
+Paste {query} into the bug report so the reviewer lands on the exact chart.
+Raise the ceiling to {measure} and see whether the job still gets killed.
+Anything above {measure} should trigger a warning in the dashboard.
+Usage climbed past {measure} during the import, well beyond what we budgeted.
+Cap each tenant at {measure} so a single customer can't starve the rest.
+The benchmark came in at {measure}, which is worse than last quarter.
+Alert when the reading stays over {measure} for a sustained period.
+We agreed on a budget of {measure} for this service, and it's already exceeded.
+Lower the threshold from {measure} to {measure} and watch for false alarms.
+Publish {portmap} when you start the container, or the browser can't reach it.
+The compose file maps {portmap}, and that collides with the local database.
+Change the mapping to {portmap} so the proxy and the app stop fighting.
+Add {portmap} to the run command for the debug sidecar.
+Forward {portmap} on the dev container and reopen the preview.
+Scale {kebab} up before the marketing campaign begins.
+Restart {kebab} in the staging namespace and follow its logs.
+Name the new queue {kebab} to match the existing convention.
+The deployment called {kebab} keeps getting evicted for memory pressure.
+Create a bucket named {kebab} with versioning turned on.
+Add {email} to the on call rotation starting next week.
+Grant {email} read access to the production logs and nothing more.
+Alerts for this service go to {email}, which nobody monitors on weekends.
+Invite {email} to the repository as a maintainer.
+Revoke the token issued to {email} and audit what it touched.
+Schedule the {term} for a quiet hour and announce it beforehand.
+Last week the {term} went badly, so write up what we learned.
+Add a checklist for the {term} to the operations handbook.
+During the {term} error rates always wobble, and that's expected.
+Who signs off on the {term} when the platform lead is away?
+File it under the {acronym} component so the right people get notified.
+The log line carries reason code {acronym}, and I can't find it documented.
+Route these pages to the {acronym} rotation instead of the general channel.
+Set the ticket status to {acronym} after the patch is verified.
+Our {acronym} cluster is the only place still on the old kernel.
+Freeze deployments at {time} and lift the freeze after the demo.
+The outage began around {time}, judging by the first failed heartbeat.
+Start the database maintenance at {time} and post when it's done.
+Nothing merges after {time} today unless the release manager approves.
+By {time} I need a rollback decision from whoever is on call.
+Roughly {number} requests failed before the breaker opened.
+The queue backed up to {number} messages overnight.
+Limit the pool to {number} connections per instance.
+We have {number} open alerts, and most are duplicates.
+Retain the last {number} builds and prune the rest.
+Run {command} with {flag} and send me whatever it prints to standard error.
+Deploy {hash} from {branch} to the canary and hold there.
+The service reads {env} from {path}, and the values disagree.
+Upgrade to {package} only if it still supports runtime {version}.
+Forward {port} to {ip} through the bastion and leave the tunnel open.
+In {path} the function {camel} calls {method} without checking the result.
+Send the output of {command} to {email} once the nightly job finishes.
+At {time} the scheduler runs {command}, which collides with the backup.
+Set {assign} and rerun {command} to see whether the timeout disappears.
+The table has {number} rows where {snake} is empty.
+Direct the client to {url} and authenticate with the key stored in {env}.
+Check {glob} for references to {pascal} before you delete the class.
+After the {term}, confirm that {kebab} is healthy again.
+Tag {hash} as {version} and publish the artifacts.
+The response from {query} should stay under {measure}, and right now it doesn't.
+Pass {flag} to {command} so it skips the interactive prompt.
+Error code {acronym} shows up in {path} every time the sync fails.
+Expose the container with {portmap} and check that {url} loads.
+
+# technical_it_dev: context
+The build has been red since this morning and nobody has claimed it.
+Please don't merge until a second reviewer has looked at the migration.
+I'd rather ship a small fix today than a perfect rewrite next month.
+Somebody force pushed over my commits, so I need to recover them from the reflog.
+That test only fails on the pipeline, never on my machine.
+Roll it back first and we'll figure out the cause afterward.
+The pager went off twice during the night for the same disk alert.
+Can you check whether the certificate expires this weekend?
+We're still waiting on security to approve the firewall change.
+Make the error message say what the user should actually do next.
+Every service in that cluster shares a single database, which worries me.
+Leave a comment explaining why the retry is there.
+Customers are seeing timeouts on checkout, so treat this as an incident.
+Nobody should have admin rights on production by default.
+Write the postmortem without blaming anyone.
+The staging environment drifted so far from production that tests there prove little.
+Keep the pull request small enough to read in a single sitting.
+I don't trust that benchmark, because the cache was already warm.
+Tell me which dependency pulled in the vulnerable library.
+Before the release, double check that the feature toggle defaults to disabled.
+Our monitoring only notices the outage after users complain.
+Squash the fixup commits before you ask for review.
+The container keeps restarting because it runs out of memory.
+Did anyone test the restore, or only the backup?
+Logging the entire request body is a privacy problem.
+Get the replica caught up before we promote it.
+This script assumes a clean checkout and breaks otherwise.
+Give the new hire read access today and write access after onboarding.
+Unless the smoke tests pass, the deploy should halt automatically.
+The query got slow once the table grew, so look at the execution plan.
+Rotate the credentials even if you think nobody saw them.
+Half of these alerts are noise, and people have started ignoring them.
+Split the refactor from the behavior change so each is reviewable.
+Network latency between the regions doubled after the provider's maintenance.
+We need a runbook for this, not tribal knowledge.
+Check the load balancer logs for dropped connections.
+Was the schema change backward compatible with the previous release?
+Stop the rollout if the canary shows elevated errors.
+A flaky test is worse than no test, so quarantine it and open a ticket.
+The compiler upgrade surfaced a pile of new warnings.
+Tag me when the fix reaches production.
+Let's pair on this after standup, since it touches the authentication layer.
+There's a race condition somewhere in the session cleanup.
+Throttle the batch job so it doesn't starve interactive traffic.
+The proxy strips that header, which is why tracing breaks downstream.
+Storage costs jumped because old snapshots were never pruned.
+Verify the checksum after downloading the binary.
+Reviewers keep asking for the same context, so put it in the description.
+It works when I disable the virtual private network, which suggests a routing issue.
+Mention in the changelog that the default behavior is different now.
+I'm fairly sure the leak is in the image resizing worker.
+Can the scheduler survive losing a node in the middle of a job?
+Document the rollback steps right next to the deploy steps.
+Turn the verbose logging off again once you've captured the failure.
+Whoever is on call tonight should know about the pending kernel patch.
+The mobile client caches the old response for too long.
+Run the linter before pushing, because the pipeline rejects style errors.
+An expired token should return an authorization error, not a server fault.
+We promised the customer a root cause analysis by the end of the week.
+Add a health check that really exercises the database connection.
+Open a draft pull request early so people can comment on the approach.
+The outage was caused by a bad config push, not by the code.
+Consider what happens if the message arrives twice.
+Dependencies haven't been updated in a year, and it's starting to hurt.
+Free up some disk space on the build agents before the next run.
+Remind the team that the maintenance window is tonight.
+I need a graph of memory usage over the last week.
+Encryption at rest is mandatory for anything holding customer data.
+The integration tests share state, which makes them order dependent.
+Ask the database administrator before adding another index.
+Failover took much longer than our recovery objective allows.
+Keep secrets out of the repository, even in private branches.
+Paginate that endpoint, because returning everything will eventually fall over.
+The cron job overlaps with itself when a run takes too long.
+Revert first, then debug on a copy of the data.
+Does the firewall permit outbound traffic from the worker subnet?
+Unit tests are quick, but the end to end suite takes most of an hour.
+Clean up the stale feature branches that were merged months ago.
+That dashboard averages everything, so the spikes disappear.
+We should alert on symptoms users feel, not on every internal metric.
+The upgrade needs downtime unless we add a compatibility layer.
+Pin the base image so builds are reproducible.
+Explain the tradeoff to me in plain language before choosing a queue.
+Timestamps in those logs are local, which makes correlation painful.
+Make the deploy idempotent so running it again does no harm.
+Something is holding a lock on the orders table.
+My laptop can't reach the registry from the guest network.
+Put the incident timeline in the shared document as you go.
+The service account has far more permissions than it needs.
+Trim the image, since most of its size is build tooling.
+Our retry storm made the original outage worse.
+Agree on the interface before either team writes any code.
+The old endpoint stays alive until every client has migrated.
+Look at the garbage collection pauses during the traffic peak.
+I'd like a dry run of the migration against a production snapshot.
+Bring the on call engineer into the channel now.
+The health endpoint returns success even when the queue is stuck.
+Remove the dead code instead of commenting it out.
+Multi factor authentication should be required for the deploy console.
+Let the autoscaler handle it, and just raise the maximum replica count.
+Shard the test suite across more runners to shorten the feedback loop.
+The domain name still resolves to the decommissioned server.
+Whichever approach you choose, measure before and after.
+Disk latency on that volume has been creeping up all month.
+Hold off on the kernel upgrade until the vendor confirms driver support.
+The audit wants evidence that access reviews happen quarterly.
+That exception is caught and ignored, so nothing ever shows up in the logs.
+Wire the new service into the tracing pipeline before launch.
+Since the library is abandoned, we should plan to replace it.
+Type checking would have caught this mistake.
+Give each environment its own credentials.
+Queue depth is the best early warning we have for that system.
+The patch compiles, but I haven't exercised it under load.
+How long can we tolerate the replica being behind?
+Close the incident only after the monitoring has been quiet for a while.
+You'll need approval from the change board for anything touching the network core.
+Sanitize user input before it gets anywhere near the query builder.
+The thread pool is exhausted, and requests are piling up behind it.
+Archive the old logs to cheaper storage rather than deleting them.
+Simplify the pipeline, because nobody understands all of its stages anymore.
+Check whether the outage lines up with the last deployment.
+Our rate limiter counts per instance, so the real limit is much higher.
+Decide who owns this service before it goes live.
+A graceful shutdown should finish the requests already in flight.
+Those permissions were granted temporarily and never taken back.
+Bundle size ballooned after the charting library was added.
+Test the upgrade path from the oldest supported release.
+The vendor's status page says everything is fine, yet our calls keep failing.
+Use a read replica for reporting so analysts don't slow down the primary.
+Please summarize the review feedback and list what's still unresolved.
+Caching that response is risky, because it contains personal details.
+I want every production change to leave an audit trail.
+Spin up a temporary environment and tear it down when you're finished.
+The websocket drops whenever the gateway recycles its workers.
+Don't page anyone for this, a ticket in the morning is fine.
+Now that traffic has recovered, start scaling the extra nodes back down.

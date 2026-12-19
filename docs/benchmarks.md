@@ -416,6 +416,77 @@ renderer other than the one frozen before `sealed` was opened, and times it once
 `general_errors.py` explains the incumbent's errors on the general reference. It needs the
 normalizer version that scored the published record; the bench lock resolves an older one.
 
+### W6: verbatim recognizer
+
+Use the [W6 protocol](../research/prereg/agentbench-w6.md) and the pilot's shell functions. The trial
+trains Granite's upper encoder blocks to write a dictation as it was said. Every clip it learns from
+is synthesized or public: never a VoiceCodeBench recording, script or value. Keep the corpus, the
+weights and every transcript out of Git.
+
+```sh
+W="$D/w6"
+F=.build/agentbench/w6
+SAY="uv --no-config run --project bench --isolated --python 3.12 --with sherpa-onnx==2.0.4 \
+  --with espeakng-loader==0.2.4 --with soxr==1.0.0 python bench/agentbench/voices.py"
+ab entities check
+ab entities --seed 6201 --count 4000 --variety 0.3 --wide --prose 0.15 --output "$W/text/wshort1.jsonl"
+ab entities --seed 6202 --count 400 --long --variety 0.3 --wide --prose 0.1 --output "$W/text/wlong1.jsonl"
+ab techtext --silent-marks --seed 71 --count 3000 --output "$W/text/tech1.jsonl"
+$SAY fetch
+$SAY synth --input "$W/text/wshort1.jsonl" --field spoken --reference acoustic \
+  --output "$W/audio/wshort1" --manifest "$W/wshort1.jsonl" \
+  --rates 0.5,0.58,0.66,0.75,0.85,0.95 --workers 6
+$SAY synth --input "$W/text/tech1.jsonl" --field acoustic --reference canonical \
+  --output "$W/audio/tech1" --manifest "$W/tech1.jsonl" \
+  --rates 0.62,0.7,0.78,0.86,0.94,1.0 --workers 6
+ab pool --download
+ab pool --accents --download
+export PYTORCH_ENABLE_MPS_FALLBACK=1
+fit_env bench/agentbench/full.py map --base-gguf "$BASE"
+fit_env bench/agentbench/full.py train --technical "$W/wshort1.jsonl" "$W/tech1.jsonl" \
+  --replay "$D/pool/pool.jsonl" --held-out "$D/vcb300/dev.jsonl" "$D/vcb300/sealed.jsonl" \
+  benchmarks/data/asr-screen-20261212/speech.manifest.jsonl \
+  --blocks 12-15 --epochs 3 --lr 3e-5 --batch 8 --replay-batch 8 --kl-weight 0.5 \
+  --half-cache --cache-dir "$F/cache" --device mps --out "$F/runs/c1"
+fit_env bench/agentbench/full.py decode --manifest "$D/vcb300/dev.jsonl" \
+  --output "$F/runs/c1/dev.jsonl" --run "$F/runs/c1" --device mps
+fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
+```
+
+- **Scripts.** `entities.py` writes instructions to an agent with random values of all 26 entity
+  types, in three layers: `canonical` is the written text, `acoustic` the script in VoiceCodeBench's
+  conventions and the training target, `spoken` the script with every numeral read out for a
+  synthesizer. `--wide` adds the authored sentences of `bench/agentbench/carriers/`, eight workplace
+  domains with 2,016 templates and 1,213 sentences without a value in all; `check` applies the
+  authors' rules to those files and loading refuses a file that breaks one. `--prose` is the share
+  of items without any value. `techtext.py` writes sentences that name public software from the W2
+  prior and the W1 catalogue. With `--silent-marks` no reading says a punctuation mark, so a spoken
+  word never has a symbol as its target.
+- **Voices.** `voices.py` writes files and plays nothing. Its voices are Piper
+  `en_US-libritts-high` (MIT, 904 speakers), the Coqui VCTK VITS model (Apache-2.0, 108) and
+  Kokoro-82M (Apache-2.0, 28). macOS system voices are licensed for personal, non-commercial use:
+  `--say` adds them, and no training set may hold them. `--shares`, `--exclude-voices`,
+  `--pace pauses` and `--vits-noise` change the mix, the pacing and the LibriTTS sampling noise. A
+  rate below 1 slows a voice; people dictate at about 2.1 script words a second.
+- **Real speech.** `pool.py` builds the general pool: 12,600 clips and 44 hours of the train
+  portions of LibriSpeech, AMI, VoxPopuli, People's Speech and FLEURS, apart from the December
+  screen by speaker, recording and sentence. The frozen base recognizer supervises on it, so its
+  labels are unused. `--accents` builds 71 hours of labelled accented English from 660 speakers
+  (OpenSLR 70 and 83, VCTK, EdAcc, NCHLT, speechocean762; CC BY or CC BY-SA) and a 39-minute check
+  set of 60 other speakers. Both verify against pinned manifests when run without `--download`.
+- **Training.** `full.py map` regenerates all 520 tensors of the pinned GGUF from IBM's checkpoint
+  and compares bytes. `train` trains blocks K–15 and leaves the rest frozen: CTC on the
+  `--technical` rows, and on the `--replay` rows the KL divergence from the base's posterior.
+  `--replay-temperature` sharpens that posterior. `--cache-dir` keeps each clip's input to block K on
+  disk for later runs. Held-out manifests are read only for identity: a training clip that shares
+  an audio digest with one refuses. `decode` writes the floating-point model's greedy text, for
+  exploration. `export` writes a Q8_0 GGUF that differs from the pin only in the trained tensors;
+  only that file is measured natively.
+- **Memory.** On MPS `full.py` caps the Metal allocator at 0.3 of the memory macOS recommends and
+  frees idle buffers after every clip and batch. PyTorch pools buffers per tensor shape and allows
+  1.7 times that memory: one uncapped decode of 4,000 clips took over 100 GB and stopped the host.
+  Run one such job at a time.
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.

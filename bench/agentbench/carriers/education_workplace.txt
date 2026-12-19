@@ -1,0 +1,329 @@
+# education_workplace: templates
+Grades for the fall term are due on {date}, so remind the adjunct instructors this week.
+The registrar won't release transcripts until {date}, no matter how urgently the student asks.
+Push the midterm back to {date} because the lecture hall is being repainted.
+My leave begins on {date}, and I'd like the out of office message ready before then.
+Open enrollment for the spring semester starts {date}, and the catalog still has gaps.
+New employees starting on {date} need laptops, badges, and a seat assignment.
+Has the dean approved moving commencement rehearsal to {date}?
+Withdrawals after {date} show up on the transcript, so warn the advisees now.
+Block my calendar on {date} for the accreditation visit and decline anything that conflicts.
+Timesheets covering the pay period that ends {date} are still missing from the tutoring staff.
+The scholarship committee meets again on {date}, and the applications need to be scanned beforehand.
+Unless the heating is repaired by {date}, the choir will have to rehearse somewhere else.
+Faculty evaluations close on {date}, and the response rate is embarrassingly low.
+Put the retirement luncheon on the staff calendar for {date} and reserve the atrium.
+Work order {ref} for the broken blinds in the seminar room has been open for a month.
+Look into help desk ticket {ref}, because the professor still can't upload her lecture slides.
+Purchase request {ref} covers the microscopes, and procurement wants a second quote.
+The grade appeal is logged as {ref}, and the committee needs the original rubric.
+Close out leave request {ref} since my manager signed it yesterday.
+Under case {ref}, a student reported that the exam proctor left the room.
+Travel authorization {ref} is stuck with the budget office, so nudge them politely.
+I submitted room reservation {ref} last week and never received a confirmation.
+Transcript order {ref} was paid for but never mailed, according to the alum who called.
+Reopen incident {ref} because the classroom door lock failed again this morning.
+Does accommodation request {ref} include extra time or just a quiet room?
+Parking permit application {ref} was denied, and the new lecturer wants to know why.
+Somebody attached the wrong syllabus to curriculum proposal {ref}, so swap in the approved draft.
+Whatever happened to reimbursement claim {ref} for the conference registration?
+The waitlist for {course} has grown longer than the room can hold.
+Cross list {course} with the graduate seminar so both groups see the same materials.
+Nobody has been assigned to teach {course} yet, and registration opens soon.
+Students in {course} are complaining that the quizzes lock before the deadline.
+Cancel the evening section of {course} if fewer than a handful of people sign up.
+Add a teaching assistant to {course} with permission to grade but not to edit the gradebook.
+Is {course} a prerequisite for the internship, or merely recommended?
+Copy last year's modules into the new shell for {course} and hide them until I've reviewed everything.
+Compliance training {course} is overdue for most of the custodial staff.
+Student {account} has a financial hold that's blocking her from registering.
+Reset the password on staff account {account} and force a change at the next login.
+Personnel file {account} is missing the signed confidentiality agreement.
+The advisor listed on record {account} retired, so reassign the student to someone in the same department.
+Why does learner profile {account} show the certificate as expired when he finished the course?
+Deactivate {account} at the end of the day, since the contractor's engagement is over.
+Payroll says employee {account} has no approved timesheet for last week.
+Merge the duplicate applicant record into {account} and keep the newer test scores.
+The faculty senate convenes at {time}, and the agenda still hasn't been circulated.
+Proctors should arrive by {time} to unlock the room and hand out scratch paper.
+Begin the webinar at {time} sharp, because the guest speaker has a flight to catch.
+Office hours now begin at {time}, so correct the sign on my door.
+At {time} the learning platform goes offline for an upgrade, and students need a warning.
+Could the department meeting be moved to {time} so the lab instructors can attend?
+The sign up sheet for parent conferences lives at {url}, and it should be shared with the families.
+Students keep landing on an error page when they open {url} from the syllabus.
+Bookmark {url} for the new hires, because that's where the benefits forms are kept.
+Post the lecture recording to {url} and turn on captions before anyone watches it.
+Our library guide moved to {url}, so every old link in the modules needs replacing.
+Go to {url} and check whether the exam schedule has been published yet.
+The survey at {url} closes tonight, and barely half the class has responded.
+Add the {term} to the spring catalog and mark it as open to all majors.
+Nobody told the adjuncts about the {term}, and they're understandably annoyed.
+Attendance at the {term} counts toward the professional development requirement.
+I'd like the {term} described more clearly on the department website.
+Rooms for the {term} have to be requested through the scheduling office.
+Before the {term} can run, somebody needs to book a facilitator and print handouts.
+Feedback on the {term} was mixed, so summarize the comments for the committee.
+Should the {term} be listed on the onboarding checklist or left optional?
+The bursar's office answers at {ext} if the tuition balance looks wrong.
+Call campus facilities on {ext} and report that the projector bulb has burned out.
+For transcript questions, tell students to try {ext} between classes.
+Human resources moved, and the benefits coordinator is now at {ext}.
+Dial {ext} to reach the testing center when a proctor doesn't show up.
+My advisor picks up at {ext} only in the mornings.
+The custodian on call can be paged at {ext} when a spill needs cleaning.
+Email the signed learning agreement to {email} and keep a copy in the advising folder.
+Requests for a makeup exam go to {email}, together with a doctor's note.
+The substitute teacher's lesson plans should be forwarded to {email} tonight.
+Invite {email} to the curriculum review as an optional attendee.
+Ask the candidate to send her references to {email} before the search committee meets.
+Grant {email} editing rights on the shared gradebook for the rest of the semester.
+The final exam is scheduled for {window}, and no early departures are permitted.
+Advising appointments are available from {window}, mostly for seniors.
+Reserve the computer lab for {window} so the cohort can practice with the new software.
+I'm teaching from {window}, so nothing should be booked over that slot.
+The fire drill will interrupt classes from {window}, and instructors should plan around it.
+Tutoring in the writing center runs from {window} on weekdays.
+The diploma has the graduate's name wrong, and it should be spelled {spelled}.
+Our visiting scholar spells her surname {spelled}, so fix the door plate and the directory.
+Search the alumni database for a last name spelled {spelled}.
+On the class roster his preferred name is spelled {spelled}, and the system keeps reverting it.
+The smart board in the lecture hall, asset {product}, won't power on.
+Order a replacement toner cartridge, item {product}, for the faculty copier.
+Check out loaner laptop {product} to the exchange student until hers is repaired.
+Inventory shows microscope {product} as missing from the biology storeroom.
+The internship requires {measure} of supervised practice before credit is awarded.
+Orientation lasts {measure} for hourly staff and somewhat longer for supervisors.
+She's requesting {measure} of unpaid leave to care for a family member.
+Bring the certification binder up to date before the auditors arrive on {date}.
+Whoever filed {ref} forgot to say which building the leak is in.
+Tuition reimbursement under {ref} was approved, though the amount is lower than requested.
+Extend the submission deadline in {course} for everyone affected by the power outage.
+Is {account} the student who asked for a tuition payment plan?
+Lunch will be delivered at {time}, so pause the workshop a little before that.
+Everything the search committee needs is collected at {url}.
+Print the floor plan from {url} and tape it beside the elevator.
+Because the {term} overlaps with finals, attendance will probably be thin.
+Reach the night security desk on {ext} if you're locked out of the lab.
+Forward the parent's complaint to {email} and let the principal decide how to respond.
+The gym is closed for floor refinishing from {window}, so move the assembly.
+Projector {product} needs a new lamp before the conference.
+Each practicum placement runs for {measure}, including the observation period.
+Schedule the dissertation defense for {date} at {time} and reserve a room with video conferencing.
+The makeup quiz for {course} will be given on {date} in the testing center.
+Enrollment in {course} closes on {date}, and late adds need the instructor's signature.
+Register student {account} for {course} even though the section looks full.
+Drop {course} from record {account} without a penalty, because the dean granted an exception.
+Facilities ticket {ref} says the air conditioning will be fixed by {date}.
+Leave request {ref} covers {date} only, so the following week still needs approval.
+The orientation video is posted at {url}, and new hires must watch it before {date}.
+Send the exam accommodations letter to {email} and note it under {ref}.
+Join the advising session at {url} a few minutes before {time}.
+We're planning the {term} for {date}, assuming the auditorium is free.
+Move the {term} into the slot from {window} and notify everyone who registered.
+A substitute named {spelled} will cover {course} while the regular instructor recovers from surgery.
+The new hire, spelled {spelled}, starts on {date} and reports to the chemistry department.
+Tag the tablet cart as {product} and record it under {ref} in the asset register.
+Laptop {product} was assigned to employee {account} during onboarding and was never returned.
+The lab component of {course} adds {measure} to the workload, which isn't shown in the catalog.
+Approve the extension of {measure} on thesis filing and document it under {ref}.
+If the door reader fails again, call {ext} and quote {ref}.
+Questions about the timesheet correction should go to {ext} or to {email}.
+The department chair is free from {window} on {date}, so try booking the review then.
+Proctoring for {course} runs from {window}, and both rooms need a wall clock.
+Record {account} lists the wrong graduation date, which ought to be {date}.
+Transfer the credits on {account} once the evaluation logged as {ref} is complete.
+The syllabus for {course} is available at {url}, though the reading list is still a draft.
+Upload the signed timesheet at {url} before {time} on Friday.
+According to {ref}, the elevator inspection is booked for {date}, and classes upstairs may be disrupted.
+Remind the cohort that the {term} begins at {time} and that latecomers won't be admitted.
+Mention {ref} when you phone {ext} about the keys, or they'll make you explain it all again.
+Change the contact on purchase order {ref} to {email} since the lab manager left.
+Let {email} know that her transcript request, {ref}, is ready for pickup.
+The guest lecturer, whose name is spelled {spelled}, needs a temporary login sent to {email}.
+Deliver the replacement chairs, item {product}, by {date} so the classroom is ready for exams.
+Set the quiz in {course} to open at {time} and shuffle the question order.
+Overtime on {date} has to be coded against {ref} or payroll will reject it.
+I completed {measure} of professional development ending {date}, and it isn't showing on my record.
+Faculty with questions about {course} can ring the scheduling desk at {ext}.
+Our training portal moved to {url}, and course {course} now has to be launched from there.
+Find out whether {account} completed {course} before the certification lapsed.
+Appeals regarding {ref} must be filed by {date} with the academic standards committee.
+The kiln in the art studio, asset {product}, is out of service under work order {ref}.
+Have the registrar reissue the transcript for {account} and mail it by {date}.
+Book the nurse's office for hearing screenings from {window} on {date}.
+Students who missed the {term} can watch the recording at {url}.
+From {date} through {date}, the library keeps shorter hours for inventory.
+Swap the meeting from {time} to {time} and resend the invitation with the agenda attached.
+Combine tickets {ref} and {ref}, since both describe the same flooded restroom.
+Either {course} or {course} satisfies the writing requirement, so advise her to pick whichever fits.
+Lock the gradebook for {course} on {date} after the last appeal is settled.
+Email the certificate of completion to {email} and record the finish date as {date}.
+Staff account {account} keeps getting locked out, so phone the owner at {ext} and walk through the reset.
+Parent teacher conferences run from {window}, with the last slot starting at {time}.
+Check badge request {ref} against personnel number {account} before printing anything.
+Please confirm that the hold placed under {ref} was lifted from {account}.
+The recital hall is reserved under {ref} from {window}, including setup.
+Enroll {account} in {course} beginning {date}, and waive the lab fee.
+Reserve the boardroom on {date} from {window} and file the catering request as {ref}.
+The safety walkthrough is on {date} at {time}, and findings will be tracked under {ref}.
+Issue loaner tablet {product} to student {account} and expect it back by {date}.
+Invite {email} to the {term} and include the joining link {url}.
+Since {ref} was approved, my sabbatical now ends on {date} instead of the earlier date.
+The transcript shows an incomplete in {course}, and the deadline to finish the work is {date}.
+Onboarding paperwork for the new counselor, spelled {spelled}, is tracked as {ref}.
+A professor named {spelled} asked for her office hours to run from {window}.
+Tell the bookstore that the required text for {course} changed, and cite approval {ref}.
+The form at {url} asks for a staff number, and mine is {account}.
+Print the hall pass with the spelling {spelled} and student number {account}.
+The fume hood listed as {product} failed inspection on {date}, so the chemistry lab is closed.
+Report the absence by calling {ext} before {time}, or it counts as unexcused.
+The stipend paperwork mentions {measure} of teaching, which doesn't match contract {ref}.
+Residence hall check in is from {window}, and details are posted at {url}.
+The {term} was moved online, so replace the room number with {url} on the invitation.
+Our accreditation liaison can be contacted at {email} or, during office hours, on {ext}.
+Add {date} to the academic calendar as the last day to withdraw from {course}.
+Jury duty starts on {date}, and human resources filed my absence as {ref}.
+Give the facilities crew access from {window} so they can finish {ref} without disturbing lectures.
+Sign in at {url} with employee number {account} to see the remaining vacation balance.
+The mentor assigned to the new teacher is spelled {spelled} and can be found on {ext}.
+Announce in {course} that the review session happens at {time} in the usual room.
+Move the fire safety briefing from {date} to {date}, because the marshal is unavailable.
+
+# education_workplace: context
+The fire marshal capped the room at fewer people than we enrolled, so somebody has to move.
+Nobody can find the key to the supply closet, and the janitor has already gone home.
+Grades entered after the deadline need the registrar's override, which takes a few days.
+I'd prefer the announcement to come from the dean rather than from me.
+Students are confused because the syllabus and the learning platform list different due dates.
+Check the prerequisites before you approve the override, since the last exception caused trouble.
+Please keep the exam papers locked in the cabinet until the proctor arrives.
+Whenever the projector overheats, it shuts down in the middle of the lecture.
+My timesheet was rejected because the hours were charged to the wrong grant.
+She's still waiting to hear whether her transfer credits will count toward the major.
+Make the invitation optional for part time staff, who aren't paid for that afternoon.
+The new hire hasn't received a badge, a parking pass, or a login.
+Can we combine the morning and afternoon sections now that enrollment has dropped?
+It's the busiest week of the semester, and the advising office is booked solid.
+Don't publish the grades until the curve has been reviewed by the course coordinator.
+The whiteboard markers in that classroom are dried out, and the erasers have vanished.
+Before the term begins, every instructor has to finish the harassment prevention module.
+Are textbooks included in the fee, or do the apprentices buy their own?
+Somebody scheduled a faculty meeting over the only lunch break the teachers get.
+He wants to audit the class without receiving credit, which requires the department's consent.
+Double check that the captions are accurate, because a deaf student relies on them.
+Our substitute called in sick, so the vice principal will cover the homeroom.
+If the heating fails again, relocate the kindergarten to the library.
+Leave balances carry over only partly, and the rest is forfeited in January.
+The transcript still lists her maiden name, and she needs it corrected for a visa application.
+There aren't enough outlets in the seminar room for everyone's laptop.
+Once the background check clears, the volunteer can begin tutoring.
+Remind the interns that the dress code applies on field visits too.
+Tell the students plainly that plagiarism software scans every submission.
+I've asked payroll twice why the overtime never appeared on my stub.
+The copier jams whenever somebody loads the heavier card stock.
+Wait for the fire inspector's report before reopening the chemistry wing.
+Faculty complain that the booking system shows rooms as free when they're actually occupied.
+Attendance was taken on paper today because the tablets wouldn't connect.
+Should a student arrive late to the exam, the proctor decides whether to admit them.
+Graduation regalia has to be ordered weeks ahead, and the sizes run small.
+Let the cafeteria know how many vegetarian lunches the workshop needs.
+The intern's mentor is traveling, so pair her with someone else for the first week.
+Give the adjuncts the same access to the library databases that full time professors have.
+Hybrid meetings fall apart when the ceiling microphone doesn't pick up the back row.
+Parents were told about the field trip, but the permission slips never went home.
+Our onboarding checklist skips the part about setting up direct deposit.
+Archive last semester's course shells so the dashboard isn't cluttered.
+Who is responsible for unlocking the gym on Saturday mornings?
+Because the bell schedule changed, the buses now leave before the last period ends.
+Print extra copies of the answer sheet in case a few get spoiled.
+Some of the freshmen still can't log in, and their first assignment is due tomorrow.
+The sabbatical application needs a research plan and a letter from the chair.
+Find a quieter room for the oral exams, away from the construction noise.
+After the session, collect the feedback forms and tally the scores.
+Bereavement leave doesn't require documentation, though a note to the supervisor is appreciated.
+The desks in the testing room wobble, and students have complained more than once.
+Rather than cancel the lecture, ask whether a colleague could step in.
+You'll need the chair's approval before overloading a student beyond the credit limit.
+Under the new policy, sick days and vacation days are tracked in separate buckets.
+Librarians are offering a short tutorial on citing sources properly.
+That training is mandatory for anyone who handles student records.
+Honors students register earlier than everyone else, which fills the popular electives quickly.
+Shut the windows in the music room, because humidity warps the instruments.
+Not everybody received the meeting invite, since the mailing list is stale.
+Lab coats and goggles are required, and nobody gets in without closed shoes.
+The principal wants a seating chart that separates the chattiest kids.
+Did anyone tell the night class that the campus closes early for the holiday?
+Clean up the shared drive, where old rubrics and outdated handbooks confuse the newcomers.
+Her probation period ends soon, and the performance review hasn't been scheduled.
+Report cards go home in sealed envelopes, never loose in a backpack.
+Put a sign on the door saying the exam has moved downstairs.
+This quiz was graded automatically, and several correct answers were marked wrong.
+Mentors meet their trainees weekly during the probationary stretch.
+Hold the elevator for the delivery crew bringing the new lab benches.
+The dean's assistant guards his calendar fiercely, so ask well in advance.
+Every guest speaker gets a parking voucher and a bottle of water.
+Verify that the wheelchair ramp is clear before the ceremony starts.
+Workshops fill up fast, and the waitlist rarely moves.
+Unless the form is notarized, the registrar won't accept the name change.
+A fuse blew in the woodshop, and the saws are off limits until an electrician visits.
+See whether the auditorium's sound system can handle a panel with several microphones.
+Apprentices log their hours daily, and the foreman signs off each Friday.
+I'm behind on grading, so push my committee work to next week if possible.
+Teachers shouldn't have to buy their own printer paper.
+Swap the broken chair for a sturdy replacement from the storage room.
+Was the tuition waiver applied, or is she being billed the full amount?
+Seniors need a degree audit before they can apply to graduate.
+Those vending machines swallow coins, and the students are fed up.
+Assign the new teaching assistants a mailbox and a shared office.
+Technically the deadline passed, but the provost may grant leniency for medical reasons.
+Find out which rooms have a piano, since the choir director is asking.
+Custodians lock the building promptly, so evening seminars must end on time.
+Label the recycling bins so the science club stops mixing glass with paper.
+During finals, the library stays open late and the cafe serves free coffee.
+Explain to the trainee how to request time off through the portal.
+Quizzes are timed, and the clock doesn't stop if the browser crashes.
+Each cohort elects a representative who attends the curriculum meetings.
+Substitute pay differs depending on whether the assignment is short or long term.
+Snow closed the campus yesterday, and the missed labs have to be rescheduled.
+We ran out of chairs at the assembly, and some teachers stood along the wall.
+Notify the counselor whenever a pupil is absent several days in a row.
+Without a signed waiver, the student can't join the overnight excursion.
+Could you draft a friendly reminder about returning borrowed calculators?
+It took the help desk a week to restore my access after the migration.
+Ask the bookstore whether used copies are acceptable for the anatomy class.
+Doctoral candidates must submit their thesis title well before the defense.
+Our department secretary retires in June, and nobody knows the filing system like she does.
+Stack the folding tables against the wall once the science fair is over.
+Evaluations are anonymous, and instructors see them only after grades are posted.
+Then update the seating so the left handed desks are near the aisle.
+Curriculum changes need approval from the committee, the dean, and finally the provost.
+Sometimes the attendance scanner misses badges that are tucked inside a wallet.
+Thank the volunteers who stayed late to rearrange the furniture.
+Just a reminder that the staff lounge refrigerator gets emptied every Friday.
+Lecture capture failed, so there's no recording of yesterday's class.
+On rainy days the portable classrooms flood near the doorway.
+Advisors shouldn't promise a seat in a closed section without checking with the instructor.
+Okay, the roster looks right now, apart from a pair of duplicates near the bottom.
+Fix the typo in the handbook where it describes the grievance procedure.
+How long does the registrar usually take to process a change of major?
+Tenure files are confidential, and only the review panel may open them.
+Move slowly with the laboratory glassware, which is fragile and expensive.
+Nursing students complete clinical rotations at the hospital across the river.
+Any change to the exam timetable has to be announced in every lecture.
+Get the art teacher more shelving, because the pottery is stacked on the floor.
+Homework submitted through the portal is stamped automatically with the arrival time.
+Later this month the staff will vote on the proposed calendar.
+Bring a photo ID to the exam, or the invigilator will turn you away.
+Football practice conflicts with the tutoring session, and the coach refuses to budge.
+Summer classes are compressed, so missing even a single meeting hurts.
+Supervisors approve timesheets on Mondays, and late ones roll into the next cycle.
+Request a ladder and a couple of ceiling tiles from maintenance.
+Many adjuncts teach at several campuses and can't attend daytime meetings.
+Keep the recommendation letters sealed, as the scholarship board insists on that.
+Why wasn't the orientation agenda shared with the presenters beforehand?
+First aid kits in the workshop are overdue for restocking.
+Enrollment figures look healthy, although the evening program is shrinking.
+Playground duty rotates among the teachers, and the schedule is posted in the lounge.
+Count the returned textbooks and bill the families for any that are missing.
+Graduate assistants are limited in how much they may work during the semester.
