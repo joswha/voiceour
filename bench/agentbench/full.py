@@ -51,10 +51,12 @@ each frame with a margin; the start-up check and every reported KL keep the unto
 the CPU, over the whole vocabulary, because MPS has no CTC kernel. AdamW, linear warmup then linear decay, gradient
 norm clipping. A non-finite loss or gradient refuses.
 
-On MPS, `train` and `decode` cap the Metal allocator at 0.3 of the memory macOS recommends for it, with a soft limit at
-0.2, unless PYTORCH_MPS_HIGH_WATERMARK_RATIO or PYTORCH_MPS_LOW_WATERMARK_RATIO is set, and free its idle buffers
-after every clip and batch. Clips and batches come in thousands of shapes and PyTorch pools each one: without both
-measures one decode of 4,000 clips took over 100 GB and stopped the machine.
+On MPS, `train` and `decode` hold memory in three ways. They cap the Metal allocator at 0.3 of the memory macOS
+recommends for it, with a soft limit at 0.2, unless PYTORCH_MPS_HIGH_WATERMARK_RATIO or PYTORCH_MPS_LOW_WATERMARK_RATIO
+is set. They free its idle buffers after every clip and batch. And they pad every clip and batch behind its mask to a
+multiple of FRAME_STEP final frames: the backend compiles and keeps a graph for every tensor shape, 8 MB a length
+for four blocks and outside every limit, and clips come in thousands of lengths. Unrounded, one decode of 4,000
+clips took over 100 GB and stopped the machine. The start-up recheck alone runs its few clips unpadded.
 
 Batches are cut once from each kind's clips sorted by cached frame count, so a batch pads little. An epoch shuffles
 the order of the technical batches by seed and epoch; the replay batches are taken in turn, across epochs, in an
@@ -138,6 +140,7 @@ BATCH_TOLERANCE = 1e-3
 COMPARE_BYTES = 1 << 26
 PROGRESS_STEPS, PROGRESS_CLIPS = 50, 500  # between progress lines while training and while caching
 METAL_SHARES = (0.2, 0.3)  # the Metal allocator's soft and hard limits, of the memory macOS recommends for it
+FRAME_STEP = 16  # final-rate frames to whose multiple a clip or batch is padded on MPS
 CHECK_CLIPS = 8  # technical clips recomputed from their audio at every start
 CACHE_VERSION = 1  # of how cached tensors are computed: a change here leaves every older disk entry unread
 CACHE_TOLERANCE = 1e-2  # largest relative difference allowed between a cached block input and its recomputation
@@ -481,48 +484,83 @@ def blocks(encoder, state, mask, first, last):
     return state, mask
 
 
-def block_input(encoder, features, first):
-    """One unpadded clip's state entering block `first`, as the Hugging Face forward computes it."""
-    state = encoder.input_linear(features)
-    return blocks(encoder, state, real(state), 0, first)[0]
+def stride(encoder, first, device):
+    """Frames, at the rate entering block `first`, to whose multiple a clip or batch on `device` is padded.
+
+    A multiple of it leaves the last block as a multiple of FRAME_STEP frames. The CPU keeps nothing per shape, so
+    there the stride is 1: no padding beyond a batch's longest clip.
+    """
+    if str(device) != "mps":
+        return 1
+    return FRAME_STEP << sum(layer >= first for layer in encoder.config.subsample_layers)
 
 
-def clip_hidden(encoder, state, first, device):
-    """One unpadded clip's final hidden state from its cached block-`first` input."""
-    import torch
+def widen(batch, step, frames=0):
+    """A (B, T, H) batch zero-padded along T to a multiple of `step` frames, and to `frames` if that is more.
 
-    state = state.to(device, torch.float32)
-    return blocks(encoder, state, real(state), first, len(encoder.layers))[0]
-
-
-def collate(states, device):
-    """The zero-padded F32 (B, T, H) batch of per-clip (1, t, H) states on `device`, and its (B, T) mask of real frames.
-
-    States cached as F16 cross to the device at that size and widen there.
+    It pads on the CPU and returns to the batch's device: on MPS even a padding compiles a graph per shape.
     """
     import torch
 
-    frames = torch.tensor([state.shape[1] for state in states], device=device)
-    batch = torch.nn.utils.rnn.pad_sequence([state[0] for state in states], batch_first=True)
-    return batch.to(device, torch.float32), torch.arange(batch.shape[1], device=device)[None, :] < frames[:, None]
+    spare = max(-batch.shape[1] % step, frames - batch.shape[1])
+    return torch.nn.functional.pad(batch.cpu(), (0, 0, 0, spare)).to(batch.device) if spare > 0 else batch
+
+
+def block_input(encoder, features, first, step=1):
+    """One clip's state entering block `first`, as the Hugging Face forward computes it.
+
+    A `step` above 1 first pads the clip to a multiple of that many frames behind a mask, which moves its real
+    frames by rounding error only.
+    """
+    import torch
+
+    state = encoder.input_linear(widen(features, step))
+    mask = torch.arange(state.shape[1], device=state.device)[None, :] < features.shape[1]
+    state, mask = blocks(encoder, state, mask, 0, first)
+    return state[:, : int(mask.sum())]
+
+
+def clip_hidden(encoder, state, first, device, step=1):
+    """One clip's final hidden state from its cached block-`first` input, padded to `step` as `block_input` pads."""
+    import torch
+
+    frames = state.shape[1]
+    state = widen(state, step).to(device, torch.float32)
+    mask = torch.arange(state.shape[1], device=device)[None, :] < frames
+    hidden, mask = blocks(encoder, state, mask, first, len(encoder.layers))
+    return hidden[:, : int(mask.sum())]
+
+
+def collate(states, device, step=1, frames=0):
+    """The zero-padded F32 (B, T, H) batch of per-clip (1, t, H) states on `device`, and its (B, T) mask of real frames.
+
+    T is the longest clip's length rounded up to a multiple of `step`, or `frames` if that is more. States cached as
+    F16 cross to the device at that size and widen there.
+    """
+    import torch
+
+    counts = torch.tensor([state.shape[1] for state in states], device=device)
+    batch = widen(torch.nn.utils.rnn.pad_sequence([state[0] for state in states], batch_first=True), step, frames)
+    return batch.to(device, torch.float32), torch.arange(batch.shape[1], device=device)[None, :] < counts[:, None]
 
 
 def posteriors(encoder, states, first, device):
     """Log-probabilities (B, T, V) and the frame mask of a padded batch of cached block-`first` inputs."""
-    batch, mask = collate(states, device)
+    batch, mask = collate(states, device, stride(encoder, first, device))
     hidden, mask = blocks(encoder, batch, mask, first, len(encoder.layers))
     return encoder.out(hidden).log_softmax(-1), mask
 
 
-def base_posteriors(base_head, hidden, device, temperature=1.0):
+def base_posteriors(base_head, hidden, device, temperature=1.0, frames=0):
     """The untouched model's log-probabilities for a padded batch of its cached final hidden states.
 
-    A `temperature` below 1 sharpens them: the logits are divided by it before the softmax.
+    A `temperature` below 1 sharpens them: the logits are divided by it before the softmax. `frames` pads the batch
+    to the length of the posteriors it is compared with.
     """
     import torch
 
     with torch.no_grad():
-        return (base_head(collate(hidden, device)[0]) / temperature).log_softmax(-1)
+        return (base_head(collate(hidden, device, frames=frames)[0]) / temperature).log_softmax(-1)
 
 
 def ctc_sums(log_probs, frames, targets, blank):
@@ -557,7 +595,7 @@ def replay_kl(encoder, base_head, clips, first, device, temperature=1.0):
     `temperature` sharpens the base side as `base_posteriors` tells.
     """
     log_probs, mask = posteriors(encoder, [state for state, _, _ in clips], first, device)
-    base = base_posteriors(base_head, [hidden for _, hidden, _ in clips], device, temperature)
+    base = base_posteriors(base_head, [hidden for _, hidden, _ in clips], device, temperature, log_probs.shape[1])
     return kl_sums(log_probs, mask, base).cpu()
 
 
@@ -825,9 +863,10 @@ def clip_tensors(encoder, features, first, kind, with_hidden, device, slot=None)
         tensors = cache_read(path, key, wanted)
     hit = tensors is not None and len(tensors) == 1 + with_hidden
     if tensors is None:
-        tensors = {"state": block_input(encoder, features(), first).to("cpu", kind)}
+        tensors = {"state": block_input(encoder, features(), first, stride(encoder, 0, device)).to("cpu", kind)}
     if with_hidden and "hidden" not in tensors:
-        tensors["hidden"] = clip_hidden(encoder, tensors["state"], first, device).cpu()
+        tensors["hidden"] = clip_hidden(
+            encoder, tensors["state"], first, device, stride(encoder, first, device)).cpu()
     if slot and not hit:
         cache_write(path, key, tensors)
     return tensors, hit
@@ -1119,10 +1158,14 @@ def decode_rows(lines):
     return rows
 
 
-def greedy_paths(encoder, states, blank, device):
-    """Each clip's collapsed greedy CTC path, from one padded batch of the clips' block-0 inputs."""
-    batch, mask = collate(states, device)
-    hidden, mask = blocks(encoder, batch.to(encoder.out.weight.dtype), mask, 0, len(encoder.layers))
+def greedy_paths(encoder, states, blank, device, features=False):
+    """Each clip's collapsed greedy CTC path, from one padded batch of the clips' block-0 inputs.
+
+    With `features` the clips come as input features instead, and the input projection runs on the padded batch.
+    """
+    batch, mask = collate(states, device, stride(encoder, 0, device))
+    batch = batch.to(encoder.out.weight.dtype)
+    hidden, mask = blocks(encoder, encoder.input_linear(batch) if features else batch, mask, 0, len(encoder.layers))
     labels, frames = encoder.out(hidden).argmax(-1).tolist(), mask.sum(1).tolist()
     return [collapse(path[:count], blank) for path, count in zip(labels, frames, strict=True)]
 
@@ -1152,9 +1195,8 @@ def decode(args):
                     samples = read_clip(rows[i])
                 except (wave.Error, EOFError, ValueError) as error:
                     raise Refused(f"row {rows[i]['id']!r}: audio: {error}") from None
-                features = clip_features(processor, samples, device).to(encoder.out.weight.dtype)
-                states.append(encoder.input_linear(features))
-            for i, path in zip(indices, greedy_paths(encoder, states, blank, device), strict=True):
+                states.append(clip_features(processor, samples, "cpu"))
+            for i, path in zip(indices, greedy_paths(encoder, states, blank, device, True), strict=True):
                 texts[i] = text(path)
             release(device)
     args.output.parent.mkdir(parents=True, exist_ok=True)

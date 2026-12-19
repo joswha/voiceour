@@ -482,10 +482,13 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   an audio digest with one refuses. `decode` writes the floating-point model's greedy text, for
   exploration. `export` writes a Q8_0 GGUF that differs from the pin only in the trained tensors;
   only that file is measured natively.
-- **Memory.** On MPS `full.py` caps the Metal allocator at 0.3 of the memory macOS recommends and
-  frees idle buffers after every clip and batch. PyTorch pools buffers per tensor shape and allows
-  1.7 times that memory: one uncapped decode of 4,000 clips took over 100 GB and stopped the host.
-  Run one such job at a time.
+- **Memory.** On MPS `full.py` pads every clip and batch behind its mask to a multiple of 16 final
+  frames, caps the Metal allocator at 0.3 of the memory macOS recommends and frees idle buffers
+  after every clip and batch. PyTorch's Metal backend keeps a compiled graph per tensor shape,
+  8 MB a clip length for four blocks and outside every allocator limit: unpadded, one decode of
+  4,000 clips took over 100 GB and stopped the host. Padding changes no real frame: on the real
+  model the padded and unpadded states of twelve clips were equal bit for bit. Run one such job at
+  a time.
 
 ## Adding a tier
 

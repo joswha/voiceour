@@ -159,7 +159,29 @@ def test_a_padded_batch_decodes_every_clip_as_it_decodes_alone(torch, model, hal
     states = [encoder.input_linear(clip.to(encoder.out.weight.dtype)) for clip in features]
     alone = [full.greedy_paths(encoder, [state], 0, "cpu")[0] for state in states]
     assert full.greedy_paths(encoder, states, 0, "cpu") == alone and all(alone)
+    assert full.greedy_paths(encoder, features, 0, "cpu", True) == alone
     assert half or alone == whole
+
+
+@pytest.mark.parametrize("first", [0, 1, 2, 3])
+def test_a_clip_padded_to_a_stride_keeps_the_frames_it_has_alone(torch, model, first):
+    encoder = model.encoder
+    for clip in clips(torch, (37, 9, 22, 16)):
+        alone = full.block_input(encoder, clip, first)
+        padded = full.block_input(encoder, clip, first, 16)
+        assert padded.shape == alone.shape and torch.allclose(padded, alone, atol=1e-4)
+        hidden = full.clip_hidden(encoder, alone, first, "cpu")
+        again = full.clip_hidden(encoder, alone, first, "cpu", 8)
+        assert again.shape == hidden.shape and torch.allclose(again, hidden, atol=1e-4)
+
+
+def test_a_batch_grows_to_a_multiple_of_the_stride_behind_its_mask(torch, model):
+    states = [torch.ones(1, n, 3) for n in (5, 2)]
+    batch, mask = full.collate(states, "cpu", 4)
+    assert batch.shape == (2, 8, 3) and mask.sum(1).tolist() == [5, 2] and batch[~mask].abs().sum() == 0
+    assert full.collate(states, "cpu")[0].shape == (2, 5, 3) and full.collate(states, "cpu", 4, 9)[0].shape[1] == 9
+    assert full.stride(model.encoder, 0, "cpu") == full.stride(model.encoder, 2, "cpu") == 1
+    assert full.stride(model.encoder, 0, "mps") == 4 * full.stride(model.encoder, 2, "mps") == 4 * full.FRAME_STEP
 
 
 def test_a_disk_entry_is_reused_only_for_its_key_its_frames_and_its_bytes(torch, model, tmp_path):
