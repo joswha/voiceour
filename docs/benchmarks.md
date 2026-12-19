@@ -566,7 +566,11 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   pass is the timed one. `score` reads completed files, writes no row text and refuses a candidate's
   `sealed` output without `--sealed`; with it, it also writes the gate decision. `explore` lists each
   run folder's floating-point scores on `dev`, the general reference and the technical cohorts, and
-  the configurations that left no text to score, by their note.
+  the configurations that left no text to score, by their note. `score` also scores the renderer's
+  text on general speech and on the non-speech controls. Its decision follows the protocol's wording
+  for general speech and reports the not-inferior reading beside it. `wave7.py` holds two conditions
+  of the W7 protocol that this decision does not check, as functions that no command calls yet: the
+  size of the recognizer and the language model, and the interval of `sealed` against `dev`.
 
 ## Adding a tier
 
