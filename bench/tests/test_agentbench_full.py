@@ -2,6 +2,7 @@
 import argparse
 import copy
 import sys
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agentbench"))
 import full  # noqa: E402
-from train import Refused, ctc_nll  # noqa: E402
+from train import HEAD_BIAS, HEAD_WEIGHT, Refused, ctc_nll  # noqa: E402
 
 K_PROJ, V_PROJ = (f"encoder.layers.0.self_attn.{name}_proj.weight" for name in "kv")
 FF_WEIGHT, FF_BIAS = (f"encoder.layers.0.feed_forward2.linear1.{name}" for name in ("weight", "bias"))
@@ -22,6 +23,8 @@ SETTINGS = {"cached_block": 2, "blank": 0, "epochs": 3, "batch": 2, "replay_batc
 TOKENIZER = {"added_tokens": [{"id": 0, "special": True}, {"id": 1, "special": True}],
              "model": {"vocab": {"<unk>": 0, "<|nospeech|>": 1, "▁git": 2, "hub": 3, "<0xC3>": 4, "<0xA9>": 5, "▁": 6,
                                  ".": 7}}}
+VOCAB = {"<unk>": 0, "<|nospeech|>": 1, "a": 2, "b": 3, "▁que": 4, "A": 5, "B": 6, "▁Q": 7}
+PAIRS = [(20, 3), (21, 5)]  # the toy model's tokens 20 and 21 start from 3 and 5
 
 
 def test_block_ranges_end_at_the_last_block():
@@ -98,6 +101,28 @@ def test_the_metal_allocator_is_bounded_below_the_machine_unless_the_caller_boun
         chosen = {f"PYTORCH_MPS_{name}_WATERMARK_RATIO": "1.2"}
         full.bound_metal(chosen)
         assert chosen == {f"PYTORCH_MPS_{name}_WATERMARK_RATIO": "1.2"}
+
+
+def test_a_head_rows_map_pairs_each_target_with_its_source_by_id():
+    assert full.head_rows('{"▁Q": "▁que", "A": "a", "B": "a"}', VOCAB, {0, 1}) == [(5, 2), (6, 2), (7, 4)]
+
+
+@pytest.mark.parametrize("text,message", [
+    ('{"A": "c"}', "no token 'c'"),
+    ('{"C": "a"}', "no token 'C'"),
+    ('{"A": "<|nospeech|>"}', "special"),
+    ('{"<unk>": "a"}', "special"),
+    ('{"A": "a", "A": "b"}', "twice"),
+    ('{"A": "a", "B": "A"}', "both a target and a source"),
+    ('{"A": "A"}', "both a target and a source"),
+    ('[["A", "a"]]', "JSON object"),
+    ('{"A": 2}', "JSON object"),
+    ("{}", "JSON object"),
+    ('{"A": ', "not JSON"),
+])
+def test_a_head_rows_map_refuses_tokens_it_cannot_copy(text, message):
+    with pytest.raises(Refused, match=message):
+        full.head_rows(text, VOCAB, {0, 1})
 
 
 @pytest.mark.parametrize("steps", [1, 2, 9, 128])
@@ -281,29 +306,42 @@ def test_a_replay_temperature_below_one_sharpens_the_base_posterior(torch, model
     assert torch.allclose(sharp.exp().sum(-1), torch.ones(sharp.shape[:2]), atol=1e-5)
 
 
-def test_a_resumed_run_ends_where_an_uninterrupted_one_does(torch, model, tmp_path, monkeypatch):
-    targets, features = [[3, 3, 7, 3], [5], [9, 2]], clips(torch, (40, 13, 21, 30, 17))
-    states = [full.block_input(model.encoder, clip, 2) for clip in features]
+def cached(torch, model, first=2):
+    """Three technical and two replay clips of the toy model, cached at block `first`; two targets hold a token of
+    PAIRS."""
+    targets, features = [[3, 20, 7, 3], [21], [9, 2]], clips(torch, (40, 13, 21, 30, 17))
+    states = [full.block_input(model.encoder, clip, first) for clip in features]
     technical = [(ids, state, {}) for ids, state in zip(targets, states[:3], strict=True)]
-    replay = [(state, full.blocks(model.encoder, state, full.real(state), 2, 4)[0], {}) for state in states[3:]]
+    replay = [(state, full.blocks(model.encoder, state, full.real(state), first, 4)[0], {}) for state in states[3:]]
+    return technical, replay
 
-    def train(state_path, settings=SETTINGS):
-        encoder = copy.deepcopy(model.encoder)
-        parameters = {name: value.requires_grad_(True) for name, value in encoder.named_parameters()
-                      if full.trains(f"encoder.{name}", 2, False, False)}
-        return full.fit(encoder, encoder.out, parameters, technical, replay, settings, state_path, "cpu"), encoder
 
-    epochs, straight = train(tmp_path / "straight.pt")
+def train(model, clips, state_path, pairs=(), settings=SETTINGS):
+    """`full.fit` on a copy of the toy encoder: the blocks from the cached one on and, of the projection, the targets
+    of `pairs`."""
+    encoder = copy.deepcopy(model.encoder)
+    full.twin(encoder, pairs, -6.0)
+    parameters = {name: value.requires_grad_(True) for name, value in encoder.named_parameters()
+                  if full.trains(f"encoder.{name}", settings["cached_block"], bool(pairs), False)}
+    for name in ("out.weight", "out.bias") if pairs else ():
+        full.only_rows(parameters[name], [target for target, _ in pairs])
+    return full.fit(encoder, model.encoder.out, parameters, *clips, settings, state_path, "cpu"), encoder
+
+
+@pytest.mark.parametrize("pairs", [(), PAIRS])
+def test_a_resumed_run_ends_where_an_uninterrupted_one_does(torch, model, tmp_path, monkeypatch, pairs):
+    clips = cached(torch, model)
+    epochs, straight = train(model, clips, tmp_path / "straight.pt", pairs)
     assert epochs[-1]["ctc_per_token"] < epochs[0]["ctc_per_token"]
 
     plan = full.epoch_plan
     monkeypatch.setattr(full, "epoch_plan", lambda epoch, *rest: plan(epoch, *rest) if epoch < 2 else 1 / 0)
     with pytest.raises(ZeroDivisionError):
-        train(tmp_path / "killed.pt")
+        train(model, clips, tmp_path / "killed.pt", pairs)
     monkeypatch.undo()
     with pytest.raises(Refused, match="other settings"):
-        train(tmp_path / "killed.pt", {**SETTINGS, "lr": 0.02})
-    resumed_epochs, resumed = train(tmp_path / "killed.pt")
+        train(model, clips, tmp_path / "killed.pt", pairs, {**SETTINGS, "lr": 0.02})
+    resumed_epochs, resumed = train(model, clips, tmp_path / "killed.pt", pairs)
     assert [epoch["ctc_per_token"] for epoch in resumed_epochs] == [epoch["ctc_per_token"] for epoch in epochs]
     for value, expected in zip(resumed.parameters(), straight.parameters(), strict=True):
         assert torch.equal(value, expected)
@@ -311,28 +349,96 @@ def test_a_resumed_run_ends_where_an_uninterrupted_one_does(torch, model, tmp_pa
     assert torch.equal(straight.layers[1].norm_out.weight, model.encoder.layers[1].norm_out.weight)
 
 
+def projection(encoder):
+    """The encoder's tied projection, its bias and its bypass as arrays under IBM's names."""
+    return {HEAD_WEIGHT: encoder.out.weight.detach().numpy(), HEAD_BIAS: encoder.out.bias.detach().numpy(),
+            full.BYPASS: encoder.out_mid.weight.detach().numpy()}
+
+
+@pytest.mark.parametrize("first", [2, 3])  # the cache before the self-conditioning, as a run has it, and after: late
+def test_head_rows_train_and_every_other_row_keeps_its_bytes(torch, model, tmp_path, first):
+    clips = cached(torch, model, first)
+    _, encoder = train(model, clips, tmp_path / "state.pt", PAIRS, {**SETTINGS, "cached_block": first})
+    counts = Counter(token for ids, _, _ in clips[0] for token in ids)
+    names = {token: f"t{token}" for token in range(24)}
+    trained, base = projection(encoder), projection(model.encoder)
+    report = full.head_report(PAIRS, trained, base, counts, names)
+    assert report["map"] == {"t20": "t3", "t21": "t5"} and all(report["check"].values())
+    assert [row["occurrences"] for row in report["rows"]] == [1, 1]
+    for row in report["rows"]:  # the row left its source's and the bias its start, 6 under its source's
+        assert row["drift_from_source"]["l2"] > 1e-3 and abs(row["bias_minus_source"] + 6) > 1e-3
+    assert not torch.equal(encoder.layers[3].norm_out.weight, model.encoder.layers[3].norm_out.weight)
+
+    for name, check in ((HEAD_WEIGHT, "unmapped_weight_rows_identical"), (HEAD_BIAS, "unmapped_bias_entries_identical"),
+                        (full.BYPASS, "unmapped_bypass_columns_identical")):
+        moved = {**trained, name: trained[name].copy()}
+        moved[name].T[7] += 1  # a token outside the map: its row, its bias entry, its bypass column
+        failed = [key for key, kept in full.head_report(PAIRS, moved, base, counts, names)["check"].items() if not kept]
+        assert failed == [check]
+
+
+def test_a_twin_starts_under_its_source_and_leaves_the_base_nearly_as_it_was(torch, model):
+    base, targets = model.encoder, [20, 21]
+    base.out.bias.copy_(torch.linspace(-1, 1, 24))  # the toy's biases start at zero, which hides a copy
+    base.out.bias[targets] = -30.0  # untrained tokens, as IBM's are: no probability and a null bypass column
+    base.out_mid.weight[:, targets] = 0.0
+    features = clips(torch, (37, 9, 22))
+    paths = full.greedy_paths(base, features, 0, "cpu", True)
+    sources = sorted({token for path in paths for token in path})[:2]  # two tokens the base writes
+    states = [full.block_input(base, clip, 2) for clip in features]  # just before the self-conditioning
+    replay = [(state, full.clip_hidden(base, state, 2, "cpu"), {}) for state in states]
+    leak = {}
+    for offset in (0.0, -6.0):
+        twin = copy.deepcopy(base)
+        full.twin(twin, list(zip(targets, sources, strict=True)), offset)
+        for state in states:
+            logits = twin.out(full.clip_hidden(twin, state, 2, "cpu"))
+            assert torch.allclose(logits[..., targets], logits[..., sources] + offset, atol=1e-4)
+            shared = twin.out(state).softmax(-1)  # the bypass reads the pair's summed probability
+            summed = shared.clone()
+            summed[..., sources] += summed[..., targets]
+            summed[..., targets] = 0
+            assert torch.allclose(twin.out_mid(shared), base.out_mid(summed), atol=1e-5)
+        leak[offset] = sum(full.replay_losses(twin, base.out, replay, SETTINGS, "cpu"))
+    assert full.greedy_paths(twin, features, 0, "cpu", True) == paths
+    assert 0 < leak[-6.0] < leak[0.0] / 50
+
+
+def write_gguf(path, tensors):
+    """A GGUF at `path` of `tensors`: by GGUF name, a value and the name of the type that stores it."""
+    gguf = pytest.importorskip("gguf")
+    writer = gguf.GGUFWriter(path, "granite_speech5_ctc")
+    writer.add_uint32("stt.frontend.win_length", 8)
+    for name, (value, kind) in tensors.items():
+        kind = gguf.GGMLQuantizationType[kind]
+        writer.add_tensor(name, gguf.quants.quantize(value, kind), raw_dtype=kind)
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_tensors_to_file()
+    writer.close()
+
+
+def read_gguf(path):
+    from gguf import GGUFReader
+
+    return {tensor.name: tensor for tensor in GGUFReader(path).tensors}
+
+
 @pytest.fixture
 def base(tmp_path):
     """A small GGUF laid out as the stock file is, and the weights it encodes under IBM's names."""
-    gguf = pytest.importorskip("gguf")
     random = np.random.default_rng(0)
     weights = {FF_WEIGHT: random.standard_normal((4, 64), dtype=np.float32),
                FF_BIAS: random.standard_normal(4, dtype=np.float32),
                K_PROJ: random.standard_normal((2, 32), dtype=np.float32),
                V_PROJ: random.standard_normal((2, 32), dtype=np.float32)}
-    path = tmp_path / "base.gguf"
-    writer = gguf.GGUFWriter(path, "granite_speech5_ctc")
-    writer.add_uint32("stt.frontend.win_length", 8)
+    tensors = {}
     for name, kind in LAYOUT.items():
         names = full.sources(name)
         value = np.concatenate([weights[source] for source in names]) if names else np.hanning(8).astype(np.float32)
-        writer.add_tensor(name, gguf.quants.quantize(value, gguf.GGMLQuantizationType[kind]),
-                          raw_dtype=gguf.GGMLQuantizationType[kind])
-    writer.write_header_to_file()
-    writer.write_kv_data_to_file()
-    writer.write_tensors_to_file()
-    writer.close()
-    return path, weights
+        tensors[name] = value, kind
+    write_gguf(tmp_path / "base.gguf", tensors)
+    return tmp_path / "base.gguf", weights
 
 
 def test_unchanged_weights_export_the_base_byte_for_byte(base, tmp_path):
@@ -345,7 +451,6 @@ def test_unchanged_weights_export_the_base_byte_for_byte(base, tmp_path):
 
 
 def test_export_rewrites_exactly_the_tensors_whose_encoding_changed(base, tmp_path):
-    from gguf import GGUFReader
     from gguf.quants import dequantize
 
     path, weights = base
@@ -357,7 +462,7 @@ def test_export_rewrites_exactly_the_tensors_whose_encoding_changed(base, tmp_pa
     assert not list(tmp_path.glob("*.part"))
 
     stock, written = path.read_bytes(), out.read_bytes()
-    tensors = {tensor.name: tensor for tensor in GGUFReader(out).tensors}
+    tensors = read_gguf(out)
     spans = sorted((tensors[name].data_offset, tensors[name].data_offset + tensors[name].n_bytes) for name in changed)
     assert len(written) == len(stock)
     kept = [0, *(edge for span in spans for edge in span), len(stock)]
@@ -384,3 +489,39 @@ def test_export_refuses_weights_the_base_cannot_hold_and_writes_nothing(base, tm
     with pytest.raises(Refused, match=message):
         full.export(base[0], change, tmp_path / "candidate.gguf")
     assert sorted(path.name for path in tmp_path.iterdir()) == ["base.gguf"]
+
+
+def test_a_head_rows_export_keeps_unmapped_rows_and_tells_what_a_copied_column_moved(tmp_path):
+    random = np.random.default_rng(1)
+    weights = {HEAD_WEIGHT: random.standard_normal((64, 32), dtype=np.float32),
+               HEAD_BIAS: random.standard_normal(64, dtype=np.float32),
+               full.BYPASS: random.standard_normal((32, 64), dtype=np.float32)}
+    weights[full.BYPASS][:, 32:] *= 0.05  # tokens 32-63 are untrained: their bypass columns are small
+    path, targets, sources = tmp_path / "base.gguf", [40, 41], [3, 5]
+    write_gguf(path, {"enc.ctc_proj.weight": (weights[HEAD_WEIGHT], "Q8_0"),
+                      "enc.ctc_proj.bias": (weights[HEAD_BIAS], "F32"),
+                      "enc.ctc_bypass.weight": (weights[full.BYPASS], "Q8_0")})
+    trained = {name: value.copy() for name, value in weights.items()}
+    trained[HEAD_WEIGHT][targets] = weights[HEAD_WEIGHT][sources] + np.float32(0.1)
+    trained[HEAD_BIAS][targets] = weights[HEAD_BIAS][sources] - np.float32(0.1)
+    trained[full.BYPASS][:, targets] = weights[full.BYPASS][:, sources]
+
+    full.export(path, trained, tmp_path / "candidate.gguf")
+    proof = full.projection_proof(read_gguf(path), read_gguf(tmp_path / "candidate.gguf"), targets)
+    bypass = proof.pop("bypass")
+    assert proof == {"unmapped_weight_rows_identical": True, "changed_weight_rows": 2,
+                     "unmapped_bias_entries_identical": True, "changed_bias_entries": 2}
+    largest = bypass.pop("max_abs_change_of_an_unmapped_column")
+    assert bypass == {"blocks": 64, "blocks_with_a_mapped_column": 32, "changed_blocks": 32,
+                      "changed_blocks_without_a_mapped_column": 0, "rescaled_blocks": 32}
+    steps = [np.abs(values[full.BYPASS][:, 32:]).max() / 127 for values in (weights, trained)]
+    assert steps[0] / 2 < largest <= 0.51 * sum(steps)  # the block's other 30 columns are rounded anew, more coarsely
+
+    trained[HEAD_WEIGHT][7] *= 2
+    trained[HEAD_BIAS][9] += 1
+    trained[full.BYPASS][:, 9] += 1
+    full.export(path, trained, tmp_path / "leaked.gguf")
+    proof = full.projection_proof(read_gguf(path), read_gguf(tmp_path / "leaked.gguf"), targets)
+    assert not proof["unmapped_weight_rows_identical"] and not proof["unmapped_bias_entries_identical"]
+    assert proof["changed_weight_rows"] == proof["changed_bias_entries"] == 3
+    assert proof["bypass"]["changed_blocks_without_a_mapped_column"] == 32

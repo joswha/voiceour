@@ -504,6 +504,15 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   an audio digest with one refuses. `decode` writes the floating-point model's greedy text, for
   exploration. `export` writes a Q8_0 GGUF that differs from the pin only in the trained tensors;
   only that file is measured natively.
+- **Untrained tokens.** IBM's checkpoint never trained about 3,300 of the 16,384 rows of the tied
+  CTC projection. Among them is every capital letter that continues a word, except `C`, and the
+  spelled `Q`. So the recognizer cannot write `API`, `MongoDB` or `GitHub`, whatever its blocks
+  learn: 20% to 89% of the target terms of each technical cohort need such a token, 76 of 85 in
+  the speakers cohort. `train --head-rows bench/agentbench/head_rows.json` starts each of those 26
+  rows from its lowercase twin, `--head-rows-bias` below it, and trains only them; every other row
+  keeps IBM's bytes, and `export` proves it. The projection also feeds the self-conditioning after
+  block 8, so the default caches at block 8; `--head-rows-late` keeps the block-K cache and is an
+  approximation.
 - **Memory.** On MPS `full.py` pads every clip and batch behind its mask to a multiple of 16 final
   frames, caps the Metal allocator at 0.3 of the memory macOS recommends and frees idle buffers
   after every clip and batch. PyTorch's Metal backend keeps a compiled graph per tensor shape,

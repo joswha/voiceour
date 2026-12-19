@@ -3,9 +3,10 @@
 
     $ENV python bench/agentbench/full.py map [--base-gguf PINNED.gguf] [--table TABLE.jsonl]
     $ENV python bench/agentbench/full.py train --technical FILE... --replay FILE --held-out FILE... --blocks K-15
-        --epochs N --lr X --batch B --device cpu|mps --out NEW_DIR [--head] [--self-conditioning] [--replay-batch 2]
-        [--kl-weight 0.2] [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1]
-        [--seed 20261218] [--threads 4] [--no-bucket] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
+        --epochs N --lr X --batch B --device cpu|mps --out NEW_DIR [--head | --head-rows MAP.json
+        [--head-rows-bias -6] [--head-rows-late]] [--self-conditioning] [--replay-batch 2] [--kl-weight 0.2]
+        [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1] [--seed 20261218]
+        [--threads 4] [--no-bucket] [--half-cache] [--cache-dir DIR] [--progress 50] [--resume]
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
         [--device cpu|mps] [--batch 8] [--threads 4] [--half]
@@ -28,6 +29,28 @@ whose audio is held out or sits in both roles refuses. Clips and CTC targets are
 eval mode, so batch-norm statistics never move, and frozen except every parameter of blocks K-15 (0-based), with
 `--head` the tied CTC projection `encoder.out` and with `--self-conditioning` the bypass `encoder.out_mid`. Both act
 between blocks 7 and 8, so training either caches no later than block 8's input.
+
+`--head-rows MAP.json` trains single rows of that projection instead of all of it. IBM's training never moved some
+3,300 of its 16,384 rows, among them every capital letter that continues a word but `C`: whatever the upper blocks
+learn, the model cannot write `API`. MAP is an object from such a token to the token it starts from, both as the
+vocabulary spells them; `head_rows.json` maps those 25 capitals to their lowercase letters and `▁Q` to `▁que`. After
+the start-up checks, which see the untouched model, each target takes its source's row of `encoder.out.weight`, its
+column of `encoder.out_mid.weight` and its entry of `encoder.out.bias` plus `--head-rows-bias`, -6 unless given. A
+target so starts with exp(-6) of its source's probability. With an equal bias it would take half, in the final
+posterior and in the one the self-conditioning reads, and move the base on every frame where a source has mass. The
+record holds what the edit still moves: the replay KL per frame after it and before any step. Then the blocks train
+and, of the projection, only the targets' rows and bias entries: every other row's gradient is set to zero, and the
+run refuses unless those rows, and the bypass outside the copied columns, end with IBM's bytes. The replay's base
+posterior stays the untouched projection's. The option excludes `--head`, `--self-conditioning` and weight decay,
+which would move every row.
+
+The projection also feeds the self-conditioning, so a head-rows run is `exact` by default: the cached block is 8 at
+the latest, as with `--head`, and the rows learn from both uses. `--head-rows-late`, for K above 8, is the `late`
+mode: the cache stays at block K, where a run without head rows has it and can share it on disk, and a step runs
+blocks K-15 instead of 8-15. It is an approximation. The rows learn from the final projection alone, and the
+self-conditioning is held as the untouched model's while training, although the trained rows and the copied columns
+act there once the run is decoded or exported. A late run's losses, the KL after the edit included, are that
+approximation's. The record's `head_rows.mode` names the mode.
 
 Each clip's input to the first block a trained tensor can reach is cached once, in RAM, from an unpadded single-clip
 forward. From block 2 on the cache takes 184 MB per hour of audio, or 92 MB with `--half-cache`, which holds it as F16
@@ -66,18 +89,22 @@ decoded. `state.pt` holds the tensors, optimizer and losses after every epoch un
 recomputes the caches and continues from it under the same settings and inputs. On the CPU the algorithms are
 deterministic.
 
-NEW_DIR, new or empty unless resumed, receives `weights.safetensors` (the trained F32 tensors under IBM's names),
-`rows.jsonl` (each train row's status and losses) and, last, `record.json`: inputs, digests, settings, losses per
-epoch, drift per tensor and the loss with every trained matrix rounded as Q8_0 stores it. Only `record.json` marks a
-complete run.
+NEW_DIR, new or empty unless resumed, receives `weights.safetensors` (the trained F32 tensors under IBM's names, and
+a head-rows run's copied bypass), `rows.jsonl` (each train row's status and losses) and, last, `record.json`: inputs,
+digests, settings, losses per epoch, drift per tensor and the loss with every trained matrix rounded as Q8_0 stores
+it. A head-rows run's record also holds the map, how often each target occurs in the technical targets and how far
+its row ended from its source's. Only `record.json` marks a complete run.
 
 `export` writes DIR/candidate.gguf, a byte copy of the pin in which exactly the tensors whose encoding changed are
 rewritten in place, and DIR/export.json. It refuses unless encoding IBM's own values of those tensors reproduces the
 pin, and unless the file read back holds each new encoding and the pin's bytes everywhere else. Unchanged weights
-give the pin byte for byte.
+give the pin byte for byte. For a head-rows run it also proves, from the file read back, that every projection row
+and bias entry outside the map holds the pin's bytes. The bypass is Q8_0 along rows of one value per token, 32 tokens
+to a scale, so a copied column can move the stored values of the other columns in its block: export.json counts the
+blocks changed and gives the largest such move.
 
 `decode` writes `{"id", "text"}` for every manifest row, in the manifest's order: the greedy CTC path of the stock
-checkpoint, or of a run's trained tensors over it, from padded batches of clips of similar length under the same
+checkpoint, or of a run's `weights.safetensors` over it, from padded batches of clips of similar length under the same
 masking. Each clip must have the manifest's size and digest. The text is the native sidecar's detokenization of the
 collapsed path. The model is the F32 Hugging Face one with its own frontend, not the Q8_0 native decoder: measure an
 exported GGUF with `native.py --model`. `--half` runs the model in F16: its logits move by a few hundredths, more
@@ -106,6 +133,8 @@ import numpy as np
 from train import (
     CHECKPOINT_SHA256,
     DEFAULT_CHECKPOINT,
+    HEAD_BIAS,
+    HEAD_WEIGHT,
     IBM_REPO,
     IBM_REVISION,
     SAMPLE_RATE,
@@ -134,6 +163,7 @@ BLOCK_MODULES = {  # the GGUF's module under enc.blocks.N -> IBM's under encoder
 }
 TOP_MODULES = {"enc.input_linear": "encoder.input_linear", "enc.ctc_proj": "encoder.out",
                "enc.ctc_bypass": "encoder.out_mid"}
+BYPASS = "encoder.out_mid.weight"  # one column per token; HEAD_WEIGHT and HEAD_BIAS are the tied projection
 # Nats per token or frame allowed between padded batches and unpadded clips of the untouched model. A leaked padded
 # frame costs far more; four CPU threads differ by under 1e-6, and MPS is unmeasured.
 BATCH_TOLERANCE = 1e-3
@@ -141,6 +171,7 @@ COMPARE_BYTES = 1 << 26
 PROGRESS_STEPS, PROGRESS_CLIPS = 50, 500  # between progress lines while training and while caching
 METAL_SHARES = (0.2, 0.3)  # the Metal allocator's soft and hard limits, of the memory macOS recommends for it
 FRAME_STEP = 16  # final-rate frames to whose multiple a clip or batch is padded on MPS
+HEAD_ROWS_BIAS = -6.0  # a head-rows target's bias starts this far under its source's: exp(-6) of its probability
 CHECK_CLIPS = 8  # technical clips recomputed from their audio at every start
 CACHE_VERSION = 1  # of how cached tensors are computed: a change here leaves every older disk entry unread
 CACHE_TOLERANCE = 1e-2  # largest relative difference allowed between a cached block input and its recomputation
@@ -331,6 +362,39 @@ def export(base_gguf, weights, out):
             for name in changed}
 
 
+def projection_proof(pinned, written, targets):
+    """What a head-rows export did to the projection's three tensors; both arguments hold a GGUF's tensors by name.
+
+    The projection's rows and bias entries are stored one by one, so those outside `targets` must hold the pin's
+    bytes. The bypass is Q8_0 along rows of one value per token: a block of neighbouring tokens shares a scale, so a
+    copied column can move the stored values of the others in its block, and of no column elsewhere.
+    """
+    from gguf.constants import GGML_QUANT_SIZES
+    from gguf.quants import dequantize
+
+    weight, bias, bypass = ([tensors[name] for tensors in (pinned, written)]
+                            for name in ("enc.ctc_proj.weight", "enc.ctc_proj.bias", "enc.ctc_bypass.weight"))
+    keep = np.ones(len(bias[0].data), dtype=bool)
+    keep[targets] = False
+    entries = bias[0].data.view(np.uint32) != bias[1].data.view(np.uint32)
+    tokens, size = GGML_QUANT_SIZES[bypass[0].tensor_type]
+    old, new = (tensor.data.reshape(len(tensor.data), -1, size) for tensor in bypass)
+    changed, mapped = (old != new).any(-1), sorted({target // tokens for target in targets})
+    before, after = (dequantize(tensor.data, tensor.tensor_type)[:, keep] for tensor in bypass)
+    return {
+        "unmapped_weight_rows_identical": bool(np.array_equal(weight[0].data[keep], weight[1].data[keep])),
+        "changed_weight_rows": int((weight[0].data != weight[1].data).any(1).sum()),
+        "unmapped_bias_entries_identical": not entries[keep].any(),
+        "changed_bias_entries": int(entries.sum()),
+        "bypass": {"blocks": changed.size,
+                   "blocks_with_a_mapped_column": len(mapped) * len(changed),
+                   "changed_blocks": int(changed.sum()),
+                   "changed_blocks_without_a_mapped_column": int(np.delete(changed, mapped, axis=1).sum()),
+                   "rescaled_blocks": int((old[..., :2] != new[..., :2]).any(-1).sum()),
+                   "max_abs_change_of_an_unmapped_column": float(np.abs(after - before).max())},
+    }
+
+
 def run_weights(run):
     """A complete run's record and its trained tensors under IBM's names, once the record vouches for them."""
     from safetensors.torch import load_file
@@ -361,6 +425,14 @@ def export_run(run, base_gguf):
     if payloads(pinned, ibm):
         raise Refused("encoding IBM's own tensors does not reproduce the pinned GGUF; see `full.py map`")
     changed = export(base_gguf, weights, out)
+    head = record.get("head_rows")
+    proof = head and projection_proof({tensor.name: tensor for tensor in pinned},
+                                      {tensor.name: tensor for tensor in GGUFReader(out).tensors},
+                                      [row["target_id"] for row in head["rows"]])
+    if proof and not (proof["unmapped_weight_rows_identical"] and proof["unmapped_bias_entries_identical"]
+                      and proof["bypass"]["changed_blocks_without_a_mapped_column"] == 0):
+        out.unlink()
+        raise Refused(f"the export changed the projection outside the head-rows map: {proof}")
     summary = {
         "research_only": True,
         "gguf": {"path": str(out), "sha256": file_sha256(out), "bytes": out.stat().st_size},
@@ -371,6 +443,7 @@ def export_run(run, base_gguf):
         "trained_gguf_tensors": sum(any(name in weights for name in sources(tensor.name)) for tensor in pinned),
         "changed_gguf_tensors": dict(Counter(entry["type"] for entry in changed.values())),
         "changed_bytes": sum(entry["changed_bytes"] for entry in changed.values()),
+        "head_rows": proof,
         "changed": changed,
     }
     note.write_text(json.dumps(summary, indent=2) + "\n")
@@ -400,6 +473,13 @@ def temperature(text):
     return value
 
 
+def not_positive(text):
+    value = float(text)
+    if not -math.inf < value <= 0:
+        raise argparse.ArgumentTypeError(f"{text} is not a finite number at most 0")
+    return value
+
+
 def trains(name, first, head, self_conditioning):
     """Whether a run that trains blocks `first`-15 trains IBM's parameter `name`."""
     _, module, *rest = name.split(".")
@@ -414,6 +494,94 @@ def cached_block(first, head, self_conditioning, depth):
     The tied projection and the bypass act just before block `depth`, so training either reaches every later block.
     """
     return min(first, depth) if head or self_conditioning else first
+
+
+def head_rows(text, vocab, special):
+    """The (target id, source id) pairs of a head-rows map, in target order; `text` is the map's JSON.
+
+    The map is an object from each token to the token it starts from, both as `vocab`, token to id, spells them.
+    Refuses a token the vocabulary lacks, one of the `special` ids, a target given twice and a target that is also
+    a source: its row would be both copied and overwritten.
+    """
+    try:
+        items = json.loads(text, object_pairs_hook=tuple)
+    except ValueError:
+        raise Refused("the head-rows map is not JSON") from None
+    if not isinstance(items, tuple) or not items or not all(isinstance(source, str) for _, source in items):
+        raise Refused("the head-rows map must be a JSON object from each token to the token it starts from")
+    for token in chain.from_iterable(items):
+        if token not in vocab:
+            raise Refused(f"the vocabulary has no token {token!r}")
+        if vocab[token] in special:
+            raise Refused(f"{token!r} is a special token")
+    targets = Counter(target for target, _ in items)
+    if repeated := [target for target, count in targets.items() if count > 1]:
+        raise Refused(f"the head-rows map gives {repeated[0]!r} twice")
+    if both := sorted(targets.keys() & {source for _, source in items}):
+        raise Refused(f"{both[0]!r} is both a target and a source")
+    return sorted((vocab[target], vocab[source]) for target, source in items)
+
+
+def twin(encoder, pairs, offset):
+    """Start each target token of `pairs` from its source: it takes the source's row of the tied projection, its
+    bypass column and its bias entry plus `offset`.
+
+    The target's logit so starts `offset` under its source's: at -6 it holds exp(-6) of the source's probability,
+    in the final posterior and in the one the self-conditioning reads, and the model stays the base to within that
+    leak. With equal bypass columns the self-conditioning reads the two tokens' summed probability however
+    training later splits it.
+    """
+    import torch
+
+    weight, bias, bypass = encoder.out.weight, encoder.out.bias, encoder.out_mid.weight
+    with torch.no_grad():
+        for target, source in pairs:
+            weight[target] = weight[source]
+            bias[target] = bias[source] + offset
+            bypass[:, target] = bypass[:, source]
+
+
+def only_rows(parameter, rows):
+    """Let only `rows` of `parameter` train: every other row's gradient becomes exact zero, which AdamW without
+    weight decay turns into no change at all."""
+    import torch
+
+    mask = torch.zeros(len(parameter), *[1] * (parameter.dim() - 1))
+    mask[rows] = 1
+    mask = mask.to(parameter.device)
+    parameter.register_hook(lambda gradient: gradient * mask)
+
+
+def rows_kept(value, base, rows):
+    """Whether every row of the array `value` outside `rows` holds the bytes of `base`'s."""
+    keep = np.ones(len(value), dtype=bool)
+    keep[rows] = False
+    return same_bytes(value[keep], base[keep])
+
+
+def head_report(pairs, trained, base, counts, names):
+    """A head-rows run's account of the projection: each target's use and drift, and what kept IBM's bytes.
+
+    `trained` and `base` hold the run's and IBM's projection, bias and bypass by name, `counts` how often each
+    token id occurs in the technical targets and `names` the tokens by id. A target's drift is its row's distance
+    from its source's, where it started; its bias is given against its source's, where the start's offset shows.
+    """
+    weight, bias, bypass = (trained[name] for name in (HEAD_WEIGHT, HEAD_BIAS, BYPASS))
+    targets, sources = ([pair[n] for pair in pairs] for n in (0, 1))
+    rows = []
+    for target, source in pairs:
+        delta = weight[target] - weight[source]
+        rows.append({"target": names[target], "target_id": target, "source": names[source], "source_id": source,
+                     "occurrences": counts[target],
+                     "drift_from_source": {"l2": float(np.linalg.norm(delta)),
+                                           "relative_l2": float(np.linalg.norm(delta) / np.linalg.norm(weight[source])),
+                                           "max_abs": float(np.abs(delta).max())},
+                     "bias_minus_source": float(bias[target] - bias[source])})
+    check = {"unmapped_weight_rows_identical": rows_kept(weight, base[HEAD_WEIGHT], targets),
+             "unmapped_bias_entries_identical": rows_kept(bias, base[HEAD_BIAS], targets),
+             "unmapped_bypass_columns_identical": rows_kept(bypass.T, base[BYPASS].T, targets),
+             "mapped_bypass_columns_are_their_sources": same_bytes(bypass.T[targets], base[BYPASS].T[sources])}
+    return {"map": {names[target]: names[source] for target, source in pairs}, "rows": rows, "check": check}
 
 
 def learning_rate(step, steps, peak, warmup):
@@ -912,6 +1080,14 @@ def run(args):
         raise Refused(f"{args.out} already holds a complete run")
     if not args.resume and args.out.exists() and any(args.out.iterdir()):
         raise Refused(f"{args.out} is not empty; --resume continues its run")
+    if args.head_rows and (args.weight_decay or args.self_conditioning):
+        raise Refused("--head-rows leaves every unmapped row and the bypass untrained: it takes neither weight "
+                      "decay, which would move them all, nor --self-conditioning")
+    if not args.head_rows and (args.head_rows_bias is not None or args.head_rows_late):
+        raise Refused("--head-rows-bias and --head-rows-late need --head-rows")
+    if args.head_rows_late and args.blocks <= BLOCKS // 2:
+        raise Refused(f"--head-rows-late is for blocks above {BLOCKS // 2}: from there down the cache is block K's "
+                      "either way, and the rows learn from both uses of the projection")
     device = device_for(args.device, args.threads)
     torch.manual_seed(args.seed)
     started = time.perf_counter()
@@ -922,7 +1098,12 @@ def run(args):
         [line for path in args.held_out for line in lines[path]])
     processor, model = load(device)
     encoder, tokenizer, blank = model.encoder, processor.tokenizer, model.config.pad_token_id
-    first = cached_block(args.blocks, args.head, args.self_conditioning, self_conditioning_depth(encoder))
+    special = {blank, *tokenizer.all_special_ids}
+    special.update(i for i, token in tokenizer.added_tokens_decoder.items() if token.special)
+    pairs = head_rows(args.head_rows.read_text(), tokenizer.get_vocab(), special) if args.head_rows else []
+    head, start_bias = args.head or bool(pairs), HEAD_ROWS_BIAS if args.head_rows_bias is None else args.head_rows_bias
+    first = cached_block(
+        args.blocks, head and not args.head_rows_late, args.self_conditioning, self_conditioning_depth(encoder))
     settings = {
         "blocks": [args.blocks, BLOCKS - 1], "head": args.head, "self_conditioning": args.self_conditioning,
         "cached_block": first, "blank": blank, "epochs": args.epochs, "batch": args.batch,
@@ -932,12 +1113,15 @@ def run(args):
         "replay_temperature": args.replay_temperature, "seed": args.seed, "device": args.device,
         "manifests": [hashlib.sha256(data).hexdigest() for data in manifests.values()],
     }
+    if pairs:  # keys of their own: without the map a run keeps the settings an older state.pt recorded
+        settings.update(head_rows=hashlib.sha256(json.dumps(pairs).encode()).hexdigest(), head_rows_bias=start_bias,
+                        head_rows_late=args.head_rows_late)
     parameters = {f"encoder.{name}": value for name, value in encoder.named_parameters()
-                  if trains(f"encoder.{name}", args.blocks, args.head, args.self_conditioning)}
+                  if trains(f"encoder.{name}", args.blocks, head, args.self_conditioning)}
     base = {name: value.detach().to("cpu", copy=True).numpy() for name, value in parameters.items()}
-    base_head = copy.deepcopy(encoder.out) if args.head else encoder.out
-    special = {blank, *tokenizer.all_special_ids}
-    special.update(i for i, token in tokenizer.added_tokens_decoder.items() if token.special)
+    if pairs:
+        base[BYPASS] = encoder.out_mid.weight.detach().to("cpu", copy=True).numpy()
+    base_head = copy.deepcopy(encoder.out) if head else encoder.out
     kind = torch.float16 if args.half_cache else torch.float32
     layers, folder, key, disk = encoder.config.subsample_layers, None, None, Counter()
     if args.cache_dir:
@@ -1028,22 +1212,41 @@ def run(args):
           file=sys.stderr)
 
     args.out.mkdir(parents=True, exist_ok=True)
+    twin(encoder, pairs, start_bias)
+    if pairs:  # what the edit alone moves, before any step
+        kl = replay_losses(encoder, base_head, replay, settings, device)
+        for (_, hidden, entry), value in zip(replay, kl, strict=True):
+            entry["start_kl_per_frame"] = value / hidden.shape[1]
+        start_kl = sum(kl) / sum(hidden.shape[1] for _, hidden, _ in replay)
+        print(f"{len(pairs)} head rows start with their sources' bias {start_bias:+g}: replay KL {start_kl:.6f} "
+              "nats/frame before any step", file=sys.stderr)
     for value in parameters.values():
         value.requires_grad_(True)
+    for name in (HEAD_WEIGHT, HEAD_BIAS) if pairs else ():
+        only_rows(parameters[name], [target for target, _ in pairs])
     epochs = fit(encoder, base_head, parameters, technical, replay, settings, args.out / STATE, device, args.progress)
     for value in parameters.values():
         value.requires_grad_(False)
     trained_at = time.perf_counter()
 
+    carried, head_record = dict(parameters), None
+    if pairs:  # the copied bypass goes where the trained tensors go; nothing else of the projection may have moved
+        carried[BYPASS] = encoder.out_mid.weight
+        head_record = head_report(
+            pairs, {name: carried[name].cpu().numpy() for name in (HEAD_WEIGHT, HEAD_BIAS, BYPASS)}, base,
+            Counter(chain.from_iterable(ids for ids, _, _ in technical)),
+            {i: token for token, i in tokenizer.get_vocab().items()})
+        if not all(head_record["check"].values()):
+            raise Refused(f"training moved the projection outside the head-rows map: {head_record['check']}")
     # Commit the weights before the final scoring. Only record.json marks a complete run. One metadata key, because
     # safetensors orders several at random and the file's digest must depend on the run alone.
     weights = args.out / WEIGHTS
-    save_file({name: value.detach().cpu() for name, value in parameters.items()}, weights,
+    save_file({name: value.detach().cpu() for name, value in carried.items()}, weights,
               metadata={"ibm_checkpoint": f"{IBM_REPO}@{IBM_REVISION}"})
     moved = drift({name: value.detach().cpu().numpy() for name, value in parameters.items()}, base)
     final = score(encoder, base_head, technical, replay, settings, device, "final")
-    with torch.no_grad():  # score the values a decoder of the exported Q8_0 file reads for the trained tensors
-        for value in parameters.values():
+    with torch.no_grad():  # score the values a decoder of the exported Q8_0 file reads for the run's tensors
+        for value in carried.values():
             value.copy_(torch.from_numpy(stored(value.cpu().numpy())))
     rounded = score(encoder, base_head, technical, replay, settings, device, "q8_0")
     (args.out / "rows.jsonl").write_text("".join(json.dumps(entry) + "\n" for entry in report))
@@ -1054,6 +1257,8 @@ def run(args):
     def skipped(role):
         return dict(Counter(entry["reason"].split(":")[0] for entry in report
                             if entry["role"] == role and entry["status"] == "skipped"))
+
+    untrained_rows = len(base[HEAD_BIAS]) - len(pairs) if pairs else 0  # of the projection: a row and a bias entry
 
     summary = {
         "research_only": True,
@@ -1075,14 +1280,22 @@ def run(args):
                         **{name: os.environ.get(name) for name in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")},
                         **{name: version(name) for name in ("torch", "transformers", "numpy", "gguf", "safetensors")}},
         "settings": {**settings,
-                     "trained": "every parameter of the blocks, plus the tied CTC projection and the bypass if set",
+                     "trained": "every parameter of the blocks, plus the tied CTC projection, or with head_rows only "
+                                "its mapped rows, and the bypass if set",
                      "frozen": "everything else; eval mode, so batch-norm statistics stay IBM's",
                      "objective": "(1 - kl_weight) * CTC NLL per technical token + kl_weight * KL(base || new) per "
                                   "replay frame; in training the base's logits are divided by replay_temperature",
                      "optimizer": "adamw", "schedule": "linear", "steps": steps,
                      "warmup_steps": max(1, round(args.warmup * steps))},
+        "head_rows": head_record and {
+            "file": pin(args.head_rows), "bias_offset": start_bias,
+            "mode": "late: cached at block K; the rows learn from the final projection alone, the self-conditioning "
+                    "is held as the untouched model's while training" if args.head_rows_late
+                    else "exact: cached at block 8 at the latest; the rows learn from both uses of the projection",
+            "start_kl_per_frame": start_kl, **head_record},
         "trained_tensors": len(parameters),
-        "trained_values": sum(value.numel() for value in parameters.values()),
+        "trained_values": sum(value.numel() for value in parameters.values())
+                          - untrained_rows * (encoder.out.in_features + 1),
         "split_forward_max_abs_difference": found["split_forward"],
         "padded_batch": {"technical_clips_rechecked": len(sample),
                          "max_abs_nll_per_token_difference": found["padding"],
@@ -1217,7 +1430,17 @@ def main(argv=None):
     train_command.add_argument("--replay", type=Path, required=True, help="general replay manifest (KL to base)")
     train_command.add_argument("--held-out", type=Path, nargs="+", required=True, help="every held-out manifest")
     train_command.add_argument("--blocks", type=block_range, required=True, help="K-15: the blocks to train, 0-based")
-    train_command.add_argument("--head", action="store_true", help="also train the tied CTC projection")
+    projection = train_command.add_mutually_exclusive_group()
+    projection.add_argument("--head", action="store_true", help="also train the tied CTC projection")
+    projection.add_argument("--head-rows", type=Path,
+                            help="also train single rows of the projection: a JSON object from each token to the "
+                                 "token whose row, bias entry and bypass column it starts from")
+    train_command.add_argument("--head-rows-bias", type=not_positive,
+                               help="with --head-rows: added to each target's copied bias entry, so that it starts "
+                                    f"with exp(this) of its source's probability; {HEAD_ROWS_BIAS:g} unless given")
+    train_command.add_argument("--head-rows-late", action="store_true",
+                               help="with --head-rows and K above 8: keep the cache at block K and let the rows "
+                                    "learn from the final projection alone; cheaper, and an approximation")
     train_command.add_argument("--self-conditioning", action="store_true", help="also train the bypass")
     train_command.add_argument("--epochs", type=positive, default=1)
     train_command.add_argument("--lr", type=float, default=2e-5, help="peak AdamW learning rate")
