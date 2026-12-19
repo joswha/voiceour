@@ -161,6 +161,17 @@ def test_tags_leave_the_reference_and_a_named_tag_leaves_the_clip_out():
     assert [row["reference"] for row in rows] == ["So open the json file.", "We agree."]
 
 
+def test_a_sample_keeps_so_many_rows_of_each_corpus_in_the_manifests_order():
+    rows = [clip(f"p{n}", corpus=corpus) for n, corpus in enumerate("aaaabbc")]
+    kept, groups = mix.sampled(rows, 2, whole=["b"], seed=1)
+    assert [len(groups[corpus]) for corpus in "abc"] == [4, 2, 1]
+    assert [row["corpus"] for row in kept] == list("aabbc") and kept == [row for row in rows if row in kept]
+    assert kept == mix.sampled(rows, 2, whole=["b"], seed=1)[0]  # the same rows on every run
+    assert len({tuple(ids(mix.sampled(rows, 2, seed=seed)[0])[:2]) for seed in range(8)}) > 1  # the seed orders
+    with pytest.raises(mix.Refused, match="no corpus"):
+        mix.sampled(rows, 2, whole=["z"])
+
+
 def value(kind, canonical, acoustic):
     return {"type": kind, "canonical": canonical, "acoustic": acoustic}
 

@@ -18,6 +18,11 @@ dash or an underscore and a number are a record prefix, spelled unless they are 
 label of two nouns is said as two words. Letters are spaced capitals, which the voices' front end reads one by
 one. A natural id says `-n`. Its item is drawn as the one whose id lacks it, so every other field is that item's.
 
+`--plurals` writes folders and routes in the plural as often as not: `incidents slash GHV dash 1425`,
+`tests slash claims slash`. Without it every such word is a singular noun, and a recognizer trained on the scripts
+writes `incident slash`. The choice is drawn apart from the item's generator: a plural id says `-m`, and its item
+is the one whose id lacks it but for those words, in all three layers.
+
 `--wide` adds the authored sentences of `carriers/<domain>.txt` to the built-in tables: one sentence per line, a
 template when it holds a `{slot}`, otherwise a context sentence. Half the sentences of a long wide item carry no
 value, as in the dev recordings, and a third of a short one. A wide id says `-w`, and its item also depends on
@@ -736,12 +741,25 @@ class Entity(NamedTuple):
     acoustic: str
 
 
+PLURAL = 0.5  # share of folder and route words a plural item writes in the plural
+
+
+def plural(word: str) -> str:
+    """A noun's regular plural; a word that ends in `s` or `ing` stays."""
+    if word.endswith(("s", "ing")):
+        return word
+    if word.endswith(("x", "z", "ch", "sh")):
+        return word + "es"
+    return word[:-1] + "ies" if word.endswith("y") and word[-2] not in "aeiou" else word + "s"
+
+
 class Voice:
     """One speaker for one item: seeded choices, each counted by style. `free` draws from the wider inventory.
-    `natural` seeds how the speaker says the words that are not pronounced as written; empty reads them as written."""
+    `natural` seeds how the speaker says the words that are not pronounced as written; empty reads them as written.
+    `plurals` seeds which folders and routes are plural; empty leaves every one singular."""
 
-    def __init__(self, rng: random.Random, free: bool, domain: str, natural: str = ""):
-        self.rng, self.free, self.domain, self.natural = rng, free, domain, natural
+    def __init__(self, rng: random.Random, free: bool, domain: str, natural: str = "", plurals: str = ""):
+        self.rng, self.free, self.domain, self.natural, self.plurals = rng, free, domain, natural, plurals
         self.styles: Counter[str] = Counter()
         self.habits: dict[str, str] = {}
 
@@ -766,6 +784,13 @@ class Voice:
         way = weighted(random.Random(f"{self.natural} says {word}"), ways)
         self.styles[f"said {word}: {way}"] += 1
         return way
+
+    def folder(self, word: str) -> str:
+        """`word` as a folder or a route: the plural for some. It is drawn apart from `rng`, as `says` is."""
+        if not self.plurals or random.Random(f"{self.plurals} many {word}").random() >= PLURAL:
+            return word
+        self.styles["folder: plural"] += 1
+        return plural(word)
 
     def chance(self, share: float) -> bool:
         return self.rng.random() < share
@@ -953,11 +978,13 @@ def url(v: Voice, query: bool = False) -> Entity:
         written, said = [f"{c}-{initials}", v.digits(4)], [f"{c} {v.symbol('-')} {' '.join(initials.upper())}"]
         said.append(" ".join(digit_words(written[1])))
     elif shape == "words":
-        written = said = [c, d, v.word()]
+        written = said = [v.folder(c), v.folder(d), v.folder(v.word())]
     else:
         letters, digits = record.split("-")
+        d = v.folder(d)
         written, said = [d, record], [d, f"{letters.lower()} {v.symbol('-')} {' '.join(digit_words(digits))}"]
         if shape == "id then word":
+            c = v.folder(c)
             written, said = [*written, c], [*said, c]
     slash = v.symbol("/")
     script = f"H T T P S colon {slash} {slash} {spell(v, host)} " + " ".join(f"{slash} {part}" for part in said)
@@ -1008,6 +1035,7 @@ def command(v: Voice) -> Entity:
         "stamp": lambda: f"{v.rng.randint(2024, 2027)}{v.digits(8)}",
     }
     line = re.sub(r"\{(\w+)\}", lambda slot: fill[slot.group(1)](), v.rng.choice(COMMANDS))
+    line = re.sub(r"(?<=/)[a-z]+(?=/)", lambda folder: v.folder(folder.group()), line)
     return Entity("command", line, spell(v, line))
 
 
@@ -1040,7 +1068,8 @@ def path(v: Voice) -> Entity:
         name = f"{a[:3].upper()}-{v.digits(5)}"
     else:
         name = {"word": a, "dashed": f"{a}-{b}", "underscored": f"{a}_{b}"}[stem]
-    folders = [v.rng.choice(DIRS)] + v.rng.sample([c, v.word(), v.word()], v.rng.choice((0, 1, 1, 1, 2)))
+    folders = [v.rng.choice(DIRS)] + [
+        v.folder(word) for word in v.rng.sample([c, v.word(), v.word()], v.rng.choice((0, 1, 1, 1, 2)))]
     initials = v.rng.choice(INITIALISMS) if len(folders) > 1 and v.chance(0.13) else ""
     if initials:
         folders[1] = initials
@@ -1475,7 +1504,8 @@ def authored() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
 
 
 def compose(
-    name: str, mode: dict, variety: float, wide: bool, prose: float, natural: bool, templates: dict, context: dict
+    name: str, mode: dict, variety: float, wide: bool, prose: float, natural: bool, plurals: bool, templates: dict,
+    context: dict,
 ) -> tuple[dict, Counter]:
     """The item with the id `name`, and the count of its wording choices.
 
@@ -1483,15 +1513,15 @@ def compose(
     rest is redrawn until the item holds its entities within its mode's duration. A prose item holds context
     sentences only. A wide item may open with a context sentence, and takes another first sentence after forty
     draws: an authored template can be too long for the short mode. A natural item is drawn as the one whose id
-    lacks `-n`.
+    lacks `-n`, and a plural item as the one whose id lacks `-m`.
     """
-    rng = random.Random(name.replace("-n-", "-", 1))
+    rng = random.Random(name.replace("-m-", "-", 1).replace("-n-", "-", 1))
     domain, free = weighted(rng, DOMAINS), rng.random() < variety
     plain = prose > 0 and rng.random() < prose
     first = "" if plain else rng.choice(templates[domain])
     draws = 0
     while True:
-        v = Voice(rng, free, domain, name if natural else "")
+        v = Voice(rng, free, domain, name if natural else "", name if plurals else "")
         draws += 1
         if plain:
             lines = rng.sample(context[domain], rng.randint(*mode["prose"]))
@@ -1525,43 +1555,45 @@ def compose(
 
 
 def names(
-    seed: int, count: int, long: bool, variety: float, wide: bool = False, prose: float = 0.0, natural: bool = False
+    seed: int, count: int, long: bool, variety: float, wide: bool = False, prose: float = 0.0, natural: bool = False,
+    plurals: bool = False,
 ) -> list[str]:
     """Stable item ids. An id alone seeds its item, so a longer run of the same settings extends a shorter one,
     and runs of different settings can be mixed."""
-    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural
+    kind = ("long" if long else "short") + "-w" * wide + "-n" * natural + "-m" * plurals
     share = f"-p{round(prose * 100)}" if prose else ""
     return [f"{kind}-s{seed}-v{round(variety * 100)}{share}-{n:06d}" for n in range(count)]
 
 
 def drawn(
-    seed: int, count: int, long: bool, variety: float, wide: bool, prose: float, natural: bool
+    seed: int, count: int, long: bool, variety: float, wide: bool, prose: float, natural: bool, plurals: bool
 ) -> list[tuple[dict, Counter]]:
     """Each item with the count of its wording choices."""
     if prose and long and not wide:
         raise ValueError("long prose items need wide: the built-in context sentences of a domain fill under 35 s")
     tables = authored() if wide else (TEMPLATES, CONTEXT)
     mode = LONG if long else SHORT
-    ids = names(seed, count, long, variety, wide, prose, natural)
-    return [compose(name, mode, variety, wide, prose, natural, *tables) for name in ids]
+    ids = names(seed, count, long, variety, wide, prose, natural, plurals)
+    return [compose(name, mode, variety, wide, prose, natural, plurals, *tables) for name in ids]
 
 
 def generate(
     seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
-    natural: bool = False,
+    natural: bool = False, plurals: bool = False,
 ) -> list[dict]:
     """`count` items: one to four entities and 5-25 s, or with `long` four to eight and 35-120 s like the benchmark.
     `wide` also draws the authored carrier files. `prose` is the share of items that are context sentences only.
-    `natural` says the words of the `spoken` layer that are not pronounced as written the way people do."""
-    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural)]
+    `natural` says the words of the `spoken` layer that are not pronounced as written the way people do, and
+    `plurals` writes folders and routes in the plural as often as not."""
+    return [item for item, _ in drawn(seed, count, long, variety, wide, prose, natural, plurals)]
 
 
 def inventory(
     seed: int, count: int, long: bool = False, variety: float = 0.0, wide: bool = False, prose: float = 0.0,
-    natural: bool = False,
+    natural: bool = False, plurals: bool = False,
 ) -> Counter:
     """How often each wording was chosen in the items `generate` returns for the same arguments."""
-    return sum((styles for _, styles in drawn(seed, count, long, variety, wide, prose, natural)), Counter())
+    return sum((styles for _, styles in drawn(seed, count, long, variety, wide, prose, natural, plurals)), Counter())
 
 
 if __name__ == "__main__":
@@ -1578,8 +1610,13 @@ if __name__ == "__main__":
     parser.add_argument("--wide", action="store_true", help="also draw the authored sentences of carriers/<domain>.txt")
     parser.add_argument("--prose", type=float, default=0.0, help="share of items with context sentences only, 0 to 1")
     parser.add_argument("--natural", action="store_true", help="in `spoken`, say tools and letter codes as people do")
+    parser.add_argument("--plurals", action="store_true", help="write folders and routes in the plural as often as not")
+    parser.add_argument("--holding", nargs="+", metavar="TYPE",
+                        help="write only the drawn items that hold a value of one of these entity types")
     args = parser.parse_args()
-    items = generate(args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural)
+    items = generate(args.seed, args.count, args.long, args.variety, args.wide, args.prose, args.natural, args.plurals)
+    if args.holding:
+        items = [item for item in items if any(entity["type"] in args.holding for entity in item["entities"])]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in items))
     kinds = Counter(entity["type"] for item in items for entity in item["entities"])

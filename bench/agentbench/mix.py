@@ -8,6 +8,8 @@
     $RUN teach --pool FILE --decode FILE --pseudo NEW.jsonl --replay NEW.jsonl [--max-seconds S]
     $RUN numerals --text FILE --manifest FILE --output NEW.jsonl
     $RUN correct --pool FILE --decode FILE --output NEW.jsonl [--max-uwer 0.5] [--tags [TAG ...]]
+    $RUN sample --manifest FILE --per-corpus N --output NEW.jsonl [--whole CORPUS ...] [--ids FILE]
+        [--max-seconds S] [--seed 0]
 
 Run from the repository root. Nothing here runs a recognizer, trains or opens audio: every command reads manifests
 and the text another tool decoded, writes new files only, refuses when one of them exists, and prints one line of
@@ -78,8 +80,14 @@ reference holds a tag named after it, `<OVERLAP>` for `--tags OVERLAP`, gets no 
 the reference's words. Before its summary the command prints, per corpus, the clips, the base's U-WER, the clips
 kept with the base's and the target's U-WER on them, the kept clips that changed and the clips skipped by reason.
 Research only: no W6 run trained on these targets.
+
+`sample` thins a real manifest by corpus. It first leaves out the clips of more than `--max-seconds` and, with
+`--ids`, the rows whose id that JSONL file does not hold. Of each corpus it then keeps the N rows that come first
+by the SHA-256 of `SEED:id`, or every row of a corpus that `--whole` names. The rows are written as they were, in
+the manifest's order, and the command prints each corpus's clips and hours kept.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -398,6 +406,37 @@ def correct_command(args):
             f"{percent(total['left errors'], total['kept words']):.2f}; {total['changed clips']} of them changed")
 
 
+def sampled(rows, per_corpus, whole=(), seed=0):
+    """The rows kept of each corpus: all of a `whole` corpus, else the `per_corpus` first by the hash of seed and id."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["corpus"]].append(row)
+    if unknown := sorted(set(whole) - set(groups)):
+        raise Refused(f"--whole names no corpus of the manifest: {', '.join(unknown)}")
+    kept = set()
+    for corpus, group in groups.items():
+        if corpus not in whole:
+            group = sorted(group, key=lambda row: hashlib.sha256(f"{seed}:{row['id']}".encode()).digest())[:per_corpus]
+        kept.update(row["id"] for row in group)
+    return [row for row in rows if row["id"] in kept], groups
+
+
+def sample_command(args):
+    new(args.output)
+    rows = manifest(args.manifest, "corpus")
+    if args.max_seconds is not None:
+        rows = [row for row in rows if row["audio_s"] <= args.max_seconds]
+    if args.ids:
+        wanted = {row["id"] for row in read(args.ids, "id")}
+        rows = [row for row in rows if row["id"] in wanted]
+    kept, groups = sampled(rows, args.per_corpus, args.whole, args.seed)
+    write(args.output, jsonl(kept))
+    ids = {row["id"] for row in kept}
+    for corpus, group in sorted(groups.items()):
+        print(f"{corpus:16s} {kept_of([row for row in group if row['id'] in ids], group)}")
+    return f"sample: {kept_of(kept, rows)}"
+
+
 # ---- Synthetic speech: numerals -----------------------------------------------------------------------------
 
 def same_words(script, written):
@@ -511,10 +550,18 @@ def main(argv=None):
     command.add_argument("--max-uwer", type=float, default=0.5, help="skip a clip the base reads worse than this")
     command.add_argument("--tags", nargs="*", metavar="TAG",
                          help="take <...> tags out of every reference; skip a clip whose reference holds <TAG>")
+    command = commands.add_parser("sample", help="keep so many rows of each corpus of a real manifest")
+    command.add_argument("--manifest", type=Path, required=True, help="real-speech manifest with corpus")
+    command.add_argument("--per-corpus", type=int, required=True, help="rows to keep of each corpus")
+    command.add_argument("--output", type=Path, required=True, help="new manifest")
+    command.add_argument("--whole", nargs="*", default=[], metavar="CORPUS", help="corpora that keep every row")
+    command.add_argument("--ids", type=Path, help="keep only rows whose id this JSONL file holds")
+    command.add_argument("--max-seconds", type=float, help="leave longer clips out")
+    command.add_argument("--seed", type=int, default=0, help="orders each corpus's rows")
     args = parser.parse_args(argv)
     try:
         print({"screen": screen_command, "voices": voices_command, "plain": plain_command, "teach": teach_command,
-               "numerals": numerals_command, "correct": correct_command}[args.command](args))
+               "numerals": numerals_command, "correct": correct_command, "sample": sample_command}[args.command](args))
     except Refused as error:
         print(f"mix.py: {error}", file=sys.stderr)
         return 2

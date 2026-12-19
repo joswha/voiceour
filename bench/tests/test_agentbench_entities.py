@@ -515,6 +515,25 @@ def test_natural_changes_the_spoken_layer_and_the_id_alone(settings):
     assert changed
 
 
+def test_plurals_change_only_folder_and_route_words_and_in_every_layer_alike():
+    assert [entities.plural(word) for word in ("claim", "box", "batch", "policy", "day", "access", "billing")] == [
+        "claims", "boxes", "batches", "policies", "days", "access", "billing"]
+    settings = (31, 1500, False, 0.3, True, 0.15)
+    plain, many = entities.generate(*settings), entities.generate(*settings, plurals=True)
+    layers, kinds = ("canonical", "acoustic", "spoken"), Counter()
+    for a, b in zip(plain, many, strict=True):
+        assert "-m-" in b["id"] and b["id"].replace("-m-", "-") == a["id"]
+        assert all(a[key] == b[key] for key in a.keys() - {"id", *layers, "entities", "sentences"})
+        changed = set()
+        for layer in layers:  # the same words but for plurals, and the same plurals in every layer
+            words = list(zip(re.findall("[A-Za-z]+", a[layer]), re.findall("[A-Za-z]+", b[layer]), strict=True))
+            assert all(one == other or other == entities.plural(one) for one, other in words)
+            changed.add(tuple(other for one, other in words if one != other))
+        assert len(changed) == 1
+        kinds.update(one["type"] for one, other in zip(a["entities"], b["entities"], strict=True) if one != other)
+    assert set(kinds) == {"url", "file_path", "command"}
+
+
 def test_a_natural_spoken_layer_holds_no_word_of_the_tables():
     misread = entities.PROGRAMS.keys() | entities.CODES.keys()
     items = entities.generate(25, 3000, variety=0.3, natural=True) + entities.generate(25, 300, True, 0.3, natural=True)

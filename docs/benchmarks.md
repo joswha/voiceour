@@ -474,7 +474,10 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   authors' rules to those files and loading refuses a file that breaks one. `--prose` is the share
   of items without any value. `--natural` changes `spoken` alone: it says a word that is not
   pronounced as written the way people do, `kubectl` as "kube control" or an extension letter by
-  letter, where a synthesizer shown the word reads one of its own. `techtext.py` writes sentences
+  letter, where a synthesizer shown the word reads one of its own. `--plurals` writes folders and
+  routes in the plural as often as not: without it every path word is a singular noun, and a
+  recognizer trained on the scripts writes `incident slash` for `incidents slash`. `--holding`
+  writes only the items that hold a value of the named types. `techtext.py` writes sentences
   that name public software from the W2 prior and the W1 catalogue. With `--silent-marks` no reading
   says a punctuation mark, so a spoken word never has a symbol as its target.
 - **Voices.** `voices.py` writes files and plays nothing. Its voices are Piper
@@ -497,7 +500,8 @@ fit_env bench/agentbench/full.py export --run "$F/runs/c1" --base-gguf "$BASE"
   manifest. `plain` keeps the real technical rows whose reference holds no symbol or digit inside
   a word. `teach` halves the general pool: one half learns by CTC from the base's own transcript,
   the other is the replay. `numerals` and `correct` write other targets: amounts as written
-  numerals, and the base's transcript corrected by the clip's reference.
+  numerals, and the base's transcript corrected by the clip's reference. `sample` keeps a fixed
+  number of rows of each corpus of a real manifest.
 - **Training.** `full.py map` regenerates all 520 tensors of the pinned GGUF from IBM's checkpoint
   and compares bytes. `train` trains blocks K–15 and leaves the rest frozen: CTC on the
   `--technical` rows, and on the `--replay` rows the KL divergence from the base's posterior.
