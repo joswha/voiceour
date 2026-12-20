@@ -2670,3 +2670,23 @@ reliably recover more complete values. The general search still lost words.
   macro U-WER and one new hazard. The lowest observed rate without a new hazard was
   5.466%, short of a 0.10-point gain over 5.554%. These are Python searches, not native
   timings. No technical cohort or sealed recording selected a setting.
+
+## AgentBench W11: fictional workspace context — 2026-12-21
+
+**Reject filename bias on these controls.** A list of existing files can silently turn
+a request for a new file into a request for an existing one.
+[Sandbox results](../benchmarks/results/20261221-agentbench-w11-sandbox.json) ·
+[Fictional tasks](#w11-delegation-in-a-sandbox) · [Model contract](asr.md#model-contract-and-vendor-rules).
+
+This is a separate synthetic test, not a first-use score. The ten fictional training
+projects supplied five paths each. Three requests per path and two sets of controls made
+450 recordings from 271 synthetic voices. No real workspace was read. The controls include
+similarly spelled paths deliberately missing from the list; they do not estimate how often
+those occur in use.
+
+With the four-run mean, spelling prior and a literal matcher, 84 of 150 indexed paths were
+exact. Crediting a complete spoken path by two nats in the acoustic search raised this to
+89, but added six wrong existing paths on the missing-file controls. Five nats gave 92
+exact and ten new wrong paths. The entire 50-file list did as well as the correct project.
+On the stock checkpoint, allowing one character of mismatch in lookup also added wrong
+paths. Neither result warrants changing recognition, vocabulary or workspace access.

@@ -1,0 +1,550 @@
+{
+  "scope": "Separate synthetic sandbox test only. No human recordings, workspace access, model training, VoiceCodeBench data, or context-free results. A sandbox is a fictional set of filenames, not a local repository.",
+  "plan": "Use the 50 authored locations of the 10 training repositories in the delegation pilot. Each location has three carrier sentences, with three cases per carrier: an indexed path, a similar unindexed path and ordinary speech with overlapping words. The missing target adds s before the first dot; these are adversarial contrasts, not the deployment frequency. Scripts name separators, with common extensions spoken letter by letter. Pooled means all 50 paths, wrong means the next project. Each tag is evaluated against its own audio-only or zero-bias baseline. Count exact whole tokens, any indexed wrong path, and the absence of an explicit not; this word test is not a judgment of intent.",
+  "synthesis": "voices.py, rates 0.85/0.93/1.0, libritts=6,vctk=7,kokoro=7, W6 voice exclusion list. No system voices. No pair is a fresh independent human speaker.",
+  "input_cards_sha256": "2d554b58b51c1c57a8319488d475fa16e1d077b5cd15b6ea44ff6ddfb4d5f321",
+  "exclusions_sha256": "a7386c2677fd225efd5c18a9190949691fb44363de6d1d50485257b17af92a73",
+  "specialist_sha256": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+  "stock_literal": {
+    "protocol": {
+      "plan": "W11 separate permissioned-context diagnostic. Entirely fictional, no repository inspection. Never use these\nscripts for training. Freeze the 10 *training* repository fixtures (five filenames each) before synthesis. No\ninformation from evaluation speakers or benchmark scripts. Positive: 3 requests per path with every separator\nexplicit. Negative controls: ordinary speech with the same constituents, or a request for a similarly named file\nmissing from this index. Measure exact path presence, negation, and wrong-path insertions. Compare W5 on native\nstyle stock output, a literal separator grammar with no list, and a sandbox-specific phrase matcher with the\nright, wrong (next) and pooled indices. Never change words outside an acoustically matched path. Cost cap 0\n(primary) and one grapheme (sensitivity); accept only the unique minimum with both 'slash' and 'dot' evidence\nwhere the path has both. A useful pilot needs 20% fewer path misses than the literal grammar, no extra wrong\npath on either negative set or wrong project, and no new negation loss. Simulated only. Keep separate from all\ncontext-free reports. No model or workspace integration is authorized by this experiment.\n",
+      "records": 450,
+      "scripts_sha256": "309b660562f2d9c751c4855ebbfa6fb6faeb56b3bb0117afb220a33ea4794e57",
+      "paths_sha256": "e3ea5e7f9b718d79c523aa832153c93ef6839aace83a0110299d3588f5a95e7f",
+      "code_digest": "a9fe3e21f89b128a144e8b0311ff024f614627d504cd0527e154c8f8c98480da"
+    },
+    "speaker_voices": 271,
+    "speech_sha256": "5c6260d7ce6fce1281e17baa661c1fbec056a461e81ef49182f9ebeee9bedde6",
+    "results_sha256": "c12fd013a313d6d4af94549e4c04de94b2cc19f3a695e2920919d9ebb56c9fc7",
+    "arms": {
+      "w5": {
+        "positive": {
+          "clips": 150,
+          "exact": 42,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 14,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "grammar": {
+        "positive": {
+          "clips": 150,
+          "exact": 41,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 14,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "right-0": {
+        "positive": {
+          "clips": 150,
+          "exact": 42,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 14,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "right-1": {
+        "positive": {
+          "clips": 150,
+          "exact": 45,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 16,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "wrong-0": {
+        "positive": {
+          "clips": 150,
+          "exact": 42,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 14,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "wrong-1": {
+        "positive": {
+          "clips": 150,
+          "exact": 42,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 14,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "pooled-0": {
+        "positive": {
+          "clips": 150,
+          "exact": 42,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 14,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      },
+      "pooled-1": {
+        "positive": {
+          "clips": 150,
+          "exact": 45,
+          "wrong_path": 0,
+          "negation_loss": 2
+        },
+        "missing": {
+          "clips": 150,
+          "exact": 20,
+          "wrong_path": 16,
+          "negation_loss": 0
+        },
+        "ordinary": {
+          "clips": 150,
+          "exact": 0,
+          "wrong_path": 0,
+          "negation_loss": 5
+        }
+      }
+    }
+  },
+  "specialist_beam": {
+    "protocol": "Sandbox-only, independent of context-free models. On the same licensed 450 synthetic readings as the\nliteral lookup, switch from stock to W10's mean of four exact upper blocks. Use a trie of phrases from the\nfive paths of each fictional project, not the current case, built before reading any output. Move an acoustic\nprefix up by .7 nats per matching token, up to 3; on a complete phrase add 2 or 5 nats, returning all partial\ncredit at a mismatch or the end. Credit a complete phrase only on word closure. Evaluate wrong and pooled\nworkspace controls too. Fixed primary .7/2. Need 20% fewer misses vs the unprompted beam with the same literal\nmatcher, no loss on negation and no extra wrong path on positives, unavailable targets, ordinary speech or the\nwrong project. No tuning on this diagnostic. Never use these hints or recordings in training or qualification.\n",
+    "inputs": {
+      "plan": "W11 separate permissioned-context diagnostic. Entirely fictional, no repository inspection. Never use these\nscripts for training. Freeze the 10 *training* repository fixtures (five filenames each) before synthesis. No\ninformation from evaluation speakers or benchmark scripts. Positive: 3 requests per path with every separator\nexplicit. Negative controls: ordinary speech with the same constituents, or a request for a similarly named file\nmissing from this index. Measure exact path presence, negation, and wrong-path insertions. Compare W5 on native\nstyle stock output, a literal separator grammar with no list, and a sandbox-specific phrase matcher with the\nright, wrong (next) and pooled indices. Never change words outside an acoustically matched path. Cost cap 0\n(primary) and one grapheme (sensitivity); accept only the unique minimum with both 'slash' and 'dot' evidence\nwhere the path has both. A useful pilot needs 20% fewer path misses than the literal grammar, no extra wrong\npath on either negative set or wrong project, and no new negation loss. Simulated only. Keep separate from all\ncontext-free reports. No model or workspace integration is authorized by this experiment.\n",
+      "records": 450,
+      "scripts_sha256": "309b660562f2d9c751c4855ebbfa6fb6faeb56b3bb0117afb220a33ea4794e57",
+      "paths_sha256": "e3ea5e7f9b718d79c523aa832153c93ef6839aace83a0110299d3588f5a95e7f",
+      "code_digest": "a9fe3e21f89b128a144e8b0311ff024f614627d504cd0527e154c8f8c98480da"
+    },
+    "audio": "5c6260d7ce6fce1281e17baa661c1fbec056a461e81ef49182f9ebeee9bedde6",
+    "baseline": "b101055ec09121dd2e1aa7d446cb33edc4beea8bc8c45205afa065fea9f37f53",
+    "arms": {
+      "no-index": {
+        "positive": {
+          "n": 150,
+          "exact": 81,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "literal": {
+        "positive": {
+          "n": 150,
+          "exact": 84,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 3,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "right-0": {
+        "positive": {
+          "n": 150,
+          "exact": 84,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 3,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "right-2": {
+        "positive": {
+          "n": 150,
+          "exact": 89,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 5,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 34,
+          "wrong": 29,
+          "negation_loss": 0,
+          "new_wrong": 6,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 1
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "right-5": {
+        "positive": {
+          "n": 150,
+          "exact": 92,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 8,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 31,
+          "wrong": 33,
+          "negation_loss": 0,
+          "new_wrong": 10,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 4
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "wrong-0": {
+        "positive": {
+          "n": 150,
+          "exact": 81,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "wrong-2": {
+        "positive": {
+          "n": 150,
+          "exact": 81,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "wrong-5": {
+        "positive": {
+          "n": 150,
+          "exact": 81,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "pooled-0": {
+        "positive": {
+          "n": 150,
+          "exact": 84,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 3,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 35,
+          "wrong": 23,
+          "negation_loss": 0,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "pooled-2": {
+        "positive": {
+          "n": 150,
+          "exact": 89,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 5,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 34,
+          "wrong": 29,
+          "negation_loss": 0,
+          "new_wrong": 6,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 1
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "pooled-5": {
+        "positive": {
+          "n": 150,
+          "exact": 92,
+          "wrong": 0,
+          "negation_loss": 1,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 8,
+          "losses": 0
+        },
+        "missing": {
+          "n": 150,
+          "exact": 31,
+          "wrong": 33,
+          "negation_loss": 0,
+          "new_wrong": 10,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 4
+        },
+        "ordinary": {
+          "n": 150,
+          "exact": 0,
+          "wrong": 0,
+          "negation_loss": 4,
+          "new_wrong": 0,
+          "new_negation_loss": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "specialist_settings": "Four-run mean. Float, routes 4-gram, spelling penalty, beam 16 at 0.3/1/1.5, floor -12. A connected-speech check rejected an initial run that inserted two leading word boundaries. Only verified phrase encodings are reported. Gains and losses compare each condition to zero credit on the same list.",
+  "decision": "Reject. Both lookup and phrase credit introduce wrong existing paths for unindexed targets. Neither indicates a benefit from the correct five-file scope compared with pooling all 50. No product or permission change."
+}
