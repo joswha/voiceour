@@ -2434,3 +2434,47 @@ None of the 16 settings reached the screen's 397 entities. The groups check sele
   reduced misses from 771 to 681 on 2,361 other generated clips. On real `dev` speech it
   recovered 382 entities, against 386 for the first choice at each pause and 391 without
   committing at pauses.
+
+## AgentBench W10: replay and specialist controls — 2026-12-20
+
+**Keep W10 as the research baseline.** Less replay did not beat the prior greedy range.
+Three epochs helped fused WER, but not enough to beat W10. The software specialist recovered
+more names but lost words on general speech. None of the new means recovered 397 entities on
+`dev`, the threshold for considering a new confirmation. `sealed` was not scored.
+[Matched runs and input digests](../benchmarks/results/20261220-agentbench-w10-ablation.json) ·
+[Training and scoring](#w6-verbatim-recognizer) · [Model contract](asr.md#model-contract-and-vendor-rules).
+
+| Same 32,881 clips, blocks 8–15 | Replay weight | Epochs | `dev` greedy WER | Greedy recovered / 440 | `dev` fused WER | Fused recovered / 440 | General greedy macro U-WER |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CUDA control `x1k8b` | 0.5 | 2 | 4.04% | 371 | 3.59% | 376 | 6.142% |
+| `x1k8w10` | 0.1 | 2 | 4.02% | 376 | 3.61% | 380 | 6.226% |
+| `x1k8w02` | 0.02 | 2 | 4.21% | 373 | 3.65% | 378 | 6.263% |
+| `x1k8w10e3` | 0.1 | 3 | 3.82% | 377 | 3.41% | 383 | 6.184% |
+| Metal control `x1k8c` | 0.5 | 2 | 3.88% | 376 | 3.59% | 384 | 6.032% |
+| `x1k8w10c` | 0.1 | 2 | 3.92% | 371 | 3.65% | 377 | 6.227% |
+| `x1k8w00c` | 0 | 2 | 4.02% | 376 | 3.62% | 382 | 6.474% |
+| `x1k8hc`, 26 extra projection rows | 0.5 | 2 | 3.88% | 371 | 3.60% | 381 | 5.998% |
+
+Within each host the clips, seed and batch plan match. The third epoch also changes the
+learning-rate schedule. The Metal runs passed the per-run gradient check; the CUDA runs used
+the same trainer as `x1k8b`, checked separately. Fused `dev` uses the routes model at
+0.3 / 1 / 1.5 without the spelling penalty. No training times are compared.
+
+- **Averaging.** Adding the broader `v2k8b` mix to four or five of W10's runs, or the four
+  two-epoch weak runs to W10 with or without `v2k8b`, gave 3.22–3.31% and 389–391 entities
+  after spelling. The ten-run mean gave the lowest WER and 389 entities.
+- **General speech alone.** Without the accented set, training on 5,895 public corrections
+  gave 6.047% raw macro U-WER. One tenth the learning rate and a stronger replay gave 5.597%.
+  Fused at 0.2 / 0 / 1 they scored 5.608% and 5.383%, against 5.364% for stock, with 15, 7
+  and 6 new multiword deletions respectively against native Granite.
+- **Developer prose alone.** Training on the same 9,021 developer clips with and without W7's
+  26 projection rows isolates their effect. On the common-term cohort with the same decoder,
+  misses fell from stock's 135 to 123 without the extra rows and 89 with them. With those rows
+  only one of eight cohorts was below 5% rendered U-WER. General macro U-WER rose to 5.788%,
+  with 11 new multiword deletions and four new forbidden forms on the controls.
+- **Native posteriors.** Greedy reconstruction matched the earlier native outputs on all
+  3,337 open recordings for each upper half and the separate intermediate readout. Python
+  search over those Metal scores, with spelling only where W5 switched, gave 3.28% and
+  392 entities on `dev` and 5.363% on general speech. Giving the intermediate prediction
+  15% of each clipped log-probability difference gave 3.33%, 390 and 5.366%. Neither arm
+  avoided new multiword deletions or met the eight-cohort goal. These are not native timings.
