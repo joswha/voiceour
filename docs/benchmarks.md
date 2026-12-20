@@ -2770,3 +2770,32 @@ Against Qwen the bonus reduced misses on six talks, but added unsupported words
 on seven. With the software specialist, misses fell from 102 to 70 and unsupported
 words rose from 76 to 110. Both comparisons use the same beam without the bonus
 as the control. No first-use or qualification data selected the list.
+
+## AgentBench W11: adapting or compressing the specialist — 2026-12-21
+
+**Keep the four-run mean for development.** Neither more structured dictation
+nor a compressed change preserved its recognition and met the safety criteria.
+[Training, paired counts and compression](../benchmarks/results/20261221-agentbench-w11-specialist.json) ·
+[W10](../research/prereg/agentbench-w10.md) · [Model contract](asr.md#model-contract-and-vendor-rules).
+
+- **Additional dictation.** One clean or noisy recording of each of 3,731 additional
+  scripts supplied 20.05 hours. Both runs started at the same weights and made
+  645 updates with 2,580 replay draws. With spelling and stock acoustic evidence,
+  the parent made 348 errors and recovered 393 values on `dev`. Continuing with CTC
+  gave 374 and 386. Including word risk gave 383 and 383. Each gained seven values
+  but lost 14 and 17 respectively. Neither improved two of the three speaker groups.
+- **Compression.** The separate comparison below uses spelling **without** stock
+  evidence on `dev` and greedy recognition on general speech. Each rank-64 update
+  took 40,606,216 bytes. Calibration used 192 structured and 192 ordinary training
+  recordings. The strongest protection penalty left 1.12% of the original squared
+  change in linear layer outputs on the ordinary calibration audio. That did not
+  prevent new multiword deletions. The factors were folded into floating-point
+  weights for recognition. These are not measurements of a native factorized engine.
+
+| Update | `dev` word errors | Recovered of 440 | General raw macro U-WER | New multiword deletions |
+| --- | ---: | ---: | ---: | ---: |
+| Full four-run mean | 355 | 392 | 5.822% | 12 |
+| Truncated by weight alone | 371 | 388 | 5.807% | 13 |
+| Weighted by structured speech | 381 | 388 | 5.835% | 15 |
+| With ordinary speech penalty 0.25 | 376 | 389 | 5.685% | 7 |
+| With ordinary speech penalty 1 | 386 | 392 | 5.609% | 7 |
