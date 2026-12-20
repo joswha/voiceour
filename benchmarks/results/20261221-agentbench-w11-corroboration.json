@@ -1,0 +1,338 @@
+{
+  "inputs": {
+    "protocol": "W11 cue-free acoustic consensus. Train a selector only on the disjoint synthetic focus scripts.\nUnlike pause ranking, use the intact four-run mean + .15 stock contrast with W11 dense reopening, then\nthree readouts with two unit inventories on the shared midpoint: two character heads and the monotone\n512-piece head. No additional learned language model. Do not select by scoring a technical cohort. Collect all paths\nwithout a reference. Use generated entity coverage only in a separate training step and verify complete\nscript identity. Split calibration by voice. Never apply focused continuations, whose weights saw these\nlabels, and never fit on VoiceCodeBench data. Estimate storage by applicable model bytes, not research cache.\n",
+    "input": {
+      "inputs": {
+        "benchmarks/data/agentbench/w7/focus3a.jsonl": "1a6b2234b37987ed108d200a3782450285f5206a69c41ed3a14fb56d8feca9b1",
+        "benchmarks/data/agentbench/w7/noisy1-focus3a.jsonl": "c3e25c5d57427b66596b2e984c9ddc0f3b96b121e1af73494e722656746b0e38",
+        "benchmarks/data/agentbench/w7/focus3b.jsonl": "ef8dd75a2e3573269890a5b7f45abba2c9ef6f86121f1e6d3b062a9b5de62144",
+        "benchmarks/data/agentbench/w7/noisy1-focus3b.jsonl": "8b26c0908d6f8b945701fc02bf432d849db5eeec33d79c890acad0abcd939caa"
+      },
+      "sha256": "67849ba52f9fa5cad221a0f91d13c42df07333db224fa2417fee6ee39bb8dac1",
+      "rows": 3731,
+      "views": {
+        "false": 1858,
+        "true": 1873
+      },
+      "hours": 20.053195555555554,
+      "parent": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "excluded": {}
+    },
+    "labels_sha256": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+    "digests": {
+      "stock": "31e97cceee84aaecc2c7ffc05b1f9d9733ac34785c1038bf6c47bfd5eece0b3f",
+      "mean": "add582f140942f2fcc471147d741d4f24385d26d249cdd95e89f4910ec6a70f3",
+      "speller": "300ea1545b9e87a7b3dba8e242d3db970f4f8cd15eb8405ca69ab74a90a4c0b8",
+      "human": "48fef3f220f372aa08a3aa7989d727744dcdae60ff63f8a69b2323afabe6b116",
+      "monotone": "b23ce76ec0b2dac2fda2034233bb8eed2b52b1db50cbc2699532072457860204"
+    },
+    "readouts": {
+      "speller": "7bc0772cbe482336f26da999eea2b0683995c376d036061c8c04372a70be478d",
+      "human": "4043ca7662badbc85971623782a7f804ed76bbb4f30337bc3672a11559f1e9b7",
+      "monotone": "c2f4a69a5e867614fc14bf5a887c1d813518e278e29cadca6f32bdc80dd79652"
+    },
+    "code": "3369f803b5658f112a58ac90dd4e431a1911e6cdf53e1a38cb5b2327ae927304"
+  },
+  "selector": {
+    "protocol": "Fit only on independent focus clips, which none of these heads saw. Retain the intact calibrated\nfour-run parent on ties. Use disagreement between the primary beam, two normalized character likelihoods\nand a finite-history acoustic transducer, not the identity of the changed word. Symmetric pairwise logistic\nmodels: prefer the alternative if its word errors plus three times missed entities fall. Training weights\nare absolute change in that score, capped at five. A second fit uses only entity changes. One coefficient\nper score channel, per edit length change, and per projection onto a classified value span. No intercept\nthat can distinguish incumbent from challenger. Choose a minimum posterior of .50/.65/.80/.90 or no change\nby that same cost on held synthetic voices, ties fewer lost entities then fewer changes. On dev evaluate\nthat rule frozen and contrasts at each synthetic threshold; need >=397 entities at <=352 word errors on\none fixed arm and on speaker-held selection, gains in two groups and none lost. No further evaluation on\nfailure. No inference-time history, vocabulary hints or external text model.\n",
+    "manifests": {
+      "inputs.json": "24bac641c96c3b3901b34a631224a3d891e713314b7e05e27d23b1ee9b5043a8",
+      "paths.jsonl": "b643148f1d691f5c02a5a7d204e6406ebac6266966b96c6fe84facfc3f80dab8",
+      "labels.jsonl": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+      "train-evidence.jsonl": "24ab265ad3da95ffe4b0fc46759aff4dc5762ebcf114f4e8df44d434907f8c5b",
+      "dev-evidence.jsonl": "c8b90d7d706ec07cf7a9e61f6eeb3e19e8a537d7bbff2f8c610bab67ea003a28"
+    },
+    "fits": {
+      "joint": {
+        "helpful": 3615,
+        "harmful": 24792,
+        "coefficients": [
+          0.4362333651334052,
+          0.226943124014846,
+          -0.3015784601688131,
+          0.20617182690388688,
+          -0.4845062950253291,
+          0.6052128111266262,
+          0.0028893758765243137,
+          -0.003991323700339028,
+          0.18649173334578173,
+          0.22103292473593625,
+          0.5006817374602588,
+          -0.006994887402789688
+        ]
+      },
+      "values": {
+        "helpful": 767,
+        "harmful": 8983,
+        "coefficients": [
+          0.43205646665595365,
+          0.4806465300649812,
+          -0.3777686353146505,
+          0.3231611611640985,
+          -0.13154412688646563,
+          0.3891650589977265,
+          0.03777827082594932,
+          -0.20652681698592892,
+          0.2613019982410798,
+          0.22661650666274716,
+          0.2034996315583066,
+          0.6391556158971073
+        ]
+      }
+    },
+    "training_rows": 2849,
+    "held_rows": 882,
+    "held_voices": 149,
+    "training_choices": 50156,
+    "synth": [
+      {
+        "key": "base",
+        "threshold": 0.5,
+        "objective": 2636,
+        "changes": 0,
+        "errors": 1250,
+        "misses": 462
+      },
+      {
+        "key": "joint",
+        "threshold": 0.5,
+        "objective": 2498,
+        "changes": 227,
+        "errors": 1205,
+        "misses": 431
+      },
+      {
+        "key": "joint",
+        "threshold": 0.65,
+        "objective": 2535,
+        "changes": 121,
+        "errors": 1203,
+        "misses": 444
+      },
+      {
+        "key": "joint",
+        "threshold": 0.8,
+        "objective": 2594,
+        "changes": 38,
+        "errors": 1232,
+        "misses": 454
+      },
+      {
+        "key": "joint",
+        "threshold": 0.9,
+        "objective": 2621,
+        "changes": 10,
+        "errors": 1244,
+        "misses": 459
+      },
+      {
+        "key": "values",
+        "threshold": 0.5,
+        "objective": 2540,
+        "changes": 268,
+        "errors": 1244,
+        "misses": 432
+      },
+      {
+        "key": "values",
+        "threshold": 0.65,
+        "objective": 2532,
+        "changes": 179,
+        "errors": 1218,
+        "misses": 438
+      },
+      {
+        "key": "values",
+        "threshold": 0.8,
+        "objective": 2571,
+        "changes": 82,
+        "errors": 1218,
+        "misses": 451
+      },
+      {
+        "key": "values",
+        "threshold": 0.9,
+        "objective": 2595,
+        "changes": 37,
+        "errors": 1233,
+        "misses": 454
+      }
+    ],
+    "selected": 1
+  },
+  "report": {
+    "arms": [
+      {
+        "params": [
+          "base",
+          0.5
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "joint",
+          0.5
+        ],
+        "errors": 353,
+        "recovered": 393,
+        "fold_deltas": [
+          2,
+          0,
+          -2
+        ]
+      },
+      {
+        "params": [
+          "joint",
+          0.65
+        ],
+        "errors": 348,
+        "recovered": 394,
+        "fold_deltas": [
+          1,
+          1,
+          -1
+        ]
+      },
+      {
+        "params": [
+          "joint",
+          0.8
+        ],
+        "errors": 347,
+        "recovered": 394,
+        "fold_deltas": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "joint",
+          0.9
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "values",
+          0.5
+        ],
+        "errors": 345,
+        "recovered": 392,
+        "fold_deltas": [
+          2,
+          0,
+          -3
+        ]
+      },
+      {
+        "params": [
+          "values",
+          0.65
+        ],
+        "errors": 342,
+        "recovered": 395,
+        "fold_deltas": [
+          2,
+          1,
+          -1
+        ]
+      },
+      {
+        "params": [
+          "values",
+          0.8
+        ],
+        "errors": 345,
+        "recovered": 394,
+        "fold_deltas": [
+          1,
+          1,
+          -1
+        ]
+      },
+      {
+        "params": [
+          "values",
+          0.9
+        ],
+        "errors": 345,
+        "recovered": 394,
+        "fold_deltas": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      7,
+      6,
+      6
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.12,
+          "wer": 0.03125,
+          "ins": 53,
+          "del": 34,
+          "sub": 259,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.22,
+          "wer": 0.13218783559504052,
+          "ins": 886,
+          "del": 40,
+          "sub": 428,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 394,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 55
+      }
+    },
+    "selector": "0f3af83e1ff23edff60eaae66dcabec9b4d057326055117de6ba5c8cbbde3793",
+    "primary": {
+      "params": [
+        "joint",
+        0.5
+      ],
+      "errors": 353,
+      "recovered": 393,
+      "fold_deltas": [
+        2,
+        0,
+        -2
+      ]
+    }
+  },
+  "scope": "Training split of independent synthetic examples only. Neither the acoustic heads nor the W10 four-run mean learned from the focus recordings. Known synthetic voices may have appeared with different material in previous training. No developer evaluation label fits a coefficient. No technical cohort or blind evaluation.",
+  "method": "One logistic score for the direction of the joint preference, one for value-only preference. Inputs in order: original beam margin; W8 character, human character and monotone conditional log-mass differences clipped at 20 nats and divided by five; character and wordpiece length differences clipped at ten and halved. Repeat the six multiplied by the probability of a value span at the change. L2 penalty five times the squared norm; no intercept. Choose threshold and objective on other synthetic voices before human scoring. For the separate three speaker rotations, check the frozen coefficient sets over the four thresholds plus the unmodified beam.",
+  "decision": "Reject: synthetic preference improvements did not transfer to complete values on human recordings. No fixed or rotated operating point met the recovery target."
+}

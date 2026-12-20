@@ -3063,3 +3063,27 @@ both transcribed, before filtering. Across all clips, 354 of 7,261 such
 occurrences were absent from Granite. Another 264 appeared only in Granite.
 Neither difference identifies the correct word. The 11,679 clips admitted
 by the filters represent 23.65 hours. There were 16 text-overlap exclusions.
+
+## AgentBench W11: combining independent acoustic scores — 2026-12-21
+
+**The gains on synthetic voices did not transfer to human speech.**
+The [calibration study](../benchmarks/results/20261221-agentbench-w11-corroboration.json)
+kept the four-run beam and all three auxiliary recognizers fixed. It used
+the beam score, two character scores, a label-history score, length changes
+and their interactions with the estimated probability of a value. None of
+the recognizers had trained on these 3,731 additional synthetic recordings.
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+Fit on 50,156 alternatives from 2,849 recordings. On another 882 recordings
+from 149 synthetic voices, select the rule that minimizes word errors plus
+three times missed values. The selected rule reduced errors from 1,250 to
+1,205 and misses from 462 to 431.
+
+| Human development speech | Word errors / 11,072 | Values recovered / 440 |
+| --- | ---: | ---: |
+| Original beam | 348 | 393 |
+| Rule selected on synthetic speech | 353 | 393 |
+| Selection on the other speaker groups | 346 | 394 |
+
+The fixed rule gained two values in one speaker group and lost two in
+another. No setting reached 397. Do not advance to confirmation.
