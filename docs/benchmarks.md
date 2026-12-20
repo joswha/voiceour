@@ -2746,3 +2746,27 @@ on the other two groups of speakers or recording clusters. These are open data.
 - The wider search admitted 5,889 alternatives. Selecting among compact readouts
   on the other speakers gave 3.12% and 391 recoveries. Adding the over-budget
   language model gave 3.00% and 393. Neither is a result on all 300 recordings.
+
+## AgentBench W11: transferring technical words across talks — 2026-12-21
+
+**Reject the word bonus.** It reduced misses but increased unsupported words.
+The [paired counts by talk](../benchmarks/results/20261221-agentbench-w11-terms.json)
+measure disagreement with other recognizers, not human accuracy.
+[Public speech](#w11-fosdem-developer-speech) · [Model contract](asr.md#model-contract-and-vendor-rules).
+
+The candidate list contained 4,608 words from W1, W2 and the 88 eligible training
+talks. Neither evaluation titles nor repository hints entered the search. The
+decoder credited a completed word by 1.5 nats. The score counts occurrences of
+nonordinary W1 words, including words outside the candidate list.
+
+| Stock Granite on nine other talks | Proxy words | Word edits | Term opportunities | Missed | Unsupported |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Routes beam, Qwen reading | 28,055 | 1,882 | 886 | 90 | 60 |
+| With bonus, Qwen reading | 28,055 | 1,876 | 886 | 80 | 81 |
+| Routes beam, two recognizers agree | 14,016 | 452 | 432 | 19 | 13 |
+| With bonus, two recognizers agree | 14,016 | 440 | 432 | 16 | 14 |
+
+Against Qwen the bonus reduced misses on six talks, but added unsupported words
+on seven. With the software specialist, misses fell from 102 to 70 and unsupported
+words rose from 76 to 110. Both comparisons use the same beam without the bonus
+as the control. No first-use or qualification data selected the list.

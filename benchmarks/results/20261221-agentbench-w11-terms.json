@@ -1,0 +1,1520 @@
+{
+  "protocol": "W11 separate real-speech transfer: do written software spellings and term frequencies from eligible\ntraining talks help unseen presenters? Positive evidence only at a complete acoustically proposed word, never\ninsert or rewrite a token. No dev talk metadata, notes, prompt or workspace. Baselines: Granite and sw8h, both\non the same CPU audio. Fixed routes at .2/0/1 and positive term prior of 1.5 (primary), 3 (stress) nats.\nVocabulary is W1 alphabetic software terms with >=3 W2 document votes, or >=2 training talks and a listed\nspelling in W1 or >=3 W2 documents. Exclude ordinary headwords. Add the independently listed nonordinary\nprogramme identifiers of training talks alone. Measure both full Qwen disagreement and exact normalized\nCohere/Parakeet agreement, paired by 9 talks. Technical token opportunity = a reference W1 nonordinary\nword; exact normalized count per utterance. Do not select settings on these labels. Advance a fixed prior\nonly for >=5% relative fewer misses vs matched beam on BOTH proxies, with no increase of overall word edits or\nunsupported catalogue insertions. Then check general safety. This is not a human WER or a benchmark score.\n",
+  "inputs": {
+    "sources": 88,
+    "caption_terms": 4451,
+    "hints": 187,
+    "known": 26883,
+    "overlap": 3489,
+    "terms": 4608,
+    "vocabulary_sha256": "f23f6ee483c6e4823b58fed224b63a6216c532039f2cdf7d66c50354f9cb080b"
+  },
+  "review_sha256": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b",
+  "arms": {
+    "stock-greedy": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1946,
+          "terms": 886,
+          "misses": 103,
+          "unsupported": 60
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 217,
+            "terms": 96,
+            "misses": 5,
+            "unsupported": 1
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 347,
+            "terms": 103,
+            "misses": 9,
+            "unsupported": 11
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 126,
+            "terms": 69,
+            "misses": 12,
+            "unsupported": 0
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 243,
+            "terms": 131,
+            "misses": 15,
+            "unsupported": 12
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 231,
+            "terms": 105,
+            "misses": 10,
+            "unsupported": 4
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 210,
+            "terms": 53,
+            "misses": 8,
+            "unsupported": 4
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 200,
+            "terms": 77,
+            "misses": 6,
+            "unsupported": 5
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 132,
+            "terms": 126,
+            "misses": 14,
+            "unsupported": 8
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 240,
+            "terms": 126,
+            "misses": 24,
+            "unsupported": 15
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 470,
+          "terms": 432,
+          "misses": 21,
+          "unsupported": 10
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 40,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 0
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 63,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 0
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 40,
+            "terms": 27,
+            "misses": 4,
+            "unsupported": 0
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 68,
+            "terms": 72,
+            "misses": 3,
+            "unsupported": 1
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 40,
+            "terms": 37,
+            "misses": 0,
+            "unsupported": 0
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 59,
+            "terms": 33,
+            "misses": 1,
+            "unsupported": 1
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 81,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 2
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 41,
+            "terms": 88,
+            "misses": 7,
+            "unsupported": 4
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 38,
+            "terms": 44,
+            "misses": 5,
+            "unsupported": 2
+          }
+        }
+      }
+    },
+    "stock-0": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1882,
+          "terms": 886,
+          "misses": 90,
+          "unsupported": 60
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 216,
+            "terms": 96,
+            "misses": 5,
+            "unsupported": 1
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 345,
+            "terms": 103,
+            "misses": 8,
+            "unsupported": 11
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 129,
+            "terms": 69,
+            "misses": 12,
+            "unsupported": 0
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 235,
+            "terms": 131,
+            "misses": 14,
+            "unsupported": 8
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 213,
+            "terms": 105,
+            "misses": 11,
+            "unsupported": 4
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 204,
+            "terms": 53,
+            "misses": 7,
+            "unsupported": 4
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 188,
+            "terms": 77,
+            "misses": 4,
+            "unsupported": 5
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 118,
+            "terms": 126,
+            "misses": 12,
+            "unsupported": 11
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 234,
+            "terms": 126,
+            "misses": 17,
+            "unsupported": 16
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 452,
+          "terms": 432,
+          "misses": 19,
+          "unsupported": 13
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 39,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 0
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 64,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 0
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 35,
+            "terms": 27,
+            "misses": 4,
+            "unsupported": 0
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 61,
+            "terms": 72,
+            "misses": 2,
+            "unsupported": 1
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 34,
+            "terms": 37,
+            "misses": 1,
+            "unsupported": 0
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 61,
+            "terms": 33,
+            "misses": 1,
+            "unsupported": 1
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 77,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 2
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 37,
+            "terms": 88,
+            "misses": 6,
+            "unsupported": 8
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 44,
+            "terms": 44,
+            "misses": 4,
+            "unsupported": 1
+          }
+        }
+      }
+    },
+    "stock-1.5": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1876,
+          "terms": 886,
+          "misses": 80,
+          "unsupported": 81
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 214,
+            "terms": 96,
+            "misses": 5,
+            "unsupported": 1
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 342,
+            "terms": 103,
+            "misses": 7,
+            "unsupported": 16
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 125,
+            "terms": 69,
+            "misses": 10,
+            "unsupported": 0
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 244,
+            "terms": 131,
+            "misses": 13,
+            "unsupported": 15
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 209,
+            "terms": 105,
+            "misses": 9,
+            "unsupported": 7
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 204,
+            "terms": 53,
+            "misses": 7,
+            "unsupported": 5
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 191,
+            "terms": 77,
+            "misses": 4,
+            "unsupported": 6
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 116,
+            "terms": 126,
+            "misses": 11,
+            "unsupported": 12
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 231,
+            "terms": 126,
+            "misses": 14,
+            "unsupported": 19
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 440,
+          "terms": 432,
+          "misses": 16,
+          "unsupported": 14
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 39,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 0
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 61,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 0
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 35,
+            "terms": 27,
+            "misses": 3,
+            "unsupported": 1
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 58,
+            "terms": 72,
+            "misses": 2,
+            "unsupported": 1
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 32,
+            "terms": 37,
+            "misses": 0,
+            "unsupported": 0
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 61,
+            "terms": 33,
+            "misses": 1,
+            "unsupported": 1
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 77,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 2
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 37,
+            "terms": 88,
+            "misses": 6,
+            "unsupported": 9
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 40,
+            "terms": 44,
+            "misses": 3,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "stock-3.0": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1887,
+          "terms": 886,
+          "misses": 71,
+          "unsupported": 102
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 214,
+            "terms": 96,
+            "misses": 4,
+            "unsupported": 2
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 346,
+            "terms": 103,
+            "misses": 6,
+            "unsupported": 23
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 126,
+            "terms": 69,
+            "misses": 9,
+            "unsupported": 1
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 245,
+            "terms": 131,
+            "misses": 13,
+            "unsupported": 16
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 209,
+            "terms": 105,
+            "misses": 9,
+            "unsupported": 10
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 203,
+            "terms": 53,
+            "misses": 6,
+            "unsupported": 6
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 192,
+            "terms": 77,
+            "misses": 3,
+            "unsupported": 7
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 122,
+            "terms": 126,
+            "misses": 11,
+            "unsupported": 16
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 230,
+            "terms": 126,
+            "misses": 10,
+            "unsupported": 21
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 451,
+          "terms": 432,
+          "misses": 14,
+          "unsupported": 22
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 39,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 0
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 66,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 5
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 37,
+            "terms": 27,
+            "misses": 3,
+            "unsupported": 2
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 58,
+            "terms": 72,
+            "misses": 2,
+            "unsupported": 1
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 35,
+            "terms": 37,
+            "misses": 0,
+            "unsupported": 1
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 60,
+            "terms": 33,
+            "misses": 0,
+            "unsupported": 1
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 78,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 3
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 39,
+            "terms": 88,
+            "misses": 6,
+            "unsupported": 9
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 39,
+            "terms": 44,
+            "misses": 2,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "sw8h-greedy": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 2312,
+          "terms": 886,
+          "misses": 133,
+          "unsupported": 71
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 278,
+            "terms": 96,
+            "misses": 10,
+            "unsupported": 3
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 419,
+            "terms": 103,
+            "misses": 10,
+            "unsupported": 17
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 168,
+            "terms": 69,
+            "misses": 8,
+            "unsupported": 6
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 282,
+            "terms": 131,
+            "misses": 20,
+            "unsupported": 10
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 270,
+            "terms": 105,
+            "misses": 19,
+            "unsupported": 8
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 244,
+            "terms": 53,
+            "misses": 11,
+            "unsupported": 5
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 226,
+            "terms": 77,
+            "misses": 8,
+            "unsupported": 7
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 143,
+            "terms": 126,
+            "misses": 11,
+            "unsupported": 6
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 282,
+            "terms": 126,
+            "misses": 36,
+            "unsupported": 9
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 649,
+          "terms": 432,
+          "misses": 40,
+          "unsupported": 22
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 66,
+            "terms": 42,
+            "misses": 3,
+            "unsupported": 0
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 100,
+            "terms": 45,
+            "misses": 2,
+            "unsupported": 2
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 54,
+            "terms": 27,
+            "misses": 3,
+            "unsupported": 4
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 86,
+            "terms": 72,
+            "misses": 7,
+            "unsupported": 4
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 58,
+            "terms": 37,
+            "misses": 3,
+            "unsupported": 1
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 80,
+            "terms": 33,
+            "misses": 3,
+            "unsupported": 2
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 96,
+            "terms": 44,
+            "misses": 2,
+            "unsupported": 3
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 53,
+            "terms": 88,
+            "misses": 6,
+            "unsupported": 5
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 56,
+            "terms": 44,
+            "misses": 11,
+            "unsupported": 1
+          }
+        }
+      }
+    },
+    "sw8h-0": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 2144,
+          "terms": 886,
+          "misses": 102,
+          "unsupported": 76
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 258,
+            "terms": 96,
+            "misses": 8,
+            "unsupported": 7
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 389,
+            "terms": 103,
+            "misses": 7,
+            "unsupported": 13
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 161,
+            "terms": 69,
+            "misses": 10,
+            "unsupported": 8
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 264,
+            "terms": 131,
+            "misses": 18,
+            "unsupported": 14
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 248,
+            "terms": 105,
+            "misses": 17,
+            "unsupported": 6
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 235,
+            "terms": 53,
+            "misses": 8,
+            "unsupported": 4
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 203,
+            "terms": 77,
+            "misses": 4,
+            "unsupported": 7
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 134,
+            "terms": 126,
+            "misses": 6,
+            "unsupported": 5
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 252,
+            "terms": 126,
+            "misses": 24,
+            "unsupported": 12
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 561,
+          "terms": 432,
+          "misses": 22,
+          "unsupported": 24
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 52,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 2
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 90,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 1
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 51,
+            "terms": 27,
+            "misses": 4,
+            "unsupported": 5
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 74,
+            "terms": 72,
+            "misses": 5,
+            "unsupported": 6
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 46,
+            "terms": 37,
+            "misses": 2,
+            "unsupported": 1
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 77,
+            "terms": 33,
+            "misses": 1,
+            "unsupported": 3
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 82,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 3
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 41,
+            "terms": 88,
+            "misses": 2,
+            "unsupported": 3
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 48,
+            "terms": 44,
+            "misses": 7,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "sw8h-1.5": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 2116,
+          "terms": 886,
+          "misses": 70,
+          "unsupported": 110
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 253,
+            "terms": 96,
+            "misses": 5,
+            "unsupported": 9
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 385,
+            "terms": 103,
+            "misses": 5,
+            "unsupported": 17
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 156,
+            "terms": 69,
+            "misses": 7,
+            "unsupported": 8
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 268,
+            "terms": 131,
+            "misses": 15,
+            "unsupported": 23
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 246,
+            "terms": 105,
+            "misses": 11,
+            "unsupported": 10
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 231,
+            "terms": 53,
+            "misses": 5,
+            "unsupported": 8
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 206,
+            "terms": 77,
+            "misses": 4,
+            "unsupported": 9
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 134,
+            "terms": 126,
+            "misses": 4,
+            "unsupported": 8
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 237,
+            "terms": 126,
+            "misses": 14,
+            "unsupported": 18
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 544,
+          "terms": 432,
+          "misses": 12,
+          "unsupported": 31
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 53,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 2
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 84,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 2
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 50,
+            "terms": 27,
+            "misses": 3,
+            "unsupported": 5
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 73,
+            "terms": 72,
+            "misses": 2,
+            "unsupported": 8
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 43,
+            "terms": 37,
+            "misses": 0,
+            "unsupported": 1
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 79,
+            "terms": 33,
+            "misses": 1,
+            "unsupported": 5
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 82,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 3
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 41,
+            "terms": 88,
+            "misses": 2,
+            "unsupported": 5
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 39,
+            "terms": 44,
+            "misses": 3,
+            "unsupported": 0
+          }
+        }
+      }
+    },
+    "sw8h-3.0": {
+      "qwen": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 2147,
+          "terms": 886,
+          "misses": 60,
+          "unsupported": 157
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 138,
+            "words": 3443,
+            "edits": 256,
+            "terms": 96,
+            "misses": 4,
+            "unsupported": 15
+          },
+          "fosdem-2025-4773": {
+            "clips": 252,
+            "words": 4270,
+            "edits": 391,
+            "terms": 103,
+            "misses": 5,
+            "unsupported": 22
+          },
+          "fosdem-2025-6355": {
+            "clips": 132,
+            "words": 2427,
+            "edits": 159,
+            "terms": 69,
+            "misses": 2,
+            "unsupported": 15
+          },
+          "fosdem-2025-4677": {
+            "clips": 169,
+            "words": 2707,
+            "edits": 270,
+            "terms": 131,
+            "misses": 14,
+            "unsupported": 32
+          },
+          "fosdem-2025-4717": {
+            "clips": 187,
+            "words": 2946,
+            "edits": 250,
+            "terms": 105,
+            "misses": 11,
+            "unsupported": 14
+          },
+          "fosdem-2025-4397": {
+            "clips": 165,
+            "words": 2415,
+            "edits": 229,
+            "terms": 53,
+            "misses": 5,
+            "unsupported": 11
+          },
+          "fosdem-2025-5301": {
+            "clips": 167,
+            "words": 3163,
+            "edits": 210,
+            "terms": 77,
+            "misses": 3,
+            "unsupported": 11
+          },
+          "fosdem-2025-5242": {
+            "clips": 197,
+            "words": 3866,
+            "edits": 140,
+            "terms": 126,
+            "misses": 3,
+            "unsupported": 10
+          },
+          "fosdem-2025-4231": {
+            "clips": 156,
+            "words": 2818,
+            "edits": 242,
+            "terms": 126,
+            "misses": 13,
+            "unsupported": 27
+          }
+        }
+      },
+      "agreement": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 573,
+          "terms": 432,
+          "misses": 9,
+          "unsupported": 49
+        },
+        "by_talk": {
+          "fosdem-2025-4886": {
+            "clips": 59,
+            "words": 1465,
+            "edits": 55,
+            "terms": 42,
+            "misses": 1,
+            "unsupported": 3
+          },
+          "fosdem-2025-4773": {
+            "clips": 107,
+            "words": 1749,
+            "edits": 87,
+            "terms": 45,
+            "misses": 0,
+            "unsupported": 4
+          },
+          "fosdem-2025-6355": {
+            "clips": 63,
+            "words": 1164,
+            "edits": 60,
+            "terms": 27,
+            "misses": 3,
+            "unsupported": 12
+          },
+          "fosdem-2025-4677": {
+            "clips": 90,
+            "words": 1358,
+            "edits": 75,
+            "terms": 72,
+            "misses": 1,
+            "unsupported": 9
+          },
+          "fosdem-2025-4717": {
+            "clips": 75,
+            "words": 1115,
+            "edits": 47,
+            "terms": 37,
+            "misses": 0,
+            "unsupported": 3
+          },
+          "fosdem-2025-4397": {
+            "clips": 96,
+            "words": 1367,
+            "edits": 79,
+            "terms": 33,
+            "misses": 1,
+            "unsupported": 6
+          },
+          "fosdem-2025-5301": {
+            "clips": 96,
+            "words": 1805,
+            "edits": 86,
+            "terms": 44,
+            "misses": 0,
+            "unsupported": 4
+          },
+          "fosdem-2025-5242": {
+            "clips": 151,
+            "words": 2924,
+            "edits": 46,
+            "terms": 88,
+            "misses": 1,
+            "unsupported": 7
+          },
+          "fosdem-2025-4231": {
+            "clips": 63,
+            "words": 1069,
+            "edits": 38,
+            "terms": 44,
+            "misses": 2,
+            "unsupported": 1
+          }
+        }
+      }
+    }
+  },
+  "uncertainty": {
+    "method": "Paired by programme talk on the primary setting versus no list in the same decoder, 10,000 draws of nine talks with replacement, NumPy default_rng(20261221). Rates are per reference word for edits and per reference catalogue occurrence for missed and unsupported words. These intervals describe variation among nine sessions, not human error.",
+    "results": {
+      "stock-1.5": {
+        "qwen": {
+          "misses": {
+            "talks_improved": 6,
+            "talks_regressed": 0,
+            "delta_points": -1.1286681715575622,
+            "paired_percentile95_points": [
+              -1.7523396474598478,
+              -0.5215123859191656
+            ]
+          },
+          "edits": {
+            "talks_improved": 6,
+            "talks_regressed": 2,
+            "delta_points": -0.021386562110140794,
+            "paired_percentile95_points": [
+              -0.09218647590825801,
+              0.07546038922810776
+            ]
+          },
+          "unsupported": {
+            "talks_improved": 0,
+            "talks_regressed": 7,
+            "delta_points": 2.37020316027088,
+            "paired_percentile95_points": [
+              1.0701386813508238,
+              3.6363636363636362
+            ]
+          }
+        },
+        "agreement": {
+          "misses": {
+            "talks_improved": 3,
+            "talks_regressed": 0,
+            "delta_points": -0.6944444444444444,
+            "paired_percentile95_points": [
+              -1.6,
+              0.0
+            ]
+          },
+          "edits": {
+            "talks_improved": 4,
+            "talks_regressed": 0,
+            "delta_points": -0.08561643835616438,
+            "paired_percentile95_points": [
+              -0.17418750439722186,
+              -0.020805448604338587
+            ]
+          },
+          "unsupported": {
+            "talks_improved": 1,
+            "talks_regressed": 2,
+            "delta_points": 0.23148148148148148,
+            "paired_percentile95_points": [
+              -0.5449591280653951,
+              0.9804725168756014
+            ]
+          }
+        }
+      },
+      "sw8h-1.5": {
+        "qwen": {
+          "misses": {
+            "talks_improved": 8,
+            "talks_regressed": 0,
+            "delta_points": -3.6117381489841986,
+            "paired_percentile95_points": [
+              -5.326876513317191,
+              -2.074104050594792
+            ]
+          },
+          "edits": {
+            "talks_improved": 6,
+            "talks_regressed": 2,
+            "delta_points": -0.09980395651399038,
+            "paired_percentile95_points": [
+              -0.22382694309891965,
+              0.003604253018561903
+            ]
+          },
+          "unsupported": {
+            "talks_improved": 0,
+            "talks_regressed": 8,
+            "delta_points": 3.8374717832957113,
+            "paired_percentile95_points": [
+              2.525194606616625,
+              5.1407813501395445
+            ]
+          }
+        },
+        "agreement": {
+          "misses": {
+            "talks_improved": 4,
+            "talks_regressed": 0,
+            "delta_points": -2.314814814814815,
+            "paired_percentile95_points": [
+              -4.56623748682824,
+              -0.5050505050505051
+            ]
+          },
+          "edits": {
+            "talks_improved": 5,
+            "talks_regressed": 2,
+            "delta_points": -0.12128995433789955,
+            "paired_percentile95_points": [
+              -0.3015308489253131,
+              0.0069295627345691375
+            ]
+          },
+          "unsupported": {
+            "talks_improved": 0,
+            "talks_regressed": 4,
+            "delta_points": 1.6203703703703705,
+            "paired_percentile95_points": [
+              0.5167625669303924,
+              2.657069071847054
+            ]
+          }
+        }
+      }
+    }
+  },
+  "training_evidence": {
+    "unit": "distinct supported alphabetic terms per eligible training clip, common to both independent machine readings",
+    "clips": 3051,
+    "programme_presenters": 21,
+    "catalogue": {
+      "supported": 1801,
+      "types": 329,
+      "absent_from_stock": 82,
+      "new_types": 56,
+      "stock_only": 58
+    },
+    "talk_hints": {
+      "supported": 398,
+      "types": 53,
+      "absent_from_stock": 15,
+      "new_types": 11,
+      "stock_only": 14
+    }
+  },
+  "decision": "Reject. Both acoustic models increased unsupported catalogue tokens versus their own unmodified beams. No general or blind evaluation."
+}
