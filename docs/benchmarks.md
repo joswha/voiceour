@@ -3087,3 +3087,30 @@ three times missed values. The selected rule reduced errors from 1,250 to
 
 The fixed rule gained two values in one speaker group and lost two in
 another. No setting reached 397. Do not advance to confirmation.
+
+## AgentBench W11: limits of teacher-guided search — 2026-12-21
+
+**Even direct access to other recognizers did not provide a safe training
+target.** This [diagnostic](../benchmarks/results/20261221-agentbench-w11-teacher-limit.json)
+used three or eight recognizers on each December recording. Neither fits
+the [deployment contract](asr.md#model-contract-and-vendor-rules).
+These results do not authorize a new general draw.
+
+Align the complete native Granite beam winner to its frame scores. At pauses,
+reopen a local beam of width 16 with the original left context and score the
+next eight tokens of the continuation. This produced 61,816 alternatives
+with different normalized words. Prefer changes that reduce the distance to
+the teachers' word vote. The veto rejects a result if any teacher's reading
+indicates a new multiword deletion relative to stock.
+
+| Output | General macro U-WER | New deletion spans |
+| --- | ---: | ---: |
+| Original beam | 5.3547% | 6 |
+| Three teachers selecting local paths | 4.9959% | 5 |
+| Three with veto | 5.0120% | 4 |
+| Eight teachers selecting local paths | 4.9963% | 9 |
+| Eight with veto | 5.0138% | 2 |
+
+No selection met the 4.90% research threshold with zero new deletion spans.
+The threshold allows for some loss when a smaller model learns the selections.
+The macro excludes 80 synthetic controls. The deletion check includes them.

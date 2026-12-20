@@ -1,0 +1,432 @@
+{
+  "protocol": "Can distillation into the local scorer close the general gap, even if supplied live teacher decisions?\nUnlike W10, never commit to a prefix at a pause. Reopen local beam regions after aligning the complete\nwinner to the native posteriors. Include all supported suffixes surviving the width-16 beam, including\nlow-scoring edits up to 12 nats below the first pass. Measure raw teacher-word consensus, normalized\nmedoid vote projected onto these paths, average word-risk over all teachers, and safety-limited versions.\nDo not generate arbitrary output from a text model. No evaluation words inform the vote or selection.\nThree or eight complete recognizers are an unshippable training-signal diagnostic only. This cannot\nqualify or unlock a new draw. A future compact student needs room below 5: require <=4.90 macro with no\nnew deletion hazards even for this diagnostic. Refuse on failure rather than scale another student.\n",
+  "inputs": {
+    "granite-470m-prod": "b4a811a4a96dd4f698e4ced48dd152dc9a6051de33bb1327f1c53a5be50c2a06",
+    "cohere-2b": "d955b82d832383e3e507d7314d08d3a7c34e1715bfd77f13f11cec766ea30d7a",
+    "granite-4.1-2b-nar": "708a1e5a638deeb58f57ff621808dd7f5234a9febaef7d693af7a9cac593c0c0",
+    "granite-5.0-2b": "70db1fdc4af26ae12b6bf2d66f689d33b92a2880992e5f2e03b5d6df39a2175e",
+    "granite-4.1-2b": "869017a0e4cebe074992835fc3b1666bcba137c69e9c1b1a48e0bcc472126367",
+    "canary-qwen-2.5b": "21af91b8a9703f877dee296fafd79fd8607e86eeaf04f792a723a1e5b3fb9aac",
+    "qwen3-asr-1.7b": "9211aa28a2bb95efbe0348ae7afe88a4bdc1c681100a2e4c66ec34b9a54415bc",
+    "cohere-nano": "8b7c4afe84a44524afafc49c8f6145c946f4039c512430c70d4c2bc2f74fce30"
+  },
+  "paths": "f254e67e6c2f9645f729e36413671cfa81d80d1531d82e8f7b5e5bcfd6e01ffe",
+  "candidates": 61816,
+  "missing": 0,
+  "arms": {
+    "beam": {
+      "macro_points": 5.35466401251238,
+      "per_source": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.838760386256456
+      },
+      "new_deletions": 6,
+      "changed": 607,
+      "paired95_points": [
+        -0.32,
+        -0.06
+      ]
+    },
+    "vote3": {
+      "macro_points": 4.817266400449013,
+      "per_source": {
+        "ami": 5.4641598119858985,
+        "common-voice": 5.588078765300692,
+        "earnings22": 8.014142604596346,
+        "fleurs": 3.5366931918656057,
+        "gigaspeech": 9.89399293286219,
+        "jargon-tts": 7.115384615384615,
+        "ls-clean": 0.7244432519452643,
+        "ls-other": 2.08398133748056,
+        "spgispeech": 2.458169799628176,
+        "voxpopuli": 5.591735908376376
+      },
+      "new_deletions": 26,
+      "changed": 1879,
+      "paired95_points": [
+        -0.94,
+        -0.54
+      ]
+    },
+    "consensus3": {
+      "macro_points": 4.995879062461779,
+      "per_source": {
+        "ami": 5.934195064629847,
+        "common-voice": 5.960617349654071,
+        "earnings22": 8.249852681202121,
+        "fleurs": 3.713527851458886,
+        "gigaspeech": 9.941107184923439,
+        "jargon-tts": 7.115384615384615,
+        "ls-clean": 0.7244432519452643,
+        "ls-other": 2.177293934681182,
+        "spgispeech": 2.6027680231357158,
+        "voxpopuli": 5.659106220525488
+      },
+      "new_deletions": 5,
+      "changed": 641,
+      "paired95_points": [
+        -0.69,
+        -0.43
+      ]
+    },
+    "consensus3-count": {
+      "macro_points": 5.1399844695355315,
+      "per_source": {
+        "ami": 6.227967097532315,
+        "common-voice": 6.226716338477914,
+        "earnings22": 8.36770771950501,
+        "fleurs": 3.801945181255526,
+        "gigaspeech": 10.10600706713781,
+        "jargon-tts": 7.115384615384615,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.208398133748056,
+        "spgispeech": 2.72670935757075,
+        "voxpopuli": 5.816303615540085
+      },
+      "new_deletions": 2,
+      "changed": 576,
+      "paired95_points": [
+        -0.53,
+        -0.3
+      ]
+    },
+    "consensus3-veto": {
+      "macro_points": 5.012001877061636,
+      "per_source": {
+        "ami": 5.934195064629847,
+        "common-voice": 6.120276742948377,
+        "earnings22": 8.2203889216264,
+        "fleurs": 3.713527851458886,
+        "gigaspeech": 9.964664310954063,
+        "jargon-tts": 7.115384615384615,
+        "ls-clean": 0.7244432519452643,
+        "ls-other": 2.146189735614308,
+        "spgispeech": 2.6027680231357158,
+        "voxpopuli": 5.68156299124186
+      },
+      "new_deletions": 4,
+      "changed": 635,
+      "paired95_points": [
+        -0.67,
+        -0.41
+      ]
+    },
+    "consensus3-strict": {
+      "macro_points": 5.2592522632606595,
+      "per_source": {
+        "ami": 6.345475910693302,
+        "common-voice": 6.386375731772219,
+        "earnings22": 8.485562757807896,
+        "fleurs": 4.022988505747127,
+        "gigaspeech": 10.200235571260306,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.363919129082426,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.906130698405569
+      },
+      "new_deletions": 1,
+      "changed": 528,
+      "paired95_points": [
+        -0.39,
+        -0.2
+      ]
+    },
+    "risk3": {
+      "macro_points": 5.025015822755266,
+      "per_source": {
+        "ami": 5.99294947121034,
+        "common-voice": 5.907397551889303,
+        "earnings22": 8.338243959929287,
+        "fleurs": 3.779840848806366,
+        "gigaspeech": 10.129564193168433,
+        "jargon-tts": 6.538461538461538,
+        "ls-clean": 0.7244432519452643,
+        "ls-other": 2.1150855365474337,
+        "spgispeech": 2.6234249122082214,
+        "voxpopuli": 5.6141926790927466
+      },
+      "new_deletions": 7,
+      "changed": 652,
+      "paired95_points": [
+        -0.67,
+        -0.38
+      ]
+    },
+    "risk3-count": {
+      "macro_points": 5.159834007551649,
+      "per_source": {
+        "ami": 6.286721504112808,
+        "common-voice": 6.1734965407131455,
+        "earnings22": 8.39717147908073,
+        "fleurs": 3.868258178603006,
+        "gigaspeech": 10.247349823321555,
+        "jargon-tts": 6.538461538461538,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.146189735614308,
+        "spgispeech": 2.7473662466432556,
+        "voxpopuli": 5.793846844823714
+      },
+      "new_deletions": 2,
+      "changed": 586,
+      "paired95_points": [
+        -0.51,
+        -0.28
+      ]
+    },
+    "risk3-veto": {
+      "macro_points": 5.045171708006691,
+      "per_source": {
+        "ami": 6.0517038777908345,
+        "common-voice": 6.067056945183609,
+        "earnings22": 8.308780200353565,
+        "fleurs": 3.779840848806366,
+        "gigaspeech": 10.153121319199057,
+        "jargon-tts": 6.538461538461538,
+        "ls-clean": 0.7244432519452643,
+        "ls-other": 2.08398133748056,
+        "spgispeech": 2.6234249122082214,
+        "voxpopuli": 5.6141926790927466
+      },
+      "new_deletions": 5,
+      "changed": 644,
+      "paired95_points": [
+        -0.64,
+        -0.37
+      ]
+    },
+    "risk3-strict": {
+      "macro_points": 5.253269724278547,
+      "per_source": {
+        "ami": 6.462984723854289,
+        "common-voice": 6.226716338477914,
+        "earnings22": 8.515026517383617,
+        "fleurs": 4.067197170645446,
+        "gigaspeech": 10.22379269729093,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.301710730948678,
+        "spgispeech": 2.8919644701507954,
+        "voxpopuli": 5.838760386256456
+      },
+      "new_deletions": 1,
+      "changed": 541,
+      "paired95_points": [
+        -0.4,
+        -0.2
+      ]
+    },
+    "vote8": {
+      "macro_points": 4.717416011626777,
+      "per_source": {
+        "ami": 5.405405405405405,
+        "common-voice": 5.162320383182544,
+        "earnings22": 7.955215085444903,
+        "fleurs": 3.138815207780725,
+        "gigaspeech": 9.77620730270907,
+        "jargon-tts": 6.153846153846154,
+        "ls-clean": 0.8585994097129058,
+        "ls-other": 2.146189735614308,
+        "spgispeech": 2.3548853542656474,
+        "voxpopuli": 5.659106220525488
+      },
+      "new_deletions": 33,
+      "changed": 1879,
+      "paired95_points": [
+        -1.06,
+        -0.6
+      ]
+    },
+    "consensus8": {
+      "macro_points": 4.996307348514623,
+      "per_source": {
+        "ami": 5.7579318448883665,
+        "common-voice": 6.067056945183609,
+        "earnings22": 8.249852681202121,
+        "fleurs": 3.6251105216622457,
+        "gigaspeech": 9.870435806831567,
+        "jargon-tts": 6.346153846153846,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.301710730948678,
+        "spgispeech": 2.540797355918199,
+        "voxpopuli": 5.748933303390972
+      },
+      "new_deletions": 9,
+      "changed": 721,
+      "paired95_points": [
+        -0.71,
+        -0.4
+      ]
+    },
+    "consensus8-count": {
+      "macro_points": 5.139656014063936,
+      "per_source": {
+        "ami": 6.110458284371328,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.36770771950501,
+        "fleurs": 3.669319186560566,
+        "gigaspeech": 10.058892815076561,
+        "jargon-tts": 6.346153846153846,
+        "ls-clean": 0.8585994097129058,
+        "ls-other": 2.332814930015552,
+        "spgispeech": 2.6647386903532326,
+        "voxpopuli": 5.8612171569728275
+      },
+      "new_deletions": 2,
+      "changed": 639,
+      "paired95_points": [
+        -0.54,
+        -0.28
+      ]
+    },
+    "consensus8-veto": {
+      "macro_points": 5.0137636646142765,
+      "per_source": {
+        "ami": 5.81668625146886,
+        "common-voice": 6.1734965407131455,
+        "earnings22": 8.279316440777844,
+        "fleurs": 3.6251105216622457,
+        "gigaspeech": 9.917550058892814,
+        "jargon-tts": 6.346153846153846,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.23950233281493,
+        "spgispeech": 2.540797355918199,
+        "voxpopuli": 5.726476532674601
+      },
+      "new_deletions": 2,
+      "changed": 699,
+      "paired95_points": [
+        -0.68,
+        -0.39
+      ]
+    },
+    "consensus8-strict": {
+      "macro_points": 5.235169689907419,
+      "per_source": {
+        "ami": 6.227967097532315,
+        "common-voice": 6.439595529536987,
+        "earnings22": 8.573954036535062,
+        "fleurs": 3.9787798408488064,
+        "gigaspeech": 10.10600706713781,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.8317681781593775,
+        "ls-other": 2.332814930015552,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "new_deletions": 1,
+      "changed": 562,
+      "paired95_points": [
+        -0.43,
+        -0.21
+      ]
+    },
+    "risk8": {
+      "macro_points": 5.00265456173473,
+      "per_source": {
+        "ami": 5.7579318448883665,
+        "common-voice": 6.0138371474188395,
+        "earnings22": 8.279316440777844,
+        "fleurs": 3.6251105216622457,
+        "gigaspeech": 9.941107184923439,
+        "jargon-tts": 5.961538461538462,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.270606531881804,
+        "spgispeech": 2.58211113406321,
+        "voxpopuli": 5.748933303390972
+      },
+      "new_deletions": 7,
+      "changed": 716,
+      "paired95_points": [
+        -0.71,
+        -0.38
+      ]
+    },
+    "risk8-count": {
+      "macro_points": 5.143184263051518,
+      "per_source": {
+        "ami": 6.169212690951821,
+        "common-voice": 6.279936136242682,
+        "earnings22": 8.36770771950501,
+        "fleurs": 3.669319186560566,
+        "gigaspeech": 10.10600706713781,
+        "jargon-tts": 6.346153846153846,
+        "ls-clean": 0.8585994097129058,
+        "ls-other": 2.270606531881804,
+        "spgispeech": 2.7060524684982443,
+        "voxpopuli": 5.8612171569728275
+      },
+      "new_deletions": 2,
+      "changed": 632,
+      "paired95_points": [
+        -0.54,
+        -0.26
+      ]
+    },
+    "risk8-veto": {
+      "macro_points": 5.023365394168247,
+      "per_source": {
+        "ami": 5.875440658049354,
+        "common-voice": 6.120276742948377,
+        "earnings22": 8.279316440777844,
+        "fleurs": 3.6251105216622457,
+        "gigaspeech": 9.988221436984688,
+        "jargon-tts": 5.961538461538462,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.208398133748056,
+        "spgispeech": 2.58211113406321,
+        "voxpopuli": 5.726476532674601
+      },
+      "new_deletions": 2,
+      "changed": 695,
+      "paired95_points": [
+        -0.67,
+        -0.38
+      ]
+    },
+    "risk8-strict": {
+      "macro_points": 5.218459088296566,
+      "per_source": {
+        "ami": 6.227967097532315,
+        "common-voice": 6.492815327301757,
+        "earnings22": 8.456098998232175,
+        "fleurs": 3.934571175950486,
+        "gigaspeech": 10.10600706713781,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.8317681781593775,
+        "ls-other": 2.270606531881804,
+        "spgispeech": 2.829993802933278,
+        "voxpopuli": 5.816303615540085
+      },
+      "new_deletions": 1,
+      "changed": 558,
+      "paired95_points": [
+        -0.44,
+        -0.22
+      ]
+    }
+  },
+  "advance": false,
+  "script_sha256": "72d1db65aac2b3b81e853827631eaca052318cc00f1b61d959d0018b446897a9",
+  "teacher_order": [
+    "granite-470m-prod",
+    "cohere-2b",
+    "granite-4.1-2b-nar",
+    "granite-5.0-2b",
+    "granite-4.1-2b",
+    "canary-qwen-2.5b",
+    "qwen3-asr-1.7b",
+    "cohere-nano"
+  ],
+  "scope": "Diagnostic output of three or eight simultaneous recognizers only. No local candidate, training on evaluation speech, independent draw or sealed evaluation. Native stock WER 5.553774429245823. Count changes, deletion hazards and word deltas against native greedy stock. The first two use all 1,880 rows and the macro excludes the 80 synthetic controls. Vote-only changes and hazards use normalized strings, unlike every path-based result.",
+  "method": "Every projected output is composed of native Granite subpaths with each local region compared to the unmodified beam. Consensus minimizes distance to the normalized whole-word vote, risk the sum of distances to all teachers. Require strict local cost reduction. Same improvement prefers larger fused margin. A count guard rejects shorter outputs, veto rejects each deletion detected using any teacher as a proxy reference, strict adds the W11 acoustic guard. No gold reference enters selection. Paired intervals use 4,000 within-corpus group resamples.",
+  "decision": "Do not fit a student to these local preferences. Both unconstrained projections of medoid votes were just below five, with new multiword deletion hazards and no room for imitation error. No configuration passed the predeclared 4.90% screen with zero hazards."
+}
