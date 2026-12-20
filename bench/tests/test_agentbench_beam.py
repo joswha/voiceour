@@ -17,6 +17,7 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[1] / "agentbench" / "beam.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import beam  # noqa: E402
+import spelling  # noqa: E402
 
 BOS, EOS, VOCAB = 1, 2, 12
 
@@ -254,6 +255,24 @@ def test_the_guard_finds_shared_text_but_not_a_shared_spelling():
 def test_a_mix_other_than_base_never_takes_the_base_models_files():
     assert beam.files("base") == (beam.ROOT / "tokens.npz", "NOTICE")
     assert beam.files("wide") == (beam.ROOT / "tokens-wide.npz", "NOTICE-wide")
+
+
+def test_spelling_scores_whole_words_only_and_allows_unknowns():
+    vocab = {piece: i for i, piece in enumerate(("<unk>", "▁work", "bench", "benk", "▁now", ".", "<lang>"))}
+    scorer = beam.Fusion(None, 0, 0, 0, [False] * len(vocab), [True] + [False] * 5 + [True])
+    prior = spelling.Spelling(scorer, vocab, {"work", "bench", "now"})
+    # The first piece, then a muted tag, then the end of one word. The wrong ending wins acoustically.
+    frames = [{1: 1}, {6: 1}, {2: 0.3, 3: 0.7}]
+    assert decode(*lattice(*frames), 4, scorer) == [1, 6, 3]
+    for ending in ([], [4], [5]):
+        suffix = [{token: 1} for token in ending]
+        assert decode(*lattice(*frames, *suffix), 4, prior) == [1, 6, 2, *ending]
+    # With stronger acoustic evidence a new spelling must still win, even with multiple boundaries.
+    assert decode(*lattice({1: 1}, {2: 0.02, 3: 0.98}, {5: 1}, {4: 1}), 4, prior) == [1, 3, 5, 4]
+
+
+def test_local_word_inventory_keeps_both_the_name_and_its_parts():
+    assert set(spelling.components("GPUFrameGraph-v2")) == {"gpuframegraph", "gpu", "frame", "graph"}
 
 
 def test_decode_writes_each_rows_text_and_refuses_a_missing_lattice(tmp_path, monkeypatch):

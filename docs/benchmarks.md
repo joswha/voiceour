@@ -579,6 +579,14 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   the model weight and the word and token bonuses on one half of an instrument and scores the other
   half. This is a Python decoder over the floating-point model: no number from it is the native
   engine's.
+- **English spelling in beam search.** `ab beam build-spelling` writes `spelling.txt` and
+  `NOTICE-spelling` under `$D/lm/` from the local W1 catalogue, W2 forms and the first 16,384
+  articles of the Wikipedia partition downloaded by `build-lm`. Keep a word of at least three
+  letters if the catalogue lists it or at least three documents or articles use it. Software
+  names also contribute their CamelCase parts. `ab beam decode` with `--lm` and `--spelling`
+  checks the list's digest, then penalizes unfamiliar words only at a boundary or the end of
+  the recording. It cannot propose a token absent from the acoustic search. The list never
+  enters the app's glossary.
 - **Gradients.** PyTorch 2.11.0's Metal layer norm gives wrong weight and bias gradients when its
   input needs no gradient: against the CPU's their cosine is about zero. A cached block input
   needs none and every block opens with a layer norm. So in each run trained on the Mac before
@@ -2304,9 +2312,11 @@ of the 3,337 clips.
 - **Text.** The first pass writes B's text on every clip, raw and after the app's text stages.
   The alternate pass differs from V10's own file on one clip of general speech by one word, `w`
   for `v`. That clip does not switch, so the switched recognizer's text is the simulation's on
-  every clip. The alternate pass computes blocks 8 to 15 as a graph of their own, and
-  [another graph shape can change scores](asr.md#model-contract-and-vendor-rules); the cause of
-  this word was not isolated. The accented check set has no staged text.
+  every clip. The accented check set has no staged text. A [comparison of the logits](../benchmarks/results/20261220-agentbench-w10-decoding.json)
+  isolates the difference on that clip to Metal fusion. At frame 51 the full graph prefers `v`
+  by 0.00070 and the upper graph `w` by 0.00294. Turning off graph reordering leaves the same
+  difference. Turning off fusion makes all 64 frames equal, as on CPU. Neither setting changed
+  in the engine.
 - **Accuracy on the open cohorts.** With the same text come the simulation's figures: `dev`
   3.68% leaderboard WER and 377 of 440 entities, general macro U-WER 5.556% against 5.554%, the
   accented check set 13.86%.
@@ -2334,3 +2344,62 @@ of the 3,337 clips.
   native rule exists, the sidecar protocol does not carry the alternate pass, and the app loads
   no switched file. Both passes share one loaded file; whether that is one resident recognizer
   is the owner's ruling, as is the reading of the general gate.
+
+## AgentBench W10: spelling and decoder alternatives — 2026-12-20
+
+**A penalty for unfamiliar words recovered four more entities on `dev`, two URLs and two
+e-mail addresses. It lost none.** These are development results on 91 recordings, not a new
+confirmation. No arm reached the general or technical goals under the device limits.
+[Open record](../benchmarks/results/20261220-agentbench-w10-decoding.json) ·
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+| Floating-point V10, routes 4-gram, beam 16 | `dev` WER | Word errors | Recovered of 440 |
+| --- | ---: | ---: | ---: |
+| W10 setting (0.2 / 1 / 1) | 3.39% | 375 | 383 |
+| With the spelling penalty | 3.29% | 364 | 387 |
+| With the penalty and extra credit for letters near symbols | 3.25% | 360 | 386 |
+| Exploration setting (0.3 / 1 / 1.5) | 3.36% | 372 | 387 |
+| With the spelling penalty | 3.28% | 363 | 391 |
+| With the penalty and extra credit for letters near symbols | 3.27% | 362 | 390 |
+
+The primary trial with extra letter credit at W10's setting missed its threshold of 390.
+The simpler penalty alone gained one, two and one entity on the three speaker groups at
+both settings. The groups are a check on concentration, not independent validation. The
+132,056-word list takes 1,166,467 bytes. The switched file, language model and list together
+take 929,041,049 bytes. To replay the penalty on the open V10 lattices, after the
+[W1 catalogue](#w1-transfer-and-blind-retrieval), W2 counts and W10 inputs are present:
+
+```sh
+ab beam build-spelling
+ab beam decode --lattice "$C/lattice/V-dev" --manifest "$D/vcb300/dev.jsonl" --lm "$LM" \
+  --alpha 0.3 --beta 1 --gamma 1.5 --beam 16 --spelling --output "$C/spelling-dev.jsonl"
+```
+
+| V10 with spelling at the exploration setting | General raw macro U-WER | New multiword deletions | Technical cohorts below 5% of 8 | New forbidden forms |
+| --- | ---: | ---: | ---: | ---: |
+| On every clip | 5.619% | 10 | 1 | 1 |
+| On W5 switches only, otherwise native Granite | 5.548% | 0 | 1 | 0 |
+| On W5 switches only, otherwise stock with the 4-gram | 5.373% | 6 | 2 | 1 |
+
+The three arms agree on `dev`. The last uses 0.2 / 0 / 1 without the spelling penalty
+on ordinary speech. Only the middle arm matches all eight first-use counts without a new
+forbidden form, deletion hazard or nonblank noise control. The general gate still rejects it
+for the missed 0.5-point benefit. All fused rows use Python search, not a native decoder.
+
+- **Earlier switch.** W5 on the intermediate CTC prediction selects V10 on only 76 of 91
+  `dev` clips. Counting digits, alphanumeric codes, operators and spelled letters instead
+  selects it on all 91 and just 13 of 1,880 general clips, but loses a first-use hit on the
+  news cohort. Neither simulation justifies changing the engine.
+- **Other evidence.** Combining the two heads' posteriors, reweighting by token frequency,
+  favoring plural route components and varying input speed all missed their development
+  thresholds. The speed probe loaded the same C objects in a process without the Metal tensor
+  API. It did not reproduce the benchmark's text on unchanged audio and is not a native comparison.
+- **Right context.** On stock Granite, a masked [ALBERT](https://huggingface.co/albert/albert-base-v2/tree/8e2f239c5f8a2c0f253781ca60135db913e5c80c)
+  chose among four continuations at each pause. With each half's settings applied to the
+  other, general macro U-WER rose from 5.402% to 5.408%: 13 edits removed and 15 introduced.
+- **A vote is not a single recognizer.** Eight [December models](#larger-recognizer-screen--2026-12-12)
+  voted on normalized words aligned to the most central hypothesis, without reference words.
+  Their vote scored 4.717%. Even with that vote available at inference, choosing the closest
+  of Granite's four continuations at each pause scored 5.067%, or 5.009% with 16. Neither
+  reached the 4.90% threshold for training a smaller selector. No distillation or disjoint
+  confirmation follows from this diagnostic.

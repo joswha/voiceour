@@ -3,8 +3,9 @@
 
     uv --no-config run --project bench --with tokenizers==1.0.0 python bench/agentbench/beam.py build-lm
         [--mix base|wide|routes|apart] [--output LM.npz] [--order 4] [--cutoffs 1 2 3 3] [--jobs 4]
+    uv --no-config run --project bench python bench/agentbench/beam.py build-spelling
     uv --no-config run --project bench python bench/agentbench/beam.py decode --lattice DIR --manifest FILE
-        --output OUT.jsonl [--lm FILE] [--alpha A] [--beta B] [--gamma G] [--beam N] [--floor F] [--jobs J]
+        --output OUT.jsonl [--lm FILE [--spelling]] [--alpha A] [--beta B] [--gamma G] [--beam N] [--floor F] [--jobs J]
     uv --no-config run --project bench python bench/agentbench/beam.py tune --lattice DIR --manifest FILE
         --instrument dev|general --lm FILE --output OUT.json [--texts OUT.jsonl] [--alphas A...] [--betas B...]
         [--gammas G...] [--beams N...] [--floor F] [--jobs J]
@@ -31,6 +32,11 @@ recognizers: on the W6 lattices the fine-tuned one needed the per-token bonus on
 the per-word bonus on dictation. A special token is outside the model: it costs and earns nothing and leaves the
 context as it was. With `--lm`, alpha, beta and gamma default to FUSION; without it to 0, the acoustic search.
 `--beam 0` writes the greedy path, and every transcript is detokenized as `full.py decode` does.
+
+`decode --spelling` also scores completed English words during search. It charges an unlisted word 2.7 nats,
+half that for three letters, nothing for shorter words, capitals, known plurals or two known words joined.
+It never adds a token to the acoustics. `build-spelling` reads the pinned local W1 catalogue, W2 counts
+and Wikipedia partition of `build-lm`, not any evaluation text. Keep NOTICE-spelling with spelling.txt.
 
 Model. The unit is the recognizer's own token, one of 16,384 byte-pair pieces. The search grows a prefix by one
 token, so a token model scores every step where it is taken, the unfinished word included; a word model would need
@@ -104,10 +110,12 @@ from itertools import pairwise, product
 from pathlib import Path
 
 import numpy as np
+import spelling
 from full import DEFAULT_CHECKPOINT, collapse, detokenizer
 
 ROOT = Path("benchmarks/data/agentbench/lm")
 TOKENIZER = DEFAULT_CHECKPOINT / "tokenizer.json"
+SPELLING = ROOT / "spelling.txt"
 DEV = Path("benchmarks/data/agentbench/vcb300/dev.jsonl")
 GENERAL = Path("benchmarks/data/asr-screen-20261212/speech.manifest.jsonl")
 FRAMES_PER_SECOND = 12.44
@@ -773,6 +781,15 @@ def notice(output, meta, sizes, mix):
     return "\n".join(text)
 
 
+def build_spelling():
+    name = "wikipedia-20231101.en-00000.parquet"
+    try:
+        count = spelling.build(SPELLING, ROOT / "sources" / name, SOURCES[name])
+    except (OSError, ValueError) as error:
+        raise Refused(str(error)) from error
+    print(f"wrote {SPELLING}: {count} words", file=sys.stderr)
+
+
 # ---- Decoding -----------------------------------------------------------------------------------------------
 
 _SHARED = {}
@@ -788,19 +805,22 @@ def tables(tokenizer):
     return opens, mute
 
 
-def prepare(tokenizer, lm):
+def prepare(tokenizer, lm, word_list=None):
     """A worker's state: the tokenizer's tables and the model, mapped once and with its cache kept between jobs."""
-    _SHARED.update(tables=tables(json.loads(tokenizer.read_bytes())), lm=LM(mapped(lm)) if lm else None, fusions={})
+    tokens = json.loads(tokenizer.read_bytes())
+    _SHARED.update(tables=tables(tokens), lm=LM(mapped(lm)) if lm else None, fusions={},
+                   vocab=tokens["model"]["vocab"] if word_list else None,
+                   words=frozenset(word_list.decode().splitlines()) if word_list else None)
 
 
 @contextmanager
-def workers(lm, jobs):
+def workers(lm, jobs, word_list=None):
     """A `map` over `jobs` processes that each hold the model, or over this one when `jobs` is 1."""
     if jobs == 1:
-        prepare(TOKENIZER, lm)
+        prepare(TOKENIZER, lm, word_list)
         yield lambda function, items, chunksize: list(map(function, items))
     else:
-        with multiprocessing.Pool(jobs, prepare, (TOKENIZER, lm)) as pool:
+        with multiprocessing.Pool(jobs, prepare, (TOKENIZER, lm, word_list)) as pool:
             yield pool.map
 
 
@@ -816,7 +836,10 @@ def one(job):
     else:
         fusions = _SHARED["fusions"]
         if fusion and fusion not in fusions:
-            fusions[fusion] = Fusion(_SHARED["lm"], *fusion, *_SHARED["tables"])
+            scorer = Fusion(_SHARED["lm"], *fusion, *_SHARED["tables"])
+            if _SHARED["words"]:
+                scorer = spelling.Spelling(scorer, _SHARED["vocab"], _SHARED["words"])
+            fusions[fusion] = scorer
         tokens = search(frames(ids, logp, floor), beam, fusions.get(fusion))
     return tokens, time.perf_counter() - started, len(ids)
 
@@ -852,8 +875,19 @@ def decode(args):
     given, defaults = (args.alpha if args.lm else 0.0, args.beta, args.gamma), FUSION if args.lm else (0.0, 0.0, 0.0)
     fusion = tuple(default if value is None else value for value, default in zip(given, defaults, strict=True))
     started = time.perf_counter()
-    with workers(args.lm, args.jobs) as run:
-        tokens, seconds, count = transcribe(run, paths, args.beam, args.floor, fusion if any(fusion) else None)
+    word_list = None
+    if args.spelling:
+        if not args.lm or not args.beam:
+            raise Refused("--spelling needs --lm and a nonzero beam")
+        try:
+            word_list = SPELLING.read_bytes()
+        except OSError as error:
+            raise Refused(f"run build-spelling first: {error}") from error
+        if hashlib.sha256(word_list).hexdigest() != spelling.SHA256:
+            raise Refused(f"{SPELLING} is not the pinned spelling inventory")
+    with workers(args.lm, args.jobs, word_list) as run:
+        active = fusion if any(fusion) or args.spelling else None
+        tokens, seconds, count = transcribe(run, paths, args.beam, args.floor, active)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     part = args.output.with_name(args.output.name + ".part")
     part.write_text("".join(json.dumps({"id": row["id"], "text": text(ids)}) + "\n"
@@ -968,6 +1002,7 @@ def tune(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("build-spelling", help="build the spelling inventory from pinned local sources")
     build_command = commands.add_parser("build-lm", help="fetch and generate the text, estimate and write the model")
     build_command.add_argument("--mix", choices=tuple(MIXES), default="base", help="which generated text to add")
     build_command.add_argument("--output", type=Path,
@@ -988,6 +1023,7 @@ def main(argv=None):
         command.add_argument("--jobs", type=int, default=4, help="processes")
     decode_command.add_argument("--output", type=Path, required=True, help="new JSONL of id and text")
     decode_command.add_argument("--lm", type=Path, help="a `build-lm` model; without it the search is acoustic")
+    decode_command.add_argument("--spelling", action="store_true", help="score word spellings alongside --lm")
     decode_command.add_argument("--alpha", type=float, help="weight of the model's log-probability")
     decode_command.add_argument("--beta", type=float, help="bonus in nats for every word")
     decode_command.add_argument("--gamma", type=float, help="bonus in nats for every token")
@@ -1003,7 +1039,10 @@ def main(argv=None):
                               help="the first is the grid's; the others are tried at the setting it finds")
     args = parser.parse_args(argv)
     try:
-        {"build-lm": build, "decode": decode, "tune": tune}[args.command](args)
+        if args.command == "build-spelling":
+            build_spelling()
+        else:
+            {"build-lm": build, "decode": decode, "tune": tune}[args.command](args)
     except Refused as error:
         print(f"beam.py: {error}", file=sys.stderr)
         return 2
