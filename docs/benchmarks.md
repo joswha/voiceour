@@ -2984,3 +2984,38 @@ On developer requests the stock beam alone made 115 edits in 2,315 words
 and 84 for the fused switch. On quiet speech the fused switch improved that
 count from three to four. The quiet, fan and whisper sets contain different
 mixes of scripts. Do not compare their rates as a controlled noise experiment.
+
+## AgentBench W11: choosing the upper blocks before decoding twice — 2026-12-21
+
+**The decisions transferred; the timing did not.** All three training seeds
+kept 91 of 91 specialist decisions on `dev`, with only two second passes.
+The [route and native measurements](../benchmarks/results/20261221-agentbench-w11-routing.json)
+do not qualify a change to the [engine](asr.md#model-contract-and-vendor-rules).
+
+The simulation combined the W10 intermediate cues, a discrete reading of
+spoken events and a classifier using their probabilities. Three positive
+signals chose the specialist directly. Two deferred to the existing W5 switch
+on stock text. Fewer chose stock. Each training seed selected the specialist
+on zero or one general recording and lost no first-use hits.
+
+The first seed also ran on the native switched file. A separate probe stopped
+the Metal graph after eight blocks and ran the event readout with Accelerate.
+The host applied the rule and started the chosen upper graph. A second version
+skipped the event readout when neither the intermediate cue nor W5 allowed a
+switch. It needed the readout on only 184 of 3,337 open recordings. Both versions
+made identical decisions and produced identical transcripts. Five transcripts
+differed from the earlier native branch selected in the simulation.
+
+| Raw engine p95 on 513 warm short recordings | Stock | Split graph | Ratio |
+| --- | ---: | ---: | ---: |
+| Read events first, stock measured first | 21.67 ms | 24.09 ms | 1.112 |
+| Read events first, stock measured last | 21.31 ms | 24.92 ms | 1.169 |
+| Defer events, stock measured first | 21.52 ms | 24.01 ms | 1.116 |
+| Defer events, stock measured last | 20.88 ms | 23.78 ms | 1.139 |
+
+These times include the host decision but exclude the factory text stages.
+Every ratio exceeded 1.10. A separate factory replay found no new forbidden
+form, first-use loss or nonspeech output. General raw macro U-WER was 5.551%,
+with no new multiword deletion. The paired benefit gate failed and the
+non-inferiority reading held. Only one technical cohort was below 5% rendered
+U-WER. Whether two upper halves count as one resident recognizer remains open.

@@ -1,0 +1,2805 @@
+{
+  "scope": "W11 route economics, not a new qualified recognizer. The route retains the already measured W10 weights. Only open data; no sealed use or shipping changes.",
+  "baselines": {
+    "discrete": {
+      "dev": {
+        "n": 91,
+        "fired": 89,
+        "by_reason": {
+          "operator": 87,
+          "digits": 1,
+          "none": 2,
+          "spelling": 1
+        },
+        "w10_fires": 91,
+        "changed_raw": 89,
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 47,
+              "del": 47,
+              "sub": 313,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.77,
+              "wer": 0.13765498389143804,
+              "ins": 877,
+              "del": 50,
+              "sub": 483,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 41,
+          "recovered": 376,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 45
+          }
+        }
+      },
+      "general": {
+        "n": 1880,
+        "fired": 1,
+        "by_reason": {
+          "none": 1879,
+          "spelling": 1
+        },
+        "w10_fires": 29,
+        "changed_raw": 1,
+        "macro_uwer": 0.05551318392307027,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.06971793507184673,
+          "earnings22": 0.0886859163229228,
+          "fleurs": 0.04398762157382847,
+          "gigaspeech": 0.10365135453474676,
+          "jargon-tts": 0.08653846153846154,
+          "ls-clean": 0.009122618728199625,
+          "ls-other": 0.025816485225505444,
+          "spgispeech": 0.030159058045858295,
+          "voxpopuli": 0.05973501010554682
+        },
+        "new_multiword_deletions": 0,
+        "delta_points": -0.002456036938795758
+      },
+      "protocol": "W11 separate early routing hypothesis: identify spoken structure directly at the shared encoder\nmidpoint instead of relying on the ordinary transcript to contain correctly rendered separators. The\nalphabet distinguishes single letters, single digit values, digit groups, spoken operators, number words,\ncase instructions, ordinary words and plurals. One CTC label per such event, at the existing output rate.\nThe model sees the same 59,864 eligible training rows as the 512-piece arm. Evaluate a rule fixed on the\ntraining semantics only: two spoken delimiters OR four consecutive single-letter/digit events of which\nat least two letters OR six consecutive single digits. All other speech uses the stock branch. Require\n91/91 dev switches, no more than 13/1880 general switches, <=0.10 pp general loss and zero new deletion\nhazards. Before any product claim require W6, one-model ruling and measured native timing. Also evaluate\nCTC support for actual spoken structure (not letter spelling) on development alternatives. No switches\nor decisions using technical cohort scores, user information, edited text, duration, or reference labels.\n",
+      "sha256": "642207cf5c8e51c8b35d569c7f9b2f9eab91879312f399b9f868044919161e8d",
+      "parameters": 1331261,
+      "bytes": 5327580,
+      "advance": false
+    },
+    "monotone_fit": {
+      "method": "W11 second single-upper-pass route, no evaluation text. Instead of requiring discrete events, count\nexpected CTC runs: p_t(k) times (1-p_{t-1}(k)). For each event family keep the highest activation over\nany 5.12 second window; neither total duration nor speaker or source identity is an input. Fit a small\nmonotone logistic gate from previously cached focused synthetic scripts versus ordinary accented and\nconversational human speech, disjoint in audio from the event head. Checked real technical negatives:\naccepted conference training clips; no test talks. No new recordings. Positive training labels mean a\nfocused structured instruction, not a judgment that switching necessarily improves it. Separate a fifth\nof voice/speaker (else recording) groups by seeded hash. Calibrate at most one switch per thousand\nnegative calibration clips. No tuning on evaluation audio. Fixed gate must select all 91 development\nclips, <=13/1880 general switches, <=.10 point general loss, no new deletion, no lost first uses,\nforbidden forms or new noise to advance. No recognition target receives credit merely for a route.\n",
+      "script": "ba1d7bceb1ccefa750a35704385a2ab0e3d65e6547ea95e01bbf7922d0715f38",
+      "readout": "642207cf5c8e51c8b35d569c7f9b2f9eab91879312f399b9f868044919161e8d",
+      "inputs": "ae1fbe1b4419f5c2fa0e9278153795f577fe1c056b914ab1f38721d4d4b2912a",
+      "excluded": {
+        "uncached": 351,
+        "readout_training": 25047
+      },
+      "features": {
+        "separator": [
+          "slash",
+          "dash",
+          "dot",
+          "colon",
+          "underscore",
+          "backslash",
+          "hyphen",
+          "equals",
+          "tilde",
+          "star",
+          "ampersand"
+        ],
+        "at": [
+          "at"
+        ],
+        "notation": [
+          "hash",
+          "plus",
+          "question",
+          "open",
+          "close"
+        ],
+        "digits": [
+          "zero",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine"
+        ],
+        "letters": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "numbers": [
+          "number"
+        ],
+        "case": [
+          "case"
+        ],
+        "repetition": [
+          "repeat"
+        ],
+        "codes": [
+          "number",
+          "zero",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "mixed": [
+          "case",
+          "repeat",
+          "number",
+          "slash",
+          "dash",
+          "dot",
+          "colon",
+          "underscore",
+          "backslash",
+          "hyphen",
+          "equals",
+          "tilde",
+          "star",
+          "ampersand",
+          "zero",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "weights": {
+        "separator": 3.025718462960595,
+        "at": 0.599545263889908,
+        "notation": 0.3560663359737527,
+        "digits": 0.0,
+        "letters": 0.5784325477713236,
+        "numbers": 2.3312947780308813,
+        "case": 0.25893304318650623,
+        "repetition": 0.648646386253677,
+        "codes": 0.47208286394275956,
+        "mixed": 3.3493534159669616
+      },
+      "threshold": 7.126656925214617,
+      "results": {
+        "instruction-cal": {
+          "clips": 795,
+          "switched": 771,
+          "groups": 145
+        },
+        "instruction-fit": {
+          "clips": 2585,
+          "switched": 2473,
+          "groups": 501
+        },
+        "ordinary-cal": {
+          "clips": 2243,
+          "switched": 2,
+          "groups": 53
+        },
+        "ordinary-fit": {
+          "clips": 14407,
+          "switched": 18,
+          "groups": 251
+        },
+        "talk-cal": {
+          "clips": 93,
+          "switched": 0,
+          "groups": 1
+        },
+        "talk-fit": {
+          "clips": 2083,
+          "switched": 10,
+          "groups": 20
+        }
+      }
+    },
+    "monotone_open": {
+      "protocol": "Frozen midpoint policy. Use only the calibrated acoustic vector to choose between W10 native rows.\nMeasure development and general first. Technical controls can veto but never choose a setting. A pass at\nthis stage concerns the route only, not word or entity leadership and not a latency or deployment result.\n",
+      "gate_sha256": "ebfb1c55e6db0d8195596e78c43de797141b1662989141fa9e7fdf1993d2989a",
+      "native_sha256": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "dev": {
+        "total": 91,
+        "switched": 91,
+        "changes": 91,
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 48,
+              "del": 47,
+              "sub": 312,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.76,
+              "wer": 0.1375573562432881,
+              "ins": 878,
+              "del": 49,
+              "sub": 482,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 40,
+          "recovered": 377,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 46
+          }
+        }
+      },
+      "general": {
+        "total": 1880,
+        "switched": 7,
+        "changes": 7,
+        "macro_uwer": 0.055561865240979696,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.06971793507184673,
+          "earnings22": 0.0886859163229228,
+          "fleurs": 0.04398762157382847,
+          "gigaspeech": 0.10341578327444052,
+          "jargon-tts": 0.08653846153846154,
+          "ls-clean": 0.009122618728199625,
+          "ls-other": 0.025816485225505444,
+          "spgispeech": 0.030159058045858295,
+          "voxpopuli": 0.060408713227037954
+        },
+        "delta_points": 0.0024120948521472174,
+        "new_deletions": 2
+      },
+      "transfer": false
+    }
+  },
+  "cascade": {
+    "protocol": "Third routing design: permit abstention, not another binary threshold. Use three signals computed on\none frozen midpoint state: W10 digit/letter/operator cues on the existing intermediate CTC, W11 categorical\nevent runs, and the W11 monotone expected-run classifier. With three positives go directly to V10. With\ntwo positives try stock and apply the original frozen W5 switch to its transcript. With fewer positives\nstop at stock. No choices by duration, source or technical cohort. All thresholds fixed separately before\nthis comparison. A route can advance only if it preserves all 91 specialist decisions on development,\nuses at most five second upper passes there, switches <=13/1880 on general speech with no new deletions\nand <=.10 point regression, loses no first uses or controls and writes no new noise. Rejection precludes\ntuning on technical results. This tests scheduling alone, not an accuracy gain. Reuses native output text,\nfloat midpoint readout and Q8 intermediate transcript; it is not a running native gate or latency proof.\n",
+    "rule": {
+      "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "middle": "404b812d3a9e9af4413d1890f873d64eef90a80a87bee806322f0abcb8e4297b",
+      "weights": [
+        3.025718462960595,
+        0.599545263889908,
+        0.3560663359737527,
+        0.0,
+        0.5784325477713236,
+        2.3312947780308813,
+        0.25893304318650623,
+        0.648646386253677,
+        0.47208286394275956,
+        3.3493534159669616
+      ],
+      "level": 7.126656925214617,
+      "gate_sha256": "ebfb1c55e6db0d8195596e78c43de797141b1662989141fa9e7fdf1993d2989a",
+      "cues_sha256": "dcd62dc148c8f4a111080e61ca27e95f474c0d39e586aa896c9cce9dee32d2c6",
+      "script_sha256": "3bdafcbee750d14f6c6ab36d7e1c57a889e3fa60726b639a7da5470197897464"
+    },
+    "dev": {
+      "rows": 91,
+      "signals": {
+        "111": 89,
+        "101": 2
+      },
+      "w10": 91,
+      "specialist": 91,
+      "changed_route": 0,
+      "abstained": 2,
+      "second_pass": 2,
+      "score": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.68,
+            "wer": 0.03675939306358381,
+            "ins": 48,
+            "del": 47,
+            "sub": 312,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.76,
+            "wer": 0.1375573562432881,
+            "ins": 878,
+            "del": 49,
+            "sub": 482,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 40,
+        "recovered": 377,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 46
+        }
+      },
+      "pass": true
+    },
+    "general": {
+      "rows": 1880,
+      "signals": {
+        "000": 1862,
+        "100": 11,
+        "001": 5,
+        "101": 1,
+        "111": 1
+      },
+      "w10": 29,
+      "specialist": 1,
+      "changed_route": 30,
+      "abstained": 1,
+      "second_pass": 0,
+      "metrics": {
+        "raw": {
+          "macro_uwer": 0.05551318392307027,
+          "delta_points": -0.002456036938795758,
+          "new_deletions": 0,
+          "paired_decision": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "not_inferior": true
+        },
+        "factory": {
+          "macro_uwer": 0.0594747253746938,
+          "delta_points": -0.002456036938795758,
+          "new_deletions": 0,
+          "paired_decision": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "not_inferior": true
+        },
+        "rendered": {
+          "macro_uwer": 0.05546406318429435,
+          "delta_points": -0.002456036938795758,
+          "new_deletions": 0,
+          "paired_decision": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "not_inferior": true
+        }
+      },
+      "pass": true
+    },
+    "advance": true,
+    "controls": {
+      "fresh": {
+        "rows": 128,
+        "signals": {
+          "000": 124,
+          "100": 4
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 102,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 26,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "common": {
+        "rows": 192,
+        "signals": {
+          "000": 191,
+          "100": 1
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 141,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 51,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "reserve": {
+        "rows": 15,
+        "signals": {
+          "000": 15
+        },
+        "w10": 3,
+        "specialist": 0,
+        "changed_route": 3,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 11,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 4,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "search": {
+        "rows": 128,
+        "signals": {
+          "000": 128
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 92,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 36,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "rescore": {
+        "rows": 69,
+        "signals": {
+          "000": 69
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 44,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 25,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "transfer": {
+        "rows": 38,
+        "signals": {
+          "000": 38
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 30,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 8,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "speakers": {
+        "rows": 82,
+        "signals": {
+          "000": 81,
+          "100": 1
+        },
+        "w10": 1,
+        "specialist": 0,
+        "changed_route": 1,
+        "abstained": 0,
+        "second_pass": 0,
+        "misses": 85,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "news": {
+        "rows": 12,
+        "signals": {
+          "101": 4,
+          "100": 3,
+          "000": 5
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 4,
+        "second_pass": 0,
+        "misses": 29,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 33,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "controls": {
+        "rows": 62,
+        "signals": {
+          "000": 60,
+          "010": 1,
+          "011": 1
+        },
+        "w10": 1,
+        "specialist": 0,
+        "changed_route": 1,
+        "abstained": 1,
+        "second_pass": 0,
+        "misses": 22,
+        "lost": 0,
+        "fixed": 0,
+        "hits": 10,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "pass": true
+      },
+      "syntax": {
+        "rows": 72,
+        "signals": {
+          "010": 3,
+          "000": 47,
+          "011": 6,
+          "111": 12,
+          "110": 2,
+          "001": 2
+        },
+        "w10": 21,
+        "specialist": 15,
+        "changed_route": 14,
+        "abstained": 8,
+        "second_pass": 3,
+        "misses": 29,
+        "lost": 0,
+        "fixed": 1,
+        "hits": 7,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "pass": true
+      },
+      "noise": {
+        "rows": 24,
+        "signals": {
+          "000": 24
+        },
+        "w10": 0,
+        "specialist": 0,
+        "changed_route": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "new": {
+          "raw": 0,
+          "factory": 0
+        },
+        "pass": true
+      }
+    },
+    "routing_pass": true
+  },
+  "native": {
+    "protocol": "Reapply factory text stages to the actual experimental transcripts. This does not turn a raw-engine\ntime into a production measurement. Count changes from the switched model's recorded branch separately\nfrom routing decisions that differ from the float simulation. Evaluate fixed open controls without tuning.\n",
+    "open": {
+      "dev": {
+        "rows": 91,
+        "specialist": 91,
+        "abstained": 2,
+        "second_pass": 2,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "111": 89,
+          "101": 2
+        },
+        "warm_ms": {
+          "p50": 67.7473745,
+          "p95": 92.45194785
+        },
+        "sha256": "0441ddb971606ec5d8ef02e9644fc9eaad7ce487891f9102910af6ef88154d0e",
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 48,
+              "del": 47,
+              "sub": 312,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.76,
+              "wer": 0.1375573562432881,
+              "ins": 878,
+              "del": 49,
+              "sub": 482,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 40,
+          "recovered": 377,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 46
+          }
+        },
+        "same_counts": true
+      },
+      "general": {
+        "rows": 1880,
+        "specialist": 1,
+        "abstained": 1,
+        "second_pass": 0,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 1862,
+          "100": 11,
+          "001": 5,
+          "101": 1,
+          "111": 1
+        },
+        "warm_ms": {
+          "p50": 21.828125,
+          "p95": 29.2821878
+        },
+        "sha256": "dad066c9760e0675058687829db2a79097a147daa12001ffe99521319ad3c63b",
+        "raw": {
+          "macro_uwer": 0.05551318392307027,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04398762157382847,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.030159058045858295,
+            "voxpopuli": 0.05973501010554682
+          }
+        },
+        "new_deletions": 0,
+        "same_counts": true
+      },
+      "reserve": {
+        "rows": 15,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 15
+        },
+        "warm_ms": {
+          "p50": 21.2844995,
+          "p95": 24.13515165
+        },
+        "sha256": "c4d2fd50ea0696374a1a4af994e720b8c145a177ee336a1cb3c918b920a5e7d6",
+        "same_counts": true
+      },
+      "transfer": {
+        "rows": 38,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 38
+        },
+        "warm_ms": {
+          "p50": 21.208167,
+          "p95": 23.102732999999994
+        },
+        "sha256": "700e21641b8cb643b339195ef17ee89ccac0bb43ee52c845034e480ff7af63f8",
+        "same_counts": true
+      },
+      "speakers": {
+        "rows": 82,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 81,
+          "100": 1
+        },
+        "warm_ms": {
+          "p50": 21.236957999999998,
+          "p95": 25.073125
+        },
+        "sha256": "48f27e8e9a9c9abb43c6ded66fe9cf89c43b57f9571f42f089bb95e12b71824f",
+        "same_counts": true
+      },
+      "news": {
+        "rows": 12,
+        "specialist": 0,
+        "abstained": 4,
+        "second_pass": 0,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "101": 4,
+          "100": 3,
+          "000": 5
+        },
+        "warm_ms": {
+          "p50": 36.800041,
+          "p95": 41.143729
+        },
+        "sha256": "4d506627d4d8fe0d7ffd9ee6b49e307de71cd4de0495714462fd1c0e43aa1617",
+        "same_counts": true
+      },
+      "controls": {
+        "rows": 62,
+        "specialist": 0,
+        "abstained": 1,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 60,
+          "010": 1,
+          "011": 1
+        },
+        "warm_ms": {
+          "p50": 19.775333999999997,
+          "p95": 20.855542
+        },
+        "sha256": "40070c5bc93119b67378f66d2a9371bfd407566d8edce1df205c1d9ef9e3b199",
+        "same_counts": true
+      },
+      "syntax": {
+        "rows": 72,
+        "specialist": 15,
+        "abstained": 8,
+        "second_pass": 3,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "010": 3,
+          "000": 47,
+          "011": 6,
+          "111": 12,
+          "110": 2,
+          "001": 2
+        },
+        "warm_ms": {
+          "p50": 21.291584,
+          "p95": 23.571853500000003
+        },
+        "sha256": "0945bdb52e01b36efd4dc7ec1a083192c568584ff2407208f78e4509171e8a97",
+        "same_counts": true
+      },
+      "noise": {
+        "rows": 24,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 24
+        },
+        "warm_ms": {
+          "p50": 19.318292,
+          "p95": 20.5949545
+        },
+        "sha256": "fdab9e4b8ace0f70a39d92928f53c951eac620d495f27f5a57ffcd925f1cf8e7",
+        "same_counts": true
+      },
+      "accents": {
+        "rows": 544,
+        "specialist": 1,
+        "abstained": 1,
+        "second_pass": 0,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 542,
+          "101": 1,
+          "111": 1
+        },
+        "warm_ms": {
+          "p50": 19.875041,
+          "p95": 26.588787199999995
+        },
+        "sha256": "61c8e5020142a60b3cdbd3c9d97a865a85acc30dc4530e4590cd9dffe264b3a0"
+      }
+    },
+    "paired_decodes": 517,
+    "paired_differences": 0,
+    "raw_vs_selected_branch": 5,
+    "raw_vs_stock": 109,
+    "open_rows": 3337,
+    "specialist": 108,
+    "checks": {
+      "general": {
+        "raw": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        },
+        "factory": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        },
+        "rendered": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        }
+      },
+      "fresh": {
+        "misses": 102,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.06844106463878327,
+        "rendered_uwer": 0.06844106463878327
+      },
+      "common": {
+        "misses": 141,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.0762133975130365,
+        "rendered_uwer": 0.0762133975130365
+      },
+      "reserve": {
+        "misses": 11,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.07655502392344497,
+        "rendered_uwer": 0.07655502392344497
+      },
+      "search": {
+        "misses": 92,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.05333333333333334,
+        "rendered_uwer": 0.05333333333333334
+      },
+      "rescore": {
+        "misses": 44,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.049019607843137254,
+        "rendered_uwer": 0.049019607843137254
+      },
+      "transfer": {
+        "misses": 30,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.061068702290076333,
+        "rendered_uwer": 0.061068702290076333
+      },
+      "speakers": {
+        "misses": 85,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.10416666666666667,
+        "rendered_uwer": 0.10532407407407407
+      },
+      "news": {
+        "misses": 29,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.05965909090909091,
+        "rendered_uwer": 0.05965909090909091
+      },
+      "controls": {
+        "misses": 22,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.047706422018348627,
+        "rendered_uwer": 0.044036697247706424
+      },
+      "syntax": {
+        "misses": 29,
+        "lost": 0,
+        "fixed": 1,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "raw_uwer": 0.1581858407079646,
+        "rendered_uwer": 0.05752212389380531
+      },
+      "noise": {
+        "raw": 0,
+        "factory": 0
+      }
+    },
+    "timing": {
+      "protocol": "W11 separate raw graph probe. Compile Granite into a standalone test, with no change to vendor files,\nweights or app. Compare one unsplit pass with the pinned stock file versus a single resident switched GGUF\nsplit into lower and upper Metal graphs. Compute the event readout on the pre-injection states with Accelerate,\nreuse the actual intermediate logits, and reuse the post-injection states for stock or specialist. The same\nPython operator and count rules choose the upper call; consult W5 on actual stock text only on abstention.\nClock starts at PCM validation and ends after clearing results, includes gate round-trip, excludes factory\ntext stages and IPC of input samples. Report raw p95 on the four W6 short cohorts, dropping the first item of\neach, paired in both run orders. This is a feasibility comparison, NOT W6 latency qualification. Also measure\nactual choices, intermediate transcript agreement and final text against native references on all open rows.\nNo beam, context, prompts, playback, sealed evaluation, threshold changes or product work.\n",
+      "export": {
+        "head_sha256": "7ca48bc702e95707ddc160edb4ece43ed16f4aa85f62f772dc4b0b3fe847c2a0",
+        "head_bytes": 5325044,
+        "source": "642207cf5c8e51c8b35d569c7f9b2f9eab91879312f399b9f868044919161e8d",
+        "max_abs_logp": 2.102505934864496e-05,
+        "argmax_mismatches": 0,
+        "max_fp16_score_distance": 0.0007994376176500271,
+        "executable": "c89de014c846b264692c2ad7e0395583ec9460fb39a9e8eb2be432c7fa7f8c28"
+      },
+      "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "base": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "repetitions": {
+        "B1": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.656042000000003,
+              "p95": 21.075250099999998
+            },
+            "sha256": "60dfb09993939a64d5ce46f6eedf3ff5727e118ed007ab9e021f1ba129ad7b79"
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.69625,
+              "p95": 21.577375
+            },
+            "sha256": "961c44212e539bb282aecc25aaf32a6ba8d7b166e22597e717c1b390745a35db"
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.817207999999997,
+              "p95": 21.878245699999997
+            },
+            "sha256": "a5d063bc76452f14a81fccbb1bd511963651645f617019cceb88b0d73e730410"
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 20.406146,
+              "p95": 22.0137773
+            },
+            "sha256": "104c86f53842d699508f6efa3986fa754903208e9916b0e2b3d483dbe47a26b9"
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.787792,
+              "p95": 21.6727334
+            }
+          }
+        },
+        "C1": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 124,
+              "100": 4
+            },
+            "warm_ms": {
+              "p50": 21.289208,
+              "p95": 23.026758799999996
+            },
+            "sha256": "323ad303d75c790dc2e4e6ebedb903d71c146e20a7cbf1c4b8fd54a39d2ea017",
+            "same_counts": true
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 1,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 191,
+              "100": 1
+            },
+            "warm_ms": {
+              "p50": 21.217667000000002,
+              "p95": 23.359811999999998
+            },
+            "sha256": "f2bfd562fdc011aa0d196a03255b9b4e232f1c9569ac95104213b4ab59b981bf",
+            "same_counts": true
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 128
+            },
+            "warm_ms": {
+              "p50": 21.368833,
+              "p95": 24.4821286
+            },
+            "sha256": "672f0f3770b3cef6f5b63a31fe3de8723eb1c072cb6e233df39952109acd0776",
+            "same_counts": true
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 69
+            },
+            "warm_ms": {
+              "p50": 21.792375,
+              "p95": 25.3152398
+            },
+            "sha256": "ba033d4fc9f4460cdcc94b38e9994fdf4d38d717c4f756713502aec8c378c757",
+            "same_counts": true
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 21.342958,
+              "p95": 24.090299799999997
+            }
+          }
+        },
+        "C2": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 124,
+              "100": 4
+            },
+            "warm_ms": {
+              "p50": 21.585125,
+              "p95": 22.993045799999997
+            },
+            "sha256": "6326ae03d8f96a7aa7da9315004c2dc4c085c0aa2a19e6bffd4f9e59f103654d",
+            "same_counts": true
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 1,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 191,
+              "100": 1
+            },
+            "warm_ms": {
+              "p50": 21.622457999999998,
+              "p95": 24.391188
+            },
+            "sha256": "8d1c379132636b11c3d76d226278e78870718f42f44de341dd3b5d5611e7f363",
+            "same_counts": true
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 128
+            },
+            "warm_ms": {
+              "p50": 21.536042000000002,
+              "p95": 25.305253699999998
+            },
+            "sha256": "5dd1030960f2a3dc6826ccf38d3ee0f76c2b02c16328b0a0ad70e2e459fae3cc",
+            "same_counts": true
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "000": 69
+            },
+            "warm_ms": {
+              "p50": 22.173000000000002,
+              "p95": 25.952910199999998
+            },
+            "sha256": "cf9dd746137499da199a3c88b3401ec3fe8ff3e854fea483fe0bfbd31b697462",
+            "same_counts": true
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 21.6585,
+              "p95": 24.917866999999994
+            }
+          }
+        },
+        "B2": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.613792,
+              "p95": 21.014833199999998
+            },
+            "sha256": "f802650022d173f6d4d7ce608c35c5d627c6566481a8f49400be9cf2a1c79c29"
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.541459,
+              "p95": 21.052104
+            },
+            "sha256": "f2a0b49d3831875b9bd7d07563115aec74a943dc3b7861ababdce8850c421278"
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.5095,
+              "p95": 21.235803599999997
+            },
+            "sha256": "72b80eef4011ca2714015e554ae37ebbf54c1697bde95dc5d6f1293700e6a240"
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 20.146083500000003,
+              "p95": 22.031317
+            },
+            "sha256": "8e3e72ea6941df4938f296019def6439882617eae7958eaa6bcf7ad25b087a00"
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.60425,
+              "p95": 21.307817
+            }
+          }
+        }
+      },
+      "ratios": {
+        "1": 1.1115487536980453,
+        "2": 1.1694237377766101
+      }
+    }
+  },
+  "deferred": {
+    "protocol": "Reapply factory text stages to the actual experimental transcripts. This does not turn a raw-engine\ntime into a production measurement. Count changes from the switched model's recorded branch separately\nfrom routing decisions that differ from the float simulation. Evaluate fixed open controls without tuning.\n",
+    "open": {
+      "dev": {
+        "rows": 91,
+        "specialist": 91,
+        "abstained": 2,
+        "second_pass": 2,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "111": 89,
+          "101": 2
+        },
+        "warm_ms": {
+          "p50": 67.80933300000001,
+          "p95": 92.18892120000001
+        },
+        "sha256": "8699d8a9216d850bf127f3b3c3027a1e5b237088c5f26d5a1655b2263b307fa5",
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 48,
+              "del": 47,
+              "sub": 312,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.76,
+              "wer": 0.1375573562432881,
+              "ins": 878,
+              "del": 49,
+              "sub": 482,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 40,
+          "recovered": 377,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 46
+          }
+        },
+        "same_counts": true,
+        "same_decisions": 91,
+        "same_transcripts": 91,
+        "readout_runs": 91
+      },
+      "general": {
+        "rows": 1880,
+        "specialist": 1,
+        "abstained": 1,
+        "second_pass": 0,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "000": 28,
+          "0--": 1839,
+          "100": 11,
+          "101": 1,
+          "111": 1
+        },
+        "warm_ms": {
+          "p50": 21.442083,
+          "p95": 28.9565667
+        },
+        "sha256": "ab633eb7ce77a5d2d1bd055f19ae446be99213516a0bce280860fa05d77542ab",
+        "raw": {
+          "macro_uwer": 0.05551318392307027,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04398762157382847,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.030159058045858295,
+            "voxpopuli": 0.05973501010554682
+          }
+        },
+        "new_deletions": 0,
+        "same_counts": true,
+        "same_decisions": 1880,
+        "same_transcripts": 1880,
+        "readout_runs": 41
+      },
+      "reserve": {
+        "rows": 15,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "0--": 12,
+          "000": 3
+        },
+        "warm_ms": {
+          "p50": 21.4640625,
+          "p95": 23.5197295
+        },
+        "sha256": "771a2e58768c34e1c136c63bc15cfa84700b04ba3c33f0e1801b31af2b4fd7c1",
+        "same_counts": true,
+        "same_decisions": 15,
+        "same_transcripts": 15,
+        "readout_runs": 3
+      },
+      "transfer": {
+        "rows": 38,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "0--": 38
+        },
+        "warm_ms": {
+          "p50": 21.044,
+          "p95": 22.544408599999997
+        },
+        "sha256": "91862f4e7c8ac2b29e861ef5f1a063bf512a8d9a36a978855fea509fa92d127e",
+        "same_counts": true,
+        "same_decisions": 38,
+        "same_transcripts": 38,
+        "readout_runs": 0
+      },
+      "speakers": {
+        "rows": 82,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "0--": 80,
+          "100": 1,
+          "000": 1
+        },
+        "warm_ms": {
+          "p50": 21.52675,
+          "p95": 24.599292000000002
+        },
+        "sha256": "61200434c8de70aa7d0bdf69d0aed98a4c5589dd34711c81309021319135cbca",
+        "same_counts": true,
+        "same_decisions": 82,
+        "same_transcripts": 82,
+        "readout_runs": 2
+      },
+      "news": {
+        "rows": 12,
+        "specialist": 0,
+        "abstained": 4,
+        "second_pass": 0,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "101": 4,
+          "100": 3,
+          "0--": 5
+        },
+        "warm_ms": {
+          "p50": 38.171042,
+          "p95": 43.127021
+        },
+        "sha256": "1d959865db652e88fe35fdd9be1636512108535e0b7d7f7d02daed7eb7a69a66",
+        "same_counts": true,
+        "same_decisions": 12,
+        "same_transcripts": 12,
+        "readout_runs": 7
+      },
+      "controls": {
+        "rows": 62,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "0--": 61,
+          "010": 1
+        },
+        "warm_ms": {
+          "p50": 19.968332999999998,
+          "p95": 21.064792
+        },
+        "sha256": "6e3842896f07fd315777e2dcdc5400571dabaebbf0cc5de358099f33a8655244",
+        "same_counts": true,
+        "same_decisions": 62,
+        "same_transcripts": 62,
+        "readout_runs": 1
+      },
+      "syntax": {
+        "rows": 72,
+        "specialist": 15,
+        "abstained": 4,
+        "second_pass": 3,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "010": 2,
+          "0--": 46,
+          "000": 8,
+          "111": 12,
+          "011": 2,
+          "110": 2
+        },
+        "warm_ms": {
+          "p50": 21.559625,
+          "p95": 23.9353955
+        },
+        "sha256": "cb99714d9f259b845503b679d59c749f4fa8557f4e74d2366ccac0a7973c4318",
+        "same_counts": true,
+        "same_decisions": 72,
+        "same_transcripts": 72,
+        "readout_runs": 26
+      },
+      "noise": {
+        "rows": 24,
+        "specialist": 0,
+        "abstained": 0,
+        "second_pass": 0,
+        "mismatches": 0,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "0--": 24
+        },
+        "warm_ms": {
+          "p50": 19.153457999999997,
+          "p95": 20.462487199999998
+        },
+        "sha256": "577ff0c633afc4ca0579d23df2fee0a6014cc55c4ff16a37a2c2b7a3b199b968",
+        "same_counts": true,
+        "same_decisions": 24,
+        "same_transcripts": 24,
+        "readout_runs": 0
+      },
+      "accents": {
+        "rows": 544,
+        "specialist": 1,
+        "abstained": 1,
+        "second_pass": 0,
+        "mismatches": 1,
+        "midpoint_mismatches": 0,
+        "signals": {
+          "0--": 536,
+          "101": 1,
+          "000": 6,
+          "111": 1
+        },
+        "warm_ms": {
+          "p50": 20.076875,
+          "p95": 27.030787499999995
+        },
+        "sha256": "a5f3c9ea64972e4b8f65b38b275252c3c1c12d352e90c6ee5cfe4359f91a1fd8",
+        "same_decisions": 544,
+        "same_transcripts": 544,
+        "readout_runs": 8
+      }
+    },
+    "paired_decodes": 517,
+    "paired_differences": 0,
+    "raw_vs_selected_branch": 5,
+    "raw_vs_stock": 109,
+    "open_rows": 3337,
+    "specialist": 108,
+    "checks": {
+      "general": {
+        "raw": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        },
+        "factory": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        },
+        "rendered": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        }
+      },
+      "fresh": {
+        "misses": 102,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.06844106463878327,
+        "rendered_uwer": 0.06844106463878327
+      },
+      "common": {
+        "misses": 141,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.0762133975130365,
+        "rendered_uwer": 0.0762133975130365
+      },
+      "reserve": {
+        "misses": 11,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.07655502392344497,
+        "rendered_uwer": 0.07655502392344497
+      },
+      "search": {
+        "misses": 92,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.05333333333333334,
+        "rendered_uwer": 0.05333333333333334
+      },
+      "rescore": {
+        "misses": 44,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.049019607843137254,
+        "rendered_uwer": 0.049019607843137254
+      },
+      "transfer": {
+        "misses": 30,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.061068702290076333,
+        "rendered_uwer": 0.061068702290076333
+      },
+      "speakers": {
+        "misses": 85,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.10416666666666667,
+        "rendered_uwer": 0.10532407407407407
+      },
+      "news": {
+        "misses": 29,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.05965909090909091,
+        "rendered_uwer": 0.05965909090909091
+      },
+      "controls": {
+        "misses": 22,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.047706422018348627,
+        "rendered_uwer": 0.044036697247706424
+      },
+      "syntax": {
+        "misses": 29,
+        "lost": 0,
+        "fixed": 1,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "raw_uwer": 0.1581858407079646,
+        "rendered_uwer": 0.05752212389380531
+      },
+      "noise": {
+        "raw": 0,
+        "factory": 0
+      }
+    },
+    "timing": {
+      "protocol": "W11 separate raw graph probe. Compile Granite into a standalone test, with no change to vendor files,\nweights or app. Compare one unsplit pass with the pinned stock file versus a single resident switched GGUF\nsplit into lower and upper Metal graphs. Compute the event readout on the pre-injection states with Accelerate,\nreuse the actual intermediate logits, and reuse the post-injection states for stock or specialist. The same\nPython operator and count rules choose the upper call; consult W5 on actual stock text only on abstention.\nClock starts at PCM validation and ends after clearing results, includes gate round-trip, excludes factory\ntext stages and IPC of input samples. Report raw p95 on the four W6 short cohorts, dropping the first item of\neach, paired in both run orders. This is a feasibility comparison, NOT W6 latency qualification. Also measure\nactual choices, intermediate transcript agreement and final text against native references on all open rows.\nNo beam, context, prompts, playback, sealed evaluation, threshold changes or product work.\n Lazy variant: when the cue is absent, immediately use stock; skip both event votes if W5 does not change that text. A 0-- signal means neither vote was computed. Abstentions count only executed votes.",
+      "export": {
+        "head_sha256": "7ca48bc702e95707ddc160edb4ece43ed16f4aa85f62f772dc4b0b3fe847c2a0",
+        "head_bytes": 5325044,
+        "source": "642207cf5c8e51c8b35d569c7f9b2f9eab91879312f399b9f868044919161e8d",
+        "max_abs_logp": 2.102505934864496e-05,
+        "argmax_mismatches": 0,
+        "max_fp16_score_distance": 0.0007994376176500271,
+        "executable": "457b7109f1b4d16706f25be6a2f1e02cf108d7e6c924474bd17c04388b5b6a5f"
+      },
+      "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "base": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "repetitions": {
+        "B1": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.657541000000002,
+              "p95": 21.006733799999996
+            },
+            "sha256": "872f5937836c6bdf0e3ea6180b2f8b0a03c01286836c2a8ac62cda6768629e72"
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.577375,
+              "p95": 21.4117295
+            },
+            "sha256": "a730c860c726f4495ed73a2d9deafae458876acac37d2b09a3f0cc2b8ee80c69"
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.633375,
+              "p95": 21.465883899999998
+            },
+            "sha256": "7703b75d5b4a4d210658246d79eb1bc2280cd3210a3d810b9e812f242328b859"
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 20.2110415,
+              "p95": 21.91651065
+            },
+            "sha256": "296f9fdab3f18abb1cb67eaadbfa43dacd59b521c9b0d27ba2cb901d6dbe083d"
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.676125,
+              "p95": 21.523624799999997
+            }
+          }
+        },
+        "C1": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 124,
+              "100": 4
+            },
+            "warm_ms": {
+              "p50": 21.116334,
+              "p95": 22.361912399999998
+            },
+            "sha256": "ede9c1bcb1f975cc89072a1e692dd779efae399095287db2d822de9f4a344195",
+            "same_counts": true,
+            "same_decisions": 128,
+            "same_transcripts": 128,
+            "readout_runs": 4
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 1,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 191,
+              "100": 1
+            },
+            "warm_ms": {
+              "p50": 21.138291000000002,
+              "p95": 22.9732085
+            },
+            "sha256": "23133e5f3c6f5b9e16d26ae4c1259afbab1e4497278535a55e08a80b2e5442fd",
+            "same_counts": true,
+            "same_decisions": 192,
+            "same_transcripts": 192,
+            "readout_runs": 1
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 128
+            },
+            "warm_ms": {
+              "p50": 21.244541,
+              "p95": 24.1611786
+            },
+            "sha256": "c183d894ed29eaa2d13d62827a9d02b54cfaaf4e69250645bb6ae9e295d1d912",
+            "same_counts": true,
+            "same_decisions": 128,
+            "same_transcripts": 128,
+            "readout_runs": 0
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 69
+            },
+            "warm_ms": {
+              "p50": 21.655333499999998,
+              "p95": 24.25973355
+            },
+            "sha256": "c7e746ae78bf97dc6ef7c929480614a6fa5a9cd8a4bbc97fb30eace8edc3d00e",
+            "same_counts": true,
+            "same_decisions": 69,
+            "same_transcripts": 69,
+            "readout_runs": 0
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 21.212042,
+              "p95": 24.012808399999997
+            }
+          }
+        },
+        "C2": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 124,
+              "100": 4
+            },
+            "warm_ms": {
+              "p50": 21.015667,
+              "p95": 22.650274899999996
+            },
+            "sha256": "79b3361c22b0667d172d45f1d3fbcd26d104c9b1b0331adc2000d8e6fd218ac6",
+            "same_counts": true,
+            "same_decisions": 128,
+            "same_transcripts": 128,
+            "readout_runs": 4
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 1,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 191,
+              "100": 1
+            },
+            "warm_ms": {
+              "p50": 20.832708999999998,
+              "p95": 22.942771
+            },
+            "sha256": "e0166114021000cf280eaf02bc8eaedffd1999dd803cb5a73b49f28a6af36192",
+            "same_counts": true,
+            "same_decisions": 192,
+            "same_transcripts": 192,
+            "readout_runs": 1
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 128
+            },
+            "warm_ms": {
+              "p50": 21.071792000000002,
+              "p95": 24.196500099999994
+            },
+            "sha256": "f567fc7fc0438b3c8a040a9506ee38c398e1bb71bf68c5095a213408c519952f",
+            "same_counts": true,
+            "same_decisions": 128,
+            "same_transcripts": 128,
+            "readout_runs": 0
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {
+              "0--": 69
+            },
+            "warm_ms": {
+              "p50": 21.4989165,
+              "p95": 24.18284365
+            },
+            "sha256": "f5e879c621ea0fba1fae20de9af21a6e0bde3e47919fc6902d9709fe3863689a",
+            "same_counts": true,
+            "same_decisions": 69,
+            "same_transcripts": 69,
+            "readout_runs": 0
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 21.0255,
+              "p95": 23.7777414
+            }
+          }
+        },
+        "B2": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.339959,
+              "p95": 20.396829500000003
+            },
+            "sha256": "b115a2351a1d37a05a1d4332fe01770fde2212c91670cdac5e35c680f6632d87"
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.444333,
+              "p95": 20.7063545
+            },
+            "sha256": "aefd63365074de9ec0cf7401a6030d8aebd4b3c123f5e87bfc70707792076708"
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.4395,
+              "p95": 21.013887699999998
+            },
+            "sha256": "e501e51d1a1d03b08b6a012cc2d7fee6a6f08148a5c5b58b318af4ab98bfd1b6"
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "abstained": 0,
+            "second_pass": 0,
+            "mismatches": 0,
+            "midpoint_mismatches": 0,
+            "signals": {},
+            "warm_ms": {
+              "p50": 19.7267915,
+              "p95": 21.35134145
+            },
+            "sha256": "b09dde4f08351856113df13872e2f24786270ee40005ad508aab4b3289ca69fc"
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.485125,
+              "p95": 20.882174799999998
+            }
+          }
+        }
+      },
+      "ratios": {
+        "1": 1.115648903153153,
+        "2": 1.1386621186601695
+      }
+    }
+  },
+  "notes": {
+    "order": "B: native stock with pinned GGUF. C: native switched file with an actual intermediate graph boundary, event projection with Accelerate and routing in Python. B1, C1, C2, B2. Compare 513 warm rows in each run; probe times include the scheduling exchange but exclude factory stages. Those stages are checked separately via voiceour-bench text-stage. Both sets of raw p95 ratios exceed 1.10.",
+    "layer": "Input to block 8 before its self-conditioning addition supplies 61 event logits and the intermediate CTC prediction. Both branches use the same post-injection states. No feature or input copying between model instances. The actual tests did not load a second GGUF. Whether two alternate upper halves count as one resident recognizer is unresolved.",
+    "agreement": "The eight-digit rule is the archived W10 one, including letter followed by two digits. An initial partial run using the earlier six-digit rule routed 90/91; it was discarded before control scoring. No adaptive settings on the eight technical cohorts. Midpoint transcript equality is checked on all 3337 recordings; the five output differences compare to the selected upper branch of the earlier native graph, not to the intermediate transcript.",
+    "timing_limits": "Raw timing is not W6 decode plus factory timing. The paired benefit gate still fails: distinguish its 0.5-point requirement from the non-inferiority reading, not a release or timing qualification."
+  },
+  "replications": {
+    "20261222": {
+      "protocol": "Replicate the W11 three-way routing comparison on two additional initialization and batch-order\nseeds, not new held splits. Same 59,864 pool (eight unalignable), same training-only negatives, same\nspeaker groups and calibration rule. Refit the logistic weights for each independent network. Do not select\na seed or adjust a threshold. Test first-use safety only after all developer and general controls hold for\nthat repetition. Simulation using the original Q8 midpoint cues and actual W10 branches, not fresh timing.\n",
+      "rule": {
+        "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+        "middle": "404b812d3a9e9af4413d1890f873d64eef90a80a87bee806322f0abcb8e4297b",
+        "weights": [
+          3.074261582968439,
+          0.5693892020557546,
+          0.33014117082776784,
+          0.0,
+          0.6512372643165621,
+          2.2884551358995986,
+          0.26933032300517634,
+          0.6059788536487154,
+          0.4191283600931574,
+          3.2702099490457424
+        ],
+        "level": 6.510804939364818,
+        "gate_sha256": "4d207db4ba2b19b5512aac919e1c44c246534cc338cdd1b4709c58b52c03c28c",
+        "cues_sha256": "dcd62dc148c8f4a111080e61ca27e95f474c0d39e586aa896c9cce9dee32d2c6",
+        "script_sha256": "3bdafcbee750d14f6c6ab36d7e1c57a889e3fa60726b639a7da5470197897464"
+      },
+      "fit": {
+        "inputs": "ae1fbe1b4419f5c2fa0e9278153795f577fe1c056b914ab1f38721d4d4b2912a",
+        "seed": 20261222,
+        "weights_sha256": "9fcbc66a886b5c51ccac17105610847645723a54e8c37fce576353b7bb5cad72",
+        "gradient": 0.9999999999904376,
+        "weights": [
+          3.074261582968439,
+          0.5693892020557546,
+          0.33014117082776784,
+          0.0,
+          0.6512372643165621,
+          2.2884551358995986,
+          0.26933032300517634,
+          0.6059788536487154,
+          0.4191283600931574,
+          3.2702099490457424
+        ],
+        "level": 6.510804939364818,
+        "cal_positive": 783,
+        "cal_negative": 2
+      },
+      "dev": {
+        "rows": 91,
+        "signals": {
+          "111": 89,
+          "101": 2
+        },
+        "w10": 91,
+        "specialist": 91,
+        "changed_route": 0,
+        "abstained": 2,
+        "second_pass": 2,
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 48,
+              "del": 47,
+              "sub": 312,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.76,
+              "wer": 0.1375573562432881,
+              "ins": 878,
+              "del": 49,
+              "sub": 482,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 40,
+          "recovered": 377,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 46
+          }
+        },
+        "pass": true
+      },
+      "general": {
+        "rows": 1880,
+        "signals": {
+          "000": 1856,
+          "001": 11,
+          "100": 9,
+          "101": 4
+        },
+        "w10": 29,
+        "specialist": 0,
+        "changed_route": 29,
+        "abstained": 4,
+        "second_pass": 0,
+        "metrics": {
+          "raw": {
+            "macro_uwer": 0.055537744292458224,
+            "delta_points": 0.0,
+            "new_deletions": 0,
+            "paired_decision": "reject",
+            "reasons": [
+              "BENEFIT_POINT_MISS"
+            ],
+            "not_inferior": true
+          },
+          "factory": {
+            "macro_uwer": 0.05949928574408176,
+            "delta_points": 0.0,
+            "new_deletions": 0,
+            "paired_decision": "reject",
+            "reasons": [
+              "BENEFIT_POINT_MISS"
+            ],
+            "not_inferior": true
+          },
+          "rendered": {
+            "macro_uwer": 0.05548862355368231,
+            "delta_points": 0.0,
+            "new_deletions": 0,
+            "paired_decision": "reject",
+            "reasons": [
+              "BENEFIT_POINT_MISS"
+            ],
+            "not_inferior": true
+          }
+        },
+        "pass": true
+      },
+      "advance": true,
+      "controls": {
+        "fresh": {
+          "rows": 128,
+          "signals": {
+            "000": 124,
+            "100": 4
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 102,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 26,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "common": {
+          "rows": 192,
+          "signals": {
+            "000": 191,
+            "110": 1
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 1,
+          "second_pass": 0,
+          "misses": 141,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 51,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "reserve": {
+          "rows": 15,
+          "signals": {
+            "000": 15
+          },
+          "w10": 3,
+          "specialist": 0,
+          "changed_route": 3,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 11,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 4,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "search": {
+          "rows": 128,
+          "signals": {
+            "000": 127,
+            "001": 1
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 92,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 36,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "rescore": {
+          "rows": 69,
+          "signals": {
+            "000": 69
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 44,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 25,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "transfer": {
+          "rows": 38,
+          "signals": {
+            "000": 38
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 30,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 8,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "speakers": {
+          "rows": 82,
+          "signals": {
+            "000": 81,
+            "100": 1
+          },
+          "w10": 1,
+          "specialist": 0,
+          "changed_route": 1,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 85,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "news": {
+          "rows": 12,
+          "signals": {
+            "101": 6,
+            "000": 5,
+            "100": 1
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 6,
+          "second_pass": 0,
+          "misses": 29,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 33,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "controls": {
+          "rows": 62,
+          "signals": {
+            "000": 60,
+            "011": 2
+          },
+          "w10": 1,
+          "specialist": 1,
+          "changed_route": 0,
+          "abstained": 2,
+          "second_pass": 1,
+          "misses": 22,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 10,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "syntax": {
+          "rows": 72,
+          "signals": {
+            "011": 9,
+            "000": 46,
+            "111": 14,
+            "001": 3
+          },
+          "w10": 21,
+          "specialist": 18,
+          "changed_route": 13,
+          "abstained": 9,
+          "second_pass": 4,
+          "misses": 29,
+          "lost": 0,
+          "fixed": 1,
+          "hits": 7,
+          "new_forbidden": 0,
+          "forbidden": 23,
+          "pass": true
+        },
+        "noise": {
+          "rows": 24,
+          "signals": {
+            "000": 24
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "new": {
+            "raw": 0,
+            "factory": 0
+          },
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "20261223": {
+      "protocol": "Replicate the W11 three-way routing comparison on two additional initialization and batch-order\nseeds, not new held splits. Same 59,864 pool (eight unalignable), same training-only negatives, same\nspeaker groups and calibration rule. Refit the logistic weights for each independent network. Do not select\na seed or adjust a threshold. Test first-use safety only after all developer and general controls hold for\nthat repetition. Simulation using the original Q8 midpoint cues and actual W10 branches, not fresh timing.\n",
+      "rule": {
+        "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+        "middle": "404b812d3a9e9af4413d1890f873d64eef90a80a87bee806322f0abcb8e4297b",
+        "weights": [
+          3.070121011947836,
+          0.6650172475571007,
+          0.3029604622195686,
+          0.0,
+          0.6721433440463678,
+          2.279725633955166,
+          0.24130880357482393,
+          0.6158662720027989,
+          0.451768511328511,
+          3.375046945074881
+        ],
+        "level": 6.412234431521403,
+        "gate_sha256": "a9740e7fbed9a36bf308b19f807b17e0597ba63b0aef1d54a0233ab0f1c29508",
+        "cues_sha256": "dcd62dc148c8f4a111080e61ca27e95f474c0d39e586aa896c9cce9dee32d2c6",
+        "script_sha256": "3bdafcbee750d14f6c6ab36d7e1c57a889e3fa60726b639a7da5470197897464"
+      },
+      "fit": {
+        "inputs": "ae1fbe1b4419f5c2fa0e9278153795f577fe1c056b914ab1f38721d4d4b2912a",
+        "seed": 20261223,
+        "weights_sha256": "3259215919ee3bb82f2cc34cfbb17b286ba59a1e84a3e03439131f171bf76caa",
+        "gradient": 0.99999999995258,
+        "weights": [
+          3.070121011947836,
+          0.6650172475571007,
+          0.3029604622195686,
+          0.0,
+          0.6721433440463678,
+          2.279725633955166,
+          0.24130880357482393,
+          0.6158662720027989,
+          0.451768511328511,
+          3.375046945074881
+        ],
+        "level": 6.412234431521403,
+        "cal_positive": 788,
+        "cal_negative": 2
+      },
+      "dev": {
+        "rows": 91,
+        "signals": {
+          "111": 89,
+          "101": 2
+        },
+        "w10": 91,
+        "specialist": 91,
+        "changed_route": 0,
+        "abstained": 2,
+        "second_pass": 2,
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 48,
+              "del": 47,
+              "sub": 312,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.76,
+              "wer": 0.1375573562432881,
+              "ins": 878,
+              "del": 49,
+              "sub": 482,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 40,
+          "recovered": 377,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 46
+          }
+        },
+        "pass": true
+      },
+      "general": {
+        "rows": 1880,
+        "signals": {
+          "000": 1859,
+          "101": 5,
+          "100": 8,
+          "001": 8
+        },
+        "w10": 29,
+        "specialist": 0,
+        "changed_route": 29,
+        "abstained": 5,
+        "second_pass": 0,
+        "metrics": {
+          "raw": {
+            "macro_uwer": 0.055537744292458224,
+            "delta_points": 0.0,
+            "new_deletions": 0,
+            "paired_decision": "reject",
+            "reasons": [
+              "BENEFIT_POINT_MISS"
+            ],
+            "not_inferior": true
+          },
+          "factory": {
+            "macro_uwer": 0.05949928574408176,
+            "delta_points": 0.0,
+            "new_deletions": 0,
+            "paired_decision": "reject",
+            "reasons": [
+              "BENEFIT_POINT_MISS"
+            ],
+            "not_inferior": true
+          },
+          "rendered": {
+            "macro_uwer": 0.05548862355368231,
+            "delta_points": 0.0,
+            "new_deletions": 0,
+            "paired_decision": "reject",
+            "reasons": [
+              "BENEFIT_POINT_MISS"
+            ],
+            "not_inferior": true
+          }
+        },
+        "pass": true
+      },
+      "advance": true,
+      "controls": {
+        "fresh": {
+          "rows": 128,
+          "signals": {
+            "000": 124,
+            "100": 4
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 102,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 26,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "common": {
+          "rows": 192,
+          "signals": {
+            "000": 191,
+            "100": 1
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 141,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 51,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "reserve": {
+          "rows": 15,
+          "signals": {
+            "000": 15
+          },
+          "w10": 3,
+          "specialist": 0,
+          "changed_route": 3,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 11,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 4,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "search": {
+          "rows": 128,
+          "signals": {
+            "000": 127,
+            "001": 1
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 92,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 36,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "rescore": {
+          "rows": 69,
+          "signals": {
+            "000": 69
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 44,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 25,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "transfer": {
+          "rows": 38,
+          "signals": {
+            "000": 38
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 30,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 8,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "speakers": {
+          "rows": 82,
+          "signals": {
+            "000": 81,
+            "100": 1
+          },
+          "w10": 1,
+          "specialist": 0,
+          "changed_route": 1,
+          "abstained": 0,
+          "second_pass": 0,
+          "misses": 85,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 0,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "news": {
+          "rows": 12,
+          "signals": {
+            "101": 5,
+            "100": 2,
+            "000": 5
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 5,
+          "second_pass": 0,
+          "misses": 29,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 33,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "controls": {
+          "rows": 62,
+          "signals": {
+            "000": 60,
+            "011": 2
+          },
+          "w10": 1,
+          "specialist": 1,
+          "changed_route": 0,
+          "abstained": 2,
+          "second_pass": 1,
+          "misses": 22,
+          "lost": 0,
+          "fixed": 0,
+          "hits": 10,
+          "new_forbidden": 0,
+          "forbidden": 0,
+          "pass": true
+        },
+        "syntax": {
+          "rows": 72,
+          "signals": {
+            "011": 9,
+            "000": 45,
+            "111": 14,
+            "001": 4
+          },
+          "w10": 21,
+          "specialist": 18,
+          "changed_route": 13,
+          "abstained": 9,
+          "second_pass": 4,
+          "misses": 29,
+          "lost": 0,
+          "fixed": 1,
+          "hits": 7,
+          "new_forbidden": 0,
+          "forbidden": 23,
+          "pass": true
+        },
+        "noise": {
+          "rows": 24,
+          "signals": {
+            "000": 24
+          },
+          "w10": 0,
+          "specialist": 0,
+          "changed_route": 0,
+          "abstained": 0,
+          "second_pass": 0,
+          "new": {
+            "raw": 0,
+            "factory": 0
+          },
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "decision": "Retain the training-only selector as evidence of transfer but reject both scheduling implementations for now. Raw-engine p95 exceeded 1.10 times stock in both orders. Separating the graphs changed five raw outputs, with no change to first-use counts. The ordinary accuracy benefit remains below 0.5 points and only one of eight technical cohorts had rendered U-WER below 5%."
+}
