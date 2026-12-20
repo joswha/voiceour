@@ -2799,3 +2799,25 @@ nor a compressed change preserved its recognition and met the safety criteria.
 | Weighted by structured speech | 381 | 388 | 5.835% | 15 |
 | With ordinary speech penalty 0.25 | 376 | 389 | 5.685% | 7 |
 | With ordinary speech penalty 1 | 386 | 392 | 5.609% | 7 |
+
+## AgentBench W11: agreement between acoustic readings — 2026-12-21
+
+**Agreement did not remove the deletion risk.** The
+[alternative paths and safety counts](../benchmarks/results/20261221-agentbench-w11-consensus.json)
+are offline comparisons, not changes to the [model contract](asr.md#model-contract-and-vendor-rules).
+
+- **Frame timing.** Prepending 0, 20, 40 or 60 ms of silence changed which words
+  survived the beam. Averaging sequence log probabilities over all four starts
+  gave 5.293% general raw macro U-WER, against 5.364% without a shift. It added
+  five multiword deletions against shipping Granite. On the separate specialist
+  search the same rule lost two `dev` values and added six word errors.
+- **Local alternatives.** The two character heads and the extra 40 ms reading
+  supplied competing word sequences. Rejecting changes that exposed a deletion
+  against a longer competitor did not protect against the actual reference.
+  Selection on other clusters gave 5.476% and three new multiword deletions.
+  Only unchanged Granite avoided new deletions in the fixed comparisons.
+- **Technical words.** Requiring both character heads to support the word bonus
+  changed ten conference clips. Against the Qwen reading, misses fell from 90 to
+  84 but unsupported terms rose from 60 to 63. On the two-recognizer agreement
+  subset, misses fell from 19 to 17 with 13 unsupported terms either way.
+  Only the unmodified beam passed the selection constraints on training talks.
