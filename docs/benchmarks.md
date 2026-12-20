@@ -2821,3 +2821,28 @@ are offline comparisons, not changes to the [model contract](asr.md#model-contra
   84 but unsupported terms rose from 60 to 63. On the two-recognizer agreement
   subset, misses fell from 19 to 17 with 13 unsupported terms either way.
   Only the unmodified beam passed the selection constraints on training talks.
+
+## AgentBench W11: predicting the next spoken piece — 2026-12-21
+
+**The new decoder reduced word errors but did not recover enough values.**
+The [transducer study](../benchmarks/results/20261221-agentbench-w11-monotone.json)
+uses the [combined training pool](#agentbench-w11-spelling-from-the-middle-of-the-encoder--2026-12-21)
+and the same open paths. The [shipping recognizer](asr.md#model-contract-and-vendor-rules)
+does not use this decoder.
+
+The readout uses the last four emitted pieces to predict the next one. Unlike
+CTC, it can emit the same label twice without an intervening blank. It sums over
+all emission timings. Exhaustive short sequences checked both the probabilities
+and gradients. The 1,857,791 parameters took 7,434,324 bytes. Training used all
+59,864 clips and 14,984 updates.
+
+| Reopened paths on `dev` | Word errors | Recovered of 440 |
+| --- | ---: | ---: |
+| Original winner | 348 | 393 |
+| Fixed readout weight 0.05, length bonus 0.5 | 343 | 395 |
+| Weight and bonus selected on other speakers | 335 | 393 |
+| Same selection procedure with history disabled at scoring | 334 | 392 |
+
+No fixed setting reached 397 recoveries. On ordinary speech the separate
+cluster-held selection gave 5.453% raw macro U-WER and one new multiword
+deletion. Its best fixed setting without a new deletion gave 5.484%.

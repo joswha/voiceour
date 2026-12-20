@@ -1,0 +1,1766 @@
+{
+  "scope": "W11 monotone label readout, open diagnostic only. This is a separate architecture, not the CTC head. No effect on the shipping model, no sealed opening. Reject: no fixed or speaker-held arm reached 397 entities. No general setting earned 0.10 points vs the matched stock beam without a new deletion.",
+  "fit": {
+    "inputs": {
+      ".build/agentbench/w11/pieces.jsonl": "61b830a7dc92cfbb99feb740d3742869888046516277f19ddb07a8c1cbd30206"
+    },
+    "frames": 7126982,
+    "train_clips": 59864,
+    "excluded": {},
+    "feature_identity": {
+      "version": 1,
+      "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+      "block": 8,
+      "dtype": "float16",
+      "device": "mps"
+    },
+    "parent_record": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e",
+    "protocol": "W11 separate architecture, not a rescaled CTC objective. A time-synchronous monotonic transducer\nconsumes at most one label per tick, including adjacent equal labels. Two ticks per shared block-8\nframe, same acoustic trunk and independent 512-piece training vocabulary as W11 pieces. Blank probability\nis acoustic. Conditional on a label, add bounded logits predicted from the last four emitted labels,\nnormalize over all 511 nonblank classes, and marginalize every possible emission timing exactly. There\nis no reference timing. This is not a second frozen ASR; no independent audio front end. The auxiliary\nnetwork can only score complete paths proposed by the one recognizer. Use the same 59,864 eligible\ntraining clips and eight epochs, and no epoch selection. First three gradients must match independent CPU\nautograd to cosine .9999. Compare with the same held speaker rotations and general cluster safety settings,\nthen the fixed dense path test. Require >=397/440 at <=352 word errors on held rotations AND one setting,\nor >.10 point gain over the matched general beam without a new multiword deletion. No technical tuning.\n",
+    "device": "mps",
+    "torch": "2.11.0",
+    "seed": 20261221,
+    "batch": 32,
+    "steps": 14984,
+    "epochs": [
+      {
+        "epoch": 1,
+        "nats_per_unit": 1.4567738722307044,
+        "sha256": "de18bf02349c74467d90d45118462d9d586ef1c9050f0f8571cadf951d7bd322",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 2,
+        "nats_per_unit": 0.3120309377688422,
+        "sha256": "7ffac04fa070fcc2bcb8ec0d7395d4dbacea2bbe958bdb81efd1cecc95a6185f",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 3,
+        "nats_per_unit": 0.24012588259776427,
+        "sha256": "1c211c13e0c223132773713fe9649d80f0b63ec1731e26607b661ecb94a3058d",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 4,
+        "nats_per_unit": 0.19303083258780349,
+        "sha256": "93594db71d3aeddc3d8e32e8aa12e01521e202fca734202cf330122db15c330a",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 5,
+        "nats_per_unit": 0.15347710489100772,
+        "sha256": "decdf88b96296287a47fde60348e3aa9de4b74b0f2b73d6203f334ab796f2aa4",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 6,
+        "nats_per_unit": 0.11924757492910956,
+        "sha256": "79f4ea818909c6227ffd875cc12abec3e5fe780ccff34d02db8c0fc268506860",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 7,
+        "nats_per_unit": 0.08959856832665164,
+        "sha256": "950a2b4de7e212db8c9472ffb1667598c7ae42cc6ebc0758aa040a44e3251cfd",
+        "bytes": 7434324
+      },
+      {
+        "epoch": 8,
+        "nats_per_unit": 0.06586392644049588,
+        "sha256": "c2f4a69a5e867614fc14bf5a887c1d813518e278e29cadca6f32bdc80dd79652",
+        "bytes": 7434324
+      }
+    ],
+    "agreement": [
+      {
+        "loss_cpu": 29.739402770996094,
+        "loss_device": 29.739398956298828,
+        "cosine": 0.9999999999998507,
+        "padded_loss_delta": 0.0
+      },
+      {
+        "loss_cpu": 36.3397102355957,
+        "loss_device": 36.3397102355957,
+        "cosine": 0.9999999999998441,
+        "padded_loss_delta": 0.0
+      },
+      {
+        "loss_cpu": 42.06903839111328,
+        "loss_device": 42.069034576416016,
+        "cosine": 0.9999999999999251,
+        "padded_loss_delta": 0.0
+      }
+    ],
+    "parameters": 1857791,
+    "code": "2c89c3c873801198a61d371b84c5e32c780cf1ad688cc543de48aab429af1989",
+    "kernel": "682179e77aeeffcf84f8f3a9b98e1fc438981c18479d6c285baa2535cda06c4b",
+    "trunk": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+    "vocabulary": "370ea7af33263238ed56441f3f2043ce6c6eb9fb10719b719154a38a0c74500f"
+  },
+  "protocol": {
+    "topology": "A frame emits blank or exactly one of 511 units. Unlike CTC, adjacent equal emissions yield two labels. The acoustic trunk maps the layer-8 input to two successive frames of 512 probabilities. The blank probability is unchanged. For nonblanks multiply the acoustic conditional distribution by exp(4 tanh(h / 4)) and normalize over all 511 nonblank classes. h is a shared predictor from the previous four labels: zero-left-padded 96-dimensional embeddings, concatenated, then linear 256, SiLU, linear 511.",
+    "forward": "For target length U, each increasing choice of U among T ticks is an alignment. Start with the all-blank path score. Each emission adds its log odds against blank. Compute the log sum by a forward dynamic program over tick and consumed prefix, and propagate the posterior probability of each emission by the reverse recurrence. No timing labels or alignment pruning. Compute the conditional normalizers by one matrix product over acoustic ticks and label histories.",
+    "training": "Same 512-piece training vocabulary, 59,864 clips, four temporal residual blocks, AdamW and eight-epoch schedule as W11 readouts. Train the acoustic and label parameters together. No validation checkpoint choice. The three gradient checks compare to direct PyTorch logaddexp on CPU. The no-history diagnostic disables the history term on the same weights only at inference. Displayed scores count original full-density denominators.",
+    "selection": "Same W11 readout grid and three speaker/cluster rotations. Each arm uses a common pair of score weight and bonus per additional unit. Reopened paths: leave the original intact at zero weight; at nonzero weight allow reopening itself to change the winner. Original dev paths: require original competitor not to outrank the first pass unaided. No feedback into candidate generation.",
+    "checks": {
+      "toy_enumeration_max_abs_log_probability": 9.5367431640625e-07,
+      "toy_audio_gradient_max_abs": 2.384185791015625e-07,
+      "toy_history_gradient_max_abs": 1.341104507446289e-07,
+      "toy_prefix_reuse_max_abs_error": 2.47955322265625e-05,
+      "cases": [
+        "empty target",
+        "repeated labels",
+        "adjacent equal labels",
+        "no slack",
+        "padded inputs",
+        "equal alignment likelihoods",
+        "impossible lengths",
+        "history excludes current label"
+      ]
+    }
+  },
+  "scoring_sha256": "6d43607ec8a00bb993b5cd7b16bccab91a29ae76091d06e00c50964c8f80d0c2",
+  "dev": {
+    "method": "One fixed eight-epoch transducer. Score every candidate by summing monotone alignments, not beam\nsearch in the auxiliary readout. Match W11 previous settings on original and reopened alternatives.\nScore raw emissions with their last four pieces conditioning the next class and an ablation with no\nhistory logit at test time. That ablation was not trained independently. Choose among acoustic weights\nonly, not architectures. Dense primary = .05 times the transducer log-probability difference with 0.5\nnats per additional piece. No reading of the held technical or confirmation data.\n",
+    "inputs": "2ebd77228777bbd1761b5be7e2352a7907d8444ac6d6095a4ee3a53689e1e4f0",
+    "choices": "ae8855c30f305a896d593ce91608d23d324e5a403538235a63b8d18e290db279",
+    "logits": "84cd9ce48e29cc75792fcdd0fcc9c3b4ae9ecde621e8ea3887a05fc6c37fff09",
+    "paths": 1974,
+    "refused": 0,
+    "max_dense_difference": 0.000244140625,
+    "conditional": {
+      "arms": [
+        {
+          "params": [
+            0.0,
+            0.0
+          ],
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.0
+          ],
+          "errors": 346,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.5
+          ],
+          "errors": 346,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.0
+          ],
+          "errors": 344,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.5
+          ],
+          "errors": 344,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.0
+          ],
+          "errors": 335,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.5
+          ],
+          "errors": 335,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.0
+          ],
+          "errors": 333,
+          "recovered": 392,
+          "fold_deltas": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.5
+          ],
+          "errors": 335,
+          "recovered": 392,
+          "fold_deltas": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.0
+          ],
+          "errors": 348,
+          "recovered": 387,
+          "fold_deltas": [
+            0,
+            -4,
+            -2
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.5
+          ],
+          "errors": 342,
+          "recovered": 389,
+          "fold_deltas": [
+            0,
+            -2,
+            -2
+          ]
+        }
+      ],
+      "selected": [
+        5,
+        5,
+        7
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.03,
+            "wer": 0.030346820809248554,
+            "ins": 47,
+            "del": 29,
+            "sub": 260,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.12,
+            "wer": 0.13121155911354096,
+            "ins": 880,
+            "del": 34,
+            "sub": 430,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 392,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 53
+        }
+      }
+    },
+    "no_history": {
+      "arms": [
+        {
+          "params": [
+            0.0,
+            0.0
+          ],
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.0
+          ],
+          "errors": 345,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.5
+          ],
+          "errors": 345,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.0
+          ],
+          "errors": 344,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.5
+          ],
+          "errors": 344,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.0
+          ],
+          "errors": 335,
+          "recovered": 393,
+          "fold_deltas": [
+            1,
+            -1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.5
+          ],
+          "errors": 335,
+          "recovered": 393,
+          "fold_deltas": [
+            1,
+            -1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.0
+          ],
+          "errors": 336,
+          "recovered": 392,
+          "fold_deltas": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.5
+          ],
+          "errors": 337,
+          "recovered": 392,
+          "fold_deltas": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.0
+          ],
+          "errors": 338,
+          "recovered": 388,
+          "fold_deltas": [
+            1,
+            -2,
+            -4
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.5
+          ],
+          "errors": 340,
+          "recovered": 388,
+          "fold_deltas": [
+            1,
+            -2,
+            -4
+          ]
+        }
+      ],
+      "selected": [
+        5,
+        5,
+        5
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.03,
+            "wer": 0.030256502890173412,
+            "ins": 46,
+            "del": 28,
+            "sub": 261,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.11,
+            "wer": 0.131113931465391,
+            "ins": 879,
+            "del": 34,
+            "sub": 430,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 393,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 55
+        }
+      }
+    }
+  },
+  "general": {
+    "method": "One fixed eight-epoch transducer. Score every candidate by summing monotone alignments, not beam\nsearch in the auxiliary readout. Match W11 previous settings on original and reopened alternatives.\nScore raw emissions with their last four pieces conditioning the next class and an ablation with no\nhistory logit at test time. That ablation was not trained independently. Choose among acoustic weights\nonly, not architectures. Dense primary = .05 times the transducer log-probability difference with 0.5\nnats per additional piece. No reading of the held technical or confirmation data.\n",
+    "inputs": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+    "choices": "8bb1cd588e0ebeff736e9ad833643c41c95907152cbf147f7c8ff32b3349d7db",
+    "logits": "53715ee98e3d2bf7689a462697e4cd3908bdf87c819a7ae6ccaaef2d00c470de",
+    "paths": 9622,
+    "refused": 0,
+    "max_dense_difference": 0.0,
+    "conditional": {
+      "arms": [
+        {
+          "tag": [
+            "native",
+            0,
+            0
+          ],
+          "macro_points": 5.553774429245823,
+          "new_deletions": 0,
+          "changed": 0,
+          "reduced": 0,
+          "increased": 0
+        },
+        {
+          "tag": [
+            "free",
+            0.0,
+            0.0
+          ],
+          "macro_points": 5.35466401251238,
+          "new_deletions": 6,
+          "changed": 607,
+          "reduced": 93,
+          "increased": 54
+        },
+        {
+          "tag": [
+            "free",
+            0.025,
+            0.0
+          ],
+          "macro_points": 5.342072084908121,
+          "new_deletions": 4,
+          "changed": 608,
+          "reduced": 90,
+          "increased": 49
+        },
+        {
+          "tag": [
+            "free",
+            0.025,
+            0.5
+          ],
+          "macro_points": 5.345528107026663,
+          "new_deletions": 4,
+          "changed": 608,
+          "reduced": 90,
+          "increased": 50
+        },
+        {
+          "tag": [
+            "free",
+            0.05,
+            0.0
+          ],
+          "macro_points": 5.377168346104095,
+          "new_deletions": 4,
+          "changed": 605,
+          "reduced": 88,
+          "increased": 55
+        },
+        {
+          "tag": [
+            "free",
+            0.05,
+            0.5
+          ],
+          "macro_points": 5.373791568068647,
+          "new_deletions": 4,
+          "changed": 605,
+          "reduced": 88,
+          "increased": 55
+        },
+        {
+          "tag": [
+            "free",
+            0.1,
+            0.0
+          ],
+          "macro_points": 5.357640884386966,
+          "new_deletions": 4,
+          "changed": 607,
+          "reduced": 90,
+          "increased": 54
+        },
+        {
+          "tag": [
+            "free",
+            0.1,
+            0.5
+          ],
+          "macro_points": 5.352588962606092,
+          "new_deletions": 4,
+          "changed": 607,
+          "reduced": 92,
+          "increased": 53
+        },
+        {
+          "tag": [
+            "free",
+            0.2,
+            0.0
+          ],
+          "macro_points": 5.396826593470893,
+          "new_deletions": 7,
+          "changed": 630,
+          "reduced": 97,
+          "increased": 69
+        },
+        {
+          "tag": [
+            "free",
+            0.2,
+            0.5
+          ],
+          "macro_points": 5.382911895727896,
+          "new_deletions": 7,
+          "changed": 627,
+          "reduced": 100,
+          "increased": 68
+        },
+        {
+          "tag": [
+            "free",
+            0.35,
+            0.0
+          ],
+          "macro_points": 5.487090582621707,
+          "new_deletions": 7,
+          "changed": 663,
+          "reduced": 110,
+          "increased": 95
+        },
+        {
+          "tag": [
+            "free",
+            0.35,
+            0.5
+          ],
+          "macro_points": 5.483898932994832,
+          "new_deletions": 8,
+          "changed": 663,
+          "reduced": 111,
+          "increased": 95
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.0,
+            0.0
+          ],
+          "macro_points": 5.4170593693844875,
+          "new_deletions": 1,
+          "changed": 520,
+          "reduced": 59,
+          "increased": 33
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.025,
+            0.0
+          ],
+          "macro_points": 5.410995709178062,
+          "new_deletions": 1,
+          "changed": 524,
+          "reduced": 55,
+          "increased": 28
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.025,
+            0.5
+          ],
+          "macro_points": 5.414451731296603,
+          "new_deletions": 1,
+          "changed": 525,
+          "reduced": 55,
+          "increased": 29
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.05,
+            0.0
+          ],
+          "macro_points": 5.423942074174066,
+          "new_deletions": 1,
+          "changed": 519,
+          "reduced": 54,
+          "increased": 31
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.05,
+            0.5
+          ],
+          "macro_points": 5.4270935635364514,
+          "new_deletions": 1,
+          "changed": 521,
+          "reduced": 54,
+          "increased": 32
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.1,
+            0.0
+          ],
+          "macro_points": 5.408455318539735,
+          "new_deletions": 1,
+          "changed": 522,
+          "reduced": 57,
+          "increased": 28
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.1,
+            0.5
+          ],
+          "macro_points": 5.412488389191305,
+          "new_deletions": 1,
+          "changed": 523,
+          "reduced": 58,
+          "increased": 28
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.2,
+            0.0
+          ],
+          "macro_points": 5.46675547430652,
+          "new_deletions": 1,
+          "changed": 533,
+          "reduced": 59,
+          "increased": 43
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.2,
+            0.5
+          ],
+          "macro_points": 5.451283667928113,
+          "new_deletions": 1,
+          "changed": 533,
+          "reduced": 63,
+          "increased": 43
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.35,
+            0.0
+          ],
+          "macro_points": 5.505052620870255,
+          "new_deletions": 1,
+          "changed": 547,
+          "reduced": 67,
+          "increased": 58
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.35,
+            0.5
+          ],
+          "macro_points": 5.490197947300501,
+          "new_deletions": 1,
+          "changed": 550,
+          "reduced": 69,
+          "increased": 57
+        },
+        {
+          "tag": [
+            "strict",
+            0.0,
+            0.0
+          ],
+          "macro_points": 5.485681702038129,
+          "new_deletions": 0,
+          "changed": 466,
+          "reduced": 40,
+          "increased": 26
+        },
+        {
+          "tag": [
+            "strict",
+            0.025,
+            0.0
+          ],
+          "macro_points": 5.490395040871817,
+          "new_deletions": 0,
+          "changed": 468,
+          "reduced": 37,
+          "increased": 23
+        },
+        {
+          "tag": [
+            "strict",
+            0.025,
+            0.5
+          ],
+          "macro_points": 5.493851062990359,
+          "new_deletions": 0,
+          "changed": 469,
+          "reduced": 37,
+          "increased": 24
+        },
+        {
+          "tag": [
+            "strict",
+            0.05,
+            0.0
+          ],
+          "macro_points": 5.496611632685311,
+          "new_deletions": 0,
+          "changed": 468,
+          "reduced": 36,
+          "increased": 24
+        },
+        {
+          "tag": [
+            "strict",
+            0.05,
+            0.5
+          ],
+          "macro_points": 5.499763122047696,
+          "new_deletions": 0,
+          "changed": 470,
+          "reduced": 36,
+          "increased": 25
+        },
+        {
+          "tag": [
+            "strict",
+            0.1,
+            0.0
+          ],
+          "macro_points": 5.48370317569136,
+          "new_deletions": 0,
+          "changed": 470,
+          "reduced": 37,
+          "increased": 21
+        },
+        {
+          "tag": [
+            "strict",
+            0.1,
+            0.5
+          ],
+          "macro_points": 5.4851187878950824,
+          "new_deletions": 0,
+          "changed": 472,
+          "reduced": 39,
+          "increased": 21
+        },
+        {
+          "tag": [
+            "strict",
+            0.2,
+            0.0
+          ],
+          "macro_points": 5.5188191364993555,
+          "new_deletions": 0,
+          "changed": 472,
+          "reduced": 38,
+          "increased": 29
+        },
+        {
+          "tag": [
+            "strict",
+            0.2,
+            0.5
+          ],
+          "macro_points": 5.515211859848504,
+          "new_deletions": 0,
+          "changed": 472,
+          "reduced": 40,
+          "increased": 30
+        },
+        {
+          "tag": [
+            "strict",
+            0.35,
+            0.0
+          ],
+          "macro_points": 5.549806402049108,
+          "new_deletions": 0,
+          "changed": 474,
+          "reduced": 42,
+          "increased": 39
+        },
+        {
+          "tag": [
+            "strict",
+            0.35,
+            0.5
+          ],
+          "macro_points": 5.536831968690538,
+          "new_deletions": 0,
+          "changed": 480,
+          "reduced": 45,
+          "increased": 39
+        }
+      ],
+      "selected": [
+        29,
+        17,
+        28
+      ],
+      "held": {
+        "macro_points": 5.453325101648923,
+        "new_deletions": 1,
+        "changed": 486,
+        "reduced": 47,
+        "increased": 23,
+        "split_points": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 5.995957781271053
+        },
+        "paired_ci95_points": [
+          -0.17,
+          -0.03
+        ]
+      }
+    },
+    "no_history": {
+      "arms": [
+        {
+          "tag": [
+            "native",
+            0,
+            0
+          ],
+          "macro_points": 5.553774429245823,
+          "new_deletions": 0,
+          "changed": 0,
+          "reduced": 0,
+          "increased": 0
+        },
+        {
+          "tag": [
+            "free",
+            0.0,
+            0.0
+          ],
+          "macro_points": 5.35466401251238,
+          "new_deletions": 6,
+          "changed": 607,
+          "reduced": 93,
+          "increased": 54
+        },
+        {
+          "tag": [
+            "free",
+            0.025,
+            0.0
+          ],
+          "macro_points": 5.37031808067853,
+          "new_deletions": 4,
+          "changed": 605,
+          "reduced": 89,
+          "increased": 53
+        },
+        {
+          "tag": [
+            "free",
+            0.025,
+            0.5
+          ],
+          "macro_points": 5.363789813280698,
+          "new_deletions": 4,
+          "changed": 606,
+          "reduced": 89,
+          "increased": 52
+        },
+        {
+          "tag": [
+            "free",
+            0.05,
+            0.0
+          ],
+          "macro_points": 5.367366696422838,
+          "new_deletions": 4,
+          "changed": 604,
+          "reduced": 89,
+          "increased": 53
+        },
+        {
+          "tag": [
+            "free",
+            0.05,
+            0.5
+          ],
+          "macro_points": 5.369063413774033,
+          "new_deletions": 4,
+          "changed": 603,
+          "reduced": 88,
+          "increased": 54
+        },
+        {
+          "tag": [
+            "free",
+            0.1,
+            0.0
+          ],
+          "macro_points": 5.376985816574737,
+          "new_deletions": 6,
+          "changed": 607,
+          "reduced": 88,
+          "increased": 55
+        },
+        {
+          "tag": [
+            "free",
+            0.1,
+            0.5
+          ],
+          "macro_points": 5.369873191021134,
+          "new_deletions": 6,
+          "changed": 606,
+          "reduced": 89,
+          "increased": 54
+        },
+        {
+          "tag": [
+            "free",
+            0.2,
+            0.0
+          ],
+          "macro_points": 5.395469352675921,
+          "new_deletions": 9,
+          "changed": 623,
+          "reduced": 93,
+          "increased": 62
+        },
+        {
+          "tag": [
+            "free",
+            0.2,
+            0.5
+          ],
+          "macro_points": 5.413356733670121,
+          "new_deletions": 8,
+          "changed": 623,
+          "reduced": 92,
+          "increased": 64
+        },
+        {
+          "tag": [
+            "free",
+            0.35,
+            0.0
+          ],
+          "macro_points": 5.534976496809967,
+          "new_deletions": 10,
+          "changed": 665,
+          "reduced": 102,
+          "increased": 104
+        },
+        {
+          "tag": [
+            "free",
+            0.35,
+            0.5
+          ],
+          "macro_points": 5.536086809928773,
+          "new_deletions": 9,
+          "changed": 664,
+          "reduced": 104,
+          "increased": 104
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.0,
+            0.0
+          ],
+          "macro_points": 5.4170593693844875,
+          "new_deletions": 1,
+          "changed": 520,
+          "reduced": 59,
+          "increased": 33
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.025,
+            0.0
+          ],
+          "macro_points": 5.426185170152805,
+          "new_deletions": 1,
+          "changed": 522,
+          "reduced": 55,
+          "increased": 32
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.025,
+            0.5
+          ],
+          "macro_points": 5.419656902754972,
+          "new_deletions": 1,
+          "changed": 523,
+          "reduced": 55,
+          "increased": 31
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.05,
+            0.0
+          ],
+          "macro_points": 5.415513968824944,
+          "new_deletions": 1,
+          "changed": 521,
+          "reduced": 55,
+          "increased": 30
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.05,
+            0.5
+          ],
+          "macro_points": 5.423738953573972,
+          "new_deletions": 1,
+          "changed": 522,
+          "reduced": 54,
+          "increased": 32
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.1,
+            0.0
+          ],
+          "macro_points": 5.426557855547155,
+          "new_deletions": 1,
+          "changed": 518,
+          "reduced": 53,
+          "increased": 29
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.1,
+            0.5
+          ],
+          "macro_points": 5.423940397099307,
+          "new_deletions": 1,
+          "changed": 519,
+          "reduced": 54,
+          "increased": 29
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.2,
+            0.0
+          ],
+          "macro_points": 5.46013030277547,
+          "new_deletions": 1,
+          "changed": 526,
+          "reduced": 54,
+          "increased": 38
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.2,
+            0.5
+          ],
+          "macro_points": 5.469631277511592,
+          "new_deletions": 1,
+          "changed": 531,
+          "reduced": 56,
+          "increased": 40
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.35,
+            0.0
+          ],
+          "macro_points": 5.523103618322696,
+          "new_deletions": 2,
+          "changed": 547,
+          "reduced": 61,
+          "increased": 63
+        },
+        {
+          "tag": [
+            "acoustic",
+            0.35,
+            0.5
+          ],
+          "macro_points": 5.527821726570691,
+          "new_deletions": 1,
+          "changed": 550,
+          "reduced": 63,
+          "increased": 65
+        },
+        {
+          "tag": [
+            "strict",
+            0.0,
+            0.0
+          ],
+          "macro_points": 5.485681702038129,
+          "new_deletions": 0,
+          "changed": 466,
+          "reduced": 40,
+          "increased": 26
+        },
+        {
+          "tag": [
+            "strict",
+            0.025,
+            0.0
+          ],
+          "macro_points": 5.498763731335152,
+          "new_deletions": 0,
+          "changed": 465,
+          "reduced": 36,
+          "increased": 25
+        },
+        {
+          "tag": [
+            "strict",
+            0.025,
+            0.5
+          ],
+          "macro_points": 5.498763731335152,
+          "new_deletions": 0,
+          "changed": 466,
+          "reduced": 36,
+          "increased": 25
+        },
+        {
+          "tag": [
+            "strict",
+            0.05,
+            0.0
+          ],
+          "macro_points": 5.489821850149813,
+          "new_deletions": 0,
+          "changed": 469,
+          "reduced": 37,
+          "increased": 23
+        },
+        {
+          "tag": [
+            "strict",
+            0.05,
+            0.5
+          ],
+          "macro_points": 5.493095601213781,
+          "new_deletions": 0,
+          "changed": 470,
+          "reduced": 37,
+          "increased": 24
+        },
+        {
+          "tag": [
+            "strict",
+            0.1,
+            0.0
+          ],
+          "macro_points": 5.492457229263006,
+          "new_deletions": 0,
+          "changed": 468,
+          "reduced": 36,
+          "increased": 22
+        },
+        {
+          "tag": [
+            "strict",
+            0.1,
+            0.5
+          ],
+          "macro_points": 5.489839770815158,
+          "new_deletions": 0,
+          "changed": 469,
+          "reduced": 37,
+          "increased": 22
+        },
+        {
+          "tag": [
+            "strict",
+            0.2,
+            0.0
+          ],
+          "macro_points": 5.512250942965296,
+          "new_deletions": 0,
+          "changed": 466,
+          "reduced": 37,
+          "increased": 29
+        },
+        {
+          "tag": [
+            "strict",
+            0.2,
+            0.5
+          ],
+          "macro_points": 5.518679672422126,
+          "new_deletions": 0,
+          "changed": 469,
+          "reduced": 38,
+          "increased": 30
+        },
+        {
+          "tag": [
+            "strict",
+            0.35,
+            0.0
+          ],
+          "macro_points": 5.569798380856267,
+          "new_deletions": 1,
+          "changed": 470,
+          "reduced": 37,
+          "increased": 42
+        },
+        {
+          "tag": [
+            "strict",
+            0.35,
+            0.5
+          ],
+          "macro_points": 5.5693123296521385,
+          "new_deletions": 0,
+          "changed": 472,
+          "reduced": 38,
+          "increased": 44
+        }
+      ],
+      "selected": [
+        23,
+        15,
+        28
+      ],
+      "held": {
+        "macro_points": 5.461622883770663,
+        "new_deletions": 1,
+        "changed": 483,
+        "reduced": 47,
+        "increased": 26,
+        "split_points": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.9332782482958066,
+          "voxpopuli": 5.951044239838311
+        },
+        "paired_ci95_points": [
+          -0.16,
+          -0.02
+        ]
+      }
+    }
+  },
+  "dense": {
+    "method": "One fixed eight-epoch transducer. Score every candidate by summing monotone alignments, not beam\nsearch in the auxiliary readout. Match W11 previous settings on original and reopened alternatives.\nScore raw emissions with their last four pieces conditioning the next class and an ablation with no\nhistory logit at test time. That ablation was not trained independently. Choose among acoustic weights\nonly, not architectures. Dense primary = .05 times the transducer log-probability difference with 0.5\nnats per additional piece. No reading of the held technical or confirmation data.\n",
+    "inputs": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "choices": "12139fd936a20158ce06dad4595d5398c874b3e6b0a7103774e0a52296a6d555",
+    "logits": "84cd9ce48e29cc75792fcdd0fcc9c3b4ae9ecde621e8ea3887a05fc6c37fff09",
+    "paths": 4063,
+    "refused": 0,
+    "max_dense_difference": 0.000244140625,
+    "conditional": {
+      "arms": [
+        {
+          "params": [
+            0.0,
+            0.0
+          ],
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.0
+          ],
+          "errors": 347,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.5
+          ],
+          "errors": 347,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.0
+          ],
+          "errors": 343,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.5
+          ],
+          "errors": 343,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.0
+          ],
+          "errors": 334,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.5
+          ],
+          "errors": 334,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.0
+          ],
+          "errors": 332,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.5
+          ],
+          "errors": 333,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.0
+          ],
+          "errors": 346,
+          "recovered": 387,
+          "fold_deltas": [
+            -2,
+            -2,
+            -2
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.5
+          ],
+          "errors": 343,
+          "recovered": 388,
+          "fold_deltas": [
+            -2,
+            -1,
+            -2
+          ]
+        }
+      ],
+      "selected": [
+        5,
+        5,
+        7
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.03,
+            "wer": 0.030256502890173412,
+            "ins": 47,
+            "del": 29,
+            "sub": 259,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.11,
+            "wer": 0.131113931465391,
+            "ins": 880,
+            "del": 34,
+            "sub": 429,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 393,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 53
+        }
+      }
+    },
+    "no_history": {
+      "arms": [
+        {
+          "params": [
+            0.0,
+            0.0
+          ],
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.0
+          ],
+          "errors": 345,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.025,
+            0.5
+          ],
+          "errors": 345,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.0
+          ],
+          "errors": 343,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.05,
+            0.5
+          ],
+          "errors": 343,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.0
+          ],
+          "errors": 333,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.1,
+            0.5
+          ],
+          "errors": 333,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.0
+          ],
+          "errors": 332,
+          "recovered": 392,
+          "fold_deltas": [
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.2,
+            0.5
+          ],
+          "errors": 333,
+          "recovered": 392,
+          "fold_deltas": [
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.0
+          ],
+          "errors": 337,
+          "recovered": 387,
+          "fold_deltas": [
+            -1,
+            -1,
+            -4
+          ]
+        },
+        {
+          "params": [
+            0.35,
+            0.5
+          ],
+          "errors": 337,
+          "recovered": 388,
+          "fold_deltas": [
+            -1,
+            -1,
+            -3
+          ]
+        }
+      ],
+      "selected": [
+        7,
+        5,
+        5
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.02,
+            "wer": 0.030166184971098266,
+            "ins": 46,
+            "del": 27,
+            "sub": 261,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.11,
+            "wer": 0.131113931465391,
+            "ins": 879,
+            "del": 33,
+            "sub": 431,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 392,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      }
+    }
+  }
+}
