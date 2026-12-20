@@ -2118,3 +2118,122 @@ and 1,252 entities against the published 3.10% and 1,337, and general speech at 
   V8 and three entities fewer. The 29 general clips that switch cost 0.03 points. The fused
   decoder is not part of S. Whether one file with two upper halves counts as one resident
   recognizer is the owner's ruling, as is the reading of the general gate.
+
+## AgentBench W10: mean of five runs — 2026-12-20
+
+**The mean of five runs' trained tensors scores 3.26% leaderboard WER natively on all 300
+recordings, where one run scored 3.57%. Behind W9's switch it scores 3.33% and leaves general
+speech at 5.56% against 5.55%.** Every W6 gate holds for that switched arm when the not-inferior
+reading of the general gate decides; the protocol's wording rejects it, so it merits no product
+work until the owner rules. Fused, the mean scores 3.04%, under the best published 3.10%, and
+recovers 1,292 entities, under the published 1,337: no state of the art. The fused decoder no
+longer passes W7's gates for this recognizer. The switched arms are simulations.
+[Protocol](../research/prereg/agentbench-w10.md) · [Commands](#w6-verbatim-recognizer) ·
+[Confirmation](../benchmarks/results/20261220-agentbench-w10.json) ·
+[Open cohorts](../benchmarks/results/20261220-agentbench-w10-open.json) ·
+[Exploration](../benchmarks/results/20261220-agentbench-w10-exploration.json).
+
+V10's 240 trained tensors are the mean of those of five runs of W8's clips, every run whose
+gradients were the CPU's: three of W8's recipe (`x1k8b` on CUDA, `x1k8c` and `x1k8d` on Metal after
+the [gradient repair](#w6-verbatim-recognizer)) and two with 41,697 replay clips weighted 0.9 and
+0.97 (`x1k8w90`, `x1k8w97`, CUDA). The file has the pin's size. S delivers V10's native text when
+the W5 renderer changes shipping Granite's raw text, and S+LM delivers V10's fused text there.
+`sealed` was read once for all arms, after the protocol and the frozen files were pushed.
+
+| Raw text: leaderboard WER, recovered entities | `dev` (440) | `sealed` (1,042) | All 300 (1,482) |
+| --- | ---: | ---: | ---: |
+| B, native | 10.56%, 291 | 9.59%, 685 | 9.88%, 976 |
+| V10, native | 3.68%, 377 | 3.08%, 891 | 3.26%, 1,268 |
+| S, switched | 3.68%, 377 | 3.19%, 887 | 3.33%, 1,264 |
+| V10+LM, fused | 3.39%, 383 | 2.89%, 909 | 3.04%, 1,292 |
+| S+LM, switched and fused | 3.39%, 383 | 2.98%, 906 | 3.10%, 1,289 |
+
+| Arm | Delivered text, all 300: WER vs canonical | Exact | Recovered | General macro U-WER | Accented check set |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B, native | 5.55% | 784 | 986 | 5.55% | 13.86% |
+| V10, native | 3.65% | 1,165 | 1,275 | 5.77% | 14.16% |
+| S, switched | 3.70% | 1,158 | 1,270 | 5.56% | 13.86% |
+| V10+LM, fused | 3.41% | 1,188 | 1,298 | 5.60% | 13.84% |
+| S+LM, switched and fused | 3.45% | 1,182 | 1,295 | 5.55% | 13.86% |
+
+- **Against one run.** Natively the mean has 1,200 word errors on all 300 recordings where V8 had
+  1,316, and 1,268 entities where V8 had 1,255. The switched arm has 1,228 errors and 1,264
+  entities against W9's 1,343 and 1,252. Fused, the two candidates are level: 3.04% and 1,292
+  against V8+LM's 3.14% and 1,298.
+- **V10 alone: fails, as V8 did.** `sealed` WER 3.08% with 67.9% fewer word errors than B,
+  entities 85.5% against 65.7%, no new text on the non-speech controls, warm p95 23.0 ms against
+  23.1 ms and the pin's size: those hold. General speech does not: 5.77% against 5.55%, and 12
+  new multiword deletions. It misses more first uses than B on three cohorts (`reserve` 13
+  against 11, `rescore` 49 against 44, `news` 30 against 29) and writes one new forbidden form.
+- **S: every gate holds under the not-inferior reading.** `sealed` 3.19%, 821 word errors against
+  2,470, and 887 of 1,042 entities. General speech 5.556% against 5.554%: the paired gate rejects
+  for the missed 0.5-point benefit alone, with no new multiword deletion on raw, factory or
+  rendered text. First-use misses equal B's on all eight cohorts, no new forbidden form, and the
+  time account gives 23.2 ms against 23.1 ms. The file would hold 739,955,424 bytes.
+- **S+LM: the same gates hold for its text.** `sealed` 2.98% and 906 entities, general speech
+  5.548%, no new multiword deletion, B's first-use misses and no new forbidden form. With the
+  language model its files hold 927,857,718 bytes. This arm has no time: its switched rows come
+  from the Python decoder.
+- **V10+LM alone: fails general speech and the controls.** Its macro U-WER is 5.60%, and against
+  B's text it has 10 new multiword deletions and one new forbidden form. It misses no more first
+  uses than B on any cohort.
+- **The fused decoder: fails W7's gates here.** It removes 6.1% of V10's `sealed` word errors, 745
+  against 793, where the gate asks 10% and where it removed 11.0% of V8's. Entities rise from 891
+  to 909 and general speech falls from 5.78% to 5.60%. Against V10's greedy text it adds one
+  forbidden form on the `syntax` controls.
+- **Latency.** Both native arms decoded the four short cohorts again, back to back with no other
+  job of this session on the machine: p95 23.1 ms for B and 23.0 ms for V10. W8's pass read 43.3
+  ms for B on the same machine a day earlier; each pass compares its own two arms.
+- **`sealed` against `dev`.** No arm is worse on `sealed`: every interval of the difference
+  includes zero.
+
+**Endpoints.** The jargon endpoint's leaderboard half is met by every arm of the candidate, 3.04%
+to 3.33% on all 300 recordings; one technical cohort of eight is under 5.00% after the renderer.
+The state-of-the-art estimate is not met: the fused arm's 3.04% is under the published 3.10%,
+and its 1,292 entities are under the published 1,337. General speech is under 5.00% for no arm.
+
+| Exploration on `dev`, floating point | WER | Recovered of 440 | General macro U-WER |
+| --- | ---: | ---: | ---: |
+| x1k8c: W8's recipe on Metal after the repair | 3.88% | 376 | 6.032% |
+| x1k8d: the same, another seed | 3.79% | 374 | 5.967% |
+| x1k8w90: 41,697 replay clips weighted 0.9, on CUDA | 3.99% | 370 | 6.271% |
+| x1k8w97: the same, weighted 0.97 | 4.08% | 366 | 6.381% |
+| Mean of x1k8c and x1k8d | 3.69% | 377 | 5.895% |
+| Mean of x1k8b, x1k8c and x1k8d | 3.71% | 376 | 5.933% |
+| Mean of those three and x1k8w90 | 3.65% | 377 | 5.822% |
+| Mean of the five exact runs: V10's weights | 3.63% | 377 | 5.784% |
+| Mean of those five and x1k8 | 3.71% | 376 | 5.825% |
+| Mean of two, fused at the exploration settings | 3.43% | 385 | 5.717% |
+| Mean of three, fused | 3.40% | 386 | 5.744% |
+| Mean of four, fused | 3.26% | 389 | 5.645% |
+| V10's weights, fused | 3.36% | 387 | 5.546% |
+| Mean of six, fused | 3.31% | 389 | 5.574% |
+| g1e: labelled real speech alone, on CUDA | 10.12% | 176 | 6.134% |
+
+- **Four runs of one recipe.** `x1k8`, `x1k8b`, `x1k8c` and `x1k8d` score 3.79% to 4.04% and 371
+  to 377 greedy, and 3.44% to 3.59% and 376 to 387 fused. V8's 387 was the best of four draws.
+  With the repair Metal trains as CUDA does: `x1k8c` and `x1k8d` end at 0.084 and 0.083 nats per
+  token, `x1k8b` at 0.082, where V8's run ended at 0.136.
+- **Why a mean helps.** Two runs of the recipe move the weights in directions whose cosine is
+  0.62: the rest of each run's movement is its own. Each mean in the table scores a lower WER
+  than every run in it, greedy and fused, and the mean of five moves the weights about three
+  quarters as far as its runs do.
+- **A heavier replay does not hold greedy text.** Weighted 0.9 and 0.97 over seven times the
+  clips, the replay leaves greedy general speech at 6.27% and 6.38%, against 6.14% at 0.5. The
+  fused text of those runs is better there, 5.64% and 5.66% against 5.82%.
+- **Labelled real speech with exact gradients.** `g1e` repeats `g1` on CUDA: general macro U-WER
+  rises to 6.13%, as it did to 6.08% under Metal's faulty gradient.
+- **An unswitched arm deletes words.** Every trained arm read so far, fused or not, has 7 to 21
+  new multiword deletions against shipping Granite's general text, even where its macro U-WER is
+  Granite's. Of eleven read in one fused mean, four fall on numbers, one is a dropped clause of
+  more than ten words and six are two words. The record's note lists the arms.
+- **Published runs on `dev`.** By the local estimator the three best published runs recover 385
+  to 387 of `dev`'s 440 entities; V10+LM recovers 383 and V8+LM 388. So `dev` alone does not show
+  the distance to the published 1,337.
+- **Limits.** Three of the five runs share a seed and a batch plan. The rule that takes every
+  exact run was written after the means of two to six runs had been read on `dev`, and V10 is not
+  the best of them there. S and S+LM are selected from other arms' rows: no switched engine and
+  no native fused decoder exists. Four `sealed` recordings do not switch: S has 28 more word
+  errors there than V10 and four entities fewer. The latency of S is an account. Whether one file
+  with two upper halves counts as one resident recognizer is the owner's ruling, as is the
+  reading of the general gate.

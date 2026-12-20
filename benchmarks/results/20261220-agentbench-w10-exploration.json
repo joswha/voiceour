@@ -374,6 +374,137 @@
       }
     },
     {
+      "run": "g1e",
+      "note": "g1's recipe again on the devbox's CUDA card, whose gradients are the CPU's: labelled real speech alone, blocks 12-15, 2 epochs, replay batch 4, at most 2,400 frames a batch, 5,376 steps. It finished after the W10 candidate was frozen. General macro rises as it did under Metal's faulty gradient.",
+      "trained": {
+        "technical": [
+          {
+            "file": "pool-corrected-a30.jsonl",
+            "sha256": "e634fef5b60d43d66ce0f8bfbd5b55fec27730d0c95c3b7212d60c3eb52b61e5"
+          },
+          {
+            "file": "accents-s.jsonl",
+            "sha256": "2db2896e0ab933d7aff7091e4ac608e70c260e088b0a28e6a415779a725762f4"
+          }
+        ],
+        "replay": {
+          "file": "kl-b30.jsonl",
+          "sha256": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+        },
+        "clips": {
+          "trained": 21461,
+          "replayed": 6000
+        },
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 3e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.5,
+          "replay_temperature": 1.0,
+          "seed": 20261218
+        },
+        "epochs": [
+          {
+            "ctc_per_token": 0.42337596046394593,
+            "kl_per_frame": 0.06252673651844001
+          },
+          {
+            "ctc_per_token": 0.3200080519458978,
+            "kl_per_frame": 0.028639006767133133
+          }
+        ],
+        "weights_sha256": "85ab39b646ebe716207cbae5e82dd1302a52e0129390dce241874ca0998eaaa2",
+        "script_sha256": "24f5fe9f9f532e8f9ec6dd597e3a54b84a5269b56ff85d39366247dab6f040e1"
+      },
+      "dev": {
+        "leaderboard_wer": {
+          "percent": 10.12,
+          "wer": 0.10115606936416185,
+          "ins": 145,
+          "del": 198,
+          "sub": 777,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 176,
+        "exact": 44,
+        "entities": 440
+      },
+      "general": {
+        "macro_uwer": 0.06134269627834703,
+        "split_uwer": {
+          "ami": 0.07285546415981199,
+          "common-voice": 0.07823310271420969,
+          "earnings22": 0.09752504419563936,
+          "fleurs": 0.04907161803713528,
+          "gigaspeech": 0.10906949352179034,
+          "jargon-tts": 0.10192307692307692,
+          "ls-clean": 0.011000804936946607,
+          "ls-other": 0.03265940902021773,
+          "spgispeech": 0.036769262549060114,
+          "voxpopuli": 0.06490006737031215
+        }
+      },
+      "cohorts": {
+        "fresh": {
+          "raw_uwer": 0.08301647655259822,
+          "raw_hits": 23,
+          "targets": 128
+        },
+        "common": {
+          "raw_uwer": 0.0842358604091456,
+          "raw_hits": 46,
+          "targets": 192
+        },
+        "reserve": {
+          "raw_uwer": 0.10047846889952153,
+          "raw_hits": 3,
+          "targets": 15
+        },
+        "search": {
+          "raw_uwer": 0.06055555555555556,
+          "raw_hits": 32,
+          "targets": 128
+        },
+        "rescore": {
+          "raw_uwer": 0.06684491978609626,
+          "raw_hits": 21,
+          "targets": 69
+        },
+        "transfer": {
+          "raw_uwer": 0.07824427480916031,
+          "raw_hits": 8,
+          "targets": 38
+        },
+        "speakers": {
+          "raw_uwer": 0.11574074074074074,
+          "raw_hits": 0,
+          "targets": 85
+        },
+        "news": {
+          "raw_uwer": 0.078125,
+          "raw_hits": 29,
+          "targets": 62
+        },
+        "controls": {
+          "raw_uwer": 0.05321100917431193,
+          "raw_hits": 10,
+          "targets": 32
+        },
+        "syntax": {
+          "raw_uwer": 0.16482300884955753,
+          "raw_hits": 1,
+          "targets": 36
+        }
+      }
+    },
+    {
       "run": "g2m",
       "note": "general speech alone, with consistency: the base's own transcripts of 6,000 pool clips as CTC targets, and as replay 21,566 plain clips and one acoustically changed copy of each (augment.py --replay, seed 7202) held to the base's posterior on the clean clip; blocks 12-15, 3 epochs, KL weight 0.8, replay batch 16. General macro rises as it does without the copies.",
       "trained": {
