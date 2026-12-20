@@ -3114,3 +3114,20 @@ indicates a new multiword deletion relative to stock.
 No selection met the 4.90% research threshold with zero new deletion spans.
 The threshold allows for some loss when a smaller model learns the selections.
 The macro excludes 80 synthetic controls. The deletion check includes them.
+
+## AgentBench W11: combining different tokenizations — 2026-12-21
+
+**Combining paths for one spelling lost two developer values.** The
+[spelling study](../benchmarks/results/20261221-agentbench-w11-spellmass.json)
+keeps the existing beam's text choices. It sums the probabilities of all
+alignments of the same spelling in the 24 stored labels per frame. This
+includes tokenizations that the beam discarded. The primary comparison
+ignores case, spaces and sentence punctuation when grouping spellings.
+It does not change the [shipping recognizer](asr.md#model-contract-and-vendor-rules).
+
+On development speech, the primary rule gave 356 errors and 391 complete
+values. The original beam gave 348 and 393. All three speaker rotations
+selected the original beam. On general speech the corresponding unguarded
+comparison gave 5.3405% versus 5.3547% macro U-WER. Three new multiword
+deletions remained. Selection on other groups gave 5.4195% and three new
+deletions. Neither result met the research thresholds.

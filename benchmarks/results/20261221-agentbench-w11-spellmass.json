@@ -1,0 +1,719 @@
+{
+  "protocol": {
+    "protocol": "W11 local spelling marginalization. Unlike comparing the segmented words of the surviving N best, sum\nevery frame path spelling the same surface, including alternative BPE decompositions that did NOT survive\nthe beam. Keep the 24 stored acoustic alternatives per frame and condition intermediate region ends on\nblank. Test: exact CTC tokenization likelihood; a case- and space-insensitive spelling; also merging ordinary\nsentence punctuation. Ignore nonlexical special tokens only for spelling. Preserve the word and token bonuses,\nspelling and 4-gram using the best tokenization representative that survived search for each spelling. The\nfused margin is its exact token likelihood plus LM and a fraction of the extra spelling mass in log space.\nNo generation or rewriting. Frozen primary: case/space and punctuation, full mass. Also half mass for each\nfolding rule and two controls (original, independently reopened). Dev uses the original four-run mean plus\nclipped stock contrast, general uses native Granite only with the ordinary W11 guards. No live teachers,\ncorpus identity, timing inputs, benchmark words or scoring labels at inference. Advance if >=397 of 440 dev\nvalues at <=352 word errors both fixed and on speaker-held selection with net gains in two groups and none\nlosing; or <=5.25 general and zero new deletion spans on both fixed and cluster-held selection.\n",
+    "numeric": {
+      "cases": 1744,
+      "worst_logp": 1.4210854715202004e-14
+    },
+    "code": {
+      "spellmass.py": "db9def9f2e6672540fd51b823baf2b7fd7cd717fc69bd958420fafff65e4bb51",
+      "spellmass.cpp": "a4fabf950b41ed7e4636a1ae10f1fe0ef9d9e9d3db01da2af2141fa1b12c8e3a",
+      "spellmass.dylib": "ad1367b09a60834540843a24e4e6cad6ddf28cee33bd42304e3f93a92f75d24c"
+    }
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": [
+          "base",
+          0.0
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "reopened",
+          0.0
+        ],
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "tokens",
+          1.0
+        ],
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "lower",
+          0.5
+        ],
+        "errors": 354,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "params": [
+          "lower",
+          1.0
+        ],
+        "errors": 354,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "params": [
+          "fold",
+          0.5
+        ],
+        "errors": 354,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "params": [
+          "fold",
+          1.0
+        ],
+        "errors": 356,
+        "recovered": 391,
+        "fold_deltas": [
+          -1,
+          0,
+          -1
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "input": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "choices": "195fb1a33472f768180ae1bf52ea2cf3ba72f9badf3e0ce125f90571516a82b9",
+    "ctc": 7662,
+    "spellings": 12095,
+    "worst_subset_bound": 0.0
+  },
+  "general": {
+    "arms": [
+      {
+        "tag": [
+          "native",
+          0,
+          0
+        ],
+        "macro_points": 5.553774429245823,
+        "new_deletions": 0,
+        "changed": 0,
+        "reduced": 0,
+        "increased": 0,
+        "split_points": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "base",
+          0.0
+        ],
+        "macro_points": 5.35466401251238,
+        "new_deletions": 6,
+        "changed": 607,
+        "reduced": 93,
+        "increased": 54,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.838760386256456
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "reopened",
+          0.0
+        ],
+        "macro_points": 5.350452173337558,
+        "new_deletions": 6,
+        "changed": 610,
+        "reduced": 94,
+        "increased": 53,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.771390074107344
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "tokens",
+          1.0
+        ],
+        "macro_points": 5.350452173337558,
+        "new_deletions": 6,
+        "changed": 610,
+        "reduced": 94,
+        "increased": 53,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.771390074107344
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "lower",
+          0.5
+        ],
+        "macro_points": 5.341175365887353,
+        "new_deletions": 5,
+        "changed": 615,
+        "reduced": 96,
+        "increased": 53,
+        "split_points": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.111405835543766,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.771390074107344
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "lower",
+          1.0
+        ],
+        "macro_points": 5.346248861273995,
+        "new_deletions": 4,
+        "changed": 625,
+        "reduced": 96,
+        "increased": 54,
+        "split_points": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.771390074107344
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "fold",
+          0.5
+        ],
+        "macro_points": 5.339497883266263,
+        "new_deletions": 5,
+        "changed": 614,
+        "reduced": 98,
+        "increased": 54,
+        "split_points": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.089301503094607,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.748933303390972
+        }
+      },
+      {
+        "tag": [
+          "free",
+          "fold",
+          1.0
+        ],
+        "macro_points": 5.340492098574681,
+        "new_deletions": 3,
+        "changed": 622,
+        "reduced": 98,
+        "increased": 54,
+        "split_points": {
+          "ami": 6.63924794359577,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.089301503094607,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.829993802933278,
+          "voxpopuli": 5.748933303390972
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "base",
+          0.0
+        ],
+        "macro_points": 5.4170593693844875,
+        "new_deletions": 1,
+        "changed": 520,
+        "reduced": 59,
+        "increased": 33,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 7.884615384615385,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.973501010554682
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "reopened",
+          0.0
+        ],
+        "macro_points": 5.412847530209667,
+        "new_deletions": 1,
+        "changed": 523,
+        "reduced": 60,
+        "increased": 32,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 7.884615384615385,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.906130698405569
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "tokens",
+          1.0
+        ],
+        "macro_points": 5.412847530209667,
+        "new_deletions": 1,
+        "changed": 523,
+        "reduced": 60,
+        "increased": 32,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 7.884615384615385,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.906130698405569
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "lower",
+          0.5
+        ],
+        "macro_points": 5.425611561891754,
+        "new_deletions": 1,
+        "changed": 528,
+        "reduced": 60,
+        "increased": 33,
+        "split_points": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 7.6923076923076925,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.906130698405569
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "lower",
+          1.0
+        ],
+        "macro_points": 5.428229020339602,
+        "new_deletions": 1,
+        "changed": 539,
+        "reduced": 60,
+        "increased": 34,
+        "split_points": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.6923076923076925,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.906130698405569
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "fold",
+          0.5
+        ],
+        "macro_points": 5.423116365145491,
+        "new_deletions": 1,
+        "changed": 528,
+        "reduced": 62,
+        "increased": 34,
+        "split_points": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 7.6923076923076925,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.883673927689198
+        }
+      },
+      {
+        "tag": [
+          "acoustic",
+          "fold",
+          1.0
+        ],
+        "macro_points": 5.43240447044773,
+        "new_deletions": 1,
+        "changed": 540,
+        "reduced": 60,
+        "increased": 37,
+        "split_points": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.492815327301757,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.6923076923076925,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 5.928587469121941
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "base",
+          0.0
+        ],
+        "macro_points": 5.485681702038129,
+        "new_deletions": 0,
+        "changed": 466,
+        "reduced": 40,
+        "increased": 26,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.995957781271053
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "reopened",
+          0.0
+        ],
+        "macro_points": 5.483965059609572,
+        "new_deletions": 0,
+        "changed": 467,
+        "reduced": 40,
+        "increased": 25,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.956982911019447,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.951044239838311
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "tokens",
+          1.0
+        ],
+        "macro_points": 5.483965059609572,
+        "new_deletions": 0,
+        "changed": 467,
+        "reduced": 40,
+        "increased": 25,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.956982911019447,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.951044239838311
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "lower",
+          0.5
+        ],
+        "macro_points": 5.4806913085456035,
+        "new_deletions": 0,
+        "changed": 472,
+        "reduced": 41,
+        "increased": 25,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.951044239838311
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "lower",
+          1.0
+        ],
+        "macro_points": 5.485764803932246,
+        "new_deletions": 0,
+        "changed": 483,
+        "reduced": 41,
+        "increased": 27,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.288240495137047,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.951044239838311
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "fold",
+          0.5
+        ],
+        "macro_points": 5.474922360735371,
+        "new_deletions": 0,
+        "changed": 471,
+        "reduced": 43,
+        "increased": 25,
+        "split_points": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.928587469121941
+        }
+      },
+      {
+        "tag": [
+          "strict",
+          "fold",
+          1.0
+        ],
+        "macro_points": 5.484171306230142,
+        "new_deletions": 0,
+        "changed": 485,
+        "reduced": 42,
+        "increased": 29,
+        "split_points": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.812134113890367,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.288240495137047,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 3.036562693658335,
+          "voxpopuli": 5.951044239838311
+        }
+      }
+    ],
+    "selected": [
+      20,
+      7,
+      20
+    ],
+    "held": {
+      "macro_points": 5.419474986618951,
+      "new_deletions": 3,
+      "changed": 511,
+      "reduced": 61,
+      "increased": 28,
+      "split_points": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.652474720596062,
+        "earnings22": 8.839127872716558,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.247349823321555,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.816303615540085
+      },
+      "paired_ci95_points": [
+        -0.21,
+        -0.05
+      ]
+    },
+    "input": "f254e67e6c2f9645f729e36413671cfa81d80d1531d82e8f7b5e5bcfd6e01ffe",
+    "choices": "f9a6c45acfd46fb78f8b858c7fdd94431b6b432edc3b600492fecb8a7f02cd8e",
+    "ctc": 115713,
+    "spellings": 158152,
+    "worst_subset_bound": 0.0
+  },
+  "scope": "Diagnostic on acoustic regions without access to any teacher or evaluation words when selecting paths. The general speech comparison uses the unaltered stock branch; the developer comparison uses separate floating-point specialist and stock lattices, not one deployed system.",
+  "method": "Forward sum over output position and last raw token. A blank always resets the last token; a repeated label without blank emits nothing, otherwise a token can emit zero or more units. A silent nonblank label still separates repeated labels. At internal cuts the final blank is forced so contributes one common factor. Lower folds compatibility, case and spacing; fold also strips sentence punctuation. Each group uses its highest exact token-path plus LM representative. Add the weighted log ratio of total spelling probability to that representative’s token-sequence probability. Numeric evidence compares all reachable outputs and one impossible string over one to six frames, including adjacent equal labels, split spellings, invisible pieces, repeats and near-certain emissions.",
+  "decision": "Reject: no extra complete developer values. The unguarded general primary decreased word errors slightly but still introduced three multiword deletion spans. The best setting with zero spans remained above 5.25%."
+}
