@@ -42,7 +42,7 @@ uv --no-config run python -m voiceour_bench.run --tier librispeech --mode stt --
 
 `--backend` is `fake` or `granite`, and defaults to `granite`; `voiceour-bench pipeline` without one runs the registry default, also `granite`. `--mode stt` and `--mode e2e` both run `voiceour-bench pipeline` (ASR, then `CleanupEngine` under the transcript's detected language); the mode records intent, not execution. Each row's `cleaned_text` is that glossary-free cleanup. Without `--vocabulary`, `final_text` equals it. With `--vocabulary <file>` (a repair vocabulary, or a `[{"term", "heard_as"}]` word list whose heard-as forms are text-stage aliases only), the run takes the production path: each transcribe request carries the file's spot terms (`TermSpotTargets`), and `final_text` is the app's `DictationTextStage` over the result — term spotting at `TermSpottingPolicy.frozen`, literal composition, cleanup with the file's terms as the Glossary, and the app's repair engine for those terms. `make bench-gate` refuses a cross-model pair; compare two models through the [paired gate](#paired-fixed-corpus-promotion-gate).
 
-`voiceour-bench` offers `pipeline` and `repair-verify`, plus the research probes `granite-spot` (in-process decode, CTC term spotting, the app's text stage), `granite-tokenize`, `detect-language` and `polish`. `voiceour-bench polish` loads a Qwen3 GGUF in-process with the same `CQwen3` decoder as the sidecar. It accepts raw prompts by default or a ChatML prompt with `--chat PROMPT.json`, in file or `--stdio` mode ([options and outputs](#local-polish-pass-screen--2026-11-21)).
+`voiceour-bench` offers `pipeline` and `repair-verify`, plus the research probes `granite-spot` (in-process decode, CTC term spotting, the app's text stage), `granite-switch`, `granite-tokenize`, `detect-language` and `polish`. `granite-switch --input <manifest> --output <rows> --model <switched.gguf>` decodes each row with both upper halves of a [switched file](#w6-verbatim-recognizer): the file's own blocks, then its alternate upper blocks over the states that pass kept. A row holds the first pass under `granite-spot --shortlists`' field names and the alternate pass under `alternateRaw`, `alternateFactory`, `alternateDecodeUS` and `alternateFactoryUS`, which a clip without an encoder frame lacks; the command applies no switch rule. `voiceour-bench polish` loads a Qwen3 GGUF in-process with the same `CQwen3` decoder as the sidecar. It accepts raw prompts by default or a ChatML prompt with `--chat PROMPT.json`, in file or `--stdio` mode ([options and outputs](#local-polish-pass-screen--2026-11-21)).
 
 ## Row identity
 
@@ -563,6 +563,10 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   runs' tensors: two runs of one recipe differ on `dev` by a tenth of a point of WER, and their
   mean scored between them there and below both on general speech. `export` writes a Q8_0 GGUF
   that differs from the pin only in the trained tensors; only that file is measured natively.
+  `switched` writes one file for an engine with two upper halves: every key and tensor of the pin,
+  the key `stt.granite5_ctc.alternate.first_block`, and under `alt.` the candidate's copy of each
+  tensor that `export` changed. It refuses unless those are the 30 trainable tensors of every block
+  from that first one on, and reads the file back against both sources.
 - **Fused decoding.** `beam.py decode` searches such a lattice by CTC prefix beam search, alone or
   fused with a 4-gram over the recognizer's own 16,384 tokens. `build-lm` builds that model, 186 MB,
   from a pinned partition of the English Wikipedia and from generated dictation text of seeds no
@@ -698,7 +702,16 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   `research`, the two fused arms against shipping Granite by W6's gates without the latency gate.
   `stage` runs the app's text stages over the fused arm's text of every cohort that `wave8.py
   stage` leaves out. The six arm folders are written as for W8, with `$F/runs/v10` in place of
-  `$F/runs/x1k8`.
+  `$F/runs/x1k8`. `switch` decodes the open cohorts natively with `full.py switched`'s file, both
+  passes of each clip. `rule` runs the W5 renderer on each first pass's raw text and writes
+  whether the clip switches and what telling took in Python, the least of five runs. `native`
+  times nothing: it reads those files against the native arms `B` and `V` of the same folder.
+  It writes how many rows each pass writes as its arm wrote them, the switched recognizer that
+  the rule selects from the two passes, W6's open gates for it and the time of each pass. With
+  `--before` it also counts the rows that shipping Granite's own file decodes under this build
+  as under the build of that folder. None of the three reads `sealed`: the second block runs
+  them on a copy of the two arm folders without the `sealed` files, after `B` is decoded again
+  by the build under test.
 
   ```sh
   C=.build/agentbench/w10/confirm
@@ -712,6 +725,21 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
     --alpha 0.2 --beta 1 --gamma 1 --base-setting 0.3 2 1.5 \
     --tuned "$C/tune-V-dev.json" "$C/tune-V-general.json" --sealed --output "$C/w10.json"
   ab wave10 explore "$F/runs" --notes "$F/notes.json" --output "$C/explore.json"
+  ```
+
+  ```sh
+  N=.build/agentbench/w10/native
+  mkdir -p "$N" && rsync -a --exclude 'sealed.*' "$C/B" "$C/V" "$N/"
+  rm "$N"/B/*.host.json "$N"/B/*.empty.jsonl "$N"/B/*.timed.jsonl
+  find "$N/B" -name '*.seed.jsonl' ! -name 'accents.*' -delete
+  fit_env bench/agentbench/full.py switched --run "$F/runs/v10" --base-gguf "$BASE"
+  ab wave8 measure "$N" B --cohorts fresh common search rescore
+  ab wave8 measure "$N" B --cohorts dev
+  ab wave8 measure "$N" B --cohorts general reserve transfer speakers news controls syntax noise
+  ab wave10 switch "$N" --model "$F/runs/v10/switched.gguf"
+  ab wave10 rule "$N" --model "$F/runs/v10/switched.gguf"
+  ab wave10 native "$N" --before "$C" --model "$F/runs/v10/switched.gguf" \
+    --built "$F/runs/v10/switched.json" --output "$N/w10-native.json"
   ```
 
 ## Adding a tier
@@ -2061,7 +2089,7 @@ renderer finds spoken structure, scores 3.65% leaderboard WER on all 300 recordi
 general speech at 5.59% against 5.55%.** Every W6 gate holds for it when the not-inferior reading
 of the general gate decides. The protocol's wording rejects it, as it rejects shipping Granite
 against itself, so the decision is that it merits no product work until the owner rules on the
-reading. It is a simulation: no switched engine exists.
+reading. It is a simulation: its rows are selected from the two arms' files.
 [Protocol](../research/prereg/agentbench-w9.md) · [Commands](#w6-verbatim-recognizer) ·
 [Confirmation](../benchmarks/results/20261220-agentbench-w9.json) ·
 [Open cohorts](../benchmarks/results/20261220-agentbench-w9-open.json).
@@ -2127,7 +2155,9 @@ speech at 5.56% against 5.55%.** Every W6 gate holds for that switched arm when 
 reading of the general gate decides; the protocol's wording rejects it, so it merits no product
 work until the owner rules. Fused, the mean scores 3.04%, under the best published 3.10%, and
 recovers 1,292 entities, under the published 1,337: no state of the art. The fused decoder no
-longer passes W7's gates for this recognizer. The switched arms are simulations.
+longer passes W7's gates for this recognizer. The switched arms are simulations; a
+[native engine](#agentbench-w10-native-switched-engine--2026-12-20) reproduces S on the open
+cohorts.
 [Protocol](../research/prereg/agentbench-w10.md) · [Commands](#w6-verbatim-recognizer) ·
 [Confirmation](../benchmarks/results/20261220-agentbench-w10.json) ·
 [Open cohorts](../benchmarks/results/20261220-agentbench-w10-open.json) ·
@@ -2232,8 +2262,75 @@ and its 1,292 entities are under the published 1,337. General speech is under 5.
   the distance to the published 1,337.
 - **Limits.** Three of the five runs share a seed and a batch plan. The rule that takes every
   exact run was written after the means of two to six runs had been read on `dev`, and V10 is not
-  the best of them there. S and S+LM are selected from other arms' rows: no switched engine and
-  no native fused decoder exists. Four `sealed` recordings do not switch: S has 28 more word
-  errors there than V10 and four entities fewer. The latency of S is an account. Whether one file
-  with two upper halves counts as one resident recognizer is the owner's ruling, as is the
-  reading of the general gate.
+  the best of them there. S and S+LM are selected from other arms' rows: the
+  [native engine](#agentbench-w10-native-switched-engine--2026-12-20) reproduces S on the open
+  cohorts only, and no native fused decoder exists. Four `sealed` recordings do not switch: S has
+  28 more word errors there than V10 and four entities fewer. The latency of S is an account
+  here and a measurement in that section. Whether one file with two upper halves counts as one
+  resident recognizer is the owner's ruling, as is the reading of the general gate.
+
+## AgentBench W10: native switched engine — 2026-12-20
+
+**The 739,972,288-byte file and W5's switch reproduce W10's simulated selection on all 3,337
+open clips. A dictation that switches pays for both passes: on `dev`, where every clip switches,
+the measured parts total 124.1 ms at p95 against shipping Granite's 89.6 ms.**
+W6's latency gate holds as written, 25.4 ms against 25.0 ms, because no clip of its four short
+cohorts switches. `sealed` was not decoded again, so S's `sealed` figures stay W10's simulation.
+The switch rule runs in Python and no product path calls the alternate pass: this is an engine
+for research, and it changes nothing for the pinned model.
+[Protocol](../research/prereg/agentbench-w10.md) · [Commands](#w6-verbatim-recognizer) ·
+[Record](../benchmarks/results/20261220-agentbench-w10-native.json) ·
+[Engine contract](asr.md#model-contract-and-vendor-rules).
+
+`full.py switched` writes the pin's 520 tensors, the key that names block 8 and V10's 240 trained
+tensors under `alt.`. The engine decodes with the pin's blocks and keeps the states that enter
+block 8; on request it runs V10's blocks 8 to 15 and the tied head over those states.
+`voiceour-bench granite-switch` ran both passes on every open clip, and `wave10.py native` read
+them against B and V10, the two native arms that W10 decoded from two files. The switched
+recognizer takes the alternate pass where the W5 renderer changes the first pass's raw text: 152
+of the 3,337 clips.
+
+| Clips with the same text | First pass against B | Alternate pass against V10 | Switched against the simulation |
+| --- | ---: | ---: | ---: |
+| Raw text, of 3,337 | 3,337 | 3,336 | 3,337 |
+| After the app's text stages, of 2,793 | 2,793 | 2,792 | 2,793 |
+
+| Decode, rule and selected text stages, ms: p50, p95 | Shipping Granite | Switched file |
+| --- | ---: | ---: |
+| Four short cohorts, 513 clips, none switches | 21.9, 25.0 | 22.1, 25.4 |
+| The same clips if each switched | — | 32.3, 37.9 |
+| `dev`, 90 clips, each switches | 64.6, 89.6 | 92.3, 124.1 |
+
+- **Text.** The first pass writes B's text on every clip, raw and after the app's text stages.
+  The alternate pass differs from V10's own file on one clip of general speech by one word, `w`
+  for `v`. That clip does not switch, so the switched recognizer's text is the simulation's on
+  every clip. The alternate pass computes blocks 8 to 15 as a graph of their own, and
+  [another graph shape can change scores](asr.md#model-contract-and-vendor-rules); the cause of
+  this word was not isolated. The accented check set has no staged text.
+- **Accuracy on the open cohorts.** With the same text come the simulation's figures: `dev`
+  3.68% leaderboard WER and 377 of 440 entities, general macro U-WER 5.556% against 5.554%, the
+  accented check set 13.86%.
+- **W6's open gates.** No new text on the non-speech controls, B's first-use misses on all eight
+  cohorts, no new forbidden form, and the latency gate. The general gate rejects for the missed
+  0.5-point benefit alone, with no new multiword deletion, and holds under the not-inferior
+  reading.
+- **What a switch costs.** The short cohorts' first and alternate passes take 22.0 and 11.5 ms
+  at the median, each including its text stages. A switched row pays for both decodes, the rule
+  and only the alternate text stages. If every short clip switched, p95 would be 37.9 ms, under
+  50 ms but 1.52 times Granite's p95 where W6 allows 1.1 times. On `dev` the two decodes take
+  55.1 and 28.2 ms at the median. Both files decoded the short cohorts and `dev` minutes apart
+  with no other job of this session running. The Python rule was timed separately with training
+  paused: the least of five calls per clip, median 0.15 ms on short clips and 1.58 ms on `dev`.
+  The table sums measured parts per clip, not end-to-end sidecar times. It excludes the first
+  clip of each cohort.
+- **Size.** The file is under 1 GB: 234,292,288 bytes of alternate tensors beside the pin, and
+  16,864 bytes more than W10's account of 739,955,424.
+- **The pinned file.** A file without the key gets the graph it had. Under this build shipping
+  Granite's own file wrote all 2,793 clips of W6's open cohorts as under the build before it:
+  text, frame count and term spots, five of those clips with a spot and its scores.
+- **Limits.** One machine and one pass. `sealed` was not read: on the open cohorts one alternate
+  text in 3,337 differs from V10's by a word, so a `sealed` text can differ from the
+  simulation's. The rule is the frozen W5 renderer in Python on the first pass's raw text: no
+  native rule exists, the sidecar protocol does not carry the alternate pass, and the app loads
+  no switched file. Both passes share one loaded file; whether that is one resident recognizer
+  is the owner's ruling, as is the reading of the general gate.

@@ -122,6 +122,21 @@ int32_t granite_n_merges(const struct granite_context * ctx);
 // returns NULL with *length = 0 when out of range.
 const char * granite_merge(const struct granite_context * ctx, int32_t i, size_t * length);
 
+// Voiceour addition. A GGUF may carry a second set of its upper blocks: every tensor of the blocks from
+// the first block named by stt.granite5_ctc.alternate.first_block on, under "alt.", but their BatchNorm
+// running statistics. Returns that first block, or -1 when the file carries none (and for NULL).
+int32_t granite_alternate_first_block(const struct granite_context * ctx);
+
+// Recognizes the utterance of the last successful granite_transcribe again with the alternate upper
+// blocks, from the states that entered the first of them in that run: the lower blocks are not run again.
+// Results replace that run's; the states stay until granite_clear_result or the next granite_transcribe,
+// so the call may repeat. GRANITE_ERR_INVALID_ARGUMENT, with the results untouched, when the file carries
+// no alternate or no run with at least one encoder frame precedes the call. The abort callback is polled
+// before the graph is built and around its compute.
+enum granite_status granite_transcribe_alternate(struct granite_context * ctx,
+                                                 granite_abort_callback abort_callback,
+                                                 void * abort_user_data);
+
 #ifdef __cplusplus
 }
 #endif

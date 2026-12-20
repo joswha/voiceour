@@ -20,6 +20,9 @@ namespace {
 
 constexpr const char * kArchitecture = "granite_speech5_ctc";
 
+// Voiceour addition: the first block of an optional second set of upper blocks, stored under "alt.".
+constexpr const char * kAlternateFirstBlock = "stt.granite5_ctc.alternate.first_block";
+
 // Tokenizer token types (llama.cpp / transcribe.cpp numbering).
 constexpr int32_t kTokenUnknown = 2;
 constexpr int32_t kTokenControl = 3;
@@ -311,9 +314,10 @@ public:
         return t;
     }
 
-    ggml_tensor * block(Storage storage, int index, const char * suffix, std::initializer_list<int64_t> ne) {
+    ggml_tensor * block(Storage storage, const char * prefix, int index, const char * suffix,
+                        std::initializer_list<int64_t> ne) {
         char name[GGML_MAX_NAME];
-        std::snprintf(name, sizeof(name), "enc.blocks.%d.%s", index, suffix);
+        std::snprintf(name, sizeof(name), "%senc.blocks.%d.%s", prefix, index, suffix);
         return get(storage, name, ne);
     }
 
@@ -349,51 +353,81 @@ bool bind_weights(const gguf_context * gguf, ggml_context * ctx_meta, const HPar
     w.ctc_bypass_w   = b.get(Storage::Linear, "enc.ctc_bypass.weight", { vocab, h });
     w.ctc_bypass_b   = b.get(Storage::F32, "enc.ctc_bypass.bias", { h });
 
+    // Every tensor of block i under `prefix`. An alternate block has no running statistics of its own.
+    const auto bind_block = [&](Block & k, const char * prefix, int i, bool statistics) {
+        k.norm_ff1_w = b.block(Storage::F32, prefix, i, "norm_ff1.weight", { h });
+        k.norm_ff1_b = b.block(Storage::F32, prefix, i, "norm_ff1.bias", { h });
+        k.ff1_lin1_w = b.block(Storage::Linear, prefix, i, "ff1.linear1.weight", { h, ffn });
+        k.ff1_lin1_b = b.block(Storage::F32, prefix, i, "ff1.linear1.bias", { ffn });
+        k.ff1_lin2_w = b.block(Storage::Linear, prefix, i, "ff1.linear2.weight", { ffn, h });
+        k.ff1_lin2_b = b.block(Storage::F32, prefix, i, "ff1.linear2.bias", { h });
+
+        k.norm_attn_w  = b.block(Storage::F32, prefix, i, "norm_attn.weight", { h });
+        k.norm_attn_b  = b.block(Storage::F32, prefix, i, "norm_attn.bias", { h });
+        k.attn_q_w     = b.block(Storage::Linear, prefix, i, "attn.q.weight", { h, inner });
+        k.attn_kv_w    = b.block(Storage::Linear, prefix, i, "attn.kv.weight", { h, 2 * inner });
+        k.attn_out_w   = b.block(Storage::Linear, prefix, i, "attn.out.weight", { inner, h });
+        k.attn_out_b   = b.block(Storage::F32, prefix, i, "attn.out.bias", { h });
+        k.attn_rel_pos = b.block(Storage::Linear, prefix, i, "attn.rel_pos_emb.weight", { hp.head_dim, rel_len });
+
+        k.norm_conv_w       = b.block(Storage::F32, prefix, i, "norm_conv.weight", { h });
+        k.norm_conv_b       = b.block(Storage::F32, prefix, i, "norm_conv.bias", { h });
+        k.conv_pointwise1_w = b.block(Storage::Linear, prefix, i, "conv.pointwise1.weight", { h, 2 * conv_inner });
+        k.conv_pointwise1_b = b.block(Storage::F32, prefix, i, "conv.pointwise1.bias", { 2 * conv_inner });
+        k.conv_depthwise_w  = b.block(Storage::Conv, prefix, i, "conv.depthwise.weight", { conv_k, 1, conv_inner });
+        k.conv_bn_w         = b.block(Storage::F32, prefix, i, "conv.bn.weight", { conv_inner });
+        k.conv_bn_b         = b.block(Storage::F32, prefix, i, "conv.bn.bias", { conv_inner });
+        if (statistics) {
+            k.conv_bn_mean = b.block(Storage::F32, prefix, i, "conv.bn.running_mean", { conv_inner });
+            k.conv_bn_var  = b.block(Storage::F32, prefix, i, "conv.bn.running_var", { conv_inner });
+        }
+        k.conv_pointwise2_w = b.block(Storage::Linear, prefix, i, "conv.pointwise2.weight", { conv_inner, h });
+        k.conv_pointwise2_b = b.block(Storage::F32, prefix, i, "conv.pointwise2.bias", { h });
+
+        k.norm_ff2_w = b.block(Storage::F32, prefix, i, "norm_ff2.weight", { h });
+        k.norm_ff2_b = b.block(Storage::F32, prefix, i, "norm_ff2.bias", { h });
+        k.ff2_lin1_w = b.block(Storage::Linear, prefix, i, "ff2.linear1.weight", { h, ffn });
+        k.ff2_lin1_b = b.block(Storage::F32, prefix, i, "ff2.linear1.bias", { ffn });
+        k.ff2_lin2_w = b.block(Storage::Linear, prefix, i, "ff2.linear2.weight", { ffn, h });
+        k.ff2_lin2_b = b.block(Storage::F32, prefix, i, "ff2.linear2.bias", { h });
+
+        k.norm_out_w = b.block(Storage::F32, prefix, i, "norm_out.weight", { h });
+        k.norm_out_b = b.block(Storage::F32, prefix, i, "norm_out.bias", { h });
+    };
+
     w.blocks.assign(static_cast<size_t>(hp.n_layers), Block{});
     for (int i = 0; i < hp.n_layers; ++i) {
-        Block & k = w.blocks[static_cast<size_t>(i)];
-
-        k.norm_ff1_w = b.block(Storage::F32, i, "norm_ff1.weight", { h });
-        k.norm_ff1_b = b.block(Storage::F32, i, "norm_ff1.bias", { h });
-        k.ff1_lin1_w = b.block(Storage::Linear, i, "ff1.linear1.weight", { h, ffn });
-        k.ff1_lin1_b = b.block(Storage::F32, i, "ff1.linear1.bias", { ffn });
-        k.ff1_lin2_w = b.block(Storage::Linear, i, "ff1.linear2.weight", { ffn, h });
-        k.ff1_lin2_b = b.block(Storage::F32, i, "ff1.linear2.bias", { h });
-
-        k.norm_attn_w  = b.block(Storage::F32, i, "norm_attn.weight", { h });
-        k.norm_attn_b  = b.block(Storage::F32, i, "norm_attn.bias", { h });
-        k.attn_q_w     = b.block(Storage::Linear, i, "attn.q.weight", { h, inner });
-        k.attn_kv_w    = b.block(Storage::Linear, i, "attn.kv.weight", { h, 2 * inner });
-        k.attn_out_w   = b.block(Storage::Linear, i, "attn.out.weight", { inner, h });
-        k.attn_out_b   = b.block(Storage::F32, i, "attn.out.bias", { h });
-        k.attn_rel_pos = b.block(Storage::Linear, i, "attn.rel_pos_emb.weight", { hp.head_dim, rel_len });
-
-        k.norm_conv_w       = b.block(Storage::F32, i, "norm_conv.weight", { h });
-        k.norm_conv_b       = b.block(Storage::F32, i, "norm_conv.bias", { h });
-        k.conv_pointwise1_w = b.block(Storage::Linear, i, "conv.pointwise1.weight", { h, 2 * conv_inner });
-        k.conv_pointwise1_b = b.block(Storage::F32, i, "conv.pointwise1.bias", { 2 * conv_inner });
-        k.conv_depthwise_w  = b.block(Storage::Conv, i, "conv.depthwise.weight", { conv_k, 1, conv_inner });
-        k.conv_bn_w         = b.block(Storage::F32, i, "conv.bn.weight", { conv_inner });
-        k.conv_bn_b         = b.block(Storage::F32, i, "conv.bn.bias", { conv_inner });
-        k.conv_bn_mean      = b.block(Storage::F32, i, "conv.bn.running_mean", { conv_inner });
-        k.conv_bn_var       = b.block(Storage::F32, i, "conv.bn.running_var", { conv_inner });
-        k.conv_pointwise2_w = b.block(Storage::Linear, i, "conv.pointwise2.weight", { conv_inner, h });
-        k.conv_pointwise2_b = b.block(Storage::F32, i, "conv.pointwise2.bias", { h });
-
-        k.norm_ff2_w = b.block(Storage::F32, i, "norm_ff2.weight", { h });
-        k.norm_ff2_b = b.block(Storage::F32, i, "norm_ff2.bias", { h });
-        k.ff2_lin1_w = b.block(Storage::Linear, i, "ff2.linear1.weight", { h, ffn });
-        k.ff2_lin1_b = b.block(Storage::F32, i, "ff2.linear1.bias", { ffn });
-        k.ff2_lin2_w = b.block(Storage::Linear, i, "ff2.linear2.weight", { ffn, h });
-        k.ff2_lin2_b = b.block(Storage::F32, i, "ff2.linear2.bias", { h });
-
-        k.norm_out_w = b.block(Storage::F32, i, "norm_out.weight", { h });
-        k.norm_out_b = b.block(Storage::F32, i, "norm_out.bias", { h });
+        bind_block(w.blocks[static_cast<size_t>(i)], "", i, /*statistics=*/true);
     }
 
     // Baked torchaudio HTK filterbank ([mel][freq] row-major) and periodic Hann window: required.
     w.mel_filterbank = b.get(Storage::F32, "frontend.mel_filterbank", { n_freq, hp.num_mels });
     w.window         = b.get(Storage::F32, "frontend.window", { hp.win_length });
+
+    // Optional (Voiceour): a second set of the blocks from `first` on, under "alt.": every tensor of a
+    // block but its BatchNorm running statistics, which stay the base block's.
+    w.alternate_first = -1;
+    w.alternate.clear();
+    const int64_t alternate = find_key(gguf, kAlternateFirstBlock, GGUF_TYPE_UINT32, /*required=*/false);
+    if (alternate == -2) {
+        return false;
+    }
+    if (alternate >= 0) {
+        const uint32_t first = gguf_get_val_u32(gguf, alternate);
+        if (first < 1 || first >= static_cast<uint32_t>(hp.n_layers)) {
+            log(GRANITE_LOG_ERROR, "GGUF key \"%s\" = %u, expected 1..%d", kAlternateFirstBlock, first,
+                hp.n_layers - 1);
+            return false;
+        }
+        w.alternate_first = static_cast<int32_t>(first);
+        w.alternate.assign(static_cast<size_t>(hp.n_layers) - first, Block{});
+        for (int i = w.alternate_first; i < hp.n_layers; ++i) {
+            Block & k = w.alternate[static_cast<size_t>(i - w.alternate_first)];
+            bind_block(k, "alt.", i, /*statistics=*/false);
+            k.conv_bn_mean = w.blocks[static_cast<size_t>(i)].conv_bn_mean;
+            k.conv_bn_var  = w.blocks[static_cast<size_t>(i)].conv_bn_var;
+        }
+    }
 
     if (!b.ok()) {
         return false;

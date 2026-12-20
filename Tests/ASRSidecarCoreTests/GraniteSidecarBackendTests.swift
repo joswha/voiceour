@@ -542,6 +542,15 @@ struct GraniteSidecarBackendTests {
         #expect(transcript.confidence.map { $0 > 0 && $0 <= 1 } == true)
         let frameCount = try #require(context.withLastLogits { _, frames in frames })
         #expect(frameCount > 0)
+        // The pin carries no alternate upper blocks: an alternate pass refuses and leaves the run as it is.
+        #expect(context.alternateFirstBlock == nil)
+        #expect {
+            try context.transcribeAlternate(isCancelled: { false })
+        } throws: { error in
+            if case GraniteContextError.invalidArgument = error { return true }
+            return false
+        }
+        #expect(context.withLastLogits { _, frames in frames } == frameCount)
         context.clearResult()
         #expect(context.withLastLogits { _, frames in frames } == nil)
 

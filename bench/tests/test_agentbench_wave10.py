@@ -127,3 +127,65 @@ def test_sealed_opens_only_for_this_protocols_frozen_candidate(tmp_path, monkeyp
     monkeypatch.setattr(wave10, "FROZEN", pinned)
     with pytest.raises(FileNotFoundError):  # past the refusal: the arms' files are read next
         wave10.score(tmp_path / "no such run", *files, setting, base, True, [])
+
+
+PASSES = [{"id": "a", "raw": "reboot node dash 12", "factory": "f1", "decodeUS": 1000, "factoryUS": 10,
+           "alternateRaw": "reboot node dash twelve", "alternateFactory": "g1", "alternateDecodeUS": 500,
+           "alternateFactoryUS": 30},
+          {"id": "b", "raw": "send the notes", "factory": "f2", "decodeUS": 2000, "factoryUS": 20,
+           "alternateRaw": "send the note", "alternateFactory": "g2", "alternateDecodeUS": 900,
+           "alternateFactoryUS": 40}]
+
+
+def test_the_measured_switched_row_is_the_alternate_pass_after_both_decodes_where_the_switch_fires():
+    assert wave10.delivered(PASSES, [(True, 5.0), (False, 7.0)]) == [
+        # both passes' decode time and the switch's; the alternate pass's text stage, not the first pass's
+        {"id": "a", "raw": "reboot node dash twelve", "factory": "g1", "decodeUS": 1000 + 500 + 5.0, "factoryUS": 30,
+         "switched": True},
+        {"id": "b", "raw": "send the notes", "factory": "f2", "decodeUS": 2000 + 7.0, "factoryUS": 20,
+         "switched": False}]
+    with pytest.raises(ValueError):  # one switch for every row
+        wave10.delivered(PASSES, [(True, 5.0)])
+
+
+def test_each_pass_is_counted_against_the_native_arm_it_stands_for():
+    first = {"raw": ["reboot node dash 12", "another text"], "factory": ["f1", "f2"]}
+    second = {"raw": ["reboot node dash twelve", "send the note"]}  # no staged text, as the accented check set
+    assert wave10.agreement(PASSES, first, second) == {
+        "rows": 2, "first_pass_raw": 1, "first_pass_delivered": 2, "alternate_pass_raw": 2}
+    silent = [{"id": "c", "raw": "", "factory": "", "decodeUS": 1, "factoryUS": 1}]  # no frame: no alternate pass
+    assert wave10.agreement(silent, {"raw": [""]}, {"raw": [""]}) == {
+        "rows": 1, "first_pass_raw": 1, "alternate_pass_raw": 0}
+    with pytest.raises(ValueError):  # an arm of another length is not this cohort's
+        wave10.agreement(PASSES, {"raw": ["one"]}, second)
+
+
+def test_the_pinned_file_is_compared_only_where_this_build_decoded_and_another_did_before():
+    here = {"dev": {"new"}, "fresh": {"new"}, "common": {"new", "old"}, "general": {"old"}, "search": {"new"}}
+    there = {"dev": {"old"}, "fresh": {"old", "older"}, "common": {"old"}, "general": {"old"}, "search": {"new"}}
+    # `common` holds another build's rows, `general` was not read again, `search` would compare a build with itself
+    assert wave10.rebuilt(here, there, "new") == ["dev", "fresh"]
+    assert wave10.rebuilt({"dev": {"new"}}, {}, "new") == []  # nothing to compare with
+
+
+def test_the_rules_time_is_the_least_of_its_runs(monkeypatch):
+    runs = iter([[(True, 9.0), (False, 2.0)], [(True, 4.0), (False, 30.0)], [(True, 6.0), (False, 2.5)]])
+    monkeypatch.setattr(wave10, "RULE_RUNS", 3)
+    monkeypatch.setattr(wave10.wave9, "triggers", lambda texts: next(runs))
+    assert wave10.rule(["a", "b"]) == [(True, 4.0), (False, 2.0)]
+
+
+def test_a_timed_rule_is_read_only_when_it_is_the_renderers_answer_on_these_rows(tmp_path, monkeypatch):
+    monkeypatch.setattr(wave10.wave9, "structured", lambda text: "dash" in text)
+    stored = {"model_sha256": "model", "runs": wave10.RULE_RUNS,
+              "rows": [{"id": "a", "switched": True, "us": 4.0}, {"id": "b", "switched": False, "us": 2.0}]}
+    (tmp_path / "dev.rule.json").write_text(json.dumps(stored))
+    assert wave10.timed_rule(tmp_path, "dev", PASSES, "model") == [(True, 4.0), (False, 2.0)]
+    with pytest.raises(wave8.Refused):  # matching decisions are not evidence of this model's timing
+        wave10.timed_rule(tmp_path, "dev", PASSES, "other")
+    with pytest.raises(wave8.Refused):  # other rows than the cohort's
+        wave10.timed_rule(tmp_path, "dev", PASSES[::-1], "model")
+    stored["rows"][1]["switched"] = True  # the renderer leaves "send the notes" as it is
+    (tmp_path / "dev.rule.json").write_text(json.dumps(stored))
+    with pytest.raises(wave8.Refused):
+        wave10.timed_rule(tmp_path, "dev", PASSES, "model")

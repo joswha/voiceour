@@ -203,54 +203,50 @@ void fill_pad_mask(const AttnStage & stage, float * mask) {
     }
 }
 
-bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_enc, EncoderGraph & out) {
-    out = EncoderGraph{};
+namespace {
 
-    const int64_t batch    = 1;
-    const int     inner    = hp.hidden * hp.conv_expansion;
-    const int     ctx_size = hp.context_size;
-    const int     n_layers = static_cast<int>(w.blocks.size());
-
-    // Attention runs at the length ENTERING each block; a subsampling block floor-halves it on the way out.
-    std::vector<int> block_stage(static_cast<size_t>(n_layers), 0);
-    {
-        int t = t_enc;
-        for (int i = 0; i < n_layers; ++i) {
-            int stage = -1;
-            for (size_t s = 0; s < out.stages.size(); ++s) {
-                if (out.stages[s].t_len == t) {
-                    stage = static_cast<int>(s);
-                    break;
-                }
-            }
-            if (stage < 0) {
-                AttnStage st;
-                st.t_len    = t;
-                st.n_blocks = (t + ctx_size - 1) / ctx_size;
-                // Never move a block boundary. In a single partial block we can omit whole
-                // masked tiles. Keep the 64-wide matrix kernel and at least one pad row:
-                // removing the pad operations can split a fused norm across command buffers.
-                st.block_size = t < ctx_size ? std::min(ctx_size, std::max(64, (t / 32 + 1) * 32)) : ctx_size;
-                out.stages.push_back(st);
-                stage = static_cast<int>(out.stages.size()) - 1;
-            }
-            block_stage[static_cast<size_t>(i)] = stage;
-            if (is_subsample(hp, i)) {
-                t /= 2;
-                if (t <= 0) {
-                    log(GRANITE_LOG_ERROR, "encoder: sequence collapses to 0 frames at subsampling block %d (T_enc=%d)",
-                        i, t_enc);
-                    return false;
-                }
+// Plans the attention stages of blocks first..n_layers-1 for t_in frames entering block `first`. Attention
+// runs at the length ENTERING each block; a subsampling block floor-halves it on the way out.
+bool plan_stages(const HParams & hp, int first, int n_layers, int t_in, std::vector<int> & block_stage,
+                 EncoderGraph & out) {
+    const int ctx_size = hp.context_size;
+    block_stage.assign(static_cast<size_t>(n_layers), 0);
+    int t = t_in;
+    for (int i = first; i < n_layers; ++i) {
+        int stage = -1;
+        for (size_t s = 0; s < out.stages.size(); ++s) {
+            if (out.stages[s].t_len == t) {
+                stage = static_cast<int>(s);
+                break;
             }
         }
-        out.t_out = t;
+        if (stage < 0) {
+            AttnStage st;
+            st.t_len    = t;
+            st.n_blocks = (t + ctx_size - 1) / ctx_size;
+            // Never move a block boundary. In a single partial block we can omit whole
+            // masked tiles. Keep the 64-wide matrix kernel and at least one pad row:
+            // removing the pad operations can split a fused norm across command buffers.
+            st.block_size = t < ctx_size ? std::min(ctx_size, std::max(64, (t / 32 + 1) * 32)) : ctx_size;
+            out.stages.push_back(st);
+            stage = static_cast<int>(out.stages.size()) - 1;
+        }
+        block_stage[static_cast<size_t>(i)] = stage;
+        if (is_subsample(hp, i)) {
+            t /= 2;
+            if (t <= 0) {
+                log(GRANITE_LOG_ERROR,
+                    "encoder: sequence collapses to 0 frames at subsampling block %d (%d frames entering block %d)", i,
+                    t_in, first);
+                return false;
+            }
+        }
     }
+    out.t_out = t;
+    return true;
+}
 
-    out.feats_in = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, hp.input_dim, t_enc, batch);
-    ggml_set_name(out.feats_in, "mel.in");
-    ggml_set_input(out.feats_in);
-
+void declare_stage_inputs(ggml_context * ctx, const HParams & hp, int64_t batch, EncoderGraph & out) {
     for (size_t s = 0; s < out.stages.size(); ++s) {
         AttnStage & st    = out.stages[s];
         const int   width = st.block_size;
@@ -267,37 +263,41 @@ bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & 
             ggml_set_input(st.zero_pad);
         }
     }
+}
 
-    ggml_tensor * x = linear(ctx, out.feats_in, w.input_linear_w, w.input_linear_b);
+// Block i with the tensors of `b`, and after block (self_cond_layer - 1) the self-conditioned CTC
+// injection through the tied head.
+ggml_tensor * encoder_block(ggml_context * ctx, ggml_tensor * x, const Block & b, const AttnStage & stage,
+                            const Weights & w, const HParams & hp, int i) {
+    const int  inner = hp.hidden * hp.conv_expansion;
+    const bool sub   = is_subsample(hp, i);
 
-    for (int i = 0; i < n_layers; ++i) {
-        const Block &     b     = w.blocks[static_cast<size_t>(i)];
-        const AttnStage & stage = out.stages[static_cast<size_t>(block_stage[static_cast<size_t>(i)])];
-        const bool        sub   = is_subsample(hp, i);
+    x = macaron_ff(ctx, x, b.norm_ff1_w, b.norm_ff1_b, b.ff1_lin1_w, b.ff1_lin1_b, b.ff1_lin2_w, b.ff1_lin2_b);
+    x = ggml_add(ctx, x, shaw_block_attn(ctx, x, stage, b, hp.n_heads, hp.head_dim));
 
-        x = macaron_ff(ctx, x, b.norm_ff1_w, b.norm_ff1_b, b.ff1_lin1_w, b.ff1_lin1_b, b.ff1_lin2_w, b.ff1_lin2_b);
-        x = ggml_add(ctx, x, shaw_block_attn(ctx, x, stage, b, hp.n_heads, hp.head_dim));
-
-        // A stride-2 conv emits ceil(T/2) frames; it is trimmed to the pooled residual's floor(T/2).
-        ggml_tensor * conv_out = conv_module(ctx, x, b, hp.conv_kernel, inner, sub ? 2 : 1);
-        if (sub) {
-            ggml_tensor * pooled = mean_pool_pairs(ctx, x);
-            x                    = ggml_add(ctx, pooled, trim_time(ctx, conv_out, pooled->ne[1]));
-        } else {
-            x = ggml_add(ctx, x, conv_out);
-        }
-
-        x = macaron_ff(ctx, x, b.norm_ff2_w, b.norm_ff2_b, b.ff2_lin1_w, b.ff2_lin1_b, b.ff2_lin2_w, b.ff2_lin2_b);
-        x = layer_norm(ctx, x, b.norm_out_w, b.norm_out_b);
-
-        // Self-conditioned CTC on the output of block (self_cond_layer - 1), through the tied head.
-        if (i + 1 == hp.self_cond_layer) {
-            ggml_tensor * mid_logits = linear(ctx, x, w.ctc_proj_w, w.ctc_proj_b);
-            ggml_tensor * injection  = linear(ctx, ggml_soft_max(ctx, mid_logits), w.ctc_bypass_w, w.ctc_bypass_b);
-            x                        = ggml_add(ctx, x, injection);
-        }
+    // A stride-2 conv emits ceil(T/2) frames; it is trimmed to the pooled residual's floor(T/2).
+    ggml_tensor * conv_out = conv_module(ctx, x, b, hp.conv_kernel, inner, sub ? 2 : 1);
+    if (sub) {
+        ggml_tensor * pooled = mean_pool_pairs(ctx, x);
+        x                    = ggml_add(ctx, pooled, trim_time(ctx, conv_out, pooled->ne[1]));
+    } else {
+        x = ggml_add(ctx, x, conv_out);
     }
 
+    x = macaron_ff(ctx, x, b.norm_ff2_w, b.norm_ff2_b, b.ff2_lin1_w, b.ff2_lin1_b, b.ff2_lin2_w, b.ff2_lin2_b);
+    x = layer_norm(ctx, x, b.norm_out_w, b.norm_out_b);
+
+    // Self-conditioned CTC on the output of block (self_cond_layer - 1), through the tied head.
+    if (i + 1 == hp.self_cond_layer) {
+        ggml_tensor * mid_logits = linear(ctx, x, w.ctc_proj_w, w.ctc_proj_b);
+        ggml_tensor * injection  = linear(ctx, ggml_soft_max(ctx, mid_logits), w.ctc_bypass_w, w.ctc_bypass_b);
+        x                        = ggml_add(ctx, x, injection);
+    }
+    return x;
+}
+
+// The tied head on the last block's output, and the graph that computes it.
+bool finish_graph(ggml_context * ctx, ggml_tensor * x, const Weights & w, EncoderGraph & out) {
     out.ctc_logits = linear(ctx, x, w.ctc_proj_w, w.ctc_proj_b);
     ggml_set_name(out.ctc_logits, "enc.ctc_logits");
     ggml_set_output(out.ctc_logits);
@@ -309,6 +309,61 @@ bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & 
     }
     ggml_build_forward_expand(out.graph, out.ctc_logits);
     return true;
+}
+
+}  // namespace
+
+bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_enc, int keep_block,
+                         EncoderGraph & out) {
+    out = EncoderGraph{};
+
+    const int64_t    batch    = 1;
+    const int        n_layers = static_cast<int>(w.blocks.size());
+    std::vector<int> block_stage;
+    if (!plan_stages(hp, 0, n_layers, t_enc, block_stage, out)) {
+        return false;
+    }
+
+    out.feats_in = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, hp.input_dim, t_enc, batch);
+    ggml_set_name(out.feats_in, "mel.in");
+    ggml_set_input(out.feats_in);
+    declare_stage_inputs(ctx, hp, batch, out);
+
+    ggml_tensor * x = linear(ctx, out.feats_in, w.input_linear_w, w.input_linear_b);
+    for (int i = 0; i < n_layers; ++i) {
+        if (i == keep_block) {
+            // No node is added: an output only keeps its memory until the next allocation.
+            out.states_out = x;
+            ggml_set_output(x);
+        }
+        const AttnStage & stage = out.stages[static_cast<size_t>(block_stage[static_cast<size_t>(i)])];
+        x = encoder_block(ctx, x, w.blocks[static_cast<size_t>(i)], stage, w, hp, i);
+    }
+    return finish_graph(ctx, x, w, out);
+}
+
+bool build_upper_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_in, EncoderGraph & out) {
+    out = EncoderGraph{};
+
+    const int64_t    batch    = 1;
+    const int        first    = w.alternate_first;
+    const int        n_layers = static_cast<int>(w.blocks.size());
+    std::vector<int> block_stage;
+    if (!plan_stages(hp, first, n_layers, t_in, block_stage, out)) {
+        return false;
+    }
+
+    out.states_in = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, hp.hidden, t_in, batch);
+    ggml_set_name(out.states_in, "enc.states.in");
+    ggml_set_input(out.states_in);
+    declare_stage_inputs(ctx, hp, batch, out);
+
+    ggml_tensor * x = out.states_in;
+    for (int i = first; i < n_layers; ++i) {
+        const AttnStage & stage = out.stages[static_cast<size_t>(block_stage[static_cast<size_t>(i)])];
+        x = encoder_block(ctx, x, w.alternate[static_cast<size_t>(i - first)], stage, w, hp, i);
+    }
+    return finish_graph(ctx, x, w, out);
 }
 
 }  // namespace granite

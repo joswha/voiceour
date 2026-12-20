@@ -97,6 +97,23 @@ Behaviour changes required by Voiceour's contract:
   whitespace collapse/trim into `full_text` is left to the caller.
 - Errors: allocation/compute failures map to `GRANITE_ERR_BACKEND`; a malformed or unsupported GGUF fails
   `granite_init_from_file` with a logged reason. C++ exceptions never cross the C API.
+- Alternate upper blocks (Voiceour addition, no upstream counterpart). A GGUF may carry a second set of
+  the blocks from `stt.granite5_ctc.alternate.first_block` on. Without the key nothing differs from the
+  port above: the same graph, and no state is kept. With it:
+  - `granite-gguf.cpp` binds the alternate catalog and keeps the tensor count exact; an alternate block
+    points at the running statistics of the block it stands in for.
+  - `granite.cpp` fuses each alternate block's BatchNorm affine with those statistics, after the base
+    blocks' in the same buffer.
+  - `granite-encoder.cpp` builds the graph from shared helpers (`plan_stages`, `declare_stage_inputs`,
+    `encoder_block`, `finish_graph`) in upstream's operation order. `build_encoder_graph` marks the states
+    entering the first alternate block as an output and adds no node; `build_upper_graph` runs the
+    alternate blocks and the tied head from those states.
+  - `granite_transcribe` copies those states to host memory after compute. `granite_transcribe_alternate`
+    feeds them to the upper graph and replaces the run's tokens and logits; the lower blocks and the
+    frontend do not run again. `granite_clear_result`, the next `granite_transcribe` and a failed pass
+    drop the states. The upper graph is another shape than the whole encoder, so its scores need not
+    equal, to the last bit, those of a file whose own blocks hold the same tensors.
+  - `granite_alternate_first_block` reports the first block, or -1.
 
 Removed upstream features (not reachable from this API): multi-utterance batch execution and its frame
 masks, streaming, the alternate direct-distance Shaw branch, debug tensor dumps and validation hooks,
@@ -126,3 +143,7 @@ the non-Apple FFT and non-BLAS filterbank fallbacks, and the generic mel modes o
   `[n_fft/2+1, num_mels]` and `frontend.window` `[win_length]` (520 for the pinned model), no others, with
   upstream's exact shapes. Linear weights may be F32, F16, BF16, Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, Q4_K, Q5_K or
   Q6_K; depthwise kernels F32 or F16; every bias, norm, BatchNorm and frontend tensor F32.
+- Optional U32 key `stt.granite5_ctc.alternate.first_block` in `[1, n_layers)`. With it the file also
+  holds, for every block from that one on, `alt.enc.blocks.N.` copies of the block's 30 tensors other than
+  `conv.bn.running_mean` and `conv.bn.running_var`, with the base tensors' shapes and allowed types, and
+  no other tensor. The pinned model carries no such key.

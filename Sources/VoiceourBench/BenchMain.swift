@@ -18,6 +18,8 @@ struct VoiceourBenchMain {
                 try RepairVerificationCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "granite-spot" {
                 try GraniteSpotCommand.parse(Array(arguments.dropFirst())).run()
+            } else if arguments.first == "granite-switch" {
+                try GraniteSwitchCommand.parse(Array(arguments.dropFirst())).run()
             } else if arguments.first == "granite-beam" {
                 let paths = try BenchCLI.inputOutput(arguments)
                 try GraniteBeamCommand(input: paths.input, output: paths.output).run()
@@ -137,6 +139,8 @@ enum BenchCLI {
               [--vocabulary <repair.vocabulary.json>] [--repetitions 20]
           voiceour-bench granite-spot --input <manifest.jsonl> --output <rows.jsonl>
               [--glossary <repair.vocabulary.json>] [--model <granite.gguf>] [--shortlists <retrieved.jsonl>]
+          voiceour-bench granite-switch --input <manifest.jsonl> --output <rows.jsonl> --model <switched.gguf>
+              [--glossary <repair.vocabulary.json>]
           voiceour-bench granite-beam --input <manifest.jsonl> --output <paths.jsonl>
           voiceour-bench granite-tokenize --input <texts.jsonl> --output <ids.jsonl> [--model <granite.gguf>]
           voiceour-bench text-stage --input <texts.jsonl> --output <results.jsonl> --glossary <terms.json>

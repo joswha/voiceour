@@ -10,6 +10,7 @@
         [--resume]
     $ENV python bench/agentbench/full.py mean --runs DIR DIR... --out NEW_DIR
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
+    $ENV python bench/agentbench/full.py switched --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py decode --manifest FILE --output OUT.jsonl (--run DIR | --stock)
         [--device cpu|mps|cuda] [--batch 8] [--threads 4] [--half] [--lattice NEW_DIR [--top 24]]
 
@@ -129,6 +130,12 @@ and bias entry outside the map holds the pin's bytes. The bypass is Q8_0 along r
 to a scale, so a copied column can move the stored values of the other columns in its block: export.json counts the
 blocks changed and gives the largest such move.
 
+`switched` writes DIR/switched.gguf and DIR/switched.json from an exported run, for an engine that holds two upper
+halves: every key and tensor of the pin as it is, then the key `stt.granite5_ctc.alternate.first_block` and, under
+`alt.` before its name, a second copy of each tensor that training changed, as DIR/candidate.gguf encodes it. It
+refuses unless those are the 30 trained tensors of every block from the first changed one to the last, and unless the
+file read back holds the pin's keys and tensors and the candidate's copies.
+
 `mean` writes NEW_DIR as a run whose trained tensors are the mean of several complete runs' tensors: runs of the
 same blocks from IBM's checkpoint, whatever their data, seed or host. Its record names each run's record and weights
 by digest, and `export` and `decode` take the folder as any run's. Two runs of one recipe differ on the `dev`
@@ -213,6 +220,16 @@ GRADIENT_TOLERANCE = 0.9999  # the least cosine between a device's gradient and 
 CHECK_STEPS = 3  # batches whose accumulated gradient is compared with the CPU's before a run off the CPU
 AUDIO_FIELDS = {key: kind for key, kind in TRAIN_FIELDS.items() if key != "reference"}
 WEIGHTS, STATE, RECORD, CANDIDATE = "weights.safetensors", "state.pt", "record.json", "candidate.gguf"
+LAYERS_KEY = "stt.granite5_ctc.encoder.n_layers"
+FIRST_ALTERNATE_KEY = "stt.granite5_ctc.alternate.first_block"  # the first encoder block that has an alternate
+ALTERNATE = "alt."  # before a tensor's name: the second copy of it that a switched file holds
+ALTERNATE_TENSORS = (  # of enc.blocks.N: every tensor but conv.bn.running_mean and conv.bn.running_var
+    "norm_ff1.weight norm_ff1.bias ff1.linear1.weight ff1.linear1.bias ff1.linear2.weight ff1.linear2.bias "
+    "norm_attn.weight norm_attn.bias attn.q.weight attn.kv.weight attn.out.weight attn.out.bias "
+    "attn.rel_pos_emb.weight norm_conv.weight norm_conv.bias conv.pointwise1.weight conv.pointwise1.bias "
+    "conv.depthwise.weight conv.bn.weight conv.bn.bias conv.pointwise2.weight conv.pointwise2.bias "
+    "norm_ff2.weight norm_ff2.bias ff2.linear1.weight ff2.linear1.bias ff2.linear2.weight ff2.linear2.bias "
+    "norm_out.weight norm_out.bias").split()
 
 
 def sources(name):
@@ -250,6 +267,11 @@ def same_bytes(a, b):
     return len(a) == len(b) and all(
         np.array_equal(a[start : start + COMPARE_BYTES], b[start : start + COMPARE_BYTES])
         for start in range(0, len(a), COMPARE_BYTES))
+
+
+def field_bytes(field):
+    """A GGUF key/value as its file stores it: the key, the value's type and the value."""
+    return b"".join(part.tobytes() for part in field.parts)
 
 
 def stored(value):
@@ -398,6 +420,74 @@ def export(base_gguf, weights, out):
             for name in changed}
 
 
+def switched(base_gguf, candidate_gguf, changed, out):
+    """Write `out`: every key and tensor of `base_gguf`, then `candidate_gguf`'s copy of each tensor `changed` names.
+
+    A copy is named `alt.` and the tensor's name, and the copies follow the base's tensors in the base's order; one
+    more key holds the first block that has them. Refuses unless `changed` is exactly ALTERNATE_TENSORS of every
+    block from its least to the base's last, and unless the candidate holds each in the base's shape. Returns the
+    first block and the counts. Nothing is published unless the file read back holds the base's keys and tensors and
+    the candidate's copies.
+    """
+    from gguf import GGUFReader, GGUFValueType, GGUFWriter, Keys
+
+    pinned, trained = GGUFReader(base_gguf), {tensor.name: tensor for tensor in GGUFReader(candidate_gguf).tensors}
+    base = {tensor.name: tensor for tensor in pinned.tensors}
+    last = pinned.fields[LAYERS_KEY].contents() - 1
+    blocks = {f"enc.blocks.{block}.{leaf}": block for block in range(last + 1) for leaf in ALTERNATE_TENSORS}
+    if not changed:
+        raise Refused(f"{candidate_gguf} changed no tensor")
+    if stray := [name for name in changed if name not in blocks]:
+        raise Refused(f"{stray[0]} changed, and no block's alternate holds it")
+    first = min(blocks[name] for name in changed)
+    if missing := [name for name, block in blocks.items() if block >= first and name not in changed]:
+        raise Refused(f"an alternate of blocks {first}-{last} needs {missing[0]}, which did not change")
+    for name in changed:
+        if name not in trained:
+            raise Refused(f"{candidate_gguf} lacks {name}")
+        if not np.array_equal(trained[name].shape, base[name].shape):
+            raise Refused(f"{name} has shape {trained[name].shape.tolist()} in {candidate_gguf}, not the base's "
+                          f"{base[name].shape.tolist()}")
+    alternates = [trained[tensor.name] for tensor in pinned.tensors if tensor.name in changed]
+    tensors = [*((tensor.name, tensor) for tensor in pinned.tensors),
+               *((ALTERNATE + tensor.name, tensor) for tensor in alternates)]
+    keys = [name for name in pinned.fields if not name.startswith("GGUF.")]  # the rest are the reader's own
+
+    part = out.with_name(out.name + ".part")
+    writer = GGUFWriter(part, pinned.fields[Keys.General.ARCHITECTURE].contents())  # which writes that key itself
+    for field in (pinned.fields[name] for name in keys):
+        kind = field.types[0]
+        if field.name == Keys.General.ALIGNMENT:
+            writer.add_custom_alignment(field.contents())  # the writer pads every tensor to it
+        elif field.name != Keys.General.ARCHITECTURE:
+            writer.add_key_value(field.name, field.contents(), kind,
+                                 field.types[-1] if kind == GGUFValueType.ARRAY else None)
+    writer.add_uint32(FIRST_ALTERNATE_KEY, first)
+    for name, tensor in tensors:
+        writer.add_tensor_info(name, tensor.data.shape, tensor.data.dtype, tensor.data.nbytes, tensor.tensor_type)
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_ti_data_to_file()
+    for _, tensor in tensors:
+        writer.write_tensor_data(tensor.data)
+    writer.close()
+
+    written = GGUFReader(part)
+    if not ([name for name in written.fields if not name.startswith("GGUF.")] == [*keys, FIRST_ALTERNATE_KEY]
+            and all(field_bytes(written.fields[name]) == field_bytes(pinned.fields[name]) for name in keys)
+            and written.fields[FIRST_ALTERNATE_KEY].types == [GGUFValueType.UINT32]
+            and written.fields[FIRST_ALTERNATE_KEY].contents() == first
+            and [tensor.name for tensor in written.tensors] == [name for name, _ in tensors]
+            and all(found.tensor_type == tensor.tensor_type and np.array_equal(found.shape, tensor.shape)
+                    and same_bytes(found.data, tensor.data)
+                    for found, (_, tensor) in zip(written.tensors, tensors, strict=True))):
+        part.unlink()
+        raise Refused("the written GGUF is not the base followed by the candidate's changed tensors")
+    part.replace(out)
+    return {"first_block": first, "pinned_tensors": len(pinned.tensors), "alternate_tensors": len(alternates),
+            "alternate_bytes": sum(int(tensor.n_bytes) for tensor in alternates)}
+
+
 def projection_proof(pinned, written, targets):
     """What a head-rows export did to the projection's three tensors; both arguments hold a GGUF's tensors by name.
 
@@ -516,6 +606,30 @@ def export_run(run, base_gguf):
     note.write_text(json.dumps(summary, indent=2) + "\n")
     print(f"wrote {out} and {note}: {len(changed)} of {summary['trained_gguf_tensors']} trained tensors changed",
           file=sys.stderr)
+
+
+def switched_run(run, base_gguf):
+    candidate, note, out, record = run / CANDIDATE, run / "export.json", run / "switched.gguf", run / "switched.json"
+    if out.exists() or record.exists():
+        raise Refused(f"{run} already holds a switched file")
+    if not (candidate.exists() and note.exists()):
+        raise Refused(f"{run} holds no export: `full.py export` writes one")
+    exported = json.loads(note.read_text())
+    if exported["gguf"]["sha256"] != file_sha256(candidate):
+        raise Refused(f"{note} does not name {candidate}")
+    if exported["base_gguf"]["sha256"] != file_sha256(base_gguf):
+        raise Refused(f"{base_gguf} is not the GGUF that {candidate} was exported from")
+    counts = switched(base_gguf, candidate, exported["changed"], out)
+    summary = {
+        "research_only": True,
+        "gguf": {"path": str(out), "sha256": file_sha256(out), "bytes": out.stat().st_size},
+        **counts,
+        "base_gguf": {"path": str(base_gguf), "sha256": exported["base_gguf"]["sha256"]},
+        "candidate_gguf": {"path": str(candidate), "sha256": exported["gguf"]["sha256"]},
+    }
+    record.write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"wrote {out} and {record}: {counts['alternate_tensors']} alternate tensors from block "
+          f"{counts['first_block']} after the base's {counts['pinned_tensors']}", file=sys.stderr)
 
 
 def block_range(text):
@@ -1755,6 +1869,10 @@ def main(argv=None):
     export_command = commands.add_parser("export", help="write the run's tensors into a copy of the pinned GGUF")
     export_command.add_argument("--run", type=Path, required=True, help="a complete `full.py train` run directory")
     export_command.add_argument("--base-gguf", type=Path, required=True, help="the pinned Granite Q8_0 GGUF")
+    switched_command = commands.add_parser(
+        "switched", help="write the pinned GGUF followed by a second copy of the tensors an exported run changed")
+    switched_command.add_argument("--run", type=Path, required=True, help="a run directory after `full.py export`")
+    switched_command.add_argument("--base-gguf", type=Path, required=True, help="the pinned Granite Q8_0 GGUF")
     decode_command = commands.add_parser("decode", help="write each manifest row's greedy CTC text")
     decode_command.add_argument("--manifest", type=Path, required=True, help="rows with id and audio identity")
     decode_command.add_argument("--output", type=Path, required=True, help="new JSONL of id and text")
@@ -1779,8 +1897,10 @@ def main(argv=None):
             decode(args)
         elif args.command == "mean":
             mean_runs(args.runs, args.out)
-        else:
+        elif args.command == "export":
             export_run(args.run, args.base_gguf)
+        else:
+            switched_run(args.run, args.base_gguf)
     except Refused as error:
         print(f"full.py: {error}", file=sys.stderr)
         return 2

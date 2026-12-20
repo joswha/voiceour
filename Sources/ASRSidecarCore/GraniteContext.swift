@@ -38,6 +38,9 @@ public final class GraniteContext {
     public let vocabularySize: Int
     /// Vocabulary id of the CTC blank.
     public let blankId: Int32
+    /// The first block of the second set of upper blocks that the model file carries; nil when it
+    /// carries none, as the pinned file does.
+    public let alternateFirstBlock: Int?
 
     public init(modelPath: String, useGPU: Bool = true, threadCount: Int32 = 6, mapWeights: Bool = true) throws {
         var params = granite_context_default_params()
@@ -52,6 +55,8 @@ public final class GraniteContext {
         nospeechTokenId = granite_nospeech_token_id(context)
         vocabularySize = Int(granite_n_vocab(context))
         blankId = granite_blank_id(context)
+        let first = granite_alternate_first_block(context)
+        alternateFirstBlock = first < 0 ? nil : Int(first)
     }
 
     deinit {
@@ -83,9 +88,32 @@ public final class GraniteContext {
                 )
             }
         }
+        return try result(of: status, rejected: "\(samples.count) samples")
+    }
+
+    /// Recognizes the utterance of the last successful `transcribe` again with the file's alternate
+    /// upper blocks, from the states that entered the first of them: the lower blocks do not run again.
+    /// Replaces that run's results and logits. The native call rejects a file without an alternate and
+    /// a context without a preceding run of at least one encoder frame.
+    public func transcribeAlternate(isCancelled: @escaping () -> Bool) throws -> GraniteRawResult {
+        var cancellation = GraniteCancellationBridge(isCancelled: isCancelled)
+        let status = withUnsafeMutablePointer(to: &cancellation) { bridge in
+            granite_transcribe_alternate(
+                context,
+                { userData in
+                    guard let userData else { return false }
+                    return userData.assumingMemoryBound(to: GraniteCancellationBridge.self).pointee.isCancelled()
+                },
+                UnsafeMutableRawPointer(bridge)
+            )
+        }
+        return try result(of: status, rejected: "no alternate upper blocks, or no first pass to continue")
+    }
+
+    private func result(of status: granite_status, rejected: String) throws -> GraniteRawResult {
         switch status {
         case GRANITE_OK: return collectResult()
-        case GRANITE_ERR_INVALID_ARGUMENT: throw GraniteContextError.invalidArgument("\(samples.count) samples")
+        case GRANITE_ERR_INVALID_ARGUMENT: throw GraniteContextError.invalidArgument(rejected)
         case GRANITE_ERR_CANCELLED: throw GraniteContextError.cancelled
         case GRANITE_ERR_BACKEND: throw GraniteContextError.backendFailed
         default: throw GraniteContextError.unexpectedStatus(status.rawValue)

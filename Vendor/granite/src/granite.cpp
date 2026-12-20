@@ -104,6 +104,11 @@ struct granite_context {
     std::vector<float>         logits_copy;
     std::vector<granite_token> tokens;
     int32_t                    n_frames = 0;
+
+    // With an alternate upper half: the states that entered its first block in the last successful first
+    // pass, [hidden, upper_frames] on the host, until granite_clear_result or the next first pass.
+    std::vector<float> upper_states;
+    int32_t            upper_frames = 0;
 };
 
 namespace {
@@ -393,10 +398,18 @@ bool copy_weights(granite_context * ctx, const gguf_context * gguf, size_t & n_c
 // scale = gamma / sqrt(var + eps), bias = beta - mean * scale, in F32 host arithmetic, into a separate
 // buffer on the primary backend (never into the read-only mapping).
 bool fuse_batch_norm(granite_context * ctx) {
-    constexpr float kBnEps = 1e-5f;
-    const size_t    n      = ctx->weights.blocks.size();
-    const int64_t   inner  = static_cast<int64_t>(ctx->hp.hidden) * ctx->hp.conv_expansion;
-    const size_t    bytes  = static_cast<size_t>(inner) * sizeof(float);
+    constexpr float               kBnEps = 1e-5f;
+    std::vector<granite::Block *> blocks;
+    for (granite::Block & b : ctx->weights.blocks) {
+        blocks.push_back(&b);
+    }
+    // An alternate block fuses its own affine with the running statistics of the block it stands in for.
+    for (granite::Block & b : ctx->weights.alternate) {
+        blocks.push_back(&b);
+    }
+    const size_t  n     = blocks.size();
+    const int64_t inner = static_cast<int64_t>(ctx->hp.hidden) * ctx->hp.conv_expansion;
+    const size_t  bytes = static_cast<size_t>(inner) * sizeof(float);
 
     ggml_init_params params = { n * 2 * ggml_tensor_overhead() + 256, nullptr, /*no_alloc=*/true };
     ctx->bn_ctx             = ggml_init(params);
@@ -404,9 +417,9 @@ bool fuse_batch_norm(granite_context * ctx) {
         log(GRANITE_LOG_ERROR, "BatchNorm context allocation failed");
         return false;
     }
-    for (granite::Block & b : ctx->weights.blocks) {
-        b.bn_scale = ggml_new_tensor_1d(ctx->bn_ctx, GGML_TYPE_F32, inner);
-        b.bn_bias  = ggml_new_tensor_1d(ctx->bn_ctx, GGML_TYPE_F32, inner);
+    for (granite::Block * b : blocks) {
+        b->bn_scale = ggml_new_tensor_1d(ctx->bn_ctx, GGML_TYPE_F32, inner);
+        b->bn_bias  = ggml_new_tensor_1d(ctx->bn_ctx, GGML_TYPE_F32, inner);
     }
     ctx->bn_buffer = ggml_backend_alloc_ctx_tensors(ctx->bn_ctx, ctx->primary);
     if (ctx->bn_buffer == nullptr) {
@@ -417,18 +430,18 @@ bool fuse_batch_norm(granite_context * ctx) {
     std::vector<float> gamma(static_cast<size_t>(inner)), beta(static_cast<size_t>(inner));
     std::vector<float> mean(static_cast<size_t>(inner)), var(static_cast<size_t>(inner));
     std::vector<float> scale(static_cast<size_t>(inner)), bias(static_cast<size_t>(inner));
-    for (granite::Block & b : ctx->weights.blocks) {
-        ggml_backend_tensor_get(b.conv_bn_w, gamma.data(), 0, bytes);
-        ggml_backend_tensor_get(b.conv_bn_b, beta.data(), 0, bytes);
-        ggml_backend_tensor_get(b.conv_bn_mean, mean.data(), 0, bytes);
-        ggml_backend_tensor_get(b.conv_bn_var, var.data(), 0, bytes);
+    for (granite::Block * b : blocks) {
+        ggml_backend_tensor_get(b->conv_bn_w, gamma.data(), 0, bytes);
+        ggml_backend_tensor_get(b->conv_bn_b, beta.data(), 0, bytes);
+        ggml_backend_tensor_get(b->conv_bn_mean, mean.data(), 0, bytes);
+        ggml_backend_tensor_get(b->conv_bn_var, var.data(), 0, bytes);
         for (size_t c = 0; c < static_cast<size_t>(inner); ++c) {
             const float s = gamma[c] / std::sqrt(var[c] + kBnEps);
             scale[c]      = s;
             bias[c]       = beta[c] - mean[c] * s;
         }
-        ggml_backend_tensor_set(b.bn_scale, scale.data(), 0, bytes);
-        ggml_backend_tensor_set(b.bn_bias, bias.data(), 0, bytes);
+        ggml_backend_tensor_set(b->bn_scale, scale.data(), 0, bytes);
+        ggml_backend_tensor_set(b->bn_bias, bias.data(), 0, bytes);
     }
     return true;
 }
@@ -615,49 +628,23 @@ bool poll(granite_abort_callback abort_callback, void * user_data) {
     return abort_callback != nullptr && abort_callback(user_data);
 }
 
-granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, granite_abort_callback abort_callback,
-                   void * abort_user_data) {
-    // Stage boundary 1: before the frontend.
-    if (poll(abort_callback, abort_user_data)) {
-        return GRANITE_ERR_CANCELLED;
-    }
-    if (n_samples == 0) {
-        return GRANITE_OK;
-    }
-    std::vector<float> pcm_padded;
-    if (n_samples < ctx->min_samples) {
-        pcm_padded.resize(static_cast<size_t>(ctx->min_samples));
-        std::memcpy(pcm_padded.data(), pcm, static_cast<size_t>(n_samples) * sizeof(float));
-        pcm = pcm_padded.data();
-        n_samples = ctx->min_samples;
-    }
-
-    int t_enc = 0;
-    std::vector<float> feats;
-    if (!granite::compute_features(ctx->frontend, ctx->hp, pcm, n_samples, ctx->n_threads, feats, t_enc)) {
-        return GRANITE_ERR_BACKEND;
-    }
-
+// The scheduler and an empty compute context for one graph.
+bool begin_graph(granite_context * ctx) {
     if (!prepare_scheduler(ctx)) {
-        return GRANITE_ERR_BACKEND;
+        return false;
     }
     ggml_init_params ip = { size_t(16) << 20, nullptr, /*no_alloc=*/true };
     ctx->compute = ggml_init(ip);
     if (ctx->compute == nullptr) {
         log(GRANITE_LOG_ERROR, "compute context allocation failed");
-        return GRANITE_ERR_BACKEND;
+        return false;
     }
-    granite::EncoderGraph eg;
-    if (!granite::build_encoder_graph(ctx->compute, ctx->weights, ctx->hp, t_enc, eg)) {
-        return GRANITE_ERR_BACKEND;
-    }
-    if (!ggml_backend_sched_alloc_graph(ctx->sched, eg.graph)) {
-        log(GRANITE_LOG_ERROR, "encoder graph allocation failed (T_enc=%d)", t_enc);
-        return GRANITE_ERR_BACKEND;
-    }
+    return true;
+}
 
-    ggml_backend_tensor_set(eg.feats_in, feats.data(), 0, feats.size() * sizeof(float));
-    std::vector<float>().swap(feats);
+// Fills the attention inputs of an allocated graph, runs it and collapses its logits into tokens.
+granite_status compute_and_collapse(granite_context * ctx, const granite::EncoderGraph & eg,
+                                    granite_abort_callback abort_callback, void * abort_user_data) {
     for (const granite::AttnStage & stage : eg.stages) {
         // The middle of the position table is always offset zero.
         const int skip = ctx->hp.context_size - stage.block_size;
@@ -703,6 +690,13 @@ granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, 
         return GRANITE_ERR_CANCELLED;
     }
 
+    if (eg.states_out != nullptr) {
+        // The alternate pass allocates another graph over this one: copy what it needs to the host.
+        ctx->upper_states.resize(static_cast<size_t>(ggml_nelements(eg.states_out)));
+        ggml_backend_tensor_get(eg.states_out, ctx->upper_states.data(), 0, ggml_nbytes(eg.states_out));
+        ctx->upper_frames = static_cast<int32_t>(eg.states_out->ne[1]);
+    }
+
     const int t_out = static_cast<int>(eg.ctc_logits->ne[1]);
     const int vocab = static_cast<int>(eg.ctc_logits->ne[0]);
     // graph_compute synchronizes every backend. The final linear layer produces
@@ -717,6 +711,96 @@ granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, 
     ctc_greedy_collapse(ctx, t_out, vocab);
     ctx->n_frames = t_out;
     return GRANITE_OK;
+}
+
+granite_status run(granite_context * ctx, const float * pcm, int64_t n_samples, granite_abort_callback abort_callback,
+                   void * abort_user_data) {
+    // Stage boundary 1: before the frontend.
+    if (poll(abort_callback, abort_user_data)) {
+        return GRANITE_ERR_CANCELLED;
+    }
+    if (n_samples == 0) {
+        return GRANITE_OK;
+    }
+    std::vector<float> pcm_padded;
+    if (n_samples < ctx->min_samples) {
+        pcm_padded.resize(static_cast<size_t>(ctx->min_samples));
+        std::memcpy(pcm_padded.data(), pcm, static_cast<size_t>(n_samples) * sizeof(float));
+        pcm = pcm_padded.data();
+        n_samples = ctx->min_samples;
+    }
+
+    int t_enc = 0;
+    std::vector<float> feats;
+    if (!granite::compute_features(ctx->frontend, ctx->hp, pcm, n_samples, ctx->n_threads, feats, t_enc)) {
+        return GRANITE_ERR_BACKEND;
+    }
+
+    if (!begin_graph(ctx)) {
+        return GRANITE_ERR_BACKEND;
+    }
+    granite::EncoderGraph eg;
+    // A file with an alternate upper half keeps the states entering its first block (-1: none kept).
+    if (!granite::build_encoder_graph(ctx->compute, ctx->weights, ctx->hp, t_enc, ctx->weights.alternate_first, eg)) {
+        return GRANITE_ERR_BACKEND;
+    }
+    if (!ggml_backend_sched_alloc_graph(ctx->sched, eg.graph)) {
+        log(GRANITE_LOG_ERROR, "encoder graph allocation failed (T_enc=%d)", t_enc);
+        return GRANITE_ERR_BACKEND;
+    }
+
+    ggml_backend_tensor_set(eg.feats_in, feats.data(), 0, feats.size() * sizeof(float));
+    std::vector<float>().swap(feats);
+    return compute_and_collapse(ctx, eg, abort_callback, abort_user_data);
+}
+
+// The alternate upper blocks over the states the last first pass kept.
+granite_status run_alternate(granite_context * ctx, granite_abort_callback abort_callback, void * abort_user_data) {
+    // Stage boundary 1: before any work, where a first pass polls before its frontend.
+    if (poll(abort_callback, abort_user_data)) {
+        return GRANITE_ERR_CANCELLED;
+    }
+    if (!begin_graph(ctx)) {
+        return GRANITE_ERR_BACKEND;
+    }
+    granite::EncoderGraph eg;
+    if (!granite::build_upper_graph(ctx->compute, ctx->weights, ctx->hp, ctx->upper_frames, eg)) {
+        return GRANITE_ERR_BACKEND;
+    }
+    if (!ggml_backend_sched_alloc_graph(ctx->sched, eg.graph)) {
+        log(GRANITE_LOG_ERROR, "alternate graph allocation failed (%d frames)", ctx->upper_frames);
+        return GRANITE_ERR_BACKEND;
+    }
+    ggml_backend_tensor_set(eg.states_in, ctx->upper_states.data(), 0, ctx->upper_states.size() * sizeof(float));
+    return compute_and_collapse(ctx, eg, abort_callback, abort_user_data);
+}
+
+// Drops the last run's tokens, logits and graph. The states kept for an alternate pass stay.
+void release_run(granite_context * ctx) {
+    if (ctx->compute == nullptr) {
+        return;
+    }
+    ctx->n_frames = 0;
+    ctx->logits   = nullptr;
+    std::vector<float>().swap(ctx->logits_copy);
+    ctx->tokens.clear();
+
+    // Reset alone keeps the largest allocation ever made. Cache only a short
+    // dictation's workspace, not a long recording's high-water mark.
+    constexpr size_t workspace_budget = size_t(16) << 20;
+    size_t reserved = 0;
+    for (ggml_backend_t backend : ctx->backends) {
+        reserved += ggml_backend_sched_get_buffer_size(ctx->sched, backend);
+    }
+    if (reserved > workspace_budget) {
+        ggml_backend_sched_free(ctx->sched);
+        ctx->sched = nullptr;
+        std::vector<granite_token>().swap(ctx->tokens);
+    } else {
+        ggml_backend_sched_reset(ctx->sched);
+    }
+    ggml_free(ctx->compute);
+    ctx->compute = nullptr;
 }
 
 }  // namespace
@@ -747,30 +831,12 @@ void granite_free(granite_context * ctx) {
 }
 
 void granite_clear_result(granite_context * ctx) {
-    if (ctx == nullptr || ctx->compute == nullptr) {
+    if (ctx == nullptr) {
         return;
     }
-    ctx->n_frames = 0;
-    ctx->logits   = nullptr;
-    std::vector<float>().swap(ctx->logits_copy);
-    ctx->tokens.clear();
-
-    // Reset alone keeps the largest allocation ever made. Cache only a short
-    // dictation's workspace, not a long recording's high-water mark.
-    constexpr size_t workspace_budget = size_t(16) << 20;
-    size_t reserved = 0;
-    for (ggml_backend_t backend : ctx->backends) {
-        reserved += ggml_backend_sched_get_buffer_size(ctx->sched, backend);
-    }
-    if (reserved > workspace_budget) {
-        ggml_backend_sched_free(ctx->sched);
-        ctx->sched = nullptr;
-        std::vector<granite_token>().swap(ctx->tokens);
-    } else {
-        ggml_backend_sched_reset(ctx->sched);
-    }
-    ggml_free(ctx->compute);
-    ctx->compute = nullptr;
+    release_run(ctx);
+    ctx->upper_frames = 0;
+    std::vector<float>().swap(ctx->upper_states);
 }
 
 granite_status granite_transcribe(granite_context * ctx, const float * pcm, int32_t n_samples,
@@ -794,6 +860,30 @@ granite_status granite_transcribe(granite_context * ctx, const float * pcm, int3
         log(GRANITE_LOG_ERROR, "out of memory during transcription");
     } catch (...) {
         log(GRANITE_LOG_ERROR, "unexpected exception during transcription");
+    }
+    if (status != GRANITE_OK) {
+        granite_clear_result(ctx);
+    }
+    return status;
+}
+
+int32_t granite_alternate_first_block(const granite_context * ctx) {
+    return ctx != nullptr ? ctx->weights.alternate_first : -1;
+}
+
+granite_status granite_transcribe_alternate(granite_context * ctx, granite_abort_callback abort_callback,
+                                            void * abort_user_data) {
+    if (ctx == nullptr || ctx->weights.alternate_first < 0 || ctx->upper_frames <= 0) {
+        return GRANITE_ERR_INVALID_ARGUMENT;
+    }
+    release_run(ctx);
+    granite_status status = GRANITE_ERR_BACKEND;
+    try {
+        status = run_alternate(ctx, abort_callback, abort_user_data);
+    } catch (const std::bad_alloc &) {
+        log(GRANITE_LOG_ERROR, "out of memory during the alternate pass");
+    } catch (...) {
+        log(GRANITE_LOG_ERROR, "unexpected exception during the alternate pass");
     }
     if (status != GRANITE_OK) {
         granite_clear_result(ctx);

@@ -519,10 +519,14 @@ def test_a_twin_starts_under_its_source_and_leaves_the_base_nearly_as_it_was(tor
     assert 0 < leak[-6.0] < leak[0.0] / 50
 
 
-def write_gguf(path, tensors):
+def write_gguf(path, tensors, blocks=1):
     """A GGUF at `path` of `tensors`: by GGUF name, a value and the name of the type that stores it."""
     gguf = pytest.importorskip("gguf")
     writer = gguf.GGUFWriter(path, "granite_speech5_ctc")
+    writer.add_array("general.languages", ["en", "fr"])
+    writer.add_uint32("stt.granite5_ctc.encoder.n_layers", blocks)
+    writer.add_array("stt.granite5_ctc.encoder.subsample_layers", [0, 1])
+    writer.add_float32("stt.frontend.logmel_floor_db", 8.0)
     writer.add_uint32("stt.frontend.win_length", 8)
     for name, (value, kind) in tensors.items():
         kind = gguf.GGMLQuantizationType[kind]
@@ -640,6 +644,55 @@ def test_a_head_rows_export_keeps_unmapped_rows_and_tells_what_a_copied_column_m
     assert not proof["unmapped_weight_rows_identical"] and not proof["unmapped_bias_entries_identical"]
     assert proof["changed_weight_rows"] == proof["changed_bias_entries"] == 3
     assert proof["bypass"]["changed_blocks_without_a_mapped_column"] == 32
+
+
+def test_a_switched_file_is_the_base_then_the_candidates_copy_of_every_changed_block_tensor(tmp_path):
+    gguf = pytest.importorskip("gguf")
+    random = np.random.default_rng(2)
+    leaves = sorted([*full.ALTERNATE_TENSORS, "conv.bn.running_mean", "conv.bn.running_var"])  # not the list's order
+    stock = {"frontend.window": (np.hanning(8).astype(np.float32), "F32")}
+    for name in (f"enc.blocks.{block}.{leaf}" for block in range(3) for leaf in leaves):
+        matrix = name.endswith("attn.kv.weight")
+        stock[name] = random.standard_normal((2, 32) if matrix else 4, dtype=np.float32), "Q8_0" if matrix else "F32"
+    changed = [f"enc.blocks.{block}.{leaf}" for block in (1, 2) for leaf in full.ALTERNATE_TENSORS]
+    trained = {name: (value + 1 if name in changed else value, kind) for name, (value, kind) in stock.items()}
+    base, candidate, out = (tmp_path / f"{name}.gguf" for name in ("base", "candidate", "switched"))
+    write_gguf(base, stock, blocks=3)
+    write_gguf(candidate, trained, blocks=3)
+
+    assert full.switched(base, candidate, changed, out) == {
+        "first_block": 1, "pinned_tensors": 1 + 3 * 32, "alternate_tensors": 2 * 30,
+        "alternate_bytes": 2 * (29 * 16 + 2 * 34)}
+    assert not list(tmp_path.glob("*.part"))
+    pinned, written = gguf.GGUFReader(base), gguf.GGUFReader(out)
+    keys = [name for name in pinned.fields if not name.startswith("GGUF.")]
+    assert [name for name in written.fields if not name.startswith("GGUF.")] == [
+        *keys, "stt.granite5_ctc.alternate.first_block"]
+    assert all(written.fields[key].types == pinned.fields[key].types
+               and written.fields[key].contents() == pinned.fields[key].contents() for key in keys)
+    first = written.fields["stt.granite5_ctc.alternate.first_block"]
+    assert first.types == [gguf.GGUFValueType.UINT32] and first.contents() == 1
+
+    def stored(tensors):
+        return [(tensor.tensor_type, tensor.shape.tolist(), tensor.data.tobytes()) for tensor in tensors]
+
+    names, copies = [tensor.name for tensor in pinned.tensors], read_gguf(candidate)
+    alternates = [name for name in names if name in changed]  # in the base's order
+    assert [tensor.name for tensor in written.tensors] == [*names, *(f"alt.{name}" for name in alternates)]
+    assert stored(written.tensors[:len(names)]) == stored(pinned.tensors)
+    assert stored(written.tensors[len(names):]) == stored(copies[name] for name in alternates)
+    assert all(tensor.data_offset % 32 == 0 for tensor in written.tensors)
+
+    write_gguf(tmp_path / "short.gguf", {name: trained[name] for name in trained if name != changed[-1]}, blocks=3)
+    write_gguf(tmp_path / "wide.gguf", {**trained, changed[0]: (np.zeros(8, dtype=np.float32), "F32")}, blocks=3)
+    for source, names, message in (
+            ("candidate", [*changed, "enc.blocks.2.conv.bn.running_var"], "running_var changed, and no block"),
+            ("candidate", changed[:30], "blocks 1-2 needs enc.blocks.2.norm_ff1.weight"),
+            ("short", changed, "short.gguf lacks enc.blocks.2.norm_out.bias"),
+            ("wide", changed, r"enc.blocks.1.norm_ff1.weight has shape \[8\]")):
+        with pytest.raises(Refused, match=message):
+            full.switched(base, tmp_path / f"{source}.gguf", names, tmp_path / "refused.gguf")
+    assert not list(tmp_path.glob("refused*"))
 
 
 def test_the_mean_of_runs_is_a_run_that_names_them(torch, tmp_path):

@@ -104,6 +104,11 @@ struct Weights {
     ggml_tensor * mel_filterbank  = nullptr;
     ggml_tensor * window          = nullptr;
     std::vector<Block> blocks;
+
+    // A second set of the blocks from `alternate_first` on, when the GGUF carries one (-1 otherwise):
+    // alternate[i - alternate_first] stands in for blocks[i] and shares its BatchNorm running statistics.
+    int32_t            alternate_first = -1;
+    std::vector<Block> alternate;
 };
 
 // Host frontend state built once per model (upstream MelFrontend, Granite configuration only).
@@ -157,13 +162,21 @@ struct AttnStage {
 
 struct EncoderGraph {
     ggml_cgraph *          graph      = nullptr;
-    ggml_tensor *          feats_in   = nullptr;
+    ggml_tensor *          feats_in   = nullptr;  // whole encoder: the features
+    ggml_tensor *          states_in  = nullptr;  // upper blocks only: the states entering the first of them
+    ggml_tensor *          states_out = nullptr;  // whole encoder with a kept block: the states entering it
     ggml_tensor *          ctc_logits = nullptr;
     std::vector<AttnStage> stages;
     int                    t_out      = 0;
 };
 
-bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_enc, EncoderGraph & out);
+// The whole encoder from features. With keep_block >= 0 the states entering that block stay readable
+// after compute: the same nodes, one of them marked as an output.
+bool build_encoder_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_enc, int keep_block,
+                         EncoderGraph & out);
+
+// The alternate blocks and the tied head, from t_in frames of the states that entered the first of them.
+bool build_upper_graph(ggml_context * ctx, const Weights & w, const HParams & hp, int t_in, EncoderGraph & out);
 std::vector<int32_t> precompute_pos_rows(int context_size, int max_pos_emb);
 void fill_pad_mask(const AttnStage & stage, float * mask);
 
