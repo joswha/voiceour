@@ -24,6 +24,8 @@ and reads the three endpoints for each arm. [W8](prereg/agentbench-w8.md) freeze
 confirmation of a recognizer trained from block 8 with acoustically changed copies of its
 dictation clips. [W9](prereg/agentbench-w9.md) freezes the confirmation of a recognizer that
 holds that candidate's upper blocks beside the shipping ones and switches between them.
+[W10](prereg/agentbench-w10.md) freezes the confirmation of the mean of five such runs as those
+upper blocks, with and without the fused decoder.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe

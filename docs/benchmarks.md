@@ -691,6 +691,29 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
     --sealed --output "$C/w9.json"
   ```
 
+  `wave10.py` reads the W10 protocol's candidate, the mean of several runs' trained tensors that
+  `full.py mean` writes. `score` writes `wave8.py score`'s record for the candidate that its own
+  `FROZEN` names, and adds three readings: `wave9.py`'s switched recognizer for the same file, a
+  switched arm that takes the fused text where that one takes the native text, and, under
+  `research`, the two fused arms against shipping Granite by W6's gates without the latency gate.
+  `stage` runs the app's text stages over the fused arm's text of every cohort that `wave8.py
+  stage` leaves out. The six arm folders are written as for W8, with `$F/runs/v10` in place of
+  `$F/runs/x1k8`.
+
+  ```sh
+  C=.build/agentbench/w10/confirm
+  fit_env bench/agentbench/full.py mean --runs "$F/runs/x1k8b" "$F/runs/x1k8c" "$F/runs/x1k8d" \
+    "$F/runs/x1k8w90" "$F/runs/x1k8w97" --out "$F/runs/v10"
+  fit_env bench/agentbench/full.py export --run "$F/runs/v10" --base-gguf "$BASE"
+  ab wave10 stage "$C"
+  ab wave10 stage "$C" --sealed
+  ab wave10 score "$C" --model "$F/runs/v10/candidate.gguf" \
+    --weights "$F/runs/v10/weights.safetensors" --lm "$LM" --export "$F/runs/v10/export.json" \
+    --alpha 0.2 --beta 1 --gamma 1 --base-setting 0.3 2 1.5 \
+    --tuned "$C/tune-V-dev.json" "$C/tune-V-general.json" --sealed --output "$C/w10.json"
+  ab wave10 explore "$F/runs" --notes "$F/notes.json" --output "$C/explore.json"
+  ```
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.

@@ -105,14 +105,16 @@ def decision(b: dict, v: dict, sizes: dict) -> dict:
             "holds_if_not_inferior_decides": others and found["general_not_inferior"] and sizes["under_one_gigabyte"]}
 
 
-def frozen(model: Path) -> dict:
-    """The digests of the given candidate and of the renderer; with a FROZEN candidate, whether they are its own."""
+def frozen(model: Path, pinned: dict | None = None) -> dict:
+    """The digests of the given candidate and of the renderer, and whether they are the frozen candidate's own:
+    `pinned`, another protocol's in FROZEN's shape, or this one's FROZEN."""
     given = {"gguf_sha256": digest(model), "renderer_sha256": digest(Path(render.__file__)), "upper_share": UPPER}
-    return {**given, "is_the_frozen_candidate": FROZEN is not None and given == FROZEN}
+    return {**given, "is_the_frozen_candidate": given == (FROZEN if pinned is None else pinned)}
 
 
-def score(run: Path, model: Path, export: Path, sealed: bool) -> dict:
-    candidate = frozen(model)
+def score(run: Path, model: Path, export: Path, sealed: bool, pinned: dict | None = None,
+          protocol: str = PROTOCOL) -> dict:
+    candidate = frozen(model, pinned)
     if sealed and not candidate["is_the_frozen_candidate"]:
         raise Refused("`sealed` opens only for the candidate and the renderer that FROZEN names")
     if candidate["renderer_sha256"] != wave5.RENDERER:
@@ -134,7 +136,7 @@ def score(run: Path, model: Path, export: Path, sealed: bool) -> dict:
     arms = {"B": wave8.summary(heard["B"]), "V": wave8.summary(heard["V"], heard["B"]),
             "S": wave8.summary(heard["S"], heard["B"])}
     record = {
-        "protocol": PROTOCOL, "shipping_model_changed": False, "sealed_opened": sealed, "candidate": candidate,
+        "protocol": protocol, "shipping_model_changed": False, "sealed_opened": sealed, "candidate": candidate,
         "simulated": "S's text is selected from the two native arms' rows; no switched engine decoded it",
         "inputs": {name: identity(path) for name, path in wave8.COHORTS.items()}, "factory_sha256": digest(FACTORY),
         "scorer_sha256": digest(Path(vcb_score.__file__)), "size": sizes,

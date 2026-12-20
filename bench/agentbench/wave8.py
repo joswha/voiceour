@@ -231,16 +231,18 @@ def fused_gates(greedy: dict, fused: dict, size: dict) -> dict:
     return {"gates": gates, "merits_a_native_decoder": all(gates.values())}
 
 
-def frozen(model: Path, weights: Path, lm: Path, setting: dict, base_setting: dict) -> dict:
-    """The digests and settings of the given candidate; with a FROZEN candidate, whether they are its own."""
+def frozen(model: Path, weights: Path, lm: Path, setting: dict, base_setting: dict,
+           pinned: dict | None = None) -> dict:
+    """The digests and settings of the given candidate, and whether they are the frozen candidate's own: `pinned`,
+    another protocol's in FROZEN's shape, or this one's FROZEN."""
     given = {"gguf_sha256": digest(model), "weights_sha256": digest(weights), "lm_sha256": digest(lm),
              "setting": setting, "base_setting": base_setting}
-    return {**given, "is_the_frozen_candidate": FROZEN is not None and given == FROZEN}
+    return {**given, "is_the_frozen_candidate": given == (FROZEN if pinned is None else pinned)}
 
 
 def score(run: Path, model: Path, weights: Path, lm: Path, setting: dict, base_setting: dict, sealed: bool,
-          tuned: list[Path]) -> dict:
-    candidate = frozen(model, weights, lm, setting, base_setting)
+          tuned: list[Path], pinned: dict | None = None, protocol: str = PROTOCOL) -> dict:
+    candidate = frozen(model, weights, lm, setting, base_setting, pinned)
     if sealed and not candidate["is_the_frozen_candidate"]:
         raise Refused("`sealed` opens only for the candidate that FROZEN names, with its files and its settings")
     size = wave7.size(STOCK["model_bytes"], model.stat().st_size, lm.stat().st_size)
@@ -253,7 +255,7 @@ def score(run: Path, model: Path, weights: Path, lm: Path, setting: dict, base_s
         arms[greedy] = summary(heard[greedy])
         arms[fused] = summary(heard[fused], heard[greedy])
     record = {
-        "protocol": PROTOCOL, "shipping_model_changed": False, "sealed_opened": sealed, "candidate": candidate,
+        "protocol": protocol, "shipping_model_changed": False, "sealed_opened": sealed, "candidate": candidate,
         "inputs": {name: identity(path) for name, path in COHORTS.items()}, "factory_sha256": digest(FACTORY),
         "scorer_sha256": digest(Path(vcb_score.__file__)), "renderer_sha256": digest(Path(render.__file__)),
         "size": size, "arms": arms, "native": {"B": b, "V": v},
@@ -283,6 +285,29 @@ def score(run: Path, model: Path, weights: Path, lm: Path, setting: dict, base_s
     return record
 
 
+def score_arguments(scorer: argparse.ArgumentParser) -> None:
+    """The `score` command's arguments; a later protocol's tool takes the same."""
+    scorer.add_argument("run", type=Path)
+    scorer.add_argument("--model", type=Path, required=True, help="the candidate's GGUF")
+    scorer.add_argument("--weights", type=Path, required=True, help="the candidate's weights.safetensors")
+    scorer.add_argument("--lm", type=Path, required=True, help="the language model of the +LM arms")
+    for key in ("alpha", "beta", "gamma"):
+        scorer.add_argument(f"--{key}", type=float, required=True)
+    scorer.add_argument("--base-setting", type=float, nargs=3, required=True, metavar=("ALPHA", "BETA", "GAMMA"),
+                        help="the stock checkpoint's setting, of the B+LM arm")
+    scorer.add_argument("--beam", type=int, default=16)
+    scorer.add_argument("--tuned", type=Path, nargs=2, default=[], metavar=("DEV", "GENERAL"),
+                        help="the candidate's `beam.py tune` reports: the record tells the rule's setting")
+    scorer.add_argument("--sealed", action="store_true", help="open the sealed part for the frozen candidate")
+    scorer.add_argument("--output", type=Path, required=True)
+
+
+def settings(args: argparse.Namespace) -> tuple[dict, dict]:
+    """The candidate's decoder setting and the stock checkpoint's, as `score` was given them."""
+    chosen = {key: getattr(args, key) for key in ("alpha", "beta", "gamma", "beam")}
+    return chosen, {**dict(zip(("alpha", "beta", "gamma"), args.base_setting, strict=True)), "beam": args.beam}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="stage", required=True)
@@ -300,20 +325,7 @@ if __name__ == "__main__":
     stager.add_argument("run", type=Path)
     stager.add_argument("arm", choices=[arm for pair in FLOAT.items() for arm in pair])
     stager.add_argument("--cohorts", nargs="+", choices=STAGED, default=list(STAGED))
-    scorer = commands.add_parser("score", help="write the record from completed files")
-    scorer.add_argument("run", type=Path)
-    scorer.add_argument("--model", type=Path, required=True, help="the candidate's GGUF")
-    scorer.add_argument("--weights", type=Path, required=True, help="the candidate's weights.safetensors")
-    scorer.add_argument("--lm", type=Path, required=True, help="the language model of the +LM arms")
-    for key in ("alpha", "beta", "gamma"):
-        scorer.add_argument(f"--{key}", type=float, required=True)
-    scorer.add_argument("--base-setting", type=float, nargs=3, required=True, metavar=("ALPHA", "BETA", "GAMMA"),
-                        help="the stock checkpoint's setting, of the B+LM arm")
-    scorer.add_argument("--beam", type=int, default=16)
-    scorer.add_argument("--tuned", type=Path, nargs=2, default=[], metavar=("DEV", "GENERAL"),
-                        help="the candidate's `beam.py tune` reports: the record tells the rule's setting")
-    scorer.add_argument("--sealed", action="store_true", help="open the sealed part for the frozen candidate")
-    scorer.add_argument("--output", type=Path, required=True)
+    score_arguments(commands.add_parser("score", help="write the record from completed files"))
     table = commands.add_parser("explore", help="list every exploration run's floating-point scores")
     table.add_argument("runs", type=Path, help="the folder of run folders")
     table.add_argument("--notes", type=Path, help="JSON object: run folder name to how it was derived")
@@ -334,10 +346,8 @@ if __name__ == "__main__":
         rows, unscored = wave6.explore(args.runs, args.notes)
         write(args.output, {"protocol": PROTOCOL, "runs": rows, "unscored": unscored})
     else:
-        chosen = {key: getattr(args, key) for key in ("alpha", "beta", "gamma", "beam")}
-        base = {**dict(zip(("alpha", "beta", "gamma"), args.base_setting, strict=True)), "beam": args.beam}
         try:
-            write(args.output, score(
-                args.run, args.model, args.weights, args.lm, chosen, base, args.sealed, args.tuned))
+            write(args.output, score(args.run, args.model, args.weights, args.lm, *settings(args), args.sealed,
+                                     args.tuned))
         except Refused as error:
             parser.exit(2, f"wave8.py: {error}\n")

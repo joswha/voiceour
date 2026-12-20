@@ -141,7 +141,8 @@ def summarize(folder: Path, model_hash: str, base: dict | None, sealed: bool) ->
 
 def summarized(data: dict, model_hash: str, machine: dict, base: dict | None) -> dict:
     """An arm's summary from its loaded rows of every cohort. `base` holds the incumbent's rows: the paired gates,
-    the first-use reference and the new non-speech text are read against them. None for the incumbent itself."""
+    the first-use reference and the new non-speech text are read against them. None for the incumbent itself. Rows
+    without a native decode time, a research decoder's, leave the latency out."""
     summary = {"model_sha256": model_hash, "host": machine}
     parts = [name for name in VCB if name in data]
     rows = [r for name in parts for r in read_jsonl(VCB[name])]
@@ -170,8 +171,9 @@ def summarized(data: dict, model_hash: str, machine: dict, base: dict | None) ->
             **counts(cohort, reference, texts),
             "raw_uwer": uwer([r["reference"] for r in cohort], [r["raw"] for r in data[name][1:]]),
         }
-    summary["latency_ms"] = percentiles(
-        (r["decodeUS"] + r["factoryUS"]) / 1000 for name in SHORT for r in data[name][2:])
+    timed = [r for name in SHORT for r in data[name][2:]]
+    if all("decodeUS" in r for r in timed):
+        summary["latency_ms"] = percentiles((r["decodeUS"] + r["factoryUS"]) / 1000 for r in timed)
     if base:
         summary["general"]["raw_gate"] = gate(base["general"], data["general"], "raw")
         summary["general"]["factory_gate"] = gate(base["general"], data["general"], "factory")
