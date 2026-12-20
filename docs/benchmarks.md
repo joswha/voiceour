@@ -3019,3 +3019,28 @@ form, first-use loss or nonspeech output. General raw macro U-WER was 5.551%,
 with no new multiword deletion. The paired benefit gate failed and the
 non-inferiority reading held. Only one technical cohort was below 5% rendered
 U-WER. Whether two upper halves count as one resident recognizer remains open.
+
+## AgentBench W11: separating values from surrounding prose — 2026-12-21
+
+**Fewer word errors did not imply more complete instructions.**
+The [comparisons](../benchmarks/results/20261221-agentbench-w11-spans.json)
+hold the [reopened acoustic paths](#agentbench-w11-spelling-from-the-middle-of-the-encoder--2026-12-21)
+fixed. No language model generated text. These are not measurements of the
+[shipping recognizer](asr.md#model-contract-and-vendor-rules).
+
+The detector learned to distinguish value spans from prose on 5,871 generated
+scripts using nearby word classes and spoken cues. On 972 other generated
+scripts it detected 36,573 of 37,789 units inside values with 652 false alarms.
+Those are synthetic labels, not estimates of accuracy on human speech.
+
+| Selection on other `dev` speakers | Word errors | Leaderboard WER | Recovered of 440 | All values recovered, of 91 recordings |
+| --- | ---: | ---: | ---: | ---: |
+| Compact transducer and span detector | 332 | 3.00% | 393 | 53 |
+| With [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2) | 327 | 2.95% | 393 | 54 |
+| With [SmolLM2-1.7B](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B/tree/effd688a12921b4cc83e3312b6feb579f70f9c71) | 325 | 2.94% | 394 | 54 |
+
+Neither added model fits alongside the switched file and the original search
+files in the measured formats. On separate general speech, replacing part of
+the 4-gram score or adding a long-context score gave 5.390% and 5.407% for the
+two model sizes after cluster selection. The smaller model added one multiword
+deletion and the larger added none. Neither reached the 5.25% research screen.
