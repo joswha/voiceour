@@ -1,0 +1,474 @@
+{
+  "scope": "Training-only supervision and independent machine comparisons. This is not a recognition qualification. No human ground truth for conference speech. No system voice or held-out recording trains.",
+  "sealed_opened": false,
+  "shipping_model_changed": false,
+  "source_record": "benchmarks/results/20261221-agentbench-w11-fosdem.json",
+  "teachers": "Pinned challenger.py arms and stock float Granite. All teacher decodes here are hint-free. A missing or blank teacher contributes no support at a proposed edit.",
+  "preparation": {
+    "control": "Use only the 6000 even short W6 training clips and their provider references. Keep the 6000 odd short clips for replay. Apply W7 corrections where available and retain original labels on 105 others. Compare with three-teacher agreement against stock, and with at least two teachers plus the provider correction.",
+    "technology": "Take the first 24 talks of the fixed training list and all 10 development talks. After the whole-session caption review, exclude 3 and 1 sessions respectively, before choosing examples or training. No programme hints for recognition. The stock transcript can change only with both independent votes. Apply the W7 text exclusion, duration and agreement checks. Keep up to 2176 results in speaker rotation for pairing, not every accepted clip.",
+    "density": "Technical token proxy: an alphabetic W1 catalogue token of length >=3 outside the ordinary headword list. A catalogue hit is not a verified technical entity.",
+    "normalization": "whisper-normalizer 0.1.12. Word edit distance; a blank or errored teacher counts as empty against the caption, but does not supply a proxy reference."
+  },
+  "general_training": {
+    "by_corpus": {
+      "ami-ihm": {
+        "clips": 1050,
+        "cohere-transcribe-2-nano_errors": 1319,
+        "cohere-transcribe-2-nano_unusable": 3,
+        "parakeet-tdt-0.6b-v3_errors": 1470,
+        "parakeet-tdt-0.6b-v3_unusable": 7,
+        "provider_changed": 382,
+        "provider_errors": 38,
+        "provider_fallback": 18,
+        "qwen3-asr-1.7b_errors": 1517,
+        "qwen3-asr-1.7b_unusable": 2,
+        "stock_errors": 614,
+        "supported_changed": 54,
+        "supported_errors": 562,
+        "vote_changed": 137,
+        "vote_errors": 726,
+        "words": 14353
+      },
+      "ami-sdm": {
+        "clips": 750,
+        "cohere-transcribe-2-nano_errors": 2320,
+        "cohere-transcribe-2-nano_unusable": 8,
+        "parakeet-tdt-0.6b-v3_errors": 2226,
+        "parakeet-tdt-0.6b-v3_unusable": 6,
+        "provider_changed": 359,
+        "provider_errors": 308,
+        "provider_fallback": 62,
+        "qwen3-asr-1.7b_errors": 2508,
+        "qwen3-asr-1.7b_unusable": 2,
+        "stock_errors": 1020,
+        "supported_changed": 47,
+        "supported_errors": 962,
+        "vote_changed": 129,
+        "vote_errors": 1150,
+        "words": 9968
+      },
+      "fleurs": {
+        "clips": 550,
+        "cohere-transcribe-2-nano_errors": 648,
+        "parakeet-tdt-0.6b-v3_errors": 577,
+        "provider_changed": 269,
+        "provider_errors": 293,
+        "provider_fallback": 16,
+        "qwen3-asr-1.7b_errors": 611,
+        "stock_errors": 792,
+        "supported_changed": 100,
+        "supported_errors": 651,
+        "vote_changed": 71,
+        "vote_errors": 706,
+        "words": 11636
+      },
+      "ls-clean": {
+        "clips": 800,
+        "cohere-transcribe-2-nano_errors": 420,
+        "parakeet-tdt-0.6b-v3_errors": 544,
+        "provider_changed": 157,
+        "provider_errors": 2,
+        "provider_fallback": 1,
+        "qwen3-asr-1.7b_errors": 427,
+        "stock_errors": 233,
+        "supported_changed": 26,
+        "supported_errors": 209,
+        "vote_changed": 77,
+        "vote_errors": 292,
+        "words": 28194
+      },
+      "ls-other": {
+        "clips": 1000,
+        "cohere-transcribe-2-nano_errors": 668,
+        "parakeet-tdt-0.6b-v3_errors": 820,
+        "provider_changed": 230,
+        "provider_errors": 0,
+        "provider_fallback": 0,
+        "qwen3-asr-1.7b_errors": 712,
+        "stock_errors": 347,
+        "supported_changed": 38,
+        "supported_errors": 302,
+        "vote_changed": 108,
+        "vote_errors": 428,
+        "words": 32834
+      },
+      "peoples": {
+        "clips": 800,
+        "cohere-transcribe-2-nano_errors": 2966,
+        "cohere-transcribe-2-nano_unusable": 1,
+        "parakeet-tdt-0.6b-v3_errors": 3525,
+        "parakeet-tdt-0.6b-v3_unusable": 5,
+        "provider_changed": 738,
+        "provider_errors": 61,
+        "provider_fallback": 5,
+        "qwen3-asr-1.7b_errors": 2838,
+        "qwen3-asr-1.7b_unusable": 1,
+        "stock_errors": 3295,
+        "supported_changed": 268,
+        "supported_errors": 2877,
+        "vote_changed": 270,
+        "vote_errors": 3061,
+        "words": 31416
+      },
+      "voxpopuli": {
+        "clips": 1050,
+        "cohere-transcribe-2-nano_errors": 1589,
+        "parakeet-tdt-0.6b-v3_errors": 1374,
+        "provider_changed": 480,
+        "provider_errors": 46,
+        "provider_fallback": 3,
+        "qwen3-asr-1.7b_errors": 1438,
+        "stock_errors": 1066,
+        "supported_changed": 85,
+        "supported_errors": 971,
+        "vote_changed": 220,
+        "vote_errors": 1207,
+        "words": 27042
+      }
+    },
+    "inputs": {
+      "cohere-transcribe-2-nano": "2771174e611c5f390837c55dd1a92a297dc46bf545dcefad54d84fbdf8576802",
+      "corrected": "e634fef5b60d43d66ce0f8bfbd5b55fec27730d0c95c3b7212d60c3eb52b61e5",
+      "parakeet-tdt-0.6b-v3": "95dfe691f903d450c26c801e48c1877f1ecad2b1dfe7f67fdccc3869183d5bc9",
+      "pool": "f12fc32b3fcfb5a71be6203f1327b4cdf1948980afbba852de762a5f81983562",
+      "pseudo": "fe1c9982461db9778bc946fc59eef97b964028e0fe527969fb39283a3f50fb99",
+      "qwen3-asr-1.7b": "4fee45e06ed94c6cf44268f9b5fcb77a2648ea7b88acc15eaadb8b5238108b06"
+    },
+    "outputs": {
+      "provider": "e2be227dd0799b0b8ca2ea20e24d424aff0bfc859b0e61c12b6bfbb8a7b8e4a2",
+      "supported": "fe8d6b8790b1a60a5f0c4162f6e2f68b431e9648637a5037a65cd2351455664f",
+      "vote": "cdd075f91daaaa159b921261c393cef87a0cd495b0c16ec613be711a016169ff"
+    },
+    "scope": "Training agreement with provider labels only. Blank and failed teachers count as empty transcripts.",
+    "seconds": 59553.961,
+    "total": {
+      "clips": 6000,
+      "cohere-transcribe-2-nano_errors": 9930,
+      "cohere-transcribe-2-nano_unusable": 12,
+      "parakeet-tdt-0.6b-v3_errors": 10536,
+      "parakeet-tdt-0.6b-v3_unusable": 18,
+      "provider_changed": 2615,
+      "provider_errors": 748,
+      "provider_fallback": 105,
+      "qwen3-asr-1.7b_errors": 10051,
+      "qwen3-asr-1.7b_unusable": 5,
+      "stock_errors": 7367,
+      "supported_changed": 618,
+      "supported_errors": 6534,
+      "vote_changed": 1012,
+      "vote_errors": 7570,
+      "words": 155443
+    }
+  },
+  "technology_training": {
+    "catalog_sha256": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+    "clips": 3051,
+    "decodes": {
+      "cohere-transcribe-2-nano": "eb73b17c7a4414a7c62db31acab216e2224e8191bd73d1ff2cec74828d13f5d0",
+      "parakeet-tdt-0.6b-v3": "e2e635361be3360486e1b616dccbf76c50a5b92e2203313d6964dc2e5f321333",
+      "stock": "f775241f1bb8252a7d812252c02fcfbb36793fd4903405b6c65511594b7cf083"
+    },
+    "eligibility_sha256": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b",
+    "manifest_sha256": "89a88a85496e53e9d25d862d52184a93f64c1774639e3a95338d5f5a2c0faee2",
+    "ordinary_sha256": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+    "pairs": {
+      "cohere-transcribe-2-nano/parakeet-tdt-0.6b-v3": {
+        "edits": 4637,
+        "same": 1283,
+        "words": 58770
+      },
+      "stock/cohere-transcribe-2-nano": {
+        "edits": 4983,
+        "same": 1025,
+        "words": 55913
+      },
+      "stock/parakeet-tdt-0.6b-v3": {
+        "edits": 6863,
+        "same": 866,
+        "words": 55913
+      },
+      "vtt/cohere-transcribe-2-nano": {
+        "edits": 8779,
+        "same": 471,
+        "words": 57847
+      },
+      "vtt/parakeet-tdt-0.6b-v3": {
+        "edits": 10224,
+        "same": 429,
+        "words": 57847
+      },
+      "vtt/stock": {
+        "edits": 7995,
+        "same": 627,
+        "words": 57847
+      }
+    },
+    "programme_speakers": 21,
+    "readings": {
+      "cohere-transcribe-2-nano": {
+        "catalog_tokens": 2292,
+        "catalog_types": 400,
+        "clips_with_catalog_token": 1472,
+        "empty": 0,
+        "words": 58770
+      },
+      "parakeet-tdt-0.6b-v3": {
+        "catalog_tokens": 2085,
+        "catalog_types": 358,
+        "clips_with_catalog_token": 1368,
+        "empty": 36,
+        "words": 57856
+      },
+      "stock": {
+        "catalog_tokens": 2150,
+        "catalog_types": 379,
+        "clips_with_catalog_token": 1432,
+        "empty": 0,
+        "words": 55913
+      },
+      "vtt": {
+        "catalog_tokens": 1953,
+        "catalog_types": 311,
+        "clips_with_catalog_token": 1331,
+        "empty": 0,
+        "words": 57847
+      }
+    },
+    "scope": "Machine disagreement only. The first reading supplies the denominator; blank or failed is empty.",
+    "seconds": 22080.86,
+    "selection": {
+      "accepted": 2656,
+      "accepted_sha256": "429cceabb71e54dad49ec27df2b856be43c7df964a371be6f3cce8054d0a271d",
+      "corrected_among_accepted": 1142,
+      "excluded": {
+        "anchor_disagreement": 77,
+        "held_text": 3,
+        "independent_disagreement": 275,
+        "no_reading": 36,
+        "rate_or_length": 4
+      },
+      "for_synthesis": 2176,
+      "scripts_sha256": "78e911481d09f6382e672c8e4ddab106b16f803fef36af9e80468ac868160ead",
+      "seconds": 16087.28,
+      "speakers": 21
+    }
+  },
+  "technology_development": {
+    "catalog_sha256": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+    "clips": 1563,
+    "decodes": {
+      "cohere-transcribe-2-nano": "660ed9e9e300c3cc11d10b473cd9b3f71d70052b8cb76b2f0e1bf63020826e56",
+      "parakeet-tdt-0.6b-v3": "5df4cc84d56310dab56338a51f928c8ba2533d7879fea97b6e742a054e1247b9",
+      "qwen3-asr-1.7b": "0e454eb7e1ec7288ae551f2ff14899f9041d7303e01539ab8ea990a2d646341a",
+      "stock": "e48e3251577e95e82eb3bb64ffb71c62412300a3db556b7abddbce3e8df0b3e8"
+    },
+    "eligibility_sha256": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b",
+    "manifest_sha256": "54f8f9e78acbd511919ffa55555b881483fc195fa8c4f6ec29af44fd96df45fd",
+    "ordinary_sha256": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+    "pairs": {
+      "cohere-transcribe-2-nano/parakeet-tdt-0.6b-v3": {
+        "edits": 1904,
+        "same": 800,
+        "words": 28271
+      },
+      "qwen3-asr-1.7b/cohere-transcribe-2-nano": {
+        "edits": 1460,
+        "same": 777,
+        "words": 28055
+      },
+      "qwen3-asr-1.7b/parakeet-tdt-0.6b-v3": {
+        "edits": 2314,
+        "same": 633,
+        "words": 28055
+      },
+      "stock/cohere-transcribe-2-nano": {
+        "edits": 1674,
+        "same": 715,
+        "words": 27466
+      },
+      "stock/parakeet-tdt-0.6b-v3": {
+        "edits": 2475,
+        "same": 609,
+        "words": 27466
+      },
+      "stock/qwen3-asr-1.7b": {
+        "edits": 1946,
+        "same": 640,
+        "words": 27466
+      },
+      "vtt/cohere-transcribe-2-nano": {
+        "edits": 3643,
+        "same": 365,
+        "words": 28002
+      },
+      "vtt/parakeet-tdt-0.6b-v3": {
+        "edits": 4180,
+        "same": 332,
+        "words": 28002
+      },
+      "vtt/qwen3-asr-1.7b": {
+        "edits": 3630,
+        "same": 358,
+        "words": 28002
+      },
+      "vtt/stock": {
+        "edits": 3448,
+        "same": 380,
+        "words": 28002
+      }
+    },
+    "programme_speakers": 9,
+    "proxies": {
+      "stock": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 38,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 59,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 68,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 40,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 63,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 40,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 41,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 81,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 40,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 470,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 240,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 210,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 243,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 231,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 347,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 217,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 132,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 200,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 126,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1946,
+            "words": 28055
+          }
+        }
+      }
+    },
+    "readings": {
+      "cohere-transcribe-2-nano": {
+        "catalog_tokens": 890,
+        "catalog_types": 208,
+        "clips_with_catalog_token": 630,
+        "empty": 0,
+        "words": 28271
+      },
+      "parakeet-tdt-0.6b-v3": {
+        "catalog_tokens": 847,
+        "catalog_types": 201,
+        "clips_with_catalog_token": 609,
+        "empty": 21,
+        "words": 27819
+      },
+      "qwen3-asr-1.7b": {
+        "catalog_tokens": 886,
+        "catalog_types": 213,
+        "clips_with_catalog_token": 624,
+        "empty": 0,
+        "words": 28055
+      },
+      "stock": {
+        "catalog_tokens": 843,
+        "catalog_types": 195,
+        "clips_with_catalog_token": 609,
+        "empty": 0,
+        "words": 27466
+      },
+      "vtt": {
+        "catalog_tokens": 807,
+        "catalog_types": 167,
+        "clips_with_catalog_token": 592,
+        "empty": 0,
+        "words": 28002
+      }
+    },
+    "scope": "Machine disagreement only. The first reading supplies the denominator; blank or failed is empty.",
+    "seconds": 10573.8
+  }
+}

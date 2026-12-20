@@ -2690,3 +2690,26 @@ exact. Crediting a complete spoken path by two nats in the acoustic search raise
 exact and ten new wrong paths. The entire 50-file list did as well as the correct project.
 On the stock checkpoint, allowing one character of mismatch in lookup also added wrong
 paths. Neither result warrants changing recognition, vocabulary or workspace access.
+
+## AgentBench W11: quality of public training labels — 2026-12-21
+
+**Keep the recordings, not their captions as targets.** On 1,563 eligible development
+clips, four independent decoding runs differed from the captions by 12.31% to 14.93%
+of the 28,002 normalized caption words. These are disagreements, not measured error rates.
+[Inputs and counts](../benchmarks/results/20261221-agentbench-w11-labels.json) ·
+[Paired controls](#w11-paired-supervision) · [Sources](#w11-fosdem-developer-speech).
+
+- Of the first 24 training talks, 21 passed session review. Of their 3,051 clips,
+  2,656 passed the rate, overlap and teacher checks. Two independent recognizers supported
+  changes to Granite on 1,142 of those clips. The first 2,176 in presenter rotation
+  supply 4.47 hours before pairing. None shares audio or an ID with the held-out manifests.
+- On the nine other talks, Cohere and Parakeet agreed on the complete normalized words
+  of 800 clips. Granite differed there by 470 edits in 14,016 words. Qwen supplied a
+  separate reading of all 1,563 clips; Granite differed by 1,946 edits in 28,055 words.
+  Agreement selects easier audio. Catalogue token counts measure possible terminology
+  density, not correctness or the number of human-verified names.
+- On the unrelated 6,000 general training clips, requiring all three challengers to
+  agree on a change still raised disagreement with the provider from 7,367 to 7,570
+  edits. Requiring two plus a provider correction lowered it to 6,534. Those corrections
+  use the very labels they are measured against. Only transfer to other speech can
+  establish a recognition benefit.
