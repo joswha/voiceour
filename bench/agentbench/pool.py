@@ -435,11 +435,9 @@ def pinned(url: str, path: Path, digest: str) -> Path:
     return path
 
 
-def speeches() -> dict[str, list[dict]]:
+def speeches(table: Path) -> dict[str, list[dict]]:
     """VoxPopuli's own table of transcribed English segments by provider split, each with its span of the session
     recording: from the first to the last stretch of speech the provider cut it from."""
-    table = pinned(f"{VOX}/annotations/asr/asr_en.tsv.gz", SCRATCH / "voxpopuli-sessions/asr_en.tsv.gz",
-                   VOX_TABLE_SHA256)
     found = defaultdict(list)
     with gzip.open(table, "rt", encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle, delimiter="|", quoting=csv.QUOTE_NONE):
@@ -579,7 +577,10 @@ def write(clip: dict, wav: Path) -> None:
 
 
 def build() -> None:
-    kept, replayed, vox = screen(), replays(), speeches()
+    kept, replayed = screen(), replays()
+    table = pinned(f"{VOX}/annotations/asr/asr_en.tsv.gz", SCRATCH / "voxpopuli-sessions/asr_en.tsv.gz",
+                   VOX_TABLE_SHA256)
+    vox = speeches(table)
     apart = held(kept, vox, replayed)
     pins = {f"{VOX}/annotations/asr/asr_en.tsv.gz": {"sha256": VOX_TABLE_SHA256},
             "@".join(AMI_TEXT[:2]) + ":" + AMI_TEXT[2]: {"sha256": AMI_TEXT_SHA256}}

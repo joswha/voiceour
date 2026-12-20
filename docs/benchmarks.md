@@ -891,6 +891,31 @@ pair together and use the same targets, in order, at each training size. Use onl
 and with the matching normalized words of the two peers where they agree. Neither
 comparison is a human reference. Do not select transcripts on the eight technical cohorts.
 
+### W11: additional conversational training speech
+
+The [source record](../benchmarks/results/20261221-agentbench-w11-expansion.json)
+uses whole training shards from the W5 pins, not the test inventory below.
+Build the mask on the machine with the existing W5–W10 manifests and W7 text
+guard. Move just the mask to the storage host for the remaining commands.
+
+```sh
+mkdir -p .build/agentbench/w11
+MASK=.build/agentbench/w11/expansion-mask.json
+ab expansion plan "$MASK"
+ab expansion acquire "$MASK"
+ab expansion build "$MASK"
+ab expansion verify "$MASK"
+```
+
+Keep the provider notices and `provenance.json` with the local files. The
+22 shards gave 19,018 additional recordings, 45.07 hours, across AMI headset
+and distant microphones, People's Speech `clean` and English VoxPopuli.
+Selection excludes the earlier pool's segments, its long recordings' source
+groups, known prompts and audio, and held-out identities where available.
+Verification repeats selection and checks each decoded WAV. Do not infer new
+speakers from new clips: 399 of 471 named speakers also occur in the prior pool.
+People's Speech has recording groups but no speaker IDs here.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER

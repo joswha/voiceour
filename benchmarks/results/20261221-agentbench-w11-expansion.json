@@ -1,0 +1,408 @@
+{
+  "rows": {
+    "ami-ihm": {
+      "rows": 4018,
+      "hours": 5.51,
+      "long_rows": 0,
+      "long_hours": 0.0,
+      "speakers": 35,
+      "recordings": 15
+    },
+    "ami-sdm": {
+      "rows": 5000,
+      "hours": 6.79,
+      "long_rows": 0,
+      "long_hours": 0.0,
+      "speakers": 47,
+      "recordings": 23
+    },
+    "peoples": {
+      "rows": 5000,
+      "hours": 19.72,
+      "long_rows": 0,
+      "long_hours": 0.0,
+      "speakers": 0,
+      "recordings": 753
+    },
+    "voxpopuli": {
+      "rows": 5000,
+      "hours": 13.04,
+      "long_rows": 0,
+      "long_hours": 0.0,
+      "speakers": 398,
+      "recordings": 3593
+    },
+    "total": {
+      "rows": 19018,
+      "hours": 45.07,
+      "long_rows": 0,
+      "long_hours": 0.0,
+      "speakers": 471,
+      "recordings": 4383
+    }
+  },
+  "rejected": {
+    "duplicated_source_or_prompt": 352
+  },
+  "sources": {
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00001-of-00804.parquet": {
+      "bytes": 469940694,
+      "corpus": "peoples",
+      "sha256": "56bbcbde3eea0e481bc9cdb7a7a5390f4963e0b6cfac79074ca59b9215cb059c"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00035-of-00804.parquet": {
+      "bytes": 460381061,
+      "corpus": "peoples",
+      "sha256": "600a942c07c3066b157ec262db3c5d640022994fae72cc1ddda73183a8e293bf"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00340-of-00804.parquet": {
+      "bytes": 566709655,
+      "corpus": "peoples",
+      "sha256": "8698008a0f77d59c763008fe01ace78178503539f482158b5a96df81de913754"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00427-of-00804.parquet": {
+      "bytes": 533271312,
+      "corpus": "peoples",
+      "sha256": "bc9ad849c10e63f94adf4ac3edd144a3401e6a14cb0b26f71c718628eb02741e"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00524-of-00804.parquet": {
+      "bytes": 491620516,
+      "corpus": "peoples",
+      "sha256": "4841d37a185dafd8e296ebde6e9d6ba11e5952b076632bf6a55ffe7ae13ddddc"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00554-of-00804.parquet": {
+      "bytes": 459678150,
+      "corpus": "peoples",
+      "sha256": "1d9b7253197bc73f29c95b29653c5e68533a192192e68da8e5dec1719a8d2b59"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00582-of-00804.parquet": {
+      "bytes": 503017953,
+      "corpus": "peoples",
+      "sha256": "8b759c3ee98c5c8ed6e1386b01846b1c69fe544b047ff4ba2ee236b7a98815cf"
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00634-of-00804.parquet": {
+      "bytes": 544643499,
+      "corpus": "peoples",
+      "sha256": "e8e6a4ece107557ce0944ea7f3dba9c36a482317a3c36c6cce60e8baf08263e5"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00001-of-00042.parquet": {
+      "bytes": 288716572,
+      "corpus": "ami-ihm",
+      "sha256": "3726c7b40d0a2e085be79a12a8234ebfb902a7f2972e2a01bc04187fedf0a1b8"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00009-of-00042.parquet": {
+      "bytes": 290357392,
+      "corpus": "ami-ihm",
+      "sha256": "5ecdbc70cc777a54d0bbdfb50114e6d4ea2edc9701ce105d25493cbdba50e208"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00021-of-00042.parquet": {
+      "bytes": 406467943,
+      "corpus": "ami-ihm",
+      "sha256": "55c1b1bf3adb54178705035a77033137c9ac4c9be51f2190e08bd9ea0c09c10e"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00022-of-00042.parquet": {
+      "bytes": 376833644,
+      "corpus": "ami-ihm",
+      "sha256": "ff72d3703cc2612b63d785c83315199e773db440d4c635300b52a543828a45b9"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00025-of-00042.parquet": {
+      "bytes": 408293955,
+      "corpus": "ami-ihm",
+      "sha256": "2a9ff050e8c6e658f2e3a9bbc1fe83ad395da6f17434848a7d9e905bf5b1a369"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00041-of-00042.parquet": {
+      "bytes": 205282655,
+      "corpus": "ami-ihm",
+      "sha256": "406f26ea66393028b9f97f3af5c0e25ef59beda5ea4a4aaa6afbe70a7530b4ff"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00005-of-00027.parquet": {
+      "bytes": 435533979,
+      "corpus": "ami-sdm",
+      "sha256": "29265c0cc123e106ae8c0237eb47608244988922b7bb0f9a277e070fd775ee34"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00006-of-00027.parquet": {
+      "bytes": 407731629,
+      "corpus": "ami-sdm",
+      "sha256": "908ffc70e60bd30a283141df950f5ce80f4a11931f3b9e3f4b75ca0a7658b831"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00012-of-00027.parquet": {
+      "bytes": 504693404,
+      "corpus": "ami-sdm",
+      "sha256": "58aef986f83dd5e6239042cb2d1c22e2bfcf17235d0287fbb28f96c1ac045bd4"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00015-of-00027.parquet": {
+      "bytes": 496215786,
+      "corpus": "ami-sdm",
+      "sha256": "a4c459ea964b9e19cb5146cf21756b942241eb06bc189e67c2feaa706de774f1"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00021-of-00027.parquet": {
+      "bytes": 289756960,
+      "corpus": "ami-sdm",
+      "sha256": "524981139dff54b62efeea87bb9a0645b1d6a7e75d94c4a73157a7170fbfc104"
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00023-of-00027.parquet": {
+      "bytes": 365576226,
+      "corpus": "ami-sdm",
+      "sha256": "3e3152da85f9ee7eac3316c49971d03a8707619c412ea1c16ce8cfbb7e7b0576"
+    },
+    "facebook/voxpopuli@42f01879c780b4a2e90ec0b4f616c2ece526e4f1:en/train-00007-of-00030.parquet": {
+      "bytes": 3204195459,
+      "corpus": "voxpopuli",
+      "sha256": "fba330a4502bb99e702d7a9276474c5c567b9a3a1400d4142d97994fda27a19f"
+    },
+    "facebook/voxpopuli@42f01879c780b4a2e90ec0b4f616c2ece526e4f1:en/train-00028-of-00030.parquet": {
+      "bytes": 3221536177,
+      "corpus": "voxpopuli",
+      "sha256": "bd62af00ab515accf39030d32ef515267c5a6054bf4652acf0c15175d3039448"
+    }
+  },
+  "source_bytes": 14930454621,
+  "licences": {
+    "ami": {
+      "attribution": "AMI Meeting Corpus, Carletta et al., 2005, https://groups.inf.ed.ac.uk/ami/corpus/, from https://huggingface.co/datasets/edinburghcstr/ami and https://huggingface.co/datasets/diarizers-community/ami under CC BY 4.0. Changes: train segments selected and rewritten as 16-bit PCM WAV, and stretches of the Mix-Headset and Array1-01 meeting recordings cut between silences, with the segments' transcripts joined in order of their start.",
+      "licence": "CC-BY-4.0",
+      "sources": [
+        "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab",
+        "diarizers-community/ami@8cdaae2eaf968f3b000b6eb1204ab9b8db006ed0"
+      ],
+      "text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "peoples": {
+      "attribution": "The People's Speech, Galvez et al., 2021, https://arxiv.org/abs/2111.09344, `clean` (CC BY) subset, from https://huggingface.co/datasets/MLCommons/peoples_speech. Changes: train utterances selected and FLAC decoded to 16-bit PCM WAV; transcripts unchanged.",
+      "licence": "CC-BY (2.0 to 4.0 by recording)",
+      "sources": [
+        "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272"
+      ],
+      "text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "voxpopuli": {
+      "attribution": "VoxPopuli, Wang et al., 2021, https://github.com/facebookresearch/voxpopuli, from https://huggingface.co/datasets/facebook/voxpopuli and the corpus's own release of session recordings; data under CC0, see also the European Parliament's legal notice, https://www.europarl.europa.eu/legal-notice/en/. Changes: English train segments selected and rewritten as 16-bit PCM WAV, and consecutive segments of one speech cut whole from the session recording with their transcripts joined.",
+      "licence": "CC0-1.0",
+      "sources": [
+        "facebook/voxpopuli@42f01879c780b4a2e90ec0b4f616c2ece526e4f1"
+      ],
+      "text": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "shards": {
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00001-of-00804.parquet": {
+      "total": 1868,
+      "candidate": 1819,
+      "short_prompt": 7,
+      "disallowed_word_run": 7,
+      "duration": 16,
+      "prior_clip": 18,
+      "known_prompt": 1
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00035-of-00804.parquet": {
+      "total": 1868,
+      "candidate": 1832,
+      "duration": 16,
+      "short_prompt": 4,
+      "prior_clip": 12,
+      "disallowed_word_run": 4
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00340-of-00804.parquet": {
+      "total": 1867,
+      "candidate": 1827,
+      "disallowed_word_run": 8,
+      "short_prompt": 2,
+      "duration": 6,
+      "prior_clip": 24
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00427-of-00804.parquet": {
+      "total": 1867,
+      "candidate": 1779,
+      "duration": 27,
+      "short_prompt": 12,
+      "known_prompt": 2,
+      "disallowed_word_run": 4,
+      "prior_clip": 43
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00524-of-00804.parquet": {
+      "total": 1867,
+      "candidate": 1802,
+      "disallowed_word_run": 3,
+      "duration": 8,
+      "short_prompt": 5,
+      "known_prompt": 1,
+      "prior_clip": 48
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00554-of-00804.parquet": {
+      "total": 1867,
+      "candidate": 1789,
+      "short_prompt": 5,
+      "duration": 12,
+      "disallowed_word_run": 4,
+      "prior_clip": 57
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00582-of-00804.parquet": {
+      "total": 1867,
+      "candidate": 1787,
+      "short_prompt": 13,
+      "duration": 13,
+      "disallowed_word_run": 7,
+      "prior_clip": 46,
+      "known_prompt": 1
+    },
+    "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/train-00634-of-00804.parquet": {
+      "total": 1867,
+      "candidate": 1851,
+      "prior_clip": 12,
+      "disallowed_word_run": 4
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00001-of-00042.parquet": {
+      "total": 2584,
+      "short_prompt": 902,
+      "candidate": 597,
+      "known_prompt": 29,
+      "duration": 185,
+      "prior_clip": 16,
+      "disallowed_word_run": 3,
+      "held_or_long_group": 852
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00009-of-00042.parquet": {
+      "total": 2584,
+      "held_or_long_group": 764,
+      "short_prompt": 1183,
+      "candidate": 520,
+      "duration": 86,
+      "known_prompt": 2,
+      "disallowed_word_run": 1,
+      "prior_clip": 28
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00021-of-00042.parquet": {
+      "total": 2583,
+      "candidate": 512,
+      "short_prompt": 1205,
+      "duration": 104,
+      "disallowed_word_run": 5,
+      "known_prompt": 3,
+      "held_or_long_group": 754
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00022-of-00042.parquet": {
+      "total": 2583,
+      "short_prompt": 1179,
+      "candidate": 998,
+      "duration": 312,
+      "known_prompt": 53,
+      "prior_clip": 38,
+      "disallowed_word_run": 3
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00025-of-00042.parquet": {
+      "total": 2583,
+      "candidate": 688,
+      "short_prompt": 1083,
+      "duration": 260,
+      "disallowed_word_run": 1,
+      "known_prompt": 19,
+      "prior_clip": 40,
+      "held_or_long_group": 492
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00041-of-00042.parquet": {
+      "total": 2583,
+      "held_or_long_group": 141,
+      "short_prompt": 1140,
+      "duration": 501,
+      "candidate": 703,
+      "disallowed_word_run": 1,
+      "known_prompt": 45,
+      "prior_clip": 52
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00005-of-00027.parquet": {
+      "total": 3975,
+      "short_prompt": 1711,
+      "candidate": 1254,
+      "duration": 301,
+      "disallowed_word_run": 3,
+      "prior_clip": 49,
+      "known_prompt": 52,
+      "held_or_long_group": 605
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00006-of-00027.parquet": {
+      "total": 3975,
+      "held_or_long_group": 869,
+      "short_prompt": 1827,
+      "duration": 229,
+      "candidate": 978,
+      "disallowed_word_run": 1,
+      "known_prompt": 65,
+      "prior_clip": 6
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00012-of-00027.parquet": {
+      "total": 3975,
+      "known_prompt": 102,
+      "candidate": 1377,
+      "short_prompt": 1900,
+      "duration": 381,
+      "disallowed_word_run": 8,
+      "prior_clip": 48,
+      "held_or_long_group": 159
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00015-of-00027.parquet": {
+      "total": 3975,
+      "short_prompt": 1997,
+      "candidate": 998,
+      "duration": 264,
+      "known_prompt": 15,
+      "held_or_long_group": 665,
+      "prior_clip": 36
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00021-of-00027.parquet": {
+      "total": 3974,
+      "candidate": 1185,
+      "short_prompt": 2125,
+      "duration": 560,
+      "known_prompt": 65,
+      "prior_clip": 39
+    },
+    "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:sdm/train-00023-of-00027.parquet": {
+      "total": 3974,
+      "candidate": 1535,
+      "short_prompt": 1659,
+      "duration": 655,
+      "known_prompt": 71,
+      "disallowed_word_run": 7,
+      "prior_clip": 47
+    },
+    "facebook/voxpopuli@42f01879c780b4a2e90ec0b4f616c2ece526e4f1:en/train-00007-of-00030.parquet": {
+      "total": 6083,
+      "candidate": 4136,
+      "duration": 524,
+      "held_or_long_group": 775,
+      "short_prompt": 225,
+      "disallowed_word_run": 10,
+      "known_prompt": 1,
+      "prior_clip": 412
+    },
+    "facebook/voxpopuli@42f01879c780b4a2e90ec0b4f616c2ece526e4f1:en/train-00028-of-00030.parquet": {
+      "total": 6082,
+      "candidate": 4485,
+      "duration": 544,
+      "short_prompt": 217,
+      "held_or_long_group": 775,
+      "disallowed_word_run": 16,
+      "known_prompt": 4,
+      "prior_clip": 41
+    }
+  },
+  "changes": "Selected further 2 to 20 second English train segments, no concatenation. Converted to mono PCM16 WAV. Provider labels unchanged.",
+  "manifest_sha256": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+  "mask_sha256": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+  "scope": "W11 training inventory only. All shards are from provider train partitions. No qualification seed, selected test rows or WER. Not an independent-speaker set.",
+  "selection": "Full W5-pinned shards, SHA-256 order with prefix w11-shards:. Prior W5 segments and long groups excluded. W7 text guard, duration 2 to 20 seconds, at least four written words. Deal by speaker or recording, cap 5000 per channel after duplicate checks. No transcript changes.",
+  "separation": {
+    "training_clips": 19018,
+    "distinct_sources": 19018,
+    "distinct_folded_prompts": 19018,
+    "prior_audio_overlap": 0,
+    "prior_folded_prompt_overlap": 0,
+    "held_id_or_audio_overlap": 0,
+    "held_rows": 3546,
+    "screen_speaker_or_recording_overlap": 0,
+    "earlier_pool_speakers_shared": 399,
+    "earlier_pool_recordings_shared": 918,
+    "training_union_checked": 95756,
+    "training_union_distinct_audio": 95756
+  }
+}
