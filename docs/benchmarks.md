@@ -2403,3 +2403,34 @@ for the missed 0.5-point benefit. All fused rows use Python search, not a native
   of Granite's four continuations at each pause scored 5.067%, or 5.009% with 16. Neither
   reached the 4.90% threshold for training a smaller selector. No distillation or disjoint
   confirmation follows from this diagnostic.
+
+## AgentBench W10: decoder transfer checks — 2026-12-20
+
+**No new confirmation.** Choosing a decoder on two groups of `dev` speakers and scoring it
+on the third gave 3.15% leaderboard WER and 392 of 440 entities over the three rotations.
+None of the 16 settings reached the screen's 397 entities. The groups check selection on
+`dev`, not generalization beyond a set used in the design. `sealed` stayed closed.
+[Record](../benchmarks/results/20261220-agentbench-w10-transfer.json) ·
+[Decoder controls](#agentbench-w10-spelling-and-decoder-alternatives--2026-12-20) ·
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+- **Spelling.** The same penalty improved recovery in nine of ten runs and tied in one,
+  losing no entity. Those 25 gains were only five distinct entities. Voting among the five
+  runs whose weights make up V10 got 385 entities; averaging their frame probabilities got
+  374. The mean of their weights got 391.
+- **Technical context.** A second 4-gram trained on the 27,009 public W2 documents added
+  44,239,286 bytes. With the switched model, both language models and the spelling list that
+  makes 973,280,335 bytes. Letting recent words set the mixture on ordinary speech improved
+  only one technical cohort by at least 0.4 points against stock with the original 4-gram.
+  Two of eight were below 5%, and one new forbidden form appeared.
+- **Combined decoder.** The 16 arms vary the mean (four runs or five), language model
+  (mixture or original), spelling penalty (single or double) and use of the stock head's
+  acoustic evidence. The fewest errors on all `dev` rows were 341 of 11,072 words (3.08%),
+  with 392 entities; the most entities were 393. These are selected results on open rows.
+- **Learned selectors.** Small classifiers chose among eight acoustic continuations at each
+  pause. On general speech the selector trained on 4,699 public clips removed 54 errors on
+  1,301 held-out training clips. On the December reference it removed 50 but added 51,
+  raising macro U-WER from 5.403% to 5.416%. A selector trained on 7,468 generated dictations
+  reduced misses from 771 to 681 on 2,361 other generated clips. On real `dev` speech it
+  recovered 382 entities, against 386 for the first choice at each pause and 391 without
+  committing at pauses.

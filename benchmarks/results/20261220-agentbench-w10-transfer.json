@@ -1,0 +1,1407 @@
+{
+  "scope": "Open-only follow-on to the W10 decoder screen. No new confirmation or product timing. Each decision used dev, the general regression reference or disjoint public training data, not the technical cohorts.",
+  "protocol": "research/prereg/agentbench-w10.md",
+  "decoding_record": "benchmarks/results/20261220-agentbench-w10-decoding.json",
+  "decoding_record_sha256": "bbc27835402cde49aee1c57d46fc3b4bc7a63a72d2099c60dbc03893261a6af9",
+  "shipping_model_changed": false,
+  "sealed_opened": false,
+  "spelling_transfer": {
+    "method": "Beam 16, tokens-routes.npz at 0.3/1/1.5, with and without beam.py decode --spelling on dev. Each comparison is paired. agreement is a histogram of net gains across those ten arms for each entity ever changed. Their dependence matters: a gain in several of them can be the same entity. Also test a strict-majority aligned word vote and a frame posterior mean of the five individual W10 runs, before treating further means as promising. Require a teacher at >=397 recovered and <=3.18 WER. any_of_... counts recovery by at least one path using hindsight.",
+    "members": [
+      "x1k8b",
+      "x1k8c",
+      "x1k8d",
+      "x1k8w90",
+      "x1k8w97"
+    ],
+    "models": {
+      "mean-x1k8bcd": {
+        "control": {
+          "recovered": 386,
+          "wer": {
+            "percent": 3.4,
+            "wer": 0.03404985549132948,
+            "ins": 53,
+            "del": 37,
+            "sub": 287,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 389,
+          "wer": {
+            "percent": 3.33,
+            "wer": 0.033327312138728325,
+            "ins": 53,
+            "del": 35,
+            "sub": 281,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 3,
+        "lost": 0
+      },
+      "mean-x1k8bcdw90": {
+        "control": {
+          "recovered": 389,
+          "wer": {
+            "percent": 3.26,
+            "wer": 0.03260476878612717,
+            "ins": 51,
+            "del": 33,
+            "sub": 277,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 392,
+          "wer": {
+            "percent": 3.21,
+            "wer": 0.0320628612716763,
+            "ins": 51,
+            "del": 31,
+            "sub": 273,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 3,
+        "lost": 0
+      },
+      "mean-x1k8cd": {
+        "control": {
+          "recovered": 385,
+          "wer": {
+            "percent": 3.43,
+            "wer": 0.034320809248554913,
+            "ins": 54,
+            "del": 38,
+            "sub": 288,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 388,
+          "wer": {
+            "percent": 3.39,
+            "wer": 0.03386921965317919,
+            "ins": 54,
+            "del": 37,
+            "sub": 284,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 3,
+        "lost": 0
+      },
+      "x1k8b": {
+        "control": {
+          "recovered": 376,
+          "wer": {
+            "percent": 3.59,
+            "wer": 0.03585621387283237,
+            "ins": 56,
+            "del": 38,
+            "sub": 303,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 378,
+          "wer": {
+            "percent": 3.5,
+            "wer": 0.03504335260115607,
+            "ins": 56,
+            "del": 35,
+            "sub": 297,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 2,
+        "lost": 0
+      },
+      "x1k8c": {
+        "control": {
+          "recovered": 384,
+          "wer": {
+            "percent": 3.59,
+            "wer": 0.03585621387283237,
+            "ins": 55,
+            "del": 40,
+            "sub": 302,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 386,
+          "wer": {
+            "percent": 3.5,
+            "wer": 0.03504335260115607,
+            "ins": 55,
+            "del": 38,
+            "sub": 295,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 2,
+        "lost": 0
+      },
+      "x1k8d": {
+        "control": {
+          "recovered": 381,
+          "wer": {
+            "percent": 3.44,
+            "wer": 0.034411127167630055,
+            "ins": 51,
+            "del": 42,
+            "sub": 288,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 382,
+          "wer": {
+            "percent": 3.4,
+            "wer": 0.03404985549132948,
+            "ins": 51,
+            "del": 41,
+            "sub": 285,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 1,
+        "lost": 0
+      },
+      "x1k8w10": {
+        "control": {
+          "recovered": 380,
+          "wer": {
+            "percent": 3.61,
+            "wer": 0.036127167630057806,
+            "ins": 54,
+            "del": 42,
+            "sub": 304,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 382,
+          "wer": {
+            "percent": 3.54,
+            "wer": 0.03540462427745665,
+            "ins": 55,
+            "del": 38,
+            "sub": 299,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 2,
+        "lost": 0
+      },
+      "x1k8w90": {
+        "control": {
+          "recovered": 383,
+          "wer": {
+            "percent": 3.5,
+            "wer": 0.03504335260115607,
+            "ins": 58,
+            "del": 33,
+            "sub": 297,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 388,
+          "wer": {
+            "percent": 3.43,
+            "wer": 0.034320809248554913,
+            "ins": 58,
+            "del": 31,
+            "sub": 291,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 5,
+        "lost": 0
+      },
+      "x1k8w97": {
+        "control": {
+          "recovered": 385,
+          "wer": {
+            "percent": 3.6,
+            "wer": 0.03603684971098266,
+            "ins": 66,
+            "del": 37,
+            "sub": 296,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 385,
+          "wer": {
+            "percent": 3.59,
+            "wer": 0.035946531791907516,
+            "ins": 67,
+            "del": 36,
+            "sub": 295,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 0,
+        "lost": 0
+      },
+      "mean-x1k8bcdw90w97": {
+        "control": {
+          "recovered": 387,
+          "wer": {
+            "percent": 3.36,
+            "wer": 0.03359826589595376,
+            "ins": 53,
+            "del": 34,
+            "sub": 285,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "spelling": {
+          "recovered": 391,
+          "wer": {
+            "percent": 3.28,
+            "wer": 0.03278540462427745,
+            "ins": 53,
+            "del": 31,
+            "sub": 279,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "gained": 4,
+        "lost": 0
+      }
+    },
+    "any_of_five": 402,
+    "any_of_all": 403,
+    "agreement": {
+      "8": 1,
+      "7": 2,
+      "2": 1,
+      "1": 1
+    },
+    "word_vote": {
+      "recovered": 385,
+      "wer": {
+        "percent": 3.3,
+        "wer": 0.032966040462427744,
+        "ins": 54,
+        "del": 34,
+        "sub": 277,
+        "reference_words": 11072,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      }
+    },
+    "posterior_mean": {
+      "recovered": 374,
+      "wer": {
+        "percent": 3.65,
+        "wer": 0.03648843930635838,
+        "ins": 53,
+        "del": 63,
+        "sub": 288,
+        "reference_words": 11072,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      }
+    }
+  },
+  "general_selector": {
+    "method": "Stock float top 24, 4-gram settings 0.2/0/1.5, beam 16, eight proposals on each two-frame blank run of posterior at least 0.9 and at least 25 frames since the last commitment. W6 general replay clips: project the cached last states through the frozen head. Hold out the speakers at remainder zero of the first sha256 byte of voiceour-ctc-ranker: plus speaker id modulo 5. Train histogram gradient boosted trees on the rest, one on the change in normalized word edits clipped to [-3,3] (saved) and one on the sign of non-ties (preference). Compare LM gains, n-best posterior agreement, token, length, word boundary, capitalization, independent spelling and documentation frequency features. No test references, token strings or corpus identity as features. Choose a scorer and threshold on held speakers by fewest errors then changes. Seek <=5.25 macro with no new multiword deletion against native Granite on the general screen. none is the fixed first-pass control.",
+    "sklearn": "1.8.0",
+    "params": {
+      "max_iter": 80,
+      "max_leaf_nodes": 12,
+      "learning_rate": 0.075,
+      "min_samples_leaf": 48,
+      "l2_regularization": 3.0,
+      "random_state": 42,
+      "early_stopping": false
+    },
+    "training_manifest": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+    "train_clips": 4699,
+    "validation_clips": 1301,
+    "train_labels": {
+      "1": 2480,
+      "-1": 49222,
+      "0": 5108,
+      "-2": 2423,
+      "2": 228,
+      "-3": 87,
+      "-4": 6,
+      "3": 6
+    },
+    "selection": {
+      "none": [
+        {
+          "threshold": 0.0,
+          "edits": 1450,
+          "changed": 0
+        }
+      ],
+      "saved": [
+        {
+          "threshold": -0.1,
+          "edits": 1409,
+          "changed": 196
+        },
+        {
+          "threshold": -0.05,
+          "edits": 1412,
+          "changed": 152
+        },
+        {
+          "threshold": 0.0,
+          "edits": 1423,
+          "changed": 110
+        },
+        {
+          "threshold": 0.05,
+          "edits": 1430,
+          "changed": 64
+        },
+        {
+          "threshold": 0.1,
+          "edits": 1436,
+          "changed": 33
+        },
+        {
+          "threshold": 0.2,
+          "edits": 1444,
+          "changed": 12
+        },
+        {
+          "threshold": 0.3,
+          "edits": 1450,
+          "changed": 3
+        }
+      ],
+      "preference": [
+        {
+          "threshold": -0.1,
+          "edits": 1404,
+          "changed": 207
+        },
+        {
+          "threshold": -0.05,
+          "edits": 1405,
+          "changed": 178
+        },
+        {
+          "threshold": 0.0,
+          "edits": 1396,
+          "changed": 151
+        },
+        {
+          "threshold": 0.05,
+          "edits": 1412,
+          "changed": 115
+        },
+        {
+          "threshold": 0.1,
+          "edits": 1418,
+          "changed": 79
+        },
+        {
+          "threshold": 0.2,
+          "edits": 1439,
+          "changed": 29
+        },
+        {
+          "threshold": 0.3,
+          "edits": 1446,
+          "changed": 13
+        }
+      ]
+    },
+    "choice": [
+      "preference",
+      0.0
+    ],
+    "general": {
+      "saved": {
+        "macro_uwer": 0.05440086112266223,
+        "split_uwer": {
+          "ami": 0.0681551116333725,
+          "common-voice": 0.06599254922831294,
+          "earnings22": 0.08839127872716558,
+          "fleurs": 0.04089301503094606,
+          "gigaspeech": 0.1055359246171967,
+          "ls-clean": 0.008049369466058493,
+          "ls-other": 0.026127527216174184,
+          "spgispeech": 0.028299938029332783,
+          "voxpopuli": 0.05816303615540085
+        },
+        "new_multiword_deletions": 6,
+        "improved": 62,
+        "hurt": 71,
+        "removed": 70,
+        "added": 75
+      },
+      "preference": {
+        "macro_uwer": 0.054164241155025744,
+        "split_uwer": {
+          "ami": 0.0681551116333725,
+          "common-voice": 0.06492815327301757,
+          "earnings22": 0.08809664113140837,
+          "fleurs": 0.04155614500442087,
+          "gigaspeech": 0.10412249705535924,
+          "ls-clean": 0.007512744834987926,
+          "ls-other": 0.024883359253499222,
+          "spgispeech": 0.028713075810782897,
+          "voxpopuli": 0.059510442398383115
+        },
+        "new_multiword_deletions": 4,
+        "improved": 45,
+        "hurt": 41,
+        "removed": 50,
+        "added": 51
+      },
+      "none": {
+        "macro_uwer": 0.054029705015715475,
+        "split_uwer": {
+          "ami": 0.06698002350176263,
+          "common-voice": 0.06492815327301757,
+          "earnings22": 0.08721272834413671,
+          "fleurs": 0.042440318302387266,
+          "gigaspeech": 0.10412249705535924,
+          "ls-clean": 0.007512744834987926,
+          "ls-other": 0.024883359253499222,
+          "spgispeech": 0.02912621359223301,
+          "voxpopuli": 0.05906130698405569
+        },
+        "new_multiword_deletions": 2,
+        "improved": 0,
+        "hurt": 0,
+        "removed": 0,
+        "added": 0
+      }
+    }
+  },
+  "synthetic_selector": {
+    "method": "V10 on W7 generated dictation outside the training mix (focus1, focus2, focus3a, focus3b and wshort3n, one of clean or noisy by the low bit of the first sha256 byte of the script id). Frozen half-precision inputs to block 8 and float upper blocks. Use the spelling decoder at 0.3/1/1.5, eight proposals within nine nats at two blank frames above 0.99 at least 25 frames apart. Add counts of marks, letters and digits to the general selector features. Hold out voices by the same five-way rule with the prefix voice-split-v1:. Minimize word errors plus three times missed entities on held voices, classifier on signs weighted by absolute change or regression on change, magnitudes capped at five. Compare with full unsegmented beam on dev. Require 397/440 at <=363 errors and a gain on at least two of the three dev speaker folds.",
+    "params": {
+      "max_iter": 100,
+      "learning_rate": 0.075,
+      "max_leaf_nodes": 16,
+      "min_samples_leaf": 50,
+      "l2_regularization": 3.0,
+      "random_state": 42,
+      "early_stopping": false
+    },
+    "train_clips": 7468,
+    "validation_clips": 2361,
+    "training_data": "610406e4d4dd7c80a717c764637af70b794cefe1ad9d43343ec934a9f44fff57",
+    "validation_fields": [
+      "objective",
+      "missed",
+      "changed",
+      "model",
+      "threshold",
+      "errors"
+    ],
+    "validation": [
+      [
+        4160,
+        771,
+        0,
+        "first",
+        0.0,
+        1847
+      ],
+      [
+        3563,
+        689,
+        708,
+        "preference",
+        -0.1,
+        1496
+      ],
+      [
+        3541,
+        687,
+        670,
+        "preference",
+        -0.05,
+        1480
+      ],
+      [
+        3510,
+        681,
+        642,
+        "preference",
+        0.0,
+        1467
+      ],
+      [
+        3520,
+        684,
+        610,
+        "preference",
+        0.05,
+        1468
+      ],
+      [
+        3519,
+        683,
+        585,
+        "preference",
+        0.1,
+        1470
+      ],
+      [
+        3549,
+        688,
+        514,
+        "preference",
+        0.2,
+        1485
+      ],
+      [
+        3594,
+        697,
+        459,
+        "preference",
+        0.3,
+        1503
+      ],
+      [
+        3601,
+        695,
+        592,
+        "saved",
+        -0.1,
+        1516
+      ],
+      [
+        3633,
+        701,
+        570,
+        "saved",
+        -0.05,
+        1530
+      ],
+      [
+        3631,
+        701,
+        548,
+        "saved",
+        0.0,
+        1528
+      ],
+      [
+        3645,
+        705,
+        525,
+        "saved",
+        0.05,
+        1530
+      ],
+      [
+        3662,
+        708,
+        483,
+        "saved",
+        0.1,
+        1538
+      ],
+      [
+        3685,
+        713,
+        437,
+        "saved",
+        0.2,
+        1546
+      ],
+      [
+        3729,
+        721,
+        389,
+        "saved",
+        0.3,
+        1566
+      ]
+    ],
+    "choice": [
+      3510,
+      681,
+      642,
+      "preference",
+      0.0,
+      1467
+    ],
+    "dev": {
+      "full": {
+        "wer": {
+          "percent": 3.28,
+          "wer": 0.03278540462427745,
+          "ins": 53,
+          "del": 31,
+          "sub": 279,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 391,
+        "fold_gain": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first": {
+        "wer": {
+          "percent": 3.36,
+          "wer": 0.03359826589595376,
+          "ins": 56,
+          "del": 33,
+          "sub": 283,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 386,
+        "fold_gain": [
+          -2,
+          -1,
+          -2
+        ]
+      },
+      "preference": {
+        "wer": {
+          "percent": 3.82,
+          "wer": 0.038204479768786125,
+          "ins": 57,
+          "del": 42,
+          "sub": 324,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 382,
+        "fold_gain": [
+          -2,
+          -3,
+          -4
+        ]
+      },
+      "saved": {
+        "wer": {
+          "percent": 3.65,
+          "wer": 0.03648843930635838,
+          "ins": 61,
+          "del": 42,
+          "sub": 301,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "recovered": 385,
+        "fold_gain": [
+          -1,
+          -1,
+          -4
+        ]
+      }
+    }
+  },
+  "documentation": {
+    "method": "Use FL of the decoding record. Replace only the stock LM with a token-level mixture of routes and a model of W2 documentation. The adaptive arm has prior odds of docs to routes 1:9 and discounts past evidence by 0.9 per token. Clip each log likelihood ratio at +/-4 nats and the accumulated evidence at +/-8. Equal uses a static 50/50 mixture. Primary adaptive. Require rendered U-WER <5% on each technical cohort, or for partial progress a 0.4 point benefit on five relative to FL with <=0.10 point general regression and no new forbidden form vs B. dev_diagnostic applies the same mixtures on the V10 path separately.",
+    "combined_bytes": 973280335,
+    "model": {
+      "source": "W2 documentation, retain all source licences and provenance. Local probe only. No redistribution.",
+      "licences": "benchmarks/data/agentbench/w2/prior/licences",
+      "provenance": "benchmarks/data/agentbench/w2/prior/provenance.json",
+      "provenance_sha256": "5c3e35e5a96d319fb896e1d7d63aa90d59244e5812ca1a314dda49e34e475498",
+      "method": "Remove code blocks and markup as in prior.py. Keep prose and inline terms of 4+ words, guard against sharing evaluation text as in beam.py. Lowercase inner capitals. Split CamelCase and spell out 2-5 uppercase letters for half the source files, by digest. Count 4-grams; choose first cutoffs of 1233/1345/1468 fitting the remaining bytes.",
+      "size": 44239286,
+      "sha256": "a0abf361abeb4fbbb74ea8b665aee8b35b7afc8a4b8dc9099d1d8fec27ce4f87",
+      "counts": {
+        "lines": 753354,
+        "tokens": 30474491
+      },
+      "table": {
+        "order": 4,
+        "vocab": 16384,
+        "bos": 4,
+        "eos": 3,
+        "cutoffs": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "ngrams": [
+          16384,
+          771736,
+          1482046,
+          1556866
+        ],
+        "tokens": 30474491
+      }
+    },
+    "arms": {
+      "adaptive": {
+        "dev": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.28,
+              "wer": 0.03278540462427745,
+              "ins": 53,
+              "del": 31,
+              "sub": 279,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.37,
+              "wer": 0.13365225031728986,
+              "ins": 884,
+              "del": 35,
+              "sub": 450,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 39,
+          "recovered": 391,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 53
+          }
+        },
+        "general": {
+          "raw": {
+            "macro_uwer": 0.053911974265087995,
+            "split_uwer": {
+              "ami": 0.0681551116333725,
+              "common-voice": 0.06386375731772219,
+              "earnings22": 0.08839127872716558,
+              "fleurs": 0.04177718832891247,
+              "gigaspeech": 0.10341578327444052,
+              "jargon-tts": 0.06923076923076923,
+              "ls-clean": 0.008049369466058493,
+              "ls-other": 0.0255054432348367,
+              "spgispeech": 0.02788680024788267,
+              "voxpopuli": 0.05816303615540085
+            }
+          },
+          "rendered": {
+            "macro_uwer": 0.053911974265087995,
+            "split_uwer": {
+              "ami": 0.0681551116333725,
+              "common-voice": 0.06386375731772219,
+              "earnings22": 0.08839127872716558,
+              "fleurs": 0.04177718832891247,
+              "gigaspeech": 0.10341578327444052,
+              "jargon-tts": 0.06923076923076923,
+              "ls-clean": 0.008049369466058493,
+              "ls-other": 0.0255054432348367,
+              "spgispeech": 0.02788680024788267,
+              "voxpopuli": 0.05816303615540085
+            }
+          },
+          "raw_gate": {
+            "clusters": 911,
+            "decision": "reject",
+            "reasons": [
+              "DELETION_HAZARD",
+              "BENEFIT_POINT_MISS"
+            ],
+            "pooled_uwer_delta": -0.0017538461538461538,
+            "new_multiword_deletions": 6
+          }
+        },
+        "cohorts": {
+          "fresh": {
+            "raw_uwer": 0.06273764258555133,
+            "rendered_uwer": 0.06273764258555133,
+            "hits": 27,
+            "misses": 101,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "common": {
+            "raw_uwer": 0.06939430405134377,
+            "rendered_uwer": 0.06939430405134377,
+            "hits": 58,
+            "misses": 134,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "reserve": {
+            "raw_uwer": 0.07655502392344497,
+            "rendered_uwer": 0.07177033492822966,
+            "hits": 4,
+            "misses": 11,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "search": {
+            "raw_uwer": 0.04888888888888889,
+            "rendered_uwer": 0.04888888888888889,
+            "hits": 41,
+            "misses": 87,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "rescore": {
+            "raw_uwer": 0.045454545454545456,
+            "rendered_uwer": 0.045454545454545456,
+            "hits": 29,
+            "misses": 40,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "transfer": {
+            "raw_uwer": 0.05534351145038168,
+            "rendered_uwer": 0.05534351145038168,
+            "hits": 13,
+            "misses": 25,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "speakers": {
+            "raw_uwer": 0.09375,
+            "rendered_uwer": 0.09490740740740741,
+            "hits": 0,
+            "misses": 85,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "news": {
+            "raw_uwer": 0.05823863636363636,
+            "rendered_uwer": 0.05823863636363636,
+            "hits": 34,
+            "misses": 28,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "controls": {
+            "raw_uwer": 0.04220183486238532,
+            "rendered_uwer": 0.03853211009174312,
+            "hits": 11,
+            "misses": 21,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "syntax": {
+            "raw_uwer": 0.14823008849557523,
+            "rendered_uwer": 0.051991150442477874,
+            "hits": 5,
+            "misses": 31,
+            "new_forbidden": 1,
+            "forbidden": 24
+          }
+        },
+        "noise": {
+          "nonblank_raw": 1,
+          "new_raw": 0
+        },
+        "accents": {
+          "all": 0.13661593554162937,
+          "edacc": 0.20924574209245742,
+          "nchlt": 0.09411764705882353,
+          "slr70": 0.09701492537313433,
+          "slr83": 0.034924330616996506,
+          "speechocean762": 0.045454545454545456,
+          "vctk": 0.01596244131455399
+        }
+      },
+      "equal": {
+        "dev": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.28,
+              "wer": 0.03278540462427745,
+              "ins": 53,
+              "del": 31,
+              "sub": 279,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.37,
+              "wer": 0.13365225031728986,
+              "ins": 884,
+              "del": 35,
+              "sub": 450,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 39,
+          "recovered": 391,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 53
+          }
+        },
+        "general": {
+          "raw": {
+            "macro_uwer": 0.053737342619091764,
+            "split_uwer": {
+              "ami": 0.06639247943595769,
+              "common-voice": 0.06386375731772219,
+              "earnings22": 0.08839127872716558,
+              "fleurs": 0.04177718832891247,
+              "gigaspeech": 0.10341578327444052,
+              "jargon-tts": 0.06923076923076923,
+              "ls-clean": 0.008049369466058493,
+              "ls-other": 0.026127527216174184,
+              "spgispeech": 0.027680231357157612,
+              "voxpopuli": 0.05793846844823714
+            }
+          },
+          "rendered": {
+            "macro_uwer": 0.053737342619091764,
+            "split_uwer": {
+              "ami": 0.06639247943595769,
+              "common-voice": 0.06386375731772219,
+              "earnings22": 0.08839127872716558,
+              "fleurs": 0.04177718832891247,
+              "gigaspeech": 0.10341578327444052,
+              "jargon-tts": 0.06923076923076923,
+              "ls-clean": 0.008049369466058493,
+              "ls-other": 0.026127527216174184,
+              "spgispeech": 0.027680231357157612,
+              "voxpopuli": 0.05793846844823714
+            }
+          },
+          "raw_gate": {
+            "clusters": 911,
+            "decision": "reject",
+            "reasons": [
+              "DELETION_HAZARD",
+              "BENEFIT_POINT_MISS"
+            ],
+            "pooled_uwer_delta": -0.0018461538461538461,
+            "new_multiword_deletions": 4
+          }
+        },
+        "cohorts": {
+          "fresh": {
+            "raw_uwer": 0.06400506970849176,
+            "rendered_uwer": 0.06400506970849176,
+            "hits": 26,
+            "misses": 102,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "common": {
+            "raw_uwer": 0.06979542719614922,
+            "rendered_uwer": 0.06979542719614922,
+            "hits": 56,
+            "misses": 136,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "reserve": {
+            "raw_uwer": 0.07655502392344497,
+            "rendered_uwer": 0.07177033492822966,
+            "hits": 4,
+            "misses": 11,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "search": {
+            "raw_uwer": 0.05,
+            "rendered_uwer": 0.05,
+            "hits": 40,
+            "misses": 88,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "rescore": {
+            "raw_uwer": 0.044563279857397504,
+            "rendered_uwer": 0.044563279857397504,
+            "hits": 27,
+            "misses": 42,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "transfer": {
+            "raw_uwer": 0.05916030534351145,
+            "rendered_uwer": 0.05916030534351145,
+            "hits": 11,
+            "misses": 27,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "speakers": {
+            "raw_uwer": 0.09143518518518519,
+            "rendered_uwer": 0.09259259259259259,
+            "hits": 0,
+            "misses": 85,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "news": {
+            "raw_uwer": 0.05823863636363636,
+            "rendered_uwer": 0.05823863636363636,
+            "hits": 34,
+            "misses": 28,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "controls": {
+            "raw_uwer": 0.04220183486238532,
+            "rendered_uwer": 0.03853211009174312,
+            "hits": 10,
+            "misses": 22,
+            "new_forbidden": 0,
+            "forbidden": 0
+          },
+          "syntax": {
+            "raw_uwer": 0.14823008849557523,
+            "rendered_uwer": 0.051991150442477874,
+            "hits": 5,
+            "misses": 31,
+            "new_forbidden": 1,
+            "forbidden": 24
+          }
+        },
+        "noise": {
+          "nonblank_raw": 1,
+          "new_raw": 0
+        },
+        "accents": {
+          "all": 0.13643688451208594,
+          "edacc": 0.2095498783454988,
+          "nchlt": 0.09411764705882353,
+          "slr70": 0.08208955223880597,
+          "slr83": 0.034924330616996506,
+          "speechocean762": 0.05194805194805195,
+          "vctk": 0.015023474178403756
+        }
+      }
+    },
+    "dev_diagnostic": {
+      "adaptive": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.19,
+            "wer": 0.031882225433526014,
+            "ins": 54,
+            "del": 31,
+            "sub": 268,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.26,
+            "wer": 0.13257834618764033,
+            "ins": 884,
+            "del": 34,
+            "sub": 440,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 392,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 53
+        }
+      },
+      "equal": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.23,
+            "wer": 0.03233381502890174,
+            "ins": 56,
+            "del": 29,
+            "sub": 273,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.32,
+            "wer": 0.13316411207654008,
+            "ins": 888,
+            "del": 34,
+            "sub": 442,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 389,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 51
+        }
+      }
+    }
+  },
+  "combined": {
+    "method": "Development screen of W10 training and decoding choices. The first four exact runs (without x1k8w97) and all five; routes or adaptive documentation; standard or double spelling penalty; 0 or 15 percent of the stock log posterior difference clipped at +/-4 nats. V10 exploration setting 0.3/1/1.5 for all. Each of three speaker groups used the arm minimizing errors + 3 x missed entities on the other two, ties by grid order. The selected indices are zero-based. Require at least 397 recoveries at <=352 word errors on held speakers and a single arm meeting both on all development rows. The groups are a check on selection, not independent data.",
+    "parameters": [
+      "mean",
+      "lm",
+      "penalty_multiplier",
+      "stock_share"
+    ],
+    "arms": [
+      {
+        "params": [
+          "mean4",
+          "routes",
+          1,
+          0
+        ],
+        "errors": 355,
+        "recovered": 392
+      },
+      {
+        "params": [
+          "mean4",
+          "routes",
+          1,
+          0.15
+        ],
+        "errors": 348,
+        "recovered": 393
+      },
+      {
+        "params": [
+          "mean4",
+          "routes",
+          2,
+          0
+        ],
+        "errors": 354,
+        "recovered": 392
+      },
+      {
+        "params": [
+          "mean4",
+          "routes",
+          2,
+          0.15
+        ],
+        "errors": 346,
+        "recovered": 393
+      },
+      {
+        "params": [
+          "mean4",
+          "adaptive",
+          1,
+          0
+        ],
+        "errors": 356,
+        "recovered": 391
+      },
+      {
+        "params": [
+          "mean4",
+          "adaptive",
+          1,
+          0.15
+        ],
+        "errors": 343,
+        "recovered": 392
+      },
+      {
+        "params": [
+          "mean4",
+          "adaptive",
+          2,
+          0
+        ],
+        "errors": 357,
+        "recovered": 391
+      },
+      {
+        "params": [
+          "mean4",
+          "adaptive",
+          2,
+          0.15
+        ],
+        "errors": 341,
+        "recovered": 392
+      },
+      {
+        "params": [
+          "V10",
+          "routes",
+          1,
+          0
+        ],
+        "errors": 363,
+        "recovered": 391
+      },
+      {
+        "params": [
+          "V10",
+          "routes",
+          1,
+          0.15
+        ],
+        "errors": 357,
+        "recovered": 390
+      },
+      {
+        "params": [
+          "V10",
+          "routes",
+          2,
+          0
+        ],
+        "errors": 363,
+        "recovered": 391
+      },
+      {
+        "params": [
+          "V10",
+          "routes",
+          2,
+          0.15
+        ],
+        "errors": 357,
+        "recovered": 390
+      },
+      {
+        "params": [
+          "V10",
+          "adaptive",
+          1,
+          0
+        ],
+        "errors": 353,
+        "recovered": 392
+      },
+      {
+        "params": [
+          "V10",
+          "adaptive",
+          1,
+          0.15
+        ],
+        "errors": 348,
+        "recovered": 390
+      },
+      {
+        "params": [
+          "V10",
+          "adaptive",
+          2,
+          0
+        ],
+        "errors": 353,
+        "recovered": 392
+      },
+      {
+        "params": [
+          "V10",
+          "adaptive",
+          2,
+          0.15
+        ],
+        "errors": 348,
+        "recovered": 390
+      }
+    ],
+    "selected": [
+      3,
+      1,
+      7
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.15,
+          "wer": 0.03152095375722543,
+          "ins": 51,
+          "del": 31,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.25,
+          "wer": 0.1324807185394904,
+          "ins": 884,
+          "del": 37,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 392,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    }
+  }
+}
