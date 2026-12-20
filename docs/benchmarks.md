@@ -2900,3 +2900,27 @@ With the same labels, adding word risk lowered greedy U-WER by 0.024 and
 0.010 points respectively. At most three of nine corpora improved in any
 fused comparison with stock. These single-seed comparisons do not support
 increasing the training volume for either objective.
+
+## AgentBench W11: learning from competing paths — 2026-12-21
+
+**Reject both objectives.** A better choice between two transcripts did not
+give a better recognizer when all tokens competed.
+[Pair counts and open results](../benchmarks/results/20261221-agentbench-w11-preference.json) ·
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+On W6 replay speech with provider labels, 4,682 training clips yielded 3,594
+pairs. Another 1,294 clips from separate speaker or recording groups yielded
+959 check pairs. A clip could supply two pairs. The small heads changed only
+the input to the final projection. Each trained for six epochs on the same
+pairs and took 524,776 bytes.
+
+| Objective | Net edits saved on check pairs | General greedy U-WER | New deletions | Fused U-WER | New deletions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stock, no updates | 0 | 5.537% | 0 | 5.364% | 6 |
+| Prefer the lower-error path | 38 | 5.774% | 12 | 5.491% | 11 |
+| Minimize expected edits on the pair | 25 | 11.860% | 64 | 8.327% | 58 |
+
+General speech used the full 16,384-token projection. An additional diagnostic
+fit two weights on the check pairs and limited the resulting score changes to
+existing stock paths. With guard selection on other clusters it gave 5.442%
+and one new multiword deletion. No result justified a larger training run.
