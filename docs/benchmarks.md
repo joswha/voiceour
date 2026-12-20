@@ -827,6 +827,70 @@ The remaining 88 and 9 programme presenters are disjoint, as are the sessions, a
 and complete case-folded caption word sequences. This is not speaker verification. Programme
 spelling hints are for training review only; the development set receives none.
 
+### W11: paired supervision
+
+Use the [pilot commands](#measure-and-train), [W6 inputs](#w6-verbatim-recognizer)
+and a fresh output directory. Transcribe the same 6,000 training clips with each pinned
+challenger. Only audio goes to the recognizers. Run one accelerator job at a time.
+Run the Metal teachers on the Mac. For the CUDA pass below, use `fit_env` with both
+`torch` and `torchaudio` at 2.11.0 on Linux. Keep relative audio paths identical.
+
+```sh
+X=.build/agentbench/w11
+F=.build/agentbench/w6
+A="$F/train/pseudo-a30.jsonl"
+teachers() {
+  for arm in "${@:3}"; do
+    uv --no-config run --project bench --isolated --python 3.12 \
+      --with sherpa-onnx==2.0.4 --with transcribe-cpp==0.6.0 \
+      python bench/agentbench/challenger.py run --arm "$arm" --input "$1" --output "$2/$arm.jsonl"
+  done
+}
+teachers "$A" "$X/general" qwen3-asr-1.7b cohere-transcribe-2-nano parakeet-tdt-0.6b-v3
+ab mix sample --manifest "$D/pool/pool.jsonl" --ids "$A" --per-corpus 6000 --output "$X/even.jsonl"
+ab mix correct --pool "$X/even.jsonl" --decode "$F/pool.stock.jsonl" --output "$X/corrected.jsonl"
+ab distill --pseudo "$A" --corrected "$X/corrected.jsonl" --teachers "$X/general" --out "$X/labels"
+```
+
+Train against one label set at a time. Compare the original with `provider` (the W7
+correction, otherwise the original), `vote` (all three challengers agree on a complete
+edit against the original), and `supported` (at least two agree with the W7 correction).
+A missing vote cannot reduce the required support. Provider agreement on these clips
+is a label diagnostic, not independent evidence of transfer.
+
+For the technology pilot, the first 3,459 rows of the source training manifest are the
+first 24 talks. The teacher decodes predate the review; `conference.py` checks the
+unfiltered input digests and applies the pinned eligibility list **before** selection
+and scoring. The development run excludes one talk and the training prefix excludes
+three. Only the approved clips can supply a student target.
+
+```sh
+P="$D/w11/fosdem"
+C="$X/conference"
+head -n 3459 "$P/train.jsonl" > "$P/early.jsonl"
+for part in early dev; do
+  fit_env bench/agentbench/full.py decode --stock --manifest "$P/$part.jsonl" \
+    --output "$C/$part/stock.jsonl" --device cuda --batch 8
+  teachers "$P/$part.jsonl" "$C/$part" cohere-transcribe-2-nano parakeet-tdt-0.6b-v3
+done
+teachers "$P/dev.jsonl" "$C/dev" qwen3-asr-1.7b
+ab conference prepare "$C/early" "$C/pilot"
+$SAY synth --input "$C/pilot/scripts.jsonl" --field reference --reference reference \
+  --output "$D/w11/conference/tts" --manifest "$C/synthetic.jsonl" --rates 0.85,0.93,1.0,1.05 \
+  --shares libritts=6,vctk=7,kokoro=7 --exclude-voices "$F/train/bad-voices.json" --workers 5
+ab conference pair "$C/pilot/accepted.jsonl" "$C/synthetic.jsonl" "$C/pairs"
+ab conference compare "$C/dev" "$C/report.json" --run student "$STUDENT_DEV_DECODE"
+```
+
+Keep a training clip only when Cohere and Parakeet differ by at most 20% of the longer
+normalized word sequence, and each differs from stock by at most 30%. Require complete
+readings, plausible rate and length, and no W7 text overlap. Both peers must support a
+change to stock. The captions do not vote. Sample across presenters, drop an invalid
+pair together and use the same targets, in order, at each training size. Use only
+`eligible-dev.jsonl` for the student decode. Compare with Qwen on every usable reading
+and with the matching normalized words of the two peers where they agree. Neither
+comparison is a human reference. Do not select transcripts on the eight technical cohorts.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
