@@ -1,0 +1,215 @@
+{
+  "scope": "FOSDEM 2025, public technical speech. Counts from the offline verification pass. No ASR qualification or human reference labels. Programme presenters are not verified speaker identities.",
+  "shipping_model_changed": false,
+  "sealed_opened": false,
+  "source": "https://video.fosdem.org/2025/",
+  "recordings": 116,
+  "builder_sha256": "89ef8db18fa3c16468673c3cfd41dcc73018ddb0b9e3699f1c335e1bfa838a4b",
+  "eligibility_sha256": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b",
+  "provenance_sha256": "0765b19f76c4fe319e0a0fe977c877ed75655afa9a9ec65b6d8190ff398099a7",
+  "ffmpeg": "7.0.2-static",
+  "rights": "WebM LICENSE=CC BY; call explicitly includes recordings. Speaker manual says CC BY-SA; programme DC.Rights points to https://creativecommons.org/licenses/by-sa/2.0/be/. Internal research only; resolve conflicting notices before distribution.",
+  "labels": "FOSDEM Whisper tiny VTT (provisional); not human references. See FAQ.txt.",
+  "changes": "Opus downmixed and resampled; complete adjacent caption cues joined, whitespace collapsed. WebRTC VAD mode 2 on 30 ms frames; at least 45% speech. No diarization or speaker verification.",
+  "documents": {
+    "FAQ.txt": {
+      "sha256": "03ab6c10797319e26b134a6c291c74414f52ac93303028cd5ee1832bf59e4589",
+      "url": "https://video.fosdem.org/2025/FAQ.txt"
+    },
+    "archive.html": {
+      "sha256": "4af27ff736122d47f205cb9c0f6eda187b21e768159f5b69d52e6360cae86fab",
+      "url": "https://video.fosdem.org/2025/"
+    },
+    "call.html": {
+      "sha256": "211f7555f5c666c7d6a5223e6728d4e70da6638341d69a44c4c97c2664d45911",
+      "url": "https://archive.fosdem.org/2025/news/2024-11-03-call-for-presentations/"
+    },
+    "schedule.xml": {
+      "sha256": "958c70712f080ba4e55a35f9eb6bbec9e00c7e4482f7e2724d894ccc3cb45d94",
+      "url": "https://archive.fosdem.org/2025/schedule/xml"
+    },
+    "speaker.html": {
+      "sha256": "1af86e57fe837e9e9d02a219323363bb75f638ff38d07981e689afeba7e7bd67",
+      "url": "https://archive.fosdem.org/2025/manuals/program/speaker/"
+    }
+  },
+  "eligible": {
+    "dev": {
+      "talks": 9,
+      "speakers": 9,
+      "tracks": 9,
+      "source_s": 15334.3116875,
+      "source_bytes": 897409284,
+      "clips": 1563,
+      "audio_s": 10573.8,
+      "cues": 3401,
+      "excluded_cues": {
+        "long_cue": 16,
+        "opening_or_tail": 771,
+        "invalid_time": 1
+      },
+      "excluded_clips": {
+        "short": 12,
+        "implausible_word_rate": 3,
+        "low_speech": 8,
+        "repetitive": 4
+      }
+    },
+    "train": {
+      "talks": 88,
+      "speakers": 88,
+      "tracks": 32,
+      "source_s": 140129.72925,
+      "source_bytes": 8457362128,
+      "clips": 13143,
+      "audio_s": 94802.22,
+      "cues": 27850,
+      "excluded_cues": {
+        "long_cue": 314,
+        "opening_or_tail": 7309,
+        "invalid_time": 2
+      },
+      "excluded_clips": {
+        "short": 141,
+        "implausible_word_rate": 74,
+        "low_speech": 54,
+        "repetitive": 9
+      }
+    }
+  },
+  "eligible_sha256": {
+    "dev": "865b7afc7b4ff95e13d39c386cd02420697a509e585e594b2248ca1cff80fa6e",
+    "train": "794c02f2bdf1a9b1e9d3547b1d286d589970fd6ea18ed641c1f7cdce40b072e7"
+  },
+  "unfiltered": {
+    "dev": {
+      "audio_s": 11314.2,
+      "clips": 1684,
+      "cues": 3795,
+      "excluded_clips": {
+        "implausible_word_rate": 8,
+        "low_speech": 8,
+        "repetitive": 5,
+        "short": 40
+      },
+      "excluded_cues": {
+        "invalid_time": 1,
+        "long_cue": 17,
+        "opening_or_tail": 829
+      },
+      "source_bytes": 979195066,
+      "source_s": 16754.7345,
+      "speakers": 10,
+      "talks": 10,
+      "tracks": 10
+    },
+    "train": {
+      "audio_s": 117142.46,
+      "clips": 16277,
+      "cues": 35139,
+      "excluded_clips": {
+        "implausible_word_rate": 95,
+        "low_speech": 82,
+        "repetitive": 12,
+        "short": 194
+      },
+      "excluded_cues": {
+        "invalid_time": 3,
+        "long_cue": 430,
+        "opening_or_tail": 9455
+      },
+      "source_bytes": 10496472011,
+      "source_s": 174551.5273125,
+      "speakers": 106,
+      "talks": 106,
+      "tracks": 32
+    }
+  },
+  "unfiltered_sha256": {
+    "dev": "54f8f9e78acbd511919ffa55555b881483fc195fa8c4f6ec29af44fd96df45fd",
+    "train": "37b0d7ea97c73fabb5437f35e476717ee24bbbedb36f31d0ee02756ea83940d9"
+  },
+  "inventory_sha256": "e27c591df90f7d201d7fdce56011ecccc824749ec3fa13ebaa344f8f7d9ce09b",
+  "excluded_sessions": {
+    "dev": {
+      "fosdem-2025-4135": {
+        "reason": "Previous presentation and live handover captured in the same recording",
+        "start_ms": 205920
+      }
+    },
+    "train": {
+      "fosdem-2025-4034": {
+        "reason": "Possible audience question and interruption during the example",
+        "start_ms": 984600
+      },
+      "fosdem-2025-4258": {
+        "reason": "Request to repeat an audience question",
+        "start_ms": 1317000
+      },
+      "fosdem-2025-4406": {
+        "reason": "Microphone passed for questions",
+        "start_ms": 1136400
+      },
+      "fosdem-2025-4615": {
+        "reason": "Microphone check and possible exchange about positioning",
+        "start_ms": 1016000
+      },
+      "fosdem-2025-4618": {
+        "reason": "Time check and audience giveaway",
+        "start_ms": 1566000
+      },
+      "fosdem-2025-4668": {
+        "reason": "Microphone adjustment with another possible speaker",
+        "start_ms": 123000
+      },
+      "fosdem-2025-4749": {
+        "reason": "Audience questions during the talk",
+        "start_ms": 434680
+      },
+      "fosdem-2025-4987": {
+        "reason": "Same looping caption in four consecutive clips",
+        "start_ms": 210200
+      },
+      "fosdem-2025-5140": {
+        "reason": "Moderator transition and questions before the tail cut",
+        "start_ms": 1467480
+      },
+      "fosdem-2025-5456": {
+        "reason": "Audience questions on linking",
+        "start_ms": 738240
+      },
+      "fosdem-2025-5462": {
+        "reason": "Possible audience exchange during the example",
+        "start_ms": 899000
+      },
+      "fosdem-2025-5471": {
+        "reason": "Explicit invitation to interrupt throughout the talk",
+        "start_ms": 985040
+      },
+      "fosdem-2025-5502": {
+        "reason": "Possible audience reply to a room poll",
+        "start_ms": 1530000
+      },
+      "fosdem-2025-5515": {
+        "reason": "Microphone check with possible audience reply",
+        "start_ms": 397000
+      },
+      "fosdem-2025-5549": {
+        "reason": "Questions after the presentation ended",
+        "start_ms": 1084200
+      },
+      "fosdem-2025-5616": {
+        "reason": "Another participant invited to speak",
+        "start_ms": 1111000
+      },
+      "fosdem-2025-5720": {
+        "reason": "Possible exchange with a helper",
+        "start_ms": 1399640
+      },
+      "fosdem-2025-6300": {
+        "reason": "Audience question after the presentation ended",
+        "start_ms": 1145200
+      }
+    }
+  }
+}

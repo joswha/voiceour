@@ -799,6 +799,34 @@ projection and bypass stay frozen; cache validation, replay, base loss and drift
 IBM's checkpoint. The gradient check runs at the inherited weights. Keep the parent record
 and apply the held-out exclusions to both generations of training inputs.
 
+### W11: FOSDEM developer speech
+
+The [FOSDEM 2025 inventory](../bench/agentbench/fosdem.tsv) fixes 116 English developer-room
+talks and both source digests per talk. Run from the repository root on the storage host:
+
+```sh
+uv --no-config run --no-project --python 3.12 --with imageio-ffmpeg==0.6.0 --with webrtcvad-wheels==2.0.14 \
+  python bench/agentbench/fosdem.py --download
+python3 bench/agentbench/fosdem.py --verify
+```
+
+Keep the sources and `provenance.json` with the audio in `benchmarks/data/agentbench/w11/fosdem/`.
+The [recording archive](https://video.fosdem.org/2025/) and
+[call](https://archive.fosdem.org/2025/news/2024-11-03-call-for-presentations/) name CC BY.
+Each selected WebM also records `LICENSE=CC BY`. The
+[speaker manual](https://archive.fosdem.org/2025/manuals/program/speaker/) says CC BY-SA.
+Internal research only: preserve attribution and both notices, and resolve this discrepancy
+before any distribution. The [archive FAQ](https://video.fosdem.org/2025/FAQ.txt) identifies
+Whisper tiny as the source of the unverified VTT captions. Never treat them as human references.
+
+The [inventory audit](../benchmarks/results/20261221-agentbench-w11-fosdem.json) covers the
+originals, segments and exclusions. Use **eligible-train.jsonl** (13,143 clips, 26.33 hours)
+and **eligible-dev.jsonl** (1,563 clips, 2.94 hours). Do not train on the unfiltered manifests.
+Caption review excluded 19 whole sessions for possible other speakers or unreliable captions.
+The remaining 88 and 9 programme presenters are disjoint, as are the sessions, audio digests
+and complete case-folded caption word sequences. This is not speaker verification. Programme
+spelling hints are for training review only; the development set receives none.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
