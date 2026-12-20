@@ -2645,3 +2645,28 @@ the same trainer as `x1k8b`, checked separately. Fused `dev` uses the routes mod
   392 entities on `dev` and 5.363% on general speech. Giving the intermediate prediction
   15% of each clipped log-probability difference gave 3.33%, 390 and 5.366%. Neither arm
   avoided new multiword deletions or met the eight-cohort goal. These are not native timings.
+
+## AgentBench W11: keeping alternative spellings through pauses — 2026-12-21
+
+**No new confirmation.** The extra language-model score helped some words but did not
+reliably recover more complete values. The general search still lost words.
+[Measurements and settings](../benchmarks/results/20261221-agentbench-w11-search.json) ·
+[W10 baseline](#agentbench-w10-decoder-transfer-checks--2026-12-20) ·
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+- On the 91 open VoiceCodeBench recordings the four-run mean with the W10 spelling
+  penalty and stock evidence made 348 errors and recovered 393 of 440 values. Adding a
+  prior over the last five spoken word classes gave 350 and 392 in speaker-held rotations.
+- Retaining local alternatives through pauses exposed 405 recoverable values **with an
+  oracle**, not in a recognizer. An offline [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2)
+  scored those paths with left and right context without generating words. Scoring the
+  spoken text, its W5 rendering or both yielded 345 errors and 392 recoveries after
+  selection on the other speaker groups. No fixed setting exceeded 394. The extra model
+  would exceed the size budget alongside the switched file and original decoder.
+- On the stock native posteriors, rejecting any path that deleted a word of the greedy
+  transcript reduced new multiword deletion hazards from six to one. The gate compares
+  against **reference** spans, so even a substitution can expose a longer deletion.
+  Selecting the contextual score and guards on other general clusters gave 5.430% raw
+  macro U-WER and one new hazard. The lowest observed rate without a new hazard was
+  5.466%, short of a 0.10-point gain over 5.554%. These are Python searches, not native
+  timings. No technical cohort or sealed recording selected a setting.
