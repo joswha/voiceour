@@ -2713,3 +2713,36 @@ of the 28,002 normalized caption words. These are disagreements, not measured er
   edits. Requiring two plus a provider correction lowered it to 6,534. Those corrections
   use the very labels they are measured against. Only transfer to other speech can
   establish a recognition benefit.
+
+## AgentBench W11: spelling from the middle of the encoder — 2026-12-21
+
+**No readout passed.** Reopening the search at pauses made 411 of 440 values
+reachable one at a time. No fixed choice among the tested readouts recovered more
+than 394. The gate requires 397 with at most 352 word errors, both at one fixed
+setting and with selection on other speakers.
+[Settings and counts](../benchmarks/results/20261221-agentbench-w11-readouts.json) ·
+[Earlier search](#agentbench-w11-keeping-alternative-spellings-through-pauses--2026-12-21) ·
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+Four small CTC heads read the same frozen input to block 8. Each scored only
+alternatives already proposed by the recognizer. The development and general
+columns use **different** searches. Both report three rotations, choosing settings
+on the other two groups of speakers or recording clusters. These are open data.
+
+| Readout | Training clips | `dev` word errors | Recovered of 440 | General raw macro U-WER | New multiword deletions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Letters and digits, W8 mix | 32,879 | 340 | 392 | 5.455% | 1 |
+| Letters and digits, human speech | 32,879 | 345 | 392 | 5.431% | 1 |
+| Wordpieces, combined speech | 59,864 | 344 | 390 | 5.464% | 1 |
+| Word events, combined speech | 59,856 | 346 | 394 | 5.430% | 3 |
+
+- Matching clip counts did not match hours. The human mix supplied 60.90 hours.
+  The combined mix supplied 158.85 hours after removing 5,895 overlaps and one
+  unalignable target. Eight more targets did not fit the word-event frame rate.
+- The human character head reached 5.276% without a deletion guard, but added five
+  multiword deletions against shipping Granite. Its best setting without a new
+  deletion gave 5.464%. The separate event detector chose the specialist early on
+  only 89 of 91 `dev` recordings and one of 1,880 general recordings.
+- The wider search admitted 5,889 alternatives. Selecting among compact readouts
+  on the other speakers gave 3.12% and 391 recoveries. Adding the over-budget
+  language model gave 3.00% and 393. Neither is a result on all 300 recordings.

@@ -1,0 +1,3425 @@
+{
+  "scope": "W11. Separate development diagnostics only. None meets the open thresholds. No confirmation, timing or production inference. No new evaluation on the technical cohorts.",
+  "method": {
+    "model": "Input to block 8 of frozen Granite. Non-affine channel norm, 1024 to 256, four residual layers. Layer norm and a 3-tap temporal projection at offsets 1, 2, 4 and 1, SiLU, second pointwise projection. Output norm then subframe linear projection. Mask padding. Full CTC on lowercase letters/digits (speller and human), 512 SentencePiece units (pieces), or word events (events). Blank at zero.",
+    "fit": "Training-only validated FP16 block inputs, float32 network. Last epoch of eight. AdamW, peak 0.0012, six percent warmup, decay 0.01, gradient norm clip 3. Check first three gradients independently on CPU. Record actual exclusions, not a held data adjustment.",
+    "development": "Dev: four-run mean, stock contrast .15 clipped to +/-4 nats, W10 spelling and routes at .3/1/1.5. Split 26 speakers by SHA256(tech-spelling-v1: + speaker_id) rank modulo three. On two groups minimize word errors plus three per missed entity; combine choices on the other group. General: separate native stock lattices, compare candidate to native greedy. SHA256(preserve: + cluster) first four bytes big endian mod three. Select lowest macro U-WER without a new multiword deletion on the other groups, then least change. Selected indices are zero-based. Held groups check selection, not an independent trial.",
+    "path_score": "At each pause choose the alternative with largest positive gain: primary score difference + weight times (difference in log CTC mass over the full auxiliary sequence plus length bonus per additional unit). Keep the greedy primary choice on an unalignable proposal set. One general event set was unalignable. No arbitrary text generation.",
+    "dense": "For the reopened regions use .05 / .5 on a single head; both splits .05 evenly between character heads; triple uses .02 per head. Diagnostic adds .10 times the rendered SmolLM2 score. The oracle counts entities attainable by some local alternative, not simultaneous recoveries.",
+    "file_accounting": "The reference switched GGUF, routes LM and spelling list take 929041049 bytes. Adding all four FP32 heads and the piece model gives 951451076 bytes by addition only. These experiments use floating point and do not implement or time such a package. SmolLM2 is excluded from that sum and exceeds the remaining budget."
+  },
+  "heads": {
+    "speller": {
+      "training": {
+        "inputs": {
+          ".build/agentbench/w6/train/short1-v.jsonl": "e9b6872c505324b8f132379b854189f2cd3eaa5ac7d7d0db8a55cf0a655fdc22",
+          ".build/agentbench/w6/train/short2-f.jsonl": "4abf032f032e8c31ab652194116b5c7857bbd928e5c1807e1260643a8e459a25",
+          ".build/agentbench/w6/train/short3-f.jsonl": "fbc10959bc7bde71bd4e981a61330681b393e291b34ec75dd5b5c6435f5d007e",
+          ".build/agentbench/w6/train/short4-f.jsonl": "730d5ed118f5a6ac666ce4f0b62002dbcfc31963b466251ac8363f585c38698d",
+          ".build/agentbench/w6/train/wshort1-f.jsonl": "8b469fe954d88576c00832e5bd39d96f45405d8e6ccff336110a9535618f2685",
+          ".build/agentbench/w6/train/tech1-f.jsonl": "ca3d7a04dc6711e03bfd0f1742dfbdf5d752402434ce55ff0e84b7beaf4357cd",
+          ".build/agentbench/w6/train/techreal.jsonl": "c8726a062b6a29796f3ccef2af7a325cf3486d7a41c8fd4f2b2150dcd3f4a47b",
+          ".build/agentbench/w6/train/pseudo-a30.jsonl": "fe1c9982461db9778bc946fc59eef97b964028e0fe527969fb39283a3f50fb99",
+          "benchmarks/data/agentbench/w7/noisy1-short1.jsonl": "f10be16574cf8f17ff2aac98e2e19e70321ead6af779a532a9c3b687cb6486fb",
+          "benchmarks/data/agentbench/w7/noisy1-short2.jsonl": "8ff3e099182456dd8535872b63910f653e812c32794b5437d9d0455486864a07",
+          "benchmarks/data/agentbench/w7/noisy1-short3.jsonl": "491f7bfb5a61ca479eb81ea18de7d46513872471789cc0e628b27e6a05d50a09",
+          "benchmarks/data/agentbench/w7/noisy1-short4.jsonl": "d4178d59dee17fc66cc956671addc29a6bc4547065ff179cd3a4f889e79f300a",
+          "benchmarks/data/agentbench/w7/noisy1-wshort1.jsonl": "39fdaa14ff82da08dc94df5307e10f3c598642123be8610a7ab0b1c94bfafe40"
+        },
+        "frames": 5133844,
+        "train_clips": 32879,
+        "excluded": {
+          "length": 2
+        },
+        "feature_identity": {
+          "version": 1,
+          "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+          "block": 8,
+          "dtype": "float16",
+          "device": "mps"
+        },
+        "parent_record": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e",
+        "protocol": "W11 training research only. Can a small spelling readout improve word-piece decisions when it shares\nGranite's frozen lower blocks? Learn lowercase letters and digits at 3x frame rate by character CTC. Use\nonly the pinned 32881 W8 training clips, no adaptation to evaluation audio. Fixed 8 epochs, AdamW, seed\n20261221. Check gradient parity on the first three steps against CPU and check padding. No candidate\nor product claim. Score existing wordpiece alternatives by the probability of their character sequence,\nnever generate a correction or read contextual hints. Primary = last epoch, no epoch choice on development\nspeech. Require >=397/440 at <=352 word errors on held speaker rotations, or >0.10 pp general improvement\nwith no new multiword deletion. Quantized model bytes plus every auxiliary artifact under 1 GB before\nconsidering an engine change. Stop if a first diagnostic using reference-known path choices cannot reach\nthose goals, or weak evidence fails transfer on natural speech.\n",
+        "device": "mps",
+        "torch": "2.11.0",
+        "seed": 20261221,
+        "epochs": [
+          {
+            "epoch": 1,
+            "nats_per_unit": 1.1627166817274537,
+            "sha256": "194d43e2fbcb744a5c73b24a756ee7b203dd9e0187bfe45345ce6b16a545c931",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 2,
+            "nats_per_unit": 0.23167943364241778,
+            "sha256": "1d5e18461dc0f046840fd3481050b9ca379c576d145311c6f535cc29f89df9ef",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 3,
+            "nats_per_unit": 0.17501285708437356,
+            "sha256": "77e919ba5310c7c999d70b3b581ede8e7d238256f9f40a4693c4daf0efdf7798",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 4,
+            "nats_per_unit": 0.13770581013826602,
+            "sha256": "3e3be865c2f455b05a16946c260dd3bfe24bafb01f3e5cb153cb991eeda65963",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 5,
+            "nats_per_unit": 0.10663601957335608,
+            "sha256": "1315b5a9063192731a35200b4b87faf45230ea24b3138e5d9db846c6789c25dd",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 6,
+            "nats_per_unit": 0.07876631649052643,
+            "sha256": "1a962c0090580eb4cb5fd31d8f7ffa8c930a16683d1e8731eeec8a21789d02f2",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 7,
+            "nats_per_unit": 0.05418477897647156,
+            "sha256": "36ef3b898f94f2c98d25286b93b4aa0aeeaed969f6f10d43e5ff2aab4af3de05",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 8,
+            "nats_per_unit": 0.03580261444188022,
+            "sha256": "7bc0772cbe482336f26da999eea2b0683995c376d036061c8c04372a70be478d",
+            "bytes": 5378980
+          }
+        ],
+        "agreement": [
+          {
+            "loss_cpu": 9.866814613342285,
+            "loss_device": 9.866813659667969,
+            "cosine": 0.9999999999624399,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 8.721027374267578,
+            "loss_device": 8.721027374267578,
+            "cosine": 0.999999999968542,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 8.910524368286133,
+            "loss_device": 8.9105224609375,
+            "cosine": 0.9999999999634193,
+            "padded_loss_delta": 0.0
+          }
+        ],
+        "batch": 32,
+        "parameters": 1344111,
+        "upsample": 3,
+        "channels": 256,
+        "code": "547994f357492f9e0096c49d9e5ecb0ce0c3181c6f9798a7e367723b0e9e5eeb"
+      },
+      "dev": {
+        "protocol": "W11 shared acoustic spelling readout. Score only the already frozen alternative sequences. Keep literal\nletters/digits, stripping spacing, punctuation and case. Apply the difference of full character CTC log mass\nagainst the best uncommitted BPE sequence to each single local alternative, with or without a 0.5-nat added\ncharacter bonus. Select one supported alternative per cut, never a new word. No change if tied, unalignable\nor locally worse. Dev uses the four-run mean + stock contrast; general uses a separate base-only decoder with\nand without the W11 conservative guard. Evaluate on all open dev speakers and the same three rotations, and\non the general reference with held speaker/call/session/sentence clusters. Positive dev needs >=397 entities\nand <=352 errors on out-of-fold choices AND one fixed weight. General needs >0.10 point gain over the matched\nbeam AND no new deletion hazards relative to native shipping text. Separate diagnostics, not a combined\nshipping system. If neither transfers, reject the proposed use of the head, not later acoustic research.\n",
+        "lattice_ids_sha256": "2ebd77228777bbd1761b5be7e2352a7907d8444ac6d6095a4ee3a53689e1e4f0",
+        "logprob_files_sha256": "cb5a22b9e1bd4d575660b7b4a716ce39070fecd7361d59ede681672c034ade46",
+        "unique_ctc_scores": 1857,
+        "refused": 0,
+        "arms": [
+          {
+            "params": [
+              0.0,
+              0.0
+            ],
+            "errors": 348,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.0
+            ],
+            "errors": 344,
+            "recovered": 394,
+            "fold_deltas": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.5
+            ],
+            "errors": 344,
+            "recovered": 394,
+            "fold_deltas": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.0
+            ],
+            "errors": 336,
+            "recovered": 392,
+            "fold_deltas": [
+              1,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.5
+            ],
+            "errors": 336,
+            "recovered": 392,
+            "fold_deltas": [
+              1,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.0
+            ],
+            "errors": 338,
+            "recovered": 392,
+            "fold_deltas": [
+              1,
+              1,
+              -3
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.5
+            ],
+            "errors": 336,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              1,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.0
+            ],
+            "errors": 343,
+            "recovered": 390,
+            "fold_deltas": [
+              1,
+              1,
+              -5
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.5
+            ],
+            "errors": 342,
+            "recovered": 390,
+            "fold_deltas": [
+              1,
+              1,
+              -5
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.0
+            ],
+            "errors": 354,
+            "recovered": 386,
+            "fold_deltas": [
+              -1,
+              -1,
+              -5
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.5
+            ],
+            "errors": 354,
+            "recovered": 387,
+            "fold_deltas": [
+              -1,
+              0,
+              -5
+            ]
+          }
+        ],
+        "selected": [
+          6,
+          1,
+          6
+        ],
+        "held": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.07,
+              "wer": 0.03070809248554913,
+              "ins": 46,
+              "del": 31,
+              "sub": 263,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.15,
+              "wer": 0.13150444205799083,
+              "ins": 879,
+              "del": 36,
+              "sub": 432,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 37,
+          "recovered": 392,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 54
+          }
+        },
+        "reference_units": 54396,
+        "greedy_unit_edits": 2391,
+        "primary_bpe_unit_edits": 765
+      },
+      "general": {
+        "protocol": "W11 shared acoustic spelling readout. Score only the already frozen alternative sequences. Keep literal\nletters/digits, stripping spacing, punctuation and case. Apply the difference of full character CTC log mass\nagainst the best uncommitted BPE sequence to each single local alternative, with or without a 0.5-nat added\ncharacter bonus. Select one supported alternative per cut, never a new word. No change if tied, unalignable\nor locally worse. Dev uses the four-run mean + stock contrast; general uses a separate base-only decoder with\nand without the W11 conservative guard. Evaluate on all open dev speakers and the same three rotations, and\non the general reference with held speaker/call/session/sentence clusters. Positive dev needs >=397 entities\nand <=352 errors on out-of-fold choices AND one fixed weight. General needs >0.10 point gain over the matched\nbeam AND no new deletion hazards relative to native shipping text. Separate diagnostics, not a combined\nshipping system. If neither transfers, reject the proposed use of the head, not later acoustic research.\n",
+        "lattice_ids_sha256": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+        "logprob_files_sha256": "670456176a06ec22ed841dc506a9f172d6eb7d75bc3159884363878d9a6f3e16",
+        "unique_ctc_scores": 9242,
+        "refused": 0,
+        "arms": [
+          {
+            "tag": [
+              "native",
+              0,
+              0
+            ],
+            "macro_points": 5.553774429245823,
+            "new_deletions": 0,
+            "changed": 0,
+            "reduced": 0,
+            "increased": 0
+          },
+          {
+            "tag": [
+              "free",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.35466401251238,
+            "new_deletions": 6,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 54
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.325081812531287,
+            "new_deletions": 5,
+            "changed": 605,
+            "reduced": 96,
+            "increased": 50
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.322989565095036,
+            "new_deletions": 5,
+            "changed": 604,
+            "reduced": 96,
+            "increased": 50
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.290399108057825,
+            "new_deletions": 7,
+            "changed": 608,
+            "reduced": 103,
+            "increased": 49
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.283890075390098,
+            "new_deletions": 7,
+            "changed": 606,
+            "reduced": 102,
+            "increased": 47
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.387486606448935,
+            "new_deletions": 7,
+            "changed": 635,
+            "reduced": 96,
+            "increased": 62
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.391932663190307,
+            "new_deletions": 8,
+            "changed": 634,
+            "reduced": 98,
+            "increased": 66
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.5087413855940675,
+            "new_deletions": 12,
+            "changed": 691,
+            "reduced": 115,
+            "increased": 108
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.5327387220830735,
+            "new_deletions": 11,
+            "changed": 688,
+            "reduced": 113,
+            "increased": 108
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.634299183680885,
+            "new_deletions": 15,
+            "changed": 726,
+            "reduced": 120,
+            "increased": 141
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.648976652832682,
+            "new_deletions": 9,
+            "changed": 718,
+            "reduced": 117,
+            "increased": 137
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.4170593693844875,
+            "new_deletions": 1,
+            "changed": 520,
+            "reduced": 59,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.415520345324367,
+            "new_deletions": 1,
+            "changed": 521,
+            "reduced": 59,
+            "increased": 32
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.4160455563359635,
+            "new_deletions": 1,
+            "changed": 520,
+            "reduced": 59,
+            "increased": 32
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.403607502034423,
+            "new_deletions": 1,
+            "changed": 513,
+            "reduced": 58,
+            "increased": 28
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.403607502034423,
+            "new_deletions": 1,
+            "changed": 514,
+            "reduced": 58,
+            "increased": 28
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.4494978505890135,
+            "new_deletions": 1,
+            "changed": 530,
+            "reduced": 55,
+            "increased": 37
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.45756200829619,
+            "new_deletions": 2,
+            "changed": 533,
+            "reduced": 57,
+            "increased": 41
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.51875461216445,
+            "new_deletions": 2,
+            "changed": 544,
+            "reduced": 64,
+            "increased": 59
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.540675960335935,
+            "new_deletions": 2,
+            "changed": 545,
+            "reduced": 63,
+            "increased": 61
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.583952070154811,
+            "new_deletions": 1,
+            "changed": 546,
+            "reduced": 65,
+            "increased": 74
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.591016933029499,
+            "new_deletions": 1,
+            "changed": 548,
+            "reduced": 65,
+            "increased": 74
+          },
+          {
+            "tag": [
+              "strict",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.485681702038129,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.485842261950037,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 24
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.485842261950037,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 24
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.47553859050359,
+            "new_deletions": 0,
+            "changed": 457,
+            "reduced": 39,
+            "increased": 19
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.477994627442386,
+            "new_deletions": 0,
+            "changed": 459,
+            "reduced": 39,
+            "increased": 20
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.4813304339359625,
+            "new_deletions": 0,
+            "changed": 463,
+            "reduced": 37,
+            "increased": 22
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.483625643832908,
+            "new_deletions": 1,
+            "changed": 468,
+            "reduced": 40,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.524860505176365,
+            "new_deletions": 1,
+            "changed": 462,
+            "reduced": 43,
+            "increased": 32
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.538637986896976,
+            "new_deletions": 1,
+            "changed": 463,
+            "reduced": 42,
+            "increased": 35
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.585459802098534,
+            "new_deletions": 0,
+            "changed": 451,
+            "reduced": 42,
+            "increased": 45
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.5882916074723346,
+            "new_deletions": 0,
+            "changed": 456,
+            "reduced": 42,
+            "increased": 46
+          }
+        ],
+        "selected": [
+          26,
+          15,
+          28
+        ],
+        "held": {
+          "macro_points": 5.454730602620525,
+          "new_deletions": 1,
+          "changed": 481,
+          "reduced": 49,
+          "increased": 26,
+          "split_points": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.7589143161255985,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.199823165340407,
+            "gigaspeech": 10.200235571260306,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.457231726283048,
+            "spgispeech": 2.912621359223301,
+            "voxpopuli": 6.018414551987425
+          },
+          "paired_ci95_points": [
+            -0.17,
+            -0.03
+          ]
+        },
+        "reference_units": 144413,
+        "greedy_unit_edits": 13673,
+        "primary_bpe_unit_edits": 5327
+      }
+    },
+    "human": {
+      "training": {
+        "inputs": {
+          ".build/agentbench/w11/human.jsonl": "019734c8c55da5a9636c91fde277bb904ced496c96464f720a1de1fa7d37e558"
+        },
+        "frames": 2729124,
+        "train_clips": 32879,
+        "excluded": {},
+        "feature_identity": {
+          "version": 1,
+          "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+          "block": 8,
+          "dtype": "float16",
+          "device": "mps"
+        },
+        "protocol": "W11 training mix control: keep the speller topology, optimizer, 32879 clip count and inference, but use\nonly already-cached human speech labelled from W7 provider corrections. Include all available <=30 s W5\ncorrected training clips, then fill by seeded speaker rotation over the public corrected accent set. The\nexclusion manifests are the same as the W8 experiment and the accents test is disjoint. Never count this\nmixture as equal in hours or term exposure; use held results, not relative training loss, for the decision.\nDo not fit to any opened test values. Compare with the first head under the exact same grid and thresholds.\n",
+        "device": "mps",
+        "torch": "2.11.0",
+        "seed": 20261221,
+        "epochs": [
+          {
+            "epoch": 1,
+            "nats_per_unit": 1.048369056901811,
+            "sha256": "12b4a5dbed7aab217dc4cf4d2870405db7e795f6aa9cf971c6edddc2676238dd",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 2,
+            "nats_per_unit": 0.32266227853774015,
+            "sha256": "60adf68269fa5f59426ec731d17f36dc057c5daefbb2f400b19d2b88ef6f026e",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 3,
+            "nats_per_unit": 0.2675805143383515,
+            "sha256": "375a1aceaee16e1982601d61a135f9b37fccb077e7add6d23c6b29242bec713a",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 4,
+            "nats_per_unit": 0.23498632317943502,
+            "sha256": "0df07259e568c4f5238f2439af818dfd0c6cc0d786bb787eae96aa88ad83b3f6",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 5,
+            "nats_per_unit": 0.20590504498802698,
+            "sha256": "7f70e4da88a9961c1ed107c9bf5ba3f35a0ca42be2d956c7e6139605a76b793c",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 6,
+            "nats_per_unit": 0.17914735957213032,
+            "sha256": "4f4b03a6364151c037184d87b3ddca91cf7c38cccf6340c736a2eda532eeb337",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 7,
+            "nats_per_unit": 0.15277734013521949,
+            "sha256": "6e414d1fc76f8da4a401f6625e9747872d4be0a3cedd4d0911f4607a74e32889",
+            "bytes": 5378980
+          },
+          {
+            "epoch": 8,
+            "nats_per_unit": 0.1298615565557784,
+            "sha256": "4043ca7662badbc85971623782a7f804ed76bbb4f30337bc3672a11559f1e9b7",
+            "bytes": 5378980
+          }
+        ],
+        "agreement": [
+          {
+            "loss_cpu": 9.654609680175781,
+            "loss_device": 9.654609680175781,
+            "cosine": 0.9999999999253537,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 12.509601593017578,
+            "loss_device": 12.509601593017578,
+            "cosine": 0.9999999999945524,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 9.757896423339844,
+            "loss_device": 9.757895469665527,
+            "cosine": 0.9999999999757223,
+            "padded_loss_delta": 0.0
+          }
+        ],
+        "batch": 32,
+        "parameters": 1344111,
+        "upsample": 3,
+        "channels": 256,
+        "code": "825e35fa5ddcffb40f5eed742924cebe57c4ea8f2a2bbaf19ecffa420f423586",
+        "cache_source": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e"
+      },
+      "dev": {
+        "protocol": "W11 shared acoustic spelling readout. Score only the already frozen alternative sequences. Keep literal\nletters/digits, stripping spacing, punctuation and case. Apply the difference of full character CTC log mass\nagainst the best uncommitted BPE sequence to each single local alternative, with or without a 0.5-nat added\ncharacter bonus. Select one supported alternative per cut, never a new word. No change if tied, unalignable\nor locally worse. Dev uses the four-run mean + stock contrast; general uses a separate base-only decoder with\nand without the W11 conservative guard. Evaluate on all open dev speakers and the same three rotations, and\non the general reference with held speaker/call/session/sentence clusters. Positive dev needs >=397 entities\nand <=352 errors on out-of-fold choices AND one fixed weight. General needs >0.10 point gain over the matched\nbeam AND no new deletion hazards relative to native shipping text. Separate diagnostics, not a combined\nshipping system. If neither transfers, reject the proposed use of the head, not later acoustic research.\n",
+        "lattice_ids_sha256": "2ebd77228777bbd1761b5be7e2352a7907d8444ac6d6095a4ee3a53689e1e4f0",
+        "logprob_files_sha256": "d48f393e40fa5273a328c645112b73bbf9de73aff6a184b3e23444a52f0d9916",
+        "unique_ctc_scores": 1857,
+        "refused": 0,
+        "arms": [
+          {
+            "params": [
+              0.0,
+              0.0
+            ],
+            "errors": 348,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.0
+            ],
+            "errors": 343,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.5
+            ],
+            "errors": 343,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.0
+            ],
+            "errors": 343,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.5
+            ],
+            "errors": 341,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.0
+            ],
+            "errors": 340,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.5
+            ],
+            "errors": 339,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.0
+            ],
+            "errors": 349,
+            "recovered": 389,
+            "fold_deltas": [
+              -1,
+              0,
+              -3
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.5
+            ],
+            "errors": 349,
+            "recovered": 391,
+            "fold_deltas": [
+              0,
+              1,
+              -3
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.0
+            ],
+            "errors": 347,
+            "recovered": 386,
+            "fold_deltas": [
+              0,
+              -1,
+              -6
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.5
+            ],
+            "errors": 342,
+            "recovered": 386,
+            "fold_deltas": [
+              0,
+              -1,
+              -6
+            ]
+          }
+        ],
+        "selected": [
+          6,
+          1,
+          5
+        ],
+        "held": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.12,
+              "wer": 0.031159682080924855,
+              "ins": 47,
+              "del": 32,
+              "sub": 266,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.2,
+              "wer": 0.1319925802987406,
+              "ins": 880,
+              "del": 37,
+              "sub": 435,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 39,
+          "recovered": 392,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 54
+          }
+        },
+        "reference_units": 54396,
+        "greedy_unit_edits": 7151,
+        "primary_bpe_unit_edits": 765
+      },
+      "general": {
+        "protocol": "W11 shared acoustic spelling readout. Score only the already frozen alternative sequences. Keep literal\nletters/digits, stripping spacing, punctuation and case. Apply the difference of full character CTC log mass\nagainst the best uncommitted BPE sequence to each single local alternative, with or without a 0.5-nat added\ncharacter bonus. Select one supported alternative per cut, never a new word. No change if tied, unalignable\nor locally worse. Dev uses the four-run mean + stock contrast; general uses a separate base-only decoder with\nand without the W11 conservative guard. Evaluate on all open dev speakers and the same three rotations, and\non the general reference with held speaker/call/session/sentence clusters. Positive dev needs >=397 entities\nand <=352 errors on out-of-fold choices AND one fixed weight. General needs >0.10 point gain over the matched\nbeam AND no new deletion hazards relative to native shipping text. Separate diagnostics, not a combined\nshipping system. If neither transfers, reject the proposed use of the head, not later acoustic research.\n",
+        "lattice_ids_sha256": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+        "logprob_files_sha256": "fd83239b6f54df019bad089d949cbc088e6aec3020665dca7d8481c8f5487127",
+        "unique_ctc_scores": 9242,
+        "refused": 0,
+        "arms": [
+          {
+            "tag": [
+              "native",
+              0,
+              0
+            ],
+            "macro_points": 5.553774429245823,
+            "new_deletions": 0,
+            "changed": 0,
+            "reduced": 0,
+            "increased": 0
+          },
+          {
+            "tag": [
+              "free",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.35466401251238,
+            "new_deletions": 6,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 54
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.310084705900792,
+            "new_deletions": 6,
+            "changed": 606,
+            "reduced": 97,
+            "increased": 47
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.312541994645002,
+            "new_deletions": 5,
+            "changed": 605,
+            "reduced": 97,
+            "increased": 46
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.275690651252791,
+            "new_deletions": 5,
+            "changed": 608,
+            "reduced": 100,
+            "increased": 43
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.276186116827062,
+            "new_deletions": 6,
+            "changed": 605,
+            "reduced": 98,
+            "increased": 41
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.309622522318654,
+            "new_deletions": 7,
+            "changed": 628,
+            "reduced": 101,
+            "increased": 56
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.31637001129591,
+            "new_deletions": 7,
+            "changed": 628,
+            "reduced": 101,
+            "increased": 57
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.332282415205864,
+            "new_deletions": 8,
+            "changed": 667,
+            "reduced": 117,
+            "increased": 79
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.3578061552731935,
+            "new_deletions": 8,
+            "changed": 672,
+            "reduced": 115,
+            "increased": 84
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.480099620423207,
+            "new_deletions": 8,
+            "changed": 711,
+            "reduced": 122,
+            "increased": 121
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.473459655023524,
+            "new_deletions": 8,
+            "changed": 709,
+            "reduced": 122,
+            "increased": 119
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.4170593693844875,
+            "new_deletions": 1,
+            "changed": 520,
+            "reduced": 59,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.386831227818564,
+            "new_deletions": 1,
+            "changed": 518,
+            "reduced": 61,
+            "increased": 27
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.383375205700022,
+            "new_deletions": 1,
+            "changed": 518,
+            "reduced": 61,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.373372933258957,
+            "new_deletions": 1,
+            "changed": 525,
+            "reduced": 64,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.378163339902165,
+            "new_deletions": 1,
+            "changed": 524,
+            "reduced": 63,
+            "increased": 27
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.406499220881157,
+            "new_deletions": 2,
+            "changed": 535,
+            "reduced": 62,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.409972958794445,
+            "new_deletions": 2,
+            "changed": 537,
+            "reduced": 63,
+            "increased": 35
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.40754877938032,
+            "new_deletions": 1,
+            "changed": 550,
+            "reduced": 71,
+            "increased": 44
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.41001371221092,
+            "new_deletions": 1,
+            "changed": 557,
+            "reduced": 73,
+            "increased": 46
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.517411143967926,
+            "new_deletions": 1,
+            "changed": 571,
+            "reduced": 72,
+            "increased": 72
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.501505769084141,
+            "new_deletions": 1,
+            "changed": 572,
+            "reduced": 75,
+            "increased": 72
+          },
+          {
+            "tag": [
+              "strict",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.485681702038129,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.4785569256905085,
+            "new_deletions": 0,
+            "changed": 468,
+            "reduced": 41,
+            "increased": 24
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.475100903571967,
+            "new_deletions": 0,
+            "changed": 467,
+            "reduced": 41,
+            "increased": 23
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.464280917005728,
+            "new_deletions": 0,
+            "changed": 470,
+            "reduced": 42,
+            "increased": 21
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.466576126902674,
+            "new_deletions": 0,
+            "changed": 471,
+            "reduced": 42,
+            "increased": 22
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.475996975356056,
+            "new_deletions": 1,
+            "changed": 472,
+            "reduced": 41,
+            "increased": 22
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.479470713269343,
+            "new_deletions": 1,
+            "changed": 475,
+            "reduced": 42,
+            "increased": 24
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.46701475010509,
+            "new_deletions": 0,
+            "changed": 472,
+            "reduced": 46,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.469954457103839,
+            "new_deletions": 0,
+            "changed": 478,
+            "reduced": 48,
+            "increased": 29
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.554705937295647,
+            "new_deletions": 0,
+            "changed": 476,
+            "reduced": 44,
+            "increased": 46
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.544621357010355,
+            "new_deletions": 0,
+            "changed": 482,
+            "reduced": 48,
+            "increased": 48
+          }
+        ],
+        "selected": [
+          26,
+          15,
+          30
+        ],
+        "held": {
+          "macro_points": 5.431132394237595,
+          "new_deletions": 1,
+          "changed": 495,
+          "reduced": 56,
+          "increased": 30,
+          "split_points": {
+            "ami": 6.63924794359577,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.221927497789567,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 8.076923076923077,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.457231726283048,
+            "spgispeech": 2.912621359223301,
+            "voxpopuli": 5.995957781271053
+          },
+          "paired_ci95_points": [
+            -0.21,
+            -0.04
+          ]
+        },
+        "reference_units": 144413,
+        "greedy_unit_edits": 12210,
+        "primary_bpe_unit_edits": 5327
+      },
+      "source": {
+        "inputs": {
+          ".build/agentbench/w6/train/pool-corrected.jsonl": "db51a5510f66293eb5303f56097c3cc0e41efb1c0789930692893e47019f55a0",
+          ".build/agentbench/w7/train/accents-corrected.jsonl": "7c7e7380dee8225be62a56c8f2359bedfffee8ab67f771df59bad946f70a7dfd"
+        },
+        "excluded": {
+          "pool.jsonl": {
+            "long_or_uncached": 594,
+            "not_sampled": 0
+          },
+          "accents.jsonl": {
+            "long_or_uncached": 18207,
+            "not_sampled": 16584
+          }
+        },
+        "hours": 60.89510119791667,
+        "corpora": {
+          "voxpopuli": 2092,
+          "ls-clean": 1599,
+          "ls-other": 2000,
+          "ami-sdm": 1372,
+          "ami-ihm": 2072,
+          "peoples": 1593,
+          "fleurs": 1076,
+          "edacc": 3531,
+          "nchlt": 4592,
+          "vctk": 4887,
+          "slr70": 1276,
+          "slr83": 5414,
+          "speechocean762": 1375
+        },
+        "digest": "019734c8c55da5a9636c91fde277bb904ced496c96464f720a1de1fa7d37e558"
+      }
+    },
+    "pieces": {
+      "training": {
+        "inputs": {
+          ".build/agentbench/w11/pieces.jsonl": "61b830a7dc92cfbb99feb740d3742869888046516277f19ddb07a8c1cbd30206"
+        },
+        "frames": 7126982,
+        "train_clips": 59864,
+        "excluded": {},
+        "feature_identity": {
+          "version": 1,
+          "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+          "block": 8,
+          "dtype": "float16",
+          "device": "mps"
+        },
+        "protocol": "Third W11 auxiliary readout. A 512-entry developer-and-speech subword inventory with explicit word\nboundaries. Input to block 8 of the same frozen encoder; 2x temporal expansion. Train on the union of the\nprevious two fixed pools, with W7 provider supervision preferred on overlapping audio. Vocabulary trained on\nthis eligible training text alone. Never use public benchmark references for vocabulary or training. No speech\nsynthesis or extra data access. Eight epochs, same hidden width, batches, seed and schedule. Score previously\nfrozen BPE paths and apply the previous decision gates. Do not select epochs on the evaluation data. This arm\nchanges both the vocabulary and data mix, not a pure vocabulary ablation.\n",
+        "device": "mps",
+        "torch": "2.11.0",
+        "seed": 20261221,
+        "epochs": [
+          {
+            "epoch": 1,
+            "nats_per_unit": 1.556214302939814,
+            "sha256": "7d1fceea646a2bc449bf8233258ddd36020b62142ff1b81b87a52f25635a9284",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 2,
+            "nats_per_unit": 0.37906437966081136,
+            "sha256": "1f69aba00a69481a2d0b30d76526a12670eaa63696494586ed6c30cb6db1a83b",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 3,
+            "nats_per_unit": 0.30024304762980225,
+            "sha256": "95c9fb91bb65cc37b528c8547da430c1c188b7302551c1fdcf000b88aaca9b27",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 4,
+            "nats_per_unit": 0.244772083750432,
+            "sha256": "98a07ba6ab06c58f344bfc8e0ac39a7aedba6794f5d36d1b6fb1f65a8e2fe844",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 5,
+            "nats_per_unit": 0.19707203644324628,
+            "sha256": "607ba5a82c02f805ee35e74ba405ed6fb24bb95428ff3883a0ef3dfbede10861",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 6,
+            "nats_per_unit": 0.1559622149669951,
+            "sha256": "001bd2adf293562133c357a2cdd88c49346c4a0e0ee93f0b22fe3882ae2f1b47",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 7,
+            "nats_per_unit": 0.11799537539609074,
+            "sha256": "724ee9218ff02e1b5ad122208936cc47ad9605ad4329e965103f0c0c1bc68088",
+            "bytes": 6317544
+          },
+          {
+            "epoch": 8,
+            "nats_per_unit": 0.08897581249942929,
+            "sha256": "9d40b417e7584c4ea33064c20c7e7f5b7e1a6f467dbe4da53e03b2415b917692",
+            "bytes": 6317544
+          }
+        ],
+        "agreement": [
+          {
+            "loss_cpu": 27.8538818359375,
+            "loss_device": 27.8538818359375,
+            "cosine": 0.9999999999096303,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 34.49226379394531,
+            "loss_device": 34.49226379394531,
+            "cosine": 0.9999999999948935,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 39.91902160644531,
+            "loss_device": 39.91902160644531,
+            "cosine": 0.9999999999732028,
+            "padded_loss_delta": 0.0
+          }
+        ],
+        "batch": 32,
+        "parameters": 1578752,
+        "upsample": 2,
+        "channels": 256,
+        "code": "ac61986f85cb3b28f4cae2f65999443024b8f36a9000ea215fb8f79388cc5b9d",
+        "cache_source": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e"
+      },
+      "dev": {
+        "protocol": "Same as the letter arm, but score wordpieces including word boundaries. Length bonus per wordpiece, not per character.",
+        "lattice_ids_sha256": "2ebd77228777bbd1761b5be7e2352a7907d8444ac6d6095a4ee3a53689e1e4f0",
+        "logprob_files_sha256": "4b64f259c9b7d0ae13651f9b12663161ca424dfaf6feb90d7ca1fdd9848a7864",
+        "unique_ctc_scores": 1974,
+        "refused": 0,
+        "reference_units": 23434,
+        "greedy_unit_edits": 1800,
+        "primary_bpe_unit_edits": 679,
+        "arms": [
+          {
+            "params": [
+              0.0,
+              0.0
+            ],
+            "errors": 348,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.0
+            ],
+            "errors": 342,
+            "recovered": 394,
+            "fold_deltas": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.5
+            ],
+            "errors": 342,
+            "recovered": 394,
+            "fold_deltas": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.0
+            ],
+            "errors": 342,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.5
+            ],
+            "errors": 342,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.0
+            ],
+            "errors": 337,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.5
+            ],
+            "errors": 339,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.0
+            ],
+            "errors": 341,
+            "recovered": 391,
+            "fold_deltas": [
+              0,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.5
+            ],
+            "errors": 341,
+            "recovered": 391,
+            "fold_deltas": [
+              0,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.0
+            ],
+            "errors": 347,
+            "recovered": 392,
+            "fold_deltas": [
+              1,
+              1,
+              -3
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.5
+            ],
+            "errors": 347,
+            "recovered": 391,
+            "fold_deltas": [
+              1,
+              1,
+              -4
+            ]
+          }
+        ],
+        "selected": [
+          5,
+          5,
+          9
+        ],
+        "held": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.11,
+              "wer": 0.03106936416184971,
+              "ins": 47,
+              "del": 30,
+              "sub": 267,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.19,
+              "wer": 0.13189495265059065,
+              "ins": 880,
+              "del": 35,
+              "sub": 436,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 39,
+          "recovered": 390,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 53
+          }
+        }
+      },
+      "general": {
+        "protocol": "Same as the letter arm, but score wordpieces including word boundaries. Length bonus per wordpiece, not per character.",
+        "lattice_ids_sha256": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+        "logprob_files_sha256": "b4a6a62a204f3e2e6d54c7f555c28d76a3766796264ab7f8788c89986583a8a1",
+        "unique_ctc_scores": 9622,
+        "refused": 0,
+        "reference_units": 69274,
+        "greedy_unit_edits": 7718,
+        "primary_bpe_unit_edits": 3247,
+        "arms": [
+          {
+            "tag": [
+              "native",
+              0,
+              0
+            ],
+            "macro_points": 5.553774429245823,
+            "new_deletions": 0,
+            "changed": 0,
+            "reduced": 0,
+            "increased": 0
+          },
+          {
+            "tag": [
+              "free",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.35466401251238,
+            "new_deletions": 6,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 54
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.356100784371387,
+            "new_deletions": 4,
+            "changed": 608,
+            "reduced": 92,
+            "increased": 53
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.35512868196313,
+            "new_deletions": 4,
+            "changed": 609,
+            "reduced": 92,
+            "increased": 54
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.354896058005587,
+            "new_deletions": 4,
+            "changed": 609,
+            "reduced": 90,
+            "increased": 53
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.359686464648796,
+            "new_deletions": 4,
+            "changed": 609,
+            "reduced": 90,
+            "increased": 55
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.3815897087441495,
+            "new_deletions": 6,
+            "changed": 615,
+            "reduced": 94,
+            "increased": 57
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.378991485026408,
+            "new_deletions": 4,
+            "changed": 617,
+            "reduced": 94,
+            "increased": 57
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.484471776021456,
+            "new_deletions": 8,
+            "changed": 640,
+            "reduced": 90,
+            "increased": 76
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.482340368777738,
+            "new_deletions": 8,
+            "changed": 638,
+            "reduced": 90,
+            "increased": 74
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.483657707931628,
+            "new_deletions": 8,
+            "changed": 687,
+            "reduced": 110,
+            "increased": 99
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.482358170019116,
+            "new_deletions": 7,
+            "changed": 684,
+            "reduced": 111,
+            "increased": 98
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.4170593693844875,
+            "new_deletions": 1,
+            "changed": 520,
+            "reduced": 59,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.4223164290744075,
+            "new_deletions": 1,
+            "changed": 525,
+            "reduced": 58,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.427306822566933,
+            "new_deletions": 1,
+            "changed": 525,
+            "reduced": 57,
+            "increased": 34
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.42137206769146,
+            "new_deletions": 1,
+            "changed": 529,
+            "reduced": 58,
+            "increased": 34
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.423667277588404,
+            "new_deletions": 1,
+            "changed": 528,
+            "reduced": 58,
+            "increased": 35
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.442707902706676,
+            "new_deletions": 1,
+            "changed": 528,
+            "reduced": 56,
+            "increased": 36
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.44989246272063,
+            "new_deletions": 1,
+            "changed": 531,
+            "reduced": 57,
+            "increased": 37
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.500264978372051,
+            "new_deletions": 1,
+            "changed": 540,
+            "reduced": 54,
+            "increased": 48
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.500790189383648,
+            "new_deletions": 1,
+            "changed": 539,
+            "reduced": 54,
+            "increased": 48
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.5303529298407454,
+            "new_deletions": 1,
+            "changed": 569,
+            "reduced": 65,
+            "increased": 66
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.520822769817601,
+            "new_deletions": 1,
+            "changed": 570,
+            "reduced": 68,
+            "increased": 66
+          },
+          {
+            "tag": [
+              "strict",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.485681702038129,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.491438968138212,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 39,
+            "increased": 25
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.493934164884475,
+            "new_deletions": 0,
+            "changed": 467,
+            "reduced": 39,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.488797889404069,
+            "new_deletions": 0,
+            "changed": 475,
+            "reduced": 40,
+            "increased": 25
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.49354913623981,
+            "new_deletions": 0,
+            "changed": 475,
+            "reduced": 40,
+            "increased": 27
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.500063829397965,
+            "new_deletions": 0,
+            "changed": 467,
+            "reduced": 36,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.507248389411919,
+            "new_deletions": 0,
+            "changed": 470,
+            "reduced": 37,
+            "increased": 27
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.548393068513737,
+            "new_deletions": 0,
+            "changed": 473,
+            "reduced": 33,
+            "increased": 35
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.552465298972773,
+            "new_deletions": 0,
+            "changed": 473,
+            "reduced": 33,
+            "increased": 35
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.5377901272533485,
+            "new_deletions": 0,
+            "changed": 489,
+            "reduced": 41,
+            "increased": 39
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.542580533896557,
+            "new_deletions": 0,
+            "changed": 494,
+            "reduced": 43,
+            "increased": 42
+          }
+        ],
+        "selected": [
+          26,
+          13,
+          23
+        ],
+        "held": {
+          "macro_points": 5.463595907987719,
+          "new_deletions": 1,
+          "changed": 487,
+          "reduced": 48,
+          "increased": 28,
+          "split_points": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.70569451836083,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.244031830238727,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 8.076923076923077,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 5.951044239838311
+          },
+          "paired_ci95_points": [
+            -0.16,
+            -0.02
+          ]
+        }
+      },
+      "source": {
+        "inputs": {
+          ".build/agentbench/w6/train/short1-v.jsonl": "e9b6872c505324b8f132379b854189f2cd3eaa5ac7d7d0db8a55cf0a655fdc22",
+          ".build/agentbench/w6/train/short2-f.jsonl": "4abf032f032e8c31ab652194116b5c7857bbd928e5c1807e1260643a8e459a25",
+          ".build/agentbench/w6/train/short3-f.jsonl": "fbc10959bc7bde71bd4e981a61330681b393e291b34ec75dd5b5c6435f5d007e",
+          ".build/agentbench/w6/train/short4-f.jsonl": "730d5ed118f5a6ac666ce4f0b62002dbcfc31963b466251ac8363f585c38698d",
+          ".build/agentbench/w6/train/wshort1-f.jsonl": "8b469fe954d88576c00832e5bd39d96f45405d8e6ccff336110a9535618f2685",
+          ".build/agentbench/w6/train/tech1-f.jsonl": "ca3d7a04dc6711e03bfd0f1742dfbdf5d752402434ce55ff0e84b7beaf4357cd",
+          ".build/agentbench/w6/train/techreal.jsonl": "c8726a062b6a29796f3ccef2af7a325cf3486d7a41c8fd4f2b2150dcd3f4a47b",
+          ".build/agentbench/w6/train/pseudo-a30.jsonl": "fe1c9982461db9778bc946fc59eef97b964028e0fe527969fb39283a3f50fb99",
+          "benchmarks/data/agentbench/w7/noisy1-short1.jsonl": "f10be16574cf8f17ff2aac98e2e19e70321ead6af779a532a9c3b687cb6486fb",
+          "benchmarks/data/agentbench/w7/noisy1-short2.jsonl": "8ff3e099182456dd8535872b63910f653e812c32794b5437d9d0455486864a07",
+          "benchmarks/data/agentbench/w7/noisy1-short3.jsonl": "491f7bfb5a61ca479eb81ea18de7d46513872471789cc0e628b27e6a05d50a09",
+          "benchmarks/data/agentbench/w7/noisy1-short4.jsonl": "d4178d59dee17fc66cc956671addc29a6bc4547065ff179cd3a4f889e79f300a",
+          "benchmarks/data/agentbench/w7/noisy1-wshort1.jsonl": "39fdaa14ff82da08dc94df5307e10f3c598642123be8610a7ab0b1c94bfafe40",
+          "human": "019734c8c55da5a9636c91fde277bb904ced496c96464f720a1de1fa7d37e558"
+        },
+        "vocabulary_sha256": "370ea7af33263238ed56441f3f2043ce6c6eb9fb10719b719154a38a0c74500f",
+        "vocabulary_bytes": 6943,
+        "digest": "61b830a7dc92cfbb99feb740d3742869888046516277f19ddb07a8c1cbd30206",
+        "clips": 59864,
+        "hours": 158.85108442707576,
+        "frames": 7126982,
+        "overlap": 5895,
+        "excluded": 1
+      }
+    },
+    "events": {
+      "dev": {
+        "protocol": "Same auxiliary selection, but likelihood of word events rather than spelling, bonus per event.",
+        "lattice_ids_sha256": "2ebd77228777bbd1761b5be7e2352a7907d8444ac6d6095a4ee3a53689e1e4f0",
+        "logprob_files_sha256": "260b249a75d89b76c6cc2f763a558b69d4f916938387f927d25c82b2902d30e6",
+        "unique_ctc_scores": 889,
+        "refused": 0,
+        "reference_units": 12698,
+        "greedy_unit_edits": 568,
+        "primary_bpe_unit_edits": 262,
+        "arms": [
+          {
+            "params": [
+              0.0,
+              0.0
+            ],
+            "errors": 348,
+            "recovered": 393,
+            "fold_deltas": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.0
+            ],
+            "errors": 345,
+            "recovered": 394,
+            "fold_deltas": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.025,
+              0.5
+            ],
+            "errors": 345,
+            "recovered": 394,
+            "fold_deltas": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.0
+            ],
+            "errors": 348,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "params": [
+              0.05,
+              0.5
+            ],
+            "errors": 348,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.0
+            ],
+            "errors": 349,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "params": [
+              0.1,
+              0.5
+            ],
+            "errors": 349,
+            "recovered": 393,
+            "fold_deltas": [
+              1,
+              0,
+              -1
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.0
+            ],
+            "errors": 352,
+            "recovered": 390,
+            "fold_deltas": [
+              -1,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.2,
+              0.5
+            ],
+            "errors": 352,
+            "recovered": 390,
+            "fold_deltas": [
+              -1,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.0
+            ],
+            "errors": 355,
+            "recovered": 389,
+            "fold_deltas": [
+              -2,
+              0,
+              -2
+            ]
+          },
+          {
+            "params": [
+              0.35,
+              0.5
+            ],
+            "errors": 357,
+            "recovered": 389,
+            "fold_deltas": [
+              -2,
+              0,
+              -2
+            ]
+          }
+        ],
+        "selected": [
+          1,
+          2,
+          1
+        ],
+        "held": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.12,
+              "wer": 0.03125,
+              "ins": 49,
+              "del": 31,
+              "sub": 266,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.22,
+              "wer": 0.13218783559504052,
+              "ins": 882,
+              "del": 37,
+              "sub": 435,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 39,
+          "recovered": 394,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 55
+          }
+        }
+      },
+      "general": {
+        "protocol": "Same auxiliary selection, but likelihood of word events rather than spelling, bonus per event.",
+        "lattice_ids_sha256": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+        "logprob_files_sha256": "d7ea46b2400d15186cbbd53a1ad9d5ad439cf36b3741dbd5562a65c33ac61f2b",
+        "unique_ctc_scores": 4670,
+        "refused": 1,
+        "reference_units": 31841,
+        "greedy_unit_edits": 1623,
+        "primary_bpe_unit_edits": 1091,
+        "arms": [
+          {
+            "tag": [
+              "native",
+              0,
+              0
+            ],
+            "macro_points": 5.553774429245823,
+            "new_deletions": 0,
+            "changed": 0,
+            "reduced": 0,
+            "increased": 0
+          },
+          {
+            "tag": [
+              "free",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.35466401251238,
+            "new_deletions": 6,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 54
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.348874215156626,
+            "new_deletions": 5,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 52
+          },
+          {
+            "tag": [
+              "free",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.348874215156626,
+            "new_deletions": 5,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 52
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.3365037184144075,
+            "new_deletions": 4,
+            "changed": 609,
+            "reduced": 93,
+            "increased": 51
+          },
+          {
+            "tag": [
+              "free",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.3365037184144075,
+            "new_deletions": 4,
+            "changed": 607,
+            "reduced": 93,
+            "increased": 51
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.330554396532339,
+            "new_deletions": 4,
+            "changed": 610,
+            "reduced": 97,
+            "increased": 51
+          },
+          {
+            "tag": [
+              "free",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.345146821637347,
+            "new_deletions": 4,
+            "changed": 609,
+            "reduced": 96,
+            "increased": 53
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.36094178333374,
+            "new_deletions": 4,
+            "changed": 606,
+            "reduced": 92,
+            "increased": 53
+          },
+          {
+            "tag": [
+              "free",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.355153504913347,
+            "new_deletions": 3,
+            "changed": 605,
+            "reduced": 92,
+            "increased": 51
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.378262380212978,
+            "new_deletions": 3,
+            "changed": 618,
+            "reduced": 90,
+            "increased": 60
+          },
+          {
+            "tag": [
+              "free",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.375351461174351,
+            "new_deletions": 3,
+            "changed": 618,
+            "reduced": 91,
+            "increased": 59
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.4170593693844875,
+            "new_deletions": 1,
+            "changed": 520,
+            "reduced": 59,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.4162208057137935,
+            "new_deletions": 1,
+            "changed": 521,
+            "reduced": 58,
+            "increased": 32
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.4162208057137935,
+            "new_deletions": 1,
+            "changed": 521,
+            "reduced": 58,
+            "increased": 32
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.412873773115671,
+            "new_deletions": 1,
+            "changed": 519,
+            "reduced": 57,
+            "increased": 30
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.412873773115671,
+            "new_deletions": 1,
+            "changed": 519,
+            "reduced": 57,
+            "increased": 30
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.416269785881223,
+            "new_deletions": 1,
+            "changed": 520,
+            "reduced": 57,
+            "increased": 31
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.422019498961351,
+            "new_deletions": 1,
+            "changed": 522,
+            "reduced": 58,
+            "increased": 33
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.43751274008565,
+            "new_deletions": 1,
+            "changed": 521,
+            "reduced": 55,
+            "increased": 34
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.43665646062021,
+            "new_deletions": 1,
+            "changed": 528,
+            "reduced": 57,
+            "increased": 36
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.452021811948151,
+            "new_deletions": 1,
+            "changed": 531,
+            "reduced": 54,
+            "increased": 40
+          },
+          {
+            "tag": [
+              "acoustic",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.445262293328316,
+            "new_deletions": 2,
+            "changed": 539,
+            "reduced": 58,
+            "increased": 42
+          },
+          {
+            "tag": [
+              "strict",
+              0.0,
+              0.0
+            ],
+            "macro_points": 5.485681702038129,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.0
+            ],
+            "macro_points": 5.4848431383674345,
+            "new_deletions": 0,
+            "changed": 467,
+            "reduced": 39,
+            "increased": 25
+          },
+          {
+            "tag": [
+              "strict",
+              0.025,
+              0.5
+            ],
+            "macro_points": 5.4848431383674345,
+            "new_deletions": 0,
+            "changed": 467,
+            "reduced": 39,
+            "increased": 25
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.0
+            ],
+            "macro_points": 5.485043125216754,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 39,
+            "increased": 24
+          },
+          {
+            "tag": [
+              "strict",
+              0.05,
+              0.5
+            ],
+            "macro_points": 5.485043125216754,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 39,
+            "increased": 24
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.0
+            ],
+            "macro_points": 5.479091906351949,
+            "new_deletions": 0,
+            "changed": 466,
+            "reduced": 40,
+            "increased": 23
+          },
+          {
+            "tag": [
+              "strict",
+              0.1,
+              0.5
+            ],
+            "macro_points": 5.484841619432077,
+            "new_deletions": 0,
+            "changed": 468,
+            "reduced": 41,
+            "increased": 25
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.0
+            ],
+            "macro_points": 5.497061109492407,
+            "new_deletions": 0,
+            "changed": 467,
+            "reduced": 38,
+            "increased": 25
+          },
+          {
+            "tag": [
+              "strict",
+              0.2,
+              0.5
+            ],
+            "macro_points": 5.493587371579119,
+            "new_deletions": 0,
+            "changed": 473,
+            "reduced": 40,
+            "increased": 26
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.0
+            ],
+            "macro_points": 5.502405220779121,
+            "new_deletions": 0,
+            "changed": 469,
+            "reduced": 37,
+            "increased": 28
+          },
+          {
+            "tag": [
+              "strict",
+              0.35,
+              0.5
+            ],
+            "macro_points": 5.495645702159286,
+            "new_deletions": 1,
+            "changed": 477,
+            "reduced": 41,
+            "increased": 30
+          }
+        ],
+        "selected": [
+          28,
+          9,
+          29
+        ],
+        "held": {
+          "macro_points": 5.429636785122863,
+          "new_deletions": 3,
+          "changed": 503,
+          "reduced": 58,
+          "increased": 28,
+          "split_points": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.488335925349922,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.928587469121941
+          },
+          "paired_ci95_points": [
+            -0.2,
+            -0.05
+          ]
+        }
+      },
+      "route": {
+        "dev": {
+          "n": 91,
+          "fired": 89,
+          "by_reason": {
+            "operator": 87,
+            "digits": 1,
+            "none": 2,
+            "spelling": 1
+          },
+          "w10_fires": 91,
+          "changed_raw": 89,
+          "score": {
+            "rows": 91,
+            "wer": {
+              "leaderboard": {
+                "percent": 3.68,
+                "wer": 0.03675939306358381,
+                "ins": 47,
+                "del": 47,
+                "sub": 313,
+                "reference_words": 11072,
+                "recordings_scored": 91,
+                "recordings_excluded": 0
+              },
+              "canonical": {
+                "percent": 13.77,
+                "wer": 0.13765498389143804,
+                "ins": 877,
+                "del": 50,
+                "sub": 483,
+                "reference_words": 10243,
+                "recordings_scored": 91,
+                "recordings_excluded": 0
+              }
+            },
+            "entities": 440,
+            "exact": 41,
+            "recovered": 376,
+            "complete_recordings": {
+              "exact": 0,
+              "recovered": 45
+            }
+          }
+        },
+        "general": {
+          "n": 1880,
+          "fired": 1,
+          "by_reason": {
+            "none": 1879,
+            "spelling": 1
+          },
+          "w10_fires": 29,
+          "changed_raw": 1,
+          "macro_uwer": 0.05551318392307027,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04398762157382847,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.030159058045858295,
+            "voxpopuli": 0.05973501010554682
+          },
+          "new_multiword_deletions": 0,
+          "delta_points": -0.002456036938795758
+        },
+        "protocol": "W11 separate early routing hypothesis: identify spoken structure directly at the shared encoder\nmidpoint instead of relying on the ordinary transcript to contain correctly rendered separators. The\nalphabet distinguishes single letters, single digit values, digit groups, spoken operators, number words,\ncase instructions, ordinary words and plurals. One CTC label per such event, at the existing output rate.\nThe model sees the same 59,864 eligible training rows as the 512-piece arm. Evaluate a rule fixed on the\ntraining semantics only: two spoken delimiters OR four consecutive single-letter/digit events of which\nat least two letters OR six consecutive single digits. All other speech uses the stock branch. Require\n91/91 dev switches, no more than 13/1880 general switches, <=0.10 pp general loss and zero new deletion\nhazards. Before any product claim require W6, one-model ruling and measured native timing. Also evaluate\nCTC support for actual spoken structure (not letter spelling) on development alternatives. No switches\nor decisions using technical cohort scores, user information, edited text, duration, or reference labels.\n",
+        "sha256": "642207cf5c8e51c8b35d569c7f9b2f9eab91879312f399b9f868044919161e8d",
+        "parameters": 1331261,
+        "bytes": 5327580,
+        "advance": false
+      },
+      "training": {
+        "inputs": {
+          ".build/agentbench/w11/pieces.jsonl": "61b830a7dc92cfbb99feb740d3742869888046516277f19ddb07a8c1cbd30206"
+        },
+        "frames": 7126785,
+        "train_clips": 59856,
+        "excluded": {
+          "length": 8
+        },
+        "feature_identity": {
+          "version": 1,
+          "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+          "block": 8,
+          "dtype": "float16",
+          "device": "mps"
+        },
+        "protocol": "W11 separate early routing hypothesis: identify spoken structure directly at the shared encoder\nmidpoint instead of relying on the ordinary transcript to contain correctly rendered separators. The\nalphabet distinguishes single letters, single digit values, digit groups, spoken operators, number words,\ncase instructions, ordinary words and plurals. One CTC label per such event, at the existing output rate.\nThe model sees the same 59,864 eligible training rows as the 512-piece arm. Evaluate a rule fixed on the\ntraining semantics only: two spoken delimiters OR four consecutive single-letter/digit events of which\nat least two letters OR six consecutive single digits. All other speech uses the stock branch. Require\n91/91 dev switches, no more than 13/1880 general switches, <=0.10 pp general loss and zero new deletion\nhazards. Before any product claim require W6, one-model ruling and measured native timing. Also evaluate\nCTC support for actual spoken structure (not letter spelling) on development alternatives. No switches\nor decisions using technical cohort scores, user information, edited text, duration, or reference labels.\n",
+        "device": "mps",
+        "torch": "2.11.0",
+        "seed": 20261221,
+        "epochs": [
+          {
+            "epoch": 1,
+            "nats_per_unit": 0.475744282961444,
+            "sha256": "063ca43eb04bf80730b8cebbbf9f2f4b587e86960cf940a85abe7ca8b259f673",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 2,
+            "nats_per_unit": 0.14878688144771868,
+            "sha256": "5f8a46d9eeb560786383af901dbc2fa8420176ac2470dba650f79ea3e22f7b52",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 3,
+            "nats_per_unit": 0.12409025662350827,
+            "sha256": "1eea5a9421a1152755a5b21609940305a4945128391f55862f0806cd4bfe3f01",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 4,
+            "nats_per_unit": 0.10311647373783711,
+            "sha256": "6e9b14b794723fcd78d93c277e27da2bfaefbb44faf5fc3da21db3cbd408797c",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 5,
+            "nats_per_unit": 0.08513057102414796,
+            "sha256": "a2b9a10572bf047f507a100b041b3012c6f10e80cb72b21914805506c5fcdd6b",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 6,
+            "nats_per_unit": 0.06870353464865694,
+            "sha256": "17ee82dc6c81d65ebaa8336b09cfe722d1c336e138080b303785502e07b3ae70",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 7,
+            "nats_per_unit": 0.05148230554858195,
+            "sha256": "47e3abf57b8a4450ff0f99d771368c4c8d8fe8fe3ab84a1aff37f0808d6c4505",
+            "bytes": 5327580
+          },
+          {
+            "epoch": 8,
+            "nats_per_unit": 0.03760737108093722,
+            "sha256": "642207cf5c8e51c8b35d569c7f9b2f9eab91879312f399b9f868044919161e8d",
+            "bytes": 5327580
+          }
+        ],
+        "agreement": [
+          {
+            "loss_cpu": 17.20159339904785,
+            "loss_device": 17.20159149169922,
+            "cosine": 0.9999999999956931,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 30.616031646728516,
+            "loss_device": 30.61602783203125,
+            "cosine": 0.999999999999374,
+            "padded_loss_delta": 0.0
+          },
+          {
+            "loss_cpu": 26.779821395874023,
+            "loss_device": 26.779821395874023,
+            "cosine": 0.999999999999025,
+            "padded_loss_delta": 0.0
+          }
+        ],
+        "batch": 32,
+        "parameters": 1331261,
+        "upsample": 1,
+        "channels": 256,
+        "code": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+        "events_sha256": "8ca2be33faacf0ae08f84a08fed679b4997043c044a6bed538c0cc5a14eb0abb",
+        "cache_source": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e"
+      }
+    }
+  },
+  "reopened_regions": {
+    "arms": [
+      {
+        "params": "intact",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "local",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "mass",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "mbr",
+        "errors": 350,
+        "recovered": 393,
+        "fold_deltas": [
+          1,
+          0,
+          -1
+        ]
+      },
+      {
+        "params": "mass-2",
+        "errors": 352,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "mbr-2",
+        "errors": 361,
+        "recovered": 391,
+        "fold_deltas": [
+          0,
+          0,
+          -2
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      3
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.17,
+          "wer": 0.03170158959537572,
+          "ins": 51,
+          "del": 31,
+          "sub": 269,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.26,
+          "wer": 0.13257834618764033,
+          "ins": 884,
+          "del": 36,
+          "sub": 438,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 392,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "protocol": "Expand each uncertain region independently, without sacrificing the whole-utterance path. Align the\nfull W10 four-run mean+stock contrast spelling beam winner to its own acoustic scores (no references).\nSplit only at blanks on this alignment, after two frames with .95 blank mass and at least 15 frames\nfrom the preceding cut. At each cut, reopen a 16-way local beam, with the full winning LM state at the\nstart. Condition on a final blank at each internal cut, not the last. Score 4-gram and spelling through\nthe next eight tokens of the untouched continuation. Keep top local alternatives within 7 nats and the\noriginal for every segment. Evaluate local Viterbi, marginalizing case and spacing, and minimum expected\ncharacter edits on the retained spellings. Fixed temperatures 1 and 2. No vocabulary from evaluation.\nAdvance if >=397 of 440 dev recoveries at <=352 word errors on three held speaker rotations and one\nfixed setting; if not, test the auxiliary head only for an oracle with >=410 attainable recoveries.\n",
+    "counts": {
+      "available": 411,
+      "recovered": 393,
+      "errors": 348,
+      "variants": 5889,
+      "cuts": 1773
+    },
+    "sha256": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67"
+  },
+  "fusion": {
+    "protocol": "W11 second acoustic search: the uncommitted path oracle exposed 405 recoveries; the independent reopened\ncuts expose 411. Spend compute only on those extra alternatives with broad evidence, not a lexical rule based\non observed errors. Use the complete sequence mass for each spelling (real or W8 labels), at .05 with .5\nlength allowance, the same .05 on the mixture and the new 512-piece readout, plus a separate rendered\nconditional LM at .10. Keep small auxiliary arms distinct from unbudgeted LM diagnostics. Primary before\nscoring: W8 character head, no LM beyond the existing 4-gram. For a measure of variation, choose among only\nthe compact arms with the previous three speaker rotations. Need 397/440 at <=352 errors on one fixed arm\nand the rotations as well. If the gain is not spread across speakers, do not advance to confirmation.\n",
+    "candidate_sha256": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "readouts": {
+      "speller": "b8266b1df2db9c0e15e7685586de5a58543174ec2d0be3df35eeb731d2228037",
+      "human": "b9b7a83c9b267a35a7866898d26d25ef63a73d134badb20a8e685efcf9e80d5e",
+      "lm": "625c872bae32d06c6b73f4f58cd9ba39e6920f6d1eba7daa91f30514112011cc",
+      "pieces": "c123b0d2bfaa2b09b7612dbbd068c359b8266cba9dca9bdc9d478953f5c29a84"
+    },
+    "compact": {
+      "arms": [
+        {
+          "params": "base",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "resplit",
+          "errors": 351,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "w8",
+          "errors": 336,
+          "recovered": 393,
+          "fold_deltas": [
+            1,
+            1,
+            -2
+          ]
+        },
+        {
+          "params": "human",
+          "errors": 340,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "both",
+          "errors": 338,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "pieces",
+          "errors": 342,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "triple",
+          "errors": 343,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        }
+      ],
+      "selected": [
+        3,
+        5,
+        2
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.12,
+            "wer": 0.031159682080924855,
+            "ins": 47,
+            "del": 32,
+            "sub": 266,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.2,
+            "wer": 0.1319925802987406,
+            "ins": 880,
+            "del": 37,
+            "sub": 435,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 391,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 53
+        }
+      }
+    },
+    "diagnostic": {
+      "arms": [
+        {
+          "params": "base",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "lm",
+          "errors": 342,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "w8+lm",
+          "errors": 329,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "human+lm",
+          "errors": 333,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        3,
+        2,
+        2
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.0,
+            "wer": 0.029985549132947976,
+            "ins": 45,
+            "del": 31,
+            "sub": 256,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.11,
+            "wer": 0.131113931465391,
+            "ins": 879,
+            "del": 37,
+            "sub": 427,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 393,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      }
+    }
+  }
+}
