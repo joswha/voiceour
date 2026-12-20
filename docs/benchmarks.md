@@ -793,6 +793,12 @@ the two, using the full CTC mass of each sequence at temperature 2. Add the weig
 to the technical loss before normalization by target tokens. The recorded CTC loss remains
 unmodified. This is a training measure, not a change to decoding or to any evaluation score.
 
+For a matched continuation from trained blocks, `--initial-run DIR` starts a fresh optimizer
+from a completed run or mean of the same upper blocks. It does not resume a schedule. The
+projection and bypass stay frozen; cache validation, replay, base loss and drift still refer to
+IBM's checkpoint. The gradient check runs at the inherited weights. Keep the parent record
+and apply the held-out exclusions to both generations of training inputs.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER

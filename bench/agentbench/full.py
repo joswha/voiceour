@@ -7,7 +7,7 @@
         [--head-rows-bias -6] [--head-rows-late]] [--self-conditioning] [--replay-batch 2] [--kl-weight 0.2]
         [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1] [--seed 20261218]
         [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR [--on-disk]] [--progress 50]
-        [--word-risk N] [--resume]
+        [--word-risk N] [--initial-run DIR] [--resume]
     $ENV python bench/agentbench/full.py mean --runs DIR DIR... --out NEW_DIR
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py switched --run DIR --base-gguf PINNED.gguf
@@ -87,6 +87,11 @@ the best path of a prior epoch. Score both by summing alignments of the same unp
 and edit count are fixed in the backward pass; both sequence masses receive gradients. A temperature of 2
 keeps close alternatives in competition. This two-sequence approximation is not a full lattice expectation.
 The plain CTC and KL diagnostics keep their meanings.
+
+`--initial-run DIR` starts a new optimizer from a completed upper-block run or mean over the identical
+blocks. The checkpoint, cache tests, replay teacher, reported base loss and drift reference remain stock.
+Install the verified tensors only after these inputs are fixed, before comparing gradients. A resumed
+optimizer must have the same starting weights. Keep the parent run's training exclusions with the new ones.
 
 Off the CPU, `train` first holds the device's gradient to the CPU's by its own step, without taking it: for each of
 the run's first CHECK_STEPS batches, the gradient the step accumulates, from the encoder where it is and from a copy
@@ -539,6 +544,22 @@ def run_weights(run):
     if record["weights"]["sha256"] != file_sha256(weights_path) or record["checkpoint"]["revision"] != IBM_REVISION:
         raise Refused(f"{record_path} does not name {weights_path} trained from the pinned checkpoint")
     return record, load_file(weights_path)
+
+
+def initialize_blocks(run, parameters):
+    """Use only the exact block set; changing anything earlier would invalidate cached inputs."""
+    import torch
+
+    record, weights = run_weights(run)
+    if weights.keys() != parameters.keys() or any(
+        not name.startswith("encoder.layers.") or source.shape != parameters[name].shape
+        or source.dtype != parameters[name].dtype for name, source in weights.items()
+    ):
+        raise Refused("the initial run must contain exactly the same upper encoder blocks")
+    with torch.no_grad():
+        for name, source in weights.items():
+            parameters[name].copy_(source)
+    return record["weights"]["sha256"]
 
 
 def mean_runs(runs, out):
@@ -1474,6 +1495,8 @@ def run(args):
         raise Refused(f"{args.out} already holds a complete run")
     if not args.resume and args.out.exists() and any(args.out.iterdir()):
         raise Refused(f"{args.out} is not empty; --resume continues its run")
+    if args.initial_run and (args.head or args.head_rows or args.self_conditioning):
+        raise Refused("--initial-run requires a frozen projection and bypass")
     if args.head_rows and (args.weight_decay or args.self_conditioning):
         raise Refused("--head-rows leaves every unmapped row and the bypass untrained: it takes neither weight "
                       "decay, which would move them all, nor --self-conditioning")
@@ -1641,6 +1664,8 @@ def run(args):
     print(f"cached block {first}'s input for {len(technical)} of {len(technical_rows)} technical and {len(replay)} "
           f"of {len(replay_rows)} replay clips in {cached_at - started:.0f}s, {disk['hits']} of them off the disk",
           file=sys.stderr)
+    if args.initial_run:
+        settings["initial_sha256"] = initialize_blocks(args.initial_run, parameters)
     agreement = None
     if args.device != "cpu":  # the CPU is the reference
         agreement = gradient_agreement(encoder, base_head, parameters, technical, replay, settings, device)
@@ -1755,6 +1780,8 @@ def run(args):
         "seconds": {"cache": cached_at - started, "train": trained_at - cached_at,
                     "total": time.perf_counter() - started},
     }
+    if args.initial_run:
+        summary["initial_record"] = pin(args.initial_run / RECORD)
     if args.word_risk:
         summary["settings"]["objective"] = (
             "(1 - kl_weight) * (CTC NLL + word_risk * expected word edits over target and greedy at temperature 2) "
@@ -1941,6 +1968,8 @@ def main(argv=None):
     train_command.add_argument("--seed", type=int, default=20261218)
     train_command.add_argument("--device", choices=DEVICES, default="cpu")
     train_command.add_argument("--threads", type=positive, default=4, help="PyTorch CPU threads")
+    train_command.add_argument("--initial-run", type=Path,
+                               help="start from a verified run of the same blocks with a new optimizer")
     train_command.add_argument("--resume", action="store_true", help="continue the run in --out from its state.pt")
     train_command.add_argument("--out", type=Path, required=True, help="run directory; new or empty unless --resume")
     mean_command = commands.add_parser("mean", help="write a run whose tensors are the mean of several runs'")

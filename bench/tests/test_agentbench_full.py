@@ -721,6 +721,29 @@ def test_a_switched_file_is_the_base_then_the_candidates_copy_of_every_changed_b
     assert not list(tmp_path.glob("refused*"))
 
 
+def test_initial_run_requires_a_verified_complete_block_match_before_changing_parameters(torch, tmp_path):
+    save_file = pytest.importorskip("safetensors.torch").save_file
+    names = (FF_WEIGHT, FF_BIAS)
+    src = {name: torch.full((3,), float(i + 1)) for i, name in enumerate(names)}
+    save_file(src, tmp_path / full.WEIGHTS)
+    pin = full.file_sha256(tmp_path / full.WEIGHTS)
+    (tmp_path / full.RECORD).write_text(json.dumps({
+        "weights": {"sha256": pin}, "checkpoint": {"revision": full.IBM_REVISION},
+    }))
+    target = {name: torch.zeros_like(value) for name, value in src.items()}
+    for wrong in ({FF_WEIGHT: target[FF_WEIGHT]}, {**target, FF_BIAS: torch.zeros(4)},
+                  {**target, FF_BIAS: target[FF_BIAS].half()}, {**target, HEAD_WEIGHT: torch.zeros(3)}):
+        with pytest.raises(Refused, match="same upper encoder blocks"):
+            full.initialize_blocks(tmp_path, wrong)
+        assert not any(t.any() for t in wrong.values())
+    assert full.initialize_blocks(tmp_path, target) == pin
+    assert all(torch.equal(value, target[name]) for name, value in src.items())
+    save_file({name: -v for name, v in src.items()}, tmp_path / full.WEIGHTS)
+    with pytest.raises(Refused, match="does not name"):
+        full.initialize_blocks(tmp_path, target)
+    assert all(torch.equal(value, target[name]) for name, value in src.items())
+
+
 def test_the_mean_of_runs_is_a_run_that_names_them(torch, tmp_path):
     save_file = pytest.importorskip("safetensors.torch").save_file
 
