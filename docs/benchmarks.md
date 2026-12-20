@@ -3044,3 +3044,22 @@ files in the measured formats. On separate general speech, replacing part of
 the 4-gram score or adding a long-context score gave 5.390% and 5.407% for the
 two model sizes after cluster selection. The smaller model added one multiword
 deletion and the larger added none. Neither reached the 5.25% research screen.
+
+## AgentBench W11: quality of the full conference pool — 2026-12-21
+
+**The larger archive supplies little new terminology per recording.**
+The [source audit](../benchmarks/results/20261221-agentbench-w11-supply.json)
+applies the [pilot filters](#w11-paired-supervision) to all eligible training
+talks. It does not evaluate a student or add recordings to training.
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+| Training talks | Clips | Admitted | Changed labels | Shared catalogue words | Shared words absent from Granite |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First 21 presenters | 3,051 | 2,656 | 1,142 | 1,801 | 82 |
+| Other 67 presenters | 10,092 | 9,023 | 3,618 | 5,460 | 272 |
+
+The last two columns count distinct words per clip that Cohere and Parakeet
+both transcribed, before filtering. Across all clips, 354 of 7,261 such
+occurrences were absent from Granite. Another 264 appeared only in Granite.
+Neither difference identifies the correct word. The 11,679 clips admitted
+by the filters represent 23.65 hours. There were 16 text-overlap exclusions.
