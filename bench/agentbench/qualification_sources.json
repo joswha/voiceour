@@ -1,0 +1,234 @@
+{
+  "repositories": {
+    "open": {
+      "repo": "hf-audio/open-asr-leaderboard",
+      "revision": "de79e57adf9983993bcc72586d7313460825f5eb",
+      "readme_sha256": "a8433841d33129be74b472bb39b0b49ea79710c2fe354ea55bf6d526dd207b68"
+    },
+    "fleurs": {
+      "repo": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "readme_sha256": "688f79f2a5c731af3796e9f683eb02f9b3f09d040decd8c5625d0f37098e71c6"
+    }
+  },
+  "corpora": {
+    "ls-clean": {
+      "repo": "open",
+      "prefix": "librispeech/test.clean",
+      "rows": 2620,
+      "license": "CC-BY-4.0",
+      "credit": "LibriSpeech, Panayotov et al. (2015), OpenSLR 12",
+      "shards": [
+        [350475095, "e576cf31312bf67d5ab714ac1dd93fb52d60d62659b76402ba1f97484464ddc3"]
+      ]
+    },
+    "ls-other": {
+      "repo": "open",
+      "prefix": "librispeech/test.other",
+      "rows": 2939,
+      "license": "CC-BY-4.0",
+      "credit": "LibriSpeech, Panayotov et al. (2015), OpenSLR 12",
+      "shards": [
+        [332937634, "5a5e64cd25df8e094cba0b5b1cc8e68c031ae4483bc7f7c0a191ebe3aa582f66"]
+      ]
+    },
+    "ami": {
+      "repo": "open",
+      "prefix": "ami/test",
+      "rows": 12643,
+      "license": "CC-BY-4.0",
+      "credit": "AMI Meeting Corpus, Carletta et al. (2005)",
+      "shards": [
+        [348084186, "a335a47c309e98fea075ba671357fc94dc8013071bee92d202d6a371f0067dc4"],
+        [217745458, "eda5746a49acade52323240b12caaa5b16dee14f95be2eeff0ddc7b8963ce297"],
+        [163636486, "09af25af3decec04f8e087d1cba93b57de92858d64d5705a5f3938ca010ad9bf"],
+        [130061884, "23312b743b73796ee37b0c9a4aaca2f74f0956dd9300f01bd80a85e02d375766"],
+        [101291432, "a4d775b9f7e1390edb9eab701df6a29b1293a79d75d6ac8985bcb7a773e0e87a"],
+        [81127401, "e7d402768e1749e918353db37becb37d2cb5e59a18675346a31eac15c449cd08"],
+        [63505013, "f6423fc64ddf1931501a5184b701f9e6647326ac94e52a27aa97962811695428"],
+        [49410962, "a741d770e21087f5aac89db722bcbbbfbf4b932dea6ffa50f2084c97429bf025"],
+        [39501305, "70f3d40b164339503072ef8008d8dd3b4bb24f83ac519cb6bea85c1b39c5ca4f"],
+        [31070152, "65e07d823dd83180872b84c2e949ebc610c461018dca27a008d078eaa401407e"],
+        [23799317, "52787744937328048aff1c1f4d05d31d349c2719dad437792ac74f63197ebdbe"],
+        [18197850, "964a963e6306d22a765af7aeb9db912553babc61501ea14c5330905fbcec8030"],
+        [14251224, "210843b76965a8b946cfa1f5f5f5c3634bf56f844486044b958254a0586f36a4"],
+        [11318628, "b7e1fd3a2e95723a731ff3e5f27a90070074655a45888cfe7e6cb48d3fee06ce"],
+        [7233651, "9f858a5148c7aa9cb48d55141af03506fafd3500567420633ad4093fb77d2d7c"]
+      ]
+    },
+    "earnings22": {
+      "repo": "open",
+      "prefix": "earnings22/test",
+      "rows": 2741,
+      "license": "CC-BY-SA-4.0",
+      "credit": "Earnings-22, Rev AI, Del Rio et al. (2022)",
+      "shards": [
+        [488970668, "053d32a0034542cd729b70ac012132478cdeb4503434caba7328fdf8c470101b"],
+        [277801959, "8b3fe4ff6a2237090cdab69c21f162cf52613fcf8689ff9b8a37de35fa96cb49"],
+        [187720260, "19fa47efc4052e7ffa175d1f332f23b80b1a97646a5742eedb0dd00e81e3a5b2"],
+        [110616676, "635eb9d3521fbd06aaed8f16bab56263bf5d372ffb56f56441aba0f99a679c9d"],
+        [38662560, "aa13fae925b7a4ba276c0318b47090c249ae0a0298f000d896e8e834579b2106"]
+      ]
+    },
+    "gigaspeech": {
+      "repo": "open",
+      "prefix": "gigaspeech/test",
+      "rows": 19931,
+      "license": "Apache-2.0 plus GigaSpeech terms",
+      "credit": "GigaSpeech, SpeechColab, Chen et al. (2021)",
+      "terms": "https://huggingface.co/datasets/speechcolab/gigaspeech",
+      "shards": [
+        [469178095, "8f79fe112fd8bb3b3441878d992de36251a21c8672795a24535420189063056e"],
+        [407079976, "5c11bf7090a6d06f21c051903d3bd6d318c9151aa7cc0ff155279787791bc7a1"],
+        [357694619, "492b19eefed0065ed220bf76eff9656f4be88f143becc84cfb9b40148f4c6840"],
+        [326644514, "413dcb79de2a9296beb048cdf4063bd338a8b36e8e2b63f2da02cae8246aef86"],
+        [304961783, "d4d994e27c0e2cd4c9dd127de2562d038c89dff5591b17eac9cc156871e20097"],
+        [284035024, "1399b64e611203d710462d26b1abdee3890abc628b5d508312a9ebb754c553aa"],
+        [265294359, "38bd9e841a1d22f9256f9176340793cbd0b12cfbb6ee5b6daa2b6749904c9761"],
+        [245424253, "d985b5c81b461af1128d07bba9c3df3041b7418bcdc65732cec599151a71c42e"],
+        [225623835, "c138c65dbe3aae0ecb39ca6c70da43aa5d098f92b3b3581f0455079087057ab7"],
+        [206259633, "27dadcc3469ec6c977099f5fade10082534767a80f4b1280e552388fc4780f6e"],
+        [186167145, "14b1f010ff90ab79f4a83ead2fc258889245261fa51d6db81f095b095b473950"],
+        [166906934, "433fd96d939f6bd7f157fb08f29e2dd123f6e7f1a716b331102953d650d07424"],
+        [147980909, "f91446b78d4c9f83a9f1d63f0996db39d4bdc0e7dcebdede59ac3417d1bc63af"],
+        [127895265, "d26a0ff6fabe04f3532dc2aa94e9ea9119b6dddc6bcb975085f4b9981b922fee"],
+        [105647718, "8ccbd74de69ceea9de6fd92a64813813e55f213c6b165e43ab3c661b6707da34"],
+        [83961086, "350169ba8f741535ae00ab933416698b9a194c737a9eb43637afb11363bfecbb"],
+        [61998190, "4ba9dadb2ffdafa9f2d95a1dc07144cc3446a8626ef74c43bcc94a4beef874a1"],
+        [40893014, "6802a7bd4b6bc258790b97fbbdf6766a50d57027dac6048d854a7b5126c77973"],
+        [20702347, "0c2b26f9ba27236f2aa22ab8a0e6fac43096aef54704e34a2b5008ecf056e274"]
+      ]
+    },
+    "spgispeech": {
+      "repo": "open",
+      "prefix": "spgispeech/test",
+      "rows": 39341,
+      "license": "Kensho user agreement",
+      "credit": "SPGISpeech, S&P Global / Kensho, O’Neill et al. (2021)",
+      "terms": "https://huggingface.co/datasets/kensho/spgispeech",
+      "shards": [
+        [481938633, "608a3eb3f01b4103541c67db99068b9cc0b6bcbcf5b93a82e3bfca84078aa88a"],
+        [463927582, "3cc77e8cacd990fd99ee4e874ec9dbe4ae523a48d82345ca354ff3928b9329cb"],
+        [448011949, "d7474a42167eb0eab1436505050f1d4fafe84018366c8bf782d69c3ac420df97"],
+        [433862015, "241d255c891e968e95e5cc73aebeb7ad5c7addab3432a9baa9398af5671389fc"],
+        [420278269, "e744a6d8096d4fb698231dabed1bc3fafe30028446bb6f1770a60d4c6677691d"],
+        [407897772, "179c8d4caff65e52c74858bc9df3aa2ef616bd454b3c438d12467ad4a92e8183"],
+        [396055908, "463286f7ae76f46e68dcb54e68a59640188634a677cb48de048f9bdfc8264ae8"],
+        [384170890, "d48b45c6a2edb5243792577dd6b64b3d50e4a79e822afb893e439a9cac877cec"],
+        [373771566, "6ac5af7caed6de4d73e617929459696727cdf6236bc70e2376ecf173fc1b9fd5"],
+        [363538888, "e5eabc08b9e9b3335f4c086e5c226fc1268deaced9bd37d6ae8820c6f20672e6"],
+        [353665113, "de6c30410d5f437138a79a531999061d4ccb39d92d59bad445cf00fdf96ae8bf"],
+        [345785037, "d3588b7d26c18cfa23fe39ad1c0f68b66496a0e4bdab50dbadffa95f361dd6a3"],
+        [337676011, "124d572873381947f9b0fa1bca0bd465d5d9045872364b6db7b8f0675837c17d"],
+        [329733638, "4fcb2981cb6f8db4cd75b650adc90e8a3b19d478c8fc7887c64365e6f72fe538"],
+        [322486904, "46954a9430a0e0f814f2faa2864354fa2d38a8932cd95a1eb58caa3f34e6e681"],
+        [314881840, "e211bba2aba866a824feec9544646959f78abf6c7e5d9bcb9a79b51a9e3da6ab"],
+        [307870360, "cf05d5325d169f4ef1e8981b4725234f1c27df7b6f8f7030d4c21f609406a705"],
+        [300459767, "0c3cdea552d6d231a2eb29886a0ca035a86d0bde66723288dd7e6b90ccac054a"],
+        [293023763, "405f098fb44eec6fe6a1d11c1c7e28e90b93293b82a89f9ce9e0a5f0a67cf4bd"],
+        [286328160, "d6e4d32959f89edd86fd74667f73ac51e614f7766db04ff705dbb5931e504339"],
+        [279082407, "88ebfa0b1ad11b34bed6ffc5cb354a53e0fe0b376f87ab6f05d27a7708380e03"],
+        [272873219, "2ea16daac0524a0bfcf28096a94ea23cc29de5392759f3563ee58de9ba3b416a"],
+        [266369797, "aff82c6a57569a497c845fbec704d6d621f89b3717025f75e5e0c1ac7d4e6c81"],
+        [259241614, "d8faa63ea60c054da4fb24cfe204ff380bb5439c2c025f92d0b3a7620620bdb9"],
+        [252507785, "7b6c794b371db066b961a41b7523a137db12bfda5a0823a9a16b19fa8ca9e8c8"],
+        [245613850, "a8aa19c7e58e0aa3eeb3b2e485046ef0b7b3464899cb44c064bf1e1df7c3a9d0"],
+        [238769857, "110e518dec3c82d1abbdd10c75708f251024f3e50644a1df3e0d9dd15b6fa907"],
+        [232569697, "637776f08f7fc9f7e4703aa109848639eee30b758c6201a310413f3ab40988b5"],
+        [226148391, "7e7243b5a49684e31e43ff557f4c28df1ec0bfe3d269317297d270a35a22a2de"],
+        [219637736, "65c60d36c7925ad03af5e46c815946a70c3297fedcdf7bc620b44723fef62d8e"],
+        [212961404, "6574fa0cab40ece4a9553369895758308838501a07c9d3e5381ad9aa470dbe52"],
+        [206160460, "bbb090b4ff94adae158f3a32e3d9814c991c172303fd0563b3e295f1ee8e863c"],
+        [199704166, "a8afdc4f6406030f6894a7bebf99a1fc5446e14f7515d729717a485d0cf62201"],
+        [192904445, "ff479aa2f2ba92278f9a0a777fb1cb30dcc481b7f992c7d5b853e2cd7a17fc43"],
+        [186500995, "2f3e25922957dd4d58d3ace214df3b2aa8d55e7e4f54ee3e291929a9fc2fce96"],
+        [180353984, "db3ed7e79c335e5b09e13fbb0c2033912ad67ead4f766641b255f7992c2b9522"],
+        [173692639, "2d036cbe003299f90b628db95c5dd2107acc4ed4817f93791156510e5bb8716c"],
+        [167180399, "02a88607336d8b90940edf700926ae405854070c2d2ccfbeff6bd201778a2c35"]
+      ]
+    },
+    "voxpopuli": {
+      "repo": "open",
+      "prefix": "voxpopuli/test",
+      "rows": 1842,
+      "license": "CC0-1.0",
+      "credit": "VoxPopuli, European Parliament, Wang et al. (2021)",
+      "shards": [
+        [438701921, "42da0a15189dd26cd1fd0233a8530e661ca339b90326bc8e225f84c9a8f20c1f"],
+        [252879239, "7f1ec665e28cb8b6a4c4a7c2df3559059dc5ae3abcf6989ff0aa0a788c31158b"],
+        [167202926, "e6b52256fa2cc4a60f78bff2da4a1ed6dab56e9ff2313b211de8351b0d19ab5c"],
+        [85300901, "f95ba08bbb10e30748a15b5595b091be57718f6feaf435d8440e7025be13986b"]
+      ]
+    },
+    "common-voice": {
+      "repo": "open",
+      "prefix": "common_voice/test",
+      "rows": 16334,
+      "license": "CC0-1.0 plus Common Voice terms",
+      "credit": "Common Voice 9.0 English, Mozilla Common Voice contributors",
+      "terms": "https://huggingface.co/datasets/mozilla-foundation/common_voice_9_0",
+      "shards": [
+        [331215310, "879d61ec32bceeacadf216cad9f605ca50458523489d11c702f4d8788cffb04a"],
+        [231085290, "0d6fd5dd62c175553eaf59e030e4ab2393e7811a35eae3a97a6ba1f4c8e14e67"],
+        [158064551, "d66fc0c849899fd0d4d2d653d4a079f1205782abb0ce2c7b8a4ce9bccf015203"]
+      ]
+    },
+    "fleurs": {
+      "repo": "fleurs",
+      "prefix": "parquet-data/en_us/test",
+      "rows": 647,
+      "license": "CC-BY-4.0",
+      "credit": "FLEURS, Conneau et al. (2022), en_us",
+      "shards": [
+        [401722686, "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d"]
+      ]
+    }
+  },
+  "manifests": {
+    "screen": {
+      "asr-screen-20261212/speech.manifest.jsonl": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+    },
+    "training": {
+      "agentbench/tech/train.jsonl": "dc765578594ecb3f5e00626d4b6bdcee55aebc4e5ee7c801d260fd5711f6fc81",
+      "agentbench/w1/fresh/train.jsonl": "1ce5f7ada97b2c9a8bf6e412cbf8073621be37445852787173e3ab8ee1fa36a3",
+      "agentbench/w1/replay/train.jsonl": "4ee9ea094fc60d0644d83afba212247eb8d3b57f6bec50e03e2601a303b8fc5c",
+      "agentbench/pool/pool.jsonl": "f12fc32b3fcfb5a71be6203f1327b4cdf1948980afbba852de762a5f81983562",
+      "agentbench/pool/accents.jsonl": "429107b4150130bb36059a825152709a08c2d32aedd36d87156131786f2af43d",
+      "agentbench/w6/long1.jsonl": "d40c54df19c1af655da3457f7be351c343abe4c7ef9fa1100c0641950b75fc77",
+      "agentbench/w6/long2.jsonl": "a4d9113273960011ce0f690d2a9c1bb67cfef4dc6b47b720dedb2e69ead27392",
+      "agentbench/w6/long3.jsonl": "0529fe8d13338fc60a375f903c600e334e60605e8c17eafa662bf0a7e1f8427c",
+      "agentbench/w6/short1.jsonl": "db7a08f7c28a0f460c6a74962f956bfd9f43f482a7a4d6d1857bc4a908701aa3",
+      "agentbench/w6/short2.jsonl": "bbe48ee2cad65ec021e16fdcc1fd1c9b9688a566169dc6aae5e6c017388f201d",
+      "agentbench/w6/short3.jsonl": "505ffb45bfceff54fa12bf00dc3fddbcbd22c279b0dcf168f3f2044d9ac3927e",
+      "agentbench/w6/short4.jsonl": "327827e7eb0f9c569e28bec41c743bbb055ebe141407806a6db839e3eca257f3",
+      "agentbench/w6/wlong1.jsonl": "30b93cfb7ef5e636bae0067edb72115d45928a5bece58748a6eb0103b639b7e7",
+      "agentbench/w6/wshort1.jsonl": "0a905e2c26b0d9d0210826b75da3e63e6675ccc1d30488d1c00f8e2dd12c4fef",
+      "agentbench/w6/tech1.jsonl": "45443890219f38ae29d4f045fb700ca6646bddd0fadab1714665696ad8a1026a",
+      "agentbench/w6/tech2-5390.jsonl": "ee81ecd6abe7570623229adbac74520f1bb00d27895f92faa278e056d8d37ade",
+      "agentbench/w7/focus1.jsonl": "8ff72155d6e73e51c99bb083eba57feb7cb57be82bd3f8fd8d9054b5a1a2becc",
+      "agentbench/w7/focus2.jsonl": "06f7584509db051df3f8488bb1fbb7bab6703db3fa0b473fc55d1a2e29788e8f",
+      "agentbench/w7/focus3a.jsonl": "1a6b2234b37987ed108d200a3782450285f5206a69c41ed3a14fb56d8feca9b1",
+      "agentbench/w7/focus3b.jsonl": "ef8dd75a2e3573269890a5b7f45abba2c9ef6f86121f1e6d3b062a9b5de62144",
+      "agentbench/w7/wshort2n.jsonl": "9bacb287e78791992252f32baefc136c4c762e4d45748e1ec1ce0f616e44778d",
+      "agentbench/w7/wshort2n-811.jsonl": "76dcd6e871de68b9187dc3dc1df4d3b019d0b2b892d8eb4ab5f057df4e6e857b",
+      "agentbench/w7/wshort3n.jsonl": "ae3248be3fa409eb8e6eab403dff95ab6990ea9ab97a79f189160dcdd8261705",
+      "agentbench/w7/taught1.jsonl": "6ecac0e8a0d1fd297916e7dd19b9b77e4e4c86abab8e17e570723bedda752014",
+      "agentbench/w7/taught2.jsonl": "1a443c5219db87ff1c5d98651c5e3dc2ab28b036093069c83d84f5070f22ed16",
+      "agentbench/w7/noisy1-focus1.jsonl": "758ba207b5f2df3b0a71210db42bae674f4e072d321d484bb18d0d1dbb9d1d05",
+      "agentbench/w7/noisy1-focus2.jsonl": "1c7e900d433e09392c4642a424f8c619391632e102dcee663cf1a33dd0ce5b28",
+      "agentbench/w7/noisy1-focus3a.jsonl": "c3e25c5d57427b66596b2e984c9ddc0f3b96b121e1af73494e722656746b0e38",
+      "agentbench/w7/noisy1-focus3b.jsonl": "8b26c0908d6f8b945701fc02bf432d849db5eeec33d79c890acad0abcd939caa",
+      "agentbench/w7/noisy1-short1.jsonl": "f10be16574cf8f17ff2aac98e2e19e70321ead6af779a532a9c3b687cb6486fb",
+      "agentbench/w7/noisy1-short2.jsonl": "8ff3e099182456dd8535872b63910f653e812c32794b5437d9d0455486864a07",
+      "agentbench/w7/noisy1-short3.jsonl": "491f7bfb5a61ca479eb81ea18de7d46513872471789cc0e628b27e6a05d50a09",
+      "agentbench/w7/noisy1-short4.jsonl": "d4178d59dee17fc66cc956671addc29a6bc4547065ff179cd3a4f889e79f300a",
+      "agentbench/w7/noisy1-wshort1.jsonl": "39fdaa14ff82da08dc94df5307e10f3c598642123be8610a7ab0b1c94bfafe40",
+      "agentbench/w7/noisy1-wshort2n.jsonl": "f83cac3a096cefd801c8377eb117af876590278b431c57703c9e54f6609a3d3a",
+      "agentbench/w7/noisy1-wshort2n4k.jsonl": "9a82a8d0c3e193b146630ee177dbb803cc6ae41243f735c2c93e5c1486e8392e",
+      "agentbench/w7/noisy1-wshort3n.jsonl": "12295aaf31382db91d9f758c9f85ec5278bbbe1458ed39d2cc2b3a4b46b88f80"
+    },
+    "check": {
+      "agentbench/pool/accents-check.jsonl": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d"
+    }
+  }
+}

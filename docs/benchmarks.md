@@ -793,6 +793,32 @@ the two, using the full CTC mass of each sequence at temperature 2. Add the weig
 to the technical loss before normalization by target tokens. The recorded CTC loss remains
 unmodified. This is a training measure, not a change to decoding or to any evaluation score.
 
+### W11: general confirmation inventory
+
+[W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
+on the nine natural December splits falls strictly below 5%. Before then, lock the source
+partitions, exclusion keys and sampling rule, **not** a seed or selected rows. With fresh
+output paths, use `ab qualification exclusions "$INDEX"` on the existing public manifests.
+On the storage host, use `ab qualification acquire "$CACHE"` and
+`ab qualification audit "$CACHE" "$INDEX" "$AUDIT"`. Only the opaque index crosses hosts.
+No VoiceCodeBench rows are inputs. Do not use the test partitions as training data.
+
+The [source inventory](../bench/agentbench/qualification_sources.json) pins the test shards
+and cards. The [access terms](https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/blob/de79e57adf9983993bcc72586d7313460825f5eb/README.md#access)
+require prior agreements for Common Voice, GigaSpeech and SPGISpeech. Acquisition skips all
+three. Only documented approvals and licensed local inputs can complete the inventory.
+`qualification.py draw` requires the frozen candidate digest, exact per-split error and word
+counts, complete coverage and no failures. It derives the sampling phase from the full
+aggregate. Verify the exclusions cover the candidate's actual training sources before use;
+the current index covers the public pools through W10. A reduced draw cannot qualify.
+
+The [unseeded audit](../benchmarks/results/20261220-agentbench-w11-eligibility.json) checked
+27 shards across six unrestricted splits. It left 16,941 possible takes before canonical
+audio checks, and selected none. Distinct FLEURS takes of one previously unseen sentence
+share a cluster, as in December. Disjoint recordings are **not** disjoint speakers: only
+41 and 42 eligible takes of the two LibriSpeech splits have new speakers, and none on AMI.
+Other historical exposures are possible. A fresh-speaker claim needs different evidence.
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.
