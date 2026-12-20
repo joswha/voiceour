@@ -1,0 +1,218 @@
+{
+  "train": [
+    {"repo": "parcel-spool", "task": "message redelivery", "terms": ["RabbitMQ", "AMQP", "basic.nack"], "cases": [
+      ["workers/dispatch.go", "A busy label printer sends the same delivery around the queue forever.", "A pause after each rejection and a stop after 4 attempts.", "No delay on the first attempt."],
+      ["bindings/returns.go", "Unparseable returns land back in the live inbox after basic.nack.", "Bad payloads visible in returns.dead for inspection.", "Temporary failures still eligible for redelivery."],
+      ["workers/ack.go", "A worker exits between accepting a message and writing the receipt.", "Unfinished labels available to the next worker.", "Completed labels must not print twice."],
+      ["config/priority.ini", "Redeliveries of bulk mail starve same-day orders.", "Space for at least 2 urgent deliveries per batch of 8.", "Bulk work must still make progress."],
+      ["tools/requeue.go", "The --requeue run puts archived failures back in the normal queue.", "An operator preview with a count by rejection reason.", "Preview cannot acknowledge or move a delivery."]
+    ]},
+    {"repo": "hollow-index", "task": "full text search", "terms": ["SQLite", "FTS5", "sqlite3"], "cases": [
+      ["queries/phrase.sql", "A quoted two-word title also matches the words in reverse order.", "Exact phrases for quoted input.", "Unquoted searches keep their broad matches."],
+      ["queries/rank.sql", "A long footnote ranks above a direct title hit.", "Title matches worth 3 times as much as note matches.", "Equal scores keep their old shelf order."],
+      ["index/refresh.go", "An edited book still matches its discarded subtitle until the next rebuild.", "Searchable edits as soon as the save succeeds.", "Failed edits must not change the index."],
+      ["schema/catalog.sql", "The FTS5 tokenizer splits hyphenated specimen codes at every dash.", "Whole-code lookup for labels like fern-47.", "No change to how prose is split."],
+      ["queries/snippet.sql", "Search results repeat the beginning of a chapter even when the hit is at the end.", "A 16-word excerpt around the first match.", "No highlighting in the plain-text export."]
+    ]},
+    {"repo": "dayline", "task": "civil time boundaries", "terms": ["Luxon", "IANA", "DateTime.fromISO"], "cases": [
+      ["calendar/week.ts", "A Sunday evening class moves to Monday in the weekly report.", "Week membership by the venue's IANA zone.", "Stored instants must not move."],
+      ["calendar/gap.ts", "A spring clock jump silently moves a 02:15 booking to 03:15.", "A visible scheduling conflict for nonexistent wall times.", "No warning for a normal day."],
+      ["calendar/fold.ts", "The autumn clock change puts two tours at 01:30 with identical labels.", "Distinguishable offsets on both occurrences.", "Ordinary times keep the short label."],
+      ["reports/daily.ts", "The last hour disappears from a report on a 25-hour day.", "A complete local calendar day in the report.", "Midnight of the next day must not count twice."],
+      ["fixtures/zones.ts", "DateTime.fromISO examples assume all offsets are whole hours.", "Coverage of Asia/Kathmandu and a round trip through local time.", "Tests independent of the laptop's time zone."]
+    ]},
+    {"repo": "peppermill", "task": "asset bundling", "terms": ["Vite", "Rollup", "import.meta.glob"], "cases": [
+      ["vite.config.ts", "The handbook build inlines every illustration into one large page.", "Separate files for pictures over 6 KiB.", "Tiny icons still embedded."],
+      ["src/lessons.ts", "The first screen downloads all 90 interactive lessons.", "A lesson's bundle needed only when opened.", "The table of contents stays available immediately."],
+      ["build/icons.ts", "Two themes each ship a file named home.svg; one replaces the other.", "Both icons reachable from the built site.", "Source filenames unchanged."],
+      ["src/examples.ts", "Draft examples appear in the distribution through import.meta.glob.", "Only published examples in the release artifact.", "Drafts still available during local editing."],
+      ["build/manifest.ts", "A no-change rebuild changes asset names on every run.", "Stable names for unchanged content.", "Changed content still needs a fresh name."]
+    ]},
+    {"repo": "spruce-style", "task": "source formatting", "terms": ["Prettier", "prettierignore"], "cases": [
+      ["editor/save.ts", "Saving a selection reformats the entire buffer.", "Formatting bounded by the selected declarations.", "No changes to adjacent comments."],
+      [".prettierignore", "Generated protocol tables account for most of the formatting diff.", "Generated tables outside the style check.", "Handwritten helpers in the same folder still checked."],
+      ["fixtures/wrap.ts", "The formatter expands a single sentence across many lines at width 72.", "A regression case at the exact wrap boundary.", "No change to the project-wide width."],
+      ["cli/check.ts", "The --check summary counts already clean files as edits.", "Only real formatting differences in the count.", "Check mode must not write files."],
+      ["editor/endings.ts", "Formatting a Windows fixture rewrites every line ending.", "Existing endings retained per file.", "New files still follow the default style."]
+    ]},
+    {"repo": "tideframes", "task": "video frame extraction", "terms": ["FFmpeg", "libavcodec", "ffprobe"], "cases": [
+      ["preview/seek.c", "The thumbnail at 12.5 seconds shows the previous keyframe instead.", "The first frame at or after the requested instant.", "No decoding from the beginning of a long movie."],
+      ["preview/rotation.c", "Portrait phone footage produces sideways contact sheets.", "Thumbnails upright according to the rotation metadata.", "The source clip must not be rewritten."],
+      ["preview/sample.c", "A variable-frame-rate clip bunches almost all thumbnails near the start.", "Nine evenly spaced samples in elapsed time.", "No empty tile beyond the end."],
+      ["tools/poster.c", "The --poster option accepts a cover image as if it were the main stream.", "A still from the moving picture track.", "Existing cover art left alone."],
+      ["preview/size.c", "An anamorphic test clip yields stretched faces in the preview.", "Correct display proportions inside 320 by 180.", "No cropping of the picture."]
+    ]},
+    {"repo": "loam-plan", "task": "infrastructure plan review", "terms": ["Terraform", "HCL", "tfplan"], "cases": [
+      ["review/changes.go", "A resource replacement shows up as two unrelated changes in the local tfplan viewer.", "One replacement with both stages visible.", "Unrelated additions still counted separately."],
+      ["review/unknown.go", "Unknown values in a saved plan appear as empty strings.", "A distinct pending state in the diff.", "Real empty strings must remain distinguishable."],
+      ["samples/move.tf", "Renaming the sample resource looks like removal and recreation.", "A preview showing the address move without recreation.", "Local sample only; no apply."],
+      ["review/modules.go", "The --summary view combines resources from sibling modules with matching names.", "Separate change counts for each full module address.", "No extra nesting in the root summary."],
+      ["review/drift.go", "Changes made outside the saved configuration are invisible in review.", "Drift visible apart from planned edits.", "Review must work from the saved plan alone."]
+    ]},
+    {"repo": "granary-blocks", "task": "block compression", "terms": ["LZ4", "lz4frame"], "cases": [
+      ["codec/tail.c", "A final block shorter than 64 bytes disappears during compression.", "Byte-for-byte round trip of partial blocks.", "No extra padding in decoded output."],
+      ["codec/frame.c", "A file with two concatenated frames stops after the first.", "Both frames available in their original order.", "A truncated second frame still reports an error."],
+      ["codec/limits.c", "A corrupt frame header asks for a very large allocation.", "A hard 8 MiB limit on decoded block size.", "Exactly 8 MiB must remain valid."],
+      ["tools/pack.c", "The --fast setting changes the frame header but not the compressor's work.", "A measurable speed and size comparison on the bundled fixture.", "No change to the default compression profile."],
+      ["codec/empty.c", "An empty input produces no readable frame.", "A valid empty archive with a clean end marker.", "Nonempty archives keep their existing byte layout."]
+    ]},
+    {"repo": "sample-hold", "task": "metric aggregation", "terms": ["Prometheus", "PromQL", "promtool"], "cases": [
+      ["collect/labels.go", "Every request number creates a new series for the same route.", "A bounded series count per route and status class.", "No individual request numbers in labels."],
+      ["rules/latency.yml", "The dashboard averages instance percentiles and hides slow workers.", "A fleet-wide 95th percentile from the bucket counts.", "The per-instance panel stays available."],
+      ["rules/resets.yml", "A worker restart creates a negative throughput spike.", "A five-minute rate that survives counter resets.", "No smoothing away real zero-traffic intervals."],
+      ["collect/buckets.go", "The chart cannot show how many jobs complete within 250 milliseconds.", "An exact bucket boundary at that service objective.", "Existing bucket boundaries retained."],
+      ["rules/empty.yml", "No samples and a measured zero both look green in the report.", "A distinct state when a target has been absent for 3 minutes.", "A real zero remains healthy."]
+    ]},
+    {"repo": "news-rail", "task": "cursor pagination", "terms": ["GraphQL", "Relay", "pageInfo"], "cases": [
+      ["feed/edges.ts", "Two articles with the same publication instant straddle a page and one goes missing.", "Every article exactly once across tied timestamps.", "Newest articles still first."],
+      ["feed/backward.ts", "Paging backward returns the older page in reverse visual order.", "The same ordering in both directions.", "The boundary article must not appear twice."],
+      ["feed/filters.ts", "A cursor copied from the sports section silently skips headlines in arts.", "A visible mismatch for a cursor from another section.", "Existing same-section cursors still work."],
+      ["feed/pageInfo.ts", "A final page of exactly 20 stories still shows a next button.", "Accurate pageInfo at the full-page boundary.", "No total count query on each request."],
+      ["feed/limits.ts", "A client asking for zero stories receives the default page of 15.", "An empty edge list with useful navigation metadata.", "Omitting the size keeps the default."]
+    ]}
+  ],
+  "dev": [
+    {"repo": "pinboard-atlas", "task": "map projection", "terms": ["Leaflet", "LatLng", "EPSG"], "cases": [
+      ["layers/route.mjs", "A short crossing of the date line draws a route across the whole map.", "The short crossing on the wrapped map.", "Ordinary routes must not shift."],
+      ["layers/fit.mjs", "A single marker zooms all the way to street level.", "A maximum initial zoom of 13 for a single point.", "Manual zoom still unrestricted."],
+      ["layers/grid.mjs", "Stored EPSG:3857 points appear near the wrong coast.", "Grid intersections lining up with the base map.", "No change to the stored coordinates."],
+      ["layers/radius.mjs", "A half-kilometre circle covers the same pixels at every latitude.", "A 500 metre ground radius even near the poles.", "Marker icons stay a fixed size on screen."],
+      ["layers/popup.mjs", "A click after a map resize opens the neighbouring marker.", "The point under the pointer selected at every panel size.", "No forced return to the original centre."]
+    ]},
+    {"repo": "order-lake", "task": "column type fidelity", "terms": ["Apache Arrow", "PyArrow", "Parquet"], "cases": [
+      ["columns/amount.py", "An amount with four decimal places loses its last two digits in transit.", "Exact scale 4 through the Parquet round trip.", "No conversion through floating point."],
+      ["columns/nulls.py", "A missing quantity comes back as zero in the batch reader.", "Null and zero distinguishable after reading.", "Quantity stays an integer column."],
+      ["columns/labels.py", "Dictionary codes from separate batches point to different colours.", "The same decoded labels after the batches are combined.", "No expansion to a full string column."],
+      ["columns/lists.py", "The export cannot distinguish an empty list from a list with one missing entry.", "Both structures preserved on reload.", "An absent list must remain a third case."],
+      ["columns/ids.py", "Order numbers above the signed 32-bit boundary become negative.", "A lossless path for unsigned identifiers up to 4294967295.", "No widening of unrelated fields."]
+    ]},
+    {"repo": "twine-store", "task": "cache invalidation", "terms": ["Redis", "redis-py", "PERSIST"], "cases": [
+      ["cards/cache.py", "The preview keeps an old title for an hour after a rename.", "The renamed card visible on the next read.", "Other cached cards remain warm."],
+      ["cards/expiry.py", "Each read resets a 90-second lifetime on a popular item.", "A fixed lifetime measured from the write.", "A real update starts a new lifetime."],
+      ["cards/negative.py", "Missing cards stay missing long after creation.", "Negative entries expiring within 5 seconds.", "Positive entries keep their longer lifetime."],
+      ["cards/bulk.py", "A collection edit flushes the entire local Redis instance.", "Only entries belonging to that collection invalidated.", "A shared prefix is not proof of membership."],
+      ["cards/rebuild.py", "An older in-flight response repopulates a just-invalidated card.", "A fresh write wins even when an old read finishes later.", "No global lock during a read."]
+    ]},
+    {"repo": "shade-lab", "task": "theme inheritance", "terms": ["Sass", "SCSS", "Dart Sass"], "cases": [
+      ["styles/contrast.scss", "The high-contrast palette inherits muted labels from the base palette.", "Readable secondary labels in high contrast.", "The default palette must not change."],
+      ["styles/dialog.scss", "A nested dialog loses the dark theme set on its parent.", "Parent colours throughout the dialog by default.", "Explicit local overrides still win."],
+      ["styles/print.scss", "Printing a dark page uses the screen's dark background.", "A light page palette on paper.", "Screen preview keeps the selected theme."],
+      ["styles/aliases.scss", "Switching the accent leaves older button tokens on the previous colour.", "Old and new accent names resolving consistently.", "Existing theme imports still valid."],
+      ["styles/focus.scss", "A custom theme without a focus colour produces an invisible outline.", "A visible fallback ring at least 2 pixels wide.", "No override for themes with their own ring."]
+    ]},
+    {"repo": "tracery", "task": "trace context propagation", "terms": ["OpenTelemetry", "OTLP", "traceparent"], "cases": [
+      ["trace/fanout.rs", "Parallel child jobs start separate traces for the same request.", "Sibling spans under the original request.", "No child linked to another child as its parent."],
+      ["trace/extract.rs", "A malformed traceparent breaks the sample handler.", "A fresh local root when incoming context is invalid.", "Well-formed context continues the existing trace."],
+      ["trace/queue.rs", "A batch of jobs attributes all work to the first sender.", "Links to the contributing contexts on the batch span.", "No duplicate link for repeated items."],
+      ["trace/finish.rs", "Early returns leave open spans in the local OTLP capture.", "An end time on every completed operation.", "No double close on the ordinary path."],
+      ["trace/sample.rs", "An unsampled inbound request becomes sampled halfway through the graph.", "The upstream decision respected by descendants.", "Locally started roots keep their own policy."]
+    ]},
+    {"repo": "pine-bus", "task": "cooperative cancellation", "terms": ["Kotlin", "StateFlow", "collectLatest"], "cases": [
+      ["flows/Lookup.kt", "A slow lookup paints results after the search box is cleared.", "Only the current query able to change the list.", "Clearing the field must not close the screen."],
+      ["flows/Reader.kt", "Leaving the page keeps the file reader alive.", "An immediate stop when the last collector leaves.", "A second active collector keeps the reader available."],
+      ["flows/Errors.kt", "Cancelling a preview shows the same banner as a broken preview.", "Quiet cancellation on navigation.", "Genuine failures still visible."],
+      ["flows/Export.kt", "Stopping a long export leaves a half-written temporary file.", "Cleanup before cancellation completes.", "A prior completed export must remain intact."],
+      ["flows/Ticker.kt", "Returning from the background starts another ticker beside the previous one.", "Exactly one active ticker while visible.", "No ticks while the page is hidden."]
+    ]},
+    {"repo": "topaz-checks", "task": "browser test isolation", "terms": ["Playwright", "BrowserContext", "storageState"], "cases": [
+      ["specs/cart.mjs", "The empty-cart check passes alone but fails after the checkout spec.", "Independent carts in either run order.", "Parallel execution still enabled."],
+      ["specs/clock.mjs", "The clock override from a countdown test affects the next page.", "A normal clock in every unrelated test.", "No real waiting in the countdown test."],
+      ["specs/dialog.mjs", "One test's dialog handler dismisses the next test's confirmation.", "Dialog handling scoped to the owning case.", "Unexpected dialogs still fail the run."],
+      ["specs/download.mjs", "Two parallel checks save receipts to the same temporary filename.", "Each worker able to inspect its own receipt.", "No files left behind after a failure."],
+      ["specs/locale.mjs", "A right-to-left test changes the locale for the remainder of the shard.", "Locale selection confined to one BrowserContext.", "No browser restart between specs."]
+    ]},
+    {"repo": "stationery", "task": "document parsing", "terms": ["CommonMark", "Markdown", "pulldown-cmark"], "cases": [
+      ["parse/fences.rs", "A four-backtick fence ends at the first three-backtick example inside it.", "The inner example kept literally inside the block.", "Ordinary fences still close normally."],
+      ["parse/links.rs", "A link destination containing balanced parentheses is cut short.", "The complete destination retained in the tree.", "A trailing sentence bracket must not be swallowed."],
+      ["parse/lists.rs", "A nested list after a blank line restarts at the top level.", "Correct nesting for an indented continuation.", "A flush-left item still starts at the outer level."],
+      ["parse/quotes.rs", "A continuation line drops out of a quoted paragraph.", "Lazy continuation inside the current quotation.", "No continuation across an empty line."],
+      ["parse/entities.rs", "Character references inside inline code are decoded into punctuation.", "Literal examples in code spans.", "References in ordinary text still decoded."]
+    ]},
+    {"repo": "crate-bench", "task": "dependency feature resolution", "terms": ["Cargo", "Rust", "rustc"], "cases": [
+      ["Cargo.toml", "The minimal library build pulls in the optional terminal interface.", "A small dependency graph under --no-default-features.", "The ordinary desktop build keeps the interface."],
+      ["examples/table.rs", "A sample using the table feature prevents a core-only build.", "Examples available only with their required features.", "No removal of the sample source."],
+      ["workspace/Cargo.toml", "A test dependency enables extra features in the release library.", "The release graph independent of test-only choices.", "Workspace tests keep their helpers."],
+      ["src/backend.rs", "Selecting both storage backends produces duplicate symbols.", "A clear diagnostic for the unsupported combination.", "Either backend separately must compile."],
+      ["ci/features.toml", "Only the all-features configuration runs in the local build matrix.", "Coverage of the smallest supported configuration too.", "No doubling of every platform job."]
+    ]},
+    {"repo": "score-pad", "task": "music notation import", "terms": ["MusicXML", "music21"], "cases": [
+      ["notation/ties.py", "A note tied across a bar line sounds like two separate attacks in the event list.", "One sustained event with the full duration.", "Repeated untied notes stay separate."],
+      ["notation/voices.py", "A second voice starts after the first one instead of alongside it.", "Aligned events in a two-voice measure.", "Rests still consume time."],
+      ["notation/pickup.py", "An opening pickup measure gets filled with extra silence.", "An upbeat with its written duration.", "Later complete bars unchanged."],
+      ["notation/tuplets.py", "Repeated triplets accumulate a timing error by measure 32.", "Exact alignment at each bar line.", "No change to ordinary eighth notes."],
+      ["notation/accidentals.py", "An accidental carries over to the next measure unexpectedly.", "The written key signature restored at the bar line.", "A tie across that line keeps its pitch."]
+    ]}
+  ],
+  "qualification": [
+    {"repo": "moth-diff", "task": "merge conflict presentation", "terms": ["Git", "diff3", "rerere"], "cases": [
+      ["merge/sides.rb", "During a rebase the side labels describe the wrong branch.", "Accurate origins for both versions in the preview.", "Ordinary merge labels unchanged."],
+      ["merge/base.rb", "The common ancestor in a diff3 conflict appears as an extra proposed edit.", "A distinct read-only ancestor section.", "No ancestor section for two-way conflicts."],
+      ["merge/markers.rb", "A line of equals signs in a tutorial opens a phantom conflict.", "Only complete marker groups shown as conflicts.", "Malformed groups still visible as text."],
+      ["merge/rename.rb", "A renamed file edited on the opposite branch appears as two unrelated files.", "One review item with the old and new names.", "Neither version may be discarded automatically."],
+      ["merge/count.rb", "The navigator counts a three-hunk file as one conflict.", "A separate stop for each unresolved region.", "Resolved regions excluded from the count."]
+    ]},
+    {"repo": "sable-canvas", "task": "vector clipping", "terms": ["Skia", "SkPath", "SkCanvas"], "cases": [
+      ["paint/mask.cpp", "Filling a ring also paints its central hole.", "An open centre for an even-odd path.", "Solid disks remain filled."],
+      ["paint/restore.cpp", "Clipping a portrait also clips the label drawn after it.", "A mask confined to the portrait layer.", "The outer card clip stays active."],
+      ["paint/stroke.cpp", "A thick stroke disappears when its centre lies just outside the viewport.", "Visible stroke edges inside the clip.", "No paint outside the viewport."],
+      ["paint/tiles.cpp", "Tiny seams appear between adjacent clipped tiles at 1.5 times scale.", "Continuous coverage across shared edges.", "No overlap darkening on translucent tiles."],
+      ["paint/transform.cpp", "Rotating a group leaves its rounded clip in the original place.", "The mask moving with its group.", "The page boundary remains fixed."]
+    ]},
+    {"repo": "apricot-router", "task": "route navigation", "terms": ["React Router", "React", "useNavigate"], "cases": [
+      ["routes/filters.tsx", "Each keystroke in the filter creates another stop for the Back button.", "One navigation step for the finished edit.", "A deliberate category change still gets its own step."],
+      ["routes/detail.tsx", "Opening a detail link directly lands on a blank listing.", "The requested item visible on initial load.", "In-app links still preserve the list position."],
+      ["routes/modal.tsx", "Closing a linked dialog leaves the app when there was no previous page.", "A return to the collection for direct arrivals.", "A dialog opened from within the app returns to its caller."],
+      ["routes/anchors.tsx", "A section link scrolls before the section has mounted.", "The named heading in view once content is ready.", "Ordinary navigation still starts at the top."],
+      ["routes/params.tsx", "An item name containing a plus sign changes to a space after navigation.", "The original item name after a round trip.", "Existing names with spaces still work."]
+    ]},
+    {"repo": "cotton-looms", "task": "workload placement", "terms": ["Kubernetes", "kubectl", "kube-scheduler", "k8s"], "cases": [
+      ["charts/spread.yaml", "The local scheduler simulation puts all three replicas on one host.", "A replica on each available host when capacity permits.", "A two-host fixture must still start."],
+      ["charts/select.yaml", "A rendering job lands on a node without the required device class.", "Placement only on nodes labelled loom-v2.", "No change to ordinary jobs."],
+      ["charts/limits.yaml", "The simulator admits more work than a 2 GiB node can sustain.", "A 384 MiB reservation for each worker.", "The existing upper memory bound stays fixed."],
+      ["charts/zones.yaml", "Two availability zones get uneven replicas after a rollout.", "A difference of at most one replica across eligible zones.", "Maintenance nodes remain excluded."],
+      ["charts/affinity.yaml", "A helper pod runs far from the worker using its local scratch volume.", "Both pods placed on the same simulated node.", "No live cluster operations."]
+    ]},
+    {"repo": "slab-math", "task": "array broadcasting", "terms": ["NumPy", "ndarray"], "cases": [
+      ["arrays/gain.cpp", "A gain vector scales samples instead of channels for square inputs.", "One gain per channel on the last axis.", "The batch dimension unchanged."],
+      ["arrays/mask.cpp", "A single-row mask fails for a stack of 12 images.", "One mask shared across the stack.", "No materialized copy for each image."],
+      ["arrays/scalar.cpp", "Combining a zero-dimensional value with a vector adds an extra dimension.", "The same shape as the original vector.", "A true one-element array remains an array."],
+      ["arrays/errors.cpp", "Incompatible shapes fail late with an unhelpful index error.", "A diagnostic naming both conflicting dimensions.", "Singleton axes still allowed to expand."],
+      ["arrays/empty.cpp", "A batch of size zero produces one phantom output row.", "An empty result with the correct trailing shape.", "Single-row batches retain their row."]
+    ]},
+    {"repo": "socket-studio", "task": "stream framing", "terms": ["WebSocket", "RFC6455"], "cases": [
+      ["frames/read.java", "A message split across three frames produces three partial chat entries.", "One entry after the last continuation.", "No partial entry on disconnect."],
+      ["frames/control.java", "A ping between fragments gets appended to the text body.", "Control traffic handled during reassembly.", "The original payload unchanged."],
+      ["frames/length.java", "The first message longer than 125 bytes comes through with the wrong size.", "Correct lengths on both sides of the short-frame boundary.", "No change to short frames."],
+      ["frames/unicode.java", "A character split at a frame boundary turns into replacement glyphs.", "The original character once the message is complete.", "Invalid completed text still rejected."],
+      ["frames/close.java", "An unfinished message survives a close and joins the next connection's first frame.", "A clean framing state on every connection.", "Other open connections unaffected."]
+    ]},
+    {"repo": "wallflower", "task": "multipart form validation", "terms": ["Flask", "Werkzeug"], "cases": [
+      ["forms/attachments.py", "A two-file form silently drops the second attachment under the same field name.", "Both files visible in input order.", "A single attachment still accepted."],
+      ["forms/empty.py", "An unselected file field counts as a submitted attachment.", "An empty selection treated as absent.", "A named zero-byte file still counts."],
+      ["forms/limit.py", "The size rule applies separately to each part rather than the whole form.", "A 6 MiB limit across all attachments.", "Ordinary text fields excluded from that total."],
+      ["forms/boundary.py", "The parser rejects a quoted boundary in an otherwise valid form.", "Equivalent handling of quoted and unquoted boundaries.", "Missing boundaries still reported as bad requests."],
+      ["forms/fields.py", "A repeated caption quietly replaces the first caption.", "A clear form error for more than one caption.", "Multiple tags remain valid."]
+    ]},
+    {"repo": "silo-build", "task": "cross compilation", "terms": ["CMake", "CMAKE_SYSROOT", "try_run"], "cases": [
+      ["cmake/Probe.cmake", "A configuration probe tries to execute a target binary on the build host.", "Configuration possible without a target emulator.", "Native builds keep their runtime probe."],
+      ["cmake/Headers.cmake", "A cross build picks up a newer system header from the laptop.", "Target headers from the selected sysroot only.", "Host utilities keep using host headers."],
+      ["cmake/Generate.cmake", "A code generator gets built for the target and cannot run during the build.", "A runnable host generator for a foreign target.", "The shipped library still built for the target."],
+      ["cmake/Install.cmake", "Staging an embedded build places files in the native install tree.", "Separate staging roots per target triple.", "No writes to system directories."],
+      ["cmake/Flags.cmake", "A target-specific processor flag leaks into the host compiler invocation.", "The flag confined to target objects.", "Existing target optimizations retained."]
+    ]},
+    {"repo": "alba-counts", "task": "plural message selection", "terms": ["ICU", "CLDR", "MessageFormat"], "cases": [
+      ["i18n/Counts.java", "The Polish fixture selects the same message for 2 and 12 folders.", "The locale's distinct plural categories reflected in both labels.", "The English fixture unchanged."],
+      ["i18n/Zero.java", "An explicit zero-items message loses to a general plural branch.", "The custom empty state at exactly zero.", "Nonzero counts still follow locale rules."],
+      ["i18n/Ordinal.java", "Leaderboard positions use the category for quantities rather than positions.", "Correct suffixes for 11th and 21st in English.", "Quantity messages must not change."],
+      ["i18n/Offset.java", "A summary counts the named contributor again in the remaining group.", "A remaining count excluding that first contributor.", "No negative count when only one person contributed."],
+      ["i18n/Missing.java", "A partial translation drops the count when a category is absent.", "A readable fallback retaining the actual number.", "Available translated categories still preferred."]
+    ]},
+    {"repo": "chord-shed", "task": "signal smoothing", "terms": ["Web Audio", "AudioWorklet", "AudioParam"], "cases": [
+      ["dsp/gain.jsx", "The simulated gain graph jumps abruptly between adjacent control values.", "A 10 millisecond ramp on a gain change.", "Constant gain must stay flat."],
+      ["dsp/envelope.jsx", "A second trigger restarts the plotted envelope from zero halfway through a rise.", "A continuous rise from the current level.", "The maximum level remains bounded at one."],
+      ["dsp/rate.jsx", "The smoothing window lasts twice as long when the sample rate halves.", "A fixed window in elapsed time at both rates.", "No change to the output sample count."],
+      ["dsp/release.jsx", "A simulated release leaves a tiny nonzero tail forever.", "A settled zero after 200 milliseconds.", "No sudden drop at the start of release."],
+      ["dsp/bypass.jsx", "Switching bypass on the plotted test signal causes a one-sample discontinuity.", "A short transition between dry and processed samples.", "Identical inputs must not receive a gain boost."]
+    ]}
+  ]
+}

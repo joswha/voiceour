@@ -750,6 +750,38 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
     --built "$F/runs/v10/switched.json" --output "$N/w10-native.json"
   ```
 
+### W11: delegation in a sandbox
+
+`delegation.py` prepares a research instrument, not a recorder or an agent runner. It uses
+[fictional issues](../bench/agentbench/delegation/issues.json), never a user's workspace.
+`audit` checks the allocation, not human participation. The 30 training slots, 10 open
+development slots and 20 reserved qualification slots each require a different consenting
+speaker. Each has two sessions of 25 tasks. A split reuses its 50 situations across speakers;
+the three splits share no repository, task family or designated terminology family.
+
+```sh
+ab delegation audit
+ab delegation cards --slot 1 --session 1
+ab delegation form --slot 1 --session 1
+ab delegation score --split dev < "$SCREENED_DEV_JSONL"
+ab delegation score --split qualification --frozen-sha256 "$PIN" < "$SCREENED_QUALIFICATION_JSONL"
+```
+
+Obtain separate authorization for recruitment and collection. Give speakers the situations,
+not the operator form or a script. `ab delegation --help` specifies the custodian's checks.
+Keep recordings, consent, identities and completed forms outside the repository. Never feed
+qualification or development material into training. A custodian must verify distinct people,
+screen for private content, keep qualification closed and permit only the frozen run.
+The scorer checks declarations and the candidate pin, not the truth of those declarations.
+
+Report raw WER against both verbatim speech and confirmed intent, and delivered WER against
+intent. An intact instruction needs nonempty delivery, every labelled critical value exact,
+every reviewed constraint and polarity kept, no unsupported addition and no required correction.
+ASR errors count against that share of submissions but do not enter WER. Missing assignments
+remain visible; incomplete qualification is refused. Report paired sandbox outcomes separately:
+typed intent and unedited delivery must start from the same verified setup after a reset.
+No outcome is inferred from WER or from a missing trial.
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.
