@@ -956,10 +956,21 @@ require prior agreements for Common Voice, GigaSpeech and SPGISpeech. Acquisitio
 three. Only documented approvals and licensed local inputs can complete the inventory.
 `qualification.py draw` requires the frozen candidate digest, exact per-split error and word
 counts, complete coverage and no failures. It derives the sampling phase from the full
-aggregate. Verify the exclusions cover the candidate's actual training sources before use;
-the current index covers the public pools through W10. A reduced draw cannot qualify.
+aggregate. Verify the exclusions cover the candidate's actual training sources before use.
+A reduced draw cannot qualify.
 
-The [unseeded audit](../benchmarks/results/20261220-agentbench-w11-eligibility.json) checked
+The W11 index also excludes 36,176 original or synthesized recordings from the
+[training expansion](#w11-additional-conversational-training-speech), both eligible
+[FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
+pilot and the [public checks](#w11-two-public-dictation-checks). Keep the original
+`w11/conference/synthetic.jsonl` under the AgentBench data directory; resynthesis
+does not reproduce its audio hashes. A pre-expansion mask cannot authorize a draw.
+The [updated unseeded audit](../benchmarks/results/20261221-agentbench-w11-eligibility-extended.json)
+keeps 16,937 possible takes across the same six unrestricted partitions. Four
+previously eligible AMI recordings shared a folded prompt with the new sources.
+No sample was drawn and no new test audio was decoded.
+
+The [initial unseeded audit](../benchmarks/results/20261220-agentbench-w11-eligibility.json) checked
 27 shards across six unrestricted splits. It left 16,941 possible takes before canonical
 audio checks, and selected none. Distinct FLEURS takes of one previously unseen sentence
 share a cluster, as in December. Disjoint recordings are **not** disjoint speakers: only

@@ -39,6 +39,26 @@ def test_threshold_rejects_missing_corpora_and_failed_rows_even_with_low_wer():
         q.qualify(data)
 
 
+def test_additional_training_blocks_both_ami_microphones_and_talk_groups(tmp_path, monkeypatch):
+    path = tmp_path / "sources.jsonl"
+    path.write_bytes(
+        b'{"audio_sha256":"a","reference":"original label","corpus":"ami-sdm","source_id":"segment",'
+        b'"recording_id":"ami:meeting","speaker_id":"ami:reader"}\n'
+        b'{"audio_sha256":"b","reference":"conference label","session_id":"talk","speaker_id":"presenter"}\n'
+        b'{"audio_sha256":"c","reference":"synthetic label"}\n'
+    )
+    monkeypatch.setitem(q.INVENTORY, "manifests", {"w11": {path.name: q.sha(path)}})
+    assert not q.exclusions(tmp_path, before_expansion=True)
+    held = q.exclusions(tmp_path)["w11"]
+    assert set(held["recording"]) == {q.digest(b"ami:meeting"), q.digest(b"talk")}
+    assert set(held["speaker"]) == {q.digest(b"ami:reader"), q.digest(b"presenter")}
+    assert held["source"] == [q.digest(b"ami:segment")]
+    assert held["audio"] == ["a", "b", "c"] and q.prompt(b"synthetic label") in held["prompt"]
+    path.write_bytes(b"")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        q.exclusions(tmp_path)
+
+
 def test_binary_index_and_parquet_reject_whole_bad_groups_and_cross_role_leaks(tmp_path):
     manifest = tmp_path / "synthetic.jsonl"
     manifest.write_bytes(b'{"reference":"Hello\\u00a0there!"}\n')

@@ -25,7 +25,7 @@ import pyarrow.json as pj
 import pyarrow.parquet as pq
 
 PINS = Path(__file__).with_name("qualification_sources.json")
-PINS_SHA256 = "cf8c25e6b409fb42c26d8a7720b93c43c8db4e432e4cd8c45711cea3a1cb9fe1"
+PINS_SHA256 = "276f366058147431652aa4dd589039753ed869eefa2a29705347d19439313c5a"
 _pins = PINS.read_bytes()
 if hashlib.sha256(_pins).hexdigest() != PINS_SHA256:
     raise ValueError("unrecognized test or exclusion inventory")
@@ -34,7 +34,7 @@ CORPORA = INVENTORY["corpora"]
 REPOS = INVENTORY["repositories"]
 ROWS = 200
 (SCREEN_SHA256,) = INVENTORY["manifests"]["screen"].values()
-EXCLUSIONS_SHA256 = "41b4df2b3647b11eb56514ed42d0dba5bcccffe1fd8aca478be6d30195a65cea"
+EXCLUSIONS_SHA256 = "9498e8c042ea2675d5c984ec5c0b7128487e0ca0fdc0d305783201914c2a22d4"
 CV_PROXY_SHA256 = "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b"
 FIELDS = ("position", "source", "speaker", "recording", "audio", "prompt")
 EMPTY_PROMPT = hashlib.sha256(b"").hexdigest()
@@ -149,16 +149,20 @@ def manifest_rows(path: Path, fields: list[str]):
             yield from batch.to_pylist()
 
 
-def exclusions(root: Path) -> dict:
-    """Hash only the pinned December, public training/augmentation and check manifests."""
+def exclusions(root: Path, *, before_expansion: bool = False) -> dict:
+    """Reconstruct the pre-W11 mask for expansion.py only. Qualification requires the full index."""
     result = {}
     for role, files in INVENTORY["manifests"].items():
+        if before_expansion and role == "w11":
+            continue
         keys = {k: set() for k in FIELDS}
         counts = Counter()
         for name, pin in files.items():
             fields = ["audio_sha256", "reference"]
             if role == "screen":
                 fields += ["id", "split", "source_id", "formatted_reference", "gate_cluster"]
+            elif role == "w11":
+                fields += ["corpus", "recording_id", "speaker_id", "source_id", "session_id"]
             elif name == "agentbench/pool/pool.jsonl":
                 fields += ["corpus", "recording_id", "speaker_id", "source_id"]
             elif name == "agentbench/w1/replay/train.jsonl":
@@ -179,14 +183,17 @@ def exclusions(root: Path) -> dict:
                             keys[kind].add(key)
                 else:
                     counts[name] += 1
-                    if "recording_id" in row:
-                        keys["recording"].add(digest(row["recording_id"]))
-                        if row["speaker_id"]:
-                            keys["speaker"].add(digest(row["speaker_id"]))
-                        if row["corpus"] == b"fleurs":
-                            keys["source"].add(digest(row["recording_id"]))
-                    elif "source_id" in row:
+                    if group := row.get("recording_id") or row.get("session_id"):
+                        keys["recording"].add(digest(group))
+                    if row.get("speaker_id"):
+                        keys["speaker"].add(digest(row["speaker_id"]))
+                    if row.get("corpus") == b"fleurs":
+                        keys["source"].add(digest(row["recording_id"]))
+                    elif name == "agentbench/w1/replay/train.jsonl":
                         keys["source"].add(digest(b"fleurs:" + row["source_id"]))
+                    elif role == "w11" and row.get("source_id"):
+                        family = row["corpus"].partition(b"-")[0]
+                        keys["source"].add(digest(family + b":" + row["source_id"]))
                 keys["audio"].add(row["audio_sha256"].decode("ascii"))
                 keys["prompt"].add(prompt(row["reference"]))
                 if row.get("formatted_reference"):
