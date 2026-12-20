@@ -782,6 +782,17 @@ remain visible; incomplete qualification is refused. Report paired sandbox outco
 typed intent and unedited delivery must start from the same verified setup after a reset.
 No outcome is inferred from WER or from a missing trial.
 
+### W11: two-sequence word risk
+
+For an experiment in which the current recognizer's errors affect its next step, add
+`--word-risk 8` to `full.py train` and `--with rapidfuzz==3.14.5 --with whisper-normalizer==0.1.12`
+to the training environment. Keep the same manifests, optimizer and replay for the control,
+without `--word-risk`. At each step compare the target with the current greedy transcript.
+The cost is their normalized word edit count times the greedy sequence's probability among
+the two, using the full CTC mass of each sequence at temperature 2. Add the weighted cost
+to the technical loss before normalization by target tokens. The recorded CTC loss remains
+unmodified. This is a training measure, not a change to decoding or to any evaluation score.
+
 ## Adding a tier
 
 1. Add preparation in `bench/src/voiceour_bench/datasets_prep.py`, then register the tier in `prepare_tier()` and `run.py`.

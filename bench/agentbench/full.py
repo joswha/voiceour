@@ -7,7 +7,7 @@
         [--head-rows-bias -6] [--head-rows-late]] [--self-conditioning] [--replay-batch 2] [--kl-weight 0.2]
         [--replay-temperature 1] [--warmup 0.1] [--weight-decay 0] [--max-grad-norm 1] [--seed 20261218]
         [--threads 4] [--no-bucket] [--max-frames N] [--half-cache] [--cache-dir DIR [--on-disk]] [--progress 50]
-        [--resume]
+        [--word-risk N] [--resume]
     $ENV python bench/agentbench/full.py mean --runs DIR DIR... --out NEW_DIR
     $ENV python bench/agentbench/full.py export --run DIR --base-gguf PINNED.gguf
     $ENV python bench/agentbench/full.py switched --run DIR --base-gguf PINNED.gguf
@@ -79,6 +79,14 @@ kl_weight x KL(base || new) per replay frame, base being the checkpoint's poster
 each frame with a margin; the start-up check and every reported KL keep the untouched posterior. CTC runs over the
 whole vocabulary, on the CPU unless the device is CUDA: MPS has no CTC kernel. AdamW, linear warmup then linear
 decay, gradient norm clipping. A non-finite loss or gradient refuses.
+
+With `--word-risk N` also give uv `--with rapidfuzz==3.14.5 --with whisper-normalizer==0.1.12`.
+Add N times the expected number of normalized word edits over a pair of full CTC sequences to the technical
+loss before dividing by target tokens. The pair is the training target and the current greedy prediction, not
+the best path of a prior epoch. Score both by summing alignments of the same unpadded frames. The prediction
+and edit count are fixed in the backward pass; both sequence masses receive gradients. A temperature of 2
+keeps close alternatives in competition. This two-sequence approximation is not a full lattice expectation.
+The plain CTC and KL diagnostics keep their meanings.
 
 Off the CPU, `train` first holds the device's gradient to the CPU's by its own step, without taking it: for each of
 the run's first CHECK_STEPS batches, the gradient the step accumulates, from the encoder where it is and from a copy
@@ -165,6 +173,7 @@ import sys
 import time
 import wave
 from collections import Counter
+from functools import cache
 from importlib.metadata import version
 from itertools import chain, groupby
 from pathlib import Path
@@ -945,7 +954,8 @@ def ctc_sums(log_probs, frames, targets, blank):
 
     place = log_probs.device if log_probs.device.type == "cuda" else torch.device("cpu")
     return torch.nn.functional.ctc_loss(
-        log_probs.transpose(0, 1).to(place), torch.tensor(list(chain.from_iterable(targets)), device=place),
+        log_probs.transpose(0, 1).to(place),
+        torch.tensor(list(chain.from_iterable(targets)), device=place, dtype=torch.long),
         frames.to(place), torch.tensor([len(ids) for ids in targets], device=place), blank=blank, reduction="none",
         zero_infinity=False)
 
@@ -980,6 +990,59 @@ def descend(losses, scale):
     return total.item()
 
 
+@cache
+def word_distance():
+    """Construct the training-only word counter after the checkpoint has been verified."""
+    from rapidfuzz.distance import Levenshtein
+    from whisper_normalizer.english import EnglishTextNormalizer
+
+    text = detokenizer(json.loads((DEFAULT_CHECKPOINT / "tokenizer.json").read_bytes()))
+    normalize = EnglishTextNormalizer()
+
+    def distance(target, prediction):
+        return Levenshtein.distance(normalize(text(target)).split(), normalize(text(prediction)).split())
+
+    return distance
+
+
+def paired_risk(log_probs, frames, targets, blank, nll, distance):
+    """Summed expected word edits under a temperature-2 posterior on {target, greedy} per clip.
+
+    A greedy blank run is a legal empty rival. An alternative tokenization with identical words costs
+    zero, so it needs no second CTC. Never take the greedy path's mass as its transcript's mass.
+    """
+    import torch
+
+    indices, rivals, costs = [], [], []
+    paths = log_probs.detach().argmax(-1).tolist()
+    for i, (path, length, target) in enumerate(zip(paths, frames.tolist(), targets, strict=True)):
+        rival = collapse(path[:length], blank)
+        if rival != target and (cost := distance(target, rival)):
+            indices.append(i)
+            rivals.append(rival)
+            costs.append(cost)
+    if not rivals:
+        return nll.new_zeros(())
+    other = ctc_sums(log_probs[indices], frames[indices], rivals, blank)
+    probability = torch.sigmoid((nll[indices] - other) / 2)
+    return probability @ probability.new_tensor(costs)
+
+
+def technical_step(encoder, clips, first, blank, device, scale, weight):
+    """Accumulate the technical gradient for both the optimizer and the CPU agreement check."""
+    if not weight:
+        return descend(technical_nll(encoder, clips, first, blank, device), scale), 0.0
+    log_probs, mask = posteriors(encoder, [state for _, state, _ in clips], first, device)
+    if log_probs.device.type == "mps":  # both CTC passes run on the CPU
+        log_probs, mask = log_probs.cpu(), mask.cpu()
+    frames, targets = mask.sum(1), [ids for ids, _, _ in clips]
+    nll = ctc_sums(log_probs, frames, targets, blank)
+    risk = paired_risk(log_probs, frames, targets, blank, nll, word_distance())
+    total = nll.sum()
+    (scale * (total + weight * risk)).backward()
+    return total.item(), risk.item()
+
+
 def fit(encoder, base_head, parameters, technical, replay, settings, state_path, device, progress=PROGRESS_STEPS):
     """Train `parameters` in place as `settings` say; returns each epoch's losses.
 
@@ -1005,6 +1068,7 @@ def fit(encoder, base_head, parameters, technical, replay, settings, state_path,
         epochs = state["epochs"]
     first, blank, kl_weight = settings["cached_block"], settings["blank"], settings["kl_weight"]
     temperature = settings["replay_temperature"]
+    weight = settings.get("word_risk", 0)
     frames = [state.shape[1] for _, state, _ in technical], [state.shape[1] for state, _, _ in replay]
     budget = settings.get("max_frames", 0)
     per_epoch = len(by_length(frames[0], settings["batch"], settings["bucket"], budget))
@@ -1021,14 +1085,15 @@ def fit(encoder, base_head, parameters, technical, replay, settings, state_path,
             optimizer.zero_grad(set_to_none=True)
             spoken = [technical[i] for i in technical_batch]
             tokens = sum(len(ids) for ids, _, _ in spoken)
-            nll = descend(technical_nll(encoder, spoken, first, blank, device), (1 - kl_weight) / tokens)
+            nll, risk = technical_step(encoder, spoken, first, blank, device, (1 - kl_weight) / tokens, weight)
             clips = [replay[i] for i in replay_batch]
             kl_frames = sum(hidden.shape[1] for _, hidden, _ in clips)
             kl = descend(replay_kl(encoder, base_head, clips, first, device, temperature), kl_weight / kl_frames)
             norm = torch.nn.utils.clip_grad_norm_(values, settings["max_grad_norm"]).item()
-            if not all(map(math.isfinite, (nll, kl, norm))):
+            if not all(map(math.isfinite, (nll, risk, kl, norm))):
                 raise Refused(
-                    f"epoch {epoch + 1}, step {n + 1}: the loss or its gradient is not finite: CTC {nll}, KL {kl}, "
+                    f"epoch {epoch + 1}, step {n + 1}: the loss or its gradient is not finite: "
+                    f"CTC {nll}, risk {risk}, KL {kl}, "
                     f"gradient norm {norm}; technical clips {[entry['id'] for _, _, entry in spoken]}, "
                     f"replay clips {[entry['id'] for _, _, entry in clips]}")
             optimizer.step()
@@ -1037,6 +1102,7 @@ def fit(encoder, base_head, parameters, technical, replay, settings, state_path,
                     "clips": len(technical_batch) + len(replay_batch),
                     "clipped": int(norm > settings["max_grad_norm"])}
             total.update(step)
+            total["risk"] += risk
             recent.update(step)
             largest = max(largest, norm)
             if (n + 1) % progress == 0:
@@ -1051,6 +1117,9 @@ def fit(encoder, base_head, parameters, technical, replay, settings, state_path,
                        "objective": (1 - kl_weight) * ctc + kl_weight * kl, "last_lr": lr,
                        "max_grad_norm": largest, "clipped_steps": total["clipped"],
                        "clips_per_second": total["clips"] / seconds, "seconds": seconds})
+        if weight:
+            epochs[-1]["risk_per_token"] = total["risk"] / total["tokens"]
+            epochs[-1]["objective"] += (1 - kl_weight) * weight * epochs[-1]["risk_per_token"]
         part = state_path.with_name(state_path.name + ".part")
         torch.save({"settings": settings, "parameters": {name: value.detach() for name, value in parameters.items()},
                     "optimizer": optimizer.state_dict(), "epochs": epochs}, part)
@@ -1346,8 +1415,8 @@ def gradient_agreement(encoder, base_head, parameters, technical, replay, settin
                 for value in values:
                     value.grad = None
                 spoken, clips = [technical[i] for i in technical_batch], [replay[i] for i in replay_batch]
-                descend(technical_nll(module, spoken, first, blank, place),
-                        (1 - kl_weight) / sum(len(ids) for ids, _, _ in spoken))
+                technical_step(module, spoken, first, blank, place,
+                               (1 - kl_weight) / sum(len(ids) for ids, _, _ in spoken), settings.get("word_risk", 0))
                 descend(replay_kl(module, head, clips, first, place, settings["replay_temperature"]),
                         kl_weight / sum(hidden.shape[1] for _, hidden, _ in clips))
                 found.append([value.grad.detach().cpu().double() for value in values])
@@ -1443,6 +1512,10 @@ def run(args):
         "replay_temperature": args.replay_temperature, "seed": args.seed, "device": args.device,
         "manifests": [hashlib.sha256(data).hexdigest() for data in manifests.values()],
     }
+    if args.word_risk:
+        if args.kl_weight == 1:
+            raise Refused("--word-risk needs a nonzero technical loss weight")
+        settings["word_risk"] = args.word_risk
     if args.max_frames:  # a key of its own, as below
         settings["max_frames"] = args.max_frames
     if pairs:  # keys of their own: without the map a run keeps the settings an older state.pt recorded
@@ -1682,6 +1755,11 @@ def run(args):
         "seconds": {"cache": cached_at - started, "train": trained_at - cached_at,
                     "total": time.perf_counter() - started},
     }
+    if args.word_risk:
+        summary["settings"]["objective"] = (
+            "(1 - kl_weight) * (CTC NLL + word_risk * expected word edits over target and greedy at temperature 2) "
+            "per technical token + kl_weight * KL(base || new) per replay frame")
+        summary["environment"].update({pkg: version(pkg) for pkg in ("rapidfuzz", "whisper-normalizer")})
     (args.out / RECORD).write_text(json.dumps(summary, indent=2) + "\n")
     (args.out / STATE).unlink()
     print(f"wrote {weights} and {args.out / RECORD}", file=sys.stderr)
@@ -1853,6 +1931,8 @@ def main(argv=None):
     train_command.add_argument("--progress", type=positive, default=PROGRESS_STEPS,
                                help="steps between progress lines: loss, KL, learning rate and clips per second")
     train_command.add_argument("--kl-weight", type=fraction, default=0.2, help="weight of the replay KL")
+    train_command.add_argument("--word-risk", type=positive,
+                               help="add this many times the two-sequence expected word edits to CTC loss")
     train_command.add_argument("--replay-temperature", type=temperature, default=1.0,
                                help="divide the base's logits by this in the replay KL; below 1 sharpens the target")
     train_command.add_argument("--warmup", type=fraction, default=0.1, help="fraction of steps spent warming up")

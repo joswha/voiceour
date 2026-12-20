@@ -341,6 +341,32 @@ def test_losses_and_gradients_ignore_padded_frames(torch, model):
     assert torch.allclose(gradients(), alone, atol=1e-4)
 
 
+def test_word_risk_compares_summed_ctc_mass_not_best_paths_or_padding(torch):
+    # First clip: the rival is blank. The reference label is one of three paths over two real frames.
+    # Second clip: the rival is a different spelling of the same words and must exert no pressure.
+    logits = torch.tensor([[[2., 1.], [2., 1.], [0., 8.]], [[0., 4.], [4., 0.], [0., 4.]]],
+                          dtype=torch.float64, requires_grad=True)
+    logp, lengths, targets = logits.log_softmax(-1), torch.tensor([2, 3]), [[1], [1]]
+    nll = full.ctc_sums(logp, lengths, targets, 0)
+    risk = full.paired_risk(logp, lengths, targets, 0, nll, lambda a, b: 0 if b else 2)
+    empty = logp[0, :2, 0].sum().exp()
+    expected = 2 * empty.sqrt() / (empty.sqrt() + (1 - empty).sqrt())
+    assert risk.item() == pytest.approx(expected.item())
+    first = torch.autograd.grad(risk, logits, retain_graph=True)[0]
+    assert torch.allclose(first, torch.autograd.grad(expected, logits)[0], atol=1e-10)
+    assert first[0, 0, 1] < 0 and not first[0, 2].any() and not first[1].any()
+
+
+def test_word_risk_a_repeated_token_needs_an_intervening_blank(torch):
+    scores = torch.tensor([[[0., 4.], [4., 0.], [0., 4.]]], requires_grad=True)
+    logp, lengths, targets = scores.log_softmax(-1), torch.tensor([3]), [[1]]
+    nll = full.ctc_sums(logp, lengths, targets, 0)
+    risk = full.paired_risk(logp, lengths, targets, 0, nll, lambda a, b: int(b == [1, 1]))
+    risk.backward()
+    assert risk.item() > 0.5 and scores.grad[0, 1, 0] > 0
+    assert full.paired_risk(logp, lengths, targets, 0, nll, lambda a, b: 0).item() == 0
+
+
 def test_a_devices_gradient_is_held_to_the_cpus_by_the_trainers_own_step(torch, model, monkeypatch):
     encoder = model.encoder
     states = [full.block_input(encoder, clip, 2).detach() for clip in clips(torch, (40, 13, 21, 30))]
