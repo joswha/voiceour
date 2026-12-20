@@ -2871,3 +2871,32 @@ and gradients. The 1,857,791 parameters took 7,434,324 bytes. Training used all
 No fixed setting reached 397 recoveries. On ordinary speech the separate
 cluster-held selection gave 5.453% raw macro U-WER and one new multiword
 deletion. Its best fixed setting without a new deletion gave 5.484%.
+
+## AgentBench W11: matched general speech students — 2026-12-21
+
+**No student advanced.** None reduced general raw macro U-WER by 0.10 points
+against the matched stock decoder. Every trained arm introduced multiword deletions.
+[Results by corpus, uncertainty and model identities](../benchmarks/results/20261221-agentbench-w11-students.json) ·
+[Training labels](#agentbench-w11-quality-of-public-training-labels--2026-12-21) ·
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+All six runs used the same 6,000 recordings (16.54 hours), 6,112 draws from the
+separate replay pool and 1,528 optimizer steps. They trained blocks 12–15 for two
+epochs on CUDA, with peak learning rate 0.000003 and replay weight 0.8. The fused
+search used the routes model at 0.2 / 0 / 1 and beam 16. Both deletion columns
+compare to shipping Granite. The averages exclude the 80 synthetic controls.
+
+| Training labels | Greedy U-WER | New deletions | Fused U-WER | New deletions |
+| --- | ---: | ---: | ---: | ---: |
+| Stock checkpoint, no training | 5.537% | 0 | 5.364% | 6 |
+| Stock transcripts | 5.540% | 3 | 5.357% | 6 |
+| Provider corrections | 5.616% | 2 | 5.375% | 8 |
+| All three independent recognizers agree | 5.538% | 4 | 5.407% | 7 |
+| Two agree with a provider correction | 5.572% | 3 | 5.378% | 6 |
+| Provider corrections and word risk | 5.592% | 4 | 5.388% | 8 |
+| Two plus provider and word risk | 5.562% | 3 | 5.370% | 6 |
+
+With the same labels, adding word risk lowered greedy U-WER by 0.024 and
+0.010 points respectively. At most three of nine corpora improved in any
+fused comparison with stock. These single-seed comparisons do not support
+increasing the training volume for either objective.

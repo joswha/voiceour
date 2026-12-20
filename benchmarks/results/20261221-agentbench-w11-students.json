@@ -1,0 +1,983 @@
+{
+  "scope": "W11, open training supervision transfer, not a held qualification. No VoiceCodeBench training or sealed access. One CUDA seed per arm, no native latency claim.",
+  "protocol_sha256": "1b437fcd73796096f7de50bf00c1b21967c4099f242683b88a52bca15cc6fa5c",
+  "protocol": {
+    "training": "W6 pseudo-a30 even short pool; 6000 training clips from seven train partitions. KL on disjoint W6 kl-b30. Do not select pseudo-labels with evaluation references.",
+    "teachers": [
+      "Granite stock",
+      "Qwen3-ASR-1.7B Q8_0",
+      "Cohere-transcribe 2 nano Q8_0",
+      "Parakeet-TDT-0.6B-v3 INT8"
+    ],
+    "trials": "Compare matched stock self-labels, provider corrections and aligned teacher majority; test a high-confidence editing objective if simple distillation stalls. Teacher errors use stock fallback. Report retained clips, edits, WER by training source, transfer and hazards.",
+    "screen": "Blocks 12-15, 2 epochs, peak 3e-6, replay 0.8, batch 8 replay 4, frame budget 1600, seed 20261221. Compare greedy against stock greedy and W10 general decoder 0.2/0/1 routes beam 16 against matched stock, and count new multiword deletion hazards relative to native shipping text. Advance at least 0.10 percentage point general macro improvement. No qualification without clean safety checks."
+  },
+  "source": "20261221-agentbench-w11-labels.json",
+  "labels": {
+    "provider": "e2be227dd0799b0b8ca2ea20e24d424aff0bfc859b0e61c12b6bfbb8a7b8e4a2",
+    "supported": "fe8d6b8790b1a60a5f0c4162f6e2f68b431e9648637a5037a65cd2351455664f",
+    "vote": "cdd075f91daaaa159b921261c393cef87a0cd495b0c16ec613be711a016169ff"
+  },
+  "anchors": {
+    "stock": "Stock float checkpoint on CUDA, no updates. All greedy deltas against its greedy raw output. All fused deltas against stock with routes .2 / 0 / 1 and beam 16. In both, new deletion spans are counted against shipping native Granite. The macro excludes the synthetic jargon control.",
+    "word_risk": "At weight 8, add the temperature-2 posterior expectation of edits on the reference and the current greedy rival to the CTC loss. Both sequence masses receive gradients. The provider and supported rows have otherwise identical controls."
+  },
+  "decision": "Reject. No trial improved matched general raw macro U-WER by 0.10 percentage point. All updated models added multiword deletion hazards. No further seeds for this objective or new test draw.",
+  "normalizer": "0.1.12",
+  "manifests": {
+    "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "accents": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d"
+  },
+  "arms": {
+    "stock": {
+      "digests": {
+        "greedy": "b6282ba865ba44f8cccba5338d3c50be8abe878ffbfff47671646322675cc5ec",
+        "fused": "190312413a6ac5ae14b58f6dc36fb23e519dddc5821c5491ad4701a58c3519ba",
+        "dev": "6b423afa1003378ba3f7495de6c8536c8c832515813c408a456e77f472fd46f2",
+        "accent": "9b6b5e3703c9a127fc3d0af28789a5dd203bd677ea978a3982c7c0518086f592"
+      },
+      "greedy": {
+        "macro_uwer": 0.05537278457251071,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.06918573709419905,
+          "earnings22": 0.08898055391868002,
+          "fleurs": 0.04420866489832007,
+          "gigaspeech": 0.10341578327444052,
+          "jargon-tts": 0.08461538461538462,
+          "ls-clean": 0.008317681781593774,
+          "ls-other": 0.025816485225505444,
+          "spgispeech": 0.02995248915513324,
+          "voxpopuli": 0.05973501010554682
+        },
+        "delta_points": 0.0,
+        "delta_ci95_points": [
+          0.0,
+          0.0
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 0
+      },
+      "fused": {
+        "macro_uwer": 0.05364266044124863,
+        "split_uwer": {
+          "ami": 0.0681551116333725,
+          "common-voice": 0.0633315593400745,
+          "earnings22": 0.08750736593989393,
+          "fleurs": 0.041335101679929265,
+          "gigaspeech": 0.10318021201413427,
+          "jargon-tts": 0.075,
+          "ls-clean": 0.007512744834987926,
+          "ls-other": 0.0255054432348367,
+          "spgispeech": 0.028093369138607726,
+          "voxpopuli": 0.05816303615540085
+        },
+        "delta_points": 0.0,
+        "delta_ci95_points": [
+          0.0,
+          0.0
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 6
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.59,
+            "wer": 0.10594291907514451,
+            "ins": 69,
+            "del": 545,
+            "sub": 559,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.68,
+            "wer": 0.09684662696475642,
+            "ins": 407,
+            "del": 60,
+            "sub": 525,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 113,
+        "recovered": 287,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 16
+        }
+      },
+      "accent_uwer": 0.1387645478961504
+    },
+    "g-stock-20261221": {
+      "digests": {
+        "greedy": "34a2ca34354ac95fb5727361962edf9c748c5daa39cc442a06178fefb2188b1e",
+        "fused": "6a82cc1d80d0d9a4fe22a79f3da4ecb80bcb1b428beaea8689033e851d538c5a",
+        "dev": "71f88766d33304de11dff7be9f546682009781a405f3d5ad76a83c78ef4e2956",
+        "accent": "78ebda167929e452d8cd5cae9e41e2f23db44b189ec5b2000b1272f418af03f7"
+      },
+      "sha256": "74f48f8ffcafffe24ebe31ef832c0d75ce20b7c342f031c0aded872f9f6a33a5",
+      "tech": [
+        "fe1c9982461db9778bc946fc59eef97b964028e0fe527969fb39283a3f50fb99"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 3337,
+        "technical": {
+          "train": 6000,
+          "trained": 6000,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 6000,
+          "draws": 6112,
+          "taught": 0,
+          "unused": 0,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999427324359,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 3e-06,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.8,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 1528,
+        "word_risk": 0
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.055404179657614704,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.06758914316125599,
+          "earnings22": 0.08898055391868002,
+          "fleurs": 0.04420866489832007,
+          "gigaspeech": 0.103886925795053,
+          "jargon-tts": 0.08653846153846154,
+          "ls-clean": 0.008585994097129058,
+          "ls-other": 0.026749611197511663,
+          "spgispeech": 0.030159058045858295,
+          "voxpopuli": 0.05973501010554682
+        },
+        "delta_points": 0.003139508510399902,
+        "delta_ci95_points": [
+          -0.04,
+          0.05
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 3
+      },
+      "fused": {
+        "macro_uwer": 0.053571197579673484,
+        "split_uwer": {
+          "ami": 0.06521739130434782,
+          "common-voice": 0.06439595529536987,
+          "earnings22": 0.08809664113140837,
+          "fleurs": 0.04111405835543767,
+          "gigaspeech": 0.10365135453474676,
+          "jargon-tts": 0.07692307692307693,
+          "ls-clean": 0.007781057150523209,
+          "ls-other": 0.025816485225505444,
+          "spgispeech": 0.027680231357157612,
+          "voxpopuli": 0.058387603862564565
+        },
+        "delta_points": -0.007146286157515165,
+        "delta_ci95_points": [
+          -0.07,
+          0.05
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 6
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.66,
+            "wer": 0.10657514450867052,
+            "ins": 73,
+            "del": 548,
+            "sub": 559,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.68,
+            "wer": 0.09684662696475642,
+            "ins": 408,
+            "del": 59,
+            "sub": 525,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 116,
+        "recovered": 290,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 15
+        }
+      },
+      "accent_uwer": 0.13804834377797673
+    },
+    "g-provider-20261221": {
+      "digests": {
+        "greedy": "e59c9c8d0d9f62e306bd74e58686e14000b1aeb04f8a7711db223d01368f3a93",
+        "fused": "d48bb653031a472b52700c8ebe98fb614822dc78cb71b0679c91cf6bc4c7dcb1",
+        "dev": "72f8d05b5da9b5362bc123b2f56633208ccaabeb0f112c60665df3cb801b4fb0",
+        "accent": "6069e868a479a0b06e1df3668dd61a4b226f9e228095f2e0955de59d627e6fcd"
+      },
+      "sha256": "f8411b12692f58fa0b5ed02db7e0c6bf19e47f74523a41452225944d0eaad3b6",
+      "tech": [
+        "e2be227dd0799b0b8ca2ea20e24d424aff0bfc859b0e61c12b6bfbb8a7b8e4a2"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 3337,
+        "technical": {
+          "train": 6000,
+          "trained": 6000,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 6000,
+          "draws": 6112,
+          "taught": 0,
+          "unused": 0,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999901988378,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 3e-06,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.8,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 1528,
+        "word_risk": 0
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.05616125693253166,
+        "split_uwer": {
+          "ami": 0.0681551116333725,
+          "common-voice": 0.07131452900478978,
+          "earnings22": 0.08898055391868002,
+          "fleurs": 0.045755968169761276,
+          "gigaspeech": 0.10530035335689046,
+          "jargon-tts": 0.08653846153846154,
+          "ls-clean": 0.010195867990340756,
+          "ls-other": 0.026438569206842923,
+          "spgispeech": 0.02912621359223301,
+          "voxpopuli": 0.06018414551987424
+        },
+        "delta_points": 0.07884723600209559,
+        "delta_ci95_points": [
+          -0.0,
+          0.16
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 2
+      },
+      "fused": {
+        "macro_uwer": 0.05375181597183585,
+        "split_uwer": {
+          "ami": 0.06639247943595769,
+          "common-voice": 0.06439595529536987,
+          "earnings22": 0.0854449027695934,
+          "fleurs": 0.041998231653404064,
+          "gigaspeech": 0.10412249705535924,
+          "jargon-tts": 0.0673076923076923,
+          "ls-clean": 0.007512744834987926,
+          "ls-other": 0.0255054432348367,
+          "spgispeech": 0.029332782482958068,
+          "voxpopuli": 0.05906130698405569
+        },
+        "delta_points": 0.010915553058722058,
+        "delta_ci95_points": [
+          -0.06,
+          0.07
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 8
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.79,
+            "wer": 0.10792991329479769,
+            "ins": 81,
+            "del": 541,
+            "sub": 573,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.92,
+            "wer": 0.09918969052035537,
+            "ins": 425,
+            "del": 55,
+            "sub": 536,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 112,
+        "recovered": 282,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 11
+        }
+      },
+      "accent_uwer": 0.1369740376007162
+    },
+    "g-vote-20261221": {
+      "digests": {
+        "greedy": "985f706268b142ad68e8b9e34b513cc08ac78b476c72d9369c33cd5da0448d0a",
+        "fused": "b9baf5a20cf66ceb157f1e83469fe8318399b3c1ae8a60ec1fe119eaa3f7c78b",
+        "dev": "bd3211586c4098bac2a0ce88c55f5dcb75b600268a98bf72f6612bd5e110b561",
+        "accent": "2037214a1e0e9e2e9a6ac11da034b8f0055b7b309c36fac6ba33a70d2e5efff1"
+      },
+      "sha256": "697b9184bb9beaa7ec3b9d1c484f4a518554219f037fdd24f5d31117d7c0c2bc",
+      "tech": [
+        "cdd075f91daaaa159b921261c393cef87a0cd495b0c16ec613be711a016169ff"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 3337,
+        "technical": {
+          "train": 6000,
+          "trained": 6000,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 6000,
+          "draws": 6112,
+          "taught": 0,
+          "unused": 0,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999556970369,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 3e-06,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.8,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 1528,
+        "word_risk": 0
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.05538217278102065,
+        "split_uwer": {
+          "ami": 0.06756756756756757,
+          "common-voice": 0.06758914316125599,
+          "earnings22": 0.09045374189746612,
+          "fleurs": 0.04354553492484527,
+          "gigaspeech": 0.10412249705535924,
+          "jargon-tts": 0.08653846153846154,
+          "ls-clean": 0.009122618728199625,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.030365626936583352,
+          "voxpopuli": 0.058612171569728276
+        },
+        "delta_points": 0.000938820850994103,
+        "delta_ci95_points": [
+          -0.06,
+          0.07
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 4
+      },
+      "fused": {
+        "macro_uwer": 0.05407330721725231,
+        "split_uwer": {
+          "ami": 0.06933019976498238,
+          "common-voice": 0.06439595529536987,
+          "earnings22": 0.08780200353565115,
+          "fleurs": 0.04089301503094606,
+          "gigaspeech": 0.10365135453474676,
+          "jargon-tts": 0.07115384615384615,
+          "ls-clean": 0.007512744834987926,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.028299938029332783,
+          "voxpopuli": 0.05771390074107343
+        },
+        "delta_points": 0.04306467760036758,
+        "delta_ci95_points": [
+          -0.01,
+          0.1
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 7
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.65,
+            "wer": 0.10648482658959538,
+            "ins": 75,
+            "del": 541,
+            "sub": 563,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.74,
+            "wer": 0.09743239285365615,
+            "ins": 415,
+            "del": 57,
+            "sub": 526,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 116,
+        "recovered": 290,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 15
+        }
+      },
+      "accent_uwer": 0.1378692927484333
+    },
+    "g-supported-20261221": {
+      "digests": {
+        "greedy": "a4bc58c3d1d3aea16ea7164b6d2f46a40e813fa52c8f655c0055a253e051fb0e",
+        "fused": "4d453f49ca2933b1f731659f1d0a8935a888a13db68bb339ec1cc24f7507eeda",
+        "dev": "13ef027e763ac5068a52d6b65a52613e75329cb3b3826f2cc628ac82833ba642",
+        "accent": "e7882f8a4ef5d538be698ec44bde7a739745717abd7b09c8c4f0adb353937c96"
+      },
+      "sha256": "5fc0a44b19f282644088930fcac9f1ce4866ea5107c7a6f3f888ec4fb4cc0733",
+      "tech": [
+        "fe8d6b8790b1a60a5f0c4162f6e2f68b431e9648637a5037a65cd2351455664f"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 3337,
+        "technical": {
+          "train": 6000,
+          "trained": 6000,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 6000,
+          "draws": 6112,
+          "taught": 0,
+          "unused": 0,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999556970369,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 3e-06,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.8,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 1528,
+        "word_risk": 0
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.05572428601823779,
+        "split_uwer": {
+          "ami": 0.0699177438307873,
+          "common-voice": 0.06918573709419905,
+          "earnings22": 0.08927519151443725,
+          "fleurs": 0.04442970822281167,
+          "gigaspeech": 0.103886925795053,
+          "jargon-tts": 0.08846153846153847,
+          "ls-clean": 0.008317681781593774,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.030159058045858295,
+          "voxpopuli": 0.0592858746912194
+        },
+        "delta_points": 0.0351501445727086,
+        "delta_ci95_points": [
+          -0.02,
+          0.09
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 3
+      },
+      "fused": {
+        "macro_uwer": 0.05378363742009854,
+        "split_uwer": {
+          "ami": 0.06698002350176263,
+          "common-voice": 0.06492815327301757,
+          "earnings22": 0.08662345315262228,
+          "fleurs": 0.04111405835543767,
+          "gigaspeech": 0.10341578327444052,
+          "jargon-tts": 0.06923076923076923,
+          "ls-clean": 0.007781057150523209,
+          "ls-other": 0.026127527216174184,
+          "spgispeech": 0.028919644701507954,
+          "voxpopuli": 0.05816303615540085
+        },
+        "delta_points": 0.01409769788499068,
+        "delta_ci95_points": [
+          -0.04,
+          0.06
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 6
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.57,
+            "wer": 0.10567196531791907,
+            "ins": 72,
+            "del": 545,
+            "sub": 553,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.64,
+            "wer": 0.09635848872400664,
+            "ins": 407,
+            "del": 58,
+            "sub": 522,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 115,
+        "recovered": 291,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 16
+        }
+      },
+      "accent_uwer": 0.13751119068934647
+    },
+    "r-provider-20261221": {
+      "digests": {
+        "greedy": "d983fa7b432989473b62e7ec40f4bdeffd59aaed0b82fb06579c73d489192c65",
+        "fused": "643977f6ad3214fbf0c2903d6835673790e707050be72b9f9e696076bd788fdf",
+        "dev": "f49e8bc84b7724cfed15fe5906a89fe0bd27c58c59aaee04709a75d087f72d36",
+        "accent": "5d5b61420467b12f9a019d1ae38aa08bc7faac140e29820e8873ca1f153124b9"
+      },
+      "sha256": "d59935fc0d6160f876f8fad89ffd21d3963a3c06fa9d869f056aeedda7f7cda1",
+      "tech": [
+        "e2be227dd0799b0b8ca2ea20e24d424aff0bfc859b0e61c12b6bfbb8a7b8e4a2"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 3337,
+        "technical": {
+          "train": 6000,
+          "trained": 6000,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 6000,
+          "draws": 6112,
+          "taught": 0,
+          "unused": 0,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999902034085,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 3e-06,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.8,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 1528,
+        "word_risk": 8
+      },
+      "script_sha256": "b5767bbf6c2decef9c1973320ef994f7291231a0b690bf1f2f052e941937c4d4",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0",
+        "rapidfuzz": "3.14.5",
+        "whisper-normalizer": "0.1.12"
+      },
+      "greedy": {
+        "macro_uwer": 0.055923181285920394,
+        "split_uwer": {
+          "ami": 0.06756756756756757,
+          "common-voice": 0.07025013304949441,
+          "earnings22": 0.08898055391868002,
+          "fleurs": 0.046419098143236075,
+          "gigaspeech": 0.10506478209658422,
+          "jargon-tts": 0.08846153846153847,
+          "ls-clean": 0.009122618728199625,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.029332782482958068,
+          "voxpopuli": 0.059510442398383115
+        },
+        "delta_points": 0.05503967134096813,
+        "delta_ci95_points": [
+          -0.02,
+          0.14
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 4
+      },
+      "fused": {
+        "macro_uwer": 0.05387738060189309,
+        "split_uwer": {
+          "ami": 0.06639247943595769,
+          "common-voice": 0.06492815327301757,
+          "earnings22": 0.08573954036535061,
+          "fleurs": 0.04221927497789567,
+          "gigaspeech": 0.103886925795053,
+          "jargon-tts": 0.0673076923076923,
+          "ls-clean": 0.007244432519452643,
+          "ls-other": 0.026127527216174184,
+          "spgispeech": 0.02974592026440818,
+          "voxpopuli": 0.058612171569728276
+        },
+        "delta_points": 0.023472016064445975,
+        "delta_ci95_points": [
+          -0.06,
+          0.09
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 8
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.75,
+            "wer": 0.10747832369942197,
+            "ins": 71,
+            "del": 543,
+            "sub": 576,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.88,
+            "wer": 0.09879917992775554,
+            "ins": 411,
+            "del": 56,
+            "sub": 545,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 113,
+        "recovered": 282,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 11
+        }
+      },
+      "accent_uwer": 0.13661593554162937
+    },
+    "r-supported-20261221": {
+      "digests": {
+        "greedy": "9b5e48318e90053eb0cc6ae3d29fc5d5815e99dd58cddcd907825be045986353",
+        "fused": "7cfee55d3a01d79f40208f88839ad4a7e8b7dcc38c74044d2d7592077cf23a52",
+        "dev": "91cbacb3ad0d9585549caa9777d25b403c37889a02213400cefaf1f0cba63bb8",
+        "accent": "e21e73de0a41caa3848daae57fffa26a6cd2338cc11c3764b160dfc85c4054b0"
+      },
+      "sha256": "abc2708ec2c4d05833945778f5f5b9cb257ad0fadcf889071b9575f4d69ded92",
+      "tech": [
+        "fe8d6b8790b1a60a5f0c4162f6e2f68b431e9648637a5037a65cd2351455664f"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 3337,
+        "technical": {
+          "train": 6000,
+          "trained": 6000,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 6000,
+          "draws": 6112,
+          "taught": 0,
+          "unused": 0,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999754297338,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 3e-06,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.8,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 1528,
+        "word_risk": 8
+      },
+      "script_sha256": "b5767bbf6c2decef9c1973320ef994f7291231a0b690bf1f2f052e941937c4d4",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0",
+        "rapidfuzz": "3.14.5",
+        "whisper-normalizer": "0.1.12"
+      },
+      "greedy": {
+        "macro_uwer": 0.05562102064258904,
+        "split_uwer": {
+          "ami": 0.06933019976498238,
+          "common-voice": 0.06865353911655135,
+          "earnings22": 0.08956982911019445,
+          "fleurs": 0.04398762157382847,
+          "gigaspeech": 0.103886925795053,
+          "jargon-tts": 0.08846153846153847,
+          "ls-clean": 0.009122618728199625,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.030365626936583352,
+          "voxpopuli": 0.058612171569728276
+        },
+        "delta_points": 0.024823607007832746,
+        "delta_ci95_points": [
+          -0.04,
+          0.1
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 3
+      },
+      "fused": {
+        "macro_uwer": 0.05370135296172794,
+        "split_uwer": {
+          "ami": 0.06639247943595769,
+          "common-voice": 0.06439595529536987,
+          "earnings22": 0.08721272834413671,
+          "fleurs": 0.041335101679929265,
+          "gigaspeech": 0.10341578327444052,
+          "jargon-tts": 0.07115384615384615,
+          "ls-clean": 0.007781057150523209,
+          "ls-other": 0.026127527216174184,
+          "spgispeech": 0.028713075810782897,
+          "voxpopuli": 0.05793846844823714
+        },
+        "delta_points": 0.005869252047931244,
+        "delta_ci95_points": [
+          -0.05,
+          0.06
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 6
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.7,
+            "wer": 0.10702673410404624,
+            "ins": 73,
+            "del": 550,
+            "sub": 562,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.73,
+            "wer": 0.0973347652055062,
+            "ins": 406,
+            "del": 60,
+            "sub": 531,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 115,
+        "recovered": 292,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 15
+        }
+      },
+      "accent_uwer": 0.13715308863025963
+    }
+  },
+  "training_seconds": 59553.961,
+  "fused_improvements_by_source": {
+    "stock": [],
+    "g-stock-20261221": [
+      "ami",
+      "fleurs",
+      "spgispeech"
+    ],
+    "g-provider-20261221": [
+      "ami",
+      "earnings22"
+    ],
+    "g-vote-20261221": [
+      "fleurs",
+      "voxpopuli"
+    ],
+    "g-supported-20261221": [
+      "ami",
+      "earnings22",
+      "fleurs"
+    ],
+    "r-provider-20261221": [
+      "ami",
+      "earnings22",
+      "ls-clean"
+    ],
+    "r-supported-20261221": [
+      "ami",
+      "earnings22",
+      "voxpopuli"
+    ]
+  }
+}
