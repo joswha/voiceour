@@ -916,6 +916,30 @@ Verification repeats selection and checks each decoded WAV. Do not infer new
 speakers from new clips: 399 of 471 named speakers also occur in the prior pool.
 People's Speech has recording groups but no speaker IDs here.
 
+### W11: two public dictation checks
+
+These are **evaluation only**, one speaker per source. Never feed their
+references, categories or file names to recognition. Use `ab public_probe acquire`
+on the storage host and `ab public_probe verify` offline. Keep the two source
+cards with the original audio. Verification binds the metadata, PCM and ordering
+to the pinned releases. No third-party clips or system transcripts are inputs.
+
+- [Impact1337](https://huggingface.co/datasets/Impact1337/moroccan-accent-coding-english-speech/tree/57fec85c107b74080b2db492fa3fd160b0e47fea)
+  (Apache-2.0): all 160 developer requests from the publisher's `train` partition.
+  Leave the publisher's validation and test partitions unopened. Use `text`,
+  not the Qwen target.
+- [Mansoor, Wisal, Bhatti and Shakir](https://huggingface.co/datasets/hey-lemon/streaming-dictation-asr/tree/1aa347ee84acd5f8c83e8d0e23532c2e170062b6)
+  ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): the 116 in-house
+  recordings in `data/metadata.csv`. The reference is the script, not a
+  verified verbatim transcript. Simulated accents do not add speakers.
+
+Run `ab public_probe score "$PREDICTIONS" "$REPORT"` on complete JSONL in
+`coding.jsonl`, then `stream.jsonl` order. Each row needs `id` and the strings
+`stock`, `specialist`, `stock-lm` and `specialist-lm`. Empty transcripts count.
+The scorer uses the W5 decision on `stock` for both switches. It counts exact
+normalized utterances, word edits, new deletion spans and polarity marker
+differences. None establishes that an agent could complete the instruction.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -2924,3 +2948,28 @@ General speech used the full 16,384-token projection. An additional diagnostic
 fit two weights on the check pairs and limited the resulting score changes to
 existing stock paths. With guard selection on other clusters it gave 5.442%
 and one new multiword deletion. No result justified a larger training run.
+
+## AgentBench W11: transfer to public developer requests — 2026-12-21
+
+**Reject the fused switch on these checks.** It made more errors on developer
+requests and produced text on one additional nonspeech clip.
+[Frozen settings and counts](../benchmarks/results/20261221-agentbench-w11-public.json) ·
+[Sources and scoring](#w11-two-public-dictation-checks) · [Model contract](asr.md#model-contract-and-vendor-rules).
+
+Both branches used W10's switched file. The stock and specialist beams used
+the routes model at 0.2 / 0 / 1 and 0.3 / 1 / 1.5 respectively, with spelling
+only on the specialist. The W5 decision selected the specialist twice on the
+developer requests and 11 times on quiet speech. No settings were selected here.
+
+| Speech | Recordings | Stock greedy raw U-WER | Fused switch raw U-WER | New multiword deletions |
+| --- | ---: | ---: | ---: | ---: |
+| Developer requests | 160 | 5.18% | 5.36% | 0 |
+| Quiet dictation | 73 | 6.89% | 6.67% | 2 |
+| Fan noise | 17 | 5.64% | 5.27% | 0 |
+| Whispered | 16 | 13.89% | 14.43% | 10 |
+
+On developer requests the stock beam alone made 115 edits in 2,315 words
+(4.97%). It preserved 85 complete normalized requests, against 82 for greedy
+and 84 for the fused switch. On quiet speech the fused switch improved that
+count from three to four. The quiet, fan and whisper sets contain different
+mixes of scripts. Do not compare their rates as a controlled noise experiment.
