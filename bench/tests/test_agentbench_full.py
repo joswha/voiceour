@@ -341,6 +341,37 @@ def test_losses_and_gradients_ignore_padded_frames(torch, model):
     assert torch.allclose(gradients(), alone, atol=1e-4)
 
 
+def test_a_devices_gradient_is_held_to_the_cpus_by_the_trainers_own_step(torch, model, monkeypatch):
+    encoder = model.encoder
+    states = [full.block_input(encoder, clip, 2).detach() for clip in clips(torch, (40, 13, 21, 30))]
+    technical = [(ids, state, {}) for ids, state in zip([[3, 3, 7, 3], [5]], states[:2], strict=True)]
+    replay = [(state, full.clip_hidden(encoder, state, 2, "cpu").detach() + 0.3, {}) for state in states[2:]]
+    parameters = {f"encoder.{name}": value for name, value in encoder.named_parameters()
+                  if full.trains(f"encoder.{name}", 2, False, False)}
+    settings = SETTINGS | {"batch": 1}  # two technical clips: two steps
+    found = full.gradient_agreement(encoder, encoder.out, parameters, technical, replay, settings, torch.device("cpu"))
+    assert found["steps"] == 2 and found["least_cosine"] == pytest.approx(1.0)
+    assert found["device_norms"] == pytest.approx(found["cpu_norms"]) and min(found["cpu_norms"]) > 1e-3
+    # left frozen and without a gradient, as it was loaded: no step was taken
+    assert not any(value.requires_grad or value.grad is not None for value in encoder.parameters())
+    once = full.gradient_agreement(encoder, encoder.out, parameters, technical, replay, settings, "cpu", 1)
+    assert once["steps"] == 1
+    nll, kl = full.technical_nll, full.replay_kl
+
+    def spoken(module, clips, first, blank, place):
+        return nll(module, clips, first, blank, "cpu")
+
+    def replayed(module, head, clips, first, place, temperature=1.0):  # a device whose backward adds its own
+        found = kl(module, head, clips, first, "cpu", temperature)
+        return found + sum(value.sum() for value in module.layers[3].parameters()) if place == "other" else found
+
+    monkeypatch.setattr(full, "technical_nll", spoken)
+    monkeypatch.setattr(full, "replay_kl", replayed)
+    found = full.gradient_agreement(encoder, encoder.out, parameters, technical, replay, settings, "other")
+    assert found["least_cosine"] < full.GRADIENT_TOLERANCE and found["device_norms"][0] > found["cpu_norms"][0]
+    assert found["furthest"].startswith("encoder.layers.3.") and found["furthest_cosine"] < 0.9
+
+
 def test_a_replay_temperature_below_one_sharpens_the_base_posterior(torch, model):
     encoder = model.encoder
     hidden = [full.clip_hidden(encoder, full.block_input(encoder, clip, 2), 2, "cpu").detach()

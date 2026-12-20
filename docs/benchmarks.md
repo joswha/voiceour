@@ -575,6 +575,21 @@ ab wave6 explore "$F/runs" --notes "$F/derived.json" --output "$F/explore.json"
   the model weight and the word and token bonuses on one half of an instrument and scores the other
   half. This is a Python decoder over the floating-point model: no number from it is the native
   engine's.
+- **Gradients.** PyTorch 2.11.0's Metal layer norm gives wrong weight and bias gradients when its
+  input needs no gradient: against the CPU's their cosine is about zero. A cached block input
+  needs none and every block opens with a layer norm. So in each run trained on the Mac before
+  2026-12-20, `c1` and `x1k8` among them, the first trained block's first layer norm, 2,048
+  values, followed wrong gradients; every other tensor's gradient was the CPU's. In `x1k8` that
+  layer norm's weight ended 17% of its norm from IBM's, against 0.3% in `x1k8b`, the same recipe on
+  CUDA. The wrong values also inflated the gradient's norm: 94% to 99% of the Mac runs' steps were
+  clipped, against 51% to 71% on CUDA. `posteriors` now asks for the input's gradient on Metal,
+  and ten steps of the trainer's procedure then agree with a CPU copy at a cosine of 1.000000 on
+  Metal, as they do on CUDA. `train` holds every device but the CPU to that: it compares the first
+  three batches' gradients with a CPU copy, refuses under a cosine of 0.9999, names the tensor
+  that differs most and records every cosine. The training command above therefore gives other
+  weights than `c1`'s today. Decodes are not affected: the stock checkpoint's text from the two
+  hosts is equal on the 91 `dev` clips and the 1,880 clips of the general manifest. The
+  exploration record's note gives every figure.
 - **Untrained tokens.** IBM's checkpoint never trained about 3,300 of the 16,384 rows of the tied
   CTC projection. Among them is every capital letter that continues a word, except `C`, and the
   spelled `Q`. So the recognizer cannot write `API`, `MongoDB` or `GitHub`, whatever its blocks
@@ -1973,21 +1988,37 @@ arm of the candidate is above it.
 | v2: v1 with every URL's host label as two words | 4.04% | 369 | 6.185% |
 | Mean of v1 and v2 | 3.98% | 373 | 6.085% |
 | v2k8: v2 from block 8, finished after the candidate was frozen | 4.04% | 377 | 6.837% |
+| v2k8b: v2k8's recipe again, on CUDA | 3.89% | 374 | 6.390% |
+| x1k4: the candidate's clips from block 4 | 3.98% | 376 | 6.536% |
+| x1k8b: the candidate's recipe again, on CUDA | 4.04% | 371 | 6.142% |
 | x1k8 fused with `tokens-routes.npz`, one setting per instrument | 3.51% | 387 | 5.808% |
+| x1k8b fused the same way | 3.59% | 376 | 5.819% |
 
 - **What moved `dev`.** Depth: the same clips from block 8 instead of block 12 take WER from 4.14%
   to 3.98% and entities from 371 to 377. The changed copies alone leave W6's candidate where it
   was, 4.14% and 371 against 4.16% and 366. More dictation, a larger replay and host labels apart
   stay inside the difference between two runs of one recipe: `v1` and `v2` differ in the targets
   of 4,318 of 59,779 clips and by 0.12 points when fused. From block 8 that larger mix (`v2k8`)
-  is no better than the candidate on `dev`, 4.04% and 377, and worse on general speech.
+  is no better than the candidate on `dev`, 4.04% and 377, and worse on general speech. From
+  block 4 the candidate's own clips (`x1k4`) score 3.98% and 376: depth past block 8 adds nothing.
+- **The candidate trained with one faulty gradient, and exact ones change little.** Every run on
+  the Mac gave the first trained block's first layer norm wrong gradients
+  ([Gradients](#w6-verbatim-recognizer)), and the candidate carries that layer norm as it ended.
+  The candidate's recipe on CUDA (`x1k8b`) reaches a lower training loss, 0.082 nats per token
+  against 0.136, and no better text: 4.04% and 371 on `dev`, fused 3.59% and 376 against the
+  candidate's 3.51% and 387, and 6.14% on general speech against 6.18%. The other replication,
+  `v2k8b`, scores 3.89% and 374 against `v2k8`'s 4.04% and 377, and 6.39% on general speech
+  against 6.84%. So two runs of one recipe differ by up to 11 fused entities, and the candidate's
+  `dev` score is the better of two draws.
 - **Nothing holds general speech.** Every trained run scores 6.07% to 6.84% against 5.54%:
   labelled real speech, a replay eleven times as large, and replay copies taught by the clean
-  clip included. Moving the candidate's trained tensors half way to IBM's leaves general speech at
-  5.73% and recovers 263 entities on `dev`, fewer than the base. A second pass in which a public
-  language model chooses among the search's four best prefixes at each pause lowers `dev` WER from
-  3.57% to 3.38% and leaves the stock checkpoint's general macro U-WER at 5.41%; the prefix
-  nearest the reference would score 4.11%.
+  clip included. The runs on CUDA, whose gradients are the CPU's, score 6.14% to 6.76%. Moving
+  the candidate's trained tensors half way to IBM's leaves general speech at 5.73% and recovers
+  263 entities on `dev`, fewer than the base. A second pass in which a public language model
+  chooses among the search's four best prefixes at each pause lowers `dev` WER from 3.57% to
+  3.38% and leaves the stock checkpoint's general macro U-WER at 5.41%; the prefix nearest the
+  reference would score 4.11%. At the candidate's frozen setting that pass lowers `dev` WER from
+  3.45% to 3.34% and recovers 382 entities, six fewer than the search it replaces.
 - **W7's additions do not help.** The 26 head rows and labelled real speech leave `dev` where W6's
   candidate was, so W7 froze no candidate.
 - **Limits.** `recovered` is the calibrated estimate and reads low; only the leaderboard's judge

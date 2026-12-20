@@ -79,6 +79,13 @@ each frame with a margin; the start-up check and every reported KL keep the unto
 whole vocabulary, on the CPU unless the device is CUDA: MPS has no CTC kernel. AdamW, linear warmup then linear
 decay, gradient norm clipping. A non-finite loss or gradient refuses.
 
+Off the CPU, `train` first holds the device's gradient to the CPU's by its own step, without taking it: for each of
+the run's first CHECK_STEPS batches, the gradient the step accumulates, from the encoder where it is and from a copy
+on the CPU. Below a cosine of GRADIENT_TOLERANCE in any of them it refuses and names the tensor that differs most;
+the record tells every cosine and norm. The check exists because PyTorch 2.11.0's Metal layer norm gives wrong
+weight and bias gradients when its input needs no gradient, as a cached block input does not: `posteriors` asks for
+that gradient on Metal, and with it Metal and CUDA both give the CPU's gradient.
+
 A replay row may name a `teacher`: an object with the `audio_path`, `audio_bytes` and `audio_sha256` of another
 clip. Such a row is a changed copy of that clip, as `augment.py --replay` writes them: the row's own audio gives the
 block input, and the base's posterior on the teacher's audio is what the new model is held to. So the model learns
@@ -202,6 +209,8 @@ HEAD_ROWS_BIAS = -6.0  # a head-rows target's bias starts this far under its sou
 CHECK_CLIPS = 8  # technical clips recomputed from their audio at every start
 CACHE_VERSION = 1  # of how cached tensors are computed: a change here leaves every older disk entry unread
 CACHE_TOLERANCE = 1e-2  # largest relative difference allowed between a cached block input and its recomputation
+GRADIENT_TOLERANCE = 0.9999  # the least cosine between a device's gradient and the CPU's that a run trains with
+CHECK_STEPS = 3  # batches whose accumulated gradient is compared with the CPU's before a run off the CPU
 AUDIO_FIELDS = {key: kind for key, kind in TRAIN_FIELDS.items() if key != "reference"}
 WEIGHTS, STATE, RECORD, CANDIDATE = "weights.safetensors", "state.pt", "record.json", "candidate.gguf"
 
@@ -785,8 +794,16 @@ def collate(states, device, step=1, frames=0):
 
 
 def posteriors(encoder, states, first, device):
-    """Log-probabilities (B, T, V) and the frame mask of a padded batch of cached block-`first` inputs."""
+    """Log-probabilities (B, T, V) and the frame mask of a padded batch of cached block-`first` inputs.
+
+    On Metal the batch asks for a gradient whenever one is taken: PyTorch 2.11.0's Metal layer norm gives wrong
+    weight and bias gradients when its input needs none, and block `first` opens with a layer norm.
+    """
+    import torch
+
     batch, mask = collate(states, device, stride(encoder, first, device))
+    if batch.device.type == "mps":
+        batch.requires_grad_(torch.is_grad_enabled())
     hidden, mask = blocks(encoder, batch, mask, first, len(encoder.layers))
     return encoder.out(hidden).log_softmax(-1), mask
 
@@ -1189,6 +1206,65 @@ def recheck(model, processor, clips, rows, first, blank, kind, device):
     return dict(worst)
 
 
+def gradient_agreement(encoder, base_head, parameters, technical, replay, settings, device, steps=CHECK_STEPS):
+    """How `device` differentiates against the CPU, by `fit`'s own step and without taking it.
+
+    For each of the run's first `steps` batches: the gradient that a step accumulates in `parameters`, from the
+    encoder where it is and from a copy on the CPU at the same weights. Returns each batch's cosine and the two
+    norms, the least cosine, and from that batch the tensor that differs most with its own cosine. Every parameter
+    is left frozen and without a gradient.
+    """
+    import torch
+
+    first, blank, kl_weight = settings["cached_block"], settings["blank"], settings["kl_weight"]
+    frames = [state.shape[1] for _, state, _ in technical], [state.shape[1] for state, _, _ in replay]
+    plan = list(epoch_plan(0, *frames, settings["batch"], settings["replay_batch"], settings["seed"],
+                           settings["bucket"], settings.get("max_frames", 0)))[:steps]
+
+    def gradients(module, head, place):
+        named = dict(module.named_parameters())
+        values = [named[name.removeprefix("encoder.")] for name in parameters]
+        found = []
+        for value in values:
+            value.requires_grad_(True)
+        try:
+            for technical_batch, replay_batch in plan:
+                for value in values:
+                    value.grad = None
+                spoken, clips = [technical[i] for i in technical_batch], [replay[i] for i in replay_batch]
+                descend(technical_nll(module, spoken, first, blank, place),
+                        (1 - kl_weight) / sum(len(ids) for ids, _, _ in spoken))
+                descend(replay_kl(module, head, clips, first, place, settings["replay_temperature"]),
+                        kl_weight / sum(hidden.shape[1] for _, hidden, _ in clips))
+                found.append([value.grad.detach().cpu().double() for value in values])
+                release(place)
+        finally:
+            for value in values:
+                value.requires_grad_(False)
+                value.grad = None
+        return found
+
+    twin_encoder = copy.deepcopy(encoder).to("cpu")
+    twin_head = twin_encoder.out if base_head is encoder.out else copy.deepcopy(base_head).to("cpu")
+    there = gradients(twin_encoder, twin_head, torch.device("cpu"))
+    here = gradients(encoder, base_head, device)
+
+    def norm(side):
+        return math.sqrt(sum((value ** 2).sum().item() for value in side))
+
+    def cosine(x, y):
+        return sum((a * b).sum().item() for a, b in zip(x, y, strict=True)) / (norm(x) * norm(y))
+
+    cosines = [cosine(x, y) for x, y in zip(here, there, strict=True)]
+    step = min(range(len(cosines)), key=cosines.__getitem__)
+    apart = [((a - b) ** 2).sum().item() for a, b in zip(here[step], there[step], strict=True)]
+    furthest = max(range(len(apart)), key=apart.__getitem__)
+    return {"steps": len(plan), "cosines": cosines, "least_cosine": cosines[step],
+            "device_norms": [norm(side) for side in here], "cpu_norms": [norm(side) for side in there],
+            "furthest": list(parameters)[furthest],
+            "furthest_cosine": cosine([here[step][furthest]], [there[step][furthest]])}
+
+
 def teachers(replay_rows, held_out_lines):
     """How many replay rows name a `teacher`. One that is malformed, or whose audio a held-out row has, refuses."""
     apart = {json.loads(line)["audio_sha256"] for line in held_out_lines if line.strip()}
@@ -1378,6 +1454,15 @@ def run(args):
     print(f"cached block {first}'s input for {len(technical)} of {len(technical_rows)} technical and {len(replay)} "
           f"of {len(replay_rows)} replay clips in {cached_at - started:.0f}s, {disk['hits']} of them off the disk",
           file=sys.stderr)
+    agreement = None
+    if args.device != "cpu":  # the CPU is the reference
+        agreement = gradient_agreement(encoder, base_head, parameters, technical, replay, settings, device)
+        print(f"{args.device} against the CPU over {agreement['steps']} steps: gradient cosines "
+              f"{', '.join(f'{value:.6f}' for value in agreement['cosines'])}", file=sys.stderr)
+        if agreement["least_cosine"] < GRADIENT_TOLERANCE:
+            raise Refused(f"{args.device} does not give the CPU's gradient for the first steps: least cosine "
+                          f"{agreement['least_cosine']:.4f}, furthest in {agreement['furthest']} (cosine "
+                          f"{agreement['furthest_cosine']:.4f}). Train on another device")
 
     args.out.mkdir(parents=True, exist_ok=True)
     twin(encoder, pairs, start_bias)
@@ -1469,6 +1554,7 @@ def run(args):
         "padded_batch": {"technical_clips_rechecked": len(sample),
                          "max_abs_nll_per_token_difference": found["padding"],
                          "max_base_kl_per_frame": found["base_kl"]},
+        "gradient_check": agreement,
         "cache": {"dtype": "float16" if args.half_cache else "float32", "on_disk": args.on_disk,
                   "bytes": sum(state.nbytes for _, state, _ in technical)
                            + sum(state.nbytes + hidden.nbytes for state, hidden, _ in replay),
