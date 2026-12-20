@@ -3131,3 +3131,26 @@ selected the original beam. On general speech the corresponding unguarded
 comparison gave 5.3405% versus 5.3547% macro U-WER. Three new multiword
 deletions remained. Selection on other groups gave 5.4195% and three new
 deletions. Neither result met the research thresholds.
+
+## AgentBench W11: pronunciation evidence at two depths — 2026-12-21
+
+**Neither depth recovered 397 values.** The
+[pronunciation study](../benchmarks/results/20261221-agentbench-w11-phones.json)
+trained two equal-sized readouts on the same 38,788 recordings (130.63 hours).
+It used [CMUdict](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690)
+without stress, with word boundaries and a letter fallback. Keep its licence
+with the dictionary. No pronunciation was supplied to the
+[shipping recognizer](asr.md#model-contract-and-vendor-rules).
+
+Select on other speakers for development speech and other clusters for
+general speech. Each of the general comparisons added one multiword deletion.
+
+| Input to the readout | Word errors / 11,072 | Values / 440 | General macro U-WER |
+| --- | ---: | ---: | ---: |
+| Before block 4 | 345 | 394 | 5.4657% |
+| Before block 8 | 347 | 393 | 5.4797% |
+| Mean of the two log probabilities | 343 | 394 | 5.4614% |
+
+Even the best fixed choice for each input recovered only 395 values.
+The lowest unguarded general result was 5.2910%, with six new deletions.
+The development and general comparisons used separate searches.
