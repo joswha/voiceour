@@ -1,0 +1,790 @@
+{
+  "scope": "Evaluation exclusively. Twelve conference recordings, no training or selection based on their recognition. Clips are not verified speaker identities or verbatim labels. The caption workflow permits machine-origin drafts, omissions and editorial corrections. Retain the CC BY 4.0 originals, captions and detailed provenance with the speech. No clips or transcripts published. Both sides of the 2017 and 2019 timing offset were measured without recognition. The additional MP4 data were transient source synchronization checks, not new examples.",
+  "inputs": {
+    "sources": "3304873d7e05f946748483160691cf7f8922d30669a1b60951173b29d338f19c",
+    "builder": "f6361c317d5bb9f7d3536b6da1e1f7b79a44e153b4adb2a4a10c6656f4d897ea",
+    "shared_extraction": "89ef8db18fa3c16468673c3cfd41dcc73018ddb0b9e3699f1c335e1bfa838a4b",
+    "approval": "20261221-agentbench-w11-caption-roster.json",
+    "attribution": "908f1df898b94724cde26971d2e5c469a253bce141abf14df9a4d812035ad68d",
+    "notice": "cce5d01fa4a83b794271bd2c28cffdf99afd43c803e6ddefddae39b591ea7448",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "original_files": 12,
+    "original_bytes": 385154742,
+    "publisher_digests": "https://cdn.media.ccc.de/SHA1SUMS.txt",
+    "matching_publisher_digests": 12,
+    "timing_check": "1caf19b6e790321dbd01520515756eb95fd9ec94b5004e5705dfc7c7e4d7ac6f",
+    "tag_check": "6f8cab263f9d6355b80911d6d503a1222583fa23e4401cc4c46cbd47fae0a5aa",
+    "selection": {
+      "count": 2229,
+      "audio_only": "18fada0b889ff11bafbe8df3e461be28c6dbda0b6afb9bf5becd097511ed1b73",
+      "manifest": "a9a1a6e2b63a06c5556e307bade2ba2f8fea722ccf96d922358c1d6cb9a2b3f8",
+      "held_count": 3546,
+      "held_overlap": 0,
+      "prior_overlap": 0,
+      "audit": "e14ea5727eba34f20444128336115de9cff9250a27a91b3e1980b38edbd2e71d",
+      "identity": "465e27361733f2a5b7cdb952af5f1f4f387dac2dc92d2b8cf56ae9b59577e5f1",
+      "masked_terms": false,
+      "trainer": "78838cda6043f6e4dc1ec5840519c17aeae4d8f5907bd7a55fb39a24430baf7e"
+    },
+    "manifest": "a9a1a6e2b63a06c5556e307bade2ba2f8fea722ccf96d922358c1d6cb9a2b3f8",
+    "excerpts": "e95f26a95a7c7400b37e436a3e56be5c7150648617bf6ca72056f191a05fd899",
+    "ffmpeg": "7.0.2-static"
+  },
+  "header_check": {
+    "protocol": "W11 separate follow-on to the C3Subtitles text screen. The publisher requires checking the\nlicence carried by the release. Read the English Opus identification and comment pages only, and if\nneeded the English MP3 ID3v2 header. Check for an unambiguous Creative Commons Attribution 4.0 URL\nor tag in that metadata. Keep each licence check independent of the title-level TIB grant. No samples\nor recordings saved or decoded. Never credit a Creative Commons footer or an external page as an\nembedded tag. Examine caption indications of speaker changes, excluding material following explicit\nhandovers. A second review discards potential dialogue, music, sound-effects cues and possible questions\nwith 2.5 seconds of context on each side. Require five minutes after the first two and before the last\ntwo minutes. Re-run both previous term screens on the subset, keeping individual permissions mandatory.\nNo inference of speaker identity, no evaluation, training, editing or deployment decision.\n",
+    "script": "4377d7f4acf604fcb88db174d5d17694bb2a816316ed54379413f2246e258240",
+    "rights": "ae49279788d53bc4ca240a765b262ddacf6f5f35502fa060566dca4edbc9339e",
+    "links": "eb6adddf06e6b8d50eceec30900c940e7cf71c57b8916ea5b4da5d72ba9df3fd",
+    "checks": {
+      "34c3-8915": {
+        "review": {
+          "handover": 1,
+          "cues": 176,
+          "ms": 978789,
+          "marked": 19,
+          "end_ms": 1377289
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1484,
+            "sha256": "8898d916d45a4e6d42fbbd804e7dad551ae7ed3ee91511151e8fb06e51857845",
+            "embedded": true
+          }
+        },
+        "rare": 12
+      },
+      "34c3-9196": {
+        "review": {
+          "handover": 1,
+          "cues": 238,
+          "ms": 1315277,
+          "marked": 16,
+          "end_ms": 1687000
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1224,
+            "sha256": "f253f7f3a413becb4a9d9e0fbb877044689a9fb2fb2a68405cfaae7de33f2e2e",
+            "embedded": true
+          }
+        },
+        "rare": 72
+      },
+      "35c3-10022": {
+        "review": {
+          "handover": 1,
+          "cues": 201,
+          "ms": 1181443,
+          "marked": 22,
+          "end_ms": 1788765
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1050,
+            "sha256": "8188ac26d2a74fb3d8f5f55f10cc9ebe4460657012bee0576019a43defef0571",
+            "embedded": true
+          }
+        },
+        "rare": 3
+      },
+      "35c3-9529": {
+        "review": {
+          "handover": 1,
+          "cues": 244,
+          "ms": 1391209,
+          "marked": 5,
+          "end_ms": 1612180
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1293,
+            "sha256": "4ed19f32f66c759c3468dce5517db0107172973e035041f9b45db839ec7719d1",
+            "embedded": true
+          }
+        },
+        "rare": 20
+      },
+      "35c3-9800": {
+        "review": {
+          "handover": 1,
+          "cues": 333,
+          "ms": 1686261,
+          "marked": 11,
+          "end_ms": 2118059
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1268,
+            "sha256": "d52251235b8475dd037b24699dc873e26b0bb9e0e24a0cbb33cbc2289c7fe97c",
+            "embedded": true
+          }
+        },
+        "rare": 17
+      },
+      "35c3-9913": {
+        "review": {
+          "handover": 1,
+          "cues": 314,
+          "ms": 2001310,
+          "marked": 15,
+          "end_ms": 2431119
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1078,
+            "sha256": "dee367691a025358f8ba0a179733f3bafeae4c4026df7f68dd6af6f96646adf9",
+            "embedded": true
+          }
+        },
+        "rare": 6
+      },
+      "35c3-9923": {
+        "review": {
+          "handover": 1,
+          "cues": 431,
+          "ms": 2438819,
+          "marked": 14,
+          "end_ms": 2779255
+        },
+        "headers": {
+          "opus": {
+            "bytes": 927,
+            "sha256": "9afef84e24eaf1391e1d5ea96bc9af3a8c743fa549c37a272fc48f886d3ff21d",
+            "embedded": true
+          }
+        },
+        "rare": 23
+      },
+      "35c3-9965": {
+        "review": {
+          "handover": 1,
+          "cues": 66,
+          "ms": 373308,
+          "marked": 18,
+          "end_ms": 717019
+        },
+        "headers": {
+          "opus": {
+            "bytes": 1294,
+            "sha256": "909a27e5eb5c604c8d42c3093bc078a442c921f4e38e6bfba6a36f918d7d57e2",
+            "embedded": true
+          }
+        },
+        "rare": 8
+      },
+      "36c3-10601": {
+        "review": {
+          "handover": 1,
+          "cues": 464,
+          "ms": 2115936,
+          "marked": 23,
+          "end_ms": 2626631
+        },
+        "headers": {
+          "opus": {
+            "bytes": 732,
+            "sha256": "c9f5ff5c1c261debb7d267ca824da69c431fe1150aee11f5b370c87202e5d346",
+            "embedded": true
+          }
+        },
+        "rare": 22
+      },
+      "36c3-10703": {
+        "review": {
+          "handover": 1,
+          "cues": 568,
+          "ms": 2752283,
+          "marked": 19,
+          "end_ms": 3226549
+        },
+        "headers": {
+          "opus": {
+            "bytes": 689,
+            "sha256": "604272f7c929c6fe59d2ed1fd4247dc4ac348b2428c75462159daf1ae67cb877",
+            "embedded": true
+          }
+        },
+        "rare": 55
+      },
+      "36c3-11113": {
+        "review": {
+          "handover": 1,
+          "cues": 395,
+          "ms": 1794094,
+          "marked": 21,
+          "end_ms": 2279390
+        },
+        "headers": {
+          "opus": {
+            "bytes": 833,
+            "sha256": "12b8446a1f346b6e34e4ddf6101c9398813e946a683274811f40a2a041233093",
+            "embedded": true
+          }
+        },
+        "rare": 23
+      },
+      "36c3-11195": {
+        "review": {
+          "handover": 1,
+          "cues": 479,
+          "ms": 2375691,
+          "marked": 11,
+          "end_ms": 2699300
+        },
+        "headers": {
+          "opus": {
+            "bytes": 792,
+            "sha256": "82b20a563b924dcef6d281d5ed24534ac53493c37140e6ba4e3d8d15049d010e",
+            "embedded": true
+          }
+        },
+        "rare": 82
+      }
+    },
+    "totals": {
+      "titles": 12,
+      "approved_tag": 12,
+      "timing": 12,
+      "handover": 12
+    },
+    "turn_filtered": {
+      "title_files": 12,
+      "with_terms": 12,
+      "unique": 227,
+      "occurrences": 952,
+      "title_words": 378,
+      "across_three_titles": 35,
+      "titles_40_occurrences": 9,
+      "largest_term_count": 121,
+      "pass": true
+    },
+    "with_license": {
+      "title_files": 12,
+      "with_terms": 12,
+      "unique": 227,
+      "occurrences": 952,
+      "title_words": 378,
+      "across_three_titles": 35,
+      "titles_40_occurrences": 9,
+      "largest_term_count": 121,
+      "pass": true
+    },
+    "specific": {
+      "title_files": 12,
+      "with_terms": 12,
+      "unique": 138,
+      "occurrences": 343,
+      "title_words": 167,
+      "across_three_titles": 4,
+      "titles_40_occurrences": 3,
+      "largest_term_count": 26,
+      "pass": false
+    },
+    "titles_8": 10,
+    "eligible": true
+  },
+  "clock": {
+    "script": "c4606cbd160a5f7dc6cf8c4a8890402a12b84179a8aeda24c6aa8ebd044f63b2",
+    "protocol": "W11 measurement of the clock offset between each licensed, standalone Opus track and the English\naudio track of its own captioned release. Do not equate event duration with standalone duration. Check\nsix seconds at 15%, 45% and 72% of video duration, matching normalized samples within [-25,+5] seconds\nwithout reading text. Require peak correlation >=.60 in each window and within-title offsets spanning\nat most 20 ms. Pin the median sample offset rounded to the closest millisecond. Use only English audio\npackets; no images, other tracks, new waveforms or video data retained. No speaker inference or ASR.\n",
+    "input": "7152561350b4a1b2c04ae837a8bbb877cae2a490dac8ed5d0949ce95dff92929",
+    "oracle": 5,
+    "sources": {
+      "34c3-8915": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2017/h264-sd/34c3-8915-eng-deu-How_can_you_trust_formally_verified_software_sd.mp4",
+        "mp4_seconds": 1719,
+        "opus_seconds": 1704,
+        "samples": 27272491,
+        "page_hash": "55a42531f379d55ea78e875b31cd44f8f5a393db0e576b517f8c18447292147c",
+        "bytes": 9437184,
+        "points": [
+          {
+            "sample": 4128069,
+            "delta_samples": -245482,
+            "correlation": 0.969423146371257
+          },
+          {
+            "sample": 12384240,
+            "delta_samples": -245483,
+            "correlation": 0.920302989358863
+          },
+          {
+            "sample": 19808240,
+            "delta_samples": -245483,
+            "correlation": 0.9369939608453595
+          }
+        ],
+        "offset_ms": -15343,
+        "pass": true
+      },
+      "34c3-9196": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2017/h264-sd/34c3-9196-eng-fra-deu-May_contain_DTraces_of_FreeBSD_sd.mp4",
+        "mp4_seconds": 1807,
+        "opus_seconds": 1792,
+        "samples": 28678443,
+        "page_hash": "09b4ca3c4732cc304622998be73ad68142260293e125c136951b72add1e4f9a6",
+        "bytes": 10485760,
+        "points": [
+          {
+            "sample": 4336283,
+            "delta_samples": -240683,
+            "correlation": 0.9830608003339758
+          },
+          {
+            "sample": 13008197,
+            "delta_samples": -240682,
+            "correlation": 0.9583951339457732
+          },
+          {
+            "sample": 20816197,
+            "delta_samples": -240682,
+            "correlation": 0.9648088660086044
+          }
+        ],
+        "offset_ms": -15043,
+        "pass": true
+      },
+      "35c3-10022": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2018/h264-sd/35c3-10022-eng-deu-fra-Reality_Check_Basel_Lagos_In_virtual_reality_sd.mp4",
+        "mp4_seconds": 3400,
+        "opus_seconds": 3400,
+        "samples": 54403413,
+        "page_hash": "94e16c52548eb30430e59a0ca9ce82f673f57412dd3749c2b04490f1cf6153cc",
+        "bytes": 13631488,
+        "points": [
+          {
+            "sample": 8160240,
+            "delta_samples": 0,
+            "correlation": 0.9956970696221638
+          },
+          {
+            "sample": 24480069,
+            "delta_samples": 0,
+            "correlation": 0.9946562853898302
+          },
+          {
+            "sample": 39168325,
+            "delta_samples": 0,
+            "correlation": 0.9285280748543334
+          }
+        ],
+        "offset_ms": 0,
+        "pass": true
+      },
+      "35c3-9529": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2018/h264-sd/35c3-9529-eng-deu-Artistic_PCB_Design_and_Fabrication_sd.mp4",
+        "mp4_seconds": 2197,
+        "opus_seconds": 2197,
+        "samples": 35165525,
+        "page_hash": "42db586ba5e49472bd33ae8fa26a5e145468dc365803e2c68912a1537eea4b96",
+        "bytes": 10485760,
+        "points": [
+          {
+            "sample": 5280069,
+            "delta_samples": 0,
+            "correlation": 0.9871335485743314
+          },
+          {
+            "sample": 15824197,
+            "delta_samples": 0,
+            "correlation": 0.9871170836848322
+          },
+          {
+            "sample": 25312240,
+            "delta_samples": 0,
+            "correlation": 0.9986797107714981
+          }
+        ],
+        "offset_ms": 0,
+        "pass": true
+      },
+      "35c3-9800": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2018/h264-sd/35c3-9800-eng-deu-fra-How_to_teach_programming_to_your_loved_ones_sd.mp4",
+        "mp4_seconds": 3594,
+        "opus_seconds": 3594,
+        "samples": 57515008,
+        "page_hash": "2c74d3c67a7629c95ccf4ad682419b041035895d8be2a1a985662d1121d32b13",
+        "bytes": 12582912,
+        "points": [
+          {
+            "sample": 8624112,
+            "delta_samples": 0,
+            "correlation": 0.9987292930247774
+          },
+          {
+            "sample": 25872026,
+            "delta_samples": 0,
+            "correlation": 0.9978822227797569
+          },
+          {
+            "sample": 41408155,
+            "delta_samples": 0,
+            "correlation": 0.9897754549701013
+          }
+        ],
+        "offset_ms": 0,
+        "pass": true
+      },
+      "35c3-9913": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2018/h264-sd/35c3-9913-eng-Going_Deep_Underground_to_Watch_the_Stars_sd.mp4",
+        "mp4_seconds": 2822,
+        "opus_seconds": 2822,
+        "samples": 45153280,
+        "page_hash": "074ceb1c4c40f5bd482e500de2da56e9998df28fa03154653939d07298811f5b",
+        "bytes": 7340032,
+        "points": [
+          {
+            "sample": 6768283,
+            "delta_samples": 0,
+            "correlation": 0.9915133887798233
+          },
+          {
+            "sample": 20320240,
+            "delta_samples": 0,
+            "correlation": 0.997743255125929
+          },
+          {
+            "sample": 32512325,
+            "delta_samples": 0,
+            "correlation": 0.9971337668913578
+          }
+        ],
+        "offset_ms": 0,
+        "pass": true
+      },
+      "35c3-9923": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2018/h264-sd/35c3-9923-eng-deu-fra-Space_Ops_101_sd.mp4",
+        "mp4_seconds": 3735,
+        "opus_seconds": 3735,
+        "samples": 59760299,
+        "page_hash": "f59420c4f113b85e6e111000099aa32014d261392bac0b1191820df23e2e4b96",
+        "bytes": 12582912,
+        "points": [
+          {
+            "sample": 8960325,
+            "delta_samples": 0,
+            "correlation": 0.9870905901342674
+          },
+          {
+            "sample": 26896026,
+            "delta_samples": 0,
+            "correlation": 0.9986802567406067
+          },
+          {
+            "sample": 43024026,
+            "delta_samples": 0,
+            "correlation": 0.9987309861619256
+          }
+        ],
+        "offset_ms": 0,
+        "pass": true
+      },
+      "35c3-9965": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2018/h264-sd/35c3-9965-eng-deu-What_is_Good_Technology_sd.mp4",
+        "mp4_seconds": 3318,
+        "opus_seconds": 3318,
+        "samples": 53089963,
+        "page_hash": "109fc6c99e54dc3be3d737e578e3ba6e67d6272b428b35d28bab52727c24b647",
+        "bytes": 12582912,
+        "points": [
+          {
+            "sample": 7968069,
+            "delta_samples": 0,
+            "correlation": 0.9933673978980734
+          },
+          {
+            "sample": 23888197,
+            "delta_samples": 0,
+            "correlation": 0.9954711632478087
+          },
+          {
+            "sample": 38224197,
+            "delta_samples": 0,
+            "correlation": 0.9933065024178688
+          }
+        ],
+        "offset_ms": 0,
+        "pass": true
+      },
+      "36c3-10601": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2019/h264-sd/36c3-10601-eng-deu-How_not_to_build_autonomous_robots_sd.mp4",
+        "mp4_seconds": 3299,
+        "opus_seconds": 3281,
+        "samples": 52509440,
+        "page_hash": "857dd5c49994f0e8a99fd090c71306b27a882fd4578ede4caad9619a88d9f311",
+        "bytes": 11534336,
+        "points": [
+          {
+            "sample": 7920283,
+            "delta_samples": -288000,
+            "correlation": 0.9835902965878238
+          },
+          {
+            "sample": 23760197,
+            "delta_samples": -288000,
+            "correlation": 0.988847343081959
+          },
+          {
+            "sample": 38000283,
+            "delta_samples": -288000,
+            "correlation": 0.988674920758369
+          }
+        ],
+        "offset_ms": -18000,
+        "pass": true
+      },
+      "36c3-10703": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2019/h264-sd/36c3-10703-eng-deu-The_Ultimate_Acorn_Archimedes_talk_sd.mp4",
+        "mp4_seconds": 3527,
+        "opus_seconds": 3509,
+        "samples": 56158976,
+        "page_hash": "2e61180e9d3c3a97af752e8ff3b31721d75b058ea23f756ac06ee61fe8970d00",
+        "bytes": 10485760,
+        "points": [
+          {
+            "sample": 8464026,
+            "delta_samples": -288000,
+            "correlation": 0.9984674859473858
+          },
+          {
+            "sample": 25392112,
+            "delta_samples": -288000,
+            "correlation": 0.9970044727555103
+          },
+          {
+            "sample": 40624112,
+            "delta_samples": -288000,
+            "correlation": 0.9972792699620245
+          }
+        ],
+        "offset_ms": -18000,
+        "pass": true
+      },
+      "36c3-11113": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2019/h264-sd/36c3-11113-eng-deu-fra-Reducing_Carbon_in_the_Digital_Realm_sd.mp4",
+        "mp4_seconds": 3713,
+        "opus_seconds": 3695,
+        "samples": 59130965,
+        "page_hash": "258ca7b1a048fe729212f407cafeb5a8b694254cfdb76911247773124fc3cbd3",
+        "bytes": 13631488,
+        "points": [
+          {
+            "sample": 8912197,
+            "delta_samples": -288000,
+            "correlation": 0.9919819717737492
+          },
+          {
+            "sample": 26736283,
+            "delta_samples": -288000,
+            "correlation": 0.9874957996039125
+          },
+          {
+            "sample": 42768026,
+            "delta_samples": -288000,
+            "correlation": 0.9967676657384187
+          }
+        ],
+        "offset_ms": -18000,
+        "pass": true
+      },
+      "36c3-11195": {
+        "timing_source": "https://cdn.media.ccc.de/congress/2019/h264-sd/36c3-11195-eng-deu-phyphox_Using_smartphone_sensors_for_physics_experiments_sd.mp4",
+        "mp4_seconds": 3383,
+        "opus_seconds": 3365,
+        "samples": 53851563,
+        "page_hash": "79dbfee6cda6762abd90a9155e0f67faae292c9c339b6838a6b05a4a3b493045",
+        "bytes": 11534336,
+        "points": [
+          {
+            "sample": 8112112,
+            "delta_samples": -288000,
+            "correlation": 0.9990758817481826
+          },
+          {
+            "sample": 24352069,
+            "delta_samples": -288000,
+            "correlation": 0.9946592341158204
+          },
+          {
+            "sample": 38976155,
+            "delta_samples": -288000,
+            "correlation": 0.994303085986325
+          }
+        ],
+        "offset_ms": -18000,
+        "pass": true
+      }
+    },
+    "av": "16.0.1",
+    "accepted": 12
+  },
+  "identity": {
+    "groups": 12,
+    "held": {
+      "overlap": 0,
+      "rows": 3546
+    },
+    "input": "a9a1a6e2b63a06c5556e307bade2ba2f8fea722ccf96d922358c1d6cb9a2b3f8",
+    "milliseconds": 19340559,
+    "old_index": "8e81189dadf76b37bfe7404e5b6377791dd96b8e2a8b72c73c78843b69f6fc42",
+    "prior": {
+      "overlap": 0,
+      "rows": 301583
+    },
+    "prior_prompts": 0,
+    "prompts": 2228,
+    "recordings": 2229,
+    "script": "b38095ef5b37f8370a27fcbbda395908cbf87e3d567d1681c1a50f5e10cb584c",
+    "session_counts": {
+      "congress:34c3-8915": 116,
+      "congress:34c3-9196": 132,
+      "congress:35c3-10022": 133,
+      "congress:35c3-9529": 164,
+      "congress:35c3-9800": 189,
+      "congress:35c3-9913": 222,
+      "congress:35c3-9923": 269,
+      "congress:35c3-9965": 40,
+      "congress:36c3-10601": 238,
+      "congress:36c3-10703": 261,
+      "congress:36c3-11113": 203,
+      "congress:36c3-11195": 262
+    }
+  },
+  "extraction": {
+    "34c3-8915": {
+      "clips": 116,
+      "original_bytes": 18397610,
+      "duration_ms": 1704530,
+      "cues": 307,
+      "excluded": {
+        "empty_or_possible_turn": 54,
+        "invalid_time": 1,
+        "opening_or_tail": 76
+      }
+    },
+    "34c3-9196": {
+      "clips": 132,
+      "original_bytes": 19738453,
+      "duration_ms": 1792402,
+      "cues": 323,
+      "excluded": {
+        "empty_or_possible_turn": 26,
+        "invalid_time": 1,
+        "opening_or_tail": 81
+      }
+    },
+    "35c3-10022": {
+      "clips": 133,
+      "original_bytes": 40997640,
+      "duration_ms": 3400213,
+      "cues": 573,
+      "excluded": {
+        "empty_or_possible_turn": 230,
+        "invalid_time": 1,
+        "opening_or_tail": 149
+      }
+    },
+    "35c3-9529": {
+      "clips": 164,
+      "original_bytes": 25092304,
+      "duration_ms": 2197845,
+      "cues": 402,
+      "excluded": {
+        "empty_or_possible_turn": 50,
+        "invalid_time": 1,
+        "opening_or_tail": 107
+      }
+    },
+    "35c3-9800": {
+      "clips": 189,
+      "original_bytes": 40794959,
+      "duration_ms": 3594688,
+      "cues": 684,
+      "excluded": {
+        "empty_or_possible_turn": 178,
+        "invalid_time": 1,
+        "opening_or_tail": 184
+      }
+    },
+    "35c3-9913": {
+      "clips": 222,
+      "original_bytes": 26673693,
+      "duration_ms": 2822080,
+      "cues": 438,
+      "excluded": {
+        "empty_or_possible_turn": 40,
+        "invalid_time": 1,
+        "opening_or_tail": 112
+      }
+    },
+    "35c3-9923": {
+      "clips": 269,
+      "original_bytes": 42414825,
+      "duration_ms": 3735018,
+      "cues": 666,
+      "excluded": {
+        "empty_or_possible_turn": 81,
+        "invalid_time": 1,
+        "opening_or_tail": 164
+      }
+    },
+    "35c3-9965": {
+      "clips": 40,
+      "original_bytes": 34419682,
+      "duration_ms": 3318122,
+      "cues": 603,
+      "excluded": {
+        "empty_or_possible_turn": 397,
+        "invalid_time": 1,
+        "opening_or_tail": 145
+      }
+    },
+    "36c3-10601": {
+      "clips": 238,
+      "original_bytes": 32762323,
+      "duration_ms": 3281840,
+      "cues": 709,
+      "excluded": {
+        "empty_or_possible_turn": 86,
+        "implausible_word_rate": 1,
+        "invalid_time": 1,
+        "opening_or_tail": 167
+      }
+    },
+    "36c3-10703": {
+      "clips": 261,
+      "original_bytes": 34148821,
+      "duration_ms": 3509936,
+      "cues": 733,
+      "excluded": {
+        "empty_or_possible_turn": 74,
+        "implausible_word_rate": 1,
+        "low_speech": 2,
+        "opening_or_tail": 174
+      }
+    },
+    "36c3-11113": {
+      "clips": 203,
+      "original_bytes": 35704366,
+      "duration_ms": 3695685,
+      "cues": 815,
+      "excluded": {
+        "empty_or_possible_turn": 234,
+        "invalid_time": 1,
+        "opening_or_tail": 193
+      }
+    },
+    "36c3-11195": {
+      "clips": 262,
+      "original_bytes": 34010066,
+      "duration_ms": 3365722,
+      "cues": 682,
+      "excluded": {
+        "empty_or_possible_turn": 43,
+        "invalid_time": 1,
+        "opening_or_tail": 165
+      }
+    }
+  },
+  "method": "Each original was verified against its publisher checksum and locked by SHA-256. Embedded English AUTHOR and ARTIST agreed with the single presenter credit and COPYRIGHT declared CC BY 4.0 in all 12. None of the 12 normalized credits matched the prior 116 FOSDEM credits. Timed SRT cues are in picture time. Use the measured English Opus offset in milliseconds for the corresponding published event, and check its audio duration against the audio listing. Three correlations per event, six seconds each, at 15%, 45% and 72% of video duration. No video or other language track decoded or retained. The approved CDN mirror supplied at most 24 MiB of byte ranges per event. Verify the same-host build by repeating both cue screening and audio conversion. Compare only id and audio_sha256 on prior exposures including sealed identities, on the Mac. The two repeated prompts represent one folded-text collision, not duplicated PCM.",
+  "selection": "FOSDEM grouping, duration, silence and rate rules, additionally excluding possible questions, handovers, sounds, title openings and tails, and neighbors within 2.5 seconds of a marked cue. The final control includes every eligible clip, regardless of terms. The 3512-word preliminary screen includes the W1 intersection with the earlier W11 prior, including 23 forms beyond the 3489 W1 terms supported by at least three W2 documents. Use the latter 3489 for evaluation, without conference training hints."
+}

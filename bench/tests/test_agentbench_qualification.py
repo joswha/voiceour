@@ -59,7 +59,9 @@ def test_additional_training_blocks_both_ami_microphones_and_talk_groups(tmp_pat
         q.exclusions(tmp_path)
 
 
-@pytest.mark.parametrize("later", ["twins/takes.jsonl", "timers/evaluation.jsonl", "keyword/recordings.jsonl"])
+@pytest.mark.parametrize("later", [
+    "twins/takes.jsonl", "timers/evaluation.jsonl", "keyword/recordings.jsonl", "congress/evaluation.jsonl",
+])
 def test_contrast_history_omits_later_speech_and_cannot_authorize_a_draw(tmp_path, monkeypatch, later):
     source = tmp_path / "agentbench/w11" / later
     prior = tmp_path / "other.jsonl"

@@ -25,7 +25,7 @@ import pyarrow.json as pj
 import pyarrow.parquet as pq
 
 PINS = Path(__file__).with_name("qualification_sources.json")
-PINS_SHA256 = "48281aecdd0e10a7401440528c535f0053228ab66ad92c00f73cabc5a9ee6d62"
+PINS_SHA256 = "0e57f7ea220d04d37cc334ddb91c2eca2fd092c861bb3e33b9e60d6631b7fdaf"
 _pins = PINS.read_bytes()
 if hashlib.sha256(_pins).hexdigest() != PINS_SHA256:
     raise ValueError("unrecognized test or exclusion inventory")
@@ -34,7 +34,7 @@ CORPORA = INVENTORY["corpora"]
 REPOS = INVENTORY["repositories"]
 ROWS = 200
 (SCREEN_SHA256,) = INVENTORY["manifests"]["screen"].values()
-EXCLUSIONS_SHA256 = "8e81189dadf76b37bfe7404e5b6377791dd96b8e2a8b72c73c78843b69f6fc42"
+EXCLUSIONS_SHA256 = "42dbde787abd727952c427eb05dd2461fada0cdccf6bc72c8976769dcd30027a"
 CV_PROXY_SHA256 = "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b"
 FIELDS = ("position", "source", "speaker", "recording", "audio", "prompt")
 EMPTY_PROMPT = hashlib.sha256(b"").hexdigest()
@@ -162,7 +162,7 @@ def exclusions(root: Path, *, before: str | None = None) -> dict:
         for name, pin in files.items():
             if before == "contrasts" and name in {
                 "agentbench/w11/twins/takes.jsonl", "agentbench/w11/timers/evaluation.jsonl",
-                "agentbench/w11/keyword/recordings.jsonl",
+                "agentbench/w11/keyword/recordings.jsonl", "agentbench/w11/congress/evaluation.jsonl",
             }:
                 continue
             fields = ["audio_sha256", "reference"]

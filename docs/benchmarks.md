@@ -1068,6 +1068,50 @@ check recordings from 407 other groups. None shared a waveform with
 the publisher's reserved partitions. No identifier or audio hash
 overlapped the 3,546 held Voiceour recordings.
 
+### W11: computing lectures with edited captions
+
+The [source inventory](../bench/agentbench/congress.tsv) pins 12 original
+English Opus files from the Chaos Computer Club and the matching
+[C3Subtitles](https://c3subtitles.de/) releases. Use them **only for
+evaluation**. Keep the originals, embedded credits, licence notice and
+`provenance.json` together under `w11/congress` on the storage host.
+The [source checks](../benchmarks/results/20261221-agentbench-w11-congress.json)
+confirmed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+in each recording and on its archival record.
+
+```sh
+for action in acquire verify; do
+  uv --no-config run --no-project --python 3.12 --with imageio-ffmpeg==0.6.0 \
+    --with webrtcvad-wheels==2.0.14 python bench/agentbench/congress.py "$action"
+done
+```
+
+Verification repeats extraction offline. Six audio files omit part of
+the video opening. Each `offset_ms` converts subtitle time to audio
+time. Three independent waveform comparisons per talk agreed to
+within one sample. The filters exclude possible speaker changes and
+questions. They do not verify speaker identity. The 2,229 excerpts
+total 5.37 hours and share no ID or waveform with the 3,546 held rows.
+
+Give the recognizer only the audio. Supply one prediction per row
+of `evaluation.jsonl`, in order, with `id` and an `arms` object.
+Map each arm name to raw text and include `stock`. Score on the Mac
+with the W1 catalogue, W2 document counts and the pinned manifest:
+
+```sh
+uv --no-config run --frozen --project bench --with wordfreq==3.1.1 \
+  python bench/agentbench/congress_score.py "$PREDICTIONS" "$REPORT"
+```
+
+Count a spelling once per excerpt. The 3,489 nonordinary W1 terms
+each appear in at least three W2 documents. A distinctive term has
+an internal capital or digit, or a frequency below 10 per million
+in [wordfreq](https://doi.org/10.5281/zenodo.7199437). First use
+means the first retained caption with that spelling in the talk.
+The [caption workflow](https://wiki.c3subtitles.de/en:postprocessing:contribute)
+allows machine drafts and omissions. Disagreement does not establish
+word error or unsupported speech.
+
 ### W11: acoustic word counts
 
 `word_tail.py` replays the ordinary routes beam on the original Granite
@@ -1107,21 +1151,23 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 74,089 original or synthesized recordings from the
+The W11 index now excludes 76,318 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
 [headset recordings](#w11-matched-ami-microphones), the 138
 [isolated readings](#w11-isolated-spelling-and-digits), all 6,144
 [matched value readings](#w11-matched-changes-to-critical-values),
-the 2,151 [numerical commands](#w11-numerical-commands) and
-24,480 [short words](#w11-short-words-from-real-speakers).
+the 2,151 [numerical commands](#w11-numerical-commands),
+24,480 [short words](#w11-short-words-from-real-speakers) and
+2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json)
-leaves 16,926 possible takes before canonical PCM checks. The short
-word prompts exclude 11 additional AMI recordings.
+The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
+leaves 16,926 possible takes before canonical PCM checks, unchanged
+from the [short-word audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json).
+The short word prompts exclude 11 additional AMI recordings.
 The [numerical audit](../benchmarks/results/20261221-agentbench-w11-eligibility-numeric.json),
 [contrast audit](../benchmarks/results/20261221-agentbench-w11-eligibility-contrast.json),
 [paired-source audit](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)
