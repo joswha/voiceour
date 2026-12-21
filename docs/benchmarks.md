@@ -4355,3 +4355,22 @@ All three 95% intervals for the change in distinctive misses included
 zero when resampling the 12 talks. These are differences from edited
 captions, not verified transcription errors. The earlier general
 deletion failures still apply.
+
+## AgentBench W11: expected word edits on continuous paths — 2026-12-21
+
+**Minimizing expected word edits left four new deletion spans.**
+The [path comparison](../benchmarks/results/20261221-agentbench-w11-flow-risk.json)
+kept competing readings together when they had the same unfinished
+word, language history and last acoustic token. It calculated
+expected edits in short intervals, but required a continuous path
+through the entire recording. No interval forced a pause.
+
+On general speech, macro U-WER fell from 5.3547% to 5.3156%
+before the word-count check. The checked result was 5.3995%.
+Selection on other clusters favored exact agreement within each
+interval and gave 5.3855% with no new deletion spans. That missed
+the 5.25% research threshold.
+
+Expected word edits gave 351 developer errors and the original
+393 of 440 values. Selection on other speakers recovered 392.
+Only 394 values appeared across all six decisions combined.
