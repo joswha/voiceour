@@ -7051,3 +7051,28 @@ Each frequency band retained exactly its original set of levels.
 Against the provider text, the estimator restored 27 complete
 room readings and lost 539. Deletions increased from 908 to 2,647.
 It failed all seven requirements. No model advanced to general speech.
+
+## AgentBench W11: limiting how far each level moves — 2026-12-21
+
+**Restricting each move to a 320 ms interval retained about
+one third of the 703 edits saved by unrestricted ordering.**
+The [timing comparison](../benchmarks/results/20261221-agentbench-w11-local-order.json)
+still used both microphones. It sorted the room levels for
+each frequency band separately within each interval.
+A second set of 320 ms intervals started 160 ms later.
+Both sets included partial intervals at the ends.
+
+| Allowed interval | Word edits of 26,266 | Complete matches of 1,768 |
+|---|---:|---:|
+| No change | 2,282 | 816 |
+| 80 ms | 2,229 | 813 |
+| 320 ms | 2,055 | 849 |
+| 320 ms, shifted | 2,051 | 832 |
+| 1,280 ms | 1,758 | 908 |
+| Entire overlap | 1,579 | 970 |
+
+Both 320 ms comparisons saved about 10% of room edits.
+Neither reached 15%, recovered one third of the 902-edit
+room-to-headset difference or beat [suppression](#agentbench-w11-when-the-room-microphone-falls-behind--2026-12-21).
+The longer interval was a control. Metal reproduced all three
+CUDA control token streams despite differences in the input features.
