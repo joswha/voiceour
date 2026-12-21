@@ -1,0 +1,1364 @@
+{
+  "plan": {
+    "caps": {
+      "admitted": 2798,
+      "check": 1768,
+      "frames_outside": 1039,
+      "learn": 3232,
+      "shifted": 1019,
+      "unconfirmed": 269,
+      "value": 163,
+      "word_run": 2
+    },
+    "check_roles": {
+      "component": 1,
+      "recording_id": 6,
+      "speaker_id": 15
+    },
+    "fields": [
+      "id",
+      "audio_path",
+      "audio_sha256",
+      "audio_bytes",
+      "audio_s"
+    ],
+    "fit_roles": {
+      "component": 8,
+      "recording_id": 17,
+      "speaker_id": 32
+    },
+    "inputs": {
+      "audit": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "baseline": "f73660521b572f44541c6c7b7a0f52bcacb0271f4d0918fdf8f88b96105b29e5",
+      "far": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+      "index": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+      "timing": "0f1ab0414b64fe146ed53f56614af63ef395bbfac485af8e8979f15cc5f812b2"
+    },
+    "method": "d5d4b473355963b9e822d589fb3be4c638927ee5497ca5c84e1a846ae59c7f7a",
+    "modes": [
+      "shuffled",
+      "level",
+      "rank"
+    ],
+    "passed": true,
+    "prior": {
+      "band-order/inference.json": "467512c50d90fbc5572f8ebdea18b4ff147cd8f4930971e58eb51baf7e69acb8",
+      "band-order/plan.json": "75f6e30864097da1e75c4766f0cea757dcd584806c4f5c4e1d3e30567d5af8a9",
+      "band-order/report.json": "8dc0081aa53a0c90985c6f2c24cdc24e8b05fd04af6bb2887a0b46341d35d59c",
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "expansion/stock.jsonl": "33f651216d06a06973c505983f8eac30c46907d046acd994c7695f8e0f50f3e0",
+      "microphones/near.jsonl": "7bcd3373a75d0440858b2677e6f9a62eae849732fc63bfb182d4b39533cae676",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+      "tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1"
+    },
+    "protocol": "W11 separate follow-up to the privileged order comparison. Estimate the time order of powers\nfrom one input only. Same AMI training roles, no newly acquired signal. Before fitting require the\npositive two-channel gate and membership in the 81116-entry W11 inventory. Keep original training\npairs with confirmed channel offsets and no protected W7 run or value fingerprint in the provider text\nor either stock reading. No labels or transcripts used as targets. Exclude every check meeting, speaker\nkey and connected component. Require >=2048 admissible training pairs and >=12 training meetings. Use\nfirst floor(N/4) and all in SHA256 order of 'blind-rank:'+room ID. Keep all 1768 check intervals in their\noriginal order including unconfirmed and delayed pairs. One input per example; no roles, durations of\nother takes, identifiers, voice profiles, location or participant data enter the estimator.\n\nFor each true recording rank every one of the 80 log-mel bands independently across time. Exact ties\nget their average rank. Divide the zero-based midpoint plus .5 by N then scale to [-1,1]. Targets for\nroom: existing power samples rearranged into the headset temporal order at the confirmed lag, unchanged\noutside overlap, then rank the result. Headset: identity. Input both measured log-mels and their ranks.\nOne 160 to 192 projection, four residual SiLU then 3-tap layers with dilations 1,2,4,8 and residual scale\n.5, SiLU then 192 to 80 output initialized to zero. End-to-end correction to measured ranks (primary),\nregress mean squared target rank per valid cell. At inference reorder only the original levels according\nto the new scores, ties prefer original power then time. Recompute centered deltas and stack as for stock.\nNo waveform or ASR gradient is retained or learned. Equal-weight headset identity training. Controls:\ntrain the same corrections to rank with a fixed, length-only time permutation applied to inputs and\ntargets, undone before use; or train a correction to log-mel magnitude instead of rank using the same\npaired target order, still reorder at inference without changing any amplitude distribution. Match initial\nweights, optimizer, pair exposure, and schedule at each size: six epochs, seed 20261221, AdamW peak .00075,\nlinear warmup .08, linear decay, weight decay .01, norm clip 1, <=12 pairs or 6000 padded single-view frames\nper update. First three actual unscaled gradients per fit must match CPU with eleven extra padded steps\n(cosine >=.9999; loss delta <= max(.0001,.001*CPU)). Verify temporal masks, permutation inversion, identity,\nrepeated ranks and exact power histograms. Keep all fits and controls. Final epoch only. No timing claims.\n\nLock six models and their hashes before single-input inference. Measure after decisions lock, greedy stock\nand every fit on both microphones of all 1768 pairs. Require exact matched stock on both. Full primary must\nreduce room transcript discrepancies by >=5%, improve >=4 of six meetings, beat both full controls, not\nreduce complete room readings, retain the headset within .10 percentage points, and not regress in room\nedits at quarter size. Only then measure on all 1880 open general rows and require <=.10 pp loss vs matched\nstock on nine natural sources and zero new reference spans against native. The general improvement gate is\nseparately >=.10 pp benefit and no added spans. Require replications 20261222, 20261223 before any stronger\nclaim. Do not select by evaluation text, corpus, frame phase or seed. Checks share participants; these six\nmeetings are one component of the original AMI training source. No qualification, blind draw or product.\n",
+    "signals": {
+      "headset.jsonl": "61942bc5441d0bf1a5a940270a6e1a2a147c76c794542b7cb45747801be5f904",
+      "room.jsonl": "b0eebd445256acc01418de13731a9352b26860d08756c935dde5c9255d2ec5a8",
+      "train.jsonl": "b1fd93e4c075f33ea41e6e3f44ba3db3e4a6fb116e06680c611b89b51afe5671"
+    },
+    "sizes": [
+      699,
+      2798
+    ]
+  },
+  "prepared": {
+    "method": "CPU-only training bank, not recognition. Exact frame order rearranges original powers.\nThe cache stores per time and microphone the original levels/ranks and target levels/ranks.\nVerify independent tie bounds and hash each entire array. No validation audio enters this stage.\n",
+    "script": "9c37464589877d17fbbb6674fdb63af9ecea45d9db847121f05bcc9ad54f8a97",
+    "plan": "6454028e30bc02f2bde89e05fadf8eb8c9ccab0784d465d9c06d799944d15e10",
+    "torch": "2.11.0+cu130",
+    "lengths": "6d04839dc88a30cec049444c6a6a2cc49c9ecaee05ce6a201cc31aed15a349ff",
+    "maximum": 1978,
+    "minimum": 200,
+    "proof": {
+      "examples": 27,
+      "cells": 258480
+    },
+    "counts": {
+      "oracle_cells": 8882400,
+      "pairs": 2798,
+      "frames": 1326088,
+      "cells": 106087040,
+      "reassigned": 104749851,
+      "outside": 1039
+    },
+    "features": "44af736f178d1a288930828ab806d1432701dc9147612d6d15b39032581d00a0",
+    "bytes": 3394785280,
+    "order": "2512d0f3917434440870ec2292fa8be6bea34fcbab0ef1dab4115bb6694a626c"
+  },
+  "fit": {
+    "protocol": "One-input AMI training comparison. Only the normalized acoustic bank and its training lengths\nenter the optimizer. No recognizer, other channel at application, transcript, test recording or model\nselection. Shared initial state and exact pair, length and learning-rate schedule.\n",
+    "script": "99d033fb1deab2f23269561517efcfc95d207bf64a92010151f0f359f55df940",
+    "plan": "6454028e30bc02f2bde89e05fadf8eb8c9ccab0784d465d9c06d799944d15e10",
+    "prepared": "a784776ba3de86bbe18ca0ef26249071e288bc76029f01b6c9f194a7f92ebbcf",
+    "settings": {
+      "epochs": 6,
+      "peak": 0.00075,
+      "warmup": 0.08,
+      "decay": 0.01,
+      "clip": 1.0,
+      "pairs": 12,
+      "frames": 6000,
+      "width": 192,
+      "dilations": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "residual": 0.5,
+      "permutation": "PCG64(20261221+n)"
+    },
+    "mask_checks": {
+      "lengths": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        32,
+        55,
+        121
+      ],
+      "exact_poison": true,
+      "identity": true,
+      "independent_error": 8.195638656616211e-08
+    },
+    "seed": 20261221,
+    "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+    "models": {
+      "shuffled-699": {
+        "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+        "steps": 426,
+        "epochs": [
+          {
+            "step": 71,
+            "room": 0.2260036757818231,
+            "headset": 0.004666014981533288,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 142,
+            "room": 0.185144433701498,
+            "headset": 0.0022165543976955574,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 213,
+            "room": 0.17212846020684858,
+            "headset": 0.0007467809359954057,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 284,
+            "room": 0.16693328692766243,
+            "headset": 0.0005497039294210449,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 355,
+            "room": 0.16435417685204595,
+            "headset": 0.00045535062926652206,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 426,
+            "room": 0.16308188433989607,
+            "headset": 0.00041482486401647165,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          }
+        ],
+        "checks": [
+          {
+            "cosine": 0.9999999999999769,
+            "cpu": 0.11061976850032806,
+            "cuda": 0.11061976850032806,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999845,
+            "cpu": 0.10859132558107376,
+            "cuda": 0.10859132558107376,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999838,
+            "cpu": 0.12536633014678955,
+            "cuda": 0.12536633014678955,
+            "extra": 11
+          }
+        ],
+        "schedule": "b1a915428a98c5c3cc74f619eae32e0ec40bc0b0f8d914314312c91a0a641294",
+        "parameters": 489488,
+        "bytes": 1958920,
+        "sha256": "5342e4eadc6fb4e07584a585f20b76719f1d7ae73a98e48e050849fa660d4696"
+      },
+      "level-699": {
+        "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+        "steps": 426,
+        "epochs": [
+          {
+            "step": 71,
+            "room": 0.017705179332018543,
+            "headset": 0.0006821744868381988,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 142,
+            "room": 0.014601767011386163,
+            "headset": 0.0006412951646566677,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 213,
+            "room": 0.01393743195331902,
+            "headset": 0.0002848889224546813,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 284,
+            "room": 0.01356958855962613,
+            "headset": 0.00021002949916028565,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 355,
+            "room": 0.0133474185879619,
+            "headset": 0.00019355470456534665,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 426,
+            "room": 0.013129946932710683,
+            "headset": 0.00017759566470384303,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          }
+        ],
+        "checks": [
+          {
+            "cosine": 0.999999999999968,
+            "cpu": 0.011134492233395576,
+            "cuda": 0.011134492233395576,
+            "extra": 11
+          },
+          {
+            "cosine": 0.999999999999979,
+            "cpu": 0.00904267281293869,
+            "cuda": 0.00904267281293869,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999782,
+            "cpu": 0.009910082444548607,
+            "cuda": 0.009910082444548607,
+            "extra": 11
+          }
+        ],
+        "schedule": "b1a915428a98c5c3cc74f619eae32e0ec40bc0b0f8d914314312c91a0a641294",
+        "parameters": 489488,
+        "bytes": 1958920,
+        "sha256": "3983387069e21692b188fe0973d572e805ddf7df5bc1eece12bb94520ad2ca8a"
+      },
+      "rank-699": {
+        "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+        "steps": 426,
+        "epochs": [
+          {
+            "step": 71,
+            "room": 0.22155156787482763,
+            "headset": 0.006199261006856026,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 142,
+            "room": 0.17555048421855046,
+            "headset": 0.006205448875560423,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 213,
+            "room": 0.16073915350525897,
+            "headset": 0.0019864373579069412,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 284,
+            "room": 0.15363527460059376,
+            "headset": 0.00173849351447801,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 355,
+            "room": 0.14990794944275473,
+            "headset": 0.0013366264469231958,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          },
+          {
+            "step": 426,
+            "room": 0.14786987008636307,
+            "headset": 0.0012820884368100023,
+            "frames_per_channel": 333986,
+            "max_frames": 6000
+          }
+        ],
+        "checks": [
+          {
+            "cosine": 0.9999999999999698,
+            "cpu": 0.11061976850032806,
+            "cuda": 0.11061976850032806,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999833,
+            "cpu": 0.10859083384275436,
+            "cuda": 0.10859083384275436,
+            "extra": 11
+          },
+          {
+            "cosine": 0.999999999999982,
+            "cpu": 0.12536446750164032,
+            "cuda": 0.12536445260047913,
+            "extra": 11
+          }
+        ],
+        "schedule": "b1a915428a98c5c3cc74f619eae32e0ec40bc0b0f8d914314312c91a0a641294",
+        "parameters": 489488,
+        "bytes": 1958920,
+        "sha256": "5a18b251533345792a5df36d3ddb4f3c2dca6255d70a097f99afa802fe38adb8"
+      },
+      "shuffled-2798": {
+        "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+        "steps": 1686,
+        "epochs": [
+          {
+            "step": 281,
+            "room": 0.19818703082213052,
+            "headset": 0.0025024128852689383,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 562,
+            "room": 0.16054700170168051,
+            "headset": 0.0003532180046109797,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 843,
+            "room": 0.15481033125900676,
+            "headset": 0.0002806004310501267,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1124,
+            "room": 0.15179656144371817,
+            "headset": 0.00023106636667816704,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1405,
+            "room": 0.15007803697712804,
+            "headset": 0.0002102686438231411,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1686,
+            "room": 0.1491083902311636,
+            "headset": 0.00020073333287353278,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          }
+        ],
+        "checks": [
+          {
+            "cosine": 0.9999999999999866,
+            "cpu": 0.11470247060060501,
+            "cuda": 0.11470246315002441,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999842,
+            "cpu": 0.12846553325653076,
+            "cuda": 0.12846553325653076,
+            "extra": 11
+          },
+          {
+            "cosine": 0.999999999999984,
+            "cpu": 0.12056131660938263,
+            "cuda": 0.12056131660938263,
+            "extra": 11
+          }
+        ],
+        "schedule": "18142cfb4f93b5f77b79059c8ba13a5f595f6afa5c1010ff6a04459850b4b057",
+        "parameters": 489488,
+        "bytes": 1958920,
+        "sha256": "fea9852ef0ec13cf76629ceafb5268f0f9d41941066e6eb22786984f034521b8"
+      },
+      "level-2798": {
+        "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+        "steps": 1686,
+        "epochs": [
+          {
+            "step": 281,
+            "room": 0.015695282155561967,
+            "headset": 0.0004980534568979623,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 562,
+            "room": 0.01320790092550465,
+            "headset": 0.00020180575679905975,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 843,
+            "room": 0.01265015249203819,
+            "headset": 0.00013238659773423027,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1124,
+            "room": 0.012364369551813468,
+            "headset": 0.00011174884393854645,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1405,
+            "room": 0.012149851738756821,
+            "headset": 8.53055192607564e-05,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1686,
+            "room": 0.011962227764651234,
+            "headset": 7.986560709185095e-05,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          }
+        ],
+        "checks": [
+          {
+            "cosine": 0.9999999999999827,
+            "cpu": 0.011429698206484318,
+            "cuda": 0.011429698206484318,
+            "extra": 11
+          },
+          {
+            "cosine": 0.999999999999981,
+            "cpu": 0.010845127515494823,
+            "cuda": 0.010845127515494823,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999771,
+            "cpu": 0.01011138316243887,
+            "cuda": 0.010111384093761444,
+            "extra": 11
+          }
+        ],
+        "schedule": "18142cfb4f93b5f77b79059c8ba13a5f595f6afa5c1010ff6a04459850b4b057",
+        "parameters": 489488,
+        "bytes": 1958920,
+        "sha256": "881820957e0450b15354e1f472338f81aeb0a237ead5fd57e4018feb3e681bc1"
+      },
+      "rank-2798": {
+        "initial": "07feb458e3597cfd1e8bbff4be2c31a24e598991ea20ade5adb92522f8ca8b02",
+        "steps": 1686,
+        "epochs": [
+          {
+            "step": 281,
+            "room": 0.18945513718543636,
+            "headset": 0.003974232618029518,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 562,
+            "room": 0.14506006039191233,
+            "headset": 0.0012518080351968453,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 843,
+            "room": 0.1370028460469008,
+            "headset": 0.0008440816702272617,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1124,
+            "room": 0.13306835986306473,
+            "headset": 0.0007174557682024661,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1405,
+            "room": 0.13081801321614073,
+            "headset": 0.0005788164644157449,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          },
+          {
+            "step": 1686,
+            "room": 0.12893405671079733,
+            "headset": 0.0005552981377457728,
+            "frames_per_channel": 1326088,
+            "max_frames": 6000
+          }
+        ],
+        "checks": [
+          {
+            "cosine": 0.9999999999999818,
+            "cpu": 0.11470247060060501,
+            "cuda": 0.11470246315002441,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999835,
+            "cpu": 0.1284654587507248,
+            "cuda": 0.1284654587507248,
+            "extra": 11
+          },
+          {
+            "cosine": 0.9999999999999806,
+            "cpu": 0.12056096643209457,
+            "cuda": 0.12056096643209457,
+            "extra": 11
+          }
+        ],
+        "schedule": "18142cfb4f93b5f77b79059c8ba13a5f595f6afa5c1010ff6a04459850b4b057",
+        "parameters": 489488,
+        "bytes": 1958920,
+        "sha256": "7fa629bc3c5d1db8adeda25419dab4d13797a7907204cdcbeade3dda3bf83259"
+      }
+    },
+    "order": [
+      "shuffled-699",
+      "level-699",
+      "rank-699",
+      "shuffled-2798",
+      "level-2798",
+      "rank-2798"
+    ],
+    "verified": true,
+    "gpu_peak": 124933120
+  },
+  "room": {
+    "method": "One five-field input manifest at a time. Never supply the paired signal, lag or role to a\nnetwork. The same six networks, sort, level-preserving permutations and stock decoder for every clip.\nCapture only the room permutations for a separate, post-lock rank check. Verify masked, padded CUDA\nagainst independently unrolled, unpadded CPU double convolutions for distributed examples of every fit.\n",
+    "script": "7345e3006c29dd110bd8aa9d908036c2e74d1a47188d1be0eff8c76eeb4ca09a",
+    "fit": "0ed538a7af2aced622c43e5e0e07e408feda6f166131a505cc15b0fff81e5727",
+    "input": "b0eebd445256acc01418de13731a9352b26860d08756c935dde5c9255d2ec5a8",
+    "order": [
+      "stock",
+      "shuffled-699",
+      "level-699",
+      "rank-699",
+      "shuffled-2798",
+      "level-2798",
+      "rank-2798"
+    ],
+    "role": "room",
+    "batches": 177,
+    "rows": 1768,
+    "checks": {
+      "rows": 96,
+      "cells": 4477440,
+      "peak": 3.5045500945758053e-06
+    },
+    "stats": {
+      "shuffled-699": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 74620967
+      },
+      "level-699": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 74215963
+      },
+      "rank-699": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 74756856
+      },
+      "shuffled-2798": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 74692967
+      },
+      "level-2798": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 74358673
+      },
+      "rank-2798": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 74795235
+      }
+    },
+    "output": "423db08b5da4d09e611b4f7c8e6bcc4b20ab85db56179a059f88fbe020839cc4",
+    "features": {
+      "stock": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b",
+      "shuffled-699": "854d9de14dee53f29eab536bbaab6df1b13ecd96465a0bc8b1e13c89b2257f11",
+      "level-699": "a911f0131dd16c19a95e50d390dc65334ef79747de6f8aaaf837d113984502c3",
+      "rank-699": "dd3a661dbcd8698ee0cf656ab34ced9e4542e6c142ec85e6792043d7441a8aa9",
+      "shuffled-2798": "58a6046f346b76dcbf8c6a8abac6779f282ace6fcd896f4ab31455b310f82678",
+      "level-2798": "f0162cdeae7d2d159b30c4b648fc9b6771719d08feecbd815a8a11450f018222",
+      "rank-2798": "090ab6009f4eb8b037a823ddb90e23496cfebb75cf28ced5d1ebb14d3c1bb963"
+    },
+    "tokens": {
+      "stock": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab",
+      "shuffled-699": "8023c0ce5858142c8c0d5f26639b8b5e6e6b2dbf041938040f8dabe9438b00d6",
+      "level-699": "47913f30cc76ca896d4e84013e348fe5541e2e85e32700c93ca7d7b68e515915",
+      "rank-699": "6b0fc6f73cc0b6d0916236367e9bcc68ce5001393a42aa6fdfc0f0c7950b0f60",
+      "shuffled-2798": "f3dc6ddff9c6de0002965b0708f93fd94ceb38a350fcd482315f226631d15908",
+      "level-2798": "86d72e0c08ccc9a80877ea2de53737d1a8b6ce086f7db2ba16e680cc333046fa",
+      "rank-2798": "e45e8f9adc1ad448d4beb71e17dff048cac0ab39d69bf7d762a5d1441c4ee083"
+    },
+    "peak_bytes": 2384575488,
+    "orders": "1394a8eded5a98a6c5399bce0e9f6794155820a63d073a4661b39aa6f37ec630",
+    "bytes": 904385280
+  },
+  "headset": {
+    "method": "One five-field input manifest at a time. Never supply the paired signal, lag or role to a\nnetwork. The same six networks, sort, level-preserving permutations and stock decoder for every clip.\nCapture only the room permutations for a separate, post-lock rank check. Verify masked, padded CUDA\nagainst independently unrolled, unpadded CPU double convolutions for distributed examples of every fit.\n",
+    "script": "7345e3006c29dd110bd8aa9d908036c2e74d1a47188d1be0eff8c76eeb4ca09a",
+    "fit": "0ed538a7af2aced622c43e5e0e07e408feda6f166131a505cc15b0fff81e5727",
+    "input": "61942bc5441d0bf1a5a940270a6e1a2a147c76c794542b7cb45747801be5f904",
+    "order": [
+      "stock",
+      "shuffled-699",
+      "level-699",
+      "rank-699",
+      "shuffled-2798",
+      "level-2798",
+      "rank-2798"
+    ],
+    "role": "headset",
+    "batches": 177,
+    "rows": 1768,
+    "checks": {
+      "rows": 96,
+      "cells": 4477440,
+      "peak": 2.6822339895122324e-06
+    },
+    "stats": {
+      "shuffled-699": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 72107417
+      },
+      "level-699": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 71069884
+      },
+      "rank-699": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 72777020
+      },
+      "shuffled-2798": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 72440140
+      },
+      "level-2798": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 70489930
+      },
+      "rank-2798": {
+        "rows": 1768,
+        "cells": 75365440,
+        "changed": 71926021
+      }
+    },
+    "output": "1a99321184068b5e923ea67e29e4408d4df748860218e84cb4171ba5357d2410",
+    "features": {
+      "stock": "878c8ad4a5beadef7813a539b7d5017fcfb1fc25aba4951eefdf65641cb2e57d",
+      "shuffled-699": "02d874f96fe7939b0d8de165eae38ab09722b3f197b25eb9086aa29009868435",
+      "level-699": "205df78ecd1ee8277c19e26120ad96612b0fa6bc919d5f9c13c25e72f4bf4cf5",
+      "rank-699": "5479755b4328bee5b8481d33f19bfa4b4323c6d39297aaf8f0897e576deaa83d",
+      "shuffled-2798": "aedd649b1276d21a83e570fa623c95908ab3bb39fd2b32130cfe14532f05fc4b",
+      "level-2798": "67e56a9b94df1606a32e7ee99c57c566480acf8cde2072fb7241eb8c0054ad4d",
+      "rank-2798": "0472c25fbc75a1efb20711a170c2bf8d464822060a8b0624fd510f1b544891b0"
+    },
+    "tokens": {
+      "stock": "65866eb458e638f147c1785d71e14730843ace3069bcd1123fce4dfa69dd490c",
+      "shuffled-699": "077ef7b8c0ea41f68117ad0aeed0a2b747f14d4f77cdf8ac10128c94ed3caa1a",
+      "level-699": "5fc8ccb63df38f5e966ca7dbbb0d8de4b3e50b9426a0e8fca7054a2dfab4508e",
+      "rank-699": "deb8c5ad79ded868f1085a54af3a4d8a4b9ca9342ffdfc5e78085e6f1c8f7262",
+      "shuffled-2798": "b15825ec402baa1a56f76efdd3124c94a93ae7d0a52cd481c7276f10e0f83309",
+      "level-2798": "5ea6d48f879e14762f5ba68412140ac1ff63501a8678c1d69bcc6d5687ff2b87",
+      "rank-2798": "80dd20e0c6143816fd71c178d803d088d99290efb543f3726ec5e042f69d32ac"
+    },
+    "peak_bytes": 2384575488
+  },
+  "paired": {
+    "advance": false,
+    "arms": [
+      "stock",
+      "shuffled-699",
+      "level-699",
+      "rank-699",
+      "shuffled-2798",
+      "level-2798",
+      "rank-2798"
+    ],
+    "checks": {
+      "headset": "7253c6616a6d510c5b532b43e6ad918bd721f34805020e270bd713dca3f197ef",
+      "room": "54d61b21c234fcd6ea55a9a7345486f492c8e8e296a4ae7a3b17e16acd09d4ea"
+    },
+    "components": 1,
+    "fit": "0ed538a7af2aced622c43e5e0e07e408feda6f166131a505cc15b0fff81e5727",
+    "headset": "84b6e27ada4ebb7918bc8c672898e8c776b150289a767ed0f888a65f50928b9f",
+    "meetings": 6,
+    "method": "Frozen single-channel outcomes only. The room and headset jobs run in separate processes.\nThe paired order experiment anchors both stock controls. Count all 1768 pairs regardless of timing\nsupport. Exact resampling is over six meetings with shared participants, not independent speakers.\nDo not compare general speech unless the paired criteria all hold. No label enters a ranking decision.\n",
+    "resamples": 46656,
+    "room": "177d88bdd8b10e36f29417566fe0330c9a3a87525b4b295f75a47f99639738bd",
+    "scores": {
+      "headset": {
+        "level-2798": {
+          "delta_by_meeting": [
+            8,
+            10,
+            1,
+            11,
+            10,
+            5
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 5.425264600624382,
+          "resampled_change": [
+            27.0,
+            60.0
+          ],
+          "total": {
+            "added": 131,
+            "better": 78,
+            "changed": 364,
+            "complete": 1009,
+            "deletions": 463,
+            "edits": 1425,
+            "insertions": 310,
+            "lost": 48,
+            "restored": 37,
+            "rows": 1768,
+            "saved": 86,
+            "substitutions": 652,
+            "words": 26266,
+            "worse": 108
+          }
+        },
+        "level-699": {
+          "delta_by_meeting": [
+            -4,
+            4,
+            -3,
+            16,
+            5,
+            7
+          ],
+          "fewer": 2,
+          "more": 4,
+          "rate": 5.3491205360542144,
+          "resampled_change": [
+            -5.0,
+            57.0
+          ],
+          "total": {
+            "added": 111,
+            "better": 76,
+            "changed": 344,
+            "complete": 1017,
+            "deletions": 449,
+            "edits": 1405,
+            "insertions": 307,
+            "lost": 44,
+            "restored": 41,
+            "rows": 1768,
+            "saved": 86,
+            "substitutions": 649,
+            "words": 26266,
+            "worse": 99
+          }
+        },
+        "rank-2798": {
+          "delta_by_meeting": [
+            43,
+            27,
+            9,
+            35,
+            16,
+            25
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 5.844056955760299,
+          "resampled_change": [
+            102.0,
+            208.0
+          ],
+          "total": {
+            "added": 273,
+            "better": 104,
+            "changed": 522,
+            "complete": 967,
+            "deletions": 508,
+            "edits": 1535,
+            "insertions": 318,
+            "lost": 105,
+            "restored": 52,
+            "rows": 1768,
+            "saved": 118,
+            "substitutions": 709,
+            "words": 26266,
+            "worse": 202
+          }
+        },
+        "rank-699": {
+          "delta_by_meeting": [
+            39,
+            23,
+            11,
+            41,
+            25,
+            36
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 5.920201020330465,
+          "resampled_change": [
+            120.0,
+            222.0
+          ],
+          "total": {
+            "added": 307,
+            "better": 110,
+            "changed": 600,
+            "complete": 955,
+            "deletions": 514,
+            "edits": 1555,
+            "insertions": 322,
+            "lost": 122,
+            "restored": 57,
+            "rows": 1768,
+            "saved": 132,
+            "substitutions": 719,
+            "words": 26266,
+            "worse": 243
+          }
+        },
+        "shuffled-2798": {
+          "delta_by_meeting": [
+            31,
+            27,
+            -1,
+            27,
+            12,
+            27
+          ],
+          "fewer": 1,
+          "more": 5,
+          "rate": 5.722226452448032,
+          "resampled_change": [
+            63.0,
+            170.0
+          ],
+          "total": {
+            "added": 218,
+            "better": 90,
+            "changed": 467,
+            "complete": 976,
+            "deletions": 490,
+            "edits": 1503,
+            "insertions": 323,
+            "lost": 84,
+            "restored": 40,
+            "rows": 1768,
+            "saved": 95,
+            "substitutions": 690,
+            "words": 26266,
+            "worse": 168
+          }
+        },
+        "shuffled-699": {
+          "delta_by_meeting": [
+            25,
+            14,
+            4,
+            22,
+            12,
+            14
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 5.600395949135764,
+          "resampled_change": [
+            60.0,
+            123.0
+          ],
+          "total": {
+            "added": 189,
+            "better": 90,
+            "changed": 445,
+            "complete": 988,
+            "deletions": 498,
+            "edits": 1471,
+            "insertions": 312,
+            "lost": 72,
+            "restored": 40,
+            "rows": 1768,
+            "saved": 98,
+            "substitutions": 661,
+            "words": 26266,
+            "worse": 148
+          }
+        },
+        "stock": {
+          "delta_by_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fewer": 0,
+          "more": 0,
+          "rate": 5.253940455341506,
+          "resampled_change": [
+            0.0,
+            0.0
+          ],
+          "total": {
+            "added": 0,
+            "better": 0,
+            "changed": 0,
+            "complete": 1020,
+            "deletions": 449,
+            "edits": 1380,
+            "insertions": 310,
+            "lost": 0,
+            "restored": 0,
+            "rows": 1768,
+            "saved": 0,
+            "substitutions": 621,
+            "words": 26266,
+            "worse": 0
+          }
+        }
+      },
+      "room": {
+        "level-2798": {
+          "delta_by_meeting": [
+            516,
+            335,
+            253,
+            336,
+            327,
+            241
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 16.332901850300768,
+          "resampled_change": [
+            1646.0,
+            2471.0
+          ],
+          "total": {
+            "added": 2161,
+            "better": 104,
+            "changed": 1293,
+            "complete": 450,
+            "deletions": 1725,
+            "edits": 4290,
+            "insertions": 566,
+            "lost": 390,
+            "restored": 24,
+            "rows": 1768,
+            "saved": 153,
+            "substitutions": 1999,
+            "words": 26266,
+            "worse": 887
+          }
+        },
+        "level-699": {
+          "delta_by_meeting": [
+            596,
+            296,
+            265,
+            346,
+            402,
+            253
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 16.90398233457702,
+          "resampled_change": [
+            1679.0,
+            2782.0
+          ],
+          "total": {
+            "added": 2310,
+            "better": 103,
+            "changed": 1273,
+            "complete": 472,
+            "deletions": 1852,
+            "edits": 4440,
+            "insertions": 546,
+            "lost": 374,
+            "restored": 30,
+            "rows": 1768,
+            "saved": 152,
+            "substitutions": 2042,
+            "words": 26266,
+            "worse": 874
+          }
+        },
+        "rank-2798": {
+          "delta_by_meeting": [
+            790,
+            939,
+            601,
+            626,
+            505,
+            446
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 23.562780781238104,
+          "resampled_change": [
+            3154.0,
+            4738.0
+          ],
+          "total": {
+            "added": 4027,
+            "better": 86,
+            "changed": 1518,
+            "complete": 304,
+            "deletions": 2647,
+            "edits": 6189,
+            "insertions": 734,
+            "lost": 539,
+            "restored": 27,
+            "rows": 1768,
+            "saved": 120,
+            "substitutions": 2808,
+            "words": 26266,
+            "worse": 1220
+          }
+        },
+        "rank-699": {
+          "delta_by_meeting": [
+            815,
+            759,
+            572,
+            605,
+            635,
+            443
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 23.26581892941445,
+          "resampled_change": [
+            3240.0,
+            4411.0
+          ],
+          "total": {
+            "added": 3949,
+            "better": 81,
+            "changed": 1489,
+            "complete": 315,
+            "deletions": 2591,
+            "edits": 6111,
+            "insertions": 693,
+            "lost": 531,
+            "restored": 30,
+            "rows": 1768,
+            "saved": 120,
+            "substitutions": 2827,
+            "words": 26266,
+            "worse": 1190
+          }
+        },
+        "shuffled-2798": {
+          "delta_by_meeting": [
+            717,
+            659,
+            454,
+            486,
+            384,
+            393
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 20.463717353232315,
+          "resampled_change": [
+            2512.0,
+            3724.0
+          ],
+          "total": {
+            "added": 3230,
+            "better": 98,
+            "changed": 1430,
+            "complete": 369,
+            "deletions": 2171,
+            "edits": 5375,
+            "insertions": 702,
+            "lost": 477,
+            "restored": 30,
+            "rows": 1768,
+            "saved": 137,
+            "substitutions": 2502,
+            "words": 26266,
+            "worse": 1090
+          }
+        },
+        "shuffled-699": {
+          "delta_by_meeting": [
+            723,
+            499,
+            433,
+            433,
+            450,
+            365
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 19.740348739815733,
+          "resampled_change": [
+            2462.0,
+            3532.0
+          ],
+          "total": {
+            "added": 3030,
+            "better": 96,
+            "changed": 1370,
+            "complete": 408,
+            "deletions": 1978,
+            "edits": 5185,
+            "insertions": 718,
+            "lost": 438,
+            "restored": 30,
+            "rows": 1768,
+            "saved": 127,
+            "substitutions": 2489,
+            "words": 26266,
+            "worse": 1029
+          }
+        },
+        "stock": {
+          "delta_by_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fewer": 0,
+          "more": 0,
+          "rate": 8.688037767456027,
+          "resampled_change": [
+            0.0,
+            0.0
+          ],
+          "total": {
+            "added": 0,
+            "better": 0,
+            "changed": 0,
+            "complete": 816,
+            "deletions": 908,
+            "edits": 2282,
+            "insertions": 369,
+            "lost": 0,
+            "restored": 0,
+            "rows": 1768,
+            "saved": 0,
+            "substitutions": 1005,
+            "words": 26266,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "script": "c9de6f8a22ac1ee94fb1b5e6513790ea5877e4eaa00925670a01f407a583eda5",
+    "stock_decisions_checked": 3536,
+    "tests": {
+      "beats_level": false,
+      "beats_shuffled": false,
+      "five_percent": false,
+      "headset": false,
+      "meetings": false,
+      "quarter": false,
+      "retained": false
+    }
+  },
+  "distance": {
+    "method": "Post-lock paired rank error, never a choice or a training input. Rebuild every room-input feature\nhash and recheck all predicted original-value permutations before comparing the realized equal-power\nranks to the headset-ordered target. This privileged measurement never supplies timing to recognition.\nReport both the squared rank error and the change to the original log powers. One normalized coordinate\nis twice the empirical midpoint CDF minus one, including tied values. All six models use every pair.\n",
+    "script": "567c433c35fd3be3947005da169a871808375193e1f5040ddb09e93cac5be734",
+    "paired": "fe90b12d49c87aeb642a1532c3bf8f36a4d9ade2fe2105ee2c9536e859668404",
+    "counts": {
+      "rows": 1768,
+      "cells": 75365440,
+      "absent_lag": 18,
+      "verified": 452192640,
+      "batches": 177
+    },
+    "scores": {
+      "stock": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 15983590.773622576,
+        "rank_movement": 0.0,
+        "rank_closer": 0,
+        "rank_farther": 0,
+        "level_original": 1376491.783948405,
+        "level_squared": 1376491.783948405,
+        "level_movement": 0.0,
+        "level_closer": 0,
+        "level_farther": 0,
+        "rank_reduction": 0.0,
+        "level_reduction": 0.0
+      },
+      "shuffled-699": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 14330001.998465847,
+        "rank_movement": 4789066.549747671,
+        "rank_closer": 38210670,
+        "rank_farther": 36320744,
+        "level_original": 1376491.783948405,
+        "level_squared": 1374774.1856716117,
+        "level_movement": 557036.9964604401,
+        "level_closer": 38139572,
+        "level_farther": 36481385,
+        "rank_reduction": 0.10345539988959274,
+        "level_reduction": 0.0012478085934275462
+      },
+      "level-699": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 14675269.996105308,
+        "rank_movement": 13704352.327091964,
+        "rank_closer": 39306662,
+        "rank_farther": 34817820,
+        "level_original": 1376491.783948405,
+        "level_squared": 1253539.1845740401,
+        "level_movement": 724386.6601608059,
+        "level_closer": 39077686,
+        "level_farther": 35138261,
+        "rank_reduction": 0.08185399614186606,
+        "level_reduction": 0.0893231625558133
+      },
+      "rank-699": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 13690263.099725716,
+        "rank_movement": 6921099.529472647,
+        "rank_closer": 39002161,
+        "rank_farther": 35664057,
+        "level_original": 1376491.783948405,
+        "level_squared": 1349889.7163683726,
+        "level_movement": 829990.3847434549,
+        "level_closer": 38854347,
+        "level_farther": 35902506,
+        "rank_reduction": 0.1434801294888941,
+        "level_reduction": 0.019325990819738514
+      },
+      "shuffled-2798": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 13109558.217009054,
+        "rank_movement": 5865816.719747347,
+        "rank_closer": 40091016,
+        "rank_farther": 34509438,
+        "level_original": 1376491.783948405,
+        "level_squared": 1278188.5449303107,
+        "level_movement": 591509.0916510938,
+        "level_closer": 39982647,
+        "level_farther": 34710307,
+        "rank_reduction": 0.1798114452076992,
+        "level_reduction": 0.07141578334460941
+      },
+      "level-2798": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 13868367.862588022,
+        "rank_movement": 14917178.909992464,
+        "rank_closer": 40436317,
+        "rank_farther": 33828474,
+        "level_original": 1376491.783948405,
+        "level_squared": 1177295.178622762,
+        "level_movement": 777606.2294399984,
+        "level_closer": 40181098,
+        "level_farther": 34177568,
+        "rank_reduction": 0.13233715383437294,
+        "level_reduction": 0.14471325412074487
+      },
+      "rank-2798": {
+        "rank_original": 15983590.773622576,
+        "rank_squared": 12537713.142322501,
+        "rank_movement": 8468960.319366245,
+        "rank_closer": 40610180,
+        "rank_farther": 34090401,
+        "level_original": 1376491.783948405,
+        "level_squared": 1225267.1051397691,
+        "level_movement": 859930.2410462109,
+        "level_closer": 40429836,
+        "level_farther": 34365388,
+        "rank_reduction": 0.21558845444083463,
+        "level_reduction": 0.109862391168696
+      }
+    },
+    "verified_arms": 8
+  },
+  "receipts": {
+    "plan": "6454028e30bc02f2bde89e05fadf8eb8c9ccab0784d465d9c06d799944d15e10",
+    "prepared": "a784776ba3de86bbe18ca0ef26249071e288bc76029f01b6c9f194a7f92ebbcf",
+    "fit": "0ed538a7af2aced622c43e5e0e07e408feda6f166131a505cc15b0fff81e5727",
+    "room": "177d88bdd8b10e36f29417566fe0330c9a3a87525b4b295f75a47f99639738bd",
+    "headset": "84b6e27ada4ebb7918bc8c672898e8c776b150289a767ed0f888a65f50928b9f",
+    "paired": "fe90b12d49c87aeb642a1532c3bf8f36a4d9ade2fe2105ee2c9536e859668404",
+    "distance": "aef44e1201b9d568f57af87e8ae94df1cf4d17705f200422a7d0ee7873e52cb4"
+  },
+  "scripts": {
+    "blindrank-distance.sh": "4cbfd4c590e6c9567a175742309c8024a881d728495e675bba17dd0d56c35f92",
+    "blindrank.sh": "2aa0bee1de4fee0fa25d59ce776897936576f3cc550a738c48a29e393f97b0a7",
+    "blindrank_distance.py": "567c433c35fd3be3947005da169a871808375193e1f5040ddb09e93cac5be734",
+    "blindrank_features.py": "9c37464589877d17fbbb6674fdb63af9ecea45d9db847121f05bcc9ad54f8a97",
+    "blindrank_fit.py": "99d033fb1deab2f23269561517efcfc95d207bf64a92010151f0f359f55df940",
+    "blindrank_plan.py": "d5d4b473355963b9e822d589fb3be4c638927ee5497ca5c84e1a846ae59c7f7a",
+    "blindrank_read.py": "7345e3006c29dd110bd8aa9d908036c2e74d1a47188d1be0eff8c76eeb4ca09a",
+    "blindrank_score.py": "c9de6f8a22ac1ee94fb1b5e6513790ea5877e4eaa00925670a01f407a583eda5"
+  },
+  "previous": "67a584674d09b2970f44127e502c96944dc520344c843ff63a4103ff30fe2fb8",
+  "scope": "A single microphone per reading. AMI training speech only. All 1768 distant and 1768 matching close recordings in the six check meetings, one connected group. Count disagreement with the provider. No selection by microphone or by timing. The post-recognition distance comparison alone uses both signals and the earlier privileged ordering.",
+  "decision": "Reject. Although the rank estimator reduced squared rank error by 21.56%, it added 3907 word discrepancies on the room recordings and 155 on the headset recordings. All seven requirements failed. Neither control nor the quarter-size fit justified replacing the primary. No additional seeds, general evaluation, new recordings, qualification, deployment or speed claim."
+}

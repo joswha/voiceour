@@ -7024,3 +7024,30 @@ It restored 241 complete readings and lost 87 against the
 provider annotations. These meetings share participants.
 The result supports testing whether one microphone can predict
 that order. It does not show a gain with one microphone.
+
+## AgentBench W11: estimating the order from one microphone — 2026-12-21
+
+**The estimated order was closer to the headset target, but
+recognition got worse in all six meetings.** The
+[one-input comparison](../benchmarks/results/20261221-agentbench-w11-estimated-order.json)
+trained on 2,798 [AMI pairs](#w11-matched-ami-microphones) with
+confirmed delays. No training speaker or meeting appeared in
+the check. The headset supplied the target order during training.
+Each recognition run used only one microphone.
+
+| Training target | Pairs | Room edits | Complete room readings | Headset edits |
+|---|---:|---:|---:|---:|
+| No change | 0 | 2,282 | 816 | 1,380 |
+| Ranks with shuffled time | 699 | 5,185 | 408 | 1,471 |
+| Levels | 699 | 4,440 | 472 | 1,405 |
+| Ranks | 699 | 6,111 | 315 | 1,555 |
+| Ranks with shuffled time | 2,798 | 5,375 | 369 | 1,503 |
+| Levels | 2,798 | 4,290 | 450 | 1,425 |
+| Ranks | 2,798 | 6,189 | 304 | 1,535 |
+
+After recognition, the full rank estimator reduced squared rank
+error by 21.56% against the [two-input target](#agentbench-w11-when-each-frequency-band-is-strongest--2026-12-21).
+Each frequency band retained exactly its original set of levels.
+Against the provider text, the estimator restored 27 complete
+room readings and lost 539. Deletions increased from 908 to 2,647.
+It failed all seven requirements. No model advanced to general speech.
