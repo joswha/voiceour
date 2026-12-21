@@ -6369,3 +6369,29 @@ against the original precision. Two other settings and selection
 on other speakers each added one edit. With span protection the
 fixed rule kept 327 word edits and 393 of 440 values. No setting
 reached the required 397 values.
+
+## AgentBench W11: checking disputed words against sound — 2026-12-21
+
+**The extra acoustic check still allowed four new multiword
+deletions.** On 173 recordings, the two [omission checks](#agentbench-w11-when-a-teacher-also-misses-a-word--2026-12-21)
+disagreed. [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9)
+scored the two existing readings without generating text.
+Both readings already contained evidence from the original audio.
+
+| How Whisper chose between them | General macro U-WER | New deletion spans |
+|---|---:|---:|
+| Always keep the more conservative reading | 5.0501% | 0 |
+| Higher score on the recording | 4.8050% | 6 |
+| Higher score on silence | 4.8493% | 3 |
+| Higher score on reversed audio | 4.8524% | 4 |
+| Require stronger odds on the recording than on both controls | 4.9308% | 4 |
+
+The [fixed rule](../benchmarks/results/20261221-agentbench-w11-waveform-verification.json)
+accepted 73 changes. It saved 61 word edits and added 22 on natural
+speech. All three group rotations kept the conservative reading.
+The comparison used nine recognizers. It missed the 4.90% training
+threshold and cannot start another general draw.
+
+Three WAV files contained 4,096 bytes outside the audio samples,
+not 44. The first run stopped before recognition. Reading the
+frame count from each file preserved all 173 comparisons.
