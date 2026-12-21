@@ -1,0 +1,126 @@
+{
+  "plan": {
+    "scope": "Offline replay of retained CTC research predictions. No app, ASR pin, language score, spelling rule or decoder weight change. Keep the existing Python scorer, independent Python search, normalizers and guards authoritative. No new audio, technical cohorts, private or sealed data.",
+    "engineering": "Compile prefix expansion, merging, rescaling and stable pruning only. Intern reachable language states. Reuse deterministic Python extend and end transitions. Compare blank-only, impossible, missing blank, raw repetition, exact ties, muted labels, invalid and below-floor proposals, EOS and long prefixes. Verify the unclipped alignment sums against enumeration and pruned outcomes against beam.search. Preserve errors.",
+    "prior": "64cde84da055fc21a7db024cb5f4618617cfba7e7e54279509fec5d1ce174310",
+    "protocol": "Measure on the same first 60 four-to-ten-second natural training examples and a separate set of short synthetic training inputs. Paired both orders, same worker count, same data and decisions; include any frame conversion specific to a method. Use small timing samples while optimizing, full candidate replay once after final edits. Require at least 1.5 times the throughput in both groups and zero decision changes on all 35,736 recorded outcomes to retain a reusable tool. No inference-time product claim."
+  },
+  "result": {
+    "protocol": "Offline replay only. Compare the unmodified Python search and compiled CTC accumulation using the\noriginal Python scorers. Five controls and a rejected posterior pair model are evaluated together, not\nselected. First compare small probability tables against raw path enumeration and the original pruned\nsearch. Next time ten workers on the same first 60 four-to-ten-second natural training inputs as the\nfive/ten comparison and the first 60 synthetic training inputs in that duration range. Same jobs, identical\nframe loading, order, cache reset, branch weights and lexical checks. Alternate order within each source.\nRequire identical token sequences and decisions, and at least 1.5 times the throughput per source comparing\nthe summed durations of the two orders. Hold fixed all 5,956 previously recorded direct and checked readings\nfor the separate final replay. Require exact agreement on all 35,736 decoder results with the stored text,\nincluding unchanged checked behavior. Report timing of the research workflow, not product latency. No new\nspeech source, model, scoring label, private context, technical evaluation or sealed input.\n",
+    "files": {
+      "fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "fast_beam.cpp": "de0373ad2da34b09312bd3177e0c3926d0f41f6a31b01f08f5637845c16e5de3",
+      "fast_replay.py": "adc3e1ea6297a6e553c920c068590d724aee6ad22690696cb2cfd1e9b69dff03",
+      "prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5"
+    },
+    "source": "64cde84da055fc21a7db024cb5f4618617cfba7e7e54279509fec5d1ce174310",
+    "timing_source": "fc58d064b85fd55d8c2a9f9fa84d6ddfef9afb05c88736ba270a40feea05ee5d",
+    "processor": "arm64",
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "workers": 10,
+    "test": {
+      "paths": 22100,
+      "exact_winners": 32,
+      "pruned": 360,
+      "ties": 180
+    },
+    "load_seconds": 1.2441998340073042,
+    "comparison": {
+      "natural": {
+        "items": 60,
+        "searches": 360,
+        "order": "e155e16b5a2992463c078b1c74bae8c907dad69004173246afea8fa907425f3e",
+        "frames": 5080,
+        "readings": "e0c86995e785eeb200031a4a42c4c21066a83ce5920e6c1b9cf8719bfbce5f5a",
+        "seconds": {
+          "python": [
+            0.3286647919740062,
+            0.3587307090056129
+          ],
+          "compiled": [
+            0.10030854202341288,
+            0.10012725001433864
+          ]
+        },
+        "ratio": 3.4295047505794276
+      },
+      "synthetic": {
+        "items": 60,
+        "searches": 360,
+        "order": "7bcb2ddded17a1d663de0b07d439bbddc770142498bdcf94bfe5de3206a25294",
+        "frames": 6220,
+        "readings": "fe70b5a4b32d6ba07d915aa9af53532448703c864e522b69f9f5d31189aeb31f",
+        "seconds": {
+          "python": [
+            1.089898957987316,
+            1.1251993750047404
+          ],
+          "compiled": [
+            0.3023649579845369,
+            0.2802577500115149
+          ]
+        },
+        "ratio": 3.8019430114747044
+      }
+    },
+    "replay": {
+      "natural": {
+        "counts": {
+          "rows": 3103,
+          "frames": 348595,
+          "searches": 18618,
+          "checked": 18618
+        },
+        "peak_worker_bytes": 580894720,
+        "lattices": [
+          "ca3976ff12367315b2cec4aeba7669dc10d6b0e3ea02520f069750a588d9f972"
+        ],
+        "previous": "b44a2b8f49f6de60e27b802b3778773488d09e8130fec458ebfe685fc6117071"
+      },
+      "synthetic": {
+        "counts": {
+          "rows": 882,
+          "frames": 219053,
+          "searches": 5292,
+          "checked": 0
+        },
+        "peak_worker_bytes": 703758336,
+        "lattices": [
+          "b079f31d6d7200550ffcdeff0aa40ae2b9a1c35879958d66fb87baa48de2bd2b",
+          "66f03dd88539b2b8e3a3576785816be54f884a3bcd024fdceb771d227eaf49f3"
+        ],
+        "previous": "934fb8f7551ed82fa8f85c63008adf85f0f50d40bc8ce6e4adca19d6a2ff7771"
+      },
+      "dev": {
+        "counts": {
+          "rows": 91,
+          "frames": 74462,
+          "searches": 546,
+          "checked": 0
+        },
+        "peak_worker_bytes": 704397312,
+        "lattices": [
+          "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+          "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+        ],
+        "previous": "58814002b15a9e65dc67e0f6bdc527e36024347dae584d5711496a8b6471a50b"
+      },
+      "general": {
+        "counts": {
+          "rows": 1880,
+          "frames": 158862,
+          "searches": 11280,
+          "checked": 11280
+        },
+        "peak_worker_bytes": 704774144,
+        "lattices": [
+          "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d"
+        ],
+        "previous": "1fc0afca62b420bfd8c0f8106d8bb83ea6ffe1cea57d08b86c1b9d49f2bccff4"
+      }
+    },
+    "replay_seconds": 9.325989083998138
+  },
+  "scope": "Research CPU throughput, not a change to the app or the reference decoder. No new training or evaluation exposure. The compiled loop retains Python scoring rules; memoization requires pure transitions on immutable states. The measured packs each include 60 existing training recordings and 360 searches under identical scoring rules. A warm-up preceded both timed orders; the workers cleared language and spelling query caches before each pack. No synthetic Mac voices.",
+  "decision": "Keep the opt-in offline kernel. All 35736 direct results and 29898 lexical decisions matched the preceding fixed text. In both orders, identical raw token sequences and decisions were confirmed on the timed training subset. The acceptance criterion was 1.5 times the throughput for both sources. The separate full replay verifies output, not speedup: it omits the original per-47-row independent checks. Do not combine these ratios with the worker scaling experiment to estimate app speed or end-to-end research speed."
+}

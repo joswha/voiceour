@@ -1201,6 +1201,27 @@ the beam reading. It is absent from the decision (`null`) when the
 lexical check alone settles the choice. This check does not replace
 the [paired promotion gate](#paired-fixed-corpus-promotion-gate).
 
+### W11: parallel search on saved predictions
+
+For research on saved CTC frames, compile the optional CPU kernel
+into a fresh output directory. Keep floating-point contraction off
+to preserve the reference order of multiplication and addition.
+
+```sh
+mkdir -p "$X/fast"
+c++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared -Wall -Wextra -Werror \
+  bench/agentbench/fast_beam.cpp -o "$X/fast/prefix.so"
+```
+
+In the bench Python environment, load `fast_beam.Kernel(path)` once
+per worker. Pass each recording to
+`kernel.search(ids, logp, width, scorers, floor)` once. It returns
+one token list per scorer, in input order. Use `None` for acoustic
+search alone. Each scorer must have immutable, hashable states.
+Equal states must give identical future scores and transitions.
+Check new scorers against `beam.search` before relying on them.
+Keep matched application timing separate from research jobs.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -5621,3 +5642,21 @@ Ten Mac workers ran 35,736 searches on 5,956 saved inputs in
 training clips, ten workers took 0.34 seconds on average, against
 0.65 seconds for five. The two orders gave identical text. This
 measures research throughput, not application latency.
+
+## AgentBench W11: faster offline search — 2026-12-21
+
+**The [optional CPU kernel](#w11-parallel-search-on-saved-predictions)
+preserved all 35,736 previous results.** It also reproduced all
+29,898 lexical decisions. The [comparison](../benchmarks/results/20261221-agentbench-w11-parallel-beam.json)
+kept the Python language and spelling rules unchanged.
+
+| Training speech | Python | Compiled search | Throughput ratio |
+|---|---:|---:|---:|
+| Natural | 0.344 s | 0.100 s | 3.43 |
+| Synthetic | 1.108 s | 0.291 s | 3.80 |
+
+Each time is the mean of two runs in opposite orders, with
+ten workers, 60 recordings and six searches per recording.
+Every timed token sequence matched. The comparison includes
+loading the saved predictions, not recognition from audio.
+It does not measure training or application speed.
