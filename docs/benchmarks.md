@@ -6828,3 +6828,26 @@ no recordings.
   remain evaluation-only, including excerpts. The
   [repository](https://github.com/chiragchh/SpokenMultiDigitVarietyDataset)
   count alone does not establish each file’s origin.
+
+## AgentBench W11: restoring parts of the specialist — 2026-12-21
+
+**Keep the complete trained upper blocks.** The
+[component comparison](../benchmarks/results/20261221-agentbench-w11-upper-branches.json)
+restored one group of original weights at a time in blocks 8
+through 15. A control reduced all trained changes by the same
+factor. Its total squared change matched the model with the
+original convolutions.
+
+| Upper blocks | Developer edits | Values of 440 | Complete recordings of 91 |
+|---|---:|---:|---:|
+| Four-run mean | 348 | 393 | 54 |
+| Restore convolutions | 397 | 361 | 39 |
+| Restore attention | 406 | 365 | 41 |
+| Restore both feed-forward modules | 443 | 361 | 36 |
+| Reduce all changes uniformly | 366 | 390 | 56 |
+
+Restoring the convolutions gained seven values but lost 39.
+Each group of restored weights reduced recovery in all three
+speaker groups. All three selections kept the four-run mean.
+These results concern whole groups of weights, not the need
+for any individual layer.
