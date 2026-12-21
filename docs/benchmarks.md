@@ -6255,3 +6255,22 @@ added 49 elsewhere. On the nine natural sources, it corrected
 23 entire readings but lost 58 previously correct ones. Macro
 U-WER rose by 0.32 points, with a paired 95% interval of 0.19
 to 0.46 points. All rows used the same language model.
+
+## AgentBench W11: scoring earlier words during search — 2026-12-21
+
+**The extra acoustic score recovered two values, with or without
+the previous four labels.** The [prefix comparison](../benchmarks/results/20261221-agentbench-w11-history-prefix.json)
+scored each finished word before removing less likely paths.
+The [second readout](#agentbench-w11-predicting-the-next-spoken-piece--2026-12-21)
+could place its labels at different times from Granite.
+
+| Search | Developer word edits | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| Original | 348 | 393 | 5.3547% | 6 |
+| With label history | 342 | 395 | 5.3692% | 4 |
+| Same readout without label history | 341 | 395 | 5.3645% | 4 |
+
+Selection on other speakers gave 343 word edits and 395 values,
+two short of the development minimum. All three general rotations
+kept native recognition to avoid new deletions. A second calculation
+verified 4,174 complete likelihoods, including repeated labels.

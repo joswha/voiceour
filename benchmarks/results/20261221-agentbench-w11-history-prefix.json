@@ -1,0 +1,1809 @@
+{
+  "scope": "Open developer and general controls only. One frozen auxiliary readout from the middle of the encoder. Score prefixes directly, not the previously reranked list. The history ablation removes the dependence on earlier labels only in this readout at test time. Its acoustic weights, Granite and the routes model are unchanged. No model selection for confirmation, latency claim or integrated engine.",
+  "search": {
+    "cohorts": {
+      "dev": {
+        "counts": {
+          "archive_scores": 234,
+          "frames": 74462,
+          "history_before_prune": 1630289,
+          "history_cells": 222680,
+          "history_covered": 91,
+          "history_extensions": 2378728,
+          "history_history_normalizers": 48430,
+          "history_infeasible_winner": 0,
+          "history_nodes": 222680,
+          "history_pieces_before_prune": 2808408,
+          "history_whole_text_closures": 1456,
+          "matched_covered": 91,
+          "matched_infeasible_winner": 0,
+          "no_history_before_prune": 1630250,
+          "no_history_cells": 221921,
+          "no_history_covered": 91,
+          "no_history_extensions": 2378647,
+          "no_history_infeasible_winner": 0,
+          "no_history_nodes": 221921,
+          "no_history_pieces_before_prune": 2811529,
+          "no_history_whole_text_closures": 1456,
+          "python_controls": 3,
+          "rows": 91,
+          "ticks": 148924,
+          "unique_archive_targets": 117,
+          "winner_target_slots": 273
+        },
+        "full_likelihoods_sha256": "3da62bf9a06f52182830d43712cbc747b153ca375733b5c1f4f426e8d14d7e92",
+        "inputs": {
+          "ctc": "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+          "monotone": "84cd9ce48e29cc75792fcdd0fcc9c3b4ae9ecde621e8ea3887a05fc6c37fff09",
+          "stock": "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+        },
+        "maxima": {
+          "abs_common_log_normalizer": 0.0017104647483380396,
+          "archive_direct_error": 0.000244140625,
+          "history_archive_error": 0.00023132860624741625,
+          "history_probability_excess_nats": 0.0,
+          "history_telescoping": 4.440892098500626e-15,
+          "no_history_archive_error": 0.00022981066786087467,
+          "no_history_probability_excess_nats": 0.0,
+          "no_history_telescoping": 7.105427357601002e-15,
+          "worker_peak_rss_bytes": 1374076928
+        },
+        "native_greedy": null,
+        "numeric": "003dc2b9a455089063f428dd29812600f1b779c5287070e9f4a1d0840c71f428",
+        "ordered_path_sha256": {
+          "history": "65024343314a01e9cf709717b6e6d5b8e5476304e0619cc9292d070087605085",
+          "matched": "84db24c199534a41f1059372b245998b3f7405f4acb5fd0ced7888f94c720b98",
+          "no_history": "b1582e98bbe7aaa475642676a85aaffef7d9c481573d3ee6d918a6f4a9d879b9"
+        }
+      },
+      "general": {
+        "counts": {
+          "archive_scores": 3940,
+          "frames": 158862,
+          "history_before_prune": 4810907,
+          "history_cells": 466151,
+          "history_covered": 1880,
+          "history_extensions": 7654389,
+          "history_history_normalizers": 182261,
+          "history_infeasible_winner": 0,
+          "history_nodes": 466151,
+          "history_pieces_before_prune": 10265968,
+          "history_whole_text_closures": 30080,
+          "matched_covered": 1880,
+          "matched_infeasible_winner": 0,
+          "no_history_before_prune": 4812012,
+          "no_history_cells": 465154,
+          "no_history_covered": 1880,
+          "no_history_extensions": 7652188,
+          "no_history_infeasible_winner": 0,
+          "no_history_nodes": 465154,
+          "no_history_pieces_before_prune": 10277147,
+          "no_history_whole_text_closures": 30080,
+          "python_controls": 11,
+          "rows": 1880,
+          "ticks": 317724,
+          "unique_archive_targets": 1970,
+          "winner_target_slots": 5640
+        },
+        "full_likelihoods_sha256": "cc709e040547c2681e7ac739a84b08f5e7f9d6bad4ed5a4e0b99f928107eeac6",
+        "inputs": {
+          "ctc": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+          "monotone": "53715ee98e3d2bf7689a462697e4cd3908bdf87c819a7ae6ccaaef2d00c470de"
+        },
+        "maxima": {
+          "abs_common_log_normalizer": 0.0011897508158820401,
+          "archive_direct_error": 3.0517578125e-05,
+          "history_archive_error": 9.594371536536528e-05,
+          "history_probability_excess_nats": 0.0,
+          "history_telescoping": 1.9984014443252818e-15,
+          "no_history_archive_error": 5.92930691691862e-05,
+          "no_history_probability_excess_nats": 0.0,
+          "no_history_telescoping": 1.7763568394002505e-15,
+          "worker_peak_rss_bytes": 1483276288
+        },
+        "native_greedy": "bf5d6ea1dc1374a6806194a050e8b6b12b8a4af5c8e32e0d039d5fb8f1c4a62e",
+        "numeric": "83aba30549a2ddbe077ba78c86d79d5c38d121513c0517a764115d23d8d392cf",
+        "ordered_path_sha256": {
+          "history": "e8bd8116329f2b3fe83c1fa0cedb536fd7fc8fc10a789c612ab0ac7037585032",
+          "matched": "31b1faf5f4b611020a14f33d27a3faab0a054e23517ce43936f45a7784fa4699",
+          "no_history": "a19ce3048b733484e1de1adb46054af1b9bb1a4bbb5d894c9c5834c7fa4d5401"
+        }
+      }
+    },
+    "driver_peak_rss_bytes": 378503168,
+    "freeze": "329506a1cb46c26143d538835018fc13121f88a05ada6f851e2020d7839e068c"
+  },
+  "aggregate": {
+    "decision": {
+      "ablation_diagnostic": {
+        "developer_fixed_and_held": false,
+        "development_signal": false,
+        "general_fixed_and_held": false
+      },
+      "primary": {
+        "developer_fixed_and_held": false,
+        "development_signal": false,
+        "general_fixed_and_held": false
+      },
+      "qualification": false
+    },
+    "dev": {
+      "arms": {
+        "held": {
+          "changed": 18,
+          "complete": 55,
+          "delta_errors": -5,
+          "delta_values": 2,
+          "errors": 343,
+          "folds": [
+            {
+              "changed": 9,
+              "delta_errors": -3,
+              "delta_values": 1,
+              "errors": 126,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 37,
+              "recovered": 172,
+              "values": 190,
+              "words": 4669
+            },
+            {
+              "changed": 5,
+              "delta_errors": -3,
+              "delta_values": 1,
+              "errors": 132,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 31,
+              "recovered": 129,
+              "values": 144,
+              "words": 3691
+            },
+            {
+              "changed": 4,
+              "delta_errors": 1,
+              "delta_values": 0,
+              "errors": 85,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 23,
+              "recovered": 94,
+              "values": 106,
+              "words": 2712
+            }
+          ],
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_errors_ci95": [
+            -11.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "passed": false,
+          "percent": 3.1,
+          "recordings": 91,
+          "recovered": 395,
+          "sources": {
+            "contact_routing": {
+              "changed": 5,
+              "delta_errors": -1,
+              "delta_values": 0,
+              "errors": 71,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 52,
+              "values": 63,
+              "words": 1693
+            },
+            "dense_mixed_stress": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 27,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 53,
+              "values": 54,
+              "words": 1053
+            },
+            "education_workplace": {
+              "changed": 1,
+              "delta_errors": -1,
+              "delta_values": 0,
+              "errors": 34,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 30,
+              "values": 33,
+              "words": 793
+            },
+            "finance_billing": {
+              "changed": 3,
+              "delta_errors": -1,
+              "delta_values": 1,
+              "errors": 39,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 15,
+              "recovered": 66,
+              "values": 73,
+              "words": 1698
+            },
+            "healthcare_admin": {
+              "changed": 1,
+              "delta_errors": -1,
+              "delta_values": 1,
+              "errors": 21,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 8,
+              "recovered": 32,
+              "values": 32,
+              "words": 846
+            },
+            "legal_insurance_government": {
+              "changed": 3,
+              "delta_errors": -2,
+              "delta_values": 0,
+              "errors": 25,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 10,
+              "recovered": 48,
+              "values": 50,
+              "words": 1137
+            },
+            "retail_logistics_order": {
+              "changed": 4,
+              "delta_errors": 1,
+              "delta_values": 0,
+              "errors": 70,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 16,
+              "recovered": 58,
+              "values": 69,
+              "words": 1948
+            },
+            "technical_it_dev": {
+              "changed": 1,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 56,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 56,
+              "values": 66,
+              "words": 1904
+            }
+          },
+          "values": 440,
+          "words": 11072
+        },
+        "history": {
+          "changed": 21,
+          "complete": 55,
+          "delta_errors": -6,
+          "delta_values": 2,
+          "errors": 342,
+          "folds": [
+            {
+              "changed": 9,
+              "delta_errors": -3,
+              "delta_values": 1,
+              "errors": 126,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 37,
+              "recovered": 172,
+              "values": 190,
+              "words": 4669
+            },
+            {
+              "changed": 7,
+              "delta_errors": -4,
+              "delta_values": 1,
+              "errors": 131,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 31,
+              "recovered": 129,
+              "values": 144,
+              "words": 3691
+            },
+            {
+              "changed": 5,
+              "delta_errors": 1,
+              "delta_values": 0,
+              "errors": 85,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 23,
+              "recovered": 94,
+              "values": 106,
+              "words": 2712
+            }
+          ],
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_errors_ci95": [
+            -12.0,
+            -1.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "passed": false,
+          "percent": 3.09,
+          "recordings": 91,
+          "recovered": 395,
+          "sources": {
+            "contact_routing": {
+              "changed": 5,
+              "delta_errors": -1,
+              "delta_values": 0,
+              "errors": 71,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 52,
+              "values": 63,
+              "words": 1693
+            },
+            "dense_mixed_stress": {
+              "changed": 1,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 27,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 53,
+              "values": 54,
+              "words": 1053
+            },
+            "education_workplace": {
+              "changed": 1,
+              "delta_errors": -1,
+              "delta_values": 0,
+              "errors": 34,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 30,
+              "values": 33,
+              "words": 793
+            },
+            "finance_billing": {
+              "changed": 3,
+              "delta_errors": -1,
+              "delta_values": 1,
+              "errors": 39,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 15,
+              "recovered": 66,
+              "values": 73,
+              "words": 1698
+            },
+            "healthcare_admin": {
+              "changed": 2,
+              "delta_errors": -1,
+              "delta_values": 1,
+              "errors": 21,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 8,
+              "recovered": 32,
+              "values": 32,
+              "words": 846
+            },
+            "legal_insurance_government": {
+              "changed": 3,
+              "delta_errors": -2,
+              "delta_values": 0,
+              "errors": 25,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 10,
+              "recovered": 48,
+              "values": 50,
+              "words": 1137
+            },
+            "retail_logistics_order": {
+              "changed": 5,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 69,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 16,
+              "recovered": 58,
+              "values": 69,
+              "words": 1948
+            },
+            "technical_it_dev": {
+              "changed": 1,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 56,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 56,
+              "values": 66,
+              "words": 1904
+            }
+          },
+          "values": 440,
+          "words": 11072
+        },
+        "matched": {
+          "changed": 0,
+          "complete": 54,
+          "delta_errors": 0,
+          "delta_values": 0,
+          "errors": 348,
+          "folds": [
+            {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 129,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 37,
+              "recovered": 171,
+              "values": 190,
+              "words": 4669
+            },
+            {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 135,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 31,
+              "recovered": 128,
+              "values": 144,
+              "words": 3691
+            },
+            {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 84,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 23,
+              "recovered": 94,
+              "values": 106,
+              "words": 2712
+            }
+          ],
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recordings": 91,
+          "recovered": 393,
+          "sources": {
+            "contact_routing": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 72,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 52,
+              "values": 63,
+              "words": 1693
+            },
+            "dense_mixed_stress": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 27,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 53,
+              "values": 54,
+              "words": 1053
+            },
+            "education_workplace": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 35,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 30,
+              "values": 33,
+              "words": 793
+            },
+            "finance_billing": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 40,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 15,
+              "recovered": 65,
+              "values": 73,
+              "words": 1698
+            },
+            "healthcare_admin": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 22,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 8,
+              "recovered": 31,
+              "values": 32,
+              "words": 846
+            },
+            "legal_insurance_government": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 27,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 10,
+              "recovered": 48,
+              "values": 50,
+              "words": 1137
+            },
+            "retail_logistics_order": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 69,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 16,
+              "recovered": 58,
+              "values": 69,
+              "words": 1948
+            },
+            "technical_it_dev": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 56,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 56,
+              "values": 66,
+              "words": 1904
+            }
+          },
+          "values": 440,
+          "words": 11072
+        },
+        "no_history": {
+          "changed": 18,
+          "complete": 55,
+          "delta_errors": -7,
+          "delta_values": 2,
+          "errors": 341,
+          "folds": [
+            {
+              "changed": 9,
+              "delta_errors": -5,
+              "delta_values": 1,
+              "errors": 124,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 37,
+              "recovered": 172,
+              "values": 190,
+              "words": 4669
+            },
+            {
+              "changed": 5,
+              "delta_errors": -3,
+              "delta_values": 1,
+              "errors": 132,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 31,
+              "recovered": 129,
+              "values": 144,
+              "words": 3691
+            },
+            {
+              "changed": 4,
+              "delta_errors": 1,
+              "delta_values": 0,
+              "errors": 85,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 23,
+              "recovered": 94,
+              "values": 106,
+              "words": 2712
+            }
+          ],
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            -1.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "passed": false,
+          "percent": 3.08,
+          "recordings": 91,
+          "recovered": 395,
+          "sources": {
+            "contact_routing": {
+              "changed": 6,
+              "delta_errors": -1,
+              "delta_values": 0,
+              "errors": 71,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 52,
+              "values": 63,
+              "words": 1693
+            },
+            "dense_mixed_stress": {
+              "changed": 0,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 27,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 53,
+              "values": 54,
+              "words": 1053
+            },
+            "education_workplace": {
+              "changed": 1,
+              "delta_errors": -1,
+              "delta_values": 0,
+              "errors": 34,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 7,
+              "recovered": 30,
+              "values": 33,
+              "words": 793
+            },
+            "finance_billing": {
+              "changed": 3,
+              "delta_errors": -2,
+              "delta_values": 1,
+              "errors": 38,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 15,
+              "recovered": 66,
+              "values": 73,
+              "words": 1698
+            },
+            "healthcare_admin": {
+              "changed": 1,
+              "delta_errors": -1,
+              "delta_values": 1,
+              "errors": 21,
+              "gains": 1,
+              "losses": 0,
+              "recordings": 8,
+              "recovered": 32,
+              "values": 32,
+              "words": 846
+            },
+            "legal_insurance_government": {
+              "changed": 3,
+              "delta_errors": -3,
+              "delta_values": 0,
+              "errors": 24,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 10,
+              "recovered": 48,
+              "values": 50,
+              "words": 1137
+            },
+            "retail_logistics_order": {
+              "changed": 3,
+              "delta_errors": 1,
+              "delta_values": 0,
+              "errors": 70,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 16,
+              "recovered": 58,
+              "values": 69,
+              "words": 1948
+            },
+            "technical_it_dev": {
+              "changed": 1,
+              "delta_errors": 0,
+              "delta_values": 0,
+              "errors": 56,
+              "gains": 0,
+              "losses": 0,
+              "recordings": 14,
+              "recovered": 56,
+              "values": 66,
+              "words": 1904
+            }
+          },
+          "values": 440,
+          "words": 11072
+        }
+      },
+      "history_minus_no_history": {
+        "delta_errors": 1,
+        "delta_values": 0,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          4.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ordered_numeric_sha256": "1e39f862c2a1f063e492108fd8ccdab13d9d2dd6a3e109a3e13c3929288b1d49",
+      "paired_draws": 10000,
+      "seed": 95202,
+      "selected": [
+        "history",
+        "no_history",
+        "no_history"
+      ],
+      "speakers": 26
+    },
+    "freeze": "329506a1cb46c26143d538835018fc13121f88a05ada6f851e2020d7839e068c",
+    "general": {
+      "all_rows": 1880,
+      "arms": {
+        "held": {
+          "changed_vs_matched": 607,
+          "changed_vs_native": 0,
+          "deletions_vs_matched": 4,
+          "delta_points_vs_matched": 0.19911041673344218,
+          "delta_points_vs_native": 0.0,
+          "folds": [
+            {
+              "changed_vs_matched": 194,
+              "delta_errors_vs_matched": 23,
+              "errors": 516,
+              "new_deletions": 0,
+              "rows": 619,
+              "words": 10750
+            },
+            {
+              "changed_vs_matched": 179,
+              "delta_errors_vs_matched": 36,
+              "errors": 592,
+              "new_deletions": 0,
+              "rows": 577,
+              "words": 10053
+            },
+            {
+              "changed_vs_matched": 234,
+              "delta_errors_vs_matched": 8,
+              "errors": 655,
+              "new_deletions": 0,
+              "rows": 684,
+              "words": 11697
+            }
+          ],
+          "macro_points": 5.553774429245823,
+          "natural_edits_added": 116,
+          "natural_edits_saved": 58,
+          "natural_improved": 54,
+          "natural_worse": 93,
+          "new_deletions": 0,
+          "paired_vs_matched": {
+            "ci95": [
+              0.06,
+              0.32
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.064
+          },
+          "paired_vs_native": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.0
+          },
+          "rows_with_new_deletions": 0,
+          "sources": {
+            "ami": {
+              "changed_vs_matched": 66,
+              "delta_errors_vs_matched": 2,
+              "errors": 117,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.8742655699177435,
+              "words": 1702
+            },
+            "common-voice": {
+              "changed_vs_matched": 40,
+              "delta_errors_vs_matched": 12,
+              "errors": 131,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.971793507184673,
+              "words": 1879
+            },
+            "earnings22": {
+              "changed_vs_matched": 60,
+              "delta_errors_vs_matched": 5,
+              "errors": 301,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 8.868591632292281,
+              "words": 3394
+            },
+            "fleurs": {
+              "changed_vs_matched": 78,
+              "delta_errors_vs_matched": 13,
+              "errors": 200,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 4.420866489832007,
+              "words": 4524
+            },
+            "gigaspeech": {
+              "changed_vs_matched": 57,
+              "delta_errors_vs_matched": 2,
+              "errors": 440,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 10.365135453474677,
+              "words": 4245
+            },
+            "jargon-tts": {
+              "changed_vs_matched": 7,
+              "delta_errors_vs_matched": 9,
+              "errors": 45,
+              "new_deletions": 0,
+              "rows": 80,
+              "uwer_points": 8.653846153846153,
+              "words": 520
+            },
+            "ls-clean": {
+              "changed_vs_matched": 93,
+              "delta_errors_vs_matched": 6,
+              "errors": 34,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 0.9122618728199624,
+              "words": 3727
+            },
+            "ls-other": {
+              "changed_vs_matched": 75,
+              "delta_errors_vs_matched": 1,
+              "errors": 83,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.581648522550544,
+              "words": 3215
+            },
+            "spgispeech": {
+              "changed_vs_matched": 61,
+              "delta_errors_vs_matched": 11,
+              "errors": 146,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 3.0159058045858296,
+              "words": 4841
+            },
+            "voxpopuli": {
+              "changed_vs_matched": 70,
+              "delta_errors_vs_matched": 6,
+              "errors": 266,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 5.973501010554682,
+              "words": 4453
+            }
+          }
+        },
+        "history": {
+          "changed_vs_matched": 72,
+          "changed_vs_native": 605,
+          "deletions_vs_matched": 0,
+          "delta_points_vs_matched": 0.014537135762377437,
+          "delta_points_vs_native": -0.18457328097106473,
+          "folds": [
+            {
+              "changed_vs_matched": 25,
+              "delta_errors_vs_matched": 0,
+              "errors": 493,
+              "new_deletions": 1,
+              "rows": 619,
+              "words": 10750
+            },
+            {
+              "changed_vs_matched": 23,
+              "delta_errors_vs_matched": 8,
+              "errors": 564,
+              "new_deletions": 3,
+              "rows": 577,
+              "words": 10053
+            },
+            {
+              "changed_vs_matched": 24,
+              "delta_errors_vs_matched": -1,
+              "errors": 646,
+              "new_deletions": 0,
+              "rows": 684,
+              "words": 11697
+            }
+          ],
+          "macro_points": 5.369201148274757,
+          "natural_edits_added": 21,
+          "natural_edits_saved": 14,
+          "natural_improved": 13,
+          "natural_worse": 18,
+          "new_deletions": 4,
+          "paired_vs_matched": {
+            "ci95": [
+              -0.06,
+              0.07
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.033
+          },
+          "paired_vs_native": {
+            "ci95": [
+              -0.29,
+              -0.07
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.054
+          },
+          "rows_with_new_deletions": 4,
+          "sources": {
+            "ami": {
+              "changed_vs_matched": 8,
+              "delta_errors_vs_matched": -2,
+              "errors": 113,
+              "new_deletions": 2,
+              "rows": 200,
+              "uwer_points": 6.63924794359577,
+              "words": 1702
+            },
+            "common-voice": {
+              "changed_vs_matched": 12,
+              "delta_errors_vs_matched": 0,
+              "errors": 119,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.333155934007451,
+              "words": 1879
+            },
+            "earnings22": {
+              "changed_vs_matched": 9,
+              "delta_errors_vs_matched": 2,
+              "errors": 298,
+              "new_deletions": 1,
+              "rows": 200,
+              "uwer_points": 8.780200353565116,
+              "words": 3394
+            },
+            "fleurs": {
+              "changed_vs_matched": 11,
+              "delta_errors_vs_matched": 0,
+              "errors": 187,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 4.1335101679929265,
+              "words": 4524
+            },
+            "gigaspeech": {
+              "changed_vs_matched": 4,
+              "delta_errors_vs_matched": 0,
+              "errors": 438,
+              "new_deletions": 1,
+              "rows": 200,
+              "uwer_points": 10.318021201413428,
+              "words": 4245
+            },
+            "jargon-tts": {
+              "changed_vs_matched": 3,
+              "delta_errors_vs_matched": 0,
+              "errors": 36,
+              "new_deletions": 0,
+              "rows": 80,
+              "uwer_points": 6.923076923076923,
+              "words": 520
+            },
+            "ls-clean": {
+              "changed_vs_matched": 3,
+              "delta_errors_vs_matched": 3,
+              "errors": 31,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 0.8317681781593775,
+              "words": 3727
+            },
+            "ls-other": {
+              "changed_vs_matched": 8,
+              "delta_errors_vs_matched": 2,
+              "errors": 84,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.6127527216174182,
+              "words": 3215
+            },
+            "spgispeech": {
+              "changed_vs_matched": 3,
+              "delta_errors_vs_matched": -1,
+              "errors": 134,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.768023135715761,
+              "words": 4841
+            },
+            "voxpopuli": {
+              "changed_vs_matched": 11,
+              "delta_errors_vs_matched": 3,
+              "errors": 263,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 5.906130698405569,
+              "words": 4453
+            }
+          }
+        },
+        "matched": {
+          "changed_vs_matched": 0,
+          "changed_vs_native": 607,
+          "deletions_vs_matched": 0,
+          "delta_points_vs_matched": 0.0,
+          "delta_points_vs_native": -0.19911041673344218,
+          "folds": [
+            {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 493,
+              "new_deletions": 1,
+              "rows": 619,
+              "words": 10750
+            },
+            {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 556,
+              "new_deletions": 3,
+              "rows": 577,
+              "words": 10053
+            },
+            {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 647,
+              "new_deletions": 2,
+              "rows": 684,
+              "words": 11697
+            }
+          ],
+          "macro_points": 5.35466401251238,
+          "natural_edits_added": 0,
+          "natural_edits_saved": 0,
+          "natural_improved": 0,
+          "natural_worse": 0,
+          "new_deletions": 6,
+          "paired_vs_matched": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.0
+          },
+          "paired_vs_native": {
+            "ci95": [
+              -0.32,
+              -0.06
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.064
+          },
+          "rows_with_new_deletions": 6,
+          "sources": {
+            "ami": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 115,
+              "new_deletions": 2,
+              "rows": 200,
+              "uwer_points": 6.756756756756757,
+              "words": 1702
+            },
+            "common-voice": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 119,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.333155934007451,
+              "words": 1879
+            },
+            "earnings22": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 296,
+              "new_deletions": 2,
+              "rows": 200,
+              "uwer_points": 8.721272834413671,
+              "words": 3394
+            },
+            "fleurs": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 187,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 4.1335101679929265,
+              "words": 4524
+            },
+            "gigaspeech": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 438,
+              "new_deletions": 1,
+              "rows": 200,
+              "uwer_points": 10.318021201413428,
+              "words": 4245
+            },
+            "jargon-tts": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 36,
+              "new_deletions": 0,
+              "rows": 80,
+              "uwer_points": 6.923076923076923,
+              "words": 520
+            },
+            "ls-clean": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 28,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 0.7512744834987926,
+              "words": 3727
+            },
+            "ls-other": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 82,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.5505443234836704,
+              "words": 3215
+            },
+            "spgispeech": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 135,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.788680024788267,
+              "words": 4841
+            },
+            "voxpopuli": {
+              "changed_vs_matched": 0,
+              "delta_errors_vs_matched": 0,
+              "errors": 260,
+              "new_deletions": 1,
+              "rows": 200,
+              "uwer_points": 5.838760386256456,
+              "words": 4453
+            }
+          }
+        },
+        "native": {
+          "changed_vs_matched": 607,
+          "changed_vs_native": 0,
+          "deletions_vs_matched": 4,
+          "delta_points_vs_matched": 0.19911041673344218,
+          "delta_points_vs_native": 0.0,
+          "folds": [
+            {
+              "changed_vs_matched": 194,
+              "delta_errors_vs_matched": 23,
+              "errors": 516,
+              "new_deletions": 0,
+              "rows": 619,
+              "words": 10750
+            },
+            {
+              "changed_vs_matched": 179,
+              "delta_errors_vs_matched": 36,
+              "errors": 592,
+              "new_deletions": 0,
+              "rows": 577,
+              "words": 10053
+            },
+            {
+              "changed_vs_matched": 234,
+              "delta_errors_vs_matched": 8,
+              "errors": 655,
+              "new_deletions": 0,
+              "rows": 684,
+              "words": 11697
+            }
+          ],
+          "macro_points": 5.553774429245823,
+          "natural_edits_added": 116,
+          "natural_edits_saved": 58,
+          "natural_improved": 54,
+          "natural_worse": 93,
+          "new_deletions": 0,
+          "paired_vs_matched": {
+            "ci95": [
+              0.06,
+              0.32
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.064
+          },
+          "paired_vs_native": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.0
+          },
+          "rows_with_new_deletions": 0,
+          "sources": {
+            "ami": {
+              "changed_vs_matched": 66,
+              "delta_errors_vs_matched": 2,
+              "errors": 117,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.8742655699177435,
+              "words": 1702
+            },
+            "common-voice": {
+              "changed_vs_matched": 40,
+              "delta_errors_vs_matched": 12,
+              "errors": 131,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.971793507184673,
+              "words": 1879
+            },
+            "earnings22": {
+              "changed_vs_matched": 60,
+              "delta_errors_vs_matched": 5,
+              "errors": 301,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 8.868591632292281,
+              "words": 3394
+            },
+            "fleurs": {
+              "changed_vs_matched": 78,
+              "delta_errors_vs_matched": 13,
+              "errors": 200,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 4.420866489832007,
+              "words": 4524
+            },
+            "gigaspeech": {
+              "changed_vs_matched": 57,
+              "delta_errors_vs_matched": 2,
+              "errors": 440,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 10.365135453474677,
+              "words": 4245
+            },
+            "jargon-tts": {
+              "changed_vs_matched": 7,
+              "delta_errors_vs_matched": 9,
+              "errors": 45,
+              "new_deletions": 0,
+              "rows": 80,
+              "uwer_points": 8.653846153846153,
+              "words": 520
+            },
+            "ls-clean": {
+              "changed_vs_matched": 93,
+              "delta_errors_vs_matched": 6,
+              "errors": 34,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 0.9122618728199624,
+              "words": 3727
+            },
+            "ls-other": {
+              "changed_vs_matched": 75,
+              "delta_errors_vs_matched": 1,
+              "errors": 83,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.581648522550544,
+              "words": 3215
+            },
+            "spgispeech": {
+              "changed_vs_matched": 61,
+              "delta_errors_vs_matched": 11,
+              "errors": 146,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 3.0159058045858296,
+              "words": 4841
+            },
+            "voxpopuli": {
+              "changed_vs_matched": 70,
+              "delta_errors_vs_matched": 6,
+              "errors": 266,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 5.973501010554682,
+              "words": 4453
+            }
+          }
+        },
+        "no_history": {
+          "changed_vs_matched": 77,
+          "changed_vs_native": 603,
+          "deletions_vs_matched": 0,
+          "delta_points_vs_matched": 0.009808981467763848,
+          "delta_points_vs_native": -0.18930143526567833,
+          "folds": [
+            {
+              "changed_vs_matched": 24,
+              "delta_errors_vs_matched": 0,
+              "errors": 493,
+              "new_deletions": 1,
+              "rows": 619,
+              "words": 10750
+            },
+            {
+              "changed_vs_matched": 25,
+              "delta_errors_vs_matched": 2,
+              "errors": 558,
+              "new_deletions": 3,
+              "rows": 577,
+              "words": 10053
+            },
+            {
+              "changed_vs_matched": 28,
+              "delta_errors_vs_matched": 2,
+              "errors": 649,
+              "new_deletions": 0,
+              "rows": 684,
+              "words": 11697
+            }
+          ],
+          "macro_points": 5.364472993980144,
+          "natural_edits_added": 21,
+          "natural_edits_saved": 16,
+          "natural_improved": 15,
+          "natural_worse": 19,
+          "new_deletions": 4,
+          "paired_vs_matched": {
+            "ci95": [
+              -0.06,
+              0.07
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.034
+          },
+          "paired_vs_native": {
+            "ci95": [
+              -0.29,
+              -0.08
+            ],
+            "clusters": 895,
+            "draws": 4000,
+            "seed": 20261218,
+            "standard_error": 0.054
+          },
+          "rows_with_new_deletions": 4,
+          "sources": {
+            "ami": {
+              "changed_vs_matched": 8,
+              "delta_errors_vs_matched": -2,
+              "errors": 113,
+              "new_deletions": 2,
+              "rows": 200,
+              "uwer_points": 6.63924794359577,
+              "words": 1702
+            },
+            "common-voice": {
+              "changed_vs_matched": 9,
+              "delta_errors_vs_matched": 0,
+              "errors": 119,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 6.333155934007451,
+              "words": 1879
+            },
+            "earnings22": {
+              "changed_vs_matched": 11,
+              "delta_errors_vs_matched": 3,
+              "errors": 299,
+              "new_deletions": 1,
+              "rows": 200,
+              "uwer_points": 8.809664113140837,
+              "words": 3394
+            },
+            "fleurs": {
+              "changed_vs_matched": 11,
+              "delta_errors_vs_matched": 0,
+              "errors": 187,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 4.1335101679929265,
+              "words": 4524
+            },
+            "gigaspeech": {
+              "changed_vs_matched": 7,
+              "delta_errors_vs_matched": 2,
+              "errors": 440,
+              "new_deletions": 1,
+              "rows": 200,
+              "uwer_points": 10.365135453474677,
+              "words": 4245
+            },
+            "jargon-tts": {
+              "changed_vs_matched": 4,
+              "delta_errors_vs_matched": -1,
+              "errors": 35,
+              "new_deletions": 0,
+              "rows": 80,
+              "uwer_points": 6.730769230769231,
+              "words": 520
+            },
+            "ls-clean": {
+              "changed_vs_matched": 3,
+              "delta_errors_vs_matched": 3,
+              "errors": 31,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 0.8317681781593775,
+              "words": 3727
+            },
+            "ls-other": {
+              "changed_vs_matched": 7,
+              "delta_errors_vs_matched": 1,
+              "errors": 83,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.581648522550544,
+              "words": 3215
+            },
+            "spgispeech": {
+              "changed_vs_matched": 4,
+              "delta_errors_vs_matched": -2,
+              "errors": 133,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 2.7473662466432556,
+              "words": 4841
+            },
+            "voxpopuli": {
+              "changed_vs_matched": 13,
+              "delta_errors_vs_matched": 0,
+              "errors": 260,
+              "new_deletions": 0,
+              "rows": 200,
+              "uwer_points": 5.838760386256456,
+              "words": 4453
+            }
+          }
+        }
+      },
+      "float_anchor": 5.364266044124863,
+      "history_minus_no_history": {
+        "delta_points": 0.004728154294613586,
+        "paired": {
+          "ci95": [
+            -0.02,
+            0.03
+          ],
+          "clusters": 895,
+          "draws": 4000,
+          "seed": 20261218,
+          "standard_error": 0.012
+        }
+      },
+      "natural_rows": 1800,
+      "ordered_numeric_sha256": "41f87d35b5f2d30c33e9855de3f8d9decae8045d2aa79395e3d722875dac84ff",
+      "selected": [
+        "native",
+        "native",
+        "native"
+      ]
+    },
+    "infeasible_winners": {
+      "dev": {},
+      "general": {}
+    },
+    "measures": "efc2f1d0f1d517da9218f3ab7f5d4608b687e9815fe989221724812bf92b6356",
+    "search": "2ed3d8823b0efe68de338c0437e74714b574b80d68317f74870f98ff175b3489"
+  },
+  "measures": {
+    "checker": "ba16752a3aeac9cdf6ff1ee8161cf04d111cda0bec2dfce5d1f53aec48217666",
+    "freeze": "329506a1cb46c26143d538835018fc13121f88a05ada6f851e2020d7839e068c",
+    "score": "d3522d6560806f94fd66b66c3d04ec1d41cad72107136a0e78d4909c181a9c68"
+  },
+  "freeze": {
+    "arms": [
+      "matched",
+      "history",
+      "no_history"
+    ],
+    "cpu_workers": 6,
+    "dummy": {
+      "counts": {
+        "adjacent_equal": 2538,
+        "impossible": 6552,
+        "next_checks": 9810,
+        "prefixes": 3270,
+        "tick_paths": 10920,
+        "tokenization_checks": 17412
+      },
+      "dummy_archive_error": 1.1437143854209353e-05,
+      "dummy_direct_error": 0.0,
+      "max_probability_error": 4.218847493575595e-15
+    },
+    "inputs": {
+      "cohorts": {
+        "dev": {
+          "folders": {
+            "ctc": "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+            "monotone": "84cd9ce48e29cc75792fcdd0fcc9c3b4ae9ecde621e8ea3887a05fc6c37fff09",
+            "stock": "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+          },
+          "locations": {
+            "ctc": ".build/agentbench/w7/lattice/mean-x1k8bcdw90-dev",
+            "monotone": ".build/agentbench/w11/monotone/dev",
+            "stock": ".build/agentbench/w7/lattice/stock-cuda-dev"
+          },
+          "order": "f160cbc4f12b9a5abefe672d66b6db73130a46ed2923c2b1b8250869deac209a",
+          "rows": 91
+        },
+        "general": {
+          "folders": {
+            "ctc": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+            "monotone": "53715ee98e3d2bf7689a462697e4cd3908bdf87c819a7ae6ccaaef2d00c470de"
+          },
+          "locations": {
+            "ctc": ".build/agentbench/cross-heads/native-ctc/B-general",
+            "monotone": ".build/agentbench/w11/monotone/general"
+          },
+          "order": "c032e9aac287e582ab06c639379602f26f18d98911c03d53958bf1c5d0de8c3f",
+          "rows": 1880
+        }
+      },
+      "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+      "sha256": {
+        ".build/agentbench/cross-heads/weak/stock-cuda.general.jsonl": "190312413a6ac5ae14b58f6dc36fb23e519dddc5821c5491ad4701a58c3519ba",
+        ".build/agentbench/w10/native/B/general.empty.jsonl": "ef7217b08392fd7b52438b6fac937f2c13cdd81d05eeb830bf477ee1e5535b65",
+        ".build/agentbench/w10/native/B/general.seed.jsonl": "575b6ea43e2d992e3304d5757dcf1d64df87b7c10a6606f3b22c058111972d6c",
+        ".build/agentbench/w10/native/B/general.timed.jsonl": "e41c2ba42d4c98ee54664a92aa2a068e8a2dfa5ad8ae0f48abcb4e3b9dd039e1",
+        ".build/agentbench/w11/alternatives.jsonl": "2ebd77228777bbd1761b5be7e2352a7907d8444ac6d6095a4ee3a53689e1e4f0",
+        ".build/agentbench/w11/fast/comparison.json": "bf068aaa674a0c3f34efb29f1587b9a1b99b2249722514853c305056fd13c6ce",
+        ".build/agentbench/w11/fast/prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+        ".build/agentbench/w11/monotone/dev.json": "2e4e60f83ad7305d4d9c99fecc9754d84b9980f6c8b4ad473daa071b23a6300a",
+        ".build/agentbench/w11/monotone/epoch-8.safetensors": "c2f4a69a5e867614fc14bf5a887c1d813518e278e29cadca6f32bdc80dd79652",
+        ".build/agentbench/w11/monotone/fit.json": "753fccbfe8b21017f861eec4657d1c1fc7599012808b61a124d2be0c79301fdf",
+        ".build/agentbench/w11/monotone/general.json": "4d3baa45d6d12ab4f635d9186d9f79805a4b2f9c993d7c6b3c89c7d19ab05cbb",
+        ".build/agentbench/w11/natural-options.jsonl": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+        ".build/agentbench/w11/pieces.model": "370ea7af33263238ed56441f3f2043ce6c6eb9fb10719b719154a38a0c74500f",
+        ".build/agentbench/w11/tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+        ".build/agentbench/w11/tools/digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+        ".build/agentbench/w11/tools/focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+        ".build/agentbench/w11/tools/histprefix_mass.py": "709b0ff5b75d9427a77c6a56ec4cfc2f62a0ad8c13a9c258834146e1a439be56",
+        ".build/agentbench/w11/tools/histprefix_run.sh": "40eaf9ddbdd2a0bb3d8ae690b714fffc7380d9d9f55404fec25251d560b29bca",
+        ".build/agentbench/w11/tools/histprefix_search.py": "f111e551a96ac339a130731a7c9589279e9936ffe1a01b8b38d73a0c674b3b17",
+        ".build/agentbench/w11/tools/monotone.cpp": "682179e77aeeffcf84f8f3a9b98e1fc438981c18479d6c285baa2535cda06c4b",
+        ".build/agentbench/w11/tools/monotone.dylib": "75bd41e542c5dd2cb32248e60f823a0faa308be239800d3854e1e11349893b0e",
+        ".build/agentbench/w11/tools/natural.py": "c4f924c1f07fe0117e86011899b1a9ec9f1757275e344763275d74190d0a8365",
+        ".build/agentbench/w11/tools/open_score.py": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7",
+        ".build/agentbench/w11/tools/pieces.py": "6bd3b4b2f06be3edc87e455493640d6baf745ab4f994f99f831e23b15f38c29a",
+        ".build/agentbench/w11/tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+        ".build/agentbench/w11/tools/speller.py": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+        ".build/agentbench/w11/tools/transcore.py": "6d43607ec8a00bb993b5cd7b16bccab91a29ae76091d06e00c50964c8f80d0c2",
+        ".build/agentbench/w11/tools/transduce.py": "2c89c3c873801198a61d371b84c5e32c780cf1ad688cc543de48aab429af1989",
+        ".build/agentbench/w7/runs/stock-cuda/general.jsonl": "b6282ba865ba44f8cccba5338d3c50be8abe878ffbfff47671646322675cc5ec",
+        "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+        "bench/agentbench/factory.json": "304c083ce7826f7612893695d558571f8efd869dbe7f1330d365470139bff813",
+        "bench/agentbench/fast_beam.cpp": "de0373ad2da34b09312bd3177e0c3926d0f41f6a31b01f08f5637845c16e5de3",
+        "bench/agentbench/fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+        "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+        "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+        "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+        "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+        "bench/agentbench/wave6.py": "cdc7209b889204101bc4c906f3649d54d4e6e512946583a80384916f419b556f",
+        "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+        "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+        "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36",
+        "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+        "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+        "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+        "benchmarks/data/agentbench/vcb300/dev.jsonl": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "benchmarks/data/asr-screen-20261212/speech.manifest.jsonl": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+      },
+      "versions": {
+        "numpy": "2.5.1",
+        "rapidfuzz": "3.14.5",
+        "safetensors": "0.8.0",
+        "sentencepiece": "0.2.1",
+        "torch": "2.11.0",
+        "whisper-normalizer": "0.1.12"
+      }
+    },
+    "per_process_rss_limit": 1650000000,
+    "protocol": "Open-only CPU study. No adaptation, reference-derived context, rendering, post-hoc guards or new sources.\nBaseline first: preserve CTC traversal, frame offer -12 (best always), beam 16, routes LM and spelling.\nDev: frozen four-run mean + .15 * clip(stock - mean,-4,4), stable sort; .3/1/1.5 with spelling.\nGeneral: frozen native Q8 frames .2/0/1, no spelling; native greedy is the independent safety anchor.\nPrimary: epoch-eight monotone LabelHistory with the previous four labels (zero padded), re-normalized over\nall 511 nonblank classes per tick, unchanged blank, all increasing timings including adjacent equal labels.\nExactly .05 * (log joint prefix mass + .5 * emitted pieces) at [a-z0-9]+ closure BEFORE each beam cut;\nfinish remaining word and charge exact stop at EOS. Matched ablation: same readout, tilt disabled, same scale.\nFramewise fp16 renormalization is common to all complete targets; compare full likelihoods with this offset\nrestored against transcore.likelihoods on every feasible unique winner in BOTH modes. No second-pass decision.\nInfeasible (>T) prefix or EOS gets -infinity. If all live terminals impossible, retain matched control for that\narm and count uncovered. Any infeasible winner (including control) blocks advancement in that cohort. Never\nomit rows. Unknown pieces, nonfinite valid scores, control drift, parity failures or tokenization mismatch abort.\nAll EOS calls verify against speller.letters of the entire decoded token path; repeat for selected winners.\nCheck fast vs Python token-for-token on first three in each manifest plus every 233rd zero-based general row.\nNo tuning: fixed arms matched/history/no_history in this order; original dev speaker rotations via digit_score\n(error + 3*missed on two folds; stable ties) and paired speaker bootstrap. Dev requires >=397/440 at <=352\nleaderboard edits, >=2 folds with positive value net, none negative, both fixed and rotated. General raw\nrotations: native first, then matched/history/no_history; hash preserve:cluster mod 3, train on other two folds,\nzero new spans vs native across ALL rows, then lowest nine-source macro, fewer changed rows, stable order.\nRequire <=5.25 percent macro excluding jargon-tts, zero new reference spans on all 1880 vs native, fixed AND\nrotated. Use general_errors.interval for paired cluster 95% CIs and report each source. Thresholds on primary,\nablation separately diagnostic; either cohort is a development signal only. Never qualification or speed evidence.\n",
+    "tolerances": {
+      "aggregate_abs": 1e-08,
+      "archive_nats_abs": 0.01,
+      "prefix_nats_abs": 1e-08,
+      "probability_abs": 1e-10
+    }
+  },
+  "proof": {
+    "aggregate": "58f75d099d61cc50d83baf2d7723f855952517dc7fbeb68927aa461f919a4607",
+    "checks": {
+      "dev": {
+        "infeasible_boundaries_from_search": 0,
+        "infeasible_terminals_from_search": 0,
+        "infeasible_winners": {},
+        "numeric_paths_sha256": "003dc2b9a455089063f428dd29812600f1b779c5287070e9f4a1d0840c71f428",
+        "ordered_metric_sha256": "1e39f862c2a1f063e492108fd8ccdab13d9d2dd6a3e109a3e13c3929288b1d49",
+        "python_token_parity_from_search": 9,
+        "rechecked_archive_winners": 91,
+        "rows": 91,
+        "verified_eos_from_search": 2912
+      },
+      "general": {
+        "infeasible_boundaries_from_search": 0,
+        "infeasible_terminals_from_search": 0,
+        "infeasible_winners": {},
+        "numeric_paths_sha256": "83aba30549a2ddbe077ba78c86d79d5c38d121513c0517a764115d23d8d392cf",
+        "ordered_metric_sha256": "41f87d35b5f2d30c33e9855de3f8d9decae8045d2aa79395e3d722875dac84ff",
+        "python_token_parity_from_search": 33,
+        "rechecked_archive_winners": 1880,
+        "rows": 1880,
+        "verified_eos_from_search": 60160
+      }
+    },
+    "decision": {
+      "ablation_diagnostic": {
+        "developer_fixed_and_held": false,
+        "development_signal": false,
+        "general_fixed_and_held": false
+      },
+      "primary": {
+        "developer_fixed_and_held": false,
+        "development_signal": false,
+        "general_fixed_and_held": false
+      },
+      "qualification": false
+    },
+    "dummy": {
+      "counts": {
+        "adjacent_equal": 2538,
+        "impossible": 6552,
+        "next_checks": 9810,
+        "prefixes": 3270,
+        "tick_paths": 10920,
+        "tokenization_checks": 17412
+      },
+      "dummy_archive_error": 1.1437143854209353e-05,
+      "dummy_direct_error": 0.0,
+      "max_probability_error": 4.218847493575595e-15
+    },
+    "frozen": {
+      "checker": "ba16752a3aeac9cdf6ff1ee8161cf04d111cda0bec2dfce5d1f53aec48217666",
+      "freeze": "329506a1cb46c26143d538835018fc13121f88a05ada6f851e2020d7839e068c",
+      "score": "d3522d6560806f94fd66b66c3d04ec1d41cad72107136a0e78d4909c181a9c68"
+    },
+    "measurement_freeze": "efc2f1d0f1d517da9218f3ab7f5d4608b687e9815fe989221724812bf92b6356",
+    "search": "2ed3d8823b0efe68de338c0437e74714b574b80d68317f74870f98ff175b3489",
+    "search_peak_rss_sum_bound": 9278160896,
+    "time_major": {
+      "dev": {
+        "absolute_tolerance_nats": 0.01,
+        "full_likelihoods_sha256": "3da62bf9a06f52182830d43712cbc747b153ca375733b5c1f4f426e8d14d7e92",
+        "independent_time_major_scores": 234,
+        "max_time_major_error_nats": 7.3228667076818965e-06
+      },
+      "general": {
+        "absolute_tolerance_nats": 0.01,
+        "full_likelihoods_sha256": "cc709e040547c2681e7ac739a84b08f5e7f9d6bad4ed5a4e0b99f928107eeac6",
+        "independent_time_major_scores": 3940,
+        "max_time_major_error_nats": 7.469125549164346e-06
+      }
+    }
+  },
+  "decision": "Reject. Both new searches gained two developer values, lost none and reached 395 of 440 values. The previous-label contribution itself did not improve coverage. Disabling it removed one more word error. The fixed primary and the no-history ablation each introduced four new general deletion spans against native. The general rotations used native output throughout. Neither fixed nor rotated recognition passed the corresponding screen."
+}
