@@ -1210,6 +1210,22 @@ The separate complete-task comparison retains 273 groups and
 1,365 recordings. Give recognition only `w11/spoken-tasks/speech.jsonl`.
 Keep `evaluation.jsonl` for scoring. Never train on this source.
 
+Use the two [top-24 lattice directories](#w6-verbatim-recognizer)
+from stock Granite and the four-run mean, and the
+[sparse routes model](#w11-compact-language-scores):
+
+```sh
+ab desktop_decode "$STOCK" "$MEAN" "$ROUTES" "$PREDICTIONS"
+ab desktop_score "$PREDICTIONS" "$OUTPUT"
+```
+
+The switch uses the stock greedy text for both decisions.
+The scorer checks a task’s numbers, initialisms, mixed-case
+names and dotted words in order. Each detail needs a separate
+match. Intervals resample tasks, not speakers or individual
+recordings. The [results](#agentbench-w11-retaining-computer-task-details--2026-12-21)
+include both raw and W5-rendered readings.
+
 ### W11: acoustic word counts
 
 `word_tail.py` replays the ordinary routes beam on the original Granite
@@ -6613,3 +6629,24 @@ The original written task can differ from the spoken script.
 Agreement with it measures retention of requested words, not
 verbatim accuracy or completion of the task. Do not execute
 tasks or use the instructions as recognition hints.
+
+## AgentBench W11: retaining computer task details — 2026-12-21
+
+**The switch lost 44 complete sets of details and restored
+11 before rendering.** The [comparison](../benchmarks/results/20261221-agentbench-w11-desktop-transfer.json)
+kept [273 tasks with five intact recordings each](#w11-five-recordings-per-computer-task).
+Of those, 162 tasks had identifiable details, for 810
+opportunities to retain the complete ordered list.
+
+| Raw reading | Edits vs written task / 38,100 | Exact readings / 1,365 | All details / 810 | All details on five takes / 162 |
+|---|---:|---:|---:|---:|
+| Stock greedy | 7,046 | 447 | 468 | 51 |
+| Stock with language scores | 6,940 | 457 | 471 | 55 |
+| Specialist with language scores | 8,549 | 361 | 308 | 36 |
+| Switch with language scores | 7,974 | 451 | 435 | 53 |
+
+After W5 rendering, the switch saved 58 edits against stock
+greedy but introduced nine multiword deletion spans and 23
+new number mismatches. Reject the switch. Written tasks can
+differ from what people said. These counts do not measure
+verbatim WER or successful desktop actions.

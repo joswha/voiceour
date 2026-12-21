@@ -1,0 +1,689 @@
+{
+  "scope": "Separate intact-group evaluation only. The original 290-task plan failed source integrity. This fixed comparison uses 273 complete groups of five, none of the 17 failed groups, no benchmark or speaker conditioning, and no training. Group by task, not take index or inferred speaker. Disagreement with a written OSWorld instruction is not verified transcription WER, official task success, or a result on any of the nine general or eight technical cohorts. Do not select or tune recognizer settings here.",
+  "admission": "22173d49d2ae435fe7c7489adfcb47983980fbc745c59989c1053bf293fa1c67",
+  "protocol": "491df0a8abd907729b165a94a43a3c40d67ebda29bdd65c84de598abe51c29e8",
+  "inference": {
+    "method": "Frozen open task transfer comparison, evaluation only. The original 290-task plan failed source\nintegrity. Require prior admission of every surviving complete group and inclusion of all 1450 exposures\nin the eligibility audit. The predictor receives a waveform, an opaque result key and its audio identity\nonly. No other reading, task text, category, take number, personal metadata or independent tool output.\nCheck every frame against the original per-clip CPU shortlist, including tie order before rounding.\nRun the ordinary and frozen four-run upper branches serially over the same lower states at full precision.\n",
+    "script": "b6638fd5965901731d6c4c7ce8a834aed33e40a3f2a67ca5758499cd182a5245",
+    "wrapper": "fb7f022f2818e7db7d21b1f7721042c77e438b4f5e8a7595a508b3bc64846ca9",
+    "implementation": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "shortlist": "26e82e30775befaed11bbaa43cb4a9385360c0c3eeee70e1f8ca0e149b76e3a0",
+    "admission": "c216be9d14849c6ea9b1499d685afd7f418e63965f8841bb45512a2c7d81b7c5",
+    "audio_only": "3555077c1aa4f33b14171cd823aea04728d20276916aa3cd4ff6b217ac840c64",
+    "torch": "2.11.0+cu130",
+    "device": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER"
+    },
+    "order": "b7708ccbccc243b68f337948bd6976c4918b1cc7ad205f3a671cb210a758f9aa",
+    "models": {
+      "stock": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+      "mean": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "files": {
+      "stock": {
+        "sha256": "523bcb4b3f3c8cbd2b80c0fdd9e1af33b64a1e79e59299681c1bea4b41192668",
+        "counts": {
+          "rows": 1365,
+          "frames": 229939,
+          "ties": 36,
+          "batches": 211,
+          "columns": 5518536
+        },
+        "bytes": 22085908
+      },
+      "mean": {
+        "sha256": "7491a69dacaff30391bc4391c848e9a70a958a00d58cc661f9967b011783a076",
+        "counts": {
+          "rows": 1365,
+          "frames": 229939,
+          "ties": 29,
+          "batches": 211,
+          "columns": 5518536
+        },
+        "bytes": 22085908
+      }
+    },
+    "stock_assets": {
+      "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+      "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+      "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+      "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+    },
+    "preflight": {
+      "earlier": {
+        "desktop-predict.sh": "fb7f022f2818e7db7d21b1f7721042c77e438b4f5e8a7595a508b3bc64846ca9",
+        "desktop_predict.py": "370c9ecbe04c58f88c89166dd5ab1644cbb029ec398513aa00d0ce637d451547",
+        "spoken-task-recognition-v1.log": "a2f20ee08efdbb2c60c13ac31be2e10b05fe4ad062e28c27f59f00612377715c"
+      },
+      "reason": "The initial assertion wrongly compared the pinned checksum of all stock release hashes to one tensor-file hash. Check both identities in their original forms. No initial recording was processed."
+    },
+    "shared": {
+      "bytes": 947451735,
+      "padded": 231255,
+      "frames": 229939
+    },
+    "peak_cuda_bytes": 2278637568,
+    "samples": 294996415
+  },
+  "search": {
+    "method": "CPU replay of the two frozen top-24 branches. Reconstitute per-input NPZ files for the permanent\nreproducer. Decode with its ordinary Python search, and independently compare every arm with the\ncompiled kernel and dense original language file. Check each specialist emission against direct stock\nlabel lookup. Only opaque names, sizes and scores until the full decision file is locked. No contact,\nother take, task, prompt, source group, screen context or reference at inference time.\n",
+    "script": "233cd3726c1653eb04afd3442199e6b9b7807976292942450084aea549bf09bc",
+    "decoder": "048c78f87b36a9fb3e98ae9d2df619d1fbe5812bf14602790e20a9322e9310e7",
+    "inference": "8f319e92a7bd688c55c2cb6d2a6f3e18c9363560d140ed5686b31fc532238230",
+    "counts": {
+      "readings": 1365,
+      "decisions": 8190,
+      "python_searches": 2730,
+      "compiled_searches": 2730,
+      "frames": 229939,
+      "missing_stock_columns": 1647561,
+      "selected": 229,
+      "contrast_columns": 5518536
+    },
+    "token_paths": "9931530575407c54966d54056deca8917450a55b710f848bcdfa0db381ecb5d1",
+    "arrays": {
+      "stock": "c71464a7102f525ae6810cd0a06188565580ff8d61ff9f3c1d3c1e853a7eabbb",
+      "mean": "c8cce16a5d612b1731a28561864d6f66089e62f19dbf4a8dd99ef4a2c0645f88"
+    },
+    "predictions": "0ed2108d1e0c64ce6f005307bee932e2b0879874e6c53a992cef781ea8dd7811",
+    "pins": {
+      ".build/agentbench/w11/tools/desktop_predict.py": "b6638fd5965901731d6c4c7ce8a834aed33e40a3f2a67ca5758499cd182a5245",
+      ".build/agentbench/w11/tools/desktop-predict.sh": "fb7f022f2818e7db7d21b1f7721042c77e438b4f5e8a7595a508b3bc64846ca9",
+      ".build/agentbench/w11/tools/group_mass_cpu.py": "d35d0ccbd45a6be4ce95484a2feaa12e97ae30a9113c1a9403b1b31f896cb8bf",
+      ".build/agentbench/w11/fast/prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+      "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae"
+    }
+  },
+  "transfer": {
+    "checks": {
+      "edit_reduction": false,
+      "exact_readings": true,
+      "exact_tasks": true,
+      "raw_no_complete_down": false,
+      "raw_no_new_spans": false,
+      "raw_no_numbers_up": false,
+      "raw_no_polarity_up": true,
+      "rendered_no_complete_down": false,
+      "rendered_no_new_spans": false,
+      "rendered_no_numbers_up": false,
+      "rendered_no_polarity_up": true
+    },
+    "detail_tasks": 162,
+    "details": 363,
+    "draws": 10000,
+    "manifest": "666fb30b5ac006f6e662fe9b71151e22972c69680506a005f76fc0562be97327",
+    "passes": false,
+    "predictions": "0ed2108d1e0c64ce6f005307bee932e2b0879874e6c53a992cef781ea8dd7811",
+    "primary": "switch-lm",
+    "renderer": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+    "results": {
+      "raw": {
+        "arms": {
+          "specialist": {
+            "complete_histogram": [
+              83,
+              12,
+              6,
+              12,
+              17,
+              32
+            ],
+            "counts": {
+              "all_five_complete": 32,
+              "all_five_exact": 16,
+              "changed": 994,
+              "complete": 288,
+              "complete_down": 194,
+              "complete_up": 14,
+              "detail_readings": 810,
+              "edits": 8860,
+              "exact": 329,
+              "exact_down": 142,
+              "exact_up": 24,
+              "new_spans": 31,
+              "numbers": 169,
+              "numbers_down": 17,
+              "numbers_up": 50,
+              "polarity": 80,
+              "polarity_down": 1,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 23.254593175853017,
+            "exact_histogram": [
+              163,
+              22,
+              18,
+              25,
+              29,
+              16
+            ]
+          },
+          "specialist-lm": {
+            "complete_histogram": [
+              81,
+              10,
+              5,
+              12,
+              18,
+              36
+            ],
+            "counts": {
+              "all_five_complete": 36,
+              "all_five_exact": 15,
+              "changed": 964,
+              "complete": 308,
+              "complete_down": 170,
+              "complete_up": 10,
+              "detail_readings": 810,
+              "edits": 8549,
+              "exact": 361,
+              "exact_down": 112,
+              "exact_up": 26,
+              "new_spans": 7,
+              "numbers": 164,
+              "numbers_down": 11,
+              "numbers_up": 39,
+              "polarity": 77,
+              "polarity_down": 4,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 22.438320209973753,
+            "exact_histogram": [
+              153,
+              22,
+              19,
+              30,
+              34,
+              15
+            ]
+          },
+          "stock": {
+            "complete_histogram": [
+              40,
+              8,
+              16,
+              15,
+              32,
+              51
+            ],
+            "counts": {
+              "all_five_complete": 51,
+              "all_five_exact": 15,
+              "changed": 0,
+              "complete": 468,
+              "complete_down": 0,
+              "complete_up": 0,
+              "detail_readings": 810,
+              "edits": 7046,
+              "exact": 447,
+              "exact_down": 0,
+              "exact_up": 0,
+              "new_spans": 0,
+              "numbers": 136,
+              "numbers_down": 0,
+              "numbers_up": 0,
+              "polarity": 81,
+              "polarity_down": 0,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 18.493438320209975,
+            "exact_histogram": [
+              127,
+              21,
+              25,
+              39,
+              46,
+              15
+            ]
+          },
+          "stock-lm": {
+            "complete_histogram": [
+              40,
+              10,
+              14,
+              14,
+              29,
+              55
+            ],
+            "counts": {
+              "all_five_complete": 55,
+              "all_five_exact": 19,
+              "changed": 542,
+              "complete": 471,
+              "complete_down": 12,
+              "complete_up": 15,
+              "detail_readings": 810,
+              "edits": 6940,
+              "exact": 457,
+              "exact_down": 7,
+              "exact_up": 17,
+              "new_spans": 7,
+              "numbers": 135,
+              "numbers_down": 7,
+              "numbers_up": 6,
+              "polarity": 79,
+              "polarity_down": 2,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 18.21522309711286,
+            "exact_histogram": [
+              127,
+              20,
+              25,
+              36,
+              46,
+              19
+            ]
+          },
+          "switch": {
+            "complete_histogram": [
+              44,
+              12,
+              15,
+              16,
+              27,
+              48
+            ],
+            "counts": {
+              "all_five_complete": 48,
+              "all_five_exact": 15,
+              "changed": 204,
+              "complete": 438,
+              "complete_down": 34,
+              "complete_up": 4,
+              "detail_readings": 810,
+              "edits": 8082,
+              "exact": 446,
+              "exact_down": 7,
+              "exact_up": 6,
+              "new_spans": 4,
+              "numbers": 153,
+              "numbers_down": 7,
+              "numbers_up": 24,
+              "polarity": 81,
+              "polarity_down": 0,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 21.212598425196852,
+            "exact_histogram": [
+              128,
+              20,
+              25,
+              39,
+              46,
+              15
+            ]
+          },
+          "switch-lm": {
+            "complete_histogram": [
+              46,
+              15,
+              11,
+              15,
+              22,
+              53
+            ],
+            "counts": {
+              "all_five_complete": 53,
+              "all_five_exact": 19,
+              "changed": 594,
+              "complete": 435,
+              "complete_down": 44,
+              "complete_up": 11,
+              "detail_readings": 810,
+              "edits": 7974,
+              "exact": 451,
+              "exact_down": 15,
+              "exact_up": 19,
+              "new_spans": 4,
+              "numbers": 152,
+              "numbers_down": 9,
+              "numbers_up": 25,
+              "polarity": 79,
+              "polarity_down": 2,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 20.929133858267715,
+            "exact_histogram": [
+              128,
+              20,
+              25,
+              38,
+              43,
+              19
+            ]
+          }
+        },
+        "paired95": {
+          "all_five_complete": [
+            -3.0,
+            7.0
+          ],
+          "all_five_exact": [
+            0.0,
+            9.0
+          ],
+          "complete": [
+            -53.0,
+            -15.0
+          ],
+          "edit_points": [
+            1.2391685715081033,
+            3.9241708224172154
+          ],
+          "exact": [
+            -10.0,
+            17.0
+          ]
+        }
+      },
+      "rendered": {
+        "arms": {
+          "specialist": {
+            "complete_histogram": [
+              51,
+              17,
+              15,
+              18,
+              26,
+              35
+            ],
+            "counts": {
+              "all_five_complete": 35,
+              "all_five_exact": 16,
+              "changed": 961,
+              "complete": 380,
+              "complete_down": 153,
+              "complete_up": 35,
+              "detail_readings": 810,
+              "edits": 6686,
+              "exact": 364,
+              "exact_down": 127,
+              "exact_up": 32,
+              "new_spans": 42,
+              "numbers": 161,
+              "numbers_down": 17,
+              "numbers_up": 44,
+              "polarity": 80,
+              "polarity_down": 1,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 17.548556430446194,
+            "exact_histogram": [
+              148,
+              24,
+              25,
+              30,
+              30,
+              16
+            ]
+          },
+          "specialist-lm": {
+            "complete_histogram": [
+              49,
+              11,
+              12,
+              24,
+              24,
+              42
+            ],
+            "counts": {
+              "all_five_complete": 42,
+              "all_five_exact": 15,
+              "changed": 932,
+              "complete": 413,
+              "complete_down": 125,
+              "complete_up": 40,
+              "detail_readings": 810,
+              "edits": 6351,
+              "exact": 400,
+              "exact_down": 93,
+              "exact_up": 34,
+              "new_spans": 18,
+              "numbers": 158,
+              "numbers_down": 11,
+              "numbers_up": 35,
+              "polarity": 77,
+              "polarity_down": 4,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 16.669291338582678,
+            "exact_histogram": [
+              136,
+              24,
+              28,
+              35,
+              35,
+              15
+            ]
+          },
+          "stock": {
+            "complete_histogram": [
+              32,
+              10,
+              15,
+              16,
+              35,
+              54
+            ],
+            "counts": {
+              "all_five_complete": 54,
+              "all_five_exact": 15,
+              "changed": 0,
+              "complete": 498,
+              "complete_down": 0,
+              "complete_up": 0,
+              "detail_readings": 810,
+              "edits": 6048,
+              "exact": 459,
+              "exact_down": 0,
+              "exact_up": 0,
+              "new_spans": 0,
+              "numbers": 134,
+              "numbers_down": 0,
+              "numbers_up": 0,
+              "polarity": 81,
+              "polarity_down": 0,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 15.874015748031496,
+            "exact_histogram": [
+              121,
+              23,
+              27,
+              41,
+              46,
+              15
+            ]
+          },
+          "stock-lm": {
+            "complete_histogram": [
+              31,
+              13,
+              13,
+              15,
+              32,
+              58
+            ],
+            "counts": {
+              "all_five_complete": 58,
+              "all_five_exact": 19,
+              "changed": 542,
+              "complete": 502,
+              "complete_down": 17,
+              "complete_up": 21,
+              "detail_readings": 810,
+              "edits": 5928,
+              "exact": 470,
+              "exact_down": 9,
+              "exact_up": 20,
+              "new_spans": 8,
+              "numbers": 134,
+              "numbers_down": 7,
+              "numbers_up": 7,
+              "polarity": 79,
+              "polarity_down": 2,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 15.559055118110237,
+            "exact_histogram": [
+              119,
+              25,
+              26,
+              38,
+              46,
+              19
+            ]
+          },
+          "switch": {
+            "complete_histogram": [
+              38,
+              9,
+              16,
+              14,
+              33,
+              52
+            ],
+            "counts": {
+              "all_five_complete": 52,
+              "all_five_exact": 15,
+              "changed": 196,
+              "complete": 475,
+              "complete_down": 35,
+              "complete_up": 12,
+              "detail_readings": 810,
+              "edits": 6134,
+              "exact": 458,
+              "exact_down": 10,
+              "exact_up": 9,
+              "new_spans": 10,
+              "numbers": 147,
+              "numbers_down": 8,
+              "numbers_up": 21,
+              "polarity": 81,
+              "polarity_down": 0,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 16.099737532808398,
+            "exact_histogram": [
+              122,
+              22,
+              27,
+              41,
+              46,
+              15
+            ]
+          },
+          "switch-lm": {
+            "complete_histogram": [
+              36,
+              13,
+              11,
+              17,
+              27,
+              58
+            ],
+            "counts": {
+              "all_five_complete": 58,
+              "all_five_exact": 19,
+              "changed": 586,
+              "complete": 484,
+              "complete_down": 43,
+              "complete_up": 29,
+              "detail_readings": 810,
+              "edits": 5990,
+              "exact": 464,
+              "exact_down": 17,
+              "exact_up": 22,
+              "new_spans": 9,
+              "numbers": 147,
+              "numbers_down": 10,
+              "numbers_up": 23,
+              "polarity": 79,
+              "polarity_down": 2,
+              "polarity_up": 0,
+              "readings": 1365,
+              "words": 38100
+            },
+            "edit_percent": 15.721784776902886,
+            "exact_histogram": [
+              122,
+              21,
+              28,
+              40,
+              43,
+              19
+            ]
+          }
+        },
+        "paired95": {
+          "all_five_complete": [
+            -2.0,
+            10.0
+          ],
+          "all_five_exact": [
+            0.0,
+            9.0
+          ],
+          "complete": [
+            -34.0,
+            5.0
+          ],
+          "edit_points": [
+            -0.7129328424350642,
+            0.29683195502667953
+          ],
+          "exact": [
+            -9.0,
+            18.0
+          ]
+        }
+      }
+    },
+    "seed": 20261221,
+    "tasks": 273
+  },
+  "verification": {
+    "counts": {
+      "decisions": 16380,
+      "detail_checks": 10937,
+      "edit_comparisons": 6831,
+      "intervals": 10,
+      "unique_readings": 6831
+    },
+    "decisions": "4250c2858078f90ebe524a862092eca35ded0aa3afb680c7927d7fe9b1ab7480",
+    "method": "Independent outcome replay: manual character scanning for detail extraction, right-to-left matching\nof complete, ordered nonoverlapping detail phrases, unit edit DP, explicit span containment, whole-task\nbootstrap weights. No recognition, speech, exclusion changes, threshold choices or other text sources.\n",
+    "pass": false,
+    "report": "f6f2a00c61af69dad2c2d1b49eda3462dbae77eff06fc4be15734251624a2dc2",
+    "scorer": "8ee92876256f92d457a3c9494d3419a724410b5db871b11718eccfae5a7ebaa2",
+    "script": "f3dc9ff361a908efe1bf6569bf2387339597e1b7f77b86e2c2c71fac40152c26"
+  },
+  "verification_sha256": "3fc541f1fffa4f17d5946ddd91c56393f07ff32a643f42e9bfcf52fe80257d7b",
+  "interpretation": "All six outputs per waveform are raw readings. Rendered variants apply the same unchanged W5 renderer. In each histogram index k is the number of the five takes that recovered every normalized word (exact) or every ordered normalized detail (complete). Complete counts exclude prompts without lexical cues. The _up and _down counts are individual transitions: an increase is an improvement for exact and complete, but a regression for number or polarity mismatches. Task-paired 95% intervals are primary minus stock, in percentage points for edits, otherwise total count differences.",
+  "decision": "Reject the fused switch. It selected the specialist on 229 recordings. On raw readings it introduced 928 extra edits versus stock, recovered all details on 11 previously incomplete readings but lost 44, added 25 number discrepancies and four multiword deletion spans. After W5 rendering it saved 58 edits overall but still lost 43 complete detail sets, added 23 number discrepancies and introduced nine deletion spans. All results are fixed lexical probes, not verified meaning or a device claim."
+}
