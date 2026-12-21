@@ -1,0 +1,577 @@
+{
+  "plan": {
+    "method": "W11 separate open developer diagnostic: can independently predicted time boundaries help choose between\nactual contested ASR spellings? A two-model teacher, not a deployable recognizer or confirmation. No generation,\ntraining, system voice, text generation prompt, project context, reference access before output commitment, new\nrecording or tuning. No variant changes audio. Use the existing four-run mean plus clipped stock 15% raw spelling\nroutes search. Reconstruct the frozen 1,773 regions and 5,889 alternatives from its own 80 ms CTC alignment and\nindependently reproduce every prior context cut, boundary and exact decoded form. Include all 91 recordings.\n\nUse the unmodified OpenAI Whisper large-v3-turbo and the exact 1,773 audio windows in the earlier listening test.\nEach spans an uncertain region plus at least 3.84 s on both sides unless meeting a recording edge. Predict either\nplain text with the standard English no-timestamps setting, or a full timestamped transcript with standard English\ntranscription IDs. One leading space, no other change. Compare one pair of outer timestamps, and separate segments\nfor the left context, disputed part and right context. Score the same strings and BPE IDs in every condition. Each\nnonempty segment starts and ends with a timestamp, so adjacent segments share two successive identical timestamp\nIDs. A missing outer context gives no segment. Distances are ticks of 320 samples, nearest even for terminal PCM\nremainders. The intact timing uses both internal CTC cuts. The negative control moves each internal boundary into\nthe disputed segment by one quarter of its duration, rounded down, never moving a recording endpoint. No timestamps\nare interpreted as speech evidence unless they belong to the forced reading. Include all token probabilities from\nafter the control prefix through EOS, including every timestamp, full 51866-way softmax. Report separately the part\nexcluding the timestamp log probabilities but retaining their conditioning, and the timestamp probabilities alone.\n\nIf a segment is empty, a prefix or BPE boundary cannot be preserved exactly, a reserved token appears, or a target\nexceeds the 448-step limit, do not use that alternative in any changed arm. Abstain for the region if the original\nis unavailable. Record every failure. Require at least 80% of 5889 competitor comparisons, 1500 regions and all\n91 original rows before spending the full inference run. No PCM cropping beyond original windowing. Validate first\nand last and evenly distributed windows, standalone packed signals and single unpadded paths against batched forced\nscores with a float64 vocabulary sum. Require per-token error <.01 nats, absolute sequence error <.05 including\ncontrols. Verify timestamp ordering, correspondence, repeated boundaries, edge and short-segment cases.\n\nAt each region keep the original (score zero) or highest strictly positive option, first for ties. Raw study arms:\nunchanged, original reopened margin only, margin plus .25 times competitor minus incumbent log score clipped to\n[-8,8] for each of plain, outer-only, timed speech contributions (incl EOS, not timestamps), timestamp-only,\ncompressed, and whole anchored sequence (primary). Also time contrast: subtract the compressed advantage from the\nanchored advantage before clipping. Resolve all disjoint choices simultaneously without recomputing context. Freeze\nall nine choices and hashes per row first. Check with an independent reverse splice. Then compute leaderboard WER,\nindividual recovered values, complete requests, standard paired 10000 speaker draws and 3-way held selection by\nedits+3*misses on the other groups, stable first ties. To merit any single-model follow-on require >=399 at <=348\nedits, >=54 complete, two folds better, none worse on fixed primary AND rotation. Require anchored to recover more\nthan both plain and compressed. An oracle among the observed decisions is never a recognition result. No qualification.\n",
+    "script": "42dbfa3d566be4e9f5d13c1105e3fd530eabe86c618000fe36ba26ee481802a4",
+    "source": "9fe2eaa1b3d58af842fb2d6d40a8afdb45af0f268da2c5d414fb13795fb1c82d",
+    "whisper": "674a45a1200fa2760f8c8c8a5b3686297a51c032445810952ef10766b11e3114",
+    "prior_windows": "3e2405a6961db5af2c6ac3b7ca8b2160f68dbebef3a80f32bef379dce9d79d34",
+    "alternative_inputs": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "input_audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+    "timing_edges": 5984,
+    "original": {
+      "rows": 91,
+      "ticks": 74462,
+      "samples": 95354960,
+      "labels": 17982,
+      "regions": 1773,
+      "alternatives": 5889,
+      "distinct": 7640,
+      "crop_samples": 282459400,
+      "inside": 29892,
+      "begins": 171,
+      "ends": 136
+    },
+    "alignment": {
+      "no_left": 27,
+      "no_right": 1,
+      "both_internal": 1745,
+      "exact_end": 1744,
+      "compressed": 1773,
+      "pairable": 5881,
+      "available_regions": 1773,
+      "empty_piece": 8
+    },
+    "arms": [
+      "original",
+      "margin",
+      "plain",
+      "outer",
+      "speech",
+      "time",
+      "compressed",
+      "anchored",
+      "contrast"
+    ],
+    "supply": true,
+    "sha256": "8af834bf5f03a366cbc47d599a3962910ce26b7317df21df9e1052ff1e5dfe55"
+  },
+  "report": {
+    "method": "Frozen open timing decisions. Independent forward and reverse splicing, paired speaker checks,\nretention, actual-output union coverage, and a reference-only lower bound on edits at maximum coverage.\nThe union and minima cannot be used to set a rule. No training or use of closed material.\n",
+    "choices": "c6780e24e3339d3a0a1d57357a8f0af7dfd9cd43bb36cf03d32d5da91ebf1d38",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "scoring": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+    "validation": {
+      "verification": {
+        "original": {
+          "changed": 0,
+          "rows_better": 0,
+          "rows_worse": 0
+        },
+        "margin": {
+          "changed": 2,
+          "rows_better": 0,
+          "rows_worse": 1
+        },
+        "plain": {
+          "changed": 42,
+          "rows_better": 22,
+          "rows_worse": 4
+        },
+        "outer": {
+          "changed": 42,
+          "rows_better": 23,
+          "rows_worse": 4
+        },
+        "speech": {
+          "changed": 43,
+          "rows_better": 22,
+          "rows_worse": 4
+        },
+        "time": {
+          "changed": 13,
+          "rows_better": 2,
+          "rows_worse": 5
+        },
+        "compressed": {
+          "changed": 48,
+          "rows_better": 24,
+          "rows_worse": 5
+        },
+        "anchored": {
+          "changed": 47,
+          "rows_better": 23,
+          "rows_worse": 5
+        },
+        "contrast": {
+          "changed": 12,
+          "rows_better": 4,
+          "rows_worse": 4
+        },
+        "held": {
+          "changed": 41,
+          "rows_better": 21,
+          "rows_worse": 5
+        }
+      },
+      "union_only": 396,
+      "whole_recording_count_upper": 396,
+      "minimum_errors_at_upper": 318,
+      "independent_summaries": 10
+    },
+    "results": {
+      "arms": [
+        {
+          "params": "original",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "margin",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "plain",
+          "errors": 327,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "outer",
+          "errors": 327,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "speech",
+          "errors": 326,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "time",
+          "errors": 351,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "compressed",
+          "errors": 325,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "anchored",
+          "errors": 327,
+          "recovered": 393,
+          "fold_deltas": [
+            1,
+            0,
+            -1
+          ]
+        },
+        {
+          "params": "contrast",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        6,
+        3,
+        2
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 327,
+          "percent": 2.95,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 3,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -31.0,
+            -11.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 327,
+          "percent": 2.95,
+          "recovered": 395,
+          "complete": 56,
+          "gains": 3,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            6.0
+          ],
+          "paired_errors_ci95": [
+            -32.0,
+            -10.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 326,
+          "percent": 2.94,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 3,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -33.0,
+            -11.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 325,
+          "percent": 2.94,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 3,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -34.0,
+            -12.975000000000364
+          ],
+          "passed": false
+        },
+        {
+          "errors": 327,
+          "percent": 2.95,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 2,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            0,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -4.0,
+            4.0
+          ],
+          "paired_errors_ci95": [
+            -31.0,
+            -11.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -5.0,
+            6.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 330,
+        "percent": 2.98,
+        "recovered": 394,
+        "complete": 55,
+        "gains": 3,
+        "losses": 2,
+        "net_by_fold": [
+          1,
+          1,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          5.0
+        ],
+        "paired_errors_ci95": [
+          -28.0,
+          -8.0
+        ],
+        "passed": false
+      }
+    },
+    "tests": {
+      "primary": false,
+      "held": false,
+      "better_than_plain": false,
+      "better_than_compressed": false
+    },
+    "advance": false
+  },
+  "inference": {
+    "method": "Frozen Whisper timestamp experiment. Audited absolute time tokens with no external context. Inference\nuses only the complete audio windows and frozen candidate token sequences. No declared forced text supplied\nby labels; exact tokenizer segmentation and entire utterance identity are independent preconditions.\n",
+    "plan": "de4e4b8083294238be6c4007dbaa85ab4edfea89c482cc541aee430275c0c29d",
+    "input": "2a63fb20f8d80820355994ee8c85fbdf5da02198c79e2aeb55e371df55052f3d",
+    "script": "d53ba0945457dd45d132d32990eb60fcef9650408086c90e6f8444f0859422f8",
+    "scores": "734ba1a99cc9dded6c33413889f284491fed2c9b0c0f129a1d517f1413448193",
+    "checks": {
+      "signal": 16,
+      "paths": 64,
+      "positions": 1828,
+      "time": 220,
+      "padded": 43,
+      "term": 4.144880731971057e-05,
+      "total": 4.503891252660708e-05
+    },
+    "counts": {
+      "paths": 25752,
+      "terms": 767816,
+      "times": 89632,
+      "batches": 380,
+      "windows": 1518
+    },
+    "features": "a9dbbd23aa8f60d6cdd1f96cc38a1a05bea2513ddaeeafae0255e9ebf21061cc",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "device": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 2070 SUPER"
+    },
+    "peak_bytes": 4311967232
+  },
+  "eligibility": {
+    "method": "Frozen Whisper timestamp experiment. Audited absolute time tokens with no external context. Inference\nuses only the complete audio windows and frozen candidate token sequences. No declared forced text supplied\nby labels; exact tokenizer segmentation and entire utterance identity are independent preconditions.\n",
+    "script": "d53ba0945457dd45d132d32990eb60fcef9650408086c90e6f8444f0859422f8",
+    "wrapper": "f8edfae4c344386760a4b0ba69a62a45c84e30cb3f161ed778b45eeb483c3cdc",
+    "plan": "de4e4b8083294238be6c4007dbaa85ab4edfea89c482cc541aee430275c0c29d",
+    "model": "674a45a1200fa2760f8c8c8a5b3686297a51c032445810952ef10766b11e3114",
+    "modes": [
+      "plain",
+      "outer",
+      "anchored",
+      "compressed"
+    ],
+    "counts": {
+      "rows": 91,
+      "samples": 95354960,
+      "timestamp_ids": 1501,
+      "time_tests": 1540,
+      "regions": 1773,
+      "available_regions": 1518,
+      "pairable": 4940,
+      "comparisons": 5889,
+      "unique_targets": 6438,
+      "crop_samples": 282459400,
+      "plain_tokens": 169546
+    },
+    "tokenization": {
+      "ok": 6541,
+      "unstable": 1113,
+      "no_piece": 8
+    },
+    "max_length": 57,
+    "tokens": "ea6ceb911e6777e2578912f40126d25998c7d7957378d3346ac9ab7121de9540",
+    "eligible": true
+  },
+  "choices": {
+    "method": "Frozen open timing decisions. Independent forward and reverse splicing, paired speaker checks,\nretention, actual-output union coverage, and a reference-only lower bound on edits at maximum coverage.\nThe union and minima cannot be used to set a rule. No training or use of closed material.\n",
+    "script": "5865b8dd831eed3318e1e7c7d479b2f8bd388b84454e9f29ee58829462b06259",
+    "plan": "de4e4b8083294238be6c4007dbaa85ab4edfea89c482cc541aee430275c0c29d",
+    "inference": "ae8ddc874c5e1b38596e0bfa4a76bad7c3be2826f7f1115dbc31a0ccabcd584e",
+    "edge_checks": {
+      "comparisons": 4,
+      "clipped": 1,
+      "opposite_time_and_speech": 2,
+      "opposite_plain_anchored": 0,
+      "opposite_compressed": 2,
+      "abstained": 2
+    },
+    "changes": {
+      "original": 0,
+      "margin": 3,
+      "plain": 57,
+      "outer": 53,
+      "speech": 67,
+      "time": 14,
+      "compressed": 70,
+      "anchored": 69,
+      "contrast": 14
+    },
+    "stats": {
+      "comparisons": 4940,
+      "clipped": 1535,
+      "opposite_time_and_speech": 2690,
+      "opposite_plain_anchored": 300,
+      "opposite_compressed": 115,
+      "abstained": 949
+    },
+    "regions": 1773,
+    "rows": 91,
+    "picks": "79e8db6ada4d6dbb96170bb2f1d5769d8f7b7bb349923eed71a4107a87c4b925",
+    "control": "7760f9bf94252577f76dc12507ea4288ff32a084c2792c616cb30dfebf707ac1",
+    "raw": "deeb48922caf65d8e15c509b9ab8f3f854e1cf16b5e4e95b36661d193a925db2"
+  },
+  "replay": {
+    "method": "Rebuild each timestamped token sequence, its admissibility and the positions scored by the separate waveform teacher.\nUse a fresh tokenizer instance, batch BPE, direct timestamp construction and independent path deduplication.\nNo generation, scoring labels, authentication, new audio, model invocation or outcome-dependent criteria.\n",
+    "script": "a5f53d9495c46ea03fb16176ab9001c1a0c03e5b24e7a350b60fb201e29a2d9d",
+    "report": "d1989ecd1160dab075d3aef8b8ea55f0ef6c737ea168c77256dd211a400a2924",
+    "tokenizer": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+    "path_hash": "ea6ceb911e6777e2578912f40126d25998c7d7957378d3346ac9ab7121de9540",
+    "eligibility": {
+      "ok": 6541,
+      "unstable": 1113,
+      "no_piece": 8
+    },
+    "counts": {
+      "windows": 1518,
+      "at_start": 23,
+      "at_end": 1,
+      "two_cuts": 1494,
+      "unique": 6438,
+      "paths": 25752,
+      "predictions": 767816,
+      "timestamps": 89632,
+      "matched_pairs": 4940,
+      "regions": 1773,
+      "valid_orphans": 83
+    },
+    "max_length": 57,
+    "covered_rows": 91,
+    "score_sum_error": 0.0
+  },
+  "scope": "VoiceCodeBench development only, 26 speakers, 91 recordings, 11072 normalized reference words and 440 individual values. Frozen Granite alternatives with an over-budget second recognizer, not a local candidate. Only the original recording and the same exact token strings were used. The recorded time refers to a forced label position, not a measurement of a speech boundary by a listener. No training, private context, technical cohort or new test opening.",
+  "release": "https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+  "licence": "MIT",
+  "replay_sha256": "7231655dc71bf56e990698cf0bf2691fc24cdc6e593865a8451afbe5ae65d327",
+  "decision": "Reject the anchored timing score. It saved 21 word edits, but its two new complete values were offset by two losses. Its net fold changes were +1/0/-1. Plain scoring and displaced timestamps both recovered one more value. Selection on other speakers recovered 394. Even choosing among the resulting complete texts with the answers reached only 396. No new student training or qualification."
+}

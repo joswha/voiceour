@@ -6433,3 +6433,27 @@ nonnegative thresholds gave 4.98415% across all 1,539,644
 threshold combinations. These bounds apply to the 173 disputed
 recordings and the fixed readings elsewhere. Neither is a
 recognizer result.
+
+## AgentBench W11: timing disputed spellings — 2026-12-21
+
+**Adding internal timestamps saved 21 word edits but recovered
+no more complete values.** The [comparison](../benchmarks/results/20261221-agentbench-w11-timestamp-anchors.json)
+asked [Whisper](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9)
+to score Granite’s alternatives on the same recorded speech.
+Of 5,889 alternatives, 4,940 preserved the original and
+competing token sequences across the proposed boundaries.
+All 91 development recordings contributed comparisons.
+
+| Timing information | Word edits / 11,072 | Values / 440 |
+|---|---:|---:|
+| Original search | 348 | 393 |
+| Second recognizer without timestamps | 327 | 394 |
+| Start and end of the window | 327 | 395 |
+| Also mark the disputed section | 327 | 393 |
+| Move the internal marks closer together | 325 | 394 |
+| Selection on other speakers | 330 | 394 |
+
+Marking the disputed section gained two values and lost two.
+Even choosing the best complete reading per recording with
+the answers gave only 396. The two-recognizer comparison
+needed at least 399 to justify training a smaller model.
