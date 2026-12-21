@@ -4884,3 +4884,22 @@ Each larger lecture fit needed at least 5% fewer misses without
 new unsupported terms. None achieved either requirement. The three
 smaller fits also increased misses. These are spelling comparisons
 with generated prompts, not whole-sentence accuracy or English WER.
+
+## AgentBench W11: number context without number identities — 2026-12-21
+
+**The check preserved every correct interpretation but introduced
+two incorrect meanings.** The [comparison](../benchmarks/results/20261221-agentbench-w11-number-context.json)
+trained forward and reverse word models on 59,864 earlier training
+transcripts. Both saw one common symbol in place of each number
+or repeat marker. The primary rule required tenfold support in
+both directions for changes involving numbers. It kept the original
+markers in order but allowed additional words.
+
+On 2,151 numerical commands, correct interpretations rose from
+1,565 to 1,596. Complete normalized requests rose from 1,397 to
+1,422. One previously unparsed request acquired an incorrect
+meaning. Another changed from one wrong interpretation to another.
+
+General macro U-WER was 5.4532% with the fixed rule and 5.4451%
+with selection on other clusters. Neither added a deletion span.
+The numerical safety failure rules out use despite those gains.
