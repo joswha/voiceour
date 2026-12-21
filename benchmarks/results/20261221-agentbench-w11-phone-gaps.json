@@ -1,0 +1,1235 @@
+{
+  "training": {
+    "method": "W11 separate conditional timing study, training split only. Keep both original CMUdict phone heads\nand every Granite weight fixed. On the existing 9481 human expansion fit rows, use each head's most likely\nCTC alignment of the provider words to measure the number of blank frames between successive phone units,\nincluding word boundaries. These are learned emission gaps at 37.5 Hz, not measured physical phone lengths.\nUse bins 0,1,2,3,>=4. Record the last frame phase modulo three for the preceding phone. Estimate a categorical\nprobability conditional on both unit identities and phase, relative to a background conditional on phase and\nwhether the transition enters or leaves a boundary, repeats an identity, or is ordinary. Smooth each pair\nwith 32 background events. The background has half an event per possible cell; repeated phones need a blank.\nAlso fit a pooled-phase control. Freeze nested 1024 and 9481 prefixes in the existing local-rank order.\n\nTest log likelihood against the matched background on all 3103 separate source-group check recordings, with\nno recalibration. Require a positive benefit for each head and each of the four sources for both-phase-aware\nlarge tables before treating timing as transferable. Acoustic inputs never include labels: forced alignment\nand counting occur after predictions. Skip only an empty or unalignable phone sequence and account for each.\nNo open or reserved benchmark prompt, voice or clip for training; no activation, playback or acquisitions.\n\nOpen recognition will sum the gap-weighted mass across all CTC alignments and subtract the original log mass.\nUse log ratios clipped to +/-2 per gap. Average the two heads. Primary = the frozen .025 original phone log\nscore plus .5 times this duration residual (large table). Compare no phones, original alone, smaller table,\npooled phase, duration alone and reversed residual. No altered acoustics, new text, speaker profile, timing\nreference or second model. Require >=397/440 values and <=352 edits fixed and held, >=2 improving folds with\nnone losing, or <=5.25 general macro with no new deletion spans fixed and held. Only a research screen.\n",
+    "script": "e4ceb7af880d75b03735bd481413415756c6f61864ac57051c14caffd01abe89",
+    "align": "3c6e19e0daa611ebe30f9b23733409eef5074d6e9fe0c37c83252ec698198f02",
+    "binary": "ead717ecc20c77a2ce2dd0e291f00d42b2dcab9492d4b5bca6328f7a39af58d9",
+    "dependencies": {
+      "occupancy_pool.py": "940d9aadc9687ad79c686a1cedb1fd224085faf9e6fed28a06c7f710c69a6a71",
+      "speller.py": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+      "speechphones.py": "f36f5a646d6f7cd6ebef3014da5a15fcee630afd1a9268b448f54887ac438d8d",
+      "entities.py": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+      "voices.py": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29"
+    },
+    "original": "267912babb227fbb02880c2859f4d2b96a514cc78fdb8d06c49a2d466dbb849d",
+    "prior": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+    "roles": "b50499f706c3ff64aa67ab5c6b086f57ff9d5f4723f0deae1d1ac0048c6b022f",
+    "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "heads": {
+      "4": "302986c34f5b90666a52aa0d0f29df9909078e8f9735c888c6a045d3c6bda90b",
+      "8": "851b5ee0711a93bbee7677bbe459a9120eb4b22cc35cea0d0b35037a3dbef5f6"
+    },
+    "proof": {
+      "paths": 21844,
+      "cases": 1471,
+      "gaps": 5958,
+      "max_error": 0.0
+    },
+    "torch": "2.11.0+cu130",
+    "work": {
+      "fit": {
+        "counts": {
+          "rows": 9481,
+          "ticks": 3688443,
+          "aligned": 9481,
+          "empty": 0,
+          "infeasible": 0,
+          "pairs": 1266819
+        },
+        "order": "d1f1c055050b16374ff8c5d61f7146111dc102eae90cc8a6f5447b81704cd23d",
+        "waveforms": "a750f556f3e7908c333276b25bf82dfe646972bf85c0a509b8cd78af50a33e31",
+        "max_padding_error": 1.4781951904296875e-05,
+        "padding_comparisons": 6
+      },
+      "check": {
+        "counts": {
+          "rows": 3103,
+          "ticks": 1045785,
+          "aligned": 3103,
+          "empty": 0,
+          "infeasible": 0,
+          "pairs": 364983
+        },
+        "order": "bccb02807c82f71f8462be1271becfbd91761113644bf712319a1ae6662c2a1f",
+        "waveforms": "4d26c2cd6b456a6eb0d6a3602cd55624fc2a17eff98e1f3d2c515606fd79403d",
+        "max_padding_error": 1.1444091796875e-05,
+        "padding_comparisons": 6
+      }
+    },
+    "scores": {
+      "4": {
+        "train": {
+          "1024": {
+            "frames_between": 136840,
+            "seen_pairs": 1108,
+            "bins": [
+              69776,
+              25285,
+              8335,
+              18838,
+              14606
+            ]
+          },
+          "9481": {
+            "frames_between": 1266819,
+            "seen_pairs": 1409,
+            "bins": [
+              651270,
+              232966,
+              76655,
+              173582,
+              132346
+            ]
+          }
+        },
+        "checks": {
+          "phase-1024": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 1.060710073919661,
+                "pair": 0.8202824633943334,
+                "net_nats": 7782.160897483809,
+                "mean_gain": 0.24042761052532768,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 1.0782487697610754,
+                "pair": 0.852259633947076,
+                "net_nats": 12651.097812003496,
+                "mean_gain": 0.22598913581399938,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 1.1030949301195987,
+                "pair": 0.7948239539842854,
+                "net_nats": 48211.11449975392,
+                "mean_gain": 0.3082709761353133,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 1.1133915096546974,
+                "pair": 0.8130391298746161,
+                "net_nats": 109623.5126292734,
+                "mean_gain": 0.3003523797800812,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 1.157326416762943,
+                "pair": 0.8165208794296301,
+                "net_nats": 40979.13942003218,
+                "mean_gain": 0.34080553733331276,
+                "positive": true
+              }
+            },
+            "clipped_entries": 208
+          },
+          "pooled-1024": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 1.1529013403435473,
+                "pair": 0.9289867427920931,
+                "net_nats": 7247.66769354547,
+                "mean_gain": 0.22391459755145415,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 1.1625951141155109,
+                "pair": 0.9657062302765178,
+                "net_nats": 11022.036606190664,
+                "mean_gain": 0.19688888383899306,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 1.237466188684705,
+                "pair": 0.9119125377514465,
+                "net_nats": 50913.98657675412,
+                "mean_gain": 0.3255536509332584,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 1.2398131962576748,
+                "pair": 0.9323338856376461,
+                "net_nats": 112224.72122802999,
+                "mean_gain": 0.30747931062002876,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 1.3022120387335225,
+                "pair": 0.9442586584542549,
+                "net_nats": 43041.030351539725,
+                "mean_gain": 0.3579533802792676,
+                "positive": true
+              }
+            },
+            "clipped_entries": 366
+          },
+          "phase-9481": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 1.0585020747330582,
+                "pair": 0.7830654837446687,
+                "net_nats": 8915.331577112187,
+                "mean_gain": 0.2754365909883896,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 1.075796318659072,
+                "pair": 0.8179198583585437,
+                "net_nats": 14436.182124083874,
+                "mean_gain": 0.25787646030052824,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 1.102477451550339,
+                "pair": 0.7599631207664075,
+                "net_nats": 53566.50121996066,
+                "mean_gain": 0.34251433078393156,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 1.1127968867438922,
+                "pair": 0.7764700436297807,
+                "net_nats": 122753.5801803178,
+                "mean_gain": 0.33632684311411154,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 1.1580607744529554,
+                "pair": 0.7768664724689472,
+                "net_nats": 45835.56525916109,
+                "mean_gain": 0.38119430198400817,
+                "positive": true
+              }
+            },
+            "clipped_entries": 995
+          },
+          "pooled-9481": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 1.1510325124413825,
+                "pair": 0.9133785652888451,
+                "net_nats": 7692.382961433335,
+                "mean_gain": 0.2376539471525374,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 1.1605295171092733,
+                "pair": 0.9550888984321765,
+                "net_nats": 11500.771274162555,
+                "mean_gain": 0.20544061867709684,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 1.2370960042202963,
+                "pair": 0.8868067396211061,
+                "net_nats": 54782.43866919653,
+                "mean_gain": 0.3502892645991902,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 1.23935582588434,
+                "pair": 0.9083309559022589,
+                "net_nats": 120818.45012066998,
+                "mean_gain": 0.33102486998208114,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 1.3027699626314155,
+                "pair": 0.9131984550394132,
+                "net_nats": 46842.85721587756,
+                "mean_gain": 0.3895715075920023,
+                "positive": true
+              }
+            },
+            "clipped_entries": 1779
+          }
+        },
+        "sha256": "144f734a33fb6bb86632a565c9e0df1c97e78649fb84caa75c5d39a182aaba15",
+        "bytes": 101229,
+        "passes": true
+      },
+      "8": {
+        "train": {
+          "1024": {
+            "frames_between": 136840,
+            "seen_pairs": 1108,
+            "bins": [
+              89381,
+              15601,
+              7276,
+              6237,
+              18345
+            ]
+          },
+          "9481": {
+            "frames_between": 1266819,
+            "seen_pairs": 1409,
+            "bins": [
+              829452,
+              145424,
+              67097,
+              55920,
+              168926
+            ]
+          }
+        },
+        "checks": {
+          "phase-1024": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 0.8235294889265344,
+                "pair": 0.6285922394952649,
+                "net_nats": 6309.728889591334,
+                "mean_gain": 0.19493724943126955,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 0.8414982173141559,
+                "pair": 0.6642872188576119,
+                "net_nats": 9920.448904595787,
+                "mean_gain": 0.17721099845654398,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 0.8193635047048677,
+                "pair": 0.5568668395971126,
+                "net_nats": 41052.378449532014,
+                "mean_gain": 0.26249666510775516,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 0.8278307095469232,
+                "pair": 0.5771563178202743,
+                "net_nats": 91491.89151556752,
+                "mean_gain": 0.25067439172664885,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 0.8336381999112058,
+                "pair": 0.5491341558014241,
+                "net_nats": 34209.33527184838,
+                "mean_gain": 0.2845040441097817,
+                "positive": true
+              }
+            },
+            "clipped_entries": 340
+          },
+          "pooled-1024": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 0.9006037173434411,
+                "pair": 0.7278893835244017,
+                "net_nats": 5590.417557054665,
+                "mean_gain": 0.17271433381903945,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 0.9108420060089073,
+                "pair": 0.7643948297977681,
+                "net_nats": 8198.259371475786,
+                "mean_gain": 0.14644717621113923,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 0.9421895305590077,
+                "pair": 0.6655014609610537,
+                "net_nats": 43271.80058056323,
+                "mean_gain": 0.276688069597954,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 0.9442443061995218,
+                "pair": 0.6864466569867544,
+                "net_nats": 94091.75940262349,
+                "mean_gain": 0.2577976492127674,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 0.9742155576676916,
+                "pair": 0.6662426206446066,
+                "net_nats": 37031.2818935298,
+                "mean_gain": 0.30797293702308504,
+                "positive": true
+              }
+            },
+            "clipped_entries": 765
+          },
+          "phase-9481": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 0.8208111062142313,
+                "pair": 0.5948024445329677,
+                "net_nats": 7315.448361299139,
+                "mean_gain": 0.22600866168126355,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 0.8383330899468127,
+                "pair": 0.6322760859305606,
+                "net_nats": 11535.277141833807,
+                "mean_gain": 0.20605700401625204,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 0.8189637320384828,
+                "pair": 0.5259000662390103,
+                "net_nats": 45832.812821711115,
+                "mean_gain": 0.2930636657994725,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 0.8270205112376687,
+                "pair": 0.5440664831782975,
+                "net_nats": 103273.41002319352,
+                "mean_gain": 0.2829540280593712,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 0.8339042321139111,
+                "pair": 0.5129691869687085,
+                "net_nats": 38589.87169834945,
+                "mean_gain": 0.32093504514520255,
+                "positive": true
+              }
+            },
+            "clipped_entries": 1421
+          },
+          "pooled-9481": {
+            "scores": {
+              "ami-ihm": {
+                "clips": 447,
+                "transitions": 32368,
+                "background": 0.8995246782269247,
+                "pair": 0.7145823223776523,
+                "net_nats": 5986.214174129258,
+                "mean_gain": 0.18494235584927243,
+                "positive": true
+              },
+              "ami-sdm": {
+                "clips": 842,
+                "transitions": 55981,
+                "background": 0.9096001566118825,
+                "pair": 0.7535801102748202,
+                "net_nats": 8734.158213995082,
+                "mean_gain": 0.15602004633706235,
+                "positive": true
+              },
+              "peoples": {
+                "clips": 838,
+                "transitions": 156392,
+                "background": 0.9419784834931348,
+                "pair": 0.6418196168857653,
+                "net_nats": 46942.44546645973,
+                "mean_gain": 0.30015886660736957,
+                "positive": true
+              },
+              "total": {
+                "clips": 3103,
+                "transitions": 364983,
+                "background": 0.9439450234345178,
+                "pair": 0.6639483448796706,
+                "net_nats": 102194.02772898383,
+                "mean_gain": 0.2799966785548472,
+                "positive": true
+              },
+              "voxpopuli": {
+                "clips": 976,
+                "transitions": 120242,
+                "background": 0.9744502448861743,
+                "pair": 0.6373699412119195,
+                "net_nats": 40531.209874399756,
+                "mean_gain": 0.3370803036742548,
+                "positive": true
+              }
+            },
+            "clipped_entries": 3327
+          }
+        },
+        "sha256": "2e4784707b0a2cb711f030cb95a77042c4d5bac320ed182e02b4d58be7a268c0",
+        "bytes": 87973,
+        "passes": true
+      }
+    },
+    "passed": true
+  },
+  "inference": {
+    "protocol": "W11 separate complete likelihood experiment. The only new trained quantities are small distributions\nof blank gaps between successive CTC phone occurrences, not another acoustic readout or a language model.\nIntegrate every timing under each original head, subtract the corresponding complete unmodified CTC log\nprobability, and average the two differences. This yields a timing residual distinct from the original\nphone evidence. Compare both heads together, never choose a head. Primary: baseline plus .025 unmodified\nmean phone score and .5 large phase-conditioned residual. Controls: baseline, phones without timing, phase\nat 1024 fit rows, phase pooled at 9481, primary without original score, and the same residual subtracted.\n\nUse the 5889 open developer splices and the eight best checked local general readings plus native if absent.\nEach developer splice gets its complete-recording phone score versus the original before independent decisions\nper disjoint region. Keep original for an unalignable baseline; exclude only unalignable competitors. Never\nsupply a word that the underlying acoustic proposal did not supply. No reference, threshold search, selection\nby speaker or source, or held access during decoding. Pin all raw predictions before comparing to labels.\nExactness checks include reusing a forward prefix with a backward suffix against exhaustive raw paths and\nan independent chronological model, plus unweighted full-sequence CTC replay. No native timing claim.\n",
+    "script": "fc170990c584afbbb877cd4a86417e529a7924f1402b4b3420b46821b9745f5b",
+    "fit": "d541607565b195538528fecadf6382e902b914ca5e2ab9d79f266cd6ad92356f",
+    "pins": {
+      "phones/dev.json": "e0ae2cad7b0f1452f26621f01766942e743b80dcfcc9c1534ce2b2ca972dc89c",
+      "phones/general.json": "0187f780d5abd86aacf235e6470fb882b4d124c871b40b044ce0f5ad2d35d074",
+      "edge-local-checked/menus.jsonl": "a9738d0173eaba9d549a43d9e65c654fb82611b965147934434ddbd4cf0104f4",
+      "edge-local-checked/outputs.jsonl": "db150af8abef761ea925db57738772e522d63f7aa7940b66850bbedee003e357",
+      "tools/local_frame.py": "bb9ffb1c24632130b9ae94a4ce1196f8699b66bd5b424e2684cac10cb3d6ef6b"
+    },
+    "library": "2a1488dfa1b61db5dfbd1b1294b0009cea17dbfec418055857354178be1f4684",
+    "code": "8a55b8ab5dfb437bc1f67d199914f17b91446988d7b007ccec6859fa16a6ae8b",
+    "test": "4de2e46bb867b7eb4c602bcf814ec67b37d60204b94b9efe66a3743e2ac6b2e4",
+    "proof": {
+      "protocol": "Independent numerical checks for exact CTC with inter-unit gaps. A timing factor is paid once per\npair of adjacent CTC occurrences in the transcript. Charge the blanks strictly after the last emission of\nthe left occurrence and before the first of the right. Phase uses the left occurrence's final frame. No\nleading, trailing, within-repeat, implicit boundary or end-of-utterance factor. Enumerate raw paths and\nindependently integrate duration states by following chronological label and blank decisions. Include\nrepeated units, long and empty gaps, empty sequences, insertion and deletion splices, unreachable labels,\nunequal phase weights, a blank-only prefix or suffix, and arbitrarily low blank probabilities.\n",
+      "counts": {
+        "paths": 87380,
+        "chart_cells": 727321,
+        "comparisons": 17920,
+        "long_blank": 27,
+        "state_checks": 434
+      },
+      "errors": {
+        "enumeration": 1.2434497875801753e-14,
+        "unweighted": 8.881784197001252e-15,
+        "states": 4.774847184307873e-12,
+        "plain": 3.637978807091713e-12
+      }
+    },
+    "settings": [
+      "baseline",
+      "phones",
+      "small",
+      "pooled",
+      "phase",
+      "timing_only",
+      "reverse"
+    ],
+    "inputs": {
+      "dev": {
+        "menus": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+        "counts": {
+          "rows": 91,
+          "candidates": 5980,
+          "targets": 3835,
+          "ticks": 223386,
+          "unavailable": 0,
+          "chart": 2636637144,
+          "full": 54757626936,
+          "direct": 78,
+          "active": 91
+        },
+        "unalignable_baseline": 0,
+        "posteriors": "cbf78e6866b70c9b923838e28bb614e8b0cf46ebfffe9ded7eae91f1b44b9eeb",
+        "scores": "1c3527ef7b51b157748936f331f281a394047da6838165a4d05f1afe1c7ae8d3",
+        "choices": "2a748a87321aa2e1611ef5dde66e86b48fd3819f8ee72ec2857bd9bec36522ba",
+        "direct_max": 7.185008144006133e-11
+      },
+      "general": {
+        "menus": "a9738d0173eaba9d549a43d9e65c654fb82611b965147934434ddbd4cf0104f4",
+        "counts": {
+          "rows": 1880,
+          "candidates": 13314,
+          "targets": 5062,
+          "ticks": 476586,
+          "unavailable": 0,
+          "chart": 627314280,
+          "full": 1155404808,
+          "direct": 112,
+          "active": 1216
+        },
+        "unalignable_baseline": 0,
+        "posteriors": "128a694f8ee3871f7f6c927063ccc3635d12636ba2371c5991c7a0b0c6dcaecc",
+        "scores": "13918f15ed2fec9fed874a86499b24c6f35440c3cac337fa6262463586c4056e",
+        "choices": "07d436038c7ea7998e6291874cef10c58ea498c22d7bb36870b8ce1ff9c41d57",
+        "direct_max": 3.787192781601334e-12
+      }
+    },
+    "control": "d8daddd24dccf04b6230fab49c5eb6419eb01cafb1277aa91dc8dd3639b516e3"
+  },
+  "measurement": {
+    "protocol": "Post-decision replay. Recreate each selected text from saved raw scores, then apply the frozen\nopen developer and general measures. No technical settings, calibration, speaker or corpus terms in search.\nChoose the smallest held developer cost (edits plus three times missed values) on other speaker groups.\nGeneral selection uses other recording clusters with no new deletion spans there; choose lowest macro,\nthen least changed. Neither the covered set nor the timing likelihood is a recognition result.\n",
+    "script": "7cf8e13043415750b6d5b834aee5e3749347221271ee6ae43db93f0ff765db01",
+    "inference": "5538e9f51bceaffdb98963ba5ec255ff702f59794b9547337a3a7a8d0f9206e1",
+    "inputs": {
+      "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+    },
+    "dev_replay": {
+      "rows": 91,
+      "candidates": 5980,
+      "decisions": 637,
+      "unalignable": 0
+    },
+    "general_replay": {
+      "rows": 1880,
+      "candidates": 13314,
+      "decisions": 16920,
+      "unalignable": 0
+    },
+    "developer": {
+      "arms": [
+        {
+          "params": "baseline",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "phones",
+          "errors": 344,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "small",
+          "errors": 345,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            2,
+            -1
+          ]
+        },
+        {
+          "params": "pooled",
+          "errors": 345,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            2,
+            -2
+          ]
+        },
+        {
+          "params": "phase",
+          "errors": 347,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            2,
+            -1
+          ]
+        },
+        {
+          "params": "timing_only",
+          "errors": 348,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "reverse",
+          "errors": 352,
+          "recovered": 392,
+          "fold_deltas": [
+            1,
+            1,
+            -3
+          ]
+        }
+      ],
+      "selected": [
+        1,
+        1,
+        2
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.13,
+            "wer": 0.03134031791907514,
+            "ins": 48,
+            "del": 30,
+            "sub": 269,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.23,
+            "wer": 0.13228546324319046,
+            "ins": 881,
+            "del": 36,
+            "sub": 438,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 394,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 55
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 345,
+          "percent": 3.12,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 3,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            2,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            6.0
+          ],
+          "paired_errors_ci95": [
+            -14.0,
+            10.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 345,
+          "percent": 3.12,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 3,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            2,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            6.0
+          ],
+          "paired_errors_ci95": [
+            -15.0,
+            9.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 3,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            2,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            6.0
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            13.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "paired_errors_ci95": [
+            -11.0,
+            11.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 352,
+          "percent": 3.18,
+          "recovered": 392,
+          "complete": 53,
+          "gains": 2,
+          "losses": 3,
+          "net_by_fold": [
+            1,
+            1,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -6.0,
+            14.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 347,
+        "percent": 3.13,
+        "recovered": 394,
+        "complete": 55,
+        "gains": 2,
+        "losses": 1,
+        "net_by_fold": [
+          1,
+          1,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -2.0,
+          4.024999999999636
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          10.0
+        ],
+        "passed": false
+      },
+      "reachable": 396,
+      "passed": false
+    },
+    "general": {
+      "arms": {
+        "native": {
+          "macro": 5.553774429245823,
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "hazards": 0,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "checked-beam": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.1573651182145658,
+          "interval": [
+            -0.24,
+            -0.08
+          ],
+          "hazards": 0,
+          "changed": 497,
+          "improved": 58,
+          "worse": 27,
+          "passed": false
+        },
+        "baseline": {
+          "macro": 5.426360674367178,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.247349823321555,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.12741375487864337,
+          "interval": [
+            -0.2,
+            -0.06
+          ],
+          "hazards": 0,
+          "changed": 551,
+          "improved": 54,
+          "worse": 26,
+          "passed": false
+        },
+        "phones": {
+          "macro": 5.406230276277165,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.457231726283048,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.8612171569728275
+          },
+          "delta": -0.1475441529686575,
+          "interval": [
+            -0.21,
+            -0.08
+          ],
+          "hazards": 0,
+          "changed": 548,
+          "improved": 57,
+          "worse": 22,
+          "passed": false
+        },
+        "small": {
+          "macro": 5.4349753815146284,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.457231726283048,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.995957781271053
+          },
+          "delta": -0.11879904773119307,
+          "interval": [
+            -0.19,
+            -0.05
+          ],
+          "hazards": 0,
+          "changed": 561,
+          "improved": 57,
+          "worse": 35,
+          "passed": false
+        },
+        "pooled": {
+          "macro": 5.42358866443761,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.426127527216174,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.951044239838311
+          },
+          "delta": -0.1301857648082118,
+          "interval": [
+            -0.2,
+            -0.05
+          ],
+          "hazards": 0,
+          "changed": 566,
+          "improved": 58,
+          "worse": 32,
+          "passed": false
+        },
+        "phase": {
+          "macro": 5.431541460747023,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.426127527216174,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.995957781271053
+          },
+          "delta": -0.12223296849879883,
+          "interval": [
+            -0.2,
+            -0.05
+          ],
+          "hazards": 0,
+          "changed": 560,
+          "improved": 57,
+          "worse": 33,
+          "passed": false
+        },
+        "timing_only": {
+          "macro": 5.431062545023805,
+          "by_source": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.70569451836083,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.426127527216174,
+            "spgispeech": 2.850650692005784,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.12271188422201712,
+          "interval": [
+            -0.2,
+            -0.05
+          ],
+          "hazards": 0,
+          "changed": 564,
+          "improved": 62,
+          "worse": 35,
+          "passed": false
+        },
+        "reverse": {
+          "macro": 5.440504567988729,
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.951044239838311
+          },
+          "delta": -0.11326986125709332,
+          "interval": [
+            -0.18,
+            -0.04
+          ],
+          "hazards": 0,
+          "changed": 540,
+          "improved": 51,
+          "worse": 24,
+          "passed": false
+        }
+      },
+      "selections": [
+        "checked-beam",
+        "phones",
+        "timing_only"
+      ],
+      "held": {
+        "macro": 5.455497825472843,
+        "by_source": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.70569451836083,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.155614500442087,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.928587469121941
+        },
+        "delta": -0.0982766037729787,
+        "interval": [
+          -0.17,
+          -0.02
+        ],
+        "hazards": 0,
+        "changed": 531,
+        "improved": 57,
+        "worse": 35,
+        "passed": false
+      },
+      "passed": false
+    },
+    "assets": [
+      {
+        "file": "w7/runs/v10/switched.gguf",
+        "sha256": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+        "bytes": 739972288
+      },
+      {
+        "file": "benchmarks/data/agentbench/lm/tokens-routes.npz",
+        "sha256": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+        "bytes": 187902294
+      },
+      {
+        "file": "benchmarks/data/agentbench/lm/spelling.txt",
+        "sha256": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+        "bytes": 1166467
+      },
+      {
+        "file": "w11/phones/cmudict.dict",
+        "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+        "bytes": 3618488
+      },
+      {
+        "file": "w11/phones/LICENSE",
+        "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+        "bytes": 1754
+      },
+      {
+        "file": "w11/phones/4/epoch-8.safetensors",
+        "sha256": "302986c34f5b90666a52aa0d0f29df9909078e8f9735c888c6a045d3c6bda90b",
+        "bytes": 5471500
+      },
+      {
+        "file": "w11/phones/8/epoch-8.safetensors",
+        "sha256": "851b5ee0711a93bbee7677bbe459a9120eb4b22cc35cea0d0b35037a3dbef5f6",
+        "bytes": 5471500
+      },
+      {
+        "file": "w11/gap-training/gap-4.npz",
+        "sha256": "144f734a33fb6bb86632a565c9e0df1c97e78649fb84caa75c5d39a182aaba15",
+        "bytes": 101229
+      },
+      {
+        "file": "w11/gap-training/gap-8.npz",
+        "sha256": "2e4784707b0a2cb711f030cb95a77042c4d5bac320ed182e02b4d58be7a268c0",
+        "bytes": 87973
+      }
+    ],
+    "bytes": 943793493,
+    "passed": false
+  },
+  "scope": "Separate developer and general searches with the same timing rule, not a deployed system. The background accounts for the clock and word boundaries. The training check uses unseen recording groups for the gap fits only; the fixed recognizer and heads may previously have heard related speech. Predicting the gaps in an alignment does not identify a correct transcript. No open or held transcript was used for fitting, no new audio was acquired, and no technical or sealed row selected a setting.",
+  "resources": {
+    "comparison": "The switched file gives an estimate for the model layout; the developer comparison uses the floating-point four-run mean. Include the existing ordinary-word list for pronunciation decisions in addition to the measured model files. No deployment or latency result.",
+    "ordinary_bytes": 2483124,
+    "ordinary_sha256": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+    "aggregate_bytes": 946276617
+  },
+  "decision": "Reject transfer. Gap estimates improved prediction for both frozen heads on all four training sources. The primary recovered 395 values with 347 edits and a losing fold. Original phone likelihood alone gave 395 with 344. Held selection gave 394. All seven settings together covered only 396. The fixed 5.4315% and held 5.4555% general comparisons added no deletion spans, but did not meet 5.25%. No promotion or qualification."
+}

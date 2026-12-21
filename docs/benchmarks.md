@@ -5066,3 +5066,30 @@ the same offset. General deletion counts used shipping Granite.
 The second stage alone gained three developer values but lost one
 in the third speaker group. Selection on other speakers gave 392
 values and 354 word errors, against 393 and 348 without filtering.
+
+## AgentBench W11: gaps between pronunciation labels — 2026-12-21
+
+**The gaps were predictable, but the predictions did not improve
+recognition.** The [timing study](../benchmarks/results/20261221-agentbench-w11-phone-gaps.json)
+kept both pronunciation models fixed. It counted blank frames
+between successive labels. These gaps are not measurements of how
+long the speaker made each sound.
+
+The larger fit used 1,266,819 transitions from 9,481 recordings.
+On 364,983 transitions from 3,103 other recordings, knowing the
+two labels improved gap prediction for both models on all four
+sources. Recognition then summed over all possible timings.
+
+| Selection | Developer word errors | Values / 440 | General macro U-WER |
+|---|---:|---:|---:|
+| Original search | 348 | 393 | 5.4264% |
+| Pronunciation alone | 344 | 395 | 5.4062% |
+| With gaps, 1,024 recordings | 345 | 395 | 5.4350% |
+| With gaps, 9,481 recordings | 347 | 395 | 5.4315% |
+| Selection on other groups | 347 | 394 | 5.4555% |
+
+The two searches used different alternatives. No row above added
+a general deletion span. Even with the answers available, the seven
+developer settings together covered only 396 values. The minimum
+for a new confirmation is 397 with a single setting and on other
+speaker groups.
