@@ -821,6 +821,7 @@ contrast() {
     --with sherpa-onnx==2.0.4 --with espeakng-loader==0.2.4 --with soxr==1.0.0 \
     python bench/agentbench/contrasts.py "$@"
 }
+contrast prior "$PRIOR_INDEX"
 contrast scripts "$DICT" .build/agentbench/w6/train/bad-voices.json "$PRIOR_INDEX" "$SCRIPTS"
 contrast synth "$SCRIPTS" "$NEW_DIRECTORY"
 contrast verify "$NEW_DIRECTORY"
@@ -1035,18 +1036,22 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 41,314 original or synthesized recordings from the
+The W11 index now excludes 47,458 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
-[headset recordings](#w11-matched-ami-microphones) and the 138
-[isolated readings](#w11-isolated-spelling-and-digits). Keep the original
-`w11/conference/synthetic.jsonl` under the AgentBench data directory; resynthesis
-does not reproduce its audio hashes. A pre-expansion mask cannot authorize a draw.
-The [paired-source audit](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)
+[headset recordings](#w11-matched-ami-microphones), the 138
+[isolated readings](#w11-isolated-spelling-and-digits) and all 6,144
+[matched value readings](#w11-matched-changes-to-critical-values).
+Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
+under the AgentBench data directory. Resynthesis does not reproduce their
+audio hashes. No historical training index can authorize a draw.
+The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-contrast.json),
+[paired-source audit](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)
 and [previous audit](../benchmarks/results/20261221-agentbench-w11-eligibility-extended.json)
-keep 16,937 possible takes across the same six unrestricted partitions. Four
-previously eligible AMI recordings shared a folded prompt with the new sources.
+all leave 16,937 possible takes across the same six unrestricted partitions.
+The first W11 expansion excluded four previously eligible AMI recordings
+with duplicate folded prompts. The paired recordings excluded no further takes.
 No sample was drawn and no new test audio was decoded.
 
 The [initial unseeded audit](../benchmarks/results/20261220-agentbench-w11-eligibility.json) checked

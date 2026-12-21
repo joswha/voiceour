@@ -48,7 +48,7 @@ def test_additional_training_blocks_both_ami_microphones_and_talk_groups(tmp_pat
         b'{"audio_sha256":"c","reference":"synthetic label"}\n'
     )
     monkeypatch.setitem(q.INVENTORY, "manifests", {"w11": {path.name: q.sha(path)}})
-    assert not q.exclusions(tmp_path, before_expansion=True)
+    assert not q.exclusions(tmp_path, before="expansion")
     held = q.exclusions(tmp_path)["w11"]
     assert set(held["recording"]) == {q.digest(b"ami:meeting"), q.digest(b"talk")}
     assert set(held["speaker"]) == {q.digest(b"ami:reader"), q.digest(b"presenter")}
@@ -57,6 +57,29 @@ def test_additional_training_blocks_both_ami_microphones_and_talk_groups(tmp_pat
     path.write_bytes(b"")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         q.exclusions(tmp_path)
+
+
+def test_contrast_history_omits_only_the_later_pairs_and_cannot_authorize_a_draw(tmp_path, monkeypatch):
+    source = tmp_path / "agentbench/w11/twins/takes.jsonl"
+    prior = tmp_path / "other.jsonl"
+    prior.write_bytes(q.canonical({"audio_sha256": "a", "reference": "prior recording"}))
+    data = q.canonical({"audio_sha256": "b", "reference": "new spoken value"})
+    entries = {str(source.relative_to(tmp_path)): q.digest(data), prior.name: q.sha(prior)}
+    monkeypatch.setitem(q.INVENTORY, "manifests", {"w11": entries})
+    old = q.exclusions(tmp_path, before="contrasts")
+    assert old["w11"]["audio"] == ["a"]
+    with pytest.raises(FileNotFoundError):
+        q.exclusions(tmp_path)
+    source.parent.mkdir(parents=True)
+    source.write_bytes(data)
+    current = q.exclusions(tmp_path)
+    assert current["w11"]["audio"] == ["a", "b"]
+    assert q.prompt(b"new spoken value") in current["w11"]["prompt"]
+    index = tmp_path / "index.json"
+    index.write_bytes(q.canonical(old))
+    monkeypatch.setattr(q, "EXCLUSIONS_SHA256", q.digest(q.canonical(current)))
+    with pytest.raises(ValueError, match="unrecognized exclusion keys"):
+        q.load_exclusions(index)
 
 
 def test_binary_index_and_parquet_reject_whole_bad_groups_and_cross_role_leaks(tmp_path):

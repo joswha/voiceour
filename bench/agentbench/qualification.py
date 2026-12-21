@@ -25,7 +25,7 @@ import pyarrow.json as pj
 import pyarrow.parquet as pq
 
 PINS = Path(__file__).with_name("qualification_sources.json")
-PINS_SHA256 = "e1ee72cdc9d2b0cecf6e26cabb37ecea198233079702896d31f954c1787bb74a"
+PINS_SHA256 = "5f85630ce3b322b73c3c0dcae91802f67108864e1cd5f2f1028d87a5d473275d"
 _pins = PINS.read_bytes()
 if hashlib.sha256(_pins).hexdigest() != PINS_SHA256:
     raise ValueError("unrecognized test or exclusion inventory")
@@ -34,7 +34,7 @@ CORPORA = INVENTORY["corpora"]
 REPOS = INVENTORY["repositories"]
 ROWS = 200
 (SCREEN_SHA256,) = INVENTORY["manifests"]["screen"].values()
-EXCLUSIONS_SHA256 = "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217"
+EXCLUSIONS_SHA256 = "61305456e83d617dd6f3a7c5fd36c947eb8cef533872f89f824259d93c5dff8b"
 CV_PROXY_SHA256 = "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b"
 FIELDS = ("position", "source", "speaker", "recording", "audio", "prompt")
 EMPTY_PROMPT = hashlib.sha256(b"").hexdigest()
@@ -149,15 +149,19 @@ def manifest_rows(path: Path, fields: list[str]):
             yield from batch.to_pylist()
 
 
-def exclusions(root: Path, *, before_expansion: bool = False) -> dict:
-    """Reconstruct the pre-W11 mask for expansion.py only. Qualification requires the full index."""
+def exclusions(root: Path, *, before: str | None = None) -> dict:
+    """Reconstruct historical training inputs only for their pinned builders. Qualification needs all rows."""
+    if before not in (None, "expansion", "contrasts"):
+        raise ValueError("unknown training inventory")
     result = {}
     for role, files in INVENTORY["manifests"].items():
-        if before_expansion and role == "w11":
+        if before == "expansion" and role == "w11":
             continue
         keys = {k: set() for k in FIELDS}
         counts = Counter()
         for name, pin in files.items():
+            if before == "contrasts" and name == "agentbench/w11/twins/takes.jsonl":
+                continue
             fields = ["audio_sha256", "reference"]
             if role == "screen":
                 fields += ["id", "split", "source_id", "formatted_reference", "gate_cluster"]

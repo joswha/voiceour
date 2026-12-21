@@ -45,7 +45,7 @@ def plan() -> dict:
         for name in sorted(files, key=lambda x: key("w11-shards:" + x))[:count]:
             sources[name] = {"corpus": corpus, "bytes": pins[name]["bytes"], "sha256": pins[name]["sha256"]}
     previous = pool.pooled()
-    index = q.exclusions(Path("benchmarks/data"), before_expansion=True)
+    index = q.exclusions(Path("benchmarks/data"), before="expansion")
     runs = beam.guards(beam.evaluation_texts())
     return {
         "sources": sources,

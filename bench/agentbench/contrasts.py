@@ -2,6 +2,7 @@
 
 Run `contrasts.py scripts DICT BAD_VOICES PRIOR_INDEX OUTPUT` on the Mac with the pinned CMUdict release,
 its LICENSE, and the exclusion index immediately before this study. Only overlap checks use evaluation text.
+`contrasts.py prior FILE` reproduces that index without the later paired recordings. Never use it to qualify.
 `contrasts.py synth SCRIPTS NEW_DIRECTORY` uses the licensed voice models only. Keep the directory: VITS does
 not reproduce waveforms. `verify DIRECTORY` checks the paired study offline. `score DIRECTORY PREDICTIONS`
 uses the retained check pairs only, in manifest order. No candidate receives its alternative or any label.
@@ -278,13 +279,19 @@ def score(rows: list[dict], predictions: list[dict]) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for name, fields in (("scripts", ("dictionary", "bad", "index", "output")), ("synth", ("source", "root")),
-                         ("verify", ("root",)), ("score", ("root", "predictions"))):
+    for name, fields in (("prior", ("output",)), ("scripts", ("dictionary", "bad", "index", "output")),
+                         ("synth", ("source", "root")), ("verify", ("root",)), ("score", ("root", "predictions"))):
         command = commands.add_parser(name)
         for field in fields:
             command.add_argument(field, type=Path)
     args = parser.parse_args()
-    if args.action == "scripts":
+    if args.action == "prior":
+        data = q.canonical(q.exclusions(Path("benchmarks/data"), before="contrasts"))
+        if q.digest(data) != PRIOR:
+            raise ValueError("unexpected pre-contrast index")
+        with args.output.open("xb") as out:
+            out.write(data)
+    elif args.action == "scripts":
         scripts(args.dictionary, args.bad, args.index, args.output)
     elif args.action == "synth":
         synth(args.source, args.root)
