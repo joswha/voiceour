@@ -4765,3 +4765,23 @@ of real speech on each side as context.
 The primary rule gained seven values but lost 34. All three
 speaker rotations retained the original. The extra context increased
 encoded time steps by 31.4%. This is not a latency measurement.
+
+## AgentBench W11: prediction without a second encoder — 2026-12-21
+
+**The smaller language score fit the size limit but lost developer
+values.** The [prediction study](../benchmarks/results/20261221-agentbench-w11-prediction-prior.json)
+kept [Parakeet's](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b)
+label predictor and used fixed statistics from 512 training recordings
+instead of a second live encoder. The combined files took 965,212,168
+bytes. This does not measure execution time.
+
+On 171,465 tokens from 3,103 separate training checks, the primary
+score reduced cross entropy by 35.9% against token frequencies alone.
+Using no acoustic statistics reduced it by 37.0%.
+
+The primary score raised general macro U-WER from 5.4264% to 5.4367%
+on the checked local choices, without new deletion spans. The tokenizer
+could not reproduce 54 of 91 original developer readings exactly.
+Those recordings kept the original text. Across all requests, the
+score lost two values, gained none and increased word edits from
+348 to 349. None of the six settings recovered a new value.
