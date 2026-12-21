@@ -4703,3 +4703,28 @@ frequency within each symbol class. Exact digit strings stayed at
 61 of 69 and exact spellings fell from 49 to 48. General macro U-WER
 was 5.3571% with five new deletion spans. Even the union of all nine
 developer readings covered only 395 values. No further confirmation.
+
+## AgentBench W11: independent token timing — 2026-12-21
+
+**A second recognizer improved local ranking but missed the 4.90%
+threshold for teaching a smaller model.** The
+[timing study](../benchmarks/results/20261221-agentbench-w11-duration.json)
+used [NVIDIA Parakeet TDT v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+It summed the probabilities of token durations and alignments for
+each proposed reading, without using a second transcript.
+
+The first eight checked local choices plus native gave 13,314
+proposals. Parakeet could not reproduce 887 spellings exactly with
+its tokenizer. The comparison kept native when it could not score
+the original or had no competing reading. All 1,880 rows remained.
+
+| Decision | General macro U-WER | New deletion spans |
+|---|---:|---:|
+| Checked local ranking | 5.4264% | 0 |
+| Independent timing alone | 5.5192% | 0 |
+| Combined with local ranking | 5.3827% | 0 |
+| Selection on other clusters | 5.4087% | 0 |
+
+Both ending rules passed checks against 5,273,702 enumerated paths.
+The comparison needs two recognizers and cannot qualify for deployment.
