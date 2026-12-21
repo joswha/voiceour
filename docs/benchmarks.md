@@ -5228,3 +5228,29 @@ The check covered ordinary pieces, not special tokens or raw
 byte sequences. All 10,156 raw readings agreed with independent
 word-level checks. Selection on other clusters gave 5.3964%.
 The penalty still left one new deletion span on the accent check.
+
+## AgentBench W11: more frames for faster speech — 2026-12-21
+
+**The rate estimate improved, but changing the clock lost words.**
+The [experiment](../benchmarks/results/20261221-agentbench-w11-cadence.json)
+tested [variable frame spacing](https://arxiv.org/abs/2509.04685)
+without changing the number of encoder frames. It allocated more
+frames to intervals with more predicted pronunciation labels.
+Only the speech spectrum supplied that estimate during recognition.
+
+On 85,674 intervals from 3,103 other training recordings, the
+larger fit reduced squared count error by 39.2% against uniform
+spacing. Energy alone reduced it by 24.7%. The counts came from
+pronunciation models, not human sound timings.
+
+| Frame spacing | Developer word errors | Values / 440 | Greedy general macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| Uniform | 348 | 393 | 5.5373% | 0 |
+| Energy alone | 359 | 391 | 5.5665% | 4 |
+| Spectrum, 1,024 recordings | 365 | 386 | 5.5683% | 6 |
+| Spectrum, 9,481 recordings | 367 | 387 | 5.5807% | 5 |
+| Reverse allocation | 382 | 388 | 5.6535% | 4 |
+
+The larger spectral fit lost two values in each speaker group
+and recovered none. With language scores, general macro U-WER
+rose from 5.3643% to 5.4273%. Both had six new deletion spans.
