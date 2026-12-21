@@ -5029,3 +5029,18 @@ would give 4.1875%. But on eight recordings, every available reading
 added a deletion span. No ranking of these readings can pass that
 safety check. The original files totaled 915,656,201 bytes. This
 CUDA comparison did not measure native memory use or latency.
+
+## AgentBench W11: mixed symbols in public speech — 2026-12-21
+
+**Only two eligible annotations contained a mixed sequence.** The
+[supply check](../benchmarks/results/20261221-agentbench-w11-public-runs.json)
+used eight previously acquired [People’s Speech training files](https://huggingface.co/datasets/MLCommons/peoples_speech/tree/f10597c5d3d3a63f8b6827701297c3afdf178272/clean).
+It required at least four consecutive symbols, including two separate
+letters and either a digit or an internal separator such as “slash”.
+
+Only 12 of 14,938 annotations met that criterion before exclusions.
+Of the 7,467 eligible annotations, 69 contained three consecutive
+letters, but only two contained a mixed sequence. Both came from
+recordings already represented in earlier work. The minimum was
+32 eligible sequences. No further files were requested. The labels
+do not establish how the speakers pronounced the symbols.

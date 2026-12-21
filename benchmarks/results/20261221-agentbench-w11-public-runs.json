@@ -1,0 +1,164 @@
+{
+  "measurement": {
+    "protocol": "W11 separate real-speech supply check. Galvez et al., The People's Speech (2021), CC BY by recording.\nAudit the eight original MLCommons clean/train shards already held from the W11 expansion, NOT eight new\nshards. No audio decoding and no new acquisition. Hash the existing containers for provenance. Read only\nid, duration_ms and text, and retain counts by shard, not strings, source IDs or speaker attributes. These\nweak labels do not establish which sounds were pronounced. Not a random population estimate: W5 previously\nchose shards and the expansion used some of these same records. The test asks whether looking in further\nshards for real code-like speech is justified, not whether the whole source contains none.\n\nCount each clip once in each applicable category. A letter is one separate alphabetic token other than a/i.\nOne digit means a single numeral or the word zero through nine. A separator means dash, hyphen, underscore,\nslash, backslash, dot or colon. Strict code-like runs are maximal consecutive sequences of those tokens\nwith >=2 letters and either a digit or an INTERNAL separator,\n>=4 units total. Report runs of >=3 letters and >=4 digits separately; neither can pass the mixed criterion.\nAlso count web cues as a distinct diagnostic, not code positives by themselves. Verify regular-expression segmentation\nagainst a streaming detector even on misses. Check every possible sequence over four classes through length 7.\n\nThe opportunity screen requires >=32 eligible mixed rows, >=12 recording groups, >=4 shards, >=16 distinct\nmixed sequences and >=10 distinct letter types in eligible mixed runs. No one group may supply over one third.\nThis corresponds to roughly four preliminary opportunities per additional shard before any acoustic check.\nRestrict to 2-20 s, 5-64 tokens, no protected word runs, value fingerprints, prior sources or folded prompts,\nno contact or name cues, no run of seven digits, no repeated prompt. Track group overlap separately; never\nclaim disjoint speakers. No positive result allows training without a separate media and exposure review.\n",
+    "script": "bdfe1abe9f46174efc156dd1f45cd291cb2421d88feb35e8fd1c5481384af295",
+    "reader": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+    "masks": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "prior": "f389839a650868bb44dbb100c2571c2c8d09e0179001e53327537675c8651ee8",
+    "pyarrow": "24.0.0",
+    "license": {
+      "attribution": "The People's Speech, Galvez et al., 2021, https://arxiv.org/abs/2111.09344, `clean` (CC BY) subset, from https://huggingface.co/datasets/MLCommons/peoples_speech. Changes: train utterances selected and FLAC decoded to 16-bit PCM WAV; transcripts unchanged.",
+      "licence": "CC-BY (2.0 to 4.0 by recording)",
+      "sources": [
+        "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272"
+      ],
+      "text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "source": "MLCommons/peoples_speech@f10597c5d3d3a63f8b6827701297c3afdf178272:clean/",
+    "shards": [
+      {
+        "name": "train-00001-of-00804.parquet",
+        "sha256": "56bbcbde3eea0e481bc9cdb7a7a5390f4963e0b6cfac79074ca59b9215cb059c",
+        "bytes": 469940694,
+        "counts": {
+          "rows": 1868,
+          "mixed": 0,
+          "eligible": 1235,
+          "eligible_mixed": 0
+        }
+      },
+      {
+        "name": "train-00035-of-00804.parquet",
+        "sha256": "600a942c07c3066b157ec262db3c5d640022994fae72cc1ddda73183a8e293bf",
+        "bytes": 460381061,
+        "counts": {
+          "rows": 1868,
+          "mixed": 0,
+          "eligible": 1147,
+          "eligible_mixed": 0
+        }
+      },
+      {
+        "name": "train-00340-of-00804.parquet",
+        "sha256": "8698008a0f77d59c763008fe01ace78178503539f482158b5a96df81de913754",
+        "bytes": 566709655,
+        "counts": {
+          "rows": 1867,
+          "mixed": 1,
+          "eligible": 1171,
+          "eligible_mixed": 0
+        }
+      },
+      {
+        "name": "train-00427-of-00804.parquet",
+        "sha256": "bc9ad849c10e63f94adf4ac3edd144a3401e6a14cb0b26f71c718628eb02741e",
+        "bytes": 533271312,
+        "counts": {
+          "rows": 1867,
+          "mixed": 1,
+          "eligible": 378,
+          "eligible_mixed": 1
+        }
+      },
+      {
+        "name": "train-00524-of-00804.parquet",
+        "sha256": "4841d37a185dafd8e296ebde6e9d6ba11e5952b076632bf6a55ffe7ae13ddddc",
+        "bytes": 491620516,
+        "counts": {
+          "rows": 1867,
+          "mixed": 0,
+          "eligible": 886,
+          "eligible_mixed": 0
+        }
+      },
+      {
+        "name": "train-00554-of-00804.parquet",
+        "sha256": "1d9b7253197bc73f29c95b29653c5e68533a192192e68da8e5dec1719a8d2b59",
+        "bytes": 459678150,
+        "counts": {
+          "rows": 1867,
+          "mixed": 1,
+          "eligible": 653,
+          "eligible_mixed": 0
+        }
+      },
+      {
+        "name": "train-00582-of-00804.parquet",
+        "sha256": "8b759c3ee98c5c8ed6e1386b01846b1c69fe544b047ff4ba2ee236b7a98815cf",
+        "bytes": 503017953,
+        "counts": {
+          "rows": 1867,
+          "mixed": 6,
+          "eligible": 637,
+          "eligible_mixed": 1
+        }
+      },
+      {
+        "name": "train-00634-of-00804.parquet",
+        "sha256": "e8e6a4ece107557ce0944ea7f3dba9c36a482317a3c36c6cce60e8baf08263e5",
+        "bytes": 544643499,
+        "counts": {
+          "rows": 1867,
+          "mixed": 3,
+          "eligible": 1360,
+          "eligible_mixed": 0
+        }
+      }
+    ],
+    "labels_checked": 14938,
+    "sequences_checked": 21845,
+    "before": {
+      "rows": 14938,
+      "three_letters": 169,
+      "four_digits": 48,
+      "two_letters": 414,
+      "mixed": 12,
+      "web_cue": 7,
+      "prior_group": 14931
+    },
+    "filters": {
+      "eligible": 7467,
+      "prior_source": 5260,
+      "protected": 1708,
+      "contact_or_long_digit_run": 285,
+      "size": 211,
+      "prior_prompt": 7
+    },
+    "eligible": {
+      "rows": 7467,
+      "three_letters": 69,
+      "four_digits": 1,
+      "two_letters": 189,
+      "mixed": 2,
+      "web_cue": 1,
+      "prior_group": 7467
+    },
+    "summary": {
+      "all_groups": 768,
+      "mixed": 2,
+      "groups": 2,
+      "shards": 2,
+      "types": 2,
+      "letters": 6,
+      "largest": 1,
+      "new_groups": 0
+    },
+    "gates": {
+      "mixed": false,
+      "groups": false,
+      "shards": false,
+      "types": false,
+      "letters": false,
+      "concentration": false
+    },
+    "passed": false
+  },
+  "provenance": "e60e0f5f6b87ce63d3d9ca987080f5cfab489a0d1c680db62a7495cf5e9a830f",
+  "original_receipt": "594adde8c7732bbe9d98e700bb27bdbaaf18101b879dde53eed69f25bfd96a13",
+  "source": "https://huggingface.co/datasets/MLCommons/peoples_speech/tree/f10597c5d3d3a63f8b6827701297c3afdf178272/clean",
+  "scope": "No media acquisition. Original complete train containers were rehashed; the projected reader returned id, duration_ms and text only. Recording groups may span more than one person. An annotation is not verified human pronunciation. The sample comes from the earlier expansion, which already used some of the rows and recordings. This check is not a prevalence estimate.",
+  "decision": "Stop the proposed expansion for mixed symbol runs. Even before exclusions only 12 annotations qualified, below 32. After exclusions only two remained; both recording groups had earlier exposures. No new waveform, fitting, withholding decision or change to the exclusions."
+}
