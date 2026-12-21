@@ -1,0 +1,1473 @@
+{
+  "plan": {
+    "anchor": {
+      "clips": 1536,
+      "events": 16550,
+      "frames": 353244,
+      "groups": 447,
+      "order": "8728206430925846cf661fee0641e35e9fc02add1c82ea490923d2dad256dcc8",
+      "repeated": 66,
+      "samples": 452869474,
+      "symbols": 11062
+    },
+    "anchors": {
+      "corroboration/labels.jsonl": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+      "focus/training.jsonl": "67849ba52f9fa5cad221a0f91d13c42df07333db224fa2417fee6ee39bb8dac1"
+    },
+    "checks": {
+      "human": {
+        "clips": 251,
+        "events": 2454,
+        "frames": 25224,
+        "groups": 7,
+        "order": "fa56b2ca265229afcd89972dc83ac883e7fe6079b0792e441c8f4842dcb476fa",
+        "repeated": 174,
+        "samples": 32400001,
+        "symbols": 1370
+      },
+      "synthetic": {
+        "clips": 882,
+        "events": 12400,
+        "frames": 219053,
+        "groups": 149,
+        "order": "51fab917662b8241c6ad8b9d35e9c8a278dfdf3e31617b6025a3ea384bcdce34",
+        "repeated": 195,
+        "samples": 280805340,
+        "symbols": 8588
+      }
+    },
+    "granite": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "inputs": {
+      "qualification/spoken-audit.json": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "qualification/spoken.json": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "symbol-text/README.md": "eff75f448a2618242c617ca5fb247562ab4a9d01254e09246eecfb85bec764a2",
+      "symbols/admission.json": "d72c5456eb817219bf201824eaa68e3aca4d2c4b0c99982d248b4d521483f637",
+      "symbols/identity.json": "402a23fccce0d078ce958dc40b26a1fa1b3fb612bb86c3e2bd166a28c917e412",
+      "symbols/recordings.jsonl": "0d5d5b13a5a8478ca8c7aef2c238cd898c9b8eedd74d56f32ef27c0aeb8bf67d",
+      "symbols/source.json": "0fce0c2153bfa319aad702fc6291b108abd60e9a06ca721d793649d4f7daa5e0",
+      "tools/symbol_target.py": "a95f3ee3cb4dddfaf77529243cf60603e148e95054dcf305c9412c68c661d111"
+    },
+    "method": "W11 separate complete-utterance symbol discrimination. Reuse the frozen admitted maximum pairs:\n456 training, 41 checked. No audio edits, user data, reference-derived test conditions, formula access,\nother speech, test training or selection by group. Only the original human English equations_train\nroles of Speech2LaTeX, Korzh et al., CC BY 4.0, ASR research only. Prompts are weak labels. Keep the\nsource credit and the protected 81116 exposure index. The earlier label-only learning study failed to\ntransfer. No warm start or supervision from any earlier trained readout. Use its architecture and the\nsame 1536 original independent synthetic training anchors. Never synthesize, train on check, change\nany Granite parameter or condition recognition on an identity, slot, transcription, or other recording.\n\nFor paired human clips A and B let L be the complete CTC negative log sum of the original event sequence\nof one recording and F the same cost substituting ONLY the paired letter/digit at the designated slot.\nThe paired foil retains every other symbol, including ordinary speech islands. It is an alternative\nevent label only, not a new text or recording. Pool every alignment independently, including repeats.\nUse Delta = L - F. Controls: labels alone; separate = softplus(Delta) for each recording. Primary:\npaired = softplus(DeltaA + DeltaB) for the two-way assignment, counted once per pair. Its log odds\ncompare assigning observed identities to their own recordings versus swapping them. Neither microphone\nnor speaker features nor another recording enter the network. All models minimize original summed L\ndivided by number of target events plus .10 times summed contrast loss divided by batch size. Only\npaired human items receive a contrast. Compare the first 114 pairs by deterministic hash and all 456.\nMatch ordering, initialization, examples, batches and updates within size. Per epoch start every\nbatch with a human pair, shuffle remaining two-item units, at most eight units per batch. Six epochs,\nseed 20261221, AdamW .001 peak with .08 linear warmup/decay, norm clip three, weight decay .01. Each\nhead uses the same fixed block-8 states at FP16 storage as the earlier symbol source experiment. Require\nboth targets feasible and the original source counts. Test the objective and gradient by enumeration,\ncompare the first three actual updates to padded CPU gradients before stepping (cosine >=.9999), and\nreplay the entire fit against its receipt. No new training if verification fails.\n\nScore both directions on all 41 check pairs (assignment odds, each individual separately and both).\nSeparately score greedy symbol sequences against every one of the original 251 held human and 882\nheld synthetic prompts. The assignment task uses probe labels only after fitting. It is not recognition.\nIn all cases measure transfer on the 91 open developer items without a proposed label or example at\ninference: unchanged four-run mean, .15 clipped stock contrast, routes and spelling, width 16 floor -12,\nuse the earlier .10 joint CTC symbol prefix with EOS. Keep original beam as anchor. Require original\nraw and previously measured score parity before comparing. Other-speaker selection minimizes errors\nplus three times misses, in order original, then labels, separate, paired at 114 then 456. Use earlier\nthree speaker groups and 10000 speaker resamples with seed 95202. No changes after labels. Require\nat 456 pairs the paired primary to improve correct pair assignments over labels and separate, reduce\nall human check edits >=5% vs matched labels, not increase those edits at 114, strictly beat both full\ncontrols in developer recovery, and both fixed and speaker-held >=397 values at <=352 word edits,\n>=54 complete, gains on at least two groups and none losing vs 393. Only then repeat on two more seeds\nand test the original continuous controls and natural safety. No training on developer, general screen,\ntechnical cohorts, seal, other source or prior acoustic predictions. No promotion or qualification.\n",
+    "order": [
+      "labels-114",
+      "separate-114",
+      "paired-114",
+      "labels-456",
+      "separate-456",
+      "paired-456"
+    ],
+    "pair_order": {
+      "check": "2f6ae41dabb81311ce479dc41fde811f7cb8fca77e76bdf5fb29d44553c859e3",
+      "fit": "34772613362ce1ab175db72d7d5b6267ed0e7b4625ad5585ea8cb6fe5ec160a9"
+    },
+    "protocol": {
+      "slot-supply/plan.json": "e6066638d363ecdc5a7611c8746571d52f2d75900e4fdb2d88de10ec53c43e77",
+      "slot-supply/report.json": "98f5dc626b9a2b73b4d136cec3a7520a1754690cf03e8336dfe4486184c669f2",
+      "slot-supply/selected.json": "5ecf950834661c0c01f045e990ce08408e5d6c81d9911a09a43d5d81e259a6de",
+      "symbol-head/fit.json": "86c21f006dcc103eba494019e93412b413dc721a9708119f098d24726274afca",
+      "tools/symbol_fit.py": "39c34f6b4a1cef7898ba3e644bf6f3016d5d736ca0226303feb3065c34b677c2",
+      "tools/twin_slots.py": "b1e83dba8d6fdd0803d57b51604ed2d0916ea96c6a11e57ca34b616163d57838"
+    },
+    "scripts": {
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3",
+      "within-fit.sh": "6ddbbc120d8da5b698a693a731832efa2be220f897e744ee3e5bc578cc3b6820",
+      "within_fit.py": "d323a1e574785f43f35cc0e6a24427636d8b67fb6da62320859735ee230bda04",
+      "within_plan.py": "6f2b83993ab0e328f86995f475fc166644f8e477793c07db7b7018becd79b86c"
+    },
+    "seed": 20261221,
+    "settings": {
+      "batch": 16,
+      "clip": 3.0,
+      "decay": 0.01,
+      "epochs": 6,
+      "lr": 0.001,
+      "scale": 0.1,
+      "warmup": 0.08
+    },
+    "sizes": [
+      114,
+      456
+    ],
+    "slots": {
+      "check_digits": 8,
+      "check_letters": 33,
+      "check_repeat_change": 0,
+      "fit_digits": 167,
+      "fit_letters": 289,
+      "fit_repeat_change": 2
+    }
+  },
+  "fit": {
+    "arms": {
+      "labels-114": {
+        "counts": [
+          0,
+          6580,
+          94,
+          148,
+          229,
+          475,
+          134,
+          71,
+          205,
+          48,
+          86,
+          408,
+          169,
+          423,
+          348,
+          202,
+          47,
+          463,
+          437,
+          569,
+          76,
+          166,
+          113,
+          266,
+          142,
+          46,
+          636,
+          1000,
+          978,
+          713,
+          618,
+          654,
+          628,
+          556,
+          589,
+          609
+        ],
+        "differences": "86240610f89ae057926164206250694ad75eda69f14e1d3bbcc14670baa7f0fa",
+        "epochs": [
+          {
+            "mean": 8.08324146270752,
+            "peak_norm": 191.96432495117188,
+            "step": 111
+          },
+          {
+            "mean": 0.7129988670349121,
+            "peak_norm": 16.535486221313477,
+            "step": 222
+          },
+          {
+            "mean": 0.3975006937980652,
+            "peak_norm": 10.017546653747559,
+            "step": 333
+          },
+          {
+            "mean": 0.27832433581352234,
+            "peak_norm": 9.164617538452148,
+            "step": 444
+          },
+          {
+            "mean": 0.2035210281610489,
+            "peak_norm": 14.069486618041992,
+            "step": 555
+          },
+          {
+            "mean": 0.15135560929775238,
+            "peak_norm": 4.0517802238464355,
+            "step": 666
+          }
+        ],
+        "gradient": [
+          {
+            "cosine": 0.9999999999922673,
+            "cpu": 66.93598937988281,
+            "cuda": 66.93598937988281
+          },
+          {
+            "cosine": 0.9999999999533682,
+            "cpu": 80.24954986572266,
+            "cuda": 80.24954986572266
+          },
+          {
+            "cosine": 0.9999999999981372,
+            "cpu": 56.4082145690918,
+            "cuda": 56.4082145690918
+          }
+        ],
+        "held": {
+          "human": {
+            "all": {
+              "clips": 251,
+              "edits": 220,
+              "exact": 131,
+              "predicted": 1318,
+              "symbols": 1370
+            },
+            "emissions": "e8305c77cdad4accee4fc586cabe3d1f2144e71e47868f972de1e0359b81bf22",
+            "repeated": {
+              "clips": 174,
+              "edits": 182,
+              "exact": 80,
+              "predicted": 1046,
+              "symbols": 1074
+            },
+            "group_count": 7
+          },
+          "synthetic": {
+            "all": {
+              "clips": 882,
+              "edits": 989,
+              "exact": 414,
+              "predicted": 8301,
+              "symbols": 8588
+            },
+            "emissions": "92ff82f7081686408755e125c5e41a8a2f8207c9f9284799fbfce5c2f597ba13",
+            "repeated": {
+              "clips": 195,
+              "edits": 410,
+              "exact": 40,
+              "predicted": 2703,
+              "symbols": 2869
+            },
+            "group_count": 149
+          }
+        },
+        "initial": "986dfbc7b8711124c97089ce81915250f4580271e51f2877a30bd590b4844d7c",
+        "mode": "labels",
+        "pairs": 114,
+        "parameters": 992804,
+        "probe": {
+          "assignment": 41,
+          "assignment_ties": 0,
+          "both": 41,
+          "digits": 8,
+          "digits_assigned": 8,
+          "letters": 33,
+          "letters_assigned": 33,
+          "likelihoods": 164,
+          "pairs": 41,
+          "separate": 82
+        },
+        "schedule": "da7c277a8b47b25d7a31444ab0ae201b80a9ebc11c30a6e9c81de4c08b59cb1e",
+        "size": 3971680,
+        "training": {
+          "clips": 1764,
+          "events": 18926,
+          "frames": 375378,
+          "groups": 462,
+          "order": "76f86cf5f430d1112ed509bf856ffea9435303a19c41e7811e2dbe68e426b27e",
+          "repeated": 243,
+          "samples": 481311465,
+          "symbols": 12346
+        },
+        "trajectory": "fa65f861618a6f7ae6c5affe7ad75abb421e81934b5e336731f3983dd38cafeb",
+        "verification": 2.1316282072803006e-14,
+        "weights": "4ff299e9150e014565ee78d0c49de4a401a926c923a405979e26739513ac2bb7"
+      },
+      "labels-456": {
+        "counts": [
+          0,
+          9861,
+          148,
+          232,
+          279,
+          527,
+          255,
+          115,
+          257,
+          101,
+          86,
+          439,
+          232,
+          609,
+          353,
+          257,
+          78,
+          525,
+          502,
+          692,
+          115,
+          246,
+          141,
+          1019,
+          311,
+          120,
+          912,
+          1527,
+          1339,
+          857,
+          706,
+          722,
+          666,
+          576,
+          608,
+          628
+        ],
+        "differences": "05926a7fc660097531075252fbd74b8d1259bac35216d6ceb11322177aaceaf5",
+        "epochs": [
+          {
+            "mean": 6.034084320068359,
+            "peak_norm": 156.68348693847656,
+            "step": 153
+          },
+          {
+            "mean": 0.512326180934906,
+            "peak_norm": 21.947826385498047,
+            "step": 306
+          },
+          {
+            "mean": 0.30804359912872314,
+            "peak_norm": 9.019021987915039,
+            "step": 459
+          },
+          {
+            "mean": 0.2129552960395813,
+            "peak_norm": 8.085244178771973,
+            "step": 612
+          },
+          {
+            "mean": 0.15083706378936768,
+            "peak_norm": 9.671244621276855,
+            "step": 765
+          },
+          {
+            "mean": 0.10835564136505127,
+            "peak_norm": 3.688932418823242,
+            "step": 918
+          }
+        ],
+        "gradient": [
+          {
+            "cosine": 0.999999999996971,
+            "cpu": 46.3110466003418,
+            "cuda": 46.3110466003418
+          },
+          {
+            "cosine": 0.9999999999850326,
+            "cpu": 46.68021011352539,
+            "cuda": 46.680206298828125
+          },
+          {
+            "cosine": 0.9999999999955131,
+            "cpu": 66.4773941040039,
+            "cuda": 66.47738647460938
+          }
+        ],
+        "held": {
+          "human": {
+            "all": {
+              "clips": 251,
+              "edits": 140,
+              "exact": 166,
+              "predicted": 1358,
+              "symbols": 1370
+            },
+            "emissions": "35e23d9c167c936b4d70ec930fe2f688e4a75d7dfc679b5f94a04997221903d8",
+            "repeated": {
+              "clips": 174,
+              "edits": 115,
+              "exact": 109,
+              "predicted": 1073,
+              "symbols": 1074
+            },
+            "group_count": 7
+          },
+          "synthetic": {
+            "all": {
+              "clips": 882,
+              "edits": 949,
+              "exact": 428,
+              "predicted": 8334,
+              "symbols": 8588
+            },
+            "emissions": "3b2446189afb82f39f4ed0b3261723b95abad4362b4c0ea61d632098a8e0743d",
+            "repeated": {
+              "clips": 195,
+              "edits": 394,
+              "exact": 45,
+              "predicted": 2721,
+              "symbols": 2869
+            },
+            "group_count": 149
+          }
+        },
+        "initial": "986dfbc7b8711124c97089ce81915250f4580271e51f2877a30bd590b4844d7c",
+        "mode": "labels",
+        "pairs": 456,
+        "parameters": 992804,
+        "probe": {
+          "assignment": 41,
+          "assignment_ties": 0,
+          "both": 41,
+          "digits": 8,
+          "digits_assigned": 8,
+          "letters": 33,
+          "letters_assigned": 33,
+          "likelihoods": 164,
+          "pairs": 41,
+          "separate": 82
+        },
+        "schedule": "49a72a8939994bb47b75077a5c85152f4e48b5f6d89447be783871cbda700634",
+        "size": 3971680,
+        "training": {
+          "clips": 2448,
+          "events": 26041,
+          "frames": 441764,
+          "groups": 465,
+          "order": "afedf21f34ec1b1dd83d11a5a149ef3baf01d92c420473e8f0ac4ef5db35bbee",
+          "repeated": 784,
+          "samples": 566607668,
+          "symbols": 16180
+        },
+        "trajectory": "1e17c790fe09b76ecaf181f5668e6e233065d79a99b70bf9d3e5a7fb97a60535",
+        "verification": 2.1316282072803006e-14,
+        "weights": "b6c18d20e32d2231a9d3e42c4d8d69416e7333ad3e18032d272f4840fc214a4b"
+      },
+      "paired-114": {
+        "counts": [
+          0,
+          6580,
+          94,
+          148,
+          229,
+          475,
+          134,
+          71,
+          205,
+          48,
+          86,
+          408,
+          169,
+          423,
+          348,
+          202,
+          47,
+          463,
+          437,
+          569,
+          76,
+          166,
+          113,
+          266,
+          142,
+          46,
+          636,
+          1000,
+          978,
+          713,
+          618,
+          654,
+          628,
+          556,
+          589,
+          609
+        ],
+        "differences": "41f3f399d32e60b3213df219bbe85d168dee735dfe5470f1609ebc777ded9f24",
+        "epochs": [
+          {
+            "mean": 8.084010124206543,
+            "peak_norm": 191.9728240966797,
+            "step": 111
+          },
+          {
+            "mean": 0.7167549729347229,
+            "peak_norm": 23.223569869995117,
+            "step": 222
+          },
+          {
+            "mean": 0.40424028038978577,
+            "peak_norm": 10.756583213806152,
+            "step": 333
+          },
+          {
+            "mean": 0.28373950719833374,
+            "peak_norm": 7.742811679840088,
+            "step": 444
+          },
+          {
+            "mean": 0.20803475379943848,
+            "peak_norm": 12.067211151123047,
+            "step": 555
+          },
+          {
+            "mean": 0.15732033550739288,
+            "peak_norm": 3.473440408706665,
+            "step": 666
+          }
+        ],
+        "gradient": [
+          {
+            "cosine": 0.9999999999905378,
+            "cpu": 66.94049835205078,
+            "cuda": 66.94049835205078
+          },
+          {
+            "cosine": 0.9999999999396565,
+            "cpu": 80.25375366210938,
+            "cuda": 80.25375366210938
+          },
+          {
+            "cosine": 0.9999999999966709,
+            "cpu": 56.41231155395508,
+            "cuda": 56.41231918334961
+          }
+        ],
+        "held": {
+          "human": {
+            "all": {
+              "clips": 251,
+              "edits": 221,
+              "exact": 131,
+              "predicted": 1315,
+              "symbols": 1370
+            },
+            "emissions": "6d34a1802f74d466f4f8967ee422f116dd23cf7b436d3bb6bed9f30968527c92",
+            "repeated": {
+              "clips": 174,
+              "edits": 184,
+              "exact": 79,
+              "predicted": 1041,
+              "symbols": 1074
+            },
+            "group_count": 7
+          },
+          "synthetic": {
+            "all": {
+              "clips": 882,
+              "edits": 989,
+              "exact": 417,
+              "predicted": 8298,
+              "symbols": 8588
+            },
+            "emissions": "864c8b02e5adf5eb3f9fb563d6d128d1b58a2c19a916841d3d632f163bbc1bec",
+            "repeated": {
+              "clips": 195,
+              "edits": 408,
+              "exact": 43,
+              "predicted": 2696,
+              "symbols": 2869
+            },
+            "group_count": 149
+          }
+        },
+        "initial": "986dfbc7b8711124c97089ce81915250f4580271e51f2877a30bd590b4844d7c",
+        "mode": "paired",
+        "pairs": 114,
+        "parameters": 992804,
+        "probe": {
+          "assignment": 41,
+          "assignment_ties": 0,
+          "both": 41,
+          "digits": 8,
+          "digits_assigned": 8,
+          "letters": 33,
+          "letters_assigned": 33,
+          "likelihoods": 164,
+          "pairs": 41,
+          "separate": 82
+        },
+        "schedule": "da7c277a8b47b25d7a31444ab0ae201b80a9ebc11c30a6e9c81de4c08b59cb1e",
+        "size": 3971680,
+        "training": {
+          "clips": 1764,
+          "events": 18926,
+          "frames": 375378,
+          "groups": 462,
+          "order": "76f86cf5f430d1112ed509bf856ffea9435303a19c41e7811e2dbe68e426b27e",
+          "repeated": 243,
+          "samples": 481311465,
+          "symbols": 12346
+        },
+        "trajectory": "62c5fee7fa95cd4a069c754cc42b215727abd3c67c5c2896973e0bdf22a47835",
+        "verification": 1.7763568394002505e-14,
+        "weights": "1cdba0fb920385ed9ecc1cb03b99518fa3e01bf04ff60b18202b091c7e536cae"
+      },
+      "paired-456": {
+        "counts": [
+          0,
+          9861,
+          148,
+          232,
+          279,
+          527,
+          255,
+          115,
+          257,
+          101,
+          86,
+          439,
+          232,
+          609,
+          353,
+          257,
+          78,
+          525,
+          502,
+          692,
+          115,
+          246,
+          141,
+          1019,
+          311,
+          120,
+          912,
+          1527,
+          1339,
+          857,
+          706,
+          722,
+          666,
+          576,
+          608,
+          628
+        ],
+        "differences": "c6c156466fc90f28d7799f692451c774d0ef5492e97cf9f83c76d689b4f7224d",
+        "epochs": [
+          {
+            "mean": 6.021607398986816,
+            "peak_norm": 156.6824493408203,
+            "step": 153
+          },
+          {
+            "mean": 0.5046263933181763,
+            "peak_norm": 14.482033729553223,
+            "step": 306
+          },
+          {
+            "mean": 0.3115379512310028,
+            "peak_norm": 8.999285697937012,
+            "step": 459
+          },
+          {
+            "mean": 0.21281218528747559,
+            "peak_norm": 6.181998252868652,
+            "step": 612
+          },
+          {
+            "mean": 0.1515239179134369,
+            "peak_norm": 8.718415260314941,
+            "step": 765
+          },
+          {
+            "mean": 0.10870365053415298,
+            "peak_norm": 3.644749164581299,
+            "step": 918
+          }
+        ],
+        "gradient": [
+          {
+            "cosine": 0.9999999999965694,
+            "cpu": 46.331302642822266,
+            "cuda": 46.331302642822266
+          },
+          {
+            "cosine": 0.9999999999754626,
+            "cpu": 46.695655822753906,
+            "cuda": 46.695655822753906
+          },
+          {
+            "cosine": 0.9999999999152123,
+            "cpu": 66.4820785522461,
+            "cuda": 66.48207092285156
+          }
+        ],
+        "held": {
+          "human": {
+            "all": {
+              "clips": 251,
+              "edits": 145,
+              "exact": 162,
+              "predicted": 1364,
+              "symbols": 1370
+            },
+            "emissions": "aca1b3c785dad65384adee9060198d596730116c4f999a733e067e9e4b817ba8",
+            "repeated": {
+              "clips": 174,
+              "edits": 118,
+              "exact": 107,
+              "predicted": 1080,
+              "symbols": 1074
+            },
+            "group_count": 7
+          },
+          "synthetic": {
+            "all": {
+              "clips": 882,
+              "edits": 953,
+              "exact": 427,
+              "predicted": 8335,
+              "symbols": 8588
+            },
+            "emissions": "f5738aed72015e5d44315a4b53038a8fedf4a7da9c6b70d5aa92eb0eae2d7185",
+            "repeated": {
+              "clips": 195,
+              "edits": 390,
+              "exact": 47,
+              "predicted": 2723,
+              "symbols": 2869
+            },
+            "group_count": 149
+          }
+        },
+        "initial": "986dfbc7b8711124c97089ce81915250f4580271e51f2877a30bd590b4844d7c",
+        "mode": "paired",
+        "pairs": 456,
+        "parameters": 992804,
+        "probe": {
+          "assignment": 41,
+          "assignment_ties": 0,
+          "both": 41,
+          "digits": 8,
+          "digits_assigned": 8,
+          "letters": 33,
+          "letters_assigned": 33,
+          "likelihoods": 164,
+          "pairs": 41,
+          "separate": 82
+        },
+        "schedule": "49a72a8939994bb47b75077a5c85152f4e48b5f6d89447be783871cbda700634",
+        "size": 3971680,
+        "training": {
+          "clips": 2448,
+          "events": 26041,
+          "frames": 441764,
+          "groups": 465,
+          "order": "afedf21f34ec1b1dd83d11a5a149ef3baf01d92c420473e8f0ac4ef5db35bbee",
+          "repeated": 784,
+          "samples": 566607668,
+          "symbols": 16180
+        },
+        "trajectory": "f338a17455fcca0415589faebab40169e494b93e5dd875be88bee642742ea0b7",
+        "verification": 2.842170943040401e-14,
+        "weights": "4ee9cb6d6072e230cf699706faac7862413534bcbfb9155342202322e20285e7"
+      },
+      "separate-114": {
+        "counts": [
+          0,
+          6580,
+          94,
+          148,
+          229,
+          475,
+          134,
+          71,
+          205,
+          48,
+          86,
+          408,
+          169,
+          423,
+          348,
+          202,
+          47,
+          463,
+          437,
+          569,
+          76,
+          166,
+          113,
+          266,
+          142,
+          46,
+          636,
+          1000,
+          978,
+          713,
+          618,
+          654,
+          628,
+          556,
+          589,
+          609
+        ],
+        "differences": "2411f1fbd5934d37d26c6d86d670099e0bd44c8e8dc0b183decad02367191f95",
+        "epochs": [
+          {
+            "mean": 8.08572006225586,
+            "peak_norm": 191.96922302246094,
+            "step": 111
+          },
+          {
+            "mean": 0.7546769976615906,
+            "peak_norm": 27.0089168548584,
+            "step": 222
+          },
+          {
+            "mean": 0.41522422432899475,
+            "peak_norm": 11.424160957336426,
+            "step": 333
+          },
+          {
+            "mean": 0.28744828701019287,
+            "peak_norm": 7.63557243347168,
+            "step": 444
+          },
+          {
+            "mean": 0.21314652264118195,
+            "peak_norm": 14.181693077087402,
+            "step": 555
+          },
+          {
+            "mean": 0.16284823417663574,
+            "peak_norm": 3.5595595836639404,
+            "step": 666
+          }
+        ],
+        "gradient": [
+          {
+            "cosine": 0.999999999990683,
+            "cpu": 66.94488525390625,
+            "cuda": 66.94488525390625
+          },
+          {
+            "cosine": 0.999999999969553,
+            "cpu": 80.25831604003906,
+            "cuda": 80.2583236694336
+          },
+          {
+            "cosine": 0.9999999999966274,
+            "cpu": 56.41667556762695,
+            "cuda": 56.41667938232422
+          }
+        ],
+        "held": {
+          "human": {
+            "all": {
+              "clips": 251,
+              "edits": 225,
+              "exact": 126,
+              "predicted": 1308,
+              "symbols": 1370
+            },
+            "emissions": "67490ef5303e08b38a340122ad0e877a9077d33abeb3d87dd0e09c7f0680a668",
+            "repeated": {
+              "clips": 174,
+              "edits": 186,
+              "exact": 76,
+              "predicted": 1037,
+              "symbols": 1074
+            },
+            "group_count": 7
+          },
+          "synthetic": {
+            "all": {
+              "clips": 882,
+              "edits": 992,
+              "exact": 411,
+              "predicted": 8268,
+              "symbols": 8588
+            },
+            "emissions": "8bd01e024f46da1f17e08aa1089afec05a8211116f0e7dea70a70b81ac7678dc",
+            "repeated": {
+              "clips": 195,
+              "edits": 400,
+              "exact": 44,
+              "predicted": 2693,
+              "symbols": 2869
+            },
+            "group_count": 149
+          }
+        },
+        "initial": "986dfbc7b8711124c97089ce81915250f4580271e51f2877a30bd590b4844d7c",
+        "mode": "separate",
+        "pairs": 114,
+        "parameters": 992804,
+        "probe": {
+          "assignment": 41,
+          "assignment_ties": 0,
+          "both": 41,
+          "digits": 8,
+          "digits_assigned": 8,
+          "letters": 33,
+          "letters_assigned": 33,
+          "likelihoods": 164,
+          "pairs": 41,
+          "separate": 82
+        },
+        "schedule": "da7c277a8b47b25d7a31444ab0ae201b80a9ebc11c30a6e9c81de4c08b59cb1e",
+        "size": 3971680,
+        "training": {
+          "clips": 1764,
+          "events": 18926,
+          "frames": 375378,
+          "groups": 462,
+          "order": "76f86cf5f430d1112ed509bf856ffea9435303a19c41e7811e2dbe68e426b27e",
+          "repeated": 243,
+          "samples": 481311465,
+          "symbols": 12346
+        },
+        "trajectory": "0cf5b4c8b088d70ed233b6552df9c2d4337a97090e0bfa91a95c79d2fc0ed85f",
+        "verification": 2.842170943040401e-14,
+        "weights": "a24c237cedb53871cc7347aba1c9da1bd32d84f940c78d6005d6c835b84d709f"
+      },
+      "separate-456": {
+        "counts": [
+          0,
+          9861,
+          148,
+          232,
+          279,
+          527,
+          255,
+          115,
+          257,
+          101,
+          86,
+          439,
+          232,
+          609,
+          353,
+          257,
+          78,
+          525,
+          502,
+          692,
+          115,
+          246,
+          141,
+          1019,
+          311,
+          120,
+          912,
+          1527,
+          1339,
+          857,
+          706,
+          722,
+          666,
+          576,
+          608,
+          628
+        ],
+        "differences": "3c1d835316407e28df02e8695f07c144b057e44b9e3e597b14b35b347c931413",
+        "epochs": [
+          {
+            "mean": 6.0320820808410645,
+            "peak_norm": 156.6749267578125,
+            "step": 153
+          },
+          {
+            "mean": 0.5019700527191162,
+            "peak_norm": 17.145620346069336,
+            "step": 306
+          },
+          {
+            "mean": 0.30644112825393677,
+            "peak_norm": 9.339557647705078,
+            "step": 459
+          },
+          {
+            "mean": 0.2111930400133133,
+            "peak_norm": 7.383565425872803,
+            "step": 612
+          },
+          {
+            "mean": 0.1518399864435196,
+            "peak_norm": 9.217458724975586,
+            "step": 765
+          },
+          {
+            "mean": 0.10877344757318497,
+            "peak_norm": 4.033884048461914,
+            "step": 918
+          }
+        ],
+        "gradient": [
+          {
+            "cosine": 0.9999999999964762,
+            "cpu": 46.349178314208984,
+            "cuda": 46.349178314208984
+          },
+          {
+            "cosine": 0.9999999999896099,
+            "cpu": 46.709068298339844,
+            "cuda": 46.709068298339844
+          },
+          {
+            "cosine": 0.9999999999975665,
+            "cpu": 66.48648834228516,
+            "cuda": 66.48648071289062
+          }
+        ],
+        "held": {
+          "human": {
+            "all": {
+              "clips": 251,
+              "edits": 138,
+              "exact": 167,
+              "predicted": 1364,
+              "symbols": 1370
+            },
+            "emissions": "bffafa419d2deda733fffe5f3337989e38c83295f63c9ac8bc97e7cc2692b54a",
+            "repeated": {
+              "clips": 174,
+              "edits": 114,
+              "exact": 110,
+              "predicted": 1078,
+              "symbols": 1074
+            },
+            "group_count": 7
+          },
+          "synthetic": {
+            "all": {
+              "clips": 882,
+              "edits": 955,
+              "exact": 430,
+              "predicted": 8363,
+              "symbols": 8588
+            },
+            "emissions": "7400683a1159244dc0ff03f37bd94b8eee558a963a0b66ec1bf50564940a235e",
+            "repeated": {
+              "clips": 195,
+              "edits": 403,
+              "exact": 48,
+              "predicted": 2725,
+              "symbols": 2869
+            },
+            "group_count": 149
+          }
+        },
+        "initial": "986dfbc7b8711124c97089ce81915250f4580271e51f2877a30bd590b4844d7c",
+        "mode": "separate",
+        "pairs": 456,
+        "parameters": 992804,
+        "probe": {
+          "assignment": 41,
+          "assignment_ties": 0,
+          "both": 41,
+          "digits": 8,
+          "digits_assigned": 8,
+          "letters": 33,
+          "letters_assigned": 33,
+          "likelihoods": 164,
+          "pairs": 41,
+          "separate": 82
+        },
+        "schedule": "49a72a8939994bb47b75077a5c85152f4e48b5f6d89447be783871cbda700634",
+        "size": 3971680,
+        "training": {
+          "clips": 2448,
+          "events": 26041,
+          "frames": 441764,
+          "groups": 465,
+          "order": "afedf21f34ec1b1dd83d11a5a149ef3baf01d92c420473e8f0ac4ef5db35bbee",
+          "repeated": 784,
+          "samples": 566607668,
+          "symbols": 16180
+        },
+        "trajectory": "422e0b87299ee14354f65f47c76ffe6224e520315052a4d93eb5bedd152296dd",
+        "verification": 2.1316282072803006e-14,
+        "weights": "4588851f704ab52ac3927d6dfd954ebf528c243cb61d638c4bbcc00f41703ba5"
+      }
+    },
+    "features": {
+      "counts": {
+        "frames": 686041,
+        "rows": 3581
+      },
+      "order": "148ccdb7d03347fd4c25e9fc901ff8b27db3ee73681f7dcd4e0ed6dc78d30c36",
+      "slots": {
+        "check_digits": 8,
+        "check_letters": 33,
+        "check_repeat_change": 0,
+        "fit_digits": 167,
+        "fit_letters": 289,
+        "fit_repeat_change": 2
+      }
+    },
+    "method": "Frozen training and replay. No evaluation manifests, test adjustment, stored waveform or score reuse.\nUse labels for all fits. Compare individual and joint identity odds with exactly the same examples.\n",
+    "order": [
+      "labels-114",
+      "separate-114",
+      "paired-114",
+      "labels-456",
+      "separate-456",
+      "paired-456"
+    ],
+    "peak": 2283897344,
+    "plan": "c6750b422801d8a104d2714d1d3601cb84fc5354d839b65b845b7e3596b558c5",
+    "proof": {
+      "counts": {
+        "assignments": 1755,
+        "cases": 9
+      },
+      "errors": {
+        "grad": 1.1102230246251565e-16,
+        "scalar": 4.440892098500626e-16
+      }
+    },
+    "torch": "2.11.0+cu130"
+  },
+  "transfer": {
+    "audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "baseline": "e85c4833ec975a398ecd5a33618531fb277abc77c3384891c440ae9cc8e14960",
+    "deps": {
+      "desktop_decode": "048c78f87b36a9fb3e98ae9d2df619d1fbe5812bf14602790e20a9322e9310e7",
+      "fast_beam": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "fast_beam.cpp": "de0373ad2da34b09312bd3177e0c3926d0f41f6a31b01f08f5637845c16e5de3",
+      "vcb_score": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7"
+    },
+    "kernel": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+    "library": "99b51d5bdbe865331dad2b0f753179c398d81186ef9b32d7b27a1df4ea84eec9",
+    "method": "Transfer of six already prescribed heads, without a new setting. Use the same audio-only 91 rows,\nGranite block-8 states on Metal, full alphabet and original joint symbol likelihood (.10 plus EOS).\nReproduce the original four archived heads at stored precision, then independently compare every\nnew log probability before narrowing against double precision projection. Keep the 16 GB sampled\nMetal driver plus maximum RSS stop. Commit predicted arrays, then compare every path against the\noriginal Python prefix beam and require exact earlier raw labels-only control, no references in\nprediction. The earlier joint arm is a parity check only, NOT available for speaker selection.\nEvery training, comparison and advancement condition remains that of within_plan. No technical,\nsealed, general or numerical test on a negative development screen.\n",
+    "order": [
+      "labels-114",
+      "separate-114",
+      "paired-114",
+      "labels-456",
+      "separate-456",
+      "paired-456"
+    ],
+    "prior": "36d7bdca60b1c3d48139201d1edd53cc2f907ee76854fda106b0eeef8a313ea7",
+    "rows": 91,
+    "scripts": {
+      "alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      "within-mac.sh": "1a1aa9dd1bd4d9aff61ec86123b859538099af8f8e0673ce3eba403b2e6e529f",
+      "within_decode.py": "83a6b088da871151d390356af7e1f65b5fd6b0ba27a0126df563dc62b4ceea61",
+      "within_score.py": "0d7368fe38b12b80bb0d4ae7c59a51a72eb0f41b9f1bace1e4e9d827e43ff642",
+      "within_transfer.py": "59a6bca96fadbeb21e238dba3e5b2fc31ec932fda360c2357213f23d129dc34b"
+    },
+    "training": "c6750b422801d8a104d2714d1d3601cb84fc5354d839b65b845b7e3596b558c5"
+  },
+  "acoustic": {
+    "counts": {
+      "compared": 16083792,
+      "historical": 10722528,
+      "rows": 91,
+      "ticks": 74462
+    },
+    "fit": "b2fb47ed80a1f1136ccf0cba6aa8fed321bc987756c5c234d5faa4cd6ef7d68e",
+    "max_scaled": 9.731334782033906e-06,
+    "output": "4dd52ec408666b44802be5c377fd29dec39f6452c28f4cf46cfc1e78f1a98675",
+    "peak": {
+      "driver": 4789796864,
+      "rss": 3249799168
+    },
+    "previous": "e95b3fc2f08107e32959c49d95cf7b8232af30c1bcdd7eefda93145a93fd5637",
+    "protocol": "3fcf182693de37d18c222782645a68d60eb66681261c0ccc66c8086519978cdb",
+    "role": "dev"
+  },
+  "lock": {
+    "acoustic": "f4f979c16498580d5889eb09e45749ab9f7b7f9d851ac6cfc197fdb77dc37e1f",
+    "counts": {
+      "frames": 74462,
+      "labels": 143863,
+      "paths": 728,
+      "rows": 91
+    },
+    "fit": "b2fb47ed80a1f1136ccf0cba6aa8fed321bc987756c5c234d5faa4cd6ef7d68e",
+    "inputs": [
+      "e95b3fc2f08107e32959c49d95cf7b8232af30c1bcdd7eefda93145a93fd5637",
+      "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+      "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+    ],
+    "method": "Rebuild the four-run/no-addition and the previous 1024-human joint-prefix controls. Search all\nsix learned heads with identical .10 joint CTC scores. The optimized and direct implementations must\nselect the same complete token path. No access to references, other recorded voices or scoring metrics.\n",
+    "output": "96a55d94a922a080466e109a5ffeb39e000b62851a0d0d2ba493fac5f3561e7a",
+    "proof": {
+      "error": 3.9968028886505635e-15,
+      "near_certain_class_log_ratio": -858.6878136110338,
+      "paths": 55986,
+      "prefixes": 10668,
+      "steps": 42672
+    },
+    "protocol": "3fcf182693de37d18c222782645a68d60eb66681261c0ccc66c8086519978cdb",
+    "tokens": "91429ffd1c2be2f9f6b43f974484bf7f5c76ff70c42603b716a31153e6077d77"
+  },
+  "report": {
+    "advance": false,
+    "assignments": {
+      "labels-114": 41,
+      "labels-456": 41,
+      "paired-114": 41,
+      "paired-456": 41,
+      "separate-114": 41,
+      "separate-456": 41
+    },
+    "dev": {
+      "arms": [
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "stock-contrast",
+          "recovered": 393
+        },
+        {
+          "errors": 344,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ],
+          "params": "labels-114",
+          "recovered": 394
+        },
+        {
+          "errors": 344,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ],
+          "params": "separate-114",
+          "recovered": 394
+        },
+        {
+          "errors": 344,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ],
+          "params": "paired-114",
+          "recovered": 394
+        },
+        {
+          "errors": 344,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ],
+          "params": "labels-456",
+          "recovered": 394
+        },
+        {
+          "errors": 344,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ],
+          "params": "separate-456",
+          "recovered": 394
+        },
+        {
+          "errors": 344,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ],
+          "params": "paired-456",
+          "recovered": 394
+        }
+      ],
+      "paired": [
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 55,
+          "errors": 344,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "passed": false,
+          "percent": 3.11,
+          "recovered": 394
+        },
+        {
+          "complete": 55,
+          "errors": 344,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "passed": false,
+          "percent": 3.11,
+          "recovered": 394
+        },
+        {
+          "complete": 55,
+          "errors": 344,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "passed": false,
+          "percent": 3.11,
+          "recovered": 394
+        },
+        {
+          "complete": 55,
+          "errors": 344,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "passed": false,
+          "percent": 3.11,
+          "recovered": 394
+        },
+        {
+          "complete": 55,
+          "errors": 344,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "passed": false,
+          "percent": 3.11,
+          "recovered": 394
+        },
+        {
+          "complete": 55,
+          "errors": 344,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "passed": false,
+          "percent": 3.11,
+          "recovered": 394
+        }
+      ],
+      "rotation": {
+        "complete": 55,
+        "errors": 344,
+        "gains": 2,
+        "losses": 1,
+        "net_by_fold": [
+          1,
+          1,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          1.0
+        ],
+        "paired_recovered_ci95": [
+          -2.0,
+          4.024999999999636
+        ],
+        "passed": false,
+        "percent": 3.11,
+        "recovered": 394
+      },
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "union": 395
+    },
+    "errors": {
+      "labels-114": 220,
+      "labels-456": 140,
+      "paired-114": 221,
+      "paired-456": 145,
+      "separate-114": 225,
+      "separate-456": 138
+    },
+    "lock": "82432ac736153334a237fbd8912ff729d61043924a5abdd55a5002153444b39a",
+    "method": "Locked paired assignment and label-only transfer. Score every intact developer recording and\nall paired source checks. Verify group selection and paired uncertainty independently by speaker.\n",
+    "tests": {
+      "assignment": false,
+      "controls": false,
+      "fixed": false,
+      "held": false,
+      "prompt_gain": false,
+      "small": false
+    }
+  },
+  "digests": {
+    "plan": "c6750b422801d8a104d2714d1d3601cb84fc5354d839b65b845b7e3596b558c5",
+    "fit": "b2fb47ed80a1f1136ccf0cba6aa8fed321bc987756c5c234d5faa4cd6ef7d68e",
+    "transfer": "3fcf182693de37d18c222782645a68d60eb66681261c0ccc66c8086519978cdb",
+    "acoustic": "f4f979c16498580d5889eb09e45749ab9f7b7f9d851ac6cfc197fdb77dc37e1f",
+    "lock": "82432ac736153334a237fbd8912ff729d61043924a5abdd55a5002153444b39a",
+    "report": "b05c8c62f6af70e2c4fce607fbde82e46b011191974e7ececf4e423ba12e5dc0"
+  },
+  "supply": "84ba5a4014788044ef83492e66f74c339cdb2e28df6d3aebf919b00d8d19ae7c",
+  "all_six_identical": 90,
+  "scope": "Speech2LaTeX English human equations_train selection from Korzh et al., CC BY 4.0, used only for ASR. Compare two assignment losses with label-only CTC using identical complete signals at each size. Both source comparisons use weak prompt symbols. A contrast is only a comparison of event likelihoods; it cannot change the recordings or generate developer text. Speaker selection uses only the other open development groups.",
+  "verification": "Repeat 4752 CUDA updates from scratch, reproduce all parameter tensors, training trajectories, six source-check outputs per role and all six matched assignment tables. Reproduce the four earlier readouts exactly on Metal. Check 16083792 new scores by double-precision CPU calculations with unrolled taps. Match all 728 accelerated and direct token paths including both controls. Retain the aggregate counts and emissions digests, not individual voice groups or recordings.",
+  "decision": "Reject the paired objective. Every head already chose all 41 observed assignments. On the full 251-recording prompt check the paired loss increased symbol differences from 140 to 145. The six heads gave identical text on 90 of 91 developer instructions. All gave 344 word errors and 394 recovered values, losing one in the third speaker group. No other seed, further transfer or new confirmation."
+}

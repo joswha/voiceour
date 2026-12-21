@@ -7544,3 +7544,27 @@ Room deletions rose from 908 to 3,371. The mixture restored
 40 complete room readings but lost 49. Both microphone columns
 compare with the same 26,266 provider words. These meetings
 share speakers. No filter advanced to general speech.
+
+## AgentBench W11: learning which recording contains each symbol — 2026-12-21
+
+**All six models already distinguished every check pair.**
+The [training comparison](../benchmarks/results/20261221-agentbench-w11-symbol-assignments.json)
+kept both recordings in each [matched pair](#agentbench-w11-different-symbols-between-the-same-words--2026-12-21)
+intact. The paired loss favored the original assignment of two
+symbols over swapping them. The separate loss compared each
+recording with the other symbol independently. Each fit also
+used the same 1,536 synthetic training examples.
+
+| Training objective | Symbol edits with 114 training pairs | Symbol edits with 456 training pairs |
+|---|---:|---:|
+| Original labels only | 220 | 140 |
+| Also compare each alternative separately | 225 | 138 |
+| Also compare both assignments together | 221 | 145 |
+
+These counts compare complete recognition with 1,370 prompt
+symbols on 251 human readings. The narrower check offered only
+two choices on each of 41 pairs. It could not distinguish the
+models. The six decoders agreed word for word on 90 of 91
+developer requests. Each gave 344 word edits and recovered
+394 of 440 values. Each gained one value in each of the first
+two speaker groups and lost one in the third. No further evaluation followed.
