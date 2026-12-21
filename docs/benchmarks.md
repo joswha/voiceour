@@ -916,6 +916,24 @@ Verification repeats selection and checks each decoded WAV. Do not infer new
 speakers from new clips: 399 of 471 named speakers also occur in the prior pool.
 People's Speech has recording groups but no speaker IDs here.
 
+### W11: matched AMI microphones
+
+The [AMI training release](https://huggingface.co/datasets/edinburghcstr/ami/tree/46f28f2503e2ec48f8867a84eef356c70476beab)
+provides a synchronized headset recording for each of the 5,000 distant
+microphone clips in the expansion. Keep the AMI attribution and CC BY 4.0
+licence. These are additional views of the same words, not 5,000 new sentences.
+
+Run `ab channels plan "$SOURCES"` with the W5 provenance and expansion manifest.
+Move the source list to the storage host. After `ab expansion verify "$MASK"`,
+run `ab channels acquire "$SOURCES"` and `ab channels verify "$SOURCES"`.
+Verification rebuilds the pairing from the original training shards and
+checks both WAVs, timestamps, transcript, speaker and meeting.
+
+Use only `role=learn` for channel training. The 3,232 pairs in 17 meetings
+have no speaker or meeting in common with the 1,768 pairs in six check
+meetings. Those six meetings form one connected group. Do not mix in old
+AMI replay: some of the check speakers occur there.
+
 ### W11: two public dictation checks
 
 These are **evaluation only**, one speaker per source. Never feed their
@@ -982,14 +1000,17 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index also excludes 36,176 original or synthesized recordings from the
+The W11 index now excludes 41,314 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
-pilot and the [public checks](#w11-two-public-dictation-checks). Keep the original
+pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
+[headset recordings](#w11-matched-ami-microphones) and the 138
+[isolated readings](#w11-isolated-spelling-and-digits). Keep the original
 `w11/conference/synthetic.jsonl` under the AgentBench data directory; resynthesis
 does not reproduce its audio hashes. A pre-expansion mask cannot authorize a draw.
-The [updated unseeded audit](../benchmarks/results/20261221-agentbench-w11-eligibility-extended.json)
-keeps 16,937 possible takes across the same six unrestricted partitions. Four
+The [paired-source audit](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)
+and [previous audit](../benchmarks/results/20261221-agentbench-w11-eligibility-extended.json)
+keep 16,937 possible takes across the same six unrestricted partitions. Four
 previously eligible AMI recordings shared a folded prompt with the new sources.
 No sample was drawn and no new test audio was decoded.
 

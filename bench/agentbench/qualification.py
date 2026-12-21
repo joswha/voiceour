@@ -25,7 +25,7 @@ import pyarrow.json as pj
 import pyarrow.parquet as pq
 
 PINS = Path(__file__).with_name("qualification_sources.json")
-PINS_SHA256 = "276f366058147431652aa4dd589039753ed869eefa2a29705347d19439313c5a"
+PINS_SHA256 = "e1ee72cdc9d2b0cecf6e26cabb37ecea198233079702896d31f954c1787bb74a"
 _pins = PINS.read_bytes()
 if hashlib.sha256(_pins).hexdigest() != PINS_SHA256:
     raise ValueError("unrecognized test or exclusion inventory")
@@ -34,7 +34,7 @@ CORPORA = INVENTORY["corpora"]
 REPOS = INVENTORY["repositories"]
 ROWS = 200
 (SCREEN_SHA256,) = INVENTORY["manifests"]["screen"].values()
-EXCLUSIONS_SHA256 = "9498e8c042ea2675d5c984ec5c0b7128487e0ca0fdc0d305783201914c2a22d4"
+EXCLUSIONS_SHA256 = "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217"
 CV_PROXY_SHA256 = "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b"
 FIELDS = ("position", "source", "speaker", "recording", "audio", "prompt")
 EMPTY_PROMPT = hashlib.sha256(b"").hexdigest()
