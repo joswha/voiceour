@@ -4965,3 +4965,23 @@ On 3,103 separate training checks, the original local ranking made
 macro U-WER from 5.4264% to 5.5817% and added two deletion spans.
 Selection on other clusters retained the earlier checked beam in
 all three groups.
+
+## AgentBench W11: quantity safety across training seeds — 2026-12-21
+
+**The clean numerical result did not repeat.** The
+[replication](../benchmarks/results/20261221-agentbench-w11-number-repeat.json)
+kept the connected rule unchanged and trained both pronunciation
+models again with two further seeds. Each fit used the same
+38,788 recordings and 9,712 optimizer steps.
+
+| Seed | Correct interpretations / 2,151 | New wrong interpretations | General macro U-WER |
+|---|---:|---:|---:|
+| 20261221 | 1,610 | 0 | 5.4467% |
+| 20261222 | 1,612 | 1 | 5.4467% |
+| 20261223 | 1,611 | 1 | 5.4402% |
+
+All three runs kept the original 1,565 correct interpretations and
+added no general deletion span. Their outputs differed on ten
+numerical commands and one general recording. Each new seed gave
+an incorrect meaning to a previously unparsed request. Selecting
+the first seed would hide that risk.
