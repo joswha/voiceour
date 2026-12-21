@@ -5832,3 +5832,20 @@ Even one more error on the largest natural source would put
 the second result above 5%. The teacher needed at most 4.90%
 with no new spans to justify training. It is not a single
 recognizer and cannot start an independent qualification draw.
+
+## AgentBench W11: distance within an attention window — 2026-12-21
+
+**Keep the original distances.** This [test](../benchmarks/results/20261221-agentbench-w11-distance-cues.json)
+changed how the last eight layers looked up the separation
+between frames. It left the audio, frame times and boundaries
+of each 128-frame window unchanged.
+
+| Distance scale | Developer word edits | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| Original | 348 | 393 | 5.3643% | 6 |
+| Three quarters | 375 | 386 | 5.3916% | 10 |
+| Five quarters | 363 | 390 | 5.3744% | 6 |
+| Zero | 509 | 377 | 7.0043% | 16 |
+
+The three-quarter scale gained two values and lost nine.
+All three speaker rotations kept the original distances.
