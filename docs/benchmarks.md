@@ -7400,3 +7400,36 @@ All three speaker groups selected the original pronunciation
 score. On general speech the proposed rule changed four readings,
 saved one word edit and added two. Macro U-WER rose from 5.4062%
 to 5.4093% without new multiword deletions.
+
+## AgentBench W11: independent corroboration by Odesa Mini — 2026-12-21
+
+**The primary rule added three multiword deletion spans.**
+The [comparison](../benchmarks/results/20261221-agentbench-w11-mini-corroboration.json)
+kept the [eight-reader control](#agentbench-w11-similar-readings-from-different-recognizers--2026-12-21)
+unless another complete reading reduced disagreement with the
+group and passed both deletion checks against Odesa's words.
+The primary rule also required that reading to lie on a shortest
+word-edit path from the control to Odesa. The checks against
+Odesa did not detect the losses against the reference.
+
+| Rule | Natural edits | General macro U-WER | New spans against native | Marker changes |
+|---|---:|---:|---:|---:|
+| Eight-reader control | 1,557 | 4.96149% | 0 | 0 |
+| Shortest path | 1,508 | 4.81869% | 3 | 0 |
+| Require the same complete lexical reading as Odesa | 1,524 | 4.88548% | 0 | 0 |
+| Odesa alone | 1,650 | 5.41259% | 22 | 78 |
+
+Exact agreement admitted 54 of 173 disputed readings. It saved
+46 natural edits and added 13 against the eight-reader control.
+All three cluster selections and all ten source selections chose
+exact agreement. This was a control, not a replacement for the
+failed primary. Nine recognizers exceed the device budget.
+No training or independent draw follows from this result.
+
+Four processes stopped at the 16 GB combined memory limit.
+The completed runs kept all prior verified decisions and used
+the [original weights in FP32](#agentbench-w11-odesa-mini-size-and-precision--2026-12-21).
+Releasing idle memory between layers preserved all measured
+cache entries and scores on two earlier batches. The uncached
+check matched all 40,658 decisions on 1,880 recordings, including
+the end tokens. One empty reading stayed in the scores.
