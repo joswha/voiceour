@@ -5969,3 +5969,24 @@ values. Selection on other speakers recovered 395 values with
 347 word edits. Even with the answers, the seven outputs together
 contained only 395 values. The two-model comparison exceeds the
 device budget. No student was trained.
+
+## AgentBench W11: changing a word without moving it — 2026-12-21
+
+**The original emission times leave enough choices to test a
+word classifier.** The [supply check](../benchmarks/results/20261221-agentbench-w11-clock-supply.json)
+kept one competing spelling per eligible word. It changed one
+label across its entire run of frames, preserving blank frames,
+repeats and word boundaries.
+
+The provider and Parakeet had to agree under every minimum-cost
+alignment. They supported 259 changes and 13,989 original words
+on 9,481 training recordings. On 3,103 separate recordings they
+supported 100 changes and 5,011 original words. These are counts
+of agreement, not human verification.
+
+With the reference available, combinations of 3,653 alternatives
+on the December screen could reach 4.7852% general macro U-WER
+without new multiword deletion spans. That calculation kept
+15 recordings with more than 4,096 combinations unchanged.
+Giving those recordings zero errors instead yielded an optimistic
+bound of 4.5905%. Neither number measures recognition.
