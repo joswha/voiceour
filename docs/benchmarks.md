@@ -5044,3 +5044,25 @@ letters, but only two contained a mixed sequence. Both came from
 recordings already represented in earlier work. The minimum was
 32 eligible sequences. No further files were requested. The labels
 do not establish how the speakers pronounced the symbols.
+
+## AgentBench W11: filtering before the acoustic clock slows — 2026-12-21
+
+**Filtering did not protect numerical meanings.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-alias-filter.json)
+removed rapid changes before either or both stages that halve the
+frame rate. The opposite control amplified those changes. All
+conditions used the same frame times and one pass per encoder branch.
+
+| Filter | Correct at all four offsets / 2,151 | Requests with a new wrong meaning | Developer values / 440 | Greedy general macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|---:|
+| None | 1,355 | 0 | 393 | 5.5373% | 0 |
+| Both stages | 1,295 | 15 | 389 | 5.7912% | 12 |
+| First stage | 1,344 | 11 | 388 | 5.6222% | 7 |
+| Second stage | 1,332 | 10 | 395 | 5.4854% | 4 |
+| Amplify at both | 1,315 | 16 | 387 | 5.8779% | 9 |
+
+Numerical comparisons used unmodified floating-point recognition at
+the same offset. General deletion counts used shipping Granite.
+The second stage alone gained three developer values but lost one
+in the third speaker group. Selection on other speakers gave 392
+values and 354 word errors, against 393 and 348 without filtering.

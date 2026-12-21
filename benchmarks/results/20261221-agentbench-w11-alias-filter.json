@@ -1,0 +1,1115 @@
+{
+  "design": {
+    "protocol": "W11 preregistered signal experiment. Hypothesis: the two stride-two Conformer blocks alias rapid\nacoustic changes into different labels depending on recording onset. Before decimation, apply a centered\nfive-sample low pass to the unstrided linear depthwise response, immediately before normalization and SiLU.\nThe symmetric FIR [-1,4,10,4,-1]/16 has response 1-sin(w/2)^4, flat at DC and zero at Nyquist. Fold into\neach depthwise kernel with two extra positions on each end; zero-extend the original gated input, including\nat clip boundaries. The pooled residual, frontend, stride, every frame count, attention windows, bypass,\nprojection, other weights and decoder stay fixed. No second view or additional encoder pass for any result.\nPrimary: both decimators. Controls: each alone; opposite-sign residual at both (1+sin(w/2)^4); intact.\n\nTest all 2151 real Timers and Such requests at 0/20/40/60 ms of leading zeros using greedy float32. Never\nadmit a reference, a speaker profile or the scoring grammar to inference. For a stability advance require\n>=25% fewer commands with phase-dependent meaning, at least 25 additional correct at all four offsets as a\nset, and at EACH offset no decrease in correct meanings or complete commands, no new wrong meaning, no\nlost correct or additional deletion span against matched intact float. Count a switch to an incorrect\nmeaning even from another incorrect meaning. Keep prior Q8 results separate. The same 2151 not new examples.\n\nAlso test open dev on the four-run mean with .15 clipped stock contrast, routes and spelling as before; and\ngeneral stock greedy and routes at .2/0/1. Reuse verified intact float lattices unchanged. Require >=397\nvalues and <=352 edits with >=2 improving folds and none losing fixed and held for developer progress; or\n>=.10 pp on a matched general comparison, no additional deletion spans vs native, fixed and held. Require\nnumerical stability too before pursuing the filter for deployment. No test tuning, native speed, new independent\nsample, blind runs or product claim. No new PCM is saved; only open raw acoustic outputs are retained.\n",
+    "script": "05e9b491b92b35550ccc907a2dbf6da30066d8ee7a4f776c8a831247a00e3e37",
+    "tools": {
+      "full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "midpass.py": "d5b10e76acc37d99300bcbec5595309c63ad5610930d6539187a9c3b6047d64c",
+      "phase_quantities.py": "c0b3f3f42869dcdf3f5669d7954268f0b0fa0f16679eec4db5bf7f39646dfeba"
+    },
+    "controls": "059360626d313ada01032b51a71f4d4e8484676aa65fc61966de6451eb23e9b4",
+    "inputs": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91
+      }
+    },
+    "timers": "eca0b7ffe841e1371dcdacb24276d9bb34d18b1a0bd21ee3d865b7e32230ecc1",
+    "weights": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "torch": "2.11.0",
+    "filters": {
+      "base": [
+        0,
+        0
+      ],
+      "both": [
+        1,
+        1
+      ],
+      "first": [
+        1,
+        0
+      ],
+      "second": [
+        0,
+        1
+      ],
+      "sharpen": [
+        -1,
+        -1
+      ]
+    },
+    "kernels": [
+      {
+        "shape": [
+          2048,
+          1,
+          7
+        ],
+        "kernels": {
+          "-1": "0a45fb2a7ffd1973409b4d5de1fca5f8b1d3d5566e2b41c48ad161fafc3d90dd",
+          "1": "387d545bf4ef1c1fc55015d8946d528dc406596cbb30ad08a2237c93bbecdf7c"
+        }
+      },
+      {
+        "shape": [
+          2048,
+          1,
+          7
+        ],
+        "kernels": {
+          "-1": "a2dfc75a514f0e427da4bab65049e3c6803e42dd6b9b57cbaf4f116fb71411b3",
+          "1": "df6021dbebc1eccab5e6740c8334f672387fcbab24a5c14a522d3f830d36b306"
+        }
+      }
+    ],
+    "extra_weights": 16384,
+    "proof": {
+      "responses": 917504,
+      "kernel_max": 0.0,
+      "spectral_max": 4.440892098500626e-16,
+      "cpu_max": 2.001516463678854e-07,
+      "metal_max": 2.001516463678854e-07,
+      "padding_max": 0.0
+    }
+  },
+  "inference": {
+    "plan": "cddf2e9d03b13af4a548a7c3eb3ad9b1b3710d4ee695795a0d8156078fa7f88f",
+    "open": {
+      "general": {
+        "stats": {
+          "samples": 204218429,
+          "rows": 1880,
+          "ticks": 158862
+        },
+        "control_samples": 32,
+        "differences": 0,
+        "digests": {
+          "base": "53ab79824ba6e867de0b00de3b9e1b2202843502006e1aa036cc1b5c047c1252",
+          "both": "bc02dc33f96760c66ed5495c615942c93ad96ca03ddc06e380b3f89d7f238def",
+          "first": "c6f82433cb7e6160802a35653f712c3cf82dfaaf1d06eba4bfd437ee7c47da41",
+          "second": "b474da031848a1ff4fbf5bb23c3e620d1092ebdfe434b8e53065595f8e1ecf92",
+          "sharpen": "080e00e36b7d77d9aa1c9899f4e3c3f2a3b1f3037d9f7a3f16ad8e58af8d40a7"
+        }
+      },
+      "stock-dev": {
+        "stats": {
+          "samples": 95354960,
+          "rows": 91,
+          "ticks": 74462
+        },
+        "control_samples": 7,
+        "differences": 0,
+        "digests": {
+          "base": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+          "both": "c6f0b1e7f6d341845463fb5d284795f4b723dc534ec116c0a098993d13314bd8",
+          "first": "7f947bc31282d7bf31a0a5104f0164de9e13d3e5daafbf94534a0afce4cc7bce",
+          "second": "f315e2f22adeff9c18fea4f6e77d6af4d15d96c50636908acf2deaa547613aa5",
+          "sharpen": "cd2c40087cc202046b33e01ca64f82d5a1cd9e413cbf627ba9e67c2fbf6f2b3b"
+        }
+      },
+      "dev": {
+        "stats": {
+          "samples": 95354960,
+          "rows": 91,
+          "ticks": 74462
+        },
+        "control_samples": 7,
+        "differences": 0,
+        "digests": {
+          "base": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+          "both": "96497feece23ef06a3a300259423ca3b2b43d597ca31fd829f895cc3f9d35de1",
+          "first": "5e01891675467cc6e7d569ad28de94613fadb05953de84ddfb3217cb86d6a424",
+          "second": "7256cc36c7526c6fa2c9bdbd03d2a713a043e9e56f229a98bea78be1c25ba638",
+          "sharpen": "bfd31d81c0b0837dcb025e3647e053b73c7f8c1fc4ef3da722cee47065f00d70"
+        }
+      }
+    },
+    "numeric": {
+      "0": {
+        "stats": {
+          "samples": 143557753,
+          "rows": 2151,
+          "ticks": 111378,
+          "pad": 0
+        },
+        "sha256": "3a5f7ca114041c445e0a035c85230ea32d19bbef1ecde2462d0cf3acbd49c878"
+      },
+      "320": {
+        "stats": {
+          "samples": 144246073,
+          "rows": 2151,
+          "ticks": 111889,
+          "pad": 320
+        },
+        "sha256": "3055fcca004712692a04741b3879714219e1d80758b458e909bfad762d31a596"
+      },
+      "640": {
+        "stats": {
+          "samples": 144934393,
+          "rows": 2151,
+          "ticks": 112468,
+          "pad": 640
+        },
+        "sha256": "f8af41c4d0074e319f670b8ea442fa143bc72304abf546109d36b0c9ea1fc9cd"
+      },
+      "960": {
+        "stats": {
+          "samples": 145622713,
+          "rows": 2151,
+          "ticks": 112977,
+          "pad": 960
+        },
+        "sha256": "f6a68c3a1b91fb32da0289deec266aad8c15b99fef24527b2a7dd642a80852bc"
+      }
+    }
+  },
+  "measurement": {
+    "protocol": "W11 post-inference only. Score the unchanged original search on precomputed filtered frame scores.\nTimer outputs are raw greedy, not the earlier connected guard. The independent unit is the recording, not\nits four start times. Count any numerical regressions at any start, and summaries on all four starts.\nThe original float control and modified acoustic paths are compared at the same onset. Native Q8 is the\nseparate deletion comparator for general speech, as in the other acoustic interventions.\n",
+    "script": "a29d74554b69ca648dc923c5eb32138748cd68aa6be1026ab1a19705b8350f98",
+    "inference": "39aa78f131ecf2150bb8b5a67c97a1c6df10711e1cfb412e9b7d7b6898fc0251",
+    "scoring": "5fec6db743850ed64c97db9ed92d6e85eddf96013e104e1e242154a35260bab0",
+    "outputs": {
+      "dev": {
+        "rows": 91,
+        "control": "9c3dd039335f8a58da761a08a71cf4b2eef85cc0834cdd0d3011e5f309d8859e",
+        "predictions": "ed6e69b13071933e5569c581bd5168dc8d6d7dd447262f09740bdecfe216bf92"
+      },
+      "general": {
+        "rows": 1880,
+        "control": "642436d4bf4f485a8c72e3520699658f6845175b1f4d2368cd068ae3fa4ccdb4",
+        "predictions": "5a5c937b70500b9b326ecb5880e4b95bf5b7790683c6d2d9c5b7cf8745a0d9b7"
+      }
+    },
+    "numbers": {
+      "score": "85c694b2a0c726b6ce58ceb3803f003894a0836f4a80d3c2559cc3bc3d57b4f4",
+      "decisions": {
+        "0": "b71241dd7fe78c9a8c0d1a1fa6c20956aa148f79c691ed13094a4e7234f11a80",
+        "320": "e5c301c6750c2f0826df02cf13d3769171c1d4c68e21899ddec51bf70408f33a",
+        "640": "710164e40ee5f7e1fcecd7c7c9be8d9512c796975f2698695b0291fc37b5fc1d",
+        "960": "c9088f1b63c161b362bff62dd9b5407f6ba4415b5c5fb3e45a4b034e60f8cf36"
+      },
+      "conditions": {
+        "0": {
+          "base": {
+            "rows": 2151,
+            "errors": 1332,
+            "complete": 1401,
+            "correct": 1573,
+            "unknown": 555,
+            "wrong": 23,
+            "lost": 0,
+            "gained": 0,
+            "new_wrong": 0,
+            "changed": 0,
+            "spans": 0
+          },
+          "both": {
+            "rows": 2151,
+            "errors": 1529,
+            "complete": 1328,
+            "correct": 1517,
+            "unknown": 613,
+            "wrong": 21,
+            "lost": 147,
+            "gained": 91,
+            "new_wrong": 7,
+            "changed": 602,
+            "spans": 0
+          },
+          "first": {
+            "rows": 2151,
+            "errors": 1460,
+            "complete": 1363,
+            "correct": 1547,
+            "unknown": 586,
+            "wrong": 18,
+            "lost": 118,
+            "gained": 92,
+            "new_wrong": 4,
+            "changed": 538,
+            "spans": 0
+          },
+          "second": {
+            "rows": 2151,
+            "errors": 1387,
+            "complete": 1381,
+            "correct": 1570,
+            "unknown": 559,
+            "wrong": 22,
+            "lost": 58,
+            "gained": 55,
+            "new_wrong": 3,
+            "changed": 342,
+            "spans": 0
+          },
+          "sharpen": {
+            "rows": 2151,
+            "errors": 1383,
+            "complete": 1393,
+            "correct": 1597,
+            "unknown": 530,
+            "wrong": 24,
+            "lost": 128,
+            "gained": 152,
+            "new_wrong": 6,
+            "changed": 761,
+            "spans": 3
+          }
+        },
+        "320": {
+          "base": {
+            "rows": 2151,
+            "errors": 1318,
+            "complete": 1406,
+            "correct": 1574,
+            "unknown": 557,
+            "wrong": 20,
+            "lost": 0,
+            "gained": 0,
+            "new_wrong": 0,
+            "changed": 0,
+            "spans": 0
+          },
+          "both": {
+            "rows": 2151,
+            "errors": 1503,
+            "complete": 1348,
+            "correct": 1514,
+            "unknown": 619,
+            "wrong": 18,
+            "lost": 138,
+            "gained": 78,
+            "new_wrong": 3,
+            "changed": 570,
+            "spans": 1
+          },
+          "first": {
+            "rows": 2151,
+            "errors": 1397,
+            "complete": 1380,
+            "correct": 1539,
+            "unknown": 596,
+            "wrong": 16,
+            "lost": 101,
+            "gained": 66,
+            "new_wrong": 2,
+            "changed": 473,
+            "spans": 0
+          },
+          "second": {
+            "rows": 2151,
+            "errors": 1422,
+            "complete": 1359,
+            "correct": 1542,
+            "unknown": 588,
+            "wrong": 21,
+            "lost": 73,
+            "gained": 41,
+            "new_wrong": 4,
+            "changed": 320,
+            "spans": 1
+          },
+          "sharpen": {
+            "rows": 2151,
+            "errors": 1379,
+            "complete": 1382,
+            "correct": 1584,
+            "unknown": 541,
+            "wrong": 26,
+            "lost": 104,
+            "gained": 114,
+            "new_wrong": 12,
+            "changed": 611,
+            "spans": 2
+          }
+        },
+        "640": {
+          "base": {
+            "rows": 2151,
+            "errors": 1321,
+            "complete": 1407,
+            "correct": 1558,
+            "unknown": 576,
+            "wrong": 17,
+            "lost": 0,
+            "gained": 0,
+            "new_wrong": 0,
+            "changed": 0,
+            "spans": 0
+          },
+          "both": {
+            "rows": 2151,
+            "errors": 1439,
+            "complete": 1351,
+            "correct": 1514,
+            "unknown": 616,
+            "wrong": 21,
+            "lost": 104,
+            "gained": 60,
+            "new_wrong": 7,
+            "changed": 432,
+            "spans": 0
+          },
+          "first": {
+            "rows": 2151,
+            "errors": 1388,
+            "complete": 1381,
+            "correct": 1541,
+            "unknown": 591,
+            "wrong": 19,
+            "lost": 67,
+            "gained": 50,
+            "new_wrong": 6,
+            "changed": 327,
+            "spans": 0
+          },
+          "second": {
+            "rows": 2151,
+            "errors": 1380,
+            "complete": 1379,
+            "correct": 1543,
+            "unknown": 590,
+            "wrong": 18,
+            "lost": 59,
+            "gained": 44,
+            "new_wrong": 3,
+            "changed": 283,
+            "spans": 0
+          },
+          "sharpen": {
+            "rows": 2151,
+            "errors": 1359,
+            "complete": 1383,
+            "correct": 1562,
+            "unknown": 568,
+            "wrong": 21,
+            "lost": 73,
+            "gained": 77,
+            "new_wrong": 8,
+            "changed": 457,
+            "spans": 1
+          }
+        },
+        "960": {
+          "base": {
+            "rows": 2151,
+            "errors": 1346,
+            "complete": 1400,
+            "correct": 1557,
+            "unknown": 576,
+            "wrong": 18,
+            "lost": 0,
+            "gained": 0,
+            "new_wrong": 0,
+            "changed": 0,
+            "spans": 0
+          },
+          "both": {
+            "rows": 2151,
+            "errors": 1460,
+            "complete": 1348,
+            "correct": 1505,
+            "unknown": 627,
+            "wrong": 19,
+            "lost": 118,
+            "gained": 66,
+            "new_wrong": 6,
+            "changed": 449,
+            "spans": 0
+          },
+          "first": {
+            "rows": 2151,
+            "errors": 1385,
+            "complete": 1387,
+            "correct": 1539,
+            "unknown": 594,
+            "wrong": 18,
+            "lost": 83,
+            "gained": 65,
+            "new_wrong": 4,
+            "changed": 368,
+            "spans": 0
+          },
+          "second": {
+            "rows": 2151,
+            "errors": 1390,
+            "complete": 1382,
+            "correct": 1533,
+            "unknown": 600,
+            "wrong": 18,
+            "lost": 59,
+            "gained": 35,
+            "new_wrong": 4,
+            "changed": 275,
+            "spans": 0
+          },
+          "sharpen": {
+            "rows": 2151,
+            "errors": 1328,
+            "complete": 1394,
+            "correct": 1578,
+            "unknown": 551,
+            "wrong": 22,
+            "lost": 85,
+            "gained": 106,
+            "new_wrong": 7,
+            "changed": 534,
+            "spans": 1
+          }
+        }
+      },
+      "overall": {
+        "base": {
+          "stable": 1745,
+          "always_correct": 1355,
+          "ever_correct": 1749,
+          "any_lost": 0,
+          "any_new_wrong": 0
+        },
+        "both": {
+          "stable": 1740,
+          "always_correct": 1295,
+          "ever_correct": 1691,
+          "any_lost": 320,
+          "any_new_wrong": 15
+        },
+        "first": {
+          "stable": 1771,
+          "always_correct": 1344,
+          "ever_correct": 1712,
+          "any_lost": 262,
+          "any_new_wrong": 11
+        },
+        "second": {
+          "stable": 1741,
+          "always_correct": 1332,
+          "ever_correct": 1730,
+          "any_lost": 185,
+          "any_new_wrong": 10
+        },
+        "sharpen": {
+          "stable": 1662,
+          "always_correct": 1315,
+          "ever_correct": 1794,
+          "any_lost": 280,
+          "any_new_wrong": 16
+        }
+      },
+      "passes": {
+        "base": false,
+        "both": false,
+        "first": false,
+        "second": false,
+        "sharpen": false
+      }
+    },
+    "dev": {
+      "arms": [
+        {
+          "params": "base",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "both",
+          "errors": 377,
+          "recovered": 389,
+          "fold_deltas": [
+            -1,
+            -1,
+            -2
+          ]
+        },
+        {
+          "params": "first",
+          "errors": 368,
+          "recovered": 388,
+          "fold_deltas": [
+            -1,
+            -1,
+            -3
+          ]
+        },
+        {
+          "params": "second",
+          "errors": 351,
+          "recovered": 395,
+          "fold_deltas": [
+            2,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "sharpen",
+          "errors": 396,
+          "recovered": 387,
+          "fold_deltas": [
+            -2,
+            -2,
+            -2
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        0,
+        3
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.2,
+            "wer": 0.031972543352601156,
+            "ins": 52,
+            "del": 32,
+            "sub": 270,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.29,
+            "wer": 0.1328712291320902,
+            "ins": 884,
+            "del": 37,
+            "sub": 440,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 392,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      },
+      "paired": {
+        "base": {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        "first": {
+          "errors": 368,
+          "percent": 3.32,
+          "recovered": 388,
+          "complete": 54,
+          "gains": 2,
+          "losses": 7,
+          "net_by_fold": [
+            -1,
+            -1,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            1.0
+          ],
+          "paired_errors_ci95": [
+            2.0,
+            40.0
+          ],
+          "passed": false
+        },
+        "second": {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 395,
+          "complete": 57,
+          "gains": 3,
+          "losses": 1,
+          "net_by_fold": [
+            2,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            6.0
+          ],
+          "paired_errors_ci95": [
+            -11.0,
+            18.0
+          ],
+          "passed": false
+        },
+        "sharpen": {
+          "errors": 396,
+          "percent": 3.58,
+          "recovered": 387,
+          "complete": 51,
+          "gains": 2,
+          "losses": 8,
+          "net_by_fold": [
+            -2,
+            -2,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -13.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            22.0,
+            77.0
+          ],
+          "passed": false
+        },
+        "both": {
+          "errors": 377,
+          "percent": 3.4,
+          "recovered": 389,
+          "complete": 54,
+          "gains": 3,
+          "losses": 7,
+          "net_by_fold": [
+            -1,
+            -1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -11.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            4.0,
+            58.0
+          ],
+          "passed": false
+        }
+      },
+      "rotation": {
+        "errors": 354,
+        "percent": 3.2,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          18.0
+        ],
+        "passed": false
+      },
+      "passed": false,
+      "reachable": 397
+    },
+    "greedy": {
+      "arms": {
+        "base": {
+          "macro": 5.537278457251071,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "hazards": 0,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "first": {
+          "macro": 5.622173006806213,
+          "corpus": {
+            "ami": 6.63924794359577,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 9.310548025928108,
+            "fleurs": 4.664014146772767,
+            "gigaspeech": 10.530035335689046,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.8615863141524107,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": 0.08489454955514222,
+          "interval": [
+            -0.01,
+            0.19
+          ],
+          "hazards": 7,
+          "changed": 421,
+          "improved": 69,
+          "worse": 94,
+          "passed": false
+        },
+        "second": {
+          "macro": 5.485375068759541,
+          "corpus": {
+            "ami": 6.404230317273796,
+            "common-voice": 6.652474720596062,
+            "earnings22": 9.163229228049499,
+            "fleurs": 4.354553492484527,
+            "gigaspeech": 10.247349823321555,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.9390931043734907,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.05190338849153053,
+          "interval": [
+            -0.14,
+            0.05
+          ],
+          "hazards": 4,
+          "changed": 289,
+          "improved": 62,
+          "worse": 58,
+          "passed": false
+        },
+        "sharpen": {
+          "macro": 5.877936205899886,
+          "corpus": {
+            "ami": 7.931844888366627,
+            "common-voice": 7.6636508781266635,
+            "earnings22": 9.369475545079553,
+            "fleurs": 4.376657824933687,
+            "gigaspeech": 10.55359246171967,
+            "jargon-tts": 8.846153846153847,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.7371695178849142,
+            "spgispeech": 3.181160917165875,
+            "voxpopuli": 6.175611947002021
+          },
+          "delta": 0.3406577486488151,
+          "interval": [
+            0.19,
+            0.49
+          ],
+          "hazards": 9,
+          "changed": 528,
+          "improved": 83,
+          "worse": 144,
+          "passed": false
+        },
+        "native": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.016495971994751276,
+          "interval": [
+            -0.02,
+            0.05
+          ],
+          "hazards": 0,
+          "changed": 67,
+          "improved": 8,
+          "worse": 12,
+          "passed": false
+        },
+        "both": {
+          "macro": 5.791157164943502,
+          "corpus": {
+            "ami": 6.933019976498238,
+            "common-voice": 7.6636508781266635,
+            "earnings22": 9.693576900412493,
+            "fleurs": 4.730327144120247,
+            "gigaspeech": 10.530035335689046,
+            "jargon-tts": 9.23076923076923,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.8304821150855366,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": 0.25387870769243104,
+          "interval": [
+            0.11,
+            0.42
+          ],
+          "hazards": 12,
+          "changed": 514,
+          "improved": 82,
+          "worse": 128,
+          "passed": false
+        }
+      },
+      "held": {
+        "macro": 5.5554221664295875,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.4429708222811675,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8854306412664341,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.036562693658335,
+          "voxpopuli": 5.995957781271053
+        },
+        "delta": 0.018143709178516182,
+        "interval": [
+          -0.01,
+          0.04
+        ],
+        "hazards": 0,
+        "changed": 25,
+        "improved": 3,
+        "worse": 8,
+        "passed": false
+      },
+      "selected": [
+        5,
+        0,
+        0
+      ],
+      "passed": false
+    },
+    "fused": {
+      "arms": {
+        "base": {
+          "macro": 5.364266044124863,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "hazards": 6,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "first": {
+          "macro": 5.4411266235751,
+          "corpus": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.839127872716558,
+            "fleurs": 4.266136162687887,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 6.730769230769231,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.6749611197511665,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": 0.07686057945023715,
+          "interval": [
+            -0.04,
+            0.18
+          ],
+          "hazards": 9,
+          "changed": 341,
+          "improved": 64,
+          "worse": 89,
+          "passed": false
+        },
+        "second": {
+          "macro": 5.373311470712462,
+          "corpus": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.546035125066525,
+            "earnings22": 9.074837949322333,
+            "fleurs": 4.089301503094607,
+            "gigaspeech": 10.247349823321555,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.659106220525488
+          },
+          "delta": 0.009045426587599915,
+          "interval": [
+            -0.11,
+            0.12
+          ],
+          "hazards": 9,
+          "changed": 221,
+          "improved": 47,
+          "worse": 49,
+          "passed": false
+        },
+        "sharpen": {
+          "macro": 5.686125558083657,
+          "corpus": {
+            "ami": 7.4618096357226795,
+            "common-voice": 7.344332091538052,
+            "earnings22": 9.310548025928108,
+            "fleurs": 4.244031830238727,
+            "gigaspeech": 10.435806831566548,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.3218595139587946,
+          "interval": [
+            0.16,
+            0.48
+          ],
+          "hazards": 12,
+          "changed": 420,
+          "improved": 71,
+          "worse": 126,
+          "passed": false
+        },
+        "native": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.18950838512095883,
+          "interval": [
+            0.05,
+            0.31
+          ],
+          "hazards": 0,
+          "changed": 606,
+          "improved": 56,
+          "worse": 93,
+          "passed": false
+        },
+        "both": {
+          "macro": 5.652122307641147,
+          "corpus": {
+            "ami": 7.1680376028202115,
+            "common-voice": 7.237892496008516,
+            "earnings22": 9.369475545079553,
+            "fleurs": 4.288240495137047,
+            "gigaspeech": 10.647820965842167,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 5.793846844823714
+          },
+          "delta": 0.2878562635162833,
+          "interval": [
+            0.14,
+            0.43
+          ],
+          "hazards": 16,
+          "changed": 437,
+          "improved": 81,
+          "worse": 133,
+          "passed": false
+        }
+      },
+      "held": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.18950838512095883,
+        "interval": [
+          0.05,
+          0.31
+        ],
+        "hazards": 0,
+        "changed": 606,
+        "improved": 56,
+        "worse": 93,
+        "passed": false
+      },
+      "selected": [
+        5,
+        5,
+        5
+      ],
+      "passed": false
+    },
+    "passed": false
+  },
+  "scope": "Unchanged float32 Granite feature frames. The 7-tap depthwise filters become 11 taps with the same center, stride and bias convention. Both together add 16,384 scalar weights, not a second encoder. Timing and deployment were not measured. The four onset phases use the same commands, not four samples. The numerical comparator here is matched unmodified float32 at the same offset; general hazards use native shipping as before. Separate measurements, not one routed system.",
+  "decision": "Reject anti-aliasing at both decimators. The count of interpretations correct at all four offsets fell by 60. On 15 requests the change introduced a wrong meaning at one or more offsets. The second layer alone gained two developer values overall but lost one on another fold and created four greedy general deletion spans. The union of 397 values is a reference-aware bound, not a recognizer result. The speaker rotation selected intact twice and second alone once, giving 392 values and 354 edits. No confirmation, production change or phase selection."
+}
