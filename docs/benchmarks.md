@@ -6784,3 +6784,27 @@ The timing score gained one value and lost another. Even with
 the answers, the eight outputs together covered only 394
 values. The two-recognizer method did not qualify to teach a
 smaller model.
+
+## AgentBench W11: estimating channel statistics from each recording — 2026-12-21
+
+**Keep the original normalization.** The
+[recording comparison](../benchmarks/results/20261221-agentbench-w11-recording-statistics.json)
+combined the first two convolution blocks’ stored statistics
+with measurements from the current recording. Each channel used
+only valid frames. The stored statistics had the weight of
+512 frames. No information carried over to the next recording.
+
+| Statistics changed | Developer edits | Values of 440 | General macro U-WER with language model | New deletion spans |
+|---|---:|---:|---:|---:|
+| Neither | 348 | 393 | 5.3643% | 6 |
+| Mean and variance | 355 | 394 | 5.3958% | 8 |
+| Mean only | 354 | 391 | 5.3901% | 8 |
+| Variance only | 353 | 390 | 5.3859% | 8 |
+| Selection on other groups | 353 | 393 | 5.5538% | 0 |
+
+Changing both statistics gained two developer values but lost
+one. It introduced three deletion spans and removed one against
+the original search. The first run exceeded the memory limit
+before decoding. Separate sequential runs stayed within the
+same limit and reproduced every previously stored score array
+byte for byte.
