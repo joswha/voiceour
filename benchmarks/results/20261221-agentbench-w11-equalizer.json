@@ -1,0 +1,1395 @@
+{
+  "training": {
+    "method": "One supervised gradient at the untouched signal on every reader training clip. Compute an eight-way\nfilter derivative within the graph. Verify on three fixed batches against individual unpadded CPU\nbackpropagation to every input feature and an explicit cosine projection outside the graph. Reuse the\nexisting reader split and labels, never differentiate on a testing row. The filter is zero at this stage.\n",
+    "design": "W11 separate smooth input correction. Learn how to shift the spectrum of one recording, without\nrunning a baseline recognition, changing the model, reading a profile or retaining evidence at runtime.\nUse only the original 6087 training pairs of different readings of the same words. Do not equalize to a\nsecond person's spectrum or predict anyone's identity. Estimate, for each training clip, the derivative\nof its own full CTC loss per original label with respect to the eight lowest nonconstant cosine components\nof a fixed-in-time offset to the 80 log-mel bands. Scale by the RMS temporal standard deviation of a band.\nThe correction has no constant gain, does not move frames and cancels in the first differences. The label\nis the original paired training target. No gradients or parameter updates on any evaluation signal.\n\nEach original recording supplies 48 features: first 16 nonconstant cosine coefficients of temporal mean,\ntemporal standard deviation and RMS first differences, divided by this one scale. Regress the negative\nCTC derivative divided by sqrt(1+squared norm) on these features. Primary regression uses differences of\nboth observations and derivatives within a prompt-matched pair. Controls: single recordings; rotate the\nsecond member halfway around the pair list before taking both pair differences; invert the primary at\nrecognition. No known metadata in a decision. Standardize on the training prefix. Fit by ridge with .10\ntimes mean diagonal regularization. Common steps fixed to RMS .1 on training predictions before clipping\nan individual prediction to norm .15. Confirm against a separate augmented least-squares fit. Prefix sizes\n1521 and 6087 pairs ordered by SHA256 of equalize: followed by the pair key. Require >=.9999 cosine on\nthree checked input-gradient batches against independent CPU calculations on unpadded recordings. Verify\nthe spectral basis, derivative projections, restacking, feature offsets and zero-correction path separately.\n\nTest all 3980 separate check readings of 1356 other prompts, previously used only as open controls in the\npaired experiment. Compare the same stock recognizer, greedy and with .2/0/1 routes beam 16. Require at\nleast 5% fewer errors vs stock in one mode, fewer than both training controls and inversion, no reduction\nin complete readings or prompts entirely correct, and no increase in total errors at 1521 in that mode.\nThen and only then test the fixed rule against the general >=.10 point, no-new-deletion gate and accent\nand developer preservation. No additional recordings, speaker inference, technical tuning or sealed use.\n",
+    "script": "2be0195991284c2f19ad627542cc45dc7de1e520dea1bdeb469c5867a05ba97c",
+    "recipe": "4c70a2adb90052c594864a36a9c9c38ab98f48d01068883165d4f762e46ff13e",
+    "earlier": "721f77ee83ddf2c9661ba2d4d4db0c77c5756654d72ed72a35fab504d7614257",
+    "audit": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+    "implementation": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "engine": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "torch": "2.11.0+cu130",
+    "cases": 12174,
+    "tokens": 156034,
+    "frames": 613711,
+    "batches": 1079,
+    "order": "2259dd2299c940da99e25e48f2658a1cfcf2f4cc4f89a3c92f922c3dbb40dd74",
+    "training": "403715776097c3d64e74a2c6c30588585a5ca0e409ae5efb3f2eb4ba2d1f021d",
+    "checks": [
+      {
+        "pair_index": 2565,
+        "frames": [
+          45,
+          36
+        ],
+        "cosine": 0.9999999999939853,
+        "max_cost_difference": 1.7881393432617188e-06,
+        "relative_gradient_difference": 5.144132526343477e-06
+      },
+      {
+        "pair_index": 372,
+        "frames": [
+          47,
+          61
+        ],
+        "cosine": 0.9999999999918574,
+        "max_cost_difference": 6.426125764846802e-07,
+        "relative_gradient_difference": 5.612511031978504e-06
+      },
+      {
+        "pair_index": 2775,
+        "frames": [
+          90,
+          71
+        ],
+        "cosine": 0.9999999958672443,
+        "max_cost_difference": 3.7550926208496094e-06,
+        "relative_gradient_difference": 9.657680847743515e-05
+      }
+    ],
+    "proof": {
+      "axes": 8,
+      "projections": 48,
+      "basis": 3.6415315207705135e-14,
+      "offset": 5.551115123125783e-17,
+      "difference": 1.1102230246251565e-15,
+      "derivative": 7.842118066037074e-10,
+      "constant_offset": 7.771561172376096e-16,
+      "features": 6.938893903907228e-17
+    },
+    "peak_gpu_bytes": 4339693568
+  },
+  "fit": {
+    "method": "Training-only equalizer. Remove the prompt effect by subtracting sensor features and gradients\nwithin the same pair. Fit one map per size and pairing. Use identical clips for all choices at a size.\nThe paired fit never uses a prompt coefficient at inference. The shuffled control rotates second\nmembers only; some could share a prompt by chance. No intercept is fitted. The offsets are evaluated\nrelative to the prefix-wide mean sensor vector. Keep all fitted maps; no outcome-based selection.\nThe small fit's non-overlapping training prompts are a derivative diagnostic, not new check speech.\nThe paired angle is computed over every component in aggregate, not as the mean of individual angles.\n",
+    "script": "cde2393bacf6cb36426fa559746a2dfe5adbcda947237c59801d44f257e9f772",
+    "recipe": "4c70a2adb90052c594864a36a9c9c38ab98f48d01068883165d4f762e46ff13e",
+    "source": "8446657e94d2cf928dda8b449cdbe8fe9aa53d44235e49198add515c466a74f2",
+    "parameters": "99f6e73b17c3920322758448c075b5379382a628b556c884ad01acb925a46eda",
+    "sizes": {
+      "1521": {
+        "order": "2c91eac8c458a7bcc587671509dc3ec8029eb2baa210b14724d996b7fca7af6b",
+        "pairs": 1521,
+        "prompts": 1367,
+        "hard": 285,
+        "shifted_same_prompt": 0,
+        "milliseconds": 12354150
+      },
+      "6087": {
+        "order": "d02ba110dc7b3e4db5bc7e8961a75740fe470a686c762ec1d43471666257757d",
+        "pairs": 6087,
+        "prompts": 4241,
+        "hard": 1180,
+        "shifted_same_prompt": 2,
+        "milliseconds": 49468939
+      }
+    },
+    "fits": {
+      "matched-1521": {
+        "observations": 3042,
+        "regression_rows": 1521,
+        "penalty": 202.79712321012894,
+        "augmented_error": 1.0408340855860843e-16,
+        "normal_error": 2.1316282072803006e-14,
+        "clipped": 199,
+        "rms_after": 0.09731970717964802
+      },
+      "single-1521": {
+        "observations": 3042,
+        "regression_rows": 3042,
+        "penalty": 304.1999999999999,
+        "augmented_error": 1.4478842387186108e-16,
+        "normal_error": 1.7763568394002505e-14,
+        "clipped": 222,
+        "rms_after": 0.09508542072188395
+      },
+      "shuffled-1521": {
+        "observations": 3042,
+        "regression_rows": 1521,
+        "penalty": 301.3427981523546,
+        "augmented_error": 1.4473760189502582e-16,
+        "normal_error": 2.4868995751603507e-14,
+        "clipped": 217,
+        "rms_after": 0.09581970332273097
+      },
+      "matched-6087": {
+        "observations": 12174,
+        "regression_rows": 6087,
+        "penalty": 822.8817943585386,
+        "augmented_error": 7.589415207398531e-17,
+        "normal_error": 3.552713678800501e-14,
+        "clipped": 802,
+        "rms_after": 0.09701789172939806
+      },
+      "single-6087": {
+        "observations": 12174,
+        "regression_rows": 12174,
+        "penalty": 1217.4,
+        "augmented_error": 1.251169307048272e-16,
+        "normal_error": 4.263256414560601e-14,
+        "clipped": 779,
+        "rms_after": 0.09549693406791362
+      },
+      "shuffled-6087": {
+        "observations": 12174,
+        "regression_rows": 6087,
+        "penalty": 1220.1055963723877,
+        "augmented_error": 1.2793585635328952e-16,
+        "normal_error": 7.105427357601002e-14,
+        "clipped": 715,
+        "rms_after": 0.09565482687603459
+      }
+    },
+    "other_training_prompts": {
+      "matched-1521": {
+        "pairs": 3722,
+        "positive": 1984,
+        "negative": 1738,
+        "joint_cosine": 0.029266799145521015
+      },
+      "single-1521": {
+        "pairs": 3722,
+        "positive": 1988,
+        "negative": 1734,
+        "joint_cosine": 0.016202085361186225
+      },
+      "shuffled-1521": {
+        "pairs": 3722,
+        "positive": 1915,
+        "negative": 1807,
+        "joint_cosine": 0.0029709828826488763
+      }
+    },
+    "original_scales": [
+      0.187474328076983,
+      0.45782650980141704,
+      0.5915405511828794
+    ],
+    "numpy": "2.5.1"
+  },
+  "inference": {
+    "method": "One fixed front-end adjustment per reading, computed from the original clip's spectra before a single\nrecognition pass. No gradient, reference, group, session or speaker as a feature. Preserve original PCM,\nstacking, length, first differences, blocks and acoustic projection. Apply the same adjustment to all\nvalid frames in a clip. Check the original raw decisions against the archived reader controls. Inversion\nuses the same learned full paired map with only its final sign changed. No evaluation-driven choice.\n",
+    "script": "a8a57ddf8de66248ce5123df71dfb2f7b0120b7e0695b5ef0f78bb74e5da4ec4",
+    "recipe": "4c70a2adb90052c594864a36a9c9c38ab98f48d01068883165d4f762e46ff13e",
+    "parameters": "99f6e73b17c3920322758448c075b5379382a628b556c884ad01acb925a46eda",
+    "fit": "9d4214d4edd31ced9780c44ed2ee54d7a574f85dfa8d8447285a6d8ebdd8402f",
+    "input": "975f85922497cc5e40270bd34d2303ffb28d18a218a74ca2729bd5fe47310b15",
+    "tags": [
+      "stock",
+      "matched-1521",
+      "single-1521",
+      "shuffled-1521",
+      "matched-6087",
+      "single-6087",
+      "shuffled-6087",
+      "inverse"
+    ],
+    "implementation": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "weights": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "device": "mps",
+    "torch": "2.11.0",
+    "counts": {
+      "rows": 3980,
+      "frames": 214558,
+      "previous_top_errors": 0,
+      "previous_rows": 3980
+    },
+    "changes": {
+      "stock": 0,
+      "matched-1521": 1752,
+      "single-1521": 1653,
+      "shuffled-1521": 1726,
+      "matched-6087": 1703,
+      "single-6087": 1781,
+      "shuffled-6087": 1637,
+      "inverse": 1699
+    },
+    "gains": {
+      "matched-1521": {
+        "sum_norm2": 38.16417456175714,
+        "maximum": 0.15000000000000005,
+        "clipped": 270,
+        "rows": 3980,
+        "max_error": 1.2240828650700308e-07
+      },
+      "single-1521": {
+        "sum_norm2": 35.70318486309915,
+        "maximum": 0.15000000000000002,
+        "clipped": 246,
+        "rows": 3980,
+        "max_error": 9.174931913519258e-08
+      },
+      "shuffled-1521": {
+        "sum_norm2": 36.30232305825651,
+        "maximum": 0.15000000000000005,
+        "clipped": 253,
+        "rows": 3980,
+        "max_error": 6.703734992119514e-08
+      },
+      "matched-6087": {
+        "sum_norm2": 38.34390299481518,
+        "maximum": 0.15000000000000005,
+        "clipped": 266,
+        "rows": 3980,
+        "max_error": 9.316416688109896e-08
+      },
+      "single-6087": {
+        "sum_norm2": 37.22013727168714,
+        "maximum": 0.15000000000000002,
+        "clipped": 230,
+        "rows": 3980,
+        "max_error": 1.1091513858751956e-07
+      },
+      "shuffled-6087": {
+        "sum_norm2": 34.10887541484425,
+        "maximum": 0.15000000000000002,
+        "clipped": 184,
+        "rows": 3980,
+        "max_error": 6.70411892944589e-08
+      },
+      "inverse": {
+        "sum_norm2": 38.34390299481518,
+        "maximum": 0.15000000000000005,
+        "clipped": 266,
+        "rows": 3980,
+        "max_error": 6.705363855830093e-08
+      }
+    },
+    "files": "e1ba1cef9ccd5afb9d55542fc31e70c82de2edd2cd4a4148bca30b3f9f20467f"
+  },
+  "transfer": {
+    "protocol": "Compare all eight fixed equalizer decisions with the original 3980 stock recordings before reading\nany provider outcomes. Inputs include neither speaker nor prompt ID during recognition. Bootstrap changes\nin word errors by prompt and by reader separately. This does not account for both crossed effects and\nthese are not new independent speakers relative to all previous research.\n",
+    "script": "3932872e4163a8baea0b63d9e7c2b43d3647ed2f80c70c9a51686fe13e6eabc1",
+    "prior": "da4d332dfb8e87e94237a37490f10bfca6b3edc7d804e0fa6d7440328234af4a",
+    "scorer": "4229f34f115c098e9304df4f958c0bb6e6e30b91fb76f464f91cf5685415ecee",
+    "inference": "c7c99742da74f2543f13ff988bb3af1784e5fefa11c5e5ef8ad76171d0697b8f",
+    "decisions": "e88bbbb5f60c431dc1d4cd9ccdcf79a762b764048c8112f6766f23173a918591",
+    "language": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "cases": 3980,
+    "scores": {
+      "greedy": {
+        "stock": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 962,
+            "complete": 3357,
+            "replace": 667,
+            "delete": 169,
+            "insert": 126
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 262,
+              "complete": 2283,
+              "replace": 202,
+              "delete": 35,
+              "insert": 25
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 641,
+              "complete": 981,
+              "replace": 417,
+              "delete": 127,
+              "insert": 97
+            },
+            "slr70": {
+              "replace": 37,
+              "clips": 79,
+              "words": 937,
+              "edits": 45,
+              "complete": 45,
+              "delete": 5,
+              "insert": 3
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 14,
+              "complete": 48,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "all_readers_correct": 975
+        },
+        "matched-1521": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 980,
+            "complete": 3355,
+            "replace": 680,
+            "delete": 173,
+            "insert": 127
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 271,
+              "complete": 2279,
+              "replace": 208,
+              "delete": 35,
+              "insert": 28
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 650,
+              "complete": 982,
+              "replace": 423,
+              "delete": 131,
+              "insert": 96
+            },
+            "slr70": {
+              "replace": 38,
+              "clips": 79,
+              "words": 937,
+              "edits": 45,
+              "complete": 46,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 14,
+              "complete": 48,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 10,
+            "worse": 20,
+            "delta": 18,
+            "ci95": [
+              -4.0,
+              42.0
+            ]
+          },
+          "newly_correct": 21,
+          "lost_correct": 23,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 23,
+            "worse": 33,
+            "delta": 18,
+            "ci95": [
+              -3.0,
+              40.0
+            ]
+          },
+          "all_readers_correct": 975
+        },
+        "single-1521": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 964,
+            "complete": 3357,
+            "replace": 670,
+            "delete": 170,
+            "insert": 124
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 263,
+              "complete": 2283,
+              "replace": 204,
+              "delete": 36,
+              "insert": 23
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 644,
+              "complete": 977,
+              "replace": 421,
+              "insert": 98,
+              "delete": 125
+            },
+            "slr70": {
+              "replace": 34,
+              "clips": 79,
+              "words": 937,
+              "edits": 43,
+              "complete": 49,
+              "delete": 7,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 14,
+              "complete": 48,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 14,
+            "worse": 12,
+            "delta": 2,
+            "ci95": [
+              -13.0,
+              17.024999999999636
+            ]
+          },
+          "newly_correct": 16,
+          "lost_correct": 16,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 21,
+            "worse": 25,
+            "delta": 2,
+            "ci95": [
+              -14.0,
+              18.0
+            ]
+          },
+          "all_readers_correct": 975
+        },
+        "shuffled-1521": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 963,
+            "complete": 3358,
+            "replace": 666,
+            "delete": 169,
+            "insert": 128
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 261,
+              "complete": 2285,
+              "replace": 200,
+              "delete": 35,
+              "insert": 26
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 641,
+              "complete": 979,
+              "replace": 417,
+              "insert": 99,
+              "delete": 125
+            },
+            "slr70": {
+              "replace": 37,
+              "clips": 79,
+              "words": 937,
+              "edits": 46,
+              "complete": 47,
+              "delete": 7,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 12,
+              "clips": 59,
+              "words": 245,
+              "edits": 15,
+              "complete": 47,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 15,
+            "worse": 16,
+            "delta": 1,
+            "ci95": [
+              -14.0,
+              17.0
+            ]
+          },
+          "newly_correct": 18,
+          "lost_correct": 17,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 23,
+            "worse": 24,
+            "delta": 1,
+            "ci95": [
+              -16.0,
+              19.0
+            ]
+          },
+          "all_readers_correct": 975
+        },
+        "matched-6087": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 979,
+            "complete": 3357,
+            "replace": 681,
+            "delete": 173,
+            "insert": 125
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 269,
+              "complete": 2281,
+              "replace": 207,
+              "delete": 35,
+              "insert": 27
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 652,
+              "complete": 982,
+              "replace": 426,
+              "delete": 131,
+              "insert": 95
+            },
+            "slr70": {
+              "replace": 37,
+              "clips": 79,
+              "words": 937,
+              "edits": 44,
+              "complete": 46,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 14,
+              "complete": 48,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 10,
+            "worse": 16,
+            "delta": 17,
+            "ci95": [
+              -3.0,
+              38.0
+            ]
+          },
+          "newly_correct": 19,
+          "lost_correct": 19,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 24,
+            "worse": 31,
+            "delta": 17,
+            "ci95": [
+              -1.0,
+              36.0
+            ]
+          },
+          "all_readers_correct": 975
+        },
+        "single-6087": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 965,
+            "complete": 3359,
+            "replace": 670,
+            "delete": 165,
+            "insert": 130
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 262,
+              "complete": 2285,
+              "replace": 203,
+              "delete": 33,
+              "insert": 26
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 646,
+              "complete": 979,
+              "replace": 420,
+              "delete": 125,
+              "insert": 101
+            },
+            "slr70": {
+              "replace": 35,
+              "clips": 79,
+              "words": 937,
+              "edits": 42,
+              "complete": 48,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 12,
+              "clips": 59,
+              "words": 245,
+              "edits": 15,
+              "complete": 47,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 13,
+            "worse": 13,
+            "delta": 3,
+            "ci95": [
+              -15.0,
+              22.0
+            ]
+          },
+          "newly_correct": 20,
+          "lost_correct": 18,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 27,
+            "worse": 28,
+            "delta": 3,
+            "ci95": [
+              -18.0,
+              25.0
+            ]
+          },
+          "all_readers_correct": 976
+        },
+        "shuffled-6087": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 956,
+            "complete": 3354,
+            "replace": 666,
+            "delete": 167,
+            "insert": 123
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 264,
+              "complete": 2279,
+              "replace": 208,
+              "delete": 32,
+              "insert": 24
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 632,
+              "complete": 980,
+              "replace": 410,
+              "delete": 126,
+              "insert": 96
+            },
+            "slr70": {
+              "replace": 36,
+              "clips": 79,
+              "words": 937,
+              "edits": 45,
+              "complete": 48,
+              "delete": 7,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 12,
+              "clips": 59,
+              "words": 245,
+              "edits": 15,
+              "complete": 47,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 14,
+            "worse": 12,
+            "delta": -6,
+            "ci95": [
+              -28.0,
+              15.0
+            ]
+          },
+          "newly_correct": 15,
+          "lost_correct": 18,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 26,
+            "worse": 25,
+            "delta": -6,
+            "ci95": [
+              -24.0,
+              12.0
+            ]
+          },
+          "all_readers_correct": 971
+        },
+        "inverse": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 973,
+            "complete": 3355,
+            "replace": 676,
+            "delete": 165,
+            "insert": 132
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 267,
+              "complete": 2281,
+              "replace": 208,
+              "delete": 34,
+              "insert": 25
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 648,
+              "complete": 979,
+              "replace": 422,
+              "delete": 122,
+              "insert": 104
+            },
+            "slr70": {
+              "replace": 35,
+              "clips": 79,
+              "words": 937,
+              "edits": 44,
+              "complete": 47,
+              "delete": 7,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 14,
+              "complete": 48,
+              "insert": 1,
+              "delete": 2
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 10,
+            "worse": 17,
+            "delta": 11,
+            "ci95": [
+              -9.0,
+              32.0
+            ]
+          },
+          "newly_correct": 17,
+          "lost_correct": 19,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 21,
+            "worse": 33,
+            "delta": 11,
+            "ci95": [
+              -9.0,
+              32.0
+            ]
+          },
+          "all_readers_correct": 973
+        }
+      },
+      "fused": {
+        "stock": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 860,
+            "complete": 3410,
+            "replace": 576,
+            "delete": 165,
+            "insert": 119
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 237,
+              "complete": 2304,
+              "replace": 180,
+              "delete": 32,
+              "insert": 25
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 572,
+              "complete": 1007,
+              "replace": 353,
+              "delete": 128,
+              "insert": 91
+            },
+            "slr70": {
+              "replace": 32,
+              "clips": 79,
+              "words": 937,
+              "edits": 39,
+              "complete": 49,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "all_readers_correct": 1009
+        },
+        "matched-1521": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 866,
+            "complete": 3401,
+            "replace": 587,
+            "delete": 161,
+            "insert": 118
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 248,
+              "complete": 2295,
+              "replace": 188,
+              "delete": 33,
+              "insert": 27
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 568,
+              "complete": 1007,
+              "replace": 357,
+              "delete": 123,
+              "insert": 88
+            },
+            "slr70": {
+              "replace": 31,
+              "clips": 79,
+              "words": 937,
+              "edits": 38,
+              "complete": 49,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 8,
+            "worse": 14,
+            "delta": 6,
+            "ci95": [
+              -11.0,
+              22.0
+            ]
+          },
+          "newly_correct": 13,
+          "lost_correct": 22,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 16,
+            "worse": 23,
+            "delta": 6,
+            "ci95": [
+              -11.0,
+              23.0
+            ]
+          },
+          "all_readers_correct": 1002
+        },
+        "single-1521": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 867,
+            "complete": 3406,
+            "replace": 579,
+            "delete": 167,
+            "insert": 121
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 239,
+              "complete": 2302,
+              "replace": 181,
+              "delete": 33,
+              "insert": 25
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 578,
+              "complete": 1004,
+              "replace": 357,
+              "delete": 128,
+              "insert": 93
+            },
+            "slr70": {
+              "replace": 30,
+              "clips": 79,
+              "words": 937,
+              "edits": 38,
+              "complete": 50,
+              "delete": 6,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 8,
+            "worse": 13,
+            "delta": 7,
+            "ci95": [
+              -5.0,
+              20.0
+            ]
+          },
+          "newly_correct": 10,
+          "lost_correct": 14,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 11,
+            "worse": 19,
+            "delta": 7,
+            "ci95": [
+              -6.0,
+              20.0
+            ]
+          },
+          "all_readers_correct": 1004
+        },
+        "shuffled-1521": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 865,
+            "complete": 3408,
+            "replace": 580,
+            "delete": 163,
+            "insert": 122
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 244,
+              "complete": 2299,
+              "replace": 185,
+              "delete": 31,
+              "insert": 28
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 568,
+              "complete": 1009,
+              "replace": 352,
+              "insert": 91,
+              "delete": 125
+            },
+            "slr70": {
+              "replace": 32,
+              "clips": 79,
+              "words": 937,
+              "edits": 41,
+              "complete": 50,
+              "delete": 7,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 9,
+            "worse": 12,
+            "delta": 5,
+            "ci95": [
+              -11.0,
+              22.0
+            ]
+          },
+          "newly_correct": 15,
+          "lost_correct": 17,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 17,
+            "worse": 22,
+            "delta": 5,
+            "ci95": [
+              -12.0,
+              22.0
+            ]
+          },
+          "all_readers_correct": 1004
+        },
+        "matched-6087": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 866,
+            "complete": 3404,
+            "replace": 586,
+            "delete": 161,
+            "insert": 119
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 248,
+              "complete": 2297,
+              "replace": 187,
+              "delete": 33,
+              "insert": 28
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 567,
+              "complete": 1008,
+              "replace": 356,
+              "delete": 123,
+              "insert": 88
+            },
+            "slr70": {
+              "replace": 32,
+              "clips": 79,
+              "words": 937,
+              "edits": 39,
+              "complete": 49,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 8,
+            "worse": 13,
+            "delta": 6,
+            "ci95": [
+              -15.0,
+              26.0
+            ]
+          },
+          "newly_correct": 16,
+          "lost_correct": 22,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 18,
+            "worse": 24,
+            "delta": 6,
+            "ci95": [
+              -13.0,
+              25.0
+            ]
+          },
+          "all_readers_correct": 1005
+        },
+        "single-6087": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 868,
+            "complete": 3400,
+            "replace": 584,
+            "delete": 164,
+            "insert": 120
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 244,
+              "complete": 2299,
+              "replace": 185,
+              "delete": 33,
+              "insert": 26
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 572,
+              "complete": 1003,
+              "replace": 355,
+              "delete": 126,
+              "insert": 91
+            },
+            "slr70": {
+              "replace": 33,
+              "clips": 79,
+              "words": 937,
+              "edits": 40,
+              "complete": 48,
+              "delete": 5,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 8,
+            "worse": 13,
+            "delta": 8,
+            "ci95": [
+              -5.0,
+              21.0
+            ]
+          },
+          "newly_correct": 10,
+          "lost_correct": 20,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 16,
+            "worse": 22,
+            "delta": 8,
+            "ci95": [
+              -6.0,
+              23.0
+            ]
+          },
+          "all_readers_correct": 1000
+        },
+        "shuffled-6087": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 866,
+            "complete": 3403,
+            "replace": 585,
+            "delete": 163,
+            "insert": 118
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 242,
+              "complete": 2298,
+              "replace": 184,
+              "delete": 32,
+              "insert": 26
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 570,
+              "complete": 1006,
+              "replace": 357,
+              "delete": 124,
+              "insert": 89
+            },
+            "slr70": {
+              "replace": 33,
+              "clips": 79,
+              "words": 937,
+              "edits": 42,
+              "complete": 49,
+              "delete": 7,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 8,
+            "worse": 8,
+            "delta": 6,
+            "ci95": [
+              -6.0,
+              21.0
+            ]
+          },
+          "newly_correct": 7,
+          "lost_correct": 14,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 14,
+            "worse": 19,
+            "delta": 6,
+            "ci95": [
+              -9.0,
+              21.0
+            ]
+          },
+          "all_readers_correct": 1003
+        },
+        "inverse": {
+          "all": {
+            "clips": 3980,
+            "words": 40046,
+            "edits": 872,
+            "complete": 3403,
+            "replace": 582,
+            "delete": 169,
+            "insert": 121
+          },
+          "by_source": {
+            "vctk": {
+              "clips": 2497,
+              "words": 20074,
+              "edits": 246,
+              "complete": 2298,
+              "replace": 185,
+              "delete": 34,
+              "insert": 27
+            },
+            "slr83": {
+              "clips": 1345,
+              "words": 18790,
+              "edits": 575,
+              "complete": 1006,
+              "replace": 355,
+              "delete": 129,
+              "insert": 91
+            },
+            "slr70": {
+              "replace": 31,
+              "clips": 79,
+              "words": 937,
+              "edits": 39,
+              "complete": 49,
+              "delete": 6,
+              "insert": 2
+            },
+            "nchlt": {
+              "replace": 11,
+              "clips": 59,
+              "words": 245,
+              "edits": 12,
+              "complete": 50,
+              "insert": 1
+            }
+          },
+          "by_speaker": {
+            "groups": 84,
+            "better": 5,
+            "worse": 14,
+            "delta": 12,
+            "ci95": [
+              -1.0,
+              26.0
+            ]
+          },
+          "newly_correct": 11,
+          "lost_correct": 18,
+          "by_prompt": {
+            "groups": 1356,
+            "better": 16,
+            "worse": 27,
+            "delta": 12,
+            "ci95": [
+              -1.0,
+              25.0
+            ]
+          },
+          "all_readers_correct": 1001
+        }
+      }
+    },
+    "tests": {
+      "greedy": {
+        "gain": false,
+        "controls": false,
+        "complete": true,
+        "all_readers": true,
+        "small": false
+      },
+      "fused": {
+        "gain": false,
+        "controls": false,
+        "complete": false,
+        "all_readers": false,
+        "small": false
+      }
+    },
+    "advance": false
+  },
+  "scope": "Only the original public reader training pool. The 3980 check readings are disjoint from this fit by recording, reader, prompt, source take and waveform. They are not new independent speakers relative to all previous work. No new audio, group vectors, named speaker attributes, developer labels or recognition changes. The model was frozen throughout. Only the filter coefficients required gradients on fit speech. Training on CUDA, original matched checks on Metal. Resampling readers and resampling prompts give separate descriptive intervals.",
+  "verification": "Six ridge maps independently reconstructed via singular values, maximum discrepancy 1.55e-16 or less. Check every output against the stored digests, including 214558 matching stock argmax ticks and both raw decisions on every check utterance. The original validator incorrectly required identical floating point rounding errors for opposite gains. Their squared norms, maxima and clipping counts are exactly equal. The different rounding residuals were tested separately; both below 1e-7.",
+  "decision": "The larger paired estimate with language scores corrected 16 complete readings but lost 22. It added six word edits and cost four perfectly recognized prompts. Neither size passed either decoder. Reject without testing on the general, accent or developer benchmarks. Do not select the shuffled map."
+}

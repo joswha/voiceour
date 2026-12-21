@@ -5348,3 +5348,26 @@ verified human accuracy. On the nine natural December sets, the
 paired 95% interval was 0.02 to 0.19 points worse than stock.
 The smaller fit on 487 clips also increased general errors.
 Deletion spans compare each reading with native Granite.
+
+## AgentBench W11: adjusting the spectrum of each reading — 2026-12-21
+
+**The adjustment did not improve recognition on other readers.**
+The [experiment](../benchmarks/results/20261221-agentbench-w11-equalizer.json)
+measured how eight small changes to the frequency bands affected
+recognition loss on 6,087 pairs of readings. It learned an adjustment
+from differences between people reading the same words. Recognition
+then used only the current recording, with no second pass.
+
+| With language scores | Word errors / 40,046 | Correct recordings / 3,980 | Prompts correct for all readers / 1,356 |
+|---|---:|---:|---:|
+| Stock | 860 | 3,410 | 1,009 |
+| Matched, 1,521 pairs | 866 | 3,401 | 1,002 |
+| Matched, 6,087 pairs | 866 | 3,404 | 1,005 |
+| Same recordings without pairing | 868 | 3,400 | 1,000 |
+| Shuffled pairs | 866 | 3,403 | 1,003 |
+| Inverted adjustment | 872 | 3,403 | 1,001 |
+
+The larger matched fit gained 16 correct recordings and lost 22.
+Resampling the 84 readers gave a 95% interval from 15 fewer word
+errors to 26 more. Without language scores, errors rose from 962
+to 979. Neither size advanced to the general benchmark.
