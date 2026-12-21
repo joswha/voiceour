@@ -1,0 +1,942 @@
+{
+  "protocol": "After all training decisions are frozen, measure transfer from provider labels to nine December\ncorpora. Selection on other clusters cannot access the held cluster. Include both the checked original\nbeam and native in the choice. Primary supported ranker at 9,481 recordings, no adaptation to the screen.\nThe 3,103 check is a filtered training diagnostic. A positive result needs repeat experiments, accent,\nnoise and real instruction integrity checks before any native work. No sealed or test-cohort selection.\n",
+  "script": "58082c6bfe0f26f3cf91a9b9326ccdcd7b99cf5312adc13557fbba6de5c13215",
+  "features": {
+    "protocol": "W11 separate ranker objective made possible by the local frame coverage screen. Generate choices\nfrom the same frozen two-frame search (at most four frames apart, <=7 nats path deficit). Consider the\nbest 16 checked distinct readings, plus native. A change must have positive predicted net edit savings.\nTrain only from the fixed real-list subset of licensed training speech, further dropping any recording\nsession also present among the 3,103 training checks: 9,481 recordings. Smaller size: first 2,048 by\ndigest. Retain the original low-disagreement qualification of this training check, not a population test.\nOnly acoustic, token-count, static spelling/frequency and language scores; never include target words,\nIDs, source, speaker, identity, other transcripts or evaluation references as model features. Predict the\nchange against greedy's provider edit count with a penalty of three for each new multiword deletion span.\nCompare the same loss requiring independent Parakeet agreement on the sign of the improvement (take the\nsmaller magnitude, zero for ties/opposition/no teacher). Match a control with no dictionary or frequency\ninputs. Training signs and spans are from public training outputs only. Keep earlier December selection\nseparate, never use an evaluation output as a target. Standard fixed 150-tree histogram gradient boosting,\n15 leaves, .06 shrinkage and 64 examples per leaf, no early stopping. Require primary supported model\nat full size to beat checked two-frame ranking on the training check and on at least two of four sources,\nno overall check loss at smaller size. Require <=5.25 general and zero reference deletion spans, primary\nand cluster-held, and >=.10 pp benefit over native. No new blind draw or product gate based on oracles.\n",
+    "script": "226adeef4b55ac3b19731dc15c1e6f22f4ffba83b34c380aab8778c608b31f43",
+    "pins": {
+      "edge-local-checked/report.json": "438c2baf2800cca35ace3c66ebbbe98d6da94ff1fb501198ba20e256aa5dbacc",
+      "tools/local_frame.py": "bb9ffb1c24632130b9ae94a4ce1196f8699b66bd5b424e2684cac10cb3d6ef6b",
+      "lexemes/report.json": "077fc82200dea0db79f75680e053ef7432c1872c203f06f1d81b23c247f38e09",
+      "expansion/quality.json": "f6f41b05e3a914484e3826feed957cd2e46826597b28fc5be438c0692a566df2",
+      "real-list/inputs.json": "b50499f706c3ff64aa67ab5c6b086f57ff9d5f4723f0deae1d1ac0048c6b022f",
+      "expansion/local-transfer.sha256": "5f40829fa2f570c79118bf8ffda117f8080cb31fefbf1ac66fc103a85a408f90"
+    },
+    "columns": [
+      "score",
+      "acoustic",
+      "language",
+      "unigram",
+      "token_count",
+      "backoff_lift",
+      "rank",
+      "gap_top",
+      "gap_next",
+      "moves",
+      "frames",
+      "length",
+      "surprisal",
+      "entropy",
+      "activity",
+      "tail",
+      "changed_tokens",
+      "emitted_count",
+      "unchanged_start",
+      "unchanged_end",
+      "old_words",
+      "new_words",
+      "letters",
+      "char_edits",
+      "case_cost",
+      "same_lower",
+      "same_join",
+      "same_sound",
+      "sound_edits",
+      "initial",
+      "final",
+      "old_chars",
+      "new_chars",
+      "old_frequency",
+      "new_frequency",
+      "frequency_gain",
+      "old_min",
+      "new_min",
+      "old_unlisted",
+      "new_unlisted",
+      "old_short",
+      "new_short",
+      "old_compound",
+      "new_compound",
+      "old_known",
+      "new_known"
+    ],
+    "sources": {
+      "fit": {
+        "rows": 9481,
+        "decisions": 125470,
+        "top_changes": 3933,
+        "lattices": "d25357a458a2faefda0cabf29e1047c2466793fc160b329ccd3c74b7bde6bcb5",
+        "order": "d1f1c055050b16374ff8c5d61f7146111dc102eae90cc8a6f5447b81704cd23d",
+        "matrix": "b19e4a5bbb92ad40994395cca51ff69160cac53e022649383c9c2f160960fdf6",
+        "with_options": 9470
+      },
+      "check": {
+        "rows": 3103,
+        "decisions": 40588,
+        "top_changes": 1267,
+        "lattices": "ca3976ff12367315b2cec4aeba7669dc10d6b0e3ea02520f069750a588d9f972",
+        "order": "bccb02807c82f71f8462be1271becfbd91761113644bf712319a1ae6662c2a1f",
+        "matrix": "872d0b2f61d86e854fd0c7f86cba6c9ad1c3f48adc709a33bc027135a11eaa22",
+        "with_options": 3093
+      },
+      "general": {
+        "rows": 1880,
+        "decisions": 20471,
+        "top_changes": 557,
+        "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+        "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+        "matrix": "1b7df8cd10c0635a082676e39d17321ce0ef3639473e1b0c28ea2514300f60f1",
+        "with_options": 1845
+      }
+    },
+    "wordfreq": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473",
+    "spellings": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "routes": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "key": "6acc98ae87cc50155c5efb912d5f28aa6a3784c9df9397678ca3fe86105cf376",
+    "options": "280a5e59883667b20bf45edc015a4fc763ef255519144f5ce822f73f04e39f82"
+  },
+  "fit": {
+    "protocol": "W11 locked ranker. Predict net normalized edit count saved against unmodified greedy, charging\nthree additional edits per new multiword deletion span in provider labels. In the supported arm count a\nword benefit or loss only if the independent teacher agrees in direction, using the lesser magnitude. The\nspan penalty always applies. Direct-provider and acoustic-only (supported without dictionary features)\ncontrols. Exclude all source fields, word identities, labels and filenames from prediction. Weight every\nalternative equally. The full supported condition is primary. One ranking model per condition. Empty menus\nor non-positive scores retain the original. Check dense-array tree replay on every score, including rows\nnot in training. The training check, then December outputs, are computed only after every fit is frozen.\n",
+    "script": "ec4646c31dabe9b37032d58180e215adff0b6775f65b8677d4392cde8121116b",
+    "features": "2274a9400e27d28a34e2679204ca64bea5fd0aca0049a7e42fc0069f9ea9105b",
+    "sklearn": "1.8.0",
+    "seed": 20261221,
+    "targets": {
+      "positives": 4882,
+      "negative": 30899,
+      "agreed_positive": 2138,
+      "agreed_negative": 24864,
+      "new_spans": 184,
+      "alternative_rows": 125470
+    },
+    "training": {
+      "provider-2048": {
+        "rows": 2048,
+        "alternatives": 27056,
+        "columns": 46,
+        "sha256": "42c56af2642049235a55f5d221176a815927efbbf5800c113efc7db1fc446aac",
+        "bytes": 473425,
+        "trees": 150,
+        "nodes": 4350,
+        "replay": {
+          "fit": 0.0,
+          "check": 0.0,
+          "general": 0.0
+        }
+      },
+      "without-lexicon-2048": {
+        "rows": 2048,
+        "alternatives": 27056,
+        "columns": 33,
+        "sha256": "0bf9c818ad894c1aafac5a2ca6d440499077053edf04c265018266bf57f3ad6a",
+        "bytes": 470031,
+        "trees": 150,
+        "nodes": 4350,
+        "replay": {
+          "fit": 0.0,
+          "check": 0.0,
+          "general": 0.0
+        }
+      },
+      "supported-2048": {
+        "rows": 2048,
+        "alternatives": 27056,
+        "columns": 46,
+        "sha256": "09ead09d3577031f96556f3d9ac352407372c49b1321d74e488ba39b3c89c69c",
+        "bytes": 473314,
+        "trees": 150,
+        "nodes": 4350,
+        "replay": {
+          "fit": 0.0,
+          "check": 0.0,
+          "general": 0.0
+        }
+      },
+      "provider-9481": {
+        "rows": 9481,
+        "alternatives": 125470,
+        "columns": 46,
+        "sha256": "93dd2973cf8731a1a1f689eaaaf79f6469c043220083199995a3229437aae1b6",
+        "bytes": 470624,
+        "trees": 150,
+        "nodes": 4350,
+        "replay": {
+          "fit": 0.0,
+          "check": 0.0,
+          "general": 0.0
+        }
+      },
+      "without-lexicon-9481": {
+        "rows": 9481,
+        "alternatives": 125470,
+        "columns": 33,
+        "sha256": "b4933c9d2d06ebeb529402ae49aed7fc2726864e4175e510ec28ab74cb9a5037",
+        "bytes": 467853,
+        "trees": 150,
+        "nodes": 4350,
+        "replay": {
+          "fit": 0.0,
+          "check": 0.0,
+          "general": 0.0
+        }
+      },
+      "supported-9481": {
+        "rows": 9481,
+        "alternatives": 125470,
+        "columns": 46,
+        "sha256": "cf54eaaf601701c07318ac8c996fbd23c2159ff7a975fe0a38a86547d66e0540",
+        "bytes": 471596,
+        "trees": 150,
+        "nodes": 4350,
+        "replay": {
+          "fit": 0.0,
+          "check": 0.0,
+          "general": 0.0
+        }
+      }
+    },
+    "outputs": {
+      "check": {
+        "sha256": "70f5dab955c5ca7884ae6104b5bcce3830ba1f9107fdedb185a1f299fd8ee3d3",
+        "rows": 3103,
+        "counts": {
+          "native": 0,
+          "ranking": 1267,
+          "provider-2048": 470,
+          "without-lexicon-2048": 1561,
+          "supported-2048": 626,
+          "provider-9481": 526,
+          "without-lexicon-9481": 1129,
+          "supported-9481": 746
+        }
+      },
+      "general": {
+        "sha256": "e21405ac1509db43cd5ebfac32edcb7aacc9820865737691ab04d0b0fb259aa4",
+        "rows": 1880,
+        "counts": {
+          "native": 0,
+          "ranking": 557,
+          "provider-2048": 314,
+          "without-lexicon-2048": 757,
+          "supported-2048": 315,
+          "provider-9481": 239,
+          "without-lexicon-9481": 547,
+          "supported-9481": 346
+        }
+      }
+    },
+    "check": {
+      "native": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4511,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 1460
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 183,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 312
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 509,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 514
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3050,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 60
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 769,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 574
+        }
+      },
+      "ranking": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4521,
+          "changed": 1267,
+          "improved": 81,
+          "worse": 97,
+          "spans": 1,
+          "perfect": 1449
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 182,
+          "changed": 183,
+          "improved": 12,
+          "worse": 11,
+          "spans": 0,
+          "perfect": 312
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 507,
+          "changed": 317,
+          "improved": 30,
+          "worse": 30,
+          "spans": 0,
+          "perfect": 506
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3063,
+          "changed": 461,
+          "improved": 22,
+          "worse": 37,
+          "spans": 1,
+          "perfect": 60
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 769,
+          "changed": 306,
+          "improved": 17,
+          "worse": 19,
+          "spans": 0,
+          "perfect": 571
+        }
+      },
+      "provider-2048": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4510,
+          "changed": 470,
+          "improved": 66,
+          "worse": 64,
+          "spans": 1,
+          "perfect": 1454
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 182,
+          "changed": 68,
+          "improved": 9,
+          "worse": 5,
+          "spans": 0,
+          "perfect": 312
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 515,
+          "changed": 94,
+          "improved": 14,
+          "worse": 19,
+          "spans": 0,
+          "perfect": 510
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3033,
+          "changed": 205,
+          "improved": 37,
+          "worse": 26,
+          "spans": 1,
+          "perfect": 59
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 780,
+          "changed": 103,
+          "improved": 6,
+          "worse": 14,
+          "spans": 0,
+          "perfect": 573
+        }
+      },
+      "without-lexicon-2048": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4507,
+          "changed": 1561,
+          "improved": 62,
+          "worse": 59,
+          "spans": 1,
+          "perfect": 1455
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 184,
+          "changed": 301,
+          "improved": 7,
+          "worse": 7,
+          "spans": 0,
+          "perfect": 310
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 509,
+          "changed": 602,
+          "improved": 13,
+          "worse": 14,
+          "spans": 0,
+          "perfect": 510
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3040,
+          "changed": 339,
+          "improved": 33,
+          "worse": 28,
+          "spans": 1,
+          "perfect": 63
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 774,
+          "changed": 319,
+          "improved": 9,
+          "worse": 10,
+          "spans": 0,
+          "perfect": 572
+        }
+      },
+      "supported-2048": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4522,
+          "changed": 626,
+          "improved": 66,
+          "worse": 77,
+          "spans": 1,
+          "perfect": 1449
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 190,
+          "changed": 92,
+          "improved": 6,
+          "worse": 12,
+          "spans": 0,
+          "perfect": 306
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 511,
+          "changed": 184,
+          "improved": 23,
+          "worse": 23,
+          "spans": 0,
+          "perfect": 510
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3041,
+          "changed": 258,
+          "improved": 33,
+          "worse": 30,
+          "spans": 1,
+          "perfect": 61
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 780,
+          "changed": 92,
+          "improved": 4,
+          "worse": 12,
+          "spans": 0,
+          "perfect": 572
+        }
+      },
+      "provider-9481": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4495,
+          "changed": 526,
+          "improved": 66,
+          "worse": 56,
+          "spans": 1,
+          "perfect": 1457
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 179,
+          "changed": 96,
+          "improved": 8,
+          "worse": 4,
+          "spans": 0,
+          "perfect": 311
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 515,
+          "changed": 148,
+          "improved": 10,
+          "worse": 14,
+          "spans": 0,
+          "perfect": 514
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3025,
+          "changed": 202,
+          "improved": 43,
+          "worse": 25,
+          "spans": 1,
+          "perfect": 61
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 776,
+          "changed": 80,
+          "improved": 5,
+          "worse": 13,
+          "spans": 0,
+          "perfect": 571
+        }
+      },
+      "without-lexicon-9481": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4505,
+          "changed": 1129,
+          "improved": 82,
+          "worse": 77,
+          "spans": 1,
+          "perfect": 1459
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 177,
+          "changed": 133,
+          "improved": 9,
+          "worse": 3,
+          "spans": 0,
+          "perfect": 315
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 516,
+          "changed": 222,
+          "improved": 15,
+          "worse": 20,
+          "spans": 0,
+          "perfect": 512
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3032,
+          "changed": 594,
+          "improved": 53,
+          "worse": 40,
+          "spans": 1,
+          "perfect": 59
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 780,
+          "changed": 180,
+          "improved": 5,
+          "worse": 14,
+          "spans": 0,
+          "perfect": 573
+        }
+      },
+      "supported-9481": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4518,
+          "changed": 746,
+          "improved": 81,
+          "worse": 93,
+          "spans": 1,
+          "perfect": 1449
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 187,
+          "changed": 130,
+          "improved": 5,
+          "worse": 8,
+          "spans": 0,
+          "perfect": 305
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 523,
+          "changed": 238,
+          "improved": 15,
+          "worse": 27,
+          "spans": 0,
+          "perfect": 512
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3024,
+          "changed": 280,
+          "improved": 55,
+          "worse": 38,
+          "spans": 1,
+          "perfect": 60
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 784,
+          "changed": 98,
+          "improved": 6,
+          "worse": 20,
+          "spans": 0,
+          "perfect": 572
+        }
+      }
+    }
+  },
+  "general": {
+    "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "output": "4769f832b9971fc57f0683aeed3cad51ade27483ac53a624e9a61b15e9d3db09",
+    "arms": {
+      "native": {
+        "macro": 5.553774429245823,
+        "by_source": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 0,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "ranking": {
+        "macro": 5.426360674367178,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.247349823321555,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "interval": [
+          -0.2,
+          -0.06
+        ],
+        "hazards": 0,
+        "changed": 551,
+        "improved": 54,
+        "worse": 26,
+        "passed": false
+      },
+      "provider-2048": {
+        "macro": 5.5238645746283055,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.956982911019447,
+          "fleurs": 4.376657824933687,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.7060653188180406,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 6.085784864136537
+        },
+        "interval": [
+          -0.11,
+          0.05
+        ],
+        "hazards": 0,
+        "changed": 303,
+        "improved": 46,
+        "worse": 48,
+        "passed": false
+      },
+      "without-lexicon-2048": {
+        "macro": 5.532172237668252,
+        "by_source": {
+          "ami": 6.698002350176263,
+          "common-voice": 7.07823310271421,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.376657824933687,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.7371695178849142,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 5.995957781271053
+        },
+        "interval": [
+          -0.1,
+          0.06
+        ],
+        "hazards": 0,
+        "changed": 709,
+        "improved": 41,
+        "worse": 38,
+        "passed": false
+      },
+      "supported-2048": {
+        "macro": 5.575774006732133,
+        "by_source": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.865353911655136,
+          "earnings22": 9.074837949322333,
+          "fleurs": 4.288240495137047,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.8615863141524107,
+          "spgispeech": 2.974592026440818,
+          "voxpopuli": 6.175611947002021
+        },
+        "interval": [
+          -0.05,
+          0.1
+        ],
+        "hazards": 0,
+        "changed": 306,
+        "improved": 45,
+        "worse": 56,
+        "passed": false
+      },
+      "provider-9481": {
+        "macro": 5.4908416034246335,
+        "by_source": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.546035125066525,
+          "earnings22": 8.956982911019447,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.247349823321555,
+          "jargon-tts": 8.26923076923077,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.7371695178849142,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 6.018414551987425
+        },
+        "interval": [
+          -0.14,
+          0.01
+        ],
+        "hazards": 0,
+        "changed": 232,
+        "improved": 45,
+        "worse": 33,
+        "passed": false
+      },
+      "without-lexicon-9481": {
+        "macro": 5.5590628472932275,
+        "by_source": {
+          "ami": 7.050528789659224,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 9.074837949322333,
+          "fleurs": 4.310344827586207,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.26923076923077,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 2.974592026440818,
+          "voxpopuli": 6.040871322703795
+        },
+        "interval": [
+          -0.07,
+          0.09
+        ],
+        "hazards": 0,
+        "changed": 509,
+        "improved": 37,
+        "worse": 40,
+        "passed": false
+      },
+      "supported-9481": {
+        "macro": 5.57841474826564,
+        "by_source": {
+          "ami": 6.933019976498238,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 9.015910430170889,
+          "fleurs": 4.398762157382847,
+          "gigaspeech": 10.459363957597173,
+          "jargon-tts": 8.26923076923077,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.7682737169517884,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 6.085784864136537
+        },
+        "interval": [
+          -0.06,
+          0.12
+        ],
+        "hazards": 0,
+        "changed": 333,
+        "improved": 42,
+        "worse": 53,
+        "passed": false
+      },
+      "checked-beam": {
+        "macro": 5.396409311031255,
+        "by_source": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "interval": [
+          -0.24,
+          -0.08
+        ],
+        "hazards": 0,
+        "changed": 497,
+        "improved": 58,
+        "worse": 27,
+        "passed": false
+      }
+    },
+    "selected": [
+      "checked-beam",
+      "checked-beam",
+      "checked-beam"
+    ],
+    "held": {
+      "macro": 5.396409311031255,
+      "by_source": {
+        "ami": 6.580493537015276,
+        "common-voice": 6.599254922831293,
+        "earnings22": 8.809664113140837,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.294464075382804,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.906130698405569
+      },
+      "interval": [
+        -0.24,
+        -0.08
+      ],
+      "hazards": 0,
+      "changed": 497,
+      "improved": 58,
+      "worse": 27,
+      "passed": false
+    }
+  },
+  "checks": {
+    "training_check": false,
+    "smaller": false,
+    "fixed": false,
+    "held": false
+  },
+  "passed": false,
+  "scope": "The training sets are nested; each row is an earlier public training recording. The further session exclusion leaves 9,481 recordings and 125,470 alternative-level targets. General features hold neither references nor source labels. Ranking means the fixed, two-frame checked search. The lexical control omits the dictionary and frequency features, not sound similarity or text shape. No teacher recognition occurs at inference.",
+  "replay_diagnostic": {
+    "issue": "The first independent tree replay narrowed some float64 thresholds to float32. Reconstructing the six scikit-learn models preserved all six original exported files byte for byte. Explicit float64 threshold comparisons achieved exact replay. The failed check produced no recognition results.",
+    "split_comparison_differences_fit_check_general": {
+      "provider-2048": [
+        0,
+        0,
+        0
+      ],
+      "provider-9481": [
+        0,
+        0,
+        0
+      ],
+      "supported-2048": [
+        0,
+        0,
+        0
+      ],
+      "supported-9481": [
+        0,
+        0,
+        0
+      ],
+      "without-lexicon-2048": [
+        2,
+        0,
+        0
+      ],
+      "without-lexicon-9481": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "decision": "Reject. The supported selector saved only three edits on the filtered training check against the fixed ranking and added one edit at smaller size. All six held checks kept one new span. No variant beat the original local score on general speech. The three cluster rotations kept the earlier checked beam."
+}

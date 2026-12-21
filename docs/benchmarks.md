@@ -4557,3 +4557,25 @@ what a selector could achieve without adding deletion spans.
 With native as a fallback, the first four checked choices gave
 a minimum of 4.8632% and the full set gave 3.9387%. These bounds
 justify a training experiment, not a new general draw.
+
+## AgentBench W11: predicting which local choice saves words — 2026-12-21
+
+**None of six learned rules beat the original local ranking on
+general speech.** The [comparison](../benchmarks/results/20261221-agentbench-w11-local-ranking.json)
+trained on 125,470 alternatives from 9,481 recordings. A smaller
+comparison used the first 2,048 recordings. The primary rule counted
+an edit gain only when the publisher's reference and an independent
+recognizer agreed on its direction. No teacher ran during selection.
+
+| Selection, larger fits | Edits on 3,103 training checks | General macro U-WER |
+| --- | ---: | ---: |
+| Native | 4,511 | 5.5538% |
+| Original checked local ranking | 4,521 | 5.4264% |
+| Publisher labels | 4,495 | 5.4908% |
+| Supported labels without dictionaries | 4,505 | 5.5591% |
+| Supported labels | 4,518 | 5.5784% |
+
+The training check excluded shared sessions and favored recordings
+with low initial disagreement. Each learned rule added one deletion
+span there and none on general speech. Selection on other general
+clusters kept the earlier checked beam at 5.3964%.
