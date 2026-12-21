@@ -6851,3 +6851,24 @@ Each group of restored weights reduced recovery in all three
 speaker groups. All three selections kept the four-run mean.
 These results concern whole groups of weights, not the need
 for any individual layer.
+
+## AgentBench W11: limits of the protected reading choices — 2026-12-21
+
+**Removing the search limit did not improve either minimum.**
+This [calculation](../benchmarks/results/20261221-agentbench-w11-menu-minimum.json)
+used the answers, unlike the [recognition comparison](#agentbench-w11-including-minority-readings--2026-12-21).
+It checked the original 97,434 choices and another 13,835
+combinations on the one recording that reached the limit.
+Every selection had to preserve markers and pass both the
+omission checks and the actual reference deletion check.
+
+| Selection | Natural word edits | General macro U-WER |
+|---|---:|---:|
+| Recognizer, without answers | 1,565 | 5.0019% |
+| With answers, no greater total distance to the eight readings on each recording | 1,523 | 4.8656% |
+| With answers, any distance | 1,271 | 4.0115% |
+
+All 2,122 alternatives with a lower distance failed the omission
+checks. The 42 edits saved at the original distance came from
+ties on 32 natural recordings. Neither minimum shows how to
+choose the right words without the answers.
