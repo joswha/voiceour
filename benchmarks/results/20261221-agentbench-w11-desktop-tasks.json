@@ -1,0 +1,163 @@
+{
+  "scope": "AudioPrompts and OSWorld only, Apache 2.0. Evaluation only, no action and no training. The original 290-task plan is refused: one source per affected task could not be decoded with the fixed error check. The inventory includes every original exposure. Canonical PCM identity is unavailable on the 17 failed MP3s; their source bytes and folded task prompts remain blocked. The separate intact comparison includes every task with five usable recordings. It is not a 290-task result.",
+  "prior_plan": "491df0a8abd907729b165a94a43a3c40d67ebda29bdd65c84de598abe51c29e8",
+  "integrity_plan": {
+    "question": "Can an intact five-take diagnostic be formed without decoding through errors, changing a signal, interpreting a task, or looking at a recognition result? The original determination on all 290 tasks is refused if even one published file cannot be decoded strictly. No change to that decision or to the original sample.",
+    "observed": "One of the first 32 verified inputs failed FFmpeg 7.0.2-static with Header missing. Its first 878 MPEG-1 frames ended at byte 366967 by forward traversal, while the last three 418-byte packets fit from byte 366943. One frame appears 24 bytes short. No ASR has run.",
+    "admission": "Retain all 1450 source exposures and record all failures. Reread each MP3 and check the exact frozen size and SHA. Use the same pinned imageio-ffmpeg 0.6.0 Linux binary and the exact original arguments with -xerror; do not ignore packet errors, conceal them with replacement content, pick another decoder, remove metadata, trim or regenerate speech. Keep raw source hashes for refused files. Audit MPEG Layer III frame geometry independently of decoding, retaining offsets only locally. No ASR on a task if any of the five files fails a strict decode, contains an empty or out-of-range signal, repeats canonical audio, or has unexplained MPEG frame gaps, overruns or rate/channel changes. Refuse identical waveforms across tasks in all affected groups. Preserve all original and derived files and all reasons. Require all previously completed WAVs to match. Do not waive identity checks.",
+    "test": "Only as a separately reported complete-task diagnostic: on every intact task after the above checks, require the same pre-audio supply minima. The 290-task plan cannot be claimed if any audio is unusable. Keep every accepted take, the exact settings, all metrics, safety requirements and paired task intervals. Freeze the resulting inventory before any recording is recognized and never choose individual takes. No training on any file. Add all 1450 exposures to the general exclusion inventory, whether accepted for this new check or not. Refused MP3s have only a source fingerprint when no valid waveform is available. Report coverage against the original denominator and the complete task total separately. No action, model selection, independent speaker or qualification claim.",
+    "prior": {
+      "plan": "491df0a8abd907729b165a94a43a3c40d67ebda29bdd65c84de598abe51c29e8",
+      "first": {
+        "desktop_audio.py": "3b96778f050e322d0876f5f6b3572a0b5ed1b9202e7cdcb0ee57497a847ed158",
+        "desktop-audio.sh": "d951a7766146d54f9662c4aa9b9506f5b502d5ecfb6836faa3af47539eadb688",
+        "original.sha256": "ad02e9836058acf952a3d8e705bcf16fbf08c2a9318ac91dc3358ffc65a8672f",
+        "spoken-task-media-v1.log": "8eb1ef8cb337f240e6f7e1075daddb6f852f3348c5bd2c6a2a586597b8d69228"
+      },
+      "supply": "922d14252ce928e9c441b9b4fc3b9e1b2b5b43a8557e124d5f456305d1072e82",
+      "geometry": "4adac13716ac957d9d9966e2af86f2d9726a97859ede45166c0936bb268a7865",
+      "fetch": "737963a0023af9fc252fce1d74142f785d0be1a4505c733132ad01eab4e8585d"
+    }
+  },
+  "download": {
+    "admitted": "0db2d58658da1defb185cd7c1d9e033a83937ee23b9fd3fab1f21502147c27aa",
+    "bytes": 334643518,
+    "files": 1450,
+    "protocol": "Continue acquisition without invoking the decoder. Keep each complete authenticated original file\nexactly once at its original path. This stage cannot produce a waveform or recognize a task.",
+    "script": "737963a0023af9fc252fce1d74142f785d0be1a4505c733132ad01eab4e8585d",
+    "source_hash": "6066e5046a3aa871d17b50338723b1515da6237ba384a1606fc2813ee640e6fa"
+  },
+  "extraction": {
+    "admitted_samples": 294996415,
+    "affected_tasks": 17,
+    "binary": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+    "by_category": {
+      "chrome": 34,
+      "gimp": 26,
+      "libreoffice_calc": 24,
+      "libreoffice_impress": 41,
+      "libreoffice_writer": 15,
+      "multi_apps": 69,
+      "os": 21,
+      "thunderbird": 10,
+      "vlc": 12,
+      "vs_code": 21
+    },
+    "causes": {
+      "decode+gap": 17,
+      "none": 1433
+    },
+    "complete": {
+      "categories": 10,
+      "cue": 162,
+      "files": 1365,
+      "tasks": 273,
+      "words": 7673
+    },
+    "decoder": {
+      "decoded": 1433,
+      "header": 17
+    },
+    "exposures": 1450,
+    "failed_files_per_task": {
+      "0": 273,
+      "1": 17
+    },
+    "ffmpeg": "7.0.2-static",
+    "followon_possible": true,
+    "frames": 229939,
+    "geometry": {
+      "gap_bytes": 3683,
+      "gaps": 17,
+      "overrun_bytes": 0,
+      "packets": 774114,
+      "tags": 1318,
+      "vbr": 1375
+    },
+    "hashes": {
+      "evaluation.jsonl": "666fb30b5ac006f6e662fe9b71151e22972c69680506a005f76fc0562be97327",
+      "geometry.jsonl": "5a05ddee66d3b3e666a8356b5c9aabae6df46e21bcdbc088b23c976adebd7b4b",
+      "inventory.jsonl": "ef990d0699513081fe80b163a707bd9c07382afe8630807ab7889889e61c0af8",
+      "speech.jsonl": "3555077c1aa4f33b14171cd823aea04728d20276916aa3cd4ff6b217ac840c64"
+    },
+    "issues": {
+      "decode": 17,
+      "gap": 17
+    },
+    "maximum": 1453739,
+    "method": "Strict traversal of every originally selected file. Preserve exposure fingerprints even on error;\ncompute eligibility for the separate complete-task diagnostic with no recognition or choice of takes.\nThe original 290-task check cannot pass on a subset. See the frozen integrity-plan.json.\n",
+    "minimum": 32694,
+    "notice": "5588132552823b111c2a5101a5a72958874fee32526321d3c33779f521b94767",
+    "ordered_fingerprints": "f39ae46a294fba3f629d30929553531cd22b27271bbaf11a591f421bcddca832",
+    "original_accepted": false,
+    "original_bytes": 334643518,
+    "plan": "52dcccb92c604a32259c0205b427f338e07987f7d90cfe8f92614c2d40f3838c",
+    "protocol": "491df0a8abd907729b165a94a43a3c40d67ebda29bdd65c84de598abe51c29e8",
+    "release": "5f40d1c5a72a7c0d36bda9b5f95f6e42428ab44764391c86c4b28fd3a10b877c",
+    "samples": 315229666,
+    "script": "af5fe116d0d6f8713537507b2fae40f15ac7805c6af11829a7e01cadf8a8e7b9",
+    "unique_wavs": 1433,
+    "verified_initial_files": {
+      "audio": 31,
+      "source": 32
+    },
+    "wav_bytes": 630522384,
+    "wavs": 1433,
+    "wrapper": "5484a9f6203fd604e65356e1d45890d23b0b2bbbba2925c5a60bb16353182a2d"
+  },
+  "identity": {
+    "admitted": 1365,
+    "all_five": 273,
+    "audio_only": "3555077c1aa4f33b14171cd823aea04728d20276916aa3cd4ff6b217ac840c64",
+    "evaluation": "666fb30b5ac006f6e662fe9b71151e22972c69680506a005f76fc0562be97327",
+    "fingerprints": 1450,
+    "held": {
+      "overlap": 0,
+      "rows": 3546
+    },
+    "inventory": "ef990d0699513081fe80b163a707bd9c07382afe8630807ab7889889e61c0af8",
+    "old_index": "f389839a650868bb44dbb100c2571c2c8d09e0179001e53327537675c8651ee8",
+    "prior": {
+      "overlap": 0,
+      "rows": 307160
+    },
+    "prompts": 290,
+    "samples": 294996415,
+    "script": "2081f69fec95fee7f35c44a708e2a1f84882534308c02f9a807692693477046e",
+    "source": "e1a06224028bac0b1dcccf4035d39e7a8b6d1fc27ad28298ae4c9b9993feb3c6",
+    "source_hashes": 1450,
+    "wav_hashes": 1433
+  },
+  "eligibility": {
+    "protocol": "491df0a8abd907729b165a94a43a3c40d67ebda29bdd65c84de598abe51c29e8",
+    "release": "5f40d1c5a72a7c0d36bda9b5f95f6e42428ab44764391c86c4b28fd3a10b877c",
+    "verified": "e1a06224028bac0b1dcccf4035d39e7a8b6d1fc27ad28298ae4c9b9993feb3c6",
+    "basis": "52dcccb92c604a32259c0205b427f338e07987f7d90cfe8f92614c2d40f3838c",
+    "inventory": "ef990d0699513081fe80b163a707bd9c07382afe8630807ab7889889e61c0af8",
+    "audio_only": "3555077c1aa4f33b14171cd823aea04728d20276916aa3cd4ff6b217ac840c64",
+    "evaluation": "666fb30b5ac006f6e662fe9b71151e22972c69680506a005f76fc0562be97327",
+    "identity": "0d438a8736534855e4d6858368ecae0619d5c0438d455816c3b4409a2a886511",
+    "index": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+    "audit": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+    "permission": "evaluation only",
+    "original_accepted": false,
+    "tasks": 273,
+    "count": 1365,
+    "prior": {
+      "overlap": 0,
+      "rows": 307160
+    },
+    "held": {
+      "overlap": 0,
+      "rows": 3546
+    }
+  },
+  "prior_masks": {
+    "expansion": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "contrasts": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217",
+    "obsolete_rejected": 9
+  },
+  "builder": "d293d05d4ed319486623d57fb79a5b80217765ed27fdeeedfe2e44aa6324ad5a",
+  "reproduction": "The second implementation checked the complete source membership independently and compared every WAV and all three manifests byte for byte. It replayed offline with imageio-ffmpeg 0.6.0 on Linux. Numbered takes are not speaker identities. The 17 rejected headers each coincided with one packet-boundary discontinuity, with one to four valid packets after resynchronization. No tail was removed, repaired or silently decoded through an error. Each excluded task contributes four additional valid recordings to the inventory, never to the comparison.",
+  "decision": "Record 1450 exposures including 1433 canonical WAVs. The separate diagnostic admits 1365 recordings across 273 complete groups and 10 application categories. Do not mix the 68 withheld intact siblings or 17 broken files into any recognition run. No new sample was selected."
+}

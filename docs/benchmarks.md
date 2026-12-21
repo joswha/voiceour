@@ -1181,6 +1181,35 @@ case, misses of capitalized initialisms, unsupported terms and silent
 output separately. Agreement with a generated prompt is not a
 verbatim speech score.
 
+### W11: five recordings per computer task
+
+The [source check](../benchmarks/results/20261221-agentbench-w11-desktop-tasks.json)
+uses the original AudioPrompts recordings and the corresponding
+OSWorld instructions. Keep both Apache 2.0 licences, the card,
+attribution and original MP3 files. Use the same negative
+fingerprints as for [mixed symbols](#w11-mixed-letters-and-digits).
+On the Linux storage host with `imageio-ffmpeg==0.6.0`, run:
+
+```sh
+ab desktop_tasks acquire "$MASK" "$VALUES"
+ab desktop_tasks verify "$MASK" "$VALUES"
+```
+
+Verification repeats task selection and conversion offline.
+`inventory.jsonl` covers all 1,450 exposures. For the 17 files
+without a usable waveform, the exclusion key is the original
+MP3 digest. Compare only IDs and audio digests with held
+records on the Mac. No identifier or available digest matched
+the 307,160 prior training and W11 entries or 3,546 held records.
+
+The [290-task plan](#agentbench-w11-spoken-computer-tasks--2026-12-21)
+failed source verification. Each failed MP3 had a missing frame
+header and a break in the packet sequence. Do not repair it,
+skip the error or use the four remaining takes from that task.
+The separate complete-task comparison retains 273 groups and
+1,365 recordings. Give recognition only `w11/spoken-tasks/speech.jsonl`.
+Keep `evaluation.jsonl` for scoring. Never train on this source.
+
 ### W11: acoustic word counts
 
 `word_tail.py` replays the ordinary routes beam on the original Granite
@@ -1272,7 +1301,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 79,666 original or synthesized recordings from the
+The W11 index now excludes 81,116 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1282,14 +1311,16 @@ pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 addition
 the 2,151 [numerical commands](#w11-numerical-commands),
 24,480 [short words](#w11-short-words-from-real-speakers),
 2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions),
-2,747 [mixed readings](#w11-mixed-letters-and-digits) and
-601 [technical interview recordings](#w11-english-terms-in-nepali-prompts).
+2,747 [mixed readings](#w11-mixed-letters-and-digits),
+601 [technical interview recordings](#w11-english-terms-in-nepali-prompts)
+and all 1,450 [computer task files](#w11-five-recordings-per-computer-task).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json)
+The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json)
 leaves 16,926 possible takes before canonical PCM checks, unchanged
-from the [mixed-symbol audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json),
+from the [interview audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json),
+the [mixed-symbol audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json),
 the [lecture audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
 and [short-word audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json).
 The short word prompts exclude 11 additional AMI recordings.
@@ -6563,7 +6594,7 @@ requests. No audio or archive was downloaded.
 ## AgentBench W11: spoken computer tasks — 2026-12-21
 
 **The [source and evaluation plan](../benchmarks/results/20261221-agentbench-w11-desktop-supply.json)
-retains 290 tasks with five recordings each.** The
+selected 290 tasks with five recordings each.** The
 [Talk2Agent study](https://arxiv.org/abs/2609.38867) identifies
 the [AudioPrompts recordings](https://huggingface.co/datasets/ElocinZhan/AudioPrompts/tree/d3397563e56515351453b51e1f3440230001a0b7)
 as readings of computer instructions. Match the recording names
@@ -6572,8 +6603,10 @@ as it stood before publication. Both sources use Apache 2.0.
 
 Of 351 recorded tasks, 20 lacked a matching task identifier.
 Another 20 had repeated files. The content exclusions removed
-21 more. Keep the remaining 1,450 recordings for evaluation
-only. Keep all five readings together when comparing results.
+21 more. Reserve all 1,450 files for evaluation only.
+The [integrity check](#w11-five-recordings-per-computer-task)
+subsequently excluded 17 whole tasks before recognition.
+Keep all five readings together when comparing results.
 The take number does not identify a speaker.
 
 The original written task can differ from the spoken script.
