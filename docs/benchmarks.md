@@ -6665,3 +6665,23 @@ On six tasks, all five normalized readings agreed with one
 another but differed from the written instruction. This cannot
 distinguish a consistent recognition error from a difference
 between the written task and what people read aloud.
+
+## AgentBench W11: estimating sound confusions within a recording — 2026-12-21
+
+**The correction made the expected pronunciation more likely
+but increased the errors in the selected sounds.** The
+[training comparison](../benchmarks/results/20261221-agentbench-w11-distant-confusions.json)
+kept both pronunciation models fixed. It estimated a correction
+for each 2.4-second interval using predictions outside that
+interval and an additional 0.8 seconds on each side.
+
+| Model input | Original label edits | Frequency estimates only | Frequencies and estimated confusions |
+|---|---:|---:|---:|
+| Before block 4 | 79,416 | 79,654 | 79,739 |
+| Before block 8 | 40,647 | 40,794 | 40,845 |
+
+The larger fit used 8,686 recordings. The check used 3,103
+others with 368,086 target labels. The targets came from
+dictionary pronunciations of the providers’ words, not
+measurements of individual sounds. Neither model qualified
+for a word recognition test.

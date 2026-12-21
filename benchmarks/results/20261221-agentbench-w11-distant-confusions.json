@@ -1,0 +1,1232 @@
+{
+  "plan": {
+    "method": "Training-only W11 test of recording-conditioned pronunciation calibration. Do systematic confusions\nin one part of a recording predict errors elsewhere in that same recording? Unlike local lexical reuse,\nno current word, speaker code, text or matching phrase is available. Unlike a session baseline, use no\nother recording in recognition. Neither frozen phone model nor Granite can change. No new speech or\ntraining on any evaluation instrument. Use the original, exactly ordered 9481/3103 natural groups\nfrom the prior gap study, removing protected W7 word runs and open-value fingerprint matches before\nfitting, never dropping a check. Verify original admission, voice-group separation and current undrawn\nexclusion index. No demographics. Preserve both 67-way readouts at 3 steps per Granite output frame.\nReproduce earlier waveform order, clocks and labels. Keep F16 log probabilities, renormalize in F64.\n\nFor each phone head, allow a separate 39-dimensional log-odds correction per nonoverlapping block of\n90 output ticks (2.4 s; last may be partial). Keep the TOTAL probability of the 39 dictionary phones\nunchanged each tick; never alter blank, boundary or fallback probabilities. Estimate the correction\nfrom both heads on the same recording entirely OUTSIDE this block and a 30-tick margin on both sides.\nNo claim that encoder receptive fields are disjoint. Pool each head's mean 39 soft probabilities and\nmean excess of hard argmax over soft probabilities there. Those are marginal confusions, not a human\nannotation. Standardize by fit block mean and population SD, omit near-zero (<1e-8) variation. No\noutside ticks means all standardized predictors zero. Every block includes an intercept. Compare\nintercept only, both heads' soft means alone, all 156 predictors (primary), and the same predictors\nrotated among training recordings of the same source, not at test time. For rotation sort by length\nthen source-list index and move one recording cyclically; map each block midpoint by duration fraction.\n\nUse all original alignment paths under the unmodified CTC head. The target for a phone is the exact\nfirst derivative of the complete log likelihood w.r.t. that block's offset at zero. Use the negative\ncurvature diagonal of the complete-data expected log probability for scale, not a Hessian of CTC.\nFor each label independently solve one ridge-weighted working step: H=sum_b d_b x_b x_b^T, rhs=sum_b\ng_b x_b. Add .10 sum_b d_b on each standardized slope, zero on the intercept. Cap all predictions at\n+/-1 nat. Do not iterate, tune or select a trial. Nested first 1024 eligible recordings and all; require\nat least 4096 eligible across four sources. Compare every mode against unmodified heads, in the same\norder. Independent exhaustive CTC checks, gradient checks on real examples and a second linear solve\nare mandatory. Keep the two heads separate, never choose the better. Report full held CTC NLL and\ngreedy phone edits against the provider labels, not assumed true pronunciations. Only pursue open ASR\nif BOTH full primary fits beat original by >=0.1% relative NLL, beat all three controls overall and\non >=3 of 4 sources, add no total greedy phone edits vs original, and both smaller primaries improve\nNLL vs original. Otherwise stop. Any future development check must still meet the ordinary 397/352 or\n5.25% and deletion gates fixed and held. No eligibility draw, device, model change or latency claim.\n",
+    "script": "0f368c88e7b591b0ed3807b7cb5accd3c8864285fcf1ad1330f8571e8fd63bc3",
+    "pins": {
+      "tools/near_plan.py": "e658f45ed3a91fa6d8c4e652e559df05302da206a8c7773cda1f08ef8d532d87",
+      "tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+      "gap-training/fit.json": "d541607565b195538528fecadf6382e902b914ca5e2ab9d79f266cd6ad92356f",
+      "qualification/spoken/spoken.json": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "qualification/spoken/spoken-audit.json": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "focus/bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03"
+    },
+    "wrapper": "92cb2c7748e194c60da7ae821275881925984995ff05d62c0d571c1f35887f9e",
+    "masks": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "old": {
+      "fit": {
+        "counts": {
+          "rows": 9481,
+          "ticks": 3688443,
+          "aligned": 9481,
+          "empty": 0,
+          "infeasible": 0,
+          "pairs": 1266819
+        },
+        "order": "d1f1c055050b16374ff8c5d61f7146111dc102eae90cc8a6f5447b81704cd23d",
+        "waveforms": "a750f556f3e7908c333276b25bf82dfe646972bf85c0a509b8cd78af50a33e31",
+        "max_padding_error": 1.4781951904296875e-05,
+        "padding_comparisons": 6
+      },
+      "check": {
+        "counts": {
+          "rows": 3103,
+          "ticks": 1045785,
+          "aligned": 3103,
+          "empty": 0,
+          "infeasible": 0,
+          "pairs": 364983
+        },
+        "order": "bccb02807c82f71f8462be1271becfbd91761113644bf712319a1ae6662c2a1f",
+        "waveforms": "4d26c2cd6b456a6eb0d6a3602cd55624fc2a17eff98e1f3d2c515606fd79403d",
+        "max_padding_error": 1.1444091796875e-05,
+        "padding_comparisons": 6
+      }
+    },
+    "heads": {
+      "4": "302986c34f5b90666a52aa0d0f29df9909078e8f9735c888c6a045d3c6bda90b",
+      "8": "851b5ee0711a93bbee7677bbe459a9120eb4b22cc35cea0d0b35037a3dbef5f6"
+    },
+    "keys": {
+      "occupancy_pool.py": "940d9aadc9687ad79c686a1cedb1fd224085faf9e6fed28a06c7f710c69a6a71",
+      "speller.py": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+      "speechphones.py": "f36f5a646d6f7cd6ebef3014da5a15fcee630afd1a9268b448f54887ac438d8d",
+      "entities.py": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+      "voices.py": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29"
+    },
+    "authorized": 8686,
+    "training_hash": "0be0c8f6652e885522aa94bcc92d98133014596861fa6d74060917a7b8f85bff",
+    "training": {
+      "ami-ihm": 1288,
+      "ami-sdm": 474,
+      "voxpopuli": 3797,
+      "peoples": 3127,
+      "protected": 795
+    }
+  },
+  "inputs": {
+    "plan": "40c7624f1744c55a7575e4612a5bdbf0f23a3366748fbc032478c851b6edf671",
+    "parts": {
+      "fit": {
+        "work": {
+          "rows": 9481,
+          "ticks": 3688443,
+          "pairs": 1266819
+        },
+        "waveforms": "a750f556f3e7908c333276b25bf82dfe646972bf85c0a509b8cd78af50a33e31",
+        "frames": "ec4c31282f7689c8d694b476db132f2783f0b84406736999f3a0c4bc5723f9c0",
+        "shape": [
+          3688443,
+          2,
+          67
+        ],
+        "bytes": 988502852,
+        "layout": "6375467774bb113ef791793a1f64b9c612c6e14592b7641d8c6602dec48b02d9",
+        "padding_max": 1.4781951904296875e-05,
+        "checks": 6
+      },
+      "check": {
+        "work": {
+          "rows": 3103,
+          "ticks": 1045785,
+          "pairs": 364983
+        },
+        "waveforms": "4d26c2cd6b456a6eb0d6a3602cd55624fc2a17eff98e1f3d2c515606fd79403d",
+        "frames": "f7a91e1281c28517c768e008502dff86685578cf666b0daa0ec913d0c7036a40",
+        "shape": [
+          1045785,
+          2,
+          67
+        ],
+        "bytes": 280270508,
+        "layout": "0cbd36776dbf97c41a0a6293a3d459e429f7954e7dbe27585a1bdac4c48fcec2",
+        "padding_max": 1.1444091796875e-05,
+        "checks": 6
+      }
+    },
+    "peak_cuda": 2320107008,
+    "torch": "2.11.0+cu130",
+    "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc"
+  },
+  "fit": {
+    "method": "Deterministic conditional calibration on previously frozen training waveforms only. Per-block\nlinear predictors are fitted by a single expected complete-data step, not acoustic optimization.\nRecompute from the original immutable scores. Do not select or propagate corrected phone strings.\n",
+    "script": "2bb7c0808e42d309990572d414959d67dd59fa97ffd5afc368c5d65d91ae8865",
+    "inputs": "522bd7030108a14e020433c4f72c9ee0e93761f783ec540426454ab524b63ed4",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.5.1",
+    "proof": {
+      "checks": {
+        "paths": 21844,
+        "targets": 332,
+        "elements": 1334,
+        "compared_paths": 8245,
+        "empty": 7,
+        "repeat": 110,
+        "contexts": 33,
+        "empty_context": 5,
+        "poisoned": 3752
+      },
+      "gradient_oracle": 3.1086244689504383e-15,
+      "context_error": 4.85722573273506e-17
+    },
+    "training": {
+      "1024": {
+        "rows": 1024,
+        "contexts": 4961,
+        "without_context": 88,
+        "duration": 394998,
+        "units": 135454,
+        "shuffled": "6813b621419000499db16e7c336b567cb92b58da71a4d75a7b0c9107cb17be18",
+        "weight": "c041c099fc6451462915f3fd410d0decc35354a7f256bb5e9b54ff2428a470d5",
+        "bytes": 250832,
+        "terms": {
+          "4_static": {
+            "svd": 5.551115123125783e-17,
+            "normal_equation": 5.488255165174287e-15,
+            "coefficients": 39,
+            "maximum": 0.8334229608147783
+          },
+          "4_counts": {
+            "svd": 8.965050923848139e-15,
+            "normal_equation": 3.348073086673872e-15,
+            "coefficients": 3081,
+            "maximum": 0.7725866767397827
+          },
+          "4_shift": {
+            "svd": 1.149080830487037e-14,
+            "normal_equation": 4.009183765745549e-15,
+            "coefficients": 6123,
+            "maximum": 1.0198503829126357
+          },
+          "4_joint": {
+            "svd": 1.3516965324811281e-14,
+            "normal_equation": 3.4573515979236343e-15,
+            "coefficients": 6123,
+            "maximum": 0.8323599402407117
+          },
+          "8_static": {
+            "svd": 1.1102230246251565e-16,
+            "normal_equation": 6.3663521468826704e-15,
+            "coefficients": 39,
+            "maximum": 2.078208398268017
+          },
+          "8_counts": {
+            "svd": 1.795156905071149e-14,
+            "normal_equation": 6.357123843502906e-15,
+            "coefficients": 3081,
+            "maximum": 2.506150241054854
+          },
+          "8_shift": {
+            "svd": 1.4654943925052066e-14,
+            "normal_equation": 2.843285277886189e-15,
+            "coefficients": 6123,
+            "maximum": 3.412252841450825
+          },
+          "8_joint": {
+            "svd": 5.2235993308613615e-14,
+            "normal_equation": 4.9441459398104135e-15,
+            "coefficients": 6123,
+            "maximum": 3.4888664314473155
+          }
+        },
+        "checked": 8,
+        "directional_error": 2.0028920744152856e-09
+      },
+      "8686": {
+        "rows": 8686,
+        "contexts": 41679,
+        "without_context": 830,
+        "duration": 3303492,
+        "units": 1141175,
+        "shuffled": "2840c1fd5ad72e9f4b5ec63ed83f1ed46f6a210155acf04e8634e573e3f93469",
+        "weight": "f8d72df03fcd2089cba2ac450948348bf2ad4f0a6bfeec050ed67fb859c6a62e",
+        "bytes": 250832,
+        "terms": {
+          "4_static": {
+            "svd": 5.551115123125783e-17,
+            "normal_equation": 8.93178760427369e-15,
+            "coefficients": 39,
+            "maximum": 0.7306226714031633
+          },
+          "4_counts": {
+            "svd": 1.609823385706477e-15,
+            "normal_equation": 1.1586396473522603e-14,
+            "coefficients": 3081,
+            "maximum": 0.6727565985147189
+          },
+          "4_shift": {
+            "svd": 2.157996004115148e-15,
+            "normal_equation": 9.894064909162878e-15,
+            "coefficients": 6123,
+            "maximum": 0.6650792848594077
+          },
+          "4_joint": {
+            "svd": 2.336672522140759e-15,
+            "normal_equation": 7.64417700877972e-15,
+            "coefficients": 6123,
+            "maximum": 0.6645812868114401
+          },
+          "8_static": {
+            "svd": 2.220446049250313e-16,
+            "normal_equation": 5.438344245843574e-15,
+            "coefficients": 39,
+            "maximum": 2.228284611581229
+          },
+          "8_counts": {
+            "svd": 5.55805401702969e-15,
+            "normal_equation": 9.823896800629632e-15,
+            "coefficients": 3081,
+            "maximum": 1.927136403910122
+          },
+          "8_shift": {
+            "svd": 1.4774639844894466e-14,
+            "normal_equation": 8.796480645751514e-15,
+            "coefficients": 6123,
+            "maximum": 1.9382315933130647
+          },
+          "8_joint": {
+            "svd": 4.718447854656915e-15,
+            "normal_equation": 6.858072446985287e-15,
+            "coefficients": 6123,
+            "maximum": 1.946685474441713
+          }
+        },
+        "checked": 8,
+        "directional_error": 2.0028920744152856e-09
+      }
+    }
+  },
+  "report": {
+    "counts": {
+      "rows": 3103,
+      "labels": 368086,
+      "blocks": 13330,
+      "without_context": 427
+    },
+    "scores": {
+      "4": {
+        "original": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10614,
+            "clipped": 0,
+            "exact": 1,
+            "nll": 84045.48499569476,
+            "per_label": 2.561191071025286,
+            "gain": 0.0
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 79416,
+            "clipped": 0,
+            "exact": 3,
+            "nll": 421034.17141362914,
+            "per_label": 1.1438472840956437,
+            "gain": 0.0
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23795,
+            "clipped": 0,
+            "exact": 0,
+            "nll": 163775.59159355494,
+            "per_label": 2.882206000977684,
+            "gain": 0.0
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 23832,
+            "clipped": 0,
+            "exact": 0,
+            "nll": 87529.5515005645,
+            "per_label": 0.5566975227409814,
+            "gain": 0.0
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21175,
+            "clipped": 0,
+            "exact": 2,
+            "nll": 85683.54332381493,
+            "per_label": 0.7068549499564003,
+            "gain": 0.0
+          }
+        },
+        "static-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10598,
+            "clipped": 0,
+            "exact": 1,
+            "nll": 82423.72953106095,
+            "per_label": 2.5117699080012477,
+            "gain": 0.019296164032093888
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 79560,
+            "clipped": 0,
+            "exact": 3,
+            "nll": 417052.7827427847,
+            "per_label": 1.1330308209026823,
+            "gain": 0.009456212680972742
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23781,
+            "clipped": 0,
+            "exact": 0,
+            "nll": 160742.74894455195,
+            "per_label": 2.8288324964284173,
+            "gain": 0.018518282361205896
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 23922,
+            "clipped": 0,
+            "exact": 0,
+            "nll": 87858.08042679749,
+            "per_label": 0.5587870026508777,
+            "gain": -0.003753348675971102
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21259,
+            "clipped": 0,
+            "exact": 2,
+            "nll": 86028.22384037434,
+            "per_label": 0.7096984263094123,
+            "gain": -0.004022715485245465
+          }
+        },
+        "counts-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10635,
+            "clipped": 9344,
+            "exact": 1,
+            "nll": 82640.18701931469,
+            "per_label": 2.518366205068252,
+            "gain": 0.01672068376370317
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 80102,
+            "clipped": 59804,
+            "exact": 3,
+            "nll": 419521.53435984533,
+            "per_label": 1.1397378176834907,
+            "gain": 0.0035926705158042527
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23876,
+            "clipped": 18130,
+            "exact": 0,
+            "nll": 161537.45116377287,
+            "per_label": 2.842818069510108,
+            "gain": 0.0136658973904763
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 24120,
+            "clipped": 15202,
+            "exact": 0,
+            "nll": 88517.54775306728,
+            "per_label": 0.562981286987644,
+            "gain": -0.011287573574467746
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21471,
+            "clipped": 17128,
+            "exact": 2,
+            "nll": 86826.34842369048,
+            "per_label": 0.7162826347876592,
+            "gain": -0.013337509812784809
+          }
+        },
+        "shift-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10650,
+            "clipped": 13499,
+            "exact": 1,
+            "nll": 83033.39464946718,
+            "per_label": 2.5303487627446954,
+            "gain": 0.01204217390475426
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 80579,
+            "clipped": 110264,
+            "exact": 2,
+            "nll": 422704.73297610803,
+            "per_label": 1.14838579292912,
+            "gain": -0.003967757668860816
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23953,
+            "clipped": 29334,
+            "exact": 0,
+            "nll": 162715.93828617796,
+            "per_label": 2.8635576841451167,
+            "gain": 0.006470154050835286
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 24279,
+            "clipped": 32772,
+            "exact": 0,
+            "nll": 89196.00269661621,
+            "per_label": 0.567296334647435,
+            "gain": -0.019038726549866603
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21697,
+            "clipped": 34659,
+            "exact": 1,
+            "nll": 87759.3973438467,
+            "per_label": 0.7239799150608548,
+            "gain": -0.024226986180843513
+          }
+        },
+        "joint-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10651,
+            "clipped": 13455,
+            "exact": 1,
+            "nll": 82922.87560383485,
+            "per_label": 2.5269808198639296,
+            "gain": 0.01335716477711335
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 80471,
+            "clipped": 108104,
+            "exact": 2,
+            "nll": 422350.82722553064,
+            "per_label": 1.1474243172126368,
+            "gain": -0.0031271946585256227
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23953,
+            "clipped": 28965,
+            "exact": 0,
+            "nll": 162565.97956585695,
+            "per_label": 2.8609186344588804,
+            "gain": 0.007385789395894293
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 24195,
+            "clipped": 31865,
+            "exact": 0,
+            "nll": 89277.03660088475,
+            "per_label": 0.5678117191431963,
+            "gain": -0.019964515644856018
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21672,
+            "clipped": 33819,
+            "exact": 1,
+            "nll": 87584.93545495412,
+            "per_label": 0.7225406742806688,
+            "gain": -0.022190867200174713
+          }
+        },
+        "static-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10587,
+            "clipped": 0,
+            "exact": 1,
+            "nll": 82500.3083839723,
+            "per_label": 2.51410356190682,
+            "gain": 0.018385004403289607
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 79530,
+            "clipped": 0,
+            "exact": 3,
+            "nll": 417183.94093178445,
+            "per_label": 1.1333871457533957,
+            "gain": 0.009144698324407896
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23786,
+            "clipped": 0,
+            "exact": 0,
+            "nll": 160865.00537191634,
+            "per_label": 2.8309840271002296,
+            "gain": 0.017771794889081316
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 23927,
+            "clipped": 0,
+            "exact": 0,
+            "nll": 87833.2590672275,
+            "per_label": 0.5586291360887076,
+            "gain": -0.0034697717680072238
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21230,
+            "clipped": 0,
+            "exact": 2,
+            "nll": 85985.36810866829,
+            "per_label": 0.7093448836696554,
+            "gain": -0.0035225525596287444
+          }
+        },
+        "counts-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10634,
+            "clipped": 4502,
+            "exact": 1,
+            "nll": 82000.56407863036,
+            "per_label": 2.498874419583433,
+            "gain": 0.02433112162026496
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 79654,
+            "clipped": 19297,
+            "exact": 3,
+            "nll": 416026.8990511365,
+            "per_label": 1.130243744807291,
+            "gain": 0.011892793275378621
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23832,
+            "clipped": 7694,
+            "exact": 0,
+            "nll": 160132.1269235377,
+            "per_label": 2.818086460122445,
+            "gain": 0.022246689110177686
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 23922,
+            "clipped": 3591,
+            "exact": 0,
+            "nll": 87884.20856383641,
+            "per_label": 0.5589531804607035,
+            "gain": -0.004051855141399052
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21266,
+            "clipped": 3510,
+            "exact": 2,
+            "nll": 86009.99948513204,
+            "per_label": 0.7095480826703298,
+            "gain": -0.0038100217224137367
+          }
+        },
+        "shift-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10630,
+            "clipped": 5350,
+            "exact": 1,
+            "nll": 82098.14469865256,
+            "per_label": 2.5018480785815194,
+            "gain": 0.023170076264560246
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 79805,
+            "clipped": 27771,
+            "exact": 3,
+            "nll": 416920.631594917,
+            "per_label": 1.132671798424599,
+            "gain": 0.00977008541824742
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23868,
+            "clipped": 11227,
+            "exact": 0,
+            "nll": 160536.86758408396,
+            "per_label": 2.8252092917319387,
+            "gain": 0.019775376647752196
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 23983,
+            "clipped": 5177,
+            "exact": 0,
+            "nll": 88022.65918473956,
+            "per_label": 0.5598337415552984,
+            "gain": -0.005633613742118682
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21324,
+            "clipped": 6017,
+            "exact": 2,
+            "nll": 86262.96012744094,
+            "per_label": 0.7116349067584099,
+            "gain": -0.006762288079477319
+          }
+        },
+        "joint-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 10618,
+            "clipped": 5790,
+            "exact": 1,
+            "nll": 82022.56287317866,
+            "per_label": 2.4995448079591243,
+            "gain": 0.02406937294275502
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 79739,
+            "clipped": 29670,
+            "exact": 3,
+            "nll": 416632.1749535276,
+            "per_label": 1.1318881319950436,
+            "gain": 0.01045519997895128
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 23865,
+            "clipped": 11894,
+            "exact": 0,
+            "nll": 160435.95645679565,
+            "per_label": 2.8234334064867332,
+            "gain": 0.02039153151128481
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 23918,
+            "clipped": 5385,
+            "exact": 0,
+            "nll": 88001.37937601727,
+            "per_label": 0.5596983996439437,
+            "gain": -0.005390498035966029
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 21338,
+            "clipped": 6601,
+            "exact": 2,
+            "nll": 86172.27624753595,
+            "per_label": 0.7108868010323215,
+            "gain": -0.005703929888543513
+          }
+        }
+      },
+      "8": {
+        "original": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7390,
+            "clipped": 0,
+            "exact": 14,
+            "nll": 94663.70000071684,
+            "per_label": 2.8847691604667633,
+            "gain": 0.0
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40647,
+            "clipped": 0,
+            "exact": 111,
+            "nll": 361662.5189510313,
+            "per_label": 0.9825489666845012,
+            "gain": 0.0
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15532,
+            "clipped": 0,
+            "exact": 5,
+            "nll": 181250.9940014784,
+            "per_label": 3.1897470038800906,
+            "gain": 0.0
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10213,
+            "clipped": 0,
+            "exact": 9,
+            "nll": 47676.84425148606,
+            "per_label": 0.30322994499450523,
+            "gain": 0.0
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7512,
+            "clipped": 0,
+            "exact": 83,
+            "nll": 38070.98069735,
+            "per_label": 0.31407035834075797,
+            "gain": 0.0
+          }
+        },
+        "static-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7393,
+            "clipped": 4888,
+            "exact": 14,
+            "nll": 91367.70063499539,
+            "per_label": 2.7843273087001488,
+            "gain": 0.03481798583508244
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40808,
+            "clipped": 53320,
+            "exact": 105,
+            "nll": 353314.89552179165,
+            "per_label": 0.9598705072232893,
+            "gain": 0.02308125114388737
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15548,
+            "clipped": 8408,
+            "exact": 5,
+            "nll": 175203.61404878076,
+            "per_label": 3.083322141540939,
+            "gain": 0.03336467193470016
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10321,
+            "clipped": 22432,
+            "exact": 7,
+            "nll": 48284.06564093828,
+            "per_label": 0.3070919394577261,
+            "gain": -0.012736190890681565
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7546,
+            "clipped": 17592,
+            "exact": 79,
+            "nll": 38459.51519707719,
+            "per_label": 0.31727561250868014,
+            "gain": -0.010205529056787288
+          }
+        },
+        "counts-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7411,
+            "clipped": 20628,
+            "exact": 14,
+            "nll": 92341.32814689676,
+            "per_label": 2.8139975056192825,
+            "gain": 0.024532865858850728
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40949,
+            "clipped": 165054,
+            "exact": 105,
+            "nll": 356828.1752157743,
+            "per_label": 0.9694152323526954,
+            "gain": 0.013367002334880085
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15584,
+            "clipped": 37501,
+            "exact": 5,
+            "nll": 177172.8366821026,
+            "per_label": 3.1179775211112157,
+            "gain": 0.022500054920209234
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10358,
+            "clipped": 56837,
+            "exact": 7,
+            "nll": 48562.12530277165,
+            "per_label": 0.3088604293250121,
+            "gain": -0.01856836510856108
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7596,
+            "clipped": 50088,
+            "exact": 79,
+            "nll": 38751.88508400326,
+            "per_label": 0.3196875470969927,
+            "gain": -0.01788512862503322
+          }
+        },
+        "shift-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7408,
+            "clipped": 25281,
+            "exact": 14,
+            "nll": 92688.59797650714,
+            "per_label": 2.8245801607955854,
+            "gain": 0.02086440762609898
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 41120,
+            "clipped": 238568,
+            "exact": 97,
+            "nll": 359110.487209188,
+            "per_label": 0.9756157180908483,
+            "gain": 0.007056389888687509
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15618,
+            "clipped": 48445,
+            "exact": 5,
+            "nll": 178367.50258571294,
+            "per_label": 3.1390018581509764,
+            "gain": 0.015908830909594607
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10435,
+            "clipped": 87570,
+            "exact": 5,
+            "nll": 48967.98131274108,
+            "per_label": 0.311441717946582,
+            "gain": -0.02708100927243695
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7659,
+            "clipped": 77272,
+            "exact": 73,
+            "nll": 39086.405334226874,
+            "per_label": 0.3224472053179138,
+            "gain": -0.02667188021630218
+          }
+        },
+        "joint-1024": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7418,
+            "clipped": 24746,
+            "exact": 14,
+            "nll": 92794.32068142954,
+            "per_label": 2.8278019406195196,
+            "gain": 0.019747583490536957
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 41104,
+            "clipped": 234818,
+            "exact": 108,
+            "nll": 359253.15595261025,
+            "per_label": 0.976003314314074,
+            "gain": 0.00666190957638968
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15598,
+            "clipped": 47707,
+            "exact": 5,
+            "nll": 178450.83380525844,
+            "per_label": 3.1404683632553447,
+            "gain": 0.015449074978298394
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10431,
+            "clipped": 86268,
+            "exact": 8,
+            "nll": 48950.00775772629,
+            "per_label": 0.31132740417049093,
+            "gain": -0.026704022177402198
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7657,
+            "clipped": 76097,
+            "exact": 81,
+            "nll": 39057.99370819598,
+            "per_label": 0.3222128207708094,
+            "gain": -0.02592559983396181
+          }
+        },
+        "static-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7389,
+            "clipped": 4888,
+            "exact": 14,
+            "nll": 91351.49928713734,
+            "per_label": 2.783833590953446,
+            "gain": 0.034989132196971195
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40794,
+            "clipped": 53320,
+            "exact": 104,
+            "nll": 353223.21133045683,
+            "per_label": 0.9596214236087676,
+            "gain": 0.023334758727699856
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15538,
+            "clipped": 8408,
+            "exact": 5,
+            "nll": 175125.04629968078,
+            "per_label": 3.0819394664076305,
+            "gain": 0.033798146793874384
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10330,
+            "clipped": 22432,
+            "exact": 7,
+            "nll": 48292.74755170658,
+            "per_label": 0.30714715735996045,
+            "gain": -0.012918289997797539
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7537,
+            "clipped": 17592,
+            "exact": 78,
+            "nll": 38453.91819193213,
+            "per_label": 0.3172294394556264,
+            "gain": -0.01005851405894509
+          }
+        },
+        "counts-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7406,
+            "clipped": 13984,
+            "exact": 14,
+            "nll": 91334.93626716489,
+            "per_label": 2.783328851658232,
+            "gain": 0.03516409915867169
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40794,
+            "clipped": 86551,
+            "exact": 104,
+            "nll": 353092.80525561003,
+            "per_label": 0.9592671420690002,
+            "gain": 0.02369533265508672
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15548,
+            "clipped": 24236,
+            "exact": 5,
+            "nll": 175061.17020268363,
+            "per_label": 3.080815342426194,
+            "gain": 0.034150564706664555
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10301,
+            "clipped": 26252,
+            "exact": 7,
+            "nll": 48257.371864320725,
+            "per_label": 0.30692216411830264,
+            "gain": -0.012176301136302081
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7539,
+            "clipped": 22079,
+            "exact": 78,
+            "nll": 38439.32692144077,
+            "per_label": 0.31710906731212174,
+            "gain": -0.009675249162058197
+          }
+        },
+        "shift-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7401,
+            "clipped": 16252,
+            "exact": 14,
+            "nll": 91458.41807761988,
+            "per_label": 2.7870918201316432,
+            "gain": 0.03385967295882886
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40853,
+            "clipped": 106574,
+            "exact": 103,
+            "nll": 354044.24819669337,
+            "per_label": 0.9618519807781154,
+            "gain": 0.021064584675332232
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15577,
+            "clipped": 30757,
+            "exact": 5,
+            "nll": 175792.4129991702,
+            "per_label": 3.0936841243716486,
+            "gain": 0.03011614381691985
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10313,
+            "clipped": 31058,
+            "exact": 6,
+            "nll": 48298.970916361905,
+            "per_label": 0.3071867386399663,
+            "gain": -0.013048822224773327
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7562,
+            "clipped": 28507,
+            "exact": 78,
+            "nll": 38494.44620354138,
+            "per_label": 0.3175637793359186,
+            "gain": -0.011123052215485929
+          }
+        },
+        "joint-8686": {
+          "ami-ihm": {
+            "rows": 447,
+            "units": 32815,
+            "edits": 7408,
+            "clipped": 16070,
+            "exact": 14,
+            "nll": 91413.80572717362,
+            "per_label": 2.785732309223636,
+            "gain": 0.034330944950584086
+          },
+          "all": {
+            "rows": 3103,
+            "units": 368086,
+            "edits": 40845,
+            "clipped": 107106,
+            "exact": 106,
+            "nll": 353905.13615948166,
+            "per_label": 0.9614740472592863,
+            "gain": 0.021449230664126406
+          },
+          "ami-sdm": {
+            "rows": 842,
+            "units": 56823,
+            "edits": 15559,
+            "clipped": 30168,
+            "exact": 5,
+            "nll": 175593.33371792664,
+            "per_label": 3.090180626118414,
+            "gain": 0.031214506241580176
+          },
+          "peoples": {
+            "rows": 838,
+            "units": 157230,
+            "edits": 10322,
+            "clipped": 31912,
+            "exact": 8,
+            "nll": 48351.40144669844,
+            "per_label": 0.3075202025484859,
+            "gain": -0.014148528615992806
+          },
+          "voxpopuli": {
+            "rows": 976,
+            "units": 121218,
+            "edits": 7556,
+            "clipped": 28956,
+            "exact": 79,
+            "nll": 38546.59526768297,
+            "per_label": 0.3179939882499544,
+            "gain": -0.012492837369069143
+          }
+        }
+      }
+    },
+    "criteria": {
+      "4": {
+        "small": false,
+        "gain": true,
+        "beats": false,
+        "transfer": false,
+        "edits": false
+      },
+      "8": {
+        "small": true,
+        "gain": true,
+        "beats": false,
+        "transfer": false,
+        "edits": false
+      }
+    },
+    "advance": false,
+    "training": "905d2e52d67349cc239c9837d84bcf46d06501c247cb5924c8f500ae3b2ba4d7"
+  },
+  "report_sha256": "c5f56c06976adb2bb787f9bbdf64886370f495ad1ed1a12071b1946110fa25ad",
+  "scope": "Training-only transfer check of pronunciation calibration, not word recognition. The estimated labels come from provider words with fixed dictionary pronunciations and fallback letters, not manually measured sounds. Neither readout changed. The 30-tick margin excludes direct observations but does not guarantee independent acoustic context. The constant control has no recording features. The shifted control changes partners in fitting only. No use of the five-take command study or other evaluation labels.",
+  "decision": "Reject the two-head correction. At both depths, losses against the provider pronunciation sequence fell on the 3103 separate recordings, but the simpler count-only comparison gave lower loss. The full correction added 323 greedy label edits at depth 4 and 198 at depth 8. The smaller fit increased depth-4 loss. No developer or general evaluation follows this training-screen failure."
+}
