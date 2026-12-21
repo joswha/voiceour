@@ -6650,3 +6650,18 @@ greedy but introduced nine multiword deletion spans and 23
 new number mismatches. Reject the switch. Written tasks can
 differ from what people said. These counts do not measure
 verbatim WER or successful desktop actions.
+
+## AgentBench W11: when all five readings disagree with the task — 2026-12-21
+
+**Stock Granite missed the same written word position on all
+five recordings at 511 of 7,620 positions.** The
+[alignment check](../benchmarks/results/20261221-agentbench-w11-repeated-task-words.json)
+used every minimum-edit alignment of the [fixed readings](#agentbench-w11-retaining-computer-task-details--2026-12-21).
+Those positions occurred in 80 tasks and accounted for 2,555
+of 7,046 raw edits. At 105 positions every alignment required
+a deletion. At 18 every alignment required the same replacement.
+
+On six tasks, all five normalized readings agreed with one
+another but differed from the written instruction. This cannot
+distinguish a consistent recognition error from a difference
+between the written task and what people read aloud.

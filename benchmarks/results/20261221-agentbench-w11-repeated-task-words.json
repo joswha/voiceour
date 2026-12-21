@@ -1,0 +1,3563 @@
+{
+  "summary": {
+    "gaps": 7893,
+    "lock": "e5d5ec0294950c4f2a47c308b60721f06b33ce7c56673979384b25602ec2c026",
+    "observations": "b190af151530f8c59af8af2e19d9d9cf4e9f629a2c6ec742403aa7f48a4fb2f5",
+    "prior_decision_passed": false,
+    "proof": {
+      "binary_pairs_through_length_four": 961,
+      "five_take_cells": 3276,
+      "five_way_fixtures": 8,
+      "reference_alignments": 16380,
+      "reproduced_prior_cells": 12,
+      "with_multiple_optima": 474,
+      "within_task_pairs": 32760
+    },
+    "results": {
+      "raw": {
+        "specialist": {
+          "gaps": {
+            "all_five_mandatory": 59,
+            "all_five_mandatory_min_units": 472,
+            "all_five_same_sequence": 27,
+            "ambiguous_histogram": [
+              7125,
+              336,
+              88,
+              91,
+              105,
+              148
+            ],
+            "endpoint_ambiguous_instances": 3411,
+            "endpoint_ambiguous_positions": 1168,
+            "mandatory_histogram": [
+              7404,
+              243,
+              71,
+              66,
+              50,
+              59
+            ],
+            "mandatory_min_units": 1659,
+            "outcome_ambiguous_instances": 1964,
+            "outcome_ambiguous_positions": 772,
+            "possible_histogram": [
+              6794,
+              436,
+              105,
+              119,
+              175,
+              264
+            ],
+            "same_sequence_edit_units": 135,
+            "tasks_with_all_five_mandatory": 36
+          },
+          "pairs": {
+            "all_five_identical": 19,
+            "all_five_identical_but_not_written": 3,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              19,
+              49,
+              50,
+              52,
+              103
+            ],
+            "edits": 12994,
+            "exact": 668,
+            "identical_but_not_written": 241,
+            "mean_edits": 4.75970695970696
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 1198,
+              "exact": 70,
+              "identical_but_not_written": 28
+            },
+            {
+              "comparisons": 273,
+              "edits": 1245,
+              "exact": 63,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1192,
+              "exact": 73,
+              "identical_but_not_written": 30
+            },
+            {
+              "comparisons": 273,
+              "edits": 1262,
+              "exact": 68,
+              "identical_but_not_written": 24
+            },
+            {
+              "comparisons": 273,
+              "edits": 1362,
+              "exact": 63,
+              "identical_but_not_written": 27
+            },
+            {
+              "comparisons": 273,
+              "edits": 1260,
+              "exact": 66,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1447,
+              "exact": 69,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1345,
+              "exact": 61,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1367,
+              "exact": 64,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1316,
+              "exact": 71,
+              "identical_but_not_written": 21
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 381,
+              "deletions_min": 364,
+              "edits": 1589,
+              "exact": 63,
+              "insertions_max": 615,
+              "insertions_min": 598,
+              "match_ambiguous": 43,
+              "multiple_optima": 118,
+              "must_delete": 144,
+              "must_edit_delete_or_substitute": 436,
+              "must_substitute": 380,
+              "necessarily_matched": 6617,
+              "necessarily_unmatched": 960,
+              "output_words": 7854,
+              "substitutions_max": 627,
+              "substitutions_min": 593,
+              "words": 7620
+            },
+            {
+              "deletions_max": 380,
+              "deletions_min": 364,
+              "edits": 1797,
+              "exact": 63,
+              "insertions_max": 812,
+              "insertions_min": 796,
+              "match_ambiguous": 41,
+              "multiple_optima": 115,
+              "must_delete": 176,
+              "must_edit_delete_or_substitute": 355,
+              "must_substitute": 440,
+              "necessarily_matched": 6608,
+              "necessarily_unmatched": 971,
+              "output_words": 8052,
+              "substitutions_max": 637,
+              "substitutions_min": 605,
+              "words": 7620
+            },
+            {
+              "deletions_max": 387,
+              "deletions_min": 357,
+              "edits": 1775,
+              "exact": 57,
+              "insertions_max": 768,
+              "insertions_min": 738,
+              "match_ambiguous": 50,
+              "multiple_optima": 128,
+              "must_delete": 168,
+              "must_edit_delete_or_substitute": 390,
+              "must_substitute": 438,
+              "necessarily_matched": 6574,
+              "necessarily_unmatched": 996,
+              "output_words": 8001,
+              "substitutions_max": 680,
+              "substitutions_min": 620,
+              "words": 7620
+            },
+            {
+              "deletions_max": 341,
+              "deletions_min": 320,
+              "edits": 1813,
+              "exact": 69,
+              "insertions_max": 932,
+              "insertions_min": 911,
+              "match_ambiguous": 55,
+              "multiple_optima": 118,
+              "must_delete": 151,
+              "must_edit_delete_or_substitute": 364,
+              "must_substitute": 346,
+              "necessarily_matched": 6704,
+              "necessarily_unmatched": 861,
+              "output_words": 8211,
+              "substitutions_max": 582,
+              "substitutions_min": 540,
+              "words": 7620
+            },
+            {
+              "deletions_max": 324,
+              "deletions_min": 308,
+              "edits": 1886,
+              "exact": 77,
+              "insertions_max": 961,
+              "insertions_min": 945,
+              "match_ambiguous": 36,
+              "multiple_optima": 112,
+              "must_delete": 125,
+              "must_edit_delete_or_substitute": 372,
+              "must_substitute": 417,
+              "necessarily_matched": 6670,
+              "necessarily_unmatched": 914,
+              "output_words": 8257,
+              "substitutions_max": 633,
+              "substitutions_min": 601,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 630,
+            "all_five_deletion": 105,
+            "all_five_mandatory": 594,
+            "all_five_mandatory_min_units": 2970,
+            "all_five_other": 468,
+            "all_five_same_substitution": 21,
+            "all_five_share_of_all_edits_percent": 33.521444695259596,
+            "all_five_share_of_position_edits_percent_bounds": [
+              60.960591133004925,
+              62.238055322715844
+            ],
+            "all_five_substitution": 127,
+            "ambiguous_histogram": [
+              7500,
+              74,
+              15,
+              11,
+              12,
+              8
+            ],
+            "endpoint_ambiguous_instances": 3187,
+            "endpoint_ambiguous_positions": 1088,
+            "mandatory_histogram": [
+              5934,
+              733,
+              169,
+              99,
+              91,
+              594
+            ],
+            "mandatory_min_units": 4702,
+            "outcome_ambiguous_instances": 3114,
+            "outcome_ambiguous_positions": 1067,
+            "possible_histogram": [
+              5882,
+              735,
+              169,
+              109,
+              98,
+              627
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 107,
+            "tasks_with_all_five_same_substitution": 16
+          },
+          "written": {
+            "all_five_exact": 16,
+            "deletions_max": 1813,
+            "deletions_min": 1713,
+            "edits": 8860,
+            "exact": 329,
+            "exact_histogram": [
+              163,
+              22,
+              18,
+              25,
+              29,
+              16
+            ],
+            "insertions_max": 4088,
+            "insertions_min": 3988,
+            "match_ambiguous": 225,
+            "multiple_optima": 591,
+            "must_delete": 764,
+            "must_edit_delete_or_substitute": 1917,
+            "must_substitute": 2021,
+            "necessarily_matched": 33173,
+            "necessarily_unmatched": 4702,
+            "output_words": 40375,
+            "substitutions_max": 3159,
+            "substitutions_min": 2959,
+            "words": 38100
+          }
+        },
+        "specialist-lm": {
+          "gaps": {
+            "all_five_mandatory": 67,
+            "all_five_mandatory_min_units": 536,
+            "all_five_same_sequence": 30,
+            "ambiguous_histogram": [
+              7163,
+              303,
+              81,
+              93,
+              106,
+              147
+            ],
+            "endpoint_ambiguous_instances": 3240,
+            "endpoint_ambiguous_positions": 1091,
+            "mandatory_histogram": [
+              7383,
+              242,
+              82,
+              67,
+              52,
+              67
+            ],
+            "mandatory_min_units": 1770,
+            "outcome_ambiguous_instances": 1926,
+            "outcome_ambiguous_positions": 736,
+            "possible_histogram": [
+              6807,
+              410,
+              104,
+              120,
+              185,
+              267
+            ],
+            "same_sequence_edit_units": 155,
+            "tasks_with_all_five_mandatory": 43
+          },
+          "pairs": {
+            "all_five_identical": 17,
+            "all_five_identical_but_not_written": 2,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              17,
+              60,
+              57,
+              55,
+              84
+            ],
+            "edits": 12099,
+            "exact": 734,
+            "identical_but_not_written": 271,
+            "mean_edits": 4.431868131868132
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 1092,
+              "exact": 77,
+              "identical_but_not_written": 30
+            },
+            {
+              "comparisons": 273,
+              "edits": 1151,
+              "exact": 69,
+              "identical_but_not_written": 24
+            },
+            {
+              "comparisons": 273,
+              "edits": 1105,
+              "exact": 84,
+              "identical_but_not_written": 37
+            },
+            {
+              "comparisons": 273,
+              "edits": 1178,
+              "exact": 73,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 1266,
+              "exact": 64,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1165,
+              "exact": 75,
+              "identical_but_not_written": 29
+            },
+            {
+              "comparisons": 273,
+              "edits": 1355,
+              "exact": 68,
+              "identical_but_not_written": 17
+            },
+            {
+              "comparisons": 273,
+              "edits": 1252,
+              "exact": 75,
+              "identical_but_not_written": 31
+            },
+            {
+              "comparisons": 273,
+              "edits": 1289,
+              "exact": 75,
+              "identical_but_not_written": 28
+            },
+            {
+              "comparisons": 273,
+              "edits": 1246,
+              "exact": 74,
+              "identical_but_not_written": 24
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 352,
+              "deletions_min": 337,
+              "edits": 1511,
+              "exact": 71,
+              "insertions_max": 621,
+              "insertions_min": 606,
+              "match_ambiguous": 34,
+              "multiple_optima": 111,
+              "must_delete": 141,
+              "must_edit_delete_or_substitute": 351,
+              "must_substitute": 388,
+              "necessarily_matched": 6706,
+              "necessarily_unmatched": 880,
+              "output_words": 7889,
+              "substitutions_max": 568,
+              "substitutions_min": 538,
+              "words": 7620
+            },
+            {
+              "deletions_max": 354,
+              "deletions_min": 338,
+              "edits": 1708,
+              "exact": 72,
+              "insertions_max": 815,
+              "insertions_min": 799,
+              "match_ambiguous": 41,
+              "multiple_optima": 110,
+              "must_delete": 168,
+              "must_edit_delete_or_substitute": 329,
+              "must_substitute": 382,
+              "necessarily_matched": 6700,
+              "necessarily_unmatched": 879,
+              "output_words": 8081,
+              "substitutions_max": 571,
+              "substitutions_min": 539,
+              "words": 7620
+            },
+            {
+              "deletions_max": 359,
+              "deletions_min": 331,
+              "edits": 1710,
+              "exact": 68,
+              "insertions_max": 779,
+              "insertions_min": 751,
+              "match_ambiguous": 47,
+              "multiple_optima": 118,
+              "must_delete": 164,
+              "must_edit_delete_or_substitute": 346,
+              "must_substitute": 410,
+              "necessarily_matched": 6653,
+              "necessarily_unmatched": 920,
+              "output_words": 8040,
+              "substitutions_max": 628,
+              "substitutions_min": 572,
+              "words": 7620
+            },
+            {
+              "deletions_max": 329,
+              "deletions_min": 309,
+              "edits": 1780,
+              "exact": 69,
+              "insertions_max": 946,
+              "insertions_min": 926,
+              "match_ambiguous": 56,
+              "multiple_optima": 116,
+              "must_delete": 152,
+              "must_edit_delete_or_substitute": 339,
+              "must_substitute": 322,
+              "necessarily_matched": 6751,
+              "necessarily_unmatched": 813,
+              "output_words": 8237,
+              "substitutions_max": 545,
+              "substitutions_min": 505,
+              "words": 7620
+            },
+            {
+              "deletions_max": 309,
+              "deletions_min": 288,
+              "edits": 1840,
+              "exact": 81,
+              "insertions_max": 979,
+              "insertions_min": 958,
+              "match_ambiguous": 45,
+              "multiple_optima": 107,
+              "must_delete": 124,
+              "must_edit_delete_or_substitute": 350,
+              "must_substitute": 374,
+              "necessarily_matched": 6727,
+              "necessarily_unmatched": 848,
+              "output_words": 8290,
+              "substitutions_max": 594,
+              "substitutions_min": 552,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 640,
+            "all_five_deletion": 104,
+            "all_five_mandatory": 572,
+            "all_five_mandatory_min_units": 2860,
+            "all_five_other": 444,
+            "all_five_same_substitution": 24,
+            "all_five_share_of_all_edits_percent": 33.454205170195344,
+            "all_five_share_of_position_edits_percent_bounds": [
+              63.42869815923708,
+              64.86731685189385
+            ],
+            "all_five_substitution": 125,
+            "ambiguous_histogram": [
+              7500,
+              76,
+              16,
+              9,
+              7,
+              12
+            ],
+            "endpoint_ambiguous_instances": 2959,
+            "endpoint_ambiguous_positions": 982,
+            "mandatory_histogram": [
+              6082,
+              668,
+              152,
+              76,
+              70,
+              572
+            ],
+            "mandatory_min_units": 4340,
+            "outcome_ambiguous_instances": 2882,
+            "outcome_ambiguous_positions": 963,
+            "possible_histogram": [
+              6029,
+              672,
+              152,
+              87,
+              74,
+              606
+            ],
+            "tasks_with_all_five_deletion": 15,
+            "tasks_with_all_five_mandatory": 100,
+            "tasks_with_all_five_same_substitution": 19
+          },
+          "written": {
+            "all_five_exact": 15,
+            "deletions_max": 1703,
+            "deletions_min": 1603,
+            "edits": 8549,
+            "exact": 361,
+            "exact_histogram": [
+              153,
+              22,
+              19,
+              30,
+              34,
+              15
+            ],
+            "insertions_max": 4140,
+            "insertions_min": 4040,
+            "match_ambiguous": 223,
+            "multiple_optima": 562,
+            "must_delete": 749,
+            "must_edit_delete_or_substitute": 1715,
+            "must_substitute": 1876,
+            "necessarily_matched": 33537,
+            "necessarily_unmatched": 4340,
+            "output_words": 40537,
+            "substitutions_max": 2906,
+            "substitutions_min": 2706,
+            "words": 38100
+          }
+        },
+        "stock": {
+          "gaps": {
+            "all_five_mandatory": 40,
+            "all_five_mandatory_min_units": 358,
+            "all_five_same_sequence": 9,
+            "ambiguous_histogram": [
+              7263,
+              324,
+              62,
+              80,
+              65,
+              99
+            ],
+            "endpoint_ambiguous_instances": 2673,
+            "endpoint_ambiguous_positions": 981,
+            "mandatory_histogram": [
+              7414,
+              241,
+              82,
+              64,
+              52,
+              40
+            ],
+            "mandatory_min_units": 1698,
+            "outcome_ambiguous_instances": 1459,
+            "outcome_ambiguous_positions": 633,
+            "possible_histogram": [
+              6925,
+              420,
+              111,
+              115,
+              149,
+              173
+            ],
+            "same_sequence_edit_units": 45,
+            "tasks_with_all_five_mandatory": 24
+          },
+          "pairs": {
+            "all_five_identical": 21,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              21,
+              64,
+              53,
+              46,
+              89
+            ],
+            "edits": 11075,
+            "exact": 783,
+            "identical_but_not_written": 215,
+            "mean_edits": 4.056776556776557
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 988,
+              "exact": 79,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1103,
+              "exact": 78,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 1000,
+              "exact": 81,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1106,
+              "exact": 77,
+              "identical_but_not_written": 16
+            },
+            {
+              "comparisons": 273,
+              "edits": 1178,
+              "exact": 76,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1056,
+              "exact": 78,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1198,
+              "exact": 80,
+              "identical_but_not_written": 18
+            },
+            {
+              "comparisons": 273,
+              "edits": 1144,
+              "exact": 74,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 1159,
+              "exact": 80,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1143,
+              "exact": 80,
+              "identical_but_not_written": 22
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 357,
+              "deletions_min": 340,
+              "edits": 1267,
+              "exact": 95,
+              "insertions_max": 438,
+              "insertions_min": 421,
+              "match_ambiguous": 43,
+              "multiple_optima": 91,
+              "must_delete": 164,
+              "must_edit_delete_or_substitute": 359,
+              "must_substitute": 293,
+              "necessarily_matched": 6761,
+              "necessarily_unmatched": 816,
+              "output_words": 7701,
+              "substitutions_max": 506,
+              "substitutions_min": 472,
+              "words": 7620
+            },
+            {
+              "deletions_max": 348,
+              "deletions_min": 335,
+              "edits": 1397,
+              "exact": 91,
+              "insertions_max": 569,
+              "insertions_min": 556,
+              "match_ambiguous": 36,
+              "multiple_optima": 92,
+              "must_delete": 188,
+              "must_edit_delete_or_substitute": 286,
+              "must_substitute": 341,
+              "necessarily_matched": 6769,
+              "necessarily_unmatched": 815,
+              "output_words": 7841,
+              "substitutions_max": 506,
+              "substitutions_min": 480,
+              "words": 7620
+            },
+            {
+              "deletions_max": 359,
+              "deletions_min": 328,
+              "edits": 1460,
+              "exact": 82,
+              "insertions_max": 594,
+              "insertions_min": 563,
+              "match_ambiguous": 56,
+              "multiple_optima": 99,
+              "must_delete": 170,
+              "must_edit_delete_or_substitute": 340,
+              "must_substitute": 342,
+              "necessarily_matched": 6712,
+              "necessarily_unmatched": 852,
+              "output_words": 7855,
+              "substitutions_max": 569,
+              "substitutions_min": 507,
+              "words": 7620
+            },
+            {
+              "deletions_max": 318,
+              "deletions_min": 307,
+              "edits": 1424,
+              "exact": 80,
+              "insertions_max": 676,
+              "insertions_min": 665,
+              "match_ambiguous": 30,
+              "multiple_optima": 91,
+              "must_delete": 159,
+              "must_edit_delete_or_substitute": 283,
+              "must_substitute": 295,
+              "necessarily_matched": 6853,
+              "necessarily_unmatched": 737,
+              "output_words": 7978,
+              "substitutions_max": 452,
+              "substitutions_min": 430,
+              "words": 7620
+            },
+            {
+              "deletions_max": 296,
+              "deletions_min": 277,
+              "edits": 1498,
+              "exact": 99,
+              "insertions_max": 717,
+              "insertions_min": 698,
+              "match_ambiguous": 39,
+              "multiple_optima": 89,
+              "must_delete": 143,
+              "must_edit_delete_or_substitute": 298,
+              "must_substitute": 330,
+              "necessarily_matched": 6810,
+              "necessarily_unmatched": 771,
+              "output_words": 8041,
+              "substitutions_max": 523,
+              "substitutions_min": 485,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 615,
+            "all_five_deletion": 105,
+            "all_five_mandatory": 511,
+            "all_five_mandatory_min_units": 2555,
+            "all_five_other": 388,
+            "all_five_same_substitution": 18,
+            "all_five_share_of_all_edits_percent": 36.261708770933865,
+            "all_five_share_of_position_edits_percent_bounds": [
+              61.670287231474774,
+              63.05528134254689
+            ],
+            "all_five_substitution": 85,
+            "ambiguous_histogram": [
+              7514,
+              65,
+              14,
+              8,
+              8,
+              11
+            ],
+            "endpoint_ambiguous_instances": 2510,
+            "endpoint_ambiguous_positions": 902,
+            "mandatory_histogram": [
+              6119,
+              721,
+              143,
+              75,
+              51,
+              511
+            ],
+            "mandatory_min_units": 3991,
+            "outcome_ambiguous_instances": 2436,
+            "outcome_ambiguous_positions": 878,
+            "possible_histogram": [
+              6059,
+              744,
+              138,
+              83,
+              54,
+              542
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 80,
+            "tasks_with_all_five_same_substitution": 15
+          },
+          "written": {
+            "all_five_exact": 15,
+            "deletions_max": 1678,
+            "deletions_min": 1587,
+            "edits": 7046,
+            "exact": 447,
+            "exact_histogram": [
+              127,
+              21,
+              25,
+              39,
+              46,
+              15
+            ],
+            "insertions_max": 2994,
+            "insertions_min": 2903,
+            "match_ambiguous": 204,
+            "multiple_optima": 462,
+            "must_delete": 824,
+            "must_edit_delete_or_substitute": 1566,
+            "must_substitute": 1601,
+            "necessarily_matched": 33905,
+            "necessarily_unmatched": 3991,
+            "output_words": 39416,
+            "substitutions_max": 2556,
+            "substitutions_min": 2374,
+            "words": 38100
+          }
+        },
+        "stock-lm": {
+          "gaps": {
+            "all_five_mandatory": 44,
+            "all_five_mandatory_min_units": 405,
+            "all_five_same_sequence": 13,
+            "ambiguous_histogram": [
+              7294,
+              299,
+              60,
+              66,
+              68,
+              106
+            ],
+            "endpoint_ambiguous_instances": 2657,
+            "endpoint_ambiguous_positions": 949,
+            "mandatory_histogram": [
+              7408,
+              247,
+              79,
+              68,
+              47,
+              44
+            ],
+            "mandatory_min_units": 1709,
+            "outcome_ambiguous_instances": 1437,
+            "outcome_ambiguous_positions": 602,
+            "possible_histogram": [
+              6943,
+              407,
+              114,
+              96,
+              152,
+              181
+            ],
+            "same_sequence_edit_units": 75,
+            "tasks_with_all_five_mandatory": 30
+          },
+          "pairs": {
+            "all_five_identical": 25,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              25,
+              64,
+              53,
+              43,
+              88
+            ],
+            "edits": 10662,
+            "exact": 817,
+            "identical_but_not_written": 218,
+            "mean_edits": 3.9054945054945054
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 946,
+              "exact": 81,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 1038,
+              "exact": 78,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 950,
+              "exact": 83,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 1065,
+              "exact": 78,
+              "identical_but_not_written": 18
+            },
+            {
+              "comparisons": 273,
+              "edits": 1146,
+              "exact": 81,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1018,
+              "exact": 86,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1172,
+              "exact": 85,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 1097,
+              "exact": 78,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 1116,
+              "exact": 82,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1114,
+              "exact": 85,
+              "identical_but_not_written": 23
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 356,
+              "deletions_min": 341,
+              "edits": 1240,
+              "exact": 93,
+              "insertions_max": 426,
+              "insertions_min": 411,
+              "match_ambiguous": 41,
+              "multiple_optima": 86,
+              "must_delete": 166,
+              "must_edit_delete_or_substitute": 352,
+              "must_substitute": 283,
+              "necessarily_matched": 6778,
+              "necessarily_unmatched": 801,
+              "output_words": 7690,
+              "substitutions_max": 488,
+              "substitutions_min": 458,
+              "words": 7620
+            },
+            {
+              "deletions_max": 348,
+              "deletions_min": 330,
+              "edits": 1392,
+              "exact": 94,
+              "insertions_max": 570,
+              "insertions_min": 552,
+              "match_ambiguous": 43,
+              "multiple_optima": 89,
+              "must_delete": 171,
+              "must_edit_delete_or_substitute": 307,
+              "must_substitute": 330,
+              "necessarily_matched": 6769,
+              "necessarily_unmatched": 808,
+              "output_words": 7842,
+              "substitutions_max": 510,
+              "substitutions_min": 474,
+              "words": 7620
+            },
+            {
+              "deletions_max": 357,
+              "deletions_min": 330,
+              "edits": 1425,
+              "exact": 86,
+              "insertions_max": 577,
+              "insertions_min": 550,
+              "match_ambiguous": 49,
+              "multiple_optima": 97,
+              "must_delete": 180,
+              "must_edit_delete_or_substitute": 327,
+              "must_substitute": 329,
+              "necessarily_matched": 6735,
+              "necessarily_unmatched": 836,
+              "output_words": 7840,
+              "substitutions_max": 545,
+              "substitutions_min": 491,
+              "words": 7620
+            },
+            {
+              "deletions_max": 316,
+              "deletions_min": 304,
+              "edits": 1401,
+              "exact": 86,
+              "insertions_max": 666,
+              "insertions_min": 654,
+              "match_ambiguous": 38,
+              "multiple_optima": 89,
+              "must_delete": 158,
+              "must_edit_delete_or_substitute": 291,
+              "must_substitute": 272,
+              "necessarily_matched": 6861,
+              "necessarily_unmatched": 721,
+              "output_words": 7970,
+              "substitutions_max": 443,
+              "substitutions_min": 419,
+              "words": 7620
+            },
+            {
+              "deletions_max": 305,
+              "deletions_min": 285,
+              "edits": 1482,
+              "exact": 98,
+              "insertions_max": 704,
+              "insertions_min": 684,
+              "match_ambiguous": 40,
+              "multiple_optima": 89,
+              "must_delete": 146,
+              "must_edit_delete_or_substitute": 307,
+              "must_substitute": 315,
+              "necessarily_matched": 6812,
+              "necessarily_unmatched": 768,
+              "output_words": 8019,
+              "substitutions_max": 513,
+              "substitutions_min": 473,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 605,
+            "all_five_deletion": 104,
+            "all_five_mandatory": 507,
+            "all_five_mandatory_min_units": 2535,
+            "all_five_other": 386,
+            "all_five_same_substitution": 17,
+            "all_five_share_of_all_edits_percent": 36.527377521613836,
+            "all_five_share_of_position_edits_percent_bounds": [
+              61.995597945708,
+              63.4225669251939
+            ],
+            "all_five_substitution": 85,
+            "ambiguous_histogram": [
+              7512,
+              65,
+              16,
+              5,
+              11,
+              11
+            ],
+            "endpoint_ambiguous_instances": 2520,
+            "endpoint_ambiguous_positions": 884,
+            "mandatory_histogram": [
+              6149,
+              701,
+              149,
+              56,
+              58,
+              507
+            ],
+            "mandatory_min_units": 3934,
+            "outcome_ambiguous_instances": 2443,
+            "outcome_ambiguous_positions": 859,
+            "possible_histogram": [
+              6090,
+              720,
+              148,
+              60,
+              61,
+              541
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 80,
+            "tasks_with_all_five_same_substitution": 15
+          },
+          "written": {
+            "all_five_exact": 19,
+            "deletions_max": 1682,
+            "deletions_min": 1590,
+            "edits": 6940,
+            "exact": 457,
+            "exact_histogram": [
+              127,
+              20,
+              25,
+              36,
+              46,
+              19
+            ],
+            "insertions_max": 2943,
+            "insertions_min": 2851,
+            "match_ambiguous": 211,
+            "multiple_optima": 450,
+            "must_delete": 821,
+            "must_edit_delete_or_substitute": 1584,
+            "must_substitute": 1529,
+            "necessarily_matched": 33955,
+            "necessarily_unmatched": 3934,
+            "output_words": 39361,
+            "substitutions_max": 2499,
+            "substitutions_min": 2315,
+            "words": 38100
+          }
+        },
+        "switch": {
+          "gaps": {
+            "all_five_mandatory": 45,
+            "all_five_mandatory_min_units": 381,
+            "all_five_same_sequence": 16,
+            "ambiguous_histogram": [
+              7156,
+              330,
+              90,
+              73,
+              106,
+              138
+            ],
+            "endpoint_ambiguous_instances": 3085,
+            "endpoint_ambiguous_positions": 1095,
+            "mandatory_histogram": [
+              7437,
+              235,
+              73,
+              60,
+              43,
+              45
+            ],
+            "mandatory_min_units": 1530,
+            "outcome_ambiguous_instances": 1859,
+            "outcome_ambiguous_positions": 740,
+            "possible_histogram": [
+              6844,
+              429,
+              113,
+              105,
+              179,
+              223
+            ],
+            "same_sequence_edit_units": 80,
+            "tasks_with_all_five_mandatory": 25
+          },
+          "pairs": {
+            "all_five_identical": 21,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              21,
+              63,
+              55,
+              46,
+              88
+            ],
+            "edits": 12115,
+            "exact": 785,
+            "identical_but_not_written": 217,
+            "mean_edits": 4.437728937728938
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 1092,
+              "exact": 78,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1172,
+              "exact": 78,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 1122,
+              "exact": 81,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1163,
+              "exact": 76,
+              "identical_but_not_written": 16
+            },
+            {
+              "comparisons": 273,
+              "edits": 1278,
+              "exact": 76,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1139,
+              "exact": 77,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1337,
+              "exact": 80,
+              "identical_but_not_written": 18
+            },
+            {
+              "comparisons": 273,
+              "edits": 1285,
+              "exact": 77,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1274,
+              "exact": 81,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 1253,
+              "exact": 81,
+              "identical_but_not_written": 23
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 355,
+              "deletions_min": 337,
+              "edits": 1414,
+              "exact": 93,
+              "insertions_max": 545,
+              "insertions_min": 527,
+              "match_ambiguous": 47,
+              "multiple_optima": 97,
+              "must_delete": 153,
+              "must_edit_delete_or_substitute": 373,
+              "must_substitute": 327,
+              "necessarily_matched": 6720,
+              "necessarily_unmatched": 853,
+              "output_words": 7810,
+              "substitutions_max": 550,
+              "substitutions_min": 514,
+              "words": 7620
+            },
+            {
+              "deletions_max": 351,
+              "deletions_min": 336,
+              "edits": 1659,
+              "exact": 91,
+              "insertions_max": 771,
+              "insertions_min": 756,
+              "match_ambiguous": 33,
+              "multiple_optima": 97,
+              "must_delete": 189,
+              "must_edit_delete_or_substitute": 277,
+              "must_substitute": 412,
+              "necessarily_matched": 6709,
+              "necessarily_unmatched": 878,
+              "output_words": 8040,
+              "substitutions_max": 567,
+              "substitutions_min": 537,
+              "words": 7620
+            },
+            {
+              "deletions_max": 362,
+              "deletions_min": 331,
+              "edits": 1636,
+              "exact": 83,
+              "insertions_max": 720,
+              "insertions_min": 689,
+              "match_ambiguous": 56,
+              "multiple_optima": 105,
+              "must_delete": 170,
+              "must_edit_delete_or_substitute": 346,
+              "must_substitute": 386,
+              "necessarily_matched": 6662,
+              "necessarily_unmatched": 902,
+              "output_words": 7978,
+              "substitutions_max": 616,
+              "substitutions_min": 554,
+              "words": 7620
+            },
+            {
+              "deletions_max": 321,
+              "deletions_min": 302,
+              "edits": 1666,
+              "exact": 81,
+              "insertions_max": 869,
+              "insertions_min": 850,
+              "match_ambiguous": 55,
+              "multiple_optima": 99,
+              "must_delete": 154,
+              "must_edit_delete_or_substitute": 313,
+              "must_substitute": 309,
+              "necessarily_matched": 6789,
+              "necessarily_unmatched": 776,
+              "output_words": 8168,
+              "substitutions_max": 514,
+              "substitutions_min": 476,
+              "words": 7620
+            },
+            {
+              "deletions_max": 299,
+              "deletions_min": 280,
+              "edits": 1707,
+              "exact": 98,
+              "insertions_max": 871,
+              "insertions_min": 852,
+              "match_ambiguous": 37,
+              "multiple_optima": 94,
+              "must_delete": 143,
+              "must_edit_delete_or_substitute": 291,
+              "must_substitute": 392,
+              "necessarily_matched": 6757,
+              "necessarily_unmatched": 826,
+              "output_words": 8192,
+              "substitutions_max": 575,
+              "substitutions_min": 537,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 615,
+            "all_five_deletion": 105,
+            "all_five_mandatory": 538,
+            "all_five_mandatory_min_units": 2690,
+            "all_five_other": 415,
+            "all_five_same_substitution": 18,
+            "all_five_share_of_all_edits_percent": 33.28384063350656,
+            "all_five_share_of_position_edits_percent_bounds": [
+              61.02540834845735,
+              62.47097073850441
+            ],
+            "all_five_substitution": 109,
+            "ambiguous_histogram": [
+              7499,
+              77,
+              12,
+              11,
+              11,
+              10
+            ],
+            "endpoint_ambiguous_instances": 2794,
+            "endpoint_ambiguous_positions": 985,
+            "mandatory_histogram": [
+              6058,
+              725,
+              146,
+              84,
+              69,
+              538
+            ],
+            "mandatory_min_units": 4235,
+            "outcome_ambiguous_instances": 2712,
+            "outcome_ambiguous_positions": 958,
+            "possible_histogram": [
+              6000,
+              737,
+              144,
+              90,
+              77,
+              572
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 87,
+            "tasks_with_all_five_same_substitution": 15
+          },
+          "written": {
+            "all_five_exact": 15,
+            "deletions_max": 1688,
+            "deletions_min": 1586,
+            "edits": 8082,
+            "exact": 446,
+            "exact_histogram": [
+              128,
+              20,
+              25,
+              39,
+              46,
+              15
+            ],
+            "insertions_max": 3776,
+            "insertions_min": 3674,
+            "match_ambiguous": 228,
+            "multiple_optima": 492,
+            "must_delete": 809,
+            "must_edit_delete_or_substitute": 1600,
+            "must_substitute": 1826,
+            "necessarily_matched": 33637,
+            "necessarily_unmatched": 4235,
+            "output_words": 40188,
+            "substitutions_max": 2822,
+            "substitutions_min": 2618,
+            "words": 38100
+          }
+        },
+        "switch-lm": {
+          "gaps": {
+            "all_five_mandatory": 52,
+            "all_five_mandatory_min_units": 457,
+            "all_five_same_sequence": 20,
+            "ambiguous_histogram": [
+              7215,
+              286,
+              77,
+              100,
+              78,
+              137
+            ],
+            "endpoint_ambiguous_instances": 2969,
+            "endpoint_ambiguous_positions": 1028,
+            "mandatory_histogram": [
+              7412,
+              244,
+              82,
+              60,
+              43,
+              52
+            ],
+            "mandatory_min_units": 1642,
+            "outcome_ambiguous_instances": 1755,
+            "outcome_ambiguous_positions": 681,
+            "possible_histogram": [
+              6876,
+              394,
+              115,
+              126,
+              155,
+              227
+            ],
+            "same_sequence_edit_units": 115,
+            "tasks_with_all_five_mandatory": 31
+          },
+          "pairs": {
+            "all_five_identical": 25,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              25,
+              62,
+              56,
+              42,
+              88
+            ],
+            "edits": 11666,
+            "exact": 811,
+            "identical_but_not_written": 224,
+            "mean_edits": 4.273260073260073
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 1049,
+              "exact": 82,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1111,
+              "exact": 78,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 1077,
+              "exact": 81,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1114,
+              "exact": 78,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 1230,
+              "exact": 78,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1112,
+              "exact": 85,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1290,
+              "exact": 84,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 1236,
+              "exact": 78,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1224,
+              "exact": 83,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 1223,
+              "exact": 84,
+              "identical_but_not_written": 24
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 353,
+              "deletions_min": 340,
+              "edits": 1390,
+              "exact": 91,
+              "insertions_max": 538,
+              "insertions_min": 525,
+              "match_ambiguous": 33,
+              "multiple_optima": 94,
+              "must_delete": 154,
+              "must_edit_delete_or_substitute": 332,
+              "must_substitute": 355,
+              "necessarily_matched": 6746,
+              "necessarily_unmatched": 841,
+              "output_words": 7805,
+              "substitutions_max": 525,
+              "substitutions_min": 499,
+              "words": 7620
+            },
+            {
+              "deletions_max": 347,
+              "deletions_min": 329,
+              "edits": 1637,
+              "exact": 93,
+              "insertions_max": 777,
+              "insertions_min": 759,
+              "match_ambiguous": 41,
+              "multiple_optima": 96,
+              "must_delete": 172,
+              "must_edit_delete_or_substitute": 303,
+              "must_substitute": 372,
+              "necessarily_matched": 6732,
+              "necessarily_unmatched": 847,
+              "output_words": 8050,
+              "substitutions_max": 549,
+              "substitutions_min": 513,
+              "words": 7620
+            },
+            {
+              "deletions_max": 353,
+              "deletions_min": 327,
+              "edits": 1590,
+              "exact": 86,
+              "insertions_max": 716,
+              "insertions_min": 690,
+              "match_ambiguous": 47,
+              "multiple_optima": 100,
+              "must_delete": 180,
+              "must_edit_delete_or_substitute": 323,
+              "must_substitute": 359,
+              "necessarily_matched": 6711,
+              "necessarily_unmatched": 862,
+              "output_words": 7983,
+              "substitutions_max": 573,
+              "substitutions_min": 521,
+              "words": 7620
+            },
+            {
+              "deletions_max": 320,
+              "deletions_min": 301,
+              "edits": 1663,
+              "exact": 84,
+              "insertions_max": 878,
+              "insertions_min": 859,
+              "match_ambiguous": 55,
+              "multiple_optima": 99,
+              "must_delete": 153,
+              "must_edit_delete_or_substitute": 313,
+              "must_substitute": 298,
+              "necessarily_matched": 6801,
+              "necessarily_unmatched": 764,
+              "output_words": 8178,
+              "substitutions_max": 503,
+              "substitutions_min": 465,
+              "words": 7620
+            },
+            {
+              "deletions_max": 305,
+              "deletions_min": 287,
+              "edits": 1694,
+              "exact": 97,
+              "insertions_max": 875,
+              "insertions_min": 857,
+              "match_ambiguous": 37,
+              "multiple_optima": 95,
+              "must_delete": 146,
+              "must_edit_delete_or_substitute": 305,
+              "must_substitute": 358,
+              "necessarily_matched": 6774,
+              "necessarily_unmatched": 809,
+              "output_words": 8190,
+              "substitutions_max": 550,
+              "substitutions_min": 514,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 605,
+            "all_five_deletion": 104,
+            "all_five_mandatory": 529,
+            "all_five_mandatory_min_units": 2645,
+            "all_five_other": 408,
+            "all_five_same_substitution": 17,
+            "all_five_share_of_all_edits_percent": 33.170303486330575,
+            "all_five_share_of_position_edits_percent_bounds": [
+              61.741363211951445,
+              63.12649164677804
+            ],
+            "all_five_substitution": 105,
+            "ambiguous_histogram": [
+              7506,
+              67,
+              23,
+              6,
+              8,
+              10
+            ],
+            "endpoint_ambiguous_instances": 2715,
+            "endpoint_ambiguous_positions": 937,
+            "mandatory_histogram": [
+              6124,
+              671,
+              155,
+              67,
+              74,
+              529
+            ],
+            "mandatory_min_units": 4123,
+            "outcome_ambiguous_instances": 2636,
+            "outcome_ambiguous_positions": 911,
+            "possible_histogram": [
+              6074,
+              677,
+              151,
+              79,
+              75,
+              564
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 86,
+            "tasks_with_all_five_same_substitution": 15
+          },
+          "written": {
+            "all_five_exact": 19,
+            "deletions_max": 1678,
+            "deletions_min": 1584,
+            "edits": 7974,
+            "exact": 451,
+            "exact_histogram": [
+              128,
+              20,
+              25,
+              38,
+              43,
+              19
+            ],
+            "insertions_max": 3784,
+            "insertions_min": 3690,
+            "match_ambiguous": 213,
+            "multiple_optima": 484,
+            "must_delete": 805,
+            "must_edit_delete_or_substitute": 1576,
+            "must_substitute": 1742,
+            "necessarily_matched": 33764,
+            "necessarily_unmatched": 4123,
+            "output_words": 40206,
+            "substitutions_max": 2700,
+            "substitutions_min": 2512,
+            "words": 38100
+          }
+        }
+      },
+      "rendered": {
+        "specialist": {
+          "gaps": {
+            "all_five_mandatory": 16,
+            "all_five_mandatory_min_units": 168,
+            "all_five_same_sequence": 3,
+            "ambiguous_histogram": [
+              7266,
+              300,
+              114,
+              67,
+              65,
+              81
+            ],
+            "endpoint_ambiguous_instances": 2849,
+            "endpoint_ambiguous_positions": 1024,
+            "mandatory_histogram": [
+              7511,
+              258,
+              66,
+              24,
+              18,
+              16
+            ],
+            "mandatory_min_units": 988,
+            "outcome_ambiguous_instances": 1412,
+            "outcome_ambiguous_positions": 631,
+            "possible_histogram": [
+              6976,
+              449,
+              172,
+              82,
+              101,
+              113
+            ],
+            "same_sequence_edit_units": 15,
+            "tasks_with_all_five_mandatory": 14
+          },
+          "pairs": {
+            "all_five_identical": 19,
+            "all_five_identical_but_not_written": 3,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              19,
+              49,
+              52,
+              53,
+              100
+            ],
+            "edits": 10556,
+            "exact": 675,
+            "identical_but_not_written": 220,
+            "mean_edits": 3.8666666666666667
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 968,
+              "exact": 73,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1040,
+              "exact": 65,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 953,
+              "exact": 74,
+              "identical_but_not_written": 27
+            },
+            {
+              "comparisons": 273,
+              "edits": 1068,
+              "exact": 68,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 1096,
+              "exact": 63,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1032,
+              "exact": 66,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1171,
+              "exact": 69,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1059,
+              "exact": 61,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 1127,
+              "exact": 64,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 1042,
+              "exact": 72,
+              "identical_but_not_written": 19
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 396,
+              "deletions_min": 381,
+              "edits": 1235,
+              "exact": 72,
+              "insertions_max": 289,
+              "insertions_min": 274,
+              "match_ambiguous": 38,
+              "multiple_optima": 108,
+              "must_delete": 175,
+              "must_edit_delete_or_substitute": 405,
+              "must_substitute": 355,
+              "necessarily_matched": 6647,
+              "necessarily_unmatched": 935,
+              "output_words": 7513,
+              "substitutions_max": 580,
+              "substitutions_min": 550,
+              "words": 7620
+            },
+            {
+              "deletions_max": 385,
+              "deletions_min": 372,
+              "edits": 1296,
+              "exact": 70,
+              "insertions_max": 348,
+              "insertions_min": 335,
+              "match_ambiguous": 40,
+              "multiple_optima": 109,
+              "must_delete": 177,
+              "must_edit_delete_or_substitute": 376,
+              "must_substitute": 380,
+              "necessarily_matched": 6647,
+              "necessarily_unmatched": 933,
+              "output_words": 7583,
+              "substitutions_max": 589,
+              "substitutions_min": 563,
+              "words": 7620
+            },
+            {
+              "deletions_max": 394,
+              "deletions_min": 368,
+              "edits": 1422,
+              "exact": 63,
+              "insertions_max": 437,
+              "insertions_min": 411,
+              "match_ambiguous": 45,
+              "multiple_optima": 126,
+              "must_delete": 168,
+              "must_edit_delete_or_substitute": 403,
+              "must_substitute": 403,
+              "necessarily_matched": 6601,
+              "necessarily_unmatched": 974,
+              "output_words": 7663,
+              "substitutions_max": 643,
+              "substitutions_min": 591,
+              "words": 7620
+            },
+            {
+              "deletions_max": 350,
+              "deletions_min": 335,
+              "edits": 1308,
+              "exact": 77,
+              "insertions_max": 458,
+              "insertions_min": 443,
+              "match_ambiguous": 53,
+              "multiple_optima": 111,
+              "must_delete": 156,
+              "must_edit_delete_or_substitute": 352,
+              "must_substitute": 320,
+              "necessarily_matched": 6739,
+              "necessarily_unmatched": 828,
+              "output_words": 7728,
+              "substitutions_max": 530,
+              "substitutions_min": 500,
+              "words": 7620
+            },
+            {
+              "deletions_max": 349,
+              "deletions_min": 329,
+              "edits": 1425,
+              "exact": 82,
+              "insertions_max": 544,
+              "insertions_min": 524,
+              "match_ambiguous": 40,
+              "multiple_optima": 105,
+              "must_delete": 127,
+              "must_edit_delete_or_substitute": 386,
+              "must_substitute": 357,
+              "necessarily_matched": 6710,
+              "necessarily_unmatched": 870,
+              "output_words": 7815,
+              "substitutions_max": 572,
+              "substitutions_min": 532,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 635,
+            "all_five_deletion": 105,
+            "all_five_mandatory": 558,
+            "all_five_mandatory_min_units": 2790,
+            "all_five_other": 431,
+            "all_five_same_substitution": 22,
+            "all_five_share_of_all_edits_percent": 41.728985940771764,
+            "all_five_share_of_position_edits_percent_bounds": [
+              59.374334964886145,
+              60.52060737527115
+            ],
+            "all_five_substitution": 93,
+            "ambiguous_histogram": [
+              7501,
+              78,
+              13,
+              8,
+              12,
+              8
+            ],
+            "endpoint_ambiguous_instances": 2845,
+            "endpoint_ambiguous_positions": 994,
+            "mandatory_histogram": [
+              5959,
+              738,
+              170,
+              108,
+              87,
+              558
+            ],
+            "mandatory_min_units": 4540,
+            "outcome_ambiguous_instances": 2777,
+            "outcome_ambiguous_positions": 974,
+            "possible_histogram": [
+              5905,
+              745,
+              177,
+              110,
+              88,
+              595
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 101,
+            "tasks_with_all_five_same_substitution": 17
+          },
+          "written": {
+            "all_five_exact": 16,
+            "deletions_max": 1874,
+            "deletions_min": 1785,
+            "edits": 6686,
+            "exact": 364,
+            "exact_histogram": [
+              148,
+              24,
+              25,
+              30,
+              30,
+              16
+            ],
+            "insertions_max": 2076,
+            "insertions_min": 1987,
+            "match_ambiguous": 216,
+            "multiple_optima": 559,
+            "must_delete": 803,
+            "must_edit_delete_or_substitute": 1922,
+            "must_substitute": 1815,
+            "necessarily_matched": 33344,
+            "necessarily_unmatched": 4540,
+            "output_words": 38302,
+            "substitutions_max": 2914,
+            "substitutions_min": 2736,
+            "words": 38100
+          }
+        },
+        "specialist-lm": {
+          "gaps": {
+            "all_five_mandatory": 22,
+            "all_five_mandatory_min_units": 213,
+            "all_five_same_sequence": 5,
+            "ambiguous_histogram": [
+              7294,
+              300,
+              103,
+              56,
+              51,
+              89
+            ],
+            "endpoint_ambiguous_instances": 2721,
+            "endpoint_ambiguous_positions": 955,
+            "mandatory_histogram": [
+              7498,
+              252,
+              73,
+              30,
+              18,
+              22
+            ],
+            "mandatory_min_units": 1072,
+            "outcome_ambiguous_instances": 1345,
+            "outcome_ambiguous_positions": 605,
+            "possible_histogram": [
+              6979,
+              454,
+              168,
+              87,
+              83,
+              122
+            ],
+            "same_sequence_edit_units": 30,
+            "tasks_with_all_five_mandatory": 20
+          },
+          "pairs": {
+            "all_five_identical": 17,
+            "all_five_identical_but_not_written": 2,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              17,
+              60,
+              59,
+              59,
+              78
+            ],
+            "edits": 9605,
+            "exact": 744,
+            "identical_but_not_written": 251,
+            "mean_edits": 3.5183150183150182
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 854,
+              "exact": 82,
+              "identical_but_not_written": 28
+            },
+            {
+              "comparisons": 273,
+              "edits": 942,
+              "exact": 72,
+              "identical_but_not_written": 24
+            },
+            {
+              "comparisons": 273,
+              "edits": 863,
+              "exact": 85,
+              "identical_but_not_written": 34
+            },
+            {
+              "comparisons": 273,
+              "edits": 983,
+              "exact": 73,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 999,
+              "exact": 64,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 931,
+              "exact": 75,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1063,
+              "exact": 68,
+              "identical_but_not_written": 16
+            },
+            {
+              "comparisons": 273,
+              "edits": 966,
+              "exact": 75,
+              "identical_but_not_written": 30
+            },
+            {
+              "comparisons": 273,
+              "edits": 1035,
+              "exact": 75,
+              "identical_but_not_written": 27
+            },
+            {
+              "comparisons": 273,
+              "edits": 969,
+              "exact": 75,
+              "identical_but_not_written": 22
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 370,
+              "deletions_min": 355,
+              "edits": 1156,
+              "exact": 82,
+              "insertions_max": 293,
+              "insertions_min": 278,
+              "match_ambiguous": 34,
+              "multiple_optima": 100,
+              "must_delete": 172,
+              "must_edit_delete_or_substitute": 359,
+              "must_substitute": 322,
+              "necessarily_matched": 6733,
+              "necessarily_unmatched": 853,
+              "output_words": 7543,
+              "substitutions_max": 523,
+              "substitutions_min": 493,
+              "words": 7620
+            },
+            {
+              "deletions_max": 360,
+              "deletions_min": 346,
+              "edits": 1197,
+              "exact": 82,
+              "insertions_max": 345,
+              "insertions_min": 331,
+              "match_ambiguous": 38,
+              "multiple_optima": 100,
+              "must_delete": 169,
+              "must_edit_delete_or_substitute": 352,
+              "must_substitute": 318,
+              "necessarily_matched": 6743,
+              "necessarily_unmatched": 839,
+              "output_words": 7605,
+              "substitutions_max": 520,
+              "substitutions_min": 492,
+              "words": 7620
+            },
+            {
+              "deletions_max": 367,
+              "deletions_min": 343,
+              "edits": 1353,
+              "exact": 74,
+              "insertions_max": 442,
+              "insertions_min": 418,
+              "match_ambiguous": 43,
+              "multiple_optima": 113,
+              "must_delete": 164,
+              "must_edit_delete_or_substitute": 360,
+              "must_substitute": 376,
+              "necessarily_matched": 6677,
+              "necessarily_unmatched": 900,
+              "output_words": 7695,
+              "substitutions_max": 592,
+              "substitutions_min": 544,
+              "words": 7620
+            },
+            {
+              "deletions_max": 339,
+              "deletions_min": 324,
+              "edits": 1274,
+              "exact": 77,
+              "insertions_max": 474,
+              "insertions_min": 459,
+              "match_ambiguous": 54,
+              "multiple_optima": 109,
+              "must_delete": 158,
+              "must_edit_delete_or_substitute": 325,
+              "must_substitute": 295,
+              "necessarily_matched": 6788,
+              "necessarily_unmatched": 778,
+              "output_words": 7755,
+              "substitutions_max": 491,
+              "substitutions_min": 461,
+              "words": 7620
+            },
+            {
+              "deletions_max": 334,
+              "deletions_min": 308,
+              "edits": 1371,
+              "exact": 85,
+              "insertions_max": 555,
+              "insertions_min": 529,
+              "match_ambiguous": 50,
+              "multiple_optima": 99,
+              "must_delete": 126,
+              "must_edit_delete_or_substitute": 359,
+              "must_substitute": 318,
+              "necessarily_matched": 6767,
+              "necessarily_unmatched": 803,
+              "output_words": 7841,
+              "substitutions_max": 534,
+              "substitutions_min": 482,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 650,
+            "all_five_deletion": 104,
+            "all_five_mandatory": 540,
+            "all_five_mandatory_min_units": 2700,
+            "all_five_other": 410,
+            "all_five_same_substitution": 26,
+            "all_five_share_of_all_edits_percent": 42.512990080302316,
+            "all_five_share_of_position_edits_percent_bounds": [
+              62.269372693726936,
+              63.64922206506365
+            ],
+            "all_five_substitution": 93,
+            "ambiguous_histogram": [
+              7499,
+              80,
+              14,
+              9,
+              6,
+              12
+            ],
+            "endpoint_ambiguous_instances": 2667,
+            "endpoint_ambiguous_positions": 890,
+            "mandatory_histogram": [
+              6112,
+              669,
+              160,
+              72,
+              67,
+              540
+            ],
+            "mandatory_min_units": 4173,
+            "outcome_ambiguous_instances": 2597,
+            "outcome_ambiguous_positions": 873,
+            "possible_histogram": [
+              6055,
+              680,
+              165,
+              78,
+              62,
+              580
+            ],
+            "tasks_with_all_five_deletion": 15,
+            "tasks_with_all_five_mandatory": 93,
+            "tasks_with_all_five_same_substitution": 21
+          },
+          "written": {
+            "all_five_exact": 15,
+            "deletions_max": 1770,
+            "deletions_min": 1676,
+            "edits": 6351,
+            "exact": 400,
+            "exact_histogram": [
+              136,
+              24,
+              28,
+              35,
+              35,
+              15
+            ],
+            "insertions_max": 2109,
+            "insertions_min": 2015,
+            "match_ambiguous": 219,
+            "multiple_optima": 521,
+            "must_delete": 789,
+            "must_edit_delete_or_substitute": 1755,
+            "must_substitute": 1629,
+            "necessarily_matched": 33708,
+            "necessarily_unmatched": 4173,
+            "output_words": 38439,
+            "substitutions_max": 2660,
+            "substitutions_min": 2472,
+            "words": 38100
+          }
+        },
+        "stock": {
+          "gaps": {
+            "all_five_mandatory": 12,
+            "all_five_mandatory_min_units": 142,
+            "all_five_same_sequence": 2,
+            "ambiguous_histogram": [
+              7319,
+              299,
+              69,
+              52,
+              67,
+              87
+            ],
+            "endpoint_ambiguous_instances": 2561,
+            "endpoint_ambiguous_positions": 913,
+            "mandatory_histogram": [
+              7526,
+              237,
+              75,
+              22,
+              21,
+              12
+            ],
+            "mandatory_min_units": 1001,
+            "outcome_ambiguous_instances": 1310,
+            "outcome_ambiguous_positions": 577,
+            "possible_histogram": [
+              7028,
+              445,
+              139,
+              71,
+              93,
+              117
+            ],
+            "same_sequence_edit_units": 10,
+            "tasks_with_all_five_mandatory": 10
+          },
+          "pairs": {
+            "all_five_identical": 21,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              21,
+              64,
+              56,
+              45,
+              87
+            ],
+            "edits": 9583,
+            "exact": 791,
+            "identical_but_not_written": 215,
+            "mean_edits": 3.51025641025641
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 881,
+              "exact": 82,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 951,
+              "exact": 80,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 885,
+              "exact": 83,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 948,
+              "exact": 77,
+              "identical_but_not_written": 17
+            },
+            {
+              "comparisons": 273,
+              "edits": 1022,
+              "exact": 76,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 941,
+              "exact": 78,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1055,
+              "exact": 80,
+              "identical_but_not_written": 18
+            },
+            {
+              "comparisons": 273,
+              "edits": 971,
+              "exact": 74,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 996,
+              "exact": 80,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 933,
+              "exact": 81,
+              "identical_but_not_written": 23
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 365,
+              "deletions_min": 348,
+              "edits": 1123,
+              "exact": 98,
+              "insertions_max": 297,
+              "insertions_min": 280,
+              "match_ambiguous": 43,
+              "multiple_optima": 86,
+              "must_delete": 181,
+              "must_edit_delete_or_substitute": 344,
+              "must_substitute": 288,
+              "necessarily_matched": 6764,
+              "necessarily_unmatched": 813,
+              "output_words": 7552,
+              "substitutions_max": 495,
+              "substitutions_min": 461,
+              "words": 7620
+            },
+            {
+              "deletions_max": 349,
+              "deletions_min": 337,
+              "edits": 1188,
+              "exact": 95,
+              "insertions_max": 361,
+              "insertions_min": 349,
+              "match_ambiguous": 32,
+              "multiple_optima": 91,
+              "must_delete": 189,
+              "must_edit_delete_or_substitute": 285,
+              "must_substitute": 342,
+              "necessarily_matched": 6772,
+              "necessarily_unmatched": 816,
+              "output_words": 7632,
+              "substitutions_max": 502,
+              "substitutions_min": 478,
+              "words": 7620
+            },
+            {
+              "deletions_max": 360,
+              "deletions_min": 331,
+              "edits": 1278,
+              "exact": 85,
+              "insertions_max": 411,
+              "insertions_min": 382,
+              "match_ambiguous": 53,
+              "multiple_optima": 94,
+              "must_delete": 170,
+              "must_edit_delete_or_substitute": 342,
+              "must_substitute": 341,
+              "necessarily_matched": 6714,
+              "necessarily_unmatched": 853,
+              "output_words": 7671,
+              "substitutions_max": 565,
+              "substitutions_min": 507,
+              "words": 7620
+            },
+            {
+              "deletions_max": 320,
+              "deletions_min": 309,
+              "edits": 1190,
+              "exact": 83,
+              "insertions_max": 439,
+              "insertions_min": 428,
+              "match_ambiguous": 32,
+              "multiple_optima": 90,
+              "must_delete": 160,
+              "must_edit_delete_or_substitute": 266,
+              "must_substitute": 314,
+              "necessarily_matched": 6848,
+              "necessarily_unmatched": 740,
+              "output_words": 7739,
+              "substitutions_max": 453,
+              "substitutions_min": 431,
+              "words": 7620
+            },
+            {
+              "deletions_max": 318,
+              "deletions_min": 293,
+              "edits": 1269,
+              "exact": 98,
+              "insertions_max": 499,
+              "insertions_min": 474,
+              "match_ambiguous": 45,
+              "multiple_optima": 84,
+              "must_delete": 145,
+              "must_edit_delete_or_substitute": 303,
+              "must_substitute": 312,
+              "necessarily_matched": 6815,
+              "necessarily_unmatched": 760,
+              "output_words": 7801,
+              "substitutions_max": 502,
+              "substitutions_min": 452,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 635,
+            "all_five_deletion": 105,
+            "all_five_mandatory": 509,
+            "all_five_mandatory_min_units": 2545,
+            "all_five_other": 382,
+            "all_five_same_substitution": 22,
+            "all_five_share_of_all_edits_percent": 42.080026455026456,
+            "all_five_share_of_position_edits_percent_bounds": [
+              61.54776299879081,
+              62.97946052957189
+            ],
+            "all_five_substitution": 88,
+            "ambiguous_histogram": [
+              7507,
+              75,
+              14,
+              4,
+              10,
+              10
+            ],
+            "endpoint_ambiguous_instances": 2451,
+            "endpoint_ambiguous_positions": 855,
+            "mandatory_histogram": [
+              6129,
+              717,
+              137,
+              66,
+              62,
+              509
+            ],
+            "mandatory_min_units": 3982,
+            "outcome_ambiguous_instances": 2377,
+            "outcome_ambiguous_positions": 830,
+            "possible_histogram": [
+              6068,
+              736,
+              143,
+              72,
+              56,
+              545
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 81,
+            "tasks_with_all_five_same_substitution": 15
+          },
+          "written": {
+            "all_five_exact": 15,
+            "deletions_max": 1712,
+            "deletions_min": 1618,
+            "edits": 6048,
+            "exact": 459,
+            "exact_histogram": [
+              121,
+              23,
+              27,
+              41,
+              46,
+              15
+            ],
+            "insertions_max": 2007,
+            "insertions_min": 1913,
+            "match_ambiguous": 205,
+            "multiple_optima": 445,
+            "must_delete": 845,
+            "must_edit_delete_or_substitute": 1540,
+            "must_substitute": 1597,
+            "necessarily_matched": 33913,
+            "necessarily_unmatched": 3982,
+            "output_words": 38395,
+            "substitutions_max": 2517,
+            "substitutions_min": 2329,
+            "words": 38100
+          }
+        },
+        "stock-lm": {
+          "gaps": {
+            "all_five_mandatory": 16,
+            "all_five_mandatory_min_units": 187,
+            "all_five_same_sequence": 4,
+            "ambiguous_histogram": [
+              7354,
+              275,
+              65,
+              62,
+              49,
+              88
+            ],
+            "endpoint_ambiguous_instances": 2514,
+            "endpoint_ambiguous_positions": 895,
+            "mandatory_histogram": [
+              7536,
+              226,
+              73,
+              23,
+              19,
+              16
+            ],
+            "mandatory_min_units": 996,
+            "outcome_ambiguous_instances": 1243,
+            "outcome_ambiguous_positions": 542,
+            "possible_histogram": [
+              7066,
+              420,
+              131,
+              80,
+              78,
+              118
+            ],
+            "same_sequence_edit_units": 30,
+            "tasks_with_all_five_mandatory": 14
+          },
+          "pairs": {
+            "all_five_identical": 25,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              25,
+              65,
+              55,
+              41,
+              87
+            ],
+            "edits": 9128,
+            "exact": 825,
+            "identical_but_not_written": 219,
+            "mean_edits": 3.3435897435897437
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 836,
+              "exact": 84,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 901,
+              "exact": 80,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 823,
+              "exact": 84,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 905,
+              "exact": 78,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 978,
+              "exact": 81,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 899,
+              "exact": 86,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1015,
+              "exact": 85,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 922,
+              "exact": 78,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 951,
+              "exact": 83,
+              "identical_but_not_written": 21
+            },
+            {
+              "comparisons": 273,
+              "edits": 898,
+              "exact": 86,
+              "identical_but_not_written": 24
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 366,
+              "deletions_min": 351,
+              "edits": 1097,
+              "exact": 97,
+              "insertions_max": 283,
+              "insertions_min": 268,
+              "match_ambiguous": 41,
+              "multiple_optima": 81,
+              "must_delete": 184,
+              "must_edit_delete_or_substitute": 339,
+              "must_substitute": 278,
+              "necessarily_matched": 6778,
+              "necessarily_unmatched": 801,
+              "output_words": 7537,
+              "substitutions_max": 478,
+              "substitutions_min": 448,
+              "words": 7620
+            },
+            {
+              "deletions_max": 350,
+              "deletions_min": 336,
+              "edits": 1175,
+              "exact": 98,
+              "insertions_max": 355,
+              "insertions_min": 341,
+              "match_ambiguous": 36,
+              "multiple_optima": 89,
+              "must_delete": 173,
+              "must_edit_delete_or_substitute": 306,
+              "must_substitute": 329,
+              "necessarily_matched": 6776,
+              "necessarily_unmatched": 808,
+              "output_words": 7625,
+              "substitutions_max": 498,
+              "substitutions_min": 470,
+              "words": 7620
+            },
+            {
+              "deletions_max": 359,
+              "deletions_min": 334,
+              "edits": 1247,
+              "exact": 88,
+              "insertions_max": 398,
+              "insertions_min": 373,
+              "match_ambiguous": 46,
+              "multiple_optima": 92,
+              "must_delete": 181,
+              "must_edit_delete_or_substitute": 329,
+              "must_substitute": 327,
+              "necessarily_matched": 6737,
+              "necessarily_unmatched": 837,
+              "output_words": 7659,
+              "substitutions_max": 540,
+              "substitutions_min": 490,
+              "words": 7620
+            },
+            {
+              "deletions_max": 320,
+              "deletions_min": 307,
+              "edits": 1166,
+              "exact": 90,
+              "insertions_max": 427,
+              "insertions_min": 414,
+              "match_ambiguous": 32,
+              "multiple_optima": 88,
+              "must_delete": 159,
+              "must_edit_delete_or_substitute": 265,
+              "must_substitute": 305,
+              "necessarily_matched": 6859,
+              "necessarily_unmatched": 729,
+              "output_words": 7727,
+              "substitutions_max": 445,
+              "substitutions_min": 419,
+              "words": 7620
+            },
+            {
+              "deletions_max": 326,
+              "deletions_min": 296,
+              "edits": 1243,
+              "exact": 97,
+              "insertions_max": 476,
+              "insertions_min": 446,
+              "match_ambiguous": 50,
+              "multiple_optima": 85,
+              "must_delete": 148,
+              "must_edit_delete_or_substitute": 312,
+              "must_substitute": 297,
+              "necessarily_matched": 6813,
+              "necessarily_unmatched": 757,
+              "output_words": 7770,
+              "substitutions_max": 501,
+              "substitutions_min": 441,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 635,
+            "all_five_deletion": 104,
+            "all_five_mandatory": 509,
+            "all_five_mandatory_min_units": 2545,
+            "all_five_other": 382,
+            "all_five_same_substitution": 23,
+            "all_five_share_of_all_edits_percent": 42.93184885290148,
+            "all_five_share_of_position_edits_percent_bounds": [
+              62.2858541360744,
+              63.80045124091251
+            ],
+            "all_five_substitution": 89,
+            "ambiguous_histogram": [
+              7506,
+              76,
+              15,
+              3,
+              10,
+              10
+            ],
+            "endpoint_ambiguous_instances": 2436,
+            "endpoint_ambiguous_positions": 851,
+            "mandatory_histogram": [
+              6158,
+              698,
+              141,
+              49,
+              65,
+              509
+            ],
+            "mandatory_min_units": 3932,
+            "outcome_ambiguous_instances": 2360,
+            "outcome_ambiguous_positions": 824,
+            "possible_histogram": [
+              6093,
+              720,
+              150,
+              54,
+              60,
+              543
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 81,
+            "tasks_with_all_five_same_substitution": 17
+          },
+          "written": {
+            "all_five_exact": 19,
+            "deletions_max": 1721,
+            "deletions_min": 1624,
+            "edits": 5928,
+            "exact": 470,
+            "exact_histogram": [
+              119,
+              25,
+              26,
+              38,
+              46,
+              19
+            ],
+            "insertions_max": 1939,
+            "insertions_min": 1842,
+            "match_ambiguous": 205,
+            "multiple_optima": 435,
+            "must_delete": 845,
+            "must_edit_delete_or_substitute": 1551,
+            "must_substitute": 1536,
+            "necessarily_matched": 33963,
+            "necessarily_unmatched": 3932,
+            "output_words": 38318,
+            "substitutions_max": 2462,
+            "substitutions_min": 2268,
+            "words": 38100
+          }
+        },
+        "switch": {
+          "gaps": {
+            "all_five_mandatory": 13,
+            "all_five_mandatory_min_units": 146,
+            "all_five_same_sequence": 2,
+            "ambiguous_histogram": [
+              7274,
+              305,
+              93,
+              73,
+              65,
+              83
+            ],
+            "endpoint_ambiguous_instances": 2621,
+            "endpoint_ambiguous_positions": 967,
+            "mandatory_histogram": [
+              7531,
+              247,
+              64,
+              19,
+              19,
+              13
+            ],
+            "mandatory_min_units": 951,
+            "outcome_ambiguous_instances": 1399,
+            "outcome_ambiguous_positions": 621,
+            "possible_histogram": [
+              7002,
+              444,
+              149,
+              89,
+              96,
+              113
+            ],
+            "same_sequence_edit_units": 10,
+            "tasks_with_all_five_mandatory": 11
+          },
+          "pairs": {
+            "all_five_identical": 21,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              21,
+              63,
+              57,
+              45,
+              87
+            ],
+            "edits": 9651,
+            "exact": 790,
+            "identical_but_not_written": 214,
+            "mean_edits": 3.535164835164835
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 867,
+              "exact": 81,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 955,
+              "exact": 80,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 869,
+              "exact": 81,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 967,
+              "exact": 76,
+              "identical_but_not_written": 16
+            },
+            {
+              "comparisons": 273,
+              "edits": 1020,
+              "exact": 76,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 916,
+              "exact": 77,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 1067,
+              "exact": 80,
+              "identical_but_not_written": 18
+            },
+            {
+              "comparisons": 273,
+              "edits": 984,
+              "exact": 77,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1045,
+              "exact": 81,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 961,
+              "exact": 81,
+              "identical_but_not_written": 23
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 369,
+              "deletions_min": 352,
+              "edits": 1128,
+              "exact": 96,
+              "insertions_max": 281,
+              "insertions_min": 264,
+              "match_ambiguous": 43,
+              "multiple_optima": 90,
+              "must_delete": 182,
+              "must_edit_delete_or_substitute": 342,
+              "must_substitute": 310,
+              "necessarily_matched": 6743,
+              "necessarily_unmatched": 834,
+              "output_words": 7532,
+              "substitutions_max": 512,
+              "substitutions_min": 478,
+              "words": 7620
+            },
+            {
+              "deletions_max": 354,
+              "deletions_min": 341,
+              "edits": 1184,
+              "exact": 94,
+              "insertions_max": 330,
+              "insertions_min": 317,
+              "match_ambiguous": 33,
+              "multiple_optima": 93,
+              "must_delete": 190,
+              "must_edit_delete_or_substitute": 298,
+              "must_substitute": 355,
+              "necessarily_matched": 6744,
+              "necessarily_unmatched": 843,
+              "output_words": 7596,
+              "substitutions_max": 526,
+              "substitutions_min": 500,
+              "words": 7620
+            },
+            {
+              "deletions_max": 365,
+              "deletions_min": 335,
+              "edits": 1319,
+              "exact": 85,
+              "insertions_max": 423,
+              "insertions_min": 393,
+              "match_ambiguous": 54,
+              "multiple_optima": 104,
+              "must_delete": 170,
+              "must_edit_delete_or_substitute": 352,
+              "must_substitute": 360,
+              "necessarily_matched": 6684,
+              "necessarily_unmatched": 882,
+              "output_words": 7678,
+              "substitutions_max": 591,
+              "substitutions_min": 531,
+              "words": 7620
+            },
+            {
+              "deletions_max": 328,
+              "deletions_min": 314,
+              "edits": 1196,
+              "exact": 84,
+              "insertions_max": 427,
+              "insertions_min": 413,
+              "match_ambiguous": 54,
+              "multiple_optima": 96,
+              "must_delete": 159,
+              "must_edit_delete_or_substitute": 299,
+              "must_substitute": 288,
+              "necessarily_matched": 6820,
+              "necessarily_unmatched": 746,
+              "output_words": 7719,
+              "substitutions_max": 469,
+              "substitutions_min": 441,
+              "words": 7620
+            },
+            {
+              "deletions_max": 323,
+              "deletions_min": 299,
+              "edits": 1307,
+              "exact": 99,
+              "insertions_max": 508,
+              "insertions_min": 484,
+              "match_ambiguous": 42,
+              "multiple_optima": 91,
+              "must_delete": 144,
+              "must_edit_delete_or_substitute": 304,
+              "must_substitute": 341,
+              "necessarily_matched": 6789,
+              "necessarily_unmatched": 789,
+              "output_words": 7805,
+              "substitutions_max": 524,
+              "substitutions_min": 476,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 615,
+            "all_five_deletion": 105,
+            "all_five_mandatory": 511,
+            "all_five_mandatory_min_units": 2555,
+            "all_five_other": 388,
+            "all_five_same_substitution": 18,
+            "all_five_share_of_all_edits_percent": 41.65308118682752,
+            "all_five_share_of_position_edits_percent_bounds": [
+              59.93431855500821,
+              61.34453781512605
+            ],
+            "all_five_substitution": 85,
+            "ambiguous_histogram": [
+              7499,
+              77,
+              16,
+              6,
+              11,
+              11
+            ],
+            "endpoint_ambiguous_instances": 2503,
+            "endpoint_ambiguous_positions": 893,
+            "mandatory_histogram": [
+              6084,
+              722,
+              155,
+              85,
+              63,
+              511
+            ],
+            "mandatory_min_units": 4094,
+            "outcome_ambiguous_instances": 2427,
+            "outcome_ambiguous_positions": 868,
+            "possible_histogram": [
+              6024,
+              736,
+              162,
+              84,
+              62,
+              552
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 84,
+            "tasks_with_all_five_same_substitution": 15
+          },
+          "written": {
+            "all_five_exact": 15,
+            "deletions_max": 1739,
+            "deletions_min": 1641,
+            "edits": 6134,
+            "exact": 458,
+            "exact_histogram": [
+              122,
+              22,
+              27,
+              41,
+              46,
+              15
+            ],
+            "insertions_max": 1969,
+            "insertions_min": 1871,
+            "match_ambiguous": 226,
+            "multiple_optima": 474,
+            "must_delete": 845,
+            "must_edit_delete_or_substitute": 1595,
+            "must_substitute": 1654,
+            "necessarily_matched": 33780,
+            "necessarily_unmatched": 4094,
+            "output_words": 38330,
+            "substitutions_max": 2622,
+            "substitutions_min": 2426,
+            "words": 38100
+          }
+        },
+        "switch-lm": {
+          "gaps": {
+            "all_five_mandatory": 18,
+            "all_five_mandatory_min_units": 202,
+            "all_five_same_sequence": 5,
+            "ambiguous_histogram": [
+              7324,
+              288,
+              71,
+              78,
+              49,
+              83
+            ],
+            "endpoint_ambiguous_instances": 2550,
+            "endpoint_ambiguous_positions": 909,
+            "mandatory_histogram": [
+              7521,
+              243,
+              73,
+              22,
+              16,
+              18
+            ],
+            "mandatory_min_units": 1023,
+            "outcome_ambiguous_instances": 1291,
+            "outcome_ambiguous_positions": 571,
+            "possible_histogram": [
+              7029,
+              435,
+              143,
+              94,
+              79,
+              113
+            ],
+            "same_sequence_edit_units": 40,
+            "tasks_with_all_five_mandatory": 16
+          },
+          "pairs": {
+            "all_five_identical": 25,
+            "all_five_identical_but_not_written": 6,
+            "comparisons": 2730,
+            "distinct_histogram": [
+              0,
+              25,
+              62,
+              58,
+              43,
+              85
+            ],
+            "edits": 9124,
+            "exact": 818,
+            "identical_but_not_written": 222,
+            "mean_edits": 3.3421245421245422
+          },
+          "per_pair": [
+            {
+              "comparisons": 273,
+              "edits": 816,
+              "exact": 86,
+              "identical_but_not_written": 20
+            },
+            {
+              "comparisons": 273,
+              "edits": 894,
+              "exact": 81,
+              "identical_but_not_written": 23
+            },
+            {
+              "comparisons": 273,
+              "edits": 820,
+              "exact": 81,
+              "identical_but_not_written": 25
+            },
+            {
+              "comparisons": 273,
+              "edits": 914,
+              "exact": 78,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 964,
+              "exact": 78,
+              "identical_but_not_written": 18
+            },
+            {
+              "comparisons": 273,
+              "edits": 881,
+              "exact": 85,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 1005,
+              "exact": 84,
+              "identical_but_not_written": 19
+            },
+            {
+              "comparisons": 273,
+              "edits": 928,
+              "exact": 78,
+              "identical_but_not_written": 26
+            },
+            {
+              "comparisons": 273,
+              "edits": 982,
+              "exact": 83,
+              "identical_but_not_written": 22
+            },
+            {
+              "comparisons": 273,
+              "edits": 920,
+              "exact": 84,
+              "identical_but_not_written": 24
+            }
+          ],
+          "per_take": [
+            {
+              "deletions_max": 368,
+              "deletions_min": 354,
+              "edits": 1100,
+              "exact": 95,
+              "insertions_max": 269,
+              "insertions_min": 255,
+              "match_ambiguous": 34,
+              "multiple_optima": 88,
+              "must_delete": 183,
+              "must_edit_delete_or_substitute": 340,
+              "must_substitute": 297,
+              "necessarily_matched": 6766,
+              "necessarily_unmatched": 820,
+              "output_words": 7521,
+              "substitutions_max": 491,
+              "substitutions_min": 463,
+              "words": 7620
+            },
+            {
+              "deletions_max": 351,
+              "deletions_min": 335,
+              "edits": 1147,
+              "exact": 97,
+              "insertions_max": 326,
+              "insertions_min": 310,
+              "match_ambiguous": 38,
+              "multiple_optima": 89,
+              "must_delete": 173,
+              "must_edit_delete_or_substitute": 326,
+              "must_substitute": 310,
+              "necessarily_matched": 6773,
+              "necessarily_unmatched": 809,
+              "output_words": 7595,
+              "substitutions_max": 502,
+              "substitutions_min": 470,
+              "words": 7620
+            },
+            {
+              "deletions_max": 357,
+              "deletions_min": 332,
+              "edits": 1269,
+              "exact": 88,
+              "insertions_max": 413,
+              "insertions_min": 388,
+              "match_ambiguous": 46,
+              "multiple_optima": 97,
+              "must_delete": 180,
+              "must_edit_delete_or_substitute": 330,
+              "must_substitute": 334,
+              "necessarily_matched": 6730,
+              "necessarily_unmatched": 844,
+              "output_words": 7676,
+              "substitutions_max": 549,
+              "substitutions_min": 499,
+              "words": 7620
+            },
+            {
+              "deletions_max": 328,
+              "deletions_min": 313,
+              "edits": 1190,
+              "exact": 87,
+              "insertions_max": 437,
+              "insertions_min": 422,
+              "match_ambiguous": 54,
+              "multiple_optima": 96,
+              "must_delete": 159,
+              "must_edit_delete_or_substitute": 297,
+              "must_substitute": 275,
+              "necessarily_matched": 6835,
+              "necessarily_unmatched": 731,
+              "output_words": 7729,
+              "substitutions_max": 455,
+              "substitutions_min": 425,
+              "words": 7620
+            },
+            {
+              "deletions_max": 328,
+              "deletions_min": 304,
+              "edits": 1284,
+              "exact": 97,
+              "insertions_max": 502,
+              "insertions_min": 478,
+              "match_ambiguous": 43,
+              "multiple_optima": 91,
+              "must_delete": 147,
+              "must_edit_delete_or_substitute": 313,
+              "must_substitute": 312,
+              "necessarily_matched": 6805,
+              "necessarily_unmatched": 772,
+              "output_words": 7794,
+              "substitutions_max": 502,
+              "substitutions_min": 454,
+              "words": 7620
+            }
+          ],
+          "words": {
+            "all_five_delete_or_same_substitution_edit_units": 610,
+            "all_five_deletion": 104,
+            "all_five_mandatory": 505,
+            "all_five_mandatory_min_units": 2525,
+            "all_five_other": 383,
+            "all_five_same_substitution": 18,
+            "all_five_share_of_all_edits_percent": 42.15358931552588,
+            "all_five_share_of_position_edits_percent_bounds": [
+              61.03456611070824,
+              62.453623546871135
+            ],
+            "all_five_substitution": 82,
+            "ambiguous_histogram": [
+              7503,
+              74,
+              17,
+              7,
+              9,
+              10
+            ],
+            "endpoint_ambiguous_instances": 2475,
+            "endpoint_ambiguous_positions": 850,
+            "mandatory_histogram": [
+              6153,
+              672,
+              161,
+              59,
+              70,
+              505
+            ],
+            "mandatory_min_units": 3976,
+            "outcome_ambiguous_instances": 2404,
+            "outcome_ambiguous_positions": 827,
+            "possible_histogram": [
+              6099,
+              683,
+              163,
+              66,
+              61,
+              548
+            ],
+            "tasks_with_all_five_deletion": 16,
+            "tasks_with_all_five_mandatory": 83,
+            "tasks_with_all_five_same_substitution": 16
+          },
+          "written": {
+            "all_five_exact": 19,
+            "deletions_max": 1732,
+            "deletions_min": 1638,
+            "edits": 5990,
+            "exact": 464,
+            "exact_histogram": [
+              122,
+              21,
+              28,
+              40,
+              43,
+              19
+            ],
+            "insertions_max": 1947,
+            "insertions_min": 1853,
+            "match_ambiguous": 215,
+            "multiple_optima": 461,
+            "must_delete": 842,
+            "must_edit_delete_or_substitute": 1606,
+            "must_substitute": 1528,
+            "necessarily_matched": 33909,
+            "necessarily_unmatched": 3976,
+            "output_words": 38315,
+            "substitutions_max": 2499,
+            "substitutions_min": 2311,
+            "words": 38100
+          }
+        }
+      }
+    },
+    "takes": 1365,
+    "tasks": 273,
+    "transfer": "f6f2a00c61af69dad2c2d1b49eda3462dbae77eff06fc4be15734251624a2dc2",
+    "written_positions": 7620
+  },
+  "lock": {
+    "code": {
+      "bench/agentbench/desktop_score.py": "8ee92876256f92d457a3c9494d3419a724410b5db871b11718eccfae5a7ebaa2",
+      "bench/agentbench/desktop_tasks.py": "d293d05d4ed319486623d57fb79a5b80217765ed27fdeeedfe2e44aa6324ad5a",
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/render.py": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182"
+    },
+    "inputs": {
+      "admission.json": "c216be9d14849c6ea9b1499d685afd7f418e63965f8841bb45512a2c7d81b7c5",
+      "evaluation.jsonl": "666fb30b5ac006f6e662fe9b71151e22972c69680506a005f76fc0562be97327",
+      "predictions.jsonl": "0ed2108d1e0c64ce6f005307bee932e2b0879874e6c53a992cef781ea8dd7811",
+      "protocol.json": "491df0a8abd907729b165a94a43a3c40d67ebda29bdd65c84de598abe51c29e8",
+      "transfer.json": "f6f2a00c61af69dad2c2d1b49eda3462dbae77eff06fc4be15734251624a2dc2"
+    },
+    "packages": {
+      "rapidfuzz": "3.14.5",
+      "whisper-normalizer": "0.1.12"
+    },
+    "plan": {
+      "ambiguity": "Outcome ambiguity counts different resulting word/deletion or inserted sequences. Endpoint ambiguity includes ties yielding identical strings at different indices. Instances count take-position cells, positions count distinct locations with at least one such take.",
+      "arms": [
+        "stock",
+        "specialist",
+        "switch",
+        "stock-lm",
+        "specialist-lm",
+        "switch-lm"
+      ],
+      "commitment": "Before reference scoring: hash ordered canonical JSON lines of the six output strings in specified arm order for raw and unchanged W5, without reference or task grouping. Independently issued predictions are already frozen. Reconstruct in memory and require identical hashes before joining admitted tasks.",
+      "comparison": "English normalizer as desktop_score words, then split. All five outputs vs the unchanged written task. Also 10 unordered within-task output pairs, direct unit word edit distance only. Never combine, correct, or choose readings.",
+      "gap": "No insertion is assigned to a word. Collect complete horizontal runs including empty at every gap on all optima. Gap event is nonempty insertion. Same sequence means one identical nonempty sequence on every optimum in every take.",
+      "histograms": "For words (unmatched) or gaps (nonempty), mandatory means event on every optimum; possible means at least one; ambiguous means both present and absent among optima. Count positions by number of takes satisfying each definition separately.",
+      "order": "Per-take arrays follow file take labels 1..5, per-pair arrays use lexicographic combinations of those labels. Histograms use indices 0..5. Pair distinct histogram counts tasks by number of different normalized outputs.",
+      "population": "All 273 admitted tasks, 5 readings each, 7620 normalized written positions counted once, 38100 word-take instances. 7893 gaps include both boundaries per task. No resampling.",
+      "position": "Every unit optimum consumes each written position exactly once by deletion or one diagonal. No matching diagonal on any optimum means necessarily unmatched. A delete or a particular different word is forced only if every edge there has that outcome, regardless of output index.",
+      "proof": "Forward/reverse DP optimum edge supports and whole-path insertion bounds must equal reverse peeling by independent RapidFuzz prefix distances on every reference comparison. Binomial moments via bitset intersections for all histograms of events, intersect forced labels, Myers vs RapidFuzz on every output pair. Exhaustive edit scripts for every ordered pair of binary sequences length 0..4, plus eight explicit five-take fixtures. Match each prior arm edit count and exact histogram.",
+      "purpose": "Post-decision reference-consistency diagnostic for the already rejected switch. No gates, selection, changes or inference about truth, error cause, participants, execution, or other data.",
+      "restriction": "Evaluation only. No audio, recognition, acquisition, link opening, training, task execution, additional groups or model output. Raw strings and opaque keys in memory only. Output aggregates only.",
+      "source": "ElocinZhan AudioPrompts and XLANG NLP Lab OSWorld, Apache 2.0; linkage reported by Chiba et al., Talk2Agent. Written instructions are not verified transcripts. A take index is not an identity.",
+      "stages": [
+        "raw",
+        "rendered"
+      ],
+      "units": "Each mandatory word contributes exactly one unit on each such take. Five times all-five mandatory word count divided by total edits is its fixed edit share, insertions included only in denominator. Gap units sum minimum lengths per gap and take (a lower bound). Also report exact whole-script insertion/deletion/substitution extrema, not sums of independent marginal maxima.",
+      "verification": "One offline CPU process. Lock inputs, scoring code, dependencies and scripts, commit observations, then score. Exclusive creation; verify reruns all proofs and compares canonical aggregate bytes without writing."
+    },
+    "python": "3.14.11",
+    "resources": {
+      "whisper_normalizer/basic.py": "5e2e1491f2771bad4c94d0d942641f1b4314ee51562b993417d0e5eb1f819782",
+      "whisper_normalizer/english.py": "c7085b0c17b9d8f8f7308d58cb66bb91d1fa33be63e837254d20f639ccb56c34",
+      "whisper_normalizer/normalizers/english.json": "6607f948be9824d2e1b2fa2223cd94c06c45afa4e05ea0e3d5e1f2bdffde2465"
+    },
+    "scripts": {
+      "takeproof_audit.py": "cbfec767c7888506a54b5e307aebc5229ba7f332cc86ee1144021bbc51d322bd",
+      "takeproof_check.py": "7a593eda7e8a16aadf66fc603e6173454c9732f1c7f1a937d113f197e346c752",
+      "takeproof_measure.py": "7e855b3f2eb3335608d517d906afa958a8b75251ade623e16de5ee64a8a6aa24",
+      "takeproof_paths.py": "19da0783014077476078675b78272a8c60e4c2ed318dff7426c5cf501750edf4"
+    }
+  },
+  "observations": {
+    "arm_order": [
+      "stock",
+      "specialist",
+      "switch",
+      "stock-lm",
+      "specialist-lm",
+      "switch-lm"
+    ],
+    "lock": "e5d5ec0294950c4f2a47c308b60721f06b33ce7c56673979384b25602ec2c026",
+    "ordered_output_sha256": {
+      "raw": "a512da3ed2281bf31d7edc3a51e841df33283e0a9eb53715f06cc250ba619cfe",
+      "rendered": "eec84af85feaf4f2562a859dbd64a0195776bfcb7a0115db3dd041941676e2ce"
+    },
+    "predictions": "0ed2108d1e0c64ce6f005307bee932e2b0879874e6c53a992cef781ea8dd7811",
+    "rows": 1365
+  },
+  "summary_sha256": "8717031971ea88070365baba22128b226270fd364c00673f9dc9ab82de3ca796",
+  "scope": "Agreement study only. No raw speech, new inference or action. Every ASR prediction was already locked and every transfer criterion already decided. All positions are from written tasks and no individual accepted reading is treated as truth. Repeated errors in a recognizer and systematic differences between a read script and the original written task can both produce these observations.",
+  "decision": "Do not count combined agreement as evidence of human accuracy. In 80 of 273 tasks at least one original written word necessarily disagreed with stock recognition on all five readings. This covers 511 positions and therefore 2555 of the 7046 edit units irrespective of alignment ties. Only 105 positions were always deleted and 18 always replaced by exactly the same word. Six complete task readings were identical across takes but disagreed with the written prompt. Keep the prior decision unchanged."
+}
