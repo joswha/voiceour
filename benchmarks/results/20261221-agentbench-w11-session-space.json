@@ -1,0 +1,919 @@
+{
+  "protocol": "Independent training speech check only. Score without reordering or selecting any evaluation examples.\nCompare against the existing identical-model check. Bootstrap by recording session; repeated voices may\nstill link sessions. The fixed primary is 200 same-session pairs per source before block 2. Report depth 8\nseparately. Never transfer an arm to December on predicted shared energy alone.\n",
+  "script": "03a6a1a183f51d215f1407742a653e6e8f367c04fba8f9d96fbceb2621bb6c9b",
+  "study": {
+    "protocol": "W11 training-only recording-condition study. Estimate which components of the mean input to a\nGranite block predict another, different utterance recorded under the same conditions. No parallel\nheadset signal, acoustic reconstruction target, test statistics, stored profile, reference conditioning\nor optimizer. Use only the admitted 12,167/3,103 real-list training split. Exclude every fit recording\nsession appearing on the check side, even under another speaker. Pair within (corpus, recording, speaker\nwhen available), without replacement or duplicate folded text in a pair, and sample evenly over sessions\nwithin source. Use the same first 100 and 200 pairs per source. Fit a separate matched control permuting\npartners across recording sessions within each source. Fit all moments in double on the CPU. Whiten the\nleading 64 axes of the mean feature covariance and keep the 32 strongest positive shared eigenvalues of\nthe symmetric cross-moment. Subtract half this linear estimate of the common component from each valid\nframe of a single input at depth 2 (primary) or depth 8, before self-conditioning. No inference-time\nrecording labels. Test on all 3,103 held training clips. Estimate predictability separately on all their\ndisjoint pairs; identity, padded computation, independent matrix and shuffle checks are mandatory.\nRequire at least 5% lower partner prediction error than the shuffled fit in aggregate and improvement\non at least three sources. Require >=0.10 pp lower overall word error than unchanged on all 3,103 and\nfewer edits than the shuffled control, improvements on >=3 sources and no source worsening by >.10 pp.\nThe smaller fit cannot increase total edits. Only then test the direction on general, accents and noise\nwith fixed W11 gates. The 3,103 check was already filtered for low stock disagreement; it is not blind.\nNever treat speaker labels as identities, retain a vector per group, or attribute variation to an\nindividual property. A shared context may include content as well as a channel. Greedy only, no deployment.\n",
+    "script": "34e1dcc5f6d810003188fc9693947d1ff0a2aaa61951847b09f5d9c83c44d3ce",
+    "implementation": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "checkpoint": {
+      "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+      "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+      "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+      "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+    },
+    "torch": "2.11.0+cu130",
+    "plan": {
+      "sources": {
+        "training": "1b7f2834b4b56f0eecaf276b3e66b9ca1d6c6471eaf218cfd4a8c7e13e885057",
+        "held": "d5af31e485a6f55fc038c2b4be37d1d349482517be4479e86156532841b4e500",
+        "expansion": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c"
+      },
+      "inputs": "b50499f706c3ff64aa67ab5c6b086f57ff9d5f4723f0deae1d1ac0048c6b022f",
+      "audit": "e14ea5727eba34f20444128336115de9cff9250a27a91b3e1980b38edbd2e71d",
+      "excluded_sessions_rows": 2686,
+      "fit": {
+        "100-paired": {
+          "pairs": {
+            "ami-ihm": 100,
+            "ami-sdm": 100,
+            "peoples": 100,
+            "voxpopuli": 100
+          },
+          "sessions": {
+            "ami-ihm": 6,
+            "ami-sdm": 3,
+            "peoples": 100,
+            "voxpopuli": 100
+          },
+          "milliseconds": 6513982,
+          "digest": "d85aa423cd82731adac86b84b9c08cd0c6dab3a524e625f97571edb294945e18"
+        },
+        "100-permuted": {
+          "pairs": {
+            "ami-ihm": 100,
+            "ami-sdm": 100,
+            "peoples": 100,
+            "voxpopuli": 100
+          },
+          "sessions": {
+            "ami-ihm": 6,
+            "ami-sdm": 3,
+            "peoples": 100,
+            "voxpopuli": 100
+          },
+          "milliseconds": 6513982,
+          "digest": "f1a67a2f71ce1084b7b46fa2bd7914833b8343e24debb78a90fa2e93d77d3682"
+        },
+        "200-paired": {
+          "pairs": {
+            "ami-ihm": 200,
+            "ami-sdm": 200,
+            "peoples": 200,
+            "voxpopuli": 200
+          },
+          "sessions": {
+            "ami-ihm": 6,
+            "ami-sdm": 3,
+            "peoples": 200,
+            "voxpopuli": 200
+          },
+          "milliseconds": 13185248,
+          "digest": "b8da29aefba7c3c30f9ae23b1b30dbab8791261df857a9ffac9b53ad4dc07706"
+        },
+        "200-permuted": {
+          "pairs": {
+            "ami-ihm": 200,
+            "ami-sdm": 200,
+            "peoples": 200,
+            "voxpopuli": 200
+          },
+          "sessions": {
+            "ami-ihm": 6,
+            "ami-sdm": 3,
+            "peoples": 200,
+            "voxpopuli": 200
+          },
+          "milliseconds": 13185248,
+          "digest": "e51cc8f8ab3bb7a3c39f82391ebbb47234b7363bc23a7a834ba4e4ee536bab86"
+        }
+      },
+      "held": {
+        "pairs": {
+          "ami-ihm": 221,
+          "ami-sdm": 416,
+          "peoples": 380,
+          "voxpopuli": 205
+        },
+        "sessions": {
+          "ami-ihm": 9,
+          "ami-sdm": 14,
+          "peoples": 124,
+          "voxpopuli": 184
+        },
+        "milliseconds": 21240151,
+        "digest": "06aa56d9be09c44dfa16b4ac1efd8d24a0e599798ca8b3df89f466024202d2c5"
+      },
+      "held_rows": 3103
+    },
+    "proof": {
+      "regression_error": 1.0436096431476471e-14,
+      "padding_error": 3.1086244689504383e-15,
+      "lengths": 6,
+      "kept": 9,
+      "rho_max": 0.9843147523590754,
+      "rho_min": 0.8790926846885302,
+      "whitening_error": 8.881784197001252e-16,
+      "eigen_error": 4.440892098500626e-16
+    },
+    "controls": [
+      1.9073486328125e-06,
+      1.9073486328125e-06,
+      3.814697265625e-06,
+      1.9073486328125e-06,
+      4.76837158203125e-07,
+      4.76837158203125e-07,
+      4.76837158203125e-07,
+      4.76837158203125e-07
+    ],
+    "frames": 348595,
+    "fits": {
+      "2-100-paired": {
+        "kept": 32,
+        "rho_max": 0.9956315143916551,
+        "rho_min": 0.4777165090022929,
+        "whitening_error": 1.2323303781775675e-14,
+        "eigen_error": 4.163336342344337e-16,
+        "sha256": "9fabb9063915a686b0be31014b945ddab1ab1a714e44fb966a750f778cdd4dc2",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.4636181147989312,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.4438458728403192
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.4885075369734782
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.5296067540834171
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.30519403328941713
+            }
+          }
+        }
+      },
+      "2-100-permuted": {
+        "kept": 32,
+        "rho_max": 0.9877904465272307,
+        "rho_min": 0.0226021231324891,
+        "whitening_error": 1.2130307009723521e-14,
+        "eigen_error": 7.424616477180734e-16,
+        "sha256": "28ef280beece55b52bbca61c6dc4ceb83b330336b1551aa7ec79a6d4ad0e2b20",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.6422190565268951,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.822715440501524
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.5802014026453376
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.6872833248973854
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.502411329295961
+            }
+          }
+        }
+      },
+      "2-200-paired": {
+        "kept": 32,
+        "rho_max": 0.995365735503828,
+        "rho_min": 0.4274910567921479,
+        "whitening_error": 6.275377946362684e-15,
+        "eigen_error": 4.440892098500626e-16,
+        "sha256": "a6c13176f9931167d4cbb9dae246a3ac2e2e99e17715fd61ded17cf2ba6ba584",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.46518071117081844,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.43308990919142976
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.5062054964959222
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.5196514767874914
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.29509428574783125
+            }
+          }
+        }
+      },
+      "2-200-permuted": {
+        "kept": 31,
+        "rho_max": 0.9884729321226657,
+        "rho_min": -0.0007224905526810428,
+        "whitening_error": 5.9539692894363125e-15,
+        "eigen_error": 4.163336342344337e-16,
+        "sha256": "39f8d90c5cb1d2323203f8d6cefd1ce5e7be2ccd81071ea980c315eeb9fd13aa",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.6502312416351843,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.8604496064950329
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.5824703866782021
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.6905508561355518
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.49527521823372717
+            }
+          }
+        }
+      },
+      "8-100-paired": {
+        "kept": 32,
+        "rho_max": 0.9946526465553122,
+        "rho_min": 0.16372876723083993,
+        "whitening_error": 6.439293542825908e-15,
+        "eigen_error": 3.7990444123892075e-16,
+        "sha256": "d7c775008b888ff33b77b09636e7a1175651c5efde212294550369ebca8ea80a",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.6558095090925866,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.7777548967886134
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.7865037325943276
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.5150519938975223
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.4034654589784806
+            }
+          }
+        }
+      },
+      "8-100-permuted": {
+        "kept": 32,
+        "rho_max": 0.9916269703009538,
+        "rho_min": 0.009738185468549865,
+        "whitening_error": 5.886077682970686e-15,
+        "eigen_error": 4.440892098500626e-16,
+        "sha256": "6bb2c50725e92b217caecee88c4bfdedeb13143e67da88a842d156d399445e1b",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.6771310117892457,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.789599409420407
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.7968942010331987
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.569016111300071
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.42020550562920445
+            }
+          }
+        }
+      },
+      "8-200-paired": {
+        "kept": 32,
+        "rho_max": 0.9944848823960896,
+        "rho_min": 0.13758637311624125,
+        "whitening_error": 1.2360808740546823e-14,
+        "eigen_error": 4.440892098500626e-16,
+        "sha256": "a941af06626ed47eece2029b6ad0bc51f584ba92594ec6c398a2e60a0915876c",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.6466419109268127,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.7658352714889264
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.7757363620362516
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.5108562988567157
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.3946957867232818
+            }
+          }
+        }
+      },
+      "8-200-permuted": {
+        "kept": 32,
+        "rho_max": 0.9921219868496317,
+        "rho_min": 0.004058222194339331,
+        "whitening_error": 1.3234422357245288e-14,
+        "eigen_error": 7.528699885739343e-16,
+        "sha256": "06b7083c1bf3085322105d5db38fa4f97e19c3a8ddc94d3ea6280a55c3217c7a",
+        "bytes": 266456,
+        "prediction": {
+          "relative_squared_error": 0.6717346519749207,
+          "sources": {
+            "ami-ihm": {
+              "pairs": 221,
+              "relative_squared_error": 0.7881611959222873
+            },
+            "ami-sdm": {
+              "pairs": 416,
+              "relative_squared_error": 0.7879820372615037
+            },
+            "peoples": {
+              "pairs": 380,
+              "relative_squared_error": 0.5643081110193943
+            },
+            "voxpopuli": {
+              "pairs": 205,
+              "relative_squared_error": 0.4171801800705854
+            }
+          }
+        }
+      }
+    },
+    "output": "ba8517f6b3da0cce67b7408975822aab241a9cb8dee848d2c9e309ccb8d167bd"
+  },
+  "receipt": "c1d2cd1a54523eb840f7852eb9bb3425f828746ff6839f51210e23615b8f7de1",
+  "archive": "e92ea86288e4694cba96b5c96f27df80059ad813c0bac5cbd43a367ec85cd37d",
+  "previous": "145b3f076ef40037a9912e95278c6a8f706bc390526b4b56b9430882f606bcda",
+  "identical": 3103,
+  "sessions": 855,
+  "arms": {
+    "stock": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4511,
+        "perfect": 1460
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 183,
+          "perfect": 312,
+          "improved": 0,
+          "worse": 0,
+          "changed": 0,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 509,
+          "perfect": 514,
+          "improved": 0,
+          "worse": 0,
+          "changed": 0,
+          "spans": 0
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3050,
+          "perfect": 60,
+          "improved": 0,
+          "worse": 0,
+          "changed": 0,
+          "spans": 0
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 769,
+          "perfect": 574,
+          "improved": 0,
+          "worse": 0,
+          "changed": 0,
+          "spans": 0
+        }
+      },
+      "session_delta95": [
+        0.0,
+        0.0
+      ]
+    },
+    "2-100-paired": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4558,
+        "perfect": 1457,
+        "improved": 152,
+        "worse": 166,
+        "changed": 712,
+        "spans": 48
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 185,
+          "perfect": 313,
+          "improved": 16,
+          "worse": 15,
+          "changed": 74,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 516,
+          "perfect": 511,
+          "improved": 37,
+          "worse": 39,
+          "changed": 153,
+          "spans": 4
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3077,
+          "perfect": 64,
+          "improved": 89,
+          "worse": 92,
+          "changed": 393,
+          "spans": 42
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 780,
+          "perfect": 569,
+          "improved": 10,
+          "worse": 20,
+          "changed": 92,
+          "spans": 2
+        }
+      },
+      "session_delta95": [
+        -8.0,
+        109.0
+      ]
+    },
+    "2-100-permuted": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4524,
+        "perfect": 1459,
+        "improved": 136,
+        "worse": 129,
+        "changed": 594,
+        "spans": 30
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 183,
+          "perfect": 314,
+          "improved": 9,
+          "worse": 6,
+          "changed": 39,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 512,
+          "perfect": 514,
+          "improved": 29,
+          "worse": 30,
+          "changed": 124,
+          "spans": 2
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3040,
+          "perfect": 65,
+          "improved": 90,
+          "worse": 68,
+          "changed": 349,
+          "spans": 26
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 789,
+          "perfect": 566,
+          "improved": 8,
+          "worse": 25,
+          "changed": 82,
+          "spans": 2
+        }
+      },
+      "session_delta95": [
+        -37.0,
+        68.0
+      ]
+    },
+    "2-200-paired": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4566,
+        "perfect": 1454,
+        "improved": 150,
+        "worse": 171,
+        "changed": 706,
+        "spans": 47
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 189,
+          "perfect": 309,
+          "improved": 15,
+          "worse": 17,
+          "changed": 76,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 516,
+          "perfect": 512,
+          "improved": 35,
+          "worse": 38,
+          "changed": 144,
+          "spans": 4
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3083,
+          "perfect": 63,
+          "improved": 90,
+          "worse": 98,
+          "changed": 396,
+          "spans": 42
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 778,
+          "perfect": 570,
+          "improved": 10,
+          "worse": 18,
+          "changed": 90,
+          "spans": 1
+        }
+      },
+      "session_delta95": [
+        -1.0,
+        117.0
+      ]
+    },
+    "2-200-permuted": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4540,
+        "perfect": 1450,
+        "improved": 123,
+        "worse": 132,
+        "changed": 566,
+        "spans": 33
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 187,
+          "perfect": 310,
+          "improved": 7,
+          "worse": 8,
+          "changed": 37,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 517,
+          "perfect": 511,
+          "improved": 26,
+          "worse": 33,
+          "changed": 113,
+          "spans": 3
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3049,
+          "perfect": 64,
+          "improved": 83,
+          "worse": 68,
+          "changed": 337,
+          "spans": 28
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 787,
+          "perfect": 565,
+          "improved": 7,
+          "worse": 23,
+          "changed": 79,
+          "spans": 2
+        }
+      },
+      "session_delta95": [
+        -15.0,
+        77.0
+      ]
+    },
+    "8-100-paired": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4542,
+        "perfect": 1457,
+        "improved": 107,
+        "worse": 128,
+        "changed": 684,
+        "spans": 19
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 186,
+          "perfect": 305,
+          "improved": 6,
+          "worse": 11,
+          "changed": 51,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 521,
+          "perfect": 514,
+          "improved": 16,
+          "worse": 23,
+          "changed": 119,
+          "spans": 1
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3064,
+          "perfect": 62,
+          "improved": 57,
+          "worse": 65,
+          "changed": 371,
+          "spans": 14
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 771,
+          "perfect": 576,
+          "improved": 28,
+          "worse": 29,
+          "changed": 143,
+          "spans": 4
+        }
+      },
+      "session_delta95": [
+        -6.0,
+        67.0
+      ]
+    },
+    "8-100-permuted": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4561,
+        "perfect": 1461,
+        "improved": 110,
+        "worse": 145,
+        "changed": 681,
+        "spans": 19
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 187,
+          "perfect": 306,
+          "improved": 5,
+          "worse": 10,
+          "changed": 56,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 523,
+          "perfect": 515,
+          "improved": 19,
+          "worse": 28,
+          "changed": 117,
+          "spans": 1
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3087,
+          "perfect": 62,
+          "improved": 52,
+          "worse": 80,
+          "changed": 367,
+          "spans": 15
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 764,
+          "perfect": 578,
+          "improved": 34,
+          "worse": 27,
+          "changed": 141,
+          "spans": 3
+        }
+      },
+      "session_delta95": [
+        13.0,
+        87.0
+      ]
+    },
+    "8-200-paired": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4539,
+        "perfect": 1457,
+        "improved": 109,
+        "worse": 129,
+        "changed": 698,
+        "spans": 20
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 185,
+          "perfect": 306,
+          "improved": 6,
+          "worse": 10,
+          "changed": 52,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 520,
+          "perfect": 513,
+          "improved": 18,
+          "worse": 25,
+          "changed": 121,
+          "spans": 1
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3063,
+          "perfect": 62,
+          "improved": 56,
+          "worse": 64,
+          "changed": 374,
+          "spans": 15
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 771,
+          "perfect": 576,
+          "improved": 29,
+          "worse": 30,
+          "changed": 151,
+          "spans": 4
+        }
+      },
+      "session_delta95": [
+        -9.0,
+        63.0
+      ]
+    },
+    "8-200-permuted": {
+      "total": {
+        "clips": 3103,
+        "words": 76149,
+        "errors": 4544,
+        "perfect": 1462,
+        "improved": 113,
+        "worse": 137,
+        "changed": 680,
+        "spans": 19
+      },
+      "by_source": {
+        "ami-ihm": {
+          "clips": 447,
+          "words": 6828,
+          "errors": 185,
+          "perfect": 307,
+          "improved": 5,
+          "worse": 9,
+          "changed": 50,
+          "spans": 0
+        },
+        "ami-sdm": {
+          "clips": 842,
+          "words": 11612,
+          "errors": 516,
+          "perfect": 515,
+          "improved": 20,
+          "worse": 25,
+          "changed": 123,
+          "spans": 1
+        },
+        "peoples": {
+          "clips": 838,
+          "words": 34110,
+          "errors": 3082,
+          "perfect": 62,
+          "improved": 51,
+          "worse": 76,
+          "changed": 364,
+          "spans": 15
+        },
+        "voxpopuli": {
+          "clips": 976,
+          "words": 23599,
+          "errors": 761,
+          "perfect": 578,
+          "improved": 37,
+          "worse": 27,
+          "changed": 143,
+          "spans": 3
+        }
+      },
+      "session_delta95": [
+        -2.0,
+        66.0
+      ]
+    }
+  },
+  "checks": {
+    "2-200-paired": {
+      "geometric": true,
+      "pooled": false,
+      "beats_permutation": false,
+      "consistent": false,
+      "small": false
+    },
+    "8-200-paired": {
+      "geometric": false,
+      "pooled": false,
+      "beats_permutation": true,
+      "consistent": false,
+      "small": false
+    }
+  },
+  "qualified": [],
+  "scope": "Existing permitted training speech only. This check is selected for low initial stock disagreement. Speaker and recording groups do not cross the analysis split. The comparison uses metadata to pair training and measurement examples, never to choose recognition outputs. The shared directions can capture content, recording setup or other persistent factors, not necessarily noise. Session intervals are descriptive.",
+  "decision": "Reject. At depth 2 the larger matched fit lowered relative partner prediction squared error by 28.5% versus permutation, but subtracting the estimate added 55 recognition errors. Both depths increased errors at both sizes. No December or independent qualification testing followed."
+}

@@ -4403,3 +4403,20 @@ Allowing any known spelling gained 21 with the same risk. Preserving
 every letter prevented that error but gained only one correct parse.
 The minimum was 25. General macro U-WER was 5.4614% for the fixed
 rule and on other clusters. Neither reached the 0.10-point margin.
+
+## AgentBench W11: estimating shared recording conditions — 2026-12-21
+
+**A better estimate of shared sound made recognition worse.** The
+[paired study](../benchmarks/results/20261221-agentbench-w11-session-space.json)
+matched different utterances from the same recording session and,
+where available, the same speaker. The control changed partners
+across sessions within each source. Neither used a second recording
+during recognition.
+
+The larger fit used 800 pairs. On 1,222 other pairs, it reduced
+the squared error in predicting the partner's early features by
+28.5% against the shuffled control. Subtracting half the estimate
+increased word errors from 4,511 to 4,566 on 3,103 training checks.
+The smaller fit and both later-layer fits also increased errors.
+Shared features can include spoken content. No model advanced to
+the general screen.
