@@ -1,0 +1,425 @@
+{
+  "plan": {
+    "arms": [
+      "stock",
+      "whole",
+      "common",
+      "shape"
+    ],
+    "inputs": [
+      "estimate",
+      "observed"
+    ],
+    "method": "W11 observational decomposition, no training or selection. Does preserving the room spectral\nshape avoid the loss from estimating headset order? A correction C = Z - X to the 80 log-mel\nvalues at one instant decomposes into the constant mean m = mean(C) across those bands (common)\nand C-m (shape). The latter sums to zero within the frame. Use full-precision subtraction and\naveraging, cast each result once to float32 before taking temporal differences. No clamping,\nnormalization, scale choice, time windows, boundary selection or mixing inferred and true orders.\nThe two partial corrections need not preserve any histogram. The common correction keeps all\nbetween-band log-power contrasts; shape keeps frame mean. Neither is total acoustic power in watts.\n\nFirst use only the room recordings and the already locked room-only rank-2798 permutations.\nThe learned full correction failed; it is a negative control, never a teacher. Run a separate\nprivileged observation later with the original aligned headset order and the original unknown-lag\nidentity. Score only after both lock. Require identical baseline inputs, full-correction inputs,\ntoken paths and raw outputs, all 1768 rows, and every energy identity. No training, private or test\ndata, headset supplied to single-channel prediction, qualification or general-screen authorization.\nThe provider word discrepancies and complete readings are comparisons within one AMI component.\n\nPrimary diagnostic: call the shape change responsible for most of the learner loss here only if\nshape alone adds at least 3/4 of the full excess and common alone adds at most 1/4, with higher cost\nfor shape than common in at least 4/6 meetings. Report interaction in edit counts. Call the common\ncomponent useful enough for a new single-channel hypothesis only if its learned version cuts room\nedits >=5%, improves >=4 meetings, does not reduce complete readings or increase deletions, AND the\nexact common version cuts >=15%, beats the prior 2003 suppression edits, increases complete readings\nand improves >=4 meetings. No substitution by another component. The threshold does not promote a fit.\n",
+    "previous": {
+      "band-order/inference.json": "467512c50d90fbc5572f8ebdea18b4ff147cd8f4930971e58eb51baf7e69acb8",
+      "band-order/report.json": "8dc0081aa53a0c90985c6f2c24cdc24e8b05fd04af6bb2887a0b46341d35d59c",
+      "band-order/signals.jsonl": "e3a7574184080706c582e26142f172b81cb074b8fac89e1038867e90b45ae875",
+      "order-estimator/20261221/distance.json": "aef44e1201b9d568f57af87e8ae94df1cf4d17705f200422a7d0ee7873e52cb4",
+      "order-estimator/20261221/paired.json": "fe90b12d49c87aeb642a1532c3bf8f36a4d9ade2fe2105ee2c9536e859668404",
+      "order-estimator/20261221/room.json": "177d88bdd8b10e36f29417566fe0330c9a3a87525b4b295f75a47f99639738bd",
+      "order-estimator/room.jsonl": "b0eebd445256acc01418de13731a9352b26860d08756c935dde5c9255d2ec5a8",
+      "tools/blindrank_features.py": "9c37464589877d17fbbb6674fdb63af9ecea45d9db847121f05bcc9ad54f8a97",
+      "tools/blindrank_score.py": "c9de6f8a22ac1ee94fb1b5e6513790ea5877e4eaa00925670a01f407a583eda5",
+      "tools/rankband_cuda.py": "18e6c7974b61fdafb0eb9ec56b1390fa9237791e8b57cd5a458d43d15009d1e2"
+    },
+    "scripts": {
+      "power-parts.sh": "c6653dd935fbd1df48f723b0eb22f3b32006b87608ed7ae68fa59a66c0d6f645",
+      "power_forward.py": "39577c5c48571d4091f33247714221dc79343a947a1932111e1b555c376659a2",
+      "power_parts.py": "64e5507c05fbf21be318f54cc557e6280b60c32d4a0c3e45e425aeb09bbe1497",
+      "power_score.py": "98f664bc0bc5606987cd11df3caeeee20dc26ba0e40c2f62fe14d947c01e6050"
+    }
+  },
+  "estimate": {
+    "features": {
+      "common": "8b1e09af996640b00006825610f9410a5e0d5886dd5182ef0ae12e0feae9184f",
+      "shape": "54212047efa9d8df3bcac6348a7a4815fd8bb14f112a734a5e3a2fe15715d27e",
+      "stock": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b",
+      "whole": "090ab6009f4eb8b037a823ddb90e23496cfebb75cf28ced5d1ebb14d3c1bb963"
+    },
+    "gpu_peak": 2351783936,
+    "output": "da45ee5793dcfdc14edd266f02a4712a9c17ce54014bb782f13152b0d9a7667f",
+    "plan": "5c4ef6cec69f4d0518d5f50fee8687ba5dd560f6e0623878ec7b03a9e4569bde",
+    "role": "estimate",
+    "stats": {
+      "batches": 177,
+      "cells": 75365440,
+      "common": 212205.47397041204,
+      "common_edges": 53386.86849674303,
+      "max_difference": 4.440892098500626e-16,
+      "rows": 1768,
+      "shape": 647724.7670757981,
+      "shape_edges": 702106.1913532184,
+      "whole": 859930.2410462109,
+      "whole_edges": 755493.0598499618
+    },
+    "tests": {
+      "cells": 715520,
+      "common": 64411.007568359375,
+      "common_edges": 125772.75249023437,
+      "max_difference": 2.220446049250313e-16,
+      "rows": 20,
+      "shape": 250989.27758789062,
+      "shape_edges": 501674.3451660156,
+      "whole": 315400.28515625,
+      "whole_edges": 627447.09765625
+    },
+    "tokens": {
+      "common": "9284d878f44bfe590985dc77884e98a4d1a86a5c2f25bd6f6497287e6530da48",
+      "shape": "9de280d3cda5b8e2f1cf880f33d826969da8bee5d4547cb10fcaaee7e3ac0517",
+      "stock": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab",
+      "whole": "e45e8f9adc1ad448d4beb71e17dff048cac0ab39d69bf7d762a5d1441c4ee083"
+    }
+  },
+  "observed": {
+    "features": {
+      "common": "147faa7cdf2dfa25c904a329dd986ac4a11f20d128d452428790da954f93e6bf",
+      "shape": "a5bd56183240c47935e2a8a5420a0ecfd6df69f1a90801718c1ba9e03194ab67",
+      "stock": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b",
+      "whole": "e1a159b7c8878a5bbc7a578dfbfd40bfcdd4fc5422421cee4caa5d8119b95261"
+    },
+    "gpu_peak": 2351783936,
+    "output": "50df4d0021ee9b15ac05440f7d3b755235f0efefdeaa222a9aa47dc335f18a7e",
+    "plan": "5c4ef6cec69f4d0518d5f50fee8687ba5dd560f6e0623878ec7b03a9e4569bde",
+    "role": "observed",
+    "stats": {
+      "batches": 177,
+      "cells": 75365440,
+      "common": 412824.8213542445,
+      "common_edges": 132140.48097435315,
+      "max_difference": 4.440892098500626e-16,
+      "rows": 1768,
+      "shape": 963666.9625941609,
+      "shape_edges": 1047072.2174032042,
+      "whole": 1376491.783948405,
+      "whole_edges": 1179212.6983775566
+    },
+    "tests": {
+      "cells": 715520,
+      "common": 64411.007568359375,
+      "common_edges": 125772.75249023437,
+      "max_difference": 2.220446049250313e-16,
+      "rows": 20,
+      "shape": 250989.27758789062,
+      "shape_edges": 501674.3451660156,
+      "whole": 315400.28515625,
+      "whole_edges": 627447.09765625
+    },
+    "tokens": {
+      "common": "69c61aee371213f6a3ae4e23a85d28d1e616fc139b016d504a21ac2faa72359e",
+      "shape": "288993f8171a7783c6b100ace8081f47a99b99bdc49ea7f4855dddf99b5b1f83",
+      "stock": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab",
+      "whole": "d4bd9b05aa5943cf1c5134a1534baa12c6fffa61f6949059eec04ce1e7ce821b"
+    }
+  },
+  "report": {
+    "causal_checks": {
+      "common": true,
+      "meetings": true,
+      "shape": true
+    },
+    "common_checks": {
+      "complete": false,
+      "deletions": false,
+      "meetings": false,
+      "observed": false,
+      "observed_meetings": false,
+      "prior": false,
+      "retained": false,
+      "room": false
+    },
+    "components": 1,
+    "controls_matched": 7072,
+    "detail": {
+      "estimate": {
+        "interaction": 71,
+        "meeting_sha": "8180050bd32bfc03ebc92417024210c045eac8da2d1f3d5f59cfc45edca48e79",
+        "scores": {
+          "common": {
+            "delta_by_meeting": [
+              37,
+              41,
+              21,
+              35,
+              10,
+              27
+            ],
+            "fewer": 0,
+            "more": 6,
+            "rate": 9.339069519530952,
+            "resampled_change": [
+              118.0,
+              218.0
+            ],
+            "total": {
+              "added": 334,
+              "better": 138,
+              "changed": 656,
+              "complete": 788,
+              "deletions": 977,
+              "edits": 2453,
+              "insertions": 375,
+              "lost": 76,
+              "restored": 48,
+              "rows": 1768,
+              "saved": 163,
+              "substitutions": 1101,
+              "words": 26266,
+              "worse": 257
+            }
+          },
+          "shape": {
+            "delta_by_meeting": [
+              734,
+              840,
+              526,
+              612,
+              540,
+              413
+            ],
+            "fewer": 0,
+            "more": 6,
+            "rate": 22.641437599939085,
+            "resampled_change": [
+              3030.0,
+              4372.0
+            ],
+            "total": {
+              "added": 3780,
+              "better": 80,
+              "changed": 1492,
+              "complete": 314,
+              "deletions": 2494,
+              "edits": 5947,
+              "insertions": 661,
+              "lost": 526,
+              "restored": 24,
+              "rows": 1768,
+              "saved": 115,
+              "substitutions": 2792,
+              "words": 26266,
+              "worse": 1195
+            }
+          },
+          "stock": {
+            "delta_by_meeting": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fewer": 0,
+            "more": 0,
+            "rate": 8.688037767456027,
+            "resampled_change": [
+              0.0,
+              0.0
+            ],
+            "total": {
+              "added": 0,
+              "better": 0,
+              "changed": 0,
+              "complete": 816,
+              "deletions": 908,
+              "edits": 2282,
+              "insertions": 369,
+              "lost": 0,
+              "restored": 0,
+              "rows": 1768,
+              "saved": 0,
+              "substitutions": 1005,
+              "words": 26266,
+              "worse": 0
+            }
+          },
+          "whole": {
+            "delta_by_meeting": [
+              790,
+              939,
+              601,
+              626,
+              505,
+              446
+            ],
+            "fewer": 0,
+            "more": 6,
+            "rate": 23.562780781238104,
+            "resampled_change": [
+              3154.0,
+              4738.0
+            ],
+            "total": {
+              "added": 4027,
+              "better": 86,
+              "changed": 1518,
+              "complete": 304,
+              "deletions": 2647,
+              "edits": 6189,
+              "insertions": 734,
+              "lost": 539,
+              "restored": 27,
+              "rows": 1768,
+              "saved": 120,
+              "substitutions": 2808,
+              "words": 26266,
+              "worse": 1220
+            }
+          }
+        }
+      },
+      "observed": {
+        "interaction": -539,
+        "meeting_sha": "530dbc4e353d475cef342f702ea440d3e15a8c3a27c5a903048ec7b389a38678",
+        "scores": {
+          "common": {
+            "delta_by_meeting": [
+              64,
+              100,
+              29,
+              13,
+              19,
+              25
+            ],
+            "fewer": 0,
+            "more": 6,
+            "rate": 9.639838574583111,
+            "resampled_change": [
+              120.0,
+              411.625
+            ],
+            "total": {
+              "added": 482,
+              "better": 173,
+              "changed": 734,
+              "complete": 794,
+              "deletions": 1064,
+              "edits": 2532,
+              "insertions": 349,
+              "lost": 88,
+              "restored": 66,
+              "rows": 1768,
+              "saved": 232,
+              "substitutions": 1119,
+              "words": 26266,
+              "worse": 281
+            }
+          },
+          "shape": {
+            "delta_by_meeting": [
+              -117,
+              -137,
+              -29,
+              -59,
+              -46,
+              -26
+            ],
+            "fewer": 6,
+            "more": 0,
+            "rate": 7.111855630853575,
+            "resampled_change": [
+              -626.0,
+              -219.0
+            ],
+            "total": {
+              "added": 333,
+              "better": 430,
+              "changed": 995,
+              "complete": 882,
+              "deletions": 627,
+              "edits": 1868,
+              "insertions": 418,
+              "lost": 121,
+              "restored": 187,
+              "rows": 1768,
+              "saved": 747,
+              "substitutions": 823,
+              "words": 26266,
+              "worse": 249
+            }
+          },
+          "stock": {
+            "delta_by_meeting": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "fewer": 0,
+            "more": 0,
+            "rate": 8.688037767456027,
+            "resampled_change": [
+              0.0,
+              0.0
+            ],
+            "total": {
+              "added": 0,
+              "better": 0,
+              "changed": 0,
+              "complete": 816,
+              "deletions": 908,
+              "edits": 2282,
+              "insertions": 369,
+              "lost": 0,
+              "restored": 0,
+              "rows": 1768,
+              "saved": 0,
+              "substitutions": 1005,
+              "words": 26266,
+              "worse": 0
+            }
+          },
+          "whole": {
+            "delta_by_meeting": [
+              -205,
+              -240,
+              -40,
+              -114,
+              -64,
+              -40
+            ],
+            "fewer": 6,
+            "more": 0,
+            "rate": 6.011573897814666,
+            "resampled_change": [
+              -1100.0,
+              -338.0
+            ],
+            "total": {
+              "added": 233,
+              "better": 475,
+              "changed": 944,
+              "complete": 970,
+              "deletions": 514,
+              "edits": 1579,
+              "insertions": 350,
+              "lost": 87,
+              "restored": 241,
+              "rows": 1768,
+              "saved": 936,
+              "substitutions": 715,
+              "words": 26266,
+              "worse": 175
+            }
+          }
+        }
+      }
+    },
+    "estimate": "b02528ae36df8ea07f6b3a1a2bce27857cf6e6a33e668f02426e1bff7e3c7c5f",
+    "groups": 6,
+    "investigate_common": false,
+    "observed": "ec9d2fac86528b5cabe3c6903b93e8261e2114eec391862557fae761a9ab1fd6",
+    "resamples": 46656,
+    "script": "98f664bc0bc5606987cd11df3caeeee20dc26ba0e40c2f62fe14d947c01e6050",
+    "shape_loss": true
+  },
+  "report_sha256": "74c794d19afe3105b8b1a5a09ddc20abbd3af83bcc869f51f2de0a0b4f369d15",
+  "sources": {
+    "measured": "67a584674d09b2970f44127e502c96944dc520344c843ff63a4103ff30fe2fb8",
+    "estimate": "62b290041edf880cc72133fffbfeff4475c74c9de9a9194ca30d8896e916098b"
+  },
+  "decision": "The zero-mean change in frequency pattern alone incurred 3665 of the full 3907 excess edits with estimated order. With the measured order that component saved 414 edits. A change common to all bands added edits in every meeting with both guides. No common-only follow-on. Partial effects do not add: full minus additive changes were +71 and -539 edits respectively. No new fits, qualification or single-microphone gain."
+}

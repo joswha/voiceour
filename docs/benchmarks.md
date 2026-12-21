@@ -7098,3 +7098,26 @@ choice for each recording raised both limits to 400.
 With branch identities, 2,560 rules reached 397 values within
 352 edits, gained in at least two speaker groups and lost in none.
 Counting those rules used the answers. No rule was selected.
+
+## AgentBench W11: separating level and frequency changes — 2026-12-21
+
+**Changing the frequency pattern alone accounted for most of
+the loss with [estimated order](#agentbench-w11-estimating-the-order-from-one-microphone--2026-12-21).**
+The [comparison](../benchmarks/results/20261221-agentbench-w11-power-components.json)
+split each 10 ms change into the mean change across 80 bands
+and the differences from that mean. The first part preserved
+the differences between bands. The second preserved the frame's
+mean log level.
+
+| Change to the room recording | Edits with estimated order | Edits with measured headset order |
+|---|---:|---:|
+| None | 2,282 | 2,282 |
+| Change all bands equally | 2,453 | 2,532 |
+| Change only the frequency pattern | 5,947 | 1,868 |
+| Apply both parts | 6,189 | 1,579 |
+
+The frequency change alone added 3,665 edits with one microphone
+but saved 414 with two. The two parts did not act independently.
+With headset timing, applying both saved 539 more edits than
+the sum of their separate effects. Changing all bands equally
+increased discrepancies in all six meetings with either guide.
