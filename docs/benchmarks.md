@@ -7715,3 +7715,24 @@ The longer aligned version gained five values and lost 15.
 The paired 95% interval across speakers was three to 17 fewer
 values. All three selections on other speakers retained the
 original recording. No further evaluation followed.
+
+## AgentBench W11: limits of counting vowel sounds — 2026-12-21
+
+**Even with the answers, choosing by vowel count could gain
+only four developer values.** The [calculation](../benchmarks/results/20261221-agentbench-w11-vowel-limit.json)
+kept the highest-ranked alternative for each different count
+in a region. It allowed one change per request, no lost value
+and at most 352 word edits across the 91 recordings.
+
+| Available changes | Choices | Maximum gains over 393 values |
+|---|---:|---:|
+| Highest score per different vowel count | 741 | 4 |
+| Any different vowel count | 1,316 | 6 |
+| Highest score per different vowel sequence | 1,845 | 9 |
+| All original alternatives | 5,889 | 14 |
+
+Only two of the four possible gains were missing from the
+[pronunciation control](#agentbench-w11-gaps-between-pronunciation-labels--2026-12-21).
+The count test required eight gains, including four beyond that
+control. No detector was trained. The counts come from dictionary
+pronunciations, not measured syllables.
