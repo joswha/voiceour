@@ -1,0 +1,1331 @@
+{
+  "plan": {
+    "bench_files": {
+      "pyproject.toml": "07cbe61ddcfd3f1bc7e430bf11d23972421fd4c6126b5ec0274727fca2c803b5",
+      "uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+    },
+    "branch_pause": {
+      "choices.dat": "24bb37eff373abe36eaf5c300316c74f53861929bd7c35650ddbd441199e47c8",
+      "locked.json": "958de6b3e9a66d00ebf00ddc26f498aeb44c3d51b182af552f5633c294647839",
+      "plan.json": "ca8db36b208f514b97139580f93917aa3955ab269076fc0b47033a821484fd9e",
+      "report.json": "74120d99c3c84790656a36dffcf4e9073c3a71b1492ce16f7280104ed44840b5"
+    },
+    "controls": [
+      "original",
+      "majority",
+      "unanimous",
+      "plus_uniform",
+      "uniform_only",
+      "supported"
+    ],
+    "current_exclusion_digest_only": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+    "device": "CPU",
+    "fixed_partition_order": [
+      "original",
+      "conv",
+      "attention",
+      "ffn",
+      "uniform"
+    ],
+    "loaded_local_modules": {
+      ".build/agentbench/w11/tools/ablation_pause.py": "984a824623b1e22569f4f76f9af50c25b8ee17b7ea838a0c9d1c6d7c94a29c1e",
+      ".build/agentbench/w11/tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      ".build/agentbench/w11/tools/eventbypass_measure.py": "b42f106159facee74a00342bac6e24c9e6d3dbc4d19941d7e7a6d8ded4a2a183",
+      ".build/agentbench/w11/tools/eventbypass_plan.py": "8f4c62af37b79cf3f112558374ff4558e81aa285ab6d80454faf9ab58edc025f",
+      ".build/agentbench/w11/tools/midpass.py": "d5b10e76acc37d99300bcbec5595309c63ad5610930d6539187a9c3b6047d64c",
+      ".build/agentbench/w11/tools/natural.py": "c4f924c1f07fe0117e86011899b1a9ec9f1757275e344763275d74190d0a8365",
+      ".build/agentbench/w11/tools/open_score.py": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7",
+      ".build/agentbench/w11/tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      "bench/agentbench/agent_requests.py": "cd0ff1f0e1de8266607e4c5caf1f7679ef10f5d35e63c3fcc757411dd1347e9f",
+      "bench/agentbench/analyze.py": "4c3733a9dc7267e0a63f7a00ac569024b6fa276258d9fe9dda3a0c1b1aaee8b6",
+      "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "bench/agentbench/challenger.py": "4cc0fc0b6612f510fe0be02ce873d01ba0839d2217ee89533ae68323f9d4ab99",
+      "bench/agentbench/common.py": "f6c6491830fbf0174dedcc8ef04f4afcbb750e181c6d9ac361364b2768a12d38",
+      "bench/agentbench/fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "bench/agentbench/fresh.py": "2b0b59e66c2ac05e845e5c883d12ce47de353575835580f14f77f245f1454aff",
+      "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/native.py": "768e47f4b722fc3bb98e37314ac21a7810778911ac55db40decdf0084628b91b",
+      "bench/agentbench/orthography.py": "2e4b12c14cae0400fc68315f46ae8b75d92a134b084ccca183f1d7902bd78ed0",
+      "bench/agentbench/phones.py": "6acc98ae87cc50155c5efb912d5f28aa6a3784c9df9397678ca3fe86105cf376",
+      "bench/agentbench/regression.py": "dd026a36d1ff1a578b2e1481a07c68d6a5e0d02131074fa2bc05133807525ba9",
+      "bench/agentbench/render.py": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+      "bench/agentbench/rescore.py": "f5afbb9fe271a38bed3ca7b1c267c753a5d69055e3d9b5e60350deb2302044c3",
+      "bench/agentbench/reserve.py": "e5b4fadeda9d902697363a0a69d46793673220fcdfcb77002e89aaa8724ccab7",
+      "bench/agentbench/score.py": "cde4a66722984c38c9de323a44d3104752483403fee443e9fa6b072fa984876b",
+      "bench/agentbench/search.py": "3c48a9ae7c35acdcc647afbc9d9213c5e5af7a9149f66dff29c164b6ee83e3df",
+      "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "bench/agentbench/structured.py": "bfa0988c41eabb2ac7fae6332beb98e54a57cf4237551f1e4489749d7e187b6b",
+      "bench/agentbench/tech.py": "1ad326fa2d87e6ac57a8c337e3109dce8be68fcf645762fc8f2258bca56b644e",
+      "bench/agentbench/train.py": "54cacf3935c18beab8046fc32039c037126e6632c4136006f5c47b72c94c70e8",
+      "bench/agentbench/transfer.py": "05167e1750fa074b7f0c209f67fc0495909fd7e0bd83aa33b38e95473ea3eddd",
+      "bench/agentbench/upper.py": "02777b4e05e8a703f39de12c8d15a4808b02c98bd52082685e38e9c8979a18fa",
+      "bench/agentbench/vcb.py": "a430f8cafb722905c03078275968a991780124b2c293cc5dcf0bbbee9106919d",
+      "bench/agentbench/vcb_board.py": "7a6c8c753616300df027bef41cc7f8aac59db5abcedf184a2b4dea41545b58c4",
+      "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "bench/agentbench/wave1.py": "5db63edf48f4f7670688cca27e6c587fd24dcc8067cdbd511428589807bd6773",
+      "bench/agentbench/wave1_score.py": "941e2f09d99d4e9850573a4e268ae26626b1becc9d95570bea9a9eaee41ebfb4",
+      "bench/agentbench/wave2.py": "086e89209e5c4ceb0eba27bf5a0e03fc774c290d2ece1abb50c7b1e107887af3",
+      "bench/agentbench/wave6.py": "cdc7209b889204101bc4c906f3649d54d4e6e512946583a80384916f419b556f",
+      "bench/agentbench/wave7.py": "43ff79dde7be1944357e589fe2c781e5fa4311e8d18edf40eef0178e0f6138fc",
+      "bench/agentbench/wave8.py": "fa878a63e933f7f0aa615b693ee06333b4a7d5bbfbb8f54c386d3cd51779629a",
+      "bench/src/voiceour_bench/__init__.py": "4e79ae07b482c33bab6b95f0c31982e68eb99e1fca85a14fea42bcd45cff9aa8",
+      "bench/src/voiceour_bench/datasets_prep.py": "a43471bcbb5fbac1f94bac860037b2deacd0aa285e2e9b2b9d2aabee46963b6c",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+      "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36"
+    },
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "method": "W11 BranchClasses. Open developer capacity only; no recognizer, rule selection,\ntraining, new speech, timing, promotion, qualification or generalization. CPU, one\nprocess, one thread per numerical library, no network. Lock this protocol, versions,\nscripts and controls before computing outcomes. Deny every JSONL until the complete\npre-score commitments have been sealed. Then allow only the pinned developer release.\nNever print or retain a row, target, transcription, rule or assignment; only hashes\nand aggregates. Stop on any discrepancy; immutable run directories, fresh names only.\n\nRecreate the exact ablation_pause six-arm output, calendar, counts and commitments\nfrom all 455 upperparts paths and 546 source lattices. Keep all other intervals fixed\nat original. Only 233 raw token majorities different from original and supported by\nits CTC interval may change. One Boolean per observed equality class over the entire\ncorpus, no identifiers, token content, score, normalization, speaker or position.\nFine class: exact support mask (conv=1,attention=2,ffn=4); dissent absent, original\nor third; uniform equal to original, majority, same third if it exists, else another.\nCoarse: replace mask with its population, keep equality categories unchanged.\nUncoupled reference-only control: separate bit for every occurrence. Enumerate all\n1120 recording subsets. Do not select or persist any rule. Reproduce earlier original\nand all fixed controls plus uncoupled union, whole-recording and budget bounds.\n\nOnly after locking every recording projection and both partitions, evaluate complete\nspliced token sequences with the pinned detokenizer, vcb_score.recovered on all 440\nvalues, vcb_score.word_errors against acoustic (11072 reference words). Complete = all\nvalues in that recording, NOT zero edits; count both separately. Report individual\nunion, independent whole-utterance ceilings and actual coupled capacities. Paired\nvalue gains/losses and complete gains/losses are relative to the unchanged 393, 54,\n348. Fold = rank of SHA256('tech-spelling-v1:'+speaker) modulo 3, 26 speakers. Fold\ncondition = at least two strictly positive net value changes and none negative.\nCount assignments (not unique readings), and exact feasible extrema for >=399 values,\n<=348 edits, >=54 complete; legacy >=397, <=352; also legacy with >=54 complete.\nReport separately with and without the fold condition. Empty extrema are null. No\nsecond use of the bounds as a policy. Each number describes only these open cases.\n\nPrimary exact all-mask integer sum via subset differences and Boolean zeta transform;\nuncoupled count by arbitrary precision packed polynomial fold DP. Verify independently\nusing separate CTC, alignment and splice replay, partition-frontier DP and sparse\nfold convolution. Check all histogram hashes and each threshold extremum, including\nempty sets and ties. Enumerate tiny repeated/partial cases by independent Cartesian\nproduct and all equality patterns before the label gate. Abort on failed parity.\n",
+    "numeric_threads": 1,
+    "offline": true,
+    "original": [
+      393,
+      348,
+      54
+    ],
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "score_dependencies": {
+      "dialtime_score.py": "5865b8dd831eed3318e1e7c7d479b2f8bd388b84454e9f29ee58829462b06259",
+      "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "eventbypass_measure.py": "b42f106159facee74a00342bac6e24c9e6d3dbc4d19941d7e7a6d8ded4a2a183",
+      "eventbypass_plan.py": "8f4c62af37b79cf3f112558374ff4558e81aa285ab6d80454faf9ab58edc025f",
+      "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7"
+    },
+    "scripts": {
+      "branchclasses_audit.py": "9d35ae3c92cf20df3c78d02f3550c7a4619bbcbbb8992b41db50c615b21429d7",
+      "branchclasses_graph.py": "69fded92e0741d5f3cfa704ac3082e8216fc957737190f02fc04ab0277e97b49",
+      "branchclasses_main.py": "ee97e23b3c959cbb146a7abf0d19f234747f9b1cd42a0e9ebfeeb985d93b2dbe",
+      "branchclasses_replay.py": "b5bcfc3c08d4f8eea4435275641ff5d4f1e9166eefd06512b17a8d47fab87c2f",
+      "branchclasses_run.sh": "94e83f644571205b82e5bb65c2ddba01f29f1462c2081172f57394b8125171a8",
+      "branchclasses_solver.py": "b13c8978ff4a79513768de78e5184e682f3cb0f2f64b8fdece6837b3f295cacc"
+    },
+    "thresholds_values_edits_complete": [
+      [
+        399,
+        348,
+        54
+      ],
+      [
+        397,
+        352,
+        0
+      ],
+      [
+        397,
+        352,
+        54
+      ]
+    ],
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "upstream_archive": "69f482b67b005ed9227f6bb8079a506868f6a45187bbbf1b63bbd1db9655fcec",
+    "upstream_plan": {
+      "decisions.npz": "5570b14161333de3260f5bfe2db8abc02fd61a04b0191fa6d9d8094d96ebf2d0",
+      "plan.json": "38ec72493f406a666e072cead54a21f690438fe7e8c66ba78c62288be802c74f",
+      "report.json": "e3f935bdded1763dbe55523f8b8731546d2074a15d0095b40f1a535cf5cafc49",
+      "verification.json": "022b52ecb774f78f04738627ca478a35850eb97efa80c383912daee30ed278c5"
+    },
+    "upstream_stages": {
+      "attention": "5c5b2acbdbb3f6f2a5177ec2e5324e488ef1205aa546ecd69cebdcb63ba787f6",
+      "conv": "006eebb30561e11a3460f61197566245cc1197a25206e5c4243d3a943ee13d2b",
+      "decode": "bafac9d51cda30d970062e93518c9bae568ca0fdf0f1ba69cea6a376d2b2e0f4",
+      "ffn": "b963c6bd9a62645f02e6cc76c6be2d9ddcb4935ccf9b7d24d8b4bd542a212ec3",
+      "layout": "2cb11e0ff24bf7fd2157c1b016c86db3899768467eafe12a39a03afbe48fa9e8",
+      "original": "6d3e19101f838493e724c6acb005c8619e68aa5829a21bd2790c6d241b4d0263",
+      "plan": "38ec72493f406a666e072cead54a21f690438fe7e8c66ba78c62288be802c74f",
+      "prescore": "43c4c49230647709a87214e8f71fb3584f56ecc2829bf76e43e2c2fa7b0b7481",
+      "report": "e3f935bdded1763dbe55523f8b8731546d2074a15d0095b40f1a535cf5cafc49",
+      "stock": "0965bc7f5e3aec59c42cb6c8b8ac78db04e6efa40d4c1a9472278be5f1f96932",
+      "uniform": "dc4f42e79af345e70ae74690b3fdca1a071fc06becf9de41d6f72b140a33bf31"
+    },
+    "versions": {
+      "jiwer": "4.0.0",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0",
+      "rapidfuzz": "3.14.5",
+      "whisper-normalizer": "0.1.12"
+    },
+    "workers": 1
+  },
+  "prescore": {
+    "all_subsets_sha256": "d1950393f8f81ee4d0c21899e6cd0de72e4a65dcfe726d083ad4b1ba0fbdf281",
+    "calendar": "0b9538485f7a4787b0762ef45fc6e184585d82eed329fb0d9030dad8c18a1105",
+    "choices": "24bb37eff373abe36eaf5c300316c74f53861929bd7c35650ddbd441199e47c8",
+    "eligible_rows": 85,
+    "labels_blocked": true,
+    "lattice_files": 546,
+    "optional": 233,
+    "partitions": {
+      "branch_mask": {
+        "assignments": 2097152,
+        "consistent_local_subsets": 560,
+        "multiplicity_histogram": {
+          "1": 4,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "3": 5,
+          "33": 1,
+          "37": 1,
+          "4": 2,
+          "40": 1,
+          "44": 1,
+          "6": 2,
+          "7": 1
+        },
+        "observed": 21,
+        "partition_sha256": "6dafb178474d44d6f4b4085f31f952551c297ae8d337450e67f662ef22a7c8e6",
+        "rows_with_repeats": 24,
+        "within_row_repeats": 37
+      },
+      "support_count": {
+        "assignments": 1024,
+        "consistent_local_subsets": 490,
+        "multiplicity_histogram": {
+          "1": 1,
+          "13": 1,
+          "25": 1,
+          "40": 1,
+          "44": 1,
+          "5": 1,
+          "7": 2,
+          "82": 1,
+          "9": 1
+        },
+        "observed": 10,
+        "partition_sha256": "a07dc47be99a163e9acaafeb7552304bc18f7fdd489e1abbebbf85bfd3a1236f",
+        "rows_with_repeats": 33,
+        "within_row_repeats": 51
+      }
+    },
+    "plan": "b830c1c73ccfe99035d24555b94549273409af6df9f5cf7455c05635010a2020",
+    "prior_lattice_proof": {
+      "frames": 3133,
+      "lattices": 98,
+      "paths": 3716,
+      "repeats": 466,
+      "targets": 686,
+      "unavailable": 333
+    },
+    "prior_lock": "958de6b3e9a66d00ebf00ddc26f498aeb44c3d51b182af552f5633c294647839",
+    "reproduced": {
+      "at_least_one": 483,
+      "different": 501,
+      "intervals": 2884,
+      "majority": 236,
+      "original": 0,
+      "pauses": 2793,
+      "plus_uniform": 64,
+      "positions": 372310,
+      "quiet": 15022,
+      "supported": 233,
+      "unanimous": 91,
+      "unanimous_displacement": 91,
+      "uniform_only": 100,
+      "unsupported": 3,
+      "whole_checks": 455,
+      "winners": 455
+    },
+    "rows": 91,
+    "synthetic": {
+      "cases": 20,
+      "coarse_assignments": 175,
+      "coarse_possible": 10,
+      "fine_assignments": 335,
+      "fine_possible": 24,
+      "independent_assignments": 3865,
+      "structural_majorities": 480,
+      "structural_tuples": 1024
+    },
+    "whole_subsets": 1120
+  },
+  "report": {
+    "all_local_scores_sha256": "4f8caae3df29e75cfdb40990c8ff54f16f31e63094d1fce6ee5e34c57dec0eac",
+    "branch_mask": {
+      "assignments": 2097152,
+      "full_cells": 60320,
+      "full_sha256": "be7ad5f3d0078dec3b5cc4190d7bb459f0d3be0d41a4a4d931df12eb0b6a3faa",
+      "independent_recording_relaxation": {
+        "max_complete": 59,
+        "max_edit_free": 20,
+        "max_edit_free_and_complete": 19,
+        "min_edits_at_whole": 317,
+        "minimum_edits": 317,
+        "options": 560,
+        "union": 400,
+        "whole": 400
+      },
+      "joint_cells": 1937,
+      "joint_sha256": "057dbdb164ab7be8e9b19957c4dd727a89c5f5a8b074267298add93f59d1d704",
+      "with_folds": {
+        "397_352_0": {
+          "assignments_at_maximum_values": 512,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              4
+            ],
+            "complete_lost": [
+              0,
+              2
+            ],
+            "edit_free": [
+              14,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              2,
+              6
+            ],
+            "values_lost": [
+              0,
+              4
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": 57,
+          "maximum_net_gain": 5,
+          "maximum_values": 398,
+          "minimum_edits_at_maximum_values": 334,
+          "minimum_edits_for_values_and_complete": 334,
+          "passing": 2560,
+          "peak_ranges": {
+            "complete_gained": [
+              3,
+              4
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              15,
+              16
+            ],
+            "edit_free_and_complete": [
+              14,
+              15
+            ],
+            "values_gained": [
+              5,
+              6
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 10752
+        },
+        "397_352_54": {
+          "assignments_at_maximum_values": 512,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              4
+            ],
+            "complete_lost": [
+              0,
+              2
+            ],
+            "edit_free": [
+              14,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              2,
+              6
+            ],
+            "values_lost": [
+              0,
+              4
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": 57,
+          "maximum_net_gain": 5,
+          "maximum_values": 398,
+          "minimum_edits_at_maximum_values": 334,
+          "minimum_edits_for_values_and_complete": 334,
+          "passing": 2560,
+          "peak_ranges": {
+            "complete_gained": [
+              3,
+              4
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              15,
+              16
+            ],
+            "edit_free_and_complete": [
+              14,
+              15
+            ],
+            "values_gained": [
+              5,
+              6
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 10752
+        },
+        "399_348_54": {
+          "assignments_at_maximum_values": 512,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              4
+            ],
+            "complete_lost": [
+              0,
+              2
+            ],
+            "edit_free": [
+              14,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              2,
+              6
+            ],
+            "values_lost": [
+              0,
+              4
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 5,
+          "maximum_values": 398,
+          "minimum_edits_at_maximum_values": 334,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              3,
+              4
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              15,
+              16
+            ],
+            "edit_free_and_complete": [
+              14,
+              15
+            ],
+            "values_gained": [
+              5,
+              6
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 10008
+        },
+        "assignments": 10752,
+        "maximum_complete": 57,
+        "maximum_values": 398,
+        "minimum_edits": 334
+      },
+      "without_folds": {
+        "397_352_0": {
+          "assignments_at_maximum_values": 512,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              5
+            ],
+            "complete_lost": [
+              0,
+              8
+            ],
+            "edit_free": [
+              13,
+              17
+            ],
+            "edit_free_and_complete": [
+              10,
+              16
+            ],
+            "values_gained": [
+              0,
+              7
+            ],
+            "values_lost": [
+              0,
+              13
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": 57,
+          "maximum_net_gain": 5,
+          "maximum_values": 398,
+          "minimum_edits_at_maximum_values": 334,
+          "minimum_edits_for_values_and_complete": 333,
+          "passing": 3072,
+          "peak_ranges": {
+            "complete_gained": [
+              3,
+              4
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              15,
+              16
+            ],
+            "edit_free_and_complete": [
+              14,
+              15
+            ],
+            "values_gained": [
+              5,
+              6
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 454288
+        },
+        "397_352_54": {
+          "assignments_at_maximum_values": 512,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              5
+            ],
+            "complete_lost": [
+              0,
+              5
+            ],
+            "edit_free": [
+              13,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              0,
+              7
+            ],
+            "values_lost": [
+              0,
+              8
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": 57,
+          "maximum_net_gain": 5,
+          "maximum_values": 398,
+          "minimum_edits_at_maximum_values": 334,
+          "minimum_edits_for_values_and_complete": 333,
+          "passing": 3072,
+          "peak_ranges": {
+            "complete_gained": [
+              3,
+              4
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              15,
+              16
+            ],
+            "edit_free_and_complete": [
+              14,
+              15
+            ],
+            "values_gained": [
+              5,
+              6
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 155512
+        },
+        "399_348_54": {
+          "assignments_at_maximum_values": 512,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              5
+            ],
+            "complete_lost": [
+              0,
+              5
+            ],
+            "edit_free": [
+              13,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              0,
+              7
+            ],
+            "values_lost": [
+              0,
+              8
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 5,
+          "maximum_values": 398,
+          "minimum_edits_at_maximum_values": 334,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              3,
+              4
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              15,
+              16
+            ],
+            "edit_free_and_complete": [
+              14,
+              15
+            ],
+            "values_gained": [
+              5,
+              6
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 104192
+        },
+        "assignments": 2097152,
+        "maximum_complete": 57,
+        "maximum_values": 398,
+        "minimum_edits": 333
+      }
+    },
+    "controls": {
+      "majority": {
+        "complete": 47,
+        "complete_gained": 3,
+        "complete_lost": 10,
+        "edit_free": 14,
+        "edit_free_and_complete": 12,
+        "errors": 370,
+        "gains": 6,
+        "losses": 17,
+        "net_by_fold": [
+          -1,
+          -5,
+          -5
+        ],
+        "recovered": 382
+      },
+      "original": {
+        "complete": 54,
+        "complete_gained": 0,
+        "complete_lost": 0,
+        "edit_free": 15,
+        "edit_free_and_complete": 14,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "recovered": 393
+      },
+      "plus_uniform": {
+        "complete": 57,
+        "complete_gained": 3,
+        "complete_lost": 0,
+        "edit_free": 17,
+        "edit_free_and_complete": 16,
+        "errors": 342,
+        "gains": 4,
+        "losses": 1,
+        "net_by_fold": [
+          2,
+          1,
+          0
+        ],
+        "recovered": 396
+      },
+      "supported": {
+        "complete": 47,
+        "complete_gained": 3,
+        "complete_lost": 10,
+        "edit_free": 14,
+        "edit_free_and_complete": 12,
+        "errors": 370,
+        "gains": 6,
+        "losses": 17,
+        "net_by_fold": [
+          -1,
+          -5,
+          -5
+        ],
+        "recovered": 382
+      },
+      "unanimous": {
+        "complete": 55,
+        "complete_gained": 3,
+        "complete_lost": 2,
+        "edit_free": 15,
+        "edit_free_and_complete": 14,
+        "errors": 340,
+        "gains": 3,
+        "losses": 2,
+        "net_by_fold": [
+          2,
+          1,
+          -2
+        ],
+        "recovered": 394
+      },
+      "uniform_only": {
+        "complete": 56,
+        "complete_gained": 4,
+        "complete_lost": 2,
+        "edit_free": 14,
+        "edit_free_and_complete": 14,
+        "errors": 366,
+        "gains": 5,
+        "losses": 8,
+        "net_by_fold": [
+          1,
+          -1,
+          -3
+        ],
+        "recovered": 390
+      }
+    },
+    "counts": "Exact binary assignment multiplicities. Threshold keys: min values, max edits, min complete. Ranges are marginal, not necessarily jointly attained.",
+    "developer_manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "folds": {
+      "fold_rows": [
+        37,
+        31,
+        23
+      ],
+      "fold_speakers": [
+        9,
+        9,
+        8
+      ],
+      "fold_values": [
+        190,
+        144,
+        106
+      ]
+    },
+    "local_relaxation": "Only repeats within a recording must agree. Union is per value; whole sums per-recording maxima. No cross-recording consistency here.",
+    "plan": "b830c1c73ccfe99035d24555b94549273409af6df9f5cf7455c05635010a2020",
+    "prescore": "9890adc847ac61c238297650d2b83151ccfc41e524aa61ec81b6909deb326008",
+    "recordings": 91,
+    "reference_words": 11072,
+    "scope": "Reference-aware capacity on the fixed open developer recordings only; no policy retained.",
+    "support_count": {
+      "assignments": 1024,
+      "full_cells": 256,
+      "full_sha256": "a1c44b8455454ae7414d32ae73ae520e4be2adb3f9640298f03efd81dbbfc388",
+      "independent_recording_relaxation": {
+        "max_complete": 59,
+        "max_edit_free": 20,
+        "max_edit_free_and_complete": 19,
+        "min_edits_at_whole": 318,
+        "minimum_edits": 318,
+        "options": 490,
+        "union": 400,
+        "whole": 400
+      },
+      "joint_cells": 200,
+      "joint_sha256": "2ea9e1f8ffbb823ead34bfaab6381ce557bf9bb9c78144c89b4c9dd63fd90c10",
+      "with_folds": {
+        "397_352_0": {
+          "assignments_at_maximum_values": 8,
+          "budget_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              16,
+              17
+            ],
+            "edit_free_and_complete": [
+              14,
+              16
+            ],
+            "values_gained": [
+              3,
+              5
+            ],
+            "values_lost": [
+              0,
+              3
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 3,
+          "maximum_values": 396,
+          "minimum_edits_at_maximum_values": 339,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              0
+            ],
+            "edit_free": [
+              17,
+              17
+            ],
+            "edit_free_and_complete": [
+              16,
+              16
+            ],
+            "values_gained": [
+              3,
+              4
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 16
+        },
+        "397_352_54": {
+          "assignments_at_maximum_values": 8,
+          "budget_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              16,
+              17
+            ],
+            "edit_free_and_complete": [
+              14,
+              16
+            ],
+            "values_gained": [
+              3,
+              5
+            ],
+            "values_lost": [
+              0,
+              3
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 3,
+          "maximum_values": 396,
+          "minimum_edits_at_maximum_values": 339,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              0
+            ],
+            "edit_free": [
+              17,
+              17
+            ],
+            "edit_free_and_complete": [
+              16,
+              16
+            ],
+            "values_gained": [
+              3,
+              4
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 16
+        },
+        "399_348_54": {
+          "assignments_at_maximum_values": 8,
+          "budget_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              16,
+              17
+            ],
+            "edit_free_and_complete": [
+              14,
+              16
+            ],
+            "values_gained": [
+              3,
+              5
+            ],
+            "values_lost": [
+              0,
+              3
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 3,
+          "maximum_values": 396,
+          "minimum_edits_at_maximum_values": 339,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              0
+            ],
+            "edit_free": [
+              17,
+              17
+            ],
+            "edit_free_and_complete": [
+              16,
+              16
+            ],
+            "values_gained": [
+              3,
+              4
+            ],
+            "values_lost": [
+              0,
+              1
+            ]
+          },
+          "within_edits_and_complete": 16
+        },
+        "assignments": 16,
+        "maximum_complete": 57,
+        "maximum_values": 396,
+        "minimum_edits": 339
+      },
+      "without_folds": {
+        "397_352_0": {
+          "assignments_at_maximum_values": 16,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              4
+            ],
+            "complete_lost": [
+              0,
+              7
+            ],
+            "edit_free": [
+              14,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              0,
+              6
+            ],
+            "values_lost": [
+              0,
+              10
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 3,
+          "maximum_values": 396,
+          "minimum_edits_at_maximum_values": 337,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              17,
+              17
+            ],
+            "edit_free_and_complete": [
+              16,
+              16
+            ],
+            "values_gained": [
+              3,
+              5
+            ],
+            "values_lost": [
+              0,
+              2
+            ]
+          },
+          "within_edits_and_complete": 288
+        },
+        "397_352_54": {
+          "assignments_at_maximum_values": 16,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              3
+            ],
+            "complete_lost": [
+              0,
+              3
+            ],
+            "edit_free": [
+              14,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              0,
+              6
+            ],
+            "values_lost": [
+              0,
+              5
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 3,
+          "maximum_values": 396,
+          "minimum_edits_at_maximum_values": 337,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              17,
+              17
+            ],
+            "edit_free_and_complete": [
+              16,
+              16
+            ],
+            "values_gained": [
+              3,
+              5
+            ],
+            "values_lost": [
+              0,
+              2
+            ]
+          },
+          "within_edits_and_complete": 160
+        },
+        "399_348_54": {
+          "assignments_at_maximum_values": 16,
+          "budget_ranges": {
+            "complete_gained": [
+              0,
+              3
+            ],
+            "complete_lost": [
+              0,
+              3
+            ],
+            "edit_free": [
+              14,
+              17
+            ],
+            "edit_free_and_complete": [
+              12,
+              16
+            ],
+            "values_gained": [
+              0,
+              6
+            ],
+            "values_lost": [
+              0,
+              5
+            ]
+          },
+          "maximum_complete": 57,
+          "maximum_complete_at_maximum_values": 57,
+          "maximum_complete_passing": null,
+          "maximum_net_gain": 3,
+          "maximum_values": 396,
+          "minimum_edits_at_maximum_values": 337,
+          "minimum_edits_for_values_and_complete": null,
+          "passing": 0,
+          "peak_ranges": {
+            "complete_gained": [
+              2,
+              3
+            ],
+            "complete_lost": [
+              0,
+              1
+            ],
+            "edit_free": [
+              17,
+              17
+            ],
+            "edit_free_and_complete": [
+              16,
+              16
+            ],
+            "values_gained": [
+              3,
+              5
+            ],
+            "values_lost": [
+              0,
+              2
+            ]
+          },
+          "within_edits_and_complete": 152
+        },
+        "assignments": 1024,
+        "maximum_complete": 57,
+        "maximum_values": 396,
+        "minimum_edits": 337
+      }
+    },
+    "uncoupled": {
+      "assignments": 13803492693581127574869511724554050904902217944340773110325048447598592,
+      "independent_recording_relaxation": {
+        "max_complete": 59,
+        "max_edit_free": 20,
+        "max_edit_free_and_complete": 19,
+        "min_edits_at_whole": 314,
+        "minimum_edits": 314,
+        "options": 1120,
+        "union": 400,
+        "whole": 400
+      },
+      "joint_cells": 12677,
+      "joint_sha256": "4b85a1e48ab99f106ab0e6d00f7aa61a21a48e961dffc19e27f6dbd7b4ee3cdf",
+      "with_folds": {
+        "397_352_0": {
+          "assignments_at_maximum_values": 361341610484414629658503089639520514169045911635460434983649280,
+          "maximum_complete": 59,
+          "maximum_complete_at_maximum_values": 59,
+          "maximum_complete_passing": 59,
+          "maximum_net_gain": 7,
+          "maximum_values": 400,
+          "minimum_edits_at_maximum_values": 314,
+          "minimum_edits_for_values_and_complete": 314,
+          "passing": 683376248791321346611250621651324256541061639112841467323006058496,
+          "within_edits_and_complete": 5837816438039444785615369984931660175087317478315240681370424442880
+        },
+        "397_352_54": {
+          "assignments_at_maximum_values": 361341610484414629658503089639520514169045911635460434983649280,
+          "maximum_complete": 59,
+          "maximum_complete_at_maximum_values": 59,
+          "maximum_complete_passing": 59,
+          "maximum_net_gain": 7,
+          "maximum_values": 400,
+          "minimum_edits_at_maximum_values": 314,
+          "minimum_edits_for_values_and_complete": 314,
+          "passing": 683376248791321346611250621651324256541061639112841467323006058496,
+          "within_edits_and_complete": 5837816438039444785615369984931660175087317478315240681370424442880
+        },
+        "399_348_54": {
+          "assignments_at_maximum_values": 250498010208648422561750776413027063987152626047140139062263808,
+          "maximum_complete": 59,
+          "maximum_complete_at_maximum_values": 59,
+          "maximum_complete_passing": 59,
+          "maximum_net_gain": 7,
+          "maximum_values": 400,
+          "minimum_edits_at_maximum_values": 314,
+          "minimum_edits_for_values_and_complete": 314,
+          "passing": 5795791967086040820471370533238992837068557266768038805305819136,
+          "within_edits_and_complete": 2473794687865355091335412659494770036762294322475605217585276125184
+        },
+        "assignments": 10638186963081597062531875765233271014713387371321093816548757340160,
+        "maximum_complete": 59,
+        "maximum_values": 400,
+        "minimum_edits": 314
+      },
+      "without_folds": {
+        "397_352_0": {
+          "assignments_at_maximum_values": 361341610484414629658503089639520514169045911635460434983649280,
+          "maximum_complete": 59,
+          "maximum_complete_at_maximum_values": 59,
+          "maximum_complete_passing": 59,
+          "maximum_net_gain": 7,
+          "maximum_values": 400,
+          "minimum_edits_at_maximum_values": 314,
+          "minimum_edits_for_values_and_complete": 314,
+          "passing": 818788570486471685090462332507729580090098139310398479228381167616,
+          "within_edits_and_complete": 1379911010800906637595702473879485842148235526568270579730926368980992
+        },
+        "397_352_54": {
+          "assignments_at_maximum_values": 361341610484414629658503089639520514169045911635460434983649280,
+          "maximum_complete": 59,
+          "maximum_complete_at_maximum_values": 59,
+          "maximum_complete_passing": 59,
+          "maximum_net_gain": 7,
+          "maximum_values": 400,
+          "minimum_edits_at_maximum_values": 314,
+          "minimum_edits_for_values_and_complete": 314,
+          "passing": 818788570486471685090462332507729580090098139310398479228381167616,
+          "within_edits_and_complete": 284322313705017253990083956090552542036170481663641770786426231717888
+        },
+        "399_348_54": {
+          "assignments_at_maximum_values": 250498010208648422561750776413027063987152626047140139062263808,
+          "maximum_complete": 59,
+          "maximum_complete_at_maximum_values": 59,
+          "maximum_complete_passing": 59,
+          "maximum_net_gain": 7,
+          "maximum_values": 400,
+          "minimum_edits_at_maximum_values": 314,
+          "minimum_edits_for_values_and_complete": 314,
+          "passing": 5795791967086040820471370533238992837068557266768038805305819136,
+          "within_edits_and_complete": 79336425905789326555296938703680170320457975173784791036912883204096
+        },
+        "assignments": 13803492693581127574869511724554050904902217944340773110325048447598592,
+        "maximum_complete": 59,
+        "maximum_values": 400,
+        "minimum_edits": 314
+      }
+    },
+    "units": "whole output per recording; complete = all values, edit_free = zero leaderboard word edits",
+    "values": 440
+  },
+  "verification": {
+    "assignment_counts": {
+      "branch_mask": 2097152,
+      "support_count": 1024,
+      "uncoupled": 13803492693581127574869511724554050904902217944340773110325048447598592
+    },
+    "audit": "Independent lattice contrast, CTC pause cuts, consensus and splices, normalized zero-one path distance, mask-frontier and sparse fold DPs. Same pinned token and value readers. Every histogram and extremum matched.",
+    "full_controls": 6,
+    "lattices": 546,
+    "options": 233,
+    "pauses": 2793,
+    "plan": "b830c1c73ccfe99035d24555b94549273409af6df9f5cf7455c05635010a2020",
+    "positions": 372310,
+    "prescore": "9890adc847ac61c238297650d2b83151ccfc41e524aa61ec81b6909deb326008",
+    "readonly": true,
+    "refusals": 0,
+    "report": "5340a544a679b571b0d4b8f0a2e7f9ff46a03b36969487e8d58343e8e89b0eb4",
+    "threshold_cross_checks": 18,
+    "trajectories": 455,
+    "whole_subset_paths": 1120
+  },
+  "archive_sha256": "b6b3463a52617e7ae71515dd2a98967bda074679c075401bbce60cf69a9ed9d4",
+  "earlier": "798c4d148ad156dd834638bd92d23409a5329bf9f66968b278760c51b899b9fc",
+  "pre_outcome_stops": [
+    {
+      "archive": "ff8523326637b0924d25200e2f026171f2c118958db155d9d1607840f7249ad6",
+      "reason": "PermissionError at guard line 88: dill _dill.py:165 probes os.devnull in r+b mode on import. Stopped before plan, label access or any outcome."
+    },
+    {
+      "archive": "c4fd169bff298c2a8a6c9293122c44ecbba1eca7ce270d15cbff41d5745c7a59",
+      "reason": "FileNotFoundError in tempfile.py:223. dill/session.py:25 requests the default temporary path at import. Guard refused write probes. No labels or scores accessed."
+    }
+  ],
+  "decision": "No Boolean rule on these branch-agreement patterns can reach the 399-value teacher condition. Using branch identity and the answers permits 398, versus 396 without branch identity. Uncoupled decisions permit 400. These are bounds, not predictions. No policy, threshold or assignments retained."
+}

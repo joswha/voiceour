@@ -7076,3 +7076,25 @@ Neither reached 15%, recovered one third of the 902-edit
 room-to-headset difference or beat [suppression](#agentbench-w11-when-the-room-microphone-falls-behind--2026-12-21).
 The longer interval was a control. Metal reproduced all three
 CUDA control token streams despite differences in the input features.
+
+## AgentBench W11: limits of agreement between branches — 2026-12-21
+
+**No fixed rule based only on which branches agreed could
+recover 399 developer values.** The [exhaustive comparison](../benchmarks/results/20261221-agentbench-w11-branch-agreement.json)
+kept the same 233 supported changes between
+[common pauses](#agentbench-w11-agreement-between-common-pauses--2026-12-21).
+Each rule accepted or rejected every occurrence of the same
+agreement pattern together. Both families distinguished what
+the dissenting branch and the uniform control chose.
+
+| Information about the majority | Patterns | Rules | Maximum values of 440 |
+|---|---:|---:|---:|
+| Number of branches | 10 | 1,024 | 396 |
+| Which branches | 21 | 2,097,152 | 398 |
+
+These limits held even without restrictions on word errors,
+complete readings or gains by speaker group. Allowing a different
+choice for each recording raised both limits to 400.
+With branch identities, 2,560 rules reached 397 values within
+352 edits, gained in at least two speaker groups and lost in none.
+Counting those rules used the answers. No rule was selected.
