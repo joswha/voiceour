@@ -4510,3 +4510,30 @@ could improve. Getting below 5% would require improvements on at
 least 111, even without losses elsewhere. With both checks, only
 95 could improve. No reference-selected output was saved or used
 to train a selector. The independent draw remains unopened.
+
+## AgentBench W11: combining the original and focused specialists — 2026-12-21
+
+**Matching the two specialists more closely did not preserve
+developer values.** The [weight comparison](../benchmarks/results/20261221-agentbench-w11-curvature.json)
+used [Fisher weighting](https://arxiv.org/abs/2111.09832) to estimate
+how changes to the upper blocks affected recognition probabilities.
+Each pair contained an earlier and a focused training instruction
+in the same synthetic voice, with durations within 25% of each other.
+
+The larger fit used 1,024 pairs from 345 voices. On another 256 pairs
+from 77 separate voices, average divergence from the two teachers
+fell 15% relative to equal weighting. These recordings were separate
+from calibration, not from earlier training.
+
+| Specialist | Developer word errors | Values recovered / 440 |
+| --- | ---: | ---: |
+| Original four-run mean | 348 | 393 |
+| Focused continuation | 374 | 386 |
+| Equal weighting | 359 | 388 |
+| Joint fit, 256 pairs | 350 | 389 |
+| Joint fit, 1,024 pairs | 369 | 386 |
+| One weight per block | 361 | 388 |
+| Independent weights | 361 | 389 |
+
+The larger joint fit gained four values and lost eleven.
+All three speaker rotations chose the original four-run mean.
