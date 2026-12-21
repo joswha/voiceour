@@ -3909,3 +3909,18 @@ With the character score and the stricter checks, general macro U-WER
 was 5.3866% to 5.3891%. Only one random seed avoided all new deletion
 spans. Selection on the other recording groups added one or two spans
 in all three runs. No seed qualified.
+
+## AgentBench W11: checking every path within a probability limit — 2026-12-21
+
+**The wider search prevented a deletion by declining the change.**
+The [deterministic comparison](../benchmarks/results/20261221-agentbench-w11-path-bounds.json)
+kept the original words if more than 8,192 possible readings needed
+checking. The primary check covered paths at least 1% as likely as
+the best path. With the character score it gave 5.4060% general macro
+U-WER and one new deletion span. Selection on other groups also left one.
+
+At 0.1% of the best path probability, neither decoder introduced a new
+span. The character version declined 49 changes because the search was
+too large. Enforcing only that limit and the existing word, digit and
+polarity checks also avoided every new span. The explicit comparison
+with other readings rejected five more changes without removing a hazard.

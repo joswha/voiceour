@@ -1,0 +1,276 @@
+{
+  "arms": {
+    "native-base": {
+      "macro": 5.553774429245823,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 0,
+      "improved": 0,
+      "worse": 0,
+      "changed": 0,
+      "lost_perfect": 0,
+      "new_perfect": 0,
+      "passed": false
+    },
+    "beam-100": {
+      "macro": 5.407077850608889,
+      "corpus": {
+        "ami": 6.63924794359577,
+        "common-voice": 6.492815327301757,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.199823165340407,
+        "gigaspeech": 10.27090694935218,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.912621359223301,
+        "voxpopuli": 5.951044239838311
+      },
+      "delta": -0.14669657863693367,
+      "interval": [
+        -0.24,
+        -0.06
+      ],
+      "hazards": 1,
+      "improved": 61,
+      "worse": 33,
+      "changed": 516,
+      "lost_perfect": 14,
+      "new_perfect": 31,
+      "passed": false
+    },
+    "beam-1000": {
+      "macro": 5.425979791479533,
+      "corpus": {
+        "ami": 6.698002350176263,
+        "common-voice": 6.546035125066525,
+        "earnings22": 8.898055391868002,
+        "fleurs": 4.221927497789567,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.912621359223301,
+        "voxpopuli": 5.883673927689198
+      },
+      "delta": -0.12779463776628833,
+      "interval": [
+        -0.21,
+        -0.04
+      ],
+      "hazards": 0,
+      "improved": 52,
+      "worse": 28,
+      "changed": 478,
+      "lost_perfect": 14,
+      "new_perfect": 31,
+      "passed": true
+    },
+    "joint-100": {
+      "macro": 5.4060223676273464,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.546035125066525,
+        "earnings22": 8.809664113140837,
+        "fleurs": 4.155614500442087,
+        "gigaspeech": 10.22379269729093,
+        "jargon-tts": 6.730769230769231,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.488335925349922,
+        "spgispeech": 2.850650692005784,
+        "voxpopuli": 6.018414551987425
+      },
+      "delta": -0.14775206161847595,
+      "interval": [
+        -0.24,
+        -0.06
+      ],
+      "hazards": 1,
+      "improved": 59,
+      "worse": 30,
+      "changed": 514,
+      "lost_perfect": 12,
+      "new_perfect": 32,
+      "passed": false
+    },
+    "joint-1000": {
+      "macro": 5.420649710045461,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.599254922831293,
+        "earnings22": 8.839127872716558,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.884615384615385,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.488335925349922,
+        "spgispeech": 2.850650692005784,
+        "voxpopuli": 5.951044239838311
+      },
+      "delta": -0.13312471920036098,
+      "interval": [
+        -0.22,
+        -0.05
+      ],
+      "hazards": 0,
+      "improved": 51,
+      "worse": 25,
+      "changed": 478,
+      "lost_perfect": 12,
+      "new_perfect": 32,
+      "passed": true
+    }
+  },
+  "held": {
+    "macro": 5.443246216782628,
+    "corpus": {
+      "ami": 6.756756756756757,
+      "common-voice": 6.652474720596062,
+      "earnings22": 8.898055391868002,
+      "fleurs": 4.199823165340407,
+      "gigaspeech": 10.247349823321555,
+      "jargon-tts": 6.730769230769231,
+      "ls-clean": 0.8049369466058492,
+      "ls-other": 2.5194401244167963,
+      "spgispeech": 2.8919644701507954,
+      "voxpopuli": 6.018414551987425
+    },
+    "delta": -0.11052821246319458,
+    "interval": [
+      -0.19,
+      -0.03
+    ],
+    "hazards": 1,
+    "improved": 49,
+    "worse": 29,
+    "changed": 493,
+    "lost_perfect": 13,
+    "new_perfect": 31,
+    "passed": false
+  },
+  "selected": [
+    4,
+    3,
+    2
+  ],
+  "passed": false,
+  "protocol": "W11 deterministic deletion-risk bounds. The sampling study left veto decisions dependent on random\nseed. Instead enumerate every complete frame path in the recorded native top-24 support whose product\nof probabilities is at least 1/100 of the best frame path (primary) and, separately, 1/1000. These are\npath ratios, not cumulative probability mass. No inference-time reference words, timing alignments or LM\non these veto paths. Use a changed transcript only if no path in this set witnesses an extra multiword\ndeletion versus greedy. Retain the existing no-lexical-deletion and identical number / polarity controls\nfor all arms. Refuse on reaching a 8193rd path in that set, regardless of competing scores. No sampling,\nno limit on simultaneous frame departures, no forced alignment. Only the original greedy or full competing\nbeam winner can be output. Fixed primary = joint character search, 100:1; compare plain and joint scores,\ntwo bounds each, plus native. Choose by macro excluding synthetic controls, subject to zero hazards on the\nother two recording-cluster folds. Require >=.10 pp gain over shipping and no new actual spans for primary\nand held selection. This is a feasibility study on the same development speech, not a certificate of real\nsafety. Any success needs independent controls and repeat-trained character heads, not a sealed trial.\n",
+  "script": "6413572c72299f6e56bc9776474a656f521d2cfb45e8395afa68c88fec20d3c3",
+  "metrics": "43fab1d70dad2d37ed1915beb1fe959a18485a1e6e05c424f5c7867ad6c3b472",
+  "oracle": {
+    "path_membership_checks": 87376,
+    "comparisons": 28,
+    "two_change_witness": true,
+    "exact_cap": 4,
+    "refused_cap": 3
+  },
+  "inputs": "5ec7027ed8a27a9d15ba3d678d5c39a1f0e2df67ee2a701160b9dfc76d16118f",
+  "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+  "predictions": "b9ecafae37221e43e36204a3d74cfe8a0807fc7c2a38ff4da33961171ca09b7f",
+  "counts": {
+    "rows": 1880,
+    "guarded": 238,
+    "unchanged": 1667,
+    "unique_paths": 413490,
+    "100_recordings": 208,
+    "100_paths": 286236,
+    "100_accepted": 209,
+    "1000_recordings": 208,
+    "1000_paths": 669023,
+    "1000_overflow": 56,
+    "1000_refused_at_cap": 73,
+    "1000_accepted": 156,
+    "100_overflow": 17,
+    "100_refused_at_cap": 25,
+    "1000_early_veto": 7,
+    "100_early_veto": 3
+  },
+  "grid": [
+    [
+      "native",
+      "base"
+    ],
+    [
+      "beam",
+      100
+    ],
+    [
+      "beam",
+      1000
+    ],
+    [
+      "joint",
+      100
+    ],
+    [
+      "joint",
+      1000
+    ]
+  ],
+  "attribution": {
+    "protocol": "Post-hoc attribution, no tuning or new candidate. Would a path-count cap by itself reject the same\nchanges as the deletion-witness test? Count ranked products by retaining the 8193 smallest accumulated\nnegative log ratios at every frame. All opportunities for a further choice have nonnegative cost and\nthere is always a zero-cost suffix. Therefore a discarded prefix cannot lower the final count below\nthe cap. Record how often refusing all over-cap inputs alone avoided a new hazard, and what the explicit\nwitness check added on other recordings. No readjustment of the ratios, cap, veto or decision rule.\n",
+    "script": "e79d4e7ee9f27bc3c19702d168714ae32d4994382f1db1b824bd4524ece534ae",
+    "experiment": "a19ea63f5d9dabf2f0bcb931041faf61f413b8e715f12ab1567a323400738c54",
+    "cases": 140,
+    "controls": {
+      "beam-100": {
+        "overflow": 17,
+        "guard_hazards": 1,
+        "cap_hazards": 1,
+        "final_hazards": 1,
+        "cap_removals": 0,
+        "witness_removals": 0,
+        "witness_only_denials": 1,
+        "cap_only_macro": 5.407077850608889
+      },
+      "beam-1000": {
+        "overflow": 53,
+        "guard_hazards": 1,
+        "cap_hazards": 0,
+        "final_hazards": 0,
+        "cap_removals": 1,
+        "witness_removals": 0,
+        "witness_only_denials": 3,
+        "cap_only_macro": 5.423362333031687
+      },
+      "joint-100": {
+        "overflow": 16,
+        "guard_hazards": 1,
+        "cap_hazards": 1,
+        "final_hazards": 1,
+        "cap_removals": 0,
+        "witness_removals": 0,
+        "witness_only_denials": 2,
+        "cap_only_macro": 5.400253419817114
+      },
+      "joint-1000": {
+        "overflow": 49,
+        "guard_hazards": 1,
+        "cap_hazards": 0,
+        "final_hazards": 0,
+        "cap_removals": 1,
+        "witness_removals": 0,
+        "witness_only_denials": 5,
+        "cap_only_macro": 5.421286767931478
+      }
+    }
+  },
+  "scope": "Open December screen. A deterministic resource cap is not a generally valid safety certificate. The acoustic paths compared as possible references need not contain the correct words. No changes were generated from a simulated reference.",
+  "method": "Enumerate sets of independent frame deviations in nondecreasing single-change cost order with depth-first descent, at most one label per frame. Accumulated negative log ratios only increase. All paths within a ratio are checked unless every proposal has already been vetoed or the next admissible path exceeds the resource cap, in which case every still-unchecked change is refused. The post-hoc counter excludes the explicit reference check to determine whether it blocked actual new hazards beyond the resource cap alone.",
+  "decision": "The primary 100:1 bound and cluster-held selection both retained one new multiword span. The wider 1000:1 bound retained none for either decoder, but this was entirely due to declining to finish an oversized search, not an actual deletion witness. Neither primary nor held result passed; do not promote the wider exploratory setting."
+}
