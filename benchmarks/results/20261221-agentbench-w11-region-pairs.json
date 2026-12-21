@@ -1,0 +1,341 @@
+{
+  "protocol": "W11 separate phrase decision. Preserve the existing four-run/stock contrast and top-24 -12\nextension rule. Start from the exact previous spelling beam and its blank cuts. Offer the reference-free\nlocal beam alternatives, plus the first 256 raw assignments in decreasing probability within three nats\nof the local acoustic maximum. Each internal cut ends with its prescribed blank. Compute the CTC sum\nfor each distinct local raw-token sequence, including repeats at probabilities below the extension\ncutoff. Unlike independently replacing a single region, allow every combination of all regions. Carry\nthe actual 4-gram and pending spelling states across all boundaries. Normalize the resulting DAG including\nend scores. Compare whole-path MAP, expected count of correct individual regions and expected count of\ncorrect adjacent pairs. A region is correct when its lowercased ASCII words agree with the posterior\npath there; compare also dropping interior separators. Choose the most likely full path among tied utility\nmaxima. Repeat the pairs decision with the acoustic distribution only, and with the original menu only.\nPrimary = expanded, full language, pairs of regions, retain word boundaries. No new terms, group metadata,\nworkspace information or gold-derived classifier. Generate and freeze all outputs before measuring the\n91 open recordings. Report per-entity attainable single substitutions only afterward. Seek 397 recoveries\nat <=352 edits fixed and with speaker-held selection, gains in two groups and none losing. No confirmation,\ntechnical evaluation or production timing. Exact posterior refers to the finite menus and forced cuts,\nnot unpruned CTC or all possible tokenizations. A cut need not be a word boundary or a field boundary.\n",
+  "outputs": "f646176721aeb0d3a8b9a78bf82033f9bfcfbb3f3b271d8d6ad43eabd6ba874a",
+  "added": "c97ff810e46d0df77db53a210b8d6c2f06f3bad25f424c47b3974991b2e8f241",
+  "inputs": "d457d7dbfcf8e513a295b4f19d33902ad526b0dc56cf21e69a83e8cf58ef8625",
+  "sources": {
+    "regional_pairs.py": "f0b352e6fa548e8d948b0e441e7e4069624726c50ebfecb71b3755ccc9f980ca",
+    "dense.py": "9692b88b6a202b405a14f44a0c21fbcc594ca00d90a473ec22f5b399c3d176fc",
+    "alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+    "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+    "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+    "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+    "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae"
+  },
+  "oracle": {
+    "frame_paths": 5460,
+    "ctc_sums": 1505,
+    "language_paths": 5456,
+    "decisions": 60,
+    "max_error": 3.9968028886505635e-15
+  },
+  "coverage": {
+    "rows": 91,
+    "frames": 74462,
+    "regions": 4515,
+    "original": 10404,
+    "paths": 9070,
+    "limited": 0,
+    "new": 742,
+    "edges": 33437,
+    "peak_sum": 1609
+  },
+  "arms": [
+    "baseline",
+    "expanded-map",
+    "expanded-single",
+    "expanded-pair",
+    "expanded-joined",
+    "acoustic-pair",
+    "original-pair"
+  ],
+  "scores": {
+    "arms": [
+      {
+        "params": "baseline",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "expanded-map",
+        "errors": 350,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "expanded-single",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "expanded-pair",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "expanded-joined",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "acoustic-pair",
+        "errors": 397,
+        "recovered": 376,
+        "fold_deltas": [
+          -3,
+          -8,
+          -6
+        ]
+      },
+      {
+        "params": "original-pair",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          8.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          8.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          8.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 397,
+        "percent": 3.59,
+        "recovered": 376,
+        "complete": 44,
+        "gains": 3,
+        "losses": 20,
+        "net_by_fold": [
+          -3,
+          -8,
+          -6
+        ],
+        "paired_recovered_ci95": [
+          -27.0,
+          -8.0
+        ],
+        "paired_errors_ci95": [
+          22.0,
+          80.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          8.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    }
+  },
+  "hindsight": {
+    "local": 411,
+    "expanded": 413,
+    "actual_any": 396
+  },
+  "passed": false,
+  "scope": "Open developer measurement only. All inference choices use raw recognizer paths. No reference value or entity boundary entered selection. The graph gives every retained sequence its complete CTC alignment sum on a region with a prescribed blank at each internal cut. Its language states persist through all cuts. The single-region hindsight count is a different, non-deliverable quantity.",
+  "decision": "The wider search found two extra individually recoverable values in hindsight. Pairwise agreement with the language model recovered the original 393 values with three additional word edits. Removing language evidence gained three values and lost 20. Speaker-held selection always chose the unmodified beam. Reject the objective and avoid further beam-width tuning."
+}

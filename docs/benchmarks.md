@@ -4108,3 +4108,16 @@ Only ten had a path within three nats of the best acoustic path.
 Seven of those ten already had a local alternative that recovered
 the value. A possible spoken form does not establish a correct
 instruction or a higher score.
+
+## AgentBench W11: agreement across speech regions — 2026-12-21
+
+**The wider search found two more possible values but recovered
+neither.** The [regional comparison](../benchmarks/results/20261221-agentbench-w11-region-pairs.json)
+added 742 alternatives and carried the language and spelling scores
+across 4,515 regions. It chose the transcript with the highest
+expected number of correct pairs of neighboring regions.
+
+That choice recovered the same 393 values with 351 word errors,
+three more than the original. Without the language and spelling
+scores it gained three values but lost 20. All three selections
+on other speakers kept the original search.
