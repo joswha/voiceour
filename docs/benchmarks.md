@@ -4386,3 +4386,20 @@ The publisher retained 182 of 200 prompts. The intended spoken
 and typed forms differed on 32, but only 14 word edits remained
 after normalization. The comparison required at least 15 distinct
 prompt pairs with different normalized words. No audio was acquired.
+
+## AgentBench W11: independent spelling checks near numbers — 2026-12-21
+
+**A plausible spelling still produced a wrong interpretation.** The
+[spelling study](../benchmarks/results/20261221-agentbench-w11-word-witness.json)
+compared the same complete readings on 5,013 open controls. Where
+either reading contained a number, a change needed an unknown word
+that the alternative replaced with known spellings. The check used
+the W10 spelling list, [CMUdict](https://github.com/cmusphinx/cmudict)
+and the earlier number vocabulary. It never rewrote a word.
+
+Requiring similar spellings kept all 1,565 correct interpretations
+and gained eight, but one previously unparsed command became wrong.
+Allowing any known spelling gained 21 with the same risk. Preserving
+every letter prevented that error but gained only one correct parse.
+The minimum was 25. General macro U-WER was 5.4614% for the fixed
+rule and on other clusters. Neither reached the 0.10-point margin.
