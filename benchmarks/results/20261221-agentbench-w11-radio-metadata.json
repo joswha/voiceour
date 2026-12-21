@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "protocol": "W11 separate metadata pilot. Test for real readings of structured software values rather than another\npool of ordinary lecture captions. Use the publisher's Hacker Public Radio complete episode guide and public\nshow pages only. From 2015-01-01 through 2026-12-01 take 5-45 minute episodes with one publication credit\nand an explicit programming topic in the title or tags. Skip news, discussions, interviews, security topics,\nrecording/speech tools and group programmes. Rank within credited group by SHA256 of radio-code: and the\nepisode number. Round robin in hashed group order, at most 5 per credit and 96 overall. A publication credit\nis NOT a speaker identification. Never request author pages, comments separately, audio, video, feeds,\nprivate data or links in the notes. No external code is executed. No new terms, hosts or user authentication.\n\nRequire the individual show header to name CC-BY-SA and the archive to name CC BY-SA 4.0 as its default.\nReject missing, inconsistent, noncommercial, no-derivatives and other exceptions, regardless of site default.\nIgnore external links, addresses, contact data and paths. Look only for ASCII long options, simple file\nbasenames of known software types and snake/camel identifiers in the notes themselves. Use only a few\nalphabetic components. Exclude protected overlap by opaque negative guards. Retain hashed tokens and\ncounts alone. This is a feasibility pilot, not clearance for distribution, speaker inference or training.\n\nRequest only each eligible item's published SRT if its notes contain such a value. Skip the first 60 and\nlast 45 seconds. Require its literal value in one to three successive captions covering at most 16 seconds,\nor a matching sequence with spoken separators. Adjacent words without a spoken separator count only for\ncamel case. Count at most once per episode and value. Also report explicit spoken separator matches apart\nfrom exact written matches. Machine-generated subtitles are timing leads and can transcribe a word wrongly.\nNo waveform or ASR system under study participates. Require 64 distinct values, 128 episode-value matches,\n12 credited groups with a match, and at least 32 matches with explicit spoken punctuation before considering\nany audio. These are supply thresholds only, not a licence determination or test of recognition.\n",
+    "script": "d6bb75a203bebb43af1e6334c293294b79f6707a6b6fd20743674c40886f306a",
+    "guard": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "policy": {
+      "url": "https://hackerpublicradio.org/about.html",
+      "bytes": 26049,
+      "sha256": "edff35c9ef7cea6d01939fd772a36307479eefe931a9be877e8ce890aec39d3d",
+      "host": "hackerpublicradio.org"
+    },
+    "archive": {
+      "url": "https://hackerpublicradio.org/eps/index.html",
+      "bytes": 6642959,
+      "sha256": "152bf5f8c472d87e398f943d69bd1df5f2f6fa3412b8daafd35c758970a2d712",
+      "host": "hackerpublicradio.org"
+    },
+    "roster": "02618bd4514909afa58a43c94d54e97685d2d8d48eb7d5ed29bc4b0e200d4be9",
+    "notice": "9254d9929aca8156b80c9956815428d88e3423ee0771f911b8169abe07321bc9",
+    "projection": "5c4f53cd641c56f8775435abf1f40e6a01ac1345bbb9e0fcf63ca7fc359ce451",
+    "index": {
+      "listed": 4796,
+      "period_duration": 2439,
+      "topic": 287,
+      "groups": 60,
+      "selected": 96,
+      "selected_groups": 60
+    },
+    "summary": {
+      "statuses": {
+        "no_value": 59,
+        "invalid_timing": 13,
+        "caption_unavailable": 21,
+        "other_rights": 2,
+        "review_rights": 1
+      },
+      "note_pairs": 215,
+      "distinct_noted": 208,
+      "by_type": {
+        "snake": 71,
+        "camel": 61,
+        "file": 28,
+        "flag": 55
+      },
+      "modes": {},
+      "matches": 0,
+      "distinct": 0,
+      "groups": 0,
+      "largest": 0
+    },
+    "tests": {
+      "values": false,
+      "matches": false,
+      "groups": false,
+      "spoken_marks": false
+    },
+    "proof": {
+      "markers": 4,
+      "exclusions": 6
+    },
+    "pass": false
+  },
+  "sensitivity": {
+    "protocol": "Secondary measurement only, not a way to pass the original screen. Of 96 selected episodes only 13\nwith a value had a returned subtitle. Even perfect matching gives 78 episode-value pairs in nine credited\ngroups. Do not fetch any missing or refused subtitle, use another mirror, or request audio. On these 13\nalone, require the exact same 13 timed byte streams on their original successful public hosts and the\nsame item markers, unchanged rights and show-notes value fingerprints. Re-evaluate the overlap ignoring\nindividual invalid cues. Skip any composite window across a missing or overlapping cue. Preserve original\ntime limits, excluded intro and ending and all earlier spelling guards. Count any observed match separately\nas a machine-caption lead only. No raw captions, text, credit names or addresses are retained.\n",
+    "script": "0234099b6f0774dd9ac48959801bb721023e8f047baa7c7c5688ab3d87ffcbab",
+    "source": "d4ffe959290431e47d61c8a952ebf08d2b9ba6747bb624152bcb302943ae7825",
+    "limits": {
+      "episodes": 13,
+      "groups": 9,
+      "note_pairs": 78
+    },
+    "window_checks": {
+      "outside": 169,
+      "retained": 2523,
+      "episodes": 13,
+      "overlap": 2
+    },
+    "candidate_pairs": 78,
+    "matches": {
+      "spoken": 11,
+      "literal": 2
+    },
+    "episodes_with_matches": 6,
+    "projection": "f2f6623821f640a933cd961cce53e1942252b7ae16163cd1a7a7cf3fb4dafe64"
+  },
+  "audit": {
+    "http_status_counts": {
+      "403": 4,
+      "404": 9,
+      "302": 8
+    },
+    "blocked": 2,
+    "verified_text_bytes": 2253882,
+    "episodes_with_matches": 0
+  },
+  "verified": {
+    "groups": 5,
+    "distinct_values": 13,
+    "markers": {
+      "flag": 6,
+      "snake": 5,
+      "file": 2
+    },
+    "max_pairs_even_with_perfect_captions": 78
+  },
+  "scope": "Source attribution: Hacker Public Radio and episode contributors, https://hackerpublicradio.org/eps/index.html . Metadata and public machine subtitles only. The site default is CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Individual exceptions override the default. Attribution links to the included show pages remain with internal derived counts and opaque commitments; no recordings, profile pages, external note links or contact requests. A programme credit is not a speaker. The original catalogue had 4796 episodes when retrieved; its records are live, not immutable source archives.",
+  "limitations": "The first failed subtitle request returned HTTP 403. It remained unavailable and was not retried. The same 96 preselected records were retained. No caption was sought on a different mirror after denial. 21 subtitles were unavailable: 4 forbidden, 9 not found and 8 redirects outside the allowed routes. All 13 received files had at least one invalid time under the full-file screen, so no complete episode counted in the primary comparison. The secondary count is only a usability check, not an estimate of whether a host actually read an identifier, and does not lift the failed gate.",
+  "decision": "The accepted show notes supplied 215 episode-value combinations, but only 78 in 9 credited groups even had a returned subtitle. The minima were 128 matches and 12 groups. Excluding bad cues instead of whole files retained 2523 caption segments and found just 13 value matches in 6 episodes. Do not acquire audio. No additions to training, evaluation or qualification exclusions."
+}

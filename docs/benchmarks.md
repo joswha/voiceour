@@ -5407,3 +5407,23 @@ rules still gave the same text on every recording. They retained
 344 word errors and 395 of 440 values. On general speech, the
 same rules gave 5.4062% macro U-WER with no new deletion spans.
 Selection on other recording groups gave 5.4065%.
+
+## AgentBench W11: spoken file names and options — 2026-12-21
+
+**Too few written values had matching captions.** The
+[metadata pilot](../benchmarks/results/20261221-agentbench-w11-radio-metadata.json)
+selected 96 programming episodes from the
+[Hacker Public Radio archive](https://hackerpublicradio.org/eps/index.html).
+It checked the licence of each episode separately from the
+[site default](https://hackerpublicradio.org/about.html#free_culture).
+
+The notes supplied 215 episode and value combinations in 34 shows.
+Only 13 shows supplied subtitles through the permitted links.
+They covered at most 78 combinations in nine contributor groups.
+The minimum was 128 matches in 12 groups.
+
+Each available subtitle file had at least one timing problem.
+Keeping individually valid segments instead of requiring a complete
+file gave 13 matches in 2,523 segments. Eleven matches included
+spoken punctuation. These were automatic captions, not verified
+readings. No recordings were requested.
