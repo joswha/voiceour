@@ -1146,6 +1146,35 @@ twice. All five [annotation requirements](#agentbench-w11-spoken-letters-and-dig
 still passed. No identifier or waveform matched the 303,812 earlier
 training and W11 rows or the 3,546 held records.
 
+### W11: English terms in Nepali prompts
+
+Use the [original training partition](https://huggingface.co/datasets/devrahulbanjara/ne-en-codeswitching-asr-technical-interview/tree/06feb6aef040848bf25febc9a354612feab4e8e0)
+**only for evaluation**. Keep the card, Apache 2.0 licence, attribution
+and original shard together. On the storage host, use the same
+negative fingerprints as for [mixed symbols](#w11-mixed-letters-and-digits):
+
+```sh
+ab embedded acquire "$MASK" "$VALUES"
+ab embedded verify "$MASK" "$VALUES"
+```
+
+Verification reconstructs both manifests and all 601 mono PCM16 WAVs
+offline. The [source check](../benchmarks/results/20261221-agentbench-w11-embedded.json)
+found one silent waveform. Keep it as a nonspeech control and exclude
+its written target from term counts. None of the 601 recording IDs
+or audio hashes matched the 306,559 earlier training and W11 rows
+or the 3,546 held records.
+
+Give recognition only `w11/latin-context/speech.jsonl`. After recognition,
+use `ab embedded_score "$PREDICTIONS" "$OUTPUT"` on the Mac. Supply
+one row per recording in order, with `id` and `arms` mapping each
+label to raw text, including `stock`. Score each documented term
+once per prompt between the first and last Devanagari characters.
+A term anywhere in the prompt can support an output. Report exact
+case, misses of capitalized initialisms, unsupported terms and silent
+output separately. Agreement with a generated prompt is not a
+verbatim speech score.
+
 ### W11: acoustic word counts
 
 `word_tail.py` replays the ordinary routes beam on the original Granite
@@ -1185,7 +1214,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 79,065 original or synthesized recordings from the
+The W11 index now excludes 79,666 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1194,14 +1223,16 @@ pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 addition
 [matched value readings](#w11-matched-changes-to-critical-values),
 the 2,151 [numerical commands](#w11-numerical-commands),
 24,480 [short words](#w11-short-words-from-real-speakers),
-2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions) and
-2,747 [mixed readings](#w11-mixed-letters-and-digits).
+2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions),
+2,747 [mixed readings](#w11-mixed-letters-and-digits) and
+601 [technical interview recordings](#w11-english-terms-in-nepali-prompts).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json)
+The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json)
 leaves 16,926 possible takes before canonical PCM checks, unchanged
-from the [lecture audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
+from the [mixed-symbol audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json),
+the [lecture audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
 and [short-word audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json).
 The short word prompts exclude 11 additional AMI recordings.
 The [numerical audit](../benchmarks/results/20261221-agentbench-w11-eligibility-numeric.json),

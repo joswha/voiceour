@@ -1,0 +1,91 @@
+{
+  "scope": "Evaluation-only technical terms in scripts presented by devrahulbanjara for the original train split. No other partition. One recording has only zero samples in the original file and converted PCM. Keep it as a silence control and as an exposure, but not a recognition target. Do not train on any of the 601 files, build a vocabulary, infer speakers or treat generated scripts as verbatim truth.",
+  "publisher": {
+    "author": "devrahulbanjara",
+    "card": "d46dc419ceb5d77fbed37ffd908e7b8c9f56e96e95f90bdacb3745b424bd59d8",
+    "licence": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "publisher": "https://huggingface.co/datasets/devrahulbanjara/ne-en-codeswitching-asr-technical-interview/tree/06feb6aef040848bf25febc9a354612feab4e8e0",
+    "file": "data/train-00000-of-00001.parquet",
+    "size": 384458262,
+    "upstream_sha256": "c0498aa3b88315a81c8f71e7a33c7450a8962d45b44a3e630a19dc26d3608682"
+  },
+  "supply": "f81f03113aeb1c45c74c07e19ec057531a74f2f20bd8f2f6feae70a0a01ff4fc",
+  "extraction": {
+    "protocol": "Original mixed technical interview training shard, evaluation only. Never read the validation or test split.\nKeep all strictly eligible prompts, not just those with documented terms, to retain negative opportunities.\nVerify the container, prior range receipts, text counts and the opaque guard before decoding. Canonicalize\nonly selected recordings to mono 16 kHz PCM16. Reject a duplicated waveform, unknown membership or identity\noverlap. The recording identifier uses the original row index, not a speaker. No metadata or speech for\ntraining, no speaker inference, evaluation expression, prompt conditioning or use of interview content.\n",
+    "script": "b21451408078de79eee606381b92fa45831e21d3ead7ae6efb7356fae2353716",
+    "supply": "a9f8ff80ebb1d5757d327d0c6f0611dd477280137d01a50bec4289a7575f9246",
+    "card": "d46dc419ceb5d77fbed37ffd908e7b8c9f56e96e95f90bdacb3745b424bd59d8",
+    "licence": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "attribution": "7a0c4353ca47c507fd7daf4c13ee1c2a0aef0f83c18c0ed52b70f648cc05d4db",
+    "original": "c0498aa3b88315a81c8f71e7a33c7450a8962d45b44a3e630a19dc26d3608682",
+    "size": 384458262,
+    "ranges": 9,
+    "manifest": "1124c60d92c8856319184e5ec3aeb948e71258a178451673c1ea58296b1ad3a6",
+    "audio_only": "8f0abeca0930f15758f21937cfef880ce6c16dea3fc61574081a72b70b4c5ee8",
+    "waveforms": 601,
+    "source_audio_bytes": 367290714,
+    "source_formats": {
+      "PCM_16": 114,
+      "PCM_32": 487
+    },
+    "wav_bytes": 202825850,
+    "samples": 101399703,
+    "minimum": 88000,
+    "maximum": 422891,
+    "order": "0369fdf39337915bce1dd8385729f3cf5b4d7eb116302739da9ab0bc59e5f4e6",
+    "soundfile": "0.14.0"
+  },
+  "formats": {
+    "formats": {
+      "16000/1/WAV/PCM_16": 114,
+      "16000/1/WAV/PCM_32": 487
+    },
+    "stats": {
+      "rows": 601,
+      "finite": 601,
+      "empty": 0,
+      "all_zero": 1,
+      "standard": 600
+    },
+    "conflicts": 0,
+    "unique": 601,
+    "distinct_float_buffers": 601,
+    "shortest_s": 5.5,
+    "longest_s": 26.4306875
+  },
+  "identity": {
+    "distinct_folded_prompts": 599,
+    "held": {
+      "overlap": 0,
+      "rows": 3546
+    },
+    "input": "1124c60d92c8856319184e5ec3aeb948e71258a178451673c1ea58296b1ad3a6",
+    "old_index": "70c7350797097e256abdac23d65a2071fe8d3cc204dce02f74fc4082d4b215b9",
+    "prior": {
+      "overlap": 0,
+      "rows": 306559
+    },
+    "prior_prompts": 0,
+    "recordings": 601,
+    "samples": 101399703,
+    "script": "06fed6466eb5305978c9f6578b6ce2d440a692a71d95a6651ed74b81317b25ee"
+  },
+  "speech": {
+    "clips": 600,
+    "with_term": 333,
+    "terms": 529,
+    "capitals": 109,
+    "types": 162,
+    "recurrent": 53
+  },
+  "prior_masks": {
+    "expansion": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "contrasts": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217",
+    "obsolete_rejected": 8
+  },
+  "vocabulary": "The earlier 3,512-word supply inventory also included 23 public terms supported by the training conference sources rather than by three written documents. None occurs in the selected prompts. Score only the 3,489 catalogue terms that meet the three-document rule, as in the computing lecture control. The whole assignment is evaluation only.",
+  "reproduction": "The independent wave reader reconstructed all 601 canonical WAVs byte for byte from the pinned original container, including 487 stored at 32 bits and 114 at 16 bits. Compare held IDs and audio SHA-256 only on the Mac. The full qualification index includes both audio conditions.",
+  "builder": "0dcdfdf49a1766c4277e1e5f16ca9327562f57853fa6c9f817b9b1f5e1ebce9d",
+  "scorer": "7070d41b66c51889bc6280e23c268f5566408e81e1080f66954701e64dd110a6"
+}
