@@ -5572,3 +5572,23 @@ These are reference-selected minima, not recognition rates.
 Only 74 natural recordings could improve within the proposed
 range after both checks. The experiment stopped before estimating
 a multiplier from the recording.
+
+## AgentBench W11: searching from both ends — 2026-12-21
+
+**Searching from the end changed few decisions.** The
+[experiment](../benchmarks/results/20261221-agentbench-w11-backward-search.json)
+used the same language model in both directions. It joined partial
+readings near an uncertain frame and scored each complete sequence
+over all its possible timings. The two directions agreed on 85 of
+91 developer recordings and 1,863 of 1,880 general inputs.
+
+| Search | Developer word edits | Values / 440 | General macro U-WER | After lexical check |
+|---|---:|---:|---:|---:|
+| Forward | 348 | 393 | 5.3547% | 5.3964% |
+| Backward | 351 | 392 | 5.3621% | 5.4055% |
+| Both directions and joined readings | 350 | 393 | 5.3505% | 5.4014% |
+
+All three general searches had six new deletion spans before
+the lexical check and none after it. Choosing among the checked
+readings with the answers available could give 3.9534%. That
+is a limit on the alternatives, not the result of a recognizer.

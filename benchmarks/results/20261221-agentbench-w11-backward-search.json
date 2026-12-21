@@ -1,0 +1,841 @@
+{
+  "traversal": {
+    "protocol": "W11 separate bidirectional acoustic search. Replace the two-frame proposal restriction. Do not retrain\nor invert the routes LM. Search the same 24-label CTC frames from both ends at width 16 and -12 extension\nfloor, keeping repeat and blank behavior. Use the original language model's marginal prefix gain in the\nbackward traversal: a suffix is scored from empty history, including EOS. Prepending a label changes its\nown probability and those of only the first order-1 labels already present, or EOS when closer. Restore\nBOS context on completion. Thus the complete score is identical to the forward model, including word and\ntoken bonuses and spelling assembled in reverse. No reverse LM, transcript reversal, new term or training.\n\nTake the maximum single-frame entropy in the central half of the recording, earlier in ties. Split just\nbefore it, with at least one frame on both sides. Retain the 16 still active prefixes on each side before\nterminal scoring. Join their product using both final raw-label states. Equal nonblank labels touching\nat the cut collapse only for nonblank/nonblank. Add probabilities of all surviving joins for the same\nsequence. No forced blank or language reset. Include every final forward and backward hypothesis, plus\nraw best frame collapse on general as a fallback. Rank the union by full CTC plus the original forward\nlanguage and spelling terms, rescoring all alignments for those sequences on the top 24 without a floor.\nPrimary on developer speech: full union. Primary on general: apply the frozen lexical veto to the union\nbefore ranking. Compare forward, reverse, joined-at-cut, full forward/terminal and both-terminal replay.\nCheck all recognition inputs by digest, both traversal orders, repeated tokens, empty outputs, impossible\npaths, exact language score agreement and unpruned short lattices against explicit raw enumeration.\n\nUnchanged device scores: native Granite Q8 with .2/0/1 routes on general, four-run mean + .15 clipped\nstock contrast with .3/1/1.5 routes and spelling on developer speech. No choice by actual speaker or source,\nreference during inference, technical cohort tuning, blind access or app changes. Advance only for >=397\nvalues and <=352 edits with gains across >=2 speaker groups and none losing fixed and held, or <=5.25%\nraw general macro and no new deletion span fixed and held. Failure counts and reference-only opportunity\nbounds are not qualifications. No claim that Python or a two-pass search fits runtime limits.\n",
+    "script": "30d2d7f3dbc8d8cb601310ec7250a69db567ea0a738f0b1ced84400f72b0a537",
+    "numerics": {
+      "checks": {
+        "languages": 1000,
+        "paths": 10912,
+        "pairs": 8616,
+        "across": 2382,
+        "cuts": 30,
+        "sums": 5106,
+        "apart": 1146
+      },
+      "errors": {
+        "score": 6.821210263296962e-13,
+        "mass": 1.6653345369377348e-16,
+        "terminal": 1.7763568394002505e-15
+      }
+    },
+    "prior": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "spellings": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "modules": {
+      "beam": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "spelling": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "natural": "c4f924c1f07fe0117e86011899b1a9ec9f1757275e344763275d74190d0a8365",
+      "alternatives": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7"
+    }
+  },
+  "proposals": {
+    "method": "Join two pruned frontiers once per input at maximum uncertainty inside the central half of frames.\nRetain distinct label sequences, not only distinct text. Report unrestricted forward, reverse, normalized\npartial product, full scores on forward terminals, both terminals, the seam alone and the complete union.\nRank exact ties in first encounter order with forward first. On general, the intact text is allowed as a\nfallback to individual unverified choices. The checked union and both checked full-ranking controls put\nthe native path into competition and remove rejected candidates before maximizing. For the direct beams\napply the lexical veto to their one chosen reading as in the original safety experiment. No labels read.\n",
+    "script": "20fcb23d80ee0a1ed7eea3ecb418d6791e584d51fb2b28d58fbecce20b50a31f",
+    "traversal": "02a7f1cbffccb185e17b4eab19600ab417923dddbed513d75c90729473c6c127",
+    "engine": "5f0d0d26f96ef81f24bb5da2ae9d512fab3fedeca59f956ace0db56fe1d9e412",
+    "lib": "b8b22538b9939b7208ba3af37009371f02b2c7588a6153fdf83b83a6c25c5b95",
+    "veto": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+    "paths": "db9def9f2e6672540fd51b823baf2b7fd7cd717fc69bd958420fafff65e4bb51",
+    "controls": [
+      "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "f7321c39ecc88cc698d46bcb015d71b4430db2d6d910d6f2d0e53ca326ff7de6"
+    ],
+    "proof": {
+      "checks": {
+        "paths": 22098,
+        "cells": 51276,
+        "comparisons": 4994,
+        "unreachable": 72
+      },
+      "max_error": 5.329070518200751e-15
+    },
+    "sources": {
+      "dev": {
+        "lattices": [
+          "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+          "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+        ],
+        "counts": {
+          "pairs": 23296,
+          "rows": 91,
+          "ticks": 74462,
+          "cells": 92076184,
+          "full_forward": 1456,
+          "full_backward": 1456,
+          "terminals": 2277,
+          "same_winner": 85,
+          "joined": 21360,
+          "joined_new": 19948,
+          "candidates": 22255,
+          "spellings": 22099,
+          "direct": 27,
+          "lag_check": 182,
+          "reverse_sequences": 1456,
+          "closed": 2912,
+          "across": 2387,
+          "apart": 285
+        },
+        "max_language_error": 3.126388037344441e-13,
+        "max_ctc_error": 1.3322676295501878e-14,
+        "arms": [
+          "forward",
+          "backward",
+          "joined",
+          "exact-left",
+          "terminals",
+          "exact-join",
+          "union"
+        ],
+        "output": "80618a98e43f9151527c9efe74328068a0934b9fb667670402e60c14b7807e04"
+      },
+      "general": {
+        "lattices": [
+          "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d"
+        ],
+        "counts": {
+          "pairs": 479472,
+          "allowed": 345073,
+          "rows": 1880,
+          "ticks": 158862,
+          "cells": 472688376,
+          "full_forward": 30080,
+          "full_backward": 30080,
+          "terminals": 37767,
+          "same_winner": 1863,
+          "joined": 445706,
+          "joined_new": 412477,
+          "candidates": 450276,
+          "spellings": 444608,
+          "direct": 46,
+          "lag_check": 3760,
+          "reverse_sequences": 30080,
+          "closed": 60160,
+          "across": 35601,
+          "apart": 8006,
+          "tails": 3537
+        },
+        "max_language_error": 1.2434497875801753e-14,
+        "max_ctc_error": 2.6645352591003757e-15,
+        "arms": [
+          "native",
+          "forward",
+          "backward",
+          "joined",
+          "exact-left",
+          "terminals",
+          "exact-join",
+          "union",
+          "checked-forward",
+          "checked-backward",
+          "checked-joined",
+          "checked-exact-left",
+          "checked-terminals",
+          "checked-exact-join",
+          "checked-union"
+        ],
+        "output": "3cd4a3c8c9085f680b52fb1906c5196e55b5c6450ec0d58a784174748a5b09e6"
+      }
+    }
+  },
+  "measurement": {
+    "method": "Score only after both acoustic searches, joins and rankings have been stored. All 91 developer and 1880\ngeneral recordings. Resample speaker groups in developer results and original clusters in the natural general\nmacro; synthetic controls enter deletion counts only. Cross-select using the original costs on the other\ngroups. For feasibility count developer values present anywhere in the new acoustic proposals and attainable\ncomplete requests, and the general error minimum without new reference deletions, with and without the\nfixed veto. These depend on knowing the answers and do not claim independent recognition accuracy.\n",
+    "script": "2e4c371a6dad3d12403949ada7a44328944d5169ed0921c46f55d3d8fbac327a",
+    "proposals": "60f5ae8cec14f54506582c43a879a07f6c2f4249c7ab944a1a4572f9e3733384",
+    "inputs": {
+      "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+    },
+    "developer": {
+      "arms": [
+        {
+          "params": "forward",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "backward",
+          "errors": 351,
+          "recovered": 392,
+          "fold_deltas": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "params": "joined",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "exact-left",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "terminals",
+          "errors": 350,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "exact-join",
+          "errors": 350,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "union",
+          "errors": 350,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 392,
+          "complete": 54,
+          "gains": 0,
+          "losses": 1,
+          "net_by_fold": [
+            0,
+            -1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 350,
+          "percent": 3.16,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            5.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 350,
+          "percent": 3.16,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            5.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 350,
+          "percent": 3.16,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            5.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "advance": false,
+      "bounds": {
+        "rows": 91,
+        "available": 404,
+        "per_record": 401,
+        "assessed": 8309,
+        "complete": 59
+      },
+      "collective_choices": 393
+    },
+    "general": {
+      "arms": {
+        "native": {
+          "macro": 5.553774429245823,
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "hazards": 0,
+          "improved": 0,
+          "worse": 0,
+          "changed": 0,
+          "passed": false
+        },
+        "forward": {
+          "macro": 5.35466401251238,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.721272834413671,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.838760386256456
+          },
+          "delta": -0.19911041673344218,
+          "interval": [
+            -0.32,
+            -0.06
+          ],
+          "hazards": 6,
+          "improved": 93,
+          "worse": 54,
+          "changed": 600,
+          "passed": false
+        },
+        "backward": {
+          "macro": 5.362074422657554,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.386375731772219,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.771390074107344
+          },
+          "delta": -0.19170000658826758,
+          "interval": [
+            -0.31,
+            -0.05
+          ],
+          "hazards": 6,
+          "improved": 92,
+          "worse": 53,
+          "changed": 601,
+          "passed": false
+        },
+        "joined": {
+          "macro": 5.358982942648158,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.386375731772219,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.771390074107344
+          },
+          "delta": -0.1947914865976642,
+          "interval": [
+            -0.31,
+            -0.06
+          ],
+          "hazards": 6,
+          "improved": 92,
+          "worse": 53,
+          "changed": 603,
+          "passed": false
+        },
+        "exact-left": {
+          "macro": 5.355442566830085,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": -0.19833186241573653,
+          "interval": [
+            -0.32,
+            -0.06
+          ],
+          "hazards": 6,
+          "improved": 93,
+          "worse": 54,
+          "changed": 603,
+          "passed": false
+        },
+        "terminals": {
+          "macro": 5.350452173337558,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.771390074107344
+          },
+          "delta": -0.2033222559082634,
+          "interval": [
+            -0.32,
+            -0.07
+          ],
+          "hazards": 6,
+          "improved": 94,
+          "worse": 53,
+          "changed": 603,
+          "passed": false
+        },
+        "exact-join": {
+          "macro": 5.358982942648158,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.386375731772219,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.771390074107344
+          },
+          "delta": -0.1947914865976642,
+          "interval": [
+            -0.31,
+            -0.06
+          ],
+          "hazards": 6,
+          "improved": 92,
+          "worse": 53,
+          "changed": 603,
+          "passed": false
+        },
+        "union": {
+          "macro": 5.350452173337558,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 6.923076923076923,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.771390074107344
+          },
+          "delta": -0.2033222559082634,
+          "interval": [
+            -0.32,
+            -0.07
+          ],
+          "hazards": 6,
+          "improved": 94,
+          "worse": 53,
+          "changed": 603,
+          "passed": false
+        },
+        "checked-forward": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.1573651182145658,
+          "interval": [
+            -0.24,
+            -0.08
+          ],
+          "hazards": 0,
+          "improved": 58,
+          "worse": 27,
+          "changed": 497,
+          "passed": false
+        },
+        "checked-backward": {
+          "macro": 5.4055363636049885,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.14823806564083344,
+          "interval": [
+            -0.23,
+            -0.07
+          ],
+          "hazards": 0,
+          "improved": 57,
+          "worse": 27,
+          "changed": 499,
+          "passed": false
+        },
+        "checked-joined": {
+          "macro": 5.402444883595591,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.15132954565023007,
+          "interval": [
+            -0.23,
+            -0.08
+          ],
+          "hazards": 0,
+          "improved": 57,
+          "worse": 27,
+          "changed": 501,
+          "passed": false
+        },
+        "checked-exact-left": {
+          "macro": 5.409736452460163,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.492815327301757,
+            "earnings22": 8.839127872716558,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.1440379767856579,
+          "interval": [
+            -0.23,
+            -0.06
+          ],
+          "hazards": 0,
+          "improved": 60,
+          "worse": 33,
+          "changed": 548,
+          "passed": false
+        },
+        "checked-terminals": {
+          "macro": 5.403967504649931,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.492815327301757,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.14980692459589046,
+          "interval": [
+            -0.23,
+            -0.07
+          ],
+          "hazards": 0,
+          "improved": 62,
+          "worse": 33,
+          "changed": 550,
+          "passed": false
+        },
+        "checked-exact-join": {
+          "macro": 5.409880815512683,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.546035125066525,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.14389361373313841,
+          "interval": [
+            -0.22,
+            -0.06
+          ],
+          "hazards": 0,
+          "improved": 61,
+          "worse": 33,
+          "changed": 552,
+          "passed": false
+        },
+        "checked-union": {
+          "macro": 5.401350046202085,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.492815327301757,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.15242438304373762,
+          "interval": [
+            -0.24,
+            -0.07
+          ],
+          "hazards": 0,
+          "improved": 63,
+          "worse": 33,
+          "changed": 553,
+          "passed": false
+        }
+      },
+      "selections": [
+        "checked-forward",
+        "checked-union",
+        "checked-forward"
+      ],
+      "held": {
+        "macro": 5.400442381682826,
+        "by_source": {
+          "ami": 6.63924794359577,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": -0.15333204756299665,
+        "interval": [
+          -0.23,
+          -0.08
+        ],
+        "hazards": 0,
+        "improved": 60,
+        "worse": 29,
+        "changed": 514,
+        "passed": false
+      },
+      "limits": {
+        "any": {
+          "macro": 3.3107377195575975,
+          "edits": 1055,
+          "improvable": 502
+        },
+        "checked": {
+          "macro": 3.953366945658117,
+          "edits": 1247,
+          "improvable": 377
+        }
+      },
+      "individual_checks": 131631,
+      "advance": false
+    },
+    "passed": false
+  },
+  "scope": "The identical forward four-gram, acoustic logits, bonuses and spelling table were used in both directions. The original positional prefix search remained the control. The first toy construction transposed the Prefix token and parent arguments. It stopped before any recognition and was corrected before the 10912 path and 1000 language checks. The final reranking combined distinct acoustic sequences rather than summing the same sequence once per seam source. No reference or new language training. Not a native timing or promotion test.",
+  "decision": "The opposite searches chose the same label sequence on 85 of 91 developer recordings and 1863 of 1880 general inputs. The primary combination recovered 393 values, no gain, with two more word edits. The checked general result had no new reference spans but missed 5.25%. Reject the ranking. With reference knowledge an unrestricted menu had a 3.3107% floor and the checked menu 3.9534%, neither a recognition result. No qualification."
+}
