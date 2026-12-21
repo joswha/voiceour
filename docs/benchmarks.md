@@ -6709,3 +6709,30 @@ another. The paired 95% interval for the general change was
 kept native recognition. Without language scores, greedy recognition
 improved from 5.5373% to 5.4896% with no new spans. That separate
 check fell short of a tenth of a point. Neither screen passed.
+
+## AgentBench W11: alternating voices during training — 2026-12-21
+
+**Alternating voices at each word reduced overall disagreement
+but did not improve technical terms.** The
+[matched comparison](../benchmarks/results/20261221-agentbench-w11-word-handoff.json)
+paired 1,074 conference clips with synthetic readings of their
+machine transcripts. It exchanged intermediate acoustic states,
+not recorded audio. Each method used all 172,453 frames once
+per epoch and kept the same target words in the same order.
+
+The table gives misses, unsupported terms and word edits with
+the language model. The nine separate talks supplied 1,563 clips.
+Cohere and Parakeet agreed on all normalized words in 800 of them.
+
+| Training method | Against Qwen | Against the agreement subset |
+|---|---:|---:|
+| Stock, no training | 90 / 60 / 1,882 | 19 / 13 / 452 |
+| Whole recordings | 88 / 56 / 1,799 | 17 / 10 / 415 |
+| One change of voice | 88 / 58 / 1,783 | 17 / 11 / 402 |
+| Change at every word | 93 / 63 / 1,812 | 19 / 13 / 423 |
+
+Both training controls missed fewer terms than the alternating
+method on both comparisons. With the first 268 pairs, that method
+also missed two more Qwen terms than stock. These comparisons
+measure agreement with other recognizers, not accuracy against
+verified human transcripts.
