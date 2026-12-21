@@ -6524,3 +6524,23 @@ The first check expected the 240 tensors of the exported
 format instead of the 248 in the source checkpoint.
 Checking the names in both formats resolved the discrepancy.
 All original decisions matched.
+
+## AgentBench W11: estimating steady background noise — 2026-12-21
+
+**Removing estimated background noise did not beat a uniform
+reduction in power.** The [test](../benchmarks/results/20261221-agentbench-w11-background-power.json)
+estimated the background in each frequency band from the
+quietest fifth of the recording in that band. Each control
+removed the same total power per frame as the proposed change.
+
+| Power removed | Developer edits | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| None | 348 | 393 | 5.3643% | 6 |
+| By frequency band | 347 | 394 | 5.3593% | 6 |
+| Shift the estimate by 40 bands | 353 | 394 | 5.3641% | 9 |
+| Same fraction across bands | 348 | 394 | 5.3282% | 7 |
+
+All three changes recovered the same extra developer value.
+On natural speech the proposed change saved 26 word edits
+and added 22. Three of the original six deletion spans
+disappeared, but three others appeared.
