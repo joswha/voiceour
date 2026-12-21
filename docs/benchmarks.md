@@ -5660,3 +5660,29 @@ ten workers, 60 recordings and six searches per recording.
 Every timed token sequence matched. The comparison includes
 loading the saved predictions, not recognition from audio.
 It does not measure training or application speed.
+
+The first timings coincided with a separate file transfer. The
+[repeat](../benchmarks/results/20261221-agentbench-w11-source-agreement.json)
+after that transfer gave throughput ratios of 3.72 for natural
+speech and 3.34 for synthetic speech, with the same decisions.
+
+## AgentBench W11: agreement between training sources — 2026-12-21
+
+**Reducing conflicts between training sources did not improve
+general recognition.** The [comparison](../benchmarks/results/20261221-agentbench-w11-source-agreement.json)
+used 1,950 earlier corrections. It compared pooling, equal source
+weights and removing the part of each update that opposed the other
+sources. The two AMI microphones counted as one source.
+
+| Training | Disagreements on 3,103 training checks | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Stock | 4,509 | 5.3643% | 6 |
+| Pooled | 4,301 | 5.6360% | 17 |
+| Equal weights | 4,386 | 5.6111% | 14 |
+| Projected updates | 4,377 | 5.6118% | 14 |
+
+Compared with stock, projection removed 204 word disagreements
+on People’s Speech but added 22 on VoxPopuli and 50 on AMI.
+Those are comparisons with provider text. The measured general
+regression was 0.248 points, with a paired 95% interval of
+0.13 to 0.37 points.
