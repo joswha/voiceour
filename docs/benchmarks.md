@@ -3682,3 +3682,28 @@ Source: Köhn, Stegen and Baumann, *Mining the Spoken Wikipedia for
 Speech Data and Beyond*, LREC 2016.
 [Corpus and schema](https://nats.gitlab.io/swc/) ·
 [Alignment method](https://doi.org/10.1007/s10579-017-9410-y).
+
+## AgentBench W11: when one word changes a value — 2026-12-21
+
+**The paired loss reduced substitutions on synthetic speech, not errors
+on developer recordings.** The [three-seed comparison](../benchmarks/results/20261221-agentbench-w11-contrasts.json)
+trained on 2,531 [pairs](#w11-matched-changes-to-critical-values) from
+657 voices. Each pair differed by one spoken word. The additional loss
+penalized preferring the other script in either direction. Recognition
+received neither script.
+
+The check used 541 pairs from 165 other synthetic voices. The last two
+columns use the same 91 human recordings in each run.
+
+| Model | Other value heard | Neither value heard | Both readings correct / 541 | Developer errors | Values / 440 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 43 | 333 | 275 | 348 | 393 |
+| Transcript loss | 34–35 | 286–287 | 303–305 | 365–371 | 387–390 |
+| Transcript and paired loss | 26–27 | 291–296 | 307–308 | 361–363 | 388–392 |
+
+Compared with transcript training alone, the paired loss prevented
+eight or nine substitutions. It also left four to nine more readings
+without either complete value. Most substitutions involved singular
+and plural endings. Each paired interval for the total difference in
+misses included zero. All developer speaker groups selected the original
+model. No new [confirmation](../research/prereg/agentbench-w7.md) ran.

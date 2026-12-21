@@ -1,0 +1,4690 @@
+{
+  "scope": "W11 paired value intervention. All measurements are development only. No human benchmark audio, expression or tag informed an update. Neither the technical evaluation cohorts nor sealed recordings were evaluated. For training-exposure checks only id and audio_sha256 were projected on the Mac; the held rows did not cross hosts. No shipping change or candidate claim. The developer comparator is the unchanged four-run mean, not the five-run W10 release.",
+  "preparation": {
+    "protocol": "W11 score matched synthetic intervention pairs. Every pair differs in exactly one spoken word.\nCorrect means own complete value present AND mate absent. Wrong means the other reading was recovered;\nmissing both is distinct. Record paired successes, collisions, false acceptance, reversals, complete\nnormalized requests and raw word errors. Never filter by teacher success. Guard before training via an\nindependent synthetic signal threshold, before any real speech comparison.\n",
+    "script": "614aa7b5a3b345f40db7a20eaefecb91fd6ac7f20a01bb6a826cc098be8dddb5",
+    "data": {
+      "plan": {
+        "protocol": "W11 training-only intervention: identical fictional delegation context and voice, one deliberately\nconfusable change to a critical value per pair. Six equal groups, 512 pairs each. Compare the parent ASR\nwith full transcript CTC and a matched paired ranking loss using both directions of the same contrast.\nA field must be recoverable in the correct script and not recoverable in the paired script. Use only the\nindependent W6/7 word sources and CMUdict, no existing benchmark expressions. Check W7 held word runs,\nprior whole prompts and script uniqueness before file-only synthesis. One fixed rate, voice and rhythm seed\nwithin a pair; no system voice, external recording, evaluation adaptation or speaker matching. Hold out all\npairs of roughly one voice in five by hash. Verify different phoneme strings and unique PCM before scoring.\nA lower bound of 100 missed training values and at least 250 usable pairs of each kind are needed before\ntraining, else stop for insufficient signal. On the synthetic check require >=5% relative fewer lost values,\nno more wrong-mate recoveries, and more pairs preserving BOTH values. Human dev still requires >=397 complete\nvalues, <=352 errors, gains across two folds with none losing. No new blind evaluation. Do not mix the\nnew audio into any training run before updating the qualification exclusion inventory.\n",
+        "script": "fe5d08fd0c1351231f8c4737009703096e40769b8f048549d3e9d99411c9a2c7",
+        "seed": 20261224,
+        "programs": {
+          "voices": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29",
+          "entities": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+          "pronunciation": "f36f5a646d6f7cd6ebef3014da5a15fcee630afd1a9268b448f54887ac438d8d"
+        },
+        "excluded_voices": "a7386c2677fd225efd5c18a9190949691fb44363de6d1d50485257b17af92a73",
+        "inventory": 881,
+        "supplied": 6144,
+        "accepted_pairs": {
+          "letter-learn": 397,
+          "digit-learn": 434,
+          "boundary-learn": 432,
+          "host-learn": 428,
+          "ending-learn": 424,
+          "boundary-check": 80,
+          "segment-learn": 416,
+          "ending-check": 88,
+          "host-check": 84,
+          "letter-check": 115,
+          "digit-check": 78,
+          "segment-check": 96
+        },
+        "skips": {
+          "same_phonemes": 3
+        },
+        "voices": {
+          "learn": 657,
+          "check": 165
+        },
+        "scripts": "e059f3e89398a8d8b9ed83865d69335814a120b012769d533aa4352e45436474",
+        "exclusions": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217"
+      },
+      "supply": {
+        "source": "dc5294c8b4e19086462ee3f3ff3a6c1f61822950023e8731cbde4b6e9fe232e8",
+        "protocol": "Synthesize W11 paired contrast scripts using the exact same timing seed, rate, voice and backend\nfor each value and its minimal alternative. Never synthesize any other input, off-device or system voices.\nThe VITS draws themselves are not identical or reproducible. Verify the agreed phoneme string on the host\nbefore synthesis and screen whole pairs by digest and duration only, never by recognition outcome.\n",
+        "script": "0807f2300778b821b0607b65b6cedb90046ffce348eba399e44a0b24b638f9e1",
+        "manifest": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+        "pair_counts": {
+          "learn": 2531,
+          "check": 541
+        },
+        "audio_seconds_all": {
+          "learn": 31300.535,
+          "check": 6478.355999999999
+        },
+        "backends": {
+          "vctk": 2150,
+          "kokoro": 2150,
+          "libritts": 1844
+        },
+        "distinct_audio": 6144
+      },
+      "accepted_pairs": {
+        "learn": {
+          "letter": 397,
+          "digit": 434,
+          "boundary": 432,
+          "host": 428,
+          "ending": 424,
+          "segment": 416
+        },
+        "check": {
+          "boundary": 80,
+          "ending": 88,
+          "host": 84,
+          "letter": 115,
+          "digit": 78,
+          "segment": 96
+        }
+      },
+      "excluded": {}
+    },
+    "predictions": {
+      "parent": "303e7393847087cbe5c576eff99c9e63a3c8d5cbdce608e08474730e39cf205b"
+    },
+    "scores": {
+      "parent": {
+        "greedy": {
+          "total": {
+            "pairs": 2531,
+            "same_text": 161,
+            "readings": 5062,
+            "errors": 3635,
+            "reference_words": 77423,
+            "whole_text": 3310,
+            "correct": 3564,
+            "miss": 1498,
+            "opposite": 184,
+            "neither": 1314,
+            "both_detected": 0,
+            "pair_success": 1471,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 397,
+            "same_text": 4,
+            "readings": 794,
+            "errors": 368,
+            "reference_words": 11095,
+            "whole_text": 565,
+            "correct": 638,
+            "miss": 156,
+            "opposite": 3,
+            "neither": 153,
+            "both_detected": 0,
+            "pair_success": 276,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 434,
+            "same_text": 0,
+            "readings": 868,
+            "errors": 357,
+            "reference_words": 12186,
+            "whole_text": 639,
+            "correct": 723,
+            "miss": 145,
+            "opposite": 0,
+            "neither": 145,
+            "both_detected": 0,
+            "pair_success": 325,
+            "reversal": 0
+          },
+          "boundary": {
+            "pairs": 432,
+            "same_text": 0,
+            "readings": 864,
+            "errors": 195,
+            "reference_words": 14484,
+            "whole_text": 734,
+            "correct": 793,
+            "miss": 71,
+            "opposite": 0,
+            "neither": 71,
+            "both_detected": 0,
+            "pair_success": 371,
+            "reversal": 0
+          },
+          "host": {
+            "pairs": 428,
+            "same_text": 4,
+            "readings": 856,
+            "errors": 1485,
+            "reference_words": 17750,
+            "whole_text": 347,
+            "correct": 331,
+            "miss": 525,
+            "opposite": 2,
+            "neither": 523,
+            "both_detected": 0,
+            "pair_success": 115,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 424,
+            "same_text": 149,
+            "readings": 848,
+            "errors": 931,
+            "reference_words": 11506,
+            "whole_text": 408,
+            "correct": 417,
+            "miss": 431,
+            "opposite": 174,
+            "neither": 257,
+            "both_detected": 0,
+            "pair_success": 115,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 416,
+            "same_text": 4,
+            "readings": 832,
+            "errors": 299,
+            "reference_words": 10402,
+            "whole_text": 617,
+            "correct": 662,
+            "miss": 170,
+            "opposite": 5,
+            "neither": 165,
+            "both_detected": 0,
+            "pair_success": 269,
+            "reversal": 0
+          }
+        },
+        "fused": {
+          "total": {
+            "pairs": 2531,
+            "same_text": 183,
+            "readings": 5062,
+            "errors": 2884,
+            "reference_words": 77423,
+            "whole_text": 3381,
+            "correct": 3585,
+            "miss": 1477,
+            "opposite": 213,
+            "neither": 1264,
+            "both_detected": 0,
+            "pair_success": 1476,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 397,
+            "same_text": 3,
+            "readings": 794,
+            "errors": 369,
+            "reference_words": 11095,
+            "whole_text": 554,
+            "correct": 629,
+            "miss": 165,
+            "opposite": 3,
+            "neither": 162,
+            "both_detected": 0,
+            "pair_success": 269,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 434,
+            "same_text": 0,
+            "readings": 868,
+            "errors": 358,
+            "reference_words": 12186,
+            "whole_text": 637,
+            "correct": 719,
+            "miss": 149,
+            "opposite": 0,
+            "neither": 149,
+            "both_detected": 0,
+            "pair_success": 324,
+            "reversal": 0
+          },
+          "boundary": {
+            "pairs": 432,
+            "same_text": 0,
+            "readings": 864,
+            "errors": 138,
+            "reference_words": 14484,
+            "whole_text": 767,
+            "correct": 814,
+            "miss": 50,
+            "opposite": 0,
+            "neither": 50,
+            "both_detected": 0,
+            "pair_success": 387,
+            "reversal": 0
+          },
+          "host": {
+            "pairs": 428,
+            "same_text": 9,
+            "readings": 856,
+            "errors": 987,
+            "reference_words": 17750,
+            "whole_text": 376,
+            "correct": 326,
+            "miss": 530,
+            "opposite": 3,
+            "neither": 527,
+            "both_detected": 0,
+            "pair_success": 113,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 424,
+            "same_text": 161,
+            "readings": 848,
+            "errors": 757,
+            "reference_words": 11506,
+            "whole_text": 424,
+            "correct": 436,
+            "miss": 412,
+            "opposite": 195,
+            "neither": 217,
+            "both_detected": 0,
+            "pair_success": 117,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 416,
+            "same_text": 10,
+            "readings": 832,
+            "errors": 275,
+            "reference_words": 10402,
+            "whole_text": 623,
+            "correct": 661,
+            "miss": 171,
+            "opposite": 12,
+            "neither": 159,
+            "both_detected": 0,
+            "pair_success": 266,
+            "reversal": 0
+          }
+        }
+      }
+    },
+    "retained": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+    "control_changes": 0,
+    "sufficient": true
+  },
+  "oracle": {
+    "tests": 12,
+    "max_value_error": 8.881784197001252e-16,
+    "max_parameter_gradient_error": 2.7755575615628914e-17,
+    "max_reversal_error": 8.881784197001252e-16,
+    "reference": "5fb0ef500b2a82e10042ae3c847cfa7f6756c74d77d11a3b19bdc3282b11802b",
+    "implementation": "7b3c1e7eb64d0c5b5e5c0450f0d12d26eee38115a59974e7b17b1057e10b3a17",
+    "torch": "2.11.0"
+  },
+  "first": {
+    "protocol": "W11 score matched synthetic intervention pairs. Every pair differs in exactly one spoken word.\nCorrect means own complete value present AND mate absent. Wrong means the other reading was recovered;\nmissing both is distinct. Record paired successes, collisions, false acceptance, reversals, complete\nnormalized requests and raw word errors. Never filter by teacher success. Guard before training via an\nindependent synthetic signal threshold, before any real speech comparison.\n",
+    "script": "614aa7b5a3b345f40db7a20eaefecb91fd6ac7f20a01bb6a826cc098be8dddb5",
+    "data": {
+      "plan": {
+        "protocol": "W11 training-only intervention: identical fictional delegation context and voice, one deliberately\nconfusable change to a critical value per pair. Six equal groups, 512 pairs each. Compare the parent ASR\nwith full transcript CTC and a matched paired ranking loss using both directions of the same contrast.\nA field must be recoverable in the correct script and not recoverable in the paired script. Use only the\nindependent W6/7 word sources and CMUdict, no existing benchmark expressions. Check W7 held word runs,\nprior whole prompts and script uniqueness before file-only synthesis. One fixed rate, voice and rhythm seed\nwithin a pair; no system voice, external recording, evaluation adaptation or speaker matching. Hold out all\npairs of roughly one voice in five by hash. Verify different phoneme strings and unique PCM before scoring.\nA lower bound of 100 missed training values and at least 250 usable pairs of each kind are needed before\ntraining, else stop for insufficient signal. On the synthetic check require >=5% relative fewer lost values,\nno more wrong-mate recoveries, and more pairs preserving BOTH values. Human dev still requires >=397 complete\nvalues, <=352 errors, gains across two folds with none losing. No new blind evaluation. Do not mix the\nnew audio into any training run before updating the qualification exclusion inventory.\n",
+        "script": "fe5d08fd0c1351231f8c4737009703096e40769b8f048549d3e9d99411c9a2c7",
+        "seed": 20261224,
+        "programs": {
+          "voices": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29",
+          "entities": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+          "pronunciation": "f36f5a646d6f7cd6ebef3014da5a15fcee630afd1a9268b448f54887ac438d8d"
+        },
+        "excluded_voices": "a7386c2677fd225efd5c18a9190949691fb44363de6d1d50485257b17af92a73",
+        "inventory": 881,
+        "supplied": 6144,
+        "accepted_pairs": {
+          "letter-learn": 397,
+          "digit-learn": 434,
+          "boundary-learn": 432,
+          "host-learn": 428,
+          "ending-learn": 424,
+          "boundary-check": 80,
+          "segment-learn": 416,
+          "ending-check": 88,
+          "host-check": 84,
+          "letter-check": 115,
+          "digit-check": 78,
+          "segment-check": 96
+        },
+        "skips": {
+          "same_phonemes": 3
+        },
+        "voices": {
+          "learn": 657,
+          "check": 165
+        },
+        "scripts": "e059f3e89398a8d8b9ed83865d69335814a120b012769d533aa4352e45436474",
+        "exclusions": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217"
+      },
+      "supply": {
+        "source": "dc5294c8b4e19086462ee3f3ff3a6c1f61822950023e8731cbde4b6e9fe232e8",
+        "protocol": "Synthesize W11 paired contrast scripts using the exact same timing seed, rate, voice and backend\nfor each value and its minimal alternative. Never synthesize any other input, off-device or system voices.\nThe VITS draws themselves are not identical or reproducible. Verify the agreed phoneme string on the host\nbefore synthesis and screen whole pairs by digest and duration only, never by recognition outcome.\n",
+        "script": "0807f2300778b821b0607b65b6cedb90046ffce348eba399e44a0b24b638f9e1",
+        "manifest": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+        "pair_counts": {
+          "learn": 2531,
+          "check": 541
+        },
+        "audio_seconds_all": {
+          "learn": 31300.535,
+          "check": 6478.355999999999
+        },
+        "backends": {
+          "vctk": 2150,
+          "kokoro": 2150,
+          "libritts": 1844
+        },
+        "distinct_audio": 6144
+      },
+      "accepted_pairs": {
+        "learn": {
+          "letter": 397,
+          "digit": 434,
+          "boundary": 432,
+          "host": 428,
+          "ending": 424,
+          "segment": 416
+        },
+        "check": {
+          "boundary": 80,
+          "ending": 88,
+          "host": 84,
+          "letter": 115,
+          "digit": 78,
+          "segment": 96
+        }
+      },
+      "excluded": {}
+    },
+    "predictions": {
+      "parent": "24e4a69cae0b217649a5838da0e7d84882350c0f2fcba65c44e0d3b60a584cd3",
+      "ctc": "bd2e5fde7b6c9811030b7815610d98504ad0241d634aef14cc4bd07d8f24488f",
+      "contrast": "8c7161825bfbb220d7dd42cc1ec21663231bc871463e7a931d777e71f886b0bc"
+    },
+    "scores": {
+      "parent": {
+        "greedy": {
+          "total": {
+            "pairs": 541,
+            "same_text": 29,
+            "readings": 1082,
+            "errors": 981,
+            "reference_words": 16401,
+            "whole_text": 636,
+            "correct": 695,
+            "miss": 387,
+            "opposite": 38,
+            "neither": 349,
+            "both_detected": 0,
+            "pair_success": 264,
+            "reversal": 0
+          },
+          "boundary": {
+            "pairs": 80,
+            "same_text": 0,
+            "readings": 160,
+            "errors": 35,
+            "reference_words": 2684,
+            "whole_text": 131,
+            "correct": 141,
+            "miss": 19,
+            "opposite": 0,
+            "neither": 19,
+            "both_detected": 0,
+            "pair_success": 63,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 88,
+            "same_text": 28,
+            "readings": 176,
+            "errors": 258,
+            "reference_words": 2372,
+            "whole_text": 61,
+            "correct": 64,
+            "miss": 112,
+            "opposite": 37,
+            "neither": 75,
+            "both_detected": 0,
+            "pair_success": 8,
+            "reversal": 0
+          },
+          "host": {
+            "pairs": 84,
+            "same_text": 0,
+            "readings": 168,
+            "errors": 382,
+            "reference_words": 3482,
+            "whole_text": 56,
+            "correct": 61,
+            "miss": 107,
+            "opposite": 0,
+            "neither": 107,
+            "both_detected": 0,
+            "pair_success": 23,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 115,
+            "same_text": 0,
+            "readings": 230,
+            "errors": 132,
+            "reference_words": 3245,
+            "whole_text": 149,
+            "correct": 166,
+            "miss": 64,
+            "opposite": 0,
+            "neither": 64,
+            "both_detected": 0,
+            "pair_success": 66,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 78,
+            "same_text": 0,
+            "readings": 156,
+            "errors": 88,
+            "reference_words": 2206,
+            "whole_text": 102,
+            "correct": 112,
+            "miss": 44,
+            "opposite": 0,
+            "neither": 44,
+            "both_detected": 0,
+            "pair_success": 44,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 96,
+            "same_text": 1,
+            "readings": 192,
+            "errors": 86,
+            "reference_words": 2412,
+            "whole_text": 137,
+            "correct": 151,
+            "miss": 41,
+            "opposite": 1,
+            "neither": 40,
+            "both_detected": 0,
+            "pair_success": 60,
+            "reversal": 0
+          }
+        },
+        "fused": {
+          "total": {
+            "pairs": 541,
+            "same_text": 35,
+            "readings": 1082,
+            "errors": 764,
+            "reference_words": 16401,
+            "whole_text": 655,
+            "correct": 706,
+            "miss": 376,
+            "opposite": 43,
+            "neither": 333,
+            "both_detected": 0,
+            "pair_success": 275,
+            "reversal": 0
+          },
+          "boundary": {
+            "pairs": 80,
+            "same_text": 0,
+            "readings": 160,
+            "errors": 24,
+            "reference_words": 2684,
+            "whole_text": 139,
+            "correct": 147,
+            "miss": 13,
+            "opposite": 0,
+            "neither": 13,
+            "both_detected": 0,
+            "pair_success": 68,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 88,
+            "same_text": 31,
+            "readings": 176,
+            "errors": 186,
+            "reference_words": 2372,
+            "whole_text": 69,
+            "correct": 72,
+            "miss": 104,
+            "opposite": 41,
+            "neither": 63,
+            "both_detected": 0,
+            "pair_success": 13,
+            "reversal": 0
+          },
+          "host": {
+            "pairs": 84,
+            "same_text": 2,
+            "readings": 168,
+            "errors": 247,
+            "reference_words": 3482,
+            "whole_text": 66,
+            "correct": 63,
+            "miss": 105,
+            "opposite": 0,
+            "neither": 105,
+            "both_detected": 0,
+            "pair_success": 23,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 115,
+            "same_text": 0,
+            "readings": 230,
+            "errors": 141,
+            "reference_words": 3245,
+            "whole_text": 146,
+            "correct": 162,
+            "miss": 68,
+            "opposite": 0,
+            "neither": 68,
+            "both_detected": 0,
+            "pair_success": 66,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 78,
+            "same_text": 0,
+            "readings": 156,
+            "errors": 88,
+            "reference_words": 2206,
+            "whole_text": 100,
+            "correct": 112,
+            "miss": 44,
+            "opposite": 0,
+            "neither": 44,
+            "both_detected": 0,
+            "pair_success": 45,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 96,
+            "same_text": 2,
+            "readings": 192,
+            "errors": 78,
+            "reference_words": 2412,
+            "whole_text": 135,
+            "correct": 150,
+            "miss": 42,
+            "opposite": 2,
+            "neither": 40,
+            "both_detected": 0,
+            "pair_success": 60,
+            "reversal": 0
+          }
+        }
+      },
+      "ctc": {
+        "greedy": {
+          "total": {
+            "pairs": 541,
+            "same_text": 21,
+            "readings": 1082,
+            "errors": 748,
+            "reference_words": 16401,
+            "whole_text": 706,
+            "correct": 747,
+            "miss": 335,
+            "opposite": 29,
+            "neither": 306,
+            "both_detected": 0,
+            "pair_success": 294,
+            "reversal": 1
+          },
+          "boundary": {
+            "pairs": 80,
+            "same_text": 0,
+            "readings": 160,
+            "errors": 29,
+            "reference_words": 2684,
+            "whole_text": 136,
+            "correct": 141,
+            "miss": 19,
+            "opposite": 0,
+            "neither": 19,
+            "both_detected": 0,
+            "pair_success": 63,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 88,
+            "same_text": 20,
+            "readings": 176,
+            "errors": 215,
+            "reference_words": 2372,
+            "whole_text": 70,
+            "correct": 74,
+            "miss": 102,
+            "opposite": 28,
+            "neither": 74,
+            "both_detected": 0,
+            "pair_success": 16,
+            "reversal": 1
+          },
+          "host": {
+            "pairs": 84,
+            "same_text": 0,
+            "readings": 168,
+            "errors": 318,
+            "reference_words": 3482,
+            "whole_text": 60,
+            "correct": 72,
+            "miss": 96,
+            "opposite": 0,
+            "neither": 96,
+            "both_detected": 0,
+            "pair_success": 25,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 115,
+            "same_text": 0,
+            "readings": 230,
+            "errors": 62,
+            "reference_words": 3245,
+            "whole_text": 179,
+            "correct": 184,
+            "miss": 46,
+            "opposite": 0,
+            "neither": 46,
+            "both_detected": 0,
+            "pair_success": 77,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 78,
+            "same_text": 0,
+            "readings": 156,
+            "errors": 56,
+            "reference_words": 2206,
+            "whole_text": 116,
+            "correct": 121,
+            "miss": 35,
+            "opposite": 0,
+            "neither": 35,
+            "both_detected": 0,
+            "pair_success": 49,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 96,
+            "same_text": 1,
+            "readings": 192,
+            "errors": 68,
+            "reference_words": 2412,
+            "whole_text": 145,
+            "correct": 155,
+            "miss": 37,
+            "opposite": 1,
+            "neither": 36,
+            "both_detected": 0,
+            "pair_success": 64,
+            "reversal": 0
+          }
+        },
+        "fused": {
+          "total": {
+            "pairs": 541,
+            "same_text": 23,
+            "readings": 1082,
+            "errors": 556,
+            "reference_words": 16401,
+            "whole_text": 734,
+            "correct": 761,
+            "miss": 321,
+            "opposite": 34,
+            "neither": 287,
+            "both_detected": 0,
+            "pair_success": 305,
+            "reversal": 2
+          },
+          "boundary": {
+            "pairs": 80,
+            "same_text": 0,
+            "readings": 160,
+            "errors": 16,
+            "reference_words": 2684,
+            "whole_text": 146,
+            "correct": 150,
+            "miss": 10,
+            "opposite": 0,
+            "neither": 10,
+            "both_detected": 0,
+            "pair_success": 71,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 88,
+            "same_text": 20,
+            "readings": 176,
+            "errors": 152,
+            "reference_words": 2372,
+            "whole_text": 82,
+            "correct": 85,
+            "miss": 91,
+            "opposite": 33,
+            "neither": 58,
+            "both_detected": 0,
+            "pair_success": 24,
+            "reversal": 2
+          },
+          "host": {
+            "pairs": 84,
+            "same_text": 2,
+            "readings": 168,
+            "errors": 180,
+            "reference_words": 3482,
+            "whole_text": 79,
+            "correct": 74,
+            "miss": 94,
+            "opposite": 0,
+            "neither": 94,
+            "both_detected": 0,
+            "pair_success": 25,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 115,
+            "same_text": 0,
+            "readings": 230,
+            "errors": 82,
+            "reference_words": 3245,
+            "whole_text": 169,
+            "correct": 180,
+            "miss": 50,
+            "opposite": 0,
+            "neither": 50,
+            "both_detected": 0,
+            "pair_success": 74,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 78,
+            "same_text": 0,
+            "readings": 156,
+            "errors": 63,
+            "reference_words": 2206,
+            "whole_text": 113,
+            "correct": 118,
+            "miss": 38,
+            "opposite": 0,
+            "neither": 38,
+            "both_detected": 0,
+            "pair_success": 48,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 96,
+            "same_text": 1,
+            "readings": 192,
+            "errors": 63,
+            "reference_words": 2412,
+            "whole_text": 145,
+            "correct": 154,
+            "miss": 38,
+            "opposite": 1,
+            "neither": 37,
+            "both_detected": 0,
+            "pair_success": 63,
+            "reversal": 0
+          }
+        },
+        "paired95": {
+          "errors": [
+            -208,
+            -258.0,
+            -162.0
+          ],
+          "miss": [
+            -55,
+            -74.0,
+            -38.0
+          ],
+          "opposite": [
+            -9,
+            -18.0,
+            -1.0
+          ],
+          "pair_success": [
+            30,
+            19.0,
+            42.0
+          ]
+        }
+      },
+      "contrast": {
+        "greedy": {
+          "total": {
+            "pairs": 541,
+            "same_text": 11,
+            "readings": 1082,
+            "errors": 763,
+            "reference_words": 16401,
+            "whole_text": 705,
+            "correct": 745,
+            "miss": 337,
+            "opposite": 17,
+            "neither": 320,
+            "both_detected": 0,
+            "pair_success": 298,
+            "reversal": 2
+          },
+          "boundary": {
+            "pairs": 80,
+            "same_text": 0,
+            "readings": 160,
+            "errors": 31,
+            "reference_words": 2684,
+            "whole_text": 134,
+            "correct": 139,
+            "miss": 21,
+            "opposite": 0,
+            "neither": 21,
+            "both_detected": 0,
+            "pair_success": 61,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 88,
+            "same_text": 9,
+            "readings": 176,
+            "errors": 219,
+            "reference_words": 2372,
+            "whole_text": 74,
+            "correct": 78,
+            "miss": 98,
+            "opposite": 16,
+            "neither": 82,
+            "both_detected": 0,
+            "pair_success": 24,
+            "reversal": 2
+          },
+          "host": {
+            "pairs": 84,
+            "same_text": 1,
+            "readings": 168,
+            "errors": 322,
+            "reference_words": 3482,
+            "whole_text": 62,
+            "correct": 70,
+            "miss": 98,
+            "opposite": 0,
+            "neither": 98,
+            "both_detected": 0,
+            "pair_success": 24,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 115,
+            "same_text": 0,
+            "readings": 230,
+            "errors": 65,
+            "reference_words": 3245,
+            "whole_text": 176,
+            "correct": 183,
+            "miss": 47,
+            "opposite": 0,
+            "neither": 47,
+            "both_detected": 0,
+            "pair_success": 77,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 78,
+            "same_text": 0,
+            "readings": 156,
+            "errors": 59,
+            "reference_words": 2206,
+            "whole_text": 113,
+            "correct": 120,
+            "miss": 36,
+            "opposite": 0,
+            "neither": 36,
+            "both_detected": 0,
+            "pair_success": 48,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 96,
+            "same_text": 1,
+            "readings": 192,
+            "errors": 67,
+            "reference_words": 2412,
+            "whole_text": 146,
+            "correct": 155,
+            "miss": 37,
+            "opposite": 1,
+            "neither": 36,
+            "both_detected": 0,
+            "pair_success": 64,
+            "reversal": 0
+          }
+        },
+        "fused": {
+          "total": {
+            "pairs": 541,
+            "same_text": 18,
+            "readings": 1082,
+            "errors": 557,
+            "reference_words": 16401,
+            "whole_text": 739,
+            "correct": 765,
+            "miss": 317,
+            "opposite": 26,
+            "neither": 291,
+            "both_detected": 0,
+            "pair_success": 308,
+            "reversal": 1
+          },
+          "boundary": {
+            "pairs": 80,
+            "same_text": 0,
+            "readings": 160,
+            "errors": 16,
+            "reference_words": 2684,
+            "whole_text": 146,
+            "correct": 150,
+            "miss": 10,
+            "opposite": 0,
+            "neither": 10,
+            "both_detected": 0,
+            "pair_success": 71,
+            "reversal": 0
+          },
+          "ending": {
+            "pairs": 88,
+            "same_text": 16,
+            "readings": 176,
+            "errors": 151,
+            "reference_words": 2372,
+            "whole_text": 86,
+            "correct": 88,
+            "miss": 88,
+            "opposite": 25,
+            "neither": 63,
+            "both_detected": 0,
+            "pair_success": 27,
+            "reversal": 1
+          },
+          "host": {
+            "pairs": 84,
+            "same_text": 1,
+            "readings": 168,
+            "errors": 183,
+            "reference_words": 3482,
+            "whole_text": 78,
+            "correct": 74,
+            "miss": 94,
+            "opposite": 0,
+            "neither": 94,
+            "both_detected": 0,
+            "pair_success": 24,
+            "reversal": 0
+          },
+          "letter": {
+            "pairs": 115,
+            "same_text": 0,
+            "readings": 230,
+            "errors": 83,
+            "reference_words": 3245,
+            "whole_text": 169,
+            "correct": 179,
+            "miss": 51,
+            "opposite": 0,
+            "neither": 51,
+            "both_detected": 0,
+            "pair_success": 73,
+            "reversal": 0
+          },
+          "digit": {
+            "pairs": 78,
+            "same_text": 0,
+            "readings": 156,
+            "errors": 62,
+            "reference_words": 2206,
+            "whole_text": 113,
+            "correct": 118,
+            "miss": 38,
+            "opposite": 0,
+            "neither": 38,
+            "both_detected": 0,
+            "pair_success": 48,
+            "reversal": 0
+          },
+          "segment": {
+            "pairs": 96,
+            "same_text": 1,
+            "readings": 192,
+            "errors": 62,
+            "reference_words": 2412,
+            "whole_text": 147,
+            "correct": 156,
+            "miss": 36,
+            "opposite": 1,
+            "neither": 35,
+            "both_detected": 0,
+            "pair_success": 65,
+            "reversal": 0
+          }
+        },
+        "paired95": {
+          "errors": [
+            -207,
+            -259.0,
+            -160.0
+          ],
+          "miss": [
+            -59,
+            -79.0,
+            -41.0
+          ],
+          "opposite": [
+            -17,
+            -28.0,
+            -7.0
+          ],
+          "pair_success": [
+            33,
+            20.0,
+            47.0
+          ]
+        }
+      }
+    },
+    "fit": {
+      "protocol": "Frozen matched contrast training. One parent, same 128-unit side projection as W11 regional, same\nordered pairs, step count, optimizer and seed. Always train both directions. Compare CTC per target piece\nplus full posterior KL (1.5 per frame) with that exact loss plus .10 times the per-pair log-sum-exp of\n0 and each direction's competing minus correct log mass divided by two. This smooth worst-direction risk\npenalizes preferring the other spelling in either recording. No reference substitutions at inference.\nSkip an entire fit pair if either text cannot align to either waveform. Keep every held pair retained by\nthe duration rule. Three epochs, 8 pairs, 1600 padded frame cap, 8 percent warmup, linear decay, AdamW\n.00035 peak, weight decay .01, norm clip 1, seed 20261221. Require first three gradients to match CPU.\nAfter fitting, ordinary full-vocabulary decoding before the same beam, no paired choice supplied at test.\nOnly the artificial learning split updates model weights. Never use benchmark identities as conditioning.\n",
+      "script": "7b3c1e7eb64d0c5b5e5c0450f0d12d26eee38115a59974e7b17b1057e10b3a17",
+      "projection": "6df79b69ddf43c421b7cc0d2c404134b539dc221dbde5d3997a7878e438023d8",
+      "admission": {
+        "all": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+        "audit": "6af7d17c6be2d132df52b5050e25a206e0b2c101ad89cce73ade919058ed127b",
+        "mask": "61305456e83d617dd6f3a7c5fd36c947eb8cef533872f89f824259d93c5dff8b",
+        "misses": 1477,
+        "oracle": "6d86b1267ff62b179f4cbb088e700105253784b076cbf28e36c3506d50e5b314",
+        "retained": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+        "safety": {
+          "backends": {
+            "kokoro": 2150,
+            "libritts": 1844,
+            "vctk": 2150
+          },
+          "held_overlap": 0,
+          "held_rows": 3546,
+          "manifest": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+          "old_index": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217",
+          "prior_overlap": 0,
+          "prior_rows": 268808,
+          "prompt_overlap": 0,
+          "rows": {
+            "check": 1082,
+            "learn": 5062
+          },
+          "script": "0cfb1e3ae7a3d4ef9f03eb25acaf43d17fdd9a14c61c075e31e3b490401ae3f6",
+          "unique_audio": 6144,
+          "unique_ids": 6144,
+          "unique_prompts": 6144,
+          "voices": {
+            "check": 165,
+            "learn": 657
+          }
+        },
+        "sufficient": true,
+        "training_baseline": "31c648b0c2f07dba2bee5ed3d2439ec686d1096f60626ec55e0685149ad1c569",
+        "voices": {
+          "check": 165,
+          "learn": 657
+        }
+      },
+      "seed": 20261221,
+      "torch": "2.11.0+cu130",
+      "examples": {
+        "excluded": {},
+        "categories": {
+          "letter": 397,
+          "digit": 434,
+          "boundary": 432,
+          "host": 428,
+          "ending": 424,
+          "segment": 416
+        },
+        "eligible_fit_pairs": 2531
+      },
+      "arms": {
+        "ctc": {
+          "epochs": [
+            {
+              "step": 330,
+              "ctc": 0.18208783864974976,
+              "kl": 0.00886752549558878,
+              "pair": 0.0
+            },
+            {
+              "step": 660,
+              "ctc": 0.130164235830307,
+              "kl": 0.013200259767472744,
+              "pair": 0.0
+            },
+            {
+              "step": 990,
+              "ctc": 0.11380011588335037,
+              "kl": 0.013388584367930889,
+              "pair": 0.0
+            }
+          ],
+          "agreement": [
+            {
+              "loss": 0.26042747497558594,
+              "cpu_loss": 0.2604258954524994,
+              "cosine": 0.9999999996359377,
+              "padded_loss_delta": 0.0
+            },
+            {
+              "loss": 0.0722021535038948,
+              "cpu_loss": 0.07220064848661423,
+              "cosine": 0.999999998916161,
+              "padded_loss_delta": 0.0
+            },
+            {
+              "loss": 0.6861889362335205,
+              "cpu_loss": 0.6861861348152161,
+              "cosine": 0.9999999997561485,
+              "padded_loss_delta": 0.0
+            }
+          ],
+          "parameters": 393344,
+          "sha256": "d00e1a5050aa4c6457b09777b20ffdfc0a428962535e3fbb8abf1b7f7f999e97",
+          "bytes": 1573616
+        },
+        "contrast": {
+          "epochs": [
+            {
+              "step": 330,
+              "ctc": 0.17767345905303955,
+              "kl": 0.010680509731173515,
+              "pair": 0.5480160713195801
+            },
+            {
+              "step": 660,
+              "ctc": 0.12861576676368713,
+              "kl": 0.015616274438798428,
+              "pair": 0.32766249775886536
+            },
+            {
+              "step": 990,
+              "ctc": 0.11279629170894623,
+              "kl": 0.015650225803256035,
+              "pair": 0.2439698576927185
+            }
+          ],
+          "agreement": [
+            {
+              "loss": 0.26241061091423035,
+              "cpu_loss": 0.2624090313911438,
+              "cosine": 0.9999999996316192,
+              "padded_loss_delta": 0.0
+            },
+            {
+              "loss": 0.07645328342914581,
+              "cpu_loss": 0.07645176351070404,
+              "cosine": 0.9999999989391714,
+              "padded_loss_delta": 0.0
+            },
+            {
+              "loss": 1.1680699586868286,
+              "cpu_loss": 1.1680669784545898,
+              "cosine": 0.9999999998901035,
+              "padded_loss_delta": 0.0
+            }
+          ],
+          "parameters": 393344,
+          "sha256": "f5afd0c946f824088a8a9226774e8f998737f2eb8dea41e5acaa55dba4fc9124",
+          "bytes": 1573616
+        }
+      }
+    },
+    "lattices": "99494c92c481d137b765470c2eb44e3ae25ef2416bd54e209fd81e73eb376b97",
+    "control_changes": 0,
+    "synthetic_pass": {
+      "parent": false,
+      "ctc": true,
+      "contrast": true
+    },
+    "paired_developer": {
+      "parent": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "ctc": {
+        "errors": 365,
+        "percent": 3.3,
+        "recovered": 389,
+        "complete": 51,
+        "gains": 2,
+        "losses": 6,
+        "net_by_fold": [
+          -2,
+          -1,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -9.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          1.0,
+          33.0
+        ],
+        "passed": false
+      },
+      "contrast": {
+        "errors": 362,
+        "percent": 3.27,
+        "recovered": 390,
+        "complete": 51,
+        "gains": 3,
+        "losses": 6,
+        "net_by_fold": [
+          0,
+          -1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          2.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          29.0
+        ],
+        "passed": false
+      }
+    },
+    "rotation": {
+      "arms": [
+        {
+          "params": "parent",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "ctc",
+          "errors": 365,
+          "recovered": 389,
+          "fold_deltas": [
+            -2,
+            -1,
+            -1
+          ]
+        },
+        {
+          "params": "contrast",
+          "errors": 362,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            -1,
+            -2
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.14,
+            "wer": 0.03143063583815029,
+            "ins": 51,
+            "del": 30,
+            "sub": 267,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.24,
+            "wer": 0.13238309089134043,
+            "ins": 884,
+            "del": 36,
+            "sub": 436,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 393,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      }
+    },
+    "rotated_developer": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    "advance": []
+  },
+  "replication": {
+    "protocol": "Matched held analysis of the three paired runs. Same audio and labels; one ordinary CTC and one\npaired update per seed. Report wrong-mate probabilities, missing both and success on both in addition to\nword edits. Pair differences are contrast minus ordinary CTC. Resample whole voice groups, not individual\nreadings. Split the directional singular versus plural substitutions by backend; do not infer their cause\nor change a label. Compare output transfer on 91 open human recordings against the unchanged parent. No\nnew threshold, setting or selection across seeds. A gain in synthetic readings is not a qualification.\n",
+    "script": "0fe9564387cf84efdf08b13376a5a3efbe871ce2b3d55ae80f3504640a16f354",
+    "replications": {
+      "protocol": "W11 replication. Both original conditions passed the synthetic-only screen and failed natural\ntransfer. Repeat the two unmodified fits at 20261222 and 20261223, without selecting on held voices.\nUse exactly the original CTC, event weighting, paired schedule, train/check files, upper representation\nand inference method. Separate checks of all matched parent outputs. No ensemble or extra settings.\nCompare the paired loss directly with the ordinary CTC control, including opposite versus absent values.\nNo qualification at synthetic gains alone, no new data or technical cohort selection.\n",
+      "script": "fa2386a2d3e7c8f064531da6932b25e975749d0afcce7ae309f1417d09e688ea",
+      "first": "16c8e6e5c943072c429a59a9eb541b4d989a17fa76c88e311606318557583231",
+      "implementation": "7b3c1e7eb64d0c5b5e5c0450f0d12d26eee38115a59974e7b17b1057e10b3a17",
+      "examples": {
+        "excluded": {},
+        "categories": {
+          "letter": 397,
+          "digit": 434,
+          "boundary": 432,
+          "host": 428,
+          "ending": 424,
+          "segment": 416
+        },
+        "eligible_fit_pairs": 2531
+      },
+      "torch": "2.11.0+cu130",
+      "fits": {
+        "20261222": {
+          "ctc": {
+            "epochs": [
+              {
+                "step": 330,
+                "ctc": 0.17835138738155365,
+                "kl": 0.008592971600592136,
+                "pair": 0.0
+              },
+              {
+                "step": 660,
+                "ctc": 0.12787993252277374,
+                "kl": 0.013166721910238266,
+                "pair": 0.0
+              },
+              {
+                "step": 990,
+                "ctc": 0.11077407747507095,
+                "kl": 0.013598186895251274,
+                "pair": 0.0
+              }
+            ],
+            "agreement": [
+              {
+                "loss": 0.41035205125808716,
+                "cpu_loss": 0.41035032272338867,
+                "cosine": 0.9999999995890414,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.48790425062179565,
+                "cpu_loss": 0.4879032075405121,
+                "cosine": 0.9999999999476767,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.22382037341594696,
+                "cpu_loss": 0.2238183319568634,
+                "cosine": 0.9999999993694474,
+                "padded_loss_delta": 0.0
+              }
+            ],
+            "parameters": 393344,
+            "sha256": "10f8de4926c003d9bf9051ea6f164e8a8708e895587690dc454a0eb79bbf4cae",
+            "bytes": 1573616
+          },
+          "contrast": {
+            "epochs": [
+              {
+                "step": 330,
+                "ctc": 0.17747369408607483,
+                "kl": 0.010712302289903164,
+                "pair": 0.5320724248886108
+              },
+              {
+                "step": 660,
+                "ctc": 0.1284751445055008,
+                "kl": 0.015398770570755005,
+                "pair": 0.32882753014564514
+              },
+              {
+                "step": 990,
+                "ctc": 0.11308859288692474,
+                "kl": 0.01598280854523182,
+                "pair": 0.2468353807926178
+              }
+            ],
+            "agreement": [
+              {
+                "loss": 0.47850510478019714,
+                "cpu_loss": 0.4785032570362091,
+                "cosine": 0.9999999997366065,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.4887298047542572,
+                "cpu_loss": 0.48872867226600647,
+                "cosine": 0.999999999949306,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.29617631435394287,
+                "cpu_loss": 0.29617422819137573,
+                "cosine": 0.9999999995531064,
+                "padded_loss_delta": 0.0
+              }
+            ],
+            "parameters": 393344,
+            "sha256": "5769ed43ee63c94fb367ebd6da1eb87fec96ce8b6241873191780d6a6b303634",
+            "bytes": 1573616
+          }
+        },
+        "20261223": {
+          "ctc": {
+            "epochs": [
+              {
+                "step": 330,
+                "ctc": 0.1786879450082779,
+                "kl": 0.008695227093994617,
+                "pair": 0.0
+              },
+              {
+                "step": 660,
+                "ctc": 0.12819157540798187,
+                "kl": 0.01362388115376234,
+                "pair": 0.0
+              },
+              {
+                "step": 990,
+                "ctc": 0.1115460991859436,
+                "kl": 0.01343977078795433,
+                "pair": 0.0
+              }
+            ],
+            "agreement": [
+              {
+                "loss": 0.18380925059318542,
+                "cpu_loss": 0.1838081181049347,
+                "cosine": 0.9999999996821913,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.1772538274526596,
+                "cpu_loss": 0.17725278437137604,
+                "cosine": 0.9999999997969792,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.1250467449426651,
+                "cpu_loss": 0.12504541873931885,
+                "cosine": 0.9999999996667673,
+                "padded_loss_delta": 0.0
+              }
+            ],
+            "parameters": 393344,
+            "sha256": "b968971a1306180fd3d96a8c7b05533ccf16a04a21ce22817d8329f3414e42b4",
+            "bytes": 1573616
+          },
+          "contrast": {
+            "epochs": [
+              {
+                "step": 330,
+                "ctc": 0.1783701628446579,
+                "kl": 0.010893178172409534,
+                "pair": 0.5344008803367615
+              },
+              {
+                "step": 660,
+                "ctc": 0.12868459522724152,
+                "kl": 0.01510873157531023,
+                "pair": 0.3301703631877899
+              },
+              {
+                "step": 990,
+                "ctc": 0.11281336843967438,
+                "kl": 0.015705615282058716,
+                "pair": 0.2484164535999298
+              }
+            ],
+            "agreement": [
+              {
+                "loss": 0.2004563957452774,
+                "cpu_loss": 0.20045526325702667,
+                "cosine": 0.9999999997172736,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.28286972641944885,
+                "cpu_loss": 0.28286853432655334,
+                "cosine": 0.9999999999084035,
+                "padded_loss_delta": 0.0
+              },
+              {
+                "loss": 0.14182938635349274,
+                "cpu_loss": 0.1418280303478241,
+                "cosine": 0.9999999996831532,
+                "padded_loss_delta": 0.0
+              }
+            ],
+            "parameters": 393344,
+            "sha256": "2c3d02b51f85780f8fbcc67f85e2211d034d96bebee552df1b19c854279d16d2",
+            "bytes": 1573616
+          }
+        }
+      }
+    },
+    "lattice_files": "59e49d9241fd6d29a7145de38043fa27298006b8a98e0c244ddf67d80b476b24",
+    "original": "b94ecd6fd45967b5d4034e3fa30b52fbf755f087d5a6969ed53d05d74898652b",
+    "fit_directional": {
+      "all:plural": {
+        "readings": 424,
+        "correct": 123,
+        "opposite": 190,
+        "neither": 111,
+        "same": 161
+      },
+      "kokoro:plural": {
+        "readings": 173,
+        "correct": 107,
+        "opposite": 61,
+        "neither": 5,
+        "same": 61
+      },
+      "all:singular": {
+        "readings": 424,
+        "correct": 313,
+        "opposite": 5,
+        "neither": 106,
+        "same": 161
+      },
+      "kokoro:singular": {
+        "readings": 173,
+        "correct": 169,
+        "opposite": 0,
+        "neither": 4,
+        "same": 61
+      },
+      "vctk:plural": {
+        "readings": 146,
+        "correct": 14,
+        "opposite": 111,
+        "neither": 21,
+        "same": 95
+      },
+      "vctk:singular": {
+        "readings": 146,
+        "correct": 121,
+        "opposite": 5,
+        "neither": 20,
+        "same": 95
+      },
+      "libritts:singular": {
+        "readings": 105,
+        "correct": 23,
+        "opposite": 0,
+        "neither": 82,
+        "same": 5
+      },
+      "libritts:plural": {
+        "readings": 105,
+        "correct": 2,
+        "opposite": 18,
+        "neither": 85,
+        "same": 5
+      }
+    },
+    "predictions": {
+      "check": "ea06b622132c900be679fa16384dcd7de3dd3a0851dfc63523d6ffa89443e955",
+      "dev": "adb5f23b4aa2249c553eefb9a9b467cb6cea543d9cdebd24117de105f3ecf8bc"
+    },
+    "check": {
+      "20261221": {
+        "scores": {
+          "parent": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 29,
+                "readings": 1082,
+                "errors": 981,
+                "reference_words": 16401,
+                "whole_text": 636,
+                "correct": 695,
+                "miss": 387,
+                "opposite": 38,
+                "neither": 349,
+                "both_detected": 0,
+                "pair_success": 264,
+                "reversal": 0
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 35,
+                "reference_words": 2684,
+                "whole_text": 131,
+                "correct": 141,
+                "miss": 19,
+                "opposite": 0,
+                "neither": 19,
+                "both_detected": 0,
+                "pair_success": 63,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 28,
+                "readings": 176,
+                "errors": 258,
+                "reference_words": 2372,
+                "whole_text": 61,
+                "correct": 64,
+                "miss": 112,
+                "opposite": 37,
+                "neither": 75,
+                "both_detected": 0,
+                "pair_success": 8,
+                "reversal": 0
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 382,
+                "reference_words": 3482,
+                "whole_text": 56,
+                "correct": 61,
+                "miss": 107,
+                "opposite": 0,
+                "neither": 107,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 132,
+                "reference_words": 3245,
+                "whole_text": 149,
+                "correct": 166,
+                "miss": 64,
+                "opposite": 0,
+                "neither": 64,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 88,
+                "reference_words": 2206,
+                "whole_text": 102,
+                "correct": 112,
+                "miss": 44,
+                "opposite": 0,
+                "neither": 44,
+                "both_detected": 0,
+                "pair_success": 44,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 86,
+                "reference_words": 2412,
+                "whole_text": 137,
+                "correct": 151,
+                "miss": 41,
+                "opposite": 1,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 60,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 35,
+                "readings": 1082,
+                "errors": 764,
+                "reference_words": 16401,
+                "whole_text": 655,
+                "correct": 706,
+                "miss": 376,
+                "opposite": 43,
+                "neither": 333,
+                "both_detected": 0,
+                "pair_success": 275,
+                "reversal": 0
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 24,
+                "reference_words": 2684,
+                "whole_text": 139,
+                "correct": 147,
+                "miss": 13,
+                "opposite": 0,
+                "neither": 13,
+                "both_detected": 0,
+                "pair_success": 68,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 31,
+                "readings": 176,
+                "errors": 186,
+                "reference_words": 2372,
+                "whole_text": 69,
+                "correct": 72,
+                "miss": 104,
+                "opposite": 41,
+                "neither": 63,
+                "both_detected": 0,
+                "pair_success": 13,
+                "reversal": 0
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 2,
+                "readings": 168,
+                "errors": 247,
+                "reference_words": 3482,
+                "whole_text": 66,
+                "correct": 63,
+                "miss": 105,
+                "opposite": 0,
+                "neither": 105,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 141,
+                "reference_words": 3245,
+                "whole_text": 146,
+                "correct": 162,
+                "miss": 68,
+                "opposite": 0,
+                "neither": 68,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 88,
+                "reference_words": 2206,
+                "whole_text": 100,
+                "correct": 112,
+                "miss": 44,
+                "opposite": 0,
+                "neither": 44,
+                "both_detected": 0,
+                "pair_success": 45,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 2,
+                "readings": 192,
+                "errors": 78,
+                "reference_words": 2412,
+                "whole_text": 135,
+                "correct": 150,
+                "miss": 42,
+                "opposite": 2,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 60,
+                "reversal": 0
+              }
+            }
+          },
+          "ctc": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 21,
+                "readings": 1082,
+                "errors": 748,
+                "reference_words": 16401,
+                "whole_text": 706,
+                "correct": 747,
+                "miss": 335,
+                "opposite": 29,
+                "neither": 306,
+                "both_detected": 0,
+                "pair_success": 294,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 29,
+                "reference_words": 2684,
+                "whole_text": 136,
+                "correct": 141,
+                "miss": 19,
+                "opposite": 0,
+                "neither": 19,
+                "both_detected": 0,
+                "pair_success": 63,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 20,
+                "readings": 176,
+                "errors": 215,
+                "reference_words": 2372,
+                "whole_text": 70,
+                "correct": 74,
+                "miss": 102,
+                "opposite": 28,
+                "neither": 74,
+                "both_detected": 0,
+                "pair_success": 16,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 318,
+                "reference_words": 3482,
+                "whole_text": 60,
+                "correct": 72,
+                "miss": 96,
+                "opposite": 0,
+                "neither": 96,
+                "both_detected": 0,
+                "pair_success": 25,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 62,
+                "reference_words": 3245,
+                "whole_text": 179,
+                "correct": 184,
+                "miss": 46,
+                "opposite": 0,
+                "neither": 46,
+                "both_detected": 0,
+                "pair_success": 77,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 56,
+                "reference_words": 2206,
+                "whole_text": 116,
+                "correct": 121,
+                "miss": 35,
+                "opposite": 0,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 49,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 68,
+                "reference_words": 2412,
+                "whole_text": 145,
+                "correct": 155,
+                "miss": 37,
+                "opposite": 1,
+                "neither": 36,
+                "both_detected": 0,
+                "pair_success": 64,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 23,
+                "readings": 1082,
+                "errors": 556,
+                "reference_words": 16401,
+                "whole_text": 734,
+                "correct": 761,
+                "miss": 321,
+                "opposite": 34,
+                "neither": 287,
+                "both_detected": 0,
+                "pair_success": 305,
+                "reversal": 2
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 16,
+                "reference_words": 2684,
+                "whole_text": 146,
+                "correct": 150,
+                "miss": 10,
+                "opposite": 0,
+                "neither": 10,
+                "both_detected": 0,
+                "pair_success": 71,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 20,
+                "readings": 176,
+                "errors": 152,
+                "reference_words": 2372,
+                "whole_text": 82,
+                "correct": 85,
+                "miss": 91,
+                "opposite": 33,
+                "neither": 58,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 2
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 2,
+                "readings": 168,
+                "errors": 180,
+                "reference_words": 3482,
+                "whole_text": 79,
+                "correct": 74,
+                "miss": 94,
+                "opposite": 0,
+                "neither": 94,
+                "both_detected": 0,
+                "pair_success": 25,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 82,
+                "reference_words": 3245,
+                "whole_text": 169,
+                "correct": 180,
+                "miss": 50,
+                "opposite": 0,
+                "neither": 50,
+                "both_detected": 0,
+                "pair_success": 74,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 63,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 118,
+                "miss": 38,
+                "opposite": 0,
+                "neither": 38,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 63,
+                "reference_words": 2412,
+                "whole_text": 145,
+                "correct": 154,
+                "miss": 38,
+                "opposite": 1,
+                "neither": 37,
+                "both_detected": 0,
+                "pair_success": 63,
+                "reversal": 0
+              }
+            },
+            "paired95": {
+              "errors": [
+                -208,
+                -258.0,
+                -162.0
+              ],
+              "miss": [
+                -55,
+                -74.0,
+                -38.0
+              ],
+              "opposite": [
+                -9,
+                -18.0,
+                -1.0
+              ],
+              "pair_success": [
+                30,
+                19.0,
+                42.0
+              ]
+            }
+          },
+          "contrast": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 11,
+                "readings": 1082,
+                "errors": 763,
+                "reference_words": 16401,
+                "whole_text": 705,
+                "correct": 745,
+                "miss": 337,
+                "opposite": 17,
+                "neither": 320,
+                "both_detected": 0,
+                "pair_success": 298,
+                "reversal": 2
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 31,
+                "reference_words": 2684,
+                "whole_text": 134,
+                "correct": 139,
+                "miss": 21,
+                "opposite": 0,
+                "neither": 21,
+                "both_detected": 0,
+                "pair_success": 61,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 9,
+                "readings": 176,
+                "errors": 219,
+                "reference_words": 2372,
+                "whole_text": 74,
+                "correct": 78,
+                "miss": 98,
+                "opposite": 16,
+                "neither": 82,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 2
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 322,
+                "reference_words": 3482,
+                "whole_text": 62,
+                "correct": 70,
+                "miss": 98,
+                "opposite": 0,
+                "neither": 98,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 65,
+                "reference_words": 3245,
+                "whole_text": 176,
+                "correct": 183,
+                "miss": 47,
+                "opposite": 0,
+                "neither": 47,
+                "both_detected": 0,
+                "pair_success": 77,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 59,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 120,
+                "miss": 36,
+                "opposite": 0,
+                "neither": 36,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 67,
+                "reference_words": 2412,
+                "whole_text": 146,
+                "correct": 155,
+                "miss": 37,
+                "opposite": 1,
+                "neither": 36,
+                "both_detected": 0,
+                "pair_success": 64,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 18,
+                "readings": 1082,
+                "errors": 557,
+                "reference_words": 16401,
+                "whole_text": 739,
+                "correct": 765,
+                "miss": 317,
+                "opposite": 26,
+                "neither": 291,
+                "both_detected": 0,
+                "pair_success": 308,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 16,
+                "reference_words": 2684,
+                "whole_text": 146,
+                "correct": 150,
+                "miss": 10,
+                "opposite": 0,
+                "neither": 10,
+                "both_detected": 0,
+                "pair_success": 71,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 16,
+                "readings": 176,
+                "errors": 151,
+                "reference_words": 2372,
+                "whole_text": 86,
+                "correct": 88,
+                "miss": 88,
+                "opposite": 25,
+                "neither": 63,
+                "both_detected": 0,
+                "pair_success": 27,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 183,
+                "reference_words": 3482,
+                "whole_text": 78,
+                "correct": 74,
+                "miss": 94,
+                "opposite": 0,
+                "neither": 94,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 83,
+                "reference_words": 3245,
+                "whole_text": 169,
+                "correct": 179,
+                "miss": 51,
+                "opposite": 0,
+                "neither": 51,
+                "both_detected": 0,
+                "pair_success": 73,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 62,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 118,
+                "miss": 38,
+                "opposite": 0,
+                "neither": 38,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 62,
+                "reference_words": 2412,
+                "whole_text": 147,
+                "correct": 156,
+                "miss": 36,
+                "opposite": 1,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 65,
+                "reversal": 0
+              }
+            },
+            "paired95": {
+              "errors": [
+                -207,
+                -259.0,
+                -160.0
+              ],
+              "miss": [
+                -59,
+                -79.0,
+                -41.0
+              ],
+              "opposite": [
+                -17,
+                -28.0,
+                -7.0
+              ],
+              "pair_success": [
+                33,
+                20.0,
+                47.0
+              ]
+            }
+          }
+        },
+        "directions": {
+          "parent": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 15,
+              "opposite": 41,
+              "neither": 32,
+              "same": 31
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 3,
+              "opposite": 4,
+              "neither": 24,
+              "same": 1
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 57,
+              "opposite": 0,
+              "neither": 31,
+              "same": 31
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 7,
+              "opposite": 0,
+              "neither": 24,
+              "same": 1
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 5,
+              "opposite": 34,
+              "neither": 8,
+              "same": 27
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 40,
+              "opposite": 0,
+              "neither": 7,
+              "same": 27
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 3
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 7,
+              "opposite": 3,
+              "neither": 0,
+              "same": 3
+            }
+          },
+          "ctc": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 29,
+              "opposite": 31,
+              "neither": 28,
+              "same": 20
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 5,
+              "opposite": 7,
+              "neither": 19,
+              "same": 2
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 56,
+              "opposite": 2,
+              "neither": 30,
+              "same": 20
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 8,
+              "opposite": 0,
+              "neither": 23,
+              "same": 2
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 14,
+              "opposite": 24,
+              "neither": 9,
+              "same": 18
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 38,
+              "opposite": 2,
+              "neither": 7,
+              "same": 18
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            }
+          },
+          "contrast": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 35,
+              "opposite": 22,
+              "neither": 31,
+              "same": 16
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 6,
+              "opposite": 6,
+              "neither": 19,
+              "same": 2
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 53,
+              "opposite": 3,
+              "neither": 32,
+              "same": 16
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 8,
+              "opposite": 0,
+              "neither": 23,
+              "same": 2
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 19,
+              "opposite": 16,
+              "neither": 12,
+              "same": 14
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 35,
+              "opposite": 3,
+              "neither": 9,
+              "same": 14
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            }
+          }
+        },
+        "paired_vs_ctc": {
+          "errors": [
+            1,
+            -12.0,
+            15.0
+          ],
+          "miss": [
+            -4,
+            -12.0,
+            4.0
+          ],
+          "opposite": [
+            -8,
+            -14.0,
+            -3.0
+          ],
+          "pair_success": [
+            3,
+            -3.0,
+            10.0
+          ]
+        },
+        "passed": {
+          "ctc": true,
+          "contrast": true
+        }
+      },
+      "20261222": {
+        "scores": {
+          "parent": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 29,
+                "readings": 1082,
+                "errors": 981,
+                "reference_words": 16401,
+                "whole_text": 636,
+                "correct": 695,
+                "miss": 387,
+                "opposite": 38,
+                "neither": 349,
+                "both_detected": 0,
+                "pair_success": 264,
+                "reversal": 0
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 35,
+                "reference_words": 2684,
+                "whole_text": 131,
+                "correct": 141,
+                "miss": 19,
+                "opposite": 0,
+                "neither": 19,
+                "both_detected": 0,
+                "pair_success": 63,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 28,
+                "readings": 176,
+                "errors": 258,
+                "reference_words": 2372,
+                "whole_text": 61,
+                "correct": 64,
+                "miss": 112,
+                "opposite": 37,
+                "neither": 75,
+                "both_detected": 0,
+                "pair_success": 8,
+                "reversal": 0
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 382,
+                "reference_words": 3482,
+                "whole_text": 56,
+                "correct": 61,
+                "miss": 107,
+                "opposite": 0,
+                "neither": 107,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 132,
+                "reference_words": 3245,
+                "whole_text": 149,
+                "correct": 166,
+                "miss": 64,
+                "opposite": 0,
+                "neither": 64,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 88,
+                "reference_words": 2206,
+                "whole_text": 102,
+                "correct": 112,
+                "miss": 44,
+                "opposite": 0,
+                "neither": 44,
+                "both_detected": 0,
+                "pair_success": 44,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 86,
+                "reference_words": 2412,
+                "whole_text": 137,
+                "correct": 151,
+                "miss": 41,
+                "opposite": 1,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 60,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 35,
+                "readings": 1082,
+                "errors": 764,
+                "reference_words": 16401,
+                "whole_text": 655,
+                "correct": 706,
+                "miss": 376,
+                "opposite": 43,
+                "neither": 333,
+                "both_detected": 0,
+                "pair_success": 275,
+                "reversal": 0
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 24,
+                "reference_words": 2684,
+                "whole_text": 139,
+                "correct": 147,
+                "miss": 13,
+                "opposite": 0,
+                "neither": 13,
+                "both_detected": 0,
+                "pair_success": 68,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 31,
+                "readings": 176,
+                "errors": 186,
+                "reference_words": 2372,
+                "whole_text": 69,
+                "correct": 72,
+                "miss": 104,
+                "opposite": 41,
+                "neither": 63,
+                "both_detected": 0,
+                "pair_success": 13,
+                "reversal": 0
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 2,
+                "readings": 168,
+                "errors": 247,
+                "reference_words": 3482,
+                "whole_text": 66,
+                "correct": 63,
+                "miss": 105,
+                "opposite": 0,
+                "neither": 105,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 141,
+                "reference_words": 3245,
+                "whole_text": 146,
+                "correct": 162,
+                "miss": 68,
+                "opposite": 0,
+                "neither": 68,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 88,
+                "reference_words": 2206,
+                "whole_text": 100,
+                "correct": 112,
+                "miss": 44,
+                "opposite": 0,
+                "neither": 44,
+                "both_detected": 0,
+                "pair_success": 45,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 2,
+                "readings": 192,
+                "errors": 78,
+                "reference_words": 2412,
+                "whole_text": 135,
+                "correct": 150,
+                "miss": 42,
+                "opposite": 2,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 60,
+                "reversal": 0
+              }
+            }
+          },
+          "ctc": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 21,
+                "readings": 1082,
+                "errors": 731,
+                "reference_words": 16401,
+                "whole_text": 706,
+                "correct": 750,
+                "miss": 332,
+                "opposite": 28,
+                "neither": 304,
+                "both_detected": 0,
+                "pair_success": 296,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 31,
+                "reference_words": 2684,
+                "whole_text": 134,
+                "correct": 139,
+                "miss": 21,
+                "opposite": 0,
+                "neither": 21,
+                "both_detected": 0,
+                "pair_success": 62,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 20,
+                "readings": 176,
+                "errors": 216,
+                "reference_words": 2372,
+                "whole_text": 69,
+                "correct": 74,
+                "miss": 102,
+                "opposite": 28,
+                "neither": 74,
+                "both_detected": 0,
+                "pair_success": 16,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 301,
+                "reference_words": 3482,
+                "whole_text": 61,
+                "correct": 77,
+                "miss": 91,
+                "opposite": 0,
+                "neither": 91,
+                "both_detected": 0,
+                "pair_success": 29,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 65,
+                "reference_words": 3245,
+                "whole_text": 179,
+                "correct": 182,
+                "miss": 48,
+                "opposite": 0,
+                "neither": 48,
+                "both_detected": 0,
+                "pair_success": 75,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 55,
+                "reference_words": 2206,
+                "whole_text": 116,
+                "correct": 120,
+                "miss": 36,
+                "opposite": 0,
+                "neither": 36,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 0,
+                "readings": 192,
+                "errors": 63,
+                "reference_words": 2412,
+                "whole_text": 147,
+                "correct": 158,
+                "miss": 34,
+                "opposite": 0,
+                "neither": 34,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 22,
+                "readings": 1082,
+                "errors": 552,
+                "reference_words": 16401,
+                "whole_text": 735,
+                "correct": 761,
+                "miss": 321,
+                "opposite": 35,
+                "neither": 286,
+                "both_detected": 0,
+                "pair_success": 305,
+                "reversal": 2
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 17,
+                "reference_words": 2684,
+                "whole_text": 146,
+                "correct": 150,
+                "miss": 10,
+                "opposite": 0,
+                "neither": 10,
+                "both_detected": 0,
+                "pair_success": 71,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 20,
+                "readings": 176,
+                "errors": 146,
+                "reference_words": 2372,
+                "whole_text": 82,
+                "correct": 85,
+                "miss": 91,
+                "opposite": 34,
+                "neither": 57,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 2
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 183,
+                "reference_words": 3482,
+                "whole_text": 78,
+                "correct": 76,
+                "miss": 92,
+                "opposite": 0,
+                "neither": 92,
+                "both_detected": 0,
+                "pair_success": 25,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 81,
+                "reference_words": 3245,
+                "whole_text": 170,
+                "correct": 178,
+                "miss": 52,
+                "opposite": 0,
+                "neither": 52,
+                "both_detected": 0,
+                "pair_success": 73,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 64,
+                "reference_words": 2206,
+                "whole_text": 112,
+                "correct": 116,
+                "miss": 40,
+                "opposite": 0,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 47,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 61,
+                "reference_words": 2412,
+                "whole_text": 147,
+                "correct": 156,
+                "miss": 36,
+                "opposite": 1,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 65,
+                "reversal": 0
+              }
+            },
+            "paired95": {
+              "errors": [
+                -212,
+                -265.0,
+                -164.0
+              ],
+              "miss": [
+                -55,
+                -75.0,
+                -37.0
+              ],
+              "opposite": [
+                -8,
+                -18.0,
+                1.0
+              ],
+              "pair_success": [
+                30,
+                18.0,
+                43.0
+              ]
+            }
+          },
+          "contrast": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 13,
+                "readings": 1082,
+                "errors": 766,
+                "reference_words": 16401,
+                "whole_text": 698,
+                "correct": 744,
+                "miss": 338,
+                "opposite": 21,
+                "neither": 317,
+                "both_detected": 0,
+                "pair_success": 297,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 31,
+                "reference_words": 2684,
+                "whole_text": 134,
+                "correct": 139,
+                "miss": 21,
+                "opposite": 0,
+                "neither": 21,
+                "both_detected": 0,
+                "pair_success": 62,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 13,
+                "readings": 176,
+                "errors": 224,
+                "reference_words": 2372,
+                "whole_text": 71,
+                "correct": 76,
+                "miss": 100,
+                "opposite": 21,
+                "neither": 79,
+                "both_detected": 0,
+                "pair_success": 21,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 317,
+                "reference_words": 3482,
+                "whole_text": 60,
+                "correct": 73,
+                "miss": 95,
+                "opposite": 0,
+                "neither": 95,
+                "both_detected": 0,
+                "pair_success": 27,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 69,
+                "reference_words": 3245,
+                "whole_text": 174,
+                "correct": 181,
+                "miss": 49,
+                "opposite": 0,
+                "neither": 49,
+                "both_detected": 0,
+                "pair_success": 74,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 59,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 119,
+                "miss": 37,
+                "opposite": 0,
+                "neither": 37,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 0,
+                "readings": 192,
+                "errors": 66,
+                "reference_words": 2412,
+                "whole_text": 146,
+                "correct": 156,
+                "miss": 36,
+                "opposite": 0,
+                "neither": 36,
+                "both_detected": 0,
+                "pair_success": 65,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 20,
+                "readings": 1082,
+                "errors": 570,
+                "reference_words": 16401,
+                "whole_text": 735,
+                "correct": 763,
+                "miss": 319,
+                "opposite": 27,
+                "neither": 292,
+                "both_detected": 0,
+                "pair_success": 307,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 17,
+                "reference_words": 2684,
+                "whole_text": 145,
+                "correct": 149,
+                "miss": 11,
+                "opposite": 0,
+                "neither": 11,
+                "both_detected": 0,
+                "pair_success": 70,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 18,
+                "readings": 176,
+                "errors": 152,
+                "reference_words": 2372,
+                "whole_text": 85,
+                "correct": 87,
+                "miss": 89,
+                "opposite": 26,
+                "neither": 63,
+                "both_detected": 0,
+                "pair_success": 26,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 193,
+                "reference_words": 3482,
+                "whole_text": 75,
+                "correct": 74,
+                "miss": 94,
+                "opposite": 0,
+                "neither": 94,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 86,
+                "reference_words": 3245,
+                "whole_text": 168,
+                "correct": 178,
+                "miss": 52,
+                "opposite": 0,
+                "neither": 52,
+                "both_detected": 0,
+                "pair_success": 73,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 64,
+                "reference_words": 2206,
+                "whole_text": 112,
+                "correct": 116,
+                "miss": 40,
+                "opposite": 0,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 47,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 58,
+                "reference_words": 2412,
+                "whole_text": 150,
+                "correct": 159,
+                "miss": 33,
+                "opposite": 1,
+                "neither": 32,
+                "both_detected": 0,
+                "pair_success": 67,
+                "reversal": 0
+              }
+            },
+            "paired95": {
+              "errors": [
+                -194,
+                -244.0,
+                -149.0
+              ],
+              "miss": [
+                -57,
+                -76.0,
+                -39.0
+              ],
+              "opposite": [
+                -16,
+                -28.0,
+                -5.0
+              ],
+              "pair_success": [
+                32,
+                19.0,
+                46.0
+              ]
+            }
+          }
+        },
+        "directions": {
+          "parent": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 15,
+              "opposite": 41,
+              "neither": 32,
+              "same": 31
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 3,
+              "opposite": 4,
+              "neither": 24,
+              "same": 1
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 57,
+              "opposite": 0,
+              "neither": 31,
+              "same": 31
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 7,
+              "opposite": 0,
+              "neither": 24,
+              "same": 1
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 5,
+              "opposite": 34,
+              "neither": 8,
+              "same": 27
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 40,
+              "opposite": 0,
+              "neither": 7,
+              "same": 27
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 3
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 7,
+              "opposite": 3,
+              "neither": 0,
+              "same": 3
+            }
+          },
+          "ctc": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 29,
+              "opposite": 32,
+              "neither": 27,
+              "same": 20
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 5,
+              "opposite": 8,
+              "neither": 18,
+              "same": 2
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 56,
+              "opposite": 2,
+              "neither": 30,
+              "same": 20
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 8,
+              "opposite": 0,
+              "neither": 23,
+              "same": 2
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 14,
+              "opposite": 24,
+              "neither": 9,
+              "same": 18
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 38,
+              "opposite": 2,
+              "neither": 7,
+              "same": 18
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            }
+          },
+          "contrast": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 34,
+              "opposite": 23,
+              "neither": 31,
+              "same": 18
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 6,
+              "opposite": 6,
+              "neither": 19,
+              "same": 2
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 53,
+              "opposite": 3,
+              "neither": 32,
+              "same": 18
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 8,
+              "opposite": 0,
+              "neither": 23,
+              "same": 2
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 18,
+              "opposite": 17,
+              "neither": 12,
+              "same": 16
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 35,
+              "opposite": 3,
+              "neither": 9,
+              "same": 16
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            }
+          }
+        },
+        "paired_vs_ctc": {
+          "errors": [
+            18,
+            1.0,
+            36.0
+          ],
+          "miss": [
+            -2,
+            -10.0,
+            6.0
+          ],
+          "opposite": [
+            -8,
+            -14.0,
+            -2.0
+          ],
+          "pair_success": [
+            2,
+            -3.0,
+            8.0
+          ]
+        },
+        "passed": {
+          "ctc": true,
+          "contrast": true
+        }
+      },
+      "20261223": {
+        "scores": {
+          "parent": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 29,
+                "readings": 1082,
+                "errors": 981,
+                "reference_words": 16401,
+                "whole_text": 636,
+                "correct": 695,
+                "miss": 387,
+                "opposite": 38,
+                "neither": 349,
+                "both_detected": 0,
+                "pair_success": 264,
+                "reversal": 0
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 35,
+                "reference_words": 2684,
+                "whole_text": 131,
+                "correct": 141,
+                "miss": 19,
+                "opposite": 0,
+                "neither": 19,
+                "both_detected": 0,
+                "pair_success": 63,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 28,
+                "readings": 176,
+                "errors": 258,
+                "reference_words": 2372,
+                "whole_text": 61,
+                "correct": 64,
+                "miss": 112,
+                "opposite": 37,
+                "neither": 75,
+                "both_detected": 0,
+                "pair_success": 8,
+                "reversal": 0
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 382,
+                "reference_words": 3482,
+                "whole_text": 56,
+                "correct": 61,
+                "miss": 107,
+                "opposite": 0,
+                "neither": 107,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 132,
+                "reference_words": 3245,
+                "whole_text": 149,
+                "correct": 166,
+                "miss": 64,
+                "opposite": 0,
+                "neither": 64,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 88,
+                "reference_words": 2206,
+                "whole_text": 102,
+                "correct": 112,
+                "miss": 44,
+                "opposite": 0,
+                "neither": 44,
+                "both_detected": 0,
+                "pair_success": 44,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 86,
+                "reference_words": 2412,
+                "whole_text": 137,
+                "correct": 151,
+                "miss": 41,
+                "opposite": 1,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 60,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 35,
+                "readings": 1082,
+                "errors": 764,
+                "reference_words": 16401,
+                "whole_text": 655,
+                "correct": 706,
+                "miss": 376,
+                "opposite": 43,
+                "neither": 333,
+                "both_detected": 0,
+                "pair_success": 275,
+                "reversal": 0
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 24,
+                "reference_words": 2684,
+                "whole_text": 139,
+                "correct": 147,
+                "miss": 13,
+                "opposite": 0,
+                "neither": 13,
+                "both_detected": 0,
+                "pair_success": 68,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 31,
+                "readings": 176,
+                "errors": 186,
+                "reference_words": 2372,
+                "whole_text": 69,
+                "correct": 72,
+                "miss": 104,
+                "opposite": 41,
+                "neither": 63,
+                "both_detected": 0,
+                "pair_success": 13,
+                "reversal": 0
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 2,
+                "readings": 168,
+                "errors": 247,
+                "reference_words": 3482,
+                "whole_text": 66,
+                "correct": 63,
+                "miss": 105,
+                "opposite": 0,
+                "neither": 105,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 141,
+                "reference_words": 3245,
+                "whole_text": 146,
+                "correct": 162,
+                "miss": 68,
+                "opposite": 0,
+                "neither": 68,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 88,
+                "reference_words": 2206,
+                "whole_text": 100,
+                "correct": 112,
+                "miss": 44,
+                "opposite": 0,
+                "neither": 44,
+                "both_detected": 0,
+                "pair_success": 45,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 2,
+                "readings": 192,
+                "errors": 78,
+                "reference_words": 2412,
+                "whole_text": 135,
+                "correct": 150,
+                "miss": 42,
+                "opposite": 2,
+                "neither": 40,
+                "both_detected": 0,
+                "pair_success": 60,
+                "reversal": 0
+              }
+            }
+          },
+          "ctc": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 19,
+                "readings": 1082,
+                "errors": 737,
+                "reference_words": 16401,
+                "whole_text": 707,
+                "correct": 749,
+                "miss": 333,
+                "opposite": 28,
+                "neither": 305,
+                "both_detected": 0,
+                "pair_success": 296,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 30,
+                "reference_words": 2684,
+                "whole_text": 135,
+                "correct": 139,
+                "miss": 21,
+                "opposite": 0,
+                "neither": 21,
+                "both_detected": 0,
+                "pair_success": 62,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 19,
+                "readings": 176,
+                "errors": 218,
+                "reference_words": 2372,
+                "whole_text": 69,
+                "correct": 74,
+                "miss": 102,
+                "opposite": 28,
+                "neither": 74,
+                "both_detected": 0,
+                "pair_success": 17,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 304,
+                "reference_words": 3482,
+                "whole_text": 63,
+                "correct": 76,
+                "miss": 92,
+                "opposite": 0,
+                "neither": 92,
+                "both_detected": 0,
+                "pair_success": 28,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 63,
+                "reference_words": 3245,
+                "whole_text": 179,
+                "correct": 182,
+                "miss": 48,
+                "opposite": 0,
+                "neither": 48,
+                "both_detected": 0,
+                "pair_success": 75,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 56,
+                "reference_words": 2206,
+                "whole_text": 116,
+                "correct": 121,
+                "miss": 35,
+                "opposite": 0,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 49,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 0,
+                "readings": 192,
+                "errors": 66,
+                "reference_words": 2412,
+                "whole_text": 145,
+                "correct": 157,
+                "miss": 35,
+                "opposite": 0,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 65,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 23,
+                "readings": 1082,
+                "errors": 563,
+                "reference_words": 16401,
+                "whole_text": 730,
+                "correct": 760,
+                "miss": 322,
+                "opposite": 35,
+                "neither": 287,
+                "both_detected": 0,
+                "pair_success": 303,
+                "reversal": 2
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 18,
+                "reference_words": 2684,
+                "whole_text": 145,
+                "correct": 149,
+                "miss": 11,
+                "opposite": 0,
+                "neither": 11,
+                "both_detected": 0,
+                "pair_success": 70,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 21,
+                "readings": 176,
+                "errors": 153,
+                "reference_words": 2372,
+                "whole_text": 81,
+                "correct": 84,
+                "miss": 92,
+                "opposite": 34,
+                "neither": 58,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 2
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 179,
+                "reference_words": 3482,
+                "whole_text": 79,
+                "correct": 80,
+                "miss": 88,
+                "opposite": 0,
+                "neither": 88,
+                "both_detected": 0,
+                "pair_success": 26,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 90,
+                "reference_words": 3245,
+                "whole_text": 165,
+                "correct": 174,
+                "miss": 56,
+                "opposite": 0,
+                "neither": 56,
+                "both_detected": 0,
+                "pair_success": 71,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 64,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 117,
+                "miss": 39,
+                "opposite": 0,
+                "neither": 39,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 59,
+                "reference_words": 2412,
+                "whole_text": 147,
+                "correct": 156,
+                "miss": 36,
+                "opposite": 1,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 65,
+                "reversal": 0
+              }
+            },
+            "paired95": {
+              "errors": [
+                -201,
+                -255.0,
+                -152.0
+              ],
+              "miss": [
+                -54,
+                -76.0,
+                -35.0
+              ],
+              "opposite": [
+                -8,
+                -18.0,
+                1.0
+              ],
+              "pair_success": [
+                28,
+                17.0,
+                40.0
+              ]
+            }
+          },
+          "contrast": {
+            "greedy": {
+              "total": {
+                "pairs": 541,
+                "same_text": 12,
+                "readings": 1082,
+                "errors": 762,
+                "reference_words": 16401,
+                "whole_text": 698,
+                "correct": 742,
+                "miss": 340,
+                "opposite": 21,
+                "neither": 319,
+                "both_detected": 0,
+                "pair_success": 294,
+                "reversal": 2
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 34,
+                "reference_words": 2684,
+                "whole_text": 134,
+                "correct": 138,
+                "miss": 22,
+                "opposite": 0,
+                "neither": 22,
+                "both_detected": 0,
+                "pair_success": 61,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 12,
+                "readings": 176,
+                "errors": 225,
+                "reference_words": 2372,
+                "whole_text": 69,
+                "correct": 74,
+                "miss": 102,
+                "opposite": 21,
+                "neither": 81,
+                "both_detected": 0,
+                "pair_success": 21,
+                "reversal": 2
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 0,
+                "readings": 168,
+                "errors": 315,
+                "reference_words": 3482,
+                "whole_text": 59,
+                "correct": 70,
+                "miss": 98,
+                "opposite": 0,
+                "neither": 98,
+                "both_detected": 0,
+                "pair_success": 23,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 64,
+                "reference_words": 3245,
+                "whole_text": 177,
+                "correct": 183,
+                "miss": 47,
+                "opposite": 0,
+                "neither": 47,
+                "both_detected": 0,
+                "pair_success": 76,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 59,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 120,
+                "miss": 36,
+                "opposite": 0,
+                "neither": 36,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 0,
+                "readings": 192,
+                "errors": 65,
+                "reference_words": 2412,
+                "whole_text": 146,
+                "correct": 157,
+                "miss": 35,
+                "opposite": 0,
+                "neither": 35,
+                "both_detected": 0,
+                "pair_success": 65,
+                "reversal": 0
+              }
+            },
+            "fused": {
+              "total": {
+                "pairs": 541,
+                "same_text": 19,
+                "readings": 1082,
+                "errors": 563,
+                "reference_words": 16401,
+                "whole_text": 735,
+                "correct": 760,
+                "miss": 322,
+                "opposite": 26,
+                "neither": 296,
+                "both_detected": 0,
+                "pair_success": 307,
+                "reversal": 1
+              },
+              "boundary": {
+                "pairs": 80,
+                "same_text": 0,
+                "readings": 160,
+                "errors": 17,
+                "reference_words": 2684,
+                "whole_text": 145,
+                "correct": 149,
+                "miss": 11,
+                "opposite": 0,
+                "neither": 11,
+                "both_detected": 0,
+                "pair_success": 70,
+                "reversal": 0
+              },
+              "ending": {
+                "pairs": 88,
+                "same_text": 17,
+                "readings": 176,
+                "errors": 152,
+                "reference_words": 2372,
+                "whole_text": 85,
+                "correct": 87,
+                "miss": 89,
+                "opposite": 25,
+                "neither": 64,
+                "both_detected": 0,
+                "pair_success": 26,
+                "reversal": 1
+              },
+              "host": {
+                "pairs": 84,
+                "same_text": 1,
+                "readings": 168,
+                "errors": 184,
+                "reference_words": 3482,
+                "whole_text": 76,
+                "correct": 72,
+                "miss": 96,
+                "opposite": 0,
+                "neither": 96,
+                "both_detected": 0,
+                "pair_success": 24,
+                "reversal": 0
+              },
+              "letter": {
+                "pairs": 115,
+                "same_text": 0,
+                "readings": 230,
+                "errors": 87,
+                "reference_words": 3245,
+                "whole_text": 168,
+                "correct": 178,
+                "miss": 52,
+                "opposite": 0,
+                "neither": 52,
+                "both_detected": 0,
+                "pair_success": 73,
+                "reversal": 0
+              },
+              "digit": {
+                "pairs": 78,
+                "same_text": 0,
+                "readings": 156,
+                "errors": 64,
+                "reference_words": 2206,
+                "whole_text": 113,
+                "correct": 117,
+                "miss": 39,
+                "opposite": 0,
+                "neither": 39,
+                "both_detected": 0,
+                "pair_success": 48,
+                "reversal": 0
+              },
+              "segment": {
+                "pairs": 96,
+                "same_text": 1,
+                "readings": 192,
+                "errors": 59,
+                "reference_words": 2412,
+                "whole_text": 148,
+                "correct": 157,
+                "miss": 35,
+                "opposite": 1,
+                "neither": 34,
+                "both_detected": 0,
+                "pair_success": 66,
+                "reversal": 0
+              }
+            },
+            "paired95": {
+              "errors": [
+                -201,
+                -252.0,
+                -155.0
+              ],
+              "miss": [
+                -54,
+                -74.0,
+                -36.0
+              ],
+              "opposite": [
+                -17,
+                -29.0,
+                -7.0
+              ],
+              "pair_success": [
+                32,
+                19.0,
+                46.0
+              ]
+            }
+          }
+        },
+        "directions": {
+          "parent": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 15,
+              "opposite": 41,
+              "neither": 32,
+              "same": 31
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 3,
+              "opposite": 4,
+              "neither": 24,
+              "same": 1
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 57,
+              "opposite": 0,
+              "neither": 31,
+              "same": 31
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 7,
+              "opposite": 0,
+              "neither": 24,
+              "same": 1
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 5,
+              "opposite": 34,
+              "neither": 8,
+              "same": 27
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 40,
+              "opposite": 0,
+              "neither": 7,
+              "same": 27
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 3
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 7,
+              "opposite": 3,
+              "neither": 0,
+              "same": 3
+            }
+          },
+          "ctc": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 28,
+              "opposite": 32,
+              "neither": 28,
+              "same": 21
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 5,
+              "opposite": 7,
+              "neither": 19,
+              "same": 2
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 56,
+              "opposite": 2,
+              "neither": 30,
+              "same": 21
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 8,
+              "opposite": 0,
+              "neither": 23,
+              "same": 2
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 13,
+              "opposite": 25,
+              "neither": 9,
+              "same": 19
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 38,
+              "opposite": 2,
+              "neither": 7,
+              "same": 19
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            }
+          },
+          "contrast": {
+            "all:plural": {
+              "readings": 88,
+              "correct": 34,
+              "opposite": 22,
+              "neither": 32,
+              "same": 17
+            },
+            "libritts:plural": {
+              "readings": 31,
+              "correct": 6,
+              "opposite": 6,
+              "neither": 19,
+              "same": 2
+            },
+            "all:singular": {
+              "readings": 88,
+              "correct": 53,
+              "opposite": 3,
+              "neither": 32,
+              "same": 17
+            },
+            "libritts:singular": {
+              "readings": 31,
+              "correct": 8,
+              "opposite": 0,
+              "neither": 23,
+              "same": 2
+            },
+            "vctk:plural": {
+              "readings": 47,
+              "correct": 18,
+              "opposite": 16,
+              "neither": 13,
+              "same": 15
+            },
+            "vctk:singular": {
+              "readings": 47,
+              "correct": 35,
+              "opposite": 3,
+              "neither": 9,
+              "same": 15
+            },
+            "kokoro:singular": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            },
+            "kokoro:plural": {
+              "readings": 10,
+              "correct": 10,
+              "opposite": 0,
+              "neither": 0,
+              "same": 0
+            }
+          }
+        },
+        "paired_vs_ctc": {
+          "errors": [
+            0,
+            -18.0,
+            18.0
+          ],
+          "miss": [
+            0,
+            -11.0,
+            11.0
+          ],
+          "opposite": [
+            -9,
+            -15.0,
+            -4.0
+          ],
+          "pair_success": [
+            4,
+            -4.0,
+            12.0
+          ]
+        },
+        "passed": {
+          "ctc": true,
+          "contrast": true
+        }
+      }
+    },
+    "developer": {
+      "20261221": {
+        "fixed": {
+          "parent": {
+            "errors": 348,
+            "percent": 3.14,
+            "recovered": 393,
+            "complete": 54,
+            "gains": 0,
+            "losses": 0,
+            "net_by_fold": [
+              0,
+              0,
+              0
+            ],
+            "paired_recovered_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_errors_ci95": [
+              0.0,
+              0.0
+            ],
+            "passed": false
+          },
+          "ctc": {
+            "errors": 365,
+            "percent": 3.3,
+            "recovered": 389,
+            "complete": 51,
+            "gains": 2,
+            "losses": 6,
+            "net_by_fold": [
+              -2,
+              -1,
+              -1
+            ],
+            "paired_recovered_ci95": [
+              -9.0,
+              0.0
+            ],
+            "paired_errors_ci95": [
+              1.0,
+              33.0
+            ],
+            "passed": false
+          },
+          "contrast": {
+            "errors": 362,
+            "percent": 3.27,
+            "recovered": 390,
+            "complete": 51,
+            "gains": 3,
+            "losses": 6,
+            "net_by_fold": [
+              0,
+              -1,
+              -2
+            ],
+            "paired_recovered_ci95": [
+              -8.0,
+              2.0
+            ],
+            "paired_errors_ci95": [
+              0.0,
+              29.0
+            ],
+            "passed": false
+          }
+        },
+        "selection": [
+          0,
+          0,
+          0
+        ],
+        "held": {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        }
+      },
+      "20261222": {
+        "fixed": {
+          "parent": {
+            "errors": 348,
+            "percent": 3.14,
+            "recovered": 393,
+            "complete": 54,
+            "gains": 0,
+            "losses": 0,
+            "net_by_fold": [
+              0,
+              0,
+              0
+            ],
+            "paired_recovered_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_errors_ci95": [
+              0.0,
+              0.0
+            ],
+            "passed": false
+          },
+          "ctc": {
+            "errors": 367,
+            "percent": 3.31,
+            "recovered": 390,
+            "complete": 52,
+            "gains": 2,
+            "losses": 5,
+            "net_by_fold": [
+              -2,
+              0,
+              -1
+            ],
+            "paired_recovered_ci95": [
+              -8.0,
+              2.0
+            ],
+            "paired_errors_ci95": [
+              3.0,
+              35.0
+            ],
+            "passed": false
+          },
+          "contrast": {
+            "errors": 361,
+            "percent": 3.26,
+            "recovered": 392,
+            "complete": 52,
+            "gains": 3,
+            "losses": 4,
+            "net_by_fold": [
+              1,
+              0,
+              -2
+            ],
+            "paired_recovered_ci95": [
+              -6.0,
+              4.0
+            ],
+            "paired_errors_ci95": [
+              1.0,
+              26.0
+            ],
+            "passed": false
+          }
+        },
+        "selection": [
+          0,
+          0,
+          0
+        ],
+        "held": {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        }
+      },
+      "20261223": {
+        "fixed": {
+          "parent": {
+            "errors": 348,
+            "percent": 3.14,
+            "recovered": 393,
+            "complete": 54,
+            "gains": 0,
+            "losses": 0,
+            "net_by_fold": [
+              0,
+              0,
+              0
+            ],
+            "paired_recovered_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_errors_ci95": [
+              0.0,
+              0.0
+            ],
+            "passed": false
+          },
+          "ctc": {
+            "errors": 371,
+            "percent": 3.35,
+            "recovered": 387,
+            "complete": 50,
+            "gains": 2,
+            "losses": 8,
+            "net_by_fold": [
+              -2,
+              -2,
+              -2
+            ],
+            "paired_recovered_ci95": [
+              -11.0,
+              -1.0
+            ],
+            "paired_errors_ci95": [
+              4.0,
+              43.0
+            ],
+            "passed": false
+          },
+          "contrast": {
+            "errors": 363,
+            "percent": 3.28,
+            "recovered": 388,
+            "complete": 51,
+            "gains": 3,
+            "losses": 8,
+            "net_by_fold": [
+              0,
+              -2,
+              -3
+            ],
+            "paired_recovered_ci95": [
+              -11.0,
+              1.0
+            ],
+            "paired_errors_ci95": [
+              -2.0,
+              34.0
+            ],
+            "passed": false
+          }
+        },
+        "selection": [
+          0,
+          0,
+          0
+        ],
+        "held": {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        }
+      }
+    },
+    "passed": []
+  },
+  "pins": {
+    "parent": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+    "manifest": "98eac0297e9d5b939534e499dc73e6a7afd7c46fd72e5a898f09eb4474689b33",
+    "baseline_logits": "95075fd9a212b24be9bca03c8be9669f48b3967932db54ce8eb9b280dcf74823",
+    "permanent_verifier": "1b8631a64ac6c64acbbeda3441e84706bbb741d4a0c42d541b225a061e21bba6",
+    "licence_notices": "f5d111c99297017e98a1500118b2e5ff796db8f81719dcc1cc368c7838340b31",
+    "renderer": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6"
+  },
+  "method": "Every pair changes a single word of an independently generated expression. Each pair uses a common voice, rate and rhythm seed, not identical random synthesis noise. Sameness is equality after leaderboard normalization. A correct reading has the intended value and not its mate. Opposite means the mate is present. Neither means neither full value was recovered, not necessarily a deletion. Every pair contributes both directions. Use the same frozen combined block 8 and final hidden state, 128-unit side projection and full CTC and frame KL in both runs. The added contrast is 0.1 times log(1 + exp((cost_00 - cost_01)/2) + exp((cost_11 - cost_10)/2)), with cost_ij the negative log CTC probability of script j given audio i. At inference use all classes with no paired inputs or reranking by value. Compare against identical initial outputs across the seeds. Report 10,000 paired voice bootstrap intervals for each seed separately. First fit independently checked against full-column gradients and exhaustive small path sums. Every synthetic check count also reproduced by the permanent contrast scorer.",
+  "decision": "Both methods improved the held synthetic aggregate in all three repetitions. The extra paired objective reduced wrong-mate recoveries versus ordinary CTC by 8, 8 and 9 but increased neither-value outcomes by 4, 6 and 9. Paired intervals for the total miss difference include zero at each seed. The wrong-mate improvement concentrated in synthetic singular/plural endings. Each human fixed result lost complete values and added errors. Speaker rotations always retained the parent. Reject for transfer and do not open confirmation."
+}
