@@ -1,0 +1,92 @@
+{
+  "scope": "Open VoiceCodeBench development only. No fitted calibration and no additional recognizer runs. Reconstruct the frozen compact comparison with unmodified pronunciation and label-history readouts. Upper limits use answers, not recognition. No value names, transcripts, orderings or maximizing settings retained.",
+  "parent": {
+    "evidence": "benchmarks/results/20261221-agentbench-w11-compact-mixture-bound.json",
+    "sha256": "16f16e949f517742b260b67cce8fa0c9a16e80c35d30cdd2d043f980ecda7674",
+    "developer_recordings": 91,
+    "speakers": 26,
+    "values": 440,
+    "reference_words": 11072
+  },
+  "inputs": {
+    "alternatives": "271a05622bd0b4c5d809654153a66ccf3ed3d98a4de4b18e64f29b0321855991",
+    "checks": {
+      "alternatives": 5889,
+      "disagreement": 19,
+      "regions": 1773
+    },
+    "cue": "ea0345e5f16a330ce575facd749f178922c85620c90b3b84d3221e97341edc44",
+    "cue_order": [
+      "sum",
+      "mean",
+      "rate"
+    ],
+    "held_closed": true,
+    "joint": "11c4231fa508a5c2c36efaeff2a0897c24d5222c756179d3a49d7bd0f4fa0435",
+    "maximum_coefficient_error": 7.771561172376096e-16,
+    "method": "W11 separate conditional-weight capacity envelope. No fitting, simulation, new acoustic call, hints,\nreference-derived predictor, or choice of a favorable calibration. Only the previously proven compact\nnonnegative phone and monotone label-history score plane, with intact as an additional whole control.\nBoth scores condition on the complete unmodified context around each single substitution. No score is\nrecomputed after splicing. Reconstruct the prior 52323 joint choice patterns exactly before scoring.\n\nCan disagreement between these two acoustic views calibrate them once per recording? At each region\nnormalize all options including unchanged twice: original margin plus either the original .025 mean phone\nscore or .05 times the label-history evidence (including half the signed piece count). Local discrepancy\nis minus the log of their Bhattacharyya coefficient, summed across regions per recording. This is a\nstatistic of competing scores, NOT a calibrated probability that words are correct. Prespecify three\norderings: total discrepancy (primary), mean discrepancy per region and fraction of regions with different\nwinners. Evaluate every possible cut of each ordering, never split tied values. Let each side use ANY\nshared pair of finite weights independently, or intact. These are counts of favorable outcomes with labels,\nnot trained or recommended settings. Compare with an arbitrarily chosen subset per recording of two shared\nweight pairs with no ordering or word budget: encode reproduced counts by NESTED bits per recording, not\nby value identity. Bitwise union counts exactly the greater of the two totals for each recording. Remove\nsubsets only on containment. Do not mix independent regions or assume disjoint gains.\n\nCompute exact maxima for the cut policies with no word budget, <=352 word edits, and also requiring net\ngains in two or more of the three folds and none losing vs 393. Cross-check unconstrained fold totals by a\nseparate cost-indexed scan. Check arbitrary assignment and grouping on independent small enumerations with\nnear ties, dominated patterns, incompatible folds and degenerate cases. No winning cut, weights, individual\nscores, words or change examples retained. Test a real prespecified policy only if the PRIMARY envelope can\nsupport 399 values under both constraints. That rule doubles the calibrated mean supplement when the\nproduct of the region coefficients is >=.5 and otherwise uses the original mean. Compare original, standard\nphone, standard monotone, mean, doubled and conditional; require >=397 at <=352 word errors, 2 improving\nfolds and none worse for fixed and other-speaker selection. Not an authorization for training or confirmation.\n",
+    "outcomes": 52323,
+    "pins": {
+      "geometry": "127efb9d7d77df54bd107925888215f83eed09a44bd1177f2aa0102c3783ed80",
+      "plan": "2461ce30298491e9137e2e04dd1f506ba67e94fc488fc8a4a10f9e68ddc4f67f",
+      "report": "3f4b66e236c9cb32af214d6476f7a862fe6a973dfeb87e80f4d3617b8c366f08",
+      "validation": "8c2320634955901b86cc5d6f4bd43c703455a8d0529affdbd529a1c64604b967"
+    },
+    "script": "1e81857798141f3245e869d52531aa64751e8c4fe8fbbedd90b7e6ecc206a21a",
+    "test": {
+      "pairs": 2235,
+      "subsets": 45864,
+      "trials": 36
+    }
+  },
+  "report": {
+    "bounds": {
+      "mean": {
+        "cuts": 92,
+        "frontier_pairs": 57833,
+        "no_budget": 397,
+        "with_budget": 397,
+        "with_folds": 397
+      },
+      "rate": {
+        "cuts": 13,
+        "frontier_pairs": 3924,
+        "no_budget": 397,
+        "with_budget": 397,
+        "with_folds": 397
+      },
+      "sum": {
+        "cuts": 92,
+        "frontier_pairs": 60841,
+        "no_budget": 397,
+        "with_budget": 397,
+        "with_folds": 397
+      }
+    },
+    "eligible": false,
+    "input": "73842c3b1dccff00f00e7451b6a50b832ed2193055e68f932133911c5ec0ae34",
+    "measurement": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "readings": 52324,
+    "unconstrained": {
+      "distinct": 422,
+      "dual": 402,
+      "independent": 403,
+      "nondominated": 22,
+      "single": 396
+    }
+  },
+  "verified": {
+    "coefficient_total_error": 6.522560269672795e-16,
+    "components": {
+      "attained": 3,
+      "cuts": 197
+    },
+    "identical_order": true,
+    "joint_profiles": 52324,
+    "profile_pairs": 178084,
+    "proof": "33e7b46094316461993e80600ef75e2d3af269d898c3f19bd5dc0fccc8de9909",
+    "report": "0947fe6d14ebcf5e6d7ba83cb8fb7f6671e0824b364bd8098edeff67d9aa8520",
+    "source": "73842c3b1dccff00f00e7451b6a50b832ed2193055e68f932133911c5ec0ae34"
+  },
+  "decision": "Reject the three scalar discrepancy splits for further fitting. Even allowing the reference to assign a cut and two independent pairs of weights yields at most 397 values per rule. The prospective feasibility requirement was 399; the 397 open recognizer minimum is separate. Permitting an arbitrary assignment to either of two shared pairs instead raises the label-informed bound to 402. Nothing about the bounds gives a usable threshold or evidence of speaker transfer."
+}

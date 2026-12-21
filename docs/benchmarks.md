@@ -6213,3 +6213,23 @@ Only one of the six meetings improved against stock. These
 meetings share speakers. On general speech the count penalty
 raised macro U-WER from 5.5373% to 5.6405% and introduced four
 new multiword deletion spans against native recognition.
+
+## AgentBench W11: two settings for acoustic disagreement — 2026-12-21
+
+**Even with the answers, the best split recovered only 397 of
+440 developer values.** The [calibration check](../benchmarks/results/20261221-agentbench-w11-conditional-bound.json)
+compared the pronunciation and label-history scores at 1,773
+regions. Their first choices differed at 19.
+
+The check split recordings by total disagreement, average
+disagreement or the fraction of different choices. It tried
+every cut without splitting ties. Each side could use any
+[fixed mixture](../benchmarks/results/20261221-agentbench-w11-compact-mixture-bound.json)
+or keep the original reading. All three limits remained 397
+with the word-error and speaker-group requirements.
+
+The feasibility test required 399 before trying a recognition
+rule. Without any ordering or word-error limit, assigning each
+recording to the better of two shared settings could recover
+402. Both calculations need the answers. Neither is an accuracy
+result on new speakers.
