@@ -5775,3 +5775,25 @@ With double precision throughout, the difference was still 2.88%.
 Halving the distance twice reduced it to 0.76% and then 0.19%.
 The slope varied across the interval. These checks did not change
 the original acceptance rule or produce an accuracy measurement.
+
+## AgentBench W11: training on complete spellings — 2026-12-21
+
+**Allowing different token sequences for one spelling helped
+on the training checks but not on general speech.** The
+[experiment](../benchmarks/results/20261221-agentbench-w11-surface-training.json)
+kept every space, digit, punctuation mark and operator in each
+target. The last condition also accepted upper and lower case
+for ASCII letters. All three updates used the same 1,950 examples.
+
+| Training target | Provider disagreements | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Stock, no update | 4,509 | 5.3643% | 6 |
+| One token sequence | 4,323 | 5.6425% | 17 |
+| All sequences with the same spelling | 4,305 | 5.6147% | 17 |
+| Also accept either letter case | 4,309 | 5.6320% | 19 |
+
+Outside People’s Speech, the last condition added 84 disagreements
+against stock. All 29,898 original control readings matched.
+With the saved features, the four new training runs took 89.2 seconds.
+Generating predictions for seven arms took 27.3 seconds and
+searching them took 25.8 seconds. These times exclude setup.

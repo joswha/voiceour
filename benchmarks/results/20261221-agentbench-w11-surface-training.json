@@ -1,0 +1,1070 @@
+{
+  "graph": {
+    "protocol": "W11 training intervention. The previous trial suggested the acoustic updates mostly affected word starts.\nDo not force a single byte-pair decomposition or, in the primary arm, letter case. Use the same 1950\npreviously admitted training corrections in their original order, and the same first 487 for the smaller\ncomparison. Target the exact UTF-8 bytes of the earlier corrected token path, including every space, digit,\nword boundary, operator, apostrophe and punctuation mark. The word mark is one space, a byte fallback is\none byte. Do not equate whitespace runs, delete punctuation, or insert special symbols. Allow no control\nid other than the CTC blank. Primary folds only ASCII A-Z in every piece and target before concatenation;\nmatched control preserves case. The earlier trainable full-transcript control fixes tokenization and case.\n\nUse the full 16,384-label softmax denominator. For the new event sum each raw path once, with CTC repeated\ntoken rules before byte spelling. Confusable ids with the same spelling do not collapse into one another.\nCount all legal segmentations including fallback bytes, without beam or alignment cutoff. Derivative wrt a\nframe log probability is the conditional occupancy of that original raw id. Verify by direct enumeration,\nplain CTC, real graph membership, single-token edges, impossible lengths, and stress underflow controls.\n\nKeep the original conditional study seed, residual, clip order, epoch count, exact update schedule, replay\nKL 1.5, per-original-token loss denominator, width and fixed language settings. Reuse the newly verified\nunrounded CUDA activation archives for all roles. No new audio, coaching, transcript preparation, test\nselection or changed model/policy. Require exact old stock and complete-head predictions on both sizes.\nAdvance only if the larger folded fit beats stock, complete label and exact-case surface on separate training\nchecks (provider word discrepancies), has no increase outside People's Speech or overall at smaller size vs\nstock, and achieves <=5.25% natural December macro, at least .10 points better than the matched beam with\nzero new deletion spans on all 1880 open controls. Same .2/0/1 routes beam 16 throughout; report greedy too.\nNo additional fitting or native or qualification claim unless these screens hold. This is training, not a\nnew weighted spelling score on the previous test-time proposals.\n",
+    "targets": "44482d7f0f50479b5d42063be45d79c559bd61e8b31db46f2606f11ad2c32c89",
+    "vocabulary": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "script": "dc9d63e42e504054eb8df72c321e839d69b03e292bccfdc581b2d03712186946",
+    "kernel": "bb834c8d2d43628d06dea5d10fe0fc75e4bc752c3f5702aa5c4aae1c988fbcaa",
+    "prior": "44c809b0878ebbfc2d6c47516faa80989459bd1c28e321a6c6d8a1bef395af00",
+    "test": {
+      "checks": {
+        "paths": 97656,
+        "events": 354,
+        "reachable": 294,
+        "unreachable": 60,
+        "gradients": 280,
+        "weighted": 292,
+        "ctc": 4
+      },
+      "errors": {
+        "mass": 1.7763568394002505e-15,
+        "gradient": 6.661338147750939e-15,
+        "loss": 1.7763568394002505e-15,
+        "ctc": 1.8185453143360064e-13
+      },
+      "rare_log_mass": -2323.990724687474
+    },
+    "cases": {
+      "bytes": {
+        "checks": {
+          "positions": 405897,
+          "edges": 1385650,
+          "tokens": 98224,
+          "width": 480977,
+          "rows": 1950,
+          "alternatives": 1950,
+          "repeat_pairs": 12081
+        },
+        "maxlength_bits": 438,
+        "max_labels": 395,
+        "sha256": "d0ce90fd9ca807f90ac45919b8fec614570a1c295764129b88d2c7de6d72263f"
+      },
+      "folded": {
+        "checks": {
+          "positions": 405897,
+          "edges": 2256645,
+          "tokens": 98224,
+          "width": 687616,
+          "rows": 1950,
+          "alternatives": 1950,
+          "repeat_pairs": 24079
+        },
+        "maxlength_bits": 672,
+        "max_labels": 542,
+        "sha256": "e167127fd03465bd0766d6d9c01b43a6a7a41d75f5c286e95290d4013919ff08"
+      }
+    }
+  },
+  "fit": {
+    "method": "One CUDA job on immutable full precision training states. Match the earlier complete-head schedules\nexactly. Count forward/backward recurrence work by method; run independent within-batch CPU log sums on\nfour threads after the device projection. On the first three steps compare the whole update to serial CPU\nwith additional padding and the previously checked autograd function. Do not select any evaluation record.\n",
+    "script": "4d937b61a6ffcb799bc2d99cbea32de674ce55ff2aaf2ab956030dba1fd43235",
+    "inputs": "d7f8a8189e1e8374b4082d0245fcfae0eeeddcca00a24d17cbea99da7721415e",
+    "dag": "a667ab1b5c540a8efea85901e4269fba3165b5f304da3448087fe294eba71f94",
+    "proof": {
+      "checks": {
+        "paths": 97656,
+        "events": 354,
+        "reachable": 294,
+        "unreachable": 60,
+        "gradients": 280,
+        "weighted": 292,
+        "ctc": 4
+      },
+      "errors": {
+        "mass": 1.7763568394002505e-15,
+        "gradient": 6.217248937900877e-15,
+        "loss": 1.7763568394002505e-15,
+        "ctc": 2.1815882433884326e-13
+      },
+      "rare_log_mass": -2323.990724687474
+    },
+    "library": "041a4c412903ac8a11657058099d1f88db407b40324551ebc578181b7fe71f48",
+    "seed": 20261221,
+    "torch": "2.11.0+cu130",
+    "startup": 3.647511465998832,
+    "checks": {
+      "bytes": {
+        "graphs": {
+          "checks": {
+            "positions": 405897,
+            "edges": 1385650,
+            "tokens": 98224,
+            "width": 480977,
+            "rows": 1950,
+            "alternatives": 1950,
+            "repeat_pairs": 12081
+          },
+          "maxlength_bits": 438,
+          "max_labels": 395,
+          "sha256": "d0ce90fd9ca807f90ac45919b8fec614570a1c295764129b88d2c7de6d72263f"
+        },
+        "seconds": 2.211888990015723
+      },
+      "folded": {
+        "graphs": {
+          "checks": {
+            "positions": 405897,
+            "edges": 2256645,
+            "tokens": 98224,
+            "width": 687616,
+            "rows": 1950,
+            "alternatives": 1950,
+            "repeat_pairs": 24079
+          },
+          "maxlength_bits": 672,
+          "max_labels": 542,
+          "sha256": "e167127fd03465bd0766d6d9c01b43a6a7a41d75f5c286e95290d4013919ff08"
+        },
+        "seconds": 3.2268097680062056
+      }
+    },
+    "fits": {
+      "bytes-487": {
+        "schedule": "36c67641fef8be64b08939a40ef0c6049e885ef853bca35f2829b11b84a1307a",
+        "epochs": [
+          {
+            "steps": 76,
+            "loss": 0.6997546553611755,
+            "kl": 0.009846198372542858
+          },
+          {
+            "steps": 152,
+            "loss": 0.5971274971961975,
+            "kl": 0.019412437453866005
+          },
+          {
+            "steps": 228,
+            "loss": 0.5549567341804504,
+            "kl": 0.020717164501547813
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 0.8892725706100464,
+            "cuda": 0.8892746567726135,
+            "cosine": 0.9999999996174533,
+            "relative": 2.766071433224604e-05
+          },
+          {
+            "cpu": 0.913934051990509,
+            "cuda": 0.9139363765716553,
+            "cosine": 0.9999999996479454,
+            "relative": 2.65336951055466e-05
+          },
+          {
+            "cpu": 0.6087727546691895,
+            "cuda": 0.6087742447853088,
+            "cosine": 0.9999999996461301,
+            "relative": 2.7397423449207206e-05
+          }
+        ],
+        "sha256": "5b83e6b3adad85070bb7643f9f3dfb1b18d3a473a6c7d94ff0155f079d170adf",
+        "size": 1573616,
+        "parameters": 393344,
+        "ticks": 81713,
+        "seconds": 9.131051899981685
+      },
+      "bytes-1950": {
+        "schedule": "e939dbeadb890eb8423cebda27945a0345ac87d74fffc4efa008afce79ff745c",
+        "epochs": [
+          {
+            "steps": 299,
+            "loss": 0.6248798966407776,
+            "kl": 0.015414679422974586
+          },
+          {
+            "steps": 598,
+            "loss": 0.5249939560890198,
+            "kl": 0.021816648542881012
+          },
+          {
+            "steps": 897,
+            "loss": 0.48876073956489563,
+            "kl": 0.02236015908420086
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 1.1800079345703125,
+            "cuda": 1.1800098419189453,
+            "cosine": 0.9999999997982538,
+            "relative": 2.0385970766881146e-05
+          },
+          {
+            "cpu": 1.0822958946228027,
+            "cuda": 1.0822982788085938,
+            "cosine": 0.9999999997617003,
+            "relative": 2.1850851128067726e-05
+          },
+          {
+            "cpu": 0.4268209934234619,
+            "cuda": 0.42682427167892456,
+            "cosine": 0.9999999995565367,
+            "relative": 3.0969337845565896e-05
+          }
+        ],
+        "sha256": "5812d1cfac85258e12157cf9736738d6ae0f64bd3a8f297f5506c925cc16819b",
+        "size": 1573616,
+        "parameters": 393344,
+        "ticks": 326384,
+        "seconds": 31.34694420697633
+      },
+      "folded-487": {
+        "schedule": "36c67641fef8be64b08939a40ef0c6049e885ef853bca35f2829b11b84a1307a",
+        "epochs": [
+          {
+            "steps": 76,
+            "loss": 0.6618654727935791,
+            "kl": 0.009930466301739216
+          },
+          {
+            "steps": 152,
+            "loss": 0.5652532577514648,
+            "kl": 0.019043056294322014
+          },
+          {
+            "steps": 228,
+            "loss": 0.5258373022079468,
+            "kl": 0.020008811727166176
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 0.8474917411804199,
+            "cuda": 0.8474936485290527,
+            "cosine": 0.9999999996216846,
+            "relative": 2.755947252864743e-05
+          },
+          {
+            "cpu": 0.8949997425079346,
+            "cuda": 0.8950019478797913,
+            "cosine": 0.9999999996498397,
+            "relative": 2.6533916431994434e-05
+          },
+          {
+            "cpu": 0.6001936197280884,
+            "cuda": 0.6001951098442078,
+            "cosine": 0.9999999996497977,
+            "relative": 2.7153096108216857e-05
+          }
+        ],
+        "sha256": "3df2f4c396cddc0a612cc9667cf4f1d62dd616495c25e77d4b48fe57e851df69",
+        "size": 1573616,
+        "parameters": 393344,
+        "ticks": 81713,
+        "seconds": 10.80705288599711
+      },
+      "folded-1950": {
+        "schedule": "e939dbeadb890eb8423cebda27945a0345ac87d74fffc4efa008afce79ff745c",
+        "epochs": [
+          {
+            "steps": 299,
+            "loss": 0.5874202847480774,
+            "kl": 0.015256226994097233
+          },
+          {
+            "steps": 598,
+            "loss": 0.49320748448371887,
+            "kl": 0.021181689575314522
+          },
+          {
+            "steps": 897,
+            "loss": 0.45874446630477905,
+            "kl": 0.021759402006864548
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 1.1010140180587769,
+            "cuda": 1.1010159254074097,
+            "cosine": 0.9999999998035607,
+            "relative": 2.048644727601628e-05
+          },
+          {
+            "cpu": 1.064693570137024,
+            "cuda": 1.064696192741394,
+            "cosine": 0.9999999997802901,
+            "relative": 2.0970363120566565e-05
+          },
+          {
+            "cpu": 0.41350072622299194,
+            "cuda": 0.413504034280777,
+            "cosine": 0.9999999995436499,
+            "relative": 3.187467137826208e-05
+          }
+        ],
+        "sha256": "1bf270359f42b8d1c029a9536b4f33cd094f8cd255d078e0939dc07cfed1ea9e",
+        "size": 1573616,
+        "parameters": 393344,
+        "ticks": 326384,
+        "seconds": 37.926858475024346
+      }
+    },
+    "cache_seconds": 2.410514699993655,
+    "memory_bytes": 2318190080
+  },
+  "lattices": {
+    "fit": "346d5bf155b869c3cc47b60ef1c576c7a6739acdf03029f850fc0c7742a31a0c",
+    "arms": [
+      "stock",
+      "complete-487",
+      "bytes-487",
+      "folded-487",
+      "complete-1950",
+      "bytes-1950",
+      "folded-1950"
+    ],
+    "setup_seconds": 2.8483563640038483,
+    "parts": {
+      "held": {
+        "lattices": "5b43766387fa95736b884c660098acba65efa50537dd25f8599cfcc5e56f43b8",
+        "bytes": 234281740,
+        "order": "bccb02807c82f71f8462be1271becfbd91761113644bf712319a1ae6662c2a1f",
+        "hashes": {
+          "stock": "eda20038ce9e45862c96e707a40326f865411d37cfd0a4e6948c0d7231d6366c",
+          "complete-487": "710ca8ac14c86d4d16cd5dd3e48b1a93f9bb4fc333c6846e5936e0fc4e7aae1c",
+          "bytes-487": "b47ffee18ad83866571cd692d399dff61943c1a3532d1bb8d57266c788a9e6b5",
+          "folded-487": "00f232cf6308c733a9b95023d7fc2b35464bc472847332159d3f277cc8874ef7",
+          "complete-1950": "b38a50a9246d7a81ae2ddc2a1b42574e65b03c74ee0822053bdee780dc52ede4",
+          "bytes-1950": "4acc2e2fe7dc5eb9d977207f29bf5d5dae7d4b4691ea2479a2409d4ce9249a1f",
+          "folded-1950": "01926babbbfadc714051afe028a8410cbce3ad9168a341eefced875f554ea141"
+        },
+        "stats": {
+          "rows": 3103,
+          "frames": 348595,
+          "batches": 269,
+          "tied": 271,
+          "scored": 2440165
+        },
+        "seconds": 18.603097255981993
+      },
+      "general": {
+        "lattices": "5e8b4e2edfcddd314c3a4883d647ad52597f94796feca6a7b46bda315c96d43f",
+        "bytes": 106770940,
+        "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+        "hashes": {
+          "stock": "68a38d5a477ea2c09a1d124287cf1fb64116f0b0c105ceec35f61fcbba109de7",
+          "complete-487": "1b09f9832cbea7d88d23da7fd1c0562a52d21b0ac53eb64066750146ccf7e746",
+          "bytes-487": "9f143c79e59bb34ae0f4dba652d514bf482130be27251ba6b9f895735c43ee50",
+          "folded-487": "5ca8b297d891fb9ac00b1f16bce56015534343bb1006ca0ef260d58a8f157ff1",
+          "complete-1950": "2ec997a76bf7b493c8cb2da1664f5018642c5db0a29cf9f92785c5af31278ec6",
+          "bytes-1950": "57bee16051155c2d62f7abd5c6a1a71ebbc902905da3015b90693cd4fb875a47",
+          "folded-1950": "6f7d6da0babe9966cfc49443d75b7c49d51eb1dc15801410876001e55be309cb"
+        },
+        "stats": {
+          "rows": 1880,
+          "frames": 158862,
+          "batches": 159,
+          "tied": 131,
+          "scored": 1112034
+        },
+        "seconds": 8.69431266997708
+      }
+    }
+  },
+  "cpu": {
+    "method": "Run the previous compact decision projection directly beside the cached input, without a held target.\nKeep population order, compare fixed Python subsets on every arm, and send only raw decisions and receipts.\nAn independent local stage measures the score after the CPU work is complete.\n",
+    "script": "dd971ea9c4215a899d0067e6816c0fa5468cf0d0f42c4fe7761b269b98de2e53",
+    "source": "012365e1996daee6044e9f538b0d0ae7fc473e809d3539c97d3a543930cd8011",
+    "previous": "f6396af9eb8d0aa47b25d486344b7ed95d064b9adc4c0cdbb9e07775c71c6087",
+    "reads": {
+      "held": {
+        "sha256": "68302d68ecf825ec9e981f945a2c8b8f377693389a9f0311fba77916be99630d",
+        "counts": {
+          "rows": 3103,
+          "frames": 348595,
+          "unique": 9260,
+          "outputs": 43442,
+          "verified_paths": 308
+        },
+        "max_worker_bytes": 636129280,
+        "bytes": 1608034
+      },
+      "general": {
+        "sha256": "2492978a5492509491a34a90a21f08dcf5936ed22b20bb78adae227b6d2e6773",
+        "counts": {
+          "rows": 1880,
+          "frames": 158862,
+          "unique": 4643,
+          "outputs": 26320,
+          "verified_paths": 189
+        },
+        "max_worker_bytes": 724156416,
+        "bytes": 597600
+      }
+    },
+    "workers": 6,
+    "setup": 0.23658037994755432,
+    "seconds": 25.80412804998923
+  },
+  "report": {
+    "method": "Frozen full recording comparison of changed CTC training graphs, not test-time reranking. Use the same\nreference scoring and reference identities as the separate class mass analysis. Require stock and both\noriginal complete-transcript heads to match on every recording. Open general counts exclude 80 synthetic\ncontrols but all 1880 decisions enter the deletion-span test. Source checks are disagreements only.\n",
+    "script": "2cd98cd7e2f93b2dd56b6b59c80906bba8b34e5c9af8528c72adcd962a997603",
+    "inputs": {
+      "conditional/report.json": "1772b8884a87b71f8e50581dfabdb857d62c240103902501ac08ef4fecda8128",
+      "group-mass/decisions.json": "f6396af9eb8d0aa47b25d486344b7ed95d064b9adc4c0cdbb9e07775c71c6087",
+      "frame-bank/result.json": "d7f8a8189e1e8374b4082d0245fcfae0eeeddcca00a24d17cbea99da7721415e",
+      "electra/real.jsonl": "8841cfc90b31d1dafc0f343de66c8142c69e4c33d5f4807571a87935ddcb23ea"
+    },
+    "measure": "add4e438f172d747fc2fb06154ef04342cd0364c6b84ba560034dd7fe23efd5b",
+    "decisions": "42b6e1b013016851d447726056457a79152d8b71185d30dd6b87133ec6a0cf4f",
+    "wrappers": {
+      "surface-train.sh": "bc3790b6dd24dd571b3d50dabf15ab418ccfb21ce0b47eb7b2a6ff4ec6e4680a",
+      "surface-replay.sh": "cdb6ecac91525f30c13e8c1c9c29d4c676077ffa2c7ecdbbebde3ce55fde615a"
+    },
+    "replay": {
+      "held": {
+        "counts": {
+          "rows": 3103,
+          "verified": 18618,
+          "outputs": 43442,
+          "unique": 9260
+        },
+        "seconds": 4.325147249997826
+      },
+      "general": {
+        "counts": {
+          "rows": 1880,
+          "verified": 11280,
+          "outputs": 26320,
+          "unique": 4643
+        },
+        "seconds": 2.136893625021912
+      }
+    },
+    "held": {
+      "stock": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 183,
+          "greedy_complete": 312,
+          "fused": 172,
+          "fused_complete": 315
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 509,
+          "greedy_complete": 514,
+          "fused": 496,
+          "fused_complete": 508
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 3050,
+          "greedy_complete": 60,
+          "fused": 3065,
+          "fused_complete": 57
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 769,
+          "greedy_complete": 574,
+          "fused": 776,
+          "fused_complete": 571
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4511,
+          "greedy_complete": 1460,
+          "fused": 4509,
+          "fused_complete": 1451
+        }
+      },
+      "complete-487": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 197,
+          "greedy_complete": 300,
+          "fused": 193,
+          "fused_complete": 298
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 555,
+          "greedy_complete": 503,
+          "fused": 556,
+          "fused_complete": 487
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 3030,
+          "greedy_complete": 62,
+          "fused": 2883,
+          "fused_complete": 66
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 812,
+          "greedy_complete": 553,
+          "fused": 788,
+          "fused_complete": 564
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4594,
+          "greedy_complete": 1418,
+          "fused": 4420,
+          "fused_complete": 1415
+        }
+      },
+      "bytes-487": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 196,
+          "greedy_complete": 304,
+          "fused": 191,
+          "fused_complete": 298
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 559,
+          "greedy_complete": 496,
+          "fused": 557,
+          "fused_complete": 491
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 3030,
+          "greedy_complete": 60,
+          "fused": 2878,
+          "fused_complete": 67
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 804,
+          "greedy_complete": 553,
+          "fused": 801,
+          "fused_complete": 561
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4589,
+          "greedy_complete": 1413,
+          "fused": 4427,
+          "fused_complete": 1417
+        }
+      },
+      "folded-487": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 192,
+          "greedy_complete": 305,
+          "fused": 188,
+          "fused_complete": 301
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 557,
+          "greedy_complete": 500,
+          "fused": 563,
+          "fused_complete": 489
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 3014,
+          "greedy_complete": 61,
+          "fused": 2869,
+          "fused_complete": 68
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 804,
+          "greedy_complete": 558,
+          "fused": 787,
+          "fused_complete": 564
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4567,
+          "greedy_complete": 1424,
+          "fused": 4407,
+          "fused_complete": 1422
+        }
+      },
+      "complete-1950": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 192,
+          "greedy_complete": 307,
+          "fused": 188,
+          "fused_complete": 304
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 556,
+          "greedy_complete": 501,
+          "fused": 542,
+          "fused_complete": 492
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 2947,
+          "greedy_complete": 68,
+          "fused": 2805,
+          "fused_complete": 66
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 817,
+          "greedy_complete": 557,
+          "fused": 788,
+          "fused_complete": 572
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4512,
+          "greedy_complete": 1433,
+          "fused": 4323,
+          "fused_complete": 1434
+        }
+      },
+      "bytes-1950": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 187,
+          "greedy_complete": 310,
+          "fused": 189,
+          "fused_complete": 302
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 559,
+          "greedy_complete": 500,
+          "fused": 543,
+          "fused_complete": 495
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 2920,
+          "greedy_complete": 67,
+          "fused": 2791,
+          "fused_complete": 65
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 811,
+          "greedy_complete": 560,
+          "fused": 782,
+          "fused_complete": 573
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4477,
+          "greedy_complete": 1437,
+          "fused": 4305,
+          "fused_complete": 1435
+        }
+      },
+      "folded-1950": {
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "greedy": 191,
+          "greedy_complete": 311,
+          "fused": 190,
+          "fused_complete": 302
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "greedy": 562,
+          "greedy_complete": 499,
+          "fused": 551,
+          "fused_complete": 489
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "greedy": 2912,
+          "greedy_complete": 67,
+          "fused": 2781,
+          "fused_complete": 66
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "greedy": 813,
+          "greedy_complete": 556,
+          "fused": 787,
+          "fused_complete": 572
+        },
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "greedy": 4478,
+          "greedy_complete": 1433,
+          "fused": 4309,
+          "fused_complete": 1429
+        }
+      }
+    },
+    "general": {
+      "stock": {
+        "greedy": {
+          "macro_points": 5.537278457251071,
+          "change": 0.0,
+          "split": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "new_spans": 0,
+          "changed": 0
+        },
+        "fused": {
+          "macro_points": 5.364266044124863,
+          "change": 0.0,
+          "split": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          },
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "new_spans": 6,
+          "changed": 0
+        }
+      },
+      "complete-487": {
+        "greedy": {
+          "macro_points": 6.064295895143123,
+          "change": 0.5270174378920525,
+          "split": {
+            "ami": 6.698002350176263,
+            "common-voice": 7.6636508781266635,
+            "earnings22": 10.164997053624042,
+            "fleurs": 5.327144120247569,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 9.807692307692308,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 3.2037325038880247,
+            "spgispeech": 3.738896922123528,
+            "voxpopuli": 6.467549966314844
+          },
+          "paired95": [
+            0.36,
+            0.71
+          ],
+          "new_spans": 11,
+          "changed": 604
+        },
+        "fused": {
+          "macro_points": 5.665515528100525,
+          "change": 0.3012494839756626,
+          "split": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.184672698243746,
+            "earnings22": 9.251620506776664,
+            "fleurs": 4.4429708222811675,
+            "gigaspeech": 10.435806831566548,
+            "jargon-tts": 8.076923076923077,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.7371695178849142,
+            "spgispeech": 3.181160917165875,
+            "voxpopuli": 6.130698405569279
+          },
+          "paired95": [
+            0.16,
+            0.47
+          ],
+          "new_spans": 13,
+          "changed": 517
+        }
+      },
+      "bytes-487": {
+        "greedy": {
+          "macro_points": 5.994729607941567,
+          "change": 0.4574511506904956,
+          "split": {
+            "ami": 6.63924794359577,
+            "common-voice": 7.929749866950505,
+            "earnings22": 9.870359457866824,
+            "fleurs": 5.039787798408488,
+            "gigaspeech": 10.506478209658422,
+            "jargon-tts": 9.807692307692308,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 3.0482115085536545,
+            "spgispeech": 3.821524478413551,
+            "voxpopuli": 6.265439029867505
+          },
+          "paired95": [
+            0.29,
+            0.63
+          ],
+          "new_spans": 11,
+          "changed": 597
+        },
+        "fused": {
+          "macro_points": 5.666587770806164,
+          "change": 0.3023217266812999,
+          "split": {
+            "ami": 6.698002350176263,
+            "common-voice": 7.397551889302821,
+            "earnings22": 9.074837949322333,
+            "fleurs": 4.4429708222811675,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.6707807888382077,
+            "ls-other": 2.8304821150855366,
+            "spgispeech": 3.3877298078909317,
+            "voxpopuli": 6.1082416348529085
+          },
+          "paired95": [
+            0.15,
+            0.47
+          ],
+          "new_spans": 15,
+          "changed": 531
+        }
+      },
+      "folded-487": {
+        "greedy": {
+          "macro_points": 5.976405615504671,
+          "change": 0.4391271582535991,
+          "split": {
+            "ami": 6.521739130434782,
+            "common-voice": 7.929749866950505,
+            "earnings22": 9.95875073659399,
+            "fleurs": 5.128205128205129,
+            "gigaspeech": 10.506478209658422,
+            "jargon-tts": 10.384615384615385,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 3.017107309486781,
+            "spgispeech": 3.7182400330510226,
+            "voxpopuli": 6.175611947002021
+          },
+          "paired95": [
+            0.27,
+            0.62
+          ],
+          "new_spans": 9,
+          "changed": 552
+        },
+        "fused": {
+          "macro_points": 5.635855727621144,
+          "change": 0.2715896834962801,
+          "split": {
+            "ami": 6.698002350176263,
+            "common-voice": 7.237892496008516,
+            "earnings22": 9.104301708898056,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 9.615384615384615,
+            "ls-clean": 0.6707807888382077,
+            "ls-other": 2.8304821150855366,
+            "spgispeech": 3.284445362528403,
+            "voxpopuli": 6.085784864136537
+          },
+          "paired95": [
+            0.14,
+            0.42
+          ],
+          "new_spans": 12,
+          "changed": 476
+        }
+      },
+      "complete-1950": {
+        "greedy": {
+          "macro_points": 6.214579675762089,
+          "change": 0.6773012185110175,
+          "split": {
+            "ami": 6.933019976498238,
+            "common-voice": 7.7700904736562,
+            "earnings22": 10.813199764289923,
+            "fleurs": 5.570291777188329,
+            "gigaspeech": 10.954063604240282,
+            "jargon-tts": 13.076923076923077,
+            "ls-clean": 0.8854306412664341,
+            "ls-other": 2.8615863141524107,
+            "spgispeech": 3.945465812848585,
+            "voxpopuli": 6.198068717718392
+          },
+          "paired95": [
+            0.49,
+            0.89
+          ],
+          "new_spans": 15,
+          "changed": 626
+        },
+        "fused": {
+          "macro_points": 5.64246742474099,
+          "change": 0.27820138061612604,
+          "split": {
+            "ami": 7.109283196239718,
+            "common-voice": 6.439595529536987,
+            "earnings22": 9.605185621685328,
+            "fleurs": 4.619805481874447,
+            "gigaspeech": 10.247349823321555,
+            "jargon-tts": 10.961538461538462,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.284445362528403,
+            "voxpopuli": 6.1082416348529085
+          },
+          "paired95": [
+            0.17,
+            0.4
+          ],
+          "new_spans": 17,
+          "changed": 572
+        }
+      },
+      "bytes-1950": {
+        "greedy": {
+          "macro_points": 6.064365541654522,
+          "change": 0.5270870844034509,
+          "split": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.823310271420969,
+            "earnings22": 10.665880966411313,
+            "fleurs": 5.128205128205129,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 13.653846153846153,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.9548989113530326,
+            "spgispeech": 3.821524478413551,
+            "voxpopuli": 6.198068717718392
+          },
+          "paired95": [
+            0.36,
+            0.72
+          ],
+          "new_spans": 16,
+          "changed": 599
+        },
+        "fused": {
+          "macro_points": 5.614653779741825,
+          "change": 0.2503877356169609,
+          "split": {
+            "ami": 6.933019976498238,
+            "common-voice": 6.546035125066525,
+            "earnings22": 9.398939304655274,
+            "fleurs": 4.708222811671088,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 11.346153846153847,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.243131584383392,
+            "voxpopuli": 6.063328093420166
+          },
+          "paired95": [
+            0.14,
+            0.37
+          ],
+          "new_spans": 17,
+          "changed": 580
+        }
+      },
+      "folded-1950": {
+        "greedy": {
+          "macro_points": 6.061568172035872,
+          "change": 0.5242897147848012,
+          "split": {
+            "ami": 7.050528789659224,
+            "common-voice": 7.7700904736562,
+            "earnings22": 10.695344725987036,
+            "fleurs": 5.172413793103448,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 12.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 3.0482115085536545,
+            "spgispeech": 3.6356124767609996,
+            "voxpopuli": 6.085784864136537
+          },
+          "paired95": [
+            0.35,
+            0.72
+          ],
+          "new_spans": 17,
+          "changed": 593
+        },
+        "fused": {
+          "macro_points": 5.632014056008529,
+          "change": 0.26774801188366587,
+          "split": {
+            "ami": 7.1680376028202115,
+            "common-voice": 6.599254922831293,
+            "earnings22": 9.369475545079553,
+            "fleurs": 4.6861184792219275,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 11.346153846153847,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.160504028093369,
+            "voxpopuli": 6.018414551987425
+          },
+          "paired95": [
+            0.15,
+            0.4
+          ],
+          "new_spans": 19,
+          "changed": 566
+        }
+      }
+    },
+    "checks": {
+      "better": false,
+      "other_sources": false,
+      "small": true,
+      "macro": false,
+      "matched": false,
+      "safe": false
+    },
+    "advance": false,
+    "seconds": 4.900566833995981
+  },
+  "scope": "New complete-label training with a fixed target byte sequence. No case folding outside ASCII letters. Two token ids that spell the same letters are distinct CTC events. No stripping punctuation, numbers, operators, symbols or spaces. Exact byte equality is stricter than display equality. The earlier conditional comparison supplied the complete heads, schedules and the disjoint training checks. The new likelihood uses every label in the normalization; no training lattice cutoff. This concerns training labels, not test-time spelling rescoring. One exploratory seed. No technical cohort, qualification, changing the app or new audio.",
+  "verification": "The first CPU proof finished raw enumeration and then stopped on a source filename mismatch in the receipt. The corrected receipt points to surface_log.cpp on both hosts. Verified 97,656 paths, 354 spelling events, four ordinary PyTorch CTC comparisons, the original training path for every item and every eligible edge by reverse suffix traversal. Full gradients on three batches per fit against an independently padded serial CPU pass. Reproduced 29,898 original controls and independently checked 497 accelerated token paths.",
+  "decision": "Reject for general recognition. Allowing alternative tokenizations reduced large-fit provider disagreement from 4,323 to 4,305; also ignoring ASCII case gave 4,309. Outside People’s Speech, the last result had 84 more disagreements than stock. Its 5.6320% raw general macro and 19 new deletion spans failed both checks. Do not select on any of these results or add more training seeds.",
+  "stage_note": "Acoustic inference and beam replay used the new cache and in-place CPU research decoder on Ubuntu. The four fitting runs consumed 89.21 s after loading training activations in 2.41 s. Prediction for seven arms took 27.30 s, the beam 25.80 s and reference scoring 4.90 s. These exclude separate graph generation, model startup and tool import. Retrieval and checksum validation took 0.41 s. These are component observations for this workload, not a paired comparison of training speed or app latency."
+}
