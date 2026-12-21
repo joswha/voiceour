@@ -1,0 +1,258 @@
+{
+  "arms": [
+    {
+      "params": "original",
+      "errors": 348,
+      "recovered": 393,
+      "fold_deltas": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "params": "contrast",
+      "errors": 351,
+      "recovered": 393,
+      "fold_deltas": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "params": "specialist",
+      "errors": 357,
+      "recovered": 392,
+      "fold_deltas": [
+        1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "params": "geometric",
+      "errors": 415,
+      "recovered": 366,
+      "fold_deltas": [
+        -5,
+        -11,
+        -11
+      ]
+    },
+    {
+      "params": "mixture",
+      "errors": 360,
+      "recovered": 392,
+      "fold_deltas": [
+        1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "params": "bounded",
+      "errors": 352,
+      "recovered": 392,
+      "fold_deltas": [
+        1,
+        -1,
+        -1
+      ]
+    }
+  ],
+  "selected": [
+    0,
+    0,
+    0
+  ],
+  "held": {
+    "rows": 91,
+    "wer": {
+      "leaderboard": {
+        "percent": 3.14,
+        "wer": 0.03143063583815029,
+        "ins": 51,
+        "del": 30,
+        "sub": 267,
+        "reference_words": 11072,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      },
+      "canonical": {
+        "percent": 13.24,
+        "wer": 0.13238309089134043,
+        "ins": 884,
+        "del": 36,
+        "sub": 436,
+        "reference_words": 10243,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      }
+    },
+    "entities": 440,
+    "exact": 39,
+    "recovered": 393,
+    "complete_recordings": {
+      "exact": 0,
+      "recovered": 54
+    }
+  },
+  "paired": {
+    "original": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    "contrast": {
+      "errors": 351,
+      "percent": 3.17,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        6.0
+      ],
+      "passed": false
+    },
+    "specialist": {
+      "errors": 357,
+      "percent": 3.22,
+      "recovered": 392,
+      "complete": 54,
+      "gains": 1,
+      "losses": 2,
+      "net_by_fold": [
+        1,
+        -1,
+        -1
+      ],
+      "paired_recovered_ci95": [
+        -4.0,
+        2.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        19.0
+      ],
+      "passed": false
+    },
+    "geometric": {
+      "errors": 415,
+      "percent": 3.75,
+      "recovered": 366,
+      "complete": 41,
+      "gains": 3,
+      "losses": 30,
+      "net_by_fold": [
+        -5,
+        -11,
+        -11
+      ],
+      "paired_recovered_ci95": [
+        -41.0,
+        -14.0
+      ],
+      "paired_errors_ci95": [
+        40.0,
+        95.0
+      ],
+      "passed": false
+    },
+    "mixture": {
+      "errors": 360,
+      "percent": 3.25,
+      "recovered": 392,
+      "complete": 54,
+      "gains": 1,
+      "losses": 2,
+      "net_by_fold": [
+        1,
+        -1,
+        -1
+      ],
+      "paired_recovered_ci95": [
+        -4.0,
+        2.0
+      ],
+      "paired_errors_ci95": [
+        -5.0,
+        33.0
+      ],
+      "passed": false
+    },
+    "bounded": {
+      "errors": 352,
+      "percent": 3.18,
+      "recovered": 392,
+      "complete": 54,
+      "gains": 1,
+      "losses": 2,
+      "net_by_fold": [
+        1,
+        -1,
+        -1
+      ],
+      "paired_recovered_ci95": [
+        -4.0,
+        2.0
+      ],
+      "paired_errors_ci95": [
+        -4.0,
+        12.0
+      ],
+      "passed": false
+    }
+  },
+  "protocol": "W11 synchronization test. Can the stock branch support spelled or ordinary words without insisting its\nemissions occur on the specialist's frames? Local token-length synchronous CTC prefix search at previously\nfrozen dense regions. Three acoustic views: the four-run specialist, stock and their old clipped contrast.\nFor each output prefix, integrate over ALL possible times of each emission in each branch separately. Allow\nany token in either recorded top-24 table. Keep at most 48 live prefixes by the largest of the three acoustic\nprefix probabilities, and up to 96 completed sequences ranked by their maximum final CTC mass. No LM until\nre-scoring the surviving complete acoustic spellings. Insert the frozen first-pass sequence if pruned. Keep\nits language history at region start and score eight tokens of its actual continuation. The internal last\nblank is fixed. Compare single-view maximum, geometric (.85 specialist, .15 stock, primary), probability\nmixture (.85/.15) and a bounded agreement rule adding .15 times the stock vs specialist local log probability\ndifference limited to four nats. Geometric requires both paths possible; if no common path use the specialist.\nNo external language resource beyond the same routes + spelling. No per-recording hints. Only after locking\nall choices measure open dev. Advance only for >=397 complete values and <=352 edits fixed and after speaker\nrotations, gains in two groups and none losing. No confirmation or general/technical trial on failure.\n",
+  "tests": {
+    "distinct_outputs": 606,
+    "max_abs_error": 1.6653345369377348e-16,
+    "retained_narrow_max_abs_error": 1.6653345369377348e-16
+  },
+  "regions": {
+    "regions": 1773,
+    "complete": 170208,
+    "shared": 134039,
+    "stock_only": 26402,
+    "fallback": 15
+  },
+  "inputs": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+  "selected_text": "9390e9c8eee49d391b429b1cf9deeeccca56fac257c25611bf5700192feab752",
+  "code": {
+    "joint.py": "b83202a47f80e0dacf83b117c88bdfaf70dad9e95fb8f357b55d1f7df17d56e7",
+    "joint.cpp": "6e4a0cd058a9999cbe34959b6ebf6d7b97770c6e2453f04fe245b431aebe48eb",
+    "joint.dylib": "fa97f4e207d889ceff957e17a5db8b7bd3964934306becebd66cc5bb5db22943",
+    "spellmass.dylib": "ad1367b09a60834540843a24e4e6cad6ddf28cee33bd42304e3f93a92f75d24c"
+  },
+  "scope": "Open dev only. No timing or product claims. Three acoustic views of the same recording. No new blind evaluation.",
+  "decision": "Reject: requiring shared sequence support lost thirty values while gaining three. Neither the probability mixture nor capped sequence contrast improved the reference beam."
+}

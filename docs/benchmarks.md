@@ -3370,3 +3370,24 @@ comparison. Neither used the headset at recognition time.
 | Near nonblank predictions, grouped | 2,463 | 1,420 | 5.7031% | 4 |
 
 Reject all three. No change to the [shipping model](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: emission counts and independent timing — 2026-12-21
+
+**Neither recognizing the expected number of characters nor allowing
+different emission times improved complete values.** The
+[count calibration](../benchmarks/results/20261221-agentbench-w11-moments.json)
+fit two or 24 coefficients on independent training groups. It compared
+expected counts of letters, digits and word starts with the training text
+without requiring a label on each audio frame. The larger fit reduced
+word errors on 882 synthetic checks from 1,618 to 1,556. On human
+development speech it lost two values. On general speech the matched beam
+rose from 5.3547% to 5.4529% macro U-WER and added four deletion spans
+against native stock.
+
+The [independent timing study](../benchmarks/results/20261221-agentbench-w11-joint.json)
+compared 170,208 complete token sequences in 1,773 regions. Stock and
+specialist predictions could support the same sequence at different times.
+Combining their log probabilities gained three values but lost 30, for
+366 of 440. Averaging the probabilities gave 392. Both studies selected
+the original beam on all three speaker rotations. No confirmation or
+[shipping model](asr.md#model-contract-and-vendor-rules) change followed.
