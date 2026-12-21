@@ -5849,3 +5849,17 @@ of each 128-frame window unchanged.
 
 The three-quarter scale gained two values and lost nine.
 All three speaker rotations kept the original distances.
+
+## AgentBench W11: when to apply the spelling penalty — 2026-12-21
+
+**Earlier spelling checks recovered no additional developer
+values.** The [comparison](../benchmarks/results/20261221-agentbench-w11-spelling-lookahead.json)
+applied the penalty while a word was still incomplete, but
+only when no continuation could avoid it. Completed sequences
+kept their original scores.
+
+The change left all 882 synthetic checks unchanged. It saved
+one word edit on the 91 developer recordings. Both the original
+and early checks recovered 393 of 440 values. Applying a
+provisional penalty even on prefixes that could become known
+words did not raise this count.

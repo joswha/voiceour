@@ -1,0 +1,266 @@
+{
+  "run": {
+    "protocol": "W11 separate single-decoder test on existing spelling-active inputs. No external transcripts, new\nmodel, vocabulary, text rewriting, teacher vote or training. Keep the original routes gains, stock plus\nfour-run contrast, prefix budget, full-sentence objective and spelling function. Move the best future\nspelling cost of the CURRENT unfinished word into the beam before pruning, and take it out on extension\nor closure. Full paths thus have their original score. Use width 16 and floor -12. Compare to the original\nclosure-only beam and charging the current spelling as if the word ended now (also fully refunded).\n\nFor the primary, a word already unpenalized can end at no cost. Adding uppercase 'A' can make a prefix\nwith no cased character into an uppercase spelling. Otherwise an ASCII lowercase dictionary word may be\ncompleted, a plural may complete only from a listed word or its prefix, or the prefix may be the beginning\nof a two-part compound, with both pieces at least three letters. Test this by sorted-prefix lookup without\nmaterializing compound words. If none applies the best extension is to stop, since the remaining penalty\ncannot decrease. This bound permits any alphabetic continuation, not necessarily available in the audio.\nUse lexical input exactly as the frozen scorer does: BPE pieces, not detokenized and re-encoded words.\n\nTest all 882 synthetic checks and 91 open developer items, no general change or outside speaker hints.\nRequire >=5% fewer synthetic missed values and no increase in edits plus three times missed values against\nthe unchanged beam, >=397 developer recoveries and <=352 edits with gains across two folds and none losing\nfor both primary and other-speaker choices. Report all controls. Never treat this as new blind evidence.\n",
+    "script": "29e538b7051abc5b9f043fcdc29fd520fac0bdd3f9aa3cc7da7be4f244e7282b",
+    "front": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+    "kernel": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+    "input": "daad558fb18ec52519a13fbfe502d161ad5e24caf34492572b6c4c167b909203",
+    "baseline": "64cde84da055fc21a7db024cb5f4618617cfba7e7e54279509fec5d1ce174310",
+    "proof": {
+      "prefixes": 3700,
+      "completions": 8601,
+      "refund": 298,
+      "charged": 3230
+    },
+    "parts": {
+      "synthetic": {
+        "lattices": [
+          "b079f31d6d7200550ffcdeff0aa40ae2b9a1c35879958d66fb87baa48de2bd2b",
+          "66f03dd88539b2b8e3a3576785816be54f884a3bcd024fdceb771d227eaf49f3"
+        ],
+        "checks": {
+          "rows": 882,
+          "frames": 219053,
+          "distinct": 891,
+          "python": 204,
+          "steps": 55541,
+          "paths": 891
+        },
+        "max_terminal_difference": 5.684341886080802e-14,
+        "output": "b4bd28409b5abf3ce323113398e706bb7976db3ec40e52a4c4846487ae804840"
+      },
+      "dev": {
+        "lattices": [
+          "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+          "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+        ],
+        "checks": {
+          "rows": 91,
+          "frames": 74462,
+          "distinct": 92,
+          "python": 21,
+          "steps": 18215,
+          "paths": 92
+        },
+        "max_terminal_difference": 5.684341886080802e-14,
+        "output": "a6b64ccbb35542deac5b42991e2ac8cc740455e1d9dc1dcc8cf7c86860f6ba52"
+      }
+    },
+    "settings": [
+      "intact",
+      "now",
+      "possible"
+    ],
+    "seconds": 5.01427179100574
+  },
+  "measurement": {
+    "search": "5a55fcee5c5ac468412d75038f8a7e91398be140b54fdb477f4100a0f2805d41",
+    "script": "29e538b7051abc5b9f043fcdc29fd520fac0bdd3f9aa3cc7da7be4f244e7282b",
+    "synthetic": {
+      "intact": {
+        "word_errors": 1250,
+        "reference_words": 32091,
+        "missed_values": 462,
+        "entities": 1537,
+        "complete": 462,
+        "cost": 2636,
+        "paired95_change": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "now": {
+        "word_errors": 1252,
+        "reference_words": 32091,
+        "missed_values": 463,
+        "entities": 1537,
+        "complete": 462,
+        "cost": 2641,
+        "paired95_change": [
+          [
+            -3.0,
+            7.0
+          ],
+          [
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "possible": {
+        "word_errors": 1250,
+        "reference_words": 32091,
+        "missed_values": 462,
+        "entities": 1537,
+        "complete": 462,
+        "cost": 2636,
+        "paired95_change": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "dev": {
+      "arms": [
+        {
+          "params": "intact",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "now",
+          "errors": 347,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "possible",
+          "errors": 347,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        1,
+        1,
+        0
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            0.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      }
+    },
+    "checks": {
+      "synthetic_misses": false,
+      "synthetic_cost": true,
+      "dev": false,
+      "held": false
+    },
+    "advance": false
+  },
+  "scope": "A change only in when the beam sees the existing spelling charge. A bound on an unfinished word admits arbitrary alphabetic completion without asserting any remaining speech can supply it. The terminal objective was unchanged within numerical precision. Unmodified full CPU control beam, original mixed synthetic and developer inputs only. No added vocabulary, test references in search, external vote, model update or timing claim.",
+  "decision": "The exact bound left all 882 synthetic checks unchanged and saved one developer word edit on one recording. The speculative charge at the unfinished word changed nine synthetic outputs but recovered no new developer value either. All fixed and rotated counts were 393 of 440 values. Reject moving this cost earlier as an accuracy intervention."
+}
