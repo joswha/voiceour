@@ -4579,3 +4579,18 @@ The training check excluded shared sessions and favored recordings
 with low initial disagreement. Each learned rule added one deletion
 span there and none on general speech. Selection on other general
 clusters kept the earlier checked beam at 5.3964%.
+
+## AgentBench W11: teacher votes on local choices — 2026-12-21
+
+**Even eight recognizers did not identify enough safe changes.**
+The [teacher diagnostic](../benchmarks/results/20261221-agentbench-w11-local-family.json)
+used archived readings from four model families. The primary rule
+required a reduction in disagreement after removing any one family.
+It could select only a reading in the new local search.
+
+On the full set of alternatives, the rule gave 5.0219% general
+macro U-WER and six new deletion spans. After the word-count
+check it gave 5.2010% and two new spans. No voting method met
+the 4.90% margin without new spans. This comparison exceeds the
+device limits and does not justify training a smaller model
+on these votes.

@@ -1,0 +1,455 @@
+{
+  "protocol": "W11 training feasibility check only. Can an expensive acoustic supervisor identify the useful\nmembers of the newly expanded local menu? Use only previously archived, context-free transcripts on the\nsame 1,880 December recordings, never references, labels or corpus membership, to choose a legal path.\nKeep the checked native path as default. Compare all acoustic choices and the first 16, with and without\nthe fixed lexical veto. Aggregate normalized word-edit improvement against the greedy reading. Compare\nsimple average over eight archived outputs, equal family weighting (four Granite, two Cohere, Canary,\nQwen3-ASR), and the minimum family-average improvement after dropping ANY one family (primary). Also\ncompare proximity to the previous eight-system medoid-centered word vote. An acoustic choice needs a\nstrictly positive benefit; ties prefer the higher unmodified local score, then its unchanged menu order.\nDo not condition on true span or safety labels. With at most one short changed region per recording,\nrequire <=4.90 macro and zero new reference spans on the checked full menu even with these live teacher\noutputs to motivate another compact distillation attempt. Other menus diagnose the effect of constraints,\nnot model selection. No teacher fits deployment here. No benchmark material for training or qualification,\nno sealed, no new draw, no hypothesis synthesis. The group labels are model lineages, not independence.\n",
+  "script": "7acfb424bc4dd567c0333a411429e089ac397251fd6cd6a9cdc2cddf490e7e83",
+  "teacher": "fc95582f389a8fd550bc1bee36c4b12400ec9c84ee54f8b99d9587bf7951a769",
+  "previous": "3ee534583c0b41f2827e234f67574a07a7411897e43456ffdbd301f1d77bb0a2",
+  "models": {
+    "granite-470m-prod": "b4a811a4a96dd4f698e4ced48dd152dc9a6051de33bb1327f1c53a5be50c2a06",
+    "cohere-2b": "d955b82d832383e3e507d7314d08d3a7c34e1715bfd77f13f11cec766ea30d7a",
+    "granite-4.1-2b-nar": "708a1e5a638deeb58f57ff621808dd7f5234a9febaef7d693af7a9cac593c0c0",
+    "granite-5.0-2b": "70db1fdc4af26ae12b6bf2d66f689d33b92a2880992e5f2e03b5d6df39a2175e",
+    "granite-4.1-2b": "869017a0e4cebe074992835fc3b1666bcba137c69e9c1b1a48e0bcc472126367",
+    "canary-qwen-2.5b": "21af91b8a9703f877dee296fafd79fd8607e86eeaf04f792a723a1e5b3fb9aac",
+    "qwen3-asr-1.7b": "9211aa28a2bb95efbe0348ae7afe88a4bdc1c681100a2e4c66ec34b9a54415bc",
+    "cohere-nano": "8b7c4afe84a44524afafc49c8f6145c946f4039c512430c70d4c2bc2f74fce30"
+  },
+  "groups": [
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ]
+  ],
+  "menus": "a9738d0173eaba9d549a43d9e65c654fb82611b965147934434ddbd4cf0104f4",
+  "local": "438c2baf2800cca35ace3c66ebbbe98d6da94ff1fb501198ba20e256aa5dbacc",
+  "table_checks": 6561,
+  "work": {
+    "evaluated": 109538,
+    "normalized_changes": 84445
+  },
+  "outputs": "a2615b31642a64aedfbb4ceb4a361af38b2b7fea7497dfd209dd58e60fedbd71",
+  "results": {
+    "free16": {
+      "average": {
+        "macro": 5.086094101569219,
+        "delta": -0.4676803276766035,
+        "interval": [
+          -0.6,
+          -0.34
+        ],
+        "by_source": {
+          "ami": 5.99294947121034,
+          "common-voice": 6.0138371474188395,
+          "earnings22": 8.426635238656452,
+          "fleurs": 3.757736516357206,
+          "gigaspeech": 10.10600706713781,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.426127527216174,
+          "spgispeech": 2.520140466845693,
+          "voxpopuli": 5.726476532674601
+        },
+        "hazards": 6,
+        "improved": 192,
+        "worse": 70,
+        "changed": 343,
+        "has_margin": false
+      },
+      "family": {
+        "macro": 5.138761796201684,
+        "delta": -0.41501263304413816,
+        "interval": [
+          -0.55,
+          -0.27
+        ],
+        "by_source": {
+          "ami": 6.169212690951821,
+          "common-voice": 6.067056945183609,
+          "earnings22": 8.632881555686506,
+          "fleurs": 3.824049513704686,
+          "gigaspeech": 10.082449941107186,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.7244432519452643,
+          "ls-other": 2.457231726283048,
+          "spgispeech": 2.520140466845693,
+          "voxpopuli": 5.771390074107344
+        },
+        "hazards": 7,
+        "improved": 204,
+        "worse": 94,
+        "changed": 392,
+        "has_margin": false
+      },
+      "leave-one": {
+        "macro": 5.095367557312292,
+        "delta": -0.4584068719335297,
+        "interval": [
+          -0.58,
+          -0.33
+        ],
+        "by_source": {
+          "ami": 6.169212690951821,
+          "common-voice": 5.960617349654071,
+          "earnings22": 8.515026517383617,
+          "fleurs": 3.801945181255526,
+          "gigaspeech": 10.058892815076561,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.457231726283048,
+          "spgispeech": 2.458169799628176,
+          "voxpopuli": 5.659106220525488
+        },
+        "hazards": 5,
+        "improved": 182,
+        "worse": 61,
+        "changed": 313,
+        "has_margin": false
+      },
+      "vote": {
+        "macro": 5.082157535411199,
+        "delta": -0.47161689383462313,
+        "interval": [
+          -0.6,
+          -0.34
+        ],
+        "by_source": {
+          "ami": 5.934195064629847,
+          "common-voice": 6.067056945183609,
+          "earnings22": 8.426635238656452,
+          "fleurs": 3.779840848806366,
+          "gigaspeech": 10.10600706713781,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.332814930015552,
+          "spgispeech": 2.5614542449907045,
+          "voxpopuli": 5.726476532674601
+        },
+        "hazards": 5,
+        "improved": 189,
+        "worse": 69,
+        "changed": 332,
+        "has_margin": false
+      }
+    },
+    "free": {
+      "average": {
+        "macro": 5.038157107600669,
+        "delta": -0.5156173216451531,
+        "interval": [
+          -0.65,
+          -0.36
+        ],
+        "by_source": {
+          "ami": 5.81668625146886,
+          "common-voice": 6.1734965407131455,
+          "earnings22": 8.456098998232175,
+          "fleurs": 3.6251105216622457,
+          "gigaspeech": 10.082449941107186,
+          "jargon-tts": 6.538461538461538,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.23950233281493,
+          "spgispeech": 2.396199132410659,
+          "voxpopuli": 5.748933303390972
+        },
+        "hazards": 8,
+        "improved": 212,
+        "worse": 81,
+        "changed": 377,
+        "has_margin": false
+      },
+      "family": {
+        "macro": 5.088849890300173,
+        "delta": -0.4649245389456485,
+        "interval": [
+          -0.61,
+          -0.29
+        ],
+        "by_source": {
+          "ami": 5.99294947121034,
+          "common-voice": 6.1734965407131455,
+          "earnings22": 8.573954036535062,
+          "fleurs": 3.647214854111406,
+          "gigaspeech": 10.10600706713781,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.7244432519452643,
+          "ls-other": 2.301710730948678,
+          "spgispeech": 2.396199132410659,
+          "voxpopuli": 5.883673927689198
+        },
+        "hazards": 7,
+        "improved": 227,
+        "worse": 109,
+        "changed": 437,
+        "has_margin": false
+      },
+      "leave-one": {
+        "macro": 5.02185040752118,
+        "delta": -0.5319240217246427,
+        "interval": [
+          -0.67,
+          -0.38
+        ],
+        "by_source": {
+          "ami": 5.99294947121034,
+          "common-voice": 6.067056945183609,
+          "earnings22": 8.485562757807896,
+          "fleurs": 3.603006189213086,
+          "gigaspeech": 10.035335689045937,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.23950233281493,
+          "spgispeech": 2.313571576120636,
+          "voxpopuli": 5.68156299124186
+        },
+        "hazards": 6,
+        "improved": 207,
+        "worse": 69,
+        "changed": 349,
+        "has_margin": false
+      },
+      "vote": {
+        "macro": 5.0635876038151455,
+        "delta": -0.49018682543067615,
+        "interval": [
+          -0.63,
+          -0.33
+        ],
+        "by_source": {
+          "ami": 5.7579318448883665,
+          "common-voice": 6.226716338477914,
+          "earnings22": 8.485562757807896,
+          "fleurs": 3.647214854111406,
+          "gigaspeech": 10.153121319199057,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.332814930015552,
+          "spgispeech": 2.4375129105556703,
+          "voxpopuli": 5.726476532674601
+        },
+        "hazards": 8,
+        "improved": 204,
+        "worse": 83,
+        "changed": 369,
+        "has_margin": false
+      }
+    },
+    "checked16": {
+      "average": {
+        "macro": 5.210245684119661,
+        "delta": -0.3435287451261615,
+        "interval": [
+          -0.45,
+          -0.24
+        ],
+        "by_source": {
+          "ami": 6.110458284371328,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.632881555686506,
+          "fleurs": 3.779840848806366,
+          "gigaspeech": 10.176678445229681,
+          "jargon-tts": 6.538461538461538,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.426127527216174,
+          "spgispeech": 2.6234249122082214,
+          "voxpopuli": 5.951044239838311
+        },
+        "hazards": 1,
+        "improved": 148,
+        "worse": 59,
+        "changed": 272,
+        "has_margin": false
+      },
+      "family": {
+        "macro": 5.272596002133174,
+        "delta": -0.2811784271126478,
+        "interval": [
+          -0.39,
+          -0.17
+        ],
+        "by_source": {
+          "ami": 6.404230317273796,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.780200353565116,
+          "fleurs": 3.8461538461538463,
+          "gigaspeech": 10.10600706713781,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.457231726283048,
+          "spgispeech": 2.6234249122082214,
+          "voxpopuli": 6.018414551987425
+        },
+        "hazards": 1,
+        "improved": 157,
+        "worse": 79,
+        "changed": 314,
+        "has_margin": false
+      },
+      "leave-one": {
+        "macro": 5.240943436802556,
+        "delta": -0.3128309924432671,
+        "interval": [
+          -0.41,
+          -0.22
+        ],
+        "by_source": {
+          "ami": 6.404230317273796,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.662345315262227,
+          "fleurs": 3.868258178603006,
+          "gigaspeech": 10.035335689045937,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.488335925349922,
+          "spgispeech": 2.540797355918199,
+          "voxpopuli": 5.951044239838311
+        },
+        "hazards": 1,
+        "improved": 138,
+        "worse": 51,
+        "changed": 240,
+        "has_margin": false
+      },
+      "vote": {
+        "macro": 5.229679107934047,
+        "delta": -0.32409532131177504,
+        "interval": [
+          -0.43,
+          -0.22
+        ],
+        "by_source": {
+          "ami": 6.169212690951821,
+          "common-voice": 6.492815327301757,
+          "earnings22": 8.573954036535062,
+          "fleurs": 3.8461538461538463,
+          "gigaspeech": 10.200235571260306,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.332814930015552,
+          "spgispeech": 2.6647386903532326,
+          "voxpopuli": 5.928587469121941
+        },
+        "hazards": 1,
+        "improved": 144,
+        "worse": 57,
+        "changed": 256,
+        "has_margin": false
+      }
+    },
+    "checked": {
+      "average": {
+        "macro": 5.177250773262782,
+        "delta": -0.3765236559830395,
+        "interval": [
+          -0.5,
+          -0.25
+        ],
+        "by_source": {
+          "ami": 5.99294947121034,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.515026517383617,
+          "fleurs": 3.669319186560566,
+          "gigaspeech": 10.200235571260306,
+          "jargon-tts": 6.538461538461538,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.363919129082426,
+          "spgispeech": 2.58211113406321,
+          "voxpopuli": 5.973501010554682
+        },
+        "hazards": 2,
+        "improved": 165,
+        "worse": 69,
+        "changed": 302,
+        "has_margin": false
+      },
+      "family": {
+        "macro": 5.230946445448698,
+        "delta": -0.322827983797124,
+        "interval": [
+          -0.46,
+          -0.18
+        ],
+        "by_source": {
+          "ami": 6.227967097532315,
+          "common-voice": 6.492815327301757,
+          "earnings22": 8.750736593989393,
+          "fleurs": 3.713527851458886,
+          "gigaspeech": 10.10600706713781,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.363919129082426,
+          "spgispeech": 2.58211113406321,
+          "voxpopuli": 6.063328093420166
+        },
+        "hazards": 2,
+        "improved": 175,
+        "worse": 90,
+        "changed": 354,
+        "has_margin": false
+      },
+      "leave-one": {
+        "macro": 5.201010891327182,
+        "delta": -0.35276353791864,
+        "interval": [
+          -0.46,
+          -0.24
+        ],
+        "by_source": {
+          "ami": 6.286721504112808,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.662345315262227,
+          "fleurs": 3.713527851458886,
+          "gigaspeech": 10.058892815076561,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.363919129082426,
+          "spgispeech": 2.4788266887006816,
+          "voxpopuli": 5.973501010554682
+        },
+        "hazards": 2,
+        "improved": 155,
+        "worse": 58,
+        "changed": 269,
+        "has_margin": false
+      },
+      "vote": {
+        "macro": 5.194014963367234,
+        "delta": -0.35975946587858804,
+        "interval": [
+          -0.5,
+          -0.22
+        ],
+        "by_source": {
+          "ami": 5.875440658049354,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.515026517383617,
+          "fleurs": 3.735632183908046,
+          "gigaspeech": 10.22379269729093,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.363919129082426,
+          "spgispeech": 2.6234249122082214,
+          "voxpopuli": 5.951044239838311
+        },
+        "hazards": 1,
+        "improved": 160,
+        "worse": 69,
+        "changed": 292,
+        "has_margin": false
+      }
+    }
+  },
+  "signal": false,
+  "scope": "Over-budget diagnostic using existing text only, not a local recognizer. The new menus are anchored to native frame decisions, not the earlier pause-based search. All teachers, including the native source, use audio alone. No revised spelling outside the native CTC menus, no held reference competition and no access to technical or confirmation data.",
+  "decision": "Reject further distillation of these targets. Even direct teacher selection did not reach 4.90% without new deletion spans on the expanded menus. Robust full-menu selection gave 5.0219% with six spans before lexical checks and 5.2010% with two after them. No qualification result."
+}
