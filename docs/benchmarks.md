@@ -7776,3 +7776,32 @@ Regret is the shortfall against the best alternative for the
 same input. All seven rules together contained 394 correct
 values. Selection on other speakers returned the original count.
 The rule needed 397 values. No further evaluation followed.
+
+## AgentBench W11: TranscribePsy2 against its parent — 2026-12-21
+
+**The adapted transducer beat its parent but not Granite on
+general speech.** The [comparison](../benchmarks/results/20261221-agentbench-w11-verbatim-comparison.json)
+ran the [two verified files](#agentbench-w11-compact-transcribepsy2-files--2026-12-21)
+and NVIDIA Parakeet TDT v3 with greedy decoding, the same input
+features and no language model. The first developer row uses the
+specialist and its language model. The other rows had no
+developer training.
+
+| Model | General macro U-WER | New deletion spans | Developer edits of 11,072 | Values of 440 |
+|---|---:|---:|---:|---:|
+| Granite | 5.5538% | 0 | 348 | 393 |
+| Parakeet TDT v3 | 6.5417% | 34 | 1,059 | 344 |
+| TranscribePsy2 F16 | 6.2144% | 22 | 742 | 364 |
+| TranscribePsy2 Q8_0 | 6.2092% | 22 | 741 | 362 |
+
+TranscribePsy2 improved on Granite only for GigaSpeech and FLEURS.
+Unadapted Granite recovered [287 of the same 440 values](#agentbench-w6-verbatim-recognizer--2026-12-19).
+
+On the nine open lectures the Q8_0 file missed 80 of 886 technical
+terms against Qwen, where Granite missed 90. It had the same 60
+unsupported terms and 324 fewer word edits. Its parent supplied
+half of the second lecture check, so that check favors it. These
+are machine comparisons, not human accuracy.
+
+The general and developer requirements failed. The weights ran in
+floating point on CUDA, so this does not measure a native engine.
