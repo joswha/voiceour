@@ -1,0 +1,675 @@
+{
+  "protocol": "Keep the original audio, every frame and every row. Compare only same-host matched decodes. Speaker\nselection uses whole recordings and a penalty of three per missed value. Cluster selection keeps choices\nwith zero paired multiword deletion hazards on the other groups only. No replacement for missing outputs.\n",
+  "script": "af02dcafb8c8b8931129ad83ce7de8f10770eccf21278ab32a7b7cac3cbd3195",
+  "inputs": {
+    "protocol": "W11 acoustic architecture intervention. The stock attention blocks restart together every 128\nframes. Keep all raw samples, frontend, stride, frame positions, token timing, relative embeddings,\nconvolution, CTC and weights unchanged. Test changing only the connectivity of self-attention. Primary:\nstagger alternate 128-frame attention blocks by 64 at layers 9,11,13,15. Controls: stagger on every\nodd layer (including the first subsampling stages), center an overlapping 128-frame context on groups\nof 64 queries in the upper half, or partition upper attention on high blank evidence at the shared\nmiddle output. Centering is a higher-compute diagnostic. Leave a layer unchanged whenever the clip\nfits in a single block there. No circular wrap. No extra lookahead beyond the recording. Compare the\nsame 4-run mean and its .15 clipped contrast to the corresponding stock, matched language model and\nspelling on open dev. Stock greedy and routes on general. Require >=397 developer recoveries with\n<=352 word errors fixed AND speaker rotations, two improving folds and none losing; or .10 point gain\non matched general with zero new deletion spans fixed and held. Previously failed thresholds remain.\nNo tuning on the technical cohorts. Float only; no shipping or latency claim. No new blind evaluation.\n",
+    "script": "dc3fffb8500e09f63f1d1caacd4c933183ca657fccbdf30011c526c708acf837",
+    "reference": {
+      "queries": 91,
+      "max_error": 1.3828277587890625e-05,
+      "stock_error": 1.430511474609375e-05
+    },
+    "torch": "2.11.0",
+    "weights": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "inputs": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91
+      }
+    },
+    "coverage": {
+      "general": {
+        "modified_rows": {
+          "base": 0,
+          "stagger": 355,
+          "all": 1146,
+          "center": 355,
+          "pause": 355
+        },
+        "max_control_logit_difference": 0.0
+      },
+      "stock-dev": {
+        "modified_rows": {
+          "base": 0,
+          "stagger": 91,
+          "all": 91,
+          "center": 91,
+          "pause": 91
+        },
+        "max_control_logit_difference": 0.0
+      },
+      "dev": {
+        "modified_rows": {
+          "base": 0,
+          "stagger": 91,
+          "all": 91,
+          "center": 91,
+          "pause": 91
+        },
+        "max_control_logit_difference": 0.0
+      }
+    }
+  },
+  "files": {
+    "dev": {
+      "lattices": "4293fa6f18054ec14b15cafce42c8e37e95616da073e0173b194182741f09016",
+      "predictions": "7558d51d786f48b05cb602ca8077e80b0fb865078c913380bbd90ac274c8e258",
+      "rows": 91
+    },
+    "general": {
+      "lattices": "0accaaefe7cbee781edd7328f015a22b06125231357794cfc39d5bab6df5732e",
+      "predictions": "d4e220ed6b40da5b6b192f35d602bb96192adeec9249e1cd758d5eed6f441b48",
+      "rows": 1880
+    }
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": "base",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "stagger",
+        "errors": 357,
+        "recovered": 389,
+        "fold_deltas": [
+          -1,
+          -1,
+          -2
+        ]
+      },
+      {
+        "params": "all",
+        "errors": 364,
+        "recovered": 386,
+        "fold_deltas": [
+          0,
+          -4,
+          -3
+        ]
+      },
+      {
+        "params": "center",
+        "errors": 348,
+        "recovered": 390,
+        "fold_deltas": [
+          1,
+          -3,
+          -1
+        ]
+      },
+      {
+        "params": "pause",
+        "errors": 366,
+        "recovered": 389,
+        "fold_deltas": [
+          -3,
+          -1,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      3,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.16,
+          "wer": 0.03161127167630058,
+          "ins": 49,
+          "del": 32,
+          "sub": 269,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 880,
+          "del": 36,
+          "sub": 440,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 38,
+      "recovered": 390,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 52
+      }
+    },
+    "paired": {
+      "base": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "stagger": {
+        "errors": 357,
+        "percent": 3.22,
+        "recovered": 389,
+        "complete": 53,
+        "gains": 3,
+        "losses": 7,
+        "net_by_fold": [
+          -1,
+          -1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -10.0,
+          2.0
+        ],
+        "paired_errors_ci95": [
+          -12.0,
+          34.0
+        ],
+        "passed": false
+      },
+      "all": {
+        "errors": 364,
+        "percent": 3.29,
+        "recovered": 386,
+        "complete": 52,
+        "gains": 3,
+        "losses": 10,
+        "net_by_fold": [
+          0,
+          -4,
+          -3
+        ],
+        "paired_recovered_ci95": [
+          -14.0,
+          -1.0
+        ],
+        "paired_errors_ci95": [
+          -3.0,
+          35.0
+        ],
+        "passed": false
+      },
+      "center": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 390,
+        "complete": 53,
+        "gains": 4,
+        "losses": 7,
+        "net_by_fold": [
+          1,
+          -3,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -10.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -16.0,
+          16.0
+        ],
+        "passed": false
+      },
+      "pause": {
+        "errors": 366,
+        "percent": 3.31,
+        "recovered": 389,
+        "complete": 54,
+        "gains": 5,
+        "losses": 9,
+        "net_by_fold": [
+          -3,
+          -1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -12.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -4.0,
+          39.0
+        ],
+        "passed": false
+      }
+    },
+    "rotation": {
+      "errors": 350,
+      "percent": 3.16,
+      "recovered": 390,
+      "complete": 52,
+      "gains": 1,
+      "losses": 4,
+      "net_by_fold": [
+        0,
+        -3,
+        0
+      ],
+      "paired_recovered_ci95": [
+        -8.0,
+        2.0
+      ],
+      "paired_errors_ci95": [
+        -7.0,
+        12.0
+      ],
+      "passed": false
+    },
+    "passed": false,
+    "reachability": {
+      "observed": 399,
+      "always": 373
+    }
+  },
+  "greedy": {
+    "arms": {
+      "base": {
+        "macro": 5.537278457251071,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 0,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "stagger": {
+        "macro": 5.561557813865843,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 9.015910430170889,
+          "fleurs": 4.553492484526967,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.9332782482958066,
+          "voxpopuli": 5.995957781271053
+        },
+        "delta": 0.024279356614772374,
+        "interval": [
+          -0.02,
+          0.09
+        ],
+        "hazards": 4,
+        "changed": 140,
+        "improved": 14,
+        "worse": 19,
+        "passed": false
+      },
+      "all": {
+        "macro": 5.547830584720576,
+        "corpus": {
+          "ami": 6.933019976498238,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.956982911019447,
+          "fleurs": 4.597701149425287,
+          "gigaspeech": 10.3886925795053,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.488335925349922,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.010552127469506185,
+        "interval": [
+          -0.06,
+          0.09
+        ],
+        "hazards": 7,
+        "changed": 228,
+        "improved": 42,
+        "worse": 48,
+        "passed": false
+      },
+      "center": {
+        "macro": 5.57529123969564,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 9.045374189746612,
+          "fleurs": 4.465075154730327,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 6.175611947002021
+        },
+        "delta": 0.03801278244456884,
+        "interval": [
+          -0.0,
+          0.09
+        ],
+        "hazards": 3,
+        "changed": 142,
+        "improved": 10,
+        "worse": 23,
+        "passed": false
+      },
+      "pause": {
+        "macro": 5.628226440185833,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 9.133765468473777,
+          "fleurs": 4.597701149425287,
+          "gigaspeech": 10.3886925795053,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 6.37772288344936
+        },
+        "delta": 0.09094798293476171,
+        "interval": [
+          0.03,
+          0.17
+        ],
+        "hazards": 6,
+        "changed": 197,
+        "improved": 26,
+        "worse": 48,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.016495971994751276,
+        "interval": [
+          -0.02,
+          0.05
+        ],
+        "hazards": 0,
+        "changed": 67,
+        "improved": 8,
+        "worse": 12,
+        "passed": false
+      }
+    },
+    "held": {
+      "macro": 5.5554221664295875,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.4429708222811675,
+        "gigaspeech": 10.341578327444052,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.8854306412664341,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.036562693658335,
+        "voxpopuli": 5.995957781271053
+      },
+      "delta": 0.018143709178516182,
+      "interval": [
+        -0.01,
+        0.04
+      ],
+      "hazards": 0,
+      "changed": 25,
+      "improved": 3,
+      "worse": 8,
+      "passed": false
+    },
+    "selected": [
+      5,
+      0,
+      0
+    ],
+    "passed": false
+  },
+  "fused": {
+    "arms": {
+      "base": {
+        "macro": 5.364266044124863,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 6,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "stagger": {
+        "macro": 5.376578644693618,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.72670935757075,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.012312600568754859,
+        "interval": [
+          -0.02,
+          0.06
+        ],
+        "hazards": 10,
+        "changed": 108,
+        "improved": 15,
+        "worse": 16,
+        "passed": false
+      },
+      "all": {
+        "macro": 5.3706667669629695,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.546035125066525,
+          "earnings22": 8.662345315262227,
+          "fleurs": 4.089301503094607,
+          "gigaspeech": 10.3886925795053,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.426127527216174,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.006400722838106155,
+        "interval": [
+          -0.05,
+          0.06
+        ],
+        "hazards": 12,
+        "changed": 188,
+        "improved": 32,
+        "worse": 36,
+        "passed": false
+      },
+      "center": {
+        "macro": 5.359954525262428,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.045092838196286,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.768023135715761,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": -0.00431151886243492,
+        "interval": [
+          -0.03,
+          0.03
+        ],
+        "hazards": 8,
+        "changed": 111,
+        "improved": 16,
+        "worse": 14,
+        "passed": false
+      },
+      "pause": {
+        "macro": 5.428575418630396,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.986446670595168,
+          "fleurs": 4.155614500442087,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 6.063328093420166
+        },
+        "delta": 0.06430937450553251,
+        "interval": [
+          0.01,
+          0.14
+        ],
+        "hazards": 9,
+        "changed": 169,
+        "improved": 20,
+        "worse": 36,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.18950838512095883,
+        "interval": [
+          0.05,
+          0.31
+        ],
+        "hazards": 0,
+        "changed": 606,
+        "improved": 56,
+        "worse": 93,
+        "passed": false
+      }
+    },
+    "held": {
+      "macro": 5.553774429245823,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.18950838512095883,
+      "interval": [
+        0.05,
+        0.31
+      ],
+      "hazards": 0,
+      "changed": 606,
+      "improved": 56,
+      "worse": 93,
+      "passed": false
+    },
+    "selected": [
+      5,
+      5,
+      5
+    ],
+    "passed": false
+  },
+  "scope": "Open floating point architecture study only. No weights updated. No audio shift. No timing, qualification, technical-cohort or product claim. The developer branch uses the corresponding schedule on both stock and the four-run mean. The general evaluation and selection include all rows, with 80 synthetic controls excluded from the natural macro. The zero-based layer receiving the first stagger in the broad control is 1, the second subsampling block.",
+  "geometry": "All relative positions remain original query minus key. Nonwrapping 64-frame offset for alternating attention; center uses a 128-frame interval around 64 queries, clipped to real audio. Pause uses the minimum number of 64–128 frame intervals, minimizing negative log blank on each side of the cut plus squared length deviation in units of 32 frames. Each valid query is emitted exactly once. Shorter inputs keep the original layout. Tests covered lengths 1, 63, 64, 127, 128, 129, 130, 191, 192, 193, 255, 256, 257, 511, 1024 and 2175. The numerical guide was a direct per-query weighted value sum on original unpadded coordinates.",
+  "decision": "Reject all four changes. The overlapping layout regained four values but lost seven. At least one of the five layouts recovered 399 values, but only 373 survived all layouts. That union needs reference knowledge. All altered general passes introduced new deletion spans. No native change."
+}

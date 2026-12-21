@@ -3592,3 +3592,25 @@ new test sets. The source comparison matched recording counts, not time.
 With the language model, every full table also increased general error
 and introduced eight deletion spans. None qualified for a
 [recognizer change](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: context across attention boundaries — 2026-12-21
+
+**Changing which frames could attend to each other lost complete values.**
+The [attention study](../benchmarks/results/20261221-agentbench-w11-attention.json)
+kept the audio, frame times, weights and decoder settings fixed.
+The upper layers normally start a new attention window every 128 frames.
+The alternatives moved every other window by 64 frames, used overlapping
+windows or placed boundaries near likely pauses.
+
+| Window choice | Developer word errors | Values of 440 | General macro U-WER with language model | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged | 348 | 393 | 5.3643% | 6 |
+| Stagger upper layers | 357 | 389 | 5.3766% | 10 |
+| Stagger from layer 1 | 364 | 386 | 5.3707% | 12 |
+| Overlap | 348 | 390 | 5.3600% | 8 |
+| Prefer pauses | 366 | 389 | 5.4286% | 9 |
+
+Overlapping windows recovered four values but lost seven. Selection on
+other speakers recovered 390 values. Every changed layout also added
+deletion spans with greedy recognition. The
+[shipping recognizer](asr.md#model-contract-and-vendor-rules) is unchanged.
