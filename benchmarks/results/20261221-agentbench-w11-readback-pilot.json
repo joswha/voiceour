@@ -1,0 +1,40 @@
+{
+  "audit": {
+    "protocol": "W11 separate evaluation source audit: Wu, Nafziger, Scodary and Maas, HarperValleyBank (2020),\nhttps://arxiv.org/html/2010.13929v2#S2.SS1. Simulated conversations, randomly generated names and slots,\nCC BY 4.0, internal speech recognition research only. Never access call recordings or metadata in this\nannotation screen. No financial operation, user account, task execution, identity, speaker or sentiment\nanalysis; use human-transcribed speech annotations only, no automatic readings. Do not retain source text,\nnames, values, demographic information, caller identifiers or profiles. Use raw HTTPS only for the card,\nlicence and a deterministic sample of original transcript files. No third-party mirrors or publisher code.\nUse only as a potential evaluation control, never as training or any disjoint confirmation.\n\nCan we test independent oral confirmation of a fictional quantity in different words? Order calls by\nSHA-256 of readback-v1: plus the original transcript file path. On the first 128 calls require >=12\nwith the same number word sequence in independent turns of both roles, >=10 distinct such sequences and\n>=6 calls with different surrounding words. Otherwise stop before any further files. Require two or more\nEnglish number words immediately before a dollar, cent, hour or minute unit; allow intervening 'and' within\na span, but not on either edge. Ignore one-word counts, all off-list turns, names, credentials and contact\ndetails; do not infer missing words, currency or meaning. Exclude overlapping candidate segments; compare\nthe entire number run and unit across roles, not a subsequence. If the pilot passes, require >=120 total\nmatched calls, >=75 distinct forms and >=60 calls with distinct contexts in the full 1446-file inventory\nbefore considering licensed audio. A matched pair need not be a genuine readback or two verified speakers.\n",
+    "script": "f180bd79073e13d70df6dce2939d3436dd4ad4ce9e8d29f201e1bb8e88bcdd60",
+    "publisher": "https://github.com/cricketclub/gridspace-stanford-harper-valley/tree/0bd721e877c4a85d8c13ff837e68661ea6200a98",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "notices": {
+      "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "README.md": "a337578b7f230e5bbc1ab19750e549690f2a206faff741ea042a55c63e997729"
+    },
+    "annotated_files": 1446,
+    "stages": [
+      {
+        "counts": {
+          "turns": 2143,
+          "transcribed": 2122,
+          "calls": 128,
+          "matched": 2,
+          "different": 2,
+          "possible": 31,
+          "forms": 2,
+          "unit_turns": 105,
+          "multiple_turns": 53,
+          "accepted_turns": 35,
+          "unique": 2
+        },
+        "order": "2dd80f76987853bd843c09523e1327824c66765d213283f1e04c62706429c8a5",
+        "bytes": 1858470,
+        "checks": {
+          "matched": false,
+          "unique": false,
+          "different": false
+        },
+        "passed": false
+      }
+    ]
+  },
+  "scope": "First 128 public human-transcript files in fixed hash order. The original paper describes generated scenarios and randomized names and slot values. Only transcripts of simulated calls were examined, not metadata or live calls. No caller records, speech, text, slot values or personal information retained. The second comparison uses symbolic regular expressions on eligible turns and a direct cross-role join.",
+  "decision": "Stop after the first stage. Only two simulated calls preserved a qualifying multiword quantity across separate, differently worded turns. Do not fetch further transcripts, metadata or recordings for this study."
+}

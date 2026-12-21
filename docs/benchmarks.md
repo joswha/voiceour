@@ -4798,3 +4798,17 @@ Giving more weight to evidence unique to the full instruction increased
 word edits from 348 to 356 without changing the 393 recovered values.
 Selection on other speakers gave 350 edits and 393 values. Even the
 union of all eight decisions recovered only 394 of 440 values.
+
+## AgentBench W11: spoken quantity readbacks — 2026-12-21
+
+**Only two of 128 simulated calls contained a qualifying pair.**
+The [annotation pilot](../benchmarks/results/20261221-agentbench-w11-readback-pilot.json)
+checked 2,143 turns from [HarperValleyBank](https://github.com/cricketclub/gridspace-stanford-harper-valley/tree/0bd721e877c4a85d8c13ff837e68661ea6200a98).
+The [authors](https://arxiv.org/html/2010.13929v2#S2.SS1) generated
+the names and values for these calls.
+
+Both roles had to say the same multiword number and unit in
+nonoverlapping turns. The pilot required 12 matching calls, ten
+distinct forms and six matches with different surrounding words.
+It found two of each. The audit stopped without requesting further
+transcripts, recordings or surveys.
