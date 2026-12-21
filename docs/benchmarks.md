@@ -4075,3 +4075,21 @@ conditions. Even choosing by reference could recover at most 395 of
 440 values. Selection on other speakers recovered 393 with 349 word
 errors, one more error than the original beam. The fixed rule also
 left misses unchanged on 882 generated recordings.
+
+## AgentBench W11: possible omissions of adjacent words — 2026-12-21
+
+**The extra check prevented new deletion spans but did not protect
+every number.** After the [word-count check](#w11-acoustic-word-counts),
+the [adjacency study](../benchmarks/results/20261221-agentbench-w11-adjacent.json)
+looked for two consecutive words absent from the proposal, at least
+one present in the original. It rejected a change when more than 1%
+of the acoustic probability indicated such a pair.
+
+The fixed rule and all three group selections gave 5.4269% general
+macro U-WER. Neither the general nor the accent check had a new
+multiword deletion. The rule kept 83 of 160 coding requests intact
+and introduced no unsupported catalogue words.
+
+On 2,151 numerical commands the parser gained 84 correct readings
+but lost three. Incorrect interpretations rose from 21 to 23. These
+are the same open recordings, not an independent confirmation.
