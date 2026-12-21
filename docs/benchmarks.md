@@ -7249,3 +7249,24 @@ in at least one form. One was a duplicate. The remaining
 condition. The minimum was 8,192 pairs and two million targets.
 The 512 separate checks did not count toward either minimum.
 No model was trained on this set alone.
+
+## AgentBench W11: agreement on the words to change — 2026-12-21
+
+**Requiring three confirmations recovered no additional values
+overall.** The [comparison](../benchmarks/results/20261221-agentbench-w11-word-confirmations.json)
+accepted a replacement only when every best word alignment
+agreed on its boundaries. A change needed an
+[attention reading](#agentbench-w11-transferring-attention-from-the-original-recognizer--2026-12-21),
+a convolution or feed-forward reading, and the
+[uniform control](#agentbench-w11-restoring-parts-of-the-specialist--2026-12-21)
+to supply the same words.
+
+The rule made 47 changes in 33 recordings. It gained three
+developer values and lost three. Complete readings increased
+from 54 to 56 of 91. Selection on other speakers recovered
+392 of 440 values with 344 word edits.
+
+Even choosing any compatible subset of the changes with
+the answers could recover at most 396 values. Removing the
+uniform check raised the limit to 398, below the 399 required
+for this teacher comparison.

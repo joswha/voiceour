@@ -1,0 +1,1323 @@
+{
+  "plan": {
+    "audio_index": "57091a3f3143fb3bbc443740ce684b3327a949372f8e5f143969c1befabd0ff0",
+    "audio_order": "10bb06ea2405eeade4bbe2dbbeaf886ba4b75861e335cc3bb63d471990929081",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 95202
+    },
+    "comparators": [
+      "majority4",
+      "majority5"
+    ],
+    "controls": {
+      "complete": 54,
+      "edits": 348,
+      "values": 393
+    },
+    "device": "cpu",
+    "experts": [
+      "maps",
+      "local",
+      "conv",
+      "ffn",
+      "uniform"
+    ],
+    "helpers": {
+      "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "bench/agentbench/score.py": "cde4a66722984c38c9de323a44d3104752483403fee443e9fa6b072fa984876b",
+      "bench/agentbench/train.py": "54cacf3935c18beab8046fc32039c037126e6632c4136006f5c47b72c94c70e8",
+      "bench/agentbench/upper.py": "02777b4e05e8a703f39de12c8d15a4808b02c98bd52082685e38e9c8979a18fa",
+      "bench/agentbench/vcb_board.py": "7a6c8c753616300df027bef41cc7f8aac59db5abcedf184a2b4dea41545b58c4",
+      "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "bench/pyproject.toml": "07cbe61ddcfd3f1bc7e430bf11d23972421fd4c6126b5ec0274727fca2c803b5",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36",
+      "bench/uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+    },
+    "historical_original": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+    "id_index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+    "lineage": {
+      "maplink": {
+        "anchor": "5ba0d7bba226d5d1b45bc1d6c2824457dfa2747fa216a666a0ba197a292c6922",
+        "decisions": "cb44c2ba93a6ba5fae16ae7f691b917891bd281cb25dcb8ea4d5cc5409138318",
+        "decode": "7d33c7a66e5107a43c06b0a04ae00c10b736fba5e7d87c0106549eccc3c80dc2",
+        "order": [
+          "original",
+          "maps",
+          "values",
+          "both",
+          "local"
+        ],
+        "plan": "9e211e24bfe86cc2b75e92e7511e1647e9979187105e8eab53735d2025d8f8da",
+        "prescore": "5169331b3f8fa9eec03b2caa4f313719187809f45fdf76da9a50dd1590d70bdf",
+        "report": "dd64cfadb2587122de219f07aef4b4db6fac695460252da6a785bdf126e51339"
+      },
+      "upperparts": {
+        "anchor": "022b52ecb774f78f04738627ca478a35850eb97efa80c383912daee30ed278c5",
+        "decisions": "5570b14161333de3260f5bfe2db8abc02fd61a04b0191fa6d9d8094d96ebf2d0",
+        "decode": "bafac9d51cda30d970062e93518c9bae568ca0fdf0f1ba69cea6a376d2b2e0f4",
+        "order": [
+          "original",
+          "conv",
+          "attention",
+          "ffn",
+          "uniform"
+        ],
+        "plan": "38ec72493f406a666e072cead54a21f690438fe7e8c66ba78c62288be802c74f",
+        "prescore": "43c4c49230647709a87214e8f71fb3584f56ecc2829bf76e43e2c2fa7b0b7481",
+        "report": "e3f935bdded1763dbe55523f8b8731546d2074a15d0095b40f1a535cf5cafc49"
+      }
+    },
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "mean": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+    "menus": [
+      "no_uniform",
+      "primary"
+    ],
+    "numeric_threads": 1,
+    "opaque_exclusion_digest": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+    "order": [
+      "original",
+      "primary",
+      "maps_only",
+      "local_only",
+      "no_uniform",
+      "uniform_only"
+    ],
+    "primary": "primary",
+    "protocol": "W11 Confirmations. Open developer only. CPU, one process, single numerical threads. No model,\ntraining, new audio, lexicon, language model, render, qualification, generalization or promotion.\nFreeze all scripts, lineage, suite, metrics and this protocol before opening predictions. Require all\n910 stored paths from the two 91x5 archives to reproduce their column token and raw-text hashes and\nboth originals identical row by row. Compare only the five interventions maps, local, conv, ffn,\nuniform against that common original. Other historical outputs audit scoring only. No normalized\ntext, reference, speaker, identity, score or vocabulary is consulted to make any decision. Verify\nopaque current exclusion digest only. Deny all JSONL before sealing choices and complete menus;\nthen allow only the pre-pinned 91-row release. Retain no row-specific data or oracle decisions.\n\nUse native raw detokenization and split only at the literal space. Case, punctuation and each word's\nfull surface stay intact. All optimal unit word-edit alignments for that expert must agree on BOTH\nflanking exact-match edges (word indices on both sides, or sequence boundaries) as consecutive\nmatches, and therefore on the entire nonidentical gap between. No merging around an optional match.\nAllow naturally proposed insertions and deletions under the identical test, never a probe or new word.\nAgreement across experts = identical original [start,stop) and identical complete replacement word tuple.\nNo attention restoration as a witness. Primary = (maps OR local) AND (conv OR ffn) AND uniform.\nControls use maps only or local only in the first factor; no_uniform drops the last factor; uniform_only\nuses just that one expert under the same all-optima requirement; original is unchanged. The unfiltered\nraw uniform result is separately audited. Reject BOTH sides of every conflict before applying remaining\nproposals: different overlapping or touching intervals, including rivals with the same span, conflict.\nAt least one unchanged original word must separate retained edits. Diagnostic simple majority: >=3\nof the four nonuniform experts, also >=3 of all five, same alignment and rejection. Neither participates\nin selection. Compare value gains and losses against these majorities to distinguish unique recoveries.\n\nCheck every binary string pair through length four against exhaustive edit scripts including ties,\nrepeats, boundary and empty cases. All support masks and all toy menu subsets including conflicts,\ncap and empty selection; Cartesian complete-output oracle vs two DPs. On all 455 real alignments,\nrequire exact forward/reverse path counts, possible/forced matches and gaps to agree with independent\nunbanded reverse reachability. Verify group operations by support masks, conflicts pairwise, and all\nsplices by reverse substitution. Seal all decisions, proof traces and menus by SHA256 before labels.\n\nCeilings only: take all proposals with a map and structural witness before conflict rejection, first\nwithout uniform and then also requiring uniform. Independently count in start and end order. Enumerate\nEVERY compatible subset including empty, comparing two enumerators. Score only full distinct outputs.\nCap 4096 subsets per recording per family. Above cap give that row perfect values, complete and zero\nedits, explicitly label optimistic. Never add scores for partial runs. Max whole-output recoveries,\nminimum edits, maxima under 348 edits, >=54 complete and two gaining folds with none losing. Verify\nby min-cost and inverse max-values DP. No per-value oracle, oracle policy, tuning or fallback.\n\nAfter lock only: vcb_score.recovered on all 440 values; complete means all recovered in a recording.\nvcb_score.word_errors against acoustic, 11072 words. Reproduce historical fixed and held controls,\nincluding 393/348/54 original. Three speaker folds: rank by SHA256(tech-spelling-v1: + speaker) mod 3.\nHeld = minimize summed edits + 3*missed on OTHER folds, ties original,primary,maps_only,local_only,\nno_uniform,uniform_only. Maplink paired speaker percentile 95% delta intervals (seed 95202, 10000 draws).\nRequire primary and held each >=399 values, <=348 edits, >=54 complete, gains >=2 folds, none losing;\nprimary strictly more values than uniform_only. No rescue by other arms, labels or bounds. Stop on\nfailure. This is diagnostic only, never a production decision or reason to open another dataset.\n",
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "scripts": {
+      "confirmations_main.py": "fb8b32690d9ceeb60f6258dc818f3118cf506e9a71f74cfff745c25e9cff4385",
+      "confirmations_rule.py": "6466ce06314e2e942ce6d5022ce2be12ab7f80269bc4d6aa02e854f44b7bfb00",
+      "confirmations_run.sh": "9ec2177f236005e780e60c3741a5841f4e6482750e86ad988a9612be1042e566",
+      "confirmations_score.py": "dd295eb118c936e647365f93b5ad01fde151bec8a874116e0609ce8a64438406"
+    },
+    "subset_cap": 4096,
+    "thresholds": {
+      "complete": 54,
+      "edits": 348,
+      "fold_losses": 0,
+      "fold_wins": 2,
+      "values": 399
+    },
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "versions": {
+      "jiwer": "4.0.0",
+      "numpy": "2.5.1",
+      "rapidfuzz": "3.14.5",
+      "whisper-normalizer": "0.1.12"
+    },
+    "workers": 1
+  },
+  "prescore": {
+    "alignment_proof": "968010630b1843705dad4a941e786f315ac2b1c3d334ebc7f7c35502ba066cc3",
+    "alignments": {
+      "conv": {
+        "ambiguous_abstentions": 1,
+        "ambiguous_match_rows": 4,
+        "changed_rows": 85,
+        "confirmed_gaps": 277,
+        "exact_match_edges": 12283,
+        "forced_match_edges": 12274,
+        "optimal_ties": 60,
+        "pairs": 91,
+        "raw_distance": 464
+      },
+      "ffn": {
+        "ambiguous_abstentions": 0,
+        "ambiguous_match_rows": 8,
+        "changed_rows": 90,
+        "confirmed_gaps": 411,
+        "exact_match_edges": 11862,
+        "forced_match_edges": 11844,
+        "optimal_ties": 80,
+        "pairs": 91,
+        "raw_distance": 900
+      },
+      "local": {
+        "ambiguous_abstentions": 1,
+        "ambiguous_match_rows": 1,
+        "changed_rows": 52,
+        "confirmed_gaps": 83,
+        "exact_match_edges": 12630,
+        "forced_match_edges": 12628,
+        "optimal_ties": 17,
+        "pairs": 91,
+        "raw_distance": 119
+      },
+      "maps": {
+        "ambiguous_abstentions": 0,
+        "ambiguous_match_rows": 4,
+        "changed_rows": 79,
+        "confirmed_gaps": 201,
+        "exact_match_edges": 12455,
+        "forced_match_edges": 12448,
+        "optimal_ties": 39,
+        "pairs": 91,
+        "raw_distance": 314
+      },
+      "uniform": {
+        "ambiguous_abstentions": 0,
+        "ambiguous_match_rows": 0,
+        "changed_rows": 55,
+        "confirmed_gaps": 100,
+        "exact_match_edges": 12595,
+        "forced_match_edges": 12595,
+        "optimal_ties": 22,
+        "pairs": 91,
+        "raw_distance": 149
+      }
+    },
+    "challenges": "e9e3f9c54edb9e6eb28e7df4590c37d8ec39131bb9658f8ae0419ddeab91fd31",
+    "changes": {
+      "local_only": {
+        "accepted": 36,
+        "changed_rows": 27,
+        "conflicts": 0,
+        "deleted_runs": 2,
+        "final": 1,
+        "initial": 0,
+        "inserted_runs": 0,
+        "multiword_runs": 11,
+        "original_words": 48,
+        "proposed": 36,
+        "replacement_words": 39
+      },
+      "majority4": {
+        "accepted": 71,
+        "changed_rows": 52,
+        "conflicts": 0,
+        "deleted_runs": 5,
+        "final": 1,
+        "initial": 0,
+        "inserted_runs": 0,
+        "multiword_runs": 30,
+        "original_words": 106,
+        "proposed": 71,
+        "replacement_words": 78
+      },
+      "majority5": {
+        "accepted": 97,
+        "changed_rows": 60,
+        "conflicts": 0,
+        "deleted_runs": 5,
+        "final": 1,
+        "initial": 0,
+        "inserted_runs": 0,
+        "multiword_runs": 38,
+        "original_words": 151,
+        "proposed": 97,
+        "replacement_words": 107
+      },
+      "maps_only": {
+        "accepted": 38,
+        "changed_rows": 28,
+        "conflicts": 0,
+        "deleted_runs": 2,
+        "final": 1,
+        "initial": 0,
+        "inserted_runs": 0,
+        "multiword_runs": 10,
+        "original_words": 49,
+        "proposed": 38,
+        "replacement_words": 40
+      },
+      "no_uniform": {
+        "accepted": 111,
+        "changed_rows": 66,
+        "conflicts": 2,
+        "deleted_runs": 11,
+        "final": 1,
+        "initial": 0,
+        "inserted_runs": 2,
+        "multiword_runs": 42,
+        "original_words": 155,
+        "proposed": 113,
+        "replacement_words": 120
+      },
+      "original": {
+        "accepted": 0,
+        "changed_rows": 0,
+        "conflicts": 0,
+        "deleted_runs": 0,
+        "final": 0,
+        "initial": 0,
+        "inserted_runs": 0,
+        "multiword_runs": 0,
+        "original_words": 0,
+        "proposed": 0,
+        "replacement_words": 0
+      },
+      "primary": {
+        "accepted": 47,
+        "changed_rows": 33,
+        "conflicts": 0,
+        "deleted_runs": 2,
+        "final": 1,
+        "initial": 0,
+        "inserted_runs": 0,
+        "multiword_runs": 14,
+        "original_words": 63,
+        "proposed": 47,
+        "replacement_words": 52
+      },
+      "uniform_only": {
+        "accepted": 100,
+        "changed_rows": 55,
+        "conflicts": 0,
+        "deleted_runs": 8,
+        "final": 1,
+        "initial": 1,
+        "inserted_runs": 1,
+        "multiword_runs": 31,
+        "original_words": 142,
+        "proposed": 100,
+        "replacement_words": 106
+      }
+    },
+    "control_paths": 910,
+    "decisions": {
+      "local_only": "b4d12575be270d6d6848aecf8f1bd9b38de5b521b82f0d670770d06defc0d104",
+      "majority4": "5b1ba6537c812f928bb99cb2ab8f241cfcb51e728e3fd7b565b3b7c1d474066a",
+      "majority5": "ccadb66caf7f5e7690aad4a7e202890a31f3844b49f5ef061c86f2bb9614d189",
+      "maps_only": "25760b885335a0947899567e64f0d35eb1df06723de88c989854ff1671799c2c",
+      "no_uniform": "29a86e36114cad6438d196a1e8adbea01aa11e2907fe5254ac1a2e7ab19e47ed",
+      "original": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+      "primary": "4c80d97300acb99fc392ac61d2394ddaea47e82b867d6e46ec464d42bad1fe72",
+      "uniform_only": "d25130a0b28038097fec2ce7ac3b6f89eac6e59f391e2659eb844ac4bba3d5bc"
+    },
+    "dual_alignments": 455,
+    "historical": {
+      "maplink_both": {
+        "raw_sha256": "1ace753518a03e4166c6b5397ebdd19c8c711c582a51d9a4ec65d6b9c70411dd",
+        "text": "dfedae5ad3f12f75d07fe6723ab2c91363fbf5496693b275572fabe6427b8fff",
+        "tokens": "05f3ce8e5ed9de5373614a047d47bbc5ee34cad11ce3e3aa50701b4dfca54282"
+      },
+      "maplink_local": {
+        "raw_sha256": "186496f0b653f73a7c80f2130d4c025084c46344954834f473afe9bf3f0f313d",
+        "text": "5f3e17a13ee733dc024d09dee35a8f665818f85c4edcf2c0f4ac44b1868325ed",
+        "tokens": "b1f3c4ea149c3dc0f4537ddcc179c542be2ee61c7334574265d2733e27a0d4e7"
+      },
+      "maplink_maps": {
+        "raw_sha256": "8d614919c4812b3917033433aa8e046088cb68742502e823c4656230bed5cf30",
+        "text": "96c70bb57f0e553f4ca09a1065811add0a864fc9eb985a7df3fe6997b2fafcd2",
+        "tokens": "36626ef2811bc7f99b88a6c63e210615d0ad3845fe9d882a9db1e3a41556ab8d"
+      },
+      "maplink_original": {
+        "raw_sha256": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+        "text": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+        "tokens": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398"
+      },
+      "maplink_values": {
+        "raw_sha256": "9a034f71e87679a73e5748c91110a4199930843546e6fc0353b8f4578159ea91",
+        "text": "b24a922f7ce07392b2ad19b4347367cb977e951e73de7ad2894b6384e4b633c0",
+        "tokens": "52dcfc5b43c46817d25f89be52383ea22fba0cb5ee81ae6c1c4fdd65ad0689a3"
+      },
+      "upperparts_attention": {
+        "raw_sha256": "86f507658a995f0941b09c9235a57c162408dc155b4f70757006cb3daa33b271",
+        "text": "5f3663fc89dcbb9403d21e780ab232f42e3f0d6ece2d96ef1f2e8d95d951ce36",
+        "tokens": "a7715e266f2256240839c8e961be5d556c926da78952164513190d8f11eb90c9"
+      },
+      "upperparts_conv": {
+        "raw_sha256": "dda6ba1605702b40aaf97530d33a5b7e1553a16be6592b8d9655ee918550fff5",
+        "text": "07d71ee09cf03805f1a53b676f255a1b10623fc90dd2bdd00195bd222d6be6b1",
+        "tokens": "3635d9df212ccf5e1a0a5bad706647e6e9130a5f154cb23a88be2f7f6820b6df"
+      },
+      "upperparts_ffn": {
+        "raw_sha256": "7cdaa0e758dc3b73d68fb4c441af26a5675767a8763f79ecc0da115093188f76",
+        "text": "06dd9a192c81706a58d461e3d2685519f0809f7ca20f7db4af00a26c2d2945d1",
+        "tokens": "230620a45d7dc5685523f49d240edd2708c9b241837f443e1298462c1ff1b427"
+      },
+      "upperparts_original": {
+        "raw_sha256": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+        "text": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+        "tokens": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398"
+      },
+      "upperparts_uniform": {
+        "raw_sha256": "d25130a0b28038097fec2ce7ac3b6f89eac6e59f391e2659eb844ac4bba3d5bc",
+        "text": "08d79451199f9891148e1b824e61a16de54f50fa8c961be8ae07edc4c6b4ef97",
+        "tokens": "3c62e197851cadb8a1b4ac3534a43e97d493b94ddb69715b189537f24cf09f1d"
+      }
+    },
+    "menu_digests": {
+      "no_uniform": "5798d6df17d3834af2cafd5e475944ae078833c1adbd1cd5ca690c1e99bcc451",
+      "primary": "2c6b62dc10c3ecb0bb667fcf4070b261d448fc5e633462a83f7ddaed0d9764aa"
+    },
+    "menus": {
+      "no_uniform": {
+        "distinct_texts": 305,
+        "max_subsets": 32,
+        "over_cap": 0,
+        "rows": 91,
+        "rows_with_options": 66,
+        "subsets": 305
+      },
+      "primary": {
+        "distinct_texts": 164,
+        "max_subsets": 16,
+        "over_cap": 0,
+        "rows": 91,
+        "rows_with_options": 33,
+        "subsets": 164
+      }
+    },
+    "plan": "119cccf646ac6c842e5d7f3297df6ae08b773ddce5d602bf7ae1b4e41aa622c0",
+    "proof": "62771c48f4d2ab0a3831eb4ade73257b2d2ae098ebde09dd383a85ca1bcd58a8",
+    "selected_intervals": "3d1625c4bd8b85612675b42c16d8642ea6d110afe5b61cce2814cf4003b254a9"
+  },
+  "report": {
+    "ceilings": {
+      "no_uniform": {
+        "budget_and_complete": {
+          "max_values_at_budget": 398,
+          "min_edits_at_budget_max": 321,
+          "min_edits_for_target": null,
+          "target_and_beat_uniform_possible": false,
+          "target_possible": false
+        },
+        "budget_complete_and_folds": {
+          "max_values_at_budget": 398,
+          "min_edits_at_budget_max": 321,
+          "min_edits_for_target": null,
+          "target_and_beat_uniform_possible": false,
+          "target_possible": false
+        },
+        "budget_only": {
+          "max_values_at_budget": 398,
+          "min_edits_at_budget_max": 321,
+          "min_edits_for_target": null,
+          "target_and_beat_uniform_possible": false,
+          "target_possible": false
+        },
+        "coverage": {
+          "distinct_score_triples": 157,
+          "distinct_texts": 305,
+          "exact_rows": 91,
+          "optimistic_reference_words": 0,
+          "optimistic_rows": 0,
+          "optimistic_values": 0,
+          "rows_with_choice": 66,
+          "rows_with_value_gain": 5,
+          "rows_with_value_loss": 11
+        },
+        "edit_floor": 321,
+        "exact": true,
+        "min_edits_at_whole_row_max": 321,
+        "whole_row_complete": 58,
+        "whole_row_values": 398
+      },
+      "primary": {
+        "budget_and_complete": {
+          "max_values_at_budget": 396,
+          "min_edits_at_budget_max": 334,
+          "min_edits_for_target": null,
+          "target_and_beat_uniform_possible": false,
+          "target_possible": false
+        },
+        "budget_complete_and_folds": {
+          "max_values_at_budget": 396,
+          "min_edits_at_budget_max": 334,
+          "min_edits_for_target": null,
+          "target_and_beat_uniform_possible": false,
+          "target_possible": false
+        },
+        "budget_only": {
+          "max_values_at_budget": 396,
+          "min_edits_at_budget_max": 334,
+          "min_edits_for_target": null,
+          "target_and_beat_uniform_possible": false,
+          "target_possible": false
+        },
+        "coverage": {
+          "distinct_score_triples": 120,
+          "distinct_texts": 164,
+          "exact_rows": 91,
+          "optimistic_reference_words": 0,
+          "optimistic_rows": 0,
+          "optimistic_values": 0,
+          "rows_with_choice": 33,
+          "rows_with_value_gain": 3,
+          "rows_with_value_loss": 3
+        },
+        "edit_floor": 334,
+        "exact": true,
+        "min_edits_at_whole_row_max": 334,
+        "whole_row_complete": 56,
+        "whole_row_values": 396
+      }
+    },
+    "decisions": {
+      "local_only": "b4d12575be270d6d6848aecf8f1bd9b38de5b521b82f0d670770d06defc0d104",
+      "majority4": "5b1ba6537c812f928bb99cb2ab8f241cfcb51e728e3fd7b565b3b7c1d474066a",
+      "majority5": "ccadb66caf7f5e7690aad4a7e202890a31f3844b49f5ef061c86f2bb9614d189",
+      "maps_only": "25760b885335a0947899567e64f0d35eb1df06723de88c989854ff1671799c2c",
+      "no_uniform": "29a86e36114cad6438d196a1e8adbea01aa11e2907fe5254ac1a2e7ab19e47ed",
+      "original": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+      "primary": "4c80d97300acb99fc392ac61d2394ddaea47e82b867d6e46ec464d42bad1fe72",
+      "uniform_only": "d25130a0b28038097fec2ce7ac3b6f89eac6e59f391e2659eb844ac4bba3d5bc"
+    },
+    "fold_rows": [
+      37,
+      31,
+      23
+    ],
+    "fold_speakers": [
+      9,
+      9,
+      8
+    ],
+    "fold_values": [
+      190,
+      144,
+      106
+    ],
+    "historical_reproductions": {
+      "maplink_both": {
+        "complete": 15,
+        "errors": 798,
+        "recovered": 303
+      },
+      "maplink_held": {
+        "complete": 55,
+        "errors": 351,
+        "recovered": 392
+      },
+      "maplink_local": {
+        "complete": 55,
+        "errors": 346,
+        "recovered": 392
+      },
+      "maplink_maps": {
+        "complete": 50,
+        "errors": 399,
+        "recovered": 378
+      },
+      "maplink_original": {
+        "complete": 54,
+        "errors": 348,
+        "recovered": 393
+      },
+      "maplink_values": {
+        "complete": 17,
+        "errors": 547,
+        "recovered": 310
+      },
+      "upperparts_attention": {
+        "complete": 41,
+        "errors": 406,
+        "recovered": 365
+      },
+      "upperparts_conv": {
+        "complete": 39,
+        "errors": 397,
+        "recovered": 361
+      },
+      "upperparts_ffn": {
+        "complete": 36,
+        "errors": 443,
+        "recovered": 361
+      },
+      "upperparts_held": {
+        "complete": 54,
+        "errors": 348,
+        "recovered": 393
+      },
+      "upperparts_original": {
+        "complete": 54,
+        "errors": 348,
+        "recovered": 393
+      },
+      "upperparts_uniform": {
+        "complete": 56,
+        "errors": 366,
+        "recovered": 390
+      }
+    },
+    "majority_comparison": {
+      "majority4": {
+        "majority_only_gain": 1,
+        "majority_only_loss": 2,
+        "primary_only_gain": 0,
+        "primary_only_loss": 2,
+        "shared_gain": 3,
+        "shared_loss": 1
+      },
+      "majority5": {
+        "majority_only_gain": 2,
+        "majority_only_loss": 3,
+        "primary_only_gain": 0,
+        "primary_only_loss": 0,
+        "shared_gain": 3,
+        "shared_loss": 3
+      }
+    },
+    "order": [
+      "original",
+      "primary",
+      "maps_only",
+      "local_only",
+      "no_uniform",
+      "uniform_only"
+    ],
+    "other_fold_costs": [
+      [
+        303,
+        309,
+        303,
+        299,
+        324,
+        324
+      ],
+      [
+        306,
+        309,
+        304,
+        309,
+        339,
+        331
+      ],
+      [
+        369,
+        360,
+        359,
+        358,
+        377,
+        377
+      ]
+    ],
+    "paired": {
+      "held_vs_uniform_only": {
+        "changes": {
+          "complete_gained": 2,
+          "complete_lost": 3,
+          "delete": 31,
+          "edits_added": 4,
+          "edits_saved": 26,
+          "fewer_edits": 18,
+          "ins": 50,
+          "more_edits": 3,
+          "raw_changed": 45,
+          "reference_words": 11072,
+          "sub": 263,
+          "zero_edit_rows": 15
+        },
+        "complete": 55,
+        "errors": 344,
+        "gains": 5,
+        "losses": 3,
+        "net_by_fold": [
+          -1,
+          1,
+          2
+        ],
+        "paired_errors_ci95": [
+          -37.0,
+          -9.0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          9.0
+        ],
+        "percent": 3.11,
+        "recovered": 392
+      },
+      "primary_vs_held": {
+        "changes": {
+          "complete_gained": 1,
+          "complete_lost": 0,
+          "delete": 31,
+          "edits_added": 6,
+          "edits_saved": 2,
+          "fewer_edits": 2,
+          "ins": 50,
+          "more_edits": 4,
+          "raw_changed": 13,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 1,
+        "losses": 0,
+        "net_by_fold": [
+          1,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          12.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          3.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_local_only": {
+        "changes": {
+          "complete_gained": 1,
+          "complete_lost": 0,
+          "delete": 31,
+          "edits_added": 8,
+          "edits_saved": 2,
+          "fewer_edits": 2,
+          "ins": 50,
+          "more_edits": 4,
+          "raw_changed": 9,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          1,
+          -1,
+          0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          15.0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          3.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_majority4": {
+        "changes": {
+          "complete_gained": 2,
+          "complete_lost": 1,
+          "delete": 31,
+          "edits_added": 16,
+          "edits_saved": 5,
+          "fewer_edits": 4,
+          "ins": 50,
+          "more_edits": 9,
+          "raw_changed": 32,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 2,
+        "losses": 3,
+        "net_by_fold": [
+          0,
+          -2,
+          1
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          26.0
+        ],
+        "paired_recovered_ci95": [
+          -6.024999999999977,
+          4.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_majority5": {
+        "changes": {
+          "complete_gained": 2,
+          "complete_lost": 1,
+          "delete": 31,
+          "edits_added": 11,
+          "edits_saved": 8,
+          "fewer_edits": 7,
+          "ins": 50,
+          "more_edits": 9,
+          "raw_changed": 45,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 3,
+        "losses": 2,
+        "net_by_fold": [
+          0,
+          -1,
+          2
+        ],
+        "paired_errors_ci95": [
+          -6.0,
+          12.0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          5.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_maps_only": {
+        "changes": {
+          "complete_gained": 0,
+          "complete_lost": 0,
+          "delete": 31,
+          "edits_added": 3,
+          "edits_saved": 0,
+          "fewer_edits": 0,
+          "ins": 50,
+          "more_edits": 2,
+          "raw_changed": 9,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          8.0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_no_uniform": {
+        "changes": {
+          "complete_gained": 3,
+          "complete_lost": 0,
+          "delete": 31,
+          "edits_added": 10,
+          "edits_saved": 20,
+          "fewer_edits": 17,
+          "ins": 50,
+          "more_edits": 8,
+          "raw_changed": 50,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 8,
+        "losses": 1,
+        "net_by_fold": [
+          3,
+          1,
+          3
+        ],
+        "paired_errors_ci95": [
+          -24.0,
+          3.0
+        ],
+        "paired_recovered_ci95": [
+          1.0,
+          13.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_uniform": {
+        "changes": {
+          "complete_gained": 2,
+          "complete_lost": 2,
+          "delete": 31,
+          "edits_added": 3,
+          "edits_saved": 21,
+          "fewer_edits": 15,
+          "ins": 50,
+          "more_edits": 2,
+          "raw_changed": 40,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 5,
+        "losses": 2,
+        "net_by_fold": [
+          0,
+          1,
+          2
+        ],
+        "paired_errors_ci95": [
+          -31.0,
+          -6.0
+        ],
+        "paired_recovered_ci95": [
+          -2.0,
+          9.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary_vs_uniform_only": {
+        "changes": {
+          "complete_gained": 2,
+          "complete_lost": 2,
+          "delete": 31,
+          "edits_added": 3,
+          "edits_saved": 21,
+          "fewer_edits": 15,
+          "ins": 50,
+          "more_edits": 2,
+          "raw_changed": 40,
+          "reference_words": 11072,
+          "sub": 267,
+          "zero_edit_rows": 16
+        },
+        "complete": 56,
+        "errors": 348,
+        "gains": 5,
+        "losses": 2,
+        "net_by_fold": [
+          0,
+          1,
+          2
+        ],
+        "paired_errors_ci95": [
+          -31.0,
+          -6.0
+        ],
+        "paired_recovered_ci95": [
+          -2.0,
+          9.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      }
+    },
+    "passed": false,
+    "primary": "primary",
+    "promotion": false,
+    "reference_words": 11072,
+    "requirements": {
+      "held": {
+        "complete_at_least_54": true,
+        "edits_at_most_348": true,
+        "no_losing_fold": false,
+        "two_positive_folds": false,
+        "values_at_least_399": false
+      },
+      "primary": {
+        "complete_at_least_54": true,
+        "edits_at_most_348": true,
+        "no_losing_fold": false,
+        "strictly_beats_uniform_only": true,
+        "two_positive_folds": false,
+        "values_at_least_399": false
+      }
+    },
+    "rows": 91,
+    "scope": "Open developer only. No tuning or promotion. Ceilings use labels; no oracle decisions retained.",
+    "scores": {
+      "held": {
+        "complete": 55,
+        "errors": 344,
+        "gains": 2,
+        "losses": 3,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -14.0,
+          6.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          3.0
+        ],
+        "percent": 3.11,
+        "recovered": 392
+      },
+      "local_only": {
+        "complete": 55,
+        "errors": 342,
+        "gains": 2,
+        "losses": 2,
+        "net_by_fold": [
+          0,
+          1,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -15.0,
+          2.0
+        ],
+        "paired_recovered_ci95": [
+          -4.0,
+          4.0
+        ],
+        "percent": 3.09,
+        "recovered": 393
+      },
+      "majority4": {
+        "complete": 55,
+        "errors": 337,
+        "gains": 4,
+        "losses": 3,
+        "net_by_fold": [
+          1,
+          2,
+          -2
+        ],
+        "paired_errors_ci95": [
+          -23.0,
+          1.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          7.0
+        ],
+        "percent": 3.04,
+        "recovered": 394
+      },
+      "majority5": {
+        "complete": 55,
+        "errors": 345,
+        "gains": 5,
+        "losses": 6,
+        "net_by_fold": [
+          1,
+          1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -20.0,
+          15.0
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          7.0
+        ],
+        "percent": 3.12,
+        "recovered": 392
+      },
+      "maps_only": {
+        "complete": 56,
+        "errors": 345,
+        "gains": 3,
+        "losses": 2,
+        "net_by_fold": [
+          1,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          -15.0,
+          9.0
+        ],
+        "paired_recovered_ci95": [
+          -4.0,
+          7.0
+        ],
+        "percent": 3.12,
+        "recovered": 394
+      },
+      "no_uniform": {
+        "complete": 53,
+        "errors": 358,
+        "gains": 4,
+        "losses": 11,
+        "net_by_fold": [
+          -2,
+          -1,
+          -4
+        ],
+        "paired_errors_ci95": [
+          -9.0,
+          30.0
+        ],
+        "paired_recovered_ci95": [
+          -14.0,
+          1.0
+        ],
+        "percent": 3.23,
+        "recovered": 386
+      },
+      "original": {
+        "complete": 54,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "primary": {
+        "complete": 56,
+        "errors": 348,
+        "gains": 3,
+        "losses": 3,
+        "net_by_fold": [
+          1,
+          0,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -14.0,
+          15.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          6.0
+        ],
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "uniform_only": {
+        "complete": 56,
+        "errors": 366,
+        "gains": 5,
+        "losses": 8,
+        "net_by_fold": [
+          1,
+          -1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          38.0
+        ],
+        "paired_recovered_ci95": [
+          -11.0,
+          6.0
+        ],
+        "percent": 3.31,
+        "recovered": 390
+      }
+    },
+    "selected": [
+      "local_only",
+      "maps_only",
+      "local_only"
+    ],
+    "speakers": 26,
+    "stages": {
+      "plan": "119cccf646ac6c842e5d7f3297df6ae08b773ddce5d602bf7ae1b4e41aa622c0",
+      "prescore": "7ccb1d0c68703136889b7564e18c63f05d4f3ac4057f89d0ef3d718a3eb4a84d",
+      "proof": "62771c48f4d2ab0a3831eb4ade73257b2d2ae098ebde09dd383a85ca1bcd58a8"
+    },
+    "values": 440,
+    "word_edits": {
+      "held": {
+        "complete_gained": 1,
+        "complete_lost": 0,
+        "delete": 31,
+        "edits_added": 7,
+        "edits_saved": 11,
+        "fewer_edits": 10,
+        "ins": 50,
+        "more_edits": 3,
+        "raw_changed": 24,
+        "reference_words": 11072,
+        "sub": 263,
+        "zero_edit_rows": 15
+      },
+      "local_only": {
+        "complete_gained": 1,
+        "complete_lost": 0,
+        "delete": 31,
+        "edits_added": 5,
+        "edits_saved": 11,
+        "fewer_edits": 10,
+        "ins": 49,
+        "more_edits": 3,
+        "raw_changed": 27,
+        "reference_words": 11072,
+        "sub": 262,
+        "zero_edit_rows": 15
+      },
+      "majority4": {
+        "complete_gained": 3,
+        "complete_lost": 2,
+        "delete": 33,
+        "edits_added": 8,
+        "edits_saved": 19,
+        "fewer_edits": 16,
+        "ins": 45,
+        "more_edits": 7,
+        "raw_changed": 52,
+        "reference_words": 11072,
+        "sub": 259,
+        "zero_edit_rows": 16
+      },
+      "majority5": {
+        "complete_gained": 3,
+        "complete_lost": 2,
+        "delete": 32,
+        "edits_added": 19,
+        "edits_saved": 22,
+        "fewer_edits": 17,
+        "ins": 47,
+        "more_edits": 11,
+        "raw_changed": 60,
+        "reference_words": 11072,
+        "sub": 266,
+        "zero_edit_rows": 16
+      },
+      "maps_only": {
+        "complete_gained": 2,
+        "complete_lost": 0,
+        "delete": 31,
+        "edits_added": 10,
+        "edits_saved": 13,
+        "fewer_edits": 12,
+        "ins": 49,
+        "more_edits": 5,
+        "raw_changed": 28,
+        "reference_words": 11072,
+        "sub": 265,
+        "zero_edit_rows": 16
+      },
+      "no_uniform": {
+        "complete_gained": 2,
+        "complete_lost": 3,
+        "delete": 33,
+        "edits_added": 32,
+        "edits_saved": 22,
+        "fewer_edits": 17,
+        "ins": 52,
+        "more_edits": 22,
+        "raw_changed": 66,
+        "reference_words": 11072,
+        "sub": 273,
+        "zero_edit_rows": 14
+      },
+      "original": {
+        "complete_gained": 0,
+        "complete_lost": 0,
+        "delete": 30,
+        "edits_added": 0,
+        "edits_saved": 0,
+        "fewer_edits": 0,
+        "ins": 51,
+        "more_edits": 0,
+        "raw_changed": 0,
+        "reference_words": 11072,
+        "sub": 267,
+        "zero_edit_rows": 15
+      },
+      "primary": {
+        "complete_gained": 2,
+        "complete_lost": 0,
+        "delete": 31,
+        "edits_added": 13,
+        "edits_saved": 13,
+        "fewer_edits": 12,
+        "ins": 50,
+        "more_edits": 6,
+        "raw_changed": 33,
+        "reference_words": 11072,
+        "sub": 267,
+        "zero_edit_rows": 16
+      },
+      "uniform_only": {
+        "complete_gained": 4,
+        "complete_lost": 2,
+        "delete": 33,
+        "edits_added": 32,
+        "edits_saved": 14,
+        "fewer_edits": 11,
+        "ins": 53,
+        "more_edits": 19,
+        "raw_changed": 55,
+        "reference_words": 11072,
+        "sub": 280,
+        "zero_edit_rows": 14
+      }
+    }
+  },
+  "verification": {
+    "checks": "910 prior paths, raw digests, 455 dual all-path proofs, two menu traversals, prior fixed and held scores, paired resampling, dual whole-output ceilings.",
+    "historical_arms_including_held": 12,
+    "passed": false,
+    "stages": {
+      "plan": "119cccf646ac6c842e5d7f3297df6ae08b773ddce5d602bf7ae1b4e41aa622c0",
+      "prescore": "7ccb1d0c68703136889b7564e18c63f05d4f3ac4057f89d0ef3d718a3eb4a84d",
+      "proof": "62771c48f4d2ab0a3831eb4ade73257b2d2ae098ebde09dd383a85ca1bcd58a8",
+      "report": "63f610748450e38a8774bd994f92da6b4ce77c2229e3a73e146853c8965d49d5"
+    },
+    "threshold_checks": {
+      "held": {
+        "complete_at_least_54": true,
+        "edits_at_most_348": true,
+        "no_losing_fold": false,
+        "two_positive_folds": false,
+        "values_at_least_399": false
+      },
+      "primary": {
+        "complete_at_least_54": true,
+        "edits_at_most_348": true,
+        "no_losing_fold": false,
+        "strictly_beats_uniform_only": true,
+        "two_positive_folds": false,
+        "values_at_least_399": false
+      }
+    }
+  },
+  "proof": {
+    "alignment_and_menus": {
+      "ambiguous_matches": 406,
+      "cap_edges": 2,
+      "empty": 421,
+      "first": 324,
+      "last": 324,
+      "legal_subsets": 1008,
+      "menu_tests": 128,
+      "optimal": 2027,
+      "pairs": 961,
+      "pure_delete": 158,
+      "pure_insert": 158,
+      "repeated": 936,
+      "scripts": 127241,
+      "support_masks": 32,
+      "ties": 474,
+      "ties_with_forced_change": 84
+    },
+    "oracle": {
+      "threshold_cases": 36,
+      "whole_output_combinations": 54
+    },
+    "plan": "119cccf646ac6c842e5d7f3297df6ae08b773ddce5d602bf7ae1b4e41aa622c0"
+  },
+  "archive_sha256": "a252166776579bb6a6003155ff70e0ce9db258914d86578d73e3eacf88056478",
+  "verification_sha256": "f36f486f3639f4ac6313903ac3dcfab4a06b11d3c95662c87375bfb8ead2fb3f",
+  "prior": {
+    "attention": "772290e228961bbe7192add8c3aac1679ac8c3bcca6c4fac7e7e08ada1a5e913",
+    "branches": "57a47b1f90653f411585012b431750551f52764fa06feaca0043a58a650659df"
+  },
+  "decision": "Reject the three-way confirmation rule. On 33 changed developer recordings it gained and lost three values and saved and added 13 word edits. Two more requests contained every value. Both simple majorities shared all three gains. The exact whole-output maximum with arbitrary subset choices is 396 with uniform confirmation and 398 without it. Neither can reach 399. No candidate retained."
+}
