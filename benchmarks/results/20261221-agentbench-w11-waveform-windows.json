@@ -1,0 +1,288 @@
+{
+  "inference": {
+    "method": "W11 separate complete-instruction experiment. Do whole-waveform boundaries affect spoken code recovery?\nDo not change attention, model weights, onset phase, decoder cutoff or output vocabulary. For recordings over\n128 final ticks (10.24 s), assign every sample to exactly one core. Use ceil(T/96) consecutive cores each\n48 to 96 ticks. Optimize the sum of clipped log energy across a centered 160 ms window at every internal\nboundary plus squared relative length dispersion in units of 16 frames. No ASR, text or timestamps used\nto find pauses. Include 16 real 80-ms ticks of acoustic context each side of an internal seam but discard\nall context output ticks outside the core. Recompute frontend and all 16 blocks on every independent audio\nwindow. Keep one CTC clock and one decoder prefix across the complete instruction, never joining recognized\nstrings. Primary: low-power boundaries with margin. Controls: no margin; uniform boundaries with same margin;\nfull-recording frontend before low-energy feature slicing; and whole recording unchanged. Compare the same\ncuts on stock and four-run mean, preserving the .15 clipped contrast and routes/spelling 0.3/1/1.5 beam 16.\nNo external vocabulary, recording, speech rate normalization, speaker or task-specific hint. No live input.\nRequire >=397 complete values, <=352 errors, more recovered on >=2 folds and no net loss on another, fixed\nand speaker-held, before other cohorts or deployment work. New timings would still be needed. No confirmation.\n",
+    "script": "bc4b3675dc405b1cb56ea0ad17c9f638d6a6fa835956a4647365b958d041fea4",
+    "parent": "25f95f758b4d1b26baa013945fd80e6696d1d89c38f29a1f8fbcd6c4d687cd4a",
+    "source": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "weights": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "cuts": {
+      "work": {
+        "rows": 91,
+        "ticks": 74462,
+        "boundaries": 731,
+        "samples": 95354960,
+        "pause_ticks": 97854,
+        "uniform_ticks": 97854,
+        "unbuffered_ticks": 74462,
+        "features_ticks": 97854
+      },
+      "cut_score": {
+        "pause": -4121.221295226475,
+        "uniform": -960.9239333502712
+      },
+      "cuts": "41fbddd28484eb5d05ce0e43d406d3405d7341452369c07331b9ccb22aa14d45",
+      "plans": "f83839b30e617baedaafbb8be2eb5c9aa150f7d0c4273e517c758e423ee9101e"
+    },
+    "proof": {
+      "enumerated_partitions": 616,
+      "max_cost_difference": 0.0,
+      "retained_frame_checks": 13302
+    },
+    "torch": "2.11.0",
+    "hashes": {
+      "stock-dev/base": "99baa991018a046b700ce421d6a875e09c41e49b7a4ad2718159773cc9c7aab9",
+      "stock-dev/pause": "744c40577c25f0f9b2fb4ef1b64f1a5427e726001b64a1581ef429ee31a102eb",
+      "stock-dev/uniform": "bbd4a069d253ec9e82839a8ae953e1a9a4ebfa076ff42ba52564fa836dbb6295",
+      "stock-dev/unbuffered": "d64f5c1072947fd2d9c8d0a82e9e9e662292ebe1e206663f828623d68b227801",
+      "stock-dev/features": "33047f2a84d5034bb5c418a534856365b285d3601f7bbd6fb5124d50cfb67260",
+      "dev/base": "4f7f56e6f1b118f345307191d9bd031f8ee7916889b44ca9e5ab426a88a14457",
+      "dev/pause": "b36167a54e2fa0616e228f9f93ef583fee040a9080ee126b6b001a57bc972df2",
+      "dev/uniform": "50103e18ce6f63ae944d2168e61008baa6d67286b712d4acb865c422c32f5b34",
+      "dev/unbuffered": "198784a6997b4cfe860c29034dff934ca4e7e36176f688ed3fbd7b9783e63294",
+      "dev/features": "b787aa3df7aa2e257fd054f7720b709de959c60d4291d2882e49f2d3332b6ec0"
+    }
+  },
+  "transfer": {
+    "protocol": "Keep the same acoustic frame count, retained 24 labels per frame, stock contrast and unbroken decoder history.\nSpeaker-held selection and paired uncertainty use only the completed predictions. No per-entity position input.",
+    "script": "93c342df6b4b25d79b283f0201e90e3d9ef132c4650944976c24b368bc67dfb2",
+    "inputs": "cd0869f93194e2f95a308c61bae598b97440dcfc14b2849925434e658c55ef9b",
+    "output": "a4a08df60180d0d6f1b8c57cfe682099375b5206e30f8edcb6b0bca4570dda11",
+    "results": {
+      "arms": [
+        {
+          "params": "base",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "pause",
+          "errors": 405,
+          "recovered": 366,
+          "fold_deltas": [
+            -16,
+            -5,
+            -6
+          ]
+        },
+        {
+          "params": "uniform",
+          "errors": 419,
+          "recovered": 361,
+          "fold_deltas": [
+            -19,
+            -9,
+            -4
+          ]
+        },
+        {
+          "params": "unbuffered",
+          "errors": 528,
+          "recovered": 306,
+          "fold_deltas": [
+            -46,
+            -25,
+            -16
+          ]
+        },
+        {
+          "params": "features",
+          "errors": 398,
+          "recovered": 368,
+          "fold_deltas": [
+            -15,
+            -5,
+            -5
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.14,
+            "wer": 0.03143063583815029,
+            "ins": 51,
+            "del": 30,
+            "sub": 267,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.24,
+            "wer": 0.13238309089134043,
+            "ins": 884,
+            "del": 36,
+            "sub": 436,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 393,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 405,
+          "percent": 3.66,
+          "recovered": 366,
+          "complete": 40,
+          "gains": 7,
+          "losses": 34,
+          "net_by_fold": [
+            -16,
+            -5,
+            -6
+          ],
+          "paired_recovered_ci95": [
+            -39.0,
+            -15.0
+          ],
+          "paired_errors_ci95": [
+            37.0,
+            80.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 419,
+          "percent": 3.78,
+          "recovered": 361,
+          "complete": 38,
+          "gains": 3,
+          "losses": 35,
+          "net_by_fold": [
+            -19,
+            -9,
+            -4
+          ],
+          "paired_recovered_ci95": [
+            -45.0,
+            -20.0
+          ],
+          "paired_errors_ci95": [
+            48.0,
+            95.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 528,
+          "percent": 4.77,
+          "recovered": 306,
+          "complete": 16,
+          "gains": 4,
+          "losses": 91,
+          "net_by_fold": [
+            -46,
+            -25,
+            -16
+          ],
+          "paired_recovered_ci95": [
+            -111.0,
+            -64.0
+          ],
+          "paired_errors_ci95": [
+            127.0,
+            235.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 398,
+          "percent": 3.59,
+          "recovered": 368,
+          "complete": 42,
+          "gains": 7,
+          "losses": 32,
+          "net_by_fold": [
+            -15,
+            -5,
+            -5
+          ],
+          "paired_recovered_ci95": [
+            -37.0,
+            -14.0
+          ],
+          "paired_errors_ci95": [
+            30.0,
+            72.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      }
+    },
+    "ceiling": {
+      "reachable": 402,
+      "always": 279,
+      "only_full": 14,
+      "only_segmented": 9
+    },
+    "passed": false
+  },
+  "scope": "Open long developer requests, no recognition against a new sample. The acoustic windows cover the same original samples without inserting a silence or duplicating a retained output tick. The two branches share cuts, not text. The extra margins add 31.4% in encoded time steps, not a latency measurement.",
+  "decision": "Reject windowed encoding as a replacement. Quiet boundaries with context gained seven values but lost 34 relative to the complete waveform. All three speaker rotations chose the original. The union of the five decisions covered 402 values, but only 279 were preserved by all. No other cohort, training or promotion."
+}

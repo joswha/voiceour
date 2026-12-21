@@ -4745,3 +4745,23 @@ protected values, 8,500 such pairs remained. The timed labels and
 an independent count from filenames agreed. Neither the 800 required
 training pairs nor the 64 check pairs were available. No audio or
 video was acquired.
+
+## AgentBench W11: acoustic windows in long instructions — 2026-12-21
+
+**Keep the complete recording.** In the [window comparison](../benchmarks/results/20261221-agentbench-w11-waveform-windows.json),
+the encoder processed short sections separately. The decoder kept
+one continuous history and all 74,462 original output steps. The
+primary rule put boundaries at low energy and included 1.28 seconds
+of real speech on each side as context.
+
+| Encoder input | Word edits | Recovered / 440 | Complete recordings / 91 |
+|---|---:|---:|---:|
+| Complete recording | 348 | 393 | 54 |
+| Quiet boundaries with context | 405 | 366 | 40 |
+| Equal lengths with context | 419 | 361 | 38 |
+| Quiet boundaries without context | 528 | 306 | 16 |
+| Complete recording features, then quiet boundaries with context | 398 | 368 | 42 |
+
+The primary rule gained seven values but lost 34. All three
+speaker rotations retained the original. The extra context increased
+encoded time steps by 31.4%. This is not a latency measurement.
