@@ -1,0 +1,228 @@
+{
+  "arrangement": {
+    "protocol": "W11 separate conditional-weight feasibility. Earlier bounds exclude a single shared affine score.\nWhat if the language contribution scales separately on each recording? Keep the original .2 routes\nlog score plus one nat per unmuted token, including EOS in the language term only. Vary only the\nnonnegative multiplier on this combined contribution against the CTC score. Same two-frame menus and\noriginal check. Before references, retain every reading that wins for a finite nonnegative multiplier\non its own recording. Report the full ray and the prefix through twice the original weight. Admit all\nties, including a reading that can win only at zero or at one crossing. Do not retain a reading that\nconverges on a better one only at infinity. Work on exact binary64 inputs scaled to integers.\n\nConstruct the upper envelope by increasing slope. Test it independently by intersecting every winner\ninequality on the line. Preserve equal intercepts and equal slopes. Verify the original 1.0 winner on\neach recording both with and without the veto. After the menu is frozen, count the optimistic normalized\nminimum also allowing the original native recording and excluding every new reference deletion span.\nUse original denominators for the 1800 natural rows. No per-clip analysis results saved. Report the\nnumber of clips with any possible improvement and the fraction of total possible gains compulsory to\ncross 5%. An oracle is not a recognition score or a new qualification draw.\n\nRequire <4.90% possible after both the veto and the deletion check on the bounded interval to justify\nan input-dependent experiment. If eligible, choose a per-recording coefficient on the checked candidates\nby matching KL from the acoustic-only choice distribution to half its initial entropy, capped at twice\nthe original language contribution. Controls: quarter and one full entropy, and a fixed .5 nat budget.\nRequire <=5.25% and zero new reference spans, primary and other-cluster choice. If the feasibility check\nfails, reject a single multiplier for this experiment without tuning it or trying the proposed estimator.\n",
+    "script": "5244734ee62ee8fafaccf3cdf8e86d43fadd554b84585f6c2c3235a8737cc21c",
+    "source": "1d9947e57979edccc9a4ecd5994ee8c96b832fc798d7fd8d3a05782ea5de771b",
+    "test": {
+      "points": 947,
+      "menus": 254,
+      "lines": 3263,
+      "point_only": 166
+    },
+    "counts": {
+      "unchecked": {
+        "rows": 1880,
+        "lines": 111672,
+        "winning_lines": 4240,
+        "readings": 4240,
+        "within_two": 2816,
+        "touches": 0,
+        "original_ties": 0
+      },
+      "checked": {
+        "rows": 1880,
+        "lines": 76036,
+        "winning_lines": 4122,
+        "readings": 4122,
+        "within_two": 2738,
+        "touches": 0,
+        "original_ties": 0
+      }
+    },
+    "index": "22b4216bf5a715e3fac560f633cb13d3f8702558ac8f75b6da02d72fb3c45de6"
+  },
+  "limits": {
+    "method": "Reference-aware measurements only after freezing both controls' exact upper envelopes. Always allow\nnative, even when it is never a winner. Remove actual reference hazards, but never train on those decisions.\nCount minimum error by corpus using the earlier paired gate, objective and denominator. Report explicitly\nwhich bounds rely on the answer and how many clips offer any potential safe benefit. An input-dependent\nrule needs to attain the improvement, not merely have a suitable answer somewhere on this interval.\n",
+    "script": "d92ffea727865a01a168d47b3c58177f8e1943d88f1497109e5c016721ffccff",
+    "source": "873bb57b8680a052b7a4e1faed7b385d8dfab5267d75199f1da37fd84d34fb9c",
+    "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "word_counts": {
+      "ls-clean": 3727,
+      "ls-other": 3215,
+      "ami": 1702,
+      "earnings22": 3394,
+      "gigaspeech": 4245,
+      "spgispeech": 4841,
+      "voxpopuli": 4453,
+      "common-voice": 1879,
+      "fleurs": 4524
+    },
+    "native": {
+      "ls-clean": 34,
+      "ls-other": 83,
+      "ami": 117,
+      "earnings22": 301,
+      "gigaspeech": 440,
+      "spgispeech": 146,
+      "voxpopuli": 266,
+      "common-voice": 131,
+      "fleurs": 200
+    },
+    "counts": {
+      "rows": 1800,
+      "candidates": 4392,
+      "hazards": 32
+    },
+    "bounds": {
+      "unchecked": {
+        "any-all": {
+          "by_source": {
+            "ls-clean": 25,
+            "ls-other": 71,
+            "ami": 91,
+            "earnings22": 272,
+            "gigaspeech": 410,
+            "spgispeech": 127,
+            "voxpopuli": 231,
+            "common-voice": 110,
+            "fleurs": 164
+          },
+          "improvable": 191,
+          "offered": 4104,
+          "minimum": 4.798735713560019,
+          "total_errors": 1501,
+          "fraction_required": 0.7334384551960724,
+          "possible": true
+        },
+        "any-safe": {
+          "by_source": {
+            "ls-clean": 25,
+            "ls-other": 71,
+            "ami": 92,
+            "earnings22": 273,
+            "gigaspeech": 411,
+            "spgispeech": 127,
+            "voxpopuli": 231,
+            "common-voice": 110,
+            "fleurs": 164
+          },
+          "improvable": 188,
+          "offered": 4104,
+          "minimum": 4.811155190469668,
+          "total_errors": 1504,
+          "fraction_required": 0.745704393759646,
+          "possible": true
+        },
+        "bounded-all": {
+          "by_source": {
+            "ls-clean": 29,
+            "ls-other": 74,
+            "ami": 100,
+            "earnings22": 291,
+            "gigaspeech": 426,
+            "spgispeech": 131,
+            "voxpopuli": 244,
+            "common-voice": 118,
+            "fleurs": 176
+          },
+          "improvable": 110,
+          "offered": 2719,
+          "minimum": 5.102261111135441,
+          "total_errors": 1589,
+          "fraction_required": 1.2264852597558167,
+          "possible": false
+        },
+        "bounded-safe": {
+          "by_source": {
+            "ls-clean": 29,
+            "ls-other": 74,
+            "ami": 101,
+            "earnings22": 291,
+            "gigaspeech": 426,
+            "spgispeech": 131,
+            "voxpopuli": 244,
+            "common-voice": 118,
+            "fleurs": 176
+          },
+          "improvable": 109,
+          "offered": 2719,
+          "minimum": 5.108789378533273,
+          "total_errors": 1590,
+          "fraction_required": 1.244478726552881,
+          "possible": false
+        }
+      },
+      "checked": {
+        "any-all": {
+          "by_source": {
+            "ls-clean": 27,
+            "ls-other": 71,
+            "ami": 101,
+            "earnings22": 286,
+            "gigaspeech": 425,
+            "spgispeech": 133,
+            "voxpopuli": 242,
+            "common-voice": 111,
+            "fleurs": 167
+          },
+          "improvable": 138,
+          "offered": 3989,
+          "minimum": 5.00957512032211,
+          "total_errors": 1563,
+          "fraction_required": 1.0175948777683084,
+          "possible": false
+        },
+        "any-safe": {
+          "by_source": {
+            "ls-clean": 27,
+            "ls-other": 71,
+            "ami": 101,
+            "earnings22": 287,
+            "gigaspeech": 425,
+            "spgispeech": 133,
+            "voxpopuli": 242,
+            "common-voice": 111,
+            "fleurs": 167
+          },
+          "improvable": 137,
+          "offered": 3989,
+          "minimum": 5.01284887138608,
+          "total_errors": 1564,
+          "fraction_required": 1.0237534928778707,
+          "possible": false
+        },
+        "bounded-all": {
+          "by_source": {
+            "ls-clean": 31,
+            "ls-other": 76,
+            "ami": 108,
+            "earnings22": 300,
+            "gigaspeech": 430,
+            "spgispeech": 136,
+            "voxpopuli": 254,
+            "common-voice": 119,
+            "fleurs": 179
+          },
+          "improvable": 74,
+          "offered": 2643,
+          "minimum": 5.257004822449577,
+          "total_errors": 1633,
+          "fraction_required": 1.8660078948921188,
+          "possible": false
+        },
+        "bounded-safe": {
+          "by_source": {
+            "ls-clean": 31,
+            "ls-other": 76,
+            "ami": 108,
+            "earnings22": 300,
+            "gigaspeech": 430,
+            "spgispeech": 136,
+            "voxpopuli": 254,
+            "common-voice": 119,
+            "fleurs": 179
+          },
+          "improvable": 74,
+          "offered": 2643,
+          "minimum": 5.257004822449577,
+          "total_errors": 1633,
+          "fraction_required": 1.8660078948921188,
+          "possible": false
+        }
+      }
+    },
+    "advance": false
+  },
+  "scope": "The baseline includes the original all-alignment score, EOS, no word bonus and one nat per unmuted token. Vary one nonnegative multiplier per recording on the fixed combined language and token contribution. This is not a bound for several separately varying coefficients or for changed candidates. The original top hypothesis can always be retained independently. The independent enumeration confirmed membership at the two interval endpoints and five other weights on each menu.",
+  "decision": "The lexical check alone rules out 5% for every per-recording scalar, even with unlimited weight range, native fallback and reference knowledge. Limiting the multiplier to twice the original excludes success even without that check. Reject the entropy-budgeted estimator before fitting or recognition. The more favorable unbounded and unguarded minimum requires knowing the answers and cannot authorize a new sample."
+}

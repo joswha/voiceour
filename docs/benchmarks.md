@@ -5554,3 +5554,21 @@ The bounds are not measured recognition rates. Neither calculation
 required deletion safety or counted synthetic controls. The result
 does not cover a different search, input-dependent weights or a
 separate decision to keep the original reading.
+
+## AgentBench W11: language strength for each recording — 2026-12-21
+
+**Even knowing the answers could not get the checked search below
+5%.** The [analysis](../benchmarks/results/20261221-agentbench-w11-language-strength.json)
+varied one multiplier on the combined language score and token
+bonus separately for each recording. It always allowed the original
+reading. Both columns exclude new multiword deletion spans.
+
+| Multiplier | Minimum macro U-WER before lexical check | Minimum after lexical check |
+|---|---:|---:|
+| Zero to twice the original | 5.1088% | 5.2570% |
+| Any nonnegative value | 4.8112% | 5.0128% |
+
+These are reference-selected minima, not recognition rates.
+Only 74 natural recordings could improve within the proposed
+range after both checks. The experiment stopped before estimating
+a multiplier from the recording.
