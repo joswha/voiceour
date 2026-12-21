@@ -1,0 +1,107 @@
+{
+  "screen": {
+    "protocol": "W11 source audit, not a recognizer. Use the original CMU Sphinx AN4 training index and the AN4\nlicence (Carnegie Mellon University, 1991-2005). A. Acero, Acoustical and Environmental Robustness in\nAutomatic Speech Recognition, CMU 1990, section 2.2 distinguishes the random 'an' prompts from the 'cen'\nresponses. Never acquire census audio, test audio or test labels. Filter the training labels in memory\non the file key before reading any words. Do not retain source paths, raw speaker codes, demographics,\nthe training transcript file or any census response. Compare the complete training and test FILE trees\nfor shared recording hashes and speaker keys in memory. Confirm the publisher's licence before selection.\nSelect random training an prompts with only letter names, digit names (OH stays distinct) and the ten\nstated control words. Require >=2 letters and >=1 digit, >=4 units in all. Exclude duplicated prompt strings,\nsource recordings and any overlap with test speakers. For a useful mixed check require >=60 distinct\nprompts, 30 recording groups, 360 units and at least 25 strings with >=2 digits and two changes between\nletters and digits. For training additionally require >=120 prompts, >=40 groups and every letter and\ndigit at least five times within a hash-selected four-fifths group split. Else use as an evaluation-only\ntransfer check if eligible. No acquisition on failure. This step transfers only source documentation and\nmetadata tallies, no recordings. Perform separate canonical WAV and reserved-identity checks afterwards.\n",
+    "script": "240177a81ddae04a4097d406a940263401548ea20f7ed27bc566aa7eac9d0100",
+    "source": "https://github.com/cmusphinx/an4/tree/b567d132f43304e70a2b2eca6077f22255311812",
+    "paper": "https://www.microsoft.com/en-us/research/wp-content/uploads/1990/09/acero_thesis.pdf",
+    "revision": "b567d132f43304e70a2b2eca6077f22255311812",
+    "tree": "b567d132f43304e70a2b2eca6077f22255311812",
+    "notices": {
+      "LICENSE": "065196b947a2a8b9b351e4d06d9f582955150e4c628ef0b48ea10488a28d8e57",
+      "README.md": "b591da9070fd01d30aa58e16d8cbd7d6dc0fcc5ae45f93bc2683a943223971e0",
+      "etc/an4_train.fileids": "a8a4c7f10776bb7d6804b9f1acd0bb6eedd9978490b514c185cebc216a0efed6",
+      "etc/an4_train.transcription": "6773e208c26be55101aac7a982983706bc6fcae1375fcff938008bddb7f9a286"
+    },
+    "counts": {
+      "training_files": 948,
+      "test_files": 130,
+      "training_groups": 74,
+      "reserved_groups": 10,
+      "shared_groups": 0,
+      "random": 369,
+      "not_mixed": 144,
+      "unsupported": 130,
+      "duplicate_prompts": 0
+    },
+    "eligible": {
+      "prompts": 95,
+      "units": 634,
+      "letters": 427,
+      "digits": 207,
+      "controls": 47,
+      "with_control": 47,
+      "alternating": 0,
+      "transitions": 95,
+      "bytes": 10410580,
+      "speaker_groups": 50,
+      "distinct_letters": 26,
+      "distinct_digits": 10,
+      "minimum_digit": 9,
+      "minimum_letter": 10
+    },
+    "provisional": {
+      "fit": {
+        "prompts": 74,
+        "units": 485,
+        "letters": 330,
+        "digits": 155,
+        "controls": 37,
+        "with_control": 37,
+        "alternating": 0,
+        "transitions": 74,
+        "bytes": 8006456,
+        "speaker_groups": 40,
+        "distinct_letters": 26,
+        "distinct_digits": 10,
+        "minimum_digit": 8,
+        "minimum_letter": 5
+      },
+      "check": {
+        "prompts": 21,
+        "units": 149,
+        "letters": 97,
+        "digits": 52,
+        "controls": 10,
+        "with_control": 10,
+        "alternating": 0,
+        "transitions": 21,
+        "bytes": 2404124,
+        "speaker_groups": 10,
+        "distinct_letters": 26,
+        "distinct_digits": 10,
+        "minimum_digit": 1,
+        "minimum_letter": 1
+      }
+    },
+    "check_supply": false,
+    "fit_supply": false,
+    "selected_sha256": "c650cdbda747bba92f0c0aba5f3e8ee0f6a5df83dde2d37e699b72353e98ab5e"
+  },
+  "crosscheck": {
+    "protocol": "Independent metadata-only check of the frozen CMU screen. Group the original training index by\nnumber of switches between letters and numbers. For diagnosis only, admit English tens and teens as\nnumeric units, ignoring intervening commands for switch counts. Do not acquire audio or relax the\noriginal conditions. No response strings, filenames, original speaker codes or test labels leave memory.\n",
+    "script": "ddf2fc1b42e21b6ac8562c040b0d28a64541bbc9caa1aaa603598323fd25da61",
+    "index": "18963410bbbcecc3f240448d164ed2a20c3a85fe8e27fc1c84939cd4758ac344",
+    "tallies": {
+      "random": 369,
+      "letters": 427,
+      "digits": 207,
+      "controls": 47,
+      "transitions": 95,
+      "cardinal": 124,
+      "unknown": 6
+    },
+    "all_transitions_ignoring_unknown_words": {
+      "-1": 103,
+      "1": 182,
+      "0": 84
+    },
+    "admitted": {
+      "1": 95
+    },
+    "also_allowing_cardinal_words": {
+      "1": 172
+    }
+  },
+  "scope": "Aggregate metadata only. In the transition census -1 denotes no recognized letter or number, 0 denotes only one class and 1 is one class change. The ten named control words are not a third letter or number class. The provisional group counts do not represent a training split in use. No AN4 speech inference, transfer, fitting or change to the recording inventory.",
+  "decision": "Do not acquire audio. All 95 eligible random mixed strings change between letters and digits only once. The prespecified screen requires at least 25 with two changes and two digits. Even the independent diagnostic allowing English cardinal words found only single changes in its 172 mixed readings. The original source also holds personal responses under other file keys, which were excluded before lexical inspection."
+}

@@ -4154,3 +4154,17 @@ The [original English release](https://huggingface.co/ibm-granite/granite-speech
 alone gave 5.6677% general macro U-WER and recovered 260 of 440
 developer values. It added 37 multiword deletion spans and produced
 text on all 24 nonspeech controls.
+
+## AgentBench W11: mixed letters and digits in AN4 — 2026-12-21
+
+**No eligible code switched twice between letters and digits.**
+The [source check](../benchmarks/results/20261221-agentbench-w11-mixed-supply.json)
+used only the randomized training prompts in
+[CMU Sphinx AN4](https://github.com/cmusphinx/an4).
+Section 2.2 of [Acero's dissertation](https://www.microsoft.com/en-us/research/wp-content/uploads/1990/09/acero_thesis.pdf)
+distinguishes those prompts from the personal responses.
+
+The 95 eligible strings from 50 groups each changed class once.
+The study required at least 25 strings with two changes and two
+digits. Counting longer number words did not supply any. No audio
+was acquired.
