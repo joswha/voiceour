@@ -6499,3 +6499,28 @@ The limit retained 1,758,125 of 6,363,811 insertion checks.
 All three cluster selections tested every insertion. This
 avoided new spans but missed the 4.90% requirement. No
 recognizer was trained on the selections.
+
+## AgentBench W11: feeding confident predictions back — 2026-12-21
+
+**Reusing confident predictions lost one developer value.**
+The [experiment](../benchmarks/results/20261221-agentbench-w11-recurrent-feedback.json)
+ran the upper half of Granite twice. On the second pass,
+the middle layer received the final predictions where a
+nonblank word piece had at least 95% probability.
+The [repeated blocks in Miskal](https://huggingface.co/freyavoice/miskal-en)
+motivated the test. No Miskal weights were used.
+
+| Feedback | Developer edits | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| Original | 348 | 393 | 5.3643% | 6 |
+| Confident predictions | 352 | 392 | 5.3708% | 6 |
+| All predictions | 349 | 392 | 5.3641% | 6 |
+| Confident predictions one frame later | 347 | 394 | 5.3721% | 5 |
+| Keep the middle layer’s preferred label | 347 | 394 | 5.3718% | 6 |
+
+Selection on other speakers recovered 391 values. All three
+general selections with language scores kept native recognition.
+The first check expected the 240 tensors of the exported
+format instead of the 248 in the source checkpoint.
+Checking the names in both formats resolved the discrepancy.
+All original decisions matched.

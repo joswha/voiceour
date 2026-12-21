@@ -1,0 +1,1064 @@
+{
+  "plan": {
+    "protocol": "One fixed repeat of Granite's upper eight blocks, reusing the original audio, weights, residual\nstate and native vocabulary projection. Does feedback from confidently identified wordpieces to their\nown acoustic context recover words at neighboring times? Inspired by use of repeated blocks and CTC\nfeedback in https://huggingface.co/freyavoice/miskal-en, not that architecture or checkpoint. No\ntraining, additional encoder, prompt, context, external speech, changed frame, temperature tuning,\napplication latency claim or qualification. Independent stock general and specialist developer tests.\n\nLet H be block 8's original input before the residual, P=softmax(out(H)), Q the same full 16384-way\nprobabilities at the end of the first ordinary pass. A confident frame has unmuted nonblank argmax\nunder Q and maximum probability >=.95. At such frames replace P by Q (anchor, primary); leave all\nother P unchanged. Add out_mid of this matrix to the original H once and rerun blocks 8 through 15\nexactly once. Compare to the original, every-frame final distribution (all), moving the chosen Q\none frame later modulo that clip's length (delay), and replacing the chosen Q by the same probability\nspectrum with its maximum assigned back to P's favorite by a single swap (rank). A tie in the first\npass uses the lowest index. Retain the original bypass on padding. No mixture of final readings.\n\nCheck every control against the previous lattice. Require exact full-precision input and stock control\nhash on all 1880 general inputs. For both developer branches compare all 74462 frames to the archived\nCUDA controls: record exact hashes and any mismatch, require every first label identical, all shared\nlog scores and weak tail cutoffs within .016 nats, no crossing the -12 floor via a changed ID and all\n91 original full outputs identical. Check synthetic repeated/blank/muted anchors, singleton and unequal\nlengths, exact threshold, circular motion and poisoned padding. Check first-pass hidden equality on every\nbatch. Require synthetic and real alternate probability construction disagreement <1e-6 and selected\nF64 projection errors <.0002. Every inference batch must have finite logits. No weighting by reference.\n\nUse routes beam 16 at -12 nats .2/0/1 stock general, or .3/1/1.5 with spelling for the four-run developer\nmean after the original 15 percent clipped stock contrast on the corresponding arms. Reproduce all\noriginal greedy/general beam and developer decisions and check acceleration vs Python on all controls\nand every 37th item per new arm. Freeze complete outputs before any score. Greedy is descriptive only.\nDev: standard three speaker folds by tech-spelling-v1 minimizing edits +3*misses on others, 10000 paired\nspeaker draws 95202. Primary and held both require 397/440 values or more at <=352 leaderboard edits,\npositive net in at least two folds and none losing. General: preserve: three-fold cluster selection on\nother groups rejecting new spans, then minimum nine-source macro then fewer changes vs native, including\nnative last. 4000 paired draws per standard seed 20261218. Primary and held fused must reach <=5.25%,\nimprove >=.10 pp and have zero new reference spans on all 1880 inputs. Require primary beat both delay\nand rank on the associated primary endpoint (more values or lower macro) to pursue a loop for that goal.\n",
+    "arms": [
+      "original",
+      "anchor",
+      "all",
+      "delay",
+      "rank"
+    ],
+    "script": "897e5080120934eb4f7e951db7a86fac7c1ca67547e0430bc0ae96dad8c47da5",
+    "launcher": "1c30695da99c89f144bc2e8d3e4b7f0967a9844e547f629359cbfd291f3e1dc9",
+    "pins": {
+      "frame-bank/result.json": "d7f8a8189e1e8374b4082d0245fcfae0eeeddcca00a24d17cbea99da7721415e",
+      "models/mean4/weights.safetensors": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "qualification/embedded/embedded-audit.json": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+      "tools/frame_bank.py": "3b916ab077b97e8a240b81816e17b112cfe819794a5b1afd7f87dc9ce3031059"
+    },
+    "sources": {
+      "general": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+      "dev": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96"
+    },
+    "controls": {
+      "general": "68a38d5a477ea2c09a1d124287cf1fb64116f0b0c105ceec35f61fcbba109de7",
+      "stock-dev": "e18834f73a7baf8c4d207144389be3021a45872a22597625b867a5677e0fa2e5",
+      "dev": "56fb7a2db1a63b9e28ff8498a2e4230b797900688a940c57fa7f6d0a4abcb9d0"
+    },
+    "encoder": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "shortlist": "26e82e30775befaed11bbaa43cb4a9385360c0c3eeee70e1f8ca0e149b76e3a0",
+    "device": {
+      "version": 1,
+      "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+      "block": 8,
+      "dtype": "float32",
+      "device": "cuda",
+      "archive": 1,
+      "encoder": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "torch": "2.11.0+cu130",
+      "hardware": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER"
+      },
+      "device_index": 0,
+      "final_block": 16,
+      "schedule": "5b22de1de3d8b6be2d1515218c3be277dd213aeb5ef68826c6fc4761a4b3893b"
+    },
+    "synthetic": {
+      "counts": {
+        "cases": 432,
+        "frames": 2496,
+        "padded": 1536,
+        "scalars": 22067136
+      },
+      "max_error": 0.0
+    }
+  },
+  "report": {
+    "method": "Score only after all choices have been frozen. Check every original and repeat the speaker and\ncluster comparisons. Verify the developer edit arithmetic, per-value union and bootstrap by the\nseparate timing study's verifier. Check nine-source sums independently of the original scorer.\n",
+    "script": "04e2dd62c46711d4e77fff248b046bdee59080301f5c980770743ae5db9e05f7",
+    "choices": "b077ea65ef044217e0dbd7340aa4407155e7ff0ac0ddf7ce60448994c3e1078f",
+    "controls": {
+      "dev": 91,
+      "general": 3760
+    },
+    "verification": {
+      "dev": {
+        "verification": {
+          "original": {
+            "changed": 0,
+            "rows_better": 0,
+            "rows_worse": 0
+          },
+          "anchor": {
+            "changed": 11,
+            "rows_better": 3,
+            "rows_worse": 5
+          },
+          "all": {
+            "changed": 24,
+            "rows_better": 6,
+            "rows_worse": 7
+          },
+          "delay": {
+            "changed": 13,
+            "rows_better": 3,
+            "rows_worse": 1
+          },
+          "rank": {
+            "changed": 3,
+            "rows_better": 2,
+            "rows_worse": 1
+          },
+          "held": {
+            "changed": 15,
+            "rows_better": 2,
+            "rows_worse": 4
+          }
+        },
+        "union_only": 395,
+        "whole_recording_count_upper": 395,
+        "minimum_errors_at_upper": 338,
+        "independent_summaries": 6
+      },
+      "greedy": {
+        "totals": {
+          "original": {
+            "saved": 0,
+            "added": 0,
+            "controls": 0
+          },
+          "anchor": {
+            "saved": 14,
+            "added": 12,
+            "controls": 0
+          },
+          "all": {
+            "saved": 21,
+            "added": 19,
+            "controls": 0
+          },
+          "delay": {
+            "saved": 19,
+            "added": 22,
+            "controls": 1
+          },
+          "rank": {
+            "saved": 3,
+            "added": 1,
+            "controls": 1
+          },
+          "native": {
+            "saved": 9,
+            "added": 15,
+            "controls": 1
+          },
+          "held": {
+            "saved": 7,
+            "added": 9,
+            "controls": 1
+          }
+        },
+        "folds": [
+          619,
+          577,
+          684
+        ],
+        "denominators": {
+          "ls-clean": 3727,
+          "ls-other": 3215,
+          "ami": 1702,
+          "earnings22": 3394,
+          "gigaspeech": 4245,
+          "spgispeech": 4841,
+          "voxpopuli": 4453,
+          "common-voice": 1879,
+          "fleurs": 4524,
+          "jargon-tts": 520
+        }
+      },
+      "fused": {
+        "totals": {
+          "original": {
+            "saved": 0,
+            "added": 0,
+            "controls": 0
+          },
+          "anchor": {
+            "saved": 5,
+            "added": 8,
+            "controls": 0
+          },
+          "all": {
+            "saved": 23,
+            "added": 18,
+            "controls": -4
+          },
+          "delay": {
+            "saved": 10,
+            "added": 12,
+            "controls": 0
+          },
+          "rank": {
+            "saved": 1,
+            "added": 4,
+            "controls": 1
+          },
+          "native": {
+            "saved": 60,
+            "added": 122,
+            "controls": 6
+          },
+          "held": {
+            "saved": 60,
+            "added": 122,
+            "controls": 6
+          }
+        },
+        "folds": [
+          619,
+          577,
+          684
+        ],
+        "denominators": {
+          "ls-clean": 3727,
+          "ls-other": 3215,
+          "ami": 1702,
+          "earnings22": 3394,
+          "gigaspeech": 4245,
+          "spgispeech": 4841,
+          "voxpopuli": 4453,
+          "common-voice": 1879,
+          "fleurs": 4524,
+          "jargon-tts": 520
+        }
+      }
+    },
+    "results": {
+      "dev": {
+        "rows": 91,
+        "groups": 26,
+        "values": 440,
+        "fixed": {
+          "original": {
+            "errors": 348,
+            "percent": 3.14,
+            "recovered": 393,
+            "complete": 54,
+            "gains": 0,
+            "losses": 0,
+            "net_by_fold": [
+              0,
+              0,
+              0
+            ],
+            "paired_recovered_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_errors_ci95": [
+              0.0,
+              0.0
+            ],
+            "passed": false
+          },
+          "anchor": {
+            "errors": 352,
+            "percent": 3.18,
+            "recovered": 392,
+            "complete": 54,
+            "gains": 0,
+            "losses": 1,
+            "net_by_fold": [
+              0,
+              0,
+              -1
+            ],
+            "paired_recovered_ci95": [
+              -3.0,
+              0.0
+            ],
+            "paired_errors_ci95": [
+              -2.0,
+              11.0
+            ],
+            "passed": false
+          },
+          "all": {
+            "errors": 349,
+            "percent": 3.15,
+            "recovered": 392,
+            "complete": 56,
+            "gains": 2,
+            "losses": 3,
+            "net_by_fold": [
+              2,
+              0,
+              -3
+            ],
+            "paired_recovered_ci95": [
+              -7.0,
+              4.0
+            ],
+            "paired_errors_ci95": [
+              -8.0,
+              12.0
+            ],
+            "passed": false
+          },
+          "delay": {
+            "errors": 347,
+            "percent": 3.13,
+            "recovered": 394,
+            "complete": 55,
+            "gains": 1,
+            "losses": 0,
+            "net_by_fold": [
+              1,
+              0,
+              0
+            ],
+            "paired_recovered_ci95": [
+              0.0,
+              3.0
+            ],
+            "paired_errors_ci95": [
+              -5.0,
+              2.0
+            ],
+            "passed": false
+          },
+          "rank": {
+            "errors": 347,
+            "percent": 3.13,
+            "recovered": 394,
+            "complete": 55,
+            "gains": 1,
+            "losses": 0,
+            "net_by_fold": [
+              1,
+              0,
+              0
+            ],
+            "paired_recovered_ci95": [
+              0.0,
+              3.0
+            ],
+            "paired_errors_ci95": [
+              -4.0,
+              2.0
+            ],
+            "passed": false
+          }
+        },
+        "held": {
+          "errors": 353,
+          "percent": 3.19,
+          "recovered": 391,
+          "complete": 55,
+          "gains": 1,
+          "losses": 3,
+          "net_by_fold": [
+            1,
+            0,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            2.0
+          ],
+          "paired_errors_ci95": [
+            -2.0,
+            15.0
+          ],
+          "passed": false
+        },
+        "selected": [
+          "delay",
+          "delay",
+          "all"
+        ],
+        "passed": false
+      },
+      "greedy": {
+        "rows": 1880,
+        "natural": 1800,
+        "fixed": {
+          "original": {
+            "macro": 5.537278457251071,
+            "corpus": {
+              "ami": 6.8742655699177435,
+              "common-voice": 6.9185737094199045,
+              "earnings22": 8.898055391868002,
+              "fleurs": 4.420866489832007,
+              "gigaspeech": 10.341578327444052,
+              "jargon-tts": 8.461538461538462,
+              "ls-clean": 0.8317681781593775,
+              "ls-other": 2.581648522550544,
+              "spgispeech": 2.9952489155133235,
+              "voxpopuli": 5.973501010554682
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "clusters": 895,
+            "hazards": 0,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "passed": false
+          },
+          "anchor": {
+            "macro": 5.5397466914937725,
+            "corpus": {
+              "ami": 7.050528789659224,
+              "common-voice": 6.865353911655136,
+              "earnings22": 8.868591632292281,
+              "fleurs": 4.376657824933687,
+              "gigaspeech": 10.318021201413428,
+              "jargon-tts": 8.461538461538462,
+              "ls-clean": 0.8317681781593775,
+              "ls-other": 2.581648522550544,
+              "spgispeech": 3.036562693658335,
+              "voxpopuli": 5.928587469121941
+            },
+            "delta": 0.0024682342427016987,
+            "interval": [
+              -0.03,
+              0.04
+            ],
+            "clusters": 895,
+            "hazards": 0,
+            "changed": 64,
+            "improved": 14,
+            "worse": 10,
+            "passed": false
+          },
+          "all": {
+            "macro": 5.512635150844435,
+            "corpus": {
+              "ami": 6.698002350176263,
+              "common-voice": 6.7589143161255985,
+              "earnings22": 8.986446670595168,
+              "fleurs": 4.332449160035367,
+              "gigaspeech": 10.365135453474677,
+              "jargon-tts": 8.461538461538462,
+              "ls-clean": 0.8585994097129058,
+              "ls-other": 2.581648522550544,
+              "spgispeech": 3.036562693658335,
+              "voxpopuli": 5.995957781271053
+            },
+            "delta": -0.024643306406636194,
+            "interval": [
+              -0.07,
+              0.02
+            ],
+            "clusters": 895,
+            "hazards": 1,
+            "changed": 125,
+            "improved": 20,
+            "worse": 17,
+            "passed": false
+          },
+          "delay": {
+            "macro": 5.53733960906067,
+            "corpus": {
+              "ami": 6.8742655699177435,
+              "common-voice": 6.812134113890367,
+              "earnings22": 8.839127872716558,
+              "fleurs": 4.354553492484527,
+              "gigaspeech": 10.412249705535924,
+              "jargon-tts": 8.653846153846153,
+              "ls-clean": 0.9122618728199624,
+              "ls-other": 2.6438569206842923,
+              "spgispeech": 3.036562693658335,
+              "voxpopuli": 5.951044239838311
+            },
+            "delta": 6.115180959836986e-05,
+            "interval": [
+              -0.05,
+              0.04
+            ],
+            "clusters": 895,
+            "hazards": 0,
+            "changed": 110,
+            "improved": 18,
+            "worse": 19,
+            "passed": false
+          },
+          "rank": {
+            "macro": 5.52641391270326,
+            "corpus": {
+              "ami": 6.8742655699177435,
+              "common-voice": 6.865353911655136,
+              "earnings22": 8.898055391868002,
+              "fleurs": 4.398762157382847,
+              "gigaspeech": 10.341578327444052,
+              "jargon-tts": 8.653846153846153,
+              "ls-clean": 0.8317681781593775,
+              "ls-other": 2.581648522550544,
+              "spgispeech": 2.9952489155133235,
+              "voxpopuli": 5.951044239838311
+            },
+            "delta": -0.010864544547811057,
+            "interval": [
+              -0.03,
+              0.0
+            ],
+            "clusters": 895,
+            "hazards": 0,
+            "changed": 14,
+            "improved": 3,
+            "worse": 0,
+            "passed": false
+          },
+          "native": {
+            "macro": 5.553774429245823,
+            "corpus": {
+              "ami": 6.8742655699177435,
+              "common-voice": 6.971793507184673,
+              "earnings22": 8.868591632292281,
+              "fleurs": 4.420866489832007,
+              "gigaspeech": 10.365135453474677,
+              "jargon-tts": 8.653846153846153,
+              "ls-clean": 0.9122618728199624,
+              "ls-other": 2.581648522550544,
+              "spgispeech": 3.0159058045858296,
+              "voxpopuli": 5.973501010554682
+            },
+            "delta": 0.016495971994751276,
+            "interval": [
+              -0.02,
+              0.05
+            ],
+            "clusters": 895,
+            "hazards": 0,
+            "changed": 67,
+            "improved": 8,
+            "worse": 12,
+            "passed": false
+          }
+        },
+        "held": {
+          "macro": 5.5371910207339194,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.865353911655136,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.376657824933687,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0778764718033464,
+            "voxpopuli": 5.928587469121941
+          },
+          "delta": -8.743651715156632e-05,
+          "interval": [
+            -0.03,
+            0.03
+          ],
+          "clusters": 895,
+          "hazards": 1,
+          "changed": 49,
+          "improved": 7,
+          "worse": 6,
+          "passed": false
+        },
+        "selected": [
+          "rank",
+          "all",
+          "rank"
+        ],
+        "passed": false
+      },
+      "fused": {
+        "rows": 1880,
+        "natural": 1800,
+        "fixed": {
+          "original": {
+            "macro": 5.364266044124863,
+            "corpus": {
+              "ami": 6.81551116333725,
+              "common-voice": 6.333155934007451,
+              "earnings22": 8.750736593989393,
+              "fleurs": 4.1335101679929265,
+              "gigaspeech": 10.318021201413428,
+              "jargon-tts": 7.5,
+              "ls-clean": 0.7512744834987926,
+              "ls-other": 2.5505443234836704,
+              "spgispeech": 2.8093369138607724,
+              "voxpopuli": 5.816303615540085
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "clusters": 895,
+            "hazards": 6,
+            "changed": 0,
+            "improved": 0,
+            "worse": 0,
+            "passed": false
+          },
+          "anchor": {
+            "macro": 5.370775863937404,
+            "corpus": {
+              "ami": 6.756756756756757,
+              "common-voice": 6.386375731772219,
+              "earnings22": 8.750736593989393,
+              "fleurs": 4.111405835543766,
+              "gigaspeech": 10.318021201413428,
+              "jargon-tts": 7.5,
+              "ls-clean": 0.7512744834987926,
+              "ls-other": 2.5505443234836704,
+              "spgispeech": 2.850650692005784,
+              "voxpopuli": 5.8612171569728275
+            },
+            "delta": 0.006509819812540917,
+            "interval": [
+              -0.02,
+              0.03
+            ],
+            "clusters": 895,
+            "hazards": 6,
+            "changed": 32,
+            "improved": 4,
+            "worse": 6,
+            "passed": false
+          },
+          "all": {
+            "macro": 5.364055873905581,
+            "corpus": {
+              "ami": 6.81551116333725,
+              "common-voice": 6.386375731772219,
+              "earnings22": 8.809664113140837,
+              "fleurs": 4.067197170645446,
+              "gigaspeech": 10.318021201413428,
+              "jargon-tts": 6.730769230769231,
+              "ls-clean": 0.7244432519452643,
+              "ls-other": 2.488335925349922,
+              "spgispeech": 2.850650692005784,
+              "voxpopuli": 5.816303615540085
+            },
+            "delta": -0.00021017021928143587,
+            "interval": [
+              -0.04,
+              0.04
+            ],
+            "clusters": 895,
+            "hazards": 6,
+            "changed": 95,
+            "improved": 19,
+            "worse": 16,
+            "passed": false
+          },
+          "delay": {
+            "macro": 5.372071820445149,
+            "corpus": {
+              "ami": 6.8742655699177435,
+              "common-voice": 6.333155934007451,
+              "earnings22": 8.721272834413671,
+              "fleurs": 4.155614500442087,
+              "gigaspeech": 10.318021201413428,
+              "jargon-tts": 7.5,
+              "ls-clean": 0.7512744834987926,
+              "ls-other": 2.5505443234836704,
+              "spgispeech": 2.850650692005784,
+              "voxpopuli": 5.793846844823714
+            },
+            "delta": 0.007805776320285788,
+            "interval": [
+              -0.02,
+              0.04
+            ],
+            "clusters": 895,
+            "hazards": 5,
+            "changed": 66,
+            "improved": 9,
+            "worse": 10,
+            "passed": false
+          },
+          "rank": {
+            "macro": 5.3718176778012365,
+            "corpus": {
+              "ami": 6.81551116333725,
+              "common-voice": 6.386375731772219,
+              "earnings22": 8.721272834413671,
+              "fleurs": 4.177718832891247,
+              "gigaspeech": 10.318021201413428,
+              "jargon-tts": 7.6923076923076925,
+              "ls-clean": 0.7512744834987926,
+              "ls-other": 2.5505443234836704,
+              "spgispeech": 2.8093369138607724,
+              "voxpopuli": 5.816303615540085
+            },
+            "delta": 0.007551633676374078,
+            "interval": [
+              -0.01,
+              0.03
+            ],
+            "clusters": 895,
+            "hazards": 6,
+            "changed": 7,
+            "improved": 1,
+            "worse": 2,
+            "passed": false
+          },
+          "native": {
+            "macro": 5.553774429245823,
+            "corpus": {
+              "ami": 6.8742655699177435,
+              "common-voice": 6.971793507184673,
+              "earnings22": 8.868591632292281,
+              "fleurs": 4.420866489832007,
+              "gigaspeech": 10.365135453474677,
+              "jargon-tts": 8.653846153846153,
+              "ls-clean": 0.9122618728199624,
+              "ls-other": 2.581648522550544,
+              "spgispeech": 3.0159058045858296,
+              "voxpopuli": 5.973501010554682
+            },
+            "delta": 0.18950838512095883,
+            "interval": [
+              0.05,
+              0.31
+            ],
+            "clusters": 895,
+            "hazards": 0,
+            "changed": 606,
+            "improved": 56,
+            "worse": 93,
+            "passed": false
+          }
+        },
+        "held": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.18950838512095883,
+          "interval": [
+            0.05,
+            0.31
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 606,
+          "improved": 56,
+          "worse": 93,
+          "passed": false
+        },
+        "selected": [
+          "native",
+          "native",
+          "native"
+        ],
+        "passed": false
+      }
+    },
+    "criteria": {
+      "dev": false,
+      "general": false,
+      "dev_beats_controls": false,
+      "general_beats_controls": true
+    },
+    "advance": false
+  },
+  "inference": {
+    "plan": "d053f95a60afc222cd1fd591792cd9d152bde84fc7efa108e5f977ecb9ccd4b7",
+    "specialist_peak_cuda_bytes": 3743784448,
+    "parts": {
+      "general": {
+        "file": "c7eddfe74769940ee3b854c3db950d7031751b955dd79fef7927dc31d4bda6cc",
+        "bytes": 76269436,
+        "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+        "counts": {
+          "rows": 1880,
+          "frames": 158862,
+          "batches": 159,
+          "anchors": 41249,
+          "changed_favorite": 13497,
+          "no_anchor": 8
+        },
+        "changes": {
+          "original": {
+            "ties": 14,
+            "scored": 158862,
+            "flips": 0,
+            "on_anchor": 0,
+            "outside": 0
+          },
+          "anchor": {
+            "ties": 21,
+            "scored": 158862,
+            "flips": 833,
+            "on_anchor": 270,
+            "outside": 563
+          },
+          "all": {
+            "ties": 21,
+            "scored": 158862,
+            "flips": 1682,
+            "on_anchor": 609,
+            "outside": 1073
+          },
+          "delay": {
+            "ties": 31,
+            "scored": 158862,
+            "flips": 2106,
+            "on_anchor": 823,
+            "outside": 1283
+          },
+          "rank": {
+            "ties": 28,
+            "scored": 158862,
+            "flips": 202,
+            "on_anchor": 56,
+            "outside": 146
+          }
+        },
+        "checked": {
+          "peak_feedback": 0,
+          "peak_projection": 2.3957858097389817e-06,
+          "frames": 3424,
+          "positions": 232,
+          "comparisons": 40
+        },
+        "control": "68a38d5a477ea2c09a1d124287cf1fb64116f0b0c105ceec35f61fcbba109de7",
+        "exact": true
+      },
+      "stock-dev": {
+        "file": "50267ebc8308561ec1297850a631a4d0c66d9fe3f1b58621419e6e5331f605f2",
+        "bytes": 35742580,
+        "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+        "counts": {
+          "rows": 91,
+          "frames": 74462,
+          "batches": 23,
+          "anchors": 13959,
+          "changed_favorite": 5107,
+          "no_anchor": 0
+        },
+        "changes": {
+          "original": {
+            "ties": 9,
+            "scored": 74462,
+            "flips": 0,
+            "on_anchor": 0,
+            "outside": 0
+          },
+          "anchor": {
+            "ties": 7,
+            "scored": 74462,
+            "flips": 318,
+            "on_anchor": 90,
+            "outside": 228
+          },
+          "all": {
+            "ties": 11,
+            "scored": 74462,
+            "flips": 636,
+            "on_anchor": 180,
+            "outside": 456
+          },
+          "delay": {
+            "ties": 10,
+            "scored": 74462,
+            "flips": 730,
+            "on_anchor": 262,
+            "outside": 468
+          },
+          "rank": {
+            "ties": 9,
+            "scored": 74462,
+            "flips": 73,
+            "on_anchor": 19,
+            "outside": 54
+          }
+        },
+        "checked": {
+          "peak_feedback": 0,
+          "peak_projection": 1.183025240880653e-06,
+          "frames": 5836,
+          "positions": 48,
+          "comparisons": 8
+        },
+        "control": "e18834f73a7baf8c4d207144389be3021a45872a22597625b867a5677e0fa2e5",
+        "exact": true
+      },
+      "dev": {
+        "file": "1dda467def8a91ad20c75f8ad1928ced5f12d739d3ed98eeac72403f68e389b6",
+        "bytes": 35742580,
+        "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+        "counts": {
+          "rows": 91,
+          "frames": 74462,
+          "batches": 23,
+          "anchors": 17125,
+          "changed_favorite": 8281,
+          "no_anchor": 0
+        },
+        "changes": {
+          "original": {
+            "ties": 16,
+            "scored": 74462,
+            "flips": 0,
+            "on_anchor": 0,
+            "outside": 0
+          },
+          "anchor": {
+            "ties": 13,
+            "scored": 74462,
+            "flips": 392,
+            "on_anchor": 102,
+            "outside": 290
+          },
+          "all": {
+            "ties": 16,
+            "scored": 74462,
+            "flips": 606,
+            "on_anchor": 183,
+            "outside": 423
+          },
+          "delay": {
+            "ties": 13,
+            "scored": 74462,
+            "flips": 970,
+            "on_anchor": 343,
+            "outside": 627
+          },
+          "rank": {
+            "ties": 21,
+            "scored": 74462,
+            "flips": 124,
+            "on_anchor": 24,
+            "outside": 100
+          }
+        },
+        "checked": {
+          "peak_feedback": 0,
+          "peak_projection": 2.2339787457692495e-06,
+          "frames": 5836,
+          "positions": 44,
+          "comparisons": 8
+        },
+        "control": "28b75d7f40052ddec29c149bb9a5a96923ce0867776a2aa0a9f8f821986b040f",
+        "exact": false
+      }
+    },
+    "resume": {
+      "reason": "Resume only the missing four-run branch. The first launcher wrongly compared the checkpoint's\nparameter count to the number of GGUF tensors. Each of eight blocks has separate key and value weights\nin the checkpoint but a single stacked GGUF matrix. Verify the exact named parameter set with both the\ntraining and export maps, and check dtype, shape, release and digest in full.initialize_blocks. Keep the\ninitial plan and every original result. No change to a mathematical operation, threshold or intervention.\n",
+      "previous": {
+        "general.bin": "c7eddfe74769940ee3b854c3db950d7031751b955dd79fef7927dc31d4bda6cc",
+        "general.json": "4a9d5cf0cffd81886f5e3967f365b8298ad343dbda0649ffabdb5f3c0afdfc3a",
+        "plan.json": "d053f95a60afc222cd1fd591792cd9d152bde84fc7efa108e5f977ecb9ccd4b7",
+        "reentry-predict-v1.log": "6492305b35933a26d07709b1477644e89d7f4cf1c68c7cd46e70d49245d38f48",
+        "reentry-run.sh": "1c30695da99c89f144bc2e8d3e4b7f0967a9844e547f629359cbfd291f3e1dc9",
+        "reentry_cuda.py": "897e5080120934eb4f7e951db7a86fac7c1ca67547e0430bc0ae96dad8c47da5",
+        "stock-dev.bin": "50267ebc8308561ec1297850a631a4d0c66d9fe3f1b58621419e6e5331f605f2",
+        "stock-dev.json": "555ff21e74095288011b0c4752ea0b0a20f39153f2ad02517ad36dcc853bc003"
+      },
+      "record": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+      "script": "1d459d8a5edc9f52e359cd654073ee46d0a5dbb12deca3a8d3a4c1c5822a061e",
+      "wrapper": "a034f113594ec8fc40169117f8c931caeec16d88647a13087b67366fbdbefde0",
+      "gguf": 240,
+      "checkpoint": 248,
+      "scalars": 219513856,
+      "paired": 8
+    }
+  },
+  "choices": {
+    "method": "One read-only search per accepted acoustic intervention. Keep stock and specialist aligned at each\ncondition; changing only one would contaminate the existing contrast. Full interval timing is unaltered.\nUse previously verified sparse language storage and check every original against dense Python decoding.\n",
+    "script": "c2a5b2a03573db01b083b66cee07bce7593390fa179f2d4a4e5666957ae28443",
+    "inference": "4222460b2589f35c2a8a51845be17ff6e8c17e8c3364148bf3ff6f45ce8ae1b9",
+    "pins": {
+      ".build/agentbench/w11/exitframe/plan.json": "f15b81584a7d7f265c6e8fa4aa0262f0bd57f60dcd888bcf13fc9f0aa602d5c7",
+      ".build/agentbench/w11/tools/group_mass_cpu.py": "d35d0ccbd45a6be4ce95484a2feaa12e97ae30a9113c1a9403b1b31f896cb8bf",
+      ".build/agentbench/w11/tools/eventbypass_measure.py": "b42f106159facee74a00342bac6e24c9e6d3dbc4d19941d7e7a6d8ded4a2a183",
+      ".build/agentbench/w11/bitrows/routes.npz": "11c0d6ba28679a30d6f79b82d84da9669fbccdb82a73a8543185d272c50e3577",
+      "bench/agentbench/compact_lm.py": "289368364797c9a0da5618f6f3589d24a42f32a714a0d70421e6fed37dd584e4",
+      ".build/agentbench/w11/fast/prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5"
+    },
+    "arms": [
+      "original",
+      "anchor",
+      "all",
+      "delay",
+      "rank"
+    ],
+    "parity": {
+      "general": {
+        "stats": {
+          "rows": 1880,
+          "ticks": 158862
+        },
+        "max_difference": 0.0,
+        "hash": "68a38d5a477ea2c09a1d124287cf1fb64116f0b0c105ceec35f61fcbba109de7",
+        "original": "68a38d5a477ea2c09a1d124287cf1fb64116f0b0c105ceec35f61fcbba109de7"
+      },
+      "dev": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462,
+          "exact": 0,
+          "label_differences": 68
+        },
+        "max_difference": 0.015625,
+        "hash": "28b75d7f40052ddec29c149bb9a5a96923ce0867776a2aa0a9f8f821986b040f",
+        "original": "56fb7a2db1a63b9e28ff8498a2e4230b797900688a940c57fa7f6d0a4abcb9d0"
+      },
+      "stock-dev": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462,
+          "exact": 91,
+          "label_differences": 0
+        },
+        "max_difference": 0.0,
+        "hash": "e18834f73a7baf8c4d207144389be3021a45872a22597625b867a5677e0fa2e5",
+        "original": "e18834f73a7baf8c4d207144389be3021a45872a22597625b867a5677e0fa2e5"
+      }
+    },
+    "results": {
+      "dev": {
+        "file": "1870c8e4e39555bda6735928b3c49192d642ae43d375d41e4a421e5dc5bb6f5c",
+        "tokens": "8b3698b338ffdb247cfed256aac0c6c501ae6d7f0de5818ffda32de48083a887",
+        "counts": {
+          "rows": 91,
+          "checked_original": 91,
+          "tokens": 89916,
+          "frames": 372310,
+          "searches": 455,
+          "checked_anchor": 3,
+          "checked_all": 3,
+          "checked_delay": 3,
+          "checked_rank": 3
+        }
+      },
+      "general": {
+        "file": "f72898ab1281b04c58f75f8a539761b8544ff6ab21ed5dd35245484786aa23df",
+        "tokens": "286936c28060afd37eb6dcaa615e331241d502c93d44d9e8191e3b7a67abeb7a",
+        "counts": {
+          "rows": 1880,
+          "checked_original": 1880,
+          "tokens": 234205,
+          "frames": 794310,
+          "searches": 9400,
+          "checked_anchor": 51,
+          "checked_all": 51,
+          "checked_delay": 51,
+          "checked_rank": 51
+        }
+      }
+    }
+  },
+  "report_sha256": "dca7ef922201752178c54d74b14e81612650d1e402c0c62148e9957418258c8d",
+  "specialist_comparison": {
+    "detail": {
+      "rows": 91,
+      "ticks": 74462,
+      "displaced_slots": 68,
+      "different_rank_frames": 36,
+      "score_only_frames": 37084,
+      "set_changes": 4,
+      "replaced_ids": 4,
+      "order_only": 32
+    },
+    "maximum_matching_score_difference_nats": 0.015625
+  },
+  "scope": "New open experiment with one additional pass through the same upper layers, holding all network weights fixed. This is not a measurement of a short request or a production configuration. The unchanged and repeated passes use the same inputs and batch geometry. No action from a protected control, workspace, user vocabulary or earlier transcript. No new audio, tuning or promotion.",
+  "decision": "Reject recurrent acoustic feedback. The primary changed 11 developer readings, cost four edits and lost one value. Only 395 distinct values were recoverable with the answers across all complete outputs. General speech had six new spans with the language model. The first run checked the GGUF tensor count against the source rather than its export. The corrected run verified both parameter maps and ran only the missing branch. The two stock controls matched exactly; every winning developer token matched despite low-probability score variation. Four frames changed shortlist membership below the search floor."
+}
