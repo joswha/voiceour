@@ -5115,3 +5115,25 @@ Predicting an omitted run from the other two reduced squared
 weight error by 5.1% to 9.5% against their mean. A single scale
 per matrix did better in all three omissions. Neither improvement
 in weight prediction yielded more complete developer values.
+
+## AgentBench W11: similar sounds in developer values — 2026-12-21
+
+**Eleven more values were possible, but few alternatives helped.**
+The [calculation](../benchmarks/results/20261221-agentbench-w11-near-sounds.json)
+used the answers to measure the opportunity, not to produce text.
+It allowed at most one change per recording and no lost value.
+The total word error limit was 352. Sound differences came from
+dictionary pronunciations, not measured speech.
+
+| Difference from the original reading | Alternatives | Could gain a value | Could lose a value | Maximum extra values |
+|---|---:|---:|---:|---:|
+| Final “s” or “z” sound only | 157 | 0 | 17 | 0 |
+| One sound | 1,108 | 6 | 241 | 6 |
+| One or two sounds | 2,295 | 12 | 387 | 11 |
+| All alternatives | 5,889 | 26 | 674 | 14 |
+
+These sets overlap. The 11 possible gains came from 11 recordings
+across all three speaker groups. Starting instead from the
+[pronunciation control](#agentbench-w11-gaps-between-pronunciation-labels--2026-12-21)
+with 395 values left eight possible gains within two sound changes.
+This warrants testing whether the audio distinguishes those choices.
