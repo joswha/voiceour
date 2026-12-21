@@ -100,3 +100,47 @@ def test_verify_rejects_lost_provenance_or_changed_scores(tmp_path, damage):
     np.savez(paths[-1], **data)
     with pytest.raises(ValueError, match='different'):
         compact_lm.verify(*paths)
+
+
+def sparse_table():
+    # The first and last bits of adjacent blocks are set, with empty blocks between other histories.
+    lines = [[prefix, token] for prefix in (62, 63, 190, 191, 959) for token in range(3, 303)] * 2
+    arrays = estimate(lines, 2049, [1, 1, 1])
+    arrays['bow'][512] = -0.0
+    arrays['bow'][384] = -1.25
+    return arrays
+
+
+def test_sparse_leaf_keeps_its_suffix_and_exact_backoff(tmp_path):
+    arrays = sparse_table()
+    paths = files(tmp_path, arrays)
+    compact_lm.pack(*paths)
+    compact_lm.verify(*paths)
+    old, new = beam.LM(arrays), compact_lm.CompactLM(paths[-1])
+    assert new.mask is not None
+    assert new.bow[new._slot(384)] == -1.25
+    assert new._slot(512) >= 0 and np.signbit(new.bow[new._slot(512)])
+    for parent in range(1, old.inner):
+        suffix = int(old.back[parent])
+        state = (suffix, parent) if suffix else (parent,)
+        for token in (0, 2, 3, 63, 190, 302, 959, 1024):
+            p, a = old.score(parent, token)
+            q, b = new.score(state, token)
+            assert (p, a) == (q, b[-1])
+
+
+@pytest.mark.parametrize('damage', ['mask', 'rank', 'bow'])
+def test_sparse_index_cannot_lose_child_or_backoff_bits(tmp_path, damage):
+    paths = files(tmp_path, sparse_table())
+    compact_lm.pack(*paths)
+    with np.load(paths[-1]) as archive:
+        data = dict(archive)
+    if damage == 'mask':
+        data['mask'][-1] ^= np.uint64(1 << 63)
+    elif damage == 'rank':
+        data['rank'][1] += 1
+    else:
+        data['bow'][-1] -= 1
+    np.savez(paths[-1], **data)
+    with pytest.raises(ValueError, match='different'):
+        compact_lm.verify(*paths)

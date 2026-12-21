@@ -1245,6 +1245,10 @@ Pass `compact_lm.CompactLM(path)` to `beam.Fusion` instead of
 `beam.LM` in an offline experiment. The scorer maps the packed
 file directly. Its state carries each usable suffix of the
 current history. Do not mix states between the two scorers.
+When enough histories have no children and a zero backoff, the
+packer omits their empty rows. A bitmap locates the remaining
+rows without changing any token number. The same reader can
+score both dense and sparse files.
 The verifier checks every child range, suffix and probability
 against the original. File size does not measure process memory
 or recognition latency.
@@ -6315,3 +6319,17 @@ One probability score exceeded the rounding limit before the
 first comparison could start. Restoring the original batch shape
 for the middle-layer probabilities and their projection reproduced
 all 2,062 original prediction files byte for byte before scoring.
+
+## AgentBench W11: storing only useful four-gram rows — 2026-12-21
+
+**The [sparse table](#w11-compact-language-scores) saved another
+11,295,755 bytes without changing a decoded token.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-sparse-routes.json)
+removed 4,424,080 empty history rows but kept their tokens and
+probabilities. The file fell from 96,742,566 to 85,446,811 bytes,
+including the source notice.
+
+Verification covered all 16,590,743 stored scores and one missing
+continuation for each of 9,195,718 nonempty histories. All 5,956
+recognition results and 4,983 lexical checks matched the previous
+table. This measures file size, not memory use or latency.

@@ -1,0 +1,156 @@
+{
+  "report": {
+    "plan": "b67f3bcf2e7d8390094ac0be94db1e63471261130b52f156d310e54d6e4a5fad",
+    "sha256": "11c0d6ba28679a30d6f79b82d84da9669fbccdb82a73a8543185d272c50e3577",
+    "dense": "7b9f7d1fe538e856d6dd2cb323127520fce7a5d2522cbdc50e1c261b0a8af3f2",
+    "bytes": 85446811,
+    "savings": 11295755,
+    "columns": {
+      "bow": 9543278,
+      "mask": 1149472,
+      "rank": 574736,
+      "directory": 298228,
+      "delta": 4846205,
+      "wide": 2665000,
+      "token": 33181488,
+      "logp": 33181488,
+      "meta": 560,
+      "notice": 3918
+    },
+    "shape": {
+      "bow": [
+        4771639
+      ],
+      "mask": [
+        143684
+      ],
+      "rank": [
+        143684
+      ],
+      "directory": [
+        74557
+      ],
+      "delta": [
+        74557,
+        65
+      ],
+      "wide": [
+        10250,
+        65
+      ],
+      "token": [
+        16590744
+      ],
+      "logp": [
+        16590744
+      ],
+      "meta": [],
+      "notice": [
+        3918
+      ]
+    },
+    "budget": {
+      "full_grouped_previous": 993388719,
+      "full_grouped_new": 982092964,
+      "extra_bits_bytes": 16814376,
+      "metadata_limit": 256000,
+      "available": 17907036,
+      "remaining_including_allowance": 836660,
+      "qualifies_for_packing": true
+    },
+    "sets": {
+      "natural": {
+        "control": "b44a2b8f49f6de60e27b802b3778773488d09e8130fec458ebfe685fc6117071",
+        "inputs": [
+          "ca3976ff12367315b2cec4aeba7669dc10d6b0e3ea02520f069750a588d9f972"
+        ],
+        "token_digest": "5be5fef9e4fe7b5f69c42ea1b38b3e2ac9e629c196f35abdebbc2689587330f1",
+        "counts": {
+          "rows": 3103,
+          "ticks": 348595,
+          "labels": 102466,
+          "decodes": 6206,
+          "python": 152,
+          "checked": 3103
+        }
+      },
+      "synthetic": {
+        "control": "934fb8f7551ed82fa8f85c63008adf85f0f50d40bc8ce6e4adca19d6a2ff7771",
+        "inputs": [
+          "b079f31d6d7200550ffcdeff0aa40ae2b9a1c35879958d66fb87baa48de2bd2b",
+          "66f03dd88539b2b8e3a3576785816be54f884a3bcd024fdceb771d227eaf49f3"
+        ],
+        "token_digest": "4181d380a431a2aece56c8d0caa656fd0ad45bec8167db3eca604165241d789d",
+        "counts": {
+          "rows": 882,
+          "ticks": 219053,
+          "labels": 54996,
+          "decodes": 1764,
+          "python": 44
+        }
+      },
+      "dev": {
+        "control": "58814002b15a9e65dc67e0f6bdc527e36024347dae584d5711496a8b6471a50b",
+        "inputs": [
+          "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+          "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+        ],
+        "token_digest": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "labels": 17982,
+          "decodes": 182,
+          "python": 6
+        }
+      },
+      "general": {
+        "control": "1fc0afca62b420bfd8c0f8106d8bb83ea6ffe1cea57d08b86c1b9d49f2bccff4",
+        "inputs": [
+          "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d"
+        ],
+        "token_digest": "f140c33a9df4f2fbc14a0628dddefb93bc65f6b2f71c72563503cef140a424da",
+        "counts": {
+          "rows": 1880,
+          "ticks": 158862,
+          "labels": 46844,
+          "decodes": 3760,
+          "python": 92,
+          "checked": 1880
+        }
+      }
+    },
+    "proof": {
+      "kept": 4771639,
+      "stored": 16590743,
+      "root": 1,
+      "omitted": 4424080,
+      "miss": 9195718
+    }
+  },
+  "freeze": {
+    "reference": "cd7653b4f4c7bca574232e49657904696f9803a36534ead8a637e1a06fbd71fa",
+    "comparison": "2ca662ba29f706a34b74b5eb113908a182f26cc47c0035c1d8c417552b28da2e",
+    "method": "W11 training- and label-free offline storage test. Repack the original routes probabilities once,\nnot the older research cache. Dense and sparse archives must pass the same bitwise verifier. Drop a\nhistory row only for an empty child interval AND +0.0 backoff. Its token, log probability, suffix\nposition and state identity remain active. Independently visit every child, including root transitions,\nplus one absent token per non-full context. Check exact suffix tuples and reference backoff arithmetic.\nReproduce every prior packed-table path and lexical decision on the 3103 natural checks, 882 synthetic\nchecks, 91 open developer and 1880 general inputs. Require every original hash and output decision and\nPython controls unchanged. Record the actual file size including attribution. Require space for a ninth\nbit for all 134515008 existing language weights (one further bit, same groups, 256000 bytes allowed for\nextra layout information), all existing sidecars and the optional extra Granite tokenizer under 1e9.\nThis is a storage feasibility test only. Do not infer native execution, performance, trainer eligibility,\nrecognition improvement or a license to open a confirmation set from it.\n",
+    "script": "a81fec749d0820b29f2893159f48d2c9d07bccec4b5faa16c27a41fb63f7d523",
+    "implementation": "289368364797c9a0da5618f6f3589d24a42f32a714a0d70421e6fed37dd584e4",
+    "edge_cases": "d21794becb0100910364a51248d0247a26e540779a52ebbecb5ff9d8b327ce80",
+    "audio_control": "64cde84da055fc21a7db024cb5f4618617cfba7e7e54279509fec5d1ce174310",
+    "inputs": {
+      "script": "e0be59c21092004906ef035cf4f49ab1f2bddd0d1d6f52638bdb9e7ca0903f72",
+      "source": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+      "notice": "e6c811ac52445dbd3c2430d9d4b9b1ff95f352e70dc87740ff7c78c98a1e9962",
+      "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+      "packed": "7b9f7d1fe538e856d6dd2cb323127520fce7a5d2522cbdc50e1c261b0a8af3f2",
+      "switched": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "module_pins": {
+        "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+        "fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+        "spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9"
+      },
+      "accelerator": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5"
+    }
+  },
+  "scope": "Speech research storage, not a recognizer change. Exact bit comparison against both the original and the earlier dense compact table. Preserve identity of all active suffixes and full backoff addition order. Skip only a parent with zero children and a positive-zero backoff. A rank and a 64-bit bitmap locate stored parent entries. The token and probability columns, token identities, and licence and credit stay intact. No native speed or resident memory measurement.",
+  "decision": "Retain the sparse representation. It saves 11,295,755 additional bytes with all 5,956 acoustic sequences and 4,983 lexical checks unchanged. This leaves 17,907,036 bytes in the earlier grouped file inventory including the separate Granite tokenizer, enough to test one more bit per parameter. The arithmetic allowance is not a measurement of a nine-bit archive or its accuracy."
+}

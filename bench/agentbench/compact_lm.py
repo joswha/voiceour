@@ -50,6 +50,31 @@ def _index(first):
     return {'directory': directory, 'delta': delta, 'wide': wide}
 
 
+def _parents(first, bow):
+    """Omit childless histories with a positive-zero backoff, never the token nodes themselves.
+
+    The bitmap covers the original node numbers. A rank per 64 nodes locates the first stored
+    parent in the block. The final child pointer survives even when the last block is all leaves.
+    """
+    keep = np.empty(len(first), dtype=bool)
+    keep[-1] = True
+    active = keep[:-1]
+    np.not_equal(first[1:], first[:-1], out=active)
+    active |= bow != 0
+    active |= np.signbit(bow)
+    blocks = (len(bow) + BLOCK - 1) // BLOCK
+    # Keep dense rows when the backoff savings alone would not pay for both arrays and their headers.
+    if (len(bow) - np.count_nonzero(active)) * bow.itemsize <= blocks * 12 + 1024:
+        return first, {'bow': bow}
+    mask = np.zeros(blocks, '<u8')
+    bits = np.packbits(active, bitorder='little')
+    mask.view(np.uint8)[:len(bits)] = bits
+    rank = np.zeros(blocks, np.uint32)
+    preceding = active[:(blocks - 1) * BLOCK].reshape(-1, BLOCK)
+    np.cumsum(preceding.sum(1, dtype=np.uint32), out=rank[1:])
+    return first[keep], {'bow': bow[active], 'mask': mask, 'rank': rank}
+
+
 def _validate(source):
     """Certify suffix closure before dropping back. Each suffix must be the same token under
     the parent's suffix. Strictly sorted siblings make this child unique, even in a pruned trie.
@@ -99,8 +124,9 @@ def _notice(source: Path, notice: Path) -> bytes:
 def pack(source: Path, notice: Path, output: Path):
     arrays = beam.mapped(source)
     _validate(arrays)
-    packed = _index(arrays['first'])
-    for key in ('token', 'logp', 'bow', 'meta'):
+    first, packed = _parents(arrays['first'], arrays['bow'])
+    packed.update(_index(first))
+    for key in ('token', 'logp', 'meta'):
         packed[key] = arrays[key]
     packed['notice'] = np.frombuffer(_notice(source, notice), dtype=np.uint8)
     with output.open('xb') as file:
@@ -119,14 +145,26 @@ class CompactLM:
         self.token = arrays['token'].view(np.ndarray)
         self.logp = arrays['logp'].view(np.ndarray)
         self.bow = arrays['bow'].view(np.ndarray)
+        self.inner = 1 + sum(self.meta['ngrams'][:-1])
+        self.mask = arrays['mask'].view(np.ndarray) if 'mask' in arrays else None
+        self.rank = arrays['rank'].view(np.ndarray) if self.mask is not None else None
         # NPZ members need not be aligned. A typed memoryview cannot index their '=i'/'=I' formats.
         self.directory = arrays['directory'].view(np.ndarray)
         self.delta = memoryview(arrays['delta'])
         self.wide = arrays['wide'].view(np.ndarray)
         self.cache = {}
 
-    def _bounds(self, node):
-        row, pos = divmod(node, BLOCK)
+    def _slot(self, node):
+        if self.mask is None:
+            return node
+        block, pos = divmod(node, BLOCK)
+        mask, bit = int(self.mask[block]), 1 << pos
+        if not mask & bit:
+            return -1
+        return int(self.rank[block]) + (mask & (bit - 1)).bit_count()
+
+    def _bounds(self, slot):
+        row, pos = divmod(slot, BLOCK)
         start = int(self.directory[row])
         if start < 0:
             return int(self.wide[~start, pos]), int(self.wide[~start, pos + 1])
@@ -143,20 +181,44 @@ class CompactLM:
         after = [node]
         penalty = 0.0
         for i, parent in enumerate(state):
-            low, high = self._bounds(parent)
-            child = bisect_left(self.token, token, low, high)
-            if child == high or self.token[child] != token:
-                for j in range(len(state) - 1, i - 1, -1):
-                    penalty += float(self.bow[state[j]])
-                break
-            node = child
-            if node < len(self.bow):
-                after.append(node)
+            slot = self._slot(parent)
+            if slot >= 0:
+                low, high = self._bounds(slot)
+                child = bisect_left(self.token, token, low, high)
+                if child < high and self.token[child] == token:
+                    node = child
+                    if node < self.inner:
+                        after.append(node)
+                    continue
+            for j in range(len(state) - 1, i - 1, -1):
+                backoff = slot if j == i else self._slot(state[j])
+                if backoff >= 0:
+                    penalty += float(self.bow[backoff])
+            break
         if len(self.cache) >= beam.CACHE:
             self.cache.clear()
         hit = float(self.logp[node]) + penalty, tuple(after)
         self.cache[key] = hit
         return hit
+
+
+def _verify_parents(first, bow, packed):
+    """Reconstruct the omission decision from the stored bits, independently of the size heuristic."""
+    if 'mask' not in packed and 'rank' not in packed:
+        return first, bow
+    blocks = (len(bow) + BLOCK - 1) // BLOCK
+    mask, rank = packed.get('mask'), packed.get('rank')
+    if (mask is None or rank is None or mask.shape != (blocks,) or rank.shape != (blocks,) or
+            mask.dtype != '<u8' or rank.dtype != np.uint32):
+        raise ValueError('invalid sparse parent index')
+    bits = np.unpackbits(mask.view(np.uint8), bitorder='little')
+    counts = bits.reshape(-1, BLOCK).sum(1)
+    if rank[0] or np.any(bits[len(bow):]) or not np.array_equal(rank[1:], np.cumsum(counts[:-1])):
+        raise ValueError('different parent ranks')
+    active = bits[:len(bow)].view(np.bool_)
+    if np.any((first[1:] != first[:-1]) & ~active) or np.any(bow[~active].view(np.uint8)):
+        raise ValueError('different child interval or backoff at omitted parent')
+    return first[np.append(active, True)], bow[active]
 
 
 def verify(source: Path, notice: Path, output: Path):
@@ -166,11 +228,12 @@ def verify(source: Path, notice: Path, output: Path):
     packed = beam.mapped(output)
     if packed['notice'].tobytes() != _notice(source, notice):
         raise ValueError('different source or notice')
+    first, bow = _verify_parents(original['first'], original['bow'], packed)
     for key in ('token', 'logp', 'bow', 'meta'):
-        a, b = original[key], packed[key]
+        a = bow if key == 'bow' else original[key]
+        b = packed[key]
         if a.shape != b.shape or a.dtype != b.dtype or memoryview(a).cast('B') != memoryview(b).cast('B'):
             raise ValueError(f'different {key} column')
-    first = original['first']
     directory, delta, wide = (packed[k].view(np.ndarray) for k in ('directory', 'delta', 'wide'))
     blocks = (len(first) - 2) // BLOCK + 1
     if (directory.shape != (blocks,) or delta.shape != (blocks, BLOCK + 1) or wide.ndim != 2 or
