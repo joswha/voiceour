@@ -5371,3 +5371,23 @@ The larger matched fit gained 16 correct recordings and lost 22.
 Resampling the 84 readers gave a 95% interval from 15 fewer word
 errors to 26 more. Without language scores, errors rose from 962
 to 979. Neither size advanced to the general benchmark.
+
+## AgentBench W11: hearing the boundaries of technical terms — 2026-12-21
+
+**The recognizer missed fewer terms but added unsupported words.**
+The [comparison](../benchmarks/results/20261221-agentbench-w11-junctures.json)
+used 16,463 spellings from public documentation. On 69 of 1,563
+lecture clips, the search offered a different number of words in
+a short phrase. Two pronunciation models scored the word count
+without requiring a particular pronunciation inside that phrase.
+
+| Recognition rule | Misses against Qwen / 886 | Unsupported | Misses on agreement subset / 432 | Unsupported |
+|---|---:|---:|---:|---:|
+| Stock beam | 90 | 60 | 19 | 13 |
+| Prefer documented terms by 1.5 nats | 82 | 82 | 18 | 16 |
+| Require odds of at least four in both models | 87 | 64 | 18 | 14 |
+
+Both models supported 14 changes. Against Qwen, these gained
+four terms and lost one. Neither machine comparison met the
+requirement for no increase in unsupported terms. No general
+or independent lecture evaluation followed.
