@@ -3881,3 +3881,17 @@ but new deletion spans rose from six to seven.
 The [digit detector](#agentbench-w11-when-to-join-single-words--2026-12-21)
 still gave 61 of 69 complete numbers in all three runs. Neither result
 qualified for confirmation.
+
+## AgentBench W11: hiding local speech features — 2026-12-21
+
+**The remaining context did not identify correct alternatives reliably.**
+The [occlusion study](../benchmarks/results/20261221-agentbench-w11-occlusion.json)
+hid three adjacent encoder frames at a time, then measured the prediction
+at the center. The other frames can still carry information about the
+hidden speech. The study did not remove words from the audio.
+
+Giving more weight to predictions that survived the mask reduced greedy
+general macro U-WER from 5.5373% to 5.5166%. The paired 95% interval
+for the change was −0.07 to +0.04 points. Giving them less weight raised
+the rate to 5.5961%. With the language model, both rules increased
+errors and deletion spans. Neither recovered a new developer value.
