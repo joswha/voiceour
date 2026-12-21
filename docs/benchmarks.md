@@ -6478,3 +6478,24 @@ developer words to keeping it. Each approach got the last word
 right on 88 recordings. On natural general speech, completing
 the frame corrected four final words and lost five. Without
 language scores it introduced two new multiword deletion spans.
+
+## AgentBench W11: plausible missing words — 2026-12-21
+
+**The new teacher met the word error target but lost three
+multiword spans.** The [comparison](../benchmarks/results/20261221-agentbench-w11-plausible-omissions.json)
+kept the same eight readings. A hypothetical missing word
+could prevent a change, but could never enter the transcript.
+The new rule tested an insertion only if its total distance
+from the eight readings did not exceed the largest total for
+an actual reading.
+
+| Insertions tested | General macro U-WER | New deletion spans |
+|---|---:|---:|
+| None | 4.7745% | 6 |
+| Within the observed distance limit | 4.8807% | 3 |
+| All | 5.0501% | 0 |
+
+The limit retained 1,758,125 of 6,363,811 insertion checks.
+All three cluster selections tested every insertion. This
+avoided new spans but missed the 4.90% requirement. No
+recognizer was trained on the selections.
