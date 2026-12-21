@@ -1,0 +1,247 @@
+{
+  "arms": [
+    {
+      "params": [
+        "base",
+        0.0
+      ],
+      "errors": 348,
+      "recovered": 393,
+      "fold_deltas": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "params": [
+        "local",
+        0.0
+      ],
+      "errors": 351,
+      "recovered": 393,
+      "fold_deltas": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "params": [
+        "shape",
+        0.1
+      ],
+      "errors": 349,
+      "recovered": 393,
+      "fold_deltas": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "params": [
+        "shape",
+        0.25
+      ],
+      "errors": 351,
+      "recovered": 392,
+      "fold_deltas": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "params": [
+        "shape",
+        0.5
+      ],
+      "errors": 355,
+      "recovered": 390,
+      "fold_deltas": [
+        0,
+        -2,
+        -1
+      ]
+    },
+    {
+      "params": [
+        "typed",
+        0.1
+      ],
+      "errors": 351,
+      "recovered": 392,
+      "fold_deltas": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "params": [
+        "typed",
+        0.25
+      ],
+      "errors": 351,
+      "recovered": 392,
+      "fold_deltas": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "params": [
+        "typed",
+        0.5
+      ],
+      "errors": 355,
+      "recovered": 390,
+      "fold_deltas": [
+        0,
+        -2,
+        -1
+      ]
+    }
+  ],
+  "selected": [
+    0,
+    0,
+    0
+  ],
+  "held": {
+    "rows": 91,
+    "wer": {
+      "leaderboard": {
+        "percent": 3.14,
+        "wer": 0.03143063583815029,
+        "ins": 51,
+        "del": 30,
+        "sub": 267,
+        "reference_words": 11072,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      },
+      "canonical": {
+        "percent": 13.24,
+        "wer": 0.13238309089134043,
+        "ins": 884,
+        "del": 36,
+        "sub": 436,
+        "reference_words": 10243,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      }
+    },
+    "entities": 440,
+    "exact": 39,
+    "recovered": 393,
+    "complete_recordings": {
+      "exact": 0,
+      "recovered": 54
+    }
+  },
+  "inputs": {
+    "protocol": "W11 whole-field recognition. Do NOT infer an entity type, use any benchmark expression as a grammar\nexample, rewrite a word or supply a personal dictionary. Instead estimate the frequency of complete value\nshapes on independent guarded synthetic training scripts. A shape retains only a delimiter type, one tag\nper letter or digit, ordinal/count/short words, content words, and case or repetition events. A grammar\nmatch requires four or more units and at least three structural units. The utterance is segmented into\nnonoverlapping recognized fields and unconstrained prose with a weighted interval dynamic program. A shape\noccurring at least four times earns log(1+count) plus .8 for each structured unit covered. Alternative\n'typed' mode penalizes unlikely lexical roles inside a matched field: a common function word as a content\nslot, unknown spelling, or an acronym in place of a normal word. No lexical token enters the shape table.\nAcoustic candidates are exactly the W11 dense choices. Hold the original on ties. Compare the candidate\ngain from each individual change against the complete unmodified segmentation. Frozen primary typed with\nweight .25, compare .10/.25/.50 for both modes. Keep the synthetic voice holdout diagnostic separate from\nreal dev, no tuning or qualification on it. Advance only with >=397/440 at <=352 word errors both fixed\nand in the speaker rotations, two improving folds and none losing. No general or technical tests on failure.\n",
+    "script": "06070f139fd14517fb31aceed4a81532ea816fb4192cb82baf5f329c5c124d07",
+    "generator": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+    "seed": 301000,
+    "stats": {
+      "scripts": 9995,
+      "fields": 44739,
+      "excluded": 5
+    },
+    "by_type_before_frequency_cut": {
+      "time": 2068,
+      "reference_id": 3811,
+      "date": 2231,
+      "currency_amount": 2593,
+      "phone_number": 1872,
+      "product_code": 2334,
+      "spelled_sequence": 2504,
+      "measurement": 1152,
+      "command": 862,
+      "url": 1696,
+      "code_symbol": 342,
+      "file_path": 1321,
+      "percentage": 1544,
+      "environment_variable": 676,
+      "cli_flag": 500,
+      "plain_number": 746,
+      "postal_address": 1251,
+      "acronym_or_initialism": 1004,
+      "account_or_record_number": 1515,
+      "ip_address": 756,
+      "phone_extension": 1434,
+      "email_address": 1448,
+      "version": 941,
+      "port_number": 907
+    },
+    "distinct_shapes": 3590,
+    "accepted_shapes": 888,
+    "accepted_exposures": 31849,
+    "shapes": "30472fbf9b7c71f340d41c259c9cb81742215eb8740e81861ab4983ff3c3501d",
+    "input_sequence": "492ce0a0f84a6ed71b78453b13c60bafa9c88da52ff866510123df53efd14a81",
+    "bytes": 36629
+  },
+  "synthetic": [
+    {
+      "errors": 1250,
+      "misses": 462
+    },
+    {
+      "errors": 1236,
+      "misses": 461
+    },
+    {
+      "errors": 1238,
+      "misses": 460
+    },
+    {
+      "errors": 1232,
+      "misses": 458
+    },
+    {
+      "errors": 1243,
+      "misses": 462
+    },
+    {
+      "errors": 1239,
+      "misses": 460
+    },
+    {
+      "errors": 1229,
+      "misses": 455
+    },
+    {
+      "errors": 1236,
+      "misses": 459
+    }
+  ],
+  "synthetic_paths": {
+    "base_fields": 832,
+    "rows": 882,
+    "alternatives": 14270,
+    "shape_changed": 2046,
+    "typed_changed": 2470
+  },
+  "synthetic_source": {
+    "inputs.json": "24bac641c96c3b3901b34a631224a3d891e713314b7e05e27d23b1ee9b5043a8",
+    "paths.jsonl": "b643148f1d691f5c02a5a7d204e6406ebac6266966b96c6fe84facfc3f80dab8",
+    "labels.jsonl": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+    "train-evidence.jsonl": "24ab265ad3da95ffe4b0fc46759aff4dc5762ebcf114f4e8df44d434907f8c5b",
+    "dev-evidence.jsonl": "c8b90d7d706ec07cf7a9e61f6eeb3e19e8a537d7bbff2f8c610bab67ea003a28"
+  },
+  "dev_paths": {
+    "base_fields": 91,
+    "rows": 91,
+    "alternatives": 5889,
+    "shape_changed": 359,
+    "typed_changed": 410
+  },
+  "dev_source": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+  "proposals": "daf12595160d41cfb6dc454dd97c82301195a3dd6eb18faa716f013df82eed01",
+  "scope": "Separate exploratory scoring of existing full acoustic paths. Nothing delivers new words or uses a technical cohort. No confirmation.",
+  "decision": "Reject: synthetic preference did not transfer to natural recordings. All three speaker rotations kept the unmodified beam."
+}

@@ -3295,3 +3295,32 @@ Both microphone columns use the same 1,768 utterances from six other
 meetings. Those meetings share participants. The general comparisons
 use matched floating-point recognition. Each paired 95% interval includes
 zero change. All four models added deletions against native stock.
+
+## AgentBench W11: detecting wrong words and incomplete fields — 2026-12-21
+
+**Better error detection did not preserve more values.** Both studies
+selected only existing acoustic paths. Neither generated words or changed
+the [shipping recognizer](asr.md#model-contract-and-vendor-rules).
+
+The [whole-field study](../benchmarks/results/20261221-agentbench-w11-fields.json)
+learned 888 patterns of letters, digits, operators and other word classes
+from 9,995 independent synthetic scripts. The primary rule reduced misses
+from 462 to 455 on 882 synthetic recordings. On human development speech
+it recovered 392 values, one fewer than the original beam. All three
+speaker rotations retained the original beam.
+
+The [error detector study](../benchmarks/results/20261221-agentbench-w11-detector.json)
+compared Google's [ELECTRA small discriminator](https://huggingface.co/google/electra-small-discriminator/tree/fa8239aadc095e9164941d05878b98afe9b953c3)
+before and after learning from actual recognition errors, following
+[Futami et al.](https://arxiv.org/abs/2110.01857). The fit used alternatives
+from 12,167 human and 2,849 synthetic recordings. On separate human training
+groups, average precision for erroneous tokens increased from 0.146 to 0.425.
+Omitted words have no token to classify.
+
+| Selection on other groups | Word errors / 11,072 | Values / 440 | General macro U-WER |
+| --- | ---: | ---: | ---: |
+| Original discriminator | 347 | 393 | 5.4509% |
+| Adapted discriminator | 342 | 391 | 5.4534% |
+
+Each general comparison added one multiword deletion. Neither detector
+met the development or general requirements. No confirmation followed.
