@@ -3895,3 +3895,17 @@ general macro U-WER from 5.5373% to 5.5166%. The paired 95% interval
 for the change was −0.07 to +0.04 points. Giving them less weight raised
 the rate to 5.5961%. With the language model, both rules increased
 errors and deletion spans. Neither recovered a new developer value.
+
+## AgentBench W11: estimating deletion risk from other readings — 2026-12-21
+
+**A sample of possible readings missed a deletion risk in two of three
+runs.** The [safety comparison](../benchmarks/results/20261221-agentbench-w11-sampled-safety.json)
+used only the recognizer's own probabilities to sample 64 readings
+per changed recording at each of two temperatures. A proposed change
+could expose a new multiword deletion against one of those readings.
+In that case the rule retained the original transcript.
+
+With the character score and the stricter checks, general macro U-WER
+was 5.3866% to 5.3891%. Only one random seed avoided all new deletion
+spans. Selection on the other recording groups added one or two spans
+in all three runs. No seed qualified.
