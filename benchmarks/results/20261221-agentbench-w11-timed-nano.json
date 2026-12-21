@@ -1,0 +1,461 @@
+{
+  "assets": {
+    "protocol": "Original Cohere Transcribe 2 Nano, Apache 2.0. Unmodified checkpoint and configuration only. No tests,\ntraining data, converted weights, remote model code, background recordings, network recognition or app cache.\nSeparate baseline from transcribe.cpp and the archived GGUF. Only the publisher's ordinary English verbatim\nrecording mode, no request-specific prompt. Local Transformers 5.27.1 supplies the architecture.\n",
+    "revision": "d99838e261282b5198596c33d7a106ca66230ff0",
+    "source": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/tree/d99838e261282b5198596c33d7a106ca66230ff0",
+    "license": "Apache-2.0",
+    "script": "7d6f705bc4f01b584c9c519091e04133614db51f89b969846de0e6890a067a57",
+    "notice": "5d1b42dc7c47ef55956a1f8102356fb62d7c24ed5b17f99402b01f5fbf622391",
+    "licence": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "files": {
+      "README.md": {
+        "size": 38599,
+        "sha256": "a41de05914602fb0b45e473d1555f1f850216878957cb1979828f497073bfe9e"
+      },
+      "generation_config.json": {
+        "size": 250,
+        "sha256": "66f1c7bee7c16a0ec29b660a9c178693aa3aebc527b5b49491eae5485f947bf4"
+      },
+      "alignment_tokenizer/tokenizer_config.json": {
+        "size": 269,
+        "sha256": "0c661b8af99274bf302673793b8e85ae90050d330a8be42cf121f61c64c75f68"
+      },
+      "processor_config.json": {
+        "size": 1187,
+        "sha256": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773"
+      },
+      "chat_template.jinja": {
+        "size": 1921,
+        "sha256": "54a355aeca36937a3152140f93316847497717c68bdcbd534ec0db154812746c"
+      },
+      "config.json": {
+        "size": 1936,
+        "sha256": "257e3681520efc671c34dc065cb04efdb93cb0688ace7654ea2662e5ee506d95"
+      },
+      "special_tokens_map.json": {
+        "size": 4086,
+        "sha256": "d385b32b139031cd70ae6d5010b6ad47803e4e5e672418a8e2a10353eddb09bf"
+      },
+      "tokenizer_config.json": {
+        "size": 4238,
+        "sha256": "9acb489676f6933e83f121cb0974d1f055b283dca5b7bf7c99cc647c7942abc3"
+      },
+      "alignment_tokenizer/tokenizer.json": {
+        "size": 1639617,
+        "sha256": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587"
+      },
+      "tokenizer.json": {
+        "size": 1816684,
+        "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+      },
+      "model.safetensors": {
+        "size": 912147414,
+        "sha256": "4b59b6cec716eb988ac7e2e519293d42c5ddd6c615f58914849508f6d2bedc14"
+      }
+    },
+    "bytes": 915656201
+  },
+  "inference": {
+    "protocol": "W11 separate complete recognizer experiment. Use the original Cohere Transcribe 2 Nano HF checkpoint\nin float32, not the previous transcribe.cpp GGUF. Use only its ordinary English verbatim setting on every\ninput. No adaptive prompt, reference, context, other recognizer, user words or per-source signal. One shared\nencoder invocation per recording. Compare greedy and ordinary eight-way beam search on that encoder. Retain\nthe entire greedy and eight returned token histories, including any that reach the release's 512 token cap;\nreport all incomplete sequences explicitly. No rewriting, cap replacement or loop-specific filter.\n\nRe-evaluate complete conditional log probabilities from the original output labels, not retokenized text, and\nscore the output spelling with the checkpoint's own separate CTC timestamp vocabulary at encoder layer nine.\nUse the publisher alignment-token mapping and the entire distribution including blank, excluding padded\nframes. Sum every CTC alignment without duplicating frames. A sequence with no feasible alignment cannot win\na timestamp comparison. If none are feasible, keep the original beam reading. Primary fixed combined score:\nattention log probability plus .2 times the CTC log probability, divided by generated length including EOS.\nControls: beam alone, normalized attention rescoring alone, and CTC score only (ties by normalized attention).\n\nFull open 1,880 December recordings, natural macro only, plus the same 24 nonspeech controls. No reference\naccess until predictions are recorded. Require <=5.25 general macro, >=.10 point improvement vs native, no\nnew reference deletion span, no new nonspeech, no truncated selections fixed and cluster-held. Analyze the\nreference-aware menu floor only for feasibility; never deliver an oracle result or select on the technical\ncohorts. Under 1GB on disk is not a native latency or runtime measurement. No blind qualification or product\nchange from this comparison. The same 35-second maximum and dither setting for all inputs; seed 20261221.\n",
+    "script": "5efa0b29fd3bf85c0fd82f26770b70741b303ad48572644500f501909b5cf315",
+    "release": "2a627b33e8576daa1b3ab5b36d5e5a223a53a0fb03ec63cdf6a631f2593e8698",
+    "bytes": 915656201,
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "attention": "eager",
+    "seed": 20261221,
+    "proof": {
+      "paths": 5460,
+      "cases": 606,
+      "max_log_diff": 3.552713678800501e-15
+    },
+    "settings": [
+      "greedy",
+      "beam",
+      "attention",
+      "combined",
+      "timestamp"
+    ],
+    "parts": {
+      "general": {
+        "manifest": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+        "output": "1c48dc0ec8591c0d0458014446dbec46557df06b1cdff9dc476854f8de35da78",
+        "stats": {
+          "encoded": 1880,
+          "ticks": 160308,
+          "candidates": 16920,
+          "unavailable": 7,
+          "different": 14873,
+          "timings": 6363,
+          "no_timing": 0,
+          "truncated": 7
+        },
+        "greedy_checks": [
+          {
+            "length": 5,
+            "max_logp_error": 6.67572021484375e-06
+          },
+          {
+            "length": 5,
+            "max_logp_error": 1.1827796697616577e-07
+          },
+          {
+            "length": 3,
+            "max_logp_error": 2.175569534301758e-06
+          },
+          {
+            "length": 3,
+            "max_logp_error": 1.0132789611816406e-06
+          },
+          {
+            "length": 6,
+            "max_logp_error": 2.2351741790771484e-06
+          },
+          {
+            "length": 4,
+            "max_logp_error": 7.003545761108398e-07
+          },
+          {
+            "length": 5,
+            "max_logp_error": 2.4437904357910156e-06
+          },
+          {
+            "length": 3,
+            "max_logp_error": 4.637986421585083e-07
+          },
+          {
+            "length": 4,
+            "max_logp_error": 5.602836608886719e-06
+          },
+          {
+            "length": 5,
+            "max_logp_error": 1.2814998626708984e-06
+          },
+          {
+            "length": 5,
+            "max_logp_error": 3.039836883544922e-06
+          },
+          {
+            "length": 3,
+            "max_logp_error": 1.8775463104248047e-06
+          }
+        ]
+      },
+      "noise": {
+        "manifest": "ad8c01cee1a9377660822b08ff3a6f3964a7ce1dd4d238754d87e53daeeb4d74",
+        "output": "990721fa91bca49b9a8e7404ea273f2131ed6f48fe3a5a52a29738042775fc3d",
+        "stats": {
+          "encoded": 24,
+          "ticks": 1138,
+          "candidates": 216,
+          "unavailable": 147,
+          "different": 192,
+          "timings": 162,
+          "no_timing": 0,
+          "truncated": 49
+        },
+        "greedy_checks": [
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 5,
+            "max_logp_error": 7.748603820800781e-06
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          },
+          {
+            "length": 2,
+            "max_logp_error": 0.0
+          }
+        ]
+      }
+    },
+    "dither": 1e-05,
+    "peak_gpu_bytes": 3527582720
+  },
+  "measurement": {
+    "protocol": "Post-decision analysis only. Derive every selection again from the frozen individual sequence scores.\nThe original shipping output only supplies the paired baseline. Never offer it as a recognizer decision.\nFor each cluster rotation choose the lowest macro over the other clusters with no new spans or unfinished\ndecodes and no new noise output; if every rule fails those checks, still report the least-macro rule while\nmarking selection as failed. Compute oracle bounds across all nine genuine returned histories separately,\nreporting the cost of the available menu and the lower bound on rows with unavoidable hazards. All natural\nrows count. No test-set choice, label feedback, transcript alteration or selection of technical examples.\n",
+    "script": "400fe468a0ed0a6f99d4e1ce545c60dc5d534dc9c33377e7027ad0a214889633",
+    "inference": "85276e1d8146be5a979bd19b4c1c63fabf7649f41118bf44c5f46b01317afbf4",
+    "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "noise": {
+      "greedy": {
+        "rows": 24,
+        "nonblank": 1,
+        "new": 1,
+        "truncated": 0
+      },
+      "beam": {
+        "rows": 24,
+        "nonblank": 1,
+        "new": 1,
+        "truncated": 0
+      },
+      "attention": {
+        "rows": 24,
+        "nonblank": 1,
+        "new": 1,
+        "truncated": 0
+      },
+      "combined": {
+        "rows": 24,
+        "nonblank": 3,
+        "new": 3,
+        "truncated": 0
+      },
+      "timestamp": {
+        "rows": 24,
+        "nonblank": 2,
+        "new": 2,
+        "truncated": 0
+      }
+    },
+    "general": {
+      "native": {
+        "macro": 5.553774429245823,
+        "by_source": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "edits": 1718,
+        "hazards": 0,
+        "truncated": 0,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "greedy": {
+        "macro": 5.962210712889597,
+        "by_source": {
+          "ami": 7.696827262044653,
+          "common-voice": 8.355508249068654,
+          "earnings22": 8.809664113140837,
+          "fleurs": 3.934571175950486,
+          "gigaspeech": 9.799764428739694,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 1.3415615776764154,
+          "ls-other": 3.2037325038880247,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 7.52301818998428
+        },
+        "delta": 0.4084362836437744,
+        "interval": [
+          0.15,
+          0.69
+        ],
+        "edits": 1814,
+        "hazards": 16,
+        "truncated": 0,
+        "changed": 1244,
+        "improved": 216,
+        "worse": 283,
+        "passed": false
+      },
+      "beam": {
+        "macro": 5.893261572268127,
+        "by_source": {
+          "ami": 7.344300822561692,
+          "common-voice": 8.195848855774347,
+          "earnings22": 8.956982911019447,
+          "fleurs": 3.868258178603006,
+          "gigaspeech": 9.870435806831567,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 1.2610678830158304,
+          "ls-other": 3.1104199066874028,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 7.478104648551538
+        },
+        "delta": 0.3394871430223049,
+        "interval": [
+          0.09,
+          0.61
+        ],
+        "edits": 1800,
+        "hazards": 18,
+        "truncated": 0,
+        "changed": 1238,
+        "improved": 213,
+        "worse": 273,
+        "passed": false
+      },
+      "attention": {
+        "macro": 5.893261572268127,
+        "by_source": {
+          "ami": 7.344300822561692,
+          "common-voice": 8.195848855774347,
+          "earnings22": 8.956982911019447,
+          "fleurs": 3.868258178603006,
+          "gigaspeech": 9.870435806831567,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 1.2610678830158304,
+          "ls-other": 3.1104199066874028,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 7.478104648551538
+        },
+        "delta": 0.3394871430223049,
+        "interval": [
+          0.09,
+          0.61
+        ],
+        "edits": 1800,
+        "hazards": 18,
+        "truncated": 0,
+        "changed": 1238,
+        "improved": 213,
+        "worse": 273,
+        "passed": false
+      },
+      "combined": {
+        "macro": 7.741998850691173,
+        "by_source": {
+          "ami": 11.163337250293772,
+          "common-voice": 11.761575306013837,
+          "earnings22": 11.7265763111373,
+          "fleurs": 5.592396109637489,
+          "gigaspeech": 10.694935217903415,
+          "jargon-tts": 10.384615384615385,
+          "ls-clean": 2.2538234504963777,
+          "ls-other": 4.16796267496112,
+          "spgispeech": 3.738896922123528,
+          "voxpopuli": 8.578486413653717
+        },
+        "delta": 2.188224421445351,
+        "interval": [
+          1.8,
+          2.63
+        ],
+        "edits": 2297,
+        "hazards": 10,
+        "truncated": 0,
+        "changed": 1708,
+        "improved": 184,
+        "worse": 545,
+        "passed": false
+      },
+      "timestamp": {
+        "macro": 7.6008493219186,
+        "by_source": {
+          "ami": 9.753231492361927,
+          "common-voice": 12.985630654603513,
+          "earnings22": 11.137301119622864,
+          "fleurs": 4.774535809018568,
+          "gigaspeech": 10.71849234393404,
+          "jargon-tts": 11.538461538461538,
+          "ls-clean": 2.2001609873893213,
+          "ls-other": 4.510108864696734,
+          "spgispeech": 3.614955587688494,
+          "voxpopuli": 8.713227037951942
+        },
+        "delta": 2.047074892672778,
+        "interval": [
+          1.74,
+          2.38
+        ],
+        "edits": 2249,
+        "hazards": 16,
+        "truncated": 0,
+        "changed": 1476,
+        "improved": 202,
+        "worse": 596,
+        "passed": false
+      }
+    },
+    "feasible": [
+      false,
+      false,
+      false
+    ],
+    "selected": [
+      "beam",
+      "beam",
+      "beam"
+    ],
+    "held": {
+      "macro": 5.893261572268127,
+      "by_source": {
+        "ami": 7.344300822561692,
+        "common-voice": 8.195848855774347,
+        "earnings22": 8.956982911019447,
+        "fleurs": 3.868258178603006,
+        "gigaspeech": 9.870435806831567,
+        "jargon-tts": 6.730769230769231,
+        "ls-clean": 1.2610678830158304,
+        "ls-other": 3.1104199066874028,
+        "spgispeech": 2.9539351373683123,
+        "voxpopuli": 7.478104648551538
+      },
+      "delta": 0.3394871430223049,
+      "interval": [
+        0.09,
+        0.61
+      ],
+      "edits": 1800,
+      "hazards": 18,
+      "truncated": 0,
+      "changed": 1238,
+      "improved": 213,
+      "worse": 273,
+      "passed": false
+    },
+    "oracle": {
+      "floor": 4.187452868106379,
+      "edits": 1317,
+      "unavoidable_hazard_rows": 8,
+      "distinct_normalized": 5572,
+      "one_distinct": 474
+    },
+    "passed": false
+  },
+  "scope": "A separate research implementation using the original publisher files on CUDA. The file total includes model, both tokenizers, model settings and card. Float32 inference on this hardware does not show native runtime memory or latency. Greedy and beam shared each encoder computation in this diagnostic. Only true model outputs are candidates; fail any unresolved end or new nonspeech text. Native Granite is the safety comparator only. The oracle is not a recognition score.",
+  "decision": "Reject the combination. Native 5.5538%, greedy Nano 5.9622%, ordinary attention beam 5.8933%, joint timestamp score 7.7420%. No selection was admissible in any cluster fold. On eight rows all nine returned histories added a reference deletion hazard. No ranking of that fixed menu can meet the safety requirement. No further tuning on this menu, no promotion or qualification."
+}

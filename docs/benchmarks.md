@@ -5006,3 +5006,26 @@ Every seed also failed individually at 40 and 60 ms. Greedy
 recognition itself gave the correct interpretation at all four
 offsets for only 1,354 commands. The offsets test sensitivity
 to timing, not generalization to new speakers.
+
+## AgentBench W11: one encoder for transcription and word timing — 2026-12-21
+
+**Word timing did not improve recognition.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-timed-nano.json)
+used [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/tree/d99838e261282b5198596c33d7a106ca66230ff0)
+in English verbatim mode. One encoder supplied both scores.
+Each recording had one greedy reading and eight beam readings.
+The timing score summed all possible alignments of each reading.
+
+| Selection | General macro U-WER | New deletion spans | New nonspeech outputs / 24 |
+|---|---:|---:|---:|
+| Shipping Granite | 5.5538% | 0 | 0 |
+| Nano greedy | 5.9622% | 16 | 1 |
+| Nano beam | 5.8933% | 18 | 1 |
+| Nano attention and timing | 7.7420% | 10 | 3 |
+| Nano timing alone | 7.6008% | 16 | 2 |
+
+With the answers available, choosing the fewest errors per recording
+would give 4.1875%. But on eight recordings, every available reading
+added a deletion span. No ranking of these readings can pass that
+safety check. The original files totaled 915,656,201 bytes. This
+CUDA comparison did not measure native memory use or latency.
