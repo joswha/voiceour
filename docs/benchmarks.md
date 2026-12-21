@@ -6351,3 +6351,21 @@ different kinds of disagreement. Neither verifies what a person said.
   from the same meeting. Only three of those gaps contained
   multiple words. Training required 128 pairs, including 16 with
   multiple words missing.
+
+## AgentBench W11: a ninth bit for language weights — 2026-12-21
+
+**More precise scores still changed recognition.** The
+[nine-bit comparison](../benchmarks/results/20261221-agentbench-w11-signed-language.json)
+kept the [groups of 64](#agentbench-w11-groups-of-64-language-weights--2026-12-21)
+and stored a separate sign bit. Mean absolute error across
+5,889 language score differences fell from 0.15161 to 0.06460 nats.
+The [smaller four-gram](#agentbench-w11-storing-only-useful-four-gram-rows--2026-12-21)
+left space for the 163,205,721-byte language archive. The combined
+files total 997,237,625 bytes. Scoring used restored floating-point
+weights, so this is not a memory or latency result.
+
+The fixed language rule gained one value and saved one word edit
+against the original precision. Two other settings and selection
+on other speakers each added one edit. With span protection the
+fixed rule kept 327 word edits and 393 of 440 values. No setting
+reached the required 397 values.
