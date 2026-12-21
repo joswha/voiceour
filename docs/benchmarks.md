@@ -5797,3 +5797,17 @@ against stock. All 29,898 original control readings matched.
 With the saved features, the four new training runs took 89.2 seconds.
 Generating predictions for seven arms took 27.3 seconds and
 searching them took 25.8 seconds. These times exclude setup.
+
+## AgentBench W11: initials and full names in the same talk — 2026-12-21
+
+**No eligible pair occurred in a single training talk.** The
+[supply check](../benchmarks/results/20261221-agentbench-w11-initialism-supply.json)
+found 82 unambiguous definitions in 27,009 distinct software
+documents. It required two recognizers to agree on the short form
+and on the full name in separate clips from one talk.
+
+The existing word-run fingerprints reproduced all 11,679 FOSDEM
+training admissions without reading evaluation text. Seven
+eligible clips had full names and 68 had short forms. Two codes
+occurred in both forms, but only across different talks. This
+measures machine text, not how the presenters pronounced a name.

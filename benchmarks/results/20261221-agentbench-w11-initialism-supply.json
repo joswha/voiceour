@@ -1,0 +1,996 @@
+{
+  "sources": {
+    "cpu_seconds": 4.616,
+    "python": "3.14.11",
+    "script_sha256": "7d5c212e659b6367556ecb625f3102a09cd726b3c87dc00f1d25f60ca1efdf28",
+    "seconds": 5.748,
+    "sha256": {
+      ".build/agentbench/w11/conference/early/cohere-transcribe-2-nano.jsonl": "eb73b17c7a4414a7c62db31acab216e2224e8191bd73d1ff2cec74828d13f5d0",
+      ".build/agentbench/w11/conference/early/parakeet-tdt-0.6b-v3.jsonl": "e2e635361be3360486e1b616dccbf76c50a5b92e2203313d6964dc2e5f321333",
+      ".build/agentbench/w11/conference/early/stock.jsonl": "f775241f1bb8252a7d812252c02fcfbb36793fd4903405b6c65511594b7cf083",
+      ".build/agentbench/w11/conference/extra/cohere-transcribe-2-nano.jsonl": "0abd2616cd1fc588af5b548f48eb25da90c5ebce2826d9fe724ccf6fa58884f5",
+      ".build/agentbench/w11/conference/extra/parakeet-tdt-0.6b-v3.jsonl": "d58db2197e194f51783f5ba555e86619e0ed1eb9b246ded6bf00112b27952c2c",
+      ".build/agentbench/w11/conference/extra/stock.jsonl": "459732a83506c648bb4a7d2d611a3005cc2cfae27dc02cf9c6fa20cd6968caf5",
+      ".build/agentbench/w11/conference/pilot/accepted.jsonl": "429cceabb71e54dad49ec27df2b856be43c7df964a371be6f3cce8054d0a271d",
+      ".build/agentbench/w11/conference/pilot/agreement.json": "ea8f2ea17624afb346a4701c7bae34b7ce3e5fa045dad90ba39b48b75759dd92",
+      ".build/agentbench/w11/conference/supply.json": "47336f76e0dc72c875127011d5159ca462d1209599dfbd6fb8bcfd8c1c4aa787",
+      ".build/agentbench/w11/partials/protocol.json": "8bdf74b61832702713c60d0804c13e81766a9c82d2e58b41fb6ce7ff802cf87f",
+      ".build/agentbench/w11/partials/words.jsonl": "59780a6edf27807d4307ae3ec7b9a078ce61f11a15e999dae1640c4f401e572e",
+      ".build/agentbench/w11/tools/keyword_targets.py": "94764c2c1f8a46fba636d3d9bad0ec71f466a9e3c07aae3dbdcfc963d3b70a0c",
+      ".build/agentbench/w11/tools/talkaudit.py": "32866ba570cd35969e3b04ae90c33ac6ddddc76c3e74e825b1bbf6b8fe38e237",
+      "Sources/VoiceCore/Resources/ordinary-words.txt": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+      "bench/agentbench/conference.py": "bfe93c43d1da0008fe9fd246417fa0e1f3c781850958528e2c6813e2998b0575",
+      "bench/agentbench/prior.py": "0d925eba3f826dd248b4ecf1d1bd06bf8d231582716bcc874ad66419e9780fe1",
+      "benchmarks/data/agentbench/w1/catalog/provenance.json": "d98d22d6458f7311f4ff45583a9293c3569aba11c88a6433a7d776af9c289763",
+      "benchmarks/data/agentbench/w1/catalog/sources.tsv": "10a3ab3e1c633c6fcc780b796b945fcb307b44fb63f5b1c9f66734df9c928c53",
+      "benchmarks/data/agentbench/w1/catalog/terms.txt": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+      "benchmarks/data/agentbench/w11/fosdem/early.jsonl": "89a88a85496e53e9d25d862d52184a93f64c1774639e3a95338d5f5a2c0faee2",
+      "benchmarks/data/agentbench/w11/fosdem/eligible-train.jsonl": "794c02f2bdf1a9b1e9d3547b1d286d589970fd6ea18ed641c1f7cdce40b072e7",
+      "benchmarks/data/agentbench/w11/fosdem/extra.jsonl": "6cb316de2ff54bacf579af0e8777bfbf680fea92b983b2737db1c58fd9ba39b8",
+      "benchmarks/data/agentbench/w2/prior/forms.jsonl": "110201fdc6494a7c06fc3e92245660302ca66207a65f932d7dcf5d05c862659b",
+      "benchmarks/data/agentbench/w2/prior/provenance.json": "5c3e35e5a96d319fb896e1d7d63aa90d59244e5812ca1a314dda49e34e475498",
+      "benchmarks/results/20261221-agentbench-w11-supply.json": "01cf0dc474905b875a4a73745428aea720ddcc24a292606fc51954f61dc79617"
+    },
+    "w1": {
+      "matched_notices": 97,
+      "pinned_files": 58,
+      "sources": 44
+    },
+    "w11": {
+      "audio_accessed": false,
+      "counts_from_historical_audit": {
+        "accepted_ms": 85145080,
+        "admitted": 11679,
+        "clips": 13143
+      },
+      "excluded": {
+        "anchor_disagreement": 315,
+        "held_text": 16,
+        "independent_disagreement": 1010,
+        "no_reading": 113,
+        "rate_or_length": 10
+      },
+      "external_model_tuple_sha256": {
+        "cohere-transcribe-2-nano": "63c7f2449e6fcb4264bcfb564ff16c4900835bb9fd72e4d6c64562f6d6e7f71c",
+        "parakeet-tdt-0.6b-v3": "c93bac9acdc7437c52c824beabdc63e1ace27eb97631ced0b3bed5fa6156e748"
+      },
+      "full_admission_index_verified": false,
+      "groups": {
+        "extra": {
+          "admitted": 9023,
+          "eligible": 10092,
+          "talks": 67
+        },
+        "pilot": {
+          "admitted": 2656,
+          "eligible": 3051,
+          "talks": 21
+        }
+      },
+      "pinned_prediction_archives": 6,
+      "raw_prediction_rows_analyzed": 0,
+      "reason": "The complete audit stores per-talk totals, not accepted row keys. Pilot and term lists were subsampled. The training archive includes rejected rows; re-running the overlap guard requires prohibited held text.",
+      "retained_admitted_ids": {
+        "intersection": 997,
+        "not_in_either": 5543,
+        "pilot_rotation": 2176,
+        "term_selection": 4957,
+        "union": 6136
+      },
+      "review_sha256_from_receipts": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b"
+    },
+    "w2": {
+      "counted": 27009,
+      "counted_bytes": 199397380,
+      "duplicate": 28,
+      "matched_notices": 92,
+      "oversize": 4,
+      "sources": 84,
+      "unlicensed": 56
+    },
+    "workers": 1
+  },
+  "freeze": {
+    "fixture_checks": {
+      "ambiguity_frequency_ordinary_and_personal_controls": true,
+      "definition_cases": 10,
+      "independent_count_checks": true,
+      "invalid_boundary_or_order_cases": 18,
+      "mixed_role_records": 8,
+      "rejection_cases": 5
+    },
+    "policy": {
+      "agreement": "Raw Cohere, raw Parakeet, stock Granite. Per-source, pairwise and triple counts: intersect by item, alias and role; repetitions by minimum multiplicity, not aligned words. Report both item counts and repeated occurrences. Consensus and captions never vote.",
+      "bound": "Number of qualifying dictionary entries bounds the number of pairable initialisms for this frozen construction, regardless of available speech.",
+      "definitions": "Use pinned W2 Markdown/RST/SGML parser segments with muted sections, bylines, et al., address and personal-role exclusions. Collapse whitespace; exactly N consecutive ASCII lower or title words (>=2 letters each) and an ASCII uppercase N-letter compact code, N=3..6; immediate parenthesis in either direction, matching every initial in order. Space/start before; only sentence punctuation and space/end after. No connectors skipped, stemming, guesses or plurals added.",
+      "eligibility": "Reject competing expansions before any frequency filter. W1 alphabetic membership excluding W1 ordinary headwords, both case insensitive. Require exact uppercase code in >=3 W2 documents (W11 threshold), same definition in >=2 unique W2 documents (W2 variant floor), and each component as lowercase in >=3 W2 documents to suppress names. Count a definition once per content-deduplicated document across both directions.",
+      "left_outer": "([{\"“",
+      "limits": "Machine text is not verified pronunciation. Agreement is selected for during original admission. CC BY / CC BY-SA discrepancy unresolved: internal only. No audio, models, learning, evaluation material, downloads or hints.",
+      "minimum_inclusive": {
+        "distinct_initialisms": 32,
+        "nonoverlapping_pairs": 128,
+        "talks": 12
+      },
+      "personal_segment_exclusion": "@|\\b(?:authors?|byline|contributors?|maintainers?|credits?|thanks|acknowledg(?:e)?ments?|copyright|contacts?|biography|speakers?|presenters?|professor|dr|mrs?|ms)\\b",
+      "primary": "11,679 already admitted training items only. No population estimate without the complete row-level admission index. No held guard reconstruction.",
+      "primary_support": "Both independent external teachers must attest the same code in the same role on each side. Strict requires only separate initials, compact only contiguous codes; either allows disagreement on rendering. Stock is diagnostic. Reject multiple-code items and mixed full/short items across either teacher; same-role repetition never creates another item.",
+      "reading": "NFC; whitespace tokens, ASCII alphabetic only, lowercase; permit only listed wrappers and sentence punctuation at outside edges. No internal punctuation, dotted forms, joined technical boundaries, word names for letters, number conversion or cross-clip matches. Full = exact entire expansion as contiguous words. Strict = maximal consecutive run of single-letter tokens. Compact = one contiguous token. Either combines both within each reading.",
+      "right_outer": ")]}\"”.,;:!?",
+      "secondary": "Only the independently pinned 4,957 term-selected fit IDs, including stock-only negatives. Descriptive only, neither a random sample nor a population rejection. No pilot union.",
+      "separation": "Same session, same code, different nonoverlapping intervals and recording digests. Both temporal orders allowed. Pair the kth chronological short item with kth chronological full item, no reuse. Verify by the sum of group-wise minima. A credited talk group does not identify a speaking person.",
+      "source": "Use W2 licensed deduplicated documentation prose and W1 nonordinary software catalogue membership only. No speech-side alias discovery. No exposure of programme hints, titles, people, VTT captions, consensus labels or term targets to matcher."
+    },
+    "preflight": {
+      "cpu_s": 0.091,
+      "wall_s": 0.1
+    },
+    "scripts_sha256": {
+      "namepairs_aliases.py": "61c9b517f0618c90660515ee7a85ad35de1e2490e59dc23910d8d86af99c7003",
+      "namepairs_counts.py": "ca249d031cd21f5b56cef42c95c9b6d06f536acdc605a811ac069c7cd64a9c18",
+      "namepairs_run.py": "20494df4b39a233230ff91fc68227691143a7cadb0f49adc641eb912c07d91c4",
+      "namepairs_sources.py": "7d5c212e659b6367556ecb625f3102a09cd726b3c87dc00f1d25f60ca1efdf28",
+      "namepairs_subset.py": "d5c024e9cd5379b8bb673ef53aa644dc735a4a78c58cecc7972dba83ab40e938"
+    },
+    "subset": {
+      "by_archive": {
+        "early": 1214,
+        "extra": 3743
+      },
+      "fit_input_and_training_role_verified": true,
+      "fit_receipt_sha256": "96848b86a8b7867adb282770f72b4ebe10ecc21edba566f2848569d1a76ee212",
+      "historical_credited_groups": 88,
+      "ms": 38394780,
+      "nonoverlapping_intervals": 4957,
+      "ordered_selected_prediction_archives": 6,
+      "recording_order_sha256": "63d642524766cb2f01ca6358c5fa14a57fcd294c698ec4179dab1540b39805a2",
+      "talks": 88,
+      "unique_ids_and_audio_hashes": 4957
+    },
+    "verified_sources_sha256": "c1179f71a8c6e8799aa2bfbfa3ae2fa3cb6237ea1535498f2d0ccc1487b7fa2c",
+    "workers": 1
+  },
+  "report": {
+    "agreement": {
+      "cohere": {
+        "compact": {
+          "distinct_item_initialisms": 71,
+          "distinct_items": 70,
+          "initialisms": 27,
+          "item_initialisms_repeated": 2,
+          "occurrences": 73,
+          "repeats_beyond_first_per_item_initialism": 2,
+          "talk_initialisms": 50,
+          "talks": 40
+        },
+        "either": {
+          "distinct_item_initialisms": 71,
+          "distinct_items": 70,
+          "initialisms": 27,
+          "item_initialisms_repeated": 2,
+          "occurrences": 73,
+          "repeats_beyond_first_per_item_initialism": 2,
+          "talk_initialisms": 50,
+          "talks": 40
+        },
+        "full": {
+          "distinct_item_initialisms": 5,
+          "distinct_items": 5,
+          "initialisms": 5,
+          "item_initialisms_repeated": 1,
+          "occurrences": 6,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 5,
+          "talks": 4
+        },
+        "strict": {
+          "distinct_item_initialisms": 0,
+          "distinct_items": 0,
+          "initialisms": 0,
+          "item_initialisms_repeated": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 0,
+          "talks": 0
+        }
+      },
+      "cohere+parakeet": {
+        "compact": {
+          "distinct_item_initialisms": 63,
+          "distinct_items": 63,
+          "initialisms": 25,
+          "item_initialisms_repeated": 2,
+          "occurrences": 65,
+          "repeats_beyond_first_per_item_initialism": 2,
+          "talk_initialisms": 46,
+          "talks": 39
+        },
+        "either": {
+          "distinct_item_initialisms": 67,
+          "distinct_items": 67,
+          "initialisms": 26,
+          "item_initialisms_repeated": 2,
+          "occurrences": 69,
+          "repeats_beyond_first_per_item_initialism": 2,
+          "talk_initialisms": 48,
+          "talks": 39
+        },
+        "full": {
+          "distinct_item_initialisms": 5,
+          "distinct_items": 5,
+          "initialisms": 5,
+          "item_initialisms_repeated": 1,
+          "occurrences": 6,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 5,
+          "talks": 4
+        },
+        "strict": {
+          "distinct_item_initialisms": 0,
+          "distinct_items": 0,
+          "initialisms": 0,
+          "item_initialisms_repeated": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 0,
+          "talks": 0
+        }
+      },
+      "cohere+parakeet+stock": {
+        "compact": {
+          "distinct_item_initialisms": 61,
+          "distinct_items": 61,
+          "initialisms": 24,
+          "item_initialisms_repeated": 1,
+          "occurrences": 62,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 44,
+          "talks": 38
+        },
+        "either": {
+          "distinct_item_initialisms": 65,
+          "distinct_items": 65,
+          "initialisms": 25,
+          "item_initialisms_repeated": 1,
+          "occurrences": 66,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 46,
+          "talks": 38
+        },
+        "full": {
+          "distinct_item_initialisms": 5,
+          "distinct_items": 5,
+          "initialisms": 5,
+          "item_initialisms_repeated": 1,
+          "occurrences": 6,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 5,
+          "talks": 4
+        },
+        "strict": {
+          "distinct_item_initialisms": 0,
+          "distinct_items": 0,
+          "initialisms": 0,
+          "item_initialisms_repeated": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 0,
+          "talks": 0
+        }
+      },
+      "cohere+stock": {
+        "compact": {
+          "distinct_item_initialisms": 67,
+          "distinct_items": 67,
+          "initialisms": 25,
+          "item_initialisms_repeated": 1,
+          "occurrences": 68,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 46,
+          "talks": 38
+        },
+        "either": {
+          "distinct_item_initialisms": 67,
+          "distinct_items": 67,
+          "initialisms": 25,
+          "item_initialisms_repeated": 1,
+          "occurrences": 68,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 46,
+          "talks": 38
+        },
+        "full": {
+          "distinct_item_initialisms": 5,
+          "distinct_items": 5,
+          "initialisms": 5,
+          "item_initialisms_repeated": 1,
+          "occurrences": 6,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 5,
+          "talks": 4
+        },
+        "strict": {
+          "distinct_item_initialisms": 0,
+          "distinct_items": 0,
+          "initialisms": 0,
+          "item_initialisms_repeated": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 0,
+          "talks": 0
+        }
+      },
+      "parakeet": {
+        "compact": {
+          "distinct_item_initialisms": 67,
+          "distinct_items": 67,
+          "initialisms": 27,
+          "item_initialisms_repeated": 4,
+          "occurrences": 71,
+          "repeats_beyond_first_per_item_initialism": 4,
+          "talk_initialisms": 49,
+          "talks": 41
+        },
+        "either": {
+          "distinct_item_initialisms": 71,
+          "distinct_items": 71,
+          "initialisms": 28,
+          "item_initialisms_repeated": 4,
+          "occurrences": 75,
+          "repeats_beyond_first_per_item_initialism": 4,
+          "talk_initialisms": 51,
+          "talks": 41
+        },
+        "full": {
+          "distinct_item_initialisms": 6,
+          "distinct_items": 6,
+          "initialisms": 6,
+          "item_initialisms_repeated": 1,
+          "occurrences": 7,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 6,
+          "talks": 5
+        },
+        "strict": {
+          "distinct_item_initialisms": 4,
+          "distinct_items": 4,
+          "initialisms": 3,
+          "item_initialisms_repeated": 0,
+          "occurrences": 4,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 4,
+          "talks": 4
+        }
+      },
+      "parakeet+stock": {
+        "compact": {
+          "distinct_item_initialisms": 62,
+          "distinct_items": 62,
+          "initialisms": 25,
+          "item_initialisms_repeated": 1,
+          "occurrences": 63,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 45,
+          "talks": 39
+        },
+        "either": {
+          "distinct_item_initialisms": 66,
+          "distinct_items": 66,
+          "initialisms": 26,
+          "item_initialisms_repeated": 1,
+          "occurrences": 67,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 47,
+          "talks": 39
+        },
+        "full": {
+          "distinct_item_initialisms": 5,
+          "distinct_items": 5,
+          "initialisms": 5,
+          "item_initialisms_repeated": 1,
+          "occurrences": 6,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 5,
+          "talks": 4
+        },
+        "strict": {
+          "distinct_item_initialisms": 0,
+          "distinct_items": 0,
+          "initialisms": 0,
+          "item_initialisms_repeated": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 0,
+          "talks": 0
+        }
+      },
+      "stock": {
+        "compact": {
+          "distinct_item_initialisms": 71,
+          "distinct_items": 71,
+          "initialisms": 27,
+          "item_initialisms_repeated": 1,
+          "occurrences": 72,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 49,
+          "talks": 40
+        },
+        "either": {
+          "distinct_item_initialisms": 71,
+          "distinct_items": 71,
+          "initialisms": 27,
+          "item_initialisms_repeated": 1,
+          "occurrences": 72,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 49,
+          "talks": 40
+        },
+        "full": {
+          "distinct_item_initialisms": 5,
+          "distinct_items": 5,
+          "initialisms": 5,
+          "item_initialisms_repeated": 1,
+          "occurrences": 6,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "talk_initialisms": 5,
+          "talks": 4
+        },
+        "strict": {
+          "distinct_item_initialisms": 0,
+          "distinct_items": 0,
+          "initialisms": 0,
+          "item_initialisms_repeated": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "talk_initialisms": 0,
+          "talks": 0
+        }
+      }
+    },
+    "aliases_sha256": "e2fd65eef57363377746261edd402404332318cbd2b4e6e0009f62cd05fdfedf",
+    "checked": {
+      "independent_scans_compared": 14871,
+      "item_and_repetition_tables_compared": 28,
+      "items": 4957,
+      "pair_capacities_compared": 3
+    },
+    "freeze_sha256": "b5c0a64377d90e7844af3900632fb72bd60a2a5200ac68a324f39a4ab452e2a1",
+    "frozen_dictionary_cannot_meet_type_gate": false,
+    "initialism_upper_bound": 82,
+    "investigation_authorized": false,
+    "measurement": {
+      "cpu_s": 0.302,
+      "wall_s": 0.302
+    },
+    "primary_population_counts": null,
+    "primary_population_status": "unassessable: no complete verified admission index",
+    "scope": "Descriptive only: 4,957 historical term-selected fit items. Not the 11,679 population.",
+    "sources_sha256": "c1179f71a8c6e8799aa2bfbfa3ae2fa3cb6237ea1535498f2d0ccc1487b7fa2c",
+    "total": {
+      "cpu_s": 7.489,
+      "wall_s": 8.638
+    },
+    "two_teacher_within_talk": {
+      "compact": {
+        "chronology": {},
+        "distinct_initialisms": 0,
+        "distinct_items_used": 0,
+        "eligible_full_items": 4,
+        "eligible_short_items": 61,
+        "initialisms_with_both_sides_only_in_different_talks": 1,
+        "nonoverlapping_pairs": 0,
+        "talk_initialisms": 0,
+        "talks": 0,
+        "vetoed_items": {
+          "mixed_full_and_short": 1,
+          "multiple_codes": 2,
+          "only_one_teacher": 6,
+          "other_rendering": 4
+        }
+      },
+      "either": {
+        "chronology": {},
+        "distinct_initialisms": 0,
+        "distinct_items_used": 0,
+        "eligible_full_items": 4,
+        "eligible_short_items": 65,
+        "initialisms_with_both_sides_only_in_different_talks": 1,
+        "nonoverlapping_pairs": 0,
+        "talk_initialisms": 0,
+        "talks": 0,
+        "vetoed_items": {
+          "mixed_full_and_short": 1,
+          "multiple_codes": 2,
+          "only_one_teacher": 6
+        }
+      },
+      "strict": {
+        "chronology": {},
+        "distinct_initialisms": 0,
+        "distinct_items_used": 0,
+        "eligible_full_items": 4,
+        "eligible_short_items": 0,
+        "initialisms_with_both_sides_only_in_different_talks": 0,
+        "nonoverlapping_pairs": 0,
+        "talk_initialisms": 0,
+        "talks": 0,
+        "vetoed_items": {
+          "mixed_full_and_short": 1,
+          "multiple_codes": 2,
+          "only_one_teacher": 1,
+          "other_rendering": 70
+        }
+      }
+    }
+  },
+  "dictionary": {
+    "definition_occurrences": {
+      "forward": 2237,
+      "reverse": 265
+    },
+    "distinct_code_expansions": 868,
+    "distinct_document_definition_direction": {
+      "forward": 1978,
+      "reverse": 242
+    },
+    "distinct_document_definitions": 2207,
+    "distinct_initialisms_before_exclusion": 734,
+    "elapsed": {
+      "cpu_s": 7.094,
+      "wall_s": 8.234
+    },
+    "first_disqualifier": {
+      "compact_below_three_documents": 33,
+      "component_below_three_lowercase_documents": 4,
+      "definition_below_two_documents": 39,
+      "multiple_expansions": 107,
+      "ordinary": 79,
+      "outside_w1": 390
+    },
+    "freeze_sha256": "b5c0a64377d90e7844af3900632fb72bd60a2a5200ac68a324f39a4ab452e2a1",
+    "independent_extraction_and_document_counts_match": true,
+    "lengths": {
+      "3": 67,
+      "4": 15
+    },
+    "retained_initialisms": 82,
+    "sorted_alias_map_sha256": "2e4f942243088cd61f961c274661da83e431592410f6431d7b44783d671f8fc6",
+    "verified_documents": 27009
+  },
+  "population_admission": {
+    "protocol": "Independent reconstruction of the complete FOSDEM admission mask using the existing immutable negative\nword-run index, NOT the text of any evaluation set. No guard reconstruction. The original source probe\nidentified the pilot and selected-term lists only. The older expansion already stored exactly the original\nW7 exclusion predicates as sorted hashes by word-run length. Present only TRAIN candidates to that filter.\nUse conference.label unchanged on previously approved training rows. Independently compare the reasons\nand original selected agreement, durations, corrected counts by talk, and all retained training identities.\nKeep only a position bitmap over the ordered approved training rows. Do not retain rejected label text.\n\nThe full admission list is a prerequisite: the alias measurement is separate and can only run after this\nindex is verified. For the full set keep the exact earlier frozen alias dictionary, both lexical scans,\nrole/duplication exclusions, independent pair capacities, and thresholds. No speaker hints, audio, scoring\nlabels, evaluation partitions, terms inferred from speech, or new qualification exposure. Counts are of\nmachine text from the earlier training release only, not verified support or pronunciation evidence.\n",
+    "script": "a2aae1d7fa7f4f969ee665218f55bbe3af9560b28cf826b51715fcc00ed5a2ed",
+    "earlier": "c6ee72a7717cc776f1e324bc2e5e5a1f2f6f7ad5a0a274a0015de3c28358b272",
+    "plan": "b5c0a64377d90e7844af3900632fb72bd60a2a5200ac68a324f39a4ab452e2a1",
+    "mask": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "manifest": "794c02f2bdf1a9b1e9d3547b1d286d589970fd6ea18ed641c1f7cdce40b072e7",
+    "ordinal": "sorted TRAIN id, unsigned byte per position",
+    "bitmap": "22dd4290c21a081b60c52d7e282afccb3571b51103485a7476524cba5ed67a64",
+    "counts": {
+      "pilot": {
+        "accepted": 2656,
+        "milliseconds": 19465720,
+        "excluded": {
+          "independent_disagreement": 275,
+          "no_reading": 36,
+          "anchor_disagreement": 77,
+          "held_text": 3,
+          "rate_or_length": 4
+        }
+      },
+      "extra": {
+        "accepted": 9023,
+        "milliseconds": 65679360,
+        "excluded": {
+          "independent_disagreement": 735,
+          "anchor_disagreement": 238,
+          "no_reading": 77,
+          "rate_or_length": 6,
+          "held_text": 13
+        }
+      }
+    },
+    "examined": {
+      "pilot": 3051,
+      "extra": 10092
+    },
+    "matched_talks": 88,
+    "retained_union": 6136,
+    "additional": 5543,
+    "verified": 11679,
+    "negative_fingerprints": {
+      "3": 34,
+      "4": 61,
+      "5": 62,
+      "6": 63,
+      "7": 79,
+      "8": 30108
+    },
+    "seconds": 6.480262625002069
+  },
+  "population": {
+    "agreement": {
+      "cohere": {
+        "full": {
+          "distinct_items": 8,
+          "distinct_item_initialisms": 8,
+          "occurrences": 9,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 6,
+          "talks": 5,
+          "talk_initialisms": 6
+        },
+        "strict": {
+          "distinct_items": 0,
+          "distinct_item_initialisms": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 0,
+          "talks": 0,
+          "talk_initialisms": 0
+        },
+        "compact": {
+          "distinct_items": 82,
+          "distinct_item_initialisms": 83,
+          "occurrences": 87,
+          "repeats_beyond_first_per_item_initialism": 4,
+          "item_initialisms_repeated": 4,
+          "initialisms": 29,
+          "talks": 42,
+          "talk_initialisms": 56
+        },
+        "either": {
+          "distinct_items": 82,
+          "distinct_item_initialisms": 83,
+          "occurrences": 87,
+          "repeats_beyond_first_per_item_initialism": 4,
+          "item_initialisms_repeated": 4,
+          "initialisms": 29,
+          "talks": 42,
+          "talk_initialisms": 56
+        }
+      },
+      "parakeet": {
+        "full": {
+          "distinct_items": 9,
+          "distinct_item_initialisms": 9,
+          "occurrences": 10,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 7,
+          "talks": 6,
+          "talk_initialisms": 7
+        },
+        "strict": {
+          "distinct_items": 4,
+          "distinct_item_initialisms": 4,
+          "occurrences": 4,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 3,
+          "talks": 4,
+          "talk_initialisms": 4
+        },
+        "compact": {
+          "distinct_items": 71,
+          "distinct_item_initialisms": 71,
+          "occurrences": 78,
+          "repeats_beyond_first_per_item_initialism": 7,
+          "item_initialisms_repeated": 6,
+          "initialisms": 27,
+          "talks": 41,
+          "talk_initialisms": 51
+        },
+        "either": {
+          "distinct_items": 75,
+          "distinct_item_initialisms": 75,
+          "occurrences": 82,
+          "repeats_beyond_first_per_item_initialism": 7,
+          "item_initialisms_repeated": 6,
+          "initialisms": 28,
+          "talks": 41,
+          "talk_initialisms": 53
+        }
+      },
+      "stock": {
+        "full": {
+          "distinct_items": 10,
+          "distinct_item_initialisms": 10,
+          "occurrences": 11,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 6,
+          "talks": 6,
+          "talk_initialisms": 7
+        },
+        "strict": {
+          "distinct_items": 0,
+          "distinct_item_initialisms": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 0,
+          "talks": 0,
+          "talk_initialisms": 0
+        },
+        "compact": {
+          "distinct_items": 79,
+          "distinct_item_initialisms": 79,
+          "occurrences": 80,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 29,
+          "talks": 42,
+          "talk_initialisms": 55
+        },
+        "either": {
+          "distinct_items": 79,
+          "distinct_item_initialisms": 79,
+          "occurrences": 80,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 29,
+          "talks": 42,
+          "talk_initialisms": 55
+        }
+      },
+      "cohere+parakeet": {
+        "full": {
+          "distinct_items": 8,
+          "distinct_item_initialisms": 8,
+          "occurrences": 9,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 6,
+          "talks": 5,
+          "talk_initialisms": 6
+        },
+        "strict": {
+          "distinct_items": 0,
+          "distinct_item_initialisms": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 0,
+          "talks": 0,
+          "talk_initialisms": 0
+        },
+        "compact": {
+          "distinct_items": 66,
+          "distinct_item_initialisms": 66,
+          "occurrences": 70,
+          "repeats_beyond_first_per_item_initialism": 4,
+          "item_initialisms_repeated": 4,
+          "initialisms": 25,
+          "talks": 39,
+          "talk_initialisms": 47
+        },
+        "either": {
+          "distinct_items": 70,
+          "distinct_item_initialisms": 70,
+          "occurrences": 74,
+          "repeats_beyond_first_per_item_initialism": 4,
+          "item_initialisms_repeated": 4,
+          "initialisms": 26,
+          "talks": 39,
+          "talk_initialisms": 49
+        }
+      },
+      "cohere+stock": {
+        "full": {
+          "distinct_items": 8,
+          "distinct_item_initialisms": 8,
+          "occurrences": 9,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 6,
+          "talks": 5,
+          "talk_initialisms": 6
+        },
+        "strict": {
+          "distinct_items": 0,
+          "distinct_item_initialisms": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 0,
+          "talks": 0,
+          "talk_initialisms": 0
+        },
+        "compact": {
+          "distinct_items": 74,
+          "distinct_item_initialisms": 74,
+          "occurrences": 75,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 27,
+          "talks": 40,
+          "talk_initialisms": 51
+        },
+        "either": {
+          "distinct_items": 74,
+          "distinct_item_initialisms": 74,
+          "occurrences": 75,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 27,
+          "talks": 40,
+          "talk_initialisms": 51
+        }
+      },
+      "parakeet+stock": {
+        "full": {
+          "distinct_items": 8,
+          "distinct_item_initialisms": 8,
+          "occurrences": 9,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 6,
+          "talks": 5,
+          "talk_initialisms": 6
+        },
+        "strict": {
+          "distinct_items": 0,
+          "distinct_item_initialisms": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 0,
+          "talks": 0,
+          "talk_initialisms": 0
+        },
+        "compact": {
+          "distinct_items": 63,
+          "distinct_item_initialisms": 63,
+          "occurrences": 64,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 25,
+          "talks": 39,
+          "talk_initialisms": 46
+        },
+        "either": {
+          "distinct_items": 67,
+          "distinct_item_initialisms": 67,
+          "occurrences": 68,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 26,
+          "talks": 39,
+          "talk_initialisms": 48
+        }
+      },
+      "cohere+parakeet+stock": {
+        "full": {
+          "distinct_items": 8,
+          "distinct_item_initialisms": 8,
+          "occurrences": 9,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 6,
+          "talks": 5,
+          "talk_initialisms": 6
+        },
+        "strict": {
+          "distinct_items": 0,
+          "distinct_item_initialisms": 0,
+          "occurrences": 0,
+          "repeats_beyond_first_per_item_initialism": 0,
+          "item_initialisms_repeated": 0,
+          "initialisms": 0,
+          "talks": 0,
+          "talk_initialisms": 0
+        },
+        "compact": {
+          "distinct_items": 61,
+          "distinct_item_initialisms": 61,
+          "occurrences": 62,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 24,
+          "talks": 38,
+          "talk_initialisms": 44
+        },
+        "either": {
+          "distinct_items": 65,
+          "distinct_item_initialisms": 65,
+          "occurrences": 66,
+          "repeats_beyond_first_per_item_initialism": 1,
+          "item_initialisms_repeated": 1,
+          "initialisms": 25,
+          "talks": 38,
+          "talk_initialisms": 46
+        }
+      }
+    },
+    "two_teacher_within_talk": {
+      "strict": {
+        "nonoverlapping_pairs": 0,
+        "distinct_items_used": 0,
+        "talk_initialisms": 0,
+        "talks": 0,
+        "distinct_initialisms": 0,
+        "chronology": {},
+        "eligible_short_items": 0,
+        "eligible_full_items": 7,
+        "initialisms_with_both_sides_only_in_different_talks": 0,
+        "vetoed_items": {
+          "other_rendering": 81,
+          "multiple_codes": 3,
+          "only_one_teacher": 1,
+          "mixed_full_and_short": 1
+        }
+      },
+      "compact": {
+        "nonoverlapping_pairs": 0,
+        "distinct_items_used": 0,
+        "talk_initialisms": 0,
+        "talks": 0,
+        "distinct_initialisms": 0,
+        "chronology": {},
+        "eligible_short_items": 64,
+        "eligible_full_items": 7,
+        "initialisms_with_both_sides_only_in_different_talks": 2,
+        "vetoed_items": {
+          "only_one_teacher": 14,
+          "other_rendering": 4,
+          "multiple_codes": 3,
+          "mixed_full_and_short": 1
+        }
+      },
+      "either": {
+        "nonoverlapping_pairs": 0,
+        "distinct_items_used": 0,
+        "talk_initialisms": 0,
+        "talks": 0,
+        "distinct_initialisms": 0,
+        "chronology": {},
+        "eligible_short_items": 68,
+        "eligible_full_items": 7,
+        "initialisms_with_both_sides_only_in_different_talks": 2,
+        "vetoed_items": {
+          "only_one_teacher": 14,
+          "multiple_codes": 3,
+          "mixed_full_and_short": 1
+        }
+      }
+    },
+    "checked": {
+      "items": 11679,
+      "independent_scans_compared": 35037,
+      "item_and_repetition_tables_compared": 28,
+      "pair_capacities_compared": 3
+    },
+    "script": "975e034c2c4078c1bb4c073e32fcdecd35707cd5e0c6054221cf06315d458e69",
+    "admission": "5d291a4c4efb814f5a3744d86be4acb7f18d6b5ba324840a34c32c05d1439141",
+    "dictionary": "2e4f942243088cd61f961c274661da83e431592410f6431d7b44783d671f8fc6",
+    "minimum": {
+      "distinct_initialisms": 32,
+      "nonoverlapping_pairs": 128,
+      "talks": 12
+    },
+    "checks": {
+      "strict": {
+        "distinct_initialisms": false,
+        "nonoverlapping_pairs": false,
+        "talks": false
+      },
+      "compact": {
+        "distinct_initialisms": false,
+        "nonoverlapping_pairs": false,
+        "talks": false
+      },
+      "either": {
+        "distinct_initialisms": false,
+        "nonoverlapping_pairs": false,
+        "talks": false
+      }
+    },
+    "passed": false,
+    "seconds": 9.146572666999418
+  },
+  "scope": "Training-side machine text from FOSDEM only. Internal research under the existing conference rights review. Retain all notices. No new audio, model invocation or change to the recording inventory. No evaluation speech or reference informed dictionary extraction, admission replay or pairing. A preliminary file inventory inspected the first row schema of a 1,563-item evaluation output and rejected that file; no prediction or score from it entered the experiment. No sealed data was accessed.",
+  "reconciliation": "The original source preflight and subset report describe only the initially available 4,957 term rows. Their statements about missing identities were superseded by the full population replay. The existing expansion mask already holds one-way fingerprints for every excluded word run. Its use exactly recovered the 11,679 admissions without regenerating the guard, reading evaluation text or exporting training transcripts. The first dictionary rebuild stopped on the filename of public programming-language documentation about sealed classes. Only the pinned W2 documentation subtree was allowed to provide Markdown under that name. All speech restrictions remained in effect. The original bitmap and admission script were retained.",
+  "decision": "The same 82 unambiguous definitions were recovered from 27,009 distinct public software documents. Across all 11,679 admitted training clips, seven eligible full-name items and 68 short-form items did not yield a single disjoint pair for the same code in one talk. This falls short of 128 pairs in 12 talks for 32 initialisms. The mechanical agreement test is not evidence of human pronunciation. Reject training on this pairing rule."
+}
