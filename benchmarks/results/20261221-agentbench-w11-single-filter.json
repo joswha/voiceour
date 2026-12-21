@@ -1,0 +1,846 @@
+{
+  "source": {
+    "archive": "https://github.com/Rikorose/DeepFilterNet/blob/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b/models/DeepFilterNet3_onnx.tar.gz",
+    "credit": "DeepFilterNet, Copyright (c) 2021 Hendrik Schröter. MIT option. See LICENSE-MIT and README.md.\nH. Schröter, T. Rosenkranz, A. N. Escalante-B. and A. Maier. DeepFilterNet: Perceptually Motivated Real-Time Speech Enhancement. Interspeech 2023. https://arxiv.org/abs/2305.08227\nOriginal unmodified DeepFilterNet3 export, https://github.com/Rikorose/DeepFilterNet/tree/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b/models; local signal processing experiments only.\n",
+    "files": {
+      "LICENSE": {
+        "blob": "09250ca89f273c2eae410e7e7756c9ff7589ca02",
+        "sha256": "f7ef673bf046d823dcd775bdd0768432bd8855f81d0e5e1290a0a48c42e2dca3",
+        "size": 495
+      },
+      "LICENSE-APACHE": {
+        "blob": "9bc871371b0ccae4563f0353dd6024db299b80e0",
+        "sha256": "1eaee808c5fb6b4e895ba30425285a5cdc5dd25bba2cd230f264c2200c331aec",
+        "size": 10837
+      },
+      "LICENSE-MIT": {
+        "blob": "16974dce46da311c7fd8d30f04362ca0ad03a8ca",
+        "sha256": "24e6bb09c928af8d8e56268082f87413247ce36b39dd5d33add2f9893968065e",
+        "size": 1083
+      },
+      "README.md": {
+        "blob": "ebbeefba153ea0636b8484b1bd37e989514ca72f",
+        "sha256": "f69b5cf0b747a0b805655a17275039455c1f041011a12ae6aa8126b11dcb80d0",
+        "size": 13050
+      },
+      "models/DeepFilterNet3_onnx.tar.gz": {
+        "blob": "1c4f4ffe1015fbb4541433cf291234ca32338871",
+        "sha256": "c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616",
+        "size": 7983136
+      }
+    },
+    "listing": "bac83f2b7499b6c6040d0a3bfc60ca2515ab0550dae91f004aafb3aed3736885",
+    "members": {
+      "config.ini": {
+        "sha256": "415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290",
+        "size": 2067
+      },
+      "df_dec.onnx": {
+        "sha256": "23114ce3b0f6464b763ee62f7bb8aab6b2a129a21eabd5bcfe59413db05f278a",
+        "size": 3340803
+      },
+      "enc.onnx": {
+        "sha256": "7c5399d3da8a50ebef1c1a0ae421b33376aa5e45d0e92df16da7e83c9c131916",
+        "size": 1954042
+      },
+      "erb_dec.onnx": {
+        "sha256": "ab669a1d10afe20911728b33053a452071042317a90581092b325da7b2f9d895",
+        "size": 3292397
+      }
+    },
+    "method": "DeepFilterNet3 single-input noise-suppression study. Use the repository's original ONNX export\nand MIT option. This is not a recognizer or a training source. Only obtain the three network graphs,\nconfiguration, licences and reference documentation. No release binary, executable model source,\ntraining material, audio samples, benchmark transcript, hosted service, telemetry or credentials.\nUse official DeepFilterLib and CPU ONNX Runtime as isolated dependencies. Verify every original Git\nblob before inspecting graph shapes. This does not establish training-data disjointness. Keep all\nlicences and credit with the archive. No product, host configuration, microphone or playback changes.\n",
+    "notice": "088debf2b762fe144c14374a306d83cf22b2337649d367c93495d56cb75bca0e",
+    "reference_implementation": {
+      "DeepFilterNet/df/deepfilternet3.py": "280fd3ec62eb83c93d38b75e213415e3e85d4a3e",
+      "DeepFilterNet/df/enhance.py": "43a7c6285d10c0b8e71bb4f76f30261aab0a63fd",
+      "DeepFilterNet/df/multiframe.py": "9036995dd51041cb3461f03f6f6b8e1d747e7247",
+      "DeepFilterNet/df/scripts/export.py": "ea5afd75234d3ab23d96973db5e986a9e2e143b2",
+      "DeepFilterNet/df/utils.py": "cea7a9b3efa27323ded27523165d2e92a11a624b",
+      "libDF/src/lib.rs": "7ab568856b00dff25c11d2e4f72b0edd82343206",
+      "pyDF/src/lib.rs": "5cee2880d0e1ef8a5a8327e2c59857b6f07d5d3d"
+    },
+    "script": "2ebd47a67142acff70da76eb553f696f8989572258ad8ea8a9673daaae9ae3c8",
+    "source": "https://github.com/Rikorose/DeepFilterNet/tree/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b",
+    "wrapper": "3aa5a8fa36a73fedebe9ef499aa0058a37dd917ae23c3121041b476ba7d5e1dd"
+  },
+  "verified": {
+    "graphs": {
+      "df_dec.onnx": {
+        "inputs": {
+          "c0": [
+            1,
+            64,
+            "S",
+            96
+          ],
+          "emb": [
+            1,
+            "S",
+            512
+          ]
+        },
+        "ops": {
+          "Add": 3,
+          "Cast": 1,
+          "Concat": 9,
+          "Constant": 42,
+          "ConstantOfShape": 2,
+          "Conv": 2,
+          "Einsum": 3,
+          "GRU": 2,
+          "Gather": 5,
+          "MatMul": 1,
+          "Pad": 1,
+          "Relu": 2,
+          "Reshape": 9,
+          "Shape": 8,
+          "Sigmoid": 1,
+          "Slice": 6,
+          "Squeeze": 2,
+          "Tanh": 1,
+          "Transpose": 4,
+          "Unsqueeze": 9
+        },
+        "outputs": {
+          "235": [
+            "Sigmoid235_dim_0",
+            "Sigmoid235_dim_1",
+            1
+          ],
+          "coefs": [
+            "Addcoefs_dim_0",
+            "S",
+            "Addcoefs_dim_2",
+            10
+          ]
+        },
+        "tensors": 14,
+        "values": {
+          "float32": 831407
+        }
+      },
+      "enc.onnx": {
+        "inputs": {
+          "feat_erb": [
+            1,
+            1,
+            "S",
+            32
+          ],
+          "feat_spec": [
+            1,
+            2,
+            "S",
+            96
+          ]
+        },
+        "ops": {
+          "Add": 3,
+          "Cast": 2,
+          "Concat": 11,
+          "Constant": 58,
+          "ConstantOfShape": 3,
+          "Conv": 11,
+          "Einsum": 3,
+          "GRU": 1,
+          "Gather": 7,
+          "MatMul": 1,
+          "Mul": 1,
+          "Pad": 2,
+          "Relu": 9,
+          "Reshape": 12,
+          "Shape": 9,
+          "Sigmoid": 1,
+          "Slice": 7,
+          "Squeeze": 1,
+          "Transpose": 6,
+          "Unsqueeze": 7
+        },
+        "outputs": {
+          "c0": [
+            "Reluc0_dim_0",
+            64,
+            "S",
+            "Relue0_dim_3"
+          ],
+          "e0": [
+            "Relue0_dim_0",
+            64,
+            "S",
+            "Relue0_dim_3"
+          ],
+          "e1": [
+            "Relue1_dim_0",
+            64,
+            "S",
+            "Relue0_dim_3"
+          ],
+          "e2": [
+            "Relue2_dim_0",
+            64,
+            "S",
+            "Relue0_dim_3"
+          ],
+          "e3": [
+            "Relue3_dim_0",
+            64,
+            "S",
+            "Relue0_dim_3"
+          ],
+          "emb": [
+            "Reluemb_dim_0",
+            "S",
+            "Reluemb_dim_2"
+          ],
+          "lsnr": [
+            "Addlsnr_dim_0",
+            "S",
+            1
+          ]
+        },
+        "tensors": 22,
+        "values": {
+          "float32": 88833
+        }
+      },
+      "erb_dec.onnx": {
+        "inputs": {
+          "e0": [
+            1,
+            64,
+            "S",
+            32
+          ],
+          "e1": [
+            1,
+            64,
+            "S",
+            16
+          ],
+          "e2": [
+            1,
+            64,
+            "S",
+            8
+          ],
+          "e3": [
+            1,
+            64,
+            "S",
+            8
+          ],
+          "emb": [
+            1,
+            "S",
+            512
+          ]
+        },
+        "ops": {
+          "Add": 4,
+          "Concat": 6,
+          "Constant": 35,
+          "ConstantOfShape": 1,
+          "Conv": 9,
+          "ConvTranspose": 2,
+          "Einsum": 2,
+          "GRU": 2,
+          "Gather": 8,
+          "Relu": 9,
+          "Reshape": 5,
+          "Shape": 6,
+          "Sigmoid": 1,
+          "Slice": 4,
+          "Squeeze": 2,
+          "Transpose": 3,
+          "Unsqueeze": 8
+        },
+        "outputs": {
+          "m": [
+            "Sigmoidm_dim_0",
+            1,
+            "S",
+            "Sigmoidm_dim_3"
+          ]
+        },
+        "tensors": 21,
+        "values": {
+          "float32": 30145
+        }
+      }
+    },
+    "libdf": "d59f8e4f79f04c1ec262b92d3383c740226b4ef662562c18955a4864fbb5ffd9",
+    "receipt": "12fb5402df57e04bae326425b452b91b8375ee2919a92e7c0afa4a2f9004562b",
+    "versions": {
+      "deepfilterlib": "0.5.6",
+      "numpy": "1.26.4",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.20.1",
+      "scipy": "1.14.1"
+    }
+  },
+  "plan": {
+    "arms": [
+      "stock",
+      "round",
+      "full",
+      "half"
+    ],
+    "baseline": {
+      "headset": {
+        "features": "878c8ad4a5beadef7813a539b7d5017fcfb1fc25aba4951eefdf65641cb2e57d",
+        "input": "61942bc5441d0bf1a5a940270a6e1a2a147c76c794542b7cb45747801be5f904",
+        "original": "1a99321184068b5e923ea67e29e4408d4df748860218e84cb4171ba5357d2410",
+        "previous": "84b6e27ada4ebb7918bc8c672898e8c776b150289a767ed0f888a65f50928b9f",
+        "tokens": "65866eb458e638f147c1785d71e14730843ace3069bcd1123fce4dfa69dd490c"
+      },
+      "room": {
+        "features": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b",
+        "input": "b0eebd445256acc01418de13731a9352b26860d08756c935dde5c9255d2ec5a8",
+        "original": "423db08b5da4d09e611b4f7c8e6bcc4b20ab85db56179a059f88fbe020839cc4",
+        "previous": "177d88bdd8b10e36f29417566fe0330c9a3a87525b4b295f75a47f99639738bd",
+        "tokens": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab"
+      }
+    },
+    "full": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "inputs": {
+      "audit": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "baseline": "f73660521b572f44541c6c7b7a0f52bcacb0271f4d0918fdf8f88b96105b29e5",
+      "far": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+      "index": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+      "timing": "0f1ab0414b64fe146ed53f56614af63ef395bbfac485af8e8979f15cc5f812b2"
+    },
+    "method": "W11 separate observation-addition diagnostic. Use the original dual-licensed (MIT option)\nDeepFilterNet3 CPU ONNX graphs, Schröter et al., Interspeech 2023 https://arxiv.org/abs/2305.08227 .\nObservation addition motivation: Cui et al. https://arxiv.org/abs/2501.02452 . Not their learned\nbridge. Unlike the failed microphone-rank predictions, change the complex spectrum in a front end\ntrained independently of this study. No adaptation, SNR gate, model update, private dictation, new\nspeech, internet inference, label, reference, channel role, duration selector or multi-mic inputs.\nCheck the 1768 earlier AMI pairs, 3536 signals total. Treat provider differences as discrepancies,\nnot verified human WER. Run each microphone alone with independent state per recording. Do not mix\nchannels. Require the previous full stock feature, token and raw-text checksums before interpreting.\n\nInput 16 kHz PCM16 divided by 32768. Polyphase 3:1 interpolation and decimation with a 61-tap\nKaiser-5 window at normalized cutoff 1/3 and zero extension. Use the official 480-sample hop and\n960-sample Vorbis window at 48 kHz, reset for each observation, 960 terminal zeros before framing,\n480 leading samples removed after overlap-add, exactly the input sample count. Normalize 32 ERB and\n96 complex bands, coefficient .99. Move both feature arrays two frames earlier, fill zeros, then call\nthe published encoder and both decoders, no SNR bypass or postfilter. Five complex taps at offsets\n-2..2 at low frequencies and the ERB gain in higher bins. Preserve floating-point results. Stock =\noriginal with no change. Round = sampling conversion alone. Full = filtered then decimated. Fixed\nprimary Half = arithmetic mean of Round and Full before Granite. Same greedy stock float checkpoint,\norder, batching and feature extraction for every arm. Store only Round and Full for the paired runs.\n\nRequire identity reconstruction, endpoints, silence, partial frames, reset, polyphase alignment, tap\norder, graph outputs with and without runtime optimizations, separate complex arithmetic and independent\nreal-valued double-frame analysis and synthesis on deterministic fixtures before admitting any speech.\nStop on a nonfinite value, sample discrepancy, bypass max error >2e-6, resampling, analysis, filtering\nor synthesis max error >2e-6, normalized feature max error >.0005 or scaled graph difference >.0005.\nRepeat both signal passes byte for byte before recognition. Verify distributed values on real signals.\nCPU filtering is never a latency comparison. No general evaluation unless the fixed Half reduces room\nedits by >=5% versus Stock AND Round, improves >=4 of 6 meetings, preserves or improves complete room\nreadings, beats Full on room edits, and adds <=.10 percentage point on headset versus Stock. Require\nboth paired controls to reproduce 2282 room and 1380 headset edits exactly. Report all 46656 meeting\nresamples with replacement as sensitivity, not independent speaker uncertainty. No tuning to channels,\ntraining, new general draw, sealed data, technical holdouts or product claim.\n",
+    "old": "6454028e30bc02f2bde89e05fadf8eb8c9ccab0784d465d9c06d799944d15e10",
+    "primary": "half",
+    "release": "aa5f85de75f2fdd8ef9bc5ba42021b6d1ebb7dc91bbef10a4f04b8ea9f177437",
+    "roles": [
+      "room",
+      "headset"
+    ],
+    "scripts": {
+      "dff-check.sh": "78baf8b11b1522aa0dfeba6a454be8ce34c9b6e641614bbbe862bc41602cbbf0",
+      "dff-read.sh": "9fa474f7bbe9965421ba11ea19053d2e544209d4ee30e255ec288399ce5fb66f",
+      "dff-source.sh": "3aa5a8fa36a73fedebe9ef499aa0058a37dd917ae23c3121041b476ba7d5e1dd",
+      "dff_filter.py": "3663076f4a4249d610a98c3868dc6e2dd96a42587a0dcd92adca6179de1ad927",
+      "dff_measure.py": "46b45178a3b7fb33b7ac22956c083cbb97ac3ccfeb77b88350820f50aaa78746",
+      "dff_plan.py": "0e28dacd4986e092e0aed7b439a3a2ace0b180ef1b9ff8396612652f611bfc2a",
+      "dff_read.py": "70ab88571c90793683b328be0075b6e46b76468202bca019736e7313581d18d0",
+      "dff_source.py": "2ebd47a67142acff70da76eb553f696f8989572258ad8ea8a9673daaae9ae3c8",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    }
+  },
+  "proof": {
+    "counts": {
+      "endpoints": 20,
+      "examples": 50,
+      "impulses": 90,
+      "resets": 50,
+      "samples": 287395,
+      "silent": 10
+    },
+    "errors": {
+      "bypass": 5.960464477539063e-08,
+      "complex": 1.8181101107215955e-09,
+      "down": 1.3244723054417484e-08,
+      "erb": 4.8498239188232706e-06,
+      "graph": 2.8490956538007595e-05,
+      "round": 7.540595703403596e-09,
+      "spectrum": 4.338412587141676e-09,
+      "synthesis": 2.5394158192915128e-08,
+      "unit": 2.1983509110248918e-07,
+      "up": 9.711912607457407e-09
+    },
+    "method": "One observation per call. The numerical path follows DeepFilterNet3 (Hendrik Schröter et al.,\nMIT, see filter-net/NOTICE and release/LICENSE-MIT): reset, 48 kHz front end, two-frame feature\nlookahead, five ordered taps before 4.8 kHz, ERB gains above, compensated inverse transform. Never\nsupply role or timing information to a filter. The independent computation uses direct convolution,\nexplicit windowing and overlap-add, complex128 multiply-accumulate and separately normalized bands.\n",
+    "outputs": "53187923a5360022e6d63e20941323c8b1910259f5bd7169e2fc40d1affd833b",
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "script": "3663076f4a4249d610a98c3868dc6e2dd96a42587a0dcd92adca6179de1ad927",
+    "taps": "87e24ac4398ef37ca88af94bd542ad3a6b16f7913ea5b745818cc26d0c77c756",
+    "widths": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      5,
+      5,
+      7,
+      7,
+      8,
+      10,
+      12,
+      13,
+      15,
+      18,
+      20,
+      24,
+      28,
+      31,
+      37,
+      42,
+      50,
+      56,
+      67
+    ],
+    "window": "dd84cf538445563e417963f15f6dde83ff3aa35da5a74d769847853b0196e7f6"
+  },
+  "room-filter": {
+    "counts": {
+      "bytes": 1204744920,
+      "checks": 32,
+      "full_outside": 0,
+      "round_outside": 1,
+      "rows": 1768,
+      "samples": 150593115
+    },
+    "errors": {
+      "bypass": 1.043081283569336e-07,
+      "complex": 3.2426645040471477e-09,
+      "down": 4.1926813687531705e-08,
+      "erb": 7.154009378496085e-06,
+      "graph": 4.3599291529972106e-05,
+      "round": 1.4901019973478924e-08,
+      "spectrum": 5.992136157872507e-09,
+      "synthesis": 5.765613042552076e-08,
+      "unit": 3.401752778797803e-07,
+      "up": 1.4891354149781932e-08
+    },
+    "file": "7742f56f1192e631f97af245d01e1fb520fb4f9e757b24d229f4eef3ba21f4eb",
+    "largest": {
+      "full": 0.6474034190177917,
+      "round": 1.0011006593704224
+    },
+    "method": "One observation per call. The numerical path follows DeepFilterNet3 (Hendrik Schröter et al.,\nMIT, see filter-net/NOTICE and release/LICENSE-MIT): reset, 48 kHz front end, two-frame feature\nlookahead, five ordered taps before 4.8 kHz, ERB gains above, compensated inverse transform. Never\nsupply role or timing information to a filter. The independent computation uses direct convolution,\nexplicit windowing and overlap-add, complex128 multiply-accumulate and separately normalized bands.\n",
+    "pcm": [
+      "7304d875cd82704eac28f212e32c9495150b1b88bd2254c42aef9fd5492fef45",
+      "c3f465987f6b821b7dc8e1d584b2197b768bd8aa99b5bf869a9a43936639e849",
+      "b601ae4134ce276811a13998c41f816237fbfbcecdd07683a7d4a1459bd709e4"
+    ],
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "proof": "3199d5510ba0c8e7a90afc789b1d1bb59ba4c26f6d67d60e434514d7a7d5a5e9",
+    "role": "room"
+  },
+  "headset-filter": {
+    "counts": {
+      "bytes": 1204744920,
+      "checks": 32,
+      "full_outside": 9057,
+      "round_outside": 44060,
+      "rows": 1768,
+      "samples": 150593115
+    },
+    "errors": {
+      "bypass": 2.980232238769531e-07,
+      "complex": 1.812084540757815e-08,
+      "down": 1.4259996949927967e-07,
+      "erb": 6.402063683452752e-06,
+      "graph": 3.0626761144958436e-05,
+      "round": 5.936749802870622e-08,
+      "spectrum": 2.4142359574370127e-08,
+      "synthesis": 2.1093285618167812e-07,
+      "unit": 8.82930008072434e-07,
+      "up": 5.802885483241482e-08
+    },
+    "file": "290b44d4c4425c2b4de53bd66c87cd5799b3f329cf29ef0d507006c56709d7df",
+    "largest": {
+      "full": 1.1911265850067139,
+      "round": 1.0436646938323975
+    },
+    "method": "One observation per call. The numerical path follows DeepFilterNet3 (Hendrik Schröter et al.,\nMIT, see filter-net/NOTICE and release/LICENSE-MIT): reset, 48 kHz front end, two-frame feature\nlookahead, five ordered taps before 4.8 kHz, ERB gains above, compensated inverse transform. Never\nsupply role or timing information to a filter. The independent computation uses direct convolution,\nexplicit windowing and overlap-add, complex128 multiply-accumulate and separately normalized bands.\n",
+    "pcm": [
+      "422299510372f26a596dabc889c094b7462a165b5a72e19f0ca8dc272de38be1",
+      "294c2043aeda3d3cedf6b1e5ba3f6e8a3daca689ab4dda4b567db8116e7729af",
+      "82312e1c20c50c369d7b1f17788dbfe41f8d755399b1924ec8b734849951e1c2"
+    ],
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "proof": "3199d5510ba0c8e7a90afc789b1d1bb59ba4c26f6d67d60e434514d7a7d5a5e9",
+    "role": "headset"
+  },
+  "room": {
+    "batches": 177,
+    "counts": {
+      "frames": 468376,
+      "readings": 7072,
+      "rows": 1768,
+      "samples": 150593115,
+      "tokens": 133444
+    },
+    "features": {
+      "full": "ebbbe039f9918695575912637e0aff23269dd1ab507087f88cd53570bfbcf149",
+      "half": "d5241a20e4addabedf253149b754d552d1b6c79832ff2942d2942572ad67c27b",
+      "round": "dceae7434d93ad3bab9359f0363cd4dec8678bd10a511cbd1616701781c8ab70",
+      "stock": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b"
+    },
+    "filtered": "b6e57b25abe1e9f32da10cc784a2b5c4ad9d04b203794f93053dc4205a842ae0",
+    "method": "One stock recognizer, running one microphone at a time after the independent CPU filtering pass.\nCheck every PCM slice, all original features and all original greedy tokens before emitting choices.\nNo paired waveforms or labels in the recognizer. Use unchanged top-one scoring on full precision logits.\n",
+    "order": [
+      "stock",
+      "round",
+      "full",
+      "half"
+    ],
+    "output": "5fa127c924e3ea11042e0ecc869229170862faa81d5cde304732dfad64e2bf0f",
+    "peak_bytes": 2486132736,
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "proof": "3199d5510ba0c8e7a90afc789b1d1bb59ba4c26f6d67d60e434514d7a7d5a5e9",
+    "role": "room",
+    "script": "70ab88571c90793683b328be0075b6e46b76468202bca019736e7313581d18d0",
+    "tokens": {
+      "full": "21486196b17aafe17544a831096e05c858f197918f9713b9c2c2b8ae2b984f7f",
+      "half": "df35d8d93dd306d399b6181acd5ed0f188d083de8a67a680de2b718c871a2b2a",
+      "round": "03ad71a954853ebe136e1c02aa350f4d7ec7425ad383c28176570355be844de3",
+      "stock": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab"
+    }
+  },
+  "headset": {
+    "batches": 177,
+    "counts": {
+      "frames": 468376,
+      "readings": 7072,
+      "rows": 1768,
+      "samples": 150593115,
+      "tokens": 138936
+    },
+    "features": {
+      "full": "33fd0ee8e83e8131bf34e91ec27d86c90e6ff225b5f03a4bcb31b7970c61c483",
+      "half": "c3e8b0aa7e1d3f5d1c97f893fecee5d5128adbbdfc4be870713a5593ca069db8",
+      "round": "daf18bda920551fd70cff985c572e7b5b905144723fff044672404ff61805c7e",
+      "stock": "878c8ad4a5beadef7813a539b7d5017fcfb1fc25aba4951eefdf65641cb2e57d"
+    },
+    "filtered": "7464aa3afa3409bea3b7147dcc1dbe936fb6eba77cc22931fccaed1e78063871",
+    "method": "One stock recognizer, running one microphone at a time after the independent CPU filtering pass.\nCheck every PCM slice, all original features and all original greedy tokens before emitting choices.\nNo paired waveforms or labels in the recognizer. Use unchanged top-one scoring on full precision logits.\n",
+    "order": [
+      "stock",
+      "round",
+      "full",
+      "half"
+    ],
+    "output": "50cd0c5845cd0a2c173b9bbe4aa13f449f86ac722f18a0cfb61487f8a32827f0",
+    "peak_bytes": 2486132736,
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "proof": "3199d5510ba0c8e7a90afc789b1d1bb59ba4c26f6d67d60e434514d7a7d5a5e9",
+    "role": "headset",
+    "script": "70ab88571c90793683b328be0075b6e46b76468202bca019736e7313581d18d0",
+    "tokens": {
+      "full": "d9d05e37589e081a13b46b5b5db8032fcb461dee4b969d146b5f71c90a95bf31",
+      "half": "82d3938cce1eafa7f2f43b432925ef141cf8f7951dea51a246f6dc95afe8098b",
+      "round": "1e2bc921bb4293469f121cb36c74bb061330e85e11f0f7aac9e11b57be015fc7",
+      "stock": "65866eb458e638f147c1785d71e14730843ace3069bcd1123fce4dfa69dd490c"
+    }
+  },
+  "report": {
+    "advance": false,
+    "checks": {
+      "headset": "2743a49db88ac2e1e493ffc3d6c78eea2fad68cf659baa7badea51b2f81f1433",
+      "room": "e009d4bfb83b783ff07d734772b470ac39ff9ee259873c22bd7369a4d6f8c8c7"
+    },
+    "components": 1,
+    "controls": 3536,
+    "headset": "e6dfbbdd8a31984e1b6f8d640b8181769be3237462574822d97b50fae02fac6b",
+    "meetings": 6,
+    "method": "Post-lock AMI scoring. No labels enter filtering or decoding. Count the entire cohort and all\nsix meetings, which share speakers. Independent replay uses scalar word edit distance and the exact\nresampling distribution by repeated convolution over meeting deltas.\n",
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "resamples": 46656,
+    "room": "a408f13aed2bd625bda9517b8e86ee2a892cf0acbbc701c7c31e71f7ea241965",
+    "scores": {
+      "headset": {
+        "full": {
+          "delta_by_meeting": [
+            28,
+            34,
+            -5,
+            30,
+            13,
+            21
+          ],
+          "fewer": 1,
+          "more": 5,
+          "rate": 5.714612045991015,
+          "resampled_change": [
+            53.0,
+            177.0
+          ],
+          "total": {
+            "added": 218,
+            "better": 83,
+            "changed": 455,
+            "complete": 988,
+            "deletions": 533,
+            "edits": 1501,
+            "insertions": 297,
+            "lost": 73,
+            "restored": 41,
+            "rows": 1768,
+            "saved": 97,
+            "substitutions": 671,
+            "words": 26266,
+            "worse": 152
+          }
+        },
+        "half": {
+          "delta_by_meeting": [
+            -12,
+            -8,
+            -5,
+            11,
+            4,
+            -2
+          ],
+          "fewer": 4,
+          "more": 2,
+          "rate": 5.2082540165994065,
+          "resampled_change": [
+            -47.0,
+            26.0
+          ],
+          "total": {
+            "added": 52,
+            "better": 58,
+            "changed": 226,
+            "complete": 1028,
+            "deletions": 452,
+            "edits": 1368,
+            "insertions": 290,
+            "lost": 23,
+            "restored": 31,
+            "rows": 1768,
+            "saved": 64,
+            "substitutions": 626,
+            "words": 26266,
+            "worse": 46
+          }
+        },
+        "round": {
+          "delta_by_meeting": [
+            -9,
+            -4,
+            -2,
+            5,
+            1,
+            -1
+          ],
+          "fewer": 4,
+          "more": 2,
+          "rate": 5.215868423056423,
+          "resampled_change": [
+            -31.0,
+            10.0
+          ],
+          "total": {
+            "added": 30,
+            "better": 34,
+            "changed": 125,
+            "complete": 1023,
+            "deletions": 451,
+            "edits": 1370,
+            "insertions": 293,
+            "lost": 14,
+            "restored": 17,
+            "rows": 1768,
+            "saved": 40,
+            "substitutions": 626,
+            "words": 26266,
+            "worse": 27
+          }
+        },
+        "stock": {
+          "delta_by_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fewer": 0,
+          "more": 0,
+          "rate": 5.253940455341506,
+          "resampled_change": [
+            0.0,
+            0.0
+          ],
+          "total": {
+            "added": 0,
+            "better": 0,
+            "changed": 0,
+            "complete": 1020,
+            "deletions": 449,
+            "edits": 1380,
+            "insertions": 310,
+            "lost": 0,
+            "restored": 0,
+            "rows": 1768,
+            "saved": 0,
+            "substitutions": 621,
+            "words": 26266,
+            "worse": 0
+          }
+        }
+      },
+      "room": {
+        "full": {
+          "delta_by_meeting": [
+            990,
+            970,
+            457,
+            585,
+            503,
+            329
+          ],
+          "fewer": 0,
+          "more": 6,
+          "rate": 23.284854945556994,
+          "resampled_change": [
+            2660.0,
+            5028.0
+          ],
+          "total": {
+            "added": 3939,
+            "better": 62,
+            "changed": 1580,
+            "complete": 288,
+            "deletions": 3371,
+            "edits": 6116,
+            "insertions": 696,
+            "lost": 546,
+            "restored": 18,
+            "rows": 1768,
+            "saved": 105,
+            "substitutions": 2049,
+            "words": 26266,
+            "worse": 1213
+          }
+        },
+        "half": {
+          "delta_by_meeting": [
+            -14,
+            -8,
+            15,
+            12,
+            14,
+            17
+          ],
+          "fewer": 2,
+          "more": 4,
+          "rate": 8.825097083682326,
+          "resampled_change": [
+            -24.0,
+            90.0
+          ],
+          "total": {
+            "added": 210,
+            "better": 136,
+            "changed": 549,
+            "complete": 807,
+            "deletions": 964,
+            "edits": 2318,
+            "insertions": 338,
+            "lost": 49,
+            "restored": 40,
+            "rows": 1768,
+            "saved": 174,
+            "substitutions": 1016,
+            "words": 26266,
+            "worse": 167
+          }
+        },
+        "round": {
+          "delta_by_meeting": [
+            0,
+            -5,
+            5,
+            -1,
+            12,
+            -1
+          ],
+          "fewer": 3,
+          "more": 2,
+          "rate": 8.72610979974111,
+          "resampled_change": [
+            -13.0,
+            39.0
+          ],
+          "total": {
+            "added": 81,
+            "better": 65,
+            "changed": 250,
+            "complete": 811,
+            "deletions": 928,
+            "edits": 2292,
+            "insertions": 366,
+            "lost": 22,
+            "restored": 17,
+            "rows": 1768,
+            "saved": 71,
+            "substitutions": 998,
+            "words": 26266,
+            "worse": 70
+          }
+        },
+        "stock": {
+          "delta_by_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fewer": 0,
+          "more": 0,
+          "rate": 8.688037767456027,
+          "resampled_change": [
+            0.0,
+            0.0
+          ],
+          "total": {
+            "added": 0,
+            "better": 0,
+            "changed": 0,
+            "complete": 816,
+            "deletions": 908,
+            "edits": 2282,
+            "insertions": 369,
+            "lost": 0,
+            "restored": 0,
+            "rows": 1768,
+            "saved": 0,
+            "substitutions": 1005,
+            "words": 26266,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "tests": {
+      "complete": false,
+      "full": true,
+      "headset": true,
+      "meetings": false,
+      "resampling": false,
+      "stock": false
+    }
+  },
+  "digests": {
+    "source": "12fb5402df57e04bae326425b452b91b8375ee2919a92e7c0afa4a2f9004562b",
+    "verified": "aa5f85de75f2fdd8ef9bc5ba42021b6d1ebb7dc91bbef10a4f04b8ea9f177437",
+    "plan": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+    "proof": "3199d5510ba0c8e7a90afc789b1d1bb59ba4c26f6d67d60e434514d7a7d5a5e9",
+    "room-filter": "b6e57b25abe1e9f32da10cc784a2b5c4ad9d04b203794f93053dc4205a842ae0",
+    "headset-filter": "7464aa3afa3409bea3b7147dcc1dbe936fb6eba77cc22931fccaed1e78063871",
+    "room": "a408f13aed2bd625bda9517b8e86ee2a892cf0acbbc701c7c31e71f7ea241965",
+    "headset": "e6dfbbdd8a31984e1b6f8d640b8181769be3237462574822d97b50fae02fac6b",
+    "report": "0499f68fd84d10763ee69ff4d4df6cc6c0d3131ea9536c99980e2b9793e514ac"
+  },
+  "scope": "Single-observation ASR only. Local adapted signal chain with unmodified original ONNX export from DeepFilterNet3, MIT option, full credits in the source field. Keep the original notice and licence with the model. The pipeline uses a 16 kHz to 48 kHz polyphase round trip. Floating point values above the original integer PCM range are counted and retained, never silently clipped. Graph values count initializers only, not tensors serialized as ONNX Constant nodes. The six meetings share participants. These are differences from the AMI provider labels, not audited word errors.",
+  "verification": "Repeat the full two-channel signal preparation in separate one-input passes. Match each output sample byte for byte, and verify input conversion and normalized features, decoder taps and overlap-add independently on 50 nonspeech fixtures and 32 distributed examples per microphone. Require stock features, tokens and text to reproduce. Repeat word scoring and all six-meeting distributions independently.",
+  "decision": "Reject half-strength observation addition. Room differences increased by 36, full matches fell by nine and only two meetings improved. Headset discrepancies fell by 12 with the mixture and by ten with resampling alone. Full enhancement increased room discrepancies in all six meetings. No general evaluation or further training."
+}

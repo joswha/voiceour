@@ -7519,3 +7519,28 @@ The two partitions shared 21 letter types and seven digit types.
 Agreement between the prompt and the automatic symbol reading
 did not verify what the speaker said. The counts justify testing
 paired training, not a recognition claim.
+
+## AgentBench W11: mixing filtered and original speech — 2026-12-21
+
+**The equal mixture increased room microphone discrepancies
+by 36 edits.** This [comparison](../benchmarks/results/20261221-agentbench-w11-single-filter.json)
+used [DeepFilterNet3 by Schröter and colleagues](https://arxiv.org/abs/2305.08227)
+on one [AMI microphone](#w11-matched-ami-microphones) at a time.
+It compared equal mixing with full filtering and with sample
+rate conversion alone. Unlike the [learned mixture](https://arxiv.org/abs/2501.02452)
+of Cui and colleagues, the proportion was fixed. Keep the
+[MIT notice](https://github.com/Rikorose/DeepFilterNet/blob/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b/LICENSE-MIT)
+with the original weights.
+
+| Input to stock Granite | Room edits | Complete room matches of 1,768 | Headset edits |
+|---|---:|---:|---:|
+| Original | 2,282 | 816 | 1,380 |
+| Convert to 48 kHz and back to 16 kHz | 2,292 | 811 | 1,370 |
+| Full filtering | 6,116 | 288 | 1,501 |
+| Equal mixture | 2,318 | 807 | 1,368 |
+
+Full filtering increased room discrepancies in all six meetings.
+Room deletions rose from 908 to 3,371. The mixture restored
+40 complete room readings but lost 49. Both microphone columns
+compare with the same 26,266 provider words. These meetings
+share speakers. No filter advanced to general speech.
