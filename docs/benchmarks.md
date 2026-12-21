@@ -5492,3 +5492,23 @@ Both majority gains came from one speaker group. Even with
 the answers available, all nine rules together covered only
 395 values. The test needed several sets of model weights.
 It did not qualify a compact recognizer.
+
+## AgentBench W11: independent sounds from the waveform — 2026-12-21
+
+**A second phoneme model saved four word edits but lost one
+complete value.** The [comparison](../benchmarks/results/20261221-agentbench-w11-waveform-phones.json)
+used [Facebook's Wav2Vec2 phoneme model](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/tree/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4)
+to score existing readings directly from recorded sound. All
+19,294 candidate pronunciations fit its alphabet and time limits.
+
+| Selection | Developer word edits | Values / 440 | General macro U-WER |
+|---|---:|---:|---:|
+| Original pronunciation models | 344 | 395 | 5.4062% |
+| Independent waveform model | 347 | 395 | 5.4145% |
+| Both sources | 340 | 394 | 5.4123% |
+| Selection on other groups | 343 | 394 | 5.4124% |
+
+General speech used the checked local alternatives. None of these
+rules added a deletion span. The waveform model alone exceeded
+1 GB, and the comparison missed both requirements for teaching
+a smaller model.
