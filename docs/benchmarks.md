@@ -7145,3 +7145,27 @@ All three speaker groups lost values overall. Even though the
 two runs together contained 402 correct values, choosing entire
 recordings with the answers could recover at most 400.
 Neither the fixed comparison nor selection reached 399.
+
+## AgentBench W11: similar readings from different recognizers — 2026-12-21
+
+**Giving similar readings less weight added 29 natural word
+errors.** The [comparison](../benchmarks/results/20261221-agentbench-w11-reader-similarity.json)
+measured agreement within one recording at a time. Two readings
+were similar if their distance was small compared with their
+average distances to the full group. The study kept the
+[original alternatives](#agentbench-w11-including-minority-readings--2026-12-21)
+and all checks for possible missing words.
+
+| How the eight readings counted | Natural errors | General macro U-WER |
+|---|---:|---:|
+| Equal weight | 1,565 | 5.00190% |
+| Less weight for similar readings | 1,594 | 5.12510% |
+| Count each distinct reading once | 1,609 | 5.17840% |
+| More weight for similar readings | 1,557 | 4.96149% |
+
+No comparison added a multiword deletion or changed a protected
+marker. All three group selections and all ten source selections
+gave similar readings more weight. That control saved eight
+errors on LibriSpeech other. Changes elsewhere canceled in the
+natural error count. It missed the 4.90% requirement for a teacher.
+Eight recognizers do not meet the device budget. No new sample was drawn.
