@@ -3963,3 +3963,19 @@ The other events remain unresolved. The five titles contained 78 distinct
 documented spellings and 106 title–spelling pairs, below the required
 100 and 250. Only three titles had 40 or more occurrences, against eight
 required.
+
+## AgentBench W11: transfer from talks with technical words — 2026-12-21
+
+**The conference gains repeated, but ordinary speech lost words.**
+The [replication](../benchmarks/results/20261221-agentbench-w11-partial-transfer.json)
+kept the [full-transcript control](#agentbench-w11-learning-individual-words-or-the-full-transcript--2026-12-21)
+and repeated both training sizes with two more seeds. On nine other
+talks, the larger fits missed 84 to 85 of 886 catalogue words against
+Qwen, down from 90. Misses on the two-teacher agreement subset fell
+from 19 to 14 or 15. These are machine comparisons.
+
+With the language model, all six fits raised general macro U-WER and
+introduced four to six multiword deletion spans against native Granite.
+The larger fits saved 39 to 40 word edits on the accent check, all
+on EDACC. They also added four to six deletion spans there. The combined
+speaker-held result stayed at 393 of 440 developer values in each run.
