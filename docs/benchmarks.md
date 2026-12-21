@@ -3862,3 +3862,22 @@ words. It also emitted digits on 63 to 64 of the 69 letter readings.
 Even with the reference, choosing one eligible change could recover
 only 62 numbers. No arm improved the developer or general result.
 The [recognizer](asr.md#model-contract-and-vendor-rules) is unchanged.
+
+## AgentBench W11: scoring each prefix against the full recording — 2026-12-21
+
+**The character score saved 14 word errors but no additional values
+overall.** The [prefix comparison](../benchmarks/results/20261221-agentbench-w11-prefix-fusion.json)
+scored the growing transcript before each search cut. The character
+detector could place each letter anywhere in the recording, independently
+of the recognizer's timing. Both models used the same lower encoder.
+
+All three speaker rotations selected the joint character score. It saved
+eight and seven word errors in two groups and added one in the third.
+That gave 334 errors in 11,072 words (3.02%) and 393 of 440 values.
+Two gains and two losses left 54 complete recordings. In a separate
+general comparison, raw macro U-WER fell from 5.3547% to 5.2807%,
+but new deletion spans rose from six to seven.
+
+The [digit detector](#agentbench-w11-when-to-join-single-words--2026-12-21)
+still gave 61 of 69 complete numbers in all three runs. Neither result
+qualified for confirmation.
