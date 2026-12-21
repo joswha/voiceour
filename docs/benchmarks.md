@@ -4041,3 +4041,22 @@ unparsed requests acquired incorrect values. On 160 public coding
 requests, 85 were intact instead of 82, but one new unsupported
 catalogue word appeared. On 69 paired responses the checked beam
 gained one spelling and kept the same 54 complete digit strings.
+
+## AgentBench W11: marking the first character of each word — 2026-12-21
+
+**Six fits recovered only two distinct values that the original beam
+missed.** The [replication](../benchmarks/results/20261221-agentbench-w11-initial-characters.json)
+compared the [character score](#agentbench-w11-scoring-each-prefix-against-the-full-recording--2026-12-21)
+with a version that distinguishes initial letters and digits. Both
+used the same 32,879 recordings and three training seeds.
+
+| Three seeds | Developer word errors | Values / 440 | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| Original beam | 348 | 393 | 5.3547% | 6 |
+| Plain characters | 333–339 | 393–395 | 5.2807–5.3217% | 6–7 |
+| Mark initial characters | 333–341 | 393–395 | 5.2841–5.3139% | 5–9 |
+
+Each fit reduced word errors, but even choosing separately for each
+value with the reference available would recover only 395. None
+reached the required 397. These are separate open developer and
+general searches, not a result on all 300 recordings.
