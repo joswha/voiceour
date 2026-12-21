@@ -7649,3 +7649,26 @@ the permitted choices could not reduce Qwen misses below 87.
 The required 5% reduction needed 85 or fewer. The second
 comparison uses 800 clips where Cohere and Parakeet agreed.
 Neither comparison measures human transcription accuracy.
+
+## AgentBench W11: keeping every spoken value in order — 2026-12-21
+
+**Only three of 37 incomplete requests had a low-cost path
+that also preserved the words next to each value.** The
+[joint check](../benchmarks/results/20261221-agentbench-w11-ordered-detail.json)
+used the answers to measure what the existing recognizer could
+spell. It produced no new transcript. On 47 of 91 requests the
+annotation list was not in spoken order. Each script gave one
+unambiguous placement of its values without reusing words.
+
+| Requirement on the 37 incomplete requests | Possible | Within three nats of the best frame assignment |
+|---|---:|---:|
+| [Each value on a separate path](#agentbench-w11-spoken-values-across-complete-paths--2026-12-21) | 30 | 7 |
+| All values in spoken order on one path | 30 | 6 |
+| Also keep one word on each side when present | 30 | 3 |
+| Reverse the order of the values | 0 | 0 |
+
+Two calculations agreed on 1,638 comparisons. Removing the
+extension cutoff allowed one more complete set. That set cost
+more than three nats. The minimum for another search was eight requests
+with their neighboring words. This check requires the scripted
+words. The leaderboard estimate also credits equivalent forms.

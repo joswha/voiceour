@@ -1,0 +1,480 @@
+{
+  "plan": {
+    "baseline": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "details": "b9b554d689264a207acc829c1b811fb2e736d5144f7a9672a4d7379415a53f6b",
+    "minimum": 8,
+    "nats": 3,
+    "paths": {
+      "mean-x1k8bcdw90-dev": "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+      "stock-cuda-dev": "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+    },
+    "phases": [
+      "ordered",
+      "neighbors",
+      "reversed"
+    ],
+    "prior": "d457d7dbfcf8e513a295b4f19d33902ad526b0dc56cf21e69a83e8cf58ef8625",
+    "protocol": "W11 measurement only, never a recognition rule or training source. Ask if a single raw\nalignment can contain every developer value, without reusing words, in spoken order. Recover\nthat order only for counting: enumerate all non-overlapping placements of the acoustic fields\nin the acoustic script and require one layout. Never assume the annotation array was in order.\nDo not export a path, position, field, target, type, speaker, prescription, audio or example.\nUse exactly the previous 91 open requests, 440 fields, three top-24 tables, 54 complete and 37\nincomplete readings. Keep previous folded ASCII letter/digit word runs, strict whole words,\nincluding exterior boundaries. Values must be consecutive words internally. Leftmost completion\nof one phrase leaves the most room for later ones. Gaps between phrases are unrestricted.\n\nPrimary diagnostic: retain one neighboring word on either side if present, merging overlapping\nspans (in particular, a word between two fields is required once). Count all fields together\nwithout neighbors as a control, plus reversed field order without neighbors as a negative control.\nMeasure full raw path probability sums and minimum total loss vs rank one. No renormalization\nafter the -12 extension floor; also show results with no floor. Do not equate exact spellings with\nleaderboard recovery. Whole requests here mean all designated fields, not every carrier word.\nIndependent forward and reverse automata, explicit enumeration of short frame assignments,\ncomparison to the earlier individual probabilities, and identical replay required. Tolerance for\nloss 1e-8, probability 1e-9 absolute plus log difference 1e-7 above 1e-200. Consider a separate\ncontext-preserving search investigation only if the protected mixed table covers at least eight\nof 37 incomplete requests within three nats with neighbors, more than in reversed order. Do not\nuse these answers to train or to propose, choose, alter or restore any word. No confirmation,\nnew recordings, access to sealed data, general qualification, timing, ranking or product work.\n",
+    "references": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "sources": {
+      "detail_order.py": "682a16feaf56b05067ce0c6c2f9faee0ac758b5e73e5c5bb22e320871dea4f27",
+      "detail_reverse.cpp": "79a536739010fd24b3f59e55e32ef4bf2f79af04464e09f4da5772384b0a3f47",
+      "detail_reverse.dylib": "1da33ebc66e7141d1e2b5b267e38116143aa0a3f5a47f6809c96e0aa9e204e32"
+    },
+    "totals": {
+      "available": 411,
+      "edits": 348,
+      "frames": 74462,
+      "hits": 393,
+      "rows": 91,
+      "values": 440,
+      "variants": 5889
+    }
+  },
+  "proof": {
+    "counts": {
+      "comparisons": 140,
+      "impossible": 32,
+      "possible": 108,
+      "raw_assignments": 97655
+    },
+    "maxima": {
+      "cost": 0,
+      "log": 4.85722573273506e-16,
+      "overall": 4.440892098500626e-16,
+      "probability": 4.440892098500626e-16,
+      "sums": 140
+    }
+  },
+  "report": {
+    "checks": {
+      "checks": 1638,
+      "complete": 54,
+      "fields": 440,
+      "frames": 74462,
+      "merged": 23,
+      "recovered": 393,
+      "reordered": 47,
+      "repeated": 7,
+      "requests": 91
+    },
+    "maxima": {
+      "cost": 1.4210854715202004e-14,
+      "log": 5.684341886080802e-14,
+      "overall": 1.887379141862766e-14,
+      "probability": 8.659739592076221e-15
+    },
+    "opportunity": false,
+    "plan": "7b90fbd8d50251fa483878b20e89c4b7ba2b2aa4f280114f87736cf15d8bf3c4",
+    "proof": "f2e21617790644f089732c51165e3d30f1bf2838b9bfc6435ed7e27dd16700a6",
+    "results": {
+      "complete": {
+        "neighbors-mean-checked": {
+          "greedy_cost": 30,
+          "individually_close": 41,
+          "individually_possible": 53,
+          "possible": 51,
+          "probability_one_percent": 41,
+          "probability_ten_percent": 35,
+          "requests": 54,
+          "within_seven": 45,
+          "within_three": 40
+        },
+        "neighbors-mean-open": {
+          "greedy_cost": 30,
+          "individually_close": 41,
+          "individually_possible": 53,
+          "possible": 52,
+          "probability_one_percent": 41,
+          "probability_ten_percent": 35,
+          "requests": 54,
+          "within_seven": 45,
+          "within_three": 40
+        },
+        "neighbors-mixed-checked": {
+          "greedy_cost": 28,
+          "individually_close": 40,
+          "individually_possible": 53,
+          "possible": 52,
+          "probability_one_percent": 40,
+          "probability_ten_percent": 36,
+          "requests": 54,
+          "within_seven": 45,
+          "within_three": 39
+        },
+        "neighbors-mixed-open": {
+          "greedy_cost": 28,
+          "individually_close": 40,
+          "individually_possible": 53,
+          "possible": 52,
+          "probability_one_percent": 40,
+          "probability_ten_percent": 36,
+          "requests": 54,
+          "within_seven": 45,
+          "within_three": 39
+        },
+        "neighbors-stock-checked": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 16,
+          "possible": 16,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "neighbors-stock-open": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 53,
+          "possible": 48,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "ordered-mean-checked": {
+          "greedy_cost": 34,
+          "individually_close": 41,
+          "individually_possible": 53,
+          "possible": 53,
+          "probability_one_percent": 42,
+          "probability_ten_percent": 38,
+          "requests": 54,
+          "within_seven": 47,
+          "within_three": 41
+        },
+        "ordered-mean-open": {
+          "greedy_cost": 34,
+          "individually_close": 41,
+          "individually_possible": 53,
+          "possible": 53,
+          "probability_one_percent": 42,
+          "probability_ten_percent": 38,
+          "requests": 54,
+          "within_seven": 47,
+          "within_three": 41
+        },
+        "ordered-mixed-checked": {
+          "greedy_cost": 32,
+          "individually_close": 40,
+          "individually_possible": 53,
+          "possible": 53,
+          "probability_one_percent": 41,
+          "probability_ten_percent": 38,
+          "requests": 54,
+          "within_seven": 47,
+          "within_three": 40
+        },
+        "ordered-mixed-open": {
+          "greedy_cost": 32,
+          "individually_close": 40,
+          "individually_possible": 53,
+          "possible": 53,
+          "probability_one_percent": 41,
+          "probability_ten_percent": 38,
+          "requests": 54,
+          "within_seven": 47,
+          "within_three": 40
+        },
+        "ordered-stock-checked": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 16,
+          "possible": 16,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "ordered-stock-open": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 53,
+          "possible": 49,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mean-checked": {
+          "greedy_cost": 0,
+          "individually_close": 41,
+          "individually_possible": 53,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mean-open": {
+          "greedy_cost": 0,
+          "individually_close": 41,
+          "individually_possible": 53,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mixed-checked": {
+          "greedy_cost": 0,
+          "individually_close": 40,
+          "individually_possible": 53,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mixed-open": {
+          "greedy_cost": 0,
+          "individually_close": 40,
+          "individually_possible": 53,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-stock-checked": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 16,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-stock-open": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 53,
+          "possible": 1,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 54,
+          "within_seven": 0,
+          "within_three": 0
+        }
+      },
+      "incomplete": {
+        "neighbors-mean-checked": {
+          "greedy_cost": 1,
+          "individually_close": 8,
+          "individually_possible": 30,
+          "possible": 30,
+          "probability_one_percent": 5,
+          "probability_ten_percent": 2,
+          "requests": 37,
+          "within_seven": 12,
+          "within_three": 4
+        },
+        "neighbors-mean-open": {
+          "greedy_cost": 1,
+          "individually_close": 8,
+          "individually_possible": 31,
+          "possible": 31,
+          "probability_one_percent": 5,
+          "probability_ten_percent": 2,
+          "requests": 37,
+          "within_seven": 12,
+          "within_three": 4
+        },
+        "neighbors-mixed-checked": {
+          "greedy_cost": 0,
+          "individually_close": 7,
+          "individually_possible": 30,
+          "possible": 30,
+          "probability_one_percent": 5,
+          "probability_ten_percent": 2,
+          "requests": 37,
+          "within_seven": 13,
+          "within_three": 3
+        },
+        "neighbors-mixed-open": {
+          "greedy_cost": 0,
+          "individually_close": 7,
+          "individually_possible": 31,
+          "possible": 31,
+          "probability_one_percent": 5,
+          "probability_ten_percent": 2,
+          "requests": 37,
+          "within_seven": 13,
+          "within_three": 3
+        },
+        "neighbors-stock-checked": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 13,
+          "possible": 9,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "neighbors-stock-open": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 34,
+          "possible": 29,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "ordered-mean-checked": {
+          "greedy_cost": 4,
+          "individually_close": 8,
+          "individually_possible": 30,
+          "possible": 30,
+          "probability_one_percent": 7,
+          "probability_ten_percent": 5,
+          "requests": 37,
+          "within_seven": 14,
+          "within_three": 7
+        },
+        "ordered-mean-open": {
+          "greedy_cost": 4,
+          "individually_close": 8,
+          "individually_possible": 31,
+          "possible": 31,
+          "probability_one_percent": 7,
+          "probability_ten_percent": 5,
+          "requests": 37,
+          "within_seven": 14,
+          "within_three": 7
+        },
+        "ordered-mixed-checked": {
+          "greedy_cost": 3,
+          "individually_close": 7,
+          "individually_possible": 30,
+          "possible": 30,
+          "probability_one_percent": 7,
+          "probability_ten_percent": 5,
+          "requests": 37,
+          "within_seven": 15,
+          "within_three": 6
+        },
+        "ordered-mixed-open": {
+          "greedy_cost": 3,
+          "individually_close": 7,
+          "individually_possible": 31,
+          "possible": 31,
+          "probability_one_percent": 7,
+          "probability_ten_percent": 5,
+          "requests": 37,
+          "within_seven": 15,
+          "within_three": 6
+        },
+        "ordered-stock-checked": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 13,
+          "possible": 9,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "ordered-stock-open": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 34,
+          "possible": 30,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mean-checked": {
+          "greedy_cost": 0,
+          "individually_close": 8,
+          "individually_possible": 30,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mean-open": {
+          "greedy_cost": 0,
+          "individually_close": 8,
+          "individually_possible": 31,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mixed-checked": {
+          "greedy_cost": 0,
+          "individually_close": 7,
+          "individually_possible": 30,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-mixed-open": {
+          "greedy_cost": 0,
+          "individually_close": 7,
+          "individually_possible": 31,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-stock-checked": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 13,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        },
+        "reversed-stock-open": {
+          "greedy_cost": 0,
+          "individually_close": 0,
+          "individually_possible": 34,
+          "possible": 0,
+          "probability_one_percent": 0,
+          "probability_ten_percent": 0,
+          "requests": 37,
+          "within_seven": 0,
+          "within_three": 0
+        }
+      }
+    }
+  },
+  "pins": {
+    "plan": "7b90fbd8d50251fa483878b20e89c4b7ba2b2aa4f280114f87736cf15d8bf3c4",
+    "proof": "f2e21617790644f089732c51165e3d30f1bf2838b9bfc6435ed7e27dd16700a6",
+    "report": "893d22d5bc318e9e68a7c8c0247627cacfef1cfb522a55543f206023a814a2ac"
+  },
+  "verification": "Match the original per-value feasibility bounds, enumerate every compatible placement, use a prefix bit set left to right with the original forward occupancy calculation and a longest-suffix match right to left with deferred extension checks. Reverse the request processing order on independent replay. Preserve only totals, no submitted answers or individual scores.",
+  "decision": "Only 3 of 37 previously incomplete requests had all original value phrases with immediate context on one path within three nats. Removing neighbors gives 6. The 8-request minimum failed. No decoding changes from this reference-conditioned diagnostic. Strict word spellings are not the leaderboard recovery estimator; even some previously recovered values have no such path."
+}
