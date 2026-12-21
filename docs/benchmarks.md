@@ -3924,3 +3924,26 @@ span. The character version declined 49 changes because the search was
 too large. Enforcing only that limit and the existing word, digit and
 polarity checks also avoided every new span. The explicit comparison
 with other readings rejected five more changes without removing a hazard.
+
+## AgentBench W11: learning individual words or the full transcript — 2026-12-21
+
+**The full transcript was the only training target that passed both
+machine comparisons.** This [word study](../benchmarks/results/20261221-agentbench-w11-partial-terms.json)
+used 4,957 [eligible training clips](#w11-paired-supervision) with
+6,602 agreed technical words and 106 words that only Granite reported.
+The partial targets specified whether a word occurred, without specifying
+its location or the words around it. Each training method used identical
+recordings at two sizes. No term list went to the decoder.
+
+| Larger training set, with the language model | Misses against Qwen / 886 | Unsupported against Qwen | Word edits against Qwen | Misses on teacher agreement |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 90 | 60 | 1,882 | 19 |
+| Agreed words only | 83 | 70 | 1,889 | 13 |
+| Include negative examples | 83 | 67 | 1,883 | 13 |
+| Full transcript | 85 | 57 | 1,759 | 15 |
+
+Qwen supplied a separate reading of 1,563 clips from nine other talks.
+Cohere and Parakeet agreed on 800 clips. Neither comparison establishes
+human accuracy. The smaller full-transcript fit used 1,024 clips and
+missed 86 and 16 words respectively. This first run justified replication,
+not a change to the [recognizer](asr.md#model-contract-and-vendor-rules).
