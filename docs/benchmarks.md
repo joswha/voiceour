@@ -6192,3 +6192,24 @@ With span protection the result stayed at 327 word edits and
 393 of 440 values. Without that protection the fixed rule added
 one word edit, as did selection on other speakers. No individual
 value was lost relative to the original floating-point scores.
+
+## AgentBench W11: limiting extra labels on room recordings — 2026-12-21
+
+**Fewer insertions came at the cost of more deletions.** The
+[paired study](../benchmarks/results/20261221-agentbench-w11-paired-counts.json)
+used 1,941 AMI training pairs where the headset reading matched
+the provider’s words and passed the exclusions. Following
+[Zhou and Xiong](https://arxiv.org/abs/2611.03900v1), it penalized
+the room model only when its expected label count exceeded the
+headset estimate. Recognition used one recording at a time.
+
+| Room speech on six other meetings | Insertions | Substitutions | Deletions | Total edits |
+|---|---:|---:|---:|---:|
+| Stock | 369 | 1,005 | 908 | 2,282 |
+| Ordinary CTC training | 356 | 1,030 | 921 | 2,307 |
+| Also limit excess labels | 350 | 1,018 | 941 | 2,309 |
+
+Only one of the six meetings improved against stock. These
+meetings share speakers. On general speech the count penalty
+raised macro U-WER from 5.5373% to 5.6405% and introduced four
+new multiword deletion spans against native recognition.

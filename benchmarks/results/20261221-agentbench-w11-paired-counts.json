@@ -1,0 +1,1319 @@
+{
+  "supply": {
+    "study": "b7e5e4ce73b021391976dbd758463c0f5286283d12085b1e4a50a7899c3f85e6",
+    "script": "06e369a099d867717b0df823ffbd105adb04303169c423ce4fa618227f671624",
+    "inputs": "0975d515ecab8d342cbd5db61edd3a605d676ec01d935ad2bc5f16a2b0d3b4f2",
+    "lattices": "a6b13aa142e28fcbb437e60ef0bb6920ceab8850f450010fd795e5749fc88548",
+    "roles": {
+      "learn": {
+        "recording_id": 17,
+        "speaker_id": 32,
+        "component": 8
+      },
+      "check": {
+        "recording_id": 6,
+        "speaker_id": 15,
+        "component": 1
+      }
+    },
+    "original": {
+      "rows": 3232,
+      "words": 42692,
+      "near": 1901,
+      "far": 4198,
+      "agreement": 2054
+    },
+    "eligible": {
+      "accepted": 1941,
+      "not_confirmed": 1178,
+      "guard": 113
+    },
+    "directions": {
+      "different": 686,
+      "longer": 189,
+      "shorter": 488,
+      "longer_different": 131,
+      "far_pieces": 31749,
+      "near_pieces": 32399,
+      "target_words": 23666,
+      "far_word_edits": 1472
+    },
+    "sizes": {
+      "485": {
+        "pairs": 485,
+        "labels": 8416,
+        "steps": 99,
+        "schedule": "ab089e56a4931d00e3a99e9c5c1c624be8fed6dac73c8ebb1a240a61cb838664",
+        "ticks": 27444,
+        "order": "81bcef8d54face6bcceed690b6eca998b60771fa050becf4612f9a0615575fe7"
+      },
+      "1941": {
+        "pairs": 1941,
+        "labels": 32399,
+        "steps": 387,
+        "schedule": "4210f2790a66810e36eb17de01a71799ef61f42f83568d3fe29defd380c3e39b",
+        "ticks": 105521,
+        "order": "117767c67a61df5fb920210f3356a1a40da0ad3a3e34bb2912afe13532812305"
+      }
+    },
+    "passed": true,
+    "held_order": {
+      "far": "d623d221283712a0019ab835a54a24b6973e4c440068441962b8dd4f67baf72a",
+      "near": "08c26a8c1c004236dd4c9c6f71465b652dee05103022f842ac7d7da108053439"
+    },
+    "general": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6"
+  },
+  "plan": {
+    "protocol": "W11 training-only study on true room and headset pairs. Transfer an utterance count, not a feature\nmask, synchronous frame posterior or timestamp. Inspired by Zhou and Xiong, Clean-Anchored Excess-Emission\nControl for CTC Adaptation Under Competing Speech, https://arxiv.org/abs/2611.03900v1, equations 1-2.\nThis is not a paper replication. Use original AMI recordings, not synthetic competing speech, no blank\nshift, no selection on an acoustic benchmark and a frozen Granite readout with one temporal residual.\nThe recording on the headset is a privileged training view, not clean truth or a runtime input. A known\nchannel delay does not affect a whole-recording count calculation. It can affect the words at an edge.\n\nUse the original 3232 learn and 1768 check pairs only, connected components of speakers and meetings.\nNo separate general replay. Require exact waveform membership in the current exclusion inventory,\nmatching source intervals and provider text, independent recording groups, checksums and lengths. As\ntraining labels take only the original headset greedy CTC sequence if its nonempty normalized words match\nthe provider exactly. Exclude opaque W7 word or value overlaps, special tokens, mismatched paths, empty\nand infeasible targets. Require >=1024 eligible pairs and >=128 with a different normalized distant\nreading and more nonblank collapsed tokens than the headset. Use all eligibles, not just those with\nexcess. Keep hash order talkcount:<far-id>, first floor(N/4) and all. Do not select or drop any checks.\nIf the pretraining supply fails, stop. The same no-hint comparisons are required after a positive result.\n\nFreeze both 1024-wide lower and last representations and the full 16384-way projection. Matched models:\nthree adjacent block-8 inputs to 128 SiLU units, affine to a zero-initialized 1024-wide additive change\nat the last hidden state. Train ordinary CTC on both channels to the same target, per-view NLL divided by\nthat target's length. Additional cost on the distant channel only, scaled by one BEFORE averaging both\nviews. Compare no count term, positive excess of nonblank frame mass, two-sided collapsed count error,\nand positive excess of expected collapsed count (primary). Elastic cost = squared difference of student\nand frozen headset divided by max(1,headset) squared, with only positive differences for one-sided arms.\nFor each nonblank token k, sum P_t(k)*(1-P_{t-1}(k)) over unpadded frames with absent previous mass zero.\nNo frame alignment or projection shortcut. Use the same feature precision, labels, optimizer, ordering\nand step count: three epochs by length at most 16 pairs /1280 single-channel ticks per step, AdamW .0003,\n.08 linear warmup then linear decay, decay .01, clip 1, seed 20261221. Check first three gradients of each\nfit against CPU with extra padding, cosine >=.9999, loss difference <=max(.0001,.001*CPU); independently\ncheck count derivatives by literal enumeration with blank separation and repeated labels. No tuning.\n\nCompare single-channel predictions from all final heads against matched original stock on every check\npair and 1880 open general inputs. Greedy only. Require primary at full size to reduce distant provider\nedits by >=5% versus stock, strictly beat all three trained controls, improve at least four of six\nmeetings and not increase word deletions against ordinary CTC. No overall distant regression at smaller\nsize. Require <=.10 pp regression on headset and open nine-corpus macro and zero new reference spans vs\nnative on all 1880. Separate general advance requires >=.10 pp improvement and no new spans. Report both\nchannel insertion/deletion tradeoffs, full and smaller controls and paired general intervals. No claim\nof independent meetings (one held component), long-form accuracy, WER on verified speech or deployment.\nAny credible gain needs further seeds 20261222 and 20261223, never best-seed selection. No drawing.\n",
+    "seed": 20261221,
+    "modes": [
+      "ctc",
+      "mass",
+      "symmetric",
+      "excess"
+    ],
+    "pins": {
+      "microphones/pairs.jsonl": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+      "microphones/near.jsonl": "7bcd3373a75d0440858b2677e6f9a62eae849732fc63bfb182d4b39533cae676",
+      "expansion/train.jsonl": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+      "expansion/stock.jsonl": "33f651216d06a06973c505983f8eac30c46907d046acd994c7695f8e0f50f3e0",
+      "qualification/embedded/embedded.json": "f389839a650868bb44dbb100c2571c2c8d09e0179001e53327537675c8651ee8",
+      "qualification/embedded/embedded-audit.json": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+      "frame-bank/result.json": "d7f8a8189e1e8374b4082d0245fcfae0eeeddcca00a24d17cbea99da7721415e",
+      "tools/frame_bank.py": "3b916ab077b97e8a240b81816e17b112cfe819794a5b1afd7f87dc9ce3031059",
+      "tools/unchanged_plan.py": "05893595c837da1e19c596175213671d300a744c28c06027a710c849fafebf43",
+      "tools/groupfit_plan.py": "52a9f57f27641f1f8c37d4613530eb8f9164e6924402fca587655f5f05b017cb",
+      "tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+      "../repo/.build/agentbench/w7/devbox/eval/general.jsonl": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+      "focus/bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "fast/bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "script": "06e369a099d867717b0df823ffbd105adb04303169c423ce4fa618227f671624",
+    "wrapper": "74f3857f3cd57ff618c94e663e57dd6579113bb3b93cf77a6d5fc78701052f1e",
+    "dependency": {
+      "initial_script": "6075cd10bf311ecd4d2fcd9796e543aca933f862333ec50d858858e9cab5884f",
+      "initial_wrapper": "ce20265a43c31383e49104dfee6a33f0779494d7c6176c858be6d9d4e550bb34",
+      "log": "a2aef1aa99eb2b25935c50798efee590409538d8989e0740276fdd6ee3af4d2f",
+      "resolution": "Direct use of the same pinned English normalization and split; no Jiwer alignment used or needed for admission."
+    }
+  },
+  "report": {
+    "method": "Frozen CTC count evaluation. Report raw words and individual insertion, deletion and substitution\ncounts against AMI provider labels, not verified speech. The six check meetings are one speaker component.\nCompare natural macro U-WER and native reference spans separately. No tag or second view enters recognition.\n",
+    "script": "a9bd29b87b3cd77b96754a3f657c3383f70c5e9fa780a8c5e0040802db89ad80",
+    "predictions": "1297338b97679dfabf1acdefba65b34b12267d6b041b2c1063f05bdf8bc3c597",
+    "baseline": "754bb3bda0313ff325fbc8f71813122060f3be0c52e1e61805d5dee17ebd3623",
+    "match": {
+      "far": {
+        "archive_raw_equal": 1768,
+        "archive_words_equal": 1768
+      },
+      "near": {
+        "archive_raw_equal": 1768,
+        "archive_words_equal": 1768
+      }
+    },
+    "scores": {
+      "far": {
+        "stock": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2282,
+            "exact": 816,
+            "spoken": 25727,
+            "delete": 908,
+            "replace": 1005,
+            "insert": 369
+          },
+          "rate": 8.688037767456027,
+          "net_per_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ctc-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2318,
+            "exact": 811,
+            "spoken": 25678,
+            "changed": 610,
+            "better": 96,
+            "worse": 115,
+            "delete": 945,
+            "replace": 1016,
+            "insert": 357
+          },
+          "rate": 8.825097083682326,
+          "net_per_meeting": [
+            4,
+            0,
+            13,
+            -1,
+            12,
+            8
+          ]
+        },
+        "mass-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2315,
+            "exact": 809,
+            "spoken": 25628,
+            "changed": 611,
+            "better": 96,
+            "worse": 115,
+            "delete": 975,
+            "replace": 1003,
+            "insert": 337
+          },
+          "rate": 8.813675473996803,
+          "net_per_meeting": [
+            10,
+            -2,
+            13,
+            -3,
+            8,
+            7
+          ]
+        },
+        "symmetric-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2317,
+            "exact": 810,
+            "spoken": 25650,
+            "changed": 621,
+            "better": 98,
+            "worse": 117,
+            "delete": 960,
+            "replace": 1013,
+            "insert": 344
+          },
+          "rate": 8.821289880453818,
+          "net_per_meeting": [
+            7,
+            4,
+            12,
+            -2,
+            7,
+            7
+          ]
+        },
+        "excess-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2318,
+            "exact": 807,
+            "spoken": 25630,
+            "changed": 616,
+            "better": 95,
+            "worse": 117,
+            "delete": 975,
+            "replace": 1004,
+            "insert": 339
+          },
+          "rate": 8.825097083682326,
+          "net_per_meeting": [
+            8,
+            0,
+            14,
+            -1,
+            8,
+            7
+          ]
+        },
+        "ctc-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2307,
+            "exact": 811,
+            "spoken": 25701,
+            "changed": 605,
+            "better": 91,
+            "worse": 106,
+            "delete": 921,
+            "replace": 1030,
+            "insert": 356
+          },
+          "rate": 8.783217848168736,
+          "net_per_meeting": [
+            3,
+            6,
+            7,
+            -6,
+            10,
+            5
+          ]
+        },
+        "mass-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2310,
+            "exact": 812,
+            "spoken": 25663,
+            "changed": 595,
+            "better": 93,
+            "worse": 107,
+            "delete": 949,
+            "replace": 1015,
+            "insert": 346
+          },
+          "rate": 8.79463945785426,
+          "net_per_meeting": [
+            7,
+            2,
+            4,
+            -6,
+            13,
+            8
+          ]
+        },
+        "symmetric-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2297,
+            "exact": 813,
+            "spoken": 25693,
+            "changed": 599,
+            "better": 95,
+            "worse": 101,
+            "delete": 924,
+            "replace": 1022,
+            "insert": 351
+          },
+          "rate": 8.745145815883651,
+          "net_per_meeting": [
+            3,
+            4,
+            3,
+            -12,
+            10,
+            7
+          ]
+        },
+        "excess-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 2309,
+            "exact": 812,
+            "spoken": 25675,
+            "changed": 584,
+            "better": 89,
+            "worse": 104,
+            "delete": 941,
+            "replace": 1018,
+            "insert": 350
+          },
+          "rate": 8.790832254625752,
+          "net_per_meeting": [
+            5,
+            6,
+            6,
+            -7,
+            10,
+            7
+          ]
+        }
+      },
+      "near": {
+        "stock": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1380,
+            "exact": 1020,
+            "spoken": 26127,
+            "delete": 449,
+            "replace": 621,
+            "insert": 310
+          },
+          "rate": 5.253940455341506,
+          "net_per_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ctc-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1413,
+            "exact": 999,
+            "spoken": 26066,
+            "changed": 521,
+            "better": 63,
+            "worse": 91,
+            "delete": 484,
+            "replace": 645,
+            "insert": 284
+          },
+          "rate": 5.379578161882281,
+          "net_per_meeting": [
+            -6,
+            18,
+            -1,
+            11,
+            3,
+            8
+          ]
+        },
+        "mass-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1410,
+            "exact": 998,
+            "spoken": 26055,
+            "changed": 522,
+            "better": 62,
+            "worse": 88,
+            "delete": 491,
+            "replace": 639,
+            "insert": 280
+          },
+          "rate": 5.368156552196757,
+          "net_per_meeting": [
+            -6,
+            18,
+            -4,
+            12,
+            3,
+            7
+          ]
+        },
+        "symmetric-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1411,
+            "exact": 998,
+            "spoken": 26058,
+            "changed": 532,
+            "better": 66,
+            "worse": 91,
+            "delete": 487,
+            "replace": 645,
+            "insert": 279
+          },
+          "rate": 5.371963755425265,
+          "net_per_meeting": [
+            -8,
+            19,
+            -4,
+            14,
+            3,
+            7
+          ]
+        },
+        "excess-485": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1415,
+            "exact": 997,
+            "spoken": 26056,
+            "changed": 527,
+            "better": 64,
+            "worse": 93,
+            "delete": 491,
+            "replace": 643,
+            "insert": 281
+          },
+          "rate": 5.387192568339298,
+          "net_per_meeting": [
+            -5,
+            19,
+            -3,
+            13,
+            3,
+            8
+          ]
+        },
+        "ctc-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1405,
+            "exact": 1011,
+            "spoken": 26090,
+            "changed": 519,
+            "better": 66,
+            "worse": 86,
+            "delete": 465,
+            "replace": 651,
+            "insert": 289
+          },
+          "rate": 5.3491205360542144,
+          "net_per_meeting": [
+            0,
+            2,
+            2,
+            14,
+            2,
+            5
+          ]
+        },
+        "mass-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1408,
+            "exact": 1007,
+            "spoken": 26090,
+            "changed": 503,
+            "better": 62,
+            "worse": 86,
+            "delete": 467,
+            "replace": 650,
+            "insert": 291
+          },
+          "rate": 5.36054214573974,
+          "net_per_meeting": [
+            1,
+            3,
+            3,
+            16,
+            2,
+            3
+          ]
+        },
+        "symmetric-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1407,
+            "exact": 1005,
+            "spoken": 26094,
+            "changed": 510,
+            "better": 59,
+            "worse": 85,
+            "delete": 465,
+            "replace": 649,
+            "insert": 293
+          },
+          "rate": 5.356734942511231,
+          "net_per_meeting": [
+            3,
+            3,
+            1,
+            12,
+            4,
+            4
+          ]
+        },
+        "excess-1941": {
+          "total": {
+            "rows": 1768,
+            "words": 26266,
+            "errors": 1412,
+            "exact": 1006,
+            "spoken": 26091,
+            "changed": 507,
+            "better": 59,
+            "worse": 86,
+            "delete": 466,
+            "replace": 655,
+            "insert": 291
+          },
+          "rate": 5.3757709586537725,
+          "net_per_meeting": [
+            3,
+            6,
+            3,
+            15,
+            2,
+            3
+          ]
+        }
+      },
+      "general": {
+        "stock": {
+          "macro": 5.537278457251071,
+          "delta": 0.0,
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "new_spans": 0,
+          "changed": 0
+        },
+        "ctc-485": {
+          "macro": 5.628730800909917,
+          "delta": 0.09145234365884597,
+          "paired95": [
+            0.03,
+            0.16
+          ],
+          "by_source": {
+            "ami": 7.050528789659224,
+            "common-voice": 7.025013304949441,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.487179487179487,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9659243359270191,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 6.018414551987425
+          },
+          "new_spans": 2,
+          "changed": 345
+        },
+        "mass-485": {
+          "macro": 5.630141372106697,
+          "delta": 0.09286291485562638,
+          "paired95": [
+            0.03,
+            0.17
+          ],
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.184672698243746,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.531388152077807,
+            "gigaspeech": 10.459363957597173,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9659243359270191,
+            "ls-other": 2.6749611197511665,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 5.995957781271053
+          },
+          "new_spans": 2,
+          "changed": 331
+        },
+        "symmetric-485": {
+          "macro": 5.641783546504056,
+          "delta": 0.10450508925298453,
+          "paired95": [
+            0.03,
+            0.19
+          ],
+          "by_source": {
+            "ami": 6.933019976498238,
+            "common-voice": 7.237892496008516,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.5092838196286475,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9659243359270191,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 6.018414551987425
+          },
+          "new_spans": 2,
+          "changed": 336
+        },
+        "excess-485": {
+          "macro": 5.644856058913291,
+          "delta": 0.10757760166222032,
+          "paired95": [
+            0.04,
+            0.18
+          ],
+          "by_source": {
+            "ami": 6.933019976498238,
+            "common-voice": 7.184672698243746,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.531388152077807,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9659243359270191,
+            "ls-other": 2.6749611197511665,
+            "spgispeech": 3.0778764718033464,
+            "voxpopuli": 5.995957781271053
+          },
+          "new_spans": 2,
+          "changed": 336
+        },
+        "ctc-1941": {
+          "macro": 5.639839541523639,
+          "delta": 0.10256108427256806,
+          "paired95": [
+            0.03,
+            0.18
+          ],
+          "by_source": {
+            "ami": 6.991774383078731,
+            "common-voice": 7.025013304949441,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.575596816976128,
+            "gigaspeech": 10.506478209658422,
+            "jargon-tts": 8.846153846153847,
+            "ls-clean": 0.9659243359270191,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 5.973501010554682
+          },
+          "new_spans": 6,
+          "changed": 435
+        },
+        "mass-1941": {
+          "macro": 5.642875695560736,
+          "delta": 0.10559723830966394,
+          "paired95": [
+            0.03,
+            0.19
+          ],
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.184672698243746,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.597701149425287,
+            "gigaspeech": 10.459363957597173,
+            "jargon-tts": 9.038461538461538,
+            "ls-clean": 1.0195867990340757,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 6.018414551987425
+          },
+          "new_spans": 4,
+          "changed": 412
+        },
+        "symmetric-1941": {
+          "macro": 5.651567886380387,
+          "delta": 0.11428942912931474,
+          "paired95": [
+            0.04,
+            0.2
+          ],
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.237892496008516,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.575596816976128,
+            "gigaspeech": 10.506478209658422,
+            "jargon-tts": 9.038461538461538,
+            "ls-clean": 1.0195867990340757,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 6.018414551987425
+          },
+          "new_spans": 5,
+          "changed": 446
+        },
+        "excess-1941": {
+          "macro": 5.640502760516055,
+          "delta": 0.1032243032649842,
+          "paired95": [
+            0.03,
+            0.18
+          ],
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.184672698243746,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.597701149425287,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 9.038461538461538,
+            "ls-clean": 1.0195867990340757,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 5.973501010554682
+          },
+          "new_spans": 4,
+          "changed": 423
+        }
+      }
+    },
+    "primary": "excess-1941",
+    "channel": {
+      "five_percent": false,
+      "small": false,
+      "best": false,
+      "meetings": false,
+      "deletion": false,
+      "headset": false,
+      "general": false,
+      "safety": false
+    },
+    "general": false,
+    "advance": false
+  },
+  "fit": {
+    "method": "One locked paired-count trial. A true pair contributes two CTC losses, with the frozen local headset\ncount used only on the distant view. No matching of peers frame for frame. All full-vocabulary costs use\ntrue input lengths. Matched initial states, batches and no checkpoint selection. Predictions need no second\nchannel, teacher, label, meeting or mode indicator; compare all recognition outcomes after freezing them.\n",
+    "script": "b3ecb6c92bcddebc0511a63fd5bf1f27e1a209f1bbefe00b94838ba752fc0967",
+    "admission": "92962abcbdbb4326b8b855d5931a52c6d40fbefc6d58edc7cf6464693d1c467b",
+    "proof": "8ae0262397cd4b6d0e0411ebd0d88843bd392fb2ebde32a0eb55b9a6faf119ca",
+    "torch": "2.11.0+cu130",
+    "base": {
+      "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+      "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+      "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+      "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+    },
+    "extraction": {
+      "counts": {
+        "pairs": 1941,
+        "exact": 1941,
+        "ticks": 105521,
+        "units": 32399
+      },
+      "frame_digest": "c15aa2424abfe93a4fb8faeedec9eb10e6d2a5eea3ecbc0811667e80587401ba",
+      "teacher_counts": "2ecf0ebdccaad54b71ecc5e9969a1db2e5e6f2c086196238d715999e66acf62a",
+      "raw_excess": [
+        886,
+        849
+      ],
+      "mean_gap": [
+        -0.1351461410522461,
+        -0.12905031442642212
+      ],
+      "mean_excess_cost": [
+        0.007160365115851164,
+        0.0062349457293748856
+      ],
+      "seconds": 47.63536545599345
+    },
+    "fits": {
+      "ctc-485": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "b28cc267a1da9e8c5e09d7e18ae679d8c915a4257b83db12aa0a3369315b1932",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "5012a966eef0feb8859b44ee53868c7955c5c0ef3aa6453ec7510a99606a4277",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.19032257795333862,
+            "cuda": 0.19032512605190277,
+            "cosine": 0.9999999998390463,
+            "rows": 13,
+            "extra": 11
+          },
+          {
+            "cpu": 0.16177871823310852,
+            "cuda": 0.16178078949451447,
+            "cosine": 0.9999999998859277,
+            "rows": 15,
+            "extra": 11
+          },
+          {
+            "cpu": 0.20651109516620636,
+            "cuda": 0.20651382207870483,
+            "cosine": 0.9999999999394851,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "ab089e56a4931d00e3a99e9c5c1c624be8fed6dac73c8ebb1a240a61cb838664",
+        "epochs": [
+          {
+            "steps": 33,
+            "far_ctc": 0.3336262586190529,
+            "near_ctc": 0.05879296304024372,
+            "penalty": 0.0,
+            "active": 0
+          },
+          {
+            "steps": 66,
+            "far_ctc": 0.31403827160289605,
+            "near_ctc": 0.05138131920824346,
+            "penalty": 0.0,
+            "active": 0
+          },
+          {
+            "steps": 99,
+            "far_ctc": 0.2998792744788927,
+            "near_ctc": 0.049497229475335976,
+            "penalty": 0.0,
+            "active": 0
+          }
+        ],
+        "seconds": 3.879842233029194
+      },
+      "mass-485": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "d9e55f3165b204fd27e8e2a652fb2549f03b9d63ef3504603ae927349c09d3c2",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "a868ec080010cf7c787b8dceb03ffaec3ccd29da00f9e35e752a65782c0c5ffb",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.19041237235069275,
+            "cuda": 0.1904149204492569,
+            "cosine": 0.9999999998353309,
+            "rows": 13,
+            "extra": 11
+          },
+          {
+            "cpu": 0.16262857615947723,
+            "cuda": 0.16263064742088318,
+            "cosine": 0.9999999998787901,
+            "rows": 15,
+            "extra": 11
+          },
+          {
+            "cpu": 0.2067505568265915,
+            "cuda": 0.20675335824489594,
+            "cosine": 0.9999999999387256,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "ab089e56a4931d00e3a99e9c5c1c624be8fed6dac73c8ebb1a240a61cb838664",
+        "epochs": [
+          {
+            "steps": 33,
+            "far_ctc": 0.3343086731802557,
+            "near_ctc": 0.05889080191395946,
+            "penalty": 0.004388396623617905,
+            "active": 127
+          },
+          {
+            "steps": 66,
+            "far_ctc": 0.31617591737471906,
+            "near_ctc": 0.05186515708559567,
+            "penalty": 0.004036925791742713,
+            "active": 148
+          },
+          {
+            "steps": 99,
+            "far_ctc": 0.3033633414003038,
+            "near_ctc": 0.0500271747407225,
+            "penalty": 0.0034784694975746083,
+            "active": 154
+          }
+        ],
+        "seconds": 5.047774120001122
+      },
+      "symmetric-485": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "74fb895d684c2a0dfb2273b349631374e2446cdc5b7f27d95d392a8114d178c2",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "3d5811092d8910ec627ab3304fe615ec31b6a2153d7052ff98617dc7916f94e5",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.1924734264612198,
+            "cuda": 0.19247600436210632,
+            "cosine": 0.9999999997980542,
+            "rows": 13,
+            "extra": 11
+          },
+          {
+            "cpu": 0.16490700840950012,
+            "cuda": 0.16490912437438965,
+            "cosine": 0.9999999998350468,
+            "rows": 15,
+            "extra": 11
+          },
+          {
+            "cpu": 0.2069230079650879,
+            "cuda": 0.20692577958106995,
+            "cosine": 0.9999999999514646,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "ab089e56a4931d00e3a99e9c5c1c624be8fed6dac73c8ebb1a240a61cb838664",
+        "epochs": [
+          {
+            "steps": 33,
+            "far_ctc": 0.33370591322171317,
+            "near_ctc": 0.05886023972452301,
+            "penalty": 0.007393407499772909,
+            "active": 485
+          },
+          {
+            "steps": 66,
+            "far_ctc": 0.3149912849836743,
+            "near_ctc": 0.05164969056537471,
+            "penalty": 0.006182428245845529,
+            "active": 485
+          },
+          {
+            "steps": 99,
+            "far_ctc": 0.3014109944559864,
+            "near_ctc": 0.04973882842309696,
+            "penalty": 0.005138779727780481,
+            "active": 485
+          }
+        ],
+        "seconds": 5.016964045993518
+      },
+      "excess-485": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "a222e5f677d1a03b15af7fe1e504a8030c8ae82b61e33c71da8b49536bc05e89",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "167a4f1fd0a24312f7b4c3980e1f764f0a4ac56c18fcde0cfd4f16472a20e785",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.19036617875099182,
+            "cuda": 0.19036872684955597,
+            "cosine": 0.9999999998314651,
+            "rows": 13,
+            "extra": 11
+          },
+          {
+            "cpu": 0.16219168901443481,
+            "cuda": 0.16219377517700195,
+            "cosine": 0.9999999998880088,
+            "rows": 15,
+            "extra": 11
+          },
+          {
+            "cpu": 0.2067699134349823,
+            "cuda": 0.2067725956439972,
+            "cosine": 0.9999999999530726,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "ab089e56a4931d00e3a99e9c5c1c624be8fed6dac73c8ebb1a240a61cb838664",
+        "epochs": [
+          {
+            "steps": 33,
+            "far_ctc": 0.3341105122541644,
+            "near_ctc": 0.05885888460985164,
+            "penalty": 0.003481035244444637,
+            "active": 108
+          },
+          {
+            "steps": 66,
+            "far_ctc": 0.3152630201627299,
+            "near_ctc": 0.05169790977055264,
+            "penalty": 0.003378781398658379,
+            "active": 130
+          },
+          {
+            "steps": 99,
+            "far_ctc": 0.30185225624399087,
+            "near_ctc": 0.049814284554461845,
+            "penalty": 0.002886182634779757,
+            "active": 135
+          }
+        ],
+        "seconds": 5.004097908036783
+      },
+      "ctc-1941": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "8a40b0e7820d3f5785c2ae91442bfd8be7a16dd6f47ad666632e5047a96b6003",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "4cbc2c4510a56e864854f99208c75a32a236d1dcbe4ff4b7e527a2cfd3c05719",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.07331676781177521,
+            "cuda": 0.0733184963464737,
+            "cosine": 0.999999999952679,
+            "rows": 12,
+            "extra": 11
+          },
+          {
+            "cpu": 0.11633743345737457,
+            "cuda": 0.11633957177400589,
+            "cosine": 0.9999999999599591,
+            "rows": 16,
+            "extra": 11
+          },
+          {
+            "cpu": 0.21774886548519135,
+            "cuda": 0.2177504301071167,
+            "cosine": 0.9999999999631606,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "4210f2790a66810e36eb17de01a71799ef61f42f83568d3fe29defd380c3e39b",
+        "epochs": [
+          {
+            "steps": 129,
+            "far_ctc": 0.38691709078522085,
+            "near_ctc": 0.06005019586896049,
+            "penalty": 0.0,
+            "active": 0
+          },
+          {
+            "steps": 258,
+            "far_ctc": 0.3757401763978292,
+            "near_ctc": 0.053952149762774425,
+            "penalty": 0.0,
+            "active": 0
+          },
+          {
+            "steps": 387,
+            "far_ctc": 0.3609475615496245,
+            "near_ctc": 0.050072862943735155,
+            "penalty": 0.0,
+            "active": 0
+          }
+        ],
+        "seconds": 9.30195236497093
+      },
+      "mass-1941": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "8e5412f47738f06901f329e824690a08542a1451505c654fcceb764c51d788c3",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "01049ce19d26539fe8d56a021dea12d1273280c11905f1dcb67bf5d44e574a57",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.07336805760860443,
+            "cuda": 0.07336977869272232,
+            "cosine": 0.9999999999519898,
+            "rows": 12,
+            "extra": 11
+          },
+          {
+            "cpu": 0.11710851639509201,
+            "cuda": 0.11711063235998154,
+            "cosine": 0.9999999999633213,
+            "rows": 16,
+            "extra": 11
+          },
+          {
+            "cpu": 0.219207301735878,
+            "cuda": 0.21920879185199738,
+            "cosine": 0.9999999999693355,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "4210f2790a66810e36eb17de01a71799ef61f42f83568d3fe29defd380c3e39b",
+        "epochs": [
+          {
+            "steps": 129,
+            "far_ctc": 0.3876657768669416,
+            "near_ctc": 0.06018269666610214,
+            "penalty": 0.0062592692532914135,
+            "active": 569
+          },
+          {
+            "steps": 258,
+            "far_ctc": 0.37745191876587947,
+            "near_ctc": 0.05438210170126834,
+            "penalty": 0.006613715982205207,
+            "active": 587
+          },
+          {
+            "steps": 387,
+            "far_ctc": 0.3639028733505041,
+            "near_ctc": 0.05099239208030676,
+            "penalty": 0.005223251661986871,
+            "active": 539
+          }
+        ],
+        "seconds": 12.168225558008999
+      },
+      "symmetric-1941": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "a19fd208ea97e3df53c05a66b528554eca0fbbe13a0f0d9a93dbe3a9bdaca1be",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "c4b437f7a3af4ff5329875e5009afbf0eb7717cc259b0457f5e7efd3f6f34287",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.0734274610877037,
+            "cuda": 0.07342919707298279,
+            "cosine": 0.999999999945469,
+            "rows": 12,
+            "extra": 11
+          },
+          {
+            "cpu": 0.11722755432128906,
+            "cuda": 0.11722967773675919,
+            "cosine": 0.999999999955019,
+            "rows": 16,
+            "extra": 11
+          },
+          {
+            "cpu": 0.2193002700805664,
+            "cuda": 0.2193017601966858,
+            "cosine": 0.9999999999626132,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "4210f2790a66810e36eb17de01a71799ef61f42f83568d3fe29defd380c3e39b",
+        "epochs": [
+          {
+            "steps": 129,
+            "far_ctc": 0.38727132438277534,
+            "near_ctc": 0.060074825356112256,
+            "penalty": 0.010395633414462554,
+            "active": 1941
+          },
+          {
+            "steps": 258,
+            "far_ctc": 0.3768846362153628,
+            "near_ctc": 0.054212024900822345,
+            "penalty": 0.010179610041360957,
+            "active": 1941
+          },
+          {
+            "steps": 387,
+            "far_ctc": 0.3631194499558791,
+            "near_ctc": 0.05037838455514156,
+            "penalty": 0.009132535809325703,
+            "active": 1941
+          }
+        ],
+        "seconds": 12.14312019199133
+      },
+      "excess-1941": {
+        "initial": "35feef91676a359eef0d381e3a9d8454b8eec15171f22fbc69e3f6cd6c07a10f",
+        "final": "4f3433936e4e5673731ccb2053c30b88efe9a516bcdb40b2ab8a0fa0f7f3399e",
+        "seed": 20261221,
+        "parameters": 525440,
+        "sha256": "9181bb387e95facb2604203664ade28650b4f867afcad81950ff441aa61a2276",
+        "bytes": 2102064,
+        "agreement": [
+          {
+            "cpu": 0.07335077971220016,
+            "cuda": 0.07335250079631805,
+            "cosine": 0.9999999999516114,
+            "rows": 12,
+            "extra": 11
+          },
+          {
+            "cpu": 0.11706605553627014,
+            "cuda": 0.11706817895174026,
+            "cosine": 0.999999999961067,
+            "rows": 16,
+            "extra": 11
+          },
+          {
+            "cpu": 0.21919724345207214,
+            "cuda": 0.21919867396354675,
+            "cosine": 0.9999999999675453,
+            "rows": 16,
+            "extra": 11
+          }
+        ],
+        "schedule": "4210f2790a66810e36eb17de01a71799ef61f42f83568d3fe29defd380c3e39b",
+        "epochs": [
+          {
+            "steps": 129,
+            "far_ctc": 0.38749685224830827,
+            "near_ctc": 0.06008519007911208,
+            "penalty": 0.005603664828833796,
+            "active": 481
+          },
+          {
+            "steps": 258,
+            "far_ctc": 0.3772446058732772,
+            "near_ctc": 0.05421275684839361,
+            "penalty": 0.005961015345332286,
+            "active": 521
+          },
+          {
+            "steps": 387,
+            "far_ctc": 0.3632448087880625,
+            "near_ctc": 0.05064324428323063,
+            "penalty": 0.004919205022156384,
+            "active": 501
+          }
+        ],
+        "seconds": 12.15932660002727
+      }
+    },
+    "peak_bytes": 2731998720
+  },
+  "predictions": {
+    "fit": "e7e1ed10ee44f22b404caba5ebd5b5af1a74e775bf0ad8fda4a714c503838298",
+    "order": [
+      "stock",
+      "ctc-485",
+      "mass-485",
+      "symmetric-485",
+      "excess-485",
+      "ctc-1941",
+      "mass-1941",
+      "symmetric-1941",
+      "excess-1941"
+    ],
+    "inputs": {
+      "far": {
+        "sha256": "3bf0e0ec745480cff92675d22e474dec8866cf8dcc6e2e5097cd8fb6373a3304",
+        "order": "d623d221283712a0019ab835a54a24b6973e4c440068441962b8dd4f67baf72a",
+        "counts": {
+          "rows": 1768,
+          "ticks": 117094,
+          "batches": 148,
+          "greedy": 15912
+        },
+        "seconds": 30.724309551005717
+      },
+      "near": {
+        "sha256": "d415d2ee16135ee7173f11f02827e27d4e7e85599c46a1074a79c53115e6cce2",
+        "order": "08c26a8c1c004236dd4c9c6f71465b652dee05103022f842ac7d7da108053439",
+        "counts": {
+          "rows": 1768,
+          "ticks": 117094,
+          "batches": 148,
+          "greedy": 15912
+        },
+        "seconds": 30.730042228999082
+      },
+      "general": {
+        "sha256": "1ceb7276cf973d498781479cabb0dc5d42077810d6f07da67ef4685afe8edc31",
+        "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+        "counts": {
+          "ties": 14,
+          "rows": 1880,
+          "ticks": 158862,
+          "batches": 159,
+          "greedy": 16920
+        },
+        "seconds": 8.488604557001963
+      }
+    },
+    "peak_bytes": 2731998720
+  },
+  "proof": {
+    "checks": {
+      "paths": 21844,
+      "separated": 4494,
+      "derivatives": 84,
+      "inactive": 14
+    },
+    "maximum": {
+      "count": 1.2434497875801753e-14,
+      "gradient": 4.196643033083092e-14,
+      "penalty": 1.0658141036401503e-13
+    },
+    "edge_cases": 6
+  },
+  "scope": "Speech adaptation on paired AMI training channels only. Count control needs no alignment between microphones. It does not repair offset, address unmatched words at the recording boundaries or distinguish speakers. All six check meetings are connected; the estimates compare against the original provider text, not independently verified transcripts. The protected general metric counts newly deleted reference spans relative to the shipping recognizer.",
+  "decision": "Reject the one-sided count control. Against matched CTC on the full sample it removed six insertions and twelve substitutions but added twenty deletions on distant speech. Only one meeting improved versus stock. The primary also raised general macro U-WER by 0.1032 percentage points and introduced four new reference spans. None of the eight fits reduced the total room or headset word errors versus stock. No replication, deployment or new sample."
+}
