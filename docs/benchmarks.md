@@ -5300,3 +5300,27 @@ The reduction against Qwen was 175 edits. Resampling the nine
 talks gave a 95% interval of 109 to 241 fewer edits. The term
 check required at most 85 misses. These are machine comparisons,
 not human accuracy. The lecture models did not advance.
+
+## AgentBench W11: listening to a disputed phrase — 2026-12-21
+
+**Fewer word errors did not mean more correct values.** The
+[listening comparison](../benchmarks/results/20261221-agentbench-w11-listening.json)
+asked a second recognizer to score 5,889 alternatives in 1,773
+regions. [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/tree/d99838e261282b5198596c33d7a106ca66230ff0)
+scored the original and each alternative twice. The second pass
+hid the disputed interval from the decoder. The surrounding
+encoder states could still contain information about that speech.
+
+| Open developer comparison | Edits / 11,072 words | Values / 440 | Recordings with every value / 91 |
+|---|---:|---:|---:|
+| Original beam | 348 | 393 | 54 |
+| Difference between the two scores, weight 0.25 | 337 | 392 | 55 |
+| Full window alone, weight 0.25 | 325 | 393 | 54 |
+| Full window alone, weight 0.50 | 317 | 395 | 55 |
+| Selection on other speakers | 326 | 393 | 54 |
+
+Speaker-held selection gained five values and lost five. The
+paired 95% interval was 6 to 38 fewer word edits. No rule
+recovered the 399 values required to train a smaller model.
+The Nano release, stock model and language model alone took
+1,609,221,631 bytes. This two-encoder comparison cannot qualify.
