@@ -1,0 +1,129 @@
+{
+  "protocol": "W11 separate technical stress inventory. Use only the original training annotations of Rahul Banjara's\nmanually recorded Nepali/English software interview prompts, Apache 2.0. No validation, test, speaker profile,\naudio column or external code. Never adapt to this source. Treat as a possible evaluation-only stress check\nof written English terms surrounded by out-of-language context. No speaker-disjoint or English WER claim:\nthere are no published speaker groups in the schema and the scripts are generated, not verified transcripts.\nKeep the author, licence/card, immutable release and exact byte ranges. Retain no prompts or identifiers.\n\nCount nonordinary catalogue words supported in independent W2 documentation. Count only ASCII alphanumeric\nruns with no change of letter order or joining across punctuation. Strict: require Devanagari before and after\nthe counted term anywhere in that same prompt, unique whole prompt after NFKC, case and whitespace folding,\nno earlier folded prompt, W7 word run or protected spoken developer value. Count a type only once per prompt.\nRequire >=100 distinct documented types, >=250 prompt/type pairs, >=100 different eligible prompts and >=25\ntypes occurring in three or more prompts, after filtering. Require at least 50 all-capital occurrences (length\n2 through 6) on separate prompt/type pairs as an acoustic spelling control. Check every match independently\nusing a second left-to-right scan. Stop before media acquisition if any requirement fails. Never infer that a\nprompt was pronounced exactly from a script. No assessment of interviewing ability or any personal judgement.\n",
+  "script": "0f0940365352460339b5aaaf8c9c0b84a71fb39e19114b193ad87c833349b54f",
+  "ranges_impl": "8bd51173be78c8f7d81db1a6cf9ab1eae906237897b1df0a870bd0a20506266f",
+  "prior": "70c7350797097e256abdac23d65a2071fe8d3cc204dce02f74fc4082d4b215b9",
+  "lexicon": "afcfe57b3598aaffb08e87f7c9873c5106567a9d20dd3461c43f19e2aabff1c9",
+  "masks": {
+    "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+  },
+  "publisher": {
+    "author": "devrahulbanjara",
+    "card": "d46dc419ceb5d77fbed37ffd908e7b8c9f56e96e95f90bdacb3745b424bd59d8",
+    "licence": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "publisher": "https://huggingface.co/datasets/devrahulbanjara/ne-en-codeswitching-asr-technical-interview/tree/06feb6aef040848bf25febc9a354612feab4e8e0",
+    "file": "data/train-00000-of-00001.parquet",
+    "size": 384458262,
+    "upstream_sha256": "c0498aa3b88315a81c8f71e7a33c7450a8962d45b44a3e630a19dc26d3608682"
+  },
+  "inputs": {
+    "field": "transcript",
+    "groups": 7,
+    "protected_chunks": 21,
+    "ranges": [
+      [
+        384458254,
+        384458262,
+        "5ecff8bdb6d0a2d1fb47f21b9f9a200b603b3e6d80be592738d63defc6d76649"
+      ],
+      [
+        384449946,
+        384458254,
+        "1fc56d89e10fa1e52cdcda50aa02d96b8286d67f161f1e8059427a9e41d4ad7a"
+      ],
+      [
+        58133580,
+        58145263,
+        "6bc85c8defd2842749cba609d48544f80c8627c6f90e27ab7ad4d2c586044f8f"
+      ],
+      [
+        117156778,
+        117168964,
+        "d768c73f7f3cfa0911195efc9d9d2fc2f1bb91519b1ced2a6ee7b11e60a142fb"
+      ],
+      [
+        177285613,
+        177297337,
+        "7af5dd858c3c93f96bc2a12a97b1be8c4abdb1a8c676f2ad5f4de22f92a8e719"
+      ],
+      [
+        237537055,
+        237549693,
+        "54076846cdf8a8c0970270278c9ac602811bf4746796072a76e410bb607a4175"
+      ],
+      [
+        302460271,
+        302473238,
+        "3f00adee730cb1773c756f06ae24a90937ce5b11d3c12ca307496c67f91f9aac"
+      ],
+      [
+        360379036,
+        360391813,
+        "2d052c02d7ddd095c030f9a31ab7bf1cc8d466199dafb7d8fdb9784d99bdc2d6"
+      ],
+      [
+        384443642,
+        384449946,
+        "8a7fc915b00400f95621b15d3ea16be132504b6cb2d598c2185d7582d235d6fd"
+      ]
+    ],
+    "bytes": 88595,
+    "pyarrow": "24.0.0"
+  },
+  "score": {
+    "rows": 639,
+    "tokens_verified": 7029,
+    "filters": {
+      "eligible": 601,
+      "no_internal_run": 31,
+      "protected": 6,
+      "repeat": 1
+    },
+    "vocabulary": {
+      "documented": 3512,
+      "w1": 26883
+    },
+    "counts": {
+      "documented-all": {
+        "rows": 436,
+        "pairs": 725,
+        "caps": 174,
+        "types": 170,
+        "repeated": 56
+      },
+      "documented-internal": {
+        "rows": 334,
+        "pairs": 530,
+        "caps": 109,
+        "types": 162,
+        "repeated": 53
+      },
+      "w1-all": {
+        "rows": 438,
+        "pairs": 752,
+        "caps": 176,
+        "types": 183,
+        "repeated": 57
+      },
+      "w1-internal": {
+        "rows": 335,
+        "pairs": 542,
+        "caps": 111,
+        "types": 172,
+        "repeated": 53
+      }
+    },
+    "gates": {
+      "types": true,
+      "pairs": true,
+      "rows": true,
+      "repeated": true,
+      "caps": true
+    },
+    "passed": true
+  },
+  "scope": "Original train split only. The prompt scripts are generated, not verified transcripts. The publisher describes the audio as human readings. The source schema does not establish speaker-disjointness. No validation, test or audio bytes requested by this audit. No term list will go to recognition.",
+  "decision": "All supply checks passed. Consider an evaluation-only transfer test of English terms in mixed-language context after source, waveform and exclusion checks. This cannot establish English WER or act as a qualification sample."
+}

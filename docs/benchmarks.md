@@ -4812,3 +4812,23 @@ nonoverlapping turns. The pilot required 12 matching calls, ten
 distinct forms and six matches with different surrounding words.
 It found two of each. The audit stopped without requesting further
 transcripts, recordings or surveys.
+
+## AgentBench W11: English terms inside mixed speech — 2026-12-21
+
+**The training prompts passed all five terminology checks.** The
+[annotation audit](../benchmarks/results/20261221-agentbench-w11-embedded-supply.json)
+used only the transcript column and metadata from
+[devrahulbanjara's technical interview release](https://huggingface.co/datasets/devrahulbanjara/ne-en-codeswitching-asr-technical-interview/tree/06feb6aef040848bf25febc9a354612feab4e8e0)
+under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+It requested no audio, validation or test data.
+
+Of 639 training prompts, 601 passed the text exclusions and had
+Latin text between Devanagari characters. Across 334 prompts, 162
+nonordinary catalogue terms also supported by public documentation
+gave 530 prompt–term pairs. Of these, 109 were short forms in capitals.
+Fifty-three terms appeared in at least three prompts.
+
+The publisher describes human readings of generated scripts.
+Neither exact pronunciation nor speaker independence follows from
+the annotations. Reserve the source for evaluation only. Term
+agreement here cannot establish English WER.
