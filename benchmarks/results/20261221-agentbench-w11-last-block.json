@@ -1,0 +1,1180 @@
+{
+  "scope": "Open diagnostic of the last upper block in the stock and four-run Granite branches. No fitting or change to blank probability, model, input, language model, technical cohorts or shipping behavior. The first MPS attempt exceeded the allocator watermark before decoding. The fixed-size replacement kept the same numerical requirements and reproduced every prior artifact before scoring.",
+  "interruption": {
+    "plan": "a395f6dbcf7761595f7a3fecf25c012e351eca1ea63a8d01409920c4bea1f624",
+    "stage": "stock-dev before decode or scoring",
+    "watermarks": [
+      0.2,
+      0.3
+    ],
+    "process_exit": 1,
+    "error": "MPS backend out of memory (MPS allocated: 2.41 GiB, other allocations: 20.94 GiB, max allowed: 23.33 GiB). Tried to allocate 23.94 MiB on private pool.",
+    "location": "lateword_forward.py:156 -> movement:69 -> lateword_rule.py:50 original.clone()",
+    "counts": {
+      "general": {
+        "original": 1880,
+        "forward": 1880,
+        "reverse": 1880,
+        "temperature": 1880
+      },
+      "stock-dev": {
+        "original": 71,
+        "forward": 71,
+        "reverse": 71,
+        "temperature": 71
+      },
+      "dev": {
+        "original": 0,
+        "forward": 0,
+        "reverse": 0,
+        "temperature": 0
+      }
+    },
+    "partial_files": 7805,
+    "partial_sha256": "437ba68e9a0da5707e503d8b7754e4e00e78ce7f3fa2bbe7cc01eb4afae429dd",
+    "replacement": "one replacement process after failure; no simultaneous MPS jobs"
+  },
+  "overlap": {
+    "original": "a395f6dbcf7761595f7a3fecf25c012e351eca1ea63a8d01409920c4bea1f624",
+    "replacement": "bb25e2ff97de0e1f50bc14bf89f2579958cf14d3b7161b5496a759f9e84cd084",
+    "forward": "470f5741e0b61748ddc5ba188eeb09f0e600ac5691a98cda18af4da2db2f238e",
+    "interrupted": "437ba68e9a0da5707e503d8b7754e4e00e78ce7f3fa2bbe7cc01eb4afae429dd",
+    "counts": {
+      "general": {
+        "original": 1880,
+        "forward": 1880,
+        "reverse": 1880,
+        "temperature": 1880
+      },
+      "stock-dev": {
+        "original": 71,
+        "forward": 71,
+        "reverse": 71,
+        "temperature": 71
+      },
+      "dev": {
+        "original": 0,
+        "forward": 0,
+        "reverse": 0,
+        "temperature": 0
+      }
+    },
+    "files": 7805,
+    "mismatches": []
+  },
+  "archive": "d3bf020ecb18bd313e012f0b63e892a5fb86c48c557bd668abbb0d65fb81cd55",
+  "audit": {
+    "report": "246321d98b56ebcb2cdfc534c64d4fdb7f46f08150eaa03b5b73a88591f58a7d",
+    "prior_decode": "f0e6ef10609cdc95ba9ddaa1398195bdc2c72ecddb57b857e977d3d04bb5aae8",
+    "matched_ctrl_decisions": {
+      "general": 1880,
+      "dev": 91
+    },
+    "control_lattices": 2062,
+    "real_blank_bits_verified": 923358,
+    "double_checked_full_frames": 36,
+    "greedy": {
+      "primary_minus_control": {
+        "reverse": {
+          "delta_pp": 0.018009416297823003,
+          "ci95": [
+            -0.05,
+            0.1
+          ]
+        },
+        "temperature": {
+          "delta_pp": 0.015939558869813426,
+          "ci95": [
+            -0.04,
+            0.07
+          ]
+        }
+      },
+      "span_changes_vs_original": {
+        "original": {
+          "retained": 0,
+          "new": 0,
+          "removed": 0
+        },
+        "forward": {
+          "retained": 0,
+          "new": 0,
+          "removed": 0
+        },
+        "reverse": {
+          "retained": 0,
+          "new": 0,
+          "removed": 0
+        },
+        "temperature": {
+          "retained": 0,
+          "new": 0,
+          "removed": 0
+        },
+        "native": {
+          "retained": 0,
+          "new": 0,
+          "removed": 0
+        },
+        "held": {
+          "retained": 0,
+          "new": 0,
+          "removed": 0
+        }
+      }
+    },
+    "fused": {
+      "primary_minus_control": {
+        "reverse": {
+          "delta_pp": 0.02924126888193249,
+          "ci95": [
+            -0.03,
+            0.1
+          ]
+        },
+        "temperature": {
+          "delta_pp": 0.035300261324651645,
+          "ci95": [
+            -0.0,
+            0.08
+          ]
+        }
+      },
+      "span_changes_vs_original": {
+        "original": {
+          "retained": 6,
+          "new": 0,
+          "removed": 0
+        },
+        "forward": {
+          "retained": 6,
+          "new": 3,
+          "removed": 0
+        },
+        "reverse": {
+          "retained": 6,
+          "new": 1,
+          "removed": 0
+        },
+        "temperature": {
+          "retained": 6,
+          "new": 0,
+          "removed": 0
+        },
+        "native": {
+          "retained": 0,
+          "new": 0,
+          "removed": 6
+        },
+        "held": {
+          "retained": 0,
+          "new": 0,
+          "removed": 6
+        }
+      }
+    },
+    "dev": {
+      "other_fold_edits_minus_3_hits": [
+        [
+          -447,
+          -437,
+          -446,
+          -447
+        ],
+        [
+          -582,
+          -569,
+          -579,
+          -581
+        ],
+        [
+          -633,
+          -630,
+          -631,
+          -632
+        ]
+      ],
+      "primary_minus_control": {
+        "reverse": {
+          "net_values": -2,
+          "word_edit_delta": 4,
+          "paired_recovered_ci95": [
+            -5.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            14.0
+          ],
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ]
+        },
+        "temperature": {
+          "net_values": -2,
+          "word_edit_delta": 6,
+          "paired_recovered_ci95": [
+            -5.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            2.0,
+            10.0
+          ],
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ]
+        }
+      }
+    },
+    "advance": false
+  },
+  "plan": {
+    "source": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880,
+        "index": "ad6f9f058179e39ea6804e8db175cd05681f99490dc43669a9a055613e178688",
+        "mid": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+        "original_lattices": {
+          "general": "9dde114a550e154c2b7edc866cffd8e6e299f553abbeb6e6d75d07d402f350b8"
+        },
+        "old_predictions": "6af1370c736d36d65cfb298d124b155c20495116036929c9b509a20802c27681"
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91,
+        "index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+        "mid": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "original_lattices": {
+          "dev": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+          "stock-dev": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee"
+        },
+        "old_predictions": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff"
+      }
+    },
+    "versions": {
+      "torch": "2.11.0",
+      "torchaudio": "2.11.1",
+      "gguf": "0.19.0",
+      "transformers": "5.27.1",
+      "sentencepiece": "0.2.1",
+      "safetensors": "0.8.0",
+      "whisper-normalizer": "0.1.12",
+      "rapidfuzz": "3.14.5",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0"
+    },
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "checkpoint": {
+      "repo": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "revision": "1dd23f46f6d4e6eae2531982ba2e33220086dd97",
+      "sha256": {
+        "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+        "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+        "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+        "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+        "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+      }
+    },
+    "mean": {
+      "sha256": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "record": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+      "component_weights": [
+        "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+        "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+        "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+        "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c"
+      ]
+    },
+    "language": {
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+      "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d"
+    },
+    "scoring": {
+      ".build/agentbench/w7/runs/stock-cuda/general.jsonl": "b6282ba865ba44f8cccba5338d3c50be8abe878ffbfff47671646322675cc5ec",
+      ".build/agentbench/cross-heads/weak/stock-cuda.general.jsonl": "190312413a6ac5ae14b58f6dc36fb23e519dddc5821c5491ad4701a58c3519ba",
+      ".build/agentbench/w10/native/B/general.timed.jsonl": "e41c2ba42d4c98ee54664a92aa2a068e8a2dfa5ad8ae0f48abcb4e3b9dd039e1",
+      ".build/agentbench/w10/native/B/general.seed.jsonl": "575b6ea43e2d992e3304d5757dcf1d64df87b7c10a6606f3b22c058111972d6c",
+      ".build/agentbench/w10/native/B/general.empty.jsonl": "ef7217b08392fd7b52438b6fac937f2c13cdd81d05eeb830bf477ee1e5535b65"
+    },
+    "inputs_sha256": "96ee7d3c525b5b1b0e0a5923e40ca723d68d1d2307062f30c45625fa24bd9b56",
+    "old_report_sha256": "f0a388f033ba4a9c93f16dc910459bf2a01a36a480d10e0b245125589669b83f",
+    "accelerator_proof_sha256": "bf068aaa674a0c3f34efb29f1587b9a1b99b2249722514853c305056fd13c6ce",
+    "modeling_sha256": "a19f5867c22795dd1a67e9992841c83980919a31cb27d31a17948f4ba00ed5bf",
+    "protocol": "W11 lateword, Mac open development only. Hypothesis: the final Granite block resolves a lexical\nambiguity incompletely; one damped step in its direction could favor the correct wordpiece. Mere\npositive affine calibration, offsets, and changing blank occupancy are not the proposed signal.\nUse the one tied Linear(1024,16384) including bias immediately before and after encoder.layers[15].\nRetain stock on general and both ordinary stock and unchanged four-run upper mean on dev. No training,\nnew inputs, alternate heads, external priors, label classes, routing, text change, threshold search,\nvalidation draw or deployment claim. No access to JSONL during recognition or search. Authenticate the\nprevious id/length-only projections, ordered midpass block-8 F32 inputs, matched controls and software.\nIncompatible pins, tied basis, dimensions, blank, geometry, controls or numerical proof stop the run;\nno substitute. Lock this plan, rule, forward, decoder, scorer and verifier before any real output.\n\nOne offline F32 eager MPS job via full.device_for('mps',5), watermarks low .2 high .3, untouched\nself-conditioning at 8, 12/3 length batches, same 16-frame padding and full.release. Match every\noriginal top24 (u16 ids, F16 natural log probabilities) to the old artifact byte for byte. Compute\nS = top 24 final NONBLANK logits (torch.topk), x = final and y = penultimate nonblank logits centered\non S. Use population SD on S. If either SD <= 2^-16 nats (near-flat numerical safeguard) do nothing.\nElse r = x - y SD(x)/SD(y). On S set a=min(1/4, ln(2)/max|r|), with a=1/4 if zero: damp the last\nblock change by four and limit each score multiplier to a factor of two. Use d=clip(a*r,+/-ln(2))\non all 16383 nonblanks. On S d is mean-free, with no tail clipping inside S. No truncation before\nnormalizing. Order for ties: original unmodified; forward (primary) +d; reverse -d; temperature\nonly add (SD(x+d)/SD(x)-1)*x. This positive scalar preserves lexical order and exactly matches\nforward's shortlist spread per frame. Normalize all nonblanks to their original full-vocabulary\nlog mass; copy the original full 16384-way log_softmax blank bits. Only then take top24, as for the\noriginal. This is a posterior constraint, not a promise of invariant decoded CTC blank paths, top24\nmembership, or blank mass after truncation/stock contrast. Apply the same rule to both dev branches.\n\nBefore replay require CPU double (<1e-10) and F32 (<5e-5) synthetic oracle checks for independent\noffsets, scale, identity, repeats including a separating blank, full CTC enumeration, degenerate,\nnear-flat, extreme, tail and clipped cases. Repeat F32 on device. Inspect all real frames for exact\nblank equality and <2e-5 partition error. In batches 0,1,3,last of each part require split-vs-intact\nupper states within 1e-5. For first, middle and last valid frames of the first row of those batches,\nretain private numerical slices. Require direct F64 tied matrix projections within 1e-3 absolute;\ncompare all 16384 probabilities and positive temperature gain and shifts to an independent F64\noperator within 5e-5 (log error divided by 1+abs(ref) also <5e-5). Fail closed before scoring.\n\nRebind only study configuration in distancecue/eventbypass replay. Freeze decoded choices before\nopening scoring input; all original greedy/beam/contrast decisions must match. Prefix.so beam 16,\nfloor -12. Validate all intact plus floor(j*N/12), j=0..11 of other arms in each set against\nbeam.search token-for-token. Eight single-threaded CPU workers. General stock routes .2/0/1; greedy\ndescriptive only. Dev: four-run mean plus .15 * clip(stock-minus-mean,-4,4) using last stock entry\nfor missing labels, normalize, stable sort, .3/1/1.5 routes and single spelling penalty. All 91 dev,\n26 speakers, 440 values. Three-fold tech-spelling-v1 speaker rotation minimizing edits + 3*misses on\nother folds; 10000 paired speaker draws seed 95202. Require >=397 recoveries at <=352 leaderboard\nword edits, two folds net improving and none losing vs original. All 1880 general (9*200 natural,\n80 synthetic), exact voiceour_bench.paired_gate multiword reference deletion spans vs native on all.\nThree-fold preserve: cluster hash mod 3; on other folds exclude arms with any new spans then minimize\nnine-natural-set macro U-WER, then fewer changes vs native, include native last. 4000 paired\nwithin-set cluster draws seed 20261218. Require <=5.25%, >=.10 pp gain vs matched original beam and\nzero new spans. Advance this research screen only for primary AND held both passing general beam OR\nprimary AND held both passing dev. Other fixed arms descriptive; no qualification or timing claim.\n",
+    "order": [
+      "original",
+      "forward",
+      "reverse",
+      "temperature"
+    ],
+    "primary": "forward",
+    "control": "b70a99b073223e68a919f4448f6908be983f4280e972ea0ba678b696be1a1126",
+    "control_forward": "fe1e539722a4216c2e9f850c691f5ffe2736a4fc27acf5085dea344fa8230d73",
+    "proof": {
+      "f64": {
+        "numerical_cases": 12,
+        "ctc_paths_per_arm": 4096,
+        "sequence_error": 4.440892098500626e-16,
+        "max_errors": {
+          "log_abs": 4.547473508864641e-13,
+          "log_scaled": 1.3860291959053092e-14,
+          "probability": 6.938893903907228e-15,
+          "normalization": 8.881784197001252e-16,
+          "movement": 3.1086244689504383e-15,
+          "gain": 2.220446049250313e-16,
+          "blank_abs": 0
+        },
+        "unchanged": true,
+        "offset_and_scale": true,
+        "repeats": true,
+        "tail_modified": true,
+        "blank_bitwise": true,
+        "capped": true
+      },
+      "f32": {
+        "numerical_cases": 12,
+        "ctc_paths_per_arm": 4096,
+        "sequence_error": 2.521363984264724e-07,
+        "max_errors": {
+          "log_abs": 0.00020913498701702338,
+          "log_scaled": 1.4616454780918255e-07,
+          "probability": 9.317081473003697e-08,
+          "normalization": 1.2748303279686013e-07,
+          "movement": 9.787674992711715e-08,
+          "gain": 5.524309409921102e-08,
+          "blank_abs": 0
+        },
+        "unchanged": true,
+        "offset_and_scale": true,
+        "repeats": true,
+        "tail_modified": true,
+        "blank_bitwise": true,
+        "capped": true
+      }
+    },
+    "methods": {
+      ".build/agentbench/w11/tools/lateword_plan.py": "f02199c950718afd230daeb500cb0f545527d9c22b05f46718f6f0ce8705f094",
+      ".build/agentbench/w11/tools/lateword_rule.py": "7cb558478e820ccaac38a6137cee8fc1f21661c2d5f34dddb7995ed143536eed",
+      ".build/agentbench/w11/tools/lateword_forward.py": "254f4aa9cca9060976660b5dea14ea6f591ab1bf9ba10cc7c60e619fec839fe7",
+      ".build/agentbench/w11/tools/lateword_measure.py": "bf06792772626b566895e67a71b4610b6effcf04e825da4e1074d827c51a5839",
+      ".build/agentbench/w11/tools/lateword_verify.py": "3830e87a785c498b77ef129fe68765caeabb4424c6e877c98bbb59a1c6a702d2",
+      ".build/agentbench/w11/tools/distancecue_plan.py": "02c74efba5d6ba57d10954ef9406f538a723424bb905c3e1127f53e3c9e7d731",
+      ".build/agentbench/w11/tools/distancecue_forward.py": "3502a230e754ea93034dec4fb10b91dcad091d4df89c22859002f2be4bf26e6e",
+      ".build/agentbench/w11/tools/distancecue_measure.py": "83379b780cdb84187015bee550296cdd5a36eb238274846910df4b21132fd9f7",
+      ".build/agentbench/w11/tools/distancecue_verify.py": "996f20d59dba0edfe35f8f6ff72c94647e3303fd0f27392b149116762b51cef0",
+      ".build/agentbench/w11/tools/eventbypass_plan.py": "8f4c62af37b79cf3f112558374ff4558e81aa285ab6d80454faf9ab58edc025f",
+      ".build/agentbench/w11/tools/eventbypass_forward.py": "962e39ffc121849eb3c4216c3ab9d7390942e2bc5e876ae27a35ac55badad8cc",
+      ".build/agentbench/w11/tools/eventbypass_measure.py": "b42f106159facee74a00342bac6e24c9e6d3dbc4d19941d7e7a6d8ded4a2a183",
+      ".build/agentbench/w11/tools/midpass.py": "d5b10e76acc37d99300bcbec5595309c63ad5610930d6539187a9c3b6047d64c",
+      ".build/agentbench/w11/tools/midpass_score.py": "5fec6db743850ed64c97db9ed92d6e85eddf96013e104e1e242154a35260bab0",
+      ".build/agentbench/w11/tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      ".build/agentbench/w11/tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      ".build/agentbench/w11/tools/natural.py": "c4f924c1f07fe0117e86011899b1a9ec9f1757275e344763275d74190d0a8365",
+      ".build/agentbench/w11/tools/focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      ".build/agentbench/w11/tools/open_score.py": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7",
+      "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "bench/agentbench/train.py": "54cacf3935c18beab8046fc32039c037126e6632c4136006f5c47b72c94c70e8",
+      "bench/agentbench/upper.py": "02777b4e05e8a703f39de12c8d15a4808b02c98bd52082685e38e9c8979a18fa",
+      "bench/agentbench/fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/wave6.py": "cdc7209b889204101bc4c906f3649d54d4e6e512946583a80384916f419b556f",
+      "bench/agentbench/wave1.py": "5db63edf48f4f7670688cca27e6c587fd24dcc8067cdbd511428589807bd6773",
+      "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "bench/agentbench/fast_beam.cpp": "de0373ad2da34b09312bd3177e0c3926d0f41f6a31b01f08f5637845c16e5de3",
+      ".build/agentbench/w11/fast/prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+      "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      ".build/agentbench/w11/tools/eventbypass_verify.py": "626c26255344b1934c75230de14a417507a851dd14c2ab6a7e7e5f685be5f097",
+      ".build/agentbench/w11/protocol.json": "1b437fcd73796096f7de50bf00c1b21967c4099f242683b88a52bca15cc6fa5c",
+      ".build/agentbench/w11/tools/lateword_restart.py": "8bd7c34cb9ebcd5b080437dc7c8e5211a1598bca319b3b93004a40d78e86ae94",
+      ".build/agentbench/w11/lateword/plan.json": "a395f6dbcf7761595f7a3fecf25c012e351eca1ea63a8d01409920c4bea1f624",
+      ".build/agentbench/w11/lateword/failure.json": "f2853db9e67807e3e7144da718497dd233add8f2152713b25bd05e8d44a19eac",
+      ".build/agentbench/w11/lateword/interrupted.sha256": "437ba68e9a0da5707e503d8b7754e4e00e78ce7f3fa2bbe7cc01eb4afae429dd"
+    },
+    "seconds": 2.871443250012817,
+    "restart": {
+      "rule": "One replacement process authorized after an allocator failure in the first MPS process, which\nexited before decoding or scoring. Same device, watermarks .2/.3, batch order and shape, tied\nprojection, operator, decoder, score and acceptance tests. No change to numerical tolerances.\n\nThe first process used many different shapes for full-vocabulary posterior operations; bound these\nworking shapes without changing a frame: reuse fixed contiguous 128 x 16384 input tiles, completing\nthe last tile with isolated rows of identical early/final logits -token_id. They interact with no\nother frame. Check each filler has unchanged sorted top24, then strip fillers and their counts.\nPartition maxima may conservatively include filler rows; all real rows remain checked individually.\nThe original plan and every partial artifact are retained. Before decoding require every previously\nwritten lattice and F32 witness byte-identical by SHA-256. On mismatch stop, do not choose a run.\nNo further replacement. Default verification is offline CPU only and writes no files.\n",
+      "original_plan": "a395f6dbcf7761595f7a3fecf25c012e351eca1ea63a8d01409920c4bea1f624",
+      "failure": "f2853db9e67807e3e7144da718497dd233add8f2152713b25bd05e8d44a19eac",
+      "partial": "437ba68e9a0da5707e503d8b7754e4e00e78ce7f3fa2bbe7cc01eb4afae429dd"
+    }
+  },
+  "report": {
+    "plan": "bb25e2ff97de0e1f50bc14bf89f2579958cf14d3b7161b5496a759f9e84cd084",
+    "forward": "470f5741e0b61748ddc5ba188eeb09f0e600ac5691a98cda18af4da2db2f238e",
+    "decode": "5973a09cd32c1fd6a6be8fa9285d2266f1fc40320b5d71006a1868dff7ee58e1",
+    "order": [
+      "original",
+      "forward",
+      "reverse",
+      "temperature"
+    ],
+    "primary": "forward",
+    "matched_prior_rows": {
+      "general": 1880,
+      "dev": 91
+    },
+    "seconds": {
+      "plan": 2.871443250012817,
+      "forward": 46.87787816699711,
+      "decode": 5.889288458012743,
+      "score_dev": 1.8723966249963269,
+      "score_general": 1.9307246249809396,
+      "score": 3.9578939999919385
+    },
+    "dev": {
+      "rows": 91,
+      "groups": 26,
+      "values": 440,
+      "fixed": {
+        "original": {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        "forward": {
+          "errors": 355,
+          "percent": 3.21,
+          "recovered": 391,
+          "complete": 53,
+          "gains": 0,
+          "losses": 2,
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            2.0,
+            13.0
+          ],
+          "passed": false
+        },
+        "reverse": {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            10.0
+          ],
+          "passed": false
+        },
+        "temperature": {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        }
+      },
+      "held": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "selected": [
+        "original",
+        "original",
+        "original"
+      ],
+      "passed": false
+    },
+    "greedy": {
+      "rows": 1880,
+      "natural": 1800,
+      "fixed": {
+        "original": {
+          "macro": 5.537278457251071,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "forward": {
+          "macro": 5.568569760813495,
+          "corpus": {
+            "ami": 6.933019976498238,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.465075154730327,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.6127527216174182,
+            "spgispeech": 3.036562693658335,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.03129130356242374,
+          "interval": [
+            -0.02,
+            0.09
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 167,
+          "improved": 7,
+          "worse": 16,
+          "passed": false
+        },
+        "reverse": {
+          "macro": 5.550560344515672,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 7.025013304949441,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.482921083627797,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 5.951044239838311
+          },
+          "delta": 0.013281887264600733,
+          "interval": [
+            -0.04,
+            0.07
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 171,
+          "improved": 19,
+          "worse": 23,
+          "passed": false
+        },
+        "temperature": {
+          "macro": 5.552630201943682,
+          "corpus": {
+            "ami": 6.991774383078731,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.015351744692610306,
+          "interval": [
+            0.0,
+            0.03
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 13,
+          "improved": 0,
+          "worse": 3,
+          "passed": false
+        },
+        "native": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.016495971994751276,
+          "interval": [
+            -0.02,
+            0.05
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 67,
+          "improved": 8,
+          "worse": 12,
+          "passed": false
+        }
+      },
+      "held": {
+        "macro": 5.56864735707949,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 7.025013304949441,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.459363957597173,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.974592026440818,
+          "voxpopuli": 5.995957781271053
+        },
+        "delta": 0.03136889982841931,
+        "interval": [
+          -0.01,
+          0.08
+        ],
+        "clusters": 895,
+        "hazards": 0,
+        "changed": 113,
+        "improved": 11,
+        "worse": 20,
+        "passed": false
+      },
+      "selected": [
+        "reverse",
+        "original",
+        "reverse"
+      ],
+      "passed": false
+    },
+    "fused": {
+      "rows": 1880,
+      "natural": 1800,
+      "fixed": {
+        "original": {
+          "macro": 5.364266044124863,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "forward": {
+          "macro": 5.3978278502276895,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.386375731772219,
+            "earnings22": 8.839127872716558,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.115384615384615,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": 0.033561806102826455,
+          "interval": [
+            0.0,
+            0.07
+          ],
+          "clusters": 895,
+          "hazards": 9,
+          "changed": 125,
+          "improved": 9,
+          "worse": 19,
+          "passed": false
+        },
+        "reverse": {
+          "macro": 5.368586581345757,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.439595529536987,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.457231726283048,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.771390074107344
+          },
+          "delta": 0.004320537220893969,
+          "interval": [
+            -0.04,
+            0.05
+          ],
+          "clusters": 895,
+          "hazards": 7,
+          "changed": 125,
+          "improved": 15,
+          "worse": 15,
+          "passed": false
+        },
+        "temperature": {
+          "macro": 5.362527588903038,
+          "corpus": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.6923076923076925,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.838760386256456
+          },
+          "delta": -0.001738455221825194,
+          "interval": [
+            -0.03,
+            0.02
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 23,
+          "improved": 3,
+          "worse": 3,
+          "passed": false
+        },
+        "native": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.18950838512095883,
+          "interval": [
+            0.05,
+            0.31
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 606,
+          "improved": 56,
+          "worse": 93,
+          "passed": false
+        }
+      },
+      "held": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.18950838512095883,
+        "interval": [
+          0.05,
+          0.31
+        ],
+        "clusters": 895,
+        "hazards": 0,
+        "changed": 606,
+        "improved": 56,
+        "worse": 93,
+        "passed": false
+      },
+      "selected": [
+        "native",
+        "native",
+        "native"
+      ],
+      "passed": false
+    },
+    "advance": false
+  },
+  "forward": {
+    "plan": "bb25e2ff97de0e1f50bc14bf89f2579958cf14d3b7161b5496a759f9e84cd084",
+    "device": "mps",
+    "torch_threads": 5,
+    "interop_threads": 1,
+    "watermarks": [
+      0.2,
+      0.3
+    ],
+    "precision": "F32",
+    "labels": 16384,
+    "depth": 8,
+    "readout": "top24 F16",
+    "jsonl_open_blocked": true,
+    "block": 15,
+    "tied_weight_and_bias": true,
+    "parts": {
+      "general": {
+        "seconds": 26.789683917013463,
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0,
+          "batches": 157,
+          "rows": 1880,
+          "frames": 158862,
+          "padded_frames": 15730,
+          "original_branch_checks": 4,
+          "checked_frames": 158862,
+          "flat": 0,
+          "damped": 144742,
+          "alpha_sum": 25010.691016599536,
+          "gain_sum": 15667.4357047081,
+          "blank_bits_matches": 476586,
+          "forward_retained_blanks": 158253,
+          "forward_changed_top": 186,
+          "forward_changed_top_lexical": 8242,
+          "reverse_retained_blanks": 157115,
+          "reverse_changed_top": 205,
+          "reverse_changed_top_lexical": 12008,
+          "temperature_retained_blanks": 158278,
+          "temperature_changed_top": 15,
+          "temperature_changed_top_lexical": 0,
+          "original_file_matches": 1880
+        },
+        "input_order": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+        "padded_shapes_sha256": "54a5062031c46c9bd21a4482c18b3eb8dae00b9538f82be9cf2188fffec863b2",
+        "max_errors": {
+          "original_branch": 0
+        },
+        "operator": {
+          "max_abs_shift": 0.6931471824645996,
+          "max_temp_gain": 0.431288480758667,
+          "partition_abs": 8.344650268554688e-07,
+          "nonblank_logmass_abs": 9.5367431640625e-07
+        },
+        "witness": "ba8faff95b4c0ceda48582db58fc8333a9fefacb75c04c569dcad3472f1fa65c",
+        "double": {
+          "frames": 12,
+          "f64_projection_abs": [
+            2.853098993682579e-05,
+            6.102721584966275e-05
+          ],
+          "f64_operator": {
+            "log_abs": 6.9346801367942135e-06,
+            "log_scaled": 4.964767080250286e-07,
+            "probability": 4.961839322747963e-07,
+            "normalization": 5.184462006369017e-07,
+            "movement": 4.6250637009137563e-07,
+            "gain": 5.604031283468203e-08,
+            "blank_abs": 0
+          },
+          "labels_per_frame": 16384,
+          "matched_files": 48
+        },
+        "lattices": {
+          "original": "9dde114a550e154c2b7edc866cffd8e6e299f553abbeb6e6d75d07d402f350b8",
+          "forward": "c930455ea36da99068a894e8c0598d5b7c6138b2cd17358b38f609c1545e6ad2",
+          "reverse": "7f28c39f9d7c24b2e8b7daa68a7b74493bc6c4c386c210996427787d25d73f0b",
+          "temperature": "053e8c0132f63ee12ccb4a8862d01c3d66c184da012e718e145990d9f5018c82"
+        }
+      },
+      "stock-dev": {
+        "seconds": 8.247851499996614,
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0,
+          "batches": 31,
+          "rows": 91,
+          "frames": 74462,
+          "padded_frames": 1554,
+          "original_branch_checks": 4,
+          "checked_frames": 74462,
+          "flat": 0,
+          "damped": 66889,
+          "alpha_sum": 12086.087244272232,
+          "gain_sum": 8113.439096570015,
+          "blank_bits_matches": 223386,
+          "forward_retained_blanks": 74270,
+          "forward_changed_top": 113,
+          "forward_changed_top_lexical": 4425,
+          "reverse_retained_blanks": 73782,
+          "reverse_changed_top": 117,
+          "reverse_changed_top_lexical": 6061,
+          "temperature_retained_blanks": 74261,
+          "temperature_changed_top": 7,
+          "temperature_changed_top_lexical": 0,
+          "original_file_matches": 91
+        },
+        "input_order": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "padded_shapes_sha256": "377a981dea8ea39ff84ed158e505138af67368e2c7b0ff9f5a27e7889ad09bdf",
+        "max_errors": {
+          "original_branch": 0
+        },
+        "operator": {
+          "max_abs_shift": 0.6931471824645996,
+          "max_temp_gain": 0.4330214262008667,
+          "partition_abs": 8.940696716308594e-07,
+          "nonblank_logmass_abs": 9.5367431640625e-07
+        },
+        "witness": "de465046ada1105dac3932b77a8873f581158d5ee5b7878608451604a9fb2952",
+        "double": {
+          "frames": 12,
+          "f64_projection_abs": [
+            2.295218422432299e-05,
+            5.227536871643679e-05
+          ],
+          "f64_operator": {
+            "log_abs": 9.02227974819425e-06,
+            "log_scaled": 3.302107625325627e-07,
+            "probability": 3.302107246527797e-07,
+            "normalization": 3.303075273297651e-07,
+            "movement": 4.182619168791035e-07,
+            "gain": 9.097402631219609e-08,
+            "blank_abs": 0
+          },
+          "labels_per_frame": 16384,
+          "matched_files": 48
+        },
+        "lattices": {
+          "original": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+          "forward": "7ca3f6c3201b2fffd01bc32a4bb42c04e2d4fd0e4c57d5b1fc8012b2bde30f15",
+          "reverse": "1719e31e453f5832d8381ca342d6d7484cebaa4e6f9746bb363278778e81dc2a",
+          "temperature": "6d1efe272e26296d5962eff7db7beee115081e516317f8c2d39023c8262c3f21"
+        }
+      },
+      "dev": {
+        "seconds": 7.427004833996762,
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0,
+          "batches": 31,
+          "rows": 91,
+          "frames": 74462,
+          "padded_frames": 1554,
+          "original_branch_checks": 4,
+          "checked_frames": 74462,
+          "flat": 0,
+          "damped": 60030,
+          "alpha_sum": 12762.144005469978,
+          "gain_sum": 7993.963965415955,
+          "blank_bits_matches": 223386,
+          "forward_retained_blanks": 68448,
+          "forward_changed_top": 39,
+          "forward_changed_top_lexical": 3550,
+          "reverse_retained_blanks": 65978,
+          "reverse_changed_top": 33,
+          "reverse_changed_top_lexical": 4884,
+          "temperature_retained_blanks": 68428,
+          "temperature_changed_top": 0,
+          "temperature_changed_top_lexical": 0,
+          "original_file_matches": 91
+        },
+        "input_order": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "padded_shapes_sha256": "377a981dea8ea39ff84ed158e505138af67368e2c7b0ff9f5a27e7889ad09bdf",
+        "max_errors": {
+          "original_branch": 0
+        },
+        "operator": {
+          "max_abs_shift": 0.6931471824645996,
+          "max_temp_gain": 0.4115360975265503,
+          "partition_abs": 8.344650268554688e-07,
+          "nonblank_logmass_abs": 9.5367431640625e-07
+        },
+        "witness": "fd2536de5a13cdb07cf8fa001ef44d41d52437152ceb01d338dbd04cf7bf3d67",
+        "double": {
+          "frames": 12,
+          "f64_projection_abs": [
+            2.2535710144211407e-05,
+            5.9040822179667884e-05
+          ],
+          "f64_operator": {
+            "log_abs": 8.460234951712664e-06,
+            "log_scaled": 2.406902959901086e-07,
+            "probability": 2.4046362012697386e-07,
+            "normalization": 2.456411731799335e-07,
+            "movement": 4.545446123938035e-07,
+            "gain": 6.277196051840406e-08,
+            "blank_abs": 0
+          },
+          "labels_per_frame": 16384,
+          "matched_files": 48
+        },
+        "lattices": {
+          "original": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+          "forward": "42c60c4e2f7eab180029ef4fe57825d51e3da2e75657bad09d3b09fdefa2be61",
+          "reverse": "ee2053dbb24cbb993bfe8ea2c42bdf13049cbc34080a8471d61eedf3c8de773e",
+          "temperature": "32b23f4a4743889680cd744b7e913c984b5acdabb315848808f6cf1e280b927d"
+        }
+      }
+    },
+    "load_seconds": 4.198176333011361,
+    "synthetic": {
+      "numerical_cases": 12,
+      "ctc_paths_per_arm": 4096,
+      "sequence_error": 2.521363984264724e-07,
+      "max_errors": {
+        "log_abs": 0.00020913498701702338,
+        "log_scaled": 1.181168315581701e-07,
+        "probability": 9.317081473003697e-08,
+        "normalization": 1.816832073675556e-07,
+        "movement": 8.122442185509726e-08,
+        "gain": 6.396619567361483e-08,
+        "blank_abs": 0
+      },
+      "unchanged": true,
+      "offset_and_scale": true,
+      "repeats": true,
+      "tail_modified": true,
+      "blank_bitwise": true,
+      "capped": true
+    },
+    "seconds": 46.87787816699711
+  },
+  "decode": {
+    "forward": "470f5741e0b61748ddc5ba188eeb09f0e600ac5691a98cda18af4da2db2f238e",
+    "workers": 8,
+    "jsonl_open_blocked": true,
+    "parts": {
+      "general": {
+        "seconds": 3.6173828750033863,
+        "summed_worker_seconds": {
+          "read_contrast": 1.2925692035641987,
+          "accelerated": 10.83909516071435,
+          "python_parity": 8.568638134223875
+        },
+        "peak_worker_bytes": 511000576,
+        "counts": {
+          "searches": 7520,
+          "frames": 635448,
+          "python_original": 1880,
+          "python_forward": 12,
+          "python_reverse": 12,
+          "python_temperature": 12
+        },
+        "rows": 1880,
+        "checked_tokens_sha256": "11ba0b450a4cbdb49b57833bb726fb227af167be3abc88b69304c0cf62e61264",
+        "choices": "bed98e07a84c39fa76fc9811968491505514c6539450495be6ffbf02a43d5914"
+      },
+      "dev": {
+        "seconds": 2.1367399159935303,
+        "summed_worker_seconds": {
+          "read_contrast": 0.8454884162347298,
+          "accelerated": 2.6856569931842387,
+          "python_parity": 4.747473045892548
+        },
+        "peak_worker_bytes": 398032896,
+        "counts": {
+          "searches": 364,
+          "frames": 297848,
+          "python_original": 91,
+          "python_forward": 12,
+          "python_reverse": 12,
+          "python_temperature": 12
+        },
+        "rows": 91,
+        "checked_tokens_sha256": "c4131c3ecd4388753f79a4e75c0c016fda50cda516f37eda875e367d8f3e68e5",
+        "choices": "5dbc66fa5090a3fd64157f71676e4d19b42c01dc0fe0eda740fe24352e7748bd"
+      }
+    },
+    "seconds": 5.889288458012743
+  },
+  "decision": "Reject the lexical extrapolation. It increased general error by 0.0336 points against the original beam and added three deletion spans without removing any of its six. It lost two previously correct developer values and added seven word errors. Reducing the movement and changing temperature did not pass. All general beam rotations chose native, and all developer rotations kept the original. No qualification."
+}

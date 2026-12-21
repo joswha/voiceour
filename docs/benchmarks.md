@@ -6011,3 +6011,24 @@ the unknown word alone did not reveal the risk. All three cluster
 selections chose this rule. It improved on native recognition by
 0.504 percentage points but missed the 4.90% requirement for a
 training teacher.
+
+## AgentBench W11: the last encoder block — 2026-12-21
+
+**Amplifying the last block’s preference between labels lost
+two developer values.** The [comparison](../benchmarks/results/20261221-agentbench-w11-last-block.json)
+kept the blank probability unchanged at every frame. It compared
+amplification with reversing the adjustment and with changing
+only the spread of the scores.
+
+| Adjustment | General macro U-WER | New deletion spans | Developer edits | Recovered of 440 |
+|---|---:|---:|---:|---:|
+| Original beam | 5.3643% | 6 | 348 | 393 |
+| Amplify | 5.3978% | 9 | 355 | 391 |
+| Reverse | 5.3686% | 7 | 351 | 393 |
+| Spread only | 5.3625% | 6 | 349 | 393 |
+
+The first run hit the memory limit before decoding. The repeat
+used fixed groups of 128 frames under the same limit and matched
+all 7,805 earlier files byte for byte. All speaker selections
+kept the original beam. All general cluster selections kept
+native recognition.
