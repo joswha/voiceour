@@ -1283,6 +1283,23 @@ the last word. Do not add probabilities across gaps. Inserting a
 copy before or after a word gives the same sequence. The
 calculation cannot add words to a reading.
 
+### W11: can the recognizer spell a reading?
+
+`ctc_surface.surface_path(ids, logp, pieces, target, floor)` checks
+one proposed spelling against the saved frame scores. Use rows
+with the most likely label first. Give each nonblank ID its
+original bytes, including any leading space. Silent IDs have
+empty bytes. Give the target as bytes too. The check folds
+whitespace after joining the pieces, not between individual
+bytes of a character.
+
+The result is `None` if no path spells the target. Otherwise
+`labels` gives the raw frame IDs, including repeats and blanks.
+`gap` is the minimum loss in nats against the best raw path.
+The floor restricts new label runs, not continued repeats or
+blanks. This check does not apply the no-speech rule or rank
+transcripts by their combined probability.
+
 ### W11: parallel search on saved predictions
 
 For research on saved CTC frames, compile the optional CPU kernel
