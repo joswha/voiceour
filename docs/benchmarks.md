@@ -3570,3 +3570,25 @@ The fixed rule increased developer word errors from 348 to 350 and kept
 Both readings had six new deletion spans against native stock. All three
 developer speaker groups selected the original reading. This result
 does not justify a [recognizer change](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: similar sounds from earlier training speech — 2026-12-21
+
+**Fewer errors on the accent check did not mean better general recognition.**
+The [retrieval experiment](../benchmarks/results/20261221-agentbench-w11-retrieval.json)
+kept 211,971 examples from uncertain frames in public training speech.
+At each uncertain frame it found up to 32 similar examples with the same
+two competing labels. It changed only their relative probabilities.
+The table occupied 14,725,822 bytes. It used no user history.
+
+| Three seeds, greedy recognition | Accent errors on 544 clips | Of those, EDACC | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| Matched original | 775 | 694 | 5.5373% | 0 |
+| All 32,879 training recordings | 756–757 | 674–675 | 5.6219–5.6348% | 2–3 |
+| Omit 3,531 EDACC recordings | 764–769 | 684–686 | 5.6073–5.6516% | 0 |
+| Omit 3,531 other recordings | 755–757 | 672–674 | 5.6106–5.6381% | 2–4 |
+
+These are repeated samples of training frames and projections, not three
+new test sets. The source comparison matched recording counts, not time.
+With the language model, every full table also increased general error
+and introduced eight deletion spans. None qualified for a
+[recognizer change](asr.md#model-contract-and-vendor-rules).

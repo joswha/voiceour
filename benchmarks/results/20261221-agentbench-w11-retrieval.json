@@ -1,0 +1,1391 @@
+{
+  "primary": {
+    "protocol": "W11 retrieved correction in a single-pass stock model. Evaluate every proposed acoustic decision\nwith and without the unchanged routes LM, independent of all transcripts and labels. Compare nearest\nand pair-aggregate residuals at the same strengths. The predeclared primary is nearest x1. Three-way\ncluster selection on the other groups excludes any choice with a new paired multiword deletion. Break\nties by fewer changes. A fold with no safe choice abstains to stock native. Require both the fixed\nprimary and cluster-held result to pass against the same matched beam (or greedy) and the primary not\nto cost any aggregate accented errors. No replacement model, timing or delivery claim.\n",
+    "script": "46d87b0cc62fa1539f816d42bc48d09d9dc88ea0ba8c78c86ebb1971cdf7efbd",
+    "fit": {
+      "protocol": "W11 nonparametric acoustic memory. Use the existing 32,879 real, corrected training recordings only.\nAt a training frame with two competing token IDs at most 5 nats apart, store the exact CTC posterior\nmass of those tokens given the whole reference. Keep 64 principal components of the pre-injection block\n8 vector, centered, normalized, symmetric int8, indexed by the unordered label pair. Store signed residual\nand the corresponding binomial curvature in the lower-ID orientation. Require .5 reference coverage in the\npair and at least four occurrences. Keep at most 2048 independent frame examples per collision by seeded\nrandom sample, without sorting on residual. No clip identity, user data or text accompanies the examples.\nFor each ambiguous inference frame estimate a log-odds correction by one regularized Newton step from the\n32 closest examples (cosine weights exp(8 times similarity), rescaled so the largest is one), damping 1,\nclipped at two nats. Compare to the global mean curvature/residual sums for that label pair without audio\nretrieval. Full and half strength, preserving the total mass on the two original tokens. Do not invent any\ncandidate. The nearest-neighbor method at full strength is primary. One stock model, single pass, same\n4-gram settings and greedy comparisons. Check on the 544 separate accent controls and the 1880 December\nrows without special selection; measure macro over the 1800 natural rows only. Require .10 point gain\non both the primary and cluster-held selection vs corresponding matched beam or greedy, no new deletion\nspans vs native, and no regression on separate accent speech for the primary. Keep fixed for all inputs.\nNo tuning on technical or other blind data, no qualification. Size arithmetic and float research only.\n",
+      "script": "dda99a5f09e7157ff5c300c21afc09d8167771e8c8d9452ef72a89ce252f2c4b",
+      "torch": "2.11.0",
+      "seed": 20261226,
+      "source": "019734c8c55da5a9636c91fde277bb904ced496c96464f720a1de1fa7d37e558",
+      "input": {
+        "clips": 32879,
+        "frames": 2729124,
+        "ambiguous": 393537,
+        "available": 380169
+      },
+      "corpora": {
+        "edacc": 3531,
+        "nchlt": 4592,
+        "vctk": 4887,
+        "slr83": 5414,
+        "speechocean762": 1375,
+        "slr70": 1276,
+        "ami-sdm": 1372,
+        "voxpopuli": 2092,
+        "ami-ihm": 2072,
+        "ls-clean": 1599,
+        "ls-other": 2000,
+        "peoples": 1593,
+        "fleurs": 1076
+      },
+      "pca_fraction": 0.4433863162994385,
+      "bytes": 14725822,
+      "sha256": "14104f2f3779cb677bcbf897e8d85a456f09cb188fa852fd67de385ab838b760",
+      "pairs": 5508,
+      "centers": 211971,
+      "seconds": 182.6497497909877
+    },
+    "inference": {
+      "accents": {
+        "manifest": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d",
+        "rows": 544,
+        "frames": 29099
+      },
+      "general": {
+        "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "rows": 1880,
+        "frames": 158862
+      }
+    },
+    "check": {
+      "counts": {
+        "frames": 29099,
+        "ambiguous": 5211,
+        "found": 4867,
+        "visited": 5916915,
+        "possible_flips": 170
+      },
+      "lattices": "de22062a7f45e927ad858ae629a355de9c36b26773bdd7153e2d004f6231fa63",
+      "predictions": "bfa16b163ba695301c361f521b894f0a79be83d2fd1a130dfc8ec54b9d6b1807"
+    },
+    "evaluation": {
+      "counts": {
+        "frames": 158862,
+        "ambiguous": 22478,
+        "found": 20665,
+        "visited": 25327725,
+        "possible_flips": 382
+      },
+      "lattices": "c5620860cff2fd54aa7fa2270b1aca852cc12b088fcfba97cf0b9196694330d4",
+      "predictions": "6fe8e7f3a3a391ddc535292cdfec80b9fd8c9384e988dc641db8c0de43bd274d"
+    },
+    "accents": {
+      "greedy": [
+        {
+          "rule": [
+            "unchanged",
+            0.0
+          ],
+          "errors": 775,
+          "reference": 5585,
+          "gain_rows": 0,
+          "loss_rows": 0
+        },
+        {
+          "rule": [
+            "neighbors",
+            1.0
+          ],
+          "errors": 756,
+          "reference": 5585,
+          "gain_rows": 22,
+          "loss_rows": 13
+        },
+        {
+          "rule": [
+            "neighbors",
+            0.5
+          ],
+          "errors": 768,
+          "reference": 5585,
+          "gain_rows": 13,
+          "loss_rows": 9
+        },
+        {
+          "rule": [
+            "global",
+            1.0
+          ],
+          "errors": 767,
+          "reference": 5585,
+          "gain_rows": 20,
+          "loss_rows": 15
+        },
+        {
+          "rule": [
+            "global",
+            0.5
+          ],
+          "errors": 773,
+          "reference": 5585,
+          "gain_rows": 13,
+          "loss_rows": 12
+        }
+      ],
+      "fused": [
+        {
+          "rule": [
+            "unchanged",
+            0.0
+          ],
+          "errors": 766,
+          "reference": 5585,
+          "gain_rows": 0,
+          "loss_rows": 0
+        },
+        {
+          "rule": [
+            "neighbors",
+            1.0
+          ],
+          "errors": 753,
+          "reference": 5585,
+          "gain_rows": 18,
+          "loss_rows": 11
+        },
+        {
+          "rule": [
+            "neighbors",
+            0.5
+          ],
+          "errors": 760,
+          "reference": 5585,
+          "gain_rows": 11,
+          "loss_rows": 4
+        },
+        {
+          "rule": [
+            "global",
+            1.0
+          ],
+          "errors": 768,
+          "reference": 5585,
+          "gain_rows": 14,
+          "loss_rows": 17
+        },
+        {
+          "rule": [
+            "global",
+            0.5
+          ],
+          "errors": 761,
+          "reference": 5585,
+          "gain_rows": 9,
+          "loss_rows": 4
+        }
+      ]
+    },
+    "greedy": {
+      "arms": [
+        {
+          "rule": [
+            "unchanged",
+            0.0
+          ],
+          "macro": 5.537278457251071,
+          "by_corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "hazards": 0,
+          "changed_from_native": 67,
+          "gain_rows": 0,
+          "loss_rows": 0,
+          "gained_perfect": 0,
+          "lost_perfect": 0,
+          "passed": false
+        },
+        {
+          "rule": [
+            "neighbors",
+            1.0
+          ],
+          "macro": 5.621929233404411,
+          "by_corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 7.344332091538052,
+            "earnings22": 8.986446670595168,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.530035335689046,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.0778764718033464,
+            "voxpopuli": 5.973501010554682
+          },
+          "paired95": [
+            0.01,
+            0.16
+          ],
+          "delta": 0.08465077615333962,
+          "hazards": 2,
+          "changed_from_native": 269,
+          "gain_rows": 25,
+          "loss_rows": 41,
+          "gained_perfect": 12,
+          "lost_perfect": 17,
+          "passed": false
+        },
+        {
+          "rule": [
+            "neighbors",
+            0.5
+          ],
+          "macro": 5.596346683573232,
+          "by_corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.184672698243746,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.459363957597173,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 5.973501010554682
+          },
+          "paired95": [
+            0.01,
+            0.11
+          ],
+          "delta": 0.05906822632216143,
+          "hazards": 1,
+          "changed_from_native": 166,
+          "gain_rows": 12,
+          "loss_rows": 26,
+          "gained_perfect": 8,
+          "lost_perfect": 12,
+          "passed": false
+        },
+        {
+          "rule": [
+            "global",
+            1.0
+          ],
+          "macro": 5.640426665330539,
+          "by_corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 7.291112293773284,
+            "earnings22": 9.074837949322333,
+            "fleurs": 4.575596816976128,
+            "gigaspeech": 10.530035335689046,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.7244432519452643,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 3.057219582730841,
+            "voxpopuli": 6.085784864136537
+          },
+          "paired95": [
+            0.02,
+            0.2
+          ],
+          "delta": 0.10314820807946774,
+          "hazards": 1,
+          "changed_from_native": 276,
+          "gain_rows": 27,
+          "loss_rows": 48,
+          "gained_perfect": 13,
+          "lost_perfect": 17,
+          "passed": false
+        },
+        {
+          "rule": [
+            "global",
+            0.5
+          ],
+          "macro": 5.606220794634785,
+          "by_corpus": {
+            "ami": 6.991774383078731,
+            "common-voice": 7.184672698243746,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.5092838196286475,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.036562693658335,
+            "voxpopuli": 5.951044239838311
+          },
+          "paired95": [
+            0.01,
+            0.14
+          ],
+          "delta": 0.06894233738371408,
+          "hazards": 1,
+          "changed_from_native": 171,
+          "gain_rows": 16,
+          "loss_rows": 26,
+          "gained_perfect": 7,
+          "lost_perfect": 9,
+          "passed": false
+        },
+        {
+          "rule": [
+            "native",
+            0.0
+          ],
+          "macro": 5.553774429245823,
+          "by_corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "paired95": [
+            -0.02,
+            0.05
+          ],
+          "delta": 0.016495971994751276,
+          "hazards": 0,
+          "changed_from_native": 0,
+          "gain_rows": 8,
+          "loss_rows": 12,
+          "gained_perfect": 3,
+          "lost_perfect": 4,
+          "passed": false
+        }
+      ],
+      "held": {
+        "macro": 5.5554221664295875,
+        "by_corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.4429708222811675,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8854306412664341,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.036562693658335,
+          "voxpopuli": 5.995957781271053
+        },
+        "paired95": [
+          -0.01,
+          0.04
+        ],
+        "delta": 0.018143709178516182,
+        "hazards": 0,
+        "changed_from_native": 42,
+        "gain_rows": 3,
+        "loss_rows": 8,
+        "gained_perfect": 2,
+        "lost_perfect": 1,
+        "passed": false
+      },
+      "selection": [
+        5,
+        0,
+        0
+      ],
+      "passed": false,
+      "baseline_error_difference_from_cuda_rows": 0
+    },
+    "fused": {
+      "arms": [
+        {
+          "rule": [
+            "unchanged",
+            0.0
+          ],
+          "macro": 5.364266044124863,
+          "by_corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          },
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "hazards": 6,
+          "changed_from_native": 606,
+          "gain_rows": 0,
+          "loss_rows": 0,
+          "gained_perfect": 0,
+          "lost_perfect": 0,
+          "passed": false
+        },
+        {
+          "rule": [
+            "neighbors",
+            1.0
+          ],
+          "macro": 5.391797742559492,
+          "by_corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.386375731772219,
+            "earnings22": 8.780200353565116,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.457231726283048,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.8612171569728275
+          },
+          "paired95": [
+            -0.02,
+            0.07
+          ],
+          "delta": 0.027531698434628184,
+          "hazards": 8,
+          "changed_from_native": 602,
+          "gain_rows": 20,
+          "loss_rows": 28,
+          "gained_perfect": 10,
+          "lost_perfect": 11,
+          "passed": false
+        },
+        {
+          "rule": [
+            "neighbors",
+            0.5
+          ],
+          "macro": 5.36217236529134,
+          "by_corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.721272834413671,
+            "fleurs": 4.067197170645446,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.488335925349922,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.8612171569728275
+          },
+          "paired95": [
+            -0.04,
+            0.03
+          ],
+          "delta": -0.0020936788335234463,
+          "hazards": 6,
+          "changed_from_native": 596,
+          "gain_rows": 12,
+          "loss_rows": 12,
+          "gained_perfect": 7,
+          "lost_perfect": 2,
+          "passed": false
+        },
+        {
+          "rule": [
+            "global",
+            1.0
+          ],
+          "macro": 5.3593554426727446,
+          "by_corpus": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.386375731772219,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.8612171569728275
+          },
+          "paired95": [
+            -0.07,
+            0.06
+          ],
+          "delta": -0.004910601452118693,
+          "hazards": 6,
+          "changed_from_native": 576,
+          "gain_rows": 27,
+          "loss_rows": 29,
+          "gained_perfect": 9,
+          "lost_perfect": 9,
+          "passed": false
+        },
+        {
+          "rule": [
+            "global",
+            0.5
+          ],
+          "macro": 5.365699994532977,
+          "by_corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.279936136242682,
+            "earnings22": 8.780200353565116,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          },
+          "paired95": [
+            -0.04,
+            0.04
+          ],
+          "delta": 0.001433950408113742,
+          "hazards": 6,
+          "changed_from_native": 585,
+          "gain_rows": 11,
+          "loss_rows": 11,
+          "gained_perfect": 5,
+          "lost_perfect": 3,
+          "passed": false
+        },
+        {
+          "rule": [
+            "native",
+            0.0
+          ],
+          "macro": 5.553774429245823,
+          "by_corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "paired95": [
+            0.05,
+            0.31
+          ],
+          "delta": 0.18950838512095883,
+          "hazards": 0,
+          "changed_from_native": 0,
+          "gain_rows": 56,
+          "loss_rows": 93,
+          "gained_perfect": 20,
+          "lost_perfect": 37,
+          "passed": false
+        }
+      ],
+      "held": {
+        "macro": 5.553774429245823,
+        "by_corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "paired95": [
+          0.05,
+          0.31
+        ],
+        "delta": 0.18950838512095883,
+        "hazards": 0,
+        "changed_from_native": 0,
+        "gain_rows": 56,
+        "loss_rows": 93,
+        "gained_perfect": 20,
+        "lost_perfect": 37,
+        "passed": false
+      },
+      "selection": [
+        5,
+        5,
+        5
+      ],
+      "passed": false,
+      "baseline_error_difference_from_cuda_rows": 0
+    }
+  },
+  "replication": {
+    "protocol": "Matched primary acoustic retrieval: two additional seeds and three paired EDACC ablations. The\nfull bank uses exactly the 32,879 public recordings. The ablations discard all EDACC or that many\nrandomly sampled recordings of other corpora instead. Do not select any of the results for deployment.\nBootstrap accent speakers or native evaluation clusters; these are not independent population replicates.\n",
+    "script": "b78c4ea31adf9462b68405b1137a7066d7018833cc7cb99dbaf28341037c0af8",
+    "replay": {
+      "protocol": "W11 acoustic-memory replication and source ablation. The fixed retrieval reduced greedy errors on the\n60-speaker accent check while increasing errors on the December general recording set. Test whether the\naccent gain replicates with two new reservoir/PCA seeds and whether it is conditional on EDACC training.\nRun the primary recipe with and without the 3531 EDACC recordings, matching the size control by dropping\nthe same number of randomly chosen NON-EDACC recordings instead, without replacement. This does not\nmatch durations. Report all three seeds. Keep the 544 check and all December recordings outside training.\nNo tuning or new recognition claim. Check the original bank and every frozen projection. Query fresh\nprojected vectors from the exact same lower encoder. Retain the original lattice, LM and decoder.\n",
+      "script": "76fbb7059e01e5146f6063b577e8cdd5cf16de16c4176230b782b6e06765dfd4",
+      "implementation": "dda99a5f09e7157ff5c300c21afc09d8167771e8c8d9452ef72a89ce252f2c4b",
+      "source": "019734c8c55da5a9636c91fde277bb904ced496c96464f720a1de1fa7d37e558",
+      "models": {
+        "20261226-all": {
+          "seed": 20261226,
+          "tag": "all",
+          "clips": 32879,
+          "hours": 60.895101197916674,
+          "edacc": 3531,
+          "sha256": "14104f2f3779cb677bcbf897e8d85a456f09cb188fa852fd67de385ab838b760",
+          "bytes": 14725822,
+          "centers": 211971,
+          "pairs": 5508,
+          "fraction": 0.4433863162994385,
+          "observations": 380169
+        },
+        "20261226-without-edacc": {
+          "seed": 20261226,
+          "tag": "without-edacc",
+          "clips": 29348,
+          "hours": 53.71586522569444,
+          "edacc": 0,
+          "sha256": "47846a2b632e84260785a3022052786084a08bd935170d5d67b4dcaa2c733294",
+          "bytes": 12387990,
+          "centers": 177651,
+          "pairs": 4999,
+          "fraction": 0.4399303197860718,
+          "observations": 314846
+        },
+        "20261226-same-count": {
+          "seed": 20261226,
+          "tag": "same-count",
+          "clips": 29348,
+          "hours": 54.268534236111115,
+          "edacc": 3531,
+          "sha256": "12419e6e8d91e6d3b6163545f4f15f80a9fd4a3abb1adff41b5a0f33995a9e04",
+          "bytes": 13415482,
+          "centers": 192744,
+          "pairs": 5145,
+          "fraction": 0.44603976607322693,
+          "observations": 341365
+        },
+        "20261227-all": {
+          "seed": 20261227,
+          "tag": "all",
+          "clips": 32879,
+          "hours": 60.895101197916674,
+          "edacc": 3531,
+          "sha256": "caed1a733362f37fbceb6dc3cb16a4fa7db0a41e2c1508a18c36416e3f3d25c9",
+          "bytes": 14725822,
+          "centers": 211971,
+          "pairs": 5508,
+          "fraction": 0.4428519606590271,
+          "observations": 380169
+        },
+        "20261227-without-edacc": {
+          "seed": 20261227,
+          "tag": "without-edacc",
+          "clips": 29348,
+          "hours": 53.71586522569444,
+          "edacc": 0,
+          "sha256": "35bfea98c0f17cf78d1113af8ee8efc6917e6b41bce4393213e2ad440d3320e7",
+          "bytes": 12387990,
+          "centers": 177651,
+          "pairs": 4999,
+          "fraction": 0.43969178199768066,
+          "observations": 314846
+        },
+        "20261227-same-count": {
+          "seed": 20261227,
+          "tag": "same-count",
+          "clips": 29348,
+          "hours": 54.218732187499995,
+          "edacc": 3531,
+          "sha256": "08e7c1de6b4559dde1b189c1157d253fe18e3e1c7b6ca46b4a115684f100db7e",
+          "bytes": 13386010,
+          "centers": 192310,
+          "pairs": 5150,
+          "fraction": 0.44674667716026306,
+          "observations": 341000
+        },
+        "20261228-all": {
+          "seed": 20261228,
+          "tag": "all",
+          "clips": 32879,
+          "hours": 60.895101197916674,
+          "edacc": 3531,
+          "sha256": "ad529d4b98708e4ac8e7dc72878d1d8309def2f5d88417bfcd826ddd737fb5b6",
+          "bytes": 14725822,
+          "centers": 211971,
+          "pairs": 5508,
+          "fraction": 0.44402527809143066,
+          "observations": 380169
+        },
+        "20261228-without-edacc": {
+          "seed": 20261228,
+          "tag": "without-edacc",
+          "clips": 29348,
+          "hours": 53.71586522569444,
+          "edacc": 0,
+          "sha256": "b06fbd785d8db65f584f38e21679c838fdf65bb36b2ee0812c607f9c44f7120c",
+          "bytes": 12387990,
+          "centers": 177651,
+          "pairs": 4999,
+          "fraction": 0.4395654499530792,
+          "observations": 314846
+        },
+        "20261228-same-count": {
+          "seed": 20261228,
+          "tag": "same-count",
+          "clips": 29348,
+          "hours": 54.405509374999994,
+          "edacc": 3531,
+          "sha256": "05e9d79aed0fc2fb2821169d2b541b3a6b12aef18fee6d4e1c938e3778a86df5",
+          "bytes": 13435258,
+          "centers": 193034,
+          "pairs": 5152,
+          "fraction": 0.4469512403011322,
+          "observations": 342296
+        }
+      },
+      "data": {
+        "accents": {
+          "frames": 29099,
+          "queries": 5211,
+          "rows": 544
+        },
+        "general": {
+          "frames": 158862,
+          "queries": 22478,
+          "rows": 1880
+        }
+      }
+    },
+    "original": "4d31889a84fa32a72a4fc79c77c14c8b05426dfc71a1f23e3e219966daaea553",
+    "labels": [
+      "greedy",
+      "fused"
+    ],
+    "accents": {
+      "matched": {
+        "errors": [
+          775,
+          766
+        ],
+        "edacc": [
+          694,
+          691
+        ],
+        "non_edacc": [
+          81,
+          75
+        ],
+        "delta95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "better_speakers": [
+          0,
+          0
+        ],
+        "worse_speakers": [
+          0,
+          0
+        ]
+      },
+      "20261226-all": {
+        "errors": [
+          756,
+          753
+        ],
+        "edacc": [
+          674,
+          677
+        ],
+        "non_edacc": [
+          82,
+          76
+        ],
+        "delta95": [
+          [
+            -42.0,
+            -2.0
+          ],
+          [
+            -36.0,
+            4.0
+          ]
+        ],
+        "better_speakers": [
+          10,
+          11
+        ],
+        "worse_speakers": [
+          5,
+          6
+        ]
+      },
+      "20261226-without-edacc": {
+        "errors": [
+          769,
+          762
+        ],
+        "edacc": [
+          686,
+          686
+        ],
+        "non_edacc": [
+          83,
+          76
+        ],
+        "delta95": [
+          [
+            -19.0,
+            5.0
+          ],
+          [
+            -18.0,
+            8.0
+          ]
+        ],
+        "better_speakers": [
+          9,
+          8
+        ],
+        "worse_speakers": [
+          8,
+          6
+        ]
+      },
+      "20261226-same-count": {
+        "errors": [
+          757,
+          750
+        ],
+        "edacc": [
+          673,
+          674
+        ],
+        "non_edacc": [
+          84,
+          76
+        ],
+        "delta95": [
+          [
+            -46.0,
+            2.0
+          ],
+          [
+            -39.0,
+            1.0
+          ]
+        ],
+        "better_speakers": [
+          12,
+          11
+        ],
+        "worse_speakers": [
+          6,
+          5
+        ]
+      },
+      "20261227-all": {
+        "errors": [
+          756,
+          752
+        ],
+        "edacc": [
+          675,
+          676
+        ],
+        "non_edacc": [
+          81,
+          76
+        ],
+        "delta95": [
+          [
+            -42.0,
+            -2.0
+          ],
+          [
+            -37.0,
+            4.0
+          ]
+        ],
+        "better_speakers": [
+          10,
+          11
+        ],
+        "worse_speakers": [
+          4,
+          5
+        ]
+      },
+      "20261227-without-edacc": {
+        "errors": [
+          764,
+          762
+        ],
+        "edacc": [
+          684,
+          687
+        ],
+        "non_edacc": [
+          80,
+          75
+        ],
+        "delta95": [
+          [
+            -27.0,
+            2.0
+          ],
+          [
+            -18.0,
+            10.0
+          ]
+        ],
+        "better_speakers": [
+          10,
+          9
+        ],
+        "worse_speakers": [
+          6,
+          6
+        ]
+      },
+      "20261227-same-count": {
+        "errors": [
+          757,
+          752
+        ],
+        "edacc": [
+          674,
+          677
+        ],
+        "non_edacc": [
+          83,
+          75
+        ],
+        "delta95": [
+          [
+            -42.0,
+            1.0
+          ],
+          [
+            -37.0,
+            4.0
+          ]
+        ],
+        "better_speakers": [
+          13,
+          10
+        ],
+        "worse_speakers": [
+          6,
+          4
+        ]
+      },
+      "20261228-all": {
+        "errors": [
+          757,
+          753
+        ],
+        "edacc": [
+          674,
+          677
+        ],
+        "non_edacc": [
+          83,
+          76
+        ],
+        "delta95": [
+          [
+            -37.0,
+            -2.0
+          ],
+          [
+            -36.0,
+            4.0
+          ]
+        ],
+        "better_speakers": [
+          12,
+          10
+        ],
+        "worse_speakers": [
+          4,
+          6
+        ]
+      },
+      "20261228-without-edacc": {
+        "errors": [
+          768,
+          764
+        ],
+        "edacc": [
+          686,
+          689
+        ],
+        "non_edacc": [
+          82,
+          75
+        ],
+        "delta95": [
+          [
+            -19.0,
+            4.0
+          ],
+          [
+            -16.0,
+            11.0
+          ]
+        ],
+        "better_speakers": [
+          10,
+          9
+        ],
+        "worse_speakers": [
+          6,
+          9
+        ]
+      },
+      "20261228-same-count": {
+        "errors": [
+          755,
+          750
+        ],
+        "edacc": [
+          672,
+          676
+        ],
+        "non_edacc": [
+          83,
+          74
+        ],
+        "delta95": [
+          [
+            -39.0,
+            -4.0
+          ],
+          [
+            -39.0,
+            1.0
+          ]
+        ],
+        "better_speakers": [
+          12,
+          10
+        ],
+        "worse_speakers": [
+          4,
+          3
+        ]
+      }
+    },
+    "general": {
+      "matched": {
+        "macro": [
+          5.537278457251071,
+          5.364266044124863
+        ],
+        "delta95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "hazards": [
+          0,
+          6
+        ]
+      },
+      "20261226-all": {
+        "macro": [
+          5.621929233404411,
+          5.391797742559492
+        ],
+        "delta95": [
+          [
+            0.01,
+            0.16
+          ],
+          [
+            -0.02,
+            0.07
+          ]
+        ],
+        "hazards": [
+          2,
+          8
+        ]
+      },
+      "20261226-without-edacc": {
+        "macro": [
+          5.616076396555248,
+          5.363503384608031
+        ],
+        "delta95": [
+          [
+            0.01,
+            0.15
+          ],
+          [
+            -0.05,
+            0.04
+          ]
+        ],
+        "hazards": [
+          0,
+          5
+        ]
+      },
+      "20261226-same-count": {
+        "macro": [
+          5.6343837055757495,
+          5.391825214918326
+        ],
+        "delta95": [
+          [
+            0.03,
+            0.18
+          ],
+          [
+            -0.02,
+            0.08
+          ]
+        ],
+        "hazards": [
+          4,
+          7
+        ]
+      },
+      "20261227-all": {
+        "macro": [
+          5.634814613646112,
+          5.388539833075208
+        ],
+        "delta95": [
+          [
+            0.03,
+            0.17
+          ],
+          [
+            -0.03,
+            0.07
+          ]
+        ],
+        "hazards": [
+          3,
+          8
+        ]
+      },
+      "20261227-without-edacc": {
+        "macro": [
+          5.651619978847821,
+          5.400564321261346
+        ],
+        "delta95": [
+          [
+            0.05,
+            0.19
+          ],
+          [
+            -0.01,
+            0.08
+          ]
+        ],
+        "hazards": [
+          0,
+          6
+        ]
+      },
+      "20261227-same-count": {
+        "macro": [
+          5.638121959516823,
+          5.383062233378054
+        ],
+        "delta95": [
+          [
+            0.03,
+            0.18
+          ],
+          [
+            -0.03,
+            0.07
+          ]
+        ],
+        "hazards": [
+          4,
+          8
+        ]
+      },
+      "20261228-all": {
+        "macro": [
+          5.628899825291291,
+          5.38689873952081
+        ],
+        "delta95": [
+          [
+            0.01,
+            0.18
+          ],
+          [
+            -0.03,
+            0.07
+          ]
+        ],
+        "hazards": [
+          3,
+          8
+        ]
+      },
+      "20261228-without-edacc": {
+        "macro": [
+          5.607283784769725,
+          5.3692944337692
+        ],
+        "delta95": [
+          [
+            0.01,
+            0.14
+          ],
+          [
+            -0.04,
+            0.05
+          ]
+        ],
+        "hazards": [
+          0,
+          5
+        ]
+      },
+      "20261228-same-count": {
+        "macro": [
+          5.610596780253092,
+          5.392318698211852
+        ],
+        "delta95": [
+          [
+            -0.0,
+            0.15
+          ],
+          [
+            -0.03,
+            0.09
+          ]
+        ],
+        "hazards": [
+          2,
+          9
+        ]
+      }
+    },
+    "outputs": {
+      "accents": "9358ce8fd831e7b3bff1a332deeeaf68907b53284bf1a62a2c0ffe5102ce836b",
+      "general": "efb597b1cff1e779c02f08fa9d6b39e1927d3057f356abf6539a430cc4acfb3a"
+    }
+  },
+  "accent_breakdown": {
+    "speakers": 60,
+    "saved": [
+      19,
+      13
+    ],
+    "better": [
+      10,
+      11
+    ],
+    "worse": [
+      5,
+      6
+    ],
+    "ci95_delta": [
+      [
+        -42.0,
+        -2.0
+      ],
+      [
+        -36.0,
+        4.0
+      ]
+    ],
+    "order": [
+      "greedy",
+      "fused"
+    ],
+    "corpus": {
+      "edacc": {
+        "clips": 258,
+        "words": 3288,
+        "greedy": -20,
+        "fused": -14,
+        "greedy_original": 694,
+        "fused_original": 691
+      },
+      "nchlt": {
+        "clips": 29,
+        "words": 85,
+        "greedy": 1,
+        "fused": 0,
+        "greedy_original": 10,
+        "fused_original": 8
+      },
+      "slr70": {
+        "clips": 12,
+        "words": 134,
+        "greedy": 0,
+        "fused": -1,
+        "greedy_original": 11,
+        "fused_original": 13
+      },
+      "slr83": {
+        "clips": 66,
+        "words": 859,
+        "greedy": -1,
+        "fused": 0,
+        "greedy_original": 32,
+        "fused_original": 30
+      },
+      "speechocean762": {
+        "clips": 22,
+        "words": 154,
+        "greedy": 0,
+        "fused": 0,
+        "greedy_original": 7,
+        "fused_original": 7
+      },
+      "vctk": {
+        "clips": 157,
+        "words": 1065,
+        "greedy": 1,
+        "fused": 2,
+        "greedy_original": 21,
+        "fused_original": 17
+      }
+    }
+  },
+  "scope": "All 32,879 public training recordings from the existing human mix, with provider-corrected stock transcripts. Fit only on training speech and no synthetic voices. Primary arms use the unmodified stock encoder and a compact frame-level acoustic table. The two other seeds resample capped collision lists and principal-component training rows, not new speech or test samples. The accent check is a development control and did not influence the fixed settings. The EDACC ablation follows observation of the original result. No sealed or technical opening or shipping change.",
+  "numerical_controls": {
+    "nonempty_ctc_paths_by_target_and_length": 243,
+    "max_conditional_posterior_error": 9.103828801926284e-15,
+    "method": "Enumerate every frame sequence in vocabulary size four with one through five frames, compare both conditional frame masses on every possible nonempty collapsed target. Test reversed token IDs, confidence veto, absent entries and independent data with opposing nearest and global votes. Verify the sorted reweighted scores preserve every other class and the original combined mass of the changed pair.",
+    "sorted_mass_tests": 500,
+    "max_probability_sum_error": 2.1094237467877974e-15,
+    "full_bank_reproduction": "All initial arrays, inference vectors and outputs reproduced, including both decoding modes on every row."
+  },
+  "decision": "Reject. All three full-table draws reduced the accent check error by 18 or 19 greedy edits and 13 or 14 fused edits, concentrated in EDACC. Removing EDACC training reduces the benefit compared to removing an equal number of other clips. None improved natural macro U-WER. All three added deletion hazards, both greedy and with the language model. Source ablations and speaker resampling do not establish generalization to unknown sources."
+}
