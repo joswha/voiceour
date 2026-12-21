@@ -1112,6 +1112,40 @@ The [caption workflow](https://wiki.c3subtitles.de/en:postprocessing:contribute)
 allows machine drafts and omissions. Disagreement does not establish
 word error or unsupported speech.
 
+### W11: mixed letters and digits
+
+Use only human English recordings from `equations_train` in the
+[pinned Speech2LaTeX release](https://huggingface.co/datasets/marsianin500/Speech2Latex/tree/404612abca0f035617fe81fa644f86b554854a80).
+Keep the original card, credits and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+notice with the five source files. Use the pronunciation as a weak
+prompt, not a verbatim transcript. Do not execute or interpret formulas.
+
+On the Mac, `ab symbols guard "$VALUES"` writes only negative fingerprints
+of alphabetic development values. Keep them private. On the storage host,
+use that file and the original [expansion mask](#w11-additional-conversational-training-speech)
+with `soxr==1.0.0`:
+
+```sh
+ab symbols acquire "$MASK" "$VALUES"
+ab symbols verify "$MASK" "$VALUES"
+```
+
+Verification reconstructs the selection and every mono 16 kHz PCM16 WAV
+offline. The last source file also contains Russian speech. Select by
+language and human origin before decoding. Compare held IDs and audio
+digests only on the Mac. Include both roles in the qualification exclusions.
+Only `role=fit` can supply training examples. Never give the recognizer
+the prompt, automatic reading or source identity.
+
+The [source check](../benchmarks/results/20261221-agentbench-w11-symbols.json)
+found 241 expression fingerprints shared across the original roles.
+Removing all corresponding readings left 2,496 training recordings from
+20 groups and 251 check recordings from seven other groups. Of these,
+1,813 and 174 respectively switch between letters and digits at least
+twice. All five [annotation requirements](#agentbench-w11-spoken-letters-and-digits--2026-12-21)
+still passed. No identifier or waveform matched the 303,812 earlier
+training and W11 rows or the 3,546 held records.
+
 ### W11: acoustic word counts
 
 `word_tail.py` replays the ordinary routes beam on the original Granite
@@ -1151,7 +1185,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 76,318 original or synthesized recordings from the
+The W11 index now excludes 79,065 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1159,14 +1193,16 @@ pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 addition
 [isolated readings](#w11-isolated-spelling-and-digits), all 6,144
 [matched value readings](#w11-matched-changes-to-critical-values),
 the 2,151 [numerical commands](#w11-numerical-commands),
-24,480 [short words](#w11-short-words-from-real-speakers) and
-2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions).
+24,480 [short words](#w11-short-words-from-real-speakers),
+2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions) and
+2,747 [mixed readings](#w11-mixed-letters-and-digits).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
+The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json)
 leaves 16,926 possible takes before canonical PCM checks, unchanged
-from the [short-word audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json).
+from the [lecture audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
+and [short-word audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json).
 The short word prompts exclude 11 additional AMI recordings.
 The [numerical audit](../benchmarks/results/20261221-agentbench-w11-eligibility-numeric.json),
 [contrast audit](../benchmarks/results/20261221-agentbench-w11-eligibility-contrast.json),

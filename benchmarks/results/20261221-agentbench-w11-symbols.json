@@ -1,0 +1,253 @@
+{
+  "supply": "db46f05f4a2e2ffea080b622ab92b15922d8a373e10390d6693824249ad87e28",
+  "containers": {
+    "shards": [
+      [
+        "data/equations_train-00000-of-00030.parquet",
+        2578507219,
+        "41d4520c3f8aeccd3ee89bfa0e89cf3c709d341e42fc6f0a776ebc3903f6ae71"
+      ],
+      [
+        "data/equations_train-00001-of-00030.parquet",
+        2750841782,
+        "717c2bb70d427aff5020e54353da05b4d152fc1b186c0e18c2e9b6f8d1a1e160"
+      ],
+      [
+        "data/equations_train-00002-of-00030.parquet",
+        3253290136,
+        "ae6f9d1043e6e8ded41711cf2faceeba3f0613f5bad4f2339b79c03d3b937055"
+      ],
+      [
+        "data/equations_train-00003-of-00030.parquet",
+        2749912265,
+        "19d696b5afec00e7afd3ada73abcba153e34df431273aae4576494092e36d116"
+      ],
+      [
+        "data/equations_train-00004-of-00030.parquet",
+        2583107651,
+        "0bf5f3ffbf2e7b71b07710e758497a32e105cc9cda1e7bfbc4ce0c1b2aa672d4"
+      ]
+    ],
+    "layout": [
+      {
+        "audio_type": "struct<bytes: binary, path: string>",
+        "english": 4762,
+        "unavailable": {
+          "sentence_normalized": 0,
+          "sentence_id": 0,
+          "sentence": 0
+        },
+        "ranges": 50
+      },
+      {
+        "audio_type": "struct<bytes: binary, path: string>",
+        "english": 4762,
+        "unavailable": {
+          "sentence_normalized": 0,
+          "sentence_id": 0,
+          "sentence": 0
+        },
+        "ranges": 50
+      },
+      {
+        "audio_type": "struct<bytes: binary, path: string>",
+        "english": 4762,
+        "unavailable": {
+          "sentence_normalized": 0,
+          "sentence_id": 0,
+          "sentence": 0
+        },
+        "ranges": 50
+      },
+      {
+        "audio_type": "struct<bytes: binary, path: string>",
+        "english": 4762,
+        "unavailable": {
+          "sentence_normalized": 0,
+          "sentence_id": 0,
+          "sentence": 0
+        },
+        "ranges": 50
+      },
+      {
+        "audio_type": "struct<bytes: binary, path: string>",
+        "english": 2633,
+        "unavailable": {
+          "sentence_normalized": 0,
+          "sentence_id": 0,
+          "sentence": 0
+        },
+        "ranges": 29
+      }
+    ],
+    "script": "1d6a20e2d8d8885eadf8b157eea340a77a7f764dee74085985eb923863b72e10"
+  },
+  "extraction": {
+    "audio_bytes": 674895730,
+    "containers": "3a1d099ddb34080198b3b32cd59f627ddfb8c65320ca7d2a1ed82da799c37707",
+    "distinct_publisher_normalized": 6081,
+    "eligible": {
+      "check": {
+        "automatic_exact": 212,
+        "digits": 535,
+        "distinct_formulas": 375,
+        "groups": 7,
+        "letters": 835,
+        "order": "920fd036a35dd05490c3b74caa656d7de961be803036e5410bc5aff88491888d",
+        "recurrent": 22,
+        "repeated_switch": 174,
+        "spoken_forms": 215,
+        "takes": 251
+      },
+      "fit": {
+        "automatic_exact": 1914,
+        "digits": 5174,
+        "distinct_formulas": 1833,
+        "groups": 20,
+        "letters": 8046,
+        "order": "5621659b7f0c4e82c6c2cb3346a57ab421c27dbeb1c8993cb93447b2987bb06c",
+        "recurrent": 23,
+        "repeated_switch": 1813,
+        "spoken_forms": 1316,
+        "takes": 2496
+      }
+    },
+    "extra_exclusions": {
+      "check_expression": 186,
+      "fit_expression": 496
+    },
+    "formats": {
+      "WAV/PCM_16/16000/1": 51,
+      "WAV/PCM_16/44100/1": 293,
+      "WAV/PCM_16/48000/1": 2403
+    },
+    "forms_with_multiple_ids": 1695,
+    "initial": {
+      "eligible": {
+        "check": {
+          "digits": 935,
+          "formula_groups": 378,
+          "groups": 7,
+          "letters": 1392,
+          "order": "043f56f94cd8caea09e1caa3b56776e87cb3f6f4f420a80930807d8879a936da",
+          "recurrent": 22,
+          "repeated_switch": 316,
+          "spoken_forms": 376,
+          "switches": {
+            "1": 121,
+            "2": 131,
+            "3": 113,
+            "4": 27,
+            "5": 36,
+            "6": 1,
+            "7": 4,
+            "8": 2,
+            "9": 2
+          },
+          "takes": 437,
+          "types": 23
+        },
+        "fit": {
+          "digits": 6231,
+          "formula_groups": 1591,
+          "groups": 20,
+          "letters": 9593,
+          "order": "cc21de3d4de9129534273f39c8b999866c844e1ee9faa8b8e7aab27dd92b12dc",
+          "recurrent": 23,
+          "repeated_switch": 2204,
+          "spoken_forms": 1560,
+          "switches": {
+            "1": 788,
+            "11": 6,
+            "15": 2,
+            "2": 927,
+            "3": 729,
+            "4": 213,
+            "5": 247,
+            "6": 32,
+            "7": 34,
+            "8": 8,
+            "9": 6
+          },
+          "takes": 2992,
+          "types": 23
+        }
+      },
+      "excluded": {
+        "automatic": 787,
+        "crossed": 2315,
+        "format": 3305,
+        "missing": 1,
+        "protected": 1228,
+        "repeated": 51,
+        "symbol_mix": 10565
+      },
+      "forms": 7952,
+      "gates": {
+        "groups": true,
+        "recurrent": true,
+        "repeated_switch": true,
+        "spoken_forms": true,
+        "takes": true
+      },
+      "human": 21681,
+      "source_letter_types": 24,
+      "speakers": 27,
+      "sufficient": true
+    },
+    "libs": {
+      "libsndfile": "1.2.2",
+      "soundfile": "0.14.0",
+      "soxr": "1.0.0"
+    },
+    "manifest": "0d5d5b13a5a8478ca8c7aef2c238cd898c9b8eedd74d56f32ef27c0aeb8bf67d",
+    "notice": "0bce7b0a73941a604b04b224c32d03f7c106d45d02339d5fd4275a42033d73d9",
+    "old_index": "42dbde787abd727952c427eb05dd2461fada0cdccf6bc72c8976769dcd30027a",
+    "protocol": "Rebuild the range-only screen from the five checked containers. Freeze the negative-only extra exclusions:\ncompare both the original and the publisher-normalized expression as opaque NFKC, case-folded, whitespace-free\nkeys. Omit every copy in either role of a key shared between roles; omit items with no such key. No parsing,\nexecution or publication of any expression. Check against the previous folded prompt inventory as well.\nRequire all original gates, with no reassignment. Decode only after these checks. Refuse non-unique or known\naudio and require the complete Mac-side identity and updated qualification receipts before any training.\n",
+    "recordings": 2747,
+    "samples": {
+      "check": 32400001,
+      "fit": 304987430
+    },
+    "script": "de398849c574cbad0dec7c66764edc7dd79127e323d25a6fb922d69bf71e0572",
+    "shared_formulas": 241,
+    "source": {
+      "sentence": 21681,
+      "sentence_normalized": 21681
+    }
+  },
+  "identity": {
+    "forms": 1556,
+    "groups": 27,
+    "held": {
+      "overlap": 0,
+      "rows": 3546
+    },
+    "input": "0d5d5b13a5a8478ca8c7aef2c238cd898c9b8eedd74d56f32ef27c0aeb8bf67d",
+    "old_index": "42dbde787abd727952c427eb05dd2461fada0cdccf6bc72c8976769dcd30027a",
+    "prior": {
+      "overlap": 0,
+      "rows": 303812
+    },
+    "prior_prompts": 0,
+    "prompts": 1531,
+    "recordings": 2747,
+    "samples": {
+      "check": 32400001,
+      "fit": 304987430
+    },
+    "script": "c192a8f24806698f392931524575f6c7b88421d007919de585a22875066bd7d3"
+  },
+  "scope": "Korzh et al., Speech-to-LaTeX, arXiv:2508.03542. Original CC BY 4.0 sources. Internal speech recognition research only. No test split, synthesis, evaluation training, recognition result or formula interpretation.",
+  "source": "https://huggingface.co/datasets/marsianin500/Speech2Latex/tree/404612abca0f035617fe81fa644f86b554854a80",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "builder": "ceb2b4d15f89648f11033e577c16da648fe2832864e036f6049b4081fc2673a1",
+  "method": "Replay every earlier annotation exclusion and both order digests. Remove all copies of any raw or normalized expression fingerprint shared between roles. A fingerprint is an opaque equality key, not mathematical equivalence. The distinct_formulas counts refer to the union of both key types, not unique equations. Independently rebuild each audio file from the original containers using PCM16 input and soxr HQ. Compare the entire manifest and every WAV byte. Use only id and audio_sha256 on held recordings on the Mac.",
+  "decision": "Admit fitting recordings to an independent acoustic agreement and feasibility screen. Keep checks separate. Both sets are in the new exclusion inventory. Pronunciation prompts and automatic readings are not verified references.",
+  "history": {
+    "expansion": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "contrast": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217",
+    "values": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+    "rejected_indices": 7
+  }
+}
