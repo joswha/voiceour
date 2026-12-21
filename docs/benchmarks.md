@@ -799,6 +799,41 @@ projection and bypass stay frozen; cache validation, replay, base loss and drift
 IBM's checkpoint. The gradient check runs at the inherited weights. Keep the parent record
 and apply the held-out exclusions to both generations of training inputs.
 
+### W11: matched changes to critical values
+
+The [contrast generator](../bench/agentbench/contrasts.py) makes 512 pairs
+each for a letter, a digit, a plural ending, a host word, an identifier
+word and a spoken separator. Within each pair, the two readings use the
+same voice, rate and rhythm seed. Only one spoken word differs. The two
+pronunciations must differ. The synthetic training and check voices are
+disjoint for this experiment, not necessarily for earlier training.
+
+Use [CMUdict](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690)
+at that revision. Keep `cmudict.dict` and `LICENSE` together in `$DICT`.
+Use the W6 voice exclusion list and the original
+[paired-source index](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)
+for script reproduction only. The generator checks prior texts on the Mac.
+Only the resulting fictional scripts go to the synthesis host.
+
+```sh
+contrast() {
+  uv --no-config run --frozen --project bench --isolated --python 3.12 \
+    --with sherpa-onnx==2.0.4 --with espeakng-loader==0.2.4 --with soxr==1.0.0 \
+    python bench/agentbench/contrasts.py "$@"
+}
+contrast scripts "$DICT" .build/agentbench/w6/train/bad-voices.json "$PRIOR_INDEX" "$SCRIPTS"
+contrast synth "$SCRIPTS" "$NEW_DIRECTORY"
+contrast verify "$NEW_DIRECTORY"
+contrast score "$NEW_DIRECTORY" "$PREDICTIONS"
+```
+
+Keep the original `takes.jsonl`, WAVs and voice licences. VITS draws are
+not reproducible byte for byte. Omit both recordings if either duration
+is outside 1–22 seconds. Fit only on `role=learn`, never the whole file.
+For `role=check`, supply one `id` and `text` per retained row in file order.
+The recognizer sees audio alone. Count a value only when its own reading
+is present and its partner's is absent. Count a pair only when both pass.
+
 ### W11: FOSDEM developer speech
 
 The [FOSDEM 2025 inventory](../bench/agentbench/fosdem.tsv) fixes 116 English developer-room
