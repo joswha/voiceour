@@ -1,0 +1,1078 @@
+{
+  "plan": {
+    "layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "parent": {
+      "plan": "38ec72493f406a666e072cead54a21f690438fe7e8c66ba78c62288be802c74f",
+      "layout": "2cb11e0ff24bf7fd2157c1b016c86db3899768467eafe12a39a03afbe48fa9e8",
+      "stock": "0965bc7f5e3aec59c42cb6c8b8ac78db04e6efa40d4c1a9472278be5f1f96932",
+      "original": "6d3e19101f838493e724c6acb005c8619e68aa5829a21bd2790c6d241b4d0263",
+      "decode": "bafac9d51cda30d970062e93518c9bae568ca0fdf0f1ba69cea6a376d2b2e0f4",
+      "prescore": "43c4c49230647709a87214e8f71fb3584f56ecc2829bf76e43e2c2fa7b0b7481"
+    },
+    "anchor": "022b52ecb774f78f04738627ca478a35850eb97efa80c383912daee30ed278c5",
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "versions": {
+      "torch": "2.11.0",
+      "torchaudio": "2.11.1",
+      "gguf": "0.19.0",
+      "transformers": "5.27.1",
+      "sentencepiece": "0.2.1",
+      "safetensors": "0.8.0",
+      "whisper-normalizer": "0.1.12",
+      "rapidfuzz": "3.14.5",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0"
+    },
+    "language": {
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+      "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d"
+    },
+    "modeling": "a19f5867c22795dd1a67e9992841c83980919a31cb27d31a17948f4ba00ed5bf",
+    "checkpoint": {
+      "repo": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "revision": "1dd23f46f6d4e6eae2531982ba2e33220086dd97",
+      "sha256": {
+        "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+        "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+        "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+        "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+        "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+      }
+    },
+    "mean": {
+      "sha256": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "record": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+      "component_weights": [
+        "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+        "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+        "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+        "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c"
+      ]
+    },
+    "id_index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+    "audio": {
+      "index": "57091a3f3143fb3bbc443740ce684b3327a949372f8e5f143969c1befabd0ff0",
+      "audio_sha256": "10bb06ea2405eeade4bbe2dbbeaf886ba4b75861e335cc3bb63d471990929081",
+      "lengths_sha256": "e19c74ce87dc5cf90a534f19bf0d1f4ca6a96cd30503f26a05069bb2d2bce11b",
+      "riff_bytes_outside_pcm": {
+        "44": 91
+      },
+      "shape": {
+        "shape_sha256": "aa5492061305db0ee974de384db91fd8e0a5d017259857cd5a8a8d2c0b2a265f",
+        "batches": 31,
+        "max_padded_rows": 3744,
+        "padded_total": 76016
+      },
+      "counts": {
+        "rows": 91,
+        "samples": 95354960,
+        "stacks": 297984,
+        "ticks": 74462,
+        "implicit_single_zero": 1,
+        "mels": 595968
+      },
+      "calendar": "0d149a9a0fe7804d95a4dd7301cebf3980c98503102bb364eaa94a42dee8663f"
+    },
+    "conditioned": "30247dc34fa48b51ef292fb32b870d2334c93b8aa64fc76297cc95b6c28075f6",
+    "masks": "c1d02fa9de978286f3521908871fe0f8977f73db3bf553764b9ab1a86aaa7265",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "lattices": {
+      "dev": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+      "stock-dev": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee"
+    },
+    "control_text": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+    "control_paths": "5570b14161333de3260f5bfe2db8abc02fd61a04b0191fa6d9d8094d96ebf2d0",
+    "original": {
+      "tokens": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+      "text": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+      "acoustic": "9d17c4d44c72f24a86483d1112f2b1250c58cfb02a450c86552cb61bb3aef4f7",
+      "length": 17982
+    },
+    "workers": 4,
+    "prior_methods": {
+      ".build/agentbench/w11/tools/maplink_plan.py": "23ef152f0488d815e403454e1105e93c4a1bcea59f273770d8da4d082d1f3b2c",
+      ".build/agentbench/w11/tools/maplink_forward.py": "b0f38ea3b83e3da7e63cb91db20d90f6ca8dd1c32a42e50404b1e70226a95cf0",
+      ".build/agentbench/w11/tools/maplink_math.py": "c7af3728c83d85e0e8b7756441734d44347722192882f4800df2be7eb8c2fbae",
+      ".build/agentbench/w11/tools/maplink_decode.py": "7a579b19e7eb633d870bc39292913c62adda10210c15fd77ed862c1213fccd1a",
+      ".build/agentbench/w11/tools/maplink_score.py": "264b4d0de7758e9dd0564a7b47ed1d88227831464a391f9834d6c4334f8424f5",
+      ".build/agentbench/w11/tools/maplink_verify.py": "93e79721a633d0346db7c871cef348042648a40d07709ebdd6608f7e688cce4d",
+      ".build/agentbench/w11/tools/maplink_replay.py": "24582e82fe140ec60804f9a534907c5aaa41bafe163e8fb9693d149eb220608a",
+      ".build/agentbench/w11/tools/maplink_run.sh": "4551f7df41458b8cef01145a7eee8fe2c827f78a5cd291cc67c67649218ab24c"
+    },
+    "state_files": "3e2ae2a87a1dc969a5a39f1f61f701530f2afb2ffbbf7c28485d8976dde564b8",
+    "protocol": "W11 DepthPair, Mac, open developer data only. Test whether removing nonlinear coupling of\nlayers 8..11 with 12..15 recovers values. No fitting, changes by observed outcomes, prompts,\nuser data, speech access, other benchmarks or qualification. Pre-existing upperparts/main fixed\nconditioned F32 block-8 states and masks only; 91 signals, 31 original batches, 74,462 valid frames.\nIBM stock B, verified four-run mean F. E uses all mean parameters in 8..11, stock in 12..15; L the\ncomplement. Include all norms. No buffer, tied projection, conditioning, padding, window or mask\nchange. Check raw IBM and mean against pinned tensor bytes, and on device both before and after,\nincluding exact complements and call order. Eager MPS F32 serial .2/.3, no fallback, numerical\nthreads one, at most four CPU search workers; peak RSS plus sampled driver <16e9, disk <2e9.\n\nProject all four paths at the unchanged tied head, 128 x 16384 incl isolated zero fillers, then\nA = (B + (E - B)) + (L - B), I = F - A, doubled = F + I. Separate left-associated F32 operations\non ALL logits before log_softmax, top 24, uint16/F16. Primary A. F,E,L,doubled controls; B contrast\nonly. Report Frobenius norms and per-label RMS of I, F-B, A-B, E-B, L-B after subtracting each\nframe's label mean on VALID frames only; compare I to F-B. Original stock and mean lattices must\nmatch all 182 historical files byte for byte and hidden midpoints bit for bit. Before recognition\nuse deterministic numeric tensors to test every layer and partial, full and all-padded windows;\ncompare explicit module equations to native calls. Check equal-operand identity, nonzero interaction,\nexact and near ties including rank 24 and last label. Validate identity A+I=F up to 1e-5 scaled.\n\nIndependent full replay before scoring: explicit block equations, independently routed weights,\nhead via functional linear; CPU F32 arithmetic vs MPS by full-stream SHA (including fillers),\nall layer states, projected logits, I and retained outputs exact. F64 squared centered norms from\nF32 differences vs MPS for every valid frame, scaled error <1e-4. Separately audit in F64 using raw\nIBM weights: midpoint link all 91 recordings; final head first, middle and last valid frame of each,\nall labels including composites. Require abs blank, scaled bypass, logit, retained logp (including\nbeyond F16 half spacing), order and top-24 boundary errors <.001 each. Scale = 1+abs(F64 target).\nTrack ties/order differences without replacing native choices. Verify SHA archive and all controls.\n\nFixed order F,A,E,L,doubled. Each path + .15*clip(stock-path,-4,4) using last stock entry if\nabsent; normalize on top 24 and stable sort. Historical routes .3/1/1.5, spelling x1, width 16,\nfloor -12. Seal all 455 searches before detokenization. Require Python beam parity with prefix.so\nand prior original tokens and text for 91/91 before label access. Same digit_score.developer held\nrotation minimizing edits + 3*misses on OTHER folds (tech-spelling-v1; fixed order breaks ties),\n10k paired speaker resamples seed 95202. Report gains/losses, 95% percentile intervals, complete\nrows and edit counts. Reference-aware coverage for F+A and all outputs: value union, maximum intact\nrow values, complete rows, edit floor, whole-row DP max under 348 edits and minimum cost to 399.\nNo splicing. Both A AND held each need >=399/440 at <=348 edits, >=54/91 complete and >=2 net\npositive folds with none negative vs F, AND A strictly exceeds E, L and doubled individually on\nvalues. Failure selects no arm. Multi-trajectory diagnostic only; not a single deployment result.\n",
+    "primary": "additive",
+    "order": [
+      "original",
+      "additive",
+      "early",
+      "late",
+      "amplified"
+    ],
+    "paths": [
+      "stock",
+      "original",
+      "early",
+      "late"
+    ],
+    "norms": [
+      "interaction",
+      "original",
+      "additive",
+      "early",
+      "late"
+    ],
+    "scripts": {
+      ".build/agentbench/w11/tools/depthpair_plan.py": "01edbb064390ac963bb228c2ac9679905a3be63a29c7546272e1c0f4b0bf2527",
+      ".build/agentbench/w11/tools/depthpair_math.py": "f2a9a0ac9df325e7e39d8f79120301ff2bfb1d9ac69010031e5c6bc6f1901833",
+      ".build/agentbench/w11/tools/depthpair_metal.py": "8872f16891da7786e7bc79e21364ad57ec4da68e8fa1b6d10957b3cde90a2e7f",
+      ".build/agentbench/w11/tools/depthpair_replay.py": "1cc030fe2bf4b640833fb491f7c14ab5e7e5f91d3171e12904020de6b637e810",
+      ".build/agentbench/w11/tools/depthpair_paths.py": "ad4857e661252e44917c2aeffd05375b4d8985bfd504d8c1aefa8d4c4c4c961c",
+      ".build/agentbench/w11/tools/depthpair_score.py": "6a52742fe26781d176667b922edce366be3a3e129859aef33e9b15d44781c44f",
+      ".build/agentbench/w11/tools/depthpair_verify.py": "ae991cf0fe66c7dfcd5fdec96012f58b233bba7f809ed767ad8106c73198deb1",
+      ".build/agentbench/w11/tools/depthpair_run.sh": "9f6cbb5cfb6392e19a91ac779e91100a19f4c5820f4f8078975f1120de2c81e1"
+    },
+    "targets": {
+      "lattices": [
+        "stock",
+        "original",
+        "additive",
+        "early",
+        "late",
+        "amplified"
+      ],
+      "private": [
+        "witness.npz",
+        "norms.npz",
+        "decisions.npz"
+      ],
+      "receipts": [
+        "plan",
+        "weights",
+        "probe",
+        "forward",
+        "replay",
+        "decode",
+        "prescore",
+        "report",
+        "verification",
+        "archive.sha256"
+      ]
+    }
+  },
+  "prescore": {
+    "weights": "f769fdbc7dc571604e1dcafcfebe1e8dae4534253b52215e0b9a76f9763f610c",
+    "probe": "067b03ccdebec79c4f5a8f06dde315c61e63e3cc0f034e8b381722e93da5474c",
+    "replay": "d15707233acdfc8b215ef154aa7581d4991c45aef42c6a3638ca5ad7ae50c1cc",
+    "midpoint_frames": 91,
+    "blank_max_abs": 1.1382188863096054e-06,
+    "bypass_max_scaled": 2.651247865551805e-06,
+    "sample_frames_per_path": 273,
+    "head": {
+      "stock": {
+        "logit_scaled": 2.375539284037471e-06,
+        "retained": 6552,
+        "logp_scaled": 3.491240071356915e-06,
+        "beyond_half_scaled": 0.00010006642354139316,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "original": {
+        "logit_scaled": 4.301253356726233e-06,
+        "retained": 6552,
+        "logp_scaled": 3.2131979146142546e-06,
+        "beyond_half_scaled": 0.00022837291767829947,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "early": {
+        "logit_scaled": 2.520056646442056e-06,
+        "retained": 6552,
+        "logp_scaled": 5.574606741280309e-06,
+        "beyond_half_scaled": 0.00015874593556210068,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 2,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "late": {
+        "logit_scaled": 3.7864320120784687e-06,
+        "retained": 6552,
+        "logp_scaled": 3.85338571199311e-06,
+        "beyond_half_scaled": 0.00018048396443307818,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "additive": {
+        "logit_scaled": 4.2994336851587194e-05,
+        "retained": 6552,
+        "logp_scaled": 6.033138491015705e-06,
+        "beyond_half_scaled": 0.00020755924389993517,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 3,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "interaction": {
+        "logit_scaled": 0.00010713175701645349
+      },
+      "amplified": {
+        "logit_scaled": 2.1258533886240368e-05,
+        "retained": 6552,
+        "logp_scaled": 1.1638899632261835e-05,
+        "beyond_half_scaled": 0.00016940668890975523,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      }
+    },
+    "padded": 76016,
+    "tiles": 608,
+    "control_lattices": 182,
+    "lattices": {
+      "stock": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+      "original": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+      "additive": "fd0cc6b21e35010e7044589f83fa36c2e77a73ffefdbd8c64d5dd2bf6ee4ff3e",
+      "early": "24b5e04f4a95757b65b7cdbc216a21ffc0d68d0232a839055472f6fc1aeceb0d",
+      "late": "128cc013a2f6da8b8e54753c1f6c4bdcc8c55c1d7739df227b7002daee5956ca",
+      "amplified": "002f54e640fa24da89819c2f6f0b52b6480623336cf368fe332135ddc0005feb"
+    },
+    "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+    "forward": "0e98cde0d40c165f64e00151127e81b7bbd34e4039872d59d05ca810340a0d44",
+    "decode": "70c77ac72ca06198aff2cb62d451b9101151388569177f50807ba31184b28861",
+    "decisions": "5644a368f9270241eb06af01ea1b8d83ae2f1a33eb5f27a5d313314aee04b3f0",
+    "prior_original_texts": 91,
+    "prior_original_tokens": 91,
+    "tokens": {
+      "original": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+      "additive": "f69f8322ac3fbd8555ae0024c6f24cf1ce18f22e40fd7e7db34381c8225d4162",
+      "early": "e85d70937943da92d84dc6cde39ff1128846af6b472e702ca5909c7cded35808",
+      "late": "086b36c93d75f5311e3c343aae6a8f1aff8a03d6594e2724cdcb154a8e70d355",
+      "amplified": "ac2a6b5d14fa01026105effe2bf3704d778f1ea1587818b5dcd5fc67f0c09d25"
+    },
+    "text": {
+      "original": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+      "additive": "6920610b2332817eb2cf0592be10c1d058b4ee76cf2fb73ddec52a1d74e7ea3c",
+      "early": "1090c2bf23d8ef06cfb7c9f2eb217dfe161b2c95e1940b6d850003ad40d7a272",
+      "late": "1cc16b535dbcd58a5691c73a16ee72e6dc1914229f650b1159bb6fd9e696ed24",
+      "amplified": "dd7f09bf594c3ad102e5dcb1fd5122941f2f7c9a56280339d1939fb1454de087"
+    },
+    "python_searches": 455,
+    "python_rss_bound": 4203380736
+  },
+  "report": {
+    "scores": {
+      "original": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "additive": {
+        "errors": 413,
+        "percent": 3.73,
+        "recovered": 362,
+        "complete": 42,
+        "gains": 7,
+        "losses": 38,
+        "net_by_fold": [
+          -9,
+          -13,
+          -9
+        ],
+        "paired_recovered_ci95": [
+          -46.0,
+          -17.0
+        ],
+        "paired_errors_ci95": [
+          33.0,
+          102.0
+        ],
+        "passed": false
+      },
+      "early": {
+        "errors": 851,
+        "percent": 7.69,
+        "recovered": 309,
+        "complete": 18,
+        "gains": 5,
+        "losses": 89,
+        "net_by_fold": [
+          -36,
+          -26,
+          -22
+        ],
+        "paired_recovered_ci95": [
+          -106.0,
+          -62.0
+        ],
+        "paired_errors_ci95": [
+          387.0,
+          622.0
+        ],
+        "passed": false
+      },
+      "late": {
+        "errors": 460,
+        "percent": 4.15,
+        "recovered": 343,
+        "complete": 29,
+        "gains": 6,
+        "losses": 56,
+        "net_by_fold": [
+          -16,
+          -22,
+          -12
+        ],
+        "paired_recovered_ci95": [
+          -67.0,
+          -33.0
+        ],
+        "paired_errors_ci95": [
+          67.0,
+          156.0
+        ],
+        "passed": false
+      },
+      "amplified": {
+        "errors": 417,
+        "percent": 3.77,
+        "recovered": 366,
+        "complete": 35,
+        "gains": 3,
+        "losses": 30,
+        "net_by_fold": [
+          -13,
+          -6,
+          -8
+        ],
+        "paired_recovered_ci95": [
+          -38.0,
+          -16.0
+        ],
+        "paired_errors_ci95": [
+          45.0,
+          95.0
+        ],
+        "passed": false
+      },
+      "held": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      }
+    },
+    "held_choices": [
+      "original",
+      "original",
+      "original"
+    ],
+    "other_fold_costs": [
+      [
+        303,
+        409,
+        728,
+        462,
+        386
+      ],
+      [
+        306,
+        406,
+        827,
+        467,
+        414
+      ],
+      [
+        369,
+        479,
+        933,
+        573,
+        478
+      ]
+    ],
+    "word_edits": {
+      "original": {
+        "ins": 51,
+        "delete": 30,
+        "sub": 267,
+        "reference_words": 11072,
+        "raw_changed": 0,
+        "complete_gained": 0,
+        "complete_lost": 0,
+        "fewer_edits": 0,
+        "more_edits": 0,
+        "edits_saved": 0,
+        "edits_added": 0,
+        "zero_edit_rows": 15
+      },
+      "additive": {
+        "ins": 79,
+        "delete": 32,
+        "sub": 302,
+        "reference_words": 11072,
+        "raw_changed": 89,
+        "complete_gained": 2,
+        "complete_lost": 14,
+        "fewer_edits": 14,
+        "more_edits": 43,
+        "edits_saved": 18,
+        "edits_added": 83,
+        "zero_edit_rows": 11
+      },
+      "early": {
+        "ins": 65,
+        "delete": 319,
+        "sub": 467,
+        "reference_words": 11072,
+        "raw_changed": 91,
+        "complete_gained": 1,
+        "complete_lost": 37,
+        "fewer_edits": 3,
+        "more_edits": 86,
+        "edits_saved": 3,
+        "edits_added": 506,
+        "zero_edit_rows": 1
+      },
+      "late": {
+        "ins": 69,
+        "delete": 34,
+        "sub": 357,
+        "reference_words": 11072,
+        "raw_changed": 91,
+        "complete_gained": 1,
+        "complete_lost": 26,
+        "fewer_edits": 17,
+        "more_edits": 54,
+        "edits_saved": 22,
+        "edits_added": 134,
+        "zero_edit_rows": 4
+      },
+      "amplified": {
+        "ins": 61,
+        "delete": 43,
+        "sub": 313,
+        "reference_words": 11072,
+        "raw_changed": 72,
+        "complete_gained": 2,
+        "complete_lost": 21,
+        "fewer_edits": 6,
+        "more_edits": 49,
+        "edits_saved": 7,
+        "edits_added": 76,
+        "zero_edit_rows": 9
+      },
+      "held": {
+        "ins": 51,
+        "delete": 30,
+        "sub": 267,
+        "reference_words": 11072,
+        "raw_changed": 0,
+        "complete_gained": 0,
+        "complete_lost": 0,
+        "fewer_edits": 0,
+        "more_edits": 0,
+        "edits_saved": 0,
+        "edits_added": 0,
+        "zero_edit_rows": 15
+      }
+    },
+    "paired": {
+      "additive_vs_early": {
+        "errors": 413,
+        "percent": 3.73,
+        "recovered": 362,
+        "complete": 42,
+        "gains": 66,
+        "losses": 13,
+        "net_by_fold": [
+          27,
+          13,
+          13
+        ],
+        "paired_recovered_ci95": [
+          30.0,
+          77.0
+        ],
+        "paired_errors_ci95": [
+          -543.0,
+          -335.0
+        ]
+      },
+      "additive_vs_late": {
+        "errors": 413,
+        "percent": 3.73,
+        "recovered": 362,
+        "complete": 42,
+        "gains": 33,
+        "losses": 14,
+        "net_by_fold": [
+          7,
+          9,
+          3
+        ],
+        "paired_recovered_ci95": [
+          4.0,
+          34.0
+        ],
+        "paired_errors_ci95": [
+          -88.0,
+          -6.0
+        ]
+      },
+      "additive_vs_amplified": {
+        "errors": 413,
+        "percent": 3.73,
+        "recovered": 362,
+        "complete": 42,
+        "gains": 27,
+        "losses": 31,
+        "net_by_fold": [
+          4,
+          -7,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -21.0,
+          12.0
+        ],
+        "paired_errors_ci95": [
+          -43.0,
+          38.0
+        ]
+      },
+      "additive_vs_held": {
+        "errors": 413,
+        "percent": 3.73,
+        "recovered": 362,
+        "complete": 42,
+        "gains": 7,
+        "losses": 38,
+        "net_by_fold": [
+          -9,
+          -13,
+          -9
+        ],
+        "paired_recovered_ci95": [
+          -46.0,
+          -17.0
+        ],
+        "paired_errors_ci95": [
+          33.0,
+          102.0
+        ]
+      }
+    },
+    "coverage": {
+      "original_plus_additive": {
+        "union_values": 400,
+        "whole_row_values": 398,
+        "whole_row_complete": 56,
+        "edit_floor": 330,
+        "distinct_outputs": 180,
+        "different_rows": 89,
+        "max_whole_row_values_at_348": 398,
+        "min_edits_for_budget_max": 334,
+        "min_edits_for_399": null,
+        "min_edits_for_whole_row_max": 334,
+        "new_union_values": 7,
+        "union_missing": 40
+      },
+      "all_outputs": {
+        "union_values": 402,
+        "whole_row_values": 399,
+        "whole_row_complete": 57,
+        "edit_floor": 311,
+        "distinct_outputs": 433,
+        "different_rows": 91,
+        "max_whole_row_values_at_348": 399,
+        "min_edits_for_budget_max": 317,
+        "min_edits_for_399": 317,
+        "min_edits_for_whole_row_max": 317,
+        "new_union_values": 9,
+        "union_missing": 38
+      }
+    },
+    "requirements": {
+      "primary": false,
+      "held": false,
+      "primary_beats_early": true,
+      "primary_beats_late": true,
+      "primary_beats_amplified": false
+    },
+    "teacher_screen_passed": false,
+    "deployment_selection": null,
+    "stages": {
+      "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+      "weights": "f769fdbc7dc571604e1dcafcfebe1e8dae4534253b52215e0b9a76f9763f610c",
+      "probe": "067b03ccdebec79c4f5a8f06dde315c61e63e3cc0f034e8b381722e93da5474c",
+      "forward": "0e98cde0d40c165f64e00151127e81b7bbd34e4039872d59d05ca810340a0d44",
+      "replay": "d15707233acdfc8b215ef154aa7581d4991c45aef42c6a3638ca5ad7ae50c1cc",
+      "decode": "70c77ac72ca06198aff2cb62d451b9101151388569177f50807ba31184b28861",
+      "prescore": "43483dc538a3150abb9a798f87a1f89fb6ace78ad566e189e259a644ff06b207"
+    },
+    "rows": 91,
+    "speakers": 26,
+    "values": 440,
+    "order": [
+      "original",
+      "additive",
+      "early",
+      "late",
+      "amplified"
+    ],
+    "primary": "additive",
+    "reference_words": 11072,
+    "interaction": {
+      "frames": 74462,
+      "labels": 16384,
+      "centered": {
+        "interaction": {
+          "frobenius": 39383.9430349208,
+          "rms": 1.1275657522584517,
+          "max_frame_l2": 1035.6071890441858
+        },
+        "original": {
+          "frobenius": 96306.7036445866,
+          "rms": 2.757269393931786,
+          "max_frame_l2": 1322.5455568712935
+        },
+        "additive": {
+          "frobenius": 115954.83062485534,
+          "rms": 3.3197969971058106,
+          "max_frame_l2": 1745.9503142987776
+        },
+        "early": {
+          "frobenius": 29149.261059973745,
+          "rms": 0.8345459073441245,
+          "max_frame_l2": 739.226115610102
+        },
+        "late": {
+          "frobenius": 104957.3369223865,
+          "rms": 3.0049377853558155,
+          "max_frame_l2": 1220.4465371330282
+        }
+      },
+      "interaction_over_full": 0.4089429037075611
+    },
+    "evidence": {
+      "lattices": {
+        "stock": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+        "original": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+        "additive": "fd0cc6b21e35010e7044589f83fa36c2e77a73ffefdbd8c64d5dd2bf6ee4ff3e",
+        "early": "24b5e04f4a95757b65b7cdbc216a21ffc0d68d0232a839055472f6fc1aeceb0d",
+        "late": "128cc013a2f6da8b8e54753c1f6c4bdcc8c55c1d7739df227b7002daee5956ca",
+        "amplified": "002f54e640fa24da89819c2f6f0b52b6480623336cf368fe332135ddc0005feb"
+      },
+      "conditioned": "30247dc34fa48b51ef292fb32b870d2334c93b8aa64fc76297cc95b6c28075f6",
+      "masks": "c1d02fa9de978286f3521908871fe0f8977f73db3bf553764b9ab1a86aaa7265",
+      "memory": {
+        "rss": 3225780224,
+        "driver": 6668042240,
+        "active": 2997090304,
+        "samples": 1713,
+        "midpoint_samples": 0
+      },
+      "logits": {
+        "stock": "21ce130766e8376c154f35e2147e9041bf693b27b9a475fcef46c5361c03a2bc",
+        "original": "9a453cf4b53b5ab1b5ec6b1994670f076350b378a727753436d2376766e8e4ff",
+        "early": "4193cac8eb9f741264cf028989173fe14c8724e2c45f4e5e22f4bd8c6a9ab6d7",
+        "late": "b07a512267aaf1863d71d9a97f4633215984cdda7642ecc1876f23de9889dbc7",
+        "additive": "9d1f268b3779ebce42851e3a5c4f406af2b2ce3e94a8093e7fd00dbe0bb7687b",
+        "interaction": "228775ec786d03a741c2cdde069ed88e71be3846f99ffb5767f122517e2d2f27",
+        "amplified": "003f327f1018c6318518e3e280f5e747f49a5defa8651a3d3c5caefdff7ce90e"
+      },
+      "tokens": {
+        "original": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+        "additive": "f69f8322ac3fbd8555ae0024c6f24cf1ce18f22e40fd7e7db34381c8225d4162",
+        "early": "e85d70937943da92d84dc6cde39ff1128846af6b472e702ca5909c7cded35808",
+        "late": "086b36c93d75f5311e3c343aae6a8f1aff8a03d6594e2724cdcb154a8e70d355",
+        "amplified": "ac2a6b5d14fa01026105effe2bf3704d778f1ea1587818b5dcd5fc67f0c09d25"
+      },
+      "text": {
+        "original": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+        "additive": "6920610b2332817eb2cf0592be10c1d058b4ee76cf2fb73ddec52a1d74e7ea3c",
+        "early": "1090c2bf23d8ef06cfb7c9f2eb217dfe161b2c95e1940b6d850003ad40d7a272",
+        "late": "1cc16b535dbcd58a5691c73a16ee72e6dc1914229f650b1159bb6fd9e696ed24",
+        "amplified": "dd7f09bf594c3ad102e5dcb1fd5122941f2f7c9a56280339d1939fb1454de087"
+      },
+      "python_searches": 455,
+      "control_lattices": 182
+    },
+    "scope": "Open development only. Multi-trajectory diagnostic, not deployable. Bounds use labels only to evaluate full outputs."
+  },
+  "verification": {
+    "stages": {
+      "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+      "weights": "f769fdbc7dc571604e1dcafcfebe1e8dae4534253b52215e0b9a76f9763f610c",
+      "probe": "067b03ccdebec79c4f5a8f06dde315c61e63e3cc0f034e8b381722e93da5474c",
+      "forward": "0e98cde0d40c165f64e00151127e81b7bbd34e4039872d59d05ca810340a0d44",
+      "replay": "d15707233acdfc8b215ef154aa7581d4991c45aef42c6a3638ca5ad7ae50c1cc",
+      "decode": "70c77ac72ca06198aff2cb62d451b9101151388569177f50807ba31184b28861",
+      "prescore": "43483dc538a3150abb9a798f87a1f89fb6ace78ad566e189e259a644ff06b207",
+      "report": "fe164a4366e1ea5600a5fb283d1f990093238d499165eb7a891bf8e7422a8c40"
+    },
+    "scores": {
+      "reference_words": 11072,
+      "fold_speakers": [
+        9,
+        9,
+        8
+      ],
+      "fold_rows": [
+        37,
+        31,
+        23
+      ],
+      "fold_values": [
+        190,
+        144,
+        106
+      ],
+      "requirements": {
+        "primary": false,
+        "held": false,
+        "primary_beats_early": true,
+        "primary_beats_late": true,
+        "primary_beats_amplified": false
+      },
+      "teacher_screen_passed": false
+    },
+    "checks": "Raw F32 partitions, explicit full Metal replay, CPU F32 dense identity, F64 samples, original lattices, Python paths, folds, speaker intervals and inverse DP."
+  },
+  "reconciliation": {
+    "explanation": "Scoring-only reconciliation. After all decisions, Python searches, dense replays and F64 checks\nwere sealed, serializing the DP bound raised TypeError at line 90: Counter.update adds each value\nto the existing count, but an unreachable 399 has minimum cost None, not a number. Use dict.update\nto store the original DP result including null. Preserve the refusal, source snapshots, all original\noutputs and checks. No change to inference, decoder, labels, score, threshold, DP or decision rule.\nValidate the exact source changes and the interrupted inventory at every subsequent stage. The\nseparate inverse DP verifier must confirm the same nullable minimum, with no numerical relaxation.\n",
+    "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+    "prescore": "43483dc538a3150abb9a798f87a1f89fb6ace78ad566e189e259a644ff06b207",
+    "failure": "0d3c21abf0cc9c6b42e2a706fa3cbfe9257240174a5b419a762ba8768e0adaef",
+    "interrupted": "9e24a2a592dae866ba4c5021682b3071638b34054261cbd348e284670af909d6",
+    "methods": {
+      ".build/agentbench/w11/tools/depthpair_plan.py": "db8b36bffbd0070cdda8c935f48f841da7c98a11c15a5093e081bd2def33b0fd",
+      ".build/agentbench/w11/tools/depthpair_math.py": "f2a9a0ac9df325e7e39d8f79120301ff2bfb1d9ac69010031e5c6bc6f1901833",
+      ".build/agentbench/w11/tools/depthpair_metal.py": "8872f16891da7786e7bc79e21364ad57ec4da68e8fa1b6d10957b3cde90a2e7f",
+      ".build/agentbench/w11/tools/depthpair_replay.py": "1cc030fe2bf4b640833fb491f7c14ab5e7e5f91d3171e12904020de6b637e810",
+      ".build/agentbench/w11/tools/depthpair_paths.py": "ad4857e661252e44917c2aeffd05375b4d8985bfd504d8c1aefa8d4c4c4c961c",
+      ".build/agentbench/w11/tools/depthpair_score.py": "dc5fc609dc95c2c03f5d88e3cc0d423a41ecc3e589e724890b520365dd7ddc7d",
+      ".build/agentbench/w11/tools/depthpair_verify.py": "5745ce4490ce6ebd282d28dd20868a0e86b616e8a8402d3c61c4b3567f330809",
+      ".build/agentbench/w11/tools/depthpair_run.sh": "3d4a677cc77a57fe6065ab24002fc9294590926f528ad1f11ef56fc6428be23f",
+      ".build/agentbench/w11/tools/depthpair_resume.py": "623baeee6ac5e2b5ed7efcccdadd40b0400b2c1fcd09a54745a5334e669e42c0"
+    }
+  },
+  "failure-73047": {
+    "type": "TypeError",
+    "trace": [
+      [
+        "depthpair_score.py",
+        121
+      ],
+      [
+        "depthpair_score.py",
+        110
+      ],
+      [
+        "depthpair_score.py",
+        90
+      ],
+      [
+        "__init__.py",
+        714
+      ],
+      [
+        "__init__.py",
+        707
+      ]
+    ],
+    "partial": "9e24a2a592dae866ba4c5021682b3071638b34054261cbd348e284670af909d6"
+  },
+  "replay": {
+    "proof": {
+      "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+      "forward": "0e98cde0d40c165f64e00151127e81b7bbd34e4039872d59d05ca810340a0d44",
+      "exact_layers": 992,
+      "exact_lattices": 546,
+      "exact_dense_values_including_fillers": 8925478912,
+      "valid_frames": 74462,
+      "norm_scaled": 2.0823116618955525e-07,
+      "reconstruction_scaled": 9.363665753880923e-07,
+      "layer_streams": {
+        "stock": "788057e8db60a7aa237a8c4157b72fbd4646d3ce674386b88bc29dba0646f45a",
+        "original": "bf798022a04f546cabf6455ac6ce226a2693a88bac310e7b20d5aa0920dd6c61",
+        "early": "2fbde00de0a9ce5d7ca694cbb3eb30c30c51c40cf862c0ab8d2a0dda9001c01d",
+        "late": "2124a2e0926df455a384d3fcc4dd53134b727fc67871de54b9c7c1fd9d261def"
+      },
+      "logit_streams": {
+        "stock": "21ce130766e8376c154f35e2147e9041bf693b27b9a475fcef46c5361c03a2bc",
+        "original": "9a453cf4b53b5ab1b5ec6b1994670f076350b378a727753436d2376766e8e4ff",
+        "early": "4193cac8eb9f741264cf028989173fe14c8724e2c45f4e5e22f4bd8c6a9ab6d7",
+        "late": "b07a512267aaf1863d71d9a97f4633215984cdda7642ecc1876f23de9889dbc7",
+        "additive": "9d1f268b3779ebce42851e3a5c4f406af2b2ce3e94a8093e7fd00dbe0bb7687b",
+        "interaction": "228775ec786d03a741c2cdde069ed88e71be3846f99ffb5767f122517e2d2f27",
+        "amplified": "003f327f1018c6318518e3e280f5e747f49a5defa8651a3d3c5caefdff7ce90e"
+      }
+    },
+    "memory": {
+      "rss": 3234856960,
+      "driver": 6645088256,
+      "active": 3062866688,
+      "samples": 1665,
+      "midpoint_samples": 0
+    }
+  },
+  "weights": {
+    "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+    "anchor": "022b52ecb774f78f04738627ca478a35850eb97efa80c383912daee30ed278c5",
+    "mean_members": [
+      "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+      "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+      "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+      "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c"
+    ],
+    "unique_parameters": 502,
+    "buffers": 49,
+    "aliases": 2,
+    "common_tensors": 303,
+    "trained_tensors": 248,
+    "mutually_complementary": true,
+    "parts": {
+      "early": {
+        "tensors": 124,
+        "elements": 109756928,
+        "delta_squared": 116.67743002002246
+      },
+      "late": {
+        "tensors": 124,
+        "elements": 109756928,
+        "delta_squared": 160.2090385596243
+      }
+    },
+    "paths": {
+      "stock": "665d84fb2c14c8dd52d74058ab23d63c515a8c51a6fc2f00f3abc32d0930746f",
+      "original": "b89197044b52eabeeca4044fe891f44c14346bb1e884fb106e24622b28af97a1",
+      "early": "7ee9804cea873b5847666e1dc160de7504f66b2d859de53ef981c21b59adf96c",
+      "late": "28236d6a28d26e26a7ca729af28c01506226eb55d7ee7f59757a66794f8cecd5"
+    }
+  },
+  "probe": {
+    "plan": "ec717bfe2913c3c2f084d008e1f5eb09405ece20de4186014a00e893ff71324c",
+    "weights": "f769fdbc7dc571604e1dcafcfebe1e8dae4534253b52215e0b9a76f9763f610c",
+    "all_layer_calls_exact": 32,
+    "identity_exact": true,
+    "layers": {
+      "stock": "761a2d89b5d83f3170f1a5c78510cc8ac85a810393dc727708cb7416e03ff595",
+      "original": "2df810c03a6b8b0362a17f2b85a4c4568549a5122eabc1c5131e5f1149b66b92",
+      "early": "cbcbfbe810dab64d54ce430be1dccc4d50744f127cc86f9796bd24595f0d3fe0",
+      "late": "4fba11dc25b36a76e661c1f94b9263b91308d21b6e77e12ca96ef03fc6723738"
+    },
+    "head": {
+      "stock": {
+        "logit_scaled": 2.0409477607204247e-06,
+        "retained": 144,
+        "logp_scaled": 9.220199955990461e-07,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "original": {
+        "logit_scaled": 1.9671338780518164e-06,
+        "retained": 144,
+        "logp_scaled": 1.4018180516892165e-06,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "early": {
+        "logit_scaled": 2.054443844118131e-06,
+        "retained": 144,
+        "logp_scaled": 8.453294477095051e-07,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "late": {
+        "logit_scaled": 1.9950622674726336e-06,
+        "retained": 144,
+        "logp_scaled": 1.5596606888185445e-06,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "additive": {
+        "logit_scaled": 4.734447857954504e-06,
+        "retained": 144,
+        "logp_scaled": 2.2264571650739334e-06,
+        "beyond_half_scaled": 6.226295944311984e-07,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "interaction": {
+        "logit_scaled": 3.632050145562185e-05
+      },
+      "amplified": {
+        "logit_scaled": 5.407233421388438e-06,
+        "retained": 144,
+        "logp_scaled": 4.677328413472216e-06,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 0,
+        "cutoff_near_ties": 0,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      }
+    },
+    "ties": {
+      "stock": {
+        "retained": 3072,
+        "logp_scaled": 3.234593511036004e-08,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 64,
+        "cutoff_near_ties": 64,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "original": {
+        "retained": 3072,
+        "logp_scaled": 9.616985298295914e-08,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 64,
+        "cutoff_near_ties": 64,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "additive": {
+        "retained": 3072,
+        "logp_scaled": 7.628801199805122e-08,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 64,
+        "cutoff_near_ties": 64,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "early": {
+        "retained": 3072,
+        "logp_scaled": 4.695443490582159e-08,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 64,
+        "cutoff_near_ties": 64,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "late": {
+        "retained": 3072,
+        "logp_scaled": 5.897173642332918e-08,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 64,
+        "cutoff_near_ties": 64,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      },
+      "amplified": {
+        "retained": 3072,
+        "logp_scaled": 7.761206093908167e-08,
+        "beyond_half_scaled": 0.0,
+        "rank_scaled": 0.0,
+        "boundary_scaled": 0.0,
+        "cutoff_ties": 64,
+        "cutoff_near_ties": 64,
+        "distinct_orders_from_f64": 0,
+        "distinct_sets_from_f64": 0
+      }
+    }
+  },
+  "archive_sha256": "669aecde12ac935e5ad452e370e207dbdf7aa7e33ca834affd72cffff24fa3c9",
+  "verification_sha256": "9217b4efc513c11c45dcc1f7f19f5e24c0d3680274f00f423c2504ccb558c4e4",
+  "parent": "57a47b1f90653f411585012b431750551f52764fa06feaca0043a58a650659df",
+  "decision": "Retain the original specialist. Summing the changes from the two complementary four-layer groups instead of running the full adapted stack added 65 edits, recovering seven values but losing 38. Doubling the interaction lost 27 net values. Every held choice retained the specialist, missing the teacher gate. No model or deployment change."
+}

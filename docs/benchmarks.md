@@ -7298,3 +7298,26 @@ from 295 other episodes at full size. The two files totaled
 Neither size reduced synthetic misses by 5%. All three speaker
 selections kept the original. The eight sets of complete readings
 together contained only 394 correct values.
+
+## AgentBench W11: interaction between groups of layers — 2026-12-21
+
+**Combining the separate changes from two groups of layers
+lost 31 developer values overall.** The [comparison](../benchmarks/results/20261221-agentbench-w11-layer-interactions.json)
+kept the input to the last eight layers fixed. It tested
+the first four and last four adapted layers separately.
+It added the two changes to the original label scores, then
+compared the sum with running all eight adapted layers together.
+
+| Adaptation | Word edits of 11,072 | Values of 440 | Complete readings of 91 |
+|---|---:|---:|---:|
+| All eight layers together | 348 | 393 | 54 |
+| First four only | 851 | 309 | 18 |
+| Last four only | 460 | 343 | 29 |
+| Sum of separate changes | 413 | 362 | 42 |
+| Double the difference between the joint result and the sum | 417 | 366 | 35 |
+
+The sum gained seven values and lost 38. All three speaker
+groups selected the intact specialist. A reporting error
+interrupted the calculation when no combination of the intact
+and summed readings could reach 399. An independent calculation
+confirmed the limit of 398 without changing any reading.
