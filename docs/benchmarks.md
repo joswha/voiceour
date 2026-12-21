@@ -4863,3 +4863,24 @@ The publisher describes human readings of generated scripts.
 Neither exact pronunciation nor speaker independence follows from
 the annotations. Reserve the source for evaluation only. Term
 agreement here cannot establish English WER.
+
+## AgentBench W11: mixed-language term transfer — 2026-12-21
+
+**No model passed the transfer check.** The [comparison](../benchmarks/results/20261221-agentbench-w11-embedded-transfer.json)
+used only audio during recognition. Among 600 [non-silent recordings](#w11-english-terms-in-nepali-prompts),
+333 prompts contained 529 documented English term targets. These
+included 109 short forms in capitals. One further waveform contained
+only zeros for 12.54 seconds. All 16 raw conditions produced text on it.
+
+| Same routes beam | Misses / 529 | Misses on capitals / 109 | All targets present / 333 | New unsupported terms vs stock |
+|---|---:|---:|---:|---:|
+| Stock | 250 | 35 | 153 | 0 |
+| Lecture fit 4,957, seed 20261221 | 247 | 32 | 156 | 6 |
+| Lecture fit 4,957, seed 20261222 | 248 | 32 | 155 | 6 |
+| Lecture fit 4,957, seed 20261223 | 248 | 33 | 155 | 6 |
+| Four-run specialist | 252 | 54 | 146 | 53 |
+
+Each larger lecture fit needed at least 5% fewer misses without
+new unsupported terms. None achieved either requirement. The three
+smaller fits also increased misses. These are spelling comparisons
+with generated prompts, not whole-sentence accuracy or English WER.
