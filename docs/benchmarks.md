@@ -5456,3 +5456,18 @@ Across all six meetings, the reduction against the room microphone
 alone was 12.2%, below the 15% requirement. No single-input model
 was trained. The six meetings share participants. The test needed
 both signals and does not measure the [shipping recognizer](asr.md).
+
+## AgentBench W11: sound shared by two microphones — 2026-12-21
+
+**The phase comparison removed 80 word errors but gave only one
+more correct recording.** The
+[experiment](../benchmarks/results/20261221-agentbench-w11-shared-phase.json)
+reduced room sound where the signals lost coherence across seven
+successive frames. It kept the room waveform unchanged for all
+18 recordings without a confirmed delay.
+
+On the same 1,768 pairs, this gave 2,202 word edits against 2,282
+on the room microphone alone. Reordering the same reductions by
+amplitude similarity gave 2,217. Neither matched the 2,003 edits
+from [aligned level differences](#agentbench-w11-when-the-room-microphone-falls-behind).
+The 3.5% reduction missed the 15% requirement for training.

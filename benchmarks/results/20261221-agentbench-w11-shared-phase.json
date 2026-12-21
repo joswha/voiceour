@@ -1,0 +1,547 @@
+{
+  "study": {
+    "method": "W11 separate signal experiment. Original AMI training pairs, no off-device recognition. Estimate the\nlocal complex coherence of the two channels, not a local power difference. Each spectrum column refers\nto the same 32 ms interval of recorded sound after applying the frozen per-take sample delay. Use only\nconfirmed delays. Leave raw room audio unchanged on unconfirmed pairs and outside the overlapping samples.\nDo not wrap or extend the waveform. No word, speaker attribution, speed change or ASR outcome in matching.\nThese are training check recordings, previously used; the six check meetings share participants. The\nheadset contributes privileged information at measurement. It is not available in a single-input system.\n\nUse the previously verified 32 ms square-root Hann analysis, 16 ms hop, and overlap-add. Within each one\nfrequency bin and seven consecutive frames, weight by [1,2,3,4,3,2,1]. Take magnitude of weighted complex\ncross power divided by geometric mean of the corresponding weighted auto powers. This equals one if one\nchannel is a fixed complex multiple of the other over this interval, including inverted polarity. Use unit\ngain on missing power. Multiply the original room spectrum alone by this coherence clipped below at -18 dB.\nNo reference signal can supply positive amplitude or phase. Use the same gain distribution sorted according\nto magnitude-only coherence within each frequency, and a half-recording rotation of the gains, as controls.\nCompare the time-aligned level-based mask as well. Test exact identity, polarity, alignment on both ends,\nboundary windows, proportional spectra, silence and direct time-window sums before recognition.\n\nRequire the same >=15% reduction in room edits and >=one third of the headset gap on 1768 check rows,\nmore correct recordings, improvements in at least four meetings, fewer edits than both new controls and\nthe earlier level-based comparison. Only then predict the room attenuation mask from one signal,\nwith the same training sizes (808 and 3232 pairs) and 5% single-microphone improvement and retention gates.\nNeither an amplitude teacher nor a reference-aware bound qualifies as a product or general benchmark claim.\n",
+    "script": "8e976cf4f5bf9d70c9470dd39538e0677fb823d9464248173aecbbeb2fd989e6",
+    "room": "6668d2ffa2f229e457071858a6af5420d74d2b44d474e38b23354016bb5866c7",
+    "transform": "d9a23b494fada7fa716a4055b74f1a539cf0a5f2a81469934344a7c77b070cab",
+    "earlier": "f73660521b572f44541c6c7b7a0f52bcacb0271f4d0918fdf8f88b96105b29e5",
+    "timing": "0f1ab0414b64fe146ed53f56614af63ef395bbfac485af8e8979f15cc5f812b2",
+    "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "torch": "2.11.0",
+    "test": {
+      "checks": {
+        "windows": 292,
+        "waveforms": 75,
+        "unaltered_edges": 75,
+        "no_power": 15
+      },
+      "errors": {
+        "fixed": 6.661338147750939e-16,
+        "direct": 5.551115123125783e-16,
+        "waveform": 0
+      }
+    },
+    "summary": {
+      "rows": 1768,
+      "samples": 150593115,
+      "overlap": 149379588,
+      "unavailable": 1213527,
+      "bins": 150639522,
+      "limited": 4844840,
+      "below_half": 58884413,
+      "no_delay": 18
+    },
+    "decisions": "2f4db15ca2179f3562105334d4bd4c4455e6f9e1343613620864c6a22940e989",
+    "scores": {
+      "far": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 200,
+            "correct": 193,
+            "improved": 0,
+            "worse": 0,
+            "delete": 87,
+            "replace": 95,
+            "insert": 18
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 697,
+            "correct": 212,
+            "improved": 0,
+            "worse": 0,
+            "replace": 294,
+            "delete": 313,
+            "insert": 90
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 459,
+            "correct": 148,
+            "improved": 0,
+            "worse": 0,
+            "insert": 96,
+            "replace": 228,
+            "delete": 135
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 102,
+            "replace": 217,
+            "delete": 222,
+            "rows": 340,
+            "words": 5095,
+            "edits": 541,
+            "correct": 127,
+            "improved": 0,
+            "worse": 0
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 230,
+            "correct": 66,
+            "improved": 0,
+            "worse": 0,
+            "replace": 93,
+            "delete": 87,
+            "insert": 50
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 155,
+            "correct": 70,
+            "improved": 0,
+            "worse": 0,
+            "replace": 78,
+            "delete": 64,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2282,
+          "correct": 816,
+          "delete": 908,
+          "replace": 1005,
+          "insert": 369
+        },
+        "rate": 8.688037767456027
+      },
+      "near": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 110,
+            "correct": 223,
+            "improved": 58,
+            "worse": 15,
+            "delete": 37,
+            "replace": 52,
+            "insert": 21
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "insert": 78,
+            "rows": 461,
+            "words": 7088,
+            "edits": 423,
+            "correct": 267,
+            "improved": 133,
+            "worse": 37,
+            "replace": 161,
+            "delete": 184
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 312,
+            "correct": 181,
+            "improved": 102,
+            "worse": 32,
+            "insert": 86,
+            "replace": 145,
+            "delete": 81
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "delete": 82,
+            "replace": 133,
+            "rows": 340,
+            "words": 5095,
+            "edits": 290,
+            "correct": 172,
+            "improved": 133,
+            "worse": 31,
+            "insert": 75
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 153,
+            "correct": 90,
+            "improved": 66,
+            "worse": 17,
+            "replace": 78,
+            "delete": 38,
+            "insert": 37
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 92,
+            "correct": 87,
+            "improved": 42,
+            "worse": 12,
+            "replace": 52,
+            "delete": 27,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 1380,
+          "correct": 1020,
+          "improved": 534,
+          "worse": 144,
+          "delete": 449,
+          "replace": 621,
+          "insert": 310
+        },
+        "rate": 5.253940455341506
+      },
+      "suppress": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 171,
+            "correct": 201,
+            "improved": 36,
+            "worse": 22,
+            "replace": 80,
+            "delete": 69,
+            "insert": 22
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 629,
+            "correct": 234,
+            "improved": 79,
+            "worse": 36,
+            "insert": 84,
+            "replace": 244,
+            "delete": 301
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 407,
+            "correct": 161,
+            "improved": 64,
+            "worse": 32,
+            "replace": 197,
+            "insert": 101,
+            "delete": 109
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 93,
+            "delete": 159,
+            "replace": 192,
+            "rows": 340,
+            "words": 5095,
+            "edits": 444,
+            "correct": 131,
+            "improved": 90,
+            "worse": 34
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 224,
+            "correct": 76,
+            "improved": 41,
+            "worse": 20,
+            "replace": 92,
+            "delete": 86,
+            "insert": 46
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 128,
+            "correct": 73,
+            "improved": 29,
+            "worse": 11,
+            "replace": 71,
+            "delete": 41,
+            "insert": 16
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2003,
+          "correct": 876,
+          "improved": 339,
+          "worse": 155,
+          "replace": 876,
+          "delete": 765,
+          "insert": 362
+        },
+        "rate": 7.6258280667022005
+      },
+      "complex": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 184,
+            "correct": 193,
+            "improved": 28,
+            "worse": 18,
+            "delete": 78,
+            "replace": 84,
+            "insert": 22
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 683,
+            "correct": 212,
+            "improved": 64,
+            "worse": 53,
+            "insert": 112,
+            "replace": 269,
+            "delete": 302
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 442,
+            "correct": 152,
+            "improved": 52,
+            "worse": 35,
+            "insert": 97,
+            "replace": 215,
+            "delete": 130
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "replace": 221,
+            "delete": 207,
+            "rows": 340,
+            "words": 5095,
+            "edits": 509,
+            "correct": 125,
+            "improved": 51,
+            "worse": 44,
+            "insert": 81
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 231,
+            "correct": 68,
+            "improved": 24,
+            "worse": 22,
+            "delete": 85,
+            "replace": 96,
+            "insert": 50
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 153,
+            "correct": 67,
+            "improved": 19,
+            "worse": 19,
+            "replace": 73,
+            "delete": 67,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2202,
+          "correct": 817,
+          "improved": 238,
+          "worse": 191,
+          "delete": 869,
+          "replace": 958,
+          "insert": 375
+        },
+        "rate": 8.38346150917536
+      },
+      "amplitude": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 192,
+            "correct": 193,
+            "improved": 27,
+            "worse": 23,
+            "delete": 78,
+            "replace": 89,
+            "insert": 25
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 682,
+            "correct": 217,
+            "improved": 70,
+            "worse": 51,
+            "replace": 256,
+            "insert": 114,
+            "delete": 312
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 442,
+            "correct": 152,
+            "improved": 50,
+            "worse": 43,
+            "insert": 101,
+            "replace": 215,
+            "delete": 126
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 93,
+            "replace": 219,
+            "delete": 210,
+            "rows": 340,
+            "words": 5095,
+            "edits": 522,
+            "correct": 122,
+            "improved": 57,
+            "worse": 51
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 229,
+            "correct": 75,
+            "improved": 36,
+            "worse": 27,
+            "replace": 96,
+            "delete": 86,
+            "insert": 47
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 150,
+            "correct": 71,
+            "improved": 17,
+            "worse": 13,
+            "replace": 78,
+            "delete": 61,
+            "insert": 11
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2217,
+          "correct": 830,
+          "improved": 257,
+          "worse": 208,
+          "delete": 873,
+          "replace": 953,
+          "insert": 391
+        },
+        "rate": 8.440569557602984
+      },
+      "rotate": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 342,
+            "correct": 145,
+            "improved": 18,
+            "worse": 93,
+            "delete": 132,
+            "replace": 179,
+            "insert": 31
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "delete": 362,
+            "rows": 461,
+            "words": 7088,
+            "edits": 791,
+            "correct": 190,
+            "improved": 43,
+            "worse": 94,
+            "replace": 335,
+            "insert": 94
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 562,
+            "correct": 121,
+            "improved": 34,
+            "worse": 98,
+            "replace": 285,
+            "delete": 174,
+            "insert": 103
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "replace": 328,
+            "delete": 338,
+            "rows": 340,
+            "words": 5095,
+            "edits": 788,
+            "correct": 97,
+            "improved": 32,
+            "worse": 139,
+            "insert": 122
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "replace": 136,
+            "delete": 136,
+            "rows": 178,
+            "words": 2968,
+            "edits": 330,
+            "correct": 53,
+            "improved": 18,
+            "worse": 67,
+            "insert": 58
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 249,
+            "correct": 48,
+            "improved": 7,
+            "worse": 54,
+            "replace": 102,
+            "delete": 130,
+            "insert": 17
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 3062,
+          "correct": 654,
+          "improved": 152,
+          "worse": 545,
+          "delete": 1272,
+          "replace": 1365,
+          "insert": 425
+        },
+        "rate": 11.65765628569253
+      }
+    },
+    "improved_meetings": 5,
+    "checks": {
+      "margin": false,
+      "third": false,
+      "readings": true,
+      "meetings": true,
+      "controls": false
+    },
+    "passes": false
+  },
+  "changes": {
+    "far": 0,
+    "near": 967,
+    "suppress": 797,
+    "complex": 696,
+    "amplitude": 745,
+    "rotate": 1009
+  },
+  "scope": "Measurement with the same two privileged microphones on the 1768 AMI training checks. Reuse earlier raw baselines and level-mask control and verify their complete scores by meeting. All 18 unconfirmed delays retained the original readings. The additional signals use no text for alignment. The amplitude control preserves the empirical gain distribution per recording and frequency, not the instantaneous phase of the cross spectrum. The signal delivered to Granite uses only attenuated room coefficients. No new audio, model or qualification claims.",
+  "decision": "The coherence mask removed 80 of 2282 word edits (3.51%) and increased complete transcripts from 816 to 817. The magnitude-ordered gains removed 65. Neither reached the earlier aligned level-based comparison of 2003 edits, the 15 percent target, or one third of the 902-error headset gap. Reject learning this mask from a single signal."
+}
