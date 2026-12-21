@@ -1,0 +1,26 @@
+{
+  "method": "Metadata-only eligibility check for two potential sources of connected identifiers and genuine\nspoken instructions. Inspect only publisher catalogues and a pinned dataset card; no recording, examples,\nindividual metadata, account, licence acceptance or bulk data request. Require explicitly reusable speech\nfor product-directed training or evaluation, plus a separate approved training partition for learning.\nA public listing is not a cleared-use decision. Retain only aggregate publication identities and reasons.\n",
+  "script": "28066de0fdfa227259c0ddd5e7c196589af08e6c1e89b5aa66ea876c5016a37e",
+  "identifiers": {
+    "source": "https://orda.shef.ac.uk/articles/dataset/SNuC_The_Sheffield_Numbers_Spoken_Language_Corpus/19673772/3",
+    "citation": "Barker, Emma; Barker, Jonathan; Gaizauskas, Robert; Ma, Ning; Paramita, Monica (2022). SNuC: The Sheffield Numbers Spoken Language Corpus. The University of Sheffield. Dataset. https://doi.org/10.15131/shef.data.19673772.v3",
+    "metadata": "https://api.figshare.com/v2/articles/19673772/versions/3",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "paper": "https://aclanthology.org/2022.lrec-1.212/",
+    "reason": "Noncommercial release; no separate permission for this product-directed research."
+  },
+  "dictation": {
+    "source": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/tree/ab671bb28d33defac2955fda2a588e75599a368b",
+    "metadata": "https://huggingface.co/api/datasets/VoiceArena/Dictation_Dataset/revision/ab671bb28d33defac2955fda2a588e75599a368b?blobs=true",
+    "card": "https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/raw/ab671bb28d33defac2955fda2a588e75599a368b/README.md",
+    "git_blob": "136b41ea36714b0ef264ea7389b9ffc2629ca1fa",
+    "sha256": "79f4c8766e86253126a84a8dfd83e6b290cc901ecdd69b970280293bdf0ecc32",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "partition": "test",
+    "rows": 151,
+    "coding": 26,
+    "ai_prompt": 22,
+    "reason": "Noncommercial release; the publisher also supplies only the test partition."
+  },
+  "decision": "Exclude both releases before requesting recordings or per-record annotations. No new audio, training items, benchmark comparisons or exposure inventory change."
+}

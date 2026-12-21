@@ -6089,3 +6089,12 @@ token and all 4,983 lexical decisions matched.
 
 This leaves 162,118,679 bytes under the file limit. The comparison
 does not establish the speed of a native decoder.
+
+## AgentBench W11: identifier and dictation licences — 2026-12-21
+
+**Neither release was admitted.** The [source check](../benchmarks/results/20261221-agentbench-w11-dictation-rights.json)
+found a noncommercial licence on both the [Sheffield Numbers
+Spoken Language Corpus](https://doi.org/10.15131/shef.data.19673772.v3)
+and [Voice Arena Dictation](https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/tree/ab671bb28d33defac2955fda2a588e75599a368b).
+Voice Arena also publishes only a test partition. No recordings
+or individual annotations were requested.
