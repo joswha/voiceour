@@ -4926,3 +4926,25 @@ The primary rule gained 34 complete normalized commands and lost two.
 The fixed and cluster-held general improvements were 0.0932 and
 0.0883 points, respectively, without new deletion spans. Both missed
 the 0.10-point research threshold. These are previously used controls.
+
+## AgentBench W11: when a change leaves quantities alone — 2026-12-21
+
+**The primary rule lost one correct interpretation. A stricter
+comparison passed the limited research checks.** The
+[context study](../benchmarks/results/20261221-agentbench-w11-local-numbers.json)
+allowed an earlier acoustic proposal without the pronunciation veto
+when each number and the three words on either side stayed the same.
+The stricter rule also protected operators and units connected to
+numbers. All 936 protected forward and reverse scores matched in
+the 120 changes it restored.
+
+The stricter rule retained all 1,565 correct interpretations and
+recovered 45 more, with no new wrong meaning. Complete normalized
+commands rose from 1,397 to 1,429, including 34 gains and two losses.
+Both local rules gave 5.4467% general macro U-WER. Selection on other
+clusters kept the stricter rule in all three groups. It improved
+40 natural recordings and worsened 20, without new deletion spans.
+
+The stricter rule was a secondary comparison on previously examined
+controls. Its 0.1071-point general improvement meets the 0.10-point
+research check, not the general accuracy or promotion requirements.
