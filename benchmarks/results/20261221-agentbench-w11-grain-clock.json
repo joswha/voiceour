@@ -1,0 +1,499 @@
+{
+  "plan": {
+    "arms": [
+      "original",
+      "nominal",
+      "shorter",
+      "mel",
+      "longer"
+    ],
+    "audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "baseline": "11541748dec77be697ad93a2fb9f904a1ae1365b7f62ddf179cb097b2e7741e5",
+    "budget": 16000000000,
+    "geometry": [
+      1280,
+      640,
+      160
+    ],
+    "mean": "4f7f56e6f1b118f345307191d9bd031f8ee7916889b44ca9e5ab426a88a14457",
+    "method": "W11 separate complete-instruction test: does giving the unchanged specialist more frames at\nunchanged local pitch help? All 91 existing 16 kHz developer signals in the old audio-only order.\nDo not choose speed by speaker, audio, text, evaluation or confidence. Generate no recordings,\nuse no listening devices, new training data, system voices, private sources or recognition hints.\nEach transformation exists only in RAM during inference. Alternatives change the actual frame count,\nnot the phase or attention windows. One branch per process; no deployment or runtime claim.\n\nFixed primary: expand the entire waveform to 9/8 duration by waveform similarity overlap-add.\n80 ms grains at roughly 40 ms synthesis steps. Pin the first and last grain to signal endpoints.\nRound both unadjusted grids to nearest integer with half ties later. At each internal grain search\nwithin 10 ms of the nominal source position, in steps of one sample. Maximize twice the overlap dot\nproduct divided by the sum of both energies (one for two zero segments), then minimize absolute\noffset and then source time. Blend linearly over every shared sample, excluding the weight endpoints.\nNo external padding, truncation, per-file tuning, resampled file or score-dependent transform.\nControls: unchanged, 9/8 without local synchronization, reciprocal 8/9 synchronized, and 9/8 by\nlinear interpolation of original normalized mel levels at the new length, then recompute deltas.\nUniform waveform stretching can duplicate or obscure speech; never call it more independent evidence.\nUse independent exact integer overlap comparisons, alternate overlap accumulation, constant, impulse,\nperiodic and random fixtures, and independent real signal replay. Require exact waveform choices and\nfloat32 sample identity. Require mel control differences under 1e-6 and repeated lattice identity.\n\nPreserve the 16 billion byte sampled Metal driver + peak RSS guard. Use unchanged F32 stock and\nfour-run specialist, original length batching, historical unshifted Metal specialist, top 24 and\noriginal .15 clipped contrast, routes and spelling beam 16 at .3/1/1.5. Require original readings\nand two independent beam calculations, lock decisions before reference scoring. Compare all arms,\n10,000 paired speaker draws 95202 and the usual three held-speaker selections on edits + 3*misses.\nRequire >=397 recoveries, <=352 edits, >=54 complete requests, gains in two groups and none losing\nfor both primary and selection. Require more recoveries than each changed control at the fixed rule.\nNo substitution of another rule. No general speech, technical cohort, timing or confirmation work on\nfailure. No update to any weight, synthesizer, shipping text policy or evaluation inventory.\n",
+    "model": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "phase": "ef0412e85668221f13b08fbd876091f6dfe91b56811c4fd180684b5021e13ad4",
+    "primary": "longer",
+    "prior": "30537f15617e9a5cc9805282dfebcd195ca4a99491fade738f4ce69756dd8f9c",
+    "scripts": {
+      "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "grain-run.sh": "7a0a2dbe2c9673437bca791cf19a8ef422eb142b969a82e4d55af364f928f89d",
+      "grain_compare.py": "1c69a831252f8cfbb4196b2e68b227fe2681a83a28933f4e6fab4632416542ed",
+      "grain_infer.py": "f590c29d152d6f2fbf98c728db081352ff0813c0b71b0c01a5192e5e5e887d2d",
+      "grain_plan.py": "9dbbe6bb122a5bd0837f537bc69d05db7abfc2b237b39b42737143a2194aa535",
+      "rankband_cuda.py": "18e6c7974b61fdafb0eb9ec56b1390fa9237791e8b57cd5a458d43d15009d1e2",
+      "route_blank_score.py": "cf7ee018744d157a7ca2aee8b76fb9e375dbf88cb498b5768b2a65294dedd46f",
+      "route_blank_trial.py": "dd31cc69371bfaac76002c9bfc0a4bb3a139d7ade39918a7263dad5ed7166aa7",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    },
+    "sizes": {
+      "longer": {
+        "frames": 83772,
+        "samples": 107274330
+      },
+      "mel": {
+        "frames": 83772,
+        "samples": 107274330
+      },
+      "nominal": {
+        "frames": 83772,
+        "samples": 107274330
+      },
+      "original": {
+        "frames": 74462,
+        "samples": 95354960
+      },
+      "shorter": {
+        "frames": 66187,
+        "samples": 84759966
+      }
+    },
+    "weights": {
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc"
+    }
+  },
+  "proof": {
+    "examples": 80,
+    "grains": 1320,
+    "samples": 904300,
+    "scored": 269640,
+    "shifted": 213
+  },
+  "stock": {
+    "arms": {
+      "longer": {
+        "anchors": "fc61daa7fe6fae658b5084395fa3165684206f0139135a0a820db1e3f2de2e21",
+        "features": "a2d2de35853a55c77721ecdc7cf28541433cb2f096d8f8d77fc9d29905eaf808",
+        "grids": {
+          "grains": 167480,
+          "scored": 53702658,
+          "shifted": 166699
+        },
+        "interpolation": 0.0,
+        "output": "28c8b974f26d6b14c1041b9a7780d5a04919532a72603952704e2ccdf5dda5e1",
+        "samples": "55704bcebcfc5d12a33d1d69d3bc4b098c49264c4d221ffac422bd1c5086c724",
+        "stats": {
+          "entries": 2010528,
+          "frames": 83772,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 107274330
+        }
+      },
+      "mel": {
+        "anchors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "features": "fc49c40f8e1033601ffd79721c75eeac4a7085f8e3637ed3841d43d6beddad8d",
+        "grids": {},
+        "interpolation": 7.031333970619613e-08,
+        "output": "8bfa5cbc1dbd0e3aefc9742d53728d1b60904b126a43ba48bca40973290e8f9b",
+        "samples": "a9c5be60125722317e22ae418beddfef91a2e1ff7dc3ac8b70bc2768e2639f43",
+        "stats": {
+          "entries": 2010528,
+          "frames": 83772,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 107274330
+        }
+      },
+      "nominal": {
+        "anchors": "3bfe5ff93395f99821078fe319240a847ec496a4753b12a762d74b9c49818726",
+        "features": "c84040905377c3c55daae29b3438063dbca67a9978c43e6c829408df2f710fd4",
+        "grids": {
+          "grains": 167480,
+          "scored": 0,
+          "shifted": 0
+        },
+        "interpolation": 0.0,
+        "output": "7df18dbb2641c5f3c26d22059e379bfc493d7652b4c328c9d5bc926fb0e7cca3",
+        "samples": "5e8f720009881d500044ae3d8d7eb1839ba2c3f1523206ce88beddebe7ff03c8",
+        "stats": {
+          "entries": 2010528,
+          "frames": 83772,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 107274330
+        }
+      },
+      "original": {
+        "anchors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "features": "4ef9f2eaa1868c9eac16a479fd6d6c70f764c663d548d8c56503b278fbbd99ca",
+        "grids": {},
+        "interpolation": 0.0,
+        "output": "87f3268e9f23813bf29c24286da4781796472566c31ab3e7ad499366c4878a47",
+        "samples": "a9c5be60125722317e22ae418beddfef91a2e1ff7dc3ac8b70bc2768e2639f43",
+        "stats": {
+          "entries": 1787088,
+          "frames": 74462,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 95354960
+        }
+      },
+      "shorter": {
+        "anchors": "58a43e5a6b433da272e90b22c679171f43b000b2370b63f535e541cda4592e6a",
+        "features": "aef20d9b8b1458801a553cd68d5f6e5db4a8c573a0a45344655d8739ffcc8117",
+        "grids": {
+          "grains": 132314,
+          "scored": 42414372,
+          "shifted": 131594
+        },
+        "interpolation": 0.0,
+        "output": "10a6a49f7416336ca608b56b00e243b7d44d84710aa47a31c1d3f7d4f86d22a9",
+        "samples": "92c4829f942edee0cd40715797781b4a5920bb35ab013ff4f708fb1f9ff783d7",
+        "stats": {
+          "entries": 1588488,
+          "frames": 66187,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 84759966
+        }
+      }
+    },
+    "method": "One original network each process. The two processes independently regenerate their signals\nand compare their checksums. Every lattice is recomputed before storage; only top-24 tables remain.\n",
+    "peak": {
+      "driver": 5257838592,
+      "rss": 3972055040
+    },
+    "plan": "a8d621685be1d21f7778e4cf4ada6d598368028599161a4d1ad8e0a57d922965",
+    "proof": "2a1731c5069e048aa26c5b05913fc68d0176c29c5d1260fb02db716017d07f9f",
+    "role": "stock",
+    "torch": "2.11.0"
+  },
+  "mean": {
+    "arms": {
+      "longer": {
+        "anchors": "fc61daa7fe6fae658b5084395fa3165684206f0139135a0a820db1e3f2de2e21",
+        "features": "a2d2de35853a55c77721ecdc7cf28541433cb2f096d8f8d77fc9d29905eaf808",
+        "grids": {
+          "grains": 167480,
+          "scored": 53702658,
+          "shifted": 166699
+        },
+        "interpolation": 0.0,
+        "output": "888fd356b8d450163eee84006acf7b2276af9b83f3c5f4d3bc4a601a4db20b78",
+        "samples": "55704bcebcfc5d12a33d1d69d3bc4b098c49264c4d221ffac422bd1c5086c724",
+        "stats": {
+          "entries": 2010528,
+          "frames": 83772,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 107274330
+        }
+      },
+      "mel": {
+        "anchors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "features": "fc49c40f8e1033601ffd79721c75eeac4a7085f8e3637ed3841d43d6beddad8d",
+        "grids": {},
+        "interpolation": 7.031333970619613e-08,
+        "output": "8f6d1ea34bfcc56145f0ff6515a6a5a1759fe5a74d1f6364e3929540d85994bf",
+        "samples": "a9c5be60125722317e22ae418beddfef91a2e1ff7dc3ac8b70bc2768e2639f43",
+        "stats": {
+          "entries": 2010528,
+          "frames": 83772,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 107274330
+        }
+      },
+      "nominal": {
+        "anchors": "3bfe5ff93395f99821078fe319240a847ec496a4753b12a762d74b9c49818726",
+        "features": "c84040905377c3c55daae29b3438063dbca67a9978c43e6c829408df2f710fd4",
+        "grids": {
+          "grains": 167480,
+          "scored": 0,
+          "shifted": 0
+        },
+        "interpolation": 0.0,
+        "output": "1a653d67bc398c1ba13b7edf66b50173e1b461ad2108075e451211045f3a9c8a",
+        "samples": "5e8f720009881d500044ae3d8d7eb1839ba2c3f1523206ce88beddebe7ff03c8",
+        "stats": {
+          "entries": 2010528,
+          "frames": 83772,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 107274330
+        }
+      },
+      "original": {
+        "anchors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "features": "4ef9f2eaa1868c9eac16a479fd6d6c70f764c663d548d8c56503b278fbbd99ca",
+        "grids": {},
+        "interpolation": 0.0,
+        "output": "561483e793ef5e4b5a6ebc4f73374ed8038ed24e6d053b5ca73197933b4fce33",
+        "samples": "a9c5be60125722317e22ae418beddfef91a2e1ff7dc3ac8b70bc2768e2639f43",
+        "stats": {
+          "entries": 1787088,
+          "frames": 74462,
+          "historical": 91,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 95354960
+        }
+      },
+      "shorter": {
+        "anchors": "58a43e5a6b433da272e90b22c679171f43b000b2370b63f535e541cda4592e6a",
+        "features": "aef20d9b8b1458801a553cd68d5f6e5db4a8c573a0a45344655d8739ffcc8117",
+        "grids": {
+          "grains": 132314,
+          "scored": 42414372,
+          "shifted": 131594
+        },
+        "interpolation": 0.0,
+        "output": "c6578942615a716522fdcef71b2e1909bdd8a0a9de4cd58efc418b5dea7830a0",
+        "samples": "92c4829f942edee0cd40715797781b4a5920bb35ab013ff4f708fb1f9ff783d7",
+        "stats": {
+          "entries": 1588488,
+          "frames": 66187,
+          "replayed": 91,
+          "rows": 91,
+          "samples": 84759966
+        }
+      }
+    },
+    "method": "One original network each process. The two processes independently regenerate their signals\nand compare their checksums. Every lattice is recomputed before storage; only top-24 tables remain.\n",
+    "peak": {
+      "driver": 5134106624,
+      "rss": 3666149376
+    },
+    "plan": "a8d621685be1d21f7778e4cf4ada6d598368028599161a4d1ad8e0a57d922965",
+    "proof": "2a1731c5069e048aa26c5b05913fc68d0176c29c5d1260fb02db716017d07f9f",
+    "role": "mean",
+    "torch": "2.11.0"
+  },
+  "lock": {
+    "controls": "11541748dec77be697ad93a2fb9f904a1ae1365b7f62ddf179cb097b2e7741e5",
+    "counts": {
+      "emitted": 89827,
+      "frames": 391965,
+      "rows": 91,
+      "searches": 455
+    },
+    "mean": "0d632c5eed0753f2de69f67028219194ded3eb9b16cdea34040299e66ab89492",
+    "method": "Keep the old primary as the first hypothesis and require exact output parity of the matched\nnew Metal control. Preserve the prior speaker grouping, scorer, no hints and no answer-conditioned choice.\n",
+    "output": "74619e29ec4228efc12cb52946dd303af3a4932cc0b9c3fe5c221a728a1a76e3",
+    "plan": "a8d621685be1d21f7778e4cf4ada6d598368028599161a4d1ad8e0a57d922965",
+    "stock": "0b4713c07208c06ceb413e2459fb3c41d931af666a6962b31a05df73dbac5d18",
+    "tokens": "ec19c5eb991e40a38b475192877964d7ad211a6cbf87eef09b454e6ae1732b35"
+  },
+  "report": {
+    "advance": false,
+    "dev": {
+      "arms": [
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "original",
+          "recovered": 393
+        },
+        {
+          "errors": 388,
+          "fold_deltas": [
+            -3,
+            -2,
+            -4
+          ],
+          "params": "nominal",
+          "recovered": 384
+        },
+        {
+          "errors": 381,
+          "fold_deltas": [
+            -5,
+            -2,
+            -4
+          ],
+          "params": "shorter",
+          "recovered": 382
+        },
+        {
+          "errors": 373,
+          "fold_deltas": [
+            -2,
+            0,
+            -3
+          ],
+          "params": "mel",
+          "recovered": 388
+        },
+        {
+          "errors": 394,
+          "fold_deltas": [
+            -3,
+            -2,
+            -5
+          ],
+          "params": "longer",
+          "recovered": 383
+        }
+      ],
+      "paired": [
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 51,
+          "errors": 388,
+          "gains": 4,
+          "losses": 13,
+          "net_by_fold": [
+            -3,
+            -2,
+            -4
+          ],
+          "paired_errors_ci95": [
+            10.0,
+            74.0
+          ],
+          "paired_recovered_ci95": [
+            -15.0,
+            -4.0
+          ],
+          "passed": false,
+          "percent": 3.5,
+          "recovered": 384
+        },
+        {
+          "complete": 46,
+          "errors": 381,
+          "gains": 9,
+          "losses": 20,
+          "net_by_fold": [
+            -5,
+            -2,
+            -4
+          ],
+          "paired_errors_ci95": [
+            10.0,
+            57.0
+          ],
+          "paired_recovered_ci95": [
+            -19.0,
+            -3.0
+          ],
+          "passed": false,
+          "percent": 3.44,
+          "recovered": 382
+        },
+        {
+          "complete": 54,
+          "errors": 373,
+          "gains": 5,
+          "losses": 10,
+          "net_by_fold": [
+            -2,
+            0,
+            -3
+          ],
+          "paired_errors_ci95": [
+            2.0,
+            49.0
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            2.0
+          ],
+          "passed": false,
+          "percent": 3.37,
+          "recovered": 388
+        },
+        {
+          "complete": 51,
+          "errors": 394,
+          "gains": 5,
+          "losses": 15,
+          "net_by_fold": [
+            -3,
+            -2,
+            -5
+          ],
+          "paired_errors_ci95": [
+            17.0,
+            79.0
+          ],
+          "paired_recovered_ci95": [
+            -17.0,
+            -3.0
+          ],
+          "passed": false,
+          "percent": 3.56,
+          "recovered": 383
+        }
+      ],
+      "rotation": {
+        "complete": 54,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "union": 404
+    },
+    "lock": "98bccdbc8012fa6954424d9fef181db02a7444cd572be02fb71b01eb66d80be5",
+    "tests": {
+      "controls": false,
+      "fixed": false,
+      "held": false
+    }
+  },
+  "pins": {
+    "plan": "a8d621685be1d21f7778e4cf4ada6d598368028599161a4d1ad8e0a57d922965",
+    "proof": "2a1731c5069e048aa26c5b05913fc68d0176c29c5d1260fb02db716017d07f9f",
+    "stock": "0b4713c07208c06ceb413e2459fb3c41d931af666a6962b31a05df73dbac5d18",
+    "mean": "0d632c5eed0753f2de69f67028219194ded3eb9b16cdea34040299e66ab89492",
+    "lock": "98bccdbc8012fa6954424d9fef181db02a7444cd572be02fb71b01eb66d80be5",
+    "report": "9244daf6bd33ab403f205e13ee07a717aebd4d95379f82c2c3f643f6b735b068"
+  },
+  "verification": "80 deterministic fixtures. Independent sample comparisons, two waveform and feature digests per condition, the original 91 Metal specialist lattices and all original control readings. Recompute the 910 acoustic tables. Verify all 455 searches against the Python beam, three speaker-held choices and all paired intervals. The mel arm uses an equivalent sample length for feature interpolation without synthesizing a signal.",
+  "decision": "Reject the fixed duration increase. It gained five and lost fifteen values among 440, with losses in each of the three speaker groups. All four changes increased word errors. Do not select a speed by speaker or combine the five readings. The per-value union is an optimistic count only."
+}

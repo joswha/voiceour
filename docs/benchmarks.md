@@ -7693,3 +7693,25 @@ double-precision calculation checked all 24 layers of both models
 on synthetic inputs. These are not timing or recognition results.
 The [training description](https://huggingface.co/qvac/TranscribePsy2-0.6B/tree/262713ce81f8284619a16847a53c98554b07ee4c)
 names several evaluation corpora. File-level overlap is unknown.
+
+## AgentBench W11: giving spoken instructions more time — 2026-12-21
+
+**Slowing speech lost ten developer values overall.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-grain-clock.json)
+increased the duration by one eighth. It aligned overlapping
+80 ms sections by waveform similarity and blended them without
+changing the sample rate. The same 91 instructions then supplied
+83,772 recognition frames instead of 74,462.
+
+| Input | Word errors of 11,072 | Values of 440 | Complete requests of 91 |
+|---|---:|---:|---:|
+| Original | 348 | 393 | 54 |
+| Longer, without alignment | 388 | 384 | 51 |
+| Shorter, with alignment | 381 | 382 | 46 |
+| Longer, by interpolating band levels | 373 | 388 | 54 |
+| Longer, with alignment | 394 | 383 | 51 |
+
+The longer aligned version gained five values and lost 15.
+The paired 95% interval across speakers was three to 17 fewer
+values. All three selections on other speakers retained the
+original recording. No further evaluation followed.
