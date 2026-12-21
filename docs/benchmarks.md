@@ -7234,3 +7234,18 @@ Comparing both readings to the reference revealed two new
 deletion spans against each baseline. All three group selections
 and all ten source selections kept the earlier control.
 Neither result qualified for training.
+
+## AgentBench W11: matched word order in authored instructions — 2026-12-21
+
+**The authored scripts alone supplied too few training pairs.**
+The [source check](../benchmarks/results/20261221-agentbench-w11-script-supply.json)
+paired each generated instruction with the same words in random
+order. It checked the written, acoustic, expanded and shuffled
+forms against the protected word runs and value fingerprints.
+
+Of 16,384 training draws, 12,647 had a protected value match
+in at least one form. One was a duplicate. The remaining
+3,736 pairs supplied 1,184,473 character and end targets per
+condition. The minimum was 8,192 pairs and two million targets.
+The 512 separate checks did not count toward either minimum.
+No model was trained on this set alone.

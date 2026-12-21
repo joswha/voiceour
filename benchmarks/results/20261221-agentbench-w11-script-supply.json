@@ -1,0 +1,183 @@
+{
+  "plan": {
+    "carriers": {
+      "contact_routing.txt": "ae132e19c11610620a4ffb838aeeae891a47d8ec15248c69c85d1f36fe34cba0",
+      "dense_mixed_stress.txt": "8adcf8b3587eba0f8291cc6eafdf609c443e0b77f314e76b74730bba0287b87a",
+      "education_workplace.txt": "33a5145dcee67a62ca37a70e63ca144054887000b7538dbbbe31db13935b3118",
+      "finance_billing.txt": "659b5baf9006c049c3d80046630ea2a636ad8dc9f162ed4370bb4ebb20d5b078",
+      "healthcare_admin.txt": "4c95791d5612ed0a31e4ab8d1221168a64bb062cce3bbe8f686744bb98f685d9",
+      "legal_insurance_government.txt": "4de090241060595c38bc72f46a4fb16fb6db736413b2615274aaded324a0a1c2",
+      "retail_logistics_order.txt": "98e7b6cd35e3078327f4ca5ee9609b6561fe13da0e348bba4a2f887bf228523f",
+      "technical_it_dev.txt": "d8aee5644271fef3752f92d408b0488914ff2c90e3a94a6612082e45d223cacc"
+    },
+    "counts": {
+      "check": 512,
+      "fit": 8192
+    },
+    "helpers": {
+      "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "entities.py": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+      "voices.py": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29",
+      "words": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9"
+    },
+    "method": "W11 separate compact context hypothesis. Fit no acoustics. Instead learn what character\ntransitions distinguish the actual order of an authored instruction from a uniform permutation of\nits words. The control preserves all words, internal spellings and exact character and delimiter\ncounts in each training example. No new audio, model prompt, external vocabulary, workspace, user\nor evaluation text in learning. No text generation by the fitted models. Use only repository-authored\nW7 templates and algorithmically invented slot values; free wording column only. Keep source credits.\n\nUse entities.generate in fixed batches of 128 at seeds 741000+i for fitting and 742000+i for checking,\nwide, variety 1, prose .10, plurals, hosts, apart iff odd i, long iff i mod 4 is 0 or 1. Each pool\nuses at most 128 batches in order. Interleave all four styles round-robin within each four-batch group.\nTraining sizes first 2048 and 8192; disjoint check 512. Map the acoustic layer with the frozen prior\nspoken letter function. Preserve internal punctuation conventions of that mapping, uppercase with '|'\nbetween words. For the control apply Python Random(int(SHA256('disorder:'+item_id))).shuffle to words.\nReject fewer than four words, >2047 characters, unchanged permutations and collisions on ordered or\nscrambled sequences, including all 3731 earlier focus scripts. Exclude both W7 protected word runs and\nall protected value fingerprints on acoustic, canonical, expanded and shuffled text. Require exact\ncounts, every domain in both parts, and 2M+ characters for full size including one end marker per item.\nNo weaker gate on failure. The separate script check tests new drawings, not unseen templates or voices.\n\nFreeze two matched causal character networks per size (ordered vs shuffled). Each scores both directions.\nTechnical decisions may only choose earlier full-BPE alternatives, using original margin plus .10 times\nthe difference in bidirectional natural log scores (ordered minus shuffled), no length adjustment. Fixed\nprimary full contrast; controls each model alone, original, margin-only and quarter contrast. Require\nboth sizes discriminate >=90% of 512 order pairs and reduce held synthetic missed values >=5% without\nincreasing edit+3*miss cost; fixed full contrast must beat either full control in developer recoveries.\nBoth fixed and speaker-held require >=397/440 at <=352 word edits, >=54 complete, gains >=2 of 3 folds\nnone negative. No selection using known failures. No general speech, eight technical cohorts, private or\nsealed material, new voices, timing, promotion, qualification or model distribution. Repeat seeds only\nafter a credible result. No comparison arms from another release are allowed to replace a failure.\n",
+    "pins": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "focus/training.jsonl": "67849ba52f9fa5cad221a0f91d13c42df07333db224fa2417fee6ee39bb8dac1",
+      "qualification/spoken-audit.json": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "qualification/spoken.json": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+      "tools/letters_plan.py": "baaa1ca66d87820f1cebfd76d4687957a97c37e1c7799f80a20776d6983f2168",
+      "tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+      "wave-letters/plan.json": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+      "wave-letters/release/vocab.json": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64"
+    },
+    "script": "a5be818c3a1e6addb606e60b18cebc198d529425ae6de9085e6244e9c61cfb08",
+    "sizes": [
+      2048,
+      8192
+    ],
+    "source": "Repository-authored carriers and generated values, see entities.py. Normalization uses the earlier Wav2Vec2 alphabet only."
+  },
+  "supply": {
+    "exclude_focus": 3731,
+    "parts": {
+      "check": {
+        "alphabet": {
+          "10": 7578,
+          "11": 7041,
+          "12": 8586,
+          "13": 8317,
+          "14": 5174,
+          "15": 5432,
+          "16": 3492,
+          "17": 2726,
+          "18": 2022,
+          "19": 4501,
+          "20": 2302,
+          "21": 2463,
+          "22": 1956,
+          "23": 3133,
+          "24": 1765,
+          "25": 1344,
+          "26": 1163,
+          "27": 432,
+          "28": 430,
+          "29": 121,
+          "30": 198,
+          "31": 87,
+          "4": 26938,
+          "5": 17612,
+          "6": 12270,
+          "7": 9690,
+          "8": 9109,
+          "9": 8292
+        },
+        "by_style": {
+          "0": 60,
+          "1": 59,
+          "2": 198,
+          "3": 195
+        },
+        "counts": {
+          "rows": 512,
+          "targets": 154686,
+          "values": 485,
+          "visited": 2220,
+          "words": 27450
+        },
+        "domains": {
+          "contact_routing": 98,
+          "dense_mixed_stress": 21,
+          "education_workplace": 42,
+          "finance_billing": 94,
+          "healthcare_admin": 26,
+          "legal_insurance_government": 39,
+          "retail_logistics_order": 66,
+          "technical_it_dev": 126
+        },
+        "refused": {
+          "duplicate": 1,
+          "value": 1707
+        },
+        "sha256": "b60a534064ec17e5c933550246e32f76124914a39ae83dd0f50b28ad21f15e58",
+        "size": 309372
+      },
+      "fit": {
+        "alphabet": {
+          "10": 58276,
+          "11": 54381,
+          "12": 65517,
+          "13": 64669,
+          "14": 38715,
+          "15": 41847,
+          "16": 25948,
+          "17": 20227,
+          "18": 15733,
+          "19": 34250,
+          "20": 17613,
+          "21": 18678,
+          "22": 15200,
+          "23": 23869,
+          "24": 13371,
+          "25": 10502,
+          "26": 9268,
+          "27": 3419,
+          "28": 3436,
+          "29": 982,
+          "30": 1267,
+          "31": 865,
+          "4": 206917,
+          "5": 133435,
+          "6": 93771,
+          "7": 75050,
+          "8": 69415,
+          "9": 64116
+        },
+        "by_style": {
+          "0": 496,
+          "1": 478,
+          "2": 1421,
+          "3": 1341
+        },
+        "counts": {
+          "rows": 3736,
+          "targets": 1184473,
+          "values": 3674,
+          "visited": 16384,
+          "words": 210653
+        },
+        "domains": {
+          "contact_routing": 678,
+          "dense_mixed_stress": 149,
+          "education_workplace": 241,
+          "finance_billing": 668,
+          "healthcare_admin": 230,
+          "legal_insurance_government": 318,
+          "retail_logistics_order": 539,
+          "technical_it_dev": 913
+        },
+        "refused": {
+          "duplicate": 1,
+          "value": 12647
+        },
+        "sha256": "b16ab695a784a7453cbe86a7768ae829e06bde440a76415e5096fcc42da63fee",
+        "size": 2368946
+      }
+    },
+    "passed": false,
+    "plan": "214003144766340e01f3f4b18978904e29e5e5e39756af12e4f6997a6a86d70f",
+    "quarter": {
+      "sha256": "e9e8aec4c9252d0051199c7f7e12ef47352ce6c2d01cf4f7c5af70e444da3c5a",
+      "targets": 648296
+    },
+    "tests": {
+      "check": true,
+      "fit": false,
+      "volume": false
+    },
+    "unique": 8496
+  },
+  "supply_sha256": "1a0d7e3f9d847ea0ffc97f3a31b7e78c5afb48e559e0cc18a6f0248b84ad0937",
+  "decision": "Reject the script-only fit without any training. Of 16384 authored draws, 12647 had a protected value fingerprint in at least one representation and one was a duplicate. Only 3736 distinct fit pairs and 1184473 targets remained. Do not waive the minimum 8192 pairs or two million targets. Any different source mix requires a separate study."
+}
