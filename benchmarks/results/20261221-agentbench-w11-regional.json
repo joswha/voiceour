@@ -1,0 +1,331 @@
+{
+  "protocol": "Matched regional transfer: unchanged four-run parent vs word and complete-value list targets. Full\nvocabulary re-decoded by each, not a held list. On synthetic held voices compare word errors and missed\nvalues under the joint 1:3 tradeoff. Use the same previously recorded stock contrast for all. Run the exact\nW11 developer beam on a same-host parent as control. Report speaker and held-voice bootstrap changes. Compare\nthe entire dev recording, not just independently selected spans. No general or blind comparison on failure.\n",
+  "script": "edd03ee15f9dc33b9286db643e1737c885e3816d9443a4e9f7f17eab235ca545",
+  "fit": {
+    "protocol": "W11 listwise sequence training. Hold Granite, the four-run mean and all its upper weights fixed. Fit\none new residual with 128 hidden units from block 8 input AND final hidden state to the last hidden state\nbefore projection. Learn only from the 2849 independently generated synthetic fit examples, using the\noriginal 882 synthetic voice checks. No real dev, technical, isolated or general recordings enter training.\nFor each independently reopened speech region, take the entire set of frozen choices including unchanged.\nCompute exact CTC sums for each choice at the old and new logits; add the change in log mass to the recorded\nfused margin. Match a soft list target proportional to exp(margin/2 + 2*words_saved + 6*values_saved),\nwith a words-only control that omits the last term. The training cost also holds all 16384 frame probabilities\nto the original posterior with KL weight 1.5. This is not pairwise risk or transcript correction. Check\nfull gradient parity CPU vs CUDA. Full decode sees all vocabulary and no list; compare with the exact same\nparent decoded on the same host. Use all synthetic checks then 91 open dev speakers' recordings. Fixed\n.15 stock contrast, routes and spelling as before; no threshold or epoch learned from evaluation. Require\nat least 397 complete values and <=352 edits with gains across two folds and no losses on another, plus\na synthetic improvement. Stop on failure, no technical cohort, qualification or other benchmark opening.\n",
+    "script": "6df79b69ddf43c421b7cc0d2c404134b539dc221dbde5d3997a7878e438023d8",
+    "engine": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "pins": {
+      "focus/training.jsonl": "67849ba52f9fa5cad221a0f91d13c42df07333db224fa2417fee6ee39bb8dac1",
+      "models/mean4/weights.safetensors": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "acoustic-fit/corroboration/paths.jsonl": "b643148f1d691f5c02a5a7d204e6406ebac6266966b96c6fe84facfc3f80dab8",
+      "acoustic-fit/corroboration/train-evidence.jsonl": "24ab265ad3da95ffe4b0fc46759aff4dc5762ebcf114f4e8df44d434907f8c5b",
+      "corroboration/labels.jsonl": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e"
+    },
+    "examples": {
+      "regions": 10725,
+      "frames": 174977,
+      "alternatives": 50156,
+      "clips": 2849
+    },
+    "seed": 20261221,
+    "torch": "2.11.0+cu130",
+    "arms": {
+      "words": {
+        "arm": "words",
+        "epochs": [
+          {
+            "step": 337,
+            "loss": 0.16504722833633423,
+            "list": 0.1622890681028366,
+            "frame": 0.0018388121388852596
+          },
+          {
+            "step": 674,
+            "loss": 0.1424349546432495,
+            "list": 0.13577648997306824,
+            "frame": 0.0044390009716153145
+          },
+          {
+            "step": 1011,
+            "loss": 0.12270072847604752,
+            "list": 0.11351486295461655,
+            "frame": 0.006123888306319714
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 0.19122079014778137,
+            "device": 0.19122080504894257,
+            "cosine": 0.9999999999748561
+          },
+          {
+            "cpu": 0.3006236255168915,
+            "device": 0.30062365531921387,
+            "cosine": 0.9999999999750406,
+            "full_cosine": 0.9999999999929918,
+            "full_delta": 1.043081283569336e-07
+          },
+          {
+            "cpu": 0.18359725177288055,
+            "device": 0.18359708786010742,
+            "cosine": 0.9999999999550812
+          }
+        ],
+        "parameters": 393344,
+        "bytes": 1573616,
+        "sha256": "c47405231112091e21d2e2c1875a6a747066575de612547e64e2708769977e09"
+      },
+      "values": {
+        "arm": "values",
+        "epochs": [
+          {
+            "step": 337,
+            "loss": 0.26599135994911194,
+            "list": 0.2621079385280609,
+            "frame": 0.002588994801044464
+          },
+          {
+            "step": 674,
+            "loss": 0.2318662405014038,
+            "list": 0.22199244797229767,
+            "frame": 0.0065825157798826694
+          },
+          {
+            "step": 1011,
+            "loss": 0.2035268098115921,
+            "list": 0.19013023376464844,
+            "frame": 0.00893110129982233
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 0.3021854758262634,
+            "device": 0.3021855056285858,
+            "cosine": 0.9999999999837748
+          },
+          {
+            "cpu": 0.5274264216423035,
+            "device": 0.5274261832237244,
+            "cosine": 0.9999999999873361,
+            "full_cosine": 0.9999999999839713,
+            "full_delta": 3.725290298461914e-08
+          },
+          {
+            "cpu": 0.22559815645217896,
+            "device": 0.22559799253940582,
+            "cosine": 0.9999999999666139
+          }
+        ],
+        "parameters": 393344,
+        "bytes": 1573616,
+        "sha256": "1013372d649aa513c5fb8cc55e82ddcbca167d345bc99d6e7123eb21ae9fa1d5"
+      }
+    }
+  },
+  "lattices": "2b14b16df5008da711b7ff848e008af04992849035c9965ad5a125cac99aeef7",
+  "outputs": {
+    "check": "012df953406c58990f0f397cac5501f291491a95198ba4e1dedf0000ee8333d6",
+    "dev": "433e1cc17d9d9411fb990660747f8be2347979e5850217b430fe140e65889186"
+  },
+  "check": {
+    "parent": {
+      "word_errors": 1250,
+      "reference_words": 32091,
+      "missed_values": 462,
+      "entities": 1537,
+      "complete": 462,
+      "cost": 2636,
+      "paired95_change": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "words": {
+      "word_errors": 1157,
+      "reference_words": 32091,
+      "missed_values": 435,
+      "entities": 1537,
+      "complete": 487,
+      "cost": 2462,
+      "paired95_change": [
+        [
+          -124.0,
+          -63.0
+        ],
+        [
+          -43.0,
+          -12.0
+        ],
+        [
+          11.0,
+          41.0
+        ]
+      ]
+    },
+    "values": {
+      "word_errors": 1149,
+      "reference_words": 32091,
+      "missed_values": 426,
+      "entities": 1537,
+      "complete": 496,
+      "cost": 2427,
+      "paired95_change": [
+        [
+          -137.0,
+          -67.0
+        ],
+        [
+          -56.0,
+          -18.0
+        ],
+        [
+          18.0,
+          53.0
+        ]
+      ]
+    }
+  },
+  "developer": {
+    "arms": [
+      {
+        "params": "parent",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "words",
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "values",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      2,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.19,
+          "wer": 0.031882225433526014,
+          "ins": 49,
+          "del": 36,
+          "sub": 268,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.28,
+          "wer": 0.13277360148394024,
+          "ins": 880,
+          "del": 40,
+          "sub": 440,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    }
+  },
+  "paired": {
+    "parent": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    "words": {
+      "errors": 349,
+      "percent": 3.15,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 1,
+      "losses": 1,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        -3.0,
+        3.0
+      ],
+      "paired_errors_ci95": [
+        -9.0,
+        12.0
+      ],
+      "passed": false
+    },
+    "values": {
+      "errors": 351,
+      "percent": 3.17,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 1,
+      "losses": 1,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        -3.0,
+        3.0
+      ],
+      "paired_errors_ci95": [
+        -6.0,
+        12.0
+      ],
+      "passed": false
+    }
+  },
+  "advance": [],
+  "description": "Three epochs of a 393,344 parameter residual from pre-injection block 8 and last hidden state through 128 SiLU units. Seed 20261221, AdamW peak .00035 with 8% warmup and linear decay, batch 32 regions up to 960 frames. The original CTC column normalizer cancels among complete alternatives on the same segment; verify against full competition. Preserve all columns for the frame divergence and for held inference. The 10k paired synthetic intervals resample all recordings of a voice together. In order they measure changes in word errors, missed values and complete recordings.",
+  "decision": "Both updates improved held synthetic speech. Each gained one and lost one value on human development speech. Neither passed, so no additional confirmation."
+}

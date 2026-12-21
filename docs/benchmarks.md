@@ -3442,3 +3442,28 @@ appeared. Raw general macro U-WER was 5.5513%. The general benefit gate
 failed and the non-inferiority reading held. Only one technical cohort
 was below 5% rendered U-WER. No change to the
 [shipping engine](asr.md#model-contract-and-vendor-rules) follows.
+
+## AgentBench W11: matching words and training on whole values — 2026-12-21
+
+**The whole-word model recovered 395 values at its fixed setting.**
+The [word study](../benchmarks/results/20261221-agentbench-w11-word-match.json)
+compared the sound of each word with a vector calculated from its spelling,
+inspired by [Jeon](https://arxiv.org/abs/2306.11473). It trained on 1,378,405
+word occurrences in 59,864 recordings. The fixed setting gave 341 word
+errors. Speaker rotations gave 347 errors and 393 of 440 values. Selection
+on other general groups gave 5.4044% macro U-WER and one new deletion span.
+
+A separate [training comparison](../benchmarks/results/20261221-agentbench-w11-regional.json)
+used 10,725 regions with 50,156 alternatives from independent synthetic
+speech. It taught the specialist to prefer fewer word errors, with or
+without an extra cost for each lost value. Both models then decoded with
+the full vocabulary, not the training lists.
+
+| Objective | Missed synthetic values / 1,537 | Synthetic recordings with all values / 882 | Human word errors / 11,072 | Human values / 440 |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged specialist | 462 | 462 | 348 | 393 |
+| Words | 435 | 487 | 349 | 393 |
+| Words and complete values | 426 | 496 | 351 | 393 |
+
+Each update gained one human value and lost another. Neither justified
+confirmation or a [model change](asr.md#model-contract-and-vendor-rules).
