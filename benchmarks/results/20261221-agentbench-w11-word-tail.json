@@ -1,0 +1,368 @@
+{
+  "protocol": "W11 separate probability-based safety gate. No random paths, width penalty, probability-ratio cut,\nsearch limit, or additional acoustic inference. Integrate the complete lexical word-count distribution\nover all paths on each native top-24 frame lattice. Use CTC collapse and the paired deletion tokenizer,\nincluding apostrophes inside words, tracking repeated raw tokens even across boundaries. Any path using\na non-ASCII byte-fallback token goes entirely to an uncertainty bin which counts against acceptance.\nThis is an acoustic tail probability, not an estimate of actual reference deletion, and it is conditional\non the top-24 scores. Retain the prior hard no-deletion and digit/negation guard. For a lexical change,\nveto if the probability of at least two more words than the proposed path exceeds 1%. Primary: unmodified\nroutes beam. Compare the joint character version, the same hard veto without probability and a simpler\ncounter of emitted raw BPE pieces on plain routes. Use one fixed threshold only; rotate selection over\nnative and the two lexical tail options only. Require zero new actual multiword spans and >=.10 point\nimprovement on both primary and cluster-held sets. Also check plain beam transfer on 544 accent readings\nand 24 nonspeech controls. No tuning on technical cohorts, no promotion or blind evaluation.\n",
+  "script": "3c1f1a0ae536f23b93316293b60ff2dc62b4702e60c0dbc7fbf41af3b23bd5aa",
+  "recurrence": "e8684327f91a1a22c3bf2a065bb85c20690187100b7d6644e2830648e888d82a",
+  "proof": {
+    "path_threshold_pairs": 292965,
+    "distributions": 42,
+    "max_error": 4.08006961549745e-15
+  },
+  "input": "5ec7027ed8a27a9d15ba3d678d5c39a1f0e2df67ee2a701160b9dfc76d16118f",
+  "sources": {
+    "general": {
+      "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "counts": {
+        "rows": 1880,
+        "beam_veto": 31,
+        "joint_veto": 26,
+        "posteriors": 218,
+        "uncertain_bytes": 136,
+        "max_mass_failure": 0,
+        "piece_veto": 93
+      },
+      "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+      "output": "f7321c39ecc88cc698d46bcb015d71b4430db2d6d910d6f2d0e53ca326ff7de6"
+    },
+    "accents": {
+      "manifest": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d",
+      "counts": {
+        "rows": 544,
+        "beam_veto": 27,
+        "posteriors": 66,
+        "uncertain_bytes": 28,
+        "max_mass_failure": 0,
+        "piece_veto": 38
+      },
+      "lattices": "806e03118241d810b3bbf323b23a8db1c9fca3be4d9ac270cfbf19be65fbf497",
+      "output": "6cddbb04e8bb6494445cc463dd235b696c91b0e6eaf4e292083a595b31dace1e"
+    },
+    "noise": {
+      "manifest": "8eeb8a0107dfd4447c9c2518a20c197a35a3fcade48f5554c8b644dcfb3526f4",
+      "counts": {
+        "rows": 24,
+        "beam_veto": 1,
+        "posteriors": 1,
+        "uncertain_bytes": 0,
+        "max_mass_failure": 0,
+        "piece_veto": 1
+      },
+      "lattices": "54204a5f02cdb20cee09daececc989579058c355eb03c3777c458d7219b65026",
+      "output": "1b568c77d84f0fc776dd645d74300bcdad762c15b47d3e0455ab79b1724d28ea"
+    }
+  },
+  "rules": [
+    "stock",
+    "beam-hard",
+    "beam-lexical",
+    "joint-hard",
+    "joint-lexical",
+    "beam-pieces"
+  ],
+  "lexical": {
+    "arms": {
+      "stock": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 0,
+        "improved": 0,
+        "worse": 0,
+        "changed": 0,
+        "lost_perfect": 0,
+        "new_perfect": 0,
+        "passed": false
+      },
+      "joint-lexical": {
+        "macro": 5.394515264379019,
+        "corpus": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.457231726283048,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": -0.15925916486680253,
+        "interval": [
+          -0.24,
+          -0.08
+        ],
+        "hazards": 0,
+        "improved": 59,
+        "worse": 25,
+        "changed": 506,
+        "lost_perfect": 11,
+        "new_perfect": 32,
+        "passed": true
+      },
+      "beam-lexical": {
+        "macro": 5.396409311031255,
+        "corpus": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": -0.1573651182145658,
+        "interval": [
+          -0.24,
+          -0.08
+        ],
+        "hazards": 0,
+        "improved": 58,
+        "worse": 27,
+        "changed": 503,
+        "lost_perfect": 13,
+        "new_perfect": 31,
+        "passed": true
+      }
+    },
+    "held": {
+      "macro": 5.41799335240537,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.70569451836083,
+        "earnings22": 8.780200353565116,
+        "fleurs": 4.155614500442087,
+        "gigaspeech": 10.22379269729093,
+        "jargon-tts": 6.730769230769231,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.488335925349922,
+        "spgispeech": 2.850650692005784,
+        "voxpopuli": 5.995957781271053
+      },
+      "delta": -0.13578107684045232,
+      "interval": [
+        -0.21,
+        -0.06
+      ],
+      "hazards": 0,
+      "improved": 54,
+      "worse": 26,
+      "changed": 509,
+      "lost_perfect": 12,
+      "new_perfect": 31,
+      "passed": true
+    },
+    "selected": [
+      1,
+      1,
+      2
+    ],
+    "passed": true
+  },
+  "comparisons": {
+    "stock": {
+      "macro": 5.553774429245823,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 0,
+      "improved": 0,
+      "worse": 0,
+      "changed": 0,
+      "lost_perfect": 0,
+      "new_perfect": 0,
+      "passed": false
+    },
+    "joint-hard": {
+      "macro": 5.378213045345421,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.546035125066525,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.22379269729093,
+        "jargon-tts": 6.730769230769231,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.457231726283048,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.951044239838311
+      },
+      "delta": -0.17556138390040082,
+      "interval": [
+        -0.26,
+        -0.09
+      ],
+      "hazards": 1,
+      "improved": 69,
+      "worse": 32,
+      "changed": 532,
+      "lost_perfect": 12,
+      "new_perfect": 32,
+      "passed": false
+    },
+    "beam-hard": {
+      "macro": 5.392705337430559,
+      "corpus": {
+        "ami": 6.63924794359577,
+        "common-voice": 6.492815327301757,
+        "earnings22": 8.780200353565116,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.27090694935218,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": -0.16106909181526322,
+      "interval": [
+        -0.25,
+        -0.07
+      ],
+      "hazards": 1,
+      "improved": 67,
+      "worse": 36,
+      "changed": 534,
+      "lost_perfect": 14,
+      "new_perfect": 31,
+      "passed": false
+    },
+    "beam-pieces": {
+      "macro": 5.449959165636867,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.70569451836083,
+        "earnings22": 8.809664113140837,
+        "fleurs": 4.221927497789567,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8317681781593775,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 2.850650692005784,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": -0.10381526360895471,
+      "interval": [
+        -0.18,
+        -0.03
+      ],
+      "hazards": 0,
+      "improved": 40,
+      "worse": 21,
+      "changed": 441,
+      "lost_perfect": 10,
+      "new_perfect": 25,
+      "passed": true
+    }
+  },
+  "accents": {
+    "stock": {
+      "changed": 0,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 774,
+      "perfect": 284,
+      "deletions": 0,
+      "paired95": [
+        0.0,
+        0.0
+      ]
+    },
+    "beam-hard": {
+      "changed": 129,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 765,
+      "perfect": 286,
+      "deletions": 2,
+      "paired95": [
+        -23.0,
+        6.0
+      ]
+    },
+    "beam-lexical": {
+      "changed": 102,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 765,
+      "perfect": 287,
+      "deletions": 1,
+      "paired95": [
+        -21.0,
+        2.0
+      ]
+    },
+    "beam-pieces": {
+      "changed": 91,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 772,
+      "perfect": 286,
+      "deletions": 1,
+      "paired95": [
+        -11.0,
+        7.0
+      ]
+    }
+  },
+  "noise": {
+    "stock": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    },
+    "beam-hard": {
+      "changed": 1,
+      "outputs": 1,
+      "new": 0
+    },
+    "beam-lexical": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    },
+    "beam-pieces": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    }
+  },
+  "scope": "Open development and transfer controls only. All positions, labels and acoustic probabilities came from existing posteriors. No candidate can see references or the corpus identity. The paired calculation uses the original multiword metric; no exception was added.",
+  "method": "At a proposed lexical change, integrate paths after per-frame normalization across the 24 saved acoustic labels. Count alphanumeric words, with at most one internal apostrophe per word. Keep the previous raw label for repetition and cap the word count at the candidate count plus two. Charge every path using an unresolved non-ASCII fallback byte to that upper tail as well. If the total exceeds one percent, retain native greedy. The token comparison counts emitted nonblank pieces instead. The lexical rotations choose between stock, plain beam and joint character proposals with exactly the same hard and probabilistic vetoes. They do not select a threshold.",
+  "decision": "The fixed plain beam and cluster-held selection passed the limited 0.10-point development screen with no additional general multiword deletions. The plain rule did add a multiword deletion on the separate accent check. Neither the general endpoint nor qualification was reached. No production changes. Keep this as an offline research instrument."
+}

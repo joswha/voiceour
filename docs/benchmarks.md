@@ -1068,6 +1068,26 @@ check recordings from 407 other groups. None shared a waveform with
 the publisher's reserved partitions. No identifier or audio hash
 overlapped the 3,546 held Voiceour recordings.
 
+### W11: acoustic word counts
+
+`word_tail.py` replays the ordinary routes beam on the original Granite
+posteriors. Supply one [beam lattice](#w6-verbatim-recognizer) per row,
+with 24 labels per frame. Use a new output file for each cohort:
+
+```sh
+ab word_tail general "$GENERAL_LATTICES" "$X/general-tail.jsonl"
+ab word_tail accents "$ACCENT_LATTICES" "$X/accents-tail.jsonl"
+ab word_tail noise "$NOISE_LATTICES" "$X/noise-tail.jsonl"
+```
+
+Compare the ordered lattice digest with `sources` in the
+[word-count record](../benchmarks/results/20261221-agentbench-w11-word-tail.json).
+`text` is either `greedy` or `beam`, never a combination. `upper_tail`
+is the acoustic probability bound for at least two more words than
+the beam reading. It is absent from the decision (`null`) when the
+lexical check alone settles the choice. This check does not replace
+the [paired promotion gate](#paired-fixed-corpus-promotion-gate).
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -3979,3 +3999,25 @@ introduced four to six multiword deletion spans against native Granite.
 The larger fits saved 39 to 40 word edits on the accent check, all
 on EDACC. They also added four to six deletion spans there. The combined
 speaker-held result stayed at 393 of 440 developer values in each run.
+
+## AgentBench W11: probability of missing words — 2026-12-21
+
+**The general screen improved, but the accent check exposed a new
+deletion.** The [word-count check](#w11-acoustic-word-counts) sums
+all acoustic paths in the saved lattice. It keeps the original reading
+if the probability bound for two extra words exceeds 1%. It also
+rejects lexical deletions and changes to digits or polarity markers.
+
+| December screen | Raw macro U-WER | New multiword deletion spans |
+| --- | ---: | ---: |
+| Native Granite | 5.5538% | 0 |
+| Routes beam with lexical checks alone | 5.3927% | 1 |
+| Same beam with the word-count check | 5.3964% | 0 |
+| Selection on other recording groups | 5.4180% | 0 |
+
+The fixed rule gained 31 perfect readings and lost 13. The paired 95%
+interval for the general change was −0.24 to −0.08 points. On 544 accent
+checks, edits fell from 774 to 765, but one new multiword deletion
+appeared. None of the 24 nonspeech controls gained text. This
+[research result](../benchmarks/results/20261221-agentbench-w11-word-tail.json)
+does not qualify the decoder for deployment.
