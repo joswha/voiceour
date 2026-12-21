@@ -1,0 +1,184 @@
+{
+  "protocol": "W11 second-stage caption-only audit. The 82 English files form SRT / WebVTT pairs. Use the SRT\nonce per title, whether or not its WebVTT copy is text-identical. Verify the single-programme-presenter\ncriterion from the official Debian archive inventory, matching the exact subtitle path or the corresponding\nmedia stem under the same meeting. Reject nonfree or foreign-language flags, group titles, ambiguous and\nmissing speakers, previous normalized FOSDEM presenter names, duplicate credited names and duplicate text.\nOnly count events with explicit evidence of release under the linked DebConf licence, not the general\nexpectation in the root notice. Hold the original title and term requirements fixed. This is a conservative\nverified subset, not a finding about the legal status of the rest. No locations, demographics or transcripts\nin the reporting artifact. No audio download, transcript model training or term list modifications.\n",
+  "script": "97fcdc4579156f49c8af97e77624a6729a79e2160b8c10d740070ef435972702",
+  "notice": {
+    "project": "https://salsa.debian.org/debconf-video-team/debconfsubs",
+    "source": "https://salsa.debian.org/api/v4/projects/debconf-video-team%2Fdebconfsubs/repository/archive.tar.gz?sha=0c43f23abfca69baf314a435d29b2903dc39b915",
+    "revision": "0c43f23abfca69baf314a435d29b2903dc39b915",
+    "bytes": 1406126,
+    "sha256": "91d67dc6ad5428b1cad53da101f9dbcbc86a80afcfc731bb9504e62c67e332d8",
+    "video_notice_url": "https://meetings-archive.debian.net/pub/debian-meetings/LICENSE",
+    "video_notice": "f54199d9a2acb45082915a3dc823bdc91868b6c8e4d694ccf83187f1acaad6a5",
+    "subtitle_notice": "338ee2961fe4c7b913c29461b169564659a816f73faafd25104c6ec5aea6d550",
+    "workflow": "https://wiki.debian.org/Teams/DebConf/Video/Subtitles",
+    "conventions": "https://wiki.debian.org/Teams/DebConf/Video/Subtitles/tips"
+  },
+  "metadata": {
+    "project": "https://salsa.debian.org/debconf-video-team/archive-meta",
+    "revision": "6cd93a554a840ebabe67c56fa6f5d4260ac68dc8",
+    "url": "https://salsa.debian.org/api/v4/projects/debconf-video-team%2Farchive-meta/repository/archive.tar.gz?sha=6cd93a554a840ebabe67c56fa6f5d4260ac68dc8",
+    "sha256": "ffe1e49b8909677120835b56131b5eba4c683983463d0bb26217f1ea787c9b53",
+    "bytes": 780345,
+    "notice": "d3f49ae161682bab5b64370cb2d524776a6dd3df0575bf9e13e562b5edf89737",
+    "yaml": "6.0.3",
+    "policy": {
+      "debconf16": {
+        "url": "https://debconf16.debconf.org/cfp/",
+        "sha256": "b556009d9b0cff43484dd9660b5a04b17d16fd85a5af5d6cd6e5b6c4535c9df0"
+      },
+      "debconf18": {
+        "url": "https://bits.debian.org/2018/02/debconf18-cfp.html",
+        "sha256": "4002c474473d07c02d05aee0ca99fb62f723700d4ed54bfead10ca6985d8a5ff"
+      },
+      "debconf19": {
+        "url": "https://debconf19.debconf.org/cfp/",
+        "sha256": "ffe0db1dba009f2e37ea713bd59688d56d756bc7cbf8c2f62eab69fa1eca9125"
+      }
+    },
+    "index": "aa96b06e53450b993eda42fb77cbca301b9c71812bd971dbe095986c0830856b"
+  },
+  "document_count": 15,
+  "documents_digest": "3131492db34a364ad0d9cde20105e2e292ccdffbb3fdaf1a6508a9b9814ccbd9",
+  "prior_presenters": 116,
+  "prior_index": "f1398a320c9cf8f90afbf59ea3cf709167bf9d3a794acd539725ad3a595c0a0c",
+  "vocabulary": "afcfe57b3598aaffb08e87f7c9873c5106567a9d20dd3461c43f19e2aabff1c9",
+  "summary": {
+    "pairs": 41,
+    "cues": 22173,
+    "milliseconds": 74508924,
+    "marked_cues": 472,
+    "timing_excluded": 776,
+    "qa_stops": 12,
+    "clean_ms": 46511182,
+    "clean_cues": 13525,
+    "authorized_ms": 5787621,
+    "authorized_cues": 1571
+  },
+  "rejected": {
+    "no_confirmed_event_grant": 21,
+    "group_format": 6,
+    "short_title": 4,
+    "no_unique_source": 2,
+    "repeated_presenter": 1,
+    "no_single_presenter": 2
+  },
+  "distinct_by_year": {
+    "2013": 10,
+    "2014": 4,
+    "2015": 8,
+    "2016": 6,
+    "2018": 10,
+    "2019": 2,
+    "2020": 1
+  },
+  "matched_by_event": {
+    "debconf13": 7,
+    "debconf14": 1,
+    "debconf15": 4,
+    "debconf16": 4,
+    "debconf18": 1,
+    "miniconf-hamburg": 8,
+    "minidebconfonline2-gaming": 1
+  },
+  "original": {
+    "documented": {
+      "title_files": 41,
+      "with_terms": 41,
+      "unique": 546,
+      "occurrences": 5994,
+      "title_words": 1703,
+      "across_three_titles": 162,
+      "titles_40_occurrences": 38,
+      "largest_term_count": 1006,
+      "pass": true
+    },
+    "w1": {
+      "title_files": 41,
+      "with_terms": 41,
+      "unique": 657,
+      "occurrences": 6294,
+      "title_words": 1831,
+      "across_three_titles": 166,
+      "titles_40_occurrences": 38,
+      "largest_term_count": 1006,
+      "pass": true
+    }
+  },
+  "filtered": {
+    "documented": {
+      "title_files": 31,
+      "with_terms": 31,
+      "unique": 447,
+      "occurrences": 3892,
+      "title_words": 1204,
+      "across_three_titles": 119,
+      "titles_40_occurrences": 29,
+      "largest_term_count": 619,
+      "pass": true
+    },
+    "w1": {
+      "title_files": 31,
+      "with_terms": 31,
+      "unique": 528,
+      "occurrences": 4109,
+      "title_words": 1295,
+      "across_three_titles": 120,
+      "titles_40_occurrences": 30,
+      "largest_term_count": 619,
+      "pass": true
+    }
+  },
+  "attributed": {
+    "documented": {
+      "title_files": 26,
+      "with_terms": 26,
+      "unique": 413,
+      "occurrences": 3366,
+      "title_words": 1022,
+      "across_three_titles": 106,
+      "titles_40_occurrences": 24,
+      "largest_term_count": 532,
+      "pass": true
+    },
+    "w1": {
+      "title_files": 26,
+      "with_terms": 26,
+      "unique": 478,
+      "occurrences": 3560,
+      "title_words": 1095,
+      "across_three_titles": 107,
+      "titles_40_occurrences": 25,
+      "largest_term_count": 532,
+      "pass": true
+    }
+  },
+  "licensed_subset": {
+    "documented": {
+      "title_files": 5,
+      "with_terms": 5,
+      "unique": 78,
+      "occurrences": 359,
+      "title_words": 106,
+      "across_three_titles": 5,
+      "titles_40_occurrences": 3,
+      "largest_term_count": 67,
+      "pass": false
+    },
+    "w1": {
+      "title_files": 5,
+      "with_terms": 5,
+      "unique": 86,
+      "occurrences": 373,
+      "title_words": 114,
+      "across_three_titles": 5,
+      "titles_40_occurrences": 4,
+      "largest_term_count": 67,
+      "pass": false
+    }
+  },
+  "pass": false,
+  "scope": "Metadata and captions only. No person, voice or conference was contacted. No recordings were requested. Public programme identities were compared to the 116 previous conference names using normalized text digests, not biometric features. The two formats of each English subtitle were counted once, using SRT.",
+  "caption_script": "c1f21e0dd4ea793b527bef28ee6af1a9222a2454865d1b936c1c3ae7cf1c9f4e",
+  "limitations": "The video archive notice describes expected coverage for later conferences. This check required explicit event-level confirmation referencing that notice. Only the grants linked under metadata.policy were verified here. The other events are unresolved, not declared to be unlicensed. Volunteers may omit fillers and edit grammar. The vocabulary includes nonordinary spellings with possible other meanings. A spelling match is a possible annotation, not verified speech or a claim that the words are technical in context.",
+  "decision": "Do not request the audio for this check. Five programme-matched titles with separate release evidence remained. Only three of them had 40 or more documented word occurrences. The 78 independent spellings and 106 distinct title and spelling pairs also missed the original 100 and 250 thresholds."
+}

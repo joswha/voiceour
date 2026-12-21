@@ -3947,3 +3947,19 @@ Cohere and Parakeet agreed on 800 clips. Neither comparison establishes
 human accuracy. The smaller full-transcript fit used 1,024 clips and
 missed 86 and 16 words respectively. This first run justified replication,
 not a change to the [recognizer](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: volunteer subtitles for technical talks — 2026-12-21
+
+**No recordings were downloaded.** The [supply audit](../benchmarks/results/20261221-agentbench-w11-subtitle-supply.json)
+found 41 English titles in the [DebConf subtitle project](https://salsa.debian.org/debconf-video-team/debconfsubs).
+Each title had two subtitle formats. The [transcription instructions](https://wiki.debian.org/Teams/DebConf/Video/Subtitles/tips)
+allow corrections to grammar and omissions of fillers. The subtitles
+cannot establish verbatim word error rates.
+
+For a separate word check, 26 titles passed the caption, recording and
+presenter filters. Five also had a verified event statement linking to
+the [recording licence](https://meetings-archive.debian.net/pub/debian-meetings/LICENSE).
+The other events remain unresolved. The five titles contained 78 distinct
+documented spellings and 106 title–spelling pairs, below the required
+100 and 250. Only three titles had 40 or more occurrences, against eight
+required.
