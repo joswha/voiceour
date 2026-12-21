@@ -1,0 +1,95 @@
+{
+  "admitted": "0db2d58658da1defb185cd7c1d9e033a83937ee23b9fd3fab1f21502147c27aa",
+  "filters": {
+    "accepted": 290,
+    "guarded_value": 13,
+    "private_or_sensitive": 8,
+    "repeated_file": 20
+  },
+  "groups": {
+    "chrome": 34,
+    "gimp": 26,
+    "libreoffice_calc": 24,
+    "libreoffice_impress": 41,
+    "libreoffice_writer": 19,
+    "multi_apps": 82,
+    "os": 21,
+    "thunderbird": 10,
+    "vlc": 12,
+    "vs_code": 21
+  },
+  "guard": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+  "instructions_digest": "4838a763b255007929abe02d2d3391e638737731ca36f22c14a4f95d69bdc650",
+  "masks": {
+    "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+  },
+  "minimum": {
+    "categories": 4,
+    "cue": 32,
+    "files": 800,
+    "tasks": 160,
+    "words": 2500
+  },
+  "pass": true,
+  "prior": "f389839a650868bb44dbb100c2571c2c8d09e0179001e53327537675c8651ee8",
+  "protocol": "W11 separate evaluation instrument for human-spoken computer tasks. Metadata before any audio. Use\nonly ElocinZhan/AudioPrompts (Apache-2.0) at its original revision and the original OSWorld English\ninstructions (XLANG NLP Lab, Apache-2.0) at the last main commit before AudioPrompts was published.\nThe link is reported by the Talk2Agent authors. Do not fetch their separate benchmark payloads, ASR\nreadings, synthetic repairs, contextual lists, screenshots, environment, links or software. Read only\nid and instruction semantics from authenticated task JSON. Never execute, prompt with, or train on a\ntask, instruction or waveform. No private prompts, credentials, closed evaluation, identity inference,\nspeech generation, live agent, remote ASR or user activity. No recording requested by this program.\n\nMatch one task id in the OSWorld test_all inventory to five MP3 paths, suffixes 1..5. These index takes,\nnot identified speakers. Require five distinct original audio digests, absent elsewhere in this release.\nExclude entire groups for duplicate folded instructions, prior prompt identity, opaque W7 word runs or\nprotected developer values, sensitive account or credential terminology, or fewer than four alphanumeric\ntokens. Use every eligible task and all five takes without selection by outcome. Count task cues purely\nfor the supply screen: a decimal digit, an uppercase initialism of 2..8 letters, a compact dotted word,\nor an ASCII word with an internal capital after a lowercase letter. Require at least 160 eligible tasks,\n32 cue-bearing tasks, 800 eligible files, 4 application categories and 2500 original instruction tokens.\nIndependent check of every source id, task category and projected trigger. Original instructions are a\nproxy for requested content, NOT verified speech, an OSWorld run, speaker sampling or action success.\nWithhold references and all identity information except opaque tracking numbers from recognition.\n",
+  "publisher": {
+    "attribution": "ElocinZhan, AudioPrompts; XLANG NLP Lab, OSWorld, 2024. Speech provenance: Chiba et al., Talk2Agent, arXiv:2609.38867, section 3.1; the OSWorld source metadata, not a licence for other collections.",
+    "audio_files": 1755,
+    "audio_groups": 351,
+    "audio_inventory": "03a01834376d0f301273387bf5fa0ab8b943e41e55b6db16a7c28c4d10d3f6f6",
+    "audio_licence": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "card": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74",
+    "distinct_mp3_digests": 1735,
+    "instructions": "https://github.com/xlang-ai/OSWorld/tree/a797318ec0dee393b77e83ba981d31a41a169e69/evaluation_examples",
+    "joined_ids": 331,
+    "licence": "Apache-2.0",
+    "mapping": "https://huggingface.co/datasets/tterumiimurett1/Talk2AgentBench/blob/a521bf8725f37cce415f3f20c790f471b4574fc4/osworld/human_recordings/source_metadata.json",
+    "recordings": "https://huggingface.co/datasets/ElocinZhan/AudioPrompts/tree/d3397563e56515351453b51e1f3440230001a0b7",
+    "source_metadata": "https://huggingface.co/api/datasets/ElocinZhan/AudioPrompts/revision/d3397563e56515351453b51e1f3440230001a0b7?blobs=true",
+    "task_count": 369,
+    "task_licence": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+    "task_manifest": "9ebc5187cbd727ef26c24626820076b102fff812863c640a67c467fea9542ab5",
+    "total_listed_bytes": 424493397,
+    "tree": "33179a747a57bc31b537844c3bca6e4d3f5cc573"
+  },
+  "recording_revision": "d3397563e56515351453b51e1f3440230001a0b7",
+  "script": "1e73c2645c2d0dfb1e9dd90ec549532d8a868eba1139d3159b0cd29fe08673e3",
+  "task_revision": "a797318ec0dee393b77e83ba981d31a41a169e69",
+  "totals": {
+    "bytes": 334643518,
+    "caps": 70,
+    "categories": 10,
+    "cue": 174,
+    "digits": 91,
+    "dot": 62,
+    "files": 1450,
+    "mixed": 22,
+    "tasks": 290,
+    "words": 8510
+  },
+  "source_receipt_sha256": "922d14252ce928e9c441b9b4fc3b9e1b2b5b43a8557e124d5f456305d1072e82",
+  "scope_sha256": "17bdd9b1addae4a397dee4b4bd5855667790294329dad96a9b363c4a7185677b",
+  "evaluation": {
+    "scope": "External diagnostic for public English computer tasks. Not a qualification draw. Recordings, text, task IDs and details are evaluation-only. Do not select or train any recognition decision using these materials, execute any task or open any link from a task. No other Talk2AgentBench data. A take is not a speaker. OSWorld instructions may differ from spoken scripts. Compare to requested text, not independently verified transcripts or execution outcomes.",
+    "admission": "Acquire only the 1450 accepted AudioPrompts files after SHA and size selection. Keep the MP3 files and licences at source storage, convert to mono 16 kHz PCM16 with the pinned Linux imageio-ffmpeg 0.6.0 binary, no padding, trimming or VAD. Verify the source media, waveforms and complete manifests twice. Refuse mismatched, repeated, empty or unusable recordings instead of selecting individual takes. Compare identities with the prior 307160 training and W11 entries and 3546 held identities on Mac using id and audio_sha256 only. Add all files to the exclusion inventory before recognition. Recreate historical masks and the unseeded audit. No demographic data or speaker inference.",
+    "recognition": "CUDA, float32 original stock Granite and the four-run developer mean using unchanged lower blocks and head. Keep 24 labels per frame. Per-take independent recognition; input only PCM and opaque tracking keys. No model sees the reference, other takes, categories, personal context, bias lists or any desktop. Output stock and specialist greedy, their selected greedy and corresponding three language-scored arms. Width 16 floor -12 nats; sparse routes .2/0/1 stock. Specialist .3/1/1.5 with W10 spelling and .15 times the clipped (+/-4) stock-minus-specialist log-probability, normalize and stably sort. Both switches select specialist iff unmodified W5 rendering changes stock greedy. Primary is the switch using the language scores. No tuning. Verify every output against the Python beam. Freeze all raw decisions before opening instruction text for scoring.",
+    "measurement": "Measure normalized word differences on raw output and W5-rendered output, complete requests, and new reference deletion spans relative to the stock greedy control at the corresponding stage. Check ordered polarity and number markers after English normalization. Detail strings: maximal ASCII alphanumeric runs with internal period, slash, colon, hyphen or underscore between alphanumeric runs, if the string contains a digit, upper-case initialism of 2 through 8 letters, internal lower-to-upper transition or a dot between letters. Match in normalized output as exact contiguous normalized words. Require disjoint matches for repeated details and preserve order. Report per-take completeness for all nonempty detail lists and group histograms over all five takes, not just the best. These lexical cues are a proxy, not the task grader. Use paired resampling by task with 10000 draws at seed 20261221. Do not interpret as independent speakers or estimate false confidence from treating all takes as independent.",
+    "screen": "The single primary must reduce total raw edit disagreement by >=5 percent vs original stock greedy, lose no complete detail-bearing reading, introduce no new polarity or number mismatch and no new raw or rendered multiword deletion spans. It must not reduce either exact normalized original readings or task groups exact on all five. No case exclusions after recognition. This is a fixed additional transfer check, never sufficient for qualification or product change."
+  },
+  "pins": {
+    "renderer": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+    "switch": "a6cd240df18210980bce914b3efd325b25d9d4da1552857fb26e0431ee4c0b29",
+    "encoder": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "stock": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+    "mean": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+    "sparse_routes": "11c0d6ba28679a30d6f79b82d84da9669fbccdb82a73a8543185d272c50e3577",
+    "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "fast_decoder": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+    "shortlist": "26e82e30775befaed11bbaa43cb4a9385360c0c3eeee70e1f8ca0e149b76e3a0",
+    "normalizer": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+    "paired_gate": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875"
+  },
+  "decision": "The five-take supply passes. Of the 351 groups of five, 20 have no exact OSWorld id in the version preceding publication, 20 matched groups have repeated source files, eight are excluded by the sensitive-content rule and 13 by protected value fingerprints. Keep all 290 accepted tasks and 1450 takes for evaluation only. No raw messages, task instructions, identifiers, voice, file listing or recognition output in this report."
+}

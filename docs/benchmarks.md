@@ -6559,3 +6559,24 @@ The comparison required 16 separately labelled requests from
 each of at least eight speakers. Versions of one recording
 with different background sounds cannot supply independent
 requests. No audio or archive was downloaded.
+
+## AgentBench W11: spoken computer tasks — 2026-12-21
+
+**The [source and evaluation plan](../benchmarks/results/20261221-agentbench-w11-desktop-supply.json)
+retains 290 tasks with five recordings each.** The
+[Talk2Agent study](https://arxiv.org/abs/2609.38867) identifies
+the [AudioPrompts recordings](https://huggingface.co/datasets/ElocinZhan/AudioPrompts/tree/d3397563e56515351453b51e1f3440230001a0b7)
+as readings of computer instructions. Match the recording names
+directly to [OSWorld](https://github.com/xlang-ai/OSWorld/tree/a797318ec0dee393b77e83ba981d31a41a169e69/evaluation_examples)
+as it stood before publication. Both sources use Apache 2.0.
+
+Of 351 recorded tasks, 20 lacked a matching task identifier.
+Another 20 had repeated files. The content exclusions removed
+21 more. Keep the remaining 1,450 recordings for evaluation
+only. Keep all five readings together when comparing results.
+The take number does not identify a speaker.
+
+The original written task can differ from the spoken script.
+Agreement with it measures retention of requested words, not
+verbatim accuracy or completion of the task. Do not execute
+tasks or use the instructions as recognition hints.
