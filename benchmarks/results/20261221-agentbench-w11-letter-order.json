@@ -1,0 +1,1335 @@
+{
+  "scripts": {
+    "contextorder_infer.py": "e22d4a0a04eef6243dc231b1a096ba7a2f56a9e106185432fdda64ab1a1d5b0e",
+    "contextorder-data.sh": "452f805ea7e130a55a27d50009f200f3d6c13b5a60b8cc19aafa0b28b68390fe",
+    "contextorder_study.py": "922cd141dc0a5834b22f740ea71984dea0260fd4d4d01eddb62d46cb7fb57d47",
+    "contextorder_score.py": "3e33aecd9cbc2c14dbe694176dd3a48e75cddc877f42430d28f273f39fdac7fa",
+    "contextorder_fit.py": "f701a90a284e42aa4a3686db33b3a65f8a53dc6431cf24f3c8a04a05a5f66581",
+    "contextorder_audit.py": "54646a3015afe91f28df13a9e5adf493014756f197220dc2bb2edac22233a1b0",
+    "contextorder-audit.sh": "fe6b746016a6fbc0aebcc8a519e66bbd6c2e66c447c9ee4da151ce139c4f060b",
+    "contextorder_data.py": "44312463956009cd72f16f24902fac5dedfb5d82529f2fdc65609f449e1727be",
+    "contextorder_rank.py": "f347e1bb6886a919033e4b2a671e8a04878b6d853082c9aa52708a41a195de95",
+    "contextorder.sh": "f0d8b99d85d42244468564337ba079d49cd306af9142c8f36c8c75a6ccba2ec2"
+  },
+  "plan": {
+    "character_floor": 2000000,
+    "full": 8192,
+    "held_per_source": 512,
+    "method": "W11 separate internal language comparison. Earlier script-only trial failed supply. Retain the\nsame 8192 pairs, >=2M character/end targets, W7 run and protected-value masks; change the data source.\nOne authored command, then three passages from software conversations. Use only previously cleared\nChangelog Media LLC and contributors transcripts (CC BY-SA 4.0), no new voice or text acquisition,\narticle context, audio, user data or speaker information. No evaluation data or feedback in fitting.\nNo alternate allocation or additional training on a failure. Keep the licence, notice and full original\nindex with the private derivative. No redistribution. No new speech exposure or change to qualification.\n\nThe first 2048 guarded authored pairs in the prior supply plus all 512 separate check pairs; do not\nuse its other authored pairs. For each of the 1630 previously guarded episodes, combine successive retained\nsentences until >=64 words (max 123). Discard the final short fragment. No window overlap, no joining\nacross episodes. Preserve original episode partition, first 12 blocks per episode; order by block number\nthen SHA256 episode key. Control words shuffled once using a private Python Random seeded by full SHA256\nof 'context-order:' plus episode key, colon and block number. Recheck both forms including boundary runs\nand all guarded fingerprints. No original or permuted string may repeat or match any of the earlier 3731\nfocus speech scripts. Use first 6144 eligible fit passages (>=800 episodes) and separate 512 held (>=150\nepisodes). Report order discrimination on both groups separately; neither measures recognition.\n\nCompare matched causal models on 2048 and 8192 mixed examples (same 1:3 proportions at both sizes).\nAt each size need >=90% accuracy ranking correct order over its permutation on EACH held group and >=5%\nrelative reduction in synthetic misses at no increase in edits + 3*misses. Keep the earlier predeclared\n.10 times ordered-minus-permuted mean bidirectional log-likelihood margin; no parameter selection. Full\ncontrast must beat both full single-model controls on developer values. It and speaker-held selection must\neach reach >=397 values at <=352 word edits, >=54 complete, gains >=2 of 3 folds and no losses by fold.\nFreeze exact architecture and controls before fitting. Only a credible result warrants other seeds.\n",
+    "negatives": "3131140c2a9b5b4d69bcd94aeef2aa6a9fda23687fbb9130c70e3a6e024431ce",
+    "notice": "e380afdb4df27aa982cb2585437337739ef6e9afc532067264d87db3d0a3b44a",
+    "pins": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "script-order/plan.json": "214003144766340e01f3f4b18978904e29e5e5e39756af12e4f6997a6a86d70f",
+      "script-order/supply.json": "1a0d7e3f9d847ea0ffc97f3a31b7e78c5afb48e559e0cc18a6f0248b84ad0937",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+      "tools/orderscript_supply.py": "a5be818c3a1e6addb606e60b18cebc198d529425ae6de9085e6244e9c61cfb08",
+      "tools/spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3",
+      "tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+      "voice-context/LICENSE": "a9e781eeda16047b91b8e744d3843717e9f34c2d8f95f3578b9059d59cf98352",
+      "voice-context/NOTICE": "ece11ac1de3789114e3df43b5d1e329ef390db4f9437913b9c90949faf4e7112",
+      "voice-context/index.json": "eb48ee990c50dd6ced2baea7993ca2cfbc1f2dcd01c5641ae51ca67a39a87a31",
+      "voice-context/source.json": "4bf3655f248a28326849f6c0a53cdab52d88dac5c38e1fc927875677f2d91df2",
+      "wave-letters/release/vocab.json": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64"
+    },
+    "quarter": 2048,
+    "ratio": [
+      1,
+      3
+    ],
+    "script": "44312463956009cd72f16f24902fac5dedfb5d82529f2fdc65609f449e1727be",
+    "source": "https://github.com/thechangelog/transcripts/tree/44a0e16c5919d332e05de481919fbfca90a2c90b",
+    "terms": "Changelog Media LLC and contributors, Changelog transcripts, https://github.com/thechangelog/transcripts/tree/44a0e16c5919d332e05de481919fbfca90a2c90b\nhttps://creativecommons.org/licenses/by-sa/4.0/\nOnly the six named shows; speaker headers and markup removed, words lowercased, sentences filtered and deduplicated. Derived text, labels and models shared under the same CC BY-SA 4.0 terms. See README.md, LICENSE and index.json.\nDerived for internal speech recognition research. Joined consecutive sentences within episodes, mixed with repository-authored generated text and created a matched permutation for each text; trained letter models for scoring only. CC BY-SA 4.0.\n",
+    "wrapper": "452f805ea7e130a55a27d50009f200f3d6c13b5a60b8cc19aafa0b28b68390fe"
+  },
+  "supply": {
+    "passed": true,
+    "plan": "dcd25a6d6d404f4794fe7259d67b9d0d70c6df370d3065d83d71c0f2af568786",
+    "script": "44312463956009cd72f16f24902fac5dedfb5d82529f2fdc65609f449e1727be",
+    "selection": {
+      "fit": {
+        "counts": {
+          "accepted": 6144,
+          "seen": 6147,
+          "word_run": 3
+        },
+        "episodes": 1328,
+        "source_order": "c7dc8b80ec033b5f2c1a9bbd9d46617d2c772e800a3452899decbe7e6c751fcd"
+      },
+      "held": {
+        "counts": {
+          "accepted": 512,
+          "seen": 513,
+          "word_run": 1
+        },
+        "episodes": 295,
+        "source_order": "8c9201cd02d11d1dd2a57692db169c30e9d3dbc9c3ea40eb3ae599e2e9fbd528"
+      }
+    },
+    "sources": {
+      "dialogue": {
+        "alphabet": {
+          "10": 11099,
+          "11": 7505,
+          "12": 9229,
+          "13": 7802,
+          "14": 5328,
+          "15": 6001,
+          "16": 4867,
+          "17": 3433,
+          "18": 3961,
+          "19": 3882,
+          "20": 2931,
+          "21": 3464,
+          "22": 4042,
+          "23": 2528,
+          "24": 2543,
+          "25": 1593,
+          "26": 1905,
+          "28": 291,
+          "29": 676,
+          "30": 113,
+          "31": 135,
+          "4": 37408,
+          "5": 17262,
+          "6": 14691,
+          "7": 12690,
+          "8": 12910,
+          "9": 10150
+        },
+        "counts": {
+          "rows": 512,
+          "targets": 188951,
+          "words": 37920
+        },
+        "quarter": {},
+        "sha256": "c38fcd6e9f3fefb90c6f52ac46cbc1eafba6ef795fc8d6544e05efd02887e620",
+        "size": 377902
+      },
+      "fit": {
+        "alphabet": {
+          "10": 169469,
+          "11": 120302,
+          "12": 148151,
+          "13": 132064,
+          "14": 87609,
+          "15": 98814,
+          "16": 75284,
+          "17": 52844,
+          "18": 55211,
+          "19": 66929,
+          "20": 45995,
+          "21": 54463,
+          "22": 55777,
+          "23": 47910,
+          "24": 39069,
+          "25": 25710,
+          "26": 27580,
+          "27": 1904,
+          "28": 5209,
+          "29": 7406,
+          "30": 2172,
+          "31": 1922,
+          "4": 568331,
+          "5": 286419,
+          "6": 238460,
+          "7": 196906,
+          "8": 196225,
+          "9": 161520
+        },
+        "counts": {
+          "authored_targets": 648296,
+          "conversation_targets": 2329551,
+          "rows": 8192,
+          "targets": 2977847,
+          "words": 576523
+        },
+        "quarter": {
+          "counts": {
+            "authored_targets": 157862,
+            "conversation_targets": 572372,
+            "rows": 2048,
+            "targets": 730234,
+            "words": 142367
+          },
+          "sha256": "6d69f074fe615e5629032fd552e84781c975622bbc5d4dcf0ba2545a855ef166"
+        },
+        "sha256": "9bd35c5ee621965d0d5f3bf592ac0df6a5b86ccc4e3d60a00372cda39d46a0cb",
+        "size": 5955694
+      },
+      "script": {
+        "alphabet": {
+          "10": 7578,
+          "11": 7041,
+          "12": 8586,
+          "13": 8317,
+          "14": 5174,
+          "15": 5432,
+          "16": 3492,
+          "17": 2726,
+          "18": 2022,
+          "19": 4501,
+          "20": 2302,
+          "21": 2463,
+          "22": 1956,
+          "23": 3133,
+          "24": 1765,
+          "25": 1344,
+          "26": 1163,
+          "27": 432,
+          "28": 430,
+          "29": 121,
+          "30": 198,
+          "31": 87,
+          "4": 26938,
+          "5": 17612,
+          "6": 12270,
+          "7": 9690,
+          "8": 9109,
+          "9": 8292
+        },
+        "counts": {
+          "rows": 512,
+          "targets": 154686,
+          "words": 27450
+        },
+        "quarter": {},
+        "sha256": "b60a534064ec17e5c933550246e32f76124914a39ae83dd0f50b28ad21f15e58",
+        "size": 309372
+      }
+    },
+    "tests": {
+      "fit_episodes": true,
+      "held_episodes": true,
+      "text_checks": true,
+      "total": true,
+      "volume": true
+    },
+    "verified_files": {
+      "fit": 1334,
+      "held": 296
+    }
+  },
+  "study": {
+    "alpha": 0.1,
+    "arms": [
+      "original",
+      "margin",
+      "ordered-small",
+      "shuffled-small",
+      "contrast-small",
+      "ordered-full",
+      "shuffled-full",
+      "contrast-full"
+    ],
+    "controls": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+    "models": [
+      "ordered-small",
+      "shuffled-small",
+      "ordered-full",
+      "shuffled-full"
+    ],
+    "preparation": "dcd25a6d6d404f4794fe7259d67b9d0d70c6df370d3065d83d71c0f2af568786",
+    "primary": "contrast-full",
+    "protocol": "Use final weights only. Fixed model order, no reading or acoustic input in fitting. No developer\nor previous synthetic targets read until the four model files are locked and numerically verified.\nOnly consumption of existing letter sequences, no new speech. For a regional alternative add to the\nunchanged W11 beam margin .10 times the change in mean bidirectional log-likelihood under each single\nmodel or the difference of those log-likelihoods. Keep original at zero, ties original then earlier\nmenu order. One change per disjoint region, chosen in the original context then composed once.\nRequire exact W11 original synthetic 1250 word edits, 462 misses, and 348/393 developer anchors.\nPair 10000 resamples by synthetic voice or developer speaker and reproduce prior three held groups\nusing edits + 3*misses, earliest arm on ties. Use both signed fold and complete requirements of the\nsupply plan, no substitutions for the fixed full contrast. Training uses no rejected acoustic teacher.\n",
+    "scripts": {
+      "contextorder.sh": "f0d8b99d85d42244468564337ba079d49cd306af9142c8f36c8c75a6ccba2ec2",
+      "contextorder_data.py": "44312463956009cd72f16f24902fac5dedfb5d82529f2fdc65609f449e1727be",
+      "contextorder_fit.py": "f701a90a284e42aa4a3686db33b3a65f8a53dc6431cf24f3c8a04a05a5f66581",
+      "contextorder_study.py": "922cd141dc0a5834b22f740ea71984dea0260fd4d4d01eddb62d46cb7fb57d47",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    },
+    "seeds": [
+      20261221,
+      20261222,
+      20261223
+    ],
+    "supply": "6a7a9d1bdee305efab0ee3b671fe136406038b56bbe28c3d6085f7f00bd4b874"
+  },
+  "apply": {
+    "arms": [
+      "original",
+      "margin",
+      "ordered-small",
+      "shuffled-small",
+      "contrast-small",
+      "ordered-full",
+      "shuffled-full",
+      "contrast-full"
+    ],
+    "inputs": {
+      "dev": "f3793157a1c9061eeefd2636cd0a43aa3e87a5c8af9b565718f3a9deb7f6e30b",
+      "synthetic": "0f4724dfe2feb21a4cd62cae310654eaa5d43be880ce549a936810ceee6e5c26"
+    },
+    "reference": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+    "scripts": {
+      "contextorder_infer.py": "e22d4a0a04eef6243dc231b1a096ba7a2f56a9e106185432fdda64ab1a1d5b0e",
+      "contextorder_rank.py": "f347e1bb6886a919033e4b2a671e8a04878b6d853082c9aa52708a41a195de95",
+      "contextorder_score.py": "3e33aecd9cbc2c14dbe694176dd3a48e75cddc877f42430d28f273f39fdac7fa"
+    },
+    "study": "6343d72c988ed8e60b86e13b49df1f39526b669f6a2f1ced28754863c4b777f6"
+  },
+  "fit": {
+    "fits": {
+      "ordered-full": {
+        "bytes": 698176,
+        "checks": [
+          {
+            "cosine": 0.9999999999999182,
+            "cpu": 3.6184356212615967,
+            "gpu": 3.6184356212615967
+          },
+          {
+            "cosine": 0.9999999999999214,
+            "cpu": 3.6217434406280518,
+            "gpu": 3.621743679046631
+          },
+          {
+            "cosine": 0.9999999999999257,
+            "cpu": 3.615478992462158,
+            "gpu": 3.6154792308807373
+          }
+        ],
+        "epochs": [
+          {
+            "max_ticks": 16383,
+            "nll": 2.4294483258134254,
+            "step": 201,
+            "targets_per_direction": 2977847
+          },
+          {
+            "max_ticks": 16383,
+            "nll": 1.9028871893731871,
+            "step": 402,
+            "targets_per_direction": 2977847
+          },
+          {
+            "max_ticks": 16383,
+            "nll": 1.7788319665508587,
+            "step": 603,
+            "targets_per_direction": 2977847
+          },
+          {
+            "max_ticks": 16383,
+            "nll": 1.7273350094564288,
+            "step": 804,
+            "targets_per_direction": 2977847
+          }
+        ],
+        "parameters": 173984,
+        "proof": {
+          "causal": true,
+          "exact_padding": true,
+          "lengths": [
+            1,
+            2,
+            17,
+            31,
+            74,
+            127,
+            128,
+            157
+          ],
+          "unpadded": 7.993605777301127e-15
+        },
+        "schedule": "665f7b2cb2463be28c286cd26dc4477eb175274ea07e29be4eae5f53da196e94",
+        "sha256": "ab2eb68f7a6a31854a6fc94eccb6f86f8fdf500a7b8db523a361447513024e8b",
+        "steps": 804
+      },
+      "ordered-small": {
+        "bytes": 698176,
+        "checks": [
+          {
+            "cosine": 0.9999999999999286,
+            "cpu": 3.629930257797241,
+            "gpu": 3.6299307346343994
+          },
+          {
+            "cosine": 0.9999999999999291,
+            "cpu": 3.610987901687622,
+            "gpu": 3.610987901687622
+          },
+          {
+            "cosine": 0.9999999999999273,
+            "cpu": 3.5641086101531982,
+            "gpu": 3.5641088485717773
+          }
+        ],
+        "epochs": [
+          {
+            "max_ticks": 16380,
+            "nll": 2.834005167982471,
+            "step": 50,
+            "targets_per_direction": 730234
+          },
+          {
+            "max_ticks": 16380,
+            "nll": 2.379479326479817,
+            "step": 100,
+            "targets_per_direction": 730234
+          },
+          {
+            "max_ticks": 16380,
+            "nll": 2.236872979550546,
+            "step": 150,
+            "targets_per_direction": 730234
+          },
+          {
+            "max_ticks": 16380,
+            "nll": 2.1686032688436794,
+            "step": 200,
+            "targets_per_direction": 730234
+          }
+        ],
+        "parameters": 173984,
+        "proof": {
+          "causal": true,
+          "exact_padding": true,
+          "lengths": [
+            1,
+            2,
+            17,
+            31,
+            74,
+            127,
+            128,
+            157
+          ],
+          "unpadded": 2.6645352591003757e-15
+        },
+        "schedule": "054e21350775ad3b6084a03a76cfbee2a9130043a2c06d688537410afb529aba",
+        "sha256": "f7789a6f7ed86373a50d30ab9f567f4a99069a024b2fccaa17e95bc34f1392f6",
+        "steps": 200
+      },
+      "shuffled-full": {
+        "bytes": 698176,
+        "checks": [
+          {
+            "cosine": 0.9999999999999143,
+            "cpu": 3.6170005798339844,
+            "gpu": 3.6170003414154053
+          },
+          {
+            "cosine": 0.9999999999999227,
+            "cpu": 3.621809720993042,
+            "gpu": 3.621809959411621
+          },
+          {
+            "cosine": 0.9999999999999303,
+            "cpu": 3.6149137020111084,
+            "gpu": 3.6149139404296875
+          }
+        ],
+        "epochs": [
+          {
+            "max_ticks": 16383,
+            "nll": 2.4389831501405403,
+            "step": 201,
+            "targets_per_direction": 2977847
+          },
+          {
+            "max_ticks": 16383,
+            "nll": 1.9328406993946072,
+            "step": 402,
+            "targets_per_direction": 2977847
+          },
+          {
+            "max_ticks": 16383,
+            "nll": 1.8176404554125607,
+            "step": 603,
+            "targets_per_direction": 2977847
+          },
+          {
+            "max_ticks": 16383,
+            "nll": 1.7704653919440472,
+            "step": 804,
+            "targets_per_direction": 2977847
+          }
+        ],
+        "parameters": 173984,
+        "proof": {
+          "causal": true,
+          "exact_padding": true,
+          "lengths": [
+            1,
+            2,
+            17,
+            31,
+            74,
+            127,
+            128,
+            157
+          ],
+          "unpadded": 9.769962616701378e-15
+        },
+        "schedule": "665f7b2cb2463be28c286cd26dc4477eb175274ea07e29be4eae5f53da196e94",
+        "sha256": "3cbd959e64c98a4af9a4f7dd32e3fa134f864130f9bdb2047755a5976dbacb72",
+        "steps": 804
+      },
+      "shuffled-small": {
+        "bytes": 698176,
+        "checks": [
+          {
+            "cosine": 0.9999999999999296,
+            "cpu": 3.629025459289551,
+            "gpu": 3.6290249824523926
+          },
+          {
+            "cosine": 0.9999999999999238,
+            "cpu": 3.610381603240967,
+            "gpu": 3.6103813648223877
+          },
+          {
+            "cosine": 0.9999999999999232,
+            "cpu": 3.563990831375122,
+            "gpu": 3.563990592956543
+          }
+        ],
+        "epochs": [
+          {
+            "max_ticks": 16380,
+            "nll": 2.8357006277101884,
+            "step": 50,
+            "targets_per_direction": 730234
+          },
+          {
+            "max_ticks": 16380,
+            "nll": 2.38947336600608,
+            "step": 100,
+            "targets_per_direction": 730234
+          },
+          {
+            "max_ticks": 16380,
+            "nll": 2.252075561015271,
+            "step": 150,
+            "targets_per_direction": 730234
+          },
+          {
+            "max_ticks": 16380,
+            "nll": 2.186881783805115,
+            "step": 200,
+            "targets_per_direction": 730234
+          }
+        ],
+        "parameters": 173984,
+        "proof": {
+          "causal": true,
+          "exact_padding": true,
+          "lengths": [
+            1,
+            2,
+            17,
+            31,
+            74,
+            127,
+            128,
+            157
+          ],
+          "unpadded": 2.6645352591003757e-15
+        },
+        "schedule": "054e21350775ad3b6084a03a76cfbee2a9130043a2c06d688537410afb529aba",
+        "sha256": "b5c53ce5e85ade1d7d1599702da0581089328d7a2ef4521c59f25537eb2363f4",
+        "steps": 200
+      }
+    },
+    "freeze": "6343d72c988ed8e60b86e13b49df1f39526b669f6a2f1ced28754863c4b777f6",
+    "gpu_peak": 305703936,
+    "initial": "ff679af3eb21d772aa0f04d9b1a4beed9403b36eae8ee174568b01ca424faf7c",
+    "method": "W11 separate internal CC BY-SA 4.0 text scores. Only train on context-order/fit.bin, no audio,\nno actual recognition paths, audience profiles, reference labels or check details. No sampling. Same\ncausal model trained once on true word order and once on the precommitted permutation per sentence.\nMatch initial tensors, batches, exposure in both directions and optimization for each data volume.\nTarget is every letter and delimiter and final end marker. Each example and its string reversal share\none step. Begin label 1 for forward, 3 for reversed; add the same begin embedding at every position.\nZero padding is only on the right, never part of a target. Six 96-channel residual layers: layer norm,\nSiLU, left padded 3-tap convolution dilated by 1,2,4,8,16,32, residual scale one half; final layer\nnorm and untied 32-way affine. Every condition has 127 input positions of causal context. No dropout.\n\nUse first 2048 and all 8192 accepted pairs. Four epochs F32 AdamW peak .0015 warmup .08 linear then\nlinear decay, weight decay .01, global gradient clip 1, seed 20261221. At most 48 pairs and 16384\npadded steps per direction; stable length order and Python random.Random(seed) shuffle batches in place\neach epoch. Three actual raw derivatives per fit vs CPU with nine extra positions, cosine >=.9999,\nloss difference <=max(.0001,.001*CPU). Verify padding isolation, no future input, exact permutations,\nidentical initialization, final checkpoint every fit no selection. Preserve original full vocabulary.\n\nRead out fixed scores only after locking and verifying all four models. Average forward/reverse F64\nlog likelihoods of each entire candidate including end labels. No length normalization. Use original\nwave-letters letter encodings, exactly the prior 15152 synthetic and 5980 developer full sequences. No\noutput except alternative rankings: ordered minus permuted as the contextual log odds. Only the full\ncontrast is primary. Independently validate causal computation by unpadded direct tap sums, separate\nnormalization and input reversal (absolute sequence delta <1e-6 including long outputs). All previous\nsupply and scoring requirements stand. Check both volumes and >=90% text-pair discrimination on each\nheld source by strict positive contrast difference. No choices informed by labels, seed or time.\n",
+    "order": [
+      "ordered-small",
+      "shuffled-small",
+      "ordered-full",
+      "shuffled-full"
+    ],
+    "proof": {
+      "causal": true,
+      "exact_padding": true,
+      "lengths": [
+        1,
+        2,
+        17,
+        31,
+        74,
+        127,
+        128,
+        157
+      ],
+      "unpadded": 1.1102230246251565e-15
+    },
+    "seed": 20261221,
+    "settings": {
+      "clip": 1.0,
+      "decay": 0.01,
+      "dilation": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "epochs": 4,
+      "peak": 0.0015,
+      "rows": 48,
+      "ticks": 16384,
+      "vocab": 32,
+      "warmup": 0.08,
+      "width": 96
+    },
+    "torch": "2.11.0+cu130",
+    "verified": true
+  },
+  "audit": {
+    "checks": 12,
+    "counts": {
+      "matched_authored": 2048,
+      "matched_conversation": 6144,
+      "rows": 9216,
+      "targets": 3321484,
+      "updates": 2008,
+      "words": 641893
+    },
+    "fit": "5eeccc8f177253d87994f7c5cbc1be675ad6bed2ff5a922a9ec36310d00cd3ea",
+    "max_loss_error": 4.76837158203125e-07,
+    "method": "Pure Python replay of character exposure and all actual optimizer schedules, no model load or audio.\nIndependent length buckets, byte-derived steps, exact ordered and permuted pairs, earlier contribution\nand absence of shared strings. Also check every retained training and model file digest.\n",
+    "min_cosine": 0.9999999999999143,
+    "notice": "e380afdb4df27aa982cb2585437337739ef6e9afc532067264d87db3d0a3b44a",
+    "schedules": {
+      "full": {
+        "peak": 16383,
+        "rows": 8192,
+        "sha256": "665f7b2cb2463be28c286cd26dc4477eb175274ea07e29be4eae5f53da196e94",
+        "steps": 804,
+        "targets": 2977847
+      },
+      "small": {
+        "peak": 16380,
+        "rows": 2048,
+        "sha256": "054e21350775ad3b6084a03a76cfbee2a9130043a2c06d688537410afb529aba",
+        "steps": 200,
+        "targets": 730234
+      }
+    },
+    "script": "54646a3015afe91f28df13a9e5adf493014756f197220dc2bb2edac22233a1b0"
+  },
+  "inference": {
+    "fit": "5eeccc8f177253d87994f7c5cbc1be675ad6bed2ff5a922a9ec36310d00cd3ea",
+    "gpu_peak": 219502080,
+    "protocol": "Lock four checkpoint hashes before touching any controls. Score the same 512+512 pairs of written\ntexts, then all complete synthetic and developer candidate letter strings in fixed earlier order. Share\nonly identical complete sequences within an utterance. Both directions, float64, including end, mean of\ntwo log sums. Compare explicit CPU tap sums against CUDA for nine evenly spread unique strings per role\nand each longest and shortest, every model. Hash all numeric arrays. Never access a reference, voice,\nprompt, user data or lexical evaluation code. No waveform or free synthesis.\n",
+    "roles": {
+      "dev": {
+        "batches": 194,
+        "directions": 2,
+        "identity": "91a37df49240d1410eab67234a2b2e393edf85f05b68e7022675bb9231615feb",
+        "input": "f3793157a1c9061eeefd2636cd0a43aa3e87a5c8af9b565718f3a9deb7f6e30b",
+        "output": "2578066d7325d4e3957112bb14c7d6096403c845feb6496e425e30af25094e47",
+        "proof": {
+          "comparisons": 88,
+          "peak": 4.547473508864641e-13
+        },
+        "sequences": 5980,
+        "unique": 3938,
+        "units": 4670134
+      },
+      "dialogue": {
+        "batches": 24,
+        "directions": 2,
+        "identity": "047c9e445b75ab4a61568d78a3c60f3807acf6948f00e6c9cfd24a492fb670dd",
+        "input": "c38fcd6e9f3fefb90c6f52ac46cbc1eafba6ef795fc8d6544e05efd02887e620",
+        "output": "000fbbd0a0597cd6f47da37a451d809454af80ca66fc5facd4f9a334db894f03",
+        "proof": {
+          "comparisons": 88,
+          "peak": 2.2737367544323206e-13
+        },
+        "sequences": 1024,
+        "unique": 1024,
+        "units": 376878
+      },
+      "script": {
+        "batches": 27,
+        "directions": 2,
+        "identity": "7b30adba36b96eadc941e9dd2920ad34b30b5ccd223623620b3653225eb5b37a",
+        "input": "b60a534064ec17e5c933550246e32f76124914a39ae83dd0f50b28ad21f15e58",
+        "output": "7b30d2c23229d369622e64cc5321f3d12aad0406296051c8fd4c7c3015cf403a",
+        "proof": {
+          "comparisons": 88,
+          "peak": 4.547473508864641e-13
+        },
+        "sequences": 1024,
+        "unique": 1024,
+        "units": 308348
+      },
+      "synthetic": {
+        "batches": 270,
+        "directions": 2,
+        "identity": "64a6fc61cacc2b6f54778cfd223dab4b24ef4702747a8bd759fe8736e7175474",
+        "input": "0f4724dfe2feb21a4cd62cae310654eaa5d43be880ce549a936810ceee6e5c26",
+        "output": "cba380041b5c9aa04dad96ad2ec50dd5e8550ee0167b8043587b9d70b7af6828",
+        "proof": {
+          "comparisons": 88,
+          "peak": 2.2737367544323206e-13
+        },
+        "sequences": 15152,
+        "unique": 12909,
+        "units": 3543461
+      }
+    },
+    "script": "e22d4a0a04eef6243dc231b1a096ba7a2f56a9e106185432fdda64ab1a1d5b0e",
+    "weights": {
+      "ordered-full": "ab2eb68f7a6a31854a6fc94eccb6f86f8fdf500a7b8db523a361447513024e8b",
+      "ordered-small": "f7789a6f7ed86373a50d30ab9f567f4a99069a024b2fccaa17e95bc34f1392f6",
+      "shuffled-full": "3cbd959e64c98a4af9a4f7dd32e3fa134f864130f9bdb2047755a5976dbacb72",
+      "shuffled-small": "b5c53ce5e85ade1d7d1599702da0581089328d7a2ef4521c59f25537eb2363f4"
+    }
+  },
+  "ranked": {
+    "application": "3942ddfd6467c4ef3890bc9527434cb64947979c9398b80a311a17d0bd1e730b",
+    "arms": [
+      "original",
+      "margin",
+      "ordered-small",
+      "shuffled-small",
+      "contrast-small",
+      "ordered-full",
+      "shuffled-full",
+      "contrast-full"
+    ],
+    "inference": "7b926461d719d8ee5cea245d28d6637e85c2036b41852e27672ffcf1d30c86a1",
+    "method": "Input is a locked set of numeric log masses and prior raw BPE alternatives only. No human or\nsynthetic reference text or scoring metric is read here. Resolve every regional choice independently\nin original context. Equal scores retain the original or the first menu candidate. Reverse construction\nmust yield the same tokens, and direct forward and backward contributions the same choices.\n",
+    "script": "f347e1bb6886a919033e4b2a671e8a04878b6d853082c9aa52708a41a195de95",
+    "sets": {
+      "dev": {
+        "counts": {
+          "clips": 91,
+          "contrast-full_recordings": 8,
+          "contrast-full_regions": 10,
+          "contrast-small_recordings": 5,
+          "contrast-small_regions": 6,
+          "margin_recordings": 4,
+          "margin_regions": 5,
+          "ordered-full_recordings": 28,
+          "ordered-full_regions": 35,
+          "ordered-small_recordings": 28,
+          "ordered-small_regions": 35,
+          "original_recordings": 0,
+          "outputs": 728,
+          "regions": 1773,
+          "sequences": 5980,
+          "shuffled-full_recordings": 26,
+          "shuffled-full_regions": 32,
+          "shuffled-small_recordings": 30,
+          "shuffled-small_regions": 37,
+          "verified": 12411
+        },
+        "output": "34c38c4aa69103e9a8d0d7377d16b7aa65f69a835fa8964b618974e5819bcc40"
+      },
+      "synthetic": {
+        "counts": {
+          "clips": 882,
+          "contrast-full_recordings": 40,
+          "contrast-full_regions": 47,
+          "contrast-small_recordings": 31,
+          "contrast-small_regions": 35,
+          "margin_recordings": 26,
+          "margin_regions": 29,
+          "ordered-full_recordings": 125,
+          "ordered-full_regions": 145,
+          "ordered-small_recordings": 142,
+          "ordered-small_regions": 164,
+          "original_recordings": 0,
+          "outputs": 7056,
+          "regions": 3029,
+          "sequences": 15152,
+          "shuffled-full_recordings": 119,
+          "shuffled-full_regions": 141,
+          "shuffled-small_recordings": 137,
+          "shuffled-small_regions": 158,
+          "verified": 21203
+        },
+        "output": "aa99dc4f780e73ad04c88a514ea1c58ef2e60be5bdf65fc99c0f456232993090"
+      }
+    },
+    "text": {
+      "dialogue": {
+        "full": {
+          "correct": 512,
+          "mean_contrast": 31.867675300730603,
+          "median_contrast": 30.752047248045784,
+          "ordered": 512,
+          "pairs": 512,
+          "shuffled": 327,
+          "tie": 0
+        },
+        "small": {
+          "correct": 504,
+          "mean_contrast": 9.429113686383587,
+          "median_contrast": 8.66043829282529,
+          "ordered": 492,
+          "pairs": 512,
+          "shuffled": 316,
+          "tie": 0
+        }
+      },
+      "script": {
+        "full": {
+          "correct": 503,
+          "mean_contrast": 19.934311612712605,
+          "median_contrast": 13.505121839562676,
+          "ordered": 503,
+          "pairs": 512,
+          "shuffled": 308,
+          "tie": 0
+        },
+        "small": {
+          "correct": 471,
+          "mean_contrast": 4.550974225323629,
+          "median_contrast": 3.5674578173323965,
+          "ordered": 395,
+          "pairs": 512,
+          "shuffled": 233,
+          "tie": 0
+        }
+      }
+    }
+  },
+  "report": {
+    "advance": false,
+    "bounds": {
+      "at_352": 394,
+      "complete": 54,
+      "floor": 338,
+      "union": 394,
+      "whole": 394,
+      "words": 11072
+    },
+    "checks": {
+      "beats_controls": true,
+      "dialogue_full": true,
+      "dialogue_small": true,
+      "fixed": false,
+      "held": false,
+      "script_full": true,
+      "script_small": true,
+      "synthetic_full": false,
+      "synthetic_small": false
+    },
+    "developer": {
+      "arms": [
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "original",
+          "recovered": 393
+        },
+        {
+          "errors": 351,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "margin",
+          "recovered": 393
+        },
+        {
+          "errors": 364,
+          "fold_deltas": [
+            0,
+            0,
+            -4
+          ],
+          "params": "ordered-small",
+          "recovered": 389
+        },
+        {
+          "errors": 365,
+          "fold_deltas": [
+            0,
+            -1,
+            -4
+          ],
+          "params": "shuffled-small",
+          "recovered": 388
+        },
+        {
+          "errors": 350,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "contrast-small",
+          "recovered": 393
+        },
+        {
+          "errors": 358,
+          "fold_deltas": [
+            0,
+            -1,
+            -3
+          ],
+          "params": "ordered-full",
+          "recovered": 389
+        },
+        {
+          "errors": 360,
+          "fold_deltas": [
+            0,
+            -1,
+            -4
+          ],
+          "params": "shuffled-full",
+          "recovered": 388
+        },
+        {
+          "errors": 353,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "contrast-full",
+          "recovered": 393
+        }
+      ],
+      "paired": [
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 351,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.17,
+          "recovered": 393
+        },
+        {
+          "complete": 52,
+          "errors": 364,
+          "gains": 1,
+          "losses": 5,
+          "net_by_fold": [
+            0,
+            0,
+            -4
+          ],
+          "paired_errors_ci95": [
+            2.0,
+            34.0
+          ],
+          "paired_recovered_ci95": [
+            -10.0,
+            1.0
+          ],
+          "passed": false,
+          "percent": 3.29,
+          "recovered": 389
+        },
+        {
+          "complete": 52,
+          "errors": 365,
+          "gains": 1,
+          "losses": 6,
+          "net_by_fold": [
+            0,
+            -1,
+            -4
+          ],
+          "paired_errors_ci95": [
+            3.0,
+            35.0
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.3,
+          "recovered": 388
+        },
+        {
+          "complete": 54,
+          "errors": 350,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            -2.0,
+            6.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.16,
+          "recovered": 393
+        },
+        {
+          "complete": 52,
+          "errors": 358,
+          "gains": 1,
+          "losses": 5,
+          "net_by_fold": [
+            0,
+            -1,
+            -3
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            25.0
+          ],
+          "paired_recovered_ci95": [
+            -10.0,
+            1.0
+          ],
+          "passed": false,
+          "percent": 3.23,
+          "recovered": 389
+        },
+        {
+          "complete": 52,
+          "errors": 360,
+          "gains": 1,
+          "losses": 6,
+          "net_by_fold": [
+            0,
+            -1,
+            -4
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            29.0
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.25,
+          "recovered": 388
+        },
+        {
+          "complete": 54,
+          "errors": 353,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            1.0,
+            10.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.19,
+          "recovered": 393
+        }
+      ],
+      "rotation": {
+        "complete": 54,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "selected": [
+        0,
+        0,
+        0
+      ]
+    },
+    "holdout": [
+      "original",
+      "original",
+      "original"
+    ],
+    "method": "After all rankings lock: same 882 synthetic checks and 91 open developer originals. Fixed 10000\npaired draws by voice (20261221) or speaker (95202). Reconstruct held choices on other speaker groups,\nword edits and value gains including whole-recording ceilings. No search or transfer to a separate test.\n",
+    "ranked": "0ccc82e40ff5f19595d8a9443bebb4041f2eff1dfe264f8ede1d744e4c5ac977",
+    "script": "3e33aecd9cbc2c14dbe694176dd3a48e75cddc877f42430d28f273f39fdac7fa",
+    "synthetic": {
+      "contrast-full": {
+        "complete": 462,
+        "cost": 2620,
+        "entities": 1537,
+        "missed_values": 461,
+        "paired95_change": [
+          [
+            -27.0,
+            -1.0
+          ],
+          [
+            -3.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1237
+      },
+      "contrast-small": {
+        "complete": 463,
+        "cost": 2612,
+        "entities": 1537,
+        "missed_values": 460,
+        "paired95_change": [
+          [
+            -32.0,
+            -6.0
+          ],
+          [
+            -5.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1232
+      },
+      "margin": {
+        "complete": 462,
+        "cost": 2619,
+        "entities": 1537,
+        "missed_values": 461,
+        "paired95_change": [
+          [
+            -27.0,
+            -3.0
+          ],
+          [
+            -3.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1236
+      },
+      "ordered-full": {
+        "complete": 452,
+        "cost": 2665,
+        "entities": 1537,
+        "missed_values": 470,
+        "paired95_change": [
+          [
+            -15.0,
+            24.0
+          ],
+          [
+            -1.0,
+            17.0
+          ],
+          [
+            -18.0,
+            -3.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1255
+      },
+      "ordered-small": {
+        "complete": 451,
+        "cost": 2684,
+        "entities": 1537,
+        "missed_values": 474,
+        "paired95_change": [
+          [
+            -8.0,
+            32.0
+          ],
+          [
+            3.0,
+            21.0
+          ],
+          [
+            -19.0,
+            -3.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1262
+      },
+      "original": {
+        "complete": 462,
+        "cost": 2636,
+        "entities": 1537,
+        "missed_values": 462,
+        "paired95_change": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1250
+      },
+      "shuffled-full": {
+        "complete": 454,
+        "cost": 2663,
+        "entities": 1537,
+        "missed_values": 469,
+        "paired95_change": [
+          [
+            -11.0,
+            23.0
+          ],
+          [
+            -1.0,
+            14.0
+          ],
+          [
+            -14.0,
+            -2.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1256
+      },
+      "shuffled-small": {
+        "complete": 452,
+        "cost": 2678,
+        "entities": 1537,
+        "missed_values": 473,
+        "paired95_change": [
+          [
+            -10.0,
+            28.0
+          ],
+          [
+            3.0,
+            20.0
+          ],
+          [
+            -18.0,
+            -3.0
+          ]
+        ],
+        "reference_words": 32091,
+        "word_errors": 1259
+      }
+    },
+    "training_costs": [
+      [
+        303,
+        305,
+        329,
+        334,
+        303,
+        324,
+        329,
+        305
+      ],
+      [
+        306,
+        308,
+        332,
+        331,
+        308,
+        324,
+        329,
+        310
+      ],
+      [
+        369,
+        371,
+        373,
+        377,
+        371,
+        374,
+        374,
+        373
+      ]
+    ]
+  },
+  "files": {
+    "report": "a08e7dc7b853798f8211d8192c07346fc6eda0894686a30ba30b962cf62e8f77",
+    "ranked": "0ccc82e40ff5f19595d8a9443bebb4041f2eff1dfe264f8ede1d744e4c5ac977",
+    "inference": "7b926461d719d8ee5cea245d28d6637e85c2036b41852e27672ffcf1d30c86a1",
+    "audit": "5e2509e0ea49705fb1141e4c3f4bbe8ca29602420c4a83b8a1b4cda1a99bd2f6",
+    "fit": "5eeccc8f177253d87994f7c5cbc1be675ad6bed2ff5a922a9ec36310d00cd3ea"
+  },
+  "earlier": "996428a714bea3d46470b3203d94a2932385bb70cd94005abf509579c16b457d",
+  "scope": "A new text-only comparison after the failed script-only supply gate. Trained on previously admitted transcript material from the training episodes and generated scripts. Synthetic checks use separate voices and an existing guard. The transcript split is by episode, not speaker. No label input in ranking. Compact weights and text remain private under CC BY-SA 4.0. No waveform changes, generation, recognition on general, technical test or held confirmation, timing or qualification.",
+  "decision": "Reject. Both training sizes separated actual from permuted text on both held sources at more than 90%, without preserving more developer values. The large contrast gained no values, missed the synthetic criterion and added five developer word edits. Even the whole-output union of all eight arms reached only 394. All speaker rotations chose the original."
+}

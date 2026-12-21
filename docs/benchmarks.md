@@ -7270,3 +7270,31 @@ Even choosing any compatible subset of the changes with
 the answers could recover at most 396 values. Removing the
 uniform check raised the limit to 398, below the 399 required
 for this teacher comparison.
+
+## AgentBench W11: learning word order from software conversations — 2026-12-21
+
+**The models recognized shuffled text but did not recover
+more developer values.** A separate [mixed comparison](../benchmarks/results/20261221-agentbench-w11-letter-order.json)
+kept the [original minimums and exclusions](#agentbench-w11-matched-word-order-in-authored-instructions--2026-12-21).
+It paired 2,048 authored instructions and 6,144 passages from
+[Changelog Media LLC and contributors](https://github.com/thechangelog/transcripts/tree/44a0e16c5919d332e05de481919fbfca90a2c90b)
+with permutations of their words. The passages came from
+1,328 training episodes. Keep the text and model files with
+the attribution and [CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
+
+At each size, one letter model learned the original order and
+one learned the shuffled order. Their score difference favored
+the original on 503 of 512 separate scripts and all 512 passages
+from 295 other episodes at full size. The two files totaled
+1,396,352 bytes. Neither model could propose new words.
+
+| How earlier acoustic alternatives were scored | Synthetic misses of 1,537 | Developer edits of 11,072 | Values of 440 |
+|---|---:|---:|---:|
+| Original search | 462 | 348 | 393 |
+| Earlier margins alone | 461 | 351 | 393 |
+| Score difference after 2,048 pairs | 460 | 350 | 393 |
+| Score difference after 8,192 pairs | 461 | 353 | 393 |
+
+Neither size reduced synthetic misses by 5%. All three speaker
+selections kept the original. The eight sets of complete readings
+together contained only 394 correct values.
