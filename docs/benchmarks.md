@@ -4279,3 +4279,21 @@ With the acoustic word-count check, all three held groups selected
 the fixed per-token mixture instead. General macro U-WER fell from
 5.3964% to 5.3920% without new multiword deletion spans. The gain
 missed the required 0.10 percentage points.
+
+## AgentBench W11: protecting spoken quantities — 2026-12-21
+
+**One correct command still became impossible to parse.** Its
+normalized words did not change. The [quantity check](../benchmarks/results/20261221-agentbench-w11-quantities.json)
+kept the original reading when the proposed one changed a number
+or an attached operator, separator or unit. Only the scorer used
+the [Timers and Such](https://doi.org/10.5281/zenodo.4623772) command grammar.
+
+On 2,151 commands, the check preserved 1,564 of 1,565 correct
+interpretations and added 14. It introduced no new wrong interpretation.
+The net gain of 13 fell short of 25, and complete normalized commands
+fell from 1,397 to 1,390. Checking the adjacent words too did not
+prevent the loss. Protecting only the numbers lost three correct parses.
+
+General macro U-WER was 5.4433% with the fixed rule and 5.4457%
+with selection on other clusters. Neither added a multiword deletion
+span. The general improvement did not offset the command failures.

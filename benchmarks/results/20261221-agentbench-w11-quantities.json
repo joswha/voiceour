@@ -1,0 +1,2310 @@
+{
+  "decisions": {
+    "protocol": "W11 spoken quantities, open research. Only choose between intact native Q8 greedy and the frozen\npaired adjacent-omission choice. No acoustic reruns, reference access, domain hints, command grammar,\nintent matching or repairs. Use the same rule for all seven sources. Compare ordered spoken number tokens,\nconnected quantity spans (primary), and those spans with one left and one right neighbor. Detect explicit\noperators, units, separators, repeats, ordinals and fractions without computing the value. Preserve raw\nnumber order, grouping, decimal punctuation and multiplicity. Distinguish units even in unknown domains\nwith the neighbor control. A decision needs only two candidate strings. Seal all predictions before\nloading any reference or measuring meaning. No tuning on downstream controls or claimed blind evidence.\nRequire at least 25 additional correct command interpretations over greedy, no lost correct parse,\nno incorrect new interpretation (including a changed wrong interpretation), non-decreasing number of\ncomplete normalized commands and no new spans. Keep the prior complete developer, polarity, unsupported\nterm, accent, spelling and silence requirements. Fixed primary and general cluster-held selection must\nboth improve natural macro U-WER by at least .10 points versus native and add no deletion spans. Choose\namong native and the three vetoes on other general clusters only. Never select on command outcomes.\n",
+    "script": "4716c97c6b3136623fb2a47cc01edb178e50223ee2afe4575d700f0590411c7c",
+    "renderer": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+    "parent": "33bb6b1fffa81bf62d56c08dc441cd9b4763deb2f2e010db9063bda686f206f7",
+    "proof": {
+      "directed_pairs_by_accepting_rules": {
+        "0": 388,
+        "1": 166,
+        "2": 10,
+        "3": 16
+      },
+      "identity_cases": 580
+    },
+    "arms": [
+      "greedy",
+      "paired",
+      "numbers",
+      "spans",
+      "neighbors"
+    ],
+    "files": {
+      "general": {
+        "input": "d1083f034dd1ef383db4c221971c7cb5d3a00a858de7bd25d8b2026d1be246db",
+        "output": "717f9cd8991c708fa54534076e8f9319dcee4c192a15480dfbd2f751be5a2b42",
+        "changed": {
+          "rows": 1880,
+          "greedy": 0,
+          "paired": 462,
+          "numbers": 459,
+          "spans": 454,
+          "neighbors": 440
+        }
+      },
+      "accents": {
+        "input": "db3d0c5f06354f0a7f52953edc81d4fc08dd27735bc699bc8227c9c7ec9aca0b",
+        "output": "73d7614c921629bd3817d0038487068fd0ba4b5c6aa2d27e6e68df0390355265",
+        "changed": {
+          "rows": 544,
+          "greedy": 0,
+          "paired": 91,
+          "numbers": 91,
+          "spans": 91,
+          "neighbors": 87
+        }
+      },
+      "noise": {
+        "input": "9903c01a9f44b8ff9437738bdaa70acb8a935f12c507f17d1f570d1a452bc9ea",
+        "output": "4f8b21312fbcc001ed1f2da68098dd0166252db2fb2b81a6bdd6655bd1ba3f2c",
+        "changed": {
+          "rows": 24,
+          "greedy": 0,
+          "paired": 0,
+          "numbers": 0,
+          "spans": 0,
+          "neighbors": 0
+        }
+      },
+      "timers": {
+        "input": "24e31d03af3c95dc7bd8fa818dd308acd99ce4beb043b99a18ca6412b4035ee4",
+        "output": "90f49a8ae4c034249602782948613950120a0f5d1382eeb1bdaf0764dc2f5cb1",
+        "changed": {
+          "rows": 2151,
+          "greedy": 0,
+          "paired": 196,
+          "numbers": 126,
+          "spans": 70,
+          "neighbors": 46
+        }
+      },
+      "paired": {
+        "input": "c4f1405fe971e82e9987424c56211d7354aaff5476e5ebd68ff93dca32dd4a4d",
+        "output": "7fd29c2d82e50d1ad91951a13e3d867022b802c8afc2a8e63c0d129f0299c55e",
+        "changed": {
+          "rows": 138,
+          "greedy": 0,
+          "paired": 64,
+          "numbers": 63,
+          "spans": 35,
+          "neighbors": 27
+        }
+      },
+      "coding": {
+        "input": "5d78cdc10d4727b49fb1e6b88fd00f6e05a579e5deffff7c12e23d5216aa9e9b",
+        "output": "b0386f03214e1a2d1df11c5ba9df6e9061221d8711a88e874627aa0b15a321ab",
+        "changed": {
+          "rows": 160,
+          "greedy": 0,
+          "paired": 27,
+          "numbers": 27,
+          "spans": 25,
+          "neighbors": 23
+        }
+      },
+      "stream": {
+        "input": "a3030cbf7fedf217e35ad3ff84bc7ec9b2115bd44e4fb77ede97e8843b5b1c1f",
+        "output": "25fed798788f85f3d691169eca7fc0a8cf40da876baed49d1e81ca288402e3f0",
+        "changed": {
+          "rows": 116,
+          "greedy": 0,
+          "paired": 32,
+          "numbers": 31,
+          "spans": 30,
+          "neighbors": 29
+        }
+      }
+    }
+  },
+  "receipt": "ab36b053f847cc0bedcc4cddb25419a5f1754f59887270acc64f276fe14bfb57",
+  "score": "97f5d807d766e529ecfa19a3ab595f4863821e65d83f84836613cfc57ffe163d",
+  "measurements": {
+    "tail_controls": "1e8446b7106bfc10d92d1ac0c7905cb7a6035c79cb0685eaeaec85084ad9b756",
+    "numeric": "85c694b2a0c726b6ce58ceb3803f003894a0836f4a80d3c2559cc3bc3d57b4f4",
+    "isolated": "c054993d7ea738a4afa10b7444a85bc2d3334a02b1213c59aead54db4230df9f",
+    "public_probe": "d6aa3c3563a5a8cc3873eb6dcba67fcf08c6f4716d205a12955778ec193da309",
+    "ctc_tail": "3c1f1a0ae536f23b93316293b60ff2dc62b4702e60c0dbc7fbf41af3b23bd5aa",
+    "general_errors": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+    "open_score": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7"
+  },
+  "general": {
+    "arms": {
+      "greedy": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0,
+        "hazards": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "lost_perfect": 0,
+        "new_perfect": 0,
+        "passed": false
+      },
+      "paired": {
+        "macro": 5.4268623186645994,
+        "corpus": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.288240495137047,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": -0.12691211058122231,
+        "hazards": 0,
+        "interval": [
+          -0.2,
+          -0.05
+        ],
+        "changed": 462,
+        "improved": 46,
+        "worse": 22,
+        "lost_perfect": 12,
+        "new_perfect": 26,
+        "passed": true
+      },
+      "numbers": {
+        "macro": 5.442433284936634,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.288240495137047,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.928587469121941
+        },
+        "delta": -0.11134114430918807,
+        "hazards": 0,
+        "interval": [
+          -0.18,
+          -0.04
+        ],
+        "changed": 459,
+        "improved": 43,
+        "worse": 22,
+        "lost_perfect": 12,
+        "new_perfect": 25,
+        "passed": true
+      },
+      "spans": {
+        "macro": 5.443250999061807,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.928587469121941
+        },
+        "delta": -0.11052343018401453,
+        "hazards": 0,
+        "interval": [
+          -0.18,
+          -0.04
+        ],
+        "changed": 454,
+        "improved": 42,
+        "worse": 21,
+        "lost_perfect": 12,
+        "new_perfect": 25,
+        "passed": true
+      },
+      "neighbors": {
+        "macro": 5.445868457509655,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.266136162687887,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.8919644701507954,
+          "voxpopuli": 5.928587469121941
+        },
+        "delta": -0.1079059717361674,
+        "hazards": 0,
+        "interval": [
+          -0.18,
+          -0.04
+        ],
+        "changed": 440,
+        "improved": 41,
+        "worse": 21,
+        "lost_perfect": 12,
+        "new_perfect": 25,
+        "passed": true
+      }
+    },
+    "selected": [
+      "numbers",
+      "spans",
+      "numbers"
+    ],
+    "held": {
+      "macro": 5.445707036000603,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.652474720596062,
+        "earnings22": 8.898055391868002,
+        "fleurs": 4.288240495137047,
+        "gigaspeech": 10.27090694935218,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.5194401244167963,
+        "spgispeech": 2.8919644701507954,
+        "voxpopuli": 5.928587469121941
+      },
+      "delta": -0.10806739324521897,
+      "hazards": 0,
+      "interval": [
+        -0.18,
+        -0.03
+      ],
+      "changed": 456,
+      "improved": 42,
+      "worse": 22,
+      "lost_perfect": 12,
+      "new_perfect": 25,
+      "passed": true
+    }
+  },
+  "accents": {
+    "greedy": {
+      "changed": 0,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 774,
+      "perfect": 284,
+      "deletions": 0,
+      "paired95": [
+        0.0,
+        0.0
+      ]
+    },
+    "paired": {
+      "changed": 91,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 769,
+      "perfect": 285,
+      "deletions": 0,
+      "paired95": [
+        -15.0,
+        5.0
+      ]
+    },
+    "numbers": {
+      "changed": 91,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 769,
+      "perfect": 285,
+      "deletions": 0,
+      "paired95": [
+        -15.0,
+        5.0
+      ]
+    },
+    "spans": {
+      "changed": 91,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 769,
+      "perfect": 285,
+      "deletions": 0,
+      "paired95": [
+        -15.0,
+        5.0
+      ]
+    },
+    "neighbors": {
+      "changed": 87,
+      "outputs": 543,
+      "new": 0,
+      "words": 5585,
+      "edits": 769,
+      "perfect": 285,
+      "deletions": 0,
+      "paired95": [
+        -15.0,
+        5.0
+      ]
+    }
+  },
+  "noise": {
+    "greedy": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    },
+    "paired": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    },
+    "numbers": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    },
+    "spans": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    },
+    "neighbors": {
+      "changed": 0,
+      "outputs": 1,
+      "new": 0
+    }
+  },
+  "timers": {
+    "counts": {
+      "all": {
+        "greedy": {
+          "clips": 2151,
+          "words": 13456,
+          "errors": 1345,
+          "complete": 1397,
+          "slots": 1565,
+          "unparsed": 565,
+          "wrong": 21,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 2151,
+          "words": 13456,
+          "errors": 1248,
+          "complete": 1432,
+          "slots": 1646,
+          "unparsed": 482,
+          "wrong": 23,
+          "spans": 0,
+          "changed": 196,
+          "lost_slots": 3,
+          "gained_slots": 84,
+          "lost_complete": 18,
+          "gained_complete": 53
+        },
+        "numbers": {
+          "clips": 2151,
+          "words": 13456,
+          "errors": 1358,
+          "complete": 1385,
+          "slots": 1598,
+          "unparsed": 531,
+          "wrong": 22,
+          "spans": 0,
+          "changed": 126,
+          "lost_slots": 3,
+          "gained_slots": 36,
+          "lost_complete": 17,
+          "gained_complete": 5
+        },
+        "spans": {
+          "clips": 2151,
+          "words": 13456,
+          "errors": 1351,
+          "complete": 1390,
+          "slots": 1578,
+          "unparsed": 552,
+          "wrong": 21,
+          "spans": 0,
+          "changed": 70,
+          "lost_slots": 1,
+          "gained_slots": 14,
+          "lost_complete": 10,
+          "gained_complete": 3
+        },
+        "neighbors": {
+          "clips": 2151,
+          "words": 13456,
+          "errors": 1351,
+          "complete": 1389,
+          "slots": 1577,
+          "unparsed": 553,
+          "wrong": 21,
+          "spans": 0,
+          "changed": 46,
+          "lost_slots": 1,
+          "gained_slots": 13,
+          "lost_complete": 10,
+          "gained_complete": 2
+        }
+      },
+      "SetTimer": {
+        "greedy": {
+          "clips": 717,
+          "words": 5002,
+          "errors": 240,
+          "complete": 532,
+          "slots": 631,
+          "unparsed": 84,
+          "wrong": 2,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 717,
+          "words": 5002,
+          "errors": 240,
+          "complete": 526,
+          "slots": 643,
+          "unparsed": 72,
+          "wrong": 2,
+          "spans": 0,
+          "changed": 41,
+          "lost_slots": 0,
+          "gained_slots": 12,
+          "lost_complete": 10,
+          "gained_complete": 4
+        },
+        "numbers": {
+          "clips": 717,
+          "words": 5002,
+          "errors": 250,
+          "complete": 523,
+          "slots": 638,
+          "unparsed": 77,
+          "wrong": 2,
+          "spans": 0,
+          "changed": 36,
+          "lost_slots": 0,
+          "gained_slots": 7,
+          "lost_complete": 10,
+          "gained_complete": 1
+        },
+        "spans": {
+          "clips": 717,
+          "words": 5002,
+          "errors": 250,
+          "complete": 523,
+          "slots": 635,
+          "unparsed": 80,
+          "wrong": 2,
+          "spans": 0,
+          "changed": 16,
+          "lost_slots": 0,
+          "gained_slots": 4,
+          "lost_complete": 10,
+          "gained_complete": 1
+        },
+        "neighbors": {
+          "clips": 717,
+          "words": 5002,
+          "errors": 250,
+          "complete": 523,
+          "slots": 635,
+          "unparsed": 80,
+          "wrong": 2,
+          "spans": 0,
+          "changed": 15,
+          "lost_slots": 0,
+          "gained_slots": 4,
+          "lost_complete": 10,
+          "gained_complete": 1
+        }
+      },
+      "train-real": {
+        "greedy": {
+          "clips": 1640,
+          "words": 10258,
+          "errors": 1013,
+          "complete": 1066,
+          "slots": 1187,
+          "unparsed": 437,
+          "wrong": 16,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 1640,
+          "words": 10258,
+          "errors": 920,
+          "complete": 1101,
+          "slots": 1256,
+          "unparsed": 367,
+          "wrong": 17,
+          "spans": 0,
+          "changed": 149,
+          "lost_slots": 2,
+          "gained_slots": 71,
+          "lost_complete": 11,
+          "gained_complete": 46
+        },
+        "numbers": {
+          "clips": 1640,
+          "words": 10258,
+          "errors": 1022,
+          "complete": 1058,
+          "slots": 1216,
+          "unparsed": 408,
+          "wrong": 16,
+          "spans": 0,
+          "changed": 89,
+          "lost_slots": 2,
+          "gained_slots": 31,
+          "lost_complete": 11,
+          "gained_complete": 3
+        },
+        "spans": {
+          "clips": 1640,
+          "words": 10258,
+          "errors": 1018,
+          "complete": 1061,
+          "slots": 1197,
+          "unparsed": 427,
+          "wrong": 16,
+          "spans": 0,
+          "changed": 47,
+          "lost_slots": 1,
+          "gained_slots": 11,
+          "lost_complete": 6,
+          "gained_complete": 1
+        },
+        "neighbors": {
+          "clips": 1640,
+          "words": 10258,
+          "errors": 1017,
+          "complete": 1061,
+          "slots": 1197,
+          "unparsed": 427,
+          "wrong": 16,
+          "spans": 0,
+          "changed": 35,
+          "lost_slots": 1,
+          "gained_slots": 11,
+          "lost_complete": 6,
+          "gained_complete": 1
+        }
+      },
+      "SetAlarm": {
+        "greedy": {
+          "clips": 354,
+          "words": 2221,
+          "errors": 470,
+          "complete": 133,
+          "slots": 276,
+          "unparsed": 78,
+          "wrong": 0,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 354,
+          "words": 2221,
+          "errors": 473,
+          "complete": 132,
+          "slots": 283,
+          "unparsed": 71,
+          "wrong": 0,
+          "spans": 0,
+          "changed": 16,
+          "lost_slots": 0,
+          "gained_slots": 7,
+          "lost_complete": 2,
+          "gained_complete": 1
+        },
+        "numbers": {
+          "clips": 354,
+          "words": 2221,
+          "errors": 471,
+          "complete": 132,
+          "slots": 280,
+          "unparsed": 74,
+          "wrong": 0,
+          "spans": 0,
+          "changed": 13,
+          "lost_slots": 0,
+          "gained_slots": 4,
+          "lost_complete": 2,
+          "gained_complete": 1
+        },
+        "spans": {
+          "clips": 354,
+          "words": 2221,
+          "errors": 466,
+          "complete": 134,
+          "slots": 277,
+          "unparsed": 77,
+          "wrong": 0,
+          "spans": 0,
+          "changed": 7,
+          "lost_slots": 0,
+          "gained_slots": 1,
+          "lost_complete": 0,
+          "gained_complete": 1
+        },
+        "neighbors": {
+          "clips": 354,
+          "words": 2221,
+          "errors": 466,
+          "complete": 134,
+          "slots": 277,
+          "unparsed": 77,
+          "wrong": 0,
+          "spans": 0,
+          "changed": 7,
+          "lost_slots": 0,
+          "gained_slots": 1,
+          "lost_complete": 0,
+          "gained_complete": 1
+        }
+      },
+      "UnitConversion": {
+        "greedy": {
+          "clips": 722,
+          "words": 4707,
+          "errors": 374,
+          "complete": 478,
+          "slots": 464,
+          "unparsed": 251,
+          "wrong": 7,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 722,
+          "words": 4707,
+          "errors": 339,
+          "complete": 494,
+          "slots": 498,
+          "unparsed": 216,
+          "wrong": 8,
+          "spans": 0,
+          "changed": 79,
+          "lost_slots": 3,
+          "gained_slots": 37,
+          "lost_complete": 5,
+          "gained_complete": 21
+        },
+        "numbers": {
+          "clips": 722,
+          "words": 4707,
+          "errors": 377,
+          "complete": 475,
+          "slots": 477,
+          "unparsed": 237,
+          "wrong": 8,
+          "spans": 0,
+          "changed": 53,
+          "lost_slots": 3,
+          "gained_slots": 16,
+          "lost_complete": 5,
+          "gained_complete": 2
+        },
+        "spans": {
+          "clips": 722,
+          "words": 4707,
+          "errors": 375,
+          "complete": 478,
+          "slots": 468,
+          "unparsed": 247,
+          "wrong": 7,
+          "spans": 0,
+          "changed": 29,
+          "lost_slots": 1,
+          "gained_slots": 5,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "neighbors": {
+          "clips": 722,
+          "words": 4707,
+          "errors": 374,
+          "complete": 478,
+          "slots": 468,
+          "unparsed": 247,
+          "wrong": 7,
+          "spans": 0,
+          "changed": 18,
+          "lost_slots": 1,
+          "gained_slots": 5,
+          "lost_complete": 0,
+          "gained_complete": 0
+        }
+      },
+      "SimpleMath": {
+        "greedy": {
+          "clips": 358,
+          "words": 1526,
+          "errors": 261,
+          "complete": 254,
+          "slots": 194,
+          "unparsed": 152,
+          "wrong": 12,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 358,
+          "words": 1526,
+          "errors": 196,
+          "complete": 280,
+          "slots": 222,
+          "unparsed": 123,
+          "wrong": 13,
+          "spans": 0,
+          "changed": 60,
+          "lost_slots": 0,
+          "gained_slots": 28,
+          "lost_complete": 1,
+          "gained_complete": 27
+        },
+        "numbers": {
+          "clips": 358,
+          "words": 1526,
+          "errors": 260,
+          "complete": 255,
+          "slots": 203,
+          "unparsed": 143,
+          "wrong": 12,
+          "spans": 0,
+          "changed": 24,
+          "lost_slots": 0,
+          "gained_slots": 9,
+          "lost_complete": 0,
+          "gained_complete": 1
+        },
+        "spans": {
+          "clips": 358,
+          "words": 1526,
+          "errors": 260,
+          "complete": 255,
+          "slots": 198,
+          "unparsed": 148,
+          "wrong": 12,
+          "spans": 0,
+          "changed": 18,
+          "lost_slots": 0,
+          "gained_slots": 4,
+          "lost_complete": 0,
+          "gained_complete": 1
+        },
+        "neighbors": {
+          "clips": 358,
+          "words": 1526,
+          "errors": 261,
+          "complete": 254,
+          "slots": 197,
+          "unparsed": 149,
+          "wrong": 12,
+          "spans": 0,
+          "changed": 6,
+          "lost_slots": 0,
+          "gained_slots": 3,
+          "lost_complete": 0,
+          "gained_complete": 0
+        }
+      },
+      "dev-real": {
+        "greedy": {
+          "clips": 271,
+          "words": 1695,
+          "errors": 173,
+          "complete": 172,
+          "slots": 199,
+          "unparsed": 68,
+          "wrong": 4,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 271,
+          "words": 1695,
+          "errors": 176,
+          "complete": 171,
+          "slots": 203,
+          "unparsed": 63,
+          "wrong": 5,
+          "spans": 0,
+          "changed": 26,
+          "lost_slots": 0,
+          "gained_slots": 4,
+          "lost_complete": 3,
+          "gained_complete": 2
+        },
+        "numbers": {
+          "clips": 271,
+          "words": 1695,
+          "errors": 176,
+          "complete": 171,
+          "slots": 201,
+          "unparsed": 65,
+          "wrong": 5,
+          "spans": 0,
+          "changed": 24,
+          "lost_slots": 0,
+          "gained_slots": 2,
+          "lost_complete": 3,
+          "gained_complete": 2
+        },
+        "spans": {
+          "clips": 271,
+          "words": 1695,
+          "errors": 173,
+          "complete": 172,
+          "slots": 200,
+          "unparsed": 67,
+          "wrong": 4,
+          "spans": 0,
+          "changed": 15,
+          "lost_slots": 0,
+          "gained_slots": 1,
+          "lost_complete": 2,
+          "gained_complete": 2
+        },
+        "neighbors": {
+          "clips": 271,
+          "words": 1695,
+          "errors": 174,
+          "complete": 171,
+          "slots": 199,
+          "unparsed": 68,
+          "wrong": 4,
+          "spans": 0,
+          "changed": 7,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 2,
+          "gained_complete": 1
+        }
+      },
+      "test-real": {
+        "greedy": {
+          "clips": 240,
+          "words": 1503,
+          "errors": 159,
+          "complete": 159,
+          "slots": 179,
+          "unparsed": 60,
+          "wrong": 1,
+          "spans": 0,
+          "changed": 0,
+          "lost_slots": 0,
+          "gained_slots": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "paired": {
+          "clips": 240,
+          "words": 1503,
+          "errors": 152,
+          "complete": 160,
+          "slots": 187,
+          "unparsed": 52,
+          "wrong": 1,
+          "spans": 0,
+          "changed": 21,
+          "lost_slots": 1,
+          "gained_slots": 9,
+          "lost_complete": 4,
+          "gained_complete": 5
+        },
+        "numbers": {
+          "clips": 240,
+          "words": 1503,
+          "errors": 160,
+          "complete": 156,
+          "slots": 181,
+          "unparsed": 58,
+          "wrong": 1,
+          "spans": 0,
+          "changed": 13,
+          "lost_slots": 1,
+          "gained_slots": 3,
+          "lost_complete": 3,
+          "gained_complete": 0
+        },
+        "spans": {
+          "clips": 240,
+          "words": 1503,
+          "errors": 160,
+          "complete": 157,
+          "slots": 181,
+          "unparsed": 58,
+          "wrong": 1,
+          "spans": 0,
+          "changed": 8,
+          "lost_slots": 0,
+          "gained_slots": 2,
+          "lost_complete": 2,
+          "gained_complete": 0
+        },
+        "neighbors": {
+          "clips": 240,
+          "words": 1503,
+          "errors": 160,
+          "complete": 157,
+          "slots": 181,
+          "unparsed": 58,
+          "wrong": 1,
+          "spans": 0,
+          "changed": 4,
+          "lost_slots": 0,
+          "gained_slots": 2,
+          "lost_complete": 2,
+          "gained_complete": 0
+        }
+      }
+    },
+    "paired95": {
+      "paired": {
+        "errors": [
+          -132.0,
+          -63.0
+        ],
+        "complete": [
+          18.0,
+          52.0
+        ],
+        "slots": [
+          64.0,
+          99.0
+        ]
+      },
+      "numbers": {
+        "errors": [
+          1.0,
+          25.0
+        ],
+        "complete": [
+          -21.0,
+          -3.0
+        ],
+        "slots": [
+          21.0,
+          45.0
+        ]
+      },
+      "spans": {
+        "errors": [
+          -2.0,
+          14.0
+        ],
+        "complete": [
+          -14.0,
+          -1.0
+        ],
+        "slots": [
+          6.0,
+          21.0
+        ]
+      },
+      "neighbors": {
+        "errors": [
+          -2.0,
+          14.0
+        ],
+        "complete": [
+          -15.0,
+          -2.0
+        ],
+        "slots": [
+          5.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "transitions": {
+    "all": {
+      "greedy": {
+        "correct_to_correct": 1565,
+        "unparsed_to_unparsed": 565,
+        "wrong_to_wrong": 21
+      },
+      "paired": {
+        "correct_to_correct": 1562,
+        "unparsed_to_correct": 84,
+        "unparsed_to_unparsed": 479,
+        "unparsed_to_wrong": 2,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 3
+      },
+      "numbers": {
+        "correct_to_correct": 1562,
+        "unparsed_to_correct": 36,
+        "unparsed_to_unparsed": 528,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 3,
+        "unparsed_to_wrong": 1
+      },
+      "spans": {
+        "correct_to_correct": 1564,
+        "unparsed_to_correct": 14,
+        "unparsed_to_unparsed": 551,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 1
+      },
+      "neighbors": {
+        "correct_to_correct": 1564,
+        "unparsed_to_correct": 13,
+        "unparsed_to_unparsed": 552,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 1
+      }
+    },
+    "equal_normalized_words": {
+      "greedy": {
+        "correct_to_correct": 1565,
+        "unparsed_to_unparsed": 565,
+        "wrong_to_wrong": 21
+      },
+      "paired": {
+        "correct_to_correct": 1549,
+        "unparsed_to_correct": 31,
+        "unparsed_to_unparsed": 445,
+        "wrong_to_wrong": 20,
+        "correct_to_unparsed": 2
+      },
+      "numbers": {
+        "correct_to_correct": 1549,
+        "unparsed_to_correct": 29,
+        "unparsed_to_unparsed": 514,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 2
+      },
+      "spans": {
+        "correct_to_correct": 1555,
+        "unparsed_to_correct": 10,
+        "unparsed_to_unparsed": 541,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 1
+      },
+      "neighbors": {
+        "correct_to_correct": 1555,
+        "unparsed_to_correct": 10,
+        "unparsed_to_unparsed": 545,
+        "wrong_to_wrong": 21,
+        "correct_to_unparsed": 1
+      }
+    },
+    "new_wrong": {
+      "greedy": 0,
+      "paired": 3,
+      "numbers": 1,
+      "spans": 0,
+      "neighbors": 0
+    }
+  },
+  "paired": {
+    "counts": {
+      "digits": {
+        "greedy": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 54,
+          "exact": 54,
+          "recovered": 54,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 0,
+          "spans": 0
+        },
+        "paired": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 52,
+          "exact": 54,
+          "recovered": 54,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 38,
+          "spans": 0
+        },
+        "numbers": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 54,
+          "exact": 54,
+          "recovered": 54,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 37,
+          "spans": 0
+        },
+        "spans": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 54,
+          "exact": 54,
+          "recovered": 54,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 9,
+          "spans": 0
+        },
+        "neighbors": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 54,
+          "exact": 54,
+          "recovered": 54,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 1,
+          "spans": 0
+        }
+      },
+      "spelling": {
+        "greedy": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 85,
+          "exact": 46,
+          "recovered": 47,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 0,
+          "spans": 0
+        },
+        "paired": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 84,
+          "exact": 46,
+          "recovered": 47,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 26,
+          "spans": 0
+        },
+        "numbers": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 84,
+          "exact": 46,
+          "recovered": 47,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 26,
+          "spans": 0
+        },
+        "spans": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 84,
+          "exact": 46,
+          "recovered": 47,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 26,
+          "spans": 0
+        },
+        "neighbors": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 84,
+          "exact": 46,
+          "recovered": 47,
+          "blank": 0,
+          "lost": 0,
+          "gained": 0,
+          "changed": 26,
+          "spans": 0
+        }
+      }
+    },
+    "both": {
+      "greedy": 36,
+      "paired": 36,
+      "numbers": 36,
+      "spans": 36,
+      "neighbors": 36
+    }
+  },
+  "coding": {
+    "counts": {
+      "build": {
+        "greedy": {
+          "rows": 32,
+          "words": 506,
+          "edits": 27,
+          "intact": 14,
+          "rendered_edits": 27,
+          "rendered_intact": 14,
+          "polarity_rows": 0,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 31,
+          "misses": 6,
+          "unsupported": 3,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "paired": {
+          "rows": 32,
+          "words": 506,
+          "edits": 26,
+          "intact": 14,
+          "rendered_edits": 26,
+          "rendered_intact": 14,
+          "polarity_rows": 0,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 31,
+          "misses": 6,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "numbers": {
+          "rows": 32,
+          "words": 506,
+          "edits": 26,
+          "intact": 14,
+          "rendered_edits": 26,
+          "rendered_intact": 14,
+          "polarity_rows": 0,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 31,
+          "misses": 6,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "spans": {
+          "rows": 32,
+          "words": 506,
+          "edits": 26,
+          "intact": 14,
+          "rendered_edits": 26,
+          "rendered_intact": 14,
+          "polarity_rows": 0,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 31,
+          "misses": 6,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "neighbors": {
+          "rows": 32,
+          "words": 506,
+          "edits": 26,
+          "intact": 14,
+          "rendered_edits": 26,
+          "rendered_intact": 14,
+          "polarity_rows": 0,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 31,
+          "misses": 6,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        }
+      },
+      "change": {
+        "greedy": {
+          "rows": 32,
+          "words": 427,
+          "edits": 23,
+          "intact": 19,
+          "rendered_edits": 23,
+          "rendered_intact": 19,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 25,
+          "misses": 3,
+          "unsupported": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "paired": {
+          "rows": 32,
+          "words": 427,
+          "edits": 22,
+          "intact": 19,
+          "rendered_edits": 22,
+          "rendered_intact": 19,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 25,
+          "misses": 3,
+          "unsupported": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "numbers": {
+          "rows": 32,
+          "words": 427,
+          "edits": 22,
+          "intact": 19,
+          "rendered_edits": 22,
+          "rendered_intact": 19,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 25,
+          "misses": 3,
+          "unsupported": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "spans": {
+          "rows": 32,
+          "words": 427,
+          "edits": 22,
+          "intact": 19,
+          "rendered_edits": 22,
+          "rendered_intact": 19,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 25,
+          "misses": 3,
+          "unsupported": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "neighbors": {
+          "rows": 32,
+          "words": 427,
+          "edits": 22,
+          "intact": 19,
+          "rendered_edits": 22,
+          "rendered_intact": 19,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 25,
+          "misses": 3,
+          "unsupported": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        }
+      },
+      "debug": {
+        "greedy": {
+          "rows": 32,
+          "words": 469,
+          "edits": 27,
+          "intact": 13,
+          "rendered_edits": 28,
+          "rendered_intact": 13,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 13,
+          "misses": 2,
+          "unsupported": 0,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "paired": {
+          "rows": 32,
+          "words": 469,
+          "edits": 27,
+          "intact": 13,
+          "rendered_edits": 28,
+          "rendered_intact": 13,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 13,
+          "misses": 2,
+          "unsupported": 0,
+          "changed": 6,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "numbers": {
+          "rows": 32,
+          "words": 469,
+          "edits": 27,
+          "intact": 13,
+          "rendered_edits": 28,
+          "rendered_intact": 13,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 13,
+          "misses": 2,
+          "unsupported": 0,
+          "changed": 6,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "spans": {
+          "rows": 32,
+          "words": 469,
+          "edits": 27,
+          "intact": 13,
+          "rendered_edits": 28,
+          "rendered_intact": 13,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 13,
+          "misses": 2,
+          "unsupported": 0,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "neighbors": {
+          "rows": 32,
+          "words": 469,
+          "edits": 27,
+          "intact": 13,
+          "rendered_edits": 28,
+          "rendered_intact": 13,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 13,
+          "misses": 2,
+          "unsupported": 0,
+          "changed": 4,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        }
+      },
+      "plan": {
+        "greedy": {
+          "rows": 32,
+          "words": 463,
+          "edits": 23,
+          "intact": 18,
+          "rendered_edits": 23,
+          "rendered_intact": 18,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 20,
+          "misses": 5,
+          "unsupported": 3,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "paired": {
+          "rows": 32,
+          "words": 463,
+          "edits": 23,
+          "intact": 18,
+          "rendered_edits": 23,
+          "rendered_intact": 18,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 20,
+          "misses": 5,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "numbers": {
+          "rows": 32,
+          "words": 463,
+          "edits": 23,
+          "intact": 18,
+          "rendered_edits": 23,
+          "rendered_intact": 18,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 20,
+          "misses": 5,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "spans": {
+          "rows": 32,
+          "words": 463,
+          "edits": 23,
+          "intact": 18,
+          "rendered_edits": 23,
+          "rendered_intact": 18,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 20,
+          "misses": 5,
+          "unsupported": 3,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "neighbors": {
+          "rows": 32,
+          "words": 463,
+          "edits": 23,
+          "intact": 18,
+          "rendered_edits": 23,
+          "rendered_intact": 18,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 20,
+          "misses": 5,
+          "unsupported": 3,
+          "changed": 4,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        }
+      },
+      "ship": {
+        "greedy": {
+          "rows": 32,
+          "words": 450,
+          "edits": 20,
+          "intact": 18,
+          "rendered_edits": 21,
+          "rendered_intact": 17,
+          "polarity_rows": 3,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 21,
+          "misses": 3,
+          "unsupported": 2,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "paired": {
+          "rows": 32,
+          "words": 450,
+          "edits": 18,
+          "intact": 19,
+          "rendered_edits": 19,
+          "rendered_intact": 18,
+          "polarity_rows": 3,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 21,
+          "misses": 3,
+          "unsupported": 2,
+          "changed": 6,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "numbers": {
+          "rows": 32,
+          "words": 450,
+          "edits": 18,
+          "intact": 19,
+          "rendered_edits": 19,
+          "rendered_intact": 18,
+          "polarity_rows": 3,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 21,
+          "misses": 3,
+          "unsupported": 2,
+          "changed": 6,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "spans": {
+          "rows": 32,
+          "words": 450,
+          "edits": 18,
+          "intact": 19,
+          "rendered_edits": 19,
+          "rendered_intact": 18,
+          "polarity_rows": 3,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 21,
+          "misses": 3,
+          "unsupported": 2,
+          "changed": 5,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        },
+        "neighbors": {
+          "rows": 32,
+          "words": 450,
+          "edits": 18,
+          "intact": 19,
+          "rendered_edits": 19,
+          "rendered_intact": 18,
+          "polarity_rows": 3,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "catalog": 21,
+          "misses": 3,
+          "unsupported": 2,
+          "changed": 5,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0,
+          "new_unsupported": 0
+        }
+      }
+    },
+    "speech": {
+      "greedy": {
+        "rows": 160,
+        "words": 2315,
+        "edits": 120,
+        "intact": 82,
+        "rendered_edits": 122,
+        "rendered_intact": 81,
+        "polarity_rows": 21,
+        "polarity_mismatch": 0,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "catalog": 110,
+        "misses": 19,
+        "unsupported": 9,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_polarity": 0,
+        "new_unsupported": 0
+      },
+      "paired": {
+        "rows": 160,
+        "words": 2315,
+        "edits": 116,
+        "intact": 83,
+        "rendered_edits": 118,
+        "rendered_intact": 82,
+        "polarity_rows": 21,
+        "polarity_mismatch": 0,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "catalog": 110,
+        "misses": 19,
+        "unsupported": 9,
+        "changed": 27,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0,
+        "new_unsupported": 0
+      },
+      "numbers": {
+        "rows": 160,
+        "words": 2315,
+        "edits": 116,
+        "intact": 83,
+        "rendered_edits": 118,
+        "rendered_intact": 82,
+        "polarity_rows": 21,
+        "polarity_mismatch": 0,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "catalog": 110,
+        "misses": 19,
+        "unsupported": 9,
+        "changed": 27,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0,
+        "new_unsupported": 0
+      },
+      "spans": {
+        "rows": 160,
+        "words": 2315,
+        "edits": 116,
+        "intact": 83,
+        "rendered_edits": 118,
+        "rendered_intact": 82,
+        "polarity_rows": 21,
+        "polarity_mismatch": 0,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "catalog": 110,
+        "misses": 19,
+        "unsupported": 9,
+        "changed": 25,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0,
+        "new_unsupported": 0
+      },
+      "neighbors": {
+        "rows": 160,
+        "words": 2315,
+        "edits": 116,
+        "intact": 83,
+        "rendered_edits": 118,
+        "rendered_intact": 82,
+        "polarity_rows": 21,
+        "polarity_mismatch": 0,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "catalog": 110,
+        "misses": 19,
+        "unsupported": 9,
+        "changed": 23,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0,
+        "new_unsupported": 0
+      }
+    }
+  },
+  "stream": {
+    "counts": {
+      "quiet": {
+        "greedy": {
+          "rows": 73,
+          "words": 8435,
+          "edits": 581,
+          "intact": 3,
+          "rendered_edits": 583,
+          "rendered_intact": 3,
+          "polarity_rows": 40,
+          "polarity_mismatch": 8,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "paired": {
+          "rows": 73,
+          "words": 8435,
+          "edits": 585,
+          "intact": 4,
+          "rendered_edits": 587,
+          "rendered_intact": 4,
+          "polarity_rows": 40,
+          "polarity_mismatch": 8,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 23,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "numbers": {
+          "rows": 73,
+          "words": 8435,
+          "edits": 583,
+          "intact": 4,
+          "rendered_edits": 585,
+          "rendered_intact": 4,
+          "polarity_rows": 40,
+          "polarity_mismatch": 8,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 22,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "spans": {
+          "rows": 73,
+          "words": 8435,
+          "edits": 582,
+          "intact": 4,
+          "rendered_edits": 584,
+          "rendered_intact": 4,
+          "polarity_rows": 40,
+          "polarity_mismatch": 8,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 21,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "neighbors": {
+          "rows": 73,
+          "words": 8435,
+          "edits": 582,
+          "intact": 4,
+          "rendered_edits": 584,
+          "rendered_intact": 4,
+          "polarity_rows": 40,
+          "polarity_mismatch": 8,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 20,
+          "gained": 1,
+          "lost": 0,
+          "new_polarity": 0
+        }
+      },
+      "fan": {
+        "greedy": {
+          "rows": 17,
+          "words": 1063,
+          "edits": 60,
+          "intact": 3,
+          "rendered_edits": 60,
+          "rendered_intact": 3,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "paired": {
+          "rows": 17,
+          "words": 1063,
+          "edits": 60,
+          "intact": 3,
+          "rendered_edits": 60,
+          "rendered_intact": 3,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 7,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "numbers": {
+          "rows": 17,
+          "words": 1063,
+          "edits": 60,
+          "intact": 3,
+          "rendered_edits": 60,
+          "rendered_intact": 3,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 7,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "spans": {
+          "rows": 17,
+          "words": 1063,
+          "edits": 60,
+          "intact": 3,
+          "rendered_edits": 60,
+          "rendered_intact": 3,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 7,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "neighbors": {
+          "rows": 17,
+          "words": 1063,
+          "edits": 60,
+          "intact": 3,
+          "rendered_edits": 60,
+          "rendered_intact": 3,
+          "polarity_rows": 6,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 7,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        }
+      },
+      "whisper": {
+        "greedy": {
+          "rows": 16,
+          "words": 1289,
+          "edits": 179,
+          "intact": 1,
+          "rendered_edits": 179,
+          "rendered_intact": 1,
+          "polarity_rows": 7,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "paired": {
+          "rows": 16,
+          "words": 1289,
+          "edits": 179,
+          "intact": 1,
+          "rendered_edits": 179,
+          "rendered_intact": 1,
+          "polarity_rows": 7,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 2,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "numbers": {
+          "rows": 16,
+          "words": 1289,
+          "edits": 179,
+          "intact": 1,
+          "rendered_edits": 179,
+          "rendered_intact": 1,
+          "polarity_rows": 7,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 2,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "spans": {
+          "rows": 16,
+          "words": 1289,
+          "edits": 179,
+          "intact": 1,
+          "rendered_edits": 179,
+          "rendered_intact": 1,
+          "polarity_rows": 7,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 2,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        },
+        "neighbors": {
+          "rows": 16,
+          "words": 1289,
+          "edits": 179,
+          "intact": 1,
+          "rendered_edits": 179,
+          "rendered_intact": 1,
+          "polarity_rows": 7,
+          "polarity_mismatch": 0,
+          "new_deletion_spans": 0,
+          "rendered_new_deletion_spans": 0,
+          "changed": 2,
+          "gained": 0,
+          "lost": 0,
+          "new_polarity": 0
+        }
+      },
+      "nonspeech": {
+        "greedy": {
+          "rows": 10,
+          "nonempty": 2,
+          "added": 0,
+          "rendered_nonempty": 2,
+          "changed": 0
+        },
+        "paired": {
+          "rows": 10,
+          "nonempty": 2,
+          "added": 0,
+          "rendered_nonempty": 2,
+          "changed": 0
+        },
+        "numbers": {
+          "rows": 10,
+          "nonempty": 2,
+          "added": 0,
+          "rendered_nonempty": 2,
+          "changed": 0
+        },
+        "spans": {
+          "rows": 10,
+          "nonempty": 2,
+          "added": 0,
+          "rendered_nonempty": 2,
+          "changed": 0
+        },
+        "neighbors": {
+          "rows": 10,
+          "nonempty": 2,
+          "added": 0,
+          "rendered_nonempty": 2,
+          "changed": 0
+        }
+      }
+    },
+    "speech": {
+      "greedy": {
+        "rows": 106,
+        "words": 10787,
+        "edits": 820,
+        "intact": 7,
+        "rendered_edits": 822,
+        "rendered_intact": 7,
+        "polarity_rows": 53,
+        "polarity_mismatch": 8,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_polarity": 0
+      },
+      "paired": {
+        "rows": 106,
+        "words": 10787,
+        "edits": 824,
+        "intact": 8,
+        "rendered_edits": 826,
+        "rendered_intact": 8,
+        "polarity_rows": 53,
+        "polarity_mismatch": 8,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "changed": 32,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0
+      },
+      "numbers": {
+        "rows": 106,
+        "words": 10787,
+        "edits": 822,
+        "intact": 8,
+        "rendered_edits": 824,
+        "rendered_intact": 8,
+        "polarity_rows": 53,
+        "polarity_mismatch": 8,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "changed": 31,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0
+      },
+      "spans": {
+        "rows": 106,
+        "words": 10787,
+        "edits": 821,
+        "intact": 8,
+        "rendered_edits": 823,
+        "rendered_intact": 8,
+        "polarity_rows": 53,
+        "polarity_mismatch": 8,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "changed": 30,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0
+      },
+      "neighbors": {
+        "rows": 106,
+        "words": 10787,
+        "edits": 821,
+        "intact": 8,
+        "rendered_edits": 823,
+        "rendered_intact": 8,
+        "polarity_rows": 53,
+        "polarity_mismatch": 8,
+        "new_deletion_spans": 0,
+        "rendered_new_deletion_spans": 0,
+        "changed": 29,
+        "gained": 1,
+        "lost": 0,
+        "new_polarity": 0
+      }
+    }
+  },
+  "checks": {
+    "paired": {
+      "fixed": true,
+      "held": true,
+      "accent": true,
+      "silence": true,
+      "parse_safety": false,
+      "parse_benefit": true,
+      "strings": true,
+      "developer": true
+    },
+    "numbers": {
+      "fixed": true,
+      "held": true,
+      "accent": true,
+      "silence": true,
+      "parse_safety": false,
+      "parse_benefit": false,
+      "strings": true,
+      "developer": true
+    },
+    "spans": {
+      "fixed": true,
+      "held": true,
+      "accent": true,
+      "silence": true,
+      "parse_safety": false,
+      "parse_benefit": false,
+      "strings": true,
+      "developer": true
+    },
+    "neighbors": {
+      "fixed": true,
+      "held": true,
+      "accent": true,
+      "silence": true,
+      "parse_safety": false,
+      "parse_benefit": false,
+      "strings": true,
+      "developer": true
+    }
+  },
+  "passed": false,
+  "scope": "Open controls only. All 5,013 choices were stored before scoring. The scorer alone uses the command parser and reference labels. The frozen renderer supplied only public word classes. The 25-parse gain and nondecreasing complete commands are required together. New wrong counts include changing an incorrect interpretation into a different incorrect one.",
+  "decision": "Reject. Protecting connected spans prevented new wrong parses but made one correct request uninterpretable, even though its normalized words stayed the same. The net gain was 13 correct parses against 25 required, and seven fewer complete commands. Neither ordered numbers alone nor wider neighboring protection met both requirements. No product, renderer or qualification change."
+}
