@@ -5990,3 +5990,24 @@ without new multiword deletion spans. That calculation kept
 15 recordings with more than 4,096 combinations unchanged.
 Giving those recordings zero errors instead yielded an optimistic
 bound of 4.5905%. Neither number measures recognition.
+
+## AgentBench W11: when a teacher also misses a word — 2026-12-21
+
+**Testing for a missing word removed the new deletion spans but
+left general macro U-WER above 5%.** The [comparison](../benchmarks/results/20261221-agentbench-w11-omission-uncertainty.json)
+treated each of eight readings as potentially incomplete.
+It tested every insertion position with each word in the panel
+and one unknown word. These probes only tested alignments.
+They could not add words to a transcript.
+
+| Protection on the eight readings | General macro U-WER | New deletion spans |
+|---|---:|---:|
+| Keep digits and negation markers | 4.7418% | 13 |
+| Also check losses under all best alignments | 4.7745% | 6 |
+| Also allow for one missing word | 5.0501% | 0 |
+
+The last check ruled out another 433 combinations. In 175 cases
+the unknown word alone did not reveal the risk. All three cluster
+selections chose this rule. It improved on native recognition by
+0.504 percentage points but missed the 4.90% requirement for a
+training teacher.
