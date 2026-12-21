@@ -7357,3 +7357,27 @@ Keep TheStage AI's [CC BY 4.0 attribution](https://creativecommons.org/licenses/
 and OpenAI's MIT notice. The [training report](https://app.thestage.ai/blog/TheWhisper-tech-report?id=7)
 does not establish separation from the December recordings.
 No SDK, subscription or hosted recognition was used.
+
+## AgentBench W11: hiding fifths of each recording — 2026-12-21
+
+**The correction added 66 general word edits and lost two
+developer values overall.** This [comparison](../benchmarks/results/20261221-agentbench-w11-five-input-masks.json)
+adapted [Mask the Bias](https://arxiv.org/abs/2305.03837) to Granite.
+Five passes each hid a different fifth of the input features
+before the first layer. A sixth used the full input. Where a
+mask changed the predictions substantially, the decoder reduced
+the influence of labels still likely without that speech.
+
+| Correction | General macro U-WER with word-count check | Developer word edits of 11,072 | Values of 440 |
+|---|---:|---:|---:|
+| None | 5.4051% | 348 | 393 |
+| Five masks | 5.7008% | 361 | 391 |
+| Same corrections shifted in time | 5.8630% | 367 | 390 |
+| Include likely blank frames | 5.7245% | 367 | 391 |
+
+The five masks saved 32 natural word edits and added 98.
+The paired 95% interval for the increase was 0.094 to 0.608
+percentage points. One new multiword deletion appeared against
+the matched control. All three developer speaker groups selected
+the unmodified search. The independent replay matched all
+7,884 searches. This is not a [device timing result](asr.md#model-contract-and-vendor-rules).

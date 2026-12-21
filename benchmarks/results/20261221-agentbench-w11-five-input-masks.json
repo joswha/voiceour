@@ -1,0 +1,862 @@
+{
+  "plan": {
+    "arms": [
+      "base",
+      "fifths",
+      "shift",
+      "unfiltered"
+    ],
+    "deps": {
+      "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "compact_lm.py": "289368364797c9a0da5618f6f3589d24a42f32a714a0d70421e6fed37dd584e4",
+      "desktop_decode.py": "048c78f87b36a9fb3e98ae9d2df619d1fbe5812bf14602790e20a9322e9310e7",
+      "fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "fast_lattice.py": "26e82e30775befaed11bbaa43cb4a9385360c0c3eeee70e1f8ca0e149b76e3a0",
+      "full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "word_tail.py": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb"
+    },
+    "inputs": {
+      "dev": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+      "general": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4"
+    },
+    "kernel": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+    "mean": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+    "method": "W11 separate masking diagnostic after the hidden-state occlusion refusal. Follow Mask the Bias,\nhttps://arxiv.org/abs/2305.03837, equations 2-7 and published K=5, gamma=.25, beta=.9, lambda_I=.1.\nAdaptation, not a replication of their model: Granite full float32 encoder, input = each clip's original\nstacked mel and delta features. Five NONOVERLAPPING intervals [floor(k*T/5),floor((k+1)*T/5)) on the\nunpadded input (T rows, 20 ms per row). Zero every channel there, not the waveform or hidden states.\nAlways use the original length/mask. Run all 16 layers, midpoint conditioning and projection again for\neach mask. Unchanged input once more. No reference, decoder signal, score feedback, forced time-alignment,\nnew speech, training or other context. Matched stock on all 1880 open controls; same operation on the\nstock and four-run mean for the 91 open developer clips. No transfer or access to other benchmarks.\n\nFor each view k separately compute max over all 16384 labels of absolute change to normalized log\nposterior per output frame. Select frames strictly over .25 times the largest such change across valid\nframes OF THAT CLIP (a zero max selects none). Add masked log posteriors over selected views; this is a\nproduct, never an average. On frames with unmodified blank probability strictly below .90, subtract .10\ntimes log-softmax of that sum, including blank. Unselected frames unchanged. Normalize the resulting\nfull scores before top 24. Control 'shift' rotates the same corrections among eligible frames in order\nby floor(eligible/2) within each recording, preserving all magnitudes and number of corrected frames.\nControl 'unfiltered' omits the blank test. 'base' unchanged. Apply each intervention before the same\n.15 stock contrast with four-nat clipping on developer speech. No altered setting or coefficient grid.\n\nValidate boundaries, short/uneven lengths, no-op, high blank and ties, complete label changes including\nlate maxima, per-clip reduction, double-precision control at every first/middle/last unpadded frame,\nmatching CUDA and CPU-selected labels before half storage. Floating selection follows F32 strict tests;\nreport near-boundary F64 differences, do not select by numerical discrepancy. Verify the effect of every\nmask and independently accumulate the mask counts and true maxima. Retain every original and altered\nshortlist with exact clock and order. The baseline must reproduce archived greedy and beam outcomes.\n\nDecode width 16 floor -12 using fixed sparse routes, development .3/1/1.5 with spelling, general .2/0/1.\nScore raw greedy, fused and the word_tail choice vs matched greedy separately. Freeze first, independent\nPython search parity, then check synthetic markers and native-relative and matched-reference deletion\nspans on ALL 1880, 9-source natural macro, 4000 paired draws seed 20261218; same three preserve: cluster\nrotations, no source metadata in inference. The guarded fused path is primary general; select on other\nclusters among native and guarded arms rejecting any additional native-relative marker or span. Fixed\nand held <=4.90%, >=.10 point improvement vs native, zero extra native spans and markers. Require fixed\nimprovement >=.10 vs matched guard, no new direct span against that guard and fixed better than shift.\nTechnical: require both fixed and speaker held >=399 values, <=348 edits, >=54 complete and gains on two\nfolds none losing; primary must beat both controls in values. Earlier speaker rotations and paired 10000\nspeaker draws. Six passes are a diagnostic only, never on-device timing or qualification. No distillation\nwithout separate protocol, no control, role switch or post-hoc filtering rescues a failed comparison.\n",
+    "roles": {
+      "dev": {
+        "frames": 74462,
+        "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+        "rows": 91,
+        "samples": 95354960,
+        "stacked": 297984
+      },
+      "general": {
+        "frames": 158862,
+        "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+        "rows": 1880,
+        "samples": 204218429,
+        "stacked": 638330
+      }
+    },
+    "route": "11c0d6ba28679a30d6f79b82d84da9669fbccdb82a73a8543185d272c50e3577",
+    "scripts": {
+      "fifth-inputs.sh": "6abb726767a17f035d35079479eb73f7e8652c3f138860758c25426b11b6b863",
+      "fifth_cuda.py": "459d3c75630fc96a40a2162c41d7dbd03b05f5549b5b56a7df61d94e738851f5",
+      "fifth_plan.py": "c9698bfd48c55fd436f75e722ec9c2a29f2d1dfae1cf838bbba565a6cccd8e53",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    },
+    "settings": {
+      "blank": 0.9,
+      "correction": 0.1,
+      "cutoff": 0.25,
+      "masks": 5
+    },
+    "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e"
+  },
+  "inference": {
+    "method": "All label differences and all selected masked distributions, before any shortlist. Verify independent\nCPU arithmetic on every mask peak, full-vocabulary sampled frames and entire sampled clip top-24s. No\noutput labels available in this process. No changes to the earlier masks or full encoder implementation.\n",
+    "peak": 2565236224,
+    "plan": "58ddfe846d0b2e62d19ee5b14a8c0346987cf641fb2d1c79770266996b9281ae",
+    "proof": {
+      "cells": 1953600,
+      "lengths": 110,
+      "rotations": 10
+    },
+    "roles": {
+      "dev": {
+        "batches": 76,
+        "bytes": 28593408,
+        "checks": {
+          "checked_scores": 17891328,
+          "cpu_control_frames": 74462,
+          "cpu_frames": 1092,
+          "near_cut": 0,
+          "normalization": 3.340568080754122e-07,
+          "sampled_mask_labels": 22364160,
+          "score_scaled": 8.965288341905343e-08,
+          "shift_scaled": 6.328262410848622e-08,
+          "sum_abs": 7.62939453125e-06
+        },
+        "features": "cf0f64a759ba79d04dccbcc1cf670ac275d4c503d685bb525e08e37d94b11ab5",
+        "input": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+        "order": "0195a3f02b2619b14bf6359d65e005507e6f482b024fe8aa9c549075e2e53dbb",
+        "output": "69402a94a3df13522873de339f5de120b23bceb6cb35bb60a53818b1d1e05b85",
+        "stats": {
+          "active": 19365,
+          "checked_votes": 372310,
+          "fallback": 39,
+          "frames": 74462,
+          "hidden": 297984,
+          "high_blank": 55006,
+          "multiple": 5631,
+          "no_selection": 10225,
+          "rows": 91,
+          "samples": 95354960,
+          "selected_votes": 70086,
+          "stacked": 297984,
+          "votes_0": 10225,
+          "votes_1": 58606,
+          "votes_2": 5431,
+          "votes_3": 183,
+          "votes_4": 16,
+          "votes_5": 1
+        }
+      },
+      "general": {
+        "batches": 195,
+        "bytes": 61003008,
+        "checks": {
+          "checked_scores": 369623040,
+          "cpu_control_frames": 158862,
+          "cpu_frames": 22560,
+          "near_cut": 0,
+          "normalization": 4.375633956440367e-07,
+          "sampled_mask_labels": 462028800,
+          "score_scaled": 1.8405592655743878e-06,
+          "shift_scaled": 1.102997925180114e-06,
+          "sum_abs": 2.6702880859375e-05
+        },
+        "features": "6fb362fbf2283ec2aa024bc76898683a8204180b0474ac5346242e34b69f49e4",
+        "input": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+        "order": "a168c8de0c0bab9abdeb9331429915a367602939c36727d7867ece2c5c3e4e20",
+        "output": "04ee26bc413da61a8e973ac0131a0f97f0a0d497a1aa8fc64b207e92c2c2cb09",
+        "stats": {
+          "active": 49224,
+          "checked_votes": 794310,
+          "fallback": 83,
+          "frames": 158862,
+          "hidden": 638330,
+          "high_blank": 108634,
+          "multiple": 75652,
+          "no_selection": 2712,
+          "rows": 1880,
+          "samples": 204218429,
+          "selected_votes": 258080,
+          "stacked": 638330,
+          "votes_0": 2712,
+          "votes_1": 80498,
+          "votes_2": 57214,
+          "votes_3": 12421,
+          "votes_4": 4194,
+          "votes_5": 1823
+        }
+      },
+      "stock-dev": {
+        "batches": 76,
+        "bytes": 28593408,
+        "checks": {
+          "checked_scores": 17891328,
+          "cpu_control_frames": 74462,
+          "cpu_frames": 1092,
+          "near_cut": 0,
+          "normalization": 4.2382663227949585e-07,
+          "sampled_mask_labels": 22364160,
+          "score_scaled": 1.2448515963754538e-07,
+          "shift_scaled": 7.43699142913085e-08,
+          "sum_abs": 7.62939453125e-06
+        },
+        "features": "aab220db75c008edbe38df9ca632183e61061fe4b05207fc7fa38180df7c4d1e",
+        "input": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+        "order": "0195a3f02b2619b14bf6359d65e005507e6f482b024fe8aa9c549075e2e53dbb",
+        "output": "1939d5b74b2ced1b7d50d6daec9276ec11670fd22e5003774b29899d073d134f",
+        "stats": {
+          "active": 18699,
+          "checked_votes": 372310,
+          "fallback": 48,
+          "frames": 74462,
+          "hidden": 297984,
+          "high_blank": 55640,
+          "multiple": 5725,
+          "no_selection": 4159,
+          "rows": 91,
+          "samples": 95354960,
+          "selected_votes": 76353,
+          "stacked": 297984,
+          "votes_0": 4159,
+          "votes_1": 64578,
+          "votes_2": 5455,
+          "votes_3": 222,
+          "votes_4": 41,
+          "votes_5": 7
+        }
+      }
+    },
+    "torch": "2.11.0+cu130"
+  },
+  "decode": {
+    "inference": "94472da9d8535670c76e56d4651e85ffeca99412c5c415a517bb43ecf21e549e",
+    "measure": "ee3924095e487fc12949e258d5c9767c6a5c503ee216bd0726da75482223bd88",
+    "method": "CPU replay of the unpadded CUDA selections. Every width-16 branch is checked against the direct\nPython search; rebuild old controls from the earlier unmodified CUDA lattices independently. Report all\nraw baseline differences, including punctuation. Do not select or align with reference words in search.\n",
+    "parts": {
+      "dev": {
+        "counts": {
+          "baseline_raw": 0,
+          "baseline_tokens": 0,
+          "checked_control_files": 182,
+          "frames": 74462,
+          "label_changes": 137,
+          "python_searches": 364,
+          "rows": 91,
+          "score_changes": 39439
+        },
+        "output": "723667240d5fed03c89f18d2e9b9898c485ae7ea8a2b06ae7cbcb129fe7f7822",
+        "tokens": "e785614666e8a6c06ed794b67614793c6687c26a4ddc1f24b241301cb514f05f"
+      },
+      "general": {
+        "counts": {
+          "base_computed": 176,
+          "base_veto": 104,
+          "baseline_greedy": 0,
+          "baseline_raw": 0,
+          "baseline_tokens": 0,
+          "checked_control_files": 1880,
+          "fifths_computed": 183,
+          "fifths_veto": 106,
+          "frames": 158862,
+          "label_changes": 88,
+          "python_searches": 7520,
+          "rows": 1880,
+          "score_changes": 3397,
+          "shift_computed": 188,
+          "shift_veto": 99,
+          "unfiltered_computed": 188,
+          "unfiltered_veto": 129
+        },
+        "output": "02f235539f02f8937ca627f05736a6d9567ff987018b66e368f21aded77d8f01",
+        "tokens": "74815d4b4dda43365562b2598af7f0317a59710195012bc7f5738eb23a06a6de"
+      }
+    },
+    "script": "51c20e77594b990f02271e9a45b94ac454ee96b64fce8b506e5830ef1d243eb2"
+  },
+  "report": {
+    "decode": "79a9466648fc33e0637fa5063105e300279575709582fa5ba2cf78b7fba579e9",
+    "developer": {
+      "advance": false,
+      "arms": [
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "base",
+          "recovered": 393
+        },
+        {
+          "errors": 361,
+          "fold_deltas": [
+            0,
+            0,
+            -2
+          ],
+          "params": "fifths",
+          "recovered": 391
+        },
+        {
+          "errors": 367,
+          "fold_deltas": [
+            0,
+            -1,
+            -2
+          ],
+          "params": "shift",
+          "recovered": 390
+        },
+        {
+          "errors": 367,
+          "fold_deltas": [
+            0,
+            0,
+            -2
+          ],
+          "params": "unfiltered",
+          "recovered": 391
+        }
+      ],
+      "checks": {
+        "controls": false,
+        "fixed": false,
+        "held": false
+      },
+      "paired": [
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 361,
+          "gains": 2,
+          "losses": 4,
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ],
+          "paired_errors_ci95": [
+            3.0,
+            24.0
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            3.0
+          ],
+          "passed": false,
+          "percent": 3.26,
+          "recovered": 391
+        },
+        {
+          "complete": 53,
+          "errors": 367,
+          "gains": 2,
+          "losses": 5,
+          "net_by_fold": [
+            0,
+            -1,
+            -2
+          ],
+          "paired_errors_ci95": [
+            6.0,
+            33.0
+          ],
+          "paired_recovered_ci95": [
+            -8.0,
+            2.0
+          ],
+          "passed": false,
+          "percent": 3.31,
+          "recovered": 390
+        },
+        {
+          "complete": 54,
+          "errors": 367,
+          "gains": 2,
+          "losses": 4,
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ],
+          "paired_errors_ci95": [
+            5.0,
+            35.0
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            3.0
+          ],
+          "passed": false,
+          "percent": 3.31,
+          "recovered": 391
+        }
+      ],
+      "rotation": {
+        "complete": 54,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "union": 395
+    },
+    "general": {
+      "advance": false,
+      "checks": {
+        "direct": false,
+        "fixed": false,
+        "held": false,
+        "matched": false,
+        "shift": true
+      },
+      "parity": {
+        "fused": {
+          "lexical_differences": 0,
+          "raw_differences": 0
+        },
+        "greedy": {
+          "lexical_differences": 0,
+          "raw_differences": 0
+        }
+      },
+      "results": {
+        "base-checked": {
+          "changes": 521,
+          "delta": -0.14864334163351936,
+          "direct_vs_checked": 0,
+          "errors": 1675,
+          "macro": 5.405131087612302,
+          "markers": 1,
+          "meets": false,
+          "native_spans": 0,
+          "paired95": [
+            -0.24,
+            -0.06
+          ],
+          "sources": {
+            "ami": 6.698002350176263,
+            "common-voice": 6.546035125066525,
+            "earnings22": 8.839127872716558,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.8612171569728275
+          }
+        },
+        "base-fused": {
+          "changes": 606,
+          "delta": -0.18950838512095883,
+          "direct_vs_checked": 6,
+          "errors": 1662,
+          "macro": 5.364266044124863,
+          "markers": 11,
+          "meets": false,
+          "native_spans": 6,
+          "paired95": [
+            -0.31,
+            -0.05
+          ],
+          "sources": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          }
+        },
+        "base-greedy": {
+          "changes": 67,
+          "delta": -0.016495971994751276,
+          "direct_vs_checked": 1,
+          "errors": 1713,
+          "macro": 5.537278457251071,
+          "markers": 1,
+          "meets": false,
+          "native_spans": 0,
+          "paired95": [
+            -0.05,
+            0.02
+          ],
+          "sources": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          }
+        },
+        "fifths-checked": {
+          "changes": 701,
+          "delta": 0.14706147675070605,
+          "direct_vs_checked": 1,
+          "errors": 1741,
+          "macro": 5.700835905996529,
+          "markers": 6,
+          "meets": false,
+          "native_spans": 1,
+          "paired95": [
+            -0.07,
+            0.47
+          ],
+          "sources": {
+            "ami": 7.226792009400705,
+            "common-voice": 7.876530069185737,
+            "earnings22": 9.045374189746612,
+            "fleurs": 4.354553492484527,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.076923076923077,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 6.018414551987425
+          }
+        },
+        "fifths-fused": {
+          "changes": 717,
+          "delta": -0.017502725233565934,
+          "direct_vs_checked": 1,
+          "errors": 1698,
+          "macro": 5.536271704012256,
+          "markers": 11,
+          "meets": false,
+          "native_spans": 1,
+          "paired95": [
+            -0.18,
+            0.21
+          ],
+          "sources": {
+            "ami": 6.991774383078731,
+            "common-voice": 7.397551889302821,
+            "earnings22": 8.721272834413671,
+            "fleurs": 4.199823165340407,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 2.912621359223301,
+            "voxpopuli": 5.816303615540085
+          }
+        },
+        "fifths-greedy": {
+          "changes": 454,
+          "delta": 0.2542348715590166,
+          "direct_vs_checked": 2,
+          "errors": 1773,
+          "macro": 5.808009300804838,
+          "markers": 6,
+          "meets": false,
+          "native_spans": 2,
+          "paired95": [
+            0.05,
+            0.57
+          ],
+          "sources": {
+            "ami": 7.4618096357226795,
+            "common-voice": 7.929749866950505,
+            "earnings22": 9.133765468473777,
+            "fleurs": 4.531388152077807,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 8.846153846153847,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.8304821150855366,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 6.085784864136537
+          }
+        },
+        "held": {
+          "changes": 163,
+          "delta": -0.05880516142116156,
+          "direct_vs_checked": 1,
+          "errors": 1698,
+          "macro": 5.49496926782466,
+          "markers": 1,
+          "meets": false,
+          "native_spans": 0,
+          "paired95": [
+            -0.12,
+            0.0
+          ],
+          "sources": {
+            "ami": 6.933019976498238,
+            "common-voice": 6.7589143161255985,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.244031830238727,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.6127527216174182,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 5.883673927689198
+          }
+        },
+        "native": {
+          "changes": 0,
+          "delta": 0.0,
+          "direct_vs_checked": 1,
+          "errors": 1718,
+          "macro": 5.553774429245823,
+          "markers": 0,
+          "meets": false,
+          "native_spans": 0,
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "sources": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          }
+        },
+        "shift-checked": {
+          "changes": 793,
+          "delta": 0.30921192018915433,
+          "direct_vs_checked": 2,
+          "errors": 1786,
+          "macro": 5.862986349434976,
+          "markers": 10,
+          "meets": false,
+          "native_spans": 2,
+          "paired95": [
+            0.1,
+            0.62
+          ],
+          "sources": {
+            "ami": 7.696827262044653,
+            "common-voice": 8.08940926024481,
+            "earnings22": 9.251620506776664,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.076923076923077,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.7371695178849142,
+            "spgispeech": 3.1398471390208633,
+            "voxpopuli": 6.287895800583876
+          }
+        },
+        "shift-fused": {
+          "changes": 794,
+          "delta": 0.10863997773073991,
+          "direct_vs_checked": 1,
+          "errors": 1735,
+          "macro": 5.662414406976562,
+          "markers": 12,
+          "meets": false,
+          "native_spans": 1,
+          "paired95": [
+            -0.06,
+            0.33
+          ],
+          "sources": {
+            "ami": 7.403055229142185,
+            "common-voice": 7.397551889302821,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.288240495137047,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.7371695178849142,
+            "spgispeech": 3.036562693658335,
+            "voxpopuli": 6.1082416348529085
+          }
+        },
+        "shift-greedy": {
+          "changes": 659,
+          "delta": 0.47118095946474003,
+          "direct_vs_checked": 2,
+          "errors": 1833,
+          "macro": 6.024955388710563,
+          "markers": 10,
+          "meets": false,
+          "native_spans": 2,
+          "paired95": [
+            0.26,
+            0.79
+          ],
+          "sources": {
+            "ami": 7.931844888366627,
+            "common-voice": 8.355508249068654,
+            "earnings22": 9.48733058338244,
+            "fleurs": 4.619805481874447,
+            "gigaspeech": 10.506478209658422,
+            "jargon-tts": 9.038461538461538,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.8926905132192844,
+            "spgispeech": 3.284445362528403,
+            "voxpopuli": 6.287895800583876
+          }
+        },
+        "unfiltered-checked": {
+          "changes": 722,
+          "delta": 0.1706906487556621,
+          "direct_vs_checked": 1,
+          "errors": 1746,
+          "macro": 5.724465078001484,
+          "markers": 6,
+          "meets": false,
+          "native_spans": 1,
+          "paired95": [
+            -0.05,
+            0.5
+          ],
+          "sources": {
+            "ami": 7.1680376028202115,
+            "common-voice": 8.036189462480042,
+            "earnings22": 9.192692987625222,
+            "fleurs": 4.310344827586207,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.7371695178849142,
+            "spgispeech": 2.9332782482958066,
+            "voxpopuli": 5.995957781271053
+          }
+        },
+        "unfiltered-fused": {
+          "changes": 739,
+          "delta": 0.02186011430033557,
+          "direct_vs_checked": 1,
+          "errors": 1709,
+          "macro": 5.575634543546157,
+          "markers": 10,
+          "meets": false,
+          "native_spans": 1,
+          "paired95": [
+            -0.15,
+            0.26
+          ],
+          "sources": {
+            "ami": 6.933019976498238,
+            "common-voice": 7.557211282597126,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.199823165340407,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 2.912621359223301,
+            "voxpopuli": 5.816303615540085
+          }
+        },
+        "unfiltered-greedy": {
+          "changes": 458,
+          "delta": 0.2577113802130786,
+          "direct_vs_checked": 2,
+          "errors": 1774,
+          "macro": 5.811485809458901,
+          "markers": 6,
+          "meets": false,
+          "native_spans": 2,
+          "paired95": [
+            0.06,
+            0.58
+          ],
+          "sources": {
+            "ami": 7.403055229142185,
+            "common-voice": 7.982969664715274,
+            "earnings22": 9.192692987625222,
+            "fleurs": 4.5092838196286475,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 8.846153846153847,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.8304821150855366,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 6.085784864136537
+          }
+        }
+      },
+      "selected": [
+        "base-checked",
+        "native",
+        "native"
+      ],
+      "table": "eedceeaa63265107e64e73af66aa3ea20bc8406fe0fd35d4ae96b0a5e11dd9d2"
+    },
+    "method": "Measure locked raw recordings of the developer and general branches separately. Never choose\nby source. Fixed primary and held folds must independently meet their precommitted requirements.\nNeither branch is a practical latency claim or permission to expose a disjoint test set.\n"
+  },
+  "verification": {
+    "developer": {
+      "entities": 440,
+      "other_fold_edits_minus_three_hits": [
+        [
+          -447,
+          -432,
+          -428,
+          -428
+        ],
+        [
+          -582,
+          -567,
+          -562,
+          -563
+        ],
+        [
+          -633,
+          -625,
+          -616,
+          -621
+        ]
+      ],
+      "paired": 10000,
+      "possible_complete": 55,
+      "speakers": 26,
+      "words": 11072
+    },
+    "general": {
+      "checks": 26320,
+      "lost": 98,
+      "matched_ci95": [
+        0.09435049929232812,
+        0.6084338395760629
+      ],
+      "matched_delta": 0.2957048183842254,
+      "paired": 4000,
+      "rates": 140,
+      "saved": 32,
+      "table": "eedceeaa63265107e64e73af66aa3ea20bc8406fe0fd35d4ae96b0a5e11dd9d2"
+    },
+    "method": "Rebuild the masks' word and value counts, complete requests, held selections, intervals, new\nreference spans in both comparisons and marker totals. Include the matched general contrast directly.\nDevelopment recordings and open natural speech only. This file may not write individual examples.\n",
+    "report": "6191d6ec3aac748b824e9d8c24ed9f263816af166fd26c76d92f9c4dca715b58",
+    "script": "ec8461ecdba5a3e22c2acc9f94389132d0f3546ef50d5e5f40ae0bc224ffbcec"
+  },
+  "digests": {
+    "plan": "58ddfe846d0b2e62d19ee5b14a8c0346987cf641fb2d1c79770266996b9281ae",
+    "inference": "94472da9d8535670c76e56d4651e85ffeca99412c5c415a517bb43ecf21e549e",
+    "decode": "79a9466648fc33e0637fa5063105e300279575709582fa5ba2cf78b7fba579e9",
+    "report": "6191d6ec3aac748b824e9d8c24ed9f263816af166fd26c76d92f9c4dca715b58",
+    "verification": "a0164ff8c696e42781191a250d0f19ea68de2c94f27fa3099b482002ebb69eb2"
+  },
+  "support": {
+    "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+    "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+    "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+    "open_score.py": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7",
+    "conserve_verify.py": "0e6b12735aee968e1ed9f5a64d5600a6850f5baaae2a762f55f4695a37f5c61b",
+    "conserve_check.py": "1e672fb07ad189bdfe0d6459578b596df5ad2ecabeba4b570f5df8019d69bc27"
+  },
+  "scope": "Mask the Bias (https://arxiv.org/abs/2305.03837) adapted to unpadded Granite inputs. Open recordings only. The numeric checks compare the full vocabulary at three positions per recording per branch. The historical comparison checks decisions, not equality of all lower-ranked scores. Positive paired deltas are more errors.",
+  "decision": "Reject the six-pass adjustment. Against the guarded baseline it adds 66 natural edits and one new deletion span. On developer speech it gains two values, loses four and adds 13 edits. All four emitted choices together cover only 395 values. No further fitting, deployment or new evaluation follows."
+}
