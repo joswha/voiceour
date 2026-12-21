@@ -1,0 +1,638 @@
+{
+  "measurement": {
+    "protocol": "Post-decision analysis. Re-score every pinned clear and virtually delayed command, without adaptive\nsettings. Keep reference coverage and meaning separate. Do not treat repeated audio as independent speakers.",
+    "script": "1b65cfcc8ef39f732c404a87220e2d899edb1726fd4d881929108aedb0034aea",
+    "decisions": "0715d6e36730773e966612be26e4e0c841b5f1515fc6a16570e9282c73c275e9",
+    "frames": {
+      "protocol": "W11 separate sensitivity test of quantity preservation. Keep every PCM sample of the original 2151 real\nTimers and Such commands, including the publisher's train-real split as evaluation only. Virtual onset padding\nof 0, 20, 40 and 60 ms probes the four phases of the same 80 ms CTC clock. No resampling, time stretching,\nnormalization, new audio file, microphone or playback. Use the existing native Q8 model and original top-24\nlattice precision. Reuse unchanged zero-phase raw scores and require exact replay of all paired baseline and\nconnected decisions from the previous training-seed comparison. Same decoder, language evidence, adjacent\nrisk and connected window exemption. Require >=25 more correct interpretations with no new wrong meaning,\nno lost correct interpretation, no new deletion span and nondecreasing complete normalized requests, in EACH\nmatched phase and EACH of the three seed pairs. Compare with the greedy output under the same phase, not\nagainst the old phase. Separately quantify volatility of greedy itself. No selection among phases or seeds,\nno evaluation grammar in recognition, no new held recordings or qualification, no app timing claim.\n",
+      "script": "c0b3f3f42869dcdf3f5669d7954268f0b0fa0f16679eec4db5bf7f39646dfeba",
+      "source": {
+        "model": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+        "capture_source": "8060fe59343414bd250e4fa48457beff861948abe7e33b99f84a47de2d6a19e5",
+        "capture_binary": "440532146e30dc5119448b63ce06b7f31ee506ae0cb8c2cb7939038391057fd3",
+        "frames": 125677,
+        "rows": 2289,
+        "lattices": "69ee263e53bf627d609a2c0072fefbe3d3f42c0072f270f7cc903047553e3df1",
+        "manifests": {
+          "timers": "eca0b7ffe841e1371dcdacb24276d9bb34d18b1a0bd21ee3d865b7e32230ecc1",
+          "paired": "755132a43b4930cb0d7089e0c9c71760fb6d2e859b6718eab9822e38fe9600f2",
+          "coding": "fe344ac70ea71064ca4f59b243a9859bb54532439bc765ec8008609dba95bb10",
+          "stream": "697174f3295677570c9f3010f19ba562636ee669e41691c3b83fdf23e417df5c"
+        }
+      },
+      "phases": {
+        "0": {
+          "rows": 2151,
+          "samples": 143557753,
+          "frames": 111378,
+          "lattices": "6649781b10420a8e32090fd5bf40f4d7c376cc832daf121fc3aee27859fee607"
+        },
+        "320": {
+          "rows": 2151,
+          "samples": 144246073,
+          "frames": 111889,
+          "lattices": "6b6d8b21a5709fe31897ecbccf0f7999c844b08b6c0fb069affed9ab7d6deaef"
+        },
+        "640": {
+          "rows": 2151,
+          "samples": 144934393,
+          "frames": 112468,
+          "lattices": "09b23275db82823319347995a3e962a90ddb8a75b760d3f662b4e98c95b47776"
+        },
+        "960": {
+          "rows": 2151,
+          "samples": 145622713,
+          "frames": 112977,
+          "lattices": "5d37201d25f737c61548059f331779b43bd58ff07b067e4de69509a0818a1919"
+        }
+      }
+    },
+    "verification": {
+      "protocol": "Same frozen 20261221/22/23 paired phone decision in each of four virtual clock alignments.",
+      "script": "e7aebaa988805759d13c6482e8688573260bbf63ed59866cc99cb324eac16743",
+      "seeds": [
+        20261221,
+        20261222,
+        20261223
+      ],
+      "base": "8728a6e6b9e669967e6d9b7aed627f56a33368dd7d2685bb8e9fe34e58761b97",
+      "screen": "5dc58a6d3ab1d75f1cdfe54940bb8805122dd9a723ff0b57082ba2098ab77c87",
+      "phases": {
+        "0": {
+          "output": "4ee38b52f74f7eb0c8c773b444542d3ce039f07fdb5e5735d027e36576905ff5",
+          "counts": {
+            "checked": 189,
+            "markers": 834,
+            "queries": 72096,
+            "proof": 1348,
+            "scored": 144192
+          },
+          "max_error": 1.7053025658242404e-13
+        },
+        "320": {
+          "output": "1490a7b2ffa04272b2025411309f20d34ecb7b29d8ca63134053d82395320b07",
+          "counts": {
+            "checked": 207,
+            "markers": 897,
+            "queries": 77559,
+            "proof": 1460,
+            "scored": 155118
+          },
+          "max_error": 1.4210854715202004e-13
+        },
+        "640": {
+          "output": "6d61c4b7e4b7d72f9f178761643798d42dfc1ecdfaef507c3b7cbf4fbffc7179",
+          "counts": {
+            "checked": 195,
+            "markers": 813,
+            "queries": 70302,
+            "proof": 1403,
+            "scored": 140604
+          },
+          "max_error": 1.4210854715202004e-13
+        },
+        "960": {
+          "output": "3241e3462956288b7ca7274499f6b9382f6a34ab52c564af83e5c9050f00823d",
+          "counts": {
+            "checked": 216,
+            "markers": 924,
+            "queries": 79893,
+            "proof": 1575,
+            "scored": 159786
+          },
+          "max_error": 1.4210854715202004e-13
+        }
+      }
+    },
+    "proposals": {
+      "native": "f1f7bd79a4f894798a3b26a3fdc9cf669d707d81cbb3e8380d5f26a6dc48c825",
+      "scripts": {
+        "blind_number.py": "0517b2290ec55e63e71a4a8d8c12df0ded55928dbf1bcc81ae443fcf4a821300",
+        "local_numbers.py": "a971f5ab145045c92775c36389e57839d63cb3652e169857d1a6aa7ffbd5cae0",
+        "two_words.py": "74c2598c987cbad7febde944e02e969e36b50d1ef2ee951aa2711ff8b771b36f",
+        "word_tail.py": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+        "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5"
+      },
+      "checks": {
+        "0": {
+          "digest": "5070fc47c5fcbc5416db0627ae291369ffc885f92f1f76c5e117a30c26dc0e8d",
+          "paired_changes": 196,
+          "need_phone": 63
+        },
+        "320": {
+          "digest": "3dcb5b142d9dd8aead675a08b14ab5d0c1a8dae72a90ea73284664d981df3c12",
+          "paired_changes": 216,
+          "need_phone": 69
+        },
+        "640": {
+          "digest": "6fce9fdffa16437fe1c6f961632b419e4c7e212d540f979d03223b51a4529bbd",
+          "paired_changes": 208,
+          "need_phone": 65
+        },
+        "960": {
+          "digest": "b0cea91f53d90a54547d1b3b1ca87ed7595e7bde233ab6de10248a3f5acff836",
+          "paired_changes": 206,
+          "need_phone": 72
+        }
+      }
+    },
+    "score": "85c694b2a0c726b6ce58ceb3803f003894a0836f4a80d3c2559cc3bc3d57b4f4",
+    "phases": {
+      "0": {
+        "padding_ms": 0,
+        "measure": {
+          "native": {
+            "clips": 2151,
+            "errors": 1345,
+            "complete": 1397,
+            "correct": 1565,
+            "unparsed": 565,
+            "wrong": 21,
+            "lost": 0,
+            "gained": 0,
+            "changed": 0,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 0
+          },
+          "20261221": {
+            "clips": 2151,
+            "errors": 1271,
+            "complete": 1429,
+            "correct": 1610,
+            "unparsed": 520,
+            "wrong": 21,
+            "lost": 0,
+            "gained": 45,
+            "changed": 75,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 2,
+            "gained_complete": 34
+          },
+          "20261222": {
+            "clips": 2151,
+            "errors": 1265,
+            "complete": 1431,
+            "correct": 1612,
+            "unparsed": 517,
+            "wrong": 22,
+            "lost": 0,
+            "gained": 47,
+            "changed": 76,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 1,
+            "gained_complete": 35
+          },
+          "20261223": {
+            "clips": 2151,
+            "errors": 1268,
+            "complete": 1430,
+            "correct": 1611,
+            "unparsed": 518,
+            "wrong": 22,
+            "lost": 0,
+            "gained": 46,
+            "changed": 74,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 1,
+            "gained_complete": 34
+          }
+        },
+        "passed": {
+          "20261221": true,
+          "20261222": false,
+          "20261223": false
+        }
+      },
+      "320": {
+        "padding_ms": 20,
+        "measure": {
+          "native": {
+            "clips": 2151,
+            "errors": 1332,
+            "complete": 1401,
+            "correct": 1568,
+            "unparsed": 562,
+            "wrong": 21,
+            "lost": 0,
+            "gained": 0,
+            "changed": 0,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 0
+          },
+          "20261221": {
+            "clips": 2151,
+            "errors": 1231,
+            "complete": 1443,
+            "correct": 1614,
+            "unparsed": 516,
+            "wrong": 21,
+            "lost": 0,
+            "gained": 46,
+            "changed": 77,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 42
+          },
+          "20261222": {
+            "clips": 2151,
+            "errors": 1233,
+            "complete": 1442,
+            "correct": 1614,
+            "unparsed": 516,
+            "wrong": 21,
+            "lost": 0,
+            "gained": 46,
+            "changed": 79,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 1,
+            "gained_complete": 42
+          },
+          "20261223": {
+            "clips": 2151,
+            "errors": 1234,
+            "complete": 1441,
+            "correct": 1613,
+            "unparsed": 517,
+            "wrong": 21,
+            "lost": 0,
+            "gained": 45,
+            "changed": 76,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 1,
+            "gained_complete": 41
+          }
+        },
+        "passed": {
+          "20261221": true,
+          "20261222": true,
+          "20261223": true
+        }
+      },
+      "640": {
+        "padding_ms": 40,
+        "measure": {
+          "native": {
+            "clips": 2151,
+            "errors": 1305,
+            "complete": 1413,
+            "correct": 1561,
+            "unparsed": 572,
+            "wrong": 18,
+            "lost": 0,
+            "gained": 0,
+            "changed": 0,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 0
+          },
+          "20261221": {
+            "clips": 2151,
+            "errors": 1228,
+            "complete": 1440,
+            "correct": 1605,
+            "unparsed": 527,
+            "wrong": 19,
+            "lost": 1,
+            "gained": 45,
+            "changed": 84,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 4,
+            "gained_complete": 31
+          },
+          "20261222": {
+            "clips": 2151,
+            "errors": 1223,
+            "complete": 1443,
+            "correct": 1605,
+            "unparsed": 527,
+            "wrong": 19,
+            "lost": 1,
+            "gained": 45,
+            "changed": 84,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 3,
+            "gained_complete": 33
+          },
+          "20261223": {
+            "clips": 2151,
+            "errors": 1220,
+            "complete": 1443,
+            "correct": 1605,
+            "unparsed": 527,
+            "wrong": 19,
+            "lost": 1,
+            "gained": 45,
+            "changed": 85,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 3,
+            "gained_complete": 33
+          }
+        },
+        "passed": {
+          "20261221": false,
+          "20261222": false,
+          "20261223": false
+        }
+      },
+      "960": {
+        "padding_ms": 60,
+        "measure": {
+          "native": {
+            "clips": 2151,
+            "errors": 1347,
+            "complete": 1399,
+            "correct": 1552,
+            "unparsed": 583,
+            "wrong": 16,
+            "lost": 0,
+            "gained": 0,
+            "changed": 0,
+            "new_wrong": 0,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 0
+          },
+          "20261221": {
+            "clips": 2151,
+            "errors": 1242,
+            "complete": 1436,
+            "correct": 1602,
+            "unparsed": 532,
+            "wrong": 17,
+            "lost": 0,
+            "gained": 50,
+            "changed": 86,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 37
+          },
+          "20261222": {
+            "clips": 2151,
+            "errors": 1241,
+            "complete": 1438,
+            "correct": 1605,
+            "unparsed": 529,
+            "wrong": 17,
+            "lost": 0,
+            "gained": 53,
+            "changed": 89,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 1,
+            "gained_complete": 40
+          },
+          "20261223": {
+            "clips": 2151,
+            "errors": 1238,
+            "complete": 1438,
+            "correct": 1605,
+            "unparsed": 529,
+            "wrong": 17,
+            "lost": 0,
+            "gained": 53,
+            "changed": 87,
+            "new_wrong": 1,
+            "changed_wrong": 0,
+            "spans": 0,
+            "lost_complete": 0,
+            "gained_complete": 39
+          }
+        },
+        "passed": {
+          "20261221": false,
+          "20261222": false,
+          "20261223": false
+        }
+      }
+    },
+    "consistency": {
+      "native": {
+        "stable_meaning": 1752,
+        "always_correct": 1354,
+        "ever_correct": 1739,
+        "any_regression": 0,
+        "any_new_wrong": 0
+      },
+      "20261221": {
+        "stable_meaning": 1778,
+        "always_correct": 1406,
+        "ever_correct": 1766,
+        "any_regression": 1,
+        "any_new_wrong": 2
+      },
+      "20261222": {
+        "stable_meaning": 1782,
+        "always_correct": 1410,
+        "ever_correct": 1766,
+        "any_regression": 1,
+        "any_new_wrong": 2
+      },
+      "20261223": {
+        "stable_meaning": 1781,
+        "always_correct": 1409,
+        "ever_correct": 1766,
+        "any_regression": 1,
+        "any_new_wrong": 2
+      }
+    },
+    "passed": false
+  },
+  "agreement": {
+    "protocol": "W11 separate prospective rule, fixed after seeing the original three training seed outcomes but before\nscoring ANY shifted recording. Require all three frozen pronunciation-pair decisions to accept the same output.\nOtherwise return unaltered greedy. No vote, seed selection or change to scored text. Every phase independently\nmust preserve all previous correct parses, have no newly wrong meaning even from an incorrect parse, improve\ncorrect interpretations by >=25, retain at least as many complete normalized commands and add no new deletion\nspans. Stable nominal decisions alone are insufficient, since they are nested in the earlier positive run.\nNo claim of independent audio from the alternative timings, evidence on new speakers or product readiness.\n",
+    "script": "375ab0eaec8a2acb05e8c52feb5d6642dad3990268a08d5225389acfe8bd20fd",
+    "inputs": "0715d6e36730773e966612be26e4e0c841b5f1515fc6a16570e9282c73c275e9",
+    "decisions": {
+      "0": {
+        "output": "fc1d11405f3dc653739967cfb44fcaf1e9d947bc3680d19ab72be243b8a605fd",
+        "different": 10
+      },
+      "320": {
+        "output": "484264a8c4559185da98594bf4b1bbb2b544aadf20d7575f5bc48479f0214b4f",
+        "different": 4
+      },
+      "640": {
+        "output": "2bf9754b1c195653f853c95d39396ce380bbceda5fe8b86daa39aed63ecb6380",
+        "different": 4
+      },
+      "960": {
+        "output": "29ff2ed1f3c581d5d40b0d089296ea1d5491c3391222ff548b963bf29e2e3b1c",
+        "different": 7
+      }
+    },
+    "conditions": {
+      "0": {
+        "paired": {
+          "clips": 2151,
+          "errors": 1345,
+          "complete": 1397,
+          "correct": 1565,
+          "unparsed": 565,
+          "wrong": 21,
+          "lost": 0,
+          "gained": 0,
+          "changed": 0,
+          "new_wrong": 0,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "unanimous": {
+          "clips": 2151,
+          "errors": 1275,
+          "complete": 1427,
+          "correct": 1609,
+          "unparsed": 521,
+          "wrong": 21,
+          "lost": 0,
+          "gained": 44,
+          "changed": 70,
+          "new_wrong": 0,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 1,
+          "gained_complete": 31
+        },
+        "passed": true
+      },
+      "320": {
+        "paired": {
+          "clips": 2151,
+          "errors": 1332,
+          "complete": 1401,
+          "correct": 1568,
+          "unparsed": 562,
+          "wrong": 21,
+          "lost": 0,
+          "gained": 0,
+          "changed": 0,
+          "new_wrong": 0,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "unanimous": {
+          "clips": 2151,
+          "errors": 1232,
+          "complete": 1442,
+          "correct": 1613,
+          "unparsed": 517,
+          "wrong": 21,
+          "lost": 0,
+          "gained": 45,
+          "changed": 75,
+          "new_wrong": 0,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 0,
+          "gained_complete": 41
+        },
+        "passed": true
+      },
+      "640": {
+        "paired": {
+          "clips": 2151,
+          "errors": 1305,
+          "complete": 1413,
+          "correct": 1561,
+          "unparsed": 572,
+          "wrong": 18,
+          "lost": 0,
+          "gained": 0,
+          "changed": 0,
+          "new_wrong": 0,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "unanimous": {
+          "clips": 2151,
+          "errors": 1229,
+          "complete": 1441,
+          "correct": 1605,
+          "unparsed": 527,
+          "wrong": 19,
+          "lost": 1,
+          "gained": 45,
+          "changed": 82,
+          "new_wrong": 1,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 3,
+          "gained_complete": 31
+        },
+        "passed": false
+      },
+      "960": {
+        "paired": {
+          "clips": 2151,
+          "errors": 1347,
+          "complete": 1399,
+          "correct": 1552,
+          "unparsed": 583,
+          "wrong": 16,
+          "lost": 0,
+          "gained": 0,
+          "changed": 0,
+          "new_wrong": 0,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 0,
+          "gained_complete": 0
+        },
+        "unanimous": {
+          "clips": 2151,
+          "errors": 1249,
+          "complete": 1435,
+          "correct": 1602,
+          "unparsed": 532,
+          "wrong": 17,
+          "lost": 0,
+          "gained": 50,
+          "changed": 83,
+          "new_wrong": 1,
+          "changed_wrong": 0,
+          "spans": 0,
+          "lost_complete": 0,
+          "gained_complete": 36
+        },
+        "passed": false
+      }
+    },
+    "passed": false
+  },
+  "scope": "Same 2,151 public requests under four synthetic onset positions, never new speakers or a new training exposure. The first test requires each individual decoding configuration to preserve meaning; a second test requires all three pronunciation pairs to agree before accepting. Agreement was specified after seeing nominal seed behavior but before measuring shifted decisions. The greedy control changes with phase. No playback, stored altered speech or action on the requests.",
+  "decision": "Reject the numerical veto and cross-seed agreement as robust corrections. Onset alone changes the matching greedy interpretations. Every seed lost a correct reading at 40 ms and added a wrong interpretation at both 40 and 60 ms. Unanimity did not prevent these failures. No selection by onset and no promotion."
+}

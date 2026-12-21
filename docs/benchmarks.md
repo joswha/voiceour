@@ -4985,3 +4985,24 @@ added no general deletion span. Their outputs differed on ten
 numerical commands and one general recording. Each new seed gave
 an incorrect meaning to a previously unparsed request. Selecting
 the first seed would hide that risk.
+
+## AgentBench W11: quantity safety at different onsets — 2026-12-21
+
+**Agreement across training seeds did not protect numerical meanings.**
+The [onset test](../benchmarks/results/20261221-agentbench-w11-quantity-onset.json)
+kept every original sample of the same 2,151 commands and varied only
+the initial silence. Each comparison used greedy recognition at the
+same offset. The agreement rule kept greedy unless all three pairs
+of pronunciation models agreed on the change.
+
+| Initial silence | Correct with greedy | Correct with agreement | Correct meanings lost | New wrong meanings |
+|---|---:|---:|---:|---:|
+| 0 ms | 1,565 | 1,609 | 0 | 0 |
+| 20 ms | 1,568 | 1,613 | 0 | 0 |
+| 40 ms | 1,561 | 1,605 | 1 | 1 |
+| 60 ms | 1,552 | 1,602 | 0 | 1 |
+
+Every seed also failed individually at 40 and 60 ms. Greedy
+recognition itself gave the correct interpretation at all four
+offsets for only 1,354 commands. The offsets test sensitivity
+to timing, not generalization to new speakers.
