@@ -7450,3 +7450,27 @@ Releasing idle memory between layers preserved all measured
 cache entries and scores on two earlier batches. The uncached
 check matched all 40,658 decisions on 1,880 recordings, including
 the end tokens. One empty reading stayed in the scores.
+
+## AgentBench W11: which confirmed readings Granite can spell — 2026-12-21
+
+**The seven-nat budget ruled out 130 of 389 changes.**
+The [calculation](../benchmarks/results/20261221-agentbench-w11-stock-spelling.json)
+asked whether the [exact-agreement control](#agentbench-w11-independent-corroboration-by-odesa-mini--2026-12-21)
+could be reproduced from the 24 saved stock labels per frame.
+It used the [least costly raw path](#w11-can-the-recognizer-spell-a-reading)
+with the proposed spelling. A match ignored ASCII letter case
+and treated common sentence punctuation as word boundaries.
+When no path qualified, the original greedy reading remained.
+
+| Limits on the path | Changes possible | General macro U-WER | New spans against the control |
+|---|---:|---:|---:|
+| All listed labels | 375 | 4.97904% | 3 |
+| Also use the usual −12 extension floor | 368 | 4.97739% | 3 |
+| Also limit total loss against greedy to seven nats | 259 | 5.23258% | 11 |
+
+No row added a deletion span against native recognition. Under
+the last two limits, requiring the exact raw spelling instead
+allowed 218 changes. With the seven-nat limit, even choosing
+between the 259 replacements and native with the answers gave
+5.05829%. This bound applies only to those choices. Every row
+still needed nine recognizers to propose the target.
