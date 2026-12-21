@@ -4420,3 +4420,31 @@ increased word errors from 4,511 to 4,566 on 3,103 training checks.
 The smaller fit and both later-layer fits also increased errors.
 Shared features can include spoken content. No model advanced to
 the general screen.
+
+## AgentBench W11: similar words in software conversations — 2026-12-21
+
+**Better prediction of missing text recovered no additional spoken
+terms.** The [comparison](../benchmarks/results/20261221-agentbench-w11-sound-context.json)
+used 1,630 [Changelog Media LLC transcripts](https://github.com/thechangelog/transcripts/tree/44a0e16c5919d332e05de481919fbfca90a2c90b)
+from six series under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+It used no podcast audio. After exclusions, 434,668 sentences supplied
+training examples and 96,290 from other episodes supplied checks.
+Episodes can share speakers.
+
+The text test hid a word and supplied four neighbors on each side.
+The answer was always in a group of similar consonant spellings.
+These groups do not establish that the words sound identical.
+
+| Selection rule | Errors / 993,183 words | Errors / 28,510 software words |
+| --- | ---: | ---: |
+| Training frequency | 291,544 | 7,483 |
+| Context with random competitors | 106,385 | 4,304 |
+| Context with similar and random competitors | 94,263 | 4,242 |
+
+On the nine FOSDEM development talks, 2,141 of 38,167 acoustic
+alternatives qualified for a single-word comparison. Even knowing
+the machine references, these alternatives offered only five more
+term occurrences against Qwen and one against the agreement subset.
+The fixed rule changed 25 normalized readings and left 90 and 19
+misses, respectively. It added one unsupported term against Qwen.
+Neither machine comparison measures human accuracy.

@@ -1,0 +1,984 @@
+{
+  "protocol": "Changelog text to open speech, not a held qualification. Score alternative single-word substitutions\non 1,563 eligible FOSDEM recordings of nine talks. The recognizer (unmodified Granite and .2/0/1 routes)\nalone proposes every candidate, with a second 16-prefix competition in disjoint regions as in W11 dense.\nRetain alternatives within seven nats on the same acoustic path. Require a single changed alphabetic word\nbetween two training-vocabulary labels and identical remaining lowercase words and digit strings. Keep the\ninitial reading on unsupported or tied regions. Compare frequency, uniform training, sound training and\nsound restricted to same-class competition. Add .3 times the context-only log score difference clipped to\n+/-6 before weighting, without unigram scores except in the frequency control. Primary = sound on all\nsuch substitutions. Never use a talk identity, caption, interest word or scoring catalogue in decoding.\nReport maximum recoverable machine term occurrences using the masked alternative union only after all\ndecisions are saved. Require >=5% fewer missed terms without additional unsupported terms or normalized\nedits against both fixed machine proxies, then repeat positive results before any broader testing.\nNo claim of true homophones, human WER or product timing. No technical cohort or new CCC testing.\n",
+  "language": {
+    "protocol": "Evaluation only after context fitting. Measure group classification, not speech, under an independent\nsoftware definition. The 3,489 spellings did not define competitors or supply identities to the model.\nReport aggregate outcomes and hashes only. Human-authored or edited transcripts do not guarantee literal\nspeech or pronunciation and the held episodes may contain repeated guests or hosts.\n",
+    "script": "c0261b150d6aff8ba3292d13ee4ecef9ef76a2f9c1336983f924922d7aa76f76",
+    "release": {
+      "protocol": "W11 separate Changelog Media LLC transcript study, https://github.com/thechangelog/transcripts,\nCC BY-SA 4.0, text only. Source copyright and attribution stay beside derivatives. No podcast audio,\nexternal code, speaker metadata or user-specific material. Use only gotime, jsparty, podcast, rfc,\nshipit and practicalai Markdown transcripts. Keep the original notice and contributor credits. Compare\nspellings inside real software conversations, not article topics. Guard every retained sentence against\nthe fixed W7 word runs and all alphabetic contiguous spoken or written developer values using opaque\nexclusion fingerprints only. Exclude timestamps, marked nonverbal events, links, digits and markup.\nKeep lowercase ASCII words only. Remove whole-file duplicates and globally deduplicate sentences. Use\nan episode hash split (one fifth held); this does not establish independent speakers. Require >=600\nfit episodes and >=120 held, >=2M fit tokens and >=200k held, with >=200 documented nonordinary software\nspellings occurring >=10 times in fitting. Text checks are not ASR. Keep every derived table internal\nunder CC BY-SA 4.0. No other access or usage terms, participant, test audio or qualification selection.\n",
+      "script": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+      "source": "https://github.com/thechangelog/transcripts/tree/44a0e16c5919d332e05de481919fbfca90a2c90b",
+      "tree": "791fa17651ef687b7ad6cf2c6dbab96318e7f29f",
+      "release": "https://codeload.github.com/thechangelog/transcripts/tar.gz/44a0e16c5919d332e05de481919fbfca90a2c90b",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Changelog Media LLC and contributors, Changelog transcripts, https://github.com/thechangelog/transcripts/tree/44a0e16c5919d332e05de481919fbfca90a2c90b\nhttps://creativecommons.org/licenses/by-sa/4.0/\nOnly the six named shows; speaker headers and markup removed, words lowercased, sentences filtered and deduplicated. Derived text, labels and models shared under the same CC BY-SA 4.0 terms. See README.md, LICENSE and index.json.\n",
+      "notices": {
+        "LICENSE": "a9e781eeda16047b91b8e744d3843717e9f34c2d8f95f3578b9059d59cf98352",
+        "README.md": "51d9ee54e361418a51277a654ca980f53b4c291af9125ca5f830fe12608a1b6f",
+        "NOTICE": "ece11ac1de3789114e3df43b5d1e329ef390db4f9437913b9c90949faf4e7112"
+      },
+      "guards": {
+        "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+        "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+      },
+      "files": 1630,
+      "bytes": 97278767,
+      "repeated_files": 0,
+      "by_show": {
+        "gotime": 341,
+        "podcast": 481,
+        "jsparty": 353,
+        "practicalai": 299,
+        "shipit": 135,
+        "rfc": 21
+      },
+      "index": "eb48ee990c50dd6ced2baea7993ca2cfbc1f2dcd01c5641ae51ca67a39a87a31",
+      "counts": {
+        "fit": {
+          "format": 524793,
+          "sentences": 434668,
+          "words": 7727902,
+          "skip_lines": 302027,
+          "values": 9737,
+          "files": 1334,
+          "used": 1330,
+          "runs": 807,
+          "duplicate": 9527
+        },
+        "held": {
+          "format": 119361,
+          "sentences": 96290,
+          "words": 1692878,
+          "skip_lines": 69761,
+          "values": 2251,
+          "files": 296,
+          "used": 295,
+          "runs": 176,
+          "duplicate": 2663
+        }
+      }
+    },
+    "supply": {
+      "protocol": "W11 separate personal-information-free text preparation. Frequency choices use training episodes\nonly. Take the 24,576 most frequent letter strings occurring >=10 times, initializing two extra placeholders\nfor unknown words and sentence edges. Positive targets must have >=3 letters and a nonempty approximate\nsound key. Group by the W1 lowercase pronunciation key after dropping vowel slots (not actual homophones).\nUse only groups of at least two candidates, split at 64 by round-robin membership in a fixed digest order.\nKeep all common-word negatives. Evaluate type and token counts on the unchanged independent W1/W2 list\nonly after the spelling groups are frozen. Require 600/120 episodes with 2M/200k tokens and 200 recurrent\ntechnical spellings, >=100k/20k eligible word positions, >=100 competing technical types and >=1000 held\ntechnical word positions. Inputs contain the same four unmasked tokens to the left and right for each\ntrial. No audio or evaluation-derived vocabulary. The named releases and CC BY-SA 4.0 obligations stay\nwith the compressed files; the public evidence contains only hashes and aggregate counts.\n",
+      "script": "33bd8c66f99e073204242a80282658247d4f810c0ba5e0530b231fbbcd7cb774",
+      "source": "4bf3655f248a28326849f6c0a53cdab52d88dac5c38e1fc927875677f2d91df2",
+      "key": "6acc98ae87cc50155c5efb912d5f28aa6a3784c9df9397678ca3fe86105cf376",
+      "lexicon": "7a14246c003247258a9e618a262fb5d607504fe468d5cab008bb9e76eab13e12",
+      "vocabulary": 12994,
+      "groups": 1780,
+      "active": 7536,
+      "subsets": {
+        "fit": {
+          "sha256": "6bc1e2bd83b70de5f55f1d84e090724f151d968de107eb9741caaeeee6591695",
+          "positions": 4544103,
+          "unknown_tokens": 74763,
+          "episodes": 1334,
+          "tokens": 7727902,
+          "lines": 434668
+        },
+        "held": {
+          "sha256": "6b7fdf86f5cc8be9cc469168023ee016d9ea7fc8c8b36873ae187482476e2872",
+          "positions": 993183,
+          "unknown_tokens": 20846,
+          "episodes": 296,
+          "tokens": 1692878,
+          "lines": 96290
+        }
+      }
+    },
+    "admission": {
+      "scope": "Mac-only frequency screen. The 3,489-word software catalogue is used for supply and post-fit\nmeasurement, not vocabulary formation, sampling, training targets, labels, or decoder decisions.\n",
+      "script": "c43dccd708c701a1672a76cbf7c0ed96be04dd0152750a0b0fe88f1fadb72609",
+      "supply": "ff97868727044a33c1691d227536dff9dd7eb02b5d35a6b04538e2bd8fab6e81",
+      "terms": "a4f4118b5af3a6cdc4f345cd53d992b68c132423217a5b12419d5cf0feb4df69",
+      "counts": {
+        "matching": 947,
+        "competing": 503,
+        "fit_positions": 132455,
+        "held_positions": 28510,
+        "held_types": 466
+      },
+      "checks": {
+        "episodes": true,
+        "words": true,
+        "types": true,
+        "positions": true,
+        "competing": true
+      },
+      "eligible": true
+    },
+    "training": {
+      "protocol": "W11 question: can naturally occurring alternatives in human software transcripts teach context\nthat distinguishes similar-sounding words? This is a discriminative task, not token interpolation.\nFreeze Changelog's episode partition, observed training words, approximate consonant groups and eligible\npositions before seeing the competitors. Inputs are eight neighboring words with the center removed.\nLearn a 64-dimensional target compatibility plus fixed log training frequency. Pairwise logistic loss\non the true word vs eight distinct-from-target samples with replacement. Control: all negatives are\nuniform other eligible types. Primary: four uniform and four other words in the same pronunciation\nbucket. Both noise distributions are symmetric so no target-dependent noise correction is needed.\nSame initial tensors, order, 4,096 positions per batch, four epochs and seed 20261221. AdamW .003 peak,\n.05 warm-up then linear decay, weight decay .01, norm clip 2. Compare CPU gradients and direct pairwise\nprobabilities; require cosine >=.9999. Measure held full-group cross entropy, errors and per-type results.\nRequire >=10% lower cross entropy and fewer top-1 errors than unconditioned frequency for the primary,\nand fewer errors than frequency on documented technical words before any speech comparison. Measure the\ntechnical criterion only after training. Do not select weights or vocabulary by any evaluation outcome.\nUse only complete prior acoustic hypotheses. Require >=5% fewer missed technical terms on BOTH previously\nfixed FOSDEM development proxies, with no more unsupported terms or normalized edits. No CCC or technical\ntest-cohort selection, personal speech or sealed data. Keep derived tensors under CC BY-SA 4.0 internally.\n",
+      "script": "22375c8dcb4a29d87d20a7b81e2492cf362f97e9f1d23a2e8ddb6ff6474e3ea6",
+      "admission": "eba6c73c305a4c414738be9e43fe4b7e549bdf40f155e0d0cc3301a9de3786fc",
+      "vocabulary": "7a14246c003247258a9e618a262fb5d607504fe468d5cab008bb9e76eab13e12",
+      "torch": "2.11.0+cu130",
+      "seed": 20261221,
+      "fits": {
+        "uniform": {
+          "parameters": 1774464,
+          "sha256": "29aa699369e3be4f64d630a20d101a19d7202eac31027350dae9201cbb456489",
+          "bytes": 7098504,
+          "total_bytes": 936557897,
+          "plan": "c48fc6111b20d4141634b38ee62b5abc2035058bf24c6d708ac0422bca3e22ba",
+          "epochs": [
+            {
+              "steps": 1110,
+              "loss": 0.0790278012514241,
+              "invalid_negatives": 0
+            },
+            {
+              "steps": 2220,
+              "loss": 0.04480378883357177,
+              "invalid_negatives": 0
+            },
+            {
+              "steps": 3330,
+              "loss": 0.036531027135608504,
+              "invalid_negatives": 0
+            },
+            {
+              "steps": 4440,
+              "loss": 0.03254814536554299,
+              "invalid_negatives": 0
+            }
+          ],
+          "agreement": [
+            {
+              "loss_error": 7.450580596923828e-09,
+              "cosine": 0.9999999999997924,
+              "target_mask_error": 0.0
+            },
+            {
+              "loss_error": 7.450580596923828e-09,
+              "cosine": 0.9999999999997796,
+              "target_mask_error": 0.0
+            },
+            {
+              "loss_error": 0.0,
+              "cosine": 0.999999999999783,
+              "target_mask_error": 0.0
+            }
+          ]
+        },
+        "sound": {
+          "parameters": 1774464,
+          "sha256": "566527da296123da64b0fe009dc84229fc6437fe4ed6d853bde32ae4a7d38473",
+          "bytes": 7098504,
+          "total_bytes": 936557897,
+          "plan": "c48fc6111b20d4141634b38ee62b5abc2035058bf24c6d708ac0422bca3e22ba",
+          "epochs": [
+            {
+              "steps": 1110,
+              "loss": 0.08933438018460409,
+              "invalid_negatives": 0
+            },
+            {
+              "steps": 2220,
+              "loss": 0.05205430532714597,
+              "invalid_negatives": 0
+            },
+            {
+              "steps": 3330,
+              "loss": 0.0424314146818415,
+              "invalid_negatives": 0
+            },
+            {
+              "steps": 4440,
+              "loss": 0.037612683130201933,
+              "invalid_negatives": 0
+            }
+          ],
+          "agreement": [
+            {
+              "loss_error": 1.4901161193847656e-08,
+              "cosine": 0.9999999999997997,
+              "target_mask_error": 0.0
+            },
+            {
+              "loss_error": 0.0,
+              "cosine": 0.9999999999997977,
+              "target_mask_error": 0.0
+            },
+            {
+              "loss_error": 0.0,
+              "cosine": 0.9999999999997874,
+              "target_mask_error": 0.0
+            }
+          ]
+        }
+      },
+      "check": {
+        "frequency": {
+          "total": 993183,
+          "nats": 0.8626679448189504,
+          "errors": 291544,
+          "technical": {
+            "examples": 28510,
+            "errors": 7483,
+            "nats": 0.8386719807731893,
+            "types": 466,
+            "mean_type_error": 0.6974248927038627
+          }
+        },
+        "uniform": {
+          "total": 993183,
+          "nats": 0.3200383851423318,
+          "errors": 106385,
+          "technical": {
+            "examples": 28510,
+            "errors": 4304,
+            "nats": 0.45710321174537283,
+            "types": 466,
+            "mean_type_error": 0.4949523417877003
+          }
+        },
+        "sound": {
+          "total": 993183,
+          "nats": 0.2924713187001095,
+          "errors": 94263,
+          "technical": {
+            "examples": 28510,
+            "errors": 4242,
+            "nats": 0.4534517536864918,
+            "types": 466,
+            "mean_type_error": 0.5094561662705605
+          }
+        }
+      }
+    },
+    "models": "60b6bc2fafe3318292a3ddc49af2b19d0ce860041ef1d422575ce6cad382872d",
+    "checks": {
+      "entropy": true,
+      "overall": true,
+      "software": true
+    },
+    "eligible": true
+  },
+  "inference": {
+    "protocol": "Changelog text to open speech, not a held qualification. Score alternative single-word substitutions\non 1,563 eligible FOSDEM recordings of nine talks. The recognizer (unmodified Granite and .2/0/1 routes)\nalone proposes every candidate, with a second 16-prefix competition in disjoint regions as in W11 dense.\nRetain alternatives within seven nats on the same acoustic path. Require a single changed alphabetic word\nbetween two training-vocabulary labels and identical remaining lowercase words and digit strings. Keep the\ninitial reading on unsupported or tied regions. Compare frequency, uniform training, sound training and\nsound restricted to same-class competition. Add .3 times the context-only log score difference clipped to\n+/-6 before weighting, without unigram scores except in the frequency control. Primary = sound on all\nsuch substitutions. Never use a talk identity, caption, interest word or scoring catalogue in decoding.\nReport maximum recoverable machine term occurrences using the masked alternative union only after all\ndecisions are saved. Require >=5% fewer missed terms without additional unsupported terms or normalized\nedits against both fixed machine proxies, then repeat positive results before any broader testing.\nNo claim of true homophones, human WER or product timing. No technical cohort or new CCC testing.\n",
+    "script": "58d1579a55e4bd7c676246bd7a838a69303a15b6efbc49e9f1fa5bc436d46716",
+    "inputs": "5982f9ba90f03eaf7e3e9a568185a76cd3e16043fd52413e7c1483598f94b4ae",
+    "decoder": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+    "cuts": "9692b88b6a202b405a14f44a0c21fbcc594ca00d90a473ec22f5b399c3d176fc",
+    "lm": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "lattices": "e117655a8d2a394c4a05413f45ceb36e3e56871d4ef91c0afe2a4413d7c5099f",
+    "language": "894b888c3c487f252a930c9b576d30f1cdbdd4c0f3d888a3febf64cb58d26091",
+    "work": {
+      "rows": 1563,
+      "frames": 131868,
+      "cuts": 7868,
+      "alternatives": 38167,
+      "single": 9405,
+      "supported": 2141,
+      "same": 315,
+      "with_choice": 745,
+      "sites": 1009
+    },
+    "difference": {
+      "uniform": 0.0,
+      "sound": 0.0
+    },
+    "menus": "0803cd34eb1d750bfb143a480d7221ce3176cd6c44a7a16c2a5704f2b5a5e994",
+    "predictions": "6b84f3c2a72eb3e56b92411157aeccd44332238d4e18e217c803003abf0dc137"
+  },
+  "measurements": {
+    "source": {
+      "qwen3-asr-1.7b": "0e454eb7e1ec7288ae551f2ff14899f9041d7303e01539ab8ea990a2d646341a",
+      "cohere-transcribe-2-nano": "660ed9e9e300c3cc11d10b473cd9b3f71d70052b8cb76b2f0e1bf63020826e56",
+      "parakeet-tdt-0.6b-v3": "5df4cc84d56310dab56338a51f928c8ba2533d7879fea97b6e742a054e1247b9",
+      "stock": "e48e3251577e95e82eb3bb64ffb71c62412300a3db556b7abddbce3e8df0b3e8"
+    },
+    "catalog": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+    "original": "5982f9ba90f03eaf7e3e9a568185a76cd3e16043fd52413e7c1483598f94b4ae",
+    "metrics": "21fb8fc761d3c9ece3d96681eba8e24c9ec138ec5183390a36010c70cc50df92"
+  },
+  "comparisons": {
+    "qwen": {
+      "base": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1882,
+          "complete": 663,
+          "terms": 886,
+          "misses": 90,
+          "unsupported": 60,
+          "insertions": 289,
+          "deletions": 883,
+          "substitutions": 710,
+          "unseen_terms": 92,
+          "unseen_misses": 31,
+          "unseen_unsupported": 11
+        },
+        "delta": {
+          "edits": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 0
+      },
+      "frequency": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1889,
+          "complete": 662,
+          "terms": 886,
+          "misses": 90,
+          "unsupported": 61,
+          "insertions": 289,
+          "deletions": 883,
+          "substitutions": 717,
+          "unseen_terms": 92,
+          "unseen_misses": 31,
+          "unseen_unsupported": 11,
+          "new_correct": 1,
+          "lost": 1,
+          "lost_complete": 1
+        },
+        "delta": {
+          "edits": {
+            "delta": 7,
+            "improved": 2,
+            "worse": 6,
+            "ci95": [
+              -6.0,
+              19.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 1,
+            "worse": 1,
+            "ci95": [
+              -3.0,
+              3.0
+            ]
+          },
+          "unsupported": {
+            "delta": 1,
+            "improved": 1,
+            "worse": 2,
+            "ci95": [
+              -2.0,
+              4.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": -1,
+            "improved": 0,
+            "worse": 1,
+            "ci95": [
+              -3.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 24
+      },
+      "uniform": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1887,
+          "complete": 665,
+          "terms": 886,
+          "misses": 90,
+          "unsupported": 61,
+          "insertions": 289,
+          "deletions": 883,
+          "substitutions": 715,
+          "unseen_terms": 92,
+          "unseen_misses": 31,
+          "unseen_unsupported": 11,
+          "lost_complete": 2,
+          "new_complete": 4
+        },
+        "delta": {
+          "edits": {
+            "delta": 5,
+            "improved": 2,
+            "worse": 5,
+            "ci95": [
+              -3.0,
+              13.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 1,
+            "improved": 0,
+            "worse": 1,
+            "ci95": [
+              0.0,
+              3.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": 2,
+            "improved": 2,
+            "worse": 2,
+            "ci95": [
+              -4.0,
+              9.0
+            ]
+          }
+        },
+        "changed": 28
+      },
+      "sound": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1884,
+          "complete": 664,
+          "terms": 886,
+          "misses": 90,
+          "unsupported": 61,
+          "insertions": 289,
+          "deletions": 883,
+          "substitutions": 712,
+          "unseen_terms": 92,
+          "unseen_misses": 31,
+          "unseen_unsupported": 11,
+          "lost_complete": 3,
+          "new_complete": 4
+        },
+        "delta": {
+          "edits": {
+            "delta": 2,
+            "improved": 3,
+            "worse": 4,
+            "ci95": [
+              -7.0,
+              11.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 1,
+            "improved": 0,
+            "worse": 1,
+            "ci95": [
+              0.0,
+              3.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": 1,
+            "improved": 2,
+            "worse": 2,
+            "ci95": [
+              -4.0,
+              6.0
+            ]
+          }
+        },
+        "changed": 25
+      },
+      "same": {
+        "totals": {
+          "clips": 1563,
+          "words": 28055,
+          "edits": 1883,
+          "complete": 663,
+          "terms": 886,
+          "misses": 90,
+          "unsupported": 60,
+          "insertions": 289,
+          "deletions": 883,
+          "substitutions": 711,
+          "unseen_terms": 92,
+          "unseen_misses": 31,
+          "unseen_unsupported": 11
+        },
+        "delta": {
+          "edits": {
+            "delta": 1,
+            "improved": 1,
+            "worse": 2,
+            "ci95": [
+              -2.0,
+              4.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 4
+      }
+    },
+    "agreement": {
+      "base": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 452,
+          "complete": 536,
+          "terms": 432,
+          "misses": 19,
+          "insertions": 45,
+          "deletions": 303,
+          "substitutions": 104,
+          "unseen_terms": 33,
+          "unseen_misses": 6,
+          "unsupported": 13,
+          "unseen_unsupported": 3
+        },
+        "delta": {
+          "edits": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 0
+      },
+      "frequency": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 455,
+          "complete": 533,
+          "terms": 432,
+          "misses": 19,
+          "insertions": 45,
+          "deletions": 303,
+          "substitutions": 107,
+          "lost_complete": 3,
+          "unseen_terms": 33,
+          "unseen_misses": 6,
+          "unsupported": 13,
+          "unseen_unsupported": 3
+        },
+        "delta": {
+          "edits": {
+            "delta": 3,
+            "improved": 1,
+            "worse": 3,
+            "ci95": [
+              -1.0,
+              8.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": -3,
+            "improved": 0,
+            "worse": 2,
+            "ci95": [
+              -7.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 24
+      },
+      "uniform": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 455,
+          "complete": 533,
+          "terms": 432,
+          "misses": 19,
+          "insertions": 45,
+          "deletions": 303,
+          "substitutions": 107,
+          "lost_complete": 3,
+          "unseen_terms": 33,
+          "unseen_misses": 6,
+          "unsupported": 13,
+          "unseen_unsupported": 3
+        },
+        "delta": {
+          "edits": {
+            "delta": 3,
+            "improved": 1,
+            "worse": 3,
+            "ci95": [
+              -2.0,
+              8.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": -3,
+            "improved": 0,
+            "worse": 2,
+            "ci95": [
+              -7.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 28
+      },
+      "sound": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 453,
+          "complete": 534,
+          "terms": 432,
+          "misses": 19,
+          "insertions": 45,
+          "deletions": 303,
+          "substitutions": 105,
+          "lost_complete": 2,
+          "unseen_terms": 33,
+          "unseen_misses": 6,
+          "unsupported": 13,
+          "unseen_unsupported": 3
+        },
+        "delta": {
+          "edits": {
+            "delta": 1,
+            "improved": 1,
+            "worse": 2,
+            "ci95": [
+              -2.0,
+              4.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": -2,
+            "improved": 0,
+            "worse": 2,
+            "ci95": [
+              -5.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 25
+      },
+      "same": {
+        "totals": {
+          "clips": 800,
+          "words": 14016,
+          "edits": 451,
+          "complete": 536,
+          "terms": 432,
+          "misses": 19,
+          "insertions": 45,
+          "deletions": 303,
+          "substitutions": 103,
+          "unseen_terms": 33,
+          "unseen_misses": 6,
+          "unsupported": 13,
+          "unseen_unsupported": 3
+        },
+        "delta": {
+          "edits": {
+            "delta": -1,
+            "improved": 1,
+            "worse": 0,
+            "ci95": [
+              -3.0,
+              0.0
+            ]
+          },
+          "misses": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsupported": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "deletions": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "delta": 0,
+            "improved": 0,
+            "worse": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "changed": 4
+      }
+    }
+  },
+  "attainable_additional_terms": {
+    "qwen": 5,
+    "agreement": 1
+  },
+  "checks": {
+    "qwen": {
+      "base": false,
+      "frequency": false,
+      "uniform": false,
+      "sound": false,
+      "same": false
+    },
+    "agreement": {
+      "base": false,
+      "frequency": false,
+      "uniform": false,
+      "sound": false,
+      "same": false
+    }
+  },
+  "passed": false,
+  "scope": "Guarded text only from the six named Changelog Media LLC series. No audio from the podcast release. The spoken-word groups approximate pronunciation but are not verified homophones. Classifying a withheld written word assumes both correct context and a competitor set that contains the answer. The recognizer does not know either. Counts for changed readings use normalized output, not raw string differences.",
+  "decision": "Reject. Context training lowered held sound-group classification errors from 291,544 to 94,263. Only five Qwen opportunities and one agreement opportunity could be gained by single eligible speech substitutions, even knowing the proxy references. The fixed rule recovered none, added one unsupported word against Qwen and increased disagreement on both proxies. No technical evaluation cohort, CCC recording or confirmation data was used for this test."
+}
