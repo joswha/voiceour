@@ -5879,3 +5879,22 @@ combining changes could support at most 395, even without a
 word-error limit. That bound credited every value on the one
 recording with too many combinations to enumerate. No selector
 was trained.
+
+## AgentBench W11: protecting already correct speech — 2026-12-21
+
+**Protecting uncertain but correct readings did not restore general
+accuracy.** The [comparison](../benchmarks/results/20261221-agentbench-w11-unchanged-speech.json)
+paired 562 training corrections with separate readings from the
+same source and duration range. On those readings, Granite,
+Parakeet and the provider agreed on the normalized words.
+
+| Additional speech during training | Provider disagreements | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Stock, no training | 4,509 | 5.3643% | 6 |
+| Corrections alone | 4,398 | 5.4394% | 5 |
+| Random correct readings | 4,375 | 5.5145% | 7 |
+| Most uncertain correct readings | 4,368 | 5.5148% | 6 |
+
+The last rule saved 186 discrepancies on People’s Speech but
+added 45 elsewhere. The general regression was 0.151 points,
+with a paired 95% interval of 0.04 to 0.29 points.
