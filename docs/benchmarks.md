@@ -3489,3 +3489,28 @@ fit and excluded high initial disagreement. They do not replace the
 [independent draw](#w11-general-confirmation-inventory). All greedy and
 fused comparisons failed the improvement and safety requirements.
 [Model contract](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: when to keep the original reading — 2026-12-21
+
+**The fixed safety rule helped, but selection on other groups failed.**
+The [abstention study](../benchmarks/results/20261221-agentbench-w11-abstention.json)
+first required agreement across six readings of the same audio. Even
+unanimity left a new deletion. A substitution shifted an existing
+two-word deletion by one reference position. The original gate still
+counts it, even though word edit distance improved.
+
+A separate predictor learned from 13,221 training recordings to flag
+adjacent word errors in the original reading. On 3,375 other recordings,
+it flagged 790 and found 528 of 900 cases. The fixed rule keeps the
+original reading at a predicted probability of 0.50 or more. Otherwise it
+permits the beam only without lexical deletions or digit and polarity changes.
+
+| General speech | Macro U-WER | New deletion spans | Perfect readings gained | Perfect readings lost |
+| --- | ---: | ---: | ---: | ---: |
+| Native stock | 5.5538% | 0 | 0 | 0 |
+| Fixed risk rule | 5.4415% | 0 | 28 | 13 |
+| Selection on other groups | 5.4549% | 1 | 27 | 11 |
+
+The last row gained 0.0989 percentage points, below the 0.10 research
+requirement before rounding. This is not a confirmation result or a
+change to the [shipping recognizer](asr.md#model-contract-and-vendor-rules).
