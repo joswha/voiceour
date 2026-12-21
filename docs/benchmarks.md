@@ -6115,3 +6115,23 @@ occurrences only once per possible reading.
 
 Selection on other speakers gave 346 edits and 394 values.
 Only one of the three speaker groups gained a value.
+
+## AgentBench W11: compact scoring of speech alternatives — 2026-12-21
+
+**The files fit, but the scoring change failed its accuracy checks.**
+The [experiment](../benchmarks/results/20261221-agentbench-w11-compact-language.json)
+stored [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2)
+in 138,771,825 bytes including scales and tokenizer files. It
+scored existing alternatives only. Replaying all 5,889 language
+differences with the [compact four-gram](#w11-compact-language-scores)
+reproduced both fixed decisions on every developer recording.
+
+With the switched recognizer, spelling list, speech readout and
+span detector, the measured files total 984,099,484 bytes.
+The test restored the packed weights to floating point for scoring.
+It did not measure resident memory or native latency.
+
+When the span detector protected structured values, both precisions
+gave 327 word edits and 393 of 440 values. Without that protection,
+the fixed language adjustment went from 346 to 347 edits. It lost
+one correct value and gained another.
