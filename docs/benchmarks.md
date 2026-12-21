@@ -4121,3 +4121,18 @@ That choice recovered the same 393 values with 351 word errors,
 three more than the original. Without the language and spelling
 scores it gained three values but lost 20. All three selections
 on other speakers kept the original search.
+
+## AgentBench W11: frequency variation with fixed timing — 2026-12-21
+
+**Averaging frequency changes did not preserve more developer
+values.** The [frequency comparison](../benchmarks/results/20261221-agentbench-w11-frequency-views.json)
+shifted the frequency bands in both directions without changing
+the number or timing of frames. It combined the original and shifted
+readings at four different points in the recognizer.
+
+Combining them after the two downsampling stages gave 5.3334%
+general macro U-WER with language scores, against 5.3643% without
+the shifts. Five new multiword deletion spans remained. This rule
+and selection on other speakers each recovered 393 of 440 values.
+No single rule reached the 397 values possible by choosing separately
+for each value with the reference.

@@ -1,0 +1,874 @@
+{
+  "protocol": "Score the frequency study using the existing midpoint instrument for every matched decoder, no\nadmission by speaker, recorded corpus, acoustic statistics or transcript. Require exact agreement with\nthe stored same-device control. The evaluation function uses the internal name lexical for its primary\ncolumn. For this trial that position represents averaging directly after both strided encoder blocks.\n",
+  "script": "27b1ddbedd2a86ec0bd3350f00ae00ad0abe93fcbd5361e0359372ad85e77f71",
+  "scoring": "5fec6db743850ed64c97db9ed92d6e85eddf96013e104e1e242154a35260bab0",
+  "inference": {
+    "protocol": "W11 separate acoustic variation. Keep unmodified frame timing. Apply two fixed monotone changes\nof the log-mel coordinates. For each of 80 bands centered at f Hz read the original log feature at\nf +/- .04 min(f,8000-f) Hz by linear interpolation in HTK mel position, clamping the first and last\nbins. Apply the same transform to each delta stream, both frames, every recording. Compare a 1:2:1\naverage (lower:original:upper) of (a) inputs, (b) block 2 inputs immediately following the downsampling\nstages, (c) block 8 inputs before self conditioning, (d) all 16,384 final logits. Include both one-sided\ncontrols and unchanged stock. Share each common prefix within this experiment. Primary: after the two\nsubsampling layers. Use the complete frozen branch at each arm, original .15 stock contrast including\nboth views for developer, no contrast on general. No personal or dataset hints, speaker profiles, fitted\nparameters, new audio files or timing claims. Development only, no test openings. Apply the exact W11\nfixed and held rules: >=.10 pp general macro improvement with zero extra multiword deletions against\nshipping in matched greedy or fused; or >=397 complete values at <=352 word edits in development,\ngaining in two speaker groups with none losing. No claim a multi-pass arm fits short latency.\n",
+    "script": "e0587381376e3bf8316d087498ec9b4449f01457c3b56f699658c9120d4d5ea4",
+    "implementation": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "source": "96ee7d3c525b5b1b0e0a5923e40ca723d68d1d2307062f30c45625fa24bd9b56",
+    "inputs": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91
+      }
+    },
+    "weights": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "oracle": {
+      "centers_tested": 240,
+      "traces": 29,
+      "max_bin_shift": [
+        1.1119997406745412,
+        7.105427357601002e-15,
+        1.0748124603957336
+      ],
+      "interpolation_delta_error": 1.0080825063596421e-13,
+      "float32_error": 2.6948160813944355e-07
+    },
+    "arm_order": [
+      "base",
+      "smooth",
+      "downsample",
+      "mid",
+      "logits",
+      "lower",
+      "upper"
+    ],
+    "files": {
+      "general": {
+        "count": 1880,
+        "frames": 158862,
+        "control_samples": 12,
+        "identity_max_error": 0.0,
+        "argmax_changed": {
+          "base": 0,
+          "smooth": 4691,
+          "downsample": 1070,
+          "mid": 1088,
+          "logits": 901,
+          "lower": 2679,
+          "upper": 2468
+        },
+        "sha256": "30c3c6b56e3c1751a822e72f6c642c89c49ce23ebf222e5494dd8188c07176ef"
+      },
+      "stock-dev": {
+        "count": 91,
+        "frames": 74462,
+        "control_samples": 3,
+        "identity_max_error": 0.0,
+        "argmax_changed": {
+          "base": 0,
+          "smooth": 1503,
+          "downsample": 519,
+          "mid": 489,
+          "logits": 366,
+          "lower": 1004,
+          "upper": 1036
+        },
+        "sha256": "6ff5bc70d8b4804f34e05986cee5ec491ad64f0e989a534623ea781f57d9d1f9"
+      },
+      "dev": {
+        "count": 91,
+        "frames": 74462,
+        "control_samples": 3,
+        "identity_max_error": 0.0,
+        "argmax_changed": {
+          "base": 0,
+          "smooth": 1260,
+          "downsample": 412,
+          "mid": 377,
+          "logits": 368,
+          "lower": 878,
+          "upper": 847
+        },
+        "sha256": "f395ce2fb64234524ab191dc0d0010067a7bf2b6ae86f6633aedc7f78f991b59"
+      }
+    },
+    "torch": "2.11.0"
+  },
+  "outputs": {
+    "dev": {
+      "predictions": "9c3dd039335f8a58da761a08a71cf4b2eef85cc0834cdd0d3011e5f309d8859e",
+      "rows": 91,
+      "control": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff"
+    },
+    "general": {
+      "predictions": "642436d4bf4f485a8c72e3520699658f6845175b1f4d2368cd068ae3fa4ccdb4",
+      "rows": 1880,
+      "control": "6af1370c736d36d65cfb298d124b155c20495116036929c9b509a20802c27681"
+    }
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": "base",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "smooth",
+        "errors": 360,
+        "recovered": 393,
+        "fold_deltas": [
+          2,
+          0,
+          -2
+        ]
+      },
+      {
+        "params": "downsample",
+        "errors": 347,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "mid",
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "logits",
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "lower",
+        "errors": 362,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "params": "upper",
+        "errors": 350,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          0,
+          -1
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      4,
+      2
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.18,
+          "wer": 0.031791907514450865,
+          "ins": 51,
+          "del": 33,
+          "sub": 268,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.28,
+          "wer": 0.13277360148394024,
+          "ins": 884,
+          "del": 39,
+          "sub": 437,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 40,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": {
+      "base": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "smooth": {
+        "errors": 360,
+        "percent": 3.25,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 4,
+        "losses": 4,
+        "net_by_fold": [
+          2,
+          0,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          6.0
+        ],
+        "paired_errors_ci95": [
+          -3.0,
+          29.0
+        ],
+        "passed": false
+      },
+      "mid": {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -7.0,
+          16.0
+        ],
+        "passed": false
+      },
+      "logits": {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -7.0,
+          9.0
+        ],
+        "passed": false
+      },
+      "lower": {
+        "errors": 362,
+        "percent": 3.27,
+        "recovered": 392,
+        "complete": 53,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          -1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          1.0,
+          30.0
+        ],
+        "passed": false
+      },
+      "upper": {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          16.0
+        ],
+        "passed": false
+      },
+      "downsample": {
+        "errors": 347,
+        "percent": 3.13,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -9.0,
+          7.0
+        ],
+        "passed": false
+      }
+    },
+    "rotation": {
+      "errors": 352,
+      "percent": 3.18,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        1.0,
+        8.0
+      ],
+      "passed": false
+    },
+    "passed": false,
+    "reachable": 397
+  },
+  "greedy": {
+    "arms": {
+      "base": {
+        "macro": 5.537278457251071,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 0,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "smooth": {
+        "macro": 5.664214257517598,
+        "corpus": {
+          "ami": 6.521739130434782,
+          "common-voice": 7.397551889302821,
+          "earnings22": 10.017678255745434,
+          "fleurs": 4.619805481874447,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.7060524684982443,
+          "voxpopuli": 5.793846844823714
+        },
+        "delta": 0.12693580026652626,
+        "interval": [
+          0.0,
+          0.26
+        ],
+        "hazards": 22,
+        "changed": 435,
+        "improved": 77,
+        "worse": 89,
+        "passed": false
+      },
+      "mid": {
+        "macro": 5.548955081765127,
+        "corpus": {
+          "ami": 6.63924794359577,
+          "common-voice": 7.237892496008516,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.412249705535924,
+          "jargon-tts": 8.26923076923077,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.011676624514057012,
+        "interval": [
+          -0.06,
+          0.1
+        ],
+        "hazards": 2,
+        "changed": 139,
+        "improved": 23,
+        "worse": 22,
+        "passed": false
+      },
+      "logits": {
+        "macro": 5.588261133275533,
+        "corpus": {
+          "ami": 6.580493537015276,
+          "common-voice": 7.131452900478978,
+          "earnings22": 8.986446670595168,
+          "fleurs": 4.664014146772767,
+          "gigaspeech": 10.435806831566548,
+          "jargon-tts": 8.26923076923077,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0509826760244619,
+        "interval": [
+          -0.03,
+          0.13
+        ],
+        "hazards": 7,
+        "changed": 197,
+        "improved": 29,
+        "worse": 41,
+        "passed": false
+      },
+      "lower": {
+        "macro": 5.536013369455258,
+        "corpus": {
+          "ami": 6.580493537015276,
+          "common-voice": 7.237892496008516,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.26923076923077,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 5.951044239838311
+        },
+        "delta": -0.0012650877958122722,
+        "interval": [
+          -0.11,
+          0.11
+        ],
+        "hazards": 4,
+        "changed": 286,
+        "improved": 52,
+        "worse": 47,
+        "passed": false
+      },
+      "upper": {
+        "macro": 5.599998076835558,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 7.184672698243746,
+          "earnings22": 9.104301708898056,
+          "fleurs": 4.487179487179487,
+          "gigaspeech": 10.412249705535924,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 2.974592026440818,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.06271961958448641,
+        "interval": [
+          -0.03,
+          0.18
+        ],
+        "hazards": 6,
+        "changed": 283,
+        "improved": 46,
+        "worse": 55,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.016495971994751276,
+        "interval": [
+          -0.02,
+          0.05
+        ],
+        "hazards": 0,
+        "changed": 67,
+        "improved": 8,
+        "worse": 12,
+        "passed": false
+      },
+      "downsample": {
+        "macro": 5.546315521966345,
+        "corpus": {
+          "ami": 6.63924794359577,
+          "common-voice": 7.184672698243746,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.412249705535924,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.009037064715274053,
+        "interval": [
+          -0.06,
+          0.09
+        ],
+        "hazards": 2,
+        "changed": 134,
+        "improved": 22,
+        "worse": 22,
+        "passed": false
+      }
+    },
+    "held": {
+      "macro": 5.551775268545408,
+      "corpus": {
+        "ami": 6.63924794359577,
+        "common-voice": 7.237892496008516,
+        "earnings22": 8.956982911019447,
+        "fleurs": 4.398762157382847,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8317681781593775,
+        "ls-other": 2.6127527216174182,
+        "spgispeech": 2.974592026440818,
+        "voxpopuli": 5.995957781271053
+      },
+      "delta": 0.014496811294337284,
+      "interval": [
+        -0.05,
+        0.09
+      ],
+      "hazards": 2,
+      "changed": 45,
+      "improved": 10,
+      "worse": 10,
+      "passed": false
+    },
+    "selected": [
+      3,
+      0,
+      0
+    ],
+    "passed": false,
+    "recording_oracle": 5.115781004955966
+  },
+  "fused": {
+    "arms": {
+      "base": {
+        "macro": 5.364266044124863,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 6,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "smooth": {
+        "macro": 5.556535011602183,
+        "corpus": {
+          "ami": 6.462984723854289,
+          "common-voice": 6.865353911655136,
+          "earnings22": 10.017678255745434,
+          "fleurs": 4.376657824933687,
+          "gigaspeech": 10.55359246171967,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.72670935757075,
+          "voxpopuli": 5.7040197619582305
+        },
+        "delta": 0.19226896747732103,
+        "interval": [
+          0.01,
+          0.35
+        ],
+        "hazards": 24,
+        "changed": 348,
+        "improved": 57,
+        "worse": 86,
+        "passed": false
+      },
+      "mid": {
+        "macro": 5.331036656973674,
+        "corpus": {
+          "ami": 6.462984723854289,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.573954036535062,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.72670935757075,
+          "voxpopuli": 5.793846844823714
+        },
+        "delta": -0.033229387151188956,
+        "interval": [
+          -0.13,
+          0.04
+        ],
+        "hazards": 5,
+        "changed": 111,
+        "improved": 26,
+        "worse": 17,
+        "passed": false
+      },
+      "logits": {
+        "macro": 5.38530790691188,
+        "corpus": {
+          "ami": 6.63924794359577,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.603417796110783,
+          "fleurs": 4.310344827586207,
+          "gigaspeech": 10.482921083627797,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.768023135715761,
+          "voxpopuli": 5.793846844823714
+        },
+        "delta": 0.021041862787016266,
+        "interval": [
+          -0.08,
+          0.1
+        ],
+        "hazards": 8,
+        "changed": 151,
+        "improved": 25,
+        "worse": 31,
+        "passed": false
+      },
+      "lower": {
+        "macro": 5.3878797148554245,
+        "corpus": {
+          "ami": 6.462984723854289,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.632881555686506,
+          "fleurs": 4.288240495137047,
+          "gigaspeech": 10.435806831566548,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.7244432519452643,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.7060524684982443,
+          "voxpopuli": 5.771390074107344
+        },
+        "delta": 0.023613670730560855,
+        "interval": [
+          -0.11,
+          0.13
+        ],
+        "hazards": 8,
+        "changed": 223,
+        "improved": 45,
+        "worse": 47,
+        "passed": false
+      },
+      "upper": {
+        "macro": 5.44298385973771,
+        "corpus": {
+          "ami": 6.521739130434782,
+          "common-voice": 7.025013304949441,
+          "earnings22": 8.956982911019447,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.435806831566548,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.850650692005784,
+          "voxpopuli": 5.7040197619582305
+        },
+        "delta": 0.07871781561284664,
+        "interval": [
+          -0.02,
+          0.21
+        ],
+        "hazards": 8,
+        "changed": 212,
+        "improved": 37,
+        "worse": 45,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.18950838512095883,
+        "interval": [
+          0.05,
+          0.31
+        ],
+        "hazards": 0,
+        "changed": 606,
+        "improved": 56,
+        "worse": 93,
+        "passed": false
+      },
+      "downsample": {
+        "macro": 5.333351101600725,
+        "corpus": {
+          "ami": 6.404230317273796,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.632881555686506,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.7473662466432556,
+          "voxpopuli": 5.793846844823714
+        },
+        "delta": -0.030914942524138303,
+        "interval": [
+          -0.14,
+          0.06
+        ],
+        "hazards": 5,
+        "changed": 110,
+        "improved": 27,
+        "worse": 17,
+        "passed": false
+      }
+    },
+    "held": {
+      "macro": 5.553774429245823,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.18950838512095883,
+      "interval": [
+        0.05,
+        0.31
+      ],
+      "hazards": 0,
+      "changed": 606,
+      "improved": 56,
+      "worse": 93,
+      "passed": false
+    },
+    "selected": [
+      7,
+      7,
+      7
+    ],
+    "passed": false,
+    "recording_oracle": 5.0085979955021065
+  },
+  "passed": false,
+  "scope": "Separate acoustic experiments, not inference-time qualification. No parameters learned, no source changes, no shipping, technical or sealed evaluation. The original, smoothed and one-sided inputs each need a single trajectory. The early and middle averages require extra prefix work. The final score combination requires three complete forward passes. No time, multilingual or safety claim.",
+  "decision": "Reject: early averaging after subsampling changed 110 fused general readings, improving 27 and worsening 17 among natural speech. It gained only 0.031 macro points and kept five new multiword deletion spans. It recovered 393 values, as did selection across held speakers. A choice using the reference separately for each value across all seven arms could cover 397, but no real rule recovered more than 393."
+}
