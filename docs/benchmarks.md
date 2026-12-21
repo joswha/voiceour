@@ -5184,3 +5184,26 @@ edits but introduced 170. Across all comparisons, disagreement
 with the provider increased by 130 edits. These are differences
 from existing annotations and another recognizer, not verified
 human error counts.
+
+## AgentBench W11: calibrating the strongest competing reading — 2026-12-21
+
+**The calibrated rule missed both accuracy targets.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-hard-response.json)
+used 5,204 training choices where the provider and Parakeet agreed
+which reading had fewer word errors. It combined the original
+recognition score with the three acoustic comparisons. On other
+training groups it saved three supported edits but increased
+disagreement with the provider by eight edits overall.
+
+| Selection | Developer word errors | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| Original pronunciation and general controls | 344 | 395 | 5.3964% | 0 |
+| Calibrated on 1,301 choices | 342 | 395 | 5.4004% | 0 |
+| Calibrated on 5,204 choices | 344 | 394 | 5.4010% | 0 |
+| Selection on other groups | 344 | 395 | 5.4089% | 0 |
+
+With the answers available, the minimum general rate was 4.999486%.
+That calculation allowed native, the checked beam and one checked
+rival per recording, without new deletion spans. One extra word
+error, even on the largest corpus, raises it to 5.001781%.
+This is not a recognition result. No independent draw followed.

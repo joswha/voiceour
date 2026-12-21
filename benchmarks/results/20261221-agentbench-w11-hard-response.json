@@ -1,0 +1,2406 @@
+{
+  "fit": {
+    "method": "W11 separate conditional reliability study. Freeze the six natural contrast models. The prior natural\nword-pair accuracy collapsed on genuine recognition conflicts. Without fitting any new acoustic weights,\nmodel the chance that the strongest eligible rival is better, conditioned on an actual recognition choice.\nUse only the 5204 fit comparisons where provider and independent teacher agree which side has fewer edits.\nIgnore magnitude, use the same local-rank order, fit on first quarter and all. Include no source, word,\nspeaker, phone identity or benchmark feature. The base verifiers used patches from these fit groups; this\nis explicitly in-sample calibration for those features. Check only on 3103 separate training recordings,\nincluding 2820 actual competitors of which 1605 have direction support. No independent test claim.\n\nLogistic intercept and monotone slopes on the original recognition margin and clipped logit differences\nof the three full-size verifiers, divided by four for conditioning. L2 penalty sum((w-[0,1,0,...])^2) on\nsummed log loss. No tuning. Independent optimum check by coordinate-wise root finding and KKT residuals.\nPrimary empirical source mix, all features. Controls margin only, joint verifier only with margin, and an\nequal directional prior (weight each sign to half the total) with all features. For deployment screening\nrequire held log loss at least 2% below the matched margin-only model at both fit sizes, positive net\nsupported and provider edits saved by the larger primary, and no new losses on any training-check source\nin supported aggregate. Do not select any cutoff on the checks: strictly positive log odds choose the rival.\n\nOpen application always tests the full comparison even if the mechanism check fails. For developer, use the\nstrongest eligible competitor only, separately from the .025 control (primary) and original 393 reading\n(secondary full fit). For general, choose the competing reading only when it passes the original lexical\ntail test against native; otherwise keep the original checked reading. Require >=397 values at <=352 word\nedits, >=2 folds gaining and none losing fixed and speaker-held, or <=5.25 general macro with zero additional\ndeletion spans fixed and cluster-held. Not technical tuning, system qualification or native timings.\n",
+    "script": "3a5236008ed7680ca08c3975ec55377db6ed4b9bb74accdaff63ef5e7dcbbc07",
+    "panel": "4ccf95697a488f505d06199c15fa5bebe8b5eae90b68404e2847e64e59114172",
+    "sources": {
+      "fit": "278b76967ecf744173bf9362e48c0e20d14aa9fda0a9d837c1752e0688fb11c0",
+      "check": "556c895fb3694307fe7fb4b94cd94b7eaeca571a0084f52a7cfdd840f7dc1e36"
+    },
+    "columns": [
+      "post-32768",
+      "mel-32768",
+      "joint-32768"
+    ],
+    "primary": "all-5204",
+    "optima": {
+      "margin-1301": {
+        "rows": 1301,
+        "positive": 161,
+        "columns": [
+          0,
+          1
+        ],
+        "parameters": [
+          -0.39896233799378855,
+          0.6752444751422021,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "objective": 407.4622768973969,
+        "newton": 7,
+        "sweeps": 42,
+        "kkt": 1.6653345369377348e-14,
+        "gradient_difference": 2.8421726083749374e-08,
+        "objective_difference": 0.0,
+        "parameter_difference": 9.607070694528375e-11
+      },
+      "joint-1301": {
+        "rows": 1301,
+        "positive": 161,
+        "columns": [
+          0,
+          1,
+          4
+        ],
+        "parameters": [
+          -0.37312466104420555,
+          0.6443296805254675,
+          0.0,
+          0.0,
+          0.22610938180946308
+        ],
+        "objective": 398.89887060553866,
+        "newton": 7,
+        "sweeps": 41,
+        "kkt": 1.5987211554602254e-14,
+        "gradient_difference": 3.4106067303696364e-08,
+        "objective_difference": 0.0,
+        "parameter_difference": 1.2498030388385928e-10
+      },
+      "all-1301": {
+        "rows": 1301,
+        "positive": 161,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": [
+          -0.3686443909481098,
+          0.6443780647139569,
+          0.0491970847937973,
+          0.06656144342440871,
+          0.163013930755311
+        ],
+        "objective": 398.7165525195053,
+        "newton": 7,
+        "sweeps": 101,
+        "kkt": 3.730349362740526e-14,
+        "gradient_difference": 2.842174673389763e-08,
+        "objective_difference": 0.0,
+        "parameter_difference": 4.2308434533566697e-10
+      },
+      "equal-1301": {
+        "rows": 1301,
+        "positive": 161,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": [
+          1.4055973205633396,
+          0.5738558495237007,
+          0.05845630254986638,
+          0.07734823707964407,
+          0.11360598888343787
+        ],
+        "objective": 716.5588505439504,
+        "newton": 5,
+        "sweeps": 101,
+        "kkt": 3.8813396940895473e-13,
+        "gradient_difference": 6.821171449900021e-08,
+        "objective_difference": 1.1368683772161603e-13,
+        "parameter_difference": 4.466355063570404e-10
+      },
+      "margin-5204": {
+        "rows": 5204,
+        "positive": 661,
+        "columns": [
+          0,
+          1
+        ],
+        "parameters": [
+          -0.16397503958739829,
+          0.7834013481075441,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "objective": 1586.7833574503072,
+        "newton": 7,
+        "sweeps": 46,
+        "kkt": 4.3520742565306136e-13,
+        "gradient_difference": 1.0231771874202876e-07,
+        "objective_difference": 2.2737367544323206e-13,
+        "parameter_difference": 1.1198214577845533e-10
+      },
+      "joint-5204": {
+        "rows": 5204,
+        "positive": 661,
+        "columns": [
+          0,
+          1,
+          4
+        ],
+        "parameters": [
+          -0.13651606241915595,
+          0.7555319401645414,
+          0.0,
+          0.0,
+          0.21324879946598757
+        ],
+        "objective": 1555.7629910723003,
+        "newton": 7,
+        "sweeps": 46,
+        "kkt": 7.955858194463872e-13,
+        "gradient_difference": 9.094867459147336e-08,
+        "objective_difference": 2.2737367544323206e-13,
+        "parameter_difference": 9.771958242588141e-11
+      },
+      "all-5204": {
+        "rows": 5204,
+        "positive": 661,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": [
+          -0.13728445806015216,
+          0.7551384080168572,
+          0.0506508741201853,
+          0.0,
+          0.1674814418899382
+        ],
+        "objective": 1555.5118215089224,
+        "newton": 7,
+        "sweeps": 122,
+        "kkt": 7.143174940438257e-13,
+        "gradient_difference": 9.094875585979877e-08,
+        "objective_difference": 0.0,
+        "parameter_difference": 5.525978771792062e-10
+      },
+      "equal-5204": {
+        "rows": 5204,
+        "positive": 661,
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "parameters": [
+          1.6838499187759857,
+          0.7118252908253814,
+          0.04662443298690379,
+          0.0,
+          0.14002593134805447
+        ],
+        "objective": 2696.8463629488365,
+        "newton": 5,
+        "sweeps": 120,
+        "kkt": 2.3753254918545963e-09,
+        "gradient_difference": 2.2499834995137744e-07,
+        "objective_difference": 4.547473508864641e-13,
+        "parameter_difference": 4.872039299774755e-10
+      }
+    }
+  },
+  "training_check": {
+    "training": "309ee7af3d273ed795fa39993dfbbf55a5cdc49eb1e2f3b92e2490b1d7f26089",
+    "held": {
+      "margin-1301": {
+        "loss": 0.28995783310685863,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied_changes": 0,
+          "saves": 0,
+          "costs": 0,
+          "net": 0,
+          "prefer_better": 0.0,
+          "retain_better": 1.0,
+          "accuracy": 0.7925124041497519,
+          "balanced": 0.5
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied_changes": 0,
+          "saves": 0,
+          "costs": 0,
+          "net": 0,
+          "prefer_better": 0.0,
+          "retain_better": 1.0,
+          "accuracy": 0.8834890965732087,
+          "balanced": 0.5
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8146551724137931,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.934640522875817,
+              "balanced": 0.5
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8204158790170132,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8827160493827161,
+              "balanced": 0.5
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.6932515337423313,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.7762096774193549,
+              "balanced": 0.5
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8482587064676617,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.9556962025316456,
+              "balanced": 0.5
+            }
+          }
+        }
+      },
+      "joint-1301": {
+        "loss": 0.2862075085747699,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 28,
+          "improved": 7,
+          "worsened": 13,
+          "tied_changes": 8,
+          "saves": 7,
+          "costs": 14,
+          "net": -7,
+          "prefer_better": 0.015217391304347827,
+          "retain_better": 0.9926010244735345,
+          "accuracy": 0.7898060442038791,
+          "balanced": 0.5039092078889411
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 28,
+          "improved": 6,
+          "worsened": 4,
+          "tied_changes": 18,
+          "saves": 6,
+          "costs": 4,
+          "net": 2,
+          "prefer_better": 0.03208556149732621,
+          "retain_better": 0.997179125528914,
+          "accuracy": 0.8847352024922118,
+          "balanced": 0.51463234351312
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 4,
+              "improved": 0,
+              "worsened": 2,
+              "tied_changes": 2,
+              "saves": 0,
+              "costs": 3,
+              "net": -3,
+              "prefer_better": 0.0,
+              "retain_better": 0.9894179894179894,
+              "accuracy": 0.8060344827586207,
+              "balanced": 0.4947089947089947
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 4,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 4,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.934640522875817,
+              "balanced": 0.5
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 9,
+              "improved": 1,
+              "worsened": 6,
+              "tied_changes": 2,
+              "saves": 1,
+              "costs": 6,
+              "net": -5,
+              "prefer_better": 0.010526315789473684,
+              "retain_better": 0.9861751152073732,
+              "accuracy": 0.8109640831758034,
+              "balanced": 0.49835071549842347
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 9,
+              "improved": 1,
+              "worsened": 2,
+              "tied_changes": 6,
+              "saves": 1,
+              "costs": 2,
+              "net": -1,
+              "prefer_better": 0.02631578947368421,
+              "retain_better": 0.993006993006993,
+              "accuracy": 0.8796296296296297,
+              "balanced": 0.5096613912403386
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 9,
+              "improved": 4,
+              "worsened": 2,
+              "tied_changes": 3,
+              "saves": 4,
+              "costs": 2,
+              "net": 2,
+              "prefer_better": 0.02,
+              "retain_better": 0.995575221238938,
+              "accuracy": 0.696319018404908,
+              "balanced": 0.507787610619469
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 9,
+              "improved": 3,
+              "worsened": 2,
+              "tied_changes": 4,
+              "saves": 3,
+              "costs": 2,
+              "net": 1,
+              "prefer_better": 0.02702702702702703,
+              "retain_better": 0.9948051948051948,
+              "accuracy": 0.7782258064516129,
+              "balanced": 0.5109161109161109
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 6,
+              "improved": 2,
+              "worsened": 3,
+              "tied_changes": 1,
+              "saves": 2,
+              "costs": 3,
+              "net": -1,
+              "prefer_better": 0.01639344262295082,
+              "retain_better": 0.9956011730205279,
+              "accuracy": 0.8470149253731343,
+              "balanced": 0.5059973078217394
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 6,
+              "improved": 2,
+              "worsened": 0,
+              "tied_changes": 4,
+              "saves": 2,
+              "costs": 0,
+              "net": 2,
+              "prefer_better": 0.07142857142857142,
+              "retain_better": 1.0,
+              "accuracy": 0.9588607594936709,
+              "balanced": 0.5357142857142857
+            }
+          }
+        }
+      },
+      "all-1301": {
+        "loss": 0.2859989563666404,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 28,
+          "improved": 7,
+          "worsened": 14,
+          "tied_changes": 7,
+          "saves": 7,
+          "costs": 15,
+          "net": -8,
+          "prefer_better": 0.015217391304347827,
+          "retain_better": 0.9920318725099602,
+          "accuracy": 0.7893549842129003,
+          "balanced": 0.503624631907154
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 28,
+          "improved": 6,
+          "worsened": 4,
+          "tied_changes": 18,
+          "saves": 6,
+          "costs": 4,
+          "net": 2,
+          "prefer_better": 0.03208556149732621,
+          "retain_better": 0.997179125528914,
+          "accuracy": 0.8847352024922118,
+          "balanced": 0.51463234351312
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 4,
+              "improved": 0,
+              "worsened": 2,
+              "tied_changes": 2,
+              "saves": 0,
+              "costs": 3,
+              "net": -3,
+              "prefer_better": 0.0,
+              "retain_better": 0.9894179894179894,
+              "accuracy": 0.8060344827586207,
+              "balanced": 0.4947089947089947
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 4,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 4,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.934640522875817,
+              "balanced": 0.5
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 10,
+              "improved": 1,
+              "worsened": 7,
+              "tied_changes": 2,
+              "saves": 1,
+              "costs": 7,
+              "net": -6,
+              "prefer_better": 0.010526315789473684,
+              "retain_better": 0.9838709677419355,
+              "accuracy": 0.8090737240075614,
+              "balanced": 0.4971986417657046
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 10,
+              "improved": 1,
+              "worsened": 2,
+              "tied_changes": 7,
+              "saves": 1,
+              "costs": 2,
+              "net": -1,
+              "prefer_better": 0.02631578947368421,
+              "retain_better": 0.993006993006993,
+              "accuracy": 0.8796296296296297,
+              "balanced": 0.5096613912403386
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 8,
+              "improved": 4,
+              "worsened": 2,
+              "tied_changes": 2,
+              "saves": 4,
+              "costs": 2,
+              "net": 2,
+              "prefer_better": 0.02,
+              "retain_better": 0.995575221238938,
+              "accuracy": 0.696319018404908,
+              "balanced": 0.507787610619469
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 8,
+              "improved": 3,
+              "worsened": 2,
+              "tied_changes": 3,
+              "saves": 3,
+              "costs": 2,
+              "net": 1,
+              "prefer_better": 0.02702702702702703,
+              "retain_better": 0.9948051948051948,
+              "accuracy": 0.7782258064516129,
+              "balanced": 0.5109161109161109
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 6,
+              "improved": 2,
+              "worsened": 3,
+              "tied_changes": 1,
+              "saves": 2,
+              "costs": 3,
+              "net": -1,
+              "prefer_better": 0.01639344262295082,
+              "retain_better": 0.9956011730205279,
+              "accuracy": 0.8470149253731343,
+              "balanced": 0.5059973078217394
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 6,
+              "improved": 2,
+              "worsened": 0,
+              "tied_changes": 4,
+              "saves": 2,
+              "costs": 0,
+              "net": 2,
+              "prefer_better": 0.07142857142857142,
+              "retain_better": 1.0,
+              "accuracy": 0.9588607594936709,
+              "balanced": 0.5357142857142857
+            }
+          }
+        }
+      },
+      "equal-1301": {
+        "loss": 0.5250139616446448,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 1439,
+          "improved": 344,
+          "worsened": 666,
+          "tied_changes": 429,
+          "saves": 347,
+          "costs": 670,
+          "net": -323,
+          "prefer_better": 0.7478260869565218,
+          "retain_better": 0.6209447922595333,
+          "accuracy": 0.6472710870545783,
+          "balanced": 0.6843854396080276
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 1439,
+          "improved": 150,
+          "worsened": 429,
+          "tied_changes": 860,
+          "saves": 150,
+          "costs": 431,
+          "net": -281,
+          "prefer_better": 0.8021390374331551,
+          "retain_better": 0.6974612129760226,
+          "accuracy": 0.7096573208722742,
+          "balanced": 0.7498001252045888
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 212,
+              "improved": 33,
+              "worsened": 83,
+              "tied_changes": 96,
+              "saves": 33,
+              "costs": 84,
+              "net": -51,
+              "prefer_better": 0.7674418604651163,
+              "retain_better": 0.5608465608465608,
+              "accuracy": 0.5991379310344828,
+              "balanced": 0.6641442106558386
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 212,
+              "improved": 8,
+              "worsened": 52,
+              "tied_changes": 152,
+              "saves": 8,
+              "costs": 52,
+              "net": -44,
+              "prefer_better": 0.8,
+              "retain_better": 0.6363636363636364,
+              "accuracy": 0.6470588235294118,
+              "balanced": 0.7181818181818183
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 476,
+              "improved": 86,
+              "worsened": 202,
+              "tied_changes": 188,
+              "saves": 86,
+              "costs": 203,
+              "net": -117,
+              "prefer_better": 0.9052631578947369,
+              "retain_better": 0.5345622119815668,
+              "accuracy": 0.6011342155009451,
+              "balanced": 0.7199126849381519
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 476,
+              "improved": 37,
+              "worsened": 98,
+              "tied_changes": 341,
+              "saves": 37,
+              "costs": 99,
+              "net": -62,
+              "prefer_better": 0.9736842105263158,
+              "retain_better": 0.6573426573426573,
+              "accuracy": 0.6944444444444444,
+              "balanced": 0.8155134339344865
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 451,
+              "improved": 137,
+              "worsened": 212,
+              "tied_changes": 102,
+              "saves": 139,
+              "costs": 213,
+              "net": -74,
+              "prefer_better": 0.685,
+              "retain_better": 0.5309734513274337,
+              "accuracy": 0.5782208588957055,
+              "balanced": 0.6079867256637168
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 451,
+              "improved": 78,
+              "worsened": 166,
+              "tied_changes": 207,
+              "saves": 78,
+              "costs": 166,
+              "net": -88,
+              "prefer_better": 0.7027027027027027,
+              "retain_better": 0.5688311688311688,
+              "accuracy": 0.5987903225806451,
+              "balanced": 0.6357669357669358
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 300,
+              "improved": 88,
+              "worsened": 169,
+              "tied_changes": 43,
+              "saves": 89,
+              "costs": 170,
+              "net": -81,
+              "prefer_better": 0.7213114754098361,
+              "retain_better": 0.7521994134897361,
+              "accuracy": 0.7475124378109452,
+              "balanced": 0.7367554444497861
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 300,
+              "improved": 27,
+              "worsened": 113,
+              "tied_changes": 160,
+              "saves": 27,
+              "costs": 114,
+              "net": -87,
+              "prefer_better": 0.9642857142857143,
+              "retain_better": 0.8129139072847682,
+              "accuracy": 0.819620253164557,
+              "balanced": 0.8885998107852413
+            }
+          }
+        }
+      },
+      "margin-5204": {
+        "loss": 0.28969696105451204,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied_changes": 0,
+          "saves": 0,
+          "costs": 0,
+          "net": 0,
+          "prefer_better": 0.0,
+          "retain_better": 1.0,
+          "accuracy": 0.7925124041497519,
+          "balanced": 0.5
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied_changes": 0,
+          "saves": 0,
+          "costs": 0,
+          "net": 0,
+          "prefer_better": 0.0,
+          "retain_better": 1.0,
+          "accuracy": 0.8834890965732087,
+          "balanced": 0.5
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8146551724137931,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.934640522875817,
+              "balanced": 0.5
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8204158790170132,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8827160493827161,
+              "balanced": 0.5
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.6932515337423313,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.7762096774193549,
+              "balanced": 0.5
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.8482587064676617,
+              "balanced": 0.5
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 0,
+              "improved": 0,
+              "worsened": 0,
+              "tied_changes": 0,
+              "saves": 0,
+              "costs": 0,
+              "net": 0,
+              "prefer_better": 0.0,
+              "retain_better": 1.0,
+              "accuracy": 0.9556962025316456,
+              "balanced": 0.5
+            }
+          }
+        }
+      },
+      "joint-5204": {
+        "loss": 0.28612706975026975,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 65,
+          "improved": 22,
+          "worsened": 27,
+          "tied_changes": 16,
+          "saves": 22,
+          "costs": 28,
+          "net": -6,
+          "prefer_better": 0.04782608695652174,
+          "retain_better": 0.9846328969834945,
+          "accuracy": 0.790257104194858,
+          "balanced": 0.5162294919700081
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 65,
+          "improved": 16,
+          "worsened": 11,
+          "tied_changes": 38,
+          "saves": 16,
+          "costs": 11,
+          "net": 5,
+          "prefer_better": 0.0855614973262032,
+          "retain_better": 0.9922425952045134,
+          "accuracy": 0.8866043613707165,
+          "balanced": 0.5389020462653583
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 10,
+              "improved": 3,
+              "worsened": 4,
+              "tied_changes": 3,
+              "saves": 3,
+              "costs": 5,
+              "net": -2,
+              "prefer_better": 0.06976744186046512,
+              "retain_better": 0.9788359788359788,
+              "accuracy": 0.8103448275862069,
+              "balanced": 0.5243017103482219
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 10,
+              "improved": 2,
+              "worsened": 1,
+              "tied_changes": 7,
+              "saves": 2,
+              "costs": 1,
+              "net": 1,
+              "prefer_better": 0.2,
+              "retain_better": 0.993006993006993,
+              "accuracy": 0.9411764705882353,
+              "balanced": 0.5965034965034965
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 22,
+              "improved": 4,
+              "worsened": 12,
+              "tied_changes": 6,
+              "saves": 4,
+              "costs": 12,
+              "net": -8,
+              "prefer_better": 0.042105263157894736,
+              "retain_better": 0.9723502304147466,
+              "accuracy": 0.8052930056710775,
+              "balanced": 0.5072277467863207
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 22,
+              "improved": 2,
+              "worsened": 5,
+              "tied_changes": 15,
+              "saves": 2,
+              "costs": 5,
+              "net": -3,
+              "prefer_better": 0.05263157894736842,
+              "retain_better": 0.9825174825174825,
+              "accuracy": 0.8734567901234568,
+              "balanced": 0.5175745307324254
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 20,
+              "improved": 10,
+              "worsened": 5,
+              "tied_changes": 5,
+              "saves": 10,
+              "costs": 5,
+              "net": 5,
+              "prefer_better": 0.05,
+              "retain_better": 0.9889380530973452,
+              "accuracy": 0.700920245398773,
+              "balanced": 0.5194690265486726
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 20,
+              "improved": 8,
+              "worsened": 4,
+              "tied_changes": 8,
+              "saves": 8,
+              "costs": 4,
+              "net": 4,
+              "prefer_better": 0.07207207207207207,
+              "retain_better": 0.9896103896103896,
+              "accuracy": 0.7842741935483871,
+              "balanced": 0.5308412308412308
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 13,
+              "improved": 5,
+              "worsened": 6,
+              "tied_changes": 2,
+              "saves": 5,
+              "costs": 6,
+              "net": -1,
+              "prefer_better": 0.040983606557377046,
+              "retain_better": 0.9912023460410557,
+              "accuracy": 0.8470149253731343,
+              "balanced": 0.5160929762992164
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 13,
+              "improved": 4,
+              "worsened": 1,
+              "tied_changes": 8,
+              "saves": 4,
+              "costs": 1,
+              "net": 3,
+              "prefer_better": 0.14285714285714285,
+              "retain_better": 0.9983443708609272,
+              "accuracy": 0.9604430379746836,
+              "balanced": 0.570600756859035
+            }
+          }
+        }
+      },
+      "all-5204": {
+        "loss": 0.28643567768400857,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 67,
+          "improved": 21,
+          "worsened": 28,
+          "tied_changes": 18,
+          "saves": 21,
+          "costs": 29,
+          "net": -8,
+          "prefer_better": 0.04565217391304348,
+          "retain_better": 0.9840637450199203,
+          "accuracy": 0.7893549842129003,
+          "balanced": 0.5148579594664819
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 67,
+          "improved": 16,
+          "worsened": 13,
+          "tied_changes": 38,
+          "saves": 16,
+          "costs": 13,
+          "net": 3,
+          "prefer_better": 0.0855614973262032,
+          "retain_better": 0.9908321579689704,
+          "accuracy": 0.8853582554517134,
+          "balanced": 0.5381968276475868
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 11,
+              "improved": 3,
+              "worsened": 4,
+              "tied_changes": 4,
+              "saves": 3,
+              "costs": 5,
+              "net": -2,
+              "prefer_better": 0.06976744186046512,
+              "retain_better": 0.9788359788359788,
+              "accuracy": 0.8103448275862069,
+              "balanced": 0.5243017103482219
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 11,
+              "improved": 2,
+              "worsened": 1,
+              "tied_changes": 8,
+              "saves": 2,
+              "costs": 1,
+              "net": 1,
+              "prefer_better": 0.2,
+              "retain_better": 0.993006993006993,
+              "accuracy": 0.9411764705882353,
+              "balanced": 0.5965034965034965
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 23,
+              "improved": 4,
+              "worsened": 12,
+              "tied_changes": 7,
+              "saves": 4,
+              "costs": 12,
+              "net": -8,
+              "prefer_better": 0.042105263157894736,
+              "retain_better": 0.9723502304147466,
+              "accuracy": 0.8052930056710775,
+              "balanced": 0.5072277467863207
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 23,
+              "improved": 2,
+              "worsened": 6,
+              "tied_changes": 15,
+              "saves": 2,
+              "costs": 6,
+              "net": -4,
+              "prefer_better": 0.05263157894736842,
+              "retain_better": 0.9790209790209791,
+              "accuracy": 0.8703703703703703,
+              "balanced": 0.5158262789841738
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 21,
+              "improved": 10,
+              "worsened": 6,
+              "tied_changes": 5,
+              "saves": 10,
+              "costs": 6,
+              "net": 4,
+              "prefer_better": 0.05,
+              "retain_better": 0.9867256637168141,
+              "accuracy": 0.6993865030674846,
+              "balanced": 0.518362831858407
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 21,
+              "improved": 8,
+              "worsened": 5,
+              "tied_changes": 8,
+              "saves": 8,
+              "costs": 5,
+              "net": 3,
+              "prefer_better": 0.07207207207207207,
+              "retain_better": 0.987012987012987,
+              "accuracy": 0.782258064516129,
+              "balanced": 0.5295425295425296
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 12,
+              "improved": 4,
+              "worsened": 6,
+              "tied_changes": 2,
+              "saves": 4,
+              "costs": 6,
+              "net": -2,
+              "prefer_better": 0.03278688524590164,
+              "retain_better": 0.9912023460410557,
+              "accuracy": 0.845771144278607,
+              "balanced": 0.5119946156434787
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 12,
+              "improved": 4,
+              "worsened": 1,
+              "tied_changes": 7,
+              "saves": 4,
+              "costs": 1,
+              "net": 3,
+              "prefer_better": 0.14285714285714285,
+              "retain_better": 0.9983443708609272,
+              "accuracy": 0.9604430379746836,
+              "balanced": 0.570600756859035
+            }
+          }
+        }
+      },
+      "equal-5204": {
+        "loss": 0.5175878579153892,
+        "compared": 1605,
+        "provider": {
+          "better": 460,
+          "worse": 1757,
+          "changes": 1414,
+          "improved": 341,
+          "worsened": 653,
+          "tied_changes": 420,
+          "saves": 344,
+          "costs": 657,
+          "net": -313,
+          "prefer_better": 0.741304347826087,
+          "retain_better": 0.6283437677859989,
+          "accuracy": 0.6517816869643662,
+          "balanced": 0.6848240578060429
+        },
+        "supported": {
+          "better": 187,
+          "worse": 1418,
+          "changes": 1414,
+          "improved": 149,
+          "worsened": 423,
+          "tied_changes": 842,
+          "saves": 149,
+          "costs": 425,
+          "net": -276,
+          "prefer_better": 0.7967914438502673,
+          "retain_better": 0.7016925246826516,
+          "accuracy": 0.712772585669782,
+          "balanced": 0.7492419842664595
+        },
+        "by_source": {
+          "ami-ihm": {
+            "provider": {
+              "better": 43,
+              "worse": 189,
+              "changes": 203,
+              "improved": 33,
+              "worsened": 77,
+              "tied_changes": 93,
+              "saves": 33,
+              "costs": 78,
+              "net": -45,
+              "prefer_better": 0.7674418604651163,
+              "retain_better": 0.5925925925925926,
+              "accuracy": 0.625,
+              "balanced": 0.6800172265288544
+            },
+            "supported": {
+              "better": 10,
+              "worse": 143,
+              "changes": 203,
+              "improved": 8,
+              "worsened": 48,
+              "tied_changes": 147,
+              "saves": 8,
+              "costs": 48,
+              "net": -40,
+              "prefer_better": 0.8,
+              "retain_better": 0.6643356643356644,
+              "accuracy": 0.673202614379085,
+              "balanced": 0.7321678321678322
+            }
+          },
+          "ami-sdm": {
+            "provider": {
+              "better": 95,
+              "worse": 434,
+              "changes": 468,
+              "improved": 85,
+              "worsened": 197,
+              "tied_changes": 186,
+              "saves": 85,
+              "costs": 198,
+              "net": -113,
+              "prefer_better": 0.8947368421052632,
+              "retain_better": 0.5460829493087558,
+              "accuracy": 0.6086956521739131,
+              "balanced": 0.7204098957070095
+            },
+            "supported": {
+              "better": 38,
+              "worse": 286,
+              "changes": 468,
+              "improved": 36,
+              "worsened": 96,
+              "tied_changes": 336,
+              "saves": 36,
+              "costs": 97,
+              "net": -61,
+              "prefer_better": 0.9473684210526315,
+              "retain_better": 0.6643356643356644,
+              "accuracy": 0.6975308641975309,
+              "balanced": 0.805852042694148
+            }
+          },
+          "peoples": {
+            "provider": {
+              "better": 200,
+              "worse": 452,
+              "changes": 442,
+              "improved": 134,
+              "worsened": 208,
+              "tied_changes": 100,
+              "saves": 136,
+              "costs": 209,
+              "net": -73,
+              "prefer_better": 0.67,
+              "retain_better": 0.5398230088495575,
+              "accuracy": 0.5797546012269938,
+              "balanced": 0.6049115044247788
+            },
+            "supported": {
+              "better": 111,
+              "worse": 385,
+              "changes": 442,
+              "improved": 77,
+              "worsened": 162,
+              "tied_changes": 203,
+              "saves": 77,
+              "costs": 162,
+              "net": -85,
+              "prefer_better": 0.6936936936936937,
+              "retain_better": 0.5792207792207792,
+              "accuracy": 0.6048387096774194,
+              "balanced": 0.6364572364572365
+            }
+          },
+          "voxpopuli": {
+            "provider": {
+              "better": 122,
+              "worse": 682,
+              "changes": 301,
+              "improved": 89,
+              "worsened": 171,
+              "tied_changes": 41,
+              "saves": 90,
+              "costs": 172,
+              "net": -82,
+              "prefer_better": 0.7295081967213115,
+              "retain_better": 0.749266862170088,
+              "accuracy": 0.746268656716418,
+              "balanced": 0.7393875294456997
+            },
+            "supported": {
+              "better": 28,
+              "worse": 604,
+              "changes": 301,
+              "improved": 28,
+              "worsened": 117,
+              "tied_changes": 156,
+              "saves": 28,
+              "costs": 118,
+              "net": -90,
+              "prefer_better": 1.0,
+              "retain_better": 0.8062913907284768,
+              "accuracy": 0.814873417721519,
+              "balanced": 0.9031456953642384
+            }
+          }
+        }
+      }
+    },
+    "gates": {
+      "1301": false,
+      "5204": false,
+      "positive": false,
+      "sources": false
+    },
+    "passes": false
+  },
+  "fit_signals": {
+    "protocol": "Apply the frozen natural sound verifiers only. The signal process reads no outcome or teacher labels.\nRead the same source-group split as the original real comparison. For each of the 3103 checks with a valid\ncomparison use its prior two phone hypotheses to locate the shared acoustic patch. For a fit-side calibration\nuse only the separate fit partition and only after the supply criteria have passed. No teacher at inference.\nNo speaker identity, context or benchmark feature. Check both query orders and a direct, independent sum of\nslot differences. Output positive when the rival is preferred; all ties retain the original reading.\n",
+    "script": "a48b48683eb3ce0ff4d45ba2cc29c1752a73bacdfb8926f68608617e72091b64",
+    "input": "980cca9d35bcd10ae6b70a4ca62e6bd149146611ce7c6c50d6a8245750c49caf",
+    "inventory": "4ccf95697a488f505d06199c15fa5bebe8b5eae90b68404e2847e64e59114172",
+    "mode": "fit",
+    "counts": {
+      "count": 8661,
+      "ticks": 1164276,
+      "verified": 51966
+    },
+    "proof": 51,
+    "worst": 1.9073486328125e-06,
+    "output": "b9c4e1c86a1cead4ea94d9d49d85c5b1f81455b8a472e932bc10c34815f9c0ec"
+  },
+  "acoustic": {
+    "method": "W11 separate general transfer of hard comparison calibration. On the full 1880 earlier December\nrecordings use the same strongest eligible one- or two-sound competitor selection as on training, no label\nfeedback. Score the frozen natural contrast models with symmetrical location and the same two pronunciation\nheads. Select the rival only if it passes the same original lexical tail test against shipping greedy. If\nthere is no eligible change use the original checked beam (including each of its own refusals). No text\ngeneration, no new audio, adaptive clock, reference, corpus signal, other live teacher or chosen vocabulary.\nValidate the 24-column native source and reproduce the archived unmodified beam and lexical check. Inference\nuses existing training weights; only the timing evidence and one acoustic choice are recomputed here.\n",
+    "script": "6e726e8b46e459a0f14357ca174d23d99f519a7635bd62491250f774ed16842b",
+    "source": {
+      "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "counts": {
+        "rows": 1880,
+        "beam_veto": 31,
+        "joint_veto": 26,
+        "posteriors": 218,
+        "uncertain_bytes": 136,
+        "max_mass_failure": 0,
+        "piece_veto": 93
+      },
+      "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+      "output": "f7321c39ecc88cc698d46bcb015d71b4430db2d6d910d6f2d0e53ca326ff7de6"
+    },
+    "controls": {
+      "tails/report.json": "e26b54b9f8021360535a5fa58fc803a5f76a9246164a391d2c96ed29012da2d6",
+      "ceiling/full.jsonl": "f254e67e6c2f9645f729e36413671cfa81d80d1531d82e8f7b5e5bcfd6e01ffe",
+      "natural-sounds/20261221/training.json": "579218bbfb771b00c2f4cdf62f5f55e552b118c047a3a271eb4db7a56ca7cae3",
+      "tools/hard_phrases.py": "6ef2b39fe195a3159ce95b71603a701163f61b214118b716a04664eb449bbac7",
+      "tools/near_developer.py": "db1e184260c4d14388c8cafc14e34d6be6ec1907f01910af2ddd8e4f20ecab57",
+      "phones/general.json": "0187f780d5abd86aacf235e6470fb882b4d124c871b40b044ce0f5ad2d35d074"
+    },
+    "phones": "128a694f8ee3871f7f6c927063ccc3635d12636ba2371c5991c7a0b0c6dcaecc",
+    "word_tail": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+    "acoustic": "4ce4fcccca95208b22d4ce8e5d957a5e7017cde2ec25688857fdd282da910db9",
+    "work": {
+      "rows": 1880,
+      "compared": 1279,
+      "admitted": 937,
+      "ticks": 120430
+    },
+    "proof": {
+      "direct_slots": 7674,
+      "opposite": 7674,
+      "max_error": 1.5497207641601562e-06
+    },
+    "scores": "1c15d7619a38e62ddc4ea319b48697e7dca87defa339552dccb1e982da57591a",
+    "options": "94c1629abdac88d4ff2d6166b35d27c57a1ec0261a3965aec9860c2a7143ed52"
+  },
+  "evaluation": {
+    "method": "Frozen calibration comparison. Select one competitor before looking at any verifier score, never\nsearching for the most extreme verifier response. Compare the earlier 395-value phone anchor with the\nbest remaining eligible whole-recording splice by its original margin including phone evidence. A separate\nsecondary control uses the 393 anchor and margins without phones. General uses native acoustic alternatives,\nchecked relative to shipping. Earliest proposal wins a tied original ranking; strict positive calibrated\nlog odds can change the anchor. All paired and held measurements are post-decision. Also measure the exact\nattainable general error floor for selecting native, checked or this one vetted rival per row without new\nreference deletion spans. Never save the chosen reference-aware texts or mistake the bound for recognition.\n",
+    "script": "a40b3ac41b1898845425be786bc051732c676ca107ca3c77fbd523d9983f0d4e",
+    "fits": "309ee7af3d273ed795fa39993dfbbf55a5cdc49eb1e2f3b92e2490b1d7f26089",
+    "held": "2061dfd1c183a43913da8e3467a5c6360c60683e14b3b0417c53c0d3f7473525",
+    "sources": {
+      "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+    },
+    "developer": {
+      "source": "9ccd995ce64f1f525a4d1d34555e588a6898073d2b72afe77dcfd1f2380359b7",
+      "coverage": {
+        "0": 2099,
+        "1": 1844,
+        "rows": 91,
+        "competes_1": 88,
+        "competes_0": 91
+      },
+      "comparisons": 179,
+      "verification": 8.881784197001252e-16,
+      "vs_anchor": {
+        "margin-1301": 0,
+        "joint-1301": 2,
+        "all-1301": 2,
+        "equal-1301": 69,
+        "margin-5204": 0,
+        "joint-5204": 5,
+        "all-5204": 5,
+        "equal-5204": 69,
+        "all-no-phones": 8
+      },
+      "output": "ac800a31e15d0d9212deab90635a13c6271afc50853ebc7074efcd693c9e1c05"
+    },
+    "general": {
+      "source": "e12c37aec997fe6b0c184d55dfaaf2097bc5caa7cfa0565665647f4b1114713e",
+      "comparisons": 1279,
+      "raw_changes": [
+        0,
+        10,
+        11,
+        467,
+        0,
+        25,
+        23,
+        449
+      ],
+      "vs_checked": {
+        "native": 503,
+        "checked": 0,
+        "margin-1301": 0,
+        "joint-1301": 7,
+        "all-1301": 7,
+        "equal-1301": 291,
+        "margin-5204": 0,
+        "joint-5204": 12,
+        "all-5204": 12,
+        "equal-5204": 288
+      },
+      "verification": 1.7763568394002505e-15,
+      "possible": 937,
+      "output": "5bc29fd2a17e9b2bfc8e8cfe71b525b6ce6b5e26a77f6434b108d357939a7efb"
+    },
+    "values": {
+      "arms": [
+        {
+          "params": "baseline",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "phones",
+          "errors": 344,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "margin-1301",
+          "errors": 344,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "joint-1301",
+          "errors": 342,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "all-1301",
+          "errors": 342,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "equal-1301",
+          "errors": 366,
+          "recovered": 387,
+          "fold_deltas": [
+            -1,
+            -1,
+            -4
+          ]
+        },
+        {
+          "params": "margin-5204",
+          "errors": 344,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "joint-5204",
+          "errors": 344,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "all-5204",
+          "errors": 344,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "equal-5204",
+          "errors": 366,
+          "recovered": 387,
+          "fold_deltas": [
+            -1,
+            -1,
+            -4
+          ]
+        },
+        {
+          "params": "all-no-phones",
+          "errors": 345,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        3,
+        1,
+        3
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.11,
+            "wer": 0.03106936416184971,
+            "ins": 48,
+            "del": 30,
+            "sub": 266,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.2,
+            "wer": 0.1319925802987406,
+            "ins": 881,
+            "del": 36,
+            "sub": 435,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 395,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 55
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 342,
+          "percent": 3.09,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 342,
+          "percent": 3.09,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 366,
+          "percent": 3.31,
+          "recovered": 387,
+          "complete": 49,
+          "gains": 2,
+          "losses": 8,
+          "net_by_fold": [
+            -1,
+            -1,
+            -4
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            -1.0
+          ],
+          "paired_errors_ci95": [
+            -1.0,
+            37.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "paired_errors_ci95": [
+            -12.0,
+            4.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "paired_errors_ci95": [
+            -12.0,
+            4.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 366,
+          "percent": 3.31,
+          "recovered": 387,
+          "complete": 49,
+          "gains": 2,
+          "losses": 8,
+          "net_by_fold": [
+            -1,
+            -1,
+            -4
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            -1.0
+          ],
+          "paired_errors_ci95": [
+            -2.0,
+            38.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 345,
+          "percent": 3.12,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            2.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 344,
+        "percent": 3.11,
+        "recovered": 395,
+        "complete": 55,
+        "gains": 2,
+        "losses": 0,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          2.0
+        ],
+        "passed": false
+      },
+      "reachable": 395,
+      "passes": false
+    },
+    "raw": {
+      "arms": {
+        "native": {
+          "macro": 5.553774429245823,
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.1573651182145658,
+          "interval": [
+            0.08,
+            0.24
+          ],
+          "improved": 27,
+          "worse": 58,
+          "passes": false
+        },
+        "checked": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0,
+          "passes": false
+        },
+        "margin-1301": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0,
+          "passes": false
+        },
+        "joint-1301": {
+          "macro": 5.400349660547964,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.003940349516709044,
+          "interval": [
+            -0.01,
+            0.02
+          ],
+          "improved": 2,
+          "worse": 2,
+          "passes": false
+        },
+        "all-1301": {
+          "macro": 5.400349660547964,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.003940349516709044,
+          "interval": [
+            -0.01,
+            0.02
+          ],
+          "improved": 2,
+          "worse": 2,
+          "passes": false
+        },
+        "equal-1301": {
+          "macro": 5.675837437535454,
+          "by_source": {
+            "ami": 7.4618096357226795,
+            "common-voice": 6.652474720596062,
+            "earnings22": 9.104301708898056,
+            "fleurs": 4.487179487179487,
+            "gigaspeech": 10.60070671378092,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.7060653188180406,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 6.242982259151134
+          },
+          "new_spans": 1,
+          "delta_vs_checked": 0.27942812650419685,
+          "interval": [
+            0.17,
+            0.41
+          ],
+          "improved": 60,
+          "worse": 140,
+          "passes": false
+        },
+        "margin-5204": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0,
+          "passes": false
+        },
+        "joint-5204": {
+          "macro": 5.400350912353379,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.70569451836083,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.00394160132212398,
+          "interval": [
+            -0.02,
+            0.03
+          ],
+          "improved": 5,
+          "worse": 4,
+          "passes": false
+        },
+        "all-5204": {
+          "macro": 5.40096586888846,
+          "by_source": {
+            "ami": 6.63924794359577,
+            "common-voice": 6.652474720596062,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.829993802933278,
+            "voxpopuli": 5.906130698405569
+          },
+          "new_spans": 0,
+          "delta_vs_checked": 0.004556557857204542,
+          "interval": [
+            -0.02,
+            0.03
+          ],
+          "improved": 5,
+          "worse": 4,
+          "passes": false
+        },
+        "equal-5204": {
+          "macro": 5.6806064001659395,
+          "by_source": {
+            "ami": 7.4618096357226795,
+            "common-voice": 6.652474720596062,
+            "earnings22": 9.133765468473777,
+            "fleurs": 4.5092838196286475,
+            "gigaspeech": 10.60070671378092,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.6749611197511665,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 6.265439029867505
+          },
+          "new_spans": 1,
+          "delta_vs_checked": 0.2841970891346834,
+          "interval": [
+            0.17,
+            0.41
+          ],
+          "improved": 59,
+          "worse": 141,
+          "passes": false
+        }
+      },
+      "held": {
+        "macro": 5.408880429858564,
+        "by_source": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.70569451836083,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.829993802933278,
+          "voxpopuli": 5.906130698405569
+        },
+        "new_spans": 0,
+        "delta_vs_checked": 0.012471118827308239,
+        "interval": [
+          -0.0,
+          0.03
+        ],
+        "improved": 2,
+        "worse": 4,
+        "passes": false
+      },
+      "selection": [
+        "checked",
+        "joint-1301",
+        "joint-5204"
+      ],
+      "bound": {
+        "minimum": 4.999485802483626,
+        "improvable_checked": 118
+      },
+      "passes": false
+    },
+    "passes": false
+  },
+  "rational_check": {
+    "words": {
+      "ls-clean": 3727,
+      "ls-other": 3215,
+      "ami": 1702,
+      "earnings22": 3394,
+      "gigaspeech": 4245,
+      "spgispeech": 4841,
+      "voxpopuli": 4453,
+      "common-voice": 1879,
+      "fleurs": 4524
+    },
+    "lower_edits": {
+      "ls-clean": 25,
+      "ls-other": 67,
+      "ami": 104,
+      "earnings22": 288,
+      "gigaspeech": 419,
+      "spgispeech": 123,
+      "voxpopuli": 245,
+      "common-voice": 111,
+      "fleurs": 173
+    },
+    "extra_with_rival": {
+      "ls-clean": 4,
+      "ls-other": 9,
+      "ami": 6,
+      "earnings22": 9,
+      "gigaspeech": 14,
+      "spgispeech": 14,
+      "voxpopuli": 16,
+      "common-voice": 10,
+      "fleurs": 10
+    },
+    "gap_vs_checked": {
+      "ls-clean": 4,
+      "ls-other": 15,
+      "ami": 8,
+      "earnings22": 11,
+      "gigaspeech": 18,
+      "spgispeech": 16,
+      "voxpopuli": 18,
+      "common-voice": 13,
+      "fleurs": 16
+    },
+    "improvable": 118,
+    "unique_rival_benefit": 91,
+    "hazard_exclusions": 2,
+    "minimum": 4.999485802483626,
+    "exact": "2018892595661462421595701820475/403820047785419112062324651373",
+    "smallest_cost": 0.002295209896945076,
+    "one_more": 5.0017810123805715
+  },
+  "scope": "Separate diagnostic arms. The acoustic models saw the fitting groups; no claim that their fit-side calibration scores were out of sample. The 3,103 check groups of recordings are separate from that fit but reused for earlier diagnostics. The provider and teacher support check and the original held comparison were known when the calibration design was chosen. The alternative set remains fixed and cannot select words by reference, source group, speaker or benchmark value.",
+  "decision": "Reject transfer. The full empirical calibration saved three supported word edits but increased provider disagreement by eight. Its loss improvement of 1.13% was below 2%. The primary gave 394 developer values and the held selection 395. General fixed 5.4010% and held 5.4089% both missed 5.25%. A separate reference-aware bound among native, checked and the one vetted rival gave 4.999486%, confirmed with an independent jiwer alignment and exact rational weights. Even one more error on the largest natural corpus crosses 5%. The bound is NOT a recognition result, permits no draw, and ends this one-rival search."
+}
