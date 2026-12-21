@@ -7121,3 +7121,27 @@ but saved 414 with two. The two parts did not act independently.
 With headset timing, applying both saved 539 more edits than
 the sum of their separate effects. Changing all bands equally
 increased discrepancies in all six meetings with either guide.
+
+## AgentBench W11: transferring attention from the original recognizer — 2026-12-21
+
+**Using the original recognizer's attention weights lost 15
+developer values overall.** The [comparison](../benchmarks/results/20261221-agentbench-w11-stock-attention.json)
+kept the [specialist](#agentbench-w11-restoring-parts-of-the-specialist--2026-12-21)
+but changed what it borrowed at each of the last eight layers.
+The attention weights determine how much each frame contributes.
+The value vectors contain the information those frames supply.
+
+| What the specialist borrowed | Word edits of 11,072 | Values of 440 | All values correct of 91 |
+|---|---:|---:|---:|
+| Nothing | 348 | 393 | 54 |
+| Attention weights from the original run | 399 | 378 | 50 |
+| Value vectors from the original run | 547 | 310 | 17 |
+| Both from the original run | 798 | 303 | 15 |
+| Original attention parameters applied to specialist features | 346 | 392 | 55 |
+| Selection on other speakers | 351 | 392 | 55 |
+
+Transferring attention weights gained nine values and lost 24.
+All three speaker groups lost values overall. Even though the
+two runs together contained 402 correct values, choosing entire
+recordings with the answers could recover at most 400.
+Neither the fixed comparison nor selection reached 399.

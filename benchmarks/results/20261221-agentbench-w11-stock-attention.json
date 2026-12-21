@@ -1,0 +1,876 @@
+{
+  "plan": {
+    "protocol": "W11 MapLink. Open VoiceCodeBench development only: 91 rows, original fixed conditioned block-8\nF32 states, masks, order and shapes of the 31 upperparts batches. No other data, training, model\nselection, threshold changes, interpolation, deployment, timing or qualification. Stock reference is\nIBM. Original is the pinned four-member mean on layers 8..15. Run both intact, then four independent\nspecialist trajectories from the same midpoint. At every such layer replace only the designated\noperand(s) of P @ V. P is the actual per-head native eager post-softmax (including stock Q, K, Shaw,\nmask and normalization), V the projected pre-matmul values. Borrow from the intact stock trajectory\nat exactly the same layer, batch, window, head and frame. maps (primary): P only. values: V only.\nboth: P and V. local: P obtained by applying stock norm_self_att and stock attention to that arm's\nown post-FF1, pre-attention residual, not the stock trajectory. In every intervention the output\nprojection, residual and all other operations are the specialist's. Preserve all-padding windows'\nnative finite-min uniform distribution; in nonempty windows masked keys have zero probability.\n\nSerial eager MPS F32, .2/.3, no fallback, one numerical thread, up to 4 CPU workers; require peak\nRSS + sampled driver <16e9 bytes, archive <2e9 bytes. No new state cache. Freeze code, checks,\ninputs and output names before predictions. First test numeric probes with full, tail, all-masked\nand right-padded windows on all layers and arms. Require bit-exact own-attention remultiplication\nof stock and original in every call, all 182 historical lattice files byte-identical, and bit-exact\nmid-frame controls. Audit all heads on first/middle/last queries of all probe windows and the first\nand shortest nonempty windows of batches 0,15,30 in every layer. Independently reconstruct from raw\nweights in F64 incl layer norm, padding, Shaw, softmax, projected V, weighted and output vectors.\nP abs and scaled V, Shaw, recorded P@V, O errors <.001, end-to-end weighted and projected <.002,\nP normalization <1e-5. Check native midpoint link and final projections at all 91 valid midpoint\nframes, scaled error beyond F16 rounding and rank boundary both <.001. After archive independently\nreplay ALL trajectories by explicit module algebra on MPS, no intervention hooks. Abort on mismatch.\n\nStock is the common contrast, not a fold choice. Fixed tie order original,maps,values,both,local.\nUse inherited prefix.so; specialist + .15*clip(stock-specialist,-4,4), last stock entry for missing\nIDs, normalize over 24, stable sort, routes .3/1/1.5, spelling x1, width 16 floor -12. Lock all 455\ntoken paths before detokenization. Check all against independent historical Python beam, previous\n91 token arrays and text digests, before label access. Same digit_score.developer, 26 speakers,\ntech-spelling-v1 three folds selecting minimum edits + 3*misses on OTHER folds. Paired 95% speaker\npercentile intervals, 10k draws seed 95202. Values, actual edits, complete rows, gains/losses and\nfold differences. Both fixed maps and held must each achieve >=399/440 at <=348 edits, >=54/91\ncomplete, >=2 positive folds and none negative vs original, and strictly more values than V-only.\nAll outputs and original+maps: oracle coverage union, maxima for whole rows only, minimum edits,\nmax recoveries under 348 edits and minimum cost for >=399 by whole-row DP, never splicing. Not a\nship candidate: this is a multi-trajectory, over-budget teacher diagnostic, no generalization test.\n",
+    "primary": "maps",
+    "order": [
+      "original",
+      "maps",
+      "values",
+      "both",
+      "local"
+    ],
+    "layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "sample_batches": [
+      0,
+      15,
+      30
+    ],
+    "scripts": {
+      ".build/agentbench/w11/tools/maplink_plan.py": "23ef152f0488d815e403454e1105e93c4a1bcea59f273770d8da4d082d1f3b2c",
+      ".build/agentbench/w11/tools/maplink_forward.py": "b0f38ea3b83e3da7e63cb91db20d90f6ca8dd1c32a42e50404b1e70226a95cf0",
+      ".build/agentbench/w11/tools/maplink_math.py": "c7af3728c83d85e0e8b7756441734d44347722192882f4800df2be7eb8c2fbae",
+      ".build/agentbench/w11/tools/maplink_decode.py": "7a579b19e7eb633d870bc39292913c62adda10210c15fd77ed862c1213fccd1a",
+      ".build/agentbench/w11/tools/maplink_score.py": "264b4d0de7758e9dd0564a7b47ed1d88227831464a391f9834d6c4334f8424f5",
+      ".build/agentbench/w11/tools/maplink_verify.py": "93e79721a633d0346db7c871cef348042648a40d07709ebdd6608f7e688cce4d",
+      ".build/agentbench/w11/tools/maplink_replay.py": "24582e82fe140ec60804f9a534907c5aaa41bafe163e8fb9693d149eb220608a",
+      ".build/agentbench/w11/tools/maplink_run.sh": "4551f7df41458b8cef01145a7eee8fe2c827f78a5cd291cc67c67649218ab24c"
+    },
+    "parent": {
+      "plan": "38ec72493f406a666e072cead54a21f690438fe7e8c66ba78c62288be802c74f",
+      "layout": "2cb11e0ff24bf7fd2157c1b016c86db3899768467eafe12a39a03afbe48fa9e8",
+      "stock": "0965bc7f5e3aec59c42cb6c8b8ac78db04e6efa40d4c1a9472278be5f1f96932",
+      "original": "6d3e19101f838493e724c6acb005c8619e68aa5829a21bd2790c6d241b4d0263",
+      "decode": "bafac9d51cda30d970062e93518c9bae568ca0fdf0f1ba69cea6a376d2b2e0f4",
+      "prescore": "43c4c49230647709a87214e8f71fb3584f56ecc2829bf76e43e2c2fa7b0b7481"
+    },
+    "anchor": "022b52ecb774f78f04738627ca478a35850eb97efa80c383912daee30ed278c5",
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "versions": {
+      "torch": "2.11.0",
+      "torchaudio": "2.11.1",
+      "gguf": "0.19.0",
+      "transformers": "5.27.1",
+      "sentencepiece": "0.2.1",
+      "safetensors": "0.8.0",
+      "whisper-normalizer": "0.1.12",
+      "rapidfuzz": "3.14.5",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0"
+    },
+    "language": {
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+      "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d"
+    },
+    "modeling": "a19f5867c22795dd1a67e9992841c83980919a31cb27d31a17948f4ba00ed5bf",
+    "checkpoint": {
+      "repo": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "revision": "1dd23f46f6d4e6eae2531982ba2e33220086dd97",
+      "sha256": {
+        "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+        "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+        "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+        "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+        "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+      }
+    },
+    "mean": {
+      "sha256": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "record": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+      "component_weights": [
+        "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+        "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+        "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+        "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c"
+      ]
+    },
+    "id_index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+    "audio": {
+      "index": "57091a3f3143fb3bbc443740ce684b3327a949372f8e5f143969c1befabd0ff0",
+      "audio_sha256": "10bb06ea2405eeade4bbe2dbbeaf886ba4b75861e335cc3bb63d471990929081",
+      "lengths_sha256": "e19c74ce87dc5cf90a534f19bf0d1f4ca6a96cd30503f26a05069bb2d2bce11b",
+      "riff_bytes_outside_pcm": {
+        "44": 91
+      },
+      "shape": {
+        "shape_sha256": "aa5492061305db0ee974de384db91fd8e0a5d017259857cd5a8a8d2c0b2a265f",
+        "batches": 31,
+        "max_padded_rows": 3744,
+        "padded_total": 76016
+      },
+      "counts": {
+        "rows": 91,
+        "samples": 95354960,
+        "stacks": 297984,
+        "ticks": 74462,
+        "implicit_single_zero": 1,
+        "mels": 595968
+      },
+      "calendar": "0d149a9a0fe7804d95a4dd7301cebf3980c98503102bb364eaa94a42dee8663f"
+    },
+    "states": [
+      "7aa64db6515ae0b6b343f3fdf7ef9b38b61202f703fcf70b69c82d00c05a9deb",
+      "d57665024e62e58d136f3b4c010e4882dcc12c1c55dac302d548829378779059",
+      "a212203f880486c63b92131fcc0ecf8587f4dc708a0e782879875d861da5b7a9",
+      "d7faf2e7ef64be46b8a0bf645e0a92d5a7d1dfaa850ca515b38c6bd916a10054",
+      "93d998faec8382504722d51145adddc01ddec978c41da81751a9abe79c19d247",
+      "1ec7ad8954a96b8db8b9ffaae31ef1e1682b0a19285f5e04452314ff0deb3983",
+      "f4022ada738eb89c3880b291c9b8e074361c4fd9e268310eced03f761b95c283",
+      "088a5e1f1a86f37f4e33df79d6526c75f348d3c7fd3a40232c132fe91fada5c7",
+      "4b9e3d5d5951234eff0b99353bf421132e2de83d0ade19a52b928a681dc8c14b",
+      "c66530d75bde8967f15223e13e4eae8fa14395384417f61ce31bcd1443091a08",
+      "213c39e72945ab0d6b86adbda72b52ffd3b12b17bf970cb4577dda95a12eb66e",
+      "b2499b1304151666d6f98338710b153d5bab87513cfdb552e61e001d8ee0ea7e",
+      "5199a306d7bdfc4bd3729f7986bb895e0443db6f14ebbd3a87b7b671544d3432",
+      "172370485f6d56a5784e8672d4935b81183270e17b981758b33b8e42d18002d1",
+      "a76da2a54f959be5d0c6f90b32f26597ef64cbba3040620d8f2683b80bf9e9ab",
+      "7b06adbee6ce30c0746e3a131a73873254f805781a22070c2dae69588e046954",
+      "81352ca05b7689b42b860d65d28a30247ba9b87ce2c2814beafce2e3cbd52561",
+      "821de631746da479de1911182d6cb19149dac16dd85714e6f9524b89f7485737",
+      "dfb587c1883748bc7d0473b7c394a26ba6dec1b61e0ffba4d044bd214824ee29",
+      "db69333b76d884dbbedfb4520b591a62b16118e496716e005b31f580117f8c16",
+      "cad18632b705bd315e9df9b50fe76f3ebe555d435af2cfa44c9d0c4744379959",
+      "dca0868e91c92e3e735c977a4116e8707357ac96ce76536a538ade8b96f0a34d",
+      "309b73aeb07d10b80665498d66da425cbcbfffed99f55ac789b835753690b4e6",
+      "5de6567f8cbe3ee528668fe4e0684db30113225f9392be0e49949d74d237c184",
+      "534761084106ac6d12d379269901da5ac4c1fd9e36c25bcb680cf87e059f590d",
+      "5c131e70e77b02ce3165e5bc637904607b2867f2e8766326f34ffb1d7d320314",
+      "04500403072f37a2781a12bf72aa0490973bfc44d29000d90a2fa57aa8558734",
+      "d40ef81ba326de5c25d59876cf75b3de9b98c6469562520e9956c9fab56f941d",
+      "880ee93c15961713e5d330325270097c581f7fe60d3bd0f02d56a4bbda28a48d",
+      "44fbc331fed8001d6cad1ab1d671ef59428f67a2d933ff8b03e87f51635d46d8",
+      "9c99f0694e6ffa61748cd0dce6f8a4fbc110e5b35fb8cc371c1ac5a3cf38d33a"
+    ],
+    "conditioned": "30247dc34fa48b51ef292fb32b870d2334c93b8aa64fc76297cc95b6c28075f6",
+    "masks": "c1d02fa9de978286f3521908871fe0f8977f73db3bf553764b9ab1a86aaa7265",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "lattices": {
+      "dev": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+      "stock-dev": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee"
+    },
+    "control_text": "e4259a295e7bbe97b83ae4bfc22edfeb69b1935ed8f4b0ad248b39c401d84f80",
+    "control_paths": "5570b14161333de3260f5bfe2db8abc02fd61a04b0191fa6d9d8094d96ebf2d0",
+    "original": {
+      "tokens": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+      "text": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+      "acoustic": "9d17c4d44c72f24a86483d1112f2b1250c58cfb02a450c86552cb61bb3aef4f7",
+      "length": 17982
+    },
+    "workers": 4,
+    "targets": {
+      "lattices": [
+        "stock/0000..0090.npz",
+        "original/0000..0090.npz",
+        "maps/0000..0090.npz",
+        "values/0000..0090.npz",
+        "both/0000..0090.npz",
+        "local/0000..0090.npz"
+      ],
+      "samples": "witness/{probe,0,15,30}-{08..15}.npz",
+      "outputs": [
+        "plan.json",
+        "probe.json",
+        "forward.json",
+        "midpoints.npz",
+        "decisions.npz",
+        "decode.json",
+        "prescore.json",
+        "report.json",
+        "verification.json",
+        "archive.sha256"
+      ]
+    }
+  },
+  "prescore": {
+    "plan": "9e211e24bfe86cc2b75e92e7511e1647e9979187105e8eab53735d2025d8f8da",
+    "forward": "633db03d3d492c6326fc02c714fb49c6a9fcbdb9e8b4a8f57177750bfaca7be5",
+    "decode": "7d33c7a66e5107a43c06b0a04ae00c10b736fba5e7d87c0106549eccc3c80dc2",
+    "decisions": "cb44c2ba93a6ba5fae16ae7f691b917891bd281cb25dcb8ea4d5cc5409138318",
+    "control_lattices": 182,
+    "prior_original_texts": 91,
+    "prior_original_tokens": 91,
+    "python_searches": 455,
+    "tokens": {
+      "original": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+      "maps": "36626ef2811bc7f99b88a6c63e210615d0ad3845fe9d882a9db1e3a41556ab8d",
+      "values": "52dcfc5b43c46817d25f89be52383ea22fba0cb5ee81ae6c1c4fdd65ad0689a3",
+      "both": "05f3ce8e5ed9de5373614a047d47bbc5ee34cad11ce3e3aa50701b4dfca54282",
+      "local": "b1f3c4ea149c3dc0f4537ddcc179c542be2ee61c7334574265d2733e27a0d4e7"
+    },
+    "text": {
+      "original": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+      "maps": "96c70bb57f0e553f4ca09a1065811add0a864fc9eb985a7df3fe6997b2fafcd2",
+      "values": "b24a922f7ce07392b2ad19b4347367cb977e951e73de7ad2894b6384e4b633c0",
+      "both": "dfedae5ad3f12f75d07fe6723ab2c91363fbf5496693b275572fabe6427b8fff",
+      "local": "5f3e17a13ee733dc024d09dee35a8f665818f85c4edcf2c0f4ac44b1868325ed"
+    },
+    "probe": "a82a1d6cc0edc9f9c0dcb2ebad382ed45f278c6b320cd64552c8090ba9f2eaa6",
+    "raw_tensors": {
+      "stock": "0b7b5c9eb8822e8be2231b4b0ca1431707bd4413ca3a7e0b3d81a7233a7177a1",
+      "original": "7838b51880f596227e5df5a149531d9919a242d8608b6ab0554273cc65b1b7e0",
+      "stock_upper": "6f1a76769b42f8eaca69ded9640915b636e4e5e4bfb93ca82fc0ee7087603cff"
+    },
+    "witness": "491ee20f4ca64c969fde0e1c552d498fd543f66cdd52ea6a5b548c538c7dc3b6",
+    "projections": {
+      "blank_max_abs": 1.1382188863096054e-06,
+      "bypass_max_scaled": 2.651247865551805e-06,
+      "midpoint_frames": 91,
+      "tiles": 608,
+      "padded": 76016,
+      "heads": {
+        "stock": {
+          "logp_scaled_beyond_rounding": 2.79137398208016e-07,
+          "rank_scaled": 0.0,
+          "samples": 2184,
+          "vs_original": {}
+        },
+        "original": {
+          "logp_scaled_beyond_rounding": 0.00018539932214925537,
+          "rank_scaled": 0.0,
+          "samples": 2184,
+          "vs_original": {}
+        },
+        "maps": {
+          "logp_scaled_beyond_rounding": 0.00018341332188651029,
+          "rank_scaled": 0.0,
+          "samples": 2184,
+          "vs_original": {
+            "changed_files": 91,
+            "changed_top_frames": 3153,
+            "changed_top_rows": 91
+          }
+        },
+        "values": {
+          "logp_scaled_beyond_rounding": 2.280936599696448e-07,
+          "rank_scaled": 0.0,
+          "samples": 2184,
+          "vs_original": {
+            "changed_files": 91,
+            "changed_top_frames": 4079,
+            "changed_top_rows": 91
+          }
+        },
+        "both": {
+          "logp_scaled_beyond_rounding": 0.00014036941889866925,
+          "rank_scaled": 0.0,
+          "samples": 2184,
+          "vs_original": {
+            "changed_files": 91,
+            "changed_top_frames": 5735,
+            "changed_top_rows": 91
+          }
+        },
+        "local": {
+          "logp_scaled_beyond_rounding": 2.421660156116455e-07,
+          "rank_scaled": 0.0,
+          "samples": 2184,
+          "vs_original": {
+            "changed_files": 91,
+            "changed_top_frames": 893,
+            "changed_top_rows": 90
+          }
+        }
+      }
+    },
+    "lattices": {
+      "stock": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+      "original": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+      "maps": "beacbff0e09383299263c881679931ec9ec157d48d4f20090b820eb284f81eac",
+      "values": "436ee413e2657fc9271c308d0d8b294316dcf1d4cb3df3778c32367f3b6791ce",
+      "both": "6548f6bbfe1d1735d019caf57babaf79dc75dc0263e9114712537f75f33d5a05",
+      "local": "e86027a663603f06a216695436612288c225359f2865f15ebe1d8ab6a9df8292"
+    }
+  },
+  "report": {
+    "scores": {
+      "original": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "maps": {
+        "errors": 399,
+        "percent": 3.6,
+        "recovered": 378,
+        "complete": 50,
+        "gains": 9,
+        "losses": 24,
+        "net_by_fold": [
+          -2,
+          -6,
+          -7
+        ],
+        "paired_recovered_ci95": [
+          -26.0,
+          -3.0
+        ],
+        "paired_errors_ci95": [
+          19.0,
+          87.0
+        ],
+        "passed": false
+      },
+      "values": {
+        "errors": 547,
+        "percent": 4.94,
+        "recovered": 310,
+        "complete": 17,
+        "gains": 5,
+        "losses": 88,
+        "net_by_fold": [
+          -36,
+          -27,
+          -20
+        ],
+        "paired_recovered_ci95": [
+          -104.0,
+          -63.975000000000364
+        ],
+        "paired_errors_ci95": [
+          140.0,
+          258.0
+        ],
+        "passed": false
+      },
+      "both": {
+        "errors": 798,
+        "percent": 7.21,
+        "recovered": 303,
+        "complete": 15,
+        "gains": 6,
+        "losses": 96,
+        "net_by_fold": [
+          -39,
+          -26,
+          -25
+        ],
+        "paired_recovered_ci95": [
+          -115.0,
+          -67.0
+        ],
+        "paired_errors_ci95": [
+          335.0,
+          570.0
+        ],
+        "passed": false
+      },
+      "local": {
+        "errors": 346,
+        "percent": 3.12,
+        "recovered": 392,
+        "complete": 55,
+        "gains": 2,
+        "losses": 3,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          3.0
+        ],
+        "paired_errors_ci95": [
+          -13.0,
+          9.0
+        ],
+        "passed": false
+      },
+      "held": {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 392,
+        "complete": 55,
+        "gains": 1,
+        "losses": 2,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -4.0,
+          2.0
+        ],
+        "paired_errors_ci95": [
+          -4.024999999999977,
+          11.0
+        ],
+        "passed": false
+      }
+    },
+    "selected": [
+      "local",
+      "original",
+      "local"
+    ],
+    "other_fold_costs": [
+      [
+        303,
+        372,
+        546,
+        681,
+        302
+      ],
+      [
+        306,
+        378,
+        619,
+        826,
+        312
+      ],
+      [
+        369,
+        420,
+        709,
+        911,
+        366
+      ]
+    ],
+    "word_edits": {
+      "original": {
+        "ins": 51,
+        "delete": 30,
+        "sub": 267,
+        "reference_words": 11072,
+        "raw_changed": 0,
+        "complete_gained": 0,
+        "complete_lost": 0,
+        "fewer_edits": 0,
+        "more_edits": 0,
+        "edits_saved": 0,
+        "edits_added": 0,
+        "zero_edit_rows": 15
+      },
+      "maps": {
+        "ins": 58,
+        "delete": 43,
+        "sub": 298,
+        "reference_words": 11072,
+        "raw_changed": 79,
+        "complete_gained": 4,
+        "complete_lost": 8,
+        "fewer_edits": 20,
+        "more_edits": 37,
+        "edits_saved": 26,
+        "edits_added": 77,
+        "zero_edit_rows": 11
+      },
+      "values": {
+        "ins": 72,
+        "delete": 61,
+        "sub": 414,
+        "reference_words": 11072,
+        "raw_changed": 91,
+        "complete_gained": 1,
+        "complete_lost": 38,
+        "fewer_edits": 9,
+        "more_edits": 69,
+        "edits_saved": 11,
+        "edits_added": 210,
+        "zero_edit_rows": 2
+      },
+      "both": {
+        "ins": 71,
+        "delete": 274,
+        "sub": 453,
+        "reference_words": 11072,
+        "raw_changed": 91,
+        "complete_gained": 2,
+        "complete_lost": 41,
+        "fewer_edits": 2,
+        "more_edits": 79,
+        "edits_saved": 2,
+        "edits_added": 452,
+        "zero_edit_rows": 0
+      },
+      "local": {
+        "ins": 52,
+        "delete": 32,
+        "sub": 262,
+        "reference_words": 11072,
+        "raw_changed": 53,
+        "complete_gained": 1,
+        "complete_lost": 0,
+        "fewer_edits": 14,
+        "more_edits": 10,
+        "edits_saved": 17,
+        "edits_added": 15,
+        "zero_edit_rows": 16
+      },
+      "held": {
+        "ins": 53,
+        "delete": 31,
+        "sub": 267,
+        "reference_words": 11072,
+        "raw_changed": 31,
+        "complete_gained": 1,
+        "complete_lost": 0,
+        "fewer_edits": 6,
+        "more_edits": 7,
+        "edits_saved": 8,
+        "edits_added": 11,
+        "zero_edit_rows": 16
+      }
+    },
+    "paired": {
+      "maps_vs_values": {
+        "errors": 399,
+        "percent": 3.6,
+        "recovered": 378,
+        "complete": 50,
+        "gains": 80,
+        "losses": 12,
+        "net_by_fold": [
+          34,
+          21,
+          13
+        ],
+        "paired_recovered_ci95": [
+          47.0,
+          90.0
+        ],
+        "paired_errors_ci95": [
+          -199.0,
+          -101.0
+        ]
+      },
+      "maps_vs_both": {
+        "errors": 399,
+        "percent": 3.6,
+        "recovered": 378,
+        "complete": 50,
+        "gains": 86,
+        "losses": 11,
+        "net_by_fold": [
+          37,
+          20,
+          18
+        ],
+        "paired_recovered_ci95": [
+          53.0,
+          100.0
+        ],
+        "paired_errors_ci95": [
+          -506.0,
+          -294.0
+        ]
+      },
+      "maps_vs_local": {
+        "errors": 399,
+        "percent": 3.6,
+        "recovered": 378,
+        "complete": 50,
+        "gains": 7,
+        "losses": 21,
+        "net_by_fold": [
+          -2,
+          -6,
+          -6
+        ],
+        "paired_recovered_ci95": [
+          -23.0,
+          -5.0
+        ],
+        "paired_errors_ci95": [
+          23.0,
+          88.0
+        ]
+      },
+      "maps_vs_held": {
+        "errors": 399,
+        "percent": 3.6,
+        "recovered": 378,
+        "complete": 50,
+        "gains": 8,
+        "losses": 22,
+        "net_by_fold": [
+          -2,
+          -6,
+          -6
+        ],
+        "paired_recovered_ci95": [
+          -25.0,
+          -4.0
+        ],
+        "paired_errors_ci95": [
+          16.0,
+          84.0
+        ]
+      },
+      "held_vs_values": {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 392,
+        "complete": 55,
+        "gains": 86,
+        "losses": 4,
+        "net_by_fold": [
+          36,
+          27,
+          19
+        ],
+        "paired_recovered_ci95": [
+          62.0,
+          103.0
+        ],
+        "paired_errors_ci95": [
+          -255.0,
+          -138.0
+        ]
+      }
+    },
+    "coverage": {
+      "original_plus_maps": {
+        "union_values": 402,
+        "whole_row_values": 400,
+        "whole_row_complete": 58,
+        "edit_floor": 322,
+        "distinct_outputs": 170,
+        "different_rows": 79,
+        "max_whole_row_values_at_348": 400,
+        "min_edits_for_budget_max": 325,
+        "min_edits_for_399": 322,
+        "min_edits_for_whole_row_max": 325,
+        "new_union_values": 9,
+        "union_missing": 38
+      },
+      "all_outputs": {
+        "union_values": 403,
+        "whole_row_values": 400,
+        "whole_row_complete": 58,
+        "edit_floor": 315,
+        "distinct_outputs": 392,
+        "different_rows": 91,
+        "max_whole_row_values_at_348": 400,
+        "min_edits_for_budget_max": 320,
+        "min_edits_for_399": 317,
+        "min_edits_for_whole_row_max": 320,
+        "new_union_values": 10,
+        "union_missing": 37
+      }
+    },
+    "requirements": {
+      "primary": false,
+      "held": false,
+      "primary_beats_values": true,
+      "held_beats_values": true
+    },
+    "teacher_screen_passed": false,
+    "plan": "9e211e24bfe86cc2b75e92e7511e1647e9979187105e8eab53735d2025d8f8da",
+    "forward": "633db03d3d492c6326fc02c714fb49c6a9fcbdb9e8b4a8f57177750bfaca7be5",
+    "decode": "7d33c7a66e5107a43c06b0a04ae00c10b736fba5e7d87c0106549eccc3c80dc2",
+    "prescore": "5169331b3f8fa9eec03b2caa4f313719187809f45fdf76da9a50dd1590d70bdf",
+    "rows": 91,
+    "speakers": 26,
+    "values": 440,
+    "order": [
+      "original",
+      "maps",
+      "values",
+      "both",
+      "local"
+    ],
+    "primary": "maps",
+    "reference_words": 11072,
+    "evidence": {
+      "lattices": {
+        "stock": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+        "original": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+        "maps": "beacbff0e09383299263c881679931ec9ec157d48d4f20090b820eb284f81eac",
+        "values": "436ee413e2657fc9271c308d0d8b294316dcf1d4cb3df3778c32367f3b6791ce",
+        "both": "6548f6bbfe1d1735d019caf57babaf79dc75dc0263e9114712537f75f33d5a05",
+        "local": "e86027a663603f06a216695436612288c225359f2865f15ebe1d8ab6a9df8292"
+      },
+      "conditioned": "30247dc34fa48b51ef292fb32b870d2334c93b8aa64fc76297cc95b6c28075f6",
+      "masks": "c1d02fa9de978286f3521908871fe0f8977f73db3bf553764b9ab1a86aaa7265",
+      "tokens": {
+        "original": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+        "maps": "36626ef2811bc7f99b88a6c63e210615d0ad3845fe9d882a9db1e3a41556ab8d",
+        "values": "52dcfc5b43c46817d25f89be52383ea22fba0cb5ee81ae6c1c4fdd65ad0689a3",
+        "both": "05f3ce8e5ed9de5373614a047d47bbc5ee34cad11ce3e3aa50701b4dfca54282",
+        "local": "b1f3c4ea149c3dc0f4537ddcc179c542be2ee61c7334574265d2733e27a0d4e7"
+      },
+      "text": {
+        "original": "9381e9dac711e4bc3502ff225bd47605dffa00ae079f8907c7a3bd8b7f8e65f2",
+        "maps": "96c70bb57f0e553f4ca09a1065811add0a864fc9eb985a7df3fe6997b2fafcd2",
+        "values": "b24a922f7ce07392b2ad19b4347367cb977e951e73de7ad2894b6384e4b633c0",
+        "both": "dfedae5ad3f12f75d07fe6723ab2c91363fbf5496693b275572fabe6427b8fff",
+        "local": "5f3e17a13ee733dc024d09dee35a8f665818f85c4edcf2c0f4ac44b1868325ed"
+      },
+      "proof": {
+        "witness_digest": "491ee20f4ca64c969fde0e1c552d498fd543f66cdd52ea6a5b548c538c7dc3b6",
+        "files": 24,
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "counts": {
+          "windows": 288,
+          "head_queries": 6912,
+          "full": 144,
+          "partial": 144,
+          "all_masked": 0,
+          "right_padded": 144,
+          "projected_values": 37748736
+        },
+        "max_error": {
+          "sum_abs": 2.2281892597675323e-07,
+          "shaw_scaled": 1.9721811583511976e-06,
+          "probability_abs": 2.1515891461265646e-06,
+          "value_scaled": 5.0785106127275315e-06,
+          "matmul_scaled": 8.25521337122572e-07,
+          "project_scaled": 1.0948358739109835e-05,
+          "raw_weighted_scaled": 3.5780833542538813e-06,
+          "raw_projected_scaled": 1.075436443084127e-05
+        },
+        "different_windows": {
+          "original_p_vs_stock": 48,
+          "original_v_vs_stock": 48,
+          "maps_p_vs_stock": 0,
+          "maps_v_vs_stock": 48,
+          "values_p_vs_stock": 48,
+          "values_v_vs_stock": 0,
+          "both_p_vs_stock": 0,
+          "both_v_vs_stock": 0,
+          "local_p_vs_stock": 48,
+          "local_v_vs_stock": 48
+        }
+      },
+      "memory": {
+        "rss": 3228876800,
+        "driver": 7633076224,
+        "active": 3428825088,
+        "samples": 2015,
+        "midpoint_samples": 0
+      },
+      "probe": "a82a1d6cc0edc9f9c0dcb2ebad382ed45f278c6b320cd64552c8090ba9f2eaa6",
+      "python_searches": 455,
+      "control_lattices": 182
+    },
+    "scope": "Open development only. Multi-trajectory diagnostic, not deployable. Bounds use labels only to evaluate full outputs."
+  },
+  "verification": {
+    "stages": {
+      "plan": "9e211e24bfe86cc2b75e92e7511e1647e9979187105e8eab53735d2025d8f8da",
+      "probe": "a82a1d6cc0edc9f9c0dcb2ebad382ed45f278c6b320cd64552c8090ba9f2eaa6",
+      "forward": "633db03d3d492c6326fc02c714fb49c6a9fcbdb9e8b4a8f57177750bfaca7be5",
+      "decode": "7d33c7a66e5107a43c06b0a04ae00c10b736fba5e7d87c0106549eccc3c80dc2",
+      "prescore": "5169331b3f8fa9eec03b2caa4f313719187809f45fdf76da9a50dd1590d70bdf",
+      "report": "dd64cfadb2587122de219f07aef4b4db6fac695460252da6a785bdf126e51339"
+    },
+    "scores": {
+      "reference_words": 11072,
+      "fold_speakers": [
+        9,
+        9,
+        8
+      ],
+      "fold_rows": [
+        37,
+        31,
+        23
+      ],
+      "fold_values": [
+        190,
+        144,
+        106
+      ],
+      "requirements": {
+        "primary": false,
+        "held": false,
+        "primary_beats_values": true,
+        "held_beats_values": true
+      },
+      "teacher_screen_passed": false
+    },
+    "checks": "Raw F32 tensors, F64 witnesses and heads, original parity, all Python paths, folds, speaker intervals and inverse DP."
+  },
+  "probe": {
+    "plan": "9e211e24bfe86cc2b75e92e7511e1647e9979187105e8eab53735d2025d8f8da",
+    "calls": {
+      "stock_exact": 8,
+      "stock": 8,
+      "local_donor": 8,
+      "original_exact": 8,
+      "original": 8,
+      "maps": 8,
+      "values": 8,
+      "both": 8,
+      "local": 8
+    },
+    "untouched_exact": true,
+    "proof": {
+      "witness_digest": "4550f430645d8296724c391fe064dac29bce99b2ff34726dc87c530b6bf8060f",
+      "files": 8,
+      "layers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "counts": {
+        "windows": 192,
+        "head_queries": 4608,
+        "full": 48,
+        "partial": 96,
+        "all_masked": 48,
+        "right_padded": 96,
+        "projected_values": 25165824
+      },
+      "max_error": {
+        "sum_abs": 2.150190994143486e-07,
+        "shaw_scaled": 3.2711821303263714e-06,
+        "probability_abs": 2.137887088471402e-06,
+        "value_scaled": 3.1011631735123188e-06,
+        "matmul_scaled": 5.484991641594777e-07,
+        "project_scaled": 3.6698679381085085e-06,
+        "raw_weighted_scaled": 1.7777812706960146e-06,
+        "raw_projected_scaled": 5.234272254189912e-06
+      },
+      "different_windows": {
+        "original_p_vs_stock": 24,
+        "original_v_vs_stock": 24,
+        "maps_p_vs_stock": 0,
+        "maps_v_vs_stock": 24,
+        "values_p_vs_stock": 24,
+        "values_v_vs_stock": 0,
+        "both_p_vs_stock": 0,
+        "both_v_vs_stock": 0,
+        "local_p_vs_stock": 24,
+        "local_v_vs_stock": 24
+      }
+    }
+  },
+  "verification_sha256": "5ba0d7bba226d5d1b45bc1d6c2824457dfa2747fa216a666a0ba197a292c6922",
+  "archive_sha256": "fcd7ab3d473986f6c47b0588f6a4b153a4c3622d87ffddd3878e54b19e9454dc",
+  "earlier": "57a47b1f90653f411585012b431750551f52764fa06feaca0043a58a650659df",
+  "decision": "Do not supply the specialist with attention probabilities or value vectors from the unadapted trajectory. Substituting attention probabilities gained nine development values, lost 24, and increased word errors by 51. Computing those probabilities with stock weights on the specialist stream lost one net value. No confirmation, single-trajectory claim, new data or training."
+}
