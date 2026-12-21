@@ -4200,3 +4200,15 @@ Each audiovisual record listed CC BY 4.0 at the TIB AV-Portal.
 The [recording archive](https://media.ccc.de/about.html) specifies
 that the licence in each file applies. No recording was acquired
 for this text review.
+
+## AgentBench W11: repetitions in one recording — 2026-12-21
+
+**A second occurrence did not improve recognition overall.** The
+[repetition study](../benchmarks/results/20261221-agentbench-w11-local-echo.json)
+compared uncertain sounds to confident readings at least 13 frames
+away in the same recording. It kept no information for later requests.
+
+The fixed rule gained one developer value and lost one. Selection on
+other speakers recovered 392 of 440 values. General macro U-WER with
+language scores increased from 5.3547% to 5.3759%. Six new multiword
+deletion spans remained.
