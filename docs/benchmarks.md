@@ -6293,3 +6293,25 @@ No recordings were requested.
   “no voice” scores. All 2,500 prompts were distinct even without
   spaces and punctuation. This includes 420 readings initially
   excluded because the sentence and word annotations differed.
+
+## AgentBench W11: attention to likely blanks — 2026-12-21
+
+**Reducing attention to likely blanks recovered no additional
+developer values.** The [comparison](../benchmarks/results/20261221-agentbench-w11-blank-attention.json)
+kept every speech frame. It used the blank probability halfway
+through recognition to adjust attention in the last eight layers.
+
+| Attention adjustment | Developer word edits | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| None | 348 | 393 | 5.3643% | 6 |
+| Less attention to likely blanks | 350 | 393 | 5.3823% | 6 |
+| More attention to likely blanks | 346 | 394 | 5.3474% | 6 |
+| Shift the reduction by half a window | 347 | 393 | 5.3663% | 7 |
+
+The reverse adjustment gained one value in just one speaker
+group. All three general rotations kept native recognition.
+
+One probability score exceeded the rounding limit before the
+first comparison could start. Restoring the original batch shape
+for the middle-layer probabilities and their projection reproduced
+all 2,062 original prediction files byte for byte before scoring.
