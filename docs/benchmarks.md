@@ -3272,3 +3272,26 @@ pass. No notes, session history or workspace supplied hints.
 These are machine comparisons, not verified references. The median recording
 supported 2,032 possible terms with one cue and 1,518 with two. Both settings
 introduced extra unsupported terms, as did their higher-weight controls.
+
+## AgentBench W11: learning from simultaneous microphones — 2026-12-21
+
+**Every model increased word errors on distant speech.** The
+[channel comparison](../benchmarks/results/20261221-agentbench-w11-channels.json)
+trained on 3,232 [matched AMI pairs](#w11-matched-ami-microphones) with no
+text labels or replay. It asked each model to match the headset's acoustic
+features on distant audio and leave them unchanged on headset audio.
+Recognition received one microphone at a time. The
+[shipping recognizer](asr.md#model-contract-and-vendor-rules) did not change.
+
+| Correction | Distant errors / 26,266 | Headset errors / 26,266 | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| None | 2,282 | 1,380 | 5.5373% | 0 |
+| Recording statistics before block 4 | 2,709 | 1,371 | 5.5107% | 1 |
+| Three frames before block 4 | 2,821 | 1,378 | 5.4942% | 2 |
+| Recording statistics before block 8 | 2,430 | 1,383 | 5.5910% | 1 |
+| Three frames before block 8 | 2,373 | 1,382 | 5.5775% | 2 |
+
+Both microphone columns use the same 1,768 utterances from six other
+meetings. Those meetings share participants. The general comparisons
+use matched floating-point recognition. Each paired 95% interval includes
+zero change. All four models added deletions against native stock.

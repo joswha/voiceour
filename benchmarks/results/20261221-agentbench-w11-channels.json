@@ -1,0 +1,1079 @@
+{
+  "fit": {
+    "protocol": "W11 synchronous feature restoration, not transcript adaptation. 5,000 AMI train pairs in the extended\nexclusion inventory. The individual headset and the distant microphone share participant, meeting, exact\nstart/end and sample count. Fit only on 3232 pairs in 17 meetings (32 named speakers) and measure on 1768\npairs in 6 other meetings (15 different speakers). All six belong to one connected component. No general\nreplay, no readout tuning and no transcripts as inputs. This is a new fit from stock, not an earlier W11\nstudent. Use the same frozen lower trunk on both microphones. Fit a residual on the block 4 OR 8 input by\nmean squared error toward the simultaneous headset, plus equally weighted identity loss on the headset\nitself. Compare one mean/variance-conditioned affine map per utterance with a temporal, three-tap nonlinear\nresidual per frame. Equal 128 hidden units, eight epochs, seed 20261221. Check gradient parity of the first\nthree steps against the CPU, and padding independence. Primary: the temporal block-4 setting. Screen on\nunaltered held AMI, the 9 general corpora and the existing accent check, each with stock as control. Require\nat least 5% relative reduction of distant errors without new general multiword deletions, <=0.10 pp general\nand headset regression. For a general improvement require >=0.10 pp reduction and zero new hazards. No\ncohort selection, synthetic labels, reference-derived test-time choice, benchmark-specific normalization,\nsecond microphone at inference, model change in the app, or independent qualification claim.\n",
+    "script": "9d12b24a5706bf4aab5d6491ddf0b26cf198d37b0380e2986551b0c56c91b484",
+    "near": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+    "far": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+    "exclusions": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217",
+    "seed": 20261221,
+    "batch": 32,
+    "epochs": 8,
+    "torch": "2.11.0",
+    "arms": {
+      "global4": {
+        "depth": 4,
+        "kind": "global",
+        "epochs": [
+          0.8982443634065967,
+          0.8082432267045582,
+          0.8019021143137691,
+          0.7967504968575706,
+          0.793095742247169,
+          0.7909306105897707,
+          0.7886542211160742,
+          0.7873006093072407
+        ],
+        "agreement": [
+          {
+            "loss": 0.9997617602348328,
+            "cosine": 0.9999999999999425,
+            "padded_loss_delta": 1.1920928955078125e-07,
+            "cpu_loss": 0.9997617602348328
+          },
+          {
+            "loss": 1.4453318119049072,
+            "cosine": 0.999999999999936,
+            "padded_loss_delta": 1.1920928955078125e-07,
+            "cpu_loss": 1.4453319311141968
+          },
+          {
+            "loss": 1.1205872297286987,
+            "cosine": 0.999999999999935,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 1.1205872297286987
+          }
+        ],
+        "frames": 187039,
+        "steps": 816,
+        "parameters": 526464,
+        "sha256": "f1797b749e62631b93b729c9027507ec36d195b079e500e306d36bb8299ae8af",
+        "bytes": 2106168
+      },
+      "temporal4": {
+        "depth": 4,
+        "kind": "temporal",
+        "epochs": [
+          0.9342621890139825,
+          0.7961772937851624,
+          0.7537648815034617,
+          0.7298551462388136,
+          0.7159135595892726,
+          0.7071109013746115,
+          0.7011497461930096,
+          0.697504219489907
+        ],
+        "agreement": [
+          {
+            "loss": 0.9997520446777344,
+            "cosine": 0.9999999999999597,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 0.9997520446777344
+          },
+          {
+            "loss": 1.4457886219024658,
+            "cosine": 0.9999999999999606,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 1.4457886219024658
+          },
+          {
+            "loss": 1.122100830078125,
+            "cosine": 0.9999999999999698,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 1.122100830078125
+          }
+        ],
+        "frames": 187039,
+        "steps": 816,
+        "parameters": 525440,
+        "sha256": "cc6ab2f77e682d346150b19f6ba45137f146511ab09bf8f20f74ba4884b80c09",
+        "bytes": 2102064
+      },
+      "global8": {
+        "depth": 8,
+        "kind": "global",
+        "epochs": [
+          0.09927466318621307,
+          0.09419690027376244,
+          0.09349981690948157,
+          0.09322416409585221,
+          0.09307237106871667,
+          0.09276038940912737,
+          0.09263736142795942,
+          0.09249390161233462
+        ],
+        "agreement": [
+          {
+            "loss": 0.08360114693641663,
+            "cosine": 0.999999999999915,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 0.08360113948583603
+          },
+          {
+            "loss": 0.1680470108985901,
+            "cosine": 0.9999999999998997,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 0.16804702579975128
+          },
+          {
+            "loss": 0.10633960366249084,
+            "cosine": 0.9999999999999059,
+            "padded_loss_delta": 7.450580596923828e-09,
+            "cpu_loss": 0.10633961111307144
+          }
+        ],
+        "frames": 187039,
+        "steps": 816,
+        "parameters": 526464,
+        "sha256": "d7c8e054f996071da9605cc33bcd3a05ae08cd814087b6db68a8cfdb6200baf8",
+        "bytes": 2106168
+      },
+      "temporal8": {
+        "depth": 8,
+        "kind": "temporal",
+        "epochs": [
+          0.10151650480206748,
+          0.09572637792839032,
+          0.09366743730991484,
+          0.0923923598123854,
+          0.09151160144642397,
+          0.09082030530280583,
+          0.09030726412469788,
+          0.08993386877527557
+        ],
+        "agreement": [
+          {
+            "loss": 0.08360841870307922,
+            "cosine": 0.9999999999999476,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 0.08360841870307922
+          },
+          {
+            "loss": 0.1680578738451004,
+            "cosine": 0.9999999999999434,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 0.1680578738451004
+          },
+          {
+            "loss": 0.10638727247714996,
+            "cosine": 0.9999999999999458,
+            "padded_loss_delta": 0.0,
+            "cpu_loss": 0.10638727247714996
+          }
+        ],
+        "frames": 187039,
+        "steps": 816,
+        "parameters": 525440,
+        "sha256": "41f8d4c161527c674adf93651bd6517420086e8fd60a0a9ffbdc973798e11faf",
+        "bytes": 2102064
+      }
+    }
+  },
+  "transfer": {
+    "protocol": "One stock encoder and one residual per pass. No headset, domain indicator, reference, personal terms or\nsecond recognition at runtime. Batched extraction shares only the unchanged prefix between comparisons. The\nfull vocabulary always competes. Devices, batch sizes and padding match within each comparison. Measure raw\ngreedy ASR. Compare general loss against matched floating point and deletion outcomes against native stock.\nThe six held AMI meetings share a speaker component, so episode totals are descriptive and not independent\nresampling units. No model selection or training using the measurements. Replay and check sets remain disjoint.\n",
+    "input": "56598d7f902b61aa9b0175e8f4f697ef0cda7a5479551caf3fab52b6cc35df3f",
+    "code": "04bd566a3dd105eefd35b12b319e28a96ad191f352ce116a50268cea6a862c52",
+    "predictions": {
+      "far": "5fd455d385488d3d93a4e080d4b86a322cf1690173eeb517bac74a35a6a66748",
+      "near": "dc72ad9eebce622cbeb6570dd80d1062b694b3c7d3890d2c5632c75cca9bc7d9",
+      "general": "94cc75cf126be5a400e7c47059920aa01f800594a830e2201cbeaccac254c622",
+      "accent": "8ae1a3e8688d921f6b1d2efd8bbd0c93214317cf5a5354b0e9b3fa2b38c0112a"
+    },
+    "performance": {
+      "far": {
+        "stock": {
+          "clips": 1768,
+          "errors": 2282,
+          "words": 26266,
+          "complete": 816,
+          "changed": 0,
+          "rate": 8.688037767456027,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 200,
+              "words": 4401,
+              "complete": 193,
+              "changed": 0
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 697,
+              "words": 7088,
+              "complete": 212,
+              "changed": 0
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 459,
+              "words": 5131,
+              "complete": 148,
+              "changed": 0
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 541,
+              "words": 5095,
+              "complete": 127,
+              "changed": 0
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 230,
+              "words": 2968,
+              "complete": 66,
+              "changed": 0
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 155,
+              "words": 1583,
+              "complete": 70,
+              "changed": 0
+            }
+          }
+        },
+        "global4": {
+          "clips": 1768,
+          "errors": 2709,
+          "words": 26266,
+          "complete": 752,
+          "changed": 836,
+          "rate": 10.313713546029087,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 251,
+              "words": 4401,
+              "complete": 179,
+              "changed": 88
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 794,
+              "words": 7088,
+              "complete": 206,
+              "changed": 192
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 505,
+              "words": 5131,
+              "complete": 140,
+              "changed": 178
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 692,
+              "words": 5095,
+              "complete": 103,
+              "changed": 218
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 275,
+              "words": 2968,
+              "complete": 62,
+              "changed": 94
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 192,
+              "words": 1583,
+              "complete": 62,
+              "changed": 66
+            }
+          }
+        },
+        "temporal4": {
+          "clips": 1768,
+          "errors": 2821,
+          "words": 26266,
+          "complete": 745,
+          "changed": 860,
+          "rate": 10.740120307622021,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 266,
+              "words": 4401,
+              "complete": 174,
+              "changed": 99
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 829,
+              "words": 7088,
+              "complete": 205,
+              "changed": 200
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 531,
+              "words": 5131,
+              "complete": 137,
+              "changed": 180
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 721,
+              "words": 5095,
+              "complete": 104,
+              "changed": 216
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 288,
+              "words": 2968,
+              "complete": 63,
+              "changed": 97
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 186,
+              "words": 1583,
+              "complete": 62,
+              "changed": 68
+            }
+          }
+        },
+        "global8": {
+          "clips": 1768,
+          "errors": 2430,
+          "words": 26266,
+          "complete": 816,
+          "changed": 519,
+          "rate": 9.251503845275261,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 242,
+              "words": 4401,
+              "complete": 190,
+              "changed": 52
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 747,
+              "words": 7088,
+              "complete": 213,
+              "changed": 124
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 472,
+              "words": 5131,
+              "complete": 151,
+              "changed": 112
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 548,
+              "words": 5095,
+              "complete": 127,
+              "changed": 120
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 245,
+              "words": 2968,
+              "complete": 69,
+              "changed": 66
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 176,
+              "words": 1583,
+              "complete": 66,
+              "changed": 45
+            }
+          }
+        },
+        "temporal8": {
+          "clips": 1768,
+          "errors": 2373,
+          "words": 26266,
+          "complete": 806,
+          "changed": 532,
+          "rate": 9.034493261250285,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 225,
+              "words": 4401,
+              "complete": 184,
+              "changed": 58
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 710,
+              "words": 7088,
+              "complete": 214,
+              "changed": 125
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 468,
+              "words": 5131,
+              "complete": 149,
+              "changed": 99
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 555,
+              "words": 5095,
+              "complete": 128,
+              "changed": 134
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 252,
+              "words": 2968,
+              "complete": 65,
+              "changed": 69
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 163,
+              "words": 1583,
+              "complete": 66,
+              "changed": 47
+            }
+          }
+        }
+      },
+      "near": {
+        "stock": {
+          "clips": 1768,
+          "errors": 1380,
+          "words": 26266,
+          "complete": 1020,
+          "changed": 0,
+          "rate": 5.253940455341506,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 110,
+              "words": 4401,
+              "complete": 223,
+              "changed": 0
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 423,
+              "words": 7088,
+              "complete": 267,
+              "changed": 0
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 312,
+              "words": 5131,
+              "complete": 181,
+              "changed": 0
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 290,
+              "words": 5095,
+              "complete": 172,
+              "changed": 0
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 153,
+              "words": 2968,
+              "complete": 90,
+              "changed": 0
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 92,
+              "words": 1583,
+              "complete": 87,
+              "changed": 0
+            }
+          }
+        },
+        "global4": {
+          "clips": 1768,
+          "errors": 1371,
+          "words": 26266,
+          "complete": 1022,
+          "changed": 110,
+          "rate": 5.219675626284931,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 110,
+              "words": 4401,
+              "complete": 223,
+              "changed": 13
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 425,
+              "words": 7088,
+              "complete": 267,
+              "changed": 26
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 310,
+              "words": 5131,
+              "complete": 180,
+              "changed": 21
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 281,
+              "words": 5095,
+              "complete": 174,
+              "changed": 34
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 153,
+              "words": 2968,
+              "complete": 90,
+              "changed": 12
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 92,
+              "words": 1583,
+              "complete": 88,
+              "changed": 4
+            }
+          }
+        },
+        "temporal4": {
+          "clips": 1768,
+          "errors": 1378,
+          "words": 26266,
+          "complete": 1022,
+          "changed": 122,
+          "rate": 5.246326048884489,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 111,
+              "words": 4401,
+              "complete": 223,
+              "changed": 8
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 424,
+              "words": 7088,
+              "complete": 267,
+              "changed": 25
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 316,
+              "words": 5131,
+              "complete": 181,
+              "changed": 28
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 285,
+              "words": 5095,
+              "complete": 172,
+              "changed": 44
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 150,
+              "words": 2968,
+              "complete": 92,
+              "changed": 12
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 92,
+              "words": 1583,
+              "complete": 87,
+              "changed": 5
+            }
+          }
+        },
+        "global8": {
+          "clips": 1768,
+          "errors": 1383,
+          "words": 26266,
+          "complete": 1020,
+          "changed": 93,
+          "rate": 5.265362065027031,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 113,
+              "words": 4401,
+              "complete": 221,
+              "changed": 10
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 424,
+              "words": 7088,
+              "complete": 266,
+              "changed": 23
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 313,
+              "words": 5131,
+              "complete": 180,
+              "changed": 22
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 287,
+              "words": 5095,
+              "complete": 173,
+              "changed": 21
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 151,
+              "words": 2968,
+              "complete": 92,
+              "changed": 10
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 95,
+              "words": 1583,
+              "complete": 88,
+              "changed": 7
+            }
+          }
+        },
+        "temporal8": {
+          "clips": 1768,
+          "errors": 1382,
+          "words": 26266,
+          "complete": 1021,
+          "changed": 127,
+          "rate": 5.261554861798523,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 112,
+              "words": 4401,
+              "complete": 221,
+              "changed": 13
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 420,
+              "words": 7088,
+              "complete": 270,
+              "changed": 36
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 316,
+              "words": 5131,
+              "complete": 178,
+              "changed": 27
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 285,
+              "words": 5095,
+              "complete": 175,
+              "changed": 27
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 152,
+              "words": 2968,
+              "complete": 91,
+              "changed": 11
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 97,
+              "words": 1583,
+              "complete": 86,
+              "changed": 13
+            }
+          }
+        }
+      },
+      "general": {
+        "stock": {
+          "rows": 1880,
+          "macro_points": 5.537278457251071,
+          "split_points": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "matched_change_points": 0.0,
+          "paired95_points": [
+            0.0,
+            0.0
+          ],
+          "new_deletions": 0,
+          "changed": 0
+        },
+        "global4": {
+          "rows": 1880,
+          "macro_points": 5.510678802220458,
+          "split_points": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.865353911655136,
+            "earnings22": 9.015910430170889,
+            "fleurs": 4.376657824933687,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.906130698405569
+          },
+          "matched_change_points": -0.026599655030613296,
+          "paired95_points": [
+            -0.08,
+            0.03
+          ],
+          "new_deletions": 1,
+          "changed": 136
+        },
+        "temporal4": {
+          "rows": 1880,
+          "macro_points": 5.49416674969956,
+          "split_points": {
+            "ami": 6.63924794359577,
+            "common-voice": 7.07823310271421,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.376657824933687,
+            "gigaspeech": 10.129564193168433,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8854306412664341,
+            "ls-other": 2.6127527216174182,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.906130698405569
+          },
+          "matched_change_points": -0.04311170755151066,
+          "paired95_points": [
+            -0.13,
+            0.04
+          ],
+          "new_deletions": 2,
+          "changed": 165
+        },
+        "global8": {
+          "rows": 1880,
+          "macro_points": 5.59104349927012,
+          "split_points": {
+            "ami": 6.991774383078731,
+            "common-voice": 7.291112293773284,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.435806831566548,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 5.8612171569728275
+          },
+          "matched_change_points": 0.05376504201904899,
+          "paired95_points": [
+            -0.0,
+            0.12
+          ],
+          "new_deletions": 1,
+          "changed": 90
+        },
+        "temporal8": {
+          "rows": 1880,
+          "macro_points": 5.577512876190872,
+          "split_points": {
+            "ami": 6.81551116333725,
+            "common-voice": 7.344332091538052,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 5.906130698405569
+          },
+          "matched_change_points": 0.040234418939801606,
+          "paired95_points": [
+            -0.04,
+            0.14
+          ],
+          "new_deletions": 2,
+          "changed": 122
+        }
+      },
+      "accent": {
+        "stock": {
+          "clips": 544,
+          "errors": 775,
+          "words": 5585,
+          "complete": 285,
+          "changed": 0,
+          "rate": 13.87645478961504,
+          "by_meeting": {}
+        },
+        "global4": {
+          "clips": 544,
+          "errors": 778,
+          "words": 5585,
+          "complete": 283,
+          "changed": 70,
+          "rate": 13.930170098478067,
+          "by_meeting": {}
+        },
+        "temporal4": {
+          "clips": 544,
+          "errors": 777,
+          "words": 5585,
+          "complete": 280,
+          "changed": 82,
+          "rate": 13.912264995523724,
+          "by_meeting": {}
+        },
+        "global8": {
+          "clips": 544,
+          "errors": 772,
+          "words": 5585,
+          "complete": 285,
+          "changed": 43,
+          "rate": 13.822739480752015,
+          "by_meeting": {}
+        },
+        "temporal8": {
+          "clips": 544,
+          "errors": 779,
+          "words": 5585,
+          "complete": 284,
+          "changed": 56,
+          "rate": 13.948075201432408,
+          "by_meeting": {}
+        }
+      }
+    },
+    "screen": {
+      "global4": {
+        "distant_relative_gain": -0.18711656441717794,
+        "headset_change_points": -0.0342648290565748,
+        "channel_pass": false,
+        "general_pass": false
+      },
+      "temporal4": {
+        "distant_relative_gain": -0.23619631901840488,
+        "headset_change_points": -0.00761440645701672,
+        "channel_pass": false,
+        "general_pass": false
+      },
+      "global8": {
+        "distant_relative_gain": -0.06485539000876428,
+        "headset_change_points": 0.011421609685525524,
+        "channel_pass": false,
+        "general_pass": false
+      },
+      "temporal8": {
+        "distant_relative_gain": -0.039877300613496924,
+        "headset_change_points": 0.00761440645701672,
+        "channel_pass": false,
+        "general_pass": false
+      }
+    }
+  },
+  "sources": {
+    "changes": "Headset train segments as 16 kHz mono PCM16 WAV, paired with the same distant intervals.",
+    "files": {
+      "ihm/train-00007-of-00042.parquet": {
+        "bytes": 276423625,
+        "sha256": "b319eea90f69bd4bd020f82bd5e04efd445bdf8cab10b597e954f495fa4330b4"
+      },
+      "ihm/train-00008-of-00042.parquet": {
+        "bytes": 297980876,
+        "sha256": "4f4eb6c2046c895cf33a496d961e27cb412c3b2d8db1b64aefb2e597cefeb909"
+      },
+      "ihm/train-00009-of-00042.parquet": {
+        "bytes": 290357392,
+        "sha256": "5ecdbc70cc777a54d0bbdfb50114e6d4ea2edc9701ce105d25493cbdba50e208"
+      },
+      "ihm/train-00010-of-00042.parquet": {
+        "bytes": 260955067,
+        "sha256": "8fe00d60c86fce1382e60fea0a791d7527a4f52f2e37448d995238a583045639"
+      },
+      "ihm/train-00011-of-00042.parquet": {
+        "bytes": 278663562,
+        "sha256": "22842bd56592f0b0cdb23bc952467833edba8aa3e0a0e93bee040c5496789c85"
+      },
+      "ihm/train-00018-of-00042.parquet": {
+        "bytes": 289795488,
+        "sha256": "1c8c4df320679367cd6663b419fa6e99c44014a11129e040ef98f75283e4dcde"
+      },
+      "ihm/train-00019-of-00042.parquet": {
+        "bytes": 412302211,
+        "sha256": "2588efb8e28b732f944ee44346462bd4bcf6169721218ab601a56e7e4e39002f"
+      },
+      "ihm/train-00020-of-00042.parquet": {
+        "bytes": 387168759,
+        "sha256": "4e5ffdb78754cca3a4c2fdefac4c7600ab2d6ea68398c4ab8ddf93b444d1ceee"
+      },
+      "ihm/train-00023-of-00042.parquet": {
+        "bytes": 366511837,
+        "sha256": "02abbce7ddc7b068c75781f034d08ad86d4eb37e19cd6108b770c0cbbc38545c"
+      },
+      "ihm/train-00024-of-00042.parquet": {
+        "bytes": 371817397,
+        "sha256": "3e838a89ad81ca4e1ca96a5543a863cb30927b81bdad6826d973ba4a9f537e96"
+      },
+      "ihm/train-00025-of-00042.parquet": {
+        "bytes": 408293955,
+        "sha256": "2a9ff050e8c6e658f2e3a9bbc1fe83ad395da6f17434848a7d9e905bf5b1a369"
+      },
+      "ihm/train-00032-of-00042.parquet": {
+        "bytes": 216359904,
+        "sha256": "dd5efff1971a4482597ef5ccf7341d59b5184c0da4523530dde6ed3b75ef9c8f"
+      },
+      "ihm/train-00033-of-00042.parquet": {
+        "bytes": 217291335,
+        "sha256": "ec267d785fb2c727cd51539afae53fb294cbdd4f6209d947bcfa7cf87699d797"
+      },
+      "ihm/train-00034-of-00042.parquet": {
+        "bytes": 285052279,
+        "sha256": "023f04cf5c45b4f1351e412990fd977710e6049fa001086b882ac080aace6339"
+      },
+      "ihm/train-00035-of-00042.parquet": {
+        "bytes": 236553799,
+        "sha256": "014ba41a799796fa0264b636b1c1766228c83adbe092ddb18f91ab4ba598a6a8"
+      },
+      "ihm/train-00036-of-00042.parquet": {
+        "bytes": 262684304,
+        "sha256": "05541c67ca6485cfb1ceb66d5bab6e3e71fe2972760e29a3a4cdf056ddb740a9"
+      },
+      "ihm/train-00037-of-00042.parquet": {
+        "bytes": 248105306,
+        "sha256": "87690f800f3f3fbd753ee5952578dea3818ada0bba2807190c1638c180da752f"
+      }
+    },
+    "licence": {
+      "attribution": "AMI Meeting Corpus, Carletta et al., 2005, https://groups.inf.ed.ac.uk/ami/corpus/, from https://huggingface.co/datasets/edinburghcstr/ami and https://huggingface.co/datasets/diarizers-community/ami under CC BY 4.0. Changes: train segments selected and rewritten as 16-bit PCM WAV, and stretches of the Mix-Headset and Array1-01 meeting recordings cut between silences, with the segments' transcripts joined in order of their start.",
+      "licence": "CC-BY-4.0",
+      "sources": [
+        "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab",
+        "diarizers-community/ami@8cdaae2eaf968f3b000b6eb1204ab9b8db006ed0"
+      ],
+      "text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "revision": "46f28f2503e2ec48f8867a84eef356c70476beab"
+  },
+  "source_sha256": "20ca993e3ad9633511907988d47c7e66e5f61a3de6cae09c5a14156e993101a5",
+  "supply": {
+    "components": {
+      "2db2d62d7e1133c42cf32b180dd6e43dae12d6cae46b598351afab91efb93002": {
+        "meetings": 6,
+        "rows": 1768
+      },
+      "42d73332d51d2a0f35566e4539e7418ac2b3588e16c4159ace42c95a866d62df": {
+        "meetings": 1,
+        "rows": 147
+      },
+      "47254108d85446bac56bcc04f9f6a040f4a717a0a3af5eef7690bdad29646162": {
+        "meetings": 2,
+        "rows": 419
+      },
+      "52f54e101af701b5636c47aec170c26909389a12732dcdd1846c8b30e5db4f79": {
+        "meetings": 4,
+        "rows": 602
+      },
+      "63c96371a158638ed18f7cac6432968ea200e0891db8a2726342f82810f2aefc": {
+        "meetings": 1,
+        "rows": 283
+      },
+      "6947bb6214043b287fe7f0023e964d9945bf9a375c3990b6fe66d09c15b3cdf4": {
+        "meetings": 1,
+        "rows": 184
+      },
+      "75b63c67997ecfbd463a06f5fade8a7721655872c77a3ed666ecf521e4c0011e": {
+        "meetings": 3,
+        "rows": 656
+      },
+      "97b5bbe1ceef94149926a14a6702b5a5652139404e661d3a2224aa3a76eb45c5": {
+        "meetings": 2,
+        "rows": 321
+      },
+      "b41287be90cf81f3b797090cc6c591929d621fb455fdf698ec68fc03c07947ee": {
+        "meetings": 3,
+        "rows": 620
+      }
+    },
+    "counts": {
+      "headset_rows": 43916,
+      "paired": 5000
+    },
+    "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+    "plan": "5382028ba206c8e05ba30e0e664733190a8ca8e8d706fc6a0ac689d20c98904b",
+    "roles": {
+      "all": {
+        "meetings": 23,
+        "rows": 5000,
+        "seconds": 24456.499375,
+        "speakers": 47
+      },
+      "check": {
+        "meetings": 6,
+        "rows": 1768,
+        "seconds": 9412.0696875,
+        "speakers": 15
+      },
+      "learn": {
+        "meetings": 17,
+        "rows": 3232,
+        "seconds": 15044.4296875,
+        "speakers": 32
+      }
+    },
+    "script": "a9f687abc6604da69c6c19afe67655b0d5c94e211132c59c0b53e02fa007bf50",
+    "shards": {
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00007-of-00042.parquet": 237,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00008-of-00042.parquet": 648,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00009-of-00042.parquet": 0,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00010-of-00042.parquet": 321,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00011-of-00042.parquet": 0,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00018-of-00042.parquet": 457,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00019-of-00042.parquet": 715,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00020-of-00042.parquet": 0,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00023-of-00042.parquet": 602,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00024-of-00042.parquet": 178,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00025-of-00042.parquet": 0,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00032-of-00042.parquet": 121,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00033-of-00042.parquet": 481,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00034-of-00042.parquet": 201,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00035-of-00042.parquet": 103,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00036-of-00042.parquet": 584,
+      "edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab:ihm/train-00037-of-00042.parquet": 352
+    }
+  },
+  "selection": "W11 training-only real channel pairs. Existing AMI single distant microphone (SDM) expansion clips\nare the only anchors. Take the exact same train interval on its own individual headset (IHM). Require\nsame recording, speaker, transcript, centisecond boundaries, duration and different PCM; reject all prior\nwaveforms and mismatched or ambiguous pairs. Only read provider train shards. Use the approximate shard\nrank of each SDM shard midpoint, plus one IHM neighbour on each side, fixed before examining pairs. Never\nfill missing pairs with substitutes. Group checks by complete connected components of speakers and meetings.\nCompare the fixed Granite teacher across the two microphones, including the independent TDT support on SDM.\nOnly pursue channel-aware learning if IHM reduces the SDM reference edit rate by >=20% relative on at least\n1500 pairs spanning at least 8 meetings, and if a speaker and meeting disjoint check is possible. This is\ntraining supply, never general test data. No UI, playback, timed performance claims or held test scoring.\n",
+  "training_eligibility": {
+    "dev_and_test_id_matches": 0,
+    "dev_and_test_wav_matches": 0,
+    "held_rows": 3546,
+    "old_replay_check_speaker_overlap": 14,
+    "old_replay_check_meetings_overlap": 5,
+    "replay_used": false
+  },
+  "method": "One input branch per arm, no transcription loss or replay. At the selected depth an identity shortcut adds a residual. Global: concatenate the utterance mean and channelwise standard deviation, linear to 128, SiLU, linear to per-channel gain on centered frames and additive bias. Temporal: concatenate previous/current/next frame, linear to 128, SiLU, linear to residual. Feed unchanged trunk above, including the original projection. Target headset features at the same time, with equal penalty for changing those features on the headset input. AdamW, 0.0006 peak, 8% warmup and linear decay, 0.01 weight decay and unit norm clipping. Compare all arms on identical padded MPS batches. One connected component in the channel check; no claim of independent trial or clean training references.",
+  "decision": "Reject all four. Better fit to the training features did not transfer to ASR on another microphone. Every adapter increased distant microphone word errors and produced one or two new multiword deletion spans in general speech. The mean general change interval includes no difference for each arm."
+}
