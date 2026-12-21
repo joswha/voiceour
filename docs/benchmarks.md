@@ -5740,3 +5740,24 @@ On general speech the mean gave 5.3597% against 5.3643% for the
 original beam. Both had six new deletion spans. All 2,062 original
 prediction files matched, and the accelerated search matched
 the Python decoder on all 2,067 token comparisons.
+
+## AgentBench W11: separating label choice from word starts — 2026-12-21
+
+**Most of the gain against training transcripts came from changing
+the probability of groups, not from choosing a better label
+within a group.** The [comparison](../benchmarks/results/20261221-agentbench-w11-group-mass.json)
+separated blanks, muted labels, word starts and continuations.
+It used the same correction learned from 1,950 recordings.
+
+| What changed | Provider disagreements | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Nothing | 4,509 | 5.3643% | 6 |
+| Only the label within each group | 4,528 | 5.4560% | 8 |
+| Only group probabilities | 4,343 | 5.6579% | 17 |
+| Both | 4,323 | 5.6425% | 17 |
+
+Neither component improved general recognition. The research
+host reused the saved features and ran the beam beside the
+predictions. It sent 2.20 MB of distinct readings and indices
+instead of the 341.05 MB of frame scores. All 29,898 original
+control readings matched.
