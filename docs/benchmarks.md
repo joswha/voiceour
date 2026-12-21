@@ -7474,3 +7474,27 @@ allowed 218 changes. With the seven-nat limit, even choosing
 between the 259 replacements and native with the answers gave
 5.05829%. This bound applies only to those choices. Every row
 still needed nine recognizers to propose the target.
+
+## AgentBench W11: separating Whisper adaptation from symbol suppression — 2026-12-21
+
+**The adapted release saved 593 natural word edits against the
+original with both decoders open, but made 71 more than Granite.**
+The [matched comparison](../benchmarks/results/20261221-agentbench-w11-whisper-suppression.json)
+kept each release's [own vocabulary](#agentbench-w11-vocabulary-changes-in-thewhisper--2026-12-21).
+It changed only the availability of the same 82 ordinary symbols
+within that release. Both retained the first-step exclusions.
+
+| Greedy English decoder | Natural edits | General macro U-WER | New spans against native | Marker changes |
+|---|---:|---:|---:|---:|
+| Native Granite | 1,718 | 5.5538% | 0 | 0 |
+| OpenAI, symbols blocked | 2,377 | 8.0794% | 117 | 71 |
+| OpenAI, symbols available | 2,382 | 8.0923% | 117 | 72 |
+| TheStage AI, symbols blocked | 1,780 | 5.8481% | 24 | 84 |
+| TheStage AI, symbols available | 1,789 | 5.8733% | 26 | 85 |
+
+Allowing the symbols changed 48 original readings and 45 adapted
+readings. It increased edits in both. The uncached check matched
+all 162,627 token decisions. All 1,880 original blocked readings
+matched the earlier run exactly. The public checkpoint with
+symbols available failed the accuracy and safety requirements.
+This comparison does not establish independent training data.

@@ -1,0 +1,1103 @@
+{
+  "plan": {
+    "audio": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+    "features": "eaa158f3b0c1526e10d8d6d353d98e44a0919cfd3b539acc1ff6a0dc7260b1f1",
+    "method": "W11 separate diagnostic, no training or production use. Keep the failed full-vocabulary match.\nUse two distinct tokenizer/model pairs throughout; within each compare the same 82 named ordinary\nsymbols switched off vs selectable. Original and adapted weights and tokenizers are NEVER mixed.\nApply the fixed 4-clip greedy English full-window protocol in the earlier two-readers run. Verify\nall common input features, language, reserved and suppression labels. Check all output IDs with a\nsecond tokenizer and every next decision with uncached decoding. One GPU job at a time; original and\nadapted networks in separate processes. Require the exact 1880 raw originals and all 39766 original\nchosen IDs in the original blocked control. Do not select by earlier outcomes. No reference, previous\nscores, speaker information, private material or scoring marker or evaluation normalization at inference.\nNo SDK, repeat heuristic, timestamp, rescue pass, external hint, example, other speech or prompt.\n\nTest the two within-model differences and between-pair differences at fixed policy under a paired\n4000-draw seed-20261218 source/cluster bootstrap. Use 1800 natural rows in nine equal strata and\ncheck every new reference span against shipping Granite on all 1880 rows including the 80 synthetic.\nReport nested spans in both directions within pairs and all protected marker changes. An emitted\nchanged-vocabulary ID means different lexical support; its occurrence cannot assign causality to\nthat change or to a training sample. Keep missing EOS outputs in measurements; do not strip words.\nThe preregistered primary is tuned-open: macro <=4.90 with >=.10 point gain vs native, zero deleted\nspans added vs native, protected marker sequence unchanged and zero failed emissions. No substitution\nof a control and no held claim, candidate, new general sample or scaling from this diagnostic.\n",
+    "modes": [
+      "blocked",
+      "open"
+    ],
+    "order": "313d7d026854db5bdc98350db977e9ed42cd1e3fa50de9afbe8fb4c5dc214a7c",
+    "prior": {
+      "tools/double_recognize.py": "0d8b9abca52222ec55c87fcacdc000365ef26ef6e3532d843ad0afb908dc82e3",
+      "tools/double_vote.py": "dca345861f0f9c55e9c7e5ecb6641ef81a6e00e4954cae85724e5deb51ab2094",
+      "tools/soundproof_source.py": "563ccedb1cabc3d7569a26df3cadffc8da2d4ec72e4d2f5fe0dc719e9992c349",
+      "tools/spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3",
+      "tools/tunedturbo_source.py": "34abe01318d79e8d335a63476227aadee740bdea5406d72ca148ebdcc2549d02",
+      "tools/tunedturbo_tokens.py": "6bef76d44848c9510668724bad7868c4b6f9e068d3ca6393f499b64b6e3b89b7",
+      "tuned-turbo/metadata.json": "c0f217ccfe8b16af81cbd308a6c2edaefe061b64ea8566b8f026a05b840bddd4",
+      "two-readers/whisper.json": "fab2f33a214046aba6cdb6570280bd4af7c32cf0c1c3bd93dba30fb43a0934ac",
+      "two-readers/whisper.jsonl": "04719790c2cec4c7ec5ff5364a9816d31b8f2dcaf988efd11b1294cceced051f",
+      "voice-proof/receipt.json": "674a45a1200fa2760f8c8c8a5b3686297a51c032445810952ef10766b11e3114"
+    },
+    "release": "122b4fdfcec5cdf7c81fbe965451e7adf2ca6e53ce43d0fc04f30bcb4ab9d826",
+    "roles": [
+      "original",
+      "tuned"
+    ],
+    "scripts": {
+      "tunedturbo.sh": "e09f340c1b91a540e0b029179629b06bfd162056f0af83e0f809d315ba1c6b89",
+      "tunedturbo_gpu.py": "4406c8cbb51e84209dbb1e74abe3cd81a2532ce6396faa745d2378085e142558",
+      "tunedturbo_plan.py": "c1158da475ec457f079757c6c5fdff8771c2ad375f5fd9f191802fa6ff84161f",
+      "tunedturbo_score.py": "47038c0e32e77ee9b542245812625a8febc9fd49d8065da9a2ca6b04d08343ff"
+    },
+    "tokens": "43db1661e3f6ad59c00f56d2e93da935ccdd845ee5fca4c82eef285bc36c7520"
+  },
+  "original": {
+    "counts": {
+      "batches": 470,
+      "rows": 1880,
+      "samples": 204218429,
+      "single_features": 32
+    },
+    "features": "eaa158f3b0c1526e10d8d6d353d98e44a0919cfd3b539acc1ff6a0dc7260b1f1",
+    "gpu_peak": 3619878400,
+    "method": "Use the previously verified decoder and its uncached score verifier unchanged. Call it twice on\nthe identical acoustic state. Only the subsequent ordinary-token suppression tensor differs within a\npair; each model keeps its own original tokenizer. Release outputs are text, not token transfers.\n",
+    "metrics": {
+      "blocked": {
+        "affected_tokens": 0,
+        "empty": 0,
+        "eos": 1880,
+        "failed": 0,
+        "labels": 39766,
+        "next_checked": 39766,
+        "next_different": 0,
+        "next_worst_regret": 0
+      },
+      "open": {
+        "affected_tokens": 59,
+        "empty": 0,
+        "eos": 1880,
+        "failed": 0,
+        "labels": 39825,
+        "next_checked": 39825,
+        "next_different": 0,
+        "next_worst_regret": 0
+      }
+    },
+    "output": "4968d4449c3b0ef11c397ff17e796ae354d6d6887b919a614bdfcb81ec302227",
+    "plan": "3267630461fa4867460658e13fc7e17df6169de78efcdd506c67233857f89fab",
+    "role": "original",
+    "script": "4406c8cbb51e84209dbb1e74abe3cd81a2532ce6396faa745d2378085e142558",
+    "weights": {
+      "parameters": 808878080,
+      "tensors": 587
+    }
+  },
+  "tuned": {
+    "counts": {
+      "batches": 470,
+      "rows": 1880,
+      "samples": 204218429,
+      "single_features": 32
+    },
+    "features": "eaa158f3b0c1526e10d8d6d353d98e44a0919cfd3b539acc1ff6a0dc7260b1f1",
+    "gpu_peak": 3619878400,
+    "method": "Use the previously verified decoder and its uncached score verifier unchanged. Call it twice on\nthe identical acoustic state. Only the subsequent ordinary-token suppression tensor differs within a\npair; each model keeps its own original tokenizer. Release outputs are text, not token transfers.\n",
+    "metrics": {
+      "blocked": {
+        "affected_tokens": 0,
+        "empty": 0,
+        "eos": 1880,
+        "failed": 0,
+        "labels": 41496,
+        "next_checked": 41496,
+        "next_different": 0,
+        "next_worst_regret": 0
+      },
+      "open": {
+        "affected_tokens": 52,
+        "empty": 0,
+        "eos": 1880,
+        "failed": 0,
+        "labels": 41540,
+        "next_checked": 41540,
+        "next_different": 0,
+        "next_worst_regret": 0
+      }
+    },
+    "output": "735e428238c1c33bda46e238113aa23267bfbaf0aa37bcd0571eed4c007241eb",
+    "plan": "3267630461fa4867460658e13fc7e17df6169de78efcdd506c67233857f89fab",
+    "role": "tuned",
+    "script": "4406c8cbb51e84209dbb1e74abe3cd81a2532ce6396faa745d2378085e142558",
+    "weights": {
+      "parameters": 808878080,
+      "tensors": 587
+    }
+  },
+  "report": {
+    "advance": false,
+    "audit": {
+      "original": {
+        "per_policy": {
+          "blocked": {
+            "affected_rows": 0,
+            "affected_tokens": 0,
+            "empty": 0,
+            "eos": 1880,
+            "failed": 0,
+            "labels": 39766,
+            "specific_rows": 1,
+            "specific_tokens": 2
+          },
+          "open": {
+            "affected_rows": 48,
+            "affected_tokens": 59,
+            "empty": 0,
+            "eos": 1880,
+            "failed": 0,
+            "labels": 39825,
+            "specific_rows": 1,
+            "specific_tokens": 2
+          }
+        },
+        "report": "1f4b9729063e8776192858475155c07ab9df64b922af82c512749e030519181c",
+        "within": {
+          "changed_raw": 48,
+          "changed_tokens": 48,
+          "first_blocked": 48
+        }
+      },
+      "tuned": {
+        "per_policy": {
+          "blocked": {
+            "affected_rows": 0,
+            "affected_tokens": 0,
+            "empty": 0,
+            "eos": 1880,
+            "failed": 0,
+            "labels": 41496,
+            "specific_rows": 0,
+            "specific_tokens": 0
+          },
+          "open": {
+            "affected_rows": 45,
+            "affected_tokens": 52,
+            "empty": 0,
+            "eos": 1880,
+            "failed": 0,
+            "labels": 41540,
+            "specific_rows": 0,
+            "specific_tokens": 0
+          }
+        },
+        "report": "6fd9dde811eef22f8b76468b608a58dbe3ca592b8fe59f1b78eb6e982a1e999b",
+        "within": {
+          "changed_raw": 45,
+          "changed_tokens": 45,
+          "first_blocked": 45
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "alternative": "original-blocked",
+        "changed": 1880,
+        "control": "native",
+        "delta": 2.525597460656841,
+        "lost": 941,
+        "markers": 71,
+        "new_spans": 117,
+        "paired95": [
+          2.01,
+          3.05
+        ],
+        "removed_spans": 14,
+        "saved": 282,
+        "sources": {
+          "ami": {
+            "added": 43,
+            "changed": 200,
+            "markers": 8,
+            "removed": 2
+          },
+          "common-voice": {
+            "added": 3,
+            "changed": 200,
+            "markers": 5,
+            "removed": 2
+          },
+          "earnings22": {
+            "added": 38,
+            "changed": 200,
+            "markers": 5,
+            "removed": 3
+          },
+          "fleurs": {
+            "added": 1,
+            "changed": 200,
+            "markers": 22,
+            "removed": 1
+          },
+          "gigaspeech": {
+            "added": 12,
+            "changed": 200,
+            "markers": 5,
+            "removed": 4
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 80,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 200,
+            "markers": 3,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 2,
+            "changed": 200,
+            "markers": 7,
+            "removed": 0
+          },
+          "spgispeech": {
+            "added": 4,
+            "changed": 200,
+            "markers": 1,
+            "removed": 1
+          },
+          "voxpopuli": {
+            "added": 14,
+            "changed": 200,
+            "markers": 15,
+            "removed": 1
+          }
+        }
+      },
+      {
+        "alternative": "original-open",
+        "changed": 1880,
+        "control": "native",
+        "delta": 2.5385233313870246,
+        "lost": 943,
+        "markers": 72,
+        "new_spans": 117,
+        "paired95": [
+          2.03,
+          3.06
+        ],
+        "removed_spans": 15,
+        "saved": 279,
+        "sources": {
+          "ami": {
+            "added": 43,
+            "changed": 200,
+            "markers": 8,
+            "removed": 2
+          },
+          "common-voice": {
+            "added": 3,
+            "changed": 200,
+            "markers": 5,
+            "removed": 2
+          },
+          "earnings22": {
+            "added": 38,
+            "changed": 200,
+            "markers": 5,
+            "removed": 3
+          },
+          "fleurs": {
+            "added": 1,
+            "changed": 200,
+            "markers": 22,
+            "removed": 1
+          },
+          "gigaspeech": {
+            "added": 12,
+            "changed": 200,
+            "markers": 6,
+            "removed": 5
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 80,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 200,
+            "markers": 3,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 2,
+            "changed": 200,
+            "markers": 7,
+            "removed": 0
+          },
+          "spgispeech": {
+            "added": 4,
+            "changed": 200,
+            "markers": 1,
+            "removed": 1
+          },
+          "voxpopuli": {
+            "added": 14,
+            "changed": 200,
+            "markers": 15,
+            "removed": 1
+          }
+        }
+      },
+      {
+        "alternative": "tuned-blocked",
+        "changed": 1213,
+        "control": "native",
+        "delta": 0.2943604906509133,
+        "lost": 428,
+        "markers": 84,
+        "new_spans": 24,
+        "paired95": [
+          0.02,
+          0.59
+        ],
+        "removed_spans": 30,
+        "saved": 366,
+        "sources": {
+          "ami": {
+            "added": 5,
+            "changed": 101,
+            "markers": 5,
+            "removed": 1
+          },
+          "common-voice": {
+            "added": 1,
+            "changed": 87,
+            "markers": 3,
+            "removed": 2
+          },
+          "earnings22": {
+            "added": 8,
+            "changed": 145,
+            "markers": 6,
+            "removed": 4
+          },
+          "fleurs": {
+            "added": 1,
+            "changed": 146,
+            "markers": 25,
+            "removed": 1
+          },
+          "gigaspeech": {
+            "added": 2,
+            "changed": 124,
+            "markers": 8,
+            "removed": 19
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 31,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 140,
+            "markers": 4,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 1,
+            "changed": 130,
+            "markers": 8,
+            "removed": 0
+          },
+          "spgispeech": {
+            "added": 0,
+            "changed": 157,
+            "markers": 15,
+            "removed": 1
+          },
+          "voxpopuli": {
+            "added": 6,
+            "changed": 152,
+            "markers": 10,
+            "removed": 2
+          }
+        }
+      },
+      {
+        "alternative": "tuned-open",
+        "changed": 1218,
+        "control": "native",
+        "delta": 0.31957544702611806,
+        "lost": 437,
+        "markers": 85,
+        "new_spans": 26,
+        "paired95": [
+          0.05,
+          0.62
+        ],
+        "removed_spans": 30,
+        "saved": 366,
+        "sources": {
+          "ami": {
+            "added": 5,
+            "changed": 101,
+            "markers": 5,
+            "removed": 1
+          },
+          "common-voice": {
+            "added": 1,
+            "changed": 89,
+            "markers": 3,
+            "removed": 2
+          },
+          "earnings22": {
+            "added": 9,
+            "changed": 145,
+            "markers": 6,
+            "removed": 4
+          },
+          "fleurs": {
+            "added": 1,
+            "changed": 147,
+            "markers": 25,
+            "removed": 1
+          },
+          "gigaspeech": {
+            "added": 3,
+            "changed": 124,
+            "markers": 8,
+            "removed": 19
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 31,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 141,
+            "markers": 4,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 1,
+            "changed": 130,
+            "markers": 8,
+            "removed": 0
+          },
+          "spgispeech": {
+            "added": 0,
+            "changed": 158,
+            "markers": 16,
+            "removed": 1
+          },
+          "voxpopuli": {
+            "added": 6,
+            "changed": 152,
+            "markers": 10,
+            "removed": 2
+          }
+        }
+      },
+      {
+        "alternative": "original-open",
+        "changed": 48,
+        "control": "original-blocked",
+        "delta": 0.01292587073018412,
+        "lost": 7,
+        "markers": 1,
+        "new_spans": 0,
+        "paired95": [
+          -0.01,
+          0.04
+        ],
+        "removed_spans": 1,
+        "saved": 2,
+        "sources": {
+          "ami": {
+            "added": 0,
+            "changed": 6,
+            "markers": 0,
+            "removed": 0
+          },
+          "common-voice": {
+            "added": 0,
+            "changed": 3,
+            "markers": 0,
+            "removed": 0
+          },
+          "earnings22": {
+            "added": 0,
+            "changed": 1,
+            "markers": 0,
+            "removed": 0
+          },
+          "fleurs": {
+            "added": 0,
+            "changed": 5,
+            "markers": 0,
+            "removed": 0
+          },
+          "gigaspeech": {
+            "added": 0,
+            "changed": 15,
+            "markers": 1,
+            "removed": 1
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 0,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 10,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 0,
+            "changed": 8,
+            "markers": 0,
+            "removed": 0
+          },
+          "spgispeech": {
+            "added": 0,
+            "changed": 0,
+            "markers": 0,
+            "removed": 0
+          },
+          "voxpopuli": {
+            "added": 0,
+            "changed": 0,
+            "markers": 0,
+            "removed": 0
+          }
+        }
+      },
+      {
+        "alternative": "tuned-open",
+        "changed": 45,
+        "control": "tuned-blocked",
+        "delta": 0.025214956375204794,
+        "lost": 12,
+        "markers": 3,
+        "new_spans": 3,
+        "paired95": [
+          0.0,
+          0.05
+        ],
+        "removed_spans": 1,
+        "saved": 3,
+        "sources": {
+          "ami": {
+            "added": 0,
+            "changed": 0,
+            "markers": 0,
+            "removed": 0
+          },
+          "common-voice": {
+            "added": 0,
+            "changed": 4,
+            "markers": 0,
+            "removed": 0
+          },
+          "earnings22": {
+            "added": 2,
+            "changed": 2,
+            "markers": 1,
+            "removed": 1
+          },
+          "fleurs": {
+            "added": 0,
+            "changed": 22,
+            "markers": 1,
+            "removed": 0
+          },
+          "gigaspeech": {
+            "added": 1,
+            "changed": 4,
+            "markers": 0,
+            "removed": 0
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 0,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 1,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 0,
+            "changed": 2,
+            "markers": 0,
+            "removed": 0
+          },
+          "spgispeech": {
+            "added": 0,
+            "changed": 10,
+            "markers": 1,
+            "removed": 0
+          },
+          "voxpopuli": {
+            "added": 0,
+            "changed": 0,
+            "markers": 0,
+            "removed": 0
+          }
+        }
+      },
+      {
+        "alternative": "tuned-blocked",
+        "changed": 1880,
+        "control": "original-blocked",
+        "delta": -2.231236970005927,
+        "lost": 227,
+        "markers": 61,
+        "new_spans": 11,
+        "paired95": [
+          -2.76,
+          -1.72
+        ],
+        "removed_spans": 121,
+        "saved": 824,
+        "sources": {
+          "ami": {
+            "added": 3,
+            "changed": 200,
+            "markers": 4,
+            "removed": 42
+          },
+          "common-voice": {
+            "added": 0,
+            "changed": 200,
+            "markers": 3,
+            "removed": 2
+          },
+          "earnings22": {
+            "added": 3,
+            "changed": 200,
+            "markers": 6,
+            "removed": 34
+          },
+          "fleurs": {
+            "added": 0,
+            "changed": 200,
+            "markers": 5,
+            "removed": 0
+          },
+          "gigaspeech": {
+            "added": 2,
+            "changed": 200,
+            "markers": 8,
+            "removed": 25
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 80,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 200,
+            "markers": 3,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 0,
+            "changed": 200,
+            "markers": 8,
+            "removed": 1
+          },
+          "spgispeech": {
+            "added": 0,
+            "changed": 200,
+            "markers": 16,
+            "removed": 4
+          },
+          "voxpopuli": {
+            "added": 3,
+            "changed": 200,
+            "markers": 8,
+            "removed": 13
+          }
+        }
+      },
+      {
+        "alternative": "tuned-open",
+        "changed": 1880,
+        "control": "original-open",
+        "delta": -2.2189478843609067,
+        "lost": 232,
+        "markers": 64,
+        "new_spans": 12,
+        "paired95": [
+          -2.75,
+          -1.7
+        ],
+        "removed_spans": 121,
+        "saved": 825,
+        "sources": {
+          "ami": {
+            "added": 3,
+            "changed": 200,
+            "markers": 4,
+            "removed": 42
+          },
+          "common-voice": {
+            "added": 0,
+            "changed": 200,
+            "markers": 3,
+            "removed": 2
+          },
+          "earnings22": {
+            "added": 3,
+            "changed": 200,
+            "markers": 6,
+            "removed": 34
+          },
+          "fleurs": {
+            "added": 0,
+            "changed": 200,
+            "markers": 6,
+            "removed": 0
+          },
+          "gigaspeech": {
+            "added": 3,
+            "changed": 200,
+            "markers": 9,
+            "removed": 25
+          },
+          "jargon-tts": {
+            "added": 0,
+            "changed": 80,
+            "markers": 0,
+            "removed": 0
+          },
+          "ls-clean": {
+            "added": 0,
+            "changed": 200,
+            "markers": 3,
+            "removed": 0
+          },
+          "ls-other": {
+            "added": 0,
+            "changed": 200,
+            "markers": 8,
+            "removed": 1
+          },
+          "spgispeech": {
+            "added": 0,
+            "changed": 200,
+            "markers": 17,
+            "removed": 4
+          },
+          "voxpopuli": {
+            "added": 3,
+            "changed": 200,
+            "markers": 8,
+            "removed": 13
+          }
+        }
+      }
+    ],
+    "method": "Check every native text two ways: via its own tokenizer and a separate byte alphabet built from\nits own vocabulary. Require the exact historical base, count every failed output, and only then\nscore the four fixed columns. Positive deltas mean more errors than the left-hand control.\n",
+    "metrics": "c88b32435c626433130f92c0b61ab19f2fcef0cc3d8bc3a6e9dfb2d6b49d655b",
+    "plan": "3267630461fa4867460658e13fc7e17df6169de78efcdd506c67233857f89fab",
+    "scores": {
+      "native": {
+        "macro": 5.553774429245822,
+        "natural_errors": 1718,
+        "sources": {
+          "ami": {
+            "errors": 117,
+            "rows": 200,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 131,
+            "rows": 200,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 301,
+            "rows": 200,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 200,
+            "rows": 200,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 440,
+            "rows": 200,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 45,
+            "rows": 80,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 34,
+            "rows": 200,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 83,
+            "rows": 200,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 146,
+            "rows": 200,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 266,
+            "rows": 200,
+            "words": 4453
+          }
+        }
+      },
+      "original-blocked": {
+        "macro": 8.079371889902664,
+        "natural_errors": 2377,
+        "sources": {
+          "ami": {
+            "errors": 242,
+            "rows": 200,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 205,
+            "rows": 200,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 380,
+            "rows": 200,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 191,
+            "rows": 200,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 464,
+            "rows": 200,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 39,
+            "rows": 80,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 60,
+            "rows": 200,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 130,
+            "rows": 200,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 138,
+            "rows": 200,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 567,
+            "rows": 200,
+            "words": 4453
+          }
+        }
+      },
+      "original-open": {
+        "macro": 8.092297760632848,
+        "natural_errors": 2382,
+        "sources": {
+          "ami": {
+            "errors": 242,
+            "rows": 200,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 205,
+            "rows": 200,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 380,
+            "rows": 200,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 192,
+            "rows": 200,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 468,
+            "rows": 200,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 39,
+            "rows": 80,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 60,
+            "rows": 200,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 130,
+            "rows": 200,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 138,
+            "rows": 200,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 567,
+            "rows": 200,
+            "words": 4453
+          }
+        }
+      },
+      "tuned-blocked": {
+        "macro": 5.848134919896736,
+        "natural_errors": 1780,
+        "sources": {
+          "ami": {
+            "errors": 122,
+            "rows": 200,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 153,
+            "rows": 200,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 300,
+            "rows": 200,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 201,
+            "rows": 200,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 425,
+            "rows": 200,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 39,
+            "rows": 80,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 48,
+            "rows": 200,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 110,
+            "rows": 200,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 75,
+            "rows": 200,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 346,
+            "rows": 200,
+            "words": 4453
+          }
+        }
+      },
+      "tuned-open": {
+        "macro": 5.8733498762719405,
+        "natural_errors": 1789,
+        "sources": {
+          "ami": {
+            "errors": 122,
+            "rows": 200,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 153,
+            "rows": 200,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 304,
+            "rows": 200,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 203,
+            "rows": 200,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 426,
+            "rows": 200,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 39,
+            "rows": 80,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 48,
+            "rows": 200,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 110,
+            "rows": 200,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 77,
+            "rows": 200,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 346,
+            "rows": 200,
+            "words": 4453
+          }
+        }
+      }
+    },
+    "script": "47038c0e32e77ee9b542245812625a8febc9fd49d8065da9a2ca6b04d08343ff",
+    "tests": {
+      "accuracy": false,
+      "benefit": false,
+      "complete": true,
+      "deletions": false,
+      "markers": false
+    }
+  },
+  "digests": {
+    "plan": "3267630461fa4867460658e13fc7e17df6169de78efcdd506c67233857f89fab",
+    "original": "1f4b9729063e8776192858475155c07ab9df64b922af82c512749e030519181c",
+    "tuned": "6fd9dde811eef22f8b76468b608a58dbe3ca592b8fe59f1b78eb6e982a1e999b",
+    "report": "8f6430c45628f4cd814730824e7b9b3e814050ee60d30d9821d625f53d790a90"
+  },
+  "release": "8d29e2411552f606c50f8e50eed901e19f0a775dff1a970431dd2a90b12e51db",
+  "scope": "TheStage AI TheWhisper large-v3-turbo, public root checkpoint under CC BY 4.0, adapted from MIT OpenAI Whisper. The matched original uses its own native tokenizer. Scores use only open December audio and offline float32 Transformers. Training overlap is unresolved. No SDK, paid, compiled or network recognition. Differences at fixed decoder policy include the model and vocabulary changes, not necessarily training alone.",
+  "decision": "Reject the fixed tuned-open comparison at 5.87335% with 26 new spans and 85 changes to protected markers against native. The adapted release saves 593 natural edits against original at open policy. Dropping later suppressions adds five edits on the original and nine on the adapted release. No training, deployment, independent draw or product claim."
+}
