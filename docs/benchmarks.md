@@ -6233,3 +6233,25 @@ rule. Without any ordering or word-error limit, assigning each
 recording to the better of two shared settings could recover
 402. Both calculations need the answers. Neither is an accuracy
 result on new speakers.
+
+## AgentBench W11: allowing incorrect training labels — 2026-12-21
+
+**Fewer disagreements with training transcripts did not predict
+better recognition.** The [comparison](../benchmarks/results/20261221-agentbench-w11-redraw.json)
+allowed a 2% chance of replacing each label before merging
+repeats and removing blanks. It summed over all replacements
+during training. Recognition used no replacements.
+
+| Training on 1,950 recordings | Edits on 3,103 separate training checks | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Stock, no training | 4,509 | 5.3643% | 6 |
+| Ordinary CTC | 4,323 | 5.6425% | 17 |
+| Equal chances for nonblank labels | 4,311 | 5.7001% | 11 |
+| Frequencies from training speech | 4,274 | 5.6742% | 11 |
+| Also use frequencies from the same recording | 4,274 | 5.6861% | 9 |
+
+The last rule removed 284 disagreements on People’s Speech and
+added 49 elsewhere. On the nine natural sources, it corrected
+23 entire readings but lost 58 previously correct ones. Macro
+U-WER rose by 0.32 points, with a paired 95% interval of 0.19
+to 0.46 points. All rows used the same language model.
