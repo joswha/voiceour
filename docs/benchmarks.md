@@ -6032,3 +6032,23 @@ used fixed groups of 128 frames under the same limit and matched
 all 7,805 earlier files byte for byte. All speaker selections
 kept the original beam. All general cluster selections kept
 native recognition.
+
+## AgentBench W11: agreement on when a word was spoken — 2026-12-21
+
+**Agreement on timing did not improve word selection.** The
+[classification trial](../benchmarks/results/20261221-agentbench-w11-clock-affinity.json)
+used the [fixed word positions](#agentbench-w11-changing-a-word-without-moving-it--2026-12-21).
+It compared scoring each encoder depth independently with also
+measuring how often both depths favored the same alignment.
+
+| Evidence at full training size | Provider disagreements | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Original reading | 4,511 | 5.5538% | 0 |
+| Original margin and language scores | 4,499 | 5.5207% | 0 |
+| Also use both depths independently | 4,536 | 5.5147% | 1 |
+| Also use timing agreement | 4,536 | 5.5147% | 1 |
+
+Timing agreement changed two of the 3,103 training checks but
+none of the 1,880 general readings. Selection on other recording
+groups gave 5.5264% and one new deletion span. The timing check
+used the floating-point model in addition to the native output.
