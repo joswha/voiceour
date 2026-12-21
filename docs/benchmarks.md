@@ -4183,3 +4183,20 @@ recovered 393 but exceeded the size limit. Selection on other speakers
 gave 392 for each model, against 393 originally. On general speech,
 the checked selections gave 5.4062% and 5.4082% macro U-WER,
 respectively, without new multiword deletion spans.
+
+## AgentBench W11: volunteer captions for computing talks — 2026-12-21
+
+**Twelve talks met the text and archival licence checks.** The
+[source review](../benchmarks/results/20261221-agentbench-w11-caption-roster.json)
+matched completed [C3Subtitles](https://mirror.selfnet.de/c3subtitles/congress/)
+files to original English talks. It excluded translations, repeated
+presenter credits and presenters in the earlier conference inventory.
+The [caption rules](https://wiki.c3subtitles.de/en:styleguide) allow
+omissions, so the text cannot establish verbatim accuracy.
+
+The 12 talks had 247 documented spellings. A separate check for
+rarer words, internal capitals or numbers retained 154 spellings.
+Each audiovisual record listed CC BY 4.0 at the TIB AV-Portal.
+The [recording archive](https://media.ccc.de/about.html) specifies
+that the licence in each file applies. No recording was acquired
+for this text review.

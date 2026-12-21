@@ -1,0 +1,439 @@
+{
+  "index": {
+    "protocol": "W11 C3Subtitles public text supply screen, 30C3 through 36C3 and 37C3/38C3. Annual congress\ndirectories only, complete English SRTs with original English language first, matched to a unique\norganizer event by congress and number and the event's original-language tag. Exclude drafts,\ntranslations, session formats, multiple or ambiguous speakers, repeated names and all 116 previously\ninventoried FOSDEM presenters. The subject is software engineering, scientific and creative computing.\nRestrict to programming, open hardware, science or creative application descriptions. Skip security,\ncryptography, biological, medical and unrelated tracks and require independent topic review before any\ncaption retrieval. Names are used only as normalized programme identities, not biological or verified\nspeaker identity. Editorial captions can shorten speech. No transcript is a verbatim reference. Keep\nprior DebConf screen: >=100 distinct strong terms, >=250 distinct title-term pairs, >=8 titles with >=40\noccurrences after timing and voice exclusions; stop at any shortfall. No video or audio downloads here.\nThe congress directory publishes a CC BY 4.0 notice, not permission for any recording. Require explicit\nrecording evidence separately under media.ccc.de/about.html. Never use any content for training here.\n",
+    "script": "b5d3b862b3028ec15df043af39640baabeabb90befb1a858e629a1ac780b91f1",
+    "source": {
+      "license": "https://mirror.selfnet.de/c3subtitles/congress/LICENSE_CC-BY-4.0.txt",
+      "media": "https://media.ccc.de/about.html",
+      "workflow": "https://wiki.c3subtitles.de/en:postprocessing:contribute",
+      "style": "https://wiki.c3subtitles.de/en:styleguide",
+      "portal": "https://c3subtitles.de/"
+    },
+    "prior": "f1398a320c9cf8f90afbf59ea3cf709167bf9d3a794acd539725ad3a595c0a0c",
+    "notice": "cce5d01fa4a83b794271bd2c28cffdf99afd43c803e6ddefddae39b591ea7448",
+    "index": {
+      "2013": {
+        "api": "https://api.media.ccc.de/public/conferences/30c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2013/",
+        "listing": "5795f9e4180683907eb736217efba5e3fcd23d35880277ac2df97f8a0e72540e",
+        "program_fields": "6cfca7c406d699b47f8caa6939a883457f65d6c8bd3b6e025e399ce4e7154cfe",
+        "coverage": {
+          "events": 135,
+          "english_srt": 15,
+          "original_marker": 15,
+          "matched_original": 15,
+          "single_presenter": 9,
+          "pending_review": 1
+        }
+      },
+      "2014": {
+        "api": "https://api.media.ccc.de/public/conferences/31c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2014/",
+        "listing": "7a4fe9527d0e5520fe43c0dbd36015630aae57ccf314d9a2eea7d841376ff1a3",
+        "program_fields": "5bd3b768511d1fda7fd5bc559bfa001cf61081c9aa3180219240c1d2f757c19f",
+        "coverage": {
+          "events": 136,
+          "english_srt": 10,
+          "original_marker": 9,
+          "matched_original": 9,
+          "single_presenter": 6
+        }
+      },
+      "2015": {
+        "api": "https://api.media.ccc.de/public/conferences/32c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2015/",
+        "listing": "0a624b382d5ad3e311a30941d4bce7a8ef81f6c5bd1cfe6c14e55a0153db43fd",
+        "program_fields": "d960b003deec85ae8eb846fedc8be16a0b2050c8bd0b8b3117c776743b21dfbd",
+        "coverage": {
+          "events": 151,
+          "english_srt": 44,
+          "original_marker": 43,
+          "matched_original": 43,
+          "single_presenter": 26,
+          "pending_review": 5
+        }
+      },
+      "2016": {
+        "api": "https://api.media.ccc.de/public/conferences/33c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2016/",
+        "listing": "e76aee80f36cfe72c56e440990a3a7b0e44f21511a236923e3b4556c4b7dfa12",
+        "program_fields": "a97f81c70a5da026ffd4f1e42a5442341262081c168fb9905fed7577feb4d020",
+        "coverage": {
+          "events": 147,
+          "english_srt": 31,
+          "original_marker": 31,
+          "matched_original": 31,
+          "single_presenter": 22,
+          "pending_review": 3
+        }
+      },
+      "2017": {
+        "api": "https://api.media.ccc.de/public/conferences/34c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2017/",
+        "listing": "d4cde6a32f768b3443925f57acedb3d97dbf41233739b72dfb8ab9c3bb30dc4c",
+        "program_fields": "9b0a350e092d95cfbb25a2e885f3d6acbd1c29371275768af1a9f53f94027b01",
+        "coverage": {
+          "events": 166,
+          "english_srt": 58,
+          "original_marker": 58,
+          "matched_original": 58,
+          "single_presenter": 41,
+          "pending_review": 3
+        }
+      },
+      "2018": {
+        "api": "https://api.media.ccc.de/public/conferences/35c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2018/",
+        "listing": "e5f18805d8a362a8362777fd24a692168893d95499f37ba3d12a83186a61fac9",
+        "program_fields": "77ee6ed02fb9795d67266279ad79705d9cd46ac46806c17484c7ae07aec4b5e9",
+        "coverage": {
+          "events": 167,
+          "english_srt": 49,
+          "original_marker": 49,
+          "matched_original": 49,
+          "single_presenter": 36,
+          "pending_review": 12
+        }
+      },
+      "2019": {
+        "api": "https://api.media.ccc.de/public/conferences/36c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2019/",
+        "listing": "86fbacd084f2d6ef62dbb1746dd67398c6b0a46c3d0529548c0a03fed1d55055",
+        "program_fields": "62857d5b3728fe39340c1f16606526831683f322adbeae938fcb4f720980dde7",
+        "coverage": {
+          "events": 269,
+          "english_srt": 78,
+          "original_marker": 61,
+          "matched_original": 61,
+          "single_presenter": 43,
+          "pending_review": 7
+        }
+      },
+      "2023": {
+        "api": "https://api.media.ccc.de/public/conferences/37c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2023/",
+        "listing": "ce25ce50264bb383f34140d42b14f1c314b707a2410d8a82db0bf1997f581ba0",
+        "program_fields": "b328f5e6062f8c162f86af06cca8018f8372c6e4842ae54f26a00afbb03adf88",
+        "coverage": {
+          "events": 140,
+          "english_srt": 4,
+          "original_marker": 4,
+          "matched_original": 4,
+          "single_presenter": 2
+        }
+      },
+      "2024": {
+        "api": "https://api.media.ccc.de/public/conferences/38c3",
+        "directory": "https://mirror.selfnet.de/c3subtitles/congress/2024/",
+        "listing": "d8d85d7eac2ab4c2dad053c0fc41522fa405685b88a7261f784cd9acfc0a9ca2",
+        "program_fields": "a50407b4662c0e2fb5a41ea07b784ff07bc1a941dd0a88503c3ca71a2428d98b",
+        "coverage": {
+          "events": 222
+        }
+      }
+    },
+    "coverage": {
+      "events": 1533,
+      "english_srt": 289,
+      "original_marker": 270,
+      "matched_original": 270,
+      "single_presenter": 185,
+      "pending_review": 31,
+      "repeated": 3
+    },
+    "remaining": 28,
+    "roster": "aecd0bb5f711a27c67c2fe5a5b70b8770702b6b9a1ab8caf9613e299f526603f"
+  },
+  "timed": {
+    "protocol": "W11 second-stage C3Subtitles text screening. Review only the public completed English captions of\nsoftware engineering, computing education, scientific and artistic computing topics. Use an explicit\nsubset of session numbers reviewed in the nine-event metadata screen. No media. Use the same documented\nW1/W2 list and thresholds as the DebConf audit. Remove intros (first 90 seconds), the last 2 minutes,\nmarks for other speakers, Q&A and implausible or overlapping times. Stop at first marked audience turn\nor invitation to take questions. Require >=5 minutes retained per title. One presenter credit does not\nestablish a single voice. Never use these edited captions as word-accurate transcriptions. Even a supply\npass would require recorded licence evidence and independent voice, transcript and media checks. Preserve\nthe CC BY 4.0 subtitle notice with the original files, programme links and attribution. No subtitles,\nrecordings or speaker identifiers in the aggregate publication. Unselected titles were not inspected.\n",
+    "script": "f9fb6afdec05d07d83f0e32fa91a44e964f7366085cda593cae3652ae514a6ac",
+    "measurement": "c1f21e0dd4ea793b527bef28ee6af1a9222a2454865d1b936c1c3ae7cf1c9f4e",
+    "input": "9d23f75f6a174d8aed250b0120c6361df02cd2c114e647ce12f9eb37ebfe5827",
+    "subjects": [
+      "33c3-8083",
+      "34c3-8915",
+      "34c3-9196",
+      "34c3-9296",
+      "35c3-10022",
+      "35c3-9529",
+      "35c3-9800",
+      "35c3-9913",
+      "35c3-9923",
+      "35c3-9965",
+      "36c3-10601",
+      "36c3-10703",
+      "36c3-10896",
+      "36c3-11113",
+      "36c3-11195"
+    ],
+    "summary": {
+      "files": 15,
+      "bytes": 952589,
+      "cues": 8076,
+      "marked": 321,
+      "timing": 229,
+      "qa_stop": 12,
+      "clean_cues": 4989,
+      "clean_milliseconds": 26106256
+    },
+    "vocabulary": "afcfe57b3598aaffb08e87f7c9873c5106567a9d20dd3461c43f19e2aabff1c9",
+    "source_sha256": {
+      "33c3-8083": "21f6dee0ac81f723f57e3251007d1405bba1b8525766a61cc1b07e87829557cb",
+      "34c3-8915": "b6b27fa1b69a7cbd039440d0a17f62eb6325626111820ae93f83932ebf0b9943",
+      "34c3-9196": "e62ac9a718aef14bcc401b9a011f25c4b0323e715cd28c99c7b7d3d5e95e72ef",
+      "34c3-9296": "1d7f46c838744d10eabe53d89447d4b71fcc52493dee680287d5234579f9f119",
+      "35c3-10022": "4990491c9f42b0a591f51150deaa0b2353918f70eeaba1cb0aca21a266b01701",
+      "35c3-9529": "c69385b07e1f631737130ba8da77f875c45c8d616496ced26f97396c3b22f2db",
+      "35c3-9800": "b7d4b8869ab17cccd1b74571757071a767004f0e14225820982586b527b02610",
+      "35c3-9913": "54e1a3366e523efa5a87f0886fce358148497185adafd626ce259c072b3b0832",
+      "35c3-9923": "11c5e48a28a5e61bf230d5bb3782e906ddf6e77e372a48e6d5a99dda797aaebd",
+      "35c3-9965": "a775dbf229e6d650badfed27eed9fcc275d768a5d4aff8ff8f3dc30eef3ac97b",
+      "36c3-10601": "5cff192b12a3efeb73abdfd20e7398cb8f1bbeee8b3f0c61661b501eed87ebb4",
+      "36c3-10703": "3c0b8dc45b27d9554cb3080d4d69d3e6386efee553956625630ffdfd39010e2e",
+      "36c3-10896": "4280c13fe5f97c298a071125cf1635d2c3d7715cb73eb593900e20d20c34e56e",
+      "36c3-11113": "86b5290f36a63e196bbbe70aa41a6841d38df6c1273aabababc60c0c275ed273",
+      "36c3-11195": "9ef653e4b2b539d8dadc56ca9cc9b9648a5f77d22edbb5c489bce7a9a02cc9d3"
+    },
+    "title_sha256": "eff25945ec58409d71ef6569440fabe314e3ad1f30790062fe2b82aca094ccfe",
+    "optimistic": {
+      "documented": {
+        "title_files": 15,
+        "with_terms": 15,
+        "unique": 304,
+        "occurrences": 1870,
+        "title_words": 619,
+        "across_three_titles": 70,
+        "titles_40_occurrences": 14,
+        "largest_term_count": 240,
+        "pass": true
+      },
+      "w1": {
+        "title_files": 15,
+        "with_terms": 15,
+        "unique": 349,
+        "occurrences": 2001,
+        "title_words": 670,
+        "across_three_titles": 70,
+        "titles_40_occurrences": 15,
+        "largest_term_count": 240,
+        "pass": true
+      }
+    },
+    "filtered": {
+      "documented": {
+        "title_files": 13,
+        "with_terms": 13,
+        "unique": 249,
+        "occurrences": 1224,
+        "title_words": 446,
+        "across_three_titles": 41,
+        "titles_40_occurrences": 10,
+        "largest_term_count": 161,
+        "pass": true
+      },
+      "w1": {
+        "title_files": 13,
+        "with_terms": 13,
+        "unique": 281,
+        "occurrences": 1304,
+        "title_words": 481,
+        "across_three_titles": 41,
+        "titles_40_occurrences": 11,
+        "largest_term_count": 161,
+        "pass": true
+      }
+    },
+    "text_supply": true
+  },
+  "archive": {
+    "protocol": "W11 separate permission and specificity check. Use DataCite to match each remaining talk by title,\npublisher, format, year and unique DOI, then require an explicit CC BY 4.0 licence on the corresponding\nTIB AV-Portal audiovisual record. Require the exact CCC event title and a single English audio asset per\nchosen format in the organizer metadata. This verifies archival declarations only, never the bytes of a\nparticular recording or permission for third-party content. Apply the previous occurrence test to this\nsubset. The automatic catalogue contains common words and inflections. Separately count terms rarer than\none per 100,000 in wordfreq 3.1.1 or with an uppercase letter after the first or an embedded numeral in\nthe actual caption. Before any media follow-on require >=50 such terms, >=100 distinct title-term pairs\nand >=8 titles with >=8 occurrences, as well as the earlier unfiltered counts. No ASR, audiovisual fetch,\ntraining, personal context or release. A positive title-level match would still require embedded licence\nverification, caption review, speaker-turn controls and PCM disjointness. No inference of actual meaning\nor verbatim accuracy from string matching.\n",
+    "script": "4de9a4f2a3599bca02a3077e3913aa8548af65001170251ee26bd2d9521e9d42",
+    "counts": "c633e449eaf19209c0822dfd7bcb80ea0fa6080968d23e56897ecb4ab66327b0",
+    "metadata_url": "https://api.media.ccc.de/public/events/",
+    "registry": "https://api.datacite.org/dois?",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "common_index": "f8ecf1a4d5c7f09c3043546a8a0c3aec7a7b2b90732dd3debfb14300b66fd718",
+    "cover": {
+      "33c3-8083": {
+        "event": "b8a575f8cd85953ca71291e8e2a5e458b42a669b870d2601e2eb020294e1e4be",
+        "registration": "a5cd1fecc467c0ba53789861e614b042da18329f39f192479477cd5f208012f2",
+        "matching_doi": 0,
+        "english_releases": 2,
+        "confirmed": false
+      },
+      "34c3-8915": {
+        "event": "77ecefbcf53d1ef394e3c278e587bda65040238a568ecf812e9417e9530deb89",
+        "registration": "b0b9c04feca4ce069431ad99f30130e407950b1073e36b6ce3dc80a52e802402",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/34805",
+        "url": "https://av.tib.eu/media/34805",
+        "metadata": "4c069733e4eb0b37ab27c13b2d27a1438e77737d056745d4a6dc9e70e04af173",
+        "matches_license": true
+      },
+      "34c3-9196": {
+        "event": "3f5ef2ca0a94c1ccb87dc25d3039969f794d544a9f571cf5a973029baf0748fa",
+        "registration": "5162255fdefaa2e25874de7146aa2579eb9cd41dc1157f3527a13d25f1a82839",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/34892",
+        "url": "https://av.tib.eu/media/34892",
+        "metadata": "306a1a82965392557ba69309b10d5338529bd945f2207145e7572c17c8575804",
+        "matches_license": true
+      },
+      "35c3-10022": {
+        "event": "505d88e381d0761c014491f7e7b06b00c4e7c8501d5729179aa8a2a83cf73f17",
+        "registration": "8baa06e85f6661289ec082095064e6f10e4438427e88d05734980d2ac4f6cc54",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/39320",
+        "url": "https://av.tib.eu/media/39320",
+        "metadata": "bf163dd5338beb3a1943c757cd3efc39095529bc308119f00c2c4c1a93d36d08",
+        "matches_license": true
+      },
+      "35c3-9529": {
+        "event": "63d2fb9ccda525144e38b3a9602b33eab982c03e664bbc9fae34c20f1da738fb",
+        "registration": "5e4d149c20f869b705d2009c42f7d9461e49bf0ff84695738c62a5edd1a20ba6",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/39199",
+        "url": "https://av.tib.eu/media/39199",
+        "metadata": "0eda9a24640e62a755810b9acc980a3009ad88c827171490e8ade296b49fef86",
+        "matches_license": true
+      },
+      "35c3-9800": {
+        "event": "af31a728c202626460a105b8b454ca3dfe6e53a838bd8f32ea514163528dc6c9",
+        "registration": "1a89d28a289987e92b024f4f49a6f7d4555dc55091221537073400ec6567fdea",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/39266",
+        "url": "https://av.tib.eu/media/39266",
+        "metadata": "ecc870597de1a54b58090252d2078c40c128c8e2f1bce8f33412f6513742303f",
+        "matches_license": true
+      },
+      "35c3-9913": {
+        "event": "31680b8b197428ca8842cca4005c1f825c2aa5e6c55dce52fb442293748634fe",
+        "registration": "03bf8e0dc45ab6bbf1797af09ae3d5ff2dc10599e86c9faea499116996d74975",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/39285",
+        "url": "https://av.tib.eu/media/39285",
+        "metadata": "23a54f0dc7c5d7692a2eed569f1e361423477c8620cc7a97142c5d6cccfeae97",
+        "matches_license": true
+      },
+      "35c3-9923": {
+        "event": "002d8b44b06f371a25ed7dae6303b32322612a97443594ba998b8eafff20d7a5",
+        "registration": "ab92b6afd9a7c86001415aae958404122bc16962304a846209cf67ce3388e679",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/39288",
+        "url": "https://av.tib.eu/media/39288",
+        "metadata": "5284f189aa5bff1553064bbb11834aa4e8605d04958f61f7c7f166a3ad6867a7",
+        "matches_license": true
+      },
+      "35c3-9965": {
+        "event": "fbe4e3bae948fdc5106d06c365145f975933c05f015f68a935784abe05c23093",
+        "registration": "b5a239a816924f73cbb8dc0c89085fbb2ba5af44cd2f753d7e45fd43c72e2bac",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/39296",
+        "url": "https://av.tib.eu/media/39296",
+        "metadata": "bb04995be19a0b3c8e79a33e7efa21c0a2adde4672a13ac42fade8436b0779b6",
+        "matches_license": true
+      },
+      "36c3-10601": {
+        "event": "e2e5b69c86ca042f109d3397a73e0cd4b7a648da098660902ffff56d6367b18e",
+        "registration": "6ef52e5ef3d4c9f2c83c979415ac1787ac7ae9834d025e458bf8468a267c12e7",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/53197",
+        "url": "https://av.tib.eu/media/53197",
+        "metadata": "108e15863989791d90f907aa95932424ac291a1f6860b19b470ee201d149dbcc",
+        "matches_license": true
+      },
+      "36c3-10703": {
+        "event": "1389d8a86425aaf00ef49f5dd640454b3166055266200df948571e6060c768c2",
+        "registration": "6928d756eca28a67e1ef2562233e2b701653ff8aa72be87d94374c1d90381372",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/53177",
+        "url": "https://av.tib.eu/media/53177",
+        "metadata": "40112386feb8e8a3577fc7bd1ec2804d0ca7a0738ff9c48bbe1d020fa3a41ab1",
+        "matches_license": true
+      },
+      "36c3-11113": {
+        "event": "bc39b540c94fffe8a7dbf03b5167ad147b8584b3af39894c7708ab2fe4d9192b",
+        "registration": "220cd4cb299fd06ab89d6a16a8a30c76bbdfc662690ea3d47b5b4d1c4aa7b848",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/53096",
+        "url": "https://av.tib.eu/media/53096",
+        "metadata": "f4104e0400f0f2210c48f58cddba4448bea1de8d3608e340c61c6f68ce922c00",
+        "matches_license": true
+      },
+      "36c3-11195": {
+        "event": "9510c1a5223305f01df010efd2c561dd09f9a86cab655c39124747bf35469b99",
+        "registration": "c698a8225c69ecff3fe5290af8427c425196d97835a421890cbd38680bd8b5ef",
+        "matching_doi": 1,
+        "english_releases": 2,
+        "confirmed": true,
+        "doi": "10.5446/53085",
+        "url": "https://av.tib.eu/media/53085",
+        "metadata": "b9df46ce43d8f010b940f080d13a4d9ea4cbff86c5aba6e369b0841ae998132f",
+        "matches_license": true
+      }
+    },
+    "titles": {
+      "titles": 13,
+      "linked": 12,
+      "licensed": 12,
+      "eligible": 12
+    },
+    "broad": {
+      "title_files": 12,
+      "with_terms": 12,
+      "unique": 247,
+      "occurrences": 1204,
+      "title_words": 440,
+      "across_three_titles": 41,
+      "titles_40_occurrences": 10,
+      "largest_term_count": 148,
+      "pass": true
+    },
+    "distinctive": {
+      "title_files": 12,
+      "with_terms": 12,
+      "unique": 154,
+      "occurrences": 416,
+      "title_words": 194,
+      "across_three_titles": 6,
+      "titles_40_occurrences": 3,
+      "largest_term_count": 34,
+      "pass": false
+    },
+    "titles_with_eight": 10,
+    "sufficient": true
+  },
+  "common": {
+    "author": "Robyn Speer",
+    "package": "wordfreq 3.1.1",
+    "doi": "https://doi.org/10.5281/zenodo.7199437",
+    "release": "https://pypi.org/project/wordfreq/3.1.1/",
+    "wheel": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473",
+    "attribution": "Keep the unmodified release, LICENSE.txt and its complete METADATA credits. Code Apache 2.0, data CC BY-SA 4.0. Includes Google Books Ngrams, Leeds, Wikipedia, ParaCrawl, OpenSubtitles and freely available SUBTLEX by Marc Brysbaert and colleagues (including Boris New, Emmanuel Keuleers, Pawel Mandera and Walter van Heuven); source attributions in package. No data republished."
+  },
+  "rarity_script": "44a303fc36051524bd32562aa35b2f75b2d08672605e91d7f6914ecf9ff8fea4",
+  "scope": "A caption-only supply audit. The 15 topics were selected by title review of the 28 remaining public listings. The rarity screen applies to text in surviving cues. The separate distinctive.pass field repeats the original, harder broad-word screen on the smaller inventory. The follow-on decision uses the prespecified 50, 100 and eight-title requirements under archive.protocol together with broad.pass. No media or training data were requested.",
+  "decision": "The permission-linked 12 titles retained 247 documented strings and 440 title-string pairs; 10 had at least 40 occurrences. The extra rarity or case screen retained 154 strings across 194 title-string pairs, with 10 titles contributing at least eight occurrences. Permit an embedded-rights and speaker-turn check, not unrestricted media use. An archival licence does not verify the recording bytes. Captions allow editorial cuts; they are not verbatim WER references."
+}
