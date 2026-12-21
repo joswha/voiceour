@@ -4785,3 +4785,16 @@ could not reproduce 54 of 91 original developer readings exactly.
 Those recordings kept the original text. Across all requests, the
 score lost two values, gained none and increased word edits from
 348 to 349. None of the six settings recovered a new value.
+
+## AgentBench W11: short context with original timing — 2026-12-21
+
+**The extra acoustic evidence recovered no new value after selection
+on other speakers.** The [comparison](../benchmarks/results/20261221-agentbench-w11-label-transport.json)
+kept the full recording's frame times, blank probabilities and possible
+token extensions. It matched nonblank evidence from the shorter windows
+in order, within two frames. Only relative token probabilities changed.
+
+Giving more weight to evidence unique to the full instruction increased
+word edits from 348 to 356 without changing the 393 recovered values.
+Selection on other speakers gave 350 edits and 393 values. Even the
+union of all eight decisions recovered only 394 of 440 values.

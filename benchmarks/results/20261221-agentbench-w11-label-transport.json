@@ -1,0 +1,376 @@
+{
+  "protocol": "W11 separate discrimination experiment: distinguish the contribution of a long instruction to label\nidentity from the large timing errors of cropped waveforms. The complete specialist/stock mixture defines\nthe only usable frame labels, initial -12 extensions, blank probabilities and total nonblank mass per tick.\nUse cropped audio only as an independent estimate of token identity given nonblank. Partition the two\nreadings at common >=.995 blank ticks. In each region solve one-dimensional monotone transport between\nnormalized nonblank masses. At a full-context tick keep only the local probability transported from at\nmost two ticks away; any unmatched mass including labels outside the original list stays at the original\nconditional distribution. Attenuate by the smaller/larger event mass ratio within the region. Use one\nquarter of the clipped +/-4 log ratio in either direction, normalizing within the original nonblank mass.\nPrimary: contrast the low-energy buffered context against the complete instruction, rewarding full-only\ncontext evidence. Controls: agreement, uniform boundaries, no margin, no displacement, unchanged. No\nnew proposals from other recordings, text, evaluation or references. Exact full waveform baseline on all\n91, standard independent speaker rotations, >=397 recoveries at <=352 word edits in both and at least two\nimproving speaker groups without a loss. No other cohort, training, native speed or confirmation on failure.\n",
+  "script": "c6e8e6ac1507a187bec718940ce1a60a86fe46ca843c09b6d8bf8231397dcf59",
+  "proof": {
+    "mass_units": 241637,
+    "scalar_frames": 3120,
+    "error": 1.1102230246251565e-16
+  },
+  "inputs": "cd0869f93194e2f95a308c61bae598b97440dcfc14b2849925434e658c55ef9b",
+  "baseline": "a4a08df60180d0d6f1b8c57cfe682099375b5206e30f8edcb6b0bca4570dda11",
+  "checks": {
+    "dev/base": "4f7f56e6f1b118f345307191d9bd031f8ee7916889b44ca9e5ab426a88a14457",
+    "stock-dev/base": "99baa991018a046b700ce421d6a875e09c41e49b7a4ad2718159773cc9c7aab9",
+    "dev/pause": "b36167a54e2fa0616e228f9f93ef583fee040a9080ee126b6b001a57bc972df2",
+    "stock-dev/pause": "744c40577c25f0f9b2fb4ef1b64f1a5427e726001b64a1581ef429ee31a102eb",
+    "dev/uniform": "50103e18ce6f63ae944d2168e61008baa6d67286b712d4acb865c422c32f5b34",
+    "stock-dev/uniform": "bbd4a069d253ec9e82839a8ae953e1a9a4ebfa076ff42ba52564fa836dbb6295",
+    "dev/unbuffered": "198784a6997b4cfe860c29034dff934ca4e7e36176f688ed3fbd7b9783e63294",
+    "stock-dev/unbuffered": "d64f5c1072947fd2d9c8d0a82e9e9e662292ebe1e206663f828623d68b227801"
+  },
+  "mass": {
+    "pause": {
+      "rows": 91,
+      "ticks": 74462,
+      "transport_edges": 66613,
+      "off_diagonal": 26518,
+      "discarded_event_mass": 20.223634501597864,
+      "total_event_mass": 18662.176734314773,
+      "matched_event_mass": 17425.294135856802
+    },
+    "uniform": {
+      "rows": 91,
+      "ticks": 74462,
+      "transport_edges": 66653,
+      "off_diagonal": 26500,
+      "discarded_event_mass": 21.751523241432796,
+      "total_event_mass": 18662.176734314773,
+      "matched_event_mass": 17421.587018810635
+    },
+    "unbuffered": {
+      "rows": 91,
+      "ticks": 74462,
+      "transport_edges": 72994,
+      "off_diagonal": 31642,
+      "discarded_event_mass": 199.64114967994905,
+      "total_event_mass": 18662.176734314773,
+      "matched_event_mass": 16172.004542800654
+    }
+  },
+  "output": "efbf6079cb0c0f6e786d613c06a4facda9c4f1a2b0c41e3927ed29cec5805ec3",
+  "transfer": {
+    "arms": [
+      {
+        "params": "base",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "pause-contrast",
+        "errors": 356,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "pause-agree",
+        "errors": 347,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          1,
+          -1
+        ]
+      },
+      {
+        "params": "uniform-contrast",
+        "errors": 355,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "uniform-agree",
+        "errors": 344,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "unbuffered-contrast",
+        "errors": 351,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "params": "unbuffered-agree",
+        "errors": 345,
+        "recovered": 394,
+        "fold_deltas": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "params": "aligned-index-contrast",
+        "errors": 356,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      6,
+      0,
+      6
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.16,
+          "wer": 0.03161127167630058,
+          "ins": 51,
+          "del": 30,
+          "sub": 269,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.26,
+          "wer": 0.13257834618764033,
+          "ins": 884,
+          "del": 36,
+          "sub": 438,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 356,
+        "percent": 3.22,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          18.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 347,
+        "percent": 3.13,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          1,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          3.0
+        ],
+        "paired_errors_ci95": [
+          -11.0,
+          11.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 355,
+        "percent": 3.21,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -1.0,
+          18.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 344,
+        "percent": 3.11,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -12.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 392,
+        "complete": 53,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          -1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -5.0,
+          12.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 345,
+        "percent": 3.12,
+        "recovered": 394,
+        "complete": 54,
+        "gains": 1,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          3.0
+        ],
+        "paired_errors_ci95": [
+          -14.0,
+          9.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 356,
+        "percent": 3.22,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          1.0,
+          18.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 350,
+      "percent": 3.16,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        -5.0,
+        12.0
+      ],
+      "passed": false
+    }
+  },
+  "union": 394,
+  "passed": false,
+  "scope": "Only previously measured low-energy, uniform and unbuffered windows and their full-waveform control. The original CTC blank probability and extension support are frozen at every step. This preserves the frame occupancy distribution, not the collapsed word count. The additional context processing is a research diagnostic.",
+  "decision": "Reject label transport. Contrast made eight more errors without recovering any new developer value. All 8 actual outputs together cover only 394 of 440 values. The one additional value from the unbuffered agreement arm disappeared in speaker-held selection. No qualification."
+}
