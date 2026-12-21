@@ -1,0 +1,1275 @@
+{
+  "study": {
+    "method": "W11 separate run-reliability experiment. No examples, audio, transcript, list, speaker, held prediction or\ngradient used to construct the weights. Use exactly the four earlier members of the development baseline.\nThree runs used the same 32,881 examples and 6,000 replay clips with weight .5, with three different seeds\nand two devices and batch schedules. They are not independent replications of the data. Use the fourth\n(.9 replay) unchanged at its original one-quarter share in every modified four-run arm. It shares a seed\nwith the CUDA run, so NEVER use it to estimate disagreement or as the omitted run.\n\nFor each large 2-D weight, call the change vs IBM in each of N matched runs D. Orient its smaller axis\nas rows. Rotate to the eigenvectors of mean(D D^T), not a rank cutoff. Within each direction let u be the\nsquared norm of the mean and e the mean squared norm. Estimate the squared sampling error of that mean as\n(e-u)/(N-1). Multiply its coefficients by max(0,1-error/u), zero at zero u. Rotate back and retain full\nshape. No changes to bias, small tensors, convolution kernels, projection or lower encoder. This nonlinear\nestimator is a heuristic; orientation selection and shared training data need not give unbiased estimates.\n\nPrimary directional. Controls: original four-run mean; three-run mean without .9; same scalar rule over\nwhole matrix; scalar matched separately to the directional result's norm on EACH matrix; same rule on\ncontiguous 32-weight groups in original orientation; directional rescaled to the full three-run update norm.\nTest predicting each excluded matched run's weights from the other two: compare total squared error vs\nplain and equally strong scalar on all 80 matrices, require both improve in every omission. Never choose\nan omitted seed or a best tensor. Repeat with all three for the actual four-member combinations.\n\nFull unchanged open developer comparison on 91 clips. Keep the .15 clipped stock contrast, routes and\nspelling .3/1/1.5, width 16. Require primary and other-speaker selection >=397 recoveries at <=352 word\nerrors with two groups gaining and none losing, before any follow-on. No recovery of benchmark-specific\npatterns by fitting. Recompute the exact parent weights, record content digests for every arm and require\nmatched baseline predictions. CPU for geometry; unchanged MPS forward on the original block-eight inputs.\nNo model pin, renderer or app change, technical tuning, general claim, qualification or new test opening.\n",
+    "script": "f0ede9a6044e3ab7ff6f3b969c7a57ef9901c650ff7e6bdc548614c419950e94",
+    "original_mean": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+    "members": [
+      {
+        "name": "x1k8b",
+        "record": "44d5665fbdbf493d02066615b441489e2bb6aef5bc6e595cf19f82d2e176960c",
+        "weights": "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+        "device": "cuda",
+        "seed": 20261219,
+        "replay": 0.5,
+        "replay_source": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+      },
+      {
+        "name": "x1k8c",
+        "record": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e",
+        "weights": "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+        "device": "mps",
+        "seed": 20261220,
+        "replay": 0.5,
+        "replay_source": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+      },
+      {
+        "name": "x1k8d",
+        "record": "7daec8b92ac016cc660856153ab2094b1b6c5e916645c16e8315cec4e0a8f9ac",
+        "weights": "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+        "device": "mps",
+        "seed": 20261221,
+        "replay": 0.5,
+        "replay_source": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+      },
+      {
+        "name": "x1k8w90",
+        "record": "3f204367b2d531c90359613f175d7107b37336bb64fd2e1d3ec2eed51cff99e6",
+        "weights": "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c",
+        "device": "cuda",
+        "seed": 20261219,
+        "replay": 0.9,
+        "replay_source": "6134fd13027883cde30c2f849a4d0de581252668bc43651b9a1a184ea61b5f10"
+      }
+    ],
+    "weights": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "control": "96ee7d3c525b5b1b0e0a5923e40ca723d68d1d2307062f30c45625fa24bd9b56",
+    "proof": {
+      "directions": 160,
+      "entries": 7168,
+      "svd_max": 3.268912918130695e-14,
+      "identical_max": 9.325873406851315e-15
+    },
+    "geometry": {
+      "work": {
+        "tensors": 248,
+        "entries": 219513856,
+        "matrices": 80,
+        "estimated": 218103808
+      },
+      "matrix_summary": [
+        {
+          "matrix": "encoder.layers.10.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.756943928598008,
+          "retained": 4.442399498806461,
+          "mean_gain": 0.7230624324923857,
+          "norm_scale": 0.810837168194112,
+          "max_relative_error": 1.064718795300665e-14
+        },
+        {
+          "matrix": "encoder.layers.10.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 3.011434686678123,
+          "retained": 2.038423780634006,
+          "mean_gain": 0.6435290575743086,
+          "norm_scale": 0.8227360255750987,
+          "max_relative_error": 8.258188650618284e-15
+        },
+        {
+          "matrix": "encoder.layers.10.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.362367852260843,
+          "retained": 3.3444626490406697,
+          "mean_gain": 0.7150794933798872,
+          "norm_scale": 0.789741342501128,
+          "max_relative_error": 5.3002162875530906e-15
+        },
+        {
+          "matrix": "encoder.layers.10.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.8332862732676665,
+          "retained": 3.8571310547566044,
+          "mean_gain": 0.7046225595254723,
+          "norm_scale": 0.8131591485958949,
+          "max_relative_error": 8.222060844776578e-15
+        },
+        {
+          "matrix": "encoder.layers.10.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 4.895793877956331,
+          "retained": 3.0110603143524144,
+          "mean_gain": 0.6982021055147176,
+          "norm_scale": 0.784238510909652,
+          "max_relative_error": 5.079665601033159e-15
+        },
+        {
+          "matrix": "encoder.layers.10.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.042973003701179,
+          "retained": 3.8375825352273574,
+          "mean_gain": 0.6858305330800858,
+          "norm_scale": 0.7968994690207531,
+          "max_relative_error": 9.847463174742163e-15
+        },
+        {
+          "matrix": "encoder.layers.10.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 12,
+          "energy": 1.6661033540537558,
+          "retained": 1.115005264512678,
+          "mean_gain": 0.4740411486050532,
+          "norm_scale": 0.8180643922747444,
+          "max_relative_error": 9.195754694659137e-15
+        },
+        {
+          "matrix": "encoder.layers.10.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 60,
+          "energy": 1.9175243212279038,
+          "retained": 1.4204830858145323,
+          "mean_gain": 0.46728582220437653,
+          "norm_scale": 0.8606916562806594,
+          "max_relative_error": 1.1927146922774276e-14
+        },
+        {
+          "matrix": "encoder.layers.10.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 9,
+          "energy": 1.7889786227413518,
+          "retained": 1.2287106913097703,
+          "mean_gain": 0.4656921946319396,
+          "norm_scale": 0.8287475224385574,
+          "max_relative_error": 8.688266112948068e-15
+        },
+        {
+          "matrix": "encoder.layers.10.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 29,
+          "energy": 1.2356754934733762,
+          "retained": 0.9202437806646707,
+          "mean_gain": 0.4650630017502809,
+          "norm_scale": 0.8629770151253232,
+          "max_relative_error": 2.1563390009545296e-15
+        },
+        {
+          "matrix": "encoder.layers.11.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.759399159941836,
+          "retained": 4.374591964590421,
+          "mean_gain": 0.7126805814216967,
+          "norm_scale": 0.8044790313362687,
+          "max_relative_error": 1.0643320551634533e-14
+        },
+        {
+          "matrix": "encoder.layers.11.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 3.1870620809944614,
+          "retained": 2.1524423294451376,
+          "mean_gain": 0.6379685091090297,
+          "norm_scale": 0.8218082570667105,
+          "max_relative_error": 1.0311252399153294e-14
+        },
+        {
+          "matrix": "encoder.layers.11.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.655795376129909,
+          "retained": 3.574770744236685,
+          "mean_gain": 0.7126541826158485,
+          "norm_scale": 0.7950185338578966,
+          "max_relative_error": 7.223777486476612e-15
+        },
+        {
+          "matrix": "encoder.layers.11.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.8698013872475165,
+          "retained": 3.864492137788298,
+          "mean_gain": 0.7008414004766755,
+          "norm_scale": 0.8113990796562737,
+          "max_relative_error": 7.565659901455475e-15
+        },
+        {
+          "matrix": "encoder.layers.11.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 4.9606954478334,
+          "retained": 3.0550398799510403,
+          "mean_gain": 0.6917751031598328,
+          "norm_scale": 0.784760543535275,
+          "max_relative_error": 4.6551212738304754e-15
+        },
+        {
+          "matrix": "encoder.layers.11.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.308055024175633,
+          "retained": 4.010428427877928,
+          "mean_gain": 0.6790834168887532,
+          "norm_scale": 0.7973475214714644,
+          "max_relative_error": 9.996848086617629e-15
+        },
+        {
+          "matrix": "encoder.layers.11.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 5,
+          "energy": 1.689176234905371,
+          "retained": 1.1189226841290947,
+          "mean_gain": 0.48034031836896063,
+          "norm_scale": 0.8138840881622492,
+          "max_relative_error": 9.858856065607792e-15
+        },
+        {
+          "matrix": "encoder.layers.11.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 57,
+          "energy": 1.9039148682584315,
+          "retained": 1.4009516188781437,
+          "mean_gain": 0.4647657570020373,
+          "norm_scale": 0.8578034843732305,
+          "max_relative_error": 1.1662528016714436e-14
+        },
+        {
+          "matrix": "encoder.layers.11.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 3,
+          "energy": 1.5986832722598812,
+          "retained": 1.0955206303870746,
+          "mean_gain": 0.46773827473951674,
+          "norm_scale": 0.8278069434306009,
+          "max_relative_error": 6.9446090034817055e-15
+        },
+        {
+          "matrix": "encoder.layers.11.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 47,
+          "energy": 1.3006990575192712,
+          "retained": 0.9757009711980493,
+          "mean_gain": 0.46926327275820934,
+          "norm_scale": 0.8661038235433824,
+          "max_relative_error": 4.4385053519309395e-15
+        },
+        {
+          "matrix": "encoder.layers.12.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.521908189761615,
+          "retained": 4.195478232376351,
+          "mean_gain": 0.703419030624182,
+          "norm_scale": 0.8020536058506219,
+          "max_relative_error": 9.94141940542696e-15
+        },
+        {
+          "matrix": "encoder.layers.12.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 2.9424410279138344,
+          "retained": 1.9879105478340349,
+          "mean_gain": 0.6324421130932206,
+          "norm_scale": 0.8219483638095016,
+          "max_relative_error": 7.848122933690786e-15
+        },
+        {
+          "matrix": "encoder.layers.12.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.1545532132569365,
+          "retained": 3.227883033135684,
+          "mean_gain": 0.6984433618231332,
+          "norm_scale": 0.791340477709983,
+          "max_relative_error": 4.480046661039712e-15
+        },
+        {
+          "matrix": "encoder.layers.12.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.8554172123399875,
+          "retained": 3.7820298533746186,
+          "mean_gain": 0.6896284083736607,
+          "norm_scale": 0.8036807272309467,
+          "max_relative_error": 8.03930011082759e-15
+        },
+        {
+          "matrix": "encoder.layers.12.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.031249637173209,
+          "retained": 3.1016585254523155,
+          "mean_gain": 0.6853697076678573,
+          "norm_scale": 0.7851616124025195,
+          "max_relative_error": 4.942906344352269e-15
+        },
+        {
+          "matrix": "encoder.layers.12.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.085293791611398,
+          "retained": 3.867640373187878,
+          "mean_gain": 0.6807109449382178,
+          "norm_scale": 0.7972274931613129,
+          "max_relative_error": 7.735609463753022e-15
+        },
+        {
+          "matrix": "encoder.layers.12.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 8,
+          "energy": 1.7091224423700886,
+          "retained": 1.1388360683649863,
+          "mean_gain": 0.4546349273465009,
+          "norm_scale": 0.8162891392152256,
+          "max_relative_error": 1.0133550853229117e-14
+        },
+        {
+          "matrix": "encoder.layers.12.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 73,
+          "energy": 1.8025599473534448,
+          "retained": 1.2896907664379413,
+          "mean_gain": 0.45116815240858726,
+          "norm_scale": 0.8458589264296843,
+          "max_relative_error": 1.1332829004159245e-14
+        },
+        {
+          "matrix": "encoder.layers.12.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 24,
+          "energy": 1.5609094449665064,
+          "retained": 1.060846733696038,
+          "mean_gain": 0.44118125611578757,
+          "norm_scale": 0.8243990212792349,
+          "max_relative_error": 9.388721410015255e-15
+        },
+        {
+          "matrix": "encoder.layers.12.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 48,
+          "energy": 1.1422647966959607,
+          "retained": 0.855207335327211,
+          "mean_gain": 0.4432341497861903,
+          "norm_scale": 0.8652713267634909,
+          "max_relative_error": 3.8877956419090004e-16
+        },
+        {
+          "matrix": "encoder.layers.13.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.368965648533577,
+          "retained": 4.091924741009218,
+          "mean_gain": 0.6994582970109533,
+          "norm_scale": 0.8015476875485558,
+          "max_relative_error": 9.34342519708986e-15
+        },
+        {
+          "matrix": "encoder.layers.13.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 2.6575243681967615,
+          "retained": 1.7910090739801063,
+          "mean_gain": 0.6368089486470366,
+          "norm_scale": 0.820937823004624,
+          "max_relative_error": 4.84608428798358e-15
+        },
+        {
+          "matrix": "encoder.layers.13.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.231843186079915,
+          "retained": 3.278418828233975,
+          "mean_gain": 0.6890597890599457,
+          "norm_scale": 0.7915983101273778,
+          "max_relative_error": 4.7533908924814704e-15
+        },
+        {
+          "matrix": "encoder.layers.13.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.575726825238899,
+          "retained": 3.5676970146304745,
+          "mean_gain": 0.6907250578801608,
+          "norm_scale": 0.7999138907256581,
+          "max_relative_error": 7.16821862677843e-15
+        },
+        {
+          "matrix": "encoder.layers.13.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.1401184813901555,
+          "retained": 3.1867762461437277,
+          "mean_gain": 0.6836585425892836,
+          "norm_scale": 0.7873887778814104,
+          "max_relative_error": 5.1838012465030704e-15
+        },
+        {
+          "matrix": "encoder.layers.13.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.136664445170952,
+          "retained": 3.9255830125361317,
+          "mean_gain": 0.6917183387005914,
+          "norm_scale": 0.7998082775709755,
+          "max_relative_error": 8.683985519844236e-15
+        },
+        {
+          "matrix": "encoder.layers.13.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 4,
+          "energy": 1.6851544199234487,
+          "retained": 1.1436512713603058,
+          "mean_gain": 0.4493592727684228,
+          "norm_scale": 0.8238098050261281,
+          "max_relative_error": 7.510612873864539e-15
+        },
+        {
+          "matrix": "encoder.layers.13.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 61,
+          "energy": 1.8665213041541155,
+          "retained": 1.3547463704596434,
+          "mean_gain": 0.45499096451645077,
+          "norm_scale": 0.8519468911183924,
+          "max_relative_error": 1.201513481122123e-14
+        },
+        {
+          "matrix": "encoder.layers.13.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 17,
+          "energy": 1.5416309028859745,
+          "retained": 1.0899546279950527,
+          "mean_gain": 0.43189958650032645,
+          "norm_scale": 0.8408412441945061,
+          "max_relative_error": 6.913549161767046e-15
+        },
+        {
+          "matrix": "encoder.layers.13.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 52,
+          "energy": 1.0586290020306608,
+          "retained": 0.793718265572828,
+          "mean_gain": 0.4387293038019522,
+          "norm_scale": 0.8658871477342024,
+          "max_relative_error": 3.77545191089976e-15
+        },
+        {
+          "matrix": "encoder.layers.14.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 7.4595007418050665,
+          "retained": 5.0764497158958495,
+          "mean_gain": 0.7102508768000295,
+          "norm_scale": 0.8249453209975758,
+          "max_relative_error": 1.071600641112989e-14
+        },
+        {
+          "matrix": "encoder.layers.14.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 3.2225385089943113,
+          "retained": 2.322114204566524,
+          "mean_gain": 0.6588154066989345,
+          "norm_scale": 0.8488730183342992,
+          "max_relative_error": 1.0335544678766008e-14
+        },
+        {
+          "matrix": "encoder.layers.14.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.3580587538470095,
+          "retained": 3.4070628783471335,
+          "mean_gain": 0.6914779414445448,
+          "norm_scale": 0.7974185579149046,
+          "max_relative_error": 4.972948938246109e-15
+        },
+        {
+          "matrix": "encoder.layers.14.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.043929077282016,
+          "retained": 3.9532409907725787,
+          "mean_gain": 0.7041147222915417,
+          "norm_scale": 0.8087549749882919,
+          "max_relative_error": 8.67027493080264e-15
+        },
+        {
+          "matrix": "encoder.layers.14.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.616635883473673,
+          "retained": 4.570568191535613,
+          "mean_gain": 0.7019972555350488,
+          "norm_scale": 0.8311252536452458,
+          "max_relative_error": 9.262155578543782e-15
+        },
+        {
+          "matrix": "encoder.layers.14.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 7.717063286461614,
+          "retained": 5.564910298556792,
+          "mean_gain": 0.7176597648438141,
+          "norm_scale": 0.8491864450457497,
+          "max_relative_error": 1.0243259180210217e-14
+        },
+        {
+          "matrix": "encoder.layers.14.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 2,
+          "energy": 1.4638867736076713,
+          "retained": 0.9512308988076864,
+          "mean_gain": 0.4481060136824565,
+          "norm_scale": 0.806100575218653,
+          "max_relative_error": 5.915580185709822e-15
+        },
+        {
+          "matrix": "encoder.layers.14.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 49,
+          "energy": 1.8082605697749246,
+          "retained": 1.3247073920188641,
+          "mean_gain": 0.48487021643349926,
+          "norm_scale": 0.8559127063538645,
+          "max_relative_error": 1.09287180004083e-14
+        },
+        {
+          "matrix": "encoder.layers.14.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 25,
+          "energy": 1.4065323205007918,
+          "retained": 0.930768066707649,
+          "mean_gain": 0.4341626898642915,
+          "norm_scale": 0.8134781257167712,
+          "max_relative_error": 5.36746753516697e-15
+        },
+        {
+          "matrix": "encoder.layers.14.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 42,
+          "energy": 1.0414393601987622,
+          "retained": 0.7820254794663746,
+          "mean_gain": 0.46209341494140876,
+          "norm_scale": 0.8665496634081375,
+          "max_relative_error": 4.690605612811075e-15
+        },
+        {
+          "matrix": "encoder.layers.15.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 13.907864191716131,
+          "retained": 11.434025755910508,
+          "mean_gain": 0.7793026060057622,
+          "norm_scale": 0.9067119978664856,
+          "max_relative_error": 6.769329293874577e-15
+        },
+        {
+          "matrix": "encoder.layers.15.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 8.091850658300883,
+          "retained": 7.06829900985253,
+          "mean_gain": 0.7410647346474196,
+          "norm_scale": 0.9346166790514777,
+          "max_relative_error": 5.927152723043172e-15
+        },
+        {
+          "matrix": "encoder.layers.15.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.872486904622857,
+          "retained": 5.001076930668286,
+          "mean_gain": 0.7210705451495054,
+          "norm_scale": 0.8530506282363737,
+          "max_relative_error": 7.366499292832827e-15
+        },
+        {
+          "matrix": "encoder.layers.15.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 7.831241358173828,
+          "retained": 5.873594435866899,
+          "mean_gain": 0.7399069064952459,
+          "norm_scale": 0.8660374514694636,
+          "max_relative_error": 8.959766650924927e-15
+        },
+        {
+          "matrix": "encoder.layers.15.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 15.257156548721857,
+          "retained": 12.985558351428722,
+          "mean_gain": 0.7557848818983923,
+          "norm_scale": 0.9225576466082119,
+          "max_relative_error": 6.054244469068597e-15
+        },
+        {
+          "matrix": "encoder.layers.15.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 21.562814678774114,
+          "retained": 19.305094192098327,
+          "mean_gain": 0.8064107460324653,
+          "norm_scale": 0.9462006396062179,
+          "max_relative_error": 6.260922880690185e-15
+        },
+        {
+          "matrix": "encoder.layers.15.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 7,
+          "energy": 2.2431816450011697,
+          "retained": 1.6787653568223109,
+          "mean_gain": 0.47484568523038573,
+          "norm_scale": 0.8650929602164384,
+          "max_relative_error": 3.959458306372073e-16
+        },
+        {
+          "matrix": "encoder.layers.15.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 51,
+          "energy": 3.3856519227751916,
+          "retained": 2.935788158290922,
+          "mean_gain": 0.5450620158702721,
+          "norm_scale": 0.9311962191055388,
+          "max_relative_error": 8.394752348642787e-15
+        },
+        {
+          "matrix": "encoder.layers.15.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 25,
+          "energy": 2.220041286291893,
+          "retained": 1.6976925681219763,
+          "mean_gain": 0.4568491699368924,
+          "norm_scale": 0.8744782217739824,
+          "max_relative_error": 1.0001823222662207e-15
+        },
+        {
+          "matrix": "encoder.layers.15.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 29,
+          "energy": 1.92004160824824,
+          "retained": 1.6469021828138133,
+          "mean_gain": 0.5230397732579072,
+          "norm_scale": 0.9261441385837926,
+          "max_relative_error": 1.0870698204293498e-14
+        },
+        {
+          "matrix": "encoder.layers.8.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 7.02739240348399,
+          "retained": 4.767767793619485,
+          "mean_gain": 0.744395757165577,
+          "norm_scale": 0.8236836500238444,
+          "max_relative_error": 1.1248536415032318e-14
+        },
+        {
+          "matrix": "encoder.layers.8.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 2.629573946078528,
+          "retained": 1.8263753297643832,
+          "mean_gain": 0.6462431884921532,
+          "norm_scale": 0.8333977469797272,
+          "max_relative_error": 4.559829429338899e-15
+        },
+        {
+          "matrix": "encoder.layers.8.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.909897358013913,
+          "retained": 4.989081538031039,
+          "mean_gain": 0.7582582612157085,
+          "norm_scale": 0.8497173827905877,
+          "max_relative_error": 1.0282970917593035e-14
+        },
+        {
+          "matrix": "encoder.layers.8.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 4.5358021337886445,
+          "retained": 3.312172083670126,
+          "mean_gain": 0.6994894785689318,
+          "norm_scale": 0.8545340958629348,
+          "max_relative_error": 3.5246712892320387e-15
+        },
+        {
+          "matrix": "encoder.layers.8.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.236444231968822,
+          "retained": 3.2986906144488484,
+          "mean_gain": 0.713783560736833,
+          "norm_scale": 0.7936930018574871,
+          "max_relative_error": 4.749214285483405e-15
+        },
+        {
+          "matrix": "encoder.layers.8.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.1931634923149055,
+          "retained": 3.377619296767849,
+          "mean_gain": 0.69238440351596,
+          "norm_scale": 0.8064721062730653,
+          "max_relative_error": 2.907482723632023e-15
+        },
+        {
+          "matrix": "encoder.layers.8.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 1.1934763012070517,
+          "retained": 0.7537854359410798,
+          "mean_gain": 0.5043429811652795,
+          "norm_scale": 0.7947251760315418,
+          "max_relative_error": 1.3953645625417594e-15
+        },
+        {
+          "matrix": "encoder.layers.8.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 13,
+          "energy": 1.4848691357429566,
+          "retained": 1.1392172018081064,
+          "mean_gain": 0.4767157721783829,
+          "norm_scale": 0.875909379536399,
+          "max_relative_error": 7.775984548513366e-15
+        },
+        {
+          "matrix": "encoder.layers.8.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 11,
+          "energy": 1.3102689348481014,
+          "retained": 0.8788300285419243,
+          "mean_gain": 0.4783964700207577,
+          "norm_scale": 0.8189779737911047,
+          "max_relative_error": 4.236622708123138e-15
+        },
+        {
+          "matrix": "encoder.layers.8.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 2,
+          "energy": 1.0377223443739612,
+          "retained": 0.8007770988262475,
+          "mean_gain": 0.46983942092112785,
+          "norm_scale": 0.8784463408638412,
+          "max_relative_error": 2.139730402152868e-15
+        },
+        {
+          "matrix": "encoder.layers.9.conv.pointwise_lin1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.817922837538905,
+          "retained": 4.50140399223717,
+          "mean_gain": 0.7299618315059555,
+          "norm_scale": 0.8125459968283852,
+          "max_relative_error": 1.2375756059740008e-14
+        },
+        {
+          "matrix": "encoder.layers.9.conv.pointwise_lin2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 3.203960214919348,
+          "retained": 2.192739809217548,
+          "mean_gain": 0.6527612200995219,
+          "norm_scale": 0.8272751772806458,
+          "max_relative_error": 9.56383769591398e-15
+        },
+        {
+          "matrix": "encoder.layers.9.feed_forward1.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.162059375456506,
+          "retained": 3.209397644923904,
+          "mean_gain": 0.7145444029492896,
+          "norm_scale": 0.7884974024849322,
+          "max_relative_error": 4.817650077766535e-15
+        },
+        {
+          "matrix": "encoder.layers.9.feed_forward1.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.748060520398236,
+          "retained": 3.7727128561401773,
+          "mean_gain": 0.7003543206458549,
+          "norm_scale": 0.810151443124293,
+          "max_relative_error": 9.116557937472246e-15
+        },
+        {
+          "matrix": "encoder.layers.9.feed_forward2.linear1.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 5.589505266652034,
+          "retained": 3.482034564210831,
+          "mean_gain": 0.7113135546859475,
+          "norm_scale": 0.7892777390560815,
+          "max_relative_error": 5.720438855290022e-15
+        },
+        {
+          "matrix": "encoder.layers.9.feed_forward2.linear2.weight",
+          "directions": 1024,
+          "zeroed": 0,
+          "energy": 6.605426491501695,
+          "retained": 4.292930320915063,
+          "mean_gain": 0.6964935656256053,
+          "norm_scale": 0.8061697309634601,
+          "max_relative_error": 1.1160340506393399e-14
+        },
+        {
+          "matrix": "encoder.layers.9.self_attn.k_proj.weight",
+          "directions": 1024,
+          "zeroed": 2,
+          "energy": 1.4827605854459611,
+          "retained": 0.96808288655486,
+          "mean_gain": 0.4870943120804013,
+          "norm_scale": 0.8080174777876055,
+          "max_relative_error": 7.787042338078409e-15
+        },
+        {
+          "matrix": "encoder.layers.9.self_attn.o_proj.weight",
+          "directions": 1024,
+          "zeroed": 51,
+          "energy": 1.7450952040512426,
+          "retained": 1.2887015305764213,
+          "mean_gain": 0.4710657747318647,
+          "norm_scale": 0.8593431306237144,
+          "max_relative_error": 1.10698147491502e-14
+        },
+        {
+          "matrix": "encoder.layers.9.self_attn.q_proj.weight",
+          "directions": 1024,
+          "zeroed": 8,
+          "energy": 1.591599521289087,
+          "retained": 1.0782509494436334,
+          "mean_gain": 0.4793890338379156,
+          "norm_scale": 0.8230818493209835,
+          "max_relative_error": 8.091600250809978e-15
+        },
+        {
+          "matrix": "encoder.layers.9.self_attn.v_proj.weight",
+          "directions": 1024,
+          "zeroed": 30,
+          "energy": 1.259979172300134,
+          "retained": 0.9443450792841569,
+          "mean_gain": 0.47477757525736064,
+          "norm_scale": 0.8657324128778965,
+          "max_relative_error": 2.467203059615296e-15
+        }
+      ],
+      "max_relative_error": 1.2375756059740008e-14,
+      "held_sums": [
+        {
+          "plain": 276.51482327204604,
+          "direction": 262.45287167467984,
+          "whole": 261.4018806471052,
+          "matched": 261.25514430355315,
+          "tile": 265.69565412445945,
+          "rescaled": 278.05359288957754
+        },
+        {
+          "plain": 264.28137337623497,
+          "direction": 239.1524770778978,
+          "whole": 238.1089357713468,
+          "matched": 238.27556504053533,
+          "tile": 242.54255286260374,
+          "rescaled": 265.41804948552914
+        },
+        {
+          "plain": 256.2933753362847,
+          "direction": 232.45841734765244,
+          "whole": 231.50167977931747,
+          "matched": 231.59089180224296,
+          "tile": 236.26886435170852,
+          "rescaled": 257.4359511409119
+        }
+      ],
+      "pins": {
+        "base": "dd4b0484e0e8212e5bf9c1319fcb85c2e7e036f3a0462a7cfaaf6b8027ddb015",
+        "three": "deffdc3093106b8f0c05e6a81a16b45a1ebf7c614d57557932b3d0a7ca394032",
+        "direction": "26ebd78cb2d26b56a0bb85b404994b121fbc7117387df07b7e0e711e36520f52",
+        "whole": "9978a4235873521ed1eff5e58d762fc237471a2acd417e93e39d02dae888ed1d",
+        "matched": "d4db145662d1398ad677bc8a5d67a3ddb67a757f4fec04079158596b7b3439e7",
+        "tile": "7940aa6588a0af393f1caa7bf91d3b1ce01b3a43efc6565a32082481027b44a6",
+        "rescaled": "95c331027b2aa286680745e13a5124677d0d4ea67ffc998e1babe8e20cd4d5f5"
+      },
+      "passes": false
+    },
+    "torch": "2.11.0",
+    "numpy": "2.5.1",
+    "arms": [
+      "base",
+      "three",
+      "direction",
+      "whole",
+      "matched",
+      "tile",
+      "rescaled"
+    ]
+  },
+  "inference": {
+    "weights": "63b5b2955de28c0b53d03f887b460a5f3f469ff3e00357e4a096f76eb604fb5e",
+    "source": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "mid": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+    "models": {
+      "base": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88"
+      },
+      "three": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "1eec111f34e7b2a08ea90c781429984568c373719b4f727772537dec2ad00a19"
+      },
+      "direction": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "f4a959fb9a92bcf174c7cbe0c5cf6e20628d3b38712980fe0197571dc94c7068"
+      },
+      "whole": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "862c738b00bc420f96d6102bcfeb0b486dd3a9134d062060651b6c02365d35d5"
+      },
+      "matched": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "379c3e42911fce336866a8e76e43c60df58c97bfc52caf94f8f2c6e577fd2c53"
+      },
+      "tile": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "7232d05cb3cdec2af65a9a678410a9394e681d73f113464578e4efcb28d22c46"
+      },
+      "rescaled": {
+        "stats": {
+          "rows": 91,
+          "ticks": 74462
+        },
+        "sha256": "8fb48cfb2b685ffff00ca1ae9911261099fda01bbfb0071367491e0a65248ac7"
+      }
+    }
+  },
+  "measurement": {
+    "method": "Post-decision analysis of independent-seed estimation. Every arm receives the original full 80-ms\nclock, stock reference logits, spelling and language model. Publish paired developer counts, speaker\nselection, all-arm coverage for diagnosis only and accuracy of predicting a run not used in the estimate.\nA smaller weight discrepancy is not a reduction in word errors. No training on any development input.\n",
+    "script": "3ef7778bc8dc9db7bde46b672a632fc6ab517b600548a1eab5a61463b8de6361",
+    "inputs": "1245bf9e0d9c0ef576b2016977ad0a665bbadc4e33e87e8badcdd8203d99029d",
+    "stock": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+    "baseline": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff",
+    "prediction": "a5665f2222c189e502bf9c4ea74d0014e3f647ce3dbc5dd0cb1c3be221c955c5",
+    "dev": {
+      "arms": [
+        {
+          "params": "base",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "three",
+          "errors": 353,
+          "recovered": 392,
+          "fold_deltas": [
+            0,
+            1,
+            -2
+          ]
+        },
+        {
+          "params": "direction",
+          "errors": 358,
+          "recovered": 389,
+          "fold_deltas": [
+            0,
+            -2,
+            -2
+          ]
+        },
+        {
+          "params": "whole",
+          "errors": 365,
+          "recovered": 389,
+          "fold_deltas": [
+            1,
+            -2,
+            -3
+          ]
+        },
+        {
+          "params": "matched",
+          "errors": 366,
+          "recovered": 390,
+          "fold_deltas": [
+            2,
+            -2,
+            -3
+          ]
+        },
+        {
+          "params": "tile",
+          "errors": 362,
+          "recovered": 390,
+          "fold_deltas": [
+            2,
+            -2,
+            -3
+          ]
+        },
+        {
+          "params": "rescaled",
+          "errors": 352,
+          "recovered": 393,
+          "fold_deltas": [
+            1,
+            0,
+            -1
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        0,
+        6
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.17,
+            "wer": 0.03170158959537572,
+            "ins": 51,
+            "del": 30,
+            "sub": 270,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.28,
+            "wer": 0.13277360148394024,
+            "ins": 885,
+            "del": 36,
+            "sub": 439,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 392,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 353,
+          "percent": 3.19,
+          "recovered": 392,
+          "complete": 56,
+          "gains": 2,
+          "losses": 3,
+          "net_by_fold": [
+            0,
+            1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            10.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 358,
+          "percent": 3.23,
+          "recovered": 389,
+          "complete": 54,
+          "gains": 2,
+          "losses": 6,
+          "net_by_fold": [
+            0,
+            -2,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -10.0,
+            2.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            25.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 365,
+          "percent": 3.3,
+          "recovered": 389,
+          "complete": 55,
+          "gains": 4,
+          "losses": 8,
+          "net_by_fold": [
+            1,
+            -2,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -12.0,
+            4.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            36.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 366,
+          "percent": 3.31,
+          "recovered": 390,
+          "complete": 55,
+          "gains": 4,
+          "losses": 7,
+          "net_by_fold": [
+            2,
+            -2,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -11.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            1.0,
+            36.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 362,
+          "percent": 3.27,
+          "recovered": 390,
+          "complete": 55,
+          "gains": 4,
+          "losses": 7,
+          "net_by_fold": [
+            2,
+            -2,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -11.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            34.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 352,
+          "percent": 3.18,
+          "recovered": 393,
+          "complete": 55,
+          "gains": 2,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            0,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -4.0,
+            4.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            12.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          6.0
+        ],
+        "passed": false
+      }
+    },
+    "diagnostic": {
+      "any_value": 399,
+      "all_settings": 381,
+      "new": 6
+    },
+    "passes": false
+  },
+  "scope": "The comparison holds the three matched seeds and the fourth heavy-replay contribution fixed. The seed predicting the other runs is not a new held speaker or an independent dataset. A weight estimate is not a recognition score. All 248 floating-point tensors of the original mean matched exactly. An initial census expected 240, the count only after the eight pairs of K and V are combined in GGUF; that assertion failed before recognition. The corrected census also verifies all 16 separate projections. Only the original 80 large matrix changes were estimated. No native execution, new training clips, developer supervision or blind scoring.",
+  "decision": "Reject direction-specific shrinkage. Against every omitted run it improved on the simple two-run mean but was less accurate than scalar shrinkage at the same update norm. On all open developer recordings the primary lost four net values and added ten word errors. The rotation lost one net value. No scaling, tensor, seed or technical result was selected for promotion."
+}

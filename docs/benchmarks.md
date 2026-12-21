@@ -5093,3 +5093,25 @@ a general deletion span. Even with the answers available, the seven
 developer settings together covered only 396 values. The minimum
 for a new confirmation is 397 with a single setting and on other
 speaker groups.
+
+## AgentBench W11: estimating repeatable weight changes — 2026-12-21
+
+**Keep the four-run mean.** The
+[weight study](../benchmarks/results/20261221-agentbench-w11-delta-denoise.json)
+compared three runs on the same recordings with different seeds.
+It reduced changes in directions where those runs disagreed.
+The fourth run used more replay and kept its quarter share.
+
+| Developer comparison | Word errors / 11,072 | Values / 440 |
+|---|---:|---:|
+| Original four-run mean | 348 | 393 |
+| Mean without the fourth run | 353 | 392 |
+| Reduce changes by direction | 358 | 389 |
+| Same total size of change per matrix, one scale | 366 | 390 |
+| Restore the original size after reducing by direction | 352 | 393 |
+| Selection on other speakers | 351 | 392 |
+
+Predicting an omitted run from the other two reduced squared
+weight error by 5.1% to 9.5% against their mean. A single scale
+per matrix did better in all three omissions. Neither improvement
+in weight prediction yielded more complete developer values.
