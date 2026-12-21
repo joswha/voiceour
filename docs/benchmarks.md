@@ -4330,3 +4330,28 @@ forward computations before detaching the teacher output removed
 that difference. All 18 preliminary checks and their 18 training
 repeats passed, with a minimum cosine of 0.9999895. No weight
 from either failed version entered the comparison.
+
+## AgentBench W11: transfer to other computing lectures — 2026-12-21
+
+**Only one of three training seeds passed the transfer check.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-lecture-transfer.json)
+used six existing FOSDEM models on 2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions).
+The excerpts were for evaluation only. Recognition received only
+audio. All rows below use the same language scores.
+
+| Training recordings | Seed | Distinctive misses / 291 | First misses / 155 | Catalogue words absent from captions | Caption edits / 56,423 words |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Stock | — | 41 | 23 | 62 | 5,761 |
+| 1,024 | 20261221 | 38 | 23 | 63 | 5,781 |
+| 1,024 | 20261222 | 39 | 23 | 64 | 5,791 |
+| 1,024 | 20261223 | 38 | 23 | 63 | 5,803 |
+| 4,957 | 20261221 | 39 | 23 | 63 | 5,758 |
+| 4,957 | 20261222 | 36 | 21 | 62 | 5,750 |
+| 4,957 | 20261223 | 38 | 23 | 64 | 5,757 |
+
+Two larger fits cut distinctive misses by at least 5%. Only one
+also avoided an increase in catalogue words absent from the captions.
+All three 95% intervals for the change in distinctive misses included
+zero when resampling the 12 talks. These are differences from edited
+captions, not verified transcription errors. The earlier general
+deletion failures still apply.

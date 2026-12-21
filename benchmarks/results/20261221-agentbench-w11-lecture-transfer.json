@@ -1,0 +1,1055 @@
+{
+  "protocol": "W11 separate complete transfer. Freeze greedy and routes (.2/0/1) direct speech before reading any\ncaptions. All six earlier whole-transcript residuals on the same inputs, no averaged or selected run.\nMeasure one occurrence per clip per distinctive spelling, with a separate first-in-retained-captions count,\nand count mismatched spellings against the full intersection of W1 software terms with W2 documentation\nsupport from >=3 documents. The orthographic check uses the exact lowercase alphanumeric word, not partial\nstrings, synonyms, spoken initials or joined alternatives. Resample whole talks together 10000 times with\nseed 20261221. Advance this separate transfer finding only if every large fit reduces distinctive misses\nby >=5 percent and neither first misses nor unsupported terms nor normalized caption edits rise; small\nfits must not increase distinctive misses. Neither caption estimates nor global resampling over 12 selected\nprogrammes are general WER or evidence of separate real users completing tasks. No candidate promotion.\n",
+  "script": "a784861df15d4598ff8c98c5c98d49001f15dd1913d41c5bec046f857e3db662",
+  "scorer": "ea5d5c46a0c9a096479e51cf181d713b7fa277246e99ddb78843ee9d8d052470",
+  "inference": {
+    "protocol": "W11 separate evaluation on aligned CCC recordings. Use only audio; never condition on metadata.\nNo parameters, vocabularies, gates or decoder settings are fitted to these recordings or their captions.\nCompare the same stock floating-point CUDA, six already frozen conference full-CTC residuals at 1024 and\n4957 recordings, same greedy and .2/0/1 routes beam 16 as on the original proxies. Test whether all\nthree larger fits reduce distinctive misses by >=5% relative to the stock beam, each with no increase\nin first-observed misses, extra catalogue words or total normalized caption edits and no loss in\nsmaller-size distinctive coverage. This is a separate transfer diagnostic on edited captions and cannot\nprovide human reference WER, reopen the previous failed safety decision or replace any qualification.\nNo generation, external prompts, active glossary, participant or sealed data. Never choose a seed.\n",
+    "script": "e51da43bced9a288e2471848505bd3864dfa14347ff7b9f8d27a807f0ba9e060",
+    "implementation": {
+      "regional.py": "6df79b69ddf43c421b7cc0d2c404134b539dc221dbde5d3997a7878e438023d8",
+      "full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "twin_fit.py": "7b3c1e7eb64d0c5b5e5c0450f0d12d26eee38115a59974e7b17b1057e10b3a17"
+    },
+    "admission": "7a356789fc66e9c32ac90bb00c6cb582c4f579203aa6481b0a4f78bf0f62d14b",
+    "parent": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "training": "78838cda6043f6e4dc1ec5840519c17aeae4d8f5907bd7a55fb39a24430baf7e",
+    "weights": {
+      "20261221-1024": "064b318c16d831d7338219c6bb06ce077d4edc78e36840f0acaeb971f7ddc516",
+      "20261221-4957": "988918a5c959890fff54d4df925a6913cf7896081a12a79429f28c322c23ca83",
+      "20261222-1024": "6d555a57401dbb9e9ecf831940698a9797be224092946dbcca34e6cc5f3c5753",
+      "20261222-4957": "96defdfb51f4c7c99fc26c92605dcf4795525edfb447f9def3e8da465435765f",
+      "20261223-1024": "d46561ebcb3cd3989c5cc3738f118826e994328badf31e6d8ea0589cef60a3c2",
+      "20261223-4957": "577f9d6d5241180d96a82cd5c6e4677462ca2966c6614497505044a761d602e7"
+    },
+    "count": 2229,
+    "frames": 241015,
+    "files": 15603,
+    "torch": "2.11.0+cu130",
+    "lattices": {
+      "stock": "3831e36d34dea5ce25f4f10df208ad6e7a7d2ecfb22574a245f74619d224053f",
+      "20261221-1024": "b8c59b2f5c3995d04c6a7cb86617126d3d9c3a9e26ac5a00b0788bdb5ca4aee2",
+      "20261221-4957": "569fc20826212c0363b0ae1174d8509a8324676d0f52aa2fdd34753808a83bda",
+      "20261222-1024": "858ccc1002a7acafa9ed59524bb0d653caf3a9eace6d8b0621598b75aca880c1",
+      "20261222-4957": "06eec63b7e3625bfa00b9ebda56345209e9c9d722cf94bb9aa740a8c0b460890",
+      "20261223-1024": "bd339a6b56fd06df25837bb7028d4b581dee4a80ca0b6d9c1f50b1c32843e00d",
+      "20261223-4957": "7bbd393baf42682a42f79980255b6b6b593852f27f08b740fbfe0ab356488039"
+    }
+  },
+  "inputs": {
+    "manifest": "a9a1a6e2b63a06c5556e307bade2ba2f8fea722ccf96d922358c1d6cb9a2b3f8",
+    "predictions": "c1f7a7ed870f79faa18808feca0bedb99ecb2b25d43bdb8cf8c40ddd00d5b524",
+    "rare": 3333,
+    "rare_sha256": "61e5cc79839eac12761af9c02d1889dca841939e792ddcb859f2e5505258a4b7",
+    "terms_sha256": "a4f4118b5af3a6cdc4f345cd53d992b68c132423217a5b12419d5cf0feb4df69",
+    "vocabulary": 3489
+  },
+  "scores": "ddd39e62767d4f73af90cd4fa5ce60552a487ca6d6a1145a93aa0e16129168e0",
+  "arms": {
+    "stock": {
+      "counts": {
+        "caption_edits": 5788,
+        "caption_words": 56423,
+        "changed": 0,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 0,
+        "lost": 0,
+        "missed_distinctive": 42,
+        "missed_first": 23,
+        "missing": 70,
+        "new_unsupported": 0,
+        "terms": 829,
+        "unsupported": 58
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "missing": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "missed_distinctive": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261221-1024": {
+      "counts": {
+        "caption_edits": 5826,
+        "caption_words": 56423,
+        "changed": 893,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 4,
+        "lost": 1,
+        "missed_distinctive": 39,
+        "missed_first": 22,
+        "missing": 67,
+        "new_unsupported": 0,
+        "terms": 829,
+        "unsupported": 57
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 38,
+          "interval": [
+            -71.0,
+            158.0
+          ],
+          "improved": 7,
+          "worse": 4
+        },
+        "missing": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_distinctive": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        }
+      }
+    },
+    "20261221-4957": {
+      "counts": {
+        "caption_edits": 5837,
+        "caption_words": 56423,
+        "changed": 912,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 4,
+        "lost": 1,
+        "missed_distinctive": 39,
+        "missed_first": 22,
+        "missing": 66,
+        "new_unsupported": 1,
+        "terms": 829,
+        "unsupported": 58
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 49,
+          "interval": [
+            -57.0,
+            159.0
+          ],
+          "improved": 6,
+          "worse": 6
+        },
+        "missing": {
+          "change": -4,
+          "interval": [
+            -9.0,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 0,
+          "interval": [
+            -3.0,
+            3.0
+          ],
+          "improved": 1,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        }
+      }
+    },
+    "20261222-1024": {
+      "counts": {
+        "caption_edits": 5842,
+        "caption_words": 56423,
+        "changed": 872,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 2,
+        "lost": 1,
+        "missed_distinctive": 41,
+        "missed_first": 23,
+        "missing": 68,
+        "new_unsupported": 0,
+        "terms": 829,
+        "unsupported": 57
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 54,
+          "interval": [
+            -42.0,
+            159.0
+          ],
+          "improved": 5,
+          "worse": 7
+        },
+        "missing": {
+          "change": -2,
+          "interval": [
+            -5.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_distinctive": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261222-4957": {
+      "counts": {
+        "caption_edits": 5831,
+        "caption_words": 56423,
+        "changed": 914,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 5,
+        "lost": 2,
+        "missed_distinctive": 39,
+        "missed_first": 22,
+        "missing": 66,
+        "new_unsupported": 1,
+        "terms": 829,
+        "unsupported": 58
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 43,
+          "interval": [
+            -57.0,
+            151.0
+          ],
+          "improved": 6,
+          "worse": 6
+        },
+        "missing": {
+          "change": -4,
+          "interval": [
+            -11.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 0,
+          "interval": [
+            -3.0,
+            3.0
+          ],
+          "improved": 1,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        }
+      }
+    },
+    "20261223-1024": {
+      "counts": {
+        "caption_edits": 5818,
+        "caption_words": 56423,
+        "changed": 877,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 3,
+        "lost": 1,
+        "missed_distinctive": 40,
+        "missed_first": 23,
+        "missing": 67,
+        "new_unsupported": 0,
+        "terms": 829,
+        "unsupported": 57
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 30,
+          "interval": [
+            -78.0,
+            144.0
+          ],
+          "improved": 6,
+          "worse": 6
+        },
+        "missing": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_distinctive": {
+          "change": -2,
+          "interval": [
+            -5.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261223-4957": {
+      "counts": {
+        "caption_edits": 5828,
+        "caption_words": 56423,
+        "changed": 917,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 3,
+        "lost": 2,
+        "missed_distinctive": 41,
+        "missed_first": 23,
+        "missing": 68,
+        "new_unsupported": 0,
+        "terms": 829,
+        "unsupported": 57
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 40,
+          "interval": [
+            -73.0,
+            161.02499999999964
+          ],
+          "improved": 6,
+          "worse": 6
+        },
+        "missing": {
+          "change": -2,
+          "interval": [
+            -6.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_distinctive": {
+          "change": -1,
+          "interval": [
+            -3.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "stock-lm": {
+      "counts": {
+        "caption_edits": 5761,
+        "caption_words": 56423,
+        "changed": 1296,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 2,
+        "lost": 1,
+        "missed_distinctive": 41,
+        "missed_first": 23,
+        "missing": 70,
+        "new_unsupported": 4,
+        "terms": 829,
+        "unsupported": 62
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "missing": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "missed_distinctive": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261221-1024-lm": {
+      "counts": {
+        "caption_edits": 5781,
+        "caption_words": 56423,
+        "changed": 1244,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 5,
+        "lost": 1,
+        "missed_distinctive": 38,
+        "missed_first": 23,
+        "missing": 65,
+        "new_unsupported": 6,
+        "terms": 829,
+        "unsupported": 63
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 20,
+          "interval": [
+            -76.0,
+            121.0
+          ],
+          "improved": 6,
+          "worse": 5
+        },
+        "missing": {
+          "change": -5,
+          "interval": [
+            -10.024999999999977,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 1,
+          "interval": [
+            0.0,
+            3.0
+          ],
+          "improved": 0,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261221-4957-lm": {
+      "counts": {
+        "caption_edits": 5758,
+        "caption_words": 56423,
+        "changed": 1193,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 4,
+        "lost": 1,
+        "missed_distinctive": 39,
+        "missed_first": 23,
+        "missing": 65,
+        "new_unsupported": 5,
+        "terms": 829,
+        "unsupported": 63
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": -3,
+          "interval": [
+            -97.0,
+            99.0
+          ],
+          "improved": 6,
+          "worse": 6
+        },
+        "missing": {
+          "change": -5,
+          "interval": [
+            -10.024999999999977,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 1,
+          "interval": [
+            0.0,
+            3.0
+          ],
+          "improved": 0,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -2,
+          "interval": [
+            -6.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261222-1024-lm": {
+      "counts": {
+        "caption_edits": 5791,
+        "caption_words": 56423,
+        "changed": 1240,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 4,
+        "lost": 1,
+        "missed_distinctive": 39,
+        "missed_first": 23,
+        "missing": 65,
+        "new_unsupported": 6,
+        "terms": 829,
+        "unsupported": 64
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 30,
+          "interval": [
+            -76.0,
+            145.0
+          ],
+          "improved": 5,
+          "worse": 6
+        },
+        "missing": {
+          "change": -5,
+          "interval": [
+            -10.024999999999977,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 2,
+          "interval": [
+            0.0,
+            5.0
+          ],
+          "improved": 0,
+          "worse": 2
+        },
+        "missed_distinctive": {
+          "change": -2,
+          "interval": [
+            -6.0,
+            0.0
+          ],
+          "improved": 1,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261222-4957-lm": {
+      "counts": {
+        "caption_edits": 5750,
+        "caption_words": 56423,
+        "changed": 1204,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 6,
+        "lost": 0,
+        "missed_distinctive": 36,
+        "missed_first": 21,
+        "missing": 62,
+        "new_unsupported": 4,
+        "terms": 829,
+        "unsupported": 62
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": -11,
+          "interval": [
+            -109.0,
+            94.02499999999964
+          ],
+          "improved": 6,
+          "worse": 4
+        },
+        "missing": {
+          "change": -8,
+          "interval": [
+            -17.0,
+            -1.0
+          ],
+          "improved": 4,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 0,
+          "interval": [
+            -3.0,
+            3.0
+          ],
+          "improved": 1,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -5,
+          "interval": [
+            -11.0,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": -2,
+          "interval": [
+            -5.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        }
+      }
+    },
+    "20261223-1024-lm": {
+      "counts": {
+        "caption_edits": 5803,
+        "caption_words": 56423,
+        "changed": 1258,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 5,
+        "lost": 1,
+        "missed_distinctive": 38,
+        "missed_first": 23,
+        "missing": 64,
+        "new_unsupported": 5,
+        "terms": 829,
+        "unsupported": 63
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": 42,
+          "interval": [
+            -58.0,
+            155.0
+          ],
+          "improved": 7,
+          "worse": 5
+        },
+        "missing": {
+          "change": -6,
+          "interval": [
+            -13.0,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 1,
+          "interval": [
+            0.0,
+            3.0
+          ],
+          "improved": 0,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "20261223-4957-lm": {
+      "counts": {
+        "caption_edits": 5757,
+        "caption_words": 56423,
+        "changed": 1184,
+        "clips": 2229,
+        "distinctive": 291,
+        "first": 155,
+        "gained": 5,
+        "lost": 1,
+        "missed_distinctive": 38,
+        "missed_first": 23,
+        "missing": 64,
+        "new_unsupported": 6,
+        "terms": 829,
+        "unsupported": 64
+      },
+      "paired_vs_matched_stock": {
+        "caption_edits": {
+          "change": -4,
+          "interval": [
+            -93.0,
+            85.0
+          ],
+          "improved": 6,
+          "worse": 6
+        },
+        "missing": {
+          "change": -6,
+          "interval": [
+            -13.0,
+            0.0
+          ],
+          "improved": 3,
+          "worse": 0
+        },
+        "unsupported": {
+          "change": 2,
+          "interval": [
+            0.0,
+            6.0
+          ],
+          "improved": 0,
+          "worse": 1
+        },
+        "missed_distinctive": {
+          "change": -3,
+          "interval": [
+            -8.0,
+            0.0
+          ],
+          "improved": 2,
+          "worse": 0
+        },
+        "missed_first": {
+          "change": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    }
+  },
+  "checks": {
+    "20261221-1024": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": true
+    },
+    "20261221-4957": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": true
+    },
+    "20261222-1024": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": true
+    },
+    "20261222-4957": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": true
+    },
+    "20261223-1024": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": true
+    },
+    "20261223-4957": {
+      "distinctive": false,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": true
+    },
+    "20261221-1024-lm": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": false
+    },
+    "20261221-4957-lm": {
+      "distinctive": false,
+      "first": true,
+      "caption_edits": true,
+      "unsupported": false
+    },
+    "20261222-1024-lm": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": false
+    },
+    "20261222-4957-lm": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": true,
+      "unsupported": true
+    },
+    "20261223-1024-lm": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": false,
+      "unsupported": false
+    },
+    "20261223-4957-lm": {
+      "distinctive": true,
+      "first": true,
+      "caption_edits": true,
+      "unsupported": false
+    }
+  },
+  "passed": false,
+  "scope": "Edited-caption agreement on previously unused computing lectures, evaluation only. Never canonical or verbatim truth. The talk is the resampling unit, not a verified speaker. Each spelling counts once per excerpt. First means first in retained captions, not the full programme. Counts of gains, losses and new unsupported terms use raw greedy stock; paired differences use stock under the same decoder. No use of catalogue, caption or subject hints in recognition.",
+  "receipts": {
+    "analysis": "2788d6368a07885cf518a22ec12d30dd51fed3c83ecb55e5d9382d909c4e34fb",
+    "lattices": "f1c287c23be1d5a096818ea7c9717388bd22ba742e67f44225c612550806b308",
+    "inference": "a051a683e7b93753cdb7422f1b6726e5660586c24b4e3b741d902c478c550a83",
+    "admission": {
+      "count": 2229,
+      "audio_only": "18fada0b889ff11bafbe8df3e461be28c6dbda0b6afb9bf5becd097511ed1b73",
+      "manifest": "a9a1a6e2b63a06c5556e307bade2ba2f8fea722ccf96d922358c1d6cb9a2b3f8",
+      "held_count": 3546,
+      "held_overlap": 0,
+      "prior_overlap": 0,
+      "audit": "e14ea5727eba34f20444128336115de9cff9250a27a91b3e1980b38edbd2e71d",
+      "identity": "465e27361733f2a5b7cdb952af5f1f4f387dac2dc92d2b8cf56ae9b59577e5f1",
+      "masked_terms": false,
+      "trainer": "78838cda6043f6e4dc1ec5840519c17aeae4d8f5907bd7a55fb39a24430baf7e"
+    },
+    "routes": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "search": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5"
+  },
+  "decision": "Reject. With language scores, the three larger models missed two, five and three fewer distinctive terms than stock. First-use misses fell on only one fit. Two models increased the number of catalogue words absent from captions. All three paired distinctive-miss intervals include zero. Only one seed met the complete transfer rule, and the previously measured general safety failures stand."
+}
