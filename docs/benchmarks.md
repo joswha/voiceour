@@ -5761,3 +5761,17 @@ host reused the saved features and ran the beam beside the
 predictions. It sent 2.20 MB of distinct readings and indices
 instead of the 341.05 MB of frame scores. All 29,898 original
 control readings matched.
+
+## AgentBench W11: checking a recording-specific update — 2026-12-21
+
+**The numerical check stopped the experiment before recognition.**
+The [test](../benchmarks/results/20261221-agentbench-w11-entropy-proof.json)
+asked whether confident frames could guide a change to the same
+recording. Metal and CPU gradients agreed in direction. The slope
+estimated from two points differed by 2.90% from the local
+derivative, above the 2% limit.
+
+With double precision throughout, the difference was still 2.88%.
+Halving the distance twice reduced it to 0.76% and then 0.19%.
+The slope varied across the interval. These checks did not change
+the original acceptance rule or produce an accuracy measurement.

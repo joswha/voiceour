@@ -1,0 +1,209 @@
+{
+  "plan": {
+    "source": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880,
+        "index": "ad6f9f058179e39ea6804e8db175cd05681f99490dc43669a9a055613e178688",
+        "mid": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+        "original_lattices": {
+          "general": "9dde114a550e154c2b7edc866cffd8e6e299f553abbeb6e6d75d07d402f350b8"
+        },
+        "old_predictions": "6af1370c736d36d65cfb298d124b155c20495116036929c9b509a20802c27681"
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91,
+        "index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+        "mid": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "original_lattices": {
+          "dev": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+          "stock-dev": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee"
+        },
+        "old_predictions": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff"
+      }
+    },
+    "checkpoint": {
+      "repo": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "revision": "1dd23f46f6d4e6eae2531982ba2e33220086dd97",
+      "sha256": {
+        "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+        "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+        "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+        "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+        "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+      }
+    },
+    "mean": {
+      "sha256": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "record": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+      "component_weights": [
+        "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+        "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+        "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+        "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c"
+      ]
+    },
+    "language": {
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+      "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d"
+    },
+    "scoring": {
+      ".build/agentbench/w7/runs/stock-cuda/general.jsonl": "b6282ba865ba44f8cccba5338d3c50be8abe878ffbfff47671646322675cc5ec",
+      ".build/agentbench/cross-heads/weak/stock-cuda.general.jsonl": "190312413a6ac5ae14b58f6dc36fb23e519dddc5821c5491ad4701a58c3519ba",
+      ".build/agentbench/w10/native/B/general.timed.jsonl": "e41c2ba42d4c98ee54664a92aa2a068e8a2dfa5ad8ae0f48abcb4e3b9dd039e1",
+      ".build/agentbench/w10/native/B/general.seed.jsonl": "575b6ea43e2d992e3304d5757dcf1d64df87b7c10a6606f3b22c058111972d6c",
+      ".build/agentbench/w10/native/B/general.empty.jsonl": "ef7217b08392fd7b52438b6fac937f2c13cdd81d05eeb830bf477ee1e5535b65"
+    },
+    "versions": {
+      "torch": "2.11.0",
+      "torchaudio": "2.11.1",
+      "gguf": "0.19.0",
+      "transformers": "5.27.1",
+      "sentencepiece": "0.2.1",
+      "safetensors": "0.8.0",
+      "whisper-normalizer": "0.1.12",
+      "rapidfuzz": "3.14.5",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0"
+    },
+    "inputs_sha256": "96ee7d3c525b5b1b0e0a5923e40ca723d68d1d2307062f30c45625fa24bd9b56",
+    "old_report_sha256": "f0a388f033ba4a9c93f16dc910459bf2a01a36a480d10e0b245125589669b83f",
+    "accelerator_proof_sha256": "bf068aaa674a0c3f34efb29f1587b9a1b99b2249722514853c305056fd13c6ce",
+    "protocol": "W11 Mac, open-only, one recording and one frozen encoder at a time. Does confidence in the\nrecording's own clear frames help on its less clear ones? No gradient from language, labels,\nother recordings, other branches or prior scales. No training, stored updates, audio, tuning,\nqualification, new seeds or application timing. Pinned eventbypass inputs, indices, batching,\nmodels, baseline checks, decoder, selectors, uncertainty and thresholds. Only four arms, in\norder: original, descent (primary), reverse, shift. Use the existing F32 cached h *before*\nself-conditioning at block 8. Multiply by a single 1024-vector shared over that item's frames.\nStart at all ones. The full fixed network from there includes both sides of the residual bypass,\nblocks 8..15 and tied head. From its intact final F32 log probabilities select unpadded frames\nwhose top label is not blank (0) and has probability >=.90. Freeze that mask. Differentiate\nmean Shannon entropy over the full 16384 labels on those frames w.r.t. this item's scale.\nEach row has its own scale and denominator. Descent delta = clip(-.01*g/RMS(g), -.03, .03);\nzero for no selection or zero gradient. Reverse negates that delta. Shift rotates it right by\n512 channels. No second update or post-clip renormalization. Start each arm at ones, discard\nall vectors within the batch. Monitor mean top confidence on all real, selected and originally\nuncertain nonblank frames from the existing F32 top-1 readouts only. Not a selection signal.\nOne MPS process, F32 eager, no CPU kernel fallback, tracked input, torch 5 threads and interop\n1, other libraries 1. Watermarks .2/.3 as full.py; release after each batch/probe. Refuse above\n4096 padded frames per batch, 1344 per clip, 24 GiB high-water RSS or .3 of recommended memory\nin sampled Metal driver allocations. Use same 12/3 length-sorted batches with 16-frame masks.\nProcess middle general batch first, shortest stock-dev and four-run dev first. In each pass\ncheck that first real batch BEFORE adapting. All nonzero per-item scale gradients must reach\ncosine .9999 with direct CPU autograd (identical frozen F32 weights, same fixed mask, F64 loss).\nRequire exact zeros for unselected and padding gradients. Compare on the largest-norm active row\nagainst CPU central difference in its unit L2 gradient direction, epsilon .005, relative error\n<=.02 vs both gradients. Rebatch that row with poisoned right padding and one other item forced\nto no selected frames; require the same real selection, gradient cosine >=.9999, relative L2\nerror <=.01, zero other and padded gradients, and no change to any unselected item's scale.\nCheck threshold, blank and poisoned padding with an explicit boundary table. Refuse if control\nstep RMS differs by >1e-6, any unchanged row has changed labels/scores or any intact top-24\nuint16/F16 lattice differs bytewise from the archived priors. Refusal stops replay and scoring.\nUse independent stock and mean updates on 91 open dev before the fixed .15 clipped contrast\n(+/-4, last stock score for missing ids, renormalize, stable sort). Routes .3/1/1.5, spelling x1.\nGeneral: stock only on all 1880 rows; routes .2/0/1, greedy descriptive only. Width 16 floor -12.\n8 CPU workers after MPS exits. Compare original Python token search on every intact row and\nfloor(j*N/12), j=0..11 per variant and set. Require all intact texts equal prior. Lock both sets\nbefore scoring. Dev: tech-spelling-v1 three-fold rotation of 26 speakers; minimize edits + 3*misses\non other folds, 10000 paired speaker draws 95202. Require >=397/440 complete values, <=352 edits,\npositive net in >=2 folds, none negative. General: preserve: cluster hash mod 3; on other folds\nexclude any new multiword deletion span vs native, minimize nine-natural-split macro U-WER then\nfewer changes vs native, native last eligible. 4000 within-set cluster draws 20261218. Require\n<=5.25%, >=.10 percentage point gain vs matched intact stock fused, and zero new spans vs native\non all 1880. Diagnostic advance only if primary AND held pass dev OR primary AND held pass fused.\n",
+    "order": [
+      "original",
+      "descent",
+      "reverse",
+      "shift"
+    ],
+    "primary": "descent",
+    "inherited_plan": "e8fb614752d42a253efa51baf118439dc390bf5bb24c62e6256eb6bbd0611d58",
+    "layout": "75529c408678ab6bcf472b47ce3e64c334324a20711c9784f0aba9c5c407ffff",
+    "methods": {
+      ".build/agentbench/w11/tools/regent_plan.py": "c7c9a3c99df874e50a19ad18ff59d48411318ce7225394c78dcb76cd9c913d97",
+      ".build/agentbench/w11/tools/regent_forward.py": "5ec2eff54634a75286c8ca735ab3c770dd9e70decaabc2be15cd0c98a1fd28a6",
+      ".build/agentbench/w11/tools/regent_measure.py": "c53ace111702c709fa19ba2152ee5fedf0ebcfbfd3105e36703a110bf8a74194"
+    },
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "seconds": 0.5853884590032976
+  },
+  "failure": {
+    "plan": "9d03e675aa3f50b072d875d0be8d58952ddedc9dd1bf0dc924e9948790263e59",
+    "memory_bytes": {
+      "recommended": 83494174720,
+      "rss": 3227648000,
+      "driver": 4747149312,
+      "tensors": 3848217600
+    },
+    "device": "mps",
+    "torch_threads": 5,
+    "interop_threads": 1,
+    "fallback": false,
+    "precision": "F32",
+    "tracked_input": true,
+    "labels": 16384,
+    "depth": 8,
+    "jsonl_open_blocked": true,
+    "boundary_cases": 6,
+    "parts": {
+      "general": {
+        "proof": {
+          "passed": false,
+          "masked_max": 0.0,
+          "rows": 12,
+          "selected_frames": 262,
+          "active_rows": 12,
+          "least_cpu_cosine": 0.9999997750481887,
+          "max_cpu_relative_l2": 0.0011356018374760293,
+          "max_relative_fd_error": 0.028987075238680424,
+          "epsilon": 0.005
+        },
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0
+        },
+        "max_errors": {
+          "rms": 0.0
+        }
+      }
+    },
+    "load_seconds": 2.9964968340063933,
+    "seconds": 5.566409499995643,
+    "stopped": true,
+    "error": "AssertionError",
+    "location": [
+      [
+        "regent_forward.py",
+        288,
+        "<module>"
+      ],
+      [
+        "regent_forward.py",
+        261,
+        "run"
+      ],
+      [
+        "regent_forward.py",
+        179,
+        "batch"
+      ],
+      [
+        "regent_forward.py",
+        129,
+        "prove"
+      ]
+    ]
+  },
+  "diagnosis": {
+    "protocol": "A separate numerical investigation, NOT an amendment of regent. Keep the failed original proof and\nits .005 centered step unaltered. Use just its first 12 open general block-input arrays, same frozen mask,\nsame largest-gradient recording and direction, same stock branch. Reproduce the original scalar. Compare\nfull CPU double to the hybrid CPU float/double path. Test three fixed step sizes .005, .0025, .00125, all\nreported. In double, independently integrate directional derivatives at the two Gaussian quadrature points\nof each interval and compare with its actual secant. Report truncation behavior under halving as well as\nRichardson's leading quadratic error correction. Attribute primarily to curvature if full-double error at\n.005 remains above .02, the gradient quadrature agrees with the secant within .001 relative, and both\nhalvings shrink the error at least threefold. No inference-time update, development measurement, threshold\nsubstitution, extra clip, training or release decision. Never save a gradient, recording-specific scale,\ntranscript, selected index or acoustic state.\n",
+    "script": "90cad34b2ba2626083203d6b72ae8e26c0fa6e5f17ea5d130a8352072e96e1a0",
+    "source": "8ad3b2254565613d356e1540652175a315a198483f7289a6beeec3b3042b3962",
+    "prior_relative": 0.028987075238680493,
+    "least_cosine": 0.9999997750481887,
+    "padded_gradient": 0.0,
+    "selected": 262,
+    "cpu_gradient": 0.43978441671975976,
+    "metal_gradient": 0.4396982330220792,
+    "all_double_gradient": 0.43968964711076364,
+    "measurements": [
+      {
+        "epsilon": 0.005,
+        "mixed_slope": 0.45244379878500507,
+        "mixed_relative": 0.028785426640780987,
+        "double_slope": 0.45237398317931227,
+        "double_relative": 0.028848384654718284,
+        "integrated_gradient": 0.45275625766891825,
+        "integral_error": 0.0008694189006221533,
+        "quadratic_correction_error": 0.0005331071854717262,
+        "contraction": 3.7898926710176175
+      },
+      {
+        "epsilon": 0.0025,
+        "mixed_slope": 0.44325600892464384,
+        "mixed_relative": 0.007893849970350919,
+        "double_slope": 0.44303653241059004,
+        "double_relative": 0.007611926552783421,
+        "integrated_gradient": 0.4430494008333635,
+        "integral_error": 2.926705884034694e-05,
+        "quadratic_correction_error": 2.8035532266823537e-05,
+        "contraction": 3.956285740892476
+      },
+      {
+        "epsilon": 0.00125,
+        "mixed_slope": 0.4410022022068,
+        "mixed_relative": 0.0027690510185043316,
+        "double_slope": 0.44053561363568694,
+        "double_relative": 0.0019240082873959174,
+        "integrated_gradient": 0.4405464924443204,
+        "integral_error": 2.4742016795189478e-05
+      }
+    ],
+    "curvature": true,
+    "elapsed": 14.280886499996996
+  },
+  "scope": "Numerical test only. The original stopped before any adaptation, cross-recording isolation probe, recognition or reference scoring. These twelve open inputs and the largest gradient in this fixed batch do not represent the full set. Reproduced the exact earlier order, fixed selected frames and direction. Kept the original failed .005 step and original 2% gate unchanged.",
+  "decision": "The .005 secant differed from the local gradient by 2.8987% and failed. In double precision the discrepancy remained 2.8848%. Halving the step reduced it by 3.79 and 3.96 times; the integrated slope matched the secant within 0.087% of the central derivative. The high slope curvature, not merely rounding in the original hybrid CPU calculation, explains the failure under this test. No adaptation result, new operating point or promoted candidate."
+}
