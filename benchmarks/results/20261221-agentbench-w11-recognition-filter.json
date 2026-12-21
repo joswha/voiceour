@@ -1,0 +1,1087 @@
+{
+  "plan": {
+    "arms": [
+      "stock",
+      "past-485",
+      "future-485",
+      "constant-485",
+      "past-1941",
+      "future-1941",
+      "constant-1941",
+      "reversed",
+      "opposite"
+    ],
+    "audit": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+    "baseline": {
+      "headset": {
+        "features": "878c8ad4a5beadef7813a539b7d5017fcfb1fc25aba4951eefdf65641cb2e57d",
+        "input": "61942bc5441d0bf1a5a940270a6e1a2a147c76c794542b7cb45747801be5f904",
+        "original": "1a99321184068b5e923ea67e29e4408d4df748860218e84cb4171ba5357d2410",
+        "previous": "84b6e27ada4ebb7918bc8c672898e8c776b150289a767ed0f888a65f50928b9f",
+        "tokens": "65866eb458e638f147c1785d71e14730843ace3069bcd1123fce4dfa69dd490c"
+      },
+      "room": {
+        "features": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b",
+        "input": "b0eebd445256acc01418de13731a9352b26860d08756c935dde5c9255d2ec5a8",
+        "original": "423db08b5da4d09e611b4f7c8e6bcc4b20ab85db56179a059f88fbe020839cc4",
+        "previous": "177d88bdd8b10e36f29417566fe0330c9a3a87525b4b295f75a47f99639738bd",
+        "tokens": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab"
+      }
+    },
+    "budget": {
+      "limit": 0.05,
+      "ridge": 0.01,
+      "rms": 0.025
+    },
+    "inputs": "0975d515ecab8d342cbd5db61edd3a605d676ec01d935ad2bc5f16a2b0d3b4f2",
+    "inventory": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+    "lags": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "method": "W11 separate single-microphone adaptation experiment. Optimize the first-order change in the\noriginal full 16384-label Granite CTC loss rather than matching a headset feature or suppressing noise.\nNo recognizer update. Compare against future changes (matched capacity), static equalization, feeding\nfuture values to the past fit and reversing its sign. Distinct from the earlier eight static spectrum\ncoefficients per recording. No recording profiles, speaker features, other input, pilot score selection,\nsynthesis, new data, prediction from a rejected teacher, reference edits, tuning or promotion.\n\nUse the 1941 admitted AMI train pairs in the exact older talkcount order and the first 485. Every\ntraining headset stock label string agrees with the nonempty provider words after normalization and\npasses the existing value and word-run guards. This is weak supervision only. Verify each target path\nagainst the old tables, each waveform in the current W11 81116-exclusion ledger, and earlier speaker\nand meeting disjointness. No gradient on checks, general or technical data. Run a single backward\npass at the zero change on each training observation, both room and headset with equal weight. Loss\nper observation: negative CTC log probability of the complete target divided by label count. Include\nthe dependence of centered deltas on unstacked levels. Verify the adjoint of stacking, masking and\nthree preselected length quartile pairs against unpadded original CPU through all 16 layers, cosine\n>=.9999, relative gradient difference <.02, absolute loss difference <.001. Keep any refusal.\n\nPer 10ms band, ten nonnegative inputs: positive and negative parts of current minus past levels at\nlags 1,2,4,8,16, extending end values. One shared ten-coefficient vector per band across all recordings.\nFit each direction by a single global linearization, not by per-utterance prediction. Accumulate X'X\nand X'g where g is the gradient of one observation and X its feature matrix. Multiply -(X'g) by the\ninverse of X'X plus .01 times mean diagonal times identity. Set a wholly inactive band to zero.\nApply one common positive multiplier giving RMS .025 on all training cells before clipping. At\nrecognition clamp each correction to [-.05,.05] in normalized log power (2 dB). Recompute deltas and\nstack, never shift time. Future: same fitting and normalization using following levels. Constant:\none coefficient per band with a constant-one feature. Apply all prefix and full fits, plus full past\nwith time or sign reversed. Check independent summation and eigenspace solves on the original gradient\nrecords. Fitting label info is never supplied to a second recording during inference.\n\nUse earlier unchanged stock greedy F32 Granite on all 1768 AMI check pairs separately. Require all\nolder feature, token and raw reading controls, peak change <=.050001 and a separate literal filter\ncheck on distributed rows. Postlock only: matched counts on the same 26266 provider words; summarize\nall 46656 six-meeting resamples, shared participants. Fixed primary past-1941 must reduce room edits\nby >=5%, improve >=4 meetings, strictly beat all full controls on room edits, preserve or improve\ncomplete room readings, not add deletions, keep headset within .10 percentage points, and not regress\non room edits at 485. Only then test open general speech with the same filter against native for the\n.10 point improvement and no new spans or protected marker changes. No training on screening data,\nindependent draw, technical or sealed access or claim about native recognition timing.\n",
+    "model": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "prior": {
+      "filter-net/plan.json": "208d504067e1599c759b74f6658e41d06177ece5fb8e3840faec3c5a851bf448",
+      "filter-net/report.json": "0499f68fd84d10763ee69ff4d4df6cc6c0d3131ea9536c99980e2b9793e514ac",
+      "talkcount/plan.json": "b7e5e4ce73b021391976dbd758463c0f5286283d12085b1e4a50a7899c3f85e6",
+      "talkcount/supply.json": "92962abcbdbb4326b8b855d5931a52c6d40fbefc6d58edc7cf6464693d1c467b",
+      "tools/blindrank_score.py": "c9de6f8a22ac1ee94fb1b5e6513790ea5877e4eaa00925670a01f407a583eda5",
+      "tools/rankband_cuda.py": "18e6c7974b61fdafb0eb9ec56b1390fa9237791e8b57cd5a458d43d15009d1e2",
+      "tools/talkcount.py": "06e369a099d867717b0df823ffbd105adb04303169c423ce4fa618227f671624"
+    },
+    "scripts": {
+      "dynamic-gain.sh": "2bc5b787892655027fe8dbd4f29a496750236d97fee460bc92681331fc9b0a22",
+      "dynamic_extract.py": "a3a9f93871960afe792392574a41e3b453a0b0638d20fb866b15f54f5ae18f51",
+      "dynamic_fit.py": "6d46352a7062dc83deea831119ea17fdba26a59be58dfd8f83c9286b323f94d6",
+      "dynamic_gain.py": "019ba37a9a76fa60ea33b41b2d015479c9624278dd826cc8a26ee3102b354988",
+      "dynamic_infer.py": "14e0bc6502c4c282d7b32cd12422beffa83dc260917204134756a34eb09a9326",
+      "dynamic_score.py": "c04a21c8aa01f48edc034b421c60fa38911952f28cb3036faa5d0b84418bff62",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    },
+    "sizes": [
+      485,
+      1941
+    ]
+  },
+  "derivatives": {
+    "admission": {
+      "frames": 105521,
+      "labels": 32399,
+      "pairs": 1941
+    },
+    "batches": 429,
+    "bytes": 1088084480,
+    "counts": {
+      "frames": 211042,
+      "gradient_values": 136010560,
+      "levels": 136010560,
+      "mel": 1700132,
+      "observations": 3882
+    },
+    "lengths": "96568cb9b93a6c90607c55f78547f31bdef436b39f3de4a058c94d3e893a932e",
+    "losses": [
+      0.39141898766200317,
+      0.06619068098628068
+    ],
+    "method": "One signal-gradient observation per training input only. The original CTC loss differentiates\nthrough self-conditioning, both rate changes and the full log-softmax. Reconstruct the derivative\nof centered differences with its exact transpose and check it against direct unstacked CPU autograd.\nStore paired signals and their derivatives internally in original training order, never held inputs.\n",
+    "peak_bytes": 3910062592,
+    "plan": "711d060bdd19bda3a23c802c1c5d6bb316a1dcbbe7ba888b5807365db7cb8c13",
+    "proof": {
+      "counts": {
+        "cases": 27,
+        "cells": 2147040,
+        "directions": 81,
+        "values": 102240
+      },
+      "errors": {
+        "adjoint": 8.881784197001252e-16,
+        "projection": 2.5579538487363607e-13
+      }
+    },
+    "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "tape": "b4778ae69d7355ccc947f3c284769fa73985d7ed095be0b1b16fd6b6f229b06f",
+    "torch": "2.11.0+cu130",
+    "verification": [
+      {
+        "cosine": 0.9999999999456466,
+        "frames": [
+          34,
+          34
+        ],
+        "loss_error": 2.127140760421753e-06,
+        "quartile": 1,
+        "relative": 1.056876426335856e-05,
+        "values": 44160
+      },
+      {
+        "cosine": 0.9999999999243094,
+        "frames": [
+          47,
+          47
+        ],
+        "loss_error": 1.778826117515564e-06,
+        "quartile": 2,
+        "relative": 1.2599227343141622e-05,
+        "values": 60480
+      },
+      {
+        "cosine": 0.9999999999952193,
+        "frames": [
+          67,
+          67
+        ],
+        "loss_error": 2.816319465637207e-06,
+        "quartile": 3,
+        "relative": 4.286408614164919e-06,
+        "values": 86400
+      }
+    ]
+  },
+  "fit": {
+    "bytes": 28420,
+    "errors": {
+      "gram": 2.1202563830901296e-15,
+      "linear": 4.292941509084337e-15,
+      "solution": 6.638149540672258e-15
+    },
+    "gradient": "7dbdd5d292597f90570efb4e29546f6ee8b334715e57f1a538c0511cf46612b9",
+    "method": "CPU only, aggregate over the two observations, never a paired input at inference. Solve a\nregularized least-squares direction then use one global RMS multiplier per method, not per band or\nrecording. Check by independent literal frames, Gram products and eigenspace solves. Use the same\noriginal-scale training signal for both calculations. No held inputs or references.\n",
+    "models": {
+      "constant-1941": {
+        "cells": 136010560,
+        "clipped": 10200792,
+        "clipped_direction": -0.01841868242424411,
+        "direction": -0.020655946830151553,
+        "gram": "8448836e3c96ac44baf10595a225f7625bb1ea213392acd410d2ddbf43d178af",
+        "parameters": 80,
+        "rms": 0.02249944988670063,
+        "solution": "7458ac4d18fbd254f57d81fe4b0ea449c13f636b3ba70812894401653cad5240",
+        "unbounded_rms": 0.025000000000000005
+      },
+      "constant-485": {
+        "cells": 35371840,
+        "clipped": 2652888,
+        "clipped_direction": -0.014944347184899485,
+        "direction": -0.017841204394282745,
+        "gram": "bb4dc042361c08697e8447a90a4a9d0b9616df16555ee8438643b20d5fa4ead0",
+        "parameters": 80,
+        "rms": 0.02136710860316903,
+        "solution": "0a2951a44187682387a085bc8cc551cdf2659e2923e59ff39bda50a7972a04d7",
+        "unbounded_rms": 0.02500000000000003
+      },
+      "future-1941": {
+        "cells": 136010560,
+        "clipped": 7617174,
+        "clipped_direction": -0.07197248759498405,
+        "direction": -0.08202011799655826,
+        "gram": "feb863a6e891eecd5af93e52dbb56f6f023f07ad77452d348fd1ca56a028e928",
+        "parameters": 800,
+        "rms": 0.02039791131032518,
+        "solution": "fa2b9a617604ec8c68892d4034b05944fb1105a322273506a848a8f81b6394d9",
+        "unbounded_rms": 0.02499999999999997
+      },
+      "future-485": {
+        "cells": 35371840,
+        "clipped": 1920852,
+        "clipped_direction": -0.05618337775313208,
+        "direction": -0.06422291057014429,
+        "gram": "70c2719c90f856a5768fdbea5fd06b24eab912c793eeeb57996f2b4bc954bcc4",
+        "parameters": 800,
+        "rms": 0.02048725694720871,
+        "solution": "e813a244c70494b3ae75fdaf65998d2b933f5298bdbd401c9380df57e7fb2824",
+        "unbounded_rms": 0.025000000000000022
+      },
+      "past-1941": {
+        "cells": 136010560,
+        "clipped": 6974278,
+        "clipped_direction": -0.07448594995282323,
+        "direction": -0.08945538592171869,
+        "gram": "9e260416dbb15bb17fe10e3fc1bc2eff4f06beeede374a08ceeb696f99860cb2",
+        "parameters": 800,
+        "rms": 0.019358861347575862,
+        "solution": "9c43e3e47d76b12a7c5faf7dd97a972138e40b6fd9bf6035f3c65eebb2d6216a",
+        "unbounded_rms": 0.025000000000000057
+      },
+      "past-485": {
+        "cells": 35371840,
+        "clipped": 1792845,
+        "clipped_direction": -0.055068697793968925,
+        "direction": -0.06824027874483565,
+        "gram": "1336cb2b769ed5904d26c5eaf425364a8edb28249097e6d2c89f5983801ac645",
+        "parameters": 800,
+        "rms": 0.019434774422001908,
+        "solution": "ceb371302001224312ce597d4ba3a40dd1f84cd9f92561e67b6e8327dd3079b7",
+        "unbounded_rms": 0.02500000000000006
+      }
+    },
+    "plan": "711d060bdd19bda3a23c802c1c5d6bb316a1dcbbe7ba888b5807365db7cb8c13",
+    "weights": "0257057e00c52f0d4b511fb33fd32754ddeec0e3c8d387e9a41ac3278f98c2a3"
+  },
+  "room": {
+    "batches": 177,
+    "checks": {
+      "constant-1941": {
+        "altered": 75365440,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "constant-485": {
+        "altered": 75365440,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "future-1941": {
+        "altered": 75223923,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "future-485": {
+        "altered": 75223920,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "opposite": {
+        "altered": 75223919,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "past-1941": {
+        "altered": 75223919,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "past-485": {
+        "altered": 75223902,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      },
+      "reversed": {
+        "altered": 75223915,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.050000011920928955,
+        "values": 75365440
+      }
+    },
+    "counts": {
+      "cells": 75365440,
+      "frames": 117094,
+      "labels": 306790,
+      "readings": 15912,
+      "rows": 1768
+    },
+    "features": {
+      "constant-1941": "26182296807ad2a0e7f728dab665e1f0692d382cbbfdff670a7ac608adba40fe",
+      "constant-485": "9bb9cafdfe043c09c0cbb4ad13a4a6eb52164c877bd2b873eae10704dfbdf67a",
+      "future-1941": "0d39d7384aae93e9446bfd213cf46ff74a8b60a71bc880804ed4837d12a3767b",
+      "future-485": "ec9f1c309f45c4dfe7803c44d807977ff88c88f73d2f2b7b7b4478b56c98f9cc",
+      "opposite": "e767b5e8d29bb2e8014e0037f0657198e801acb51b88580deabca752dc215e52",
+      "past-1941": "413b43cf9bb6cd9e88db29dc85b7a9336485d69863956105dae3e821daa22d75",
+      "past-485": "19132d90e1240a8f8d0abbd9e3203d8a48f316f43bd6fcf71861adbdf6c972dc",
+      "reversed": "418c0cec2d0273c0d063cc30a17be33b9c70d440f7fe599427a95497eec6d036",
+      "stock": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b"
+    },
+    "fit": "9e9fa108e45900edaaf4bfc468686f0ca8479974b00feaa4fc038eeddae1c9e3",
+    "method": "Test fixed coefficients in isolation on each current observation; no labels, application text,\nrole indicators, alignment information or second microphone in the estimator. Match earlier stocks.\n",
+    "order": [
+      "stock",
+      "past-485",
+      "future-485",
+      "constant-485",
+      "past-1941",
+      "future-1941",
+      "constant-1941",
+      "reversed",
+      "opposite"
+    ],
+    "output": "603d0541011a3efdbc8589e2e18f31085e17e58b8e713b47277da865963d7d33",
+    "peak": 2351783936,
+    "plan": "711d060bdd19bda3a23c802c1c5d6bb316a1dcbbe7ba888b5807365db7cb8c13",
+    "role": "room",
+    "tokens": {
+      "constant-1941": "90a17ce4b01937db221c59a069b52a44d9801efb83afb628ea272e90e4219336",
+      "constant-485": "9e7dc5c96a5d1e00e3fb662224b8c5fe34b97a463731757b6a64057fd5738018",
+      "future-1941": "7f7ce36934e7f6cd725ba4f577a5f621e893bb735f14e68348c5cc106b26eebb",
+      "future-485": "b63bc97aa196ce7b8c91851fc0c6c6edd17f05dbb3f68da29c6278650a271037",
+      "opposite": "e40f3f2ff350cf78ad749afb54f4744f09c724b1a618a8414f4f3c03819f5894",
+      "past-1941": "80047312d6cf322501897081352e6e201b07cf126d1b09c656e069b8cfce5929",
+      "past-485": "848c365031e32970405883130111c35bcf1f6d7092bb61401de8ffce82103aa3",
+      "reversed": "d57b5e6fa6f278ef2532e4a86a639e1de8fab565a045226dfbbd086527ccab96",
+      "stock": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab"
+    }
+  },
+  "headset": {
+    "batches": 177,
+    "checks": {
+      "constant-1941": {
+        "altered": 75365440,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "constant-485": {
+        "altered": 75365440,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "future-1941": {
+        "altered": 75174022,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "future-485": {
+        "altered": 75174034,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "opposite": {
+        "altered": 75173600,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "past-1941": {
+        "altered": 75173600,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "past-485": {
+        "altered": 75173582,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      },
+      "reversed": {
+        "altered": 75174010,
+        "examples": 32,
+        "literal_cells": 3114240,
+        "literal_max": 0,
+        "max_change": 0.05000007152557373,
+        "values": 75365440
+      }
+    },
+    "counts": {
+      "cells": 75365440,
+      "frames": 117094,
+      "labels": 312989,
+      "readings": 15912,
+      "rows": 1768
+    },
+    "features": {
+      "constant-1941": "82b9386d93382f4f4eba9a9330fa44005a72ca2fc65b2b7558e6b685d52de29a",
+      "constant-485": "869c420e990e24449a5a943608d82e2225a07aacc0d262a2ed4907288912ddda",
+      "future-1941": "e2f63b206e9bd0f8dc49cb216d7b2670eb6ed6de2bf57ad5092c193575d4c9b6",
+      "future-485": "ec13058f0aacffc29b751e140454a5b53aa73e1e764ef1180ccb6564528eeac6",
+      "opposite": "9ca3fd8072824221c924fb2f9ec272d61c66fa81b7a82137975fd16cc31e5d9c",
+      "past-1941": "15eee859ec572c491ae24c7619e822a5b54b36e158072b3ad31746de087226a5",
+      "past-485": "84dc354c1c4a95d22e32f5c6cba24843a18b0fec7ca52b3a46a4785c4fe8c81c",
+      "reversed": "b3c07a30213cd5178f94f7c2767627cf28d18297e2f1620a8afd6a7692e8da14",
+      "stock": "878c8ad4a5beadef7813a539b7d5017fcfb1fc25aba4951eefdf65641cb2e57d"
+    },
+    "fit": "9e9fa108e45900edaaf4bfc468686f0ca8479974b00feaa4fc038eeddae1c9e3",
+    "method": "Test fixed coefficients in isolation on each current observation; no labels, application text,\nrole indicators, alignment information or second microphone in the estimator. Match earlier stocks.\n",
+    "order": [
+      "stock",
+      "past-485",
+      "future-485",
+      "constant-485",
+      "past-1941",
+      "future-1941",
+      "constant-1941",
+      "reversed",
+      "opposite"
+    ],
+    "output": "c9bf714e87683a8561d72e51dba0e9c9a4b2bc8c428d7403dda1384f65fd3ee8",
+    "peak": 2351783936,
+    "plan": "711d060bdd19bda3a23c802c1c5d6bb316a1dcbbe7ba888b5807365db7cb8c13",
+    "role": "headset",
+    "tokens": {
+      "constant-1941": "d54272e1a02861f9c5723f8df9972acd2606b6897817fb89827307b80fdd656f",
+      "constant-485": "fd49f8d206a59d4251c6ec9a8921282d6b6ac64b8cdae5aab083e2c1c0f1b22d",
+      "future-1941": "dd4d7d4cbcb6d3243374bda56f20d37535f8a5ba26c9b493323c26cdde6947eb",
+      "future-485": "38f66e4073e52b14b6710476bfdebd68b325adffd9dfb61f48d8bf736cef525e",
+      "opposite": "b0d182718a2cf12baeb16c58da49e62430343cfec827ed084d743240d6cee208",
+      "past-1941": "7d10a7922bf34477da5f40ccd51afb4d829913579ff387c4d167b9307a9cfefd",
+      "past-485": "d24d88ce385ce4567e194b9e9a6fc972a281b894fbbecc71b6ce3083a335576f",
+      "reversed": "2f508d1ba442ed04019ce1caa676f13e6b6e42a887e99dcf5e51dec286cfd1da",
+      "stock": "65866eb458e638f147c1785d71e14730843ace3069bcd1123fce4dfa69dd490c"
+    }
+  },
+  "report": {
+    "advance": false,
+    "checks": {
+      "headset": "4ba8f86e2b1710356e38dc83f1899b3d47fb9bb2201d4873eb4886f4fa4a3021",
+      "room": "e7c011ded581d9269ee3361fa80755ba711b82cc6b8648e647ada19c80b3f44a"
+    },
+    "fit": "9e9fa108e45900edaaf4bfc468686f0ca8479974b00feaa4fc038eeddae1c9e3",
+    "headset": "be6e47c9e14a69dd21b547bb9c0f204acbbd27b784dd93a67642b37e687a74b3",
+    "method": "Post-lock AMI scoring only. Compare full references and paired restoration/loss with a second\nscalar word-distance implementation and all exact meeting bootstrap multiplicities. All six meetings\nshare a component and do not supply independent speaker replication. Never select by their labels.\n",
+    "plan": "711d060bdd19bda3a23c802c1c5d6bb316a1dcbbe7ba888b5807365db7cb8c13",
+    "resamples": 46656,
+    "room": "f20c8038b674355eb36822a215aa0a4f23c2bbb09213d33eec152dced2cc6d25",
+    "scores": {
+      "headset": {
+        "constant-1941": {
+          "delta_by_meeting": [
+            -4,
+            -3,
+            -3,
+            1,
+            -2,
+            2
+          ],
+          "fewer": 4,
+          "more": 2,
+          "rate": 5.219675626284931,
+          "resampled_change": [
+            -19.0,
+            2.0
+          ],
+          "total": {
+            "added": 33,
+            "better": 38,
+            "changed": 133,
+            "complete": 1027,
+            "deletions": 449,
+            "edits": 1371,
+            "insertions": 299,
+            "lost": 15,
+            "restored": 22,
+            "rows": 1768,
+            "saved": 42,
+            "substitutions": 623,
+            "words": 26266,
+            "worse": 30
+          }
+        },
+        "constant-485": {
+          "delta_by_meeting": [
+            -4,
+            -1,
+            -8,
+            8,
+            2,
+            3
+          ],
+          "fewer": 3,
+          "more": 3,
+          "rate": 5.253940455341506,
+          "resampled_change": [
+            -25.0,
+            25.0
+          ],
+          "total": {
+            "added": 41,
+            "better": 37,
+            "changed": 165,
+            "complete": 1023,
+            "deletions": 455,
+            "edits": 1380,
+            "insertions": 299,
+            "lost": 18,
+            "restored": 21,
+            "rows": 1768,
+            "saved": 41,
+            "substitutions": 626,
+            "words": 26266,
+            "worse": 38
+          }
+        },
+        "future-1941": {
+          "delta_by_meeting": [
+            -18,
+            7,
+            1,
+            15,
+            1,
+            -2
+          ],
+          "fewer": 2,
+          "more": 4,
+          "rate": 5.269169268255539,
+          "resampled_change": [
+            -48.0,
+            49.0
+          ],
+          "total": {
+            "added": 59,
+            "better": 49,
+            "changed": 218,
+            "complete": 1021,
+            "deletions": 441,
+            "edits": 1384,
+            "insertions": 292,
+            "lost": 23,
+            "restored": 24,
+            "rows": 1768,
+            "saved": 55,
+            "substitutions": 651,
+            "words": 26266,
+            "worse": 55
+          }
+        },
+        "future-485": {
+          "delta_by_meeting": [
+            -7,
+            7,
+            -1,
+            5,
+            -2,
+            0
+          ],
+          "fewer": 3,
+          "more": 2,
+          "rate": 5.261554861798523,
+          "resampled_change": [
+            -20.0,
+            24.0
+          ],
+          "total": {
+            "added": 55,
+            "better": 51,
+            "changed": 196,
+            "complete": 1026,
+            "deletions": 444,
+            "edits": 1382,
+            "insertions": 303,
+            "lost": 19,
+            "restored": 25,
+            "rows": 1768,
+            "saved": 53,
+            "substitutions": 635,
+            "words": 26266,
+            "worse": 47
+          }
+        },
+        "opposite": {
+          "delta_by_meeting": [
+            1,
+            3,
+            4,
+            1,
+            3,
+            0
+          ],
+          "fewer": 0,
+          "more": 5,
+          "rate": 5.299626894083606,
+          "resampled_change": [
+            5.0,
+            19.0
+          ],
+          "total": {
+            "added": 59,
+            "better": 44,
+            "changed": 219,
+            "complete": 1018,
+            "deletions": 449,
+            "edits": 1392,
+            "insertions": 307,
+            "lost": 23,
+            "restored": 21,
+            "rows": 1768,
+            "saved": 47,
+            "substitutions": 636,
+            "words": 26266,
+            "worse": 56
+          }
+        },
+        "past-1941": {
+          "delta_by_meeting": [
+            -5,
+            1,
+            2,
+            9,
+            1,
+            1
+          ],
+          "fewer": 1,
+          "more": 5,
+          "rate": 5.288205284398082,
+          "resampled_change": [
+            -11.0,
+            30.0
+          ],
+          "total": {
+            "added": 59,
+            "better": 47,
+            "changed": 226,
+            "complete": 1018,
+            "deletions": 446,
+            "edits": 1389,
+            "insertions": 313,
+            "lost": 26,
+            "restored": 24,
+            "rows": 1768,
+            "saved": 50,
+            "substitutions": 630,
+            "words": 26266,
+            "worse": 53
+          }
+        },
+        "past-485": {
+          "delta_by_meeting": [
+            -3,
+            -3,
+            -2,
+            3,
+            -3,
+            0
+          ],
+          "fewer": 4,
+          "more": 1,
+          "rate": 5.223482829513439,
+          "resampled_change": [
+            -17.0,
+            3.0
+          ],
+          "total": {
+            "added": 60,
+            "better": 60,
+            "changed": 216,
+            "complete": 1033,
+            "deletions": 437,
+            "edits": 1372,
+            "insertions": 308,
+            "lost": 19,
+            "restored": 32,
+            "rows": 1768,
+            "saved": 68,
+            "substitutions": 627,
+            "words": 26266,
+            "worse": 50
+          }
+        },
+        "reversed": {
+          "delta_by_meeting": [
+            -11,
+            -1,
+            -10,
+            -1,
+            -2,
+            -2
+          ],
+          "fewer": 6,
+          "more": 0,
+          "rate": 5.151145968171781,
+          "resampled_change": [
+            -47.0,
+            -8.0
+          ],
+          "total": {
+            "added": 36,
+            "better": 58,
+            "changed": 211,
+            "complete": 1032,
+            "deletions": 436,
+            "edits": 1353,
+            "insertions": 297,
+            "lost": 16,
+            "restored": 28,
+            "rows": 1768,
+            "saved": 63,
+            "substitutions": 620,
+            "words": 26266,
+            "worse": 34
+          }
+        },
+        "stock": {
+          "delta_by_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fewer": 0,
+          "more": 0,
+          "rate": 5.253940455341506,
+          "resampled_change": [
+            0.0,
+            0.0
+          ],
+          "total": {
+            "added": 0,
+            "better": 0,
+            "changed": 0,
+            "complete": 1020,
+            "deletions": 449,
+            "edits": 1380,
+            "insertions": 310,
+            "lost": 0,
+            "restored": 0,
+            "rows": 1768,
+            "saved": 0,
+            "substitutions": 621,
+            "words": 26266,
+            "worse": 0
+          }
+        }
+      },
+      "room": {
+        "constant-1941": {
+          "delta_by_meeting": [
+            -3,
+            -8,
+            9,
+            1,
+            12,
+            -4
+          ],
+          "fewer": 3,
+          "more": 3,
+          "rate": 8.714688190055584,
+          "resampled_change": [
+            -26.0,
+            42.0
+          ],
+          "total": {
+            "added": 90,
+            "better": 74,
+            "changed": 302,
+            "complete": 812,
+            "deletions": 914,
+            "edits": 2289,
+            "insertions": 369,
+            "lost": 26,
+            "restored": 22,
+            "rows": 1768,
+            "saved": 83,
+            "substitutions": 1006,
+            "words": 26266,
+            "worse": 77
+          }
+        },
+        "constant-485": {
+          "delta_by_meeting": [
+            14,
+            7,
+            19,
+            -2,
+            15,
+            -1
+          ],
+          "fewer": 2,
+          "more": 4,
+          "rate": 8.88601233533846,
+          "resampled_change": [
+            14.0,
+            89.0
+          ],
+          "total": {
+            "added": 163,
+            "better": 99,
+            "changed": 437,
+            "complete": 807,
+            "deletions": 954,
+            "edits": 2334,
+            "insertions": 370,
+            "lost": 33,
+            "restored": 24,
+            "rows": 1768,
+            "saved": 111,
+            "substitutions": 1010,
+            "words": 26266,
+            "worse": 124
+          }
+        },
+        "future-1941": {
+          "delta_by_meeting": [
+            -3,
+            12,
+            10,
+            2,
+            8,
+            5
+          ],
+          "fewer": 1,
+          "more": 5,
+          "rate": 8.81748267722531,
+          "resampled_change": [
+            8.0,
+            57.0
+          ],
+          "total": {
+            "added": 146,
+            "better": 94,
+            "changed": 423,
+            "complete": 805,
+            "deletions": 926,
+            "edits": 2316,
+            "insertions": 370,
+            "lost": 41,
+            "restored": 30,
+            "rows": 1768,
+            "saved": 112,
+            "substitutions": 1020,
+            "words": 26266,
+            "worse": 124
+          }
+        },
+        "future-485": {
+          "delta_by_meeting": [
+            8,
+            12,
+            14,
+            0,
+            10,
+            5
+          ],
+          "fewer": 0,
+          "more": 5,
+          "rate": 8.874590725652935,
+          "resampled_change": [
+            26.0,
+            70.0
+          ],
+          "total": {
+            "added": 159,
+            "better": 96,
+            "changed": 427,
+            "complete": 812,
+            "deletions": 930,
+            "edits": 2331,
+            "insertions": 378,
+            "lost": 35,
+            "restored": 31,
+            "rows": 1768,
+            "saved": 110,
+            "substitutions": 1023,
+            "words": 26266,
+            "worse": 131
+          }
+        },
+        "opposite": {
+          "delta_by_meeting": [
+            -7,
+            2,
+            6,
+            14,
+            7,
+            11
+          ],
+          "fewer": 1,
+          "more": 5,
+          "rate": 8.813675473996803,
+          "resampled_change": [
+            -1.0,
+            63.0
+          ],
+          "total": {
+            "added": 177,
+            "better": 117,
+            "changed": 477,
+            "complete": 809,
+            "deletions": 920,
+            "edits": 2315,
+            "insertions": 366,
+            "lost": 43,
+            "restored": 36,
+            "rows": 1768,
+            "saved": 144,
+            "substitutions": 1029,
+            "words": 26266,
+            "worse": 146
+          }
+        },
+        "past-1941": {
+          "delta_by_meeting": [
+            -6,
+            13,
+            14,
+            -4,
+            21,
+            10
+          ],
+          "fewer": 2,
+          "more": 4,
+          "rate": 8.870783522424427,
+          "resampled_change": [
+            1.0,
+            93.0
+          ],
+          "total": {
+            "added": 168,
+            "better": 110,
+            "changed": 443,
+            "complete": 794,
+            "deletions": 943,
+            "edits": 2330,
+            "insertions": 375,
+            "lost": 49,
+            "restored": 27,
+            "rows": 1768,
+            "saved": 120,
+            "substitutions": 1012,
+            "words": 26266,
+            "worse": 134
+          }
+        },
+        "past-485": {
+          "delta_by_meeting": [
+            -2,
+            15,
+            9,
+            0,
+            22,
+            3
+          ],
+          "fewer": 1,
+          "more": 4,
+          "rate": 8.866976319195919,
+          "resampled_change": [
+            8.0,
+            89.0
+          ],
+          "total": {
+            "added": 177,
+            "better": 116,
+            "changed": 447,
+            "complete": 809,
+            "deletions": 912,
+            "edits": 2329,
+            "insertions": 382,
+            "lost": 44,
+            "restored": 37,
+            "rows": 1768,
+            "saved": 130,
+            "substitutions": 1035,
+            "words": 26266,
+            "worse": 145
+          }
+        },
+        "reversed": {
+          "delta_by_meeting": [
+            1,
+            -12,
+            2,
+            -11,
+            12,
+            4
+          ],
+          "fewer": 2,
+          "more": 4,
+          "rate": 8.672808954541994,
+          "resampled_change": [
+            -43.0,
+            35.0
+          ],
+          "total": {
+            "added": 123,
+            "better": 110,
+            "changed": 415,
+            "complete": 821,
+            "deletions": 922,
+            "edits": 2278,
+            "insertions": 362,
+            "lost": 30,
+            "restored": 35,
+            "rows": 1768,
+            "saved": 127,
+            "substitutions": 994,
+            "words": 26266,
+            "worse": 105
+          }
+        },
+        "stock": {
+          "delta_by_meeting": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fewer": 0,
+          "more": 0,
+          "rate": 8.688037767456027,
+          "resampled_change": [
+            0.0,
+            0.0
+          ],
+          "total": {
+            "added": 0,
+            "better": 0,
+            "changed": 0,
+            "complete": 816,
+            "deletions": 908,
+            "edits": 2282,
+            "insertions": 369,
+            "lost": 0,
+            "restored": 0,
+            "rows": 1768,
+            "saved": 0,
+            "substitutions": 1005,
+            "words": 26266,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "tests": {
+      "benefit": false,
+      "complete": false,
+      "controls": false,
+      "deletions": false,
+      "groups": false,
+      "headset": true,
+      "quarter": false
+    }
+  },
+  "digests": {
+    "plan": "711d060bdd19bda3a23c802c1c5d6bb316a1dcbbe7ba888b5807365db7cb8c13",
+    "derivatives": "7dbdd5d292597f90570efb4e29546f6ee8b334715e57f1a538c0511cf46612b9",
+    "fit": "9e9fa108e45900edaaf4bfc468686f0ca8479974b00feaa4fc038eeddae1c9e3",
+    "room": "f20c8038b674355eb36822a215aa0a4f23c2bbb09213d33eec152dced2cc6d25",
+    "headset": "be6e47c9e14a69dd21b547bb9c0f204acbbd27b784dd93a67642b37e687a74b3",
+    "report": "6c8016b9ca0ad1254c33cdab2f23806c039c721daddacb81af465b360db1b57c"
+  },
+  "derivative_check": "4f4a3b655c2e18dbae17aa49d58a5d9e564818b234a2405af65d922efbcc9c67",
+  "scope": "Freeze the full-vocabulary recognizer. Use only the earlier 1,941 guarded learn pairs for the loss derivative. Preserve the same labels, exposures, pair order and untouched check partition. Estimated directional changes are first-order predictions, not measured error changes. AMI count differences refer to the annotations. The six meetings are one connected component and do not provide six independent speaker samples.",
+  "decision": "Reject the causal filter. Against stock it saved 120 room discrepancies but added 168, including a net increase of 35 word deletions. The smaller fit also regressed. Among seven required conditions only the headset tolerance held. Reversing the direction of time was a control only. Do not select it or run general evaluation."
+}

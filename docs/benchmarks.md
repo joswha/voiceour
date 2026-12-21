@@ -7590,3 +7590,26 @@ Two calculations agreed on all 364 winning paths. All three
 speaker groups kept the earlier decoder. Even including the
 specialist alone, the six sets of readings contained only 394
 correct values in total.
+
+## AgentBench W11: learning an input filter from recognition loss — 2026-12-21
+
+**The learned filter added 48 room word edits, including 35
+more deletions.** The [comparison](../benchmarks/results/20261221-agentbench-w11-recognition-filter.json)
+kept Granite fixed. It measured how each input level affected
+the recognition loss on [1,941 AMI training pairs](#agentbench-w11-limiting-extra-labels-on-room-recordings--2026-12-21).
+Each band used increases and decreases over the preceding 10,
+20, 40, 80 and 160 ms. Changes were limited to 2 dB.
+Recognition used one microphone at a time.
+
+| Filter | Room edits | Complete room matches of 1,768 | Headset edits |
+|---|---:|---:|---:|
+| None | 2,282 | 816 | 1,380 |
+| Preceding levels, 485 pairs | 2,329 | 809 | 1,372 |
+| Preceding levels, 1,941 pairs | 2,330 | 794 | 1,389 |
+| Following levels, 1,941 pairs | 2,316 | 805 | 1,384 |
+| Constant per band, 1,941 pairs | 2,289 | 812 | 1,371 |
+
+The full past-level filter saved 120 edits and added 168 against
+the provider text. Only two of six meetings improved. The middle
+95% of the meeting resamples gave one to 93 more edits.
+The meetings share speakers. No filter advanced to general speech.
