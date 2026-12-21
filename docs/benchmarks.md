@@ -1222,6 +1222,13 @@ Equal states must give identical future scores and transitions.
 Check new scorers against `beam.search` before relying on them.
 Keep matched application timing separate from research jobs.
 
+On the CUDA research host, `fast_lattice.lattices(scores, lengths, top)`
+returns a list of the same `(ids, logp)` pairs as `full.lattice`
+and the number of frames checked for ties on the CPU. Supply a
+batch of logits and each clip’s unpadded frame count. Only the
+requested labels are retained. The [comparison](#agentbench-w11-reusing-frozen-speech-features--2026-12-21)
+checks exact order as well as probability.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -5686,3 +5693,21 @@ on People’s Speech but added 22 on VoxPopuli and 50 on AMI.
 Those are comparisons with provider text. The measured general
 regression was 0.248 points, with a paired 95% interval of
 0.13 to 0.37 points.
+
+## AgentBench W11: reusing frozen speech features — 2026-12-21
+
+**All 1,341,298 frame predictions matched the original label order
+and scores.** The [CUDA comparison](../benchmarks/results/20261221-agentbench-w11-cuda-transfer.json)
+kept the 24 highest scores on the GPU and checked the next score
+for a tie. Only 167 frames needed full scores on the CPU to
+preserve its tie order. The explicit score and index transfers
+fell from 87.90 GB to 0.275 GB. On a 1,656-frame training batch,
+this extraction ran 4.78 times as fast in the two-order comparison.
+
+The 6,933 recordings required 157.45 seconds to read and encode.
+Reloading, checking and returning their saved features to the GPU
+took 5.94 seconds with a warm cache. The full-precision cache
+occupies 6.86 GB on the research host. It separates training,
+training checks and general speech. Reuse requires the same frozen
+encoder, input identities, batch layout and precision. These are
+research stage times, not application measurements.

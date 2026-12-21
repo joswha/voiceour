@@ -1,0 +1,222 @@
+{
+  "plan": {
+    "scope": "Offline CUDA score extraction and reuse, no ASR or shipping change. No new training, models, audio, labels or test impressions. The prior per-clip CPU reference is full.lattice in the exact focus snapshot.",
+    "correction": "Compute full-vocabulary float32 log-softmax on the device as before. Request one extra sorted entry and transfer the small table instead of 16,384 floats per frame. Check before narrowing; any tie among the first k+1 including a boundary tie is resolved by the original CPU topk on exactly that frame. Do not assume a CUDA tie order or alter rankings. Preserve the reference numpy float16 conversion.",
+    "trial": "Use the previous conditional and source-agreement recording order and exact batch cuts. Warm synthetic random, tie and noncontiguous cases with known dimensions, varying top widths. Microbenchmark in both orders. On fresh frozen-state extraction, bind outputs to the model, ordered input hashes, backend, dtype, mask and batch; use only the separate role cached solely on Ubuntu. Reopen exact original tensors with the existing cache API. Verify the complete stock and previously trained conditional-1950 head against original held and general hashes. Verify training states by fresh matched stock replay and ordered batch checksums in the new archive. Require all arrays to be identical and at least 1.5x for both ordinary synthetic and sampled real score transfers before using the accelerated extraction."
+  },
+  "evidence": {
+    "protocol": "W11 reusable Ubuntu frozen residual inputs, separate from W6 and all earlier caches.\n\nUse the exact batch cuts, material, ordering, CUDA float32 stock checkpoint and pinned frame computation\nfrom the source-agreement comparison. Keep the two unrounded 1024-wide arrays, including original padding,\nkeyed by role and ordered inputs. No half precision state conversion, training, additional data, transcript,\nbody of a held row, promotion or native execution. Training access is scoped to the 1950 admitted corrections;\nthe 3103 training checks and 1880 December inputs are separate prediction-only stores. Never reuse these\nstates for an update to any weight upstream of the final hidden state. Never reuse a differently padded batch.\nUse full.cache_write/cache_read: reject a partial, modified, mis-keyed or cross-role batch. Include activation\nshapes, model, tools, device and library identity and batch payload in the archive identity.\n\nMeasure the CUDA extraction change versus full.lattice in two orders on a fixed synthetic batch and the\nmiddle full training batch. No simultaneous GPU job. Compare ordered uint16 and float16 bytes. Detect ties\non exact float32 values before conversion, including last-retained vs first-dropped. Keep CPU topk on those\nframes only. Require identical arrays, each two-order combined speed ratio >=1.5 and exact digests of the\nprevious stock and conditional-1950 predictions across every held/general clip. For training, compare all\ncached stock results with the unmodified per-clip CPU-topk results from the fresh stock pass. No ASR test\noutcome selection. The one-time extraction and hot reload measures exclude model load and training.\n",
+    "script": "3b916ab077b97e8a240b81816e17b112cfe819794a5b1afd7f87dc9ce3031059",
+    "component": "26e82e30775befaed11bbaa43cb4a9385360c0c3eeee70e1f8ca0e149b76e3a0",
+    "launcher": "ce9abef62052153c1a5b229cd2f4199fb36d06b8fd7a00f43d22b06bfd8e7115",
+    "inputs": {
+      "tools/groupfit_plan.py": "52a9f57f27641f1f8c37d4613530eb8f9164e6924402fca587655f5f05b017cb",
+      "groupfit/freeze.json": "5b22de1de3d8b6be2d1515218c3be277dd213aeb5ef68826c6fc4761a4b3893b",
+      "groupfit/inference.json": "38a344b1825f6a12f12bed7fc71cbc7412448ab1620695ccec2e9c7898e4b71b",
+      "conditional/fit.json": "8c39ba1f38a508e7213f50403cc360b626bc3cfaaef9bfbcb3d276aabddd50cc",
+      "conditional/inference.json": "e5babbbf3b77590a375299c1bcd02698308767077daee091229a5ba4f66e27a2",
+      "qualification/embedded/embedded-audit.json": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b"
+    },
+    "configuration": {
+      "version": 1,
+      "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+      "block": 8,
+      "dtype": "float32",
+      "device": "cuda",
+      "archive": 1,
+      "encoder": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "torch": "2.11.0+cu130",
+      "hardware": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER"
+      },
+      "device_index": 0,
+      "final_block": 16,
+      "schedule": "5b22de1de3d8b6be2d1515218c3be277dd213aeb5ef68826c6fc4761a4b3893b"
+    },
+    "proof": {
+      "numerics": {
+        "distributions": 24,
+        "frames": 648,
+        "ties": 277,
+        "outputs": 9180
+      },
+      "synthetic": {
+        "seconds": {
+          "original": [
+            0.011922055661367873,
+            0.01153944000058497
+          ],
+          "reduced": [
+            0.0025239636500676474,
+            0.002497292007319629
+          ]
+        },
+        "ratio": 4.6724359926657515,
+        "ties": 1,
+        "frames": 1140,
+        "shape": [
+          12,
+          96,
+          16384
+        ]
+      }
+    },
+    "built": {
+      "fit": {
+        "index": "f685583a232c46f6a1ba21dd235f19ce660f295cb791cce2d135e9c20c9a05d1",
+        "counts": {
+          "rows": 1950,
+          "frames": 326384,
+          "batches": 214,
+          "padded": 327352,
+          "bytes": 2681899696
+        },
+        "seconds": {
+          "encoder": 59.06735299236607,
+          "persist": 1.7849499322474003
+        },
+        "stock": "27468e5fff36482fa0fff516ee70614d8e3ab927bc503b4e27b180b091f33374",
+        "timing": {
+          "seconds": {
+            "original": [
+              0.016612354995838057,
+              0.016572785330936313
+            ],
+            "reduced": [
+              0.0035037733420419195,
+              0.003432164997017632
+            ]
+          },
+          "ratio": 4.784520666784643,
+          "ties": 1,
+          "frames": 1656,
+          "shape": [
+            9,
+            184,
+            16384
+          ]
+        }
+      },
+      "held": {
+        "index": "ee42085077a34ace361366a76dd2606b121e29fb5988b2da9d9bee9b5b4f86e4",
+        "counts": {
+          "rows": 3103,
+          "frames": 348595,
+          "batches": 269,
+          "padded": 349759,
+          "bytes": 2865523976
+        },
+        "seconds": {
+          "encoder": 65.94472366175614,
+          "persist": 1.9734266207669862
+        }
+      },
+      "general": {
+        "index": "10fffbe1ec080c00def0d1746cbbda745b604e2a950c4616f78a16d9326e0842",
+        "counts": {
+          "rows": 1880,
+          "frames": 158862,
+          "batches": 159,
+          "padded": 160222,
+          "bytes": 1312715112
+        },
+        "seconds": {
+          "encoder": 32.43574141518911,
+          "persist": 0.9217279187869281
+        }
+      }
+    },
+    "reuse": {
+      "fit": {
+        "verified": {
+          "stock": "27468e5fff36482fa0fff516ee70614d8e3ab927bc503b4e27b180b091f33374"
+        },
+        "counts": {
+          "batches": 214,
+          "rows": 1950,
+          "frames": 326384,
+          "distributions": 326384,
+          "ties": 53,
+          "scored_elements": 5363335168,
+          "padded_distributions": 327352,
+          "before_bytes": 21389901824,
+          "compact_bytes": 67634824
+        },
+        "seconds": {
+          "read_verify_to_device": 2.3374039866612293,
+          "projection": 1.2911613321630284,
+          "extract": 0.6835802883724682
+        }
+      },
+      "held": {
+        "verified": {
+          "stock": "eda20038ce9e45862c96e707a40326f865411d37cfd0a4e6948c0d7231d6366c",
+          "conditional-1950": "08ad1009f0f4c87fee438adeb9b27ef06b1ec49af1478198be7ab592e1a3535b"
+        },
+        "counts": {
+          "batches": 269,
+          "rows": 3103,
+          "frames": 348595,
+          "distributions": 697190,
+          "ties": 86,
+          "scored_elements": 11460902912,
+          "padded_distributions": 699518,
+          "before_bytes": 45691043840,
+          "compact_bytes": 142742312
+        },
+        "seconds": {
+          "read_verify_to_device": 2.467303809011355,
+          "projection": 2.854179370275233,
+          "extract": 1.4464030636008829
+        }
+      },
+      "general": {
+        "verified": {
+          "stock": "68a38d5a477ea2c09a1d124287cf1fb64116f0b0c105ceec35f61fcbba109de7",
+          "conditional-1950": "c52424dc1fab931143a8706c00a81e7a1da604e34174ca502130aa5572f3bb6f"
+        },
+        "counts": {
+          "batches": 159,
+          "rows": 1880,
+          "frames": 158862,
+          "distributions": 317724,
+          "ties": 28,
+          "scored_elements": 5250154496,
+          "padded_distributions": 320444,
+          "before_bytes": 20822360064,
+          "compact_bytes": 64642256
+        },
+        "seconds": {
+          "read_verify_to_device": 1.1360182274365798,
+          "projection": 1.327345940459054,
+          "extract": 0.6744231017655693
+        }
+      }
+    },
+    "peak_cuda": 2382379008,
+    "accepted": true
+  },
+  "scope": "Research on the Ubuntu CUDA host only. Original unmodified models and labels. Compare freshly computed per-clip CPU top-k with compact batch extraction for the earlier 1,950 training recordings. Compare both stock and one previously frozen residual against the prior per-clip archives on 3,103 training checks and 1,880 December inputs. Use exact ordered NPZ digests including both token IDs and stored scores. Caches are separate by role and retain full float32 precision. A different encoder, padding plan or recording order is not permitted to use them. Neither original training cache was replaced.",
+  "accounting": "Explicit arrays only: previously real frames times 16,384 float32 values; now padded frames times 25 float32 values and 24 int32 labels, plus one int64 index and the full table row per tie. Excludes allocator overhead, model and feature transfers, and CPU casts. Encoder, persist, and verified hot reload are separate component observations, not end-to-end speed ratios or warm application timings. The cache was freshly written; the OS can satisfy a hot read from RAM.",
+  "totals": {
+    "batches": 642,
+    "rows": 6933,
+    "frames": 833841,
+    "distributions": 1341298,
+    "ties": 167,
+    "scored_elements": 22074392576,
+    "padded_distributions": 1347314,
+    "before_bytes": 87903305728,
+    "compact_bytes": 275019392,
+    "bytes": 6860138784
+  },
+  "seconds": {
+    "encoder": 157.44781806931132,
+    "persist": 4.6801044718013145,
+    "read_verify_to_device": 5.940726023109164,
+    "projection": 5.472686642897315,
+    "extract": 2.8044064537389204
+  },
+  "decision": "Keep optional device selection and this frozen-state cache for downstream research. All 1,341,298 frame results reproduced. The reference tie rule was required on 167 frames. Reuse is not a recognition improvement. No proposal to change the app, published model or reference implementation."
+}
