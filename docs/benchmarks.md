@@ -7381,3 +7381,22 @@ percentage points. One new multiword deletion appeared against
 the matched control. All three developer speaker groups selected
 the unmodified search. The independent replay matched all
 7,884 searches. This is not a [device timing result](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: when two sounds differ in voicing — 2026-12-21
+
+**Treating eight pairs of sounds as equivalent did not change
+any developer reading.** The [comparison](../benchmarks/results/20261221-agentbench-w11-voicing-classes.json)
+kept both [pronunciation models](#agentbench-w11-pronunciation-evidence-at-two-depths--2026-12-21)
+fixed. It summed the probability of complete pronunciations
+that differed only in voicing. It combined sounds after removing
+repeats and blanks. For example, consecutive P and B still
+counted as two sounds, unlike two consecutive P labels.
+
+The check covered 488,280 short paths and reproduced 71,176
+likelihoods by reversing both the frame scores and the target
+labels. Combining the pairs earlier or assigning different partners also left the
+developer result at 344 word edits and 395 of 440 values.
+All three speaker groups selected the original pronunciation
+score. On general speech the proposed rule changed four readings,
+saved one word edit and added two. Macro U-WER rose from 5.4062%
+to 5.4093% without new multiword deletions.
