@@ -1,0 +1,237 @@
+{
+  "components": {
+    "protocol": "W11 separate reachability audit. Can ANY fixed weights for the existing CTC, routes language, word\nand token score reach less than 5% on the earlier two-frame general menus? Use all 111672 collapsed\nlabel sequences, not only the best tokenization of each string at the old settings. Freeze the same scores\nand guard membership before reading any reference. Keep every 24-label frame, all times, no added paths.\nCompare the raw menu and the same menu filtered by the earlier one-percent lexical veto, which always\npermits native. Primary = checked. For both, allow any tied winner to get the best possible error count.\nNo reference-aware fallback in the primary objective, no hazard condition. The relaxed lower bound on\nword errors must be at least 5.00% to prove impossibility. Below it is inconclusive, never recognition.\n\nEach score is A + alpha*L + beta*W + gamma*T for finite alpha>=0 and arbitrary real beta,gamma. A is\nfull alignment log mass, L the original backoff log probability including EOS. W counts word openings\nand T counts unmuted labels. Compare stored binary64 coefficients as exact dyadic rationals, not arbitrary\nprecision acoustic inference. Verify agreement with the original .2/0/1 computation for every sequence,\nthe previous best mass per raw reading and every original winning text. Preserve the previous native and\nbeam choices and original recording order. No language training, menu expansion, mixed selection, per-clip\nmetadata or experimental parameter changes. No output strings or preferred weights from scoring.\n\nPost-decision analysis only. Compactify alpha by t=alpha/(1+alpha). Rescale all scores by a common\npositive number to s*((1-t)*A+t*L)+4*b*W+4*g*T with max(s,abs(b),abs(g))=1. Cover the finite domain\ns>0, 0<=t<1 by five 3-D boxes: s=1, b=+/-1 or g=+/-1. Pairwise score differences on each are multi-affine.\nA competitor can be discarded only when another allowed path beats it throughout the box. Use exact\narithmetic on box corners. At every remaining cell allow separate winners for different recordings,\nincluding ties. Split only if the resulting optimistic 9-source macro is below 5.00%, no deeper than 12\nlevels and at most 40000 subdivisions per menu. Never drop unresolved boxes. Synthetic controls excluded\nfrom every bound. Neither a recording-specific minimum nor a cell minimum is a trial or qualifies a draw.\n",
+    "script": "5d318d45b333f156d875c01330b166d3b4af73d4aa48fff3f6ecfb2751487a12",
+    "previous": "42cf55d449c74ebf22a2f41272bf471a58fd5f25861f832afdfa099781ec2e3f",
+    "scores": "438c2baf2800cca35ace3c66ebbbe98d6da94ff1fb501198ba20e256aa5dbacc",
+    "output": "8121d1ce8aea527d22f280780fe450966fe93fd81364196f7803d7a3808d313d",
+    "inputs": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+    "counts": {
+      "rows": 1880,
+      "frames": 158862,
+      "assignments": 176687,
+      "sequences": 111672,
+      "readings": 109538,
+      "checked": 76036,
+      "probes": 7452,
+      "winners": 3760
+    },
+    "max_bits": 65,
+    "merge_error": 1.5987211554602254e-14
+  },
+  "bound": {
+    "method": "Lower bound over an entire continuous family, not a decoder score. Include every collapsed token\nchoice, even if the same spelling had a different preferred tokenization originally. For each of five\ncharts split the three free axes in half simultaneously. Use exact signed 128-bit corner scores and\nunbounded integers for macro risk. A finite input has s>0 and t<1; any such point puts positive weight\non at least one corner with both strict inequalities since s and t are separate coordinates. A path is\ntherefore impossible in this box if one other path is no worse at every corner and strictly better at\nevery finite corner. Retain all other paths including possible ties. Dominance is transitive. If the\nremaining paths have the same number of errors, their contribution is fixed independently of the winner.\nAt a leaf each remaining recording gets the lowest word error of any retained path, independently. This\nis optimistic including at non-attainable edges. The number reported is the LOWEST of those lower bounds\nacross every leaf of every chart. No recording, weights, preferred text or model target is exported.\n",
+    "script": "bd394225f723cffe1e9ce450009ab2da6562016ff43003233f36a11e8909b56b",
+    "engine": "390ca5743db186513c22d6e7f9d31b60bdf23f4bbcb2c05fe1281a3870f222d5",
+    "binary": "3b3b8a9e3a635b4cd7b07281a23c8e5b9661dd9b9df27414d44b91b16165fb15",
+    "components": "1d9947e57979edccc9a4ecd5994ee8c96b832fc798d7fd8d3a05782ea5de771b",
+    "proof": {
+      "points": 7845,
+      "boxes": 65,
+      "paths": 1040
+    },
+    "coverage": {
+      "domains": [
+        "ami",
+        "common-voice",
+        "earnings22",
+        "fleurs",
+        "gigaspeech",
+        "ls-clean",
+        "ls-other",
+        "spgispeech",
+        "voxpopuli"
+      ],
+      "words": [
+        1702,
+        1879,
+        3394,
+        4524,
+        4245,
+        3727,
+        3215,
+        4841,
+        4453
+      ],
+      "denominator": "897377883967598026805165891940",
+      "rows": 1800,
+      "paths": 107547,
+      "checked": 72927,
+      "max_bits": 65,
+      "incumbent_edits": [
+        [
+          113,
+          123,
+          298,
+          188,
+          438,
+          30,
+          81,
+          134,
+          255
+        ],
+        [
+          115,
+          124,
+          303,
+          189,
+          435,
+          31,
+          81,
+          139,
+          263
+        ]
+      ],
+      "arbitrary_path_floor": [
+        3.4188949709123033,
+        3.93872945607729
+      ]
+    },
+    "limit": 40000,
+    "depth": 12,
+    "bounds": {
+      "checked": {
+        "charts": [
+          {
+            "boxes": 57,
+            "least_numerator": "404505532278013788135013207717"
+          },
+          {
+            "boxes": 25,
+            "least_numerator": "408905139302083882373215515241"
+          },
+          {
+            "boxes": 9,
+            "least_numerator": "409404046565558564940851028243"
+          },
+          {
+            "boxes": 9,
+            "least_numerator": "405437317510077304781852625014"
+          },
+          {
+            "boxes": 1,
+            "least_numerator": "423361400306088044695748513622"
+          }
+        ],
+        "work": {
+          "visited": 101,
+          "inspected": 802707,
+          "splits": 12,
+          "unresolved": 0
+        },
+        "leaf_depths": {
+          "2": 46,
+          "1": 26,
+          "3": 16,
+          "0": 1
+        },
+        "dominance": {
+          "removed": 534123,
+          "comparisons": 2299716,
+          "fixed": 36266
+        },
+        "leaves_digest": "d3d57e3b983cf0d2cc61007f3de3f9271b948551a8c28c326d82ce09762f0591",
+        "lowest_numerator": "404505532278013788135013207717",
+        "lower_bound_points": 5.008487499523041,
+        "impossible": true
+      },
+      "unrestricted": {
+        "charts": [
+          {
+            "boxes": 297,
+            "least_numerator": "403869645836572806950272545255"
+          },
+          {
+            "boxes": 65,
+            "least_numerator": "408125207350653847820625061005"
+          },
+          {
+            "boxes": 25,
+            "least_numerator": "404293944088790823162209894557"
+          },
+          {
+            "boxes": 41,
+            "least_numerator": "407873866454536501470052202682"
+          },
+          {
+            "boxes": 9,
+            "least_numerator": "404217952141384963237600225560"
+          }
+        ],
+        "work": {
+          "visited": 437,
+          "inspected": 1990247,
+          "splits": 54,
+          "unresolved": 0
+        },
+        "leaf_depths": {
+          "2": 114,
+          "1": 23,
+          "3": 166,
+          "4": 80
+        },
+        "dominance": {
+          "removed": 1178932,
+          "comparisons": 5615867,
+          "fixed": 128114
+        },
+        "leaves_digest": "5dac8440d392b4b3742611339058f0f83f9da48d6d5d196c38452f2af6872130",
+        "lowest_numerator": "403869645836572806950272545255",
+        "lower_bound_points": 5.000614110807843,
+        "impossible": true
+      }
+    }
+  },
+  "verification": {
+    "method": "Independent continuous check. Use Python integers throughout. At a chart center choose just one\nfeasible witness competitor, without reference information. Eliminate a reading only when this one\ncompetitor dominates it. Compute a pairwise minimum by minimizing first the affine language blend, then\nthe nonnegative common scale, then the two signed length terms independently. Never call the earlier\ncorner kernel. Retain every tie except one provably only at s=0 or t=1. Compare the scaled calculation\nwith rational numbers on toy data and jiwer edit counts on the natural recordings. This certifies only\nthe frozen whole-recording score family, not a practical optimum or a learned recognizer.\n",
+    "script": "ad95bef269f9dee84f92f22f57c1652b877c3c6949a2424c4b4b300d46a8dde2",
+    "source": "813700d470f327e1558848ab67a65afd983c7949f14739170a4db2577d80e38e",
+    "coverage": {
+      "choices": 107547,
+      "jiwer": 63390,
+      "checked": 72927
+    },
+    "tests": {
+      "comparisons": 1200,
+      "equal": 30,
+      "strict_only": 13
+    },
+    "summary": {
+      "checked": {
+        "counts": {
+          "visited": 245,
+          "paths": 3042299,
+          "splits": 30
+        },
+        "depths": {
+          "2": 136,
+          "1": 14,
+          "3": 64,
+          "0": 1
+        },
+        "unresolved": 0,
+        "minimum": "404549913648064922132767421899",
+        "lower_bound_points": 5.009037018675131
+      },
+      "unrestricted": {
+        "counts": {
+          "visited": 741,
+          "paths": 7081359,
+          "splits": 92
+        },
+        "depths": {
+          "2": 155,
+          "3": 270,
+          "1": 16,
+          "4": 208
+        },
+        "unresolved": 0,
+        "minimum": "403928849610537505971956630571",
+        "lower_bound_points": 5.001347157300821
+      }
+    }
+  },
+  "scope": "Reference-aware impossibility certificate on this exact fixed search space only. The language prior is the pinned routes four-gram, including EOS and the same mute/open tables. Every candidate has the exact previously recorded lexical-veto status. All finite nonnegative language weights and both signs of the word and token bonuses are covered; acoustic weight is positive. Ties are relaxed in the recognizer’s favor. There is no independent fallback to a different transcript after ranking. Guarded and unguarded are separate fixed policies. No deployment, new test access or model change.",
+  "interpretation": "The bounds stop on crossing the 5.00% proof threshold, so they are not estimates of the minimum attained rate and the two methods need not give identical numbers. The 80 synthetic controls determine neither rate. No additional reference deletion constraint was necessary. The independent single-pivot proof uses arbitrary-precision integers and recomputes 63,390 distinct normalized per-recording edit comparisons through jiwer. Neither procedure returns weights or recognition outputs chosen by reference.",
+  "decision": "The lower bounds are strictly above 5.00% with either policy. Stop tuning these four coefficients globally on this fixed menu. A different ranking signal, input-dependent method or new candidate space is required. The result does not rule out a different beam, nonlinear scoring or an independent safety fallback. It is not a recognition score or permission to draw unseen speech."
+}

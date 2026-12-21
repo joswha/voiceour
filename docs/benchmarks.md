@@ -5532,3 +5532,25 @@ Choosing both weights separately for each recording with the
 answers available could cover 403 values within 352 word errors.
 That is not a recognition result. The limit does not apply to
 other acoustic scores or a different set of alternatives.
+
+## AgentBench W11: limits of fixed general decoder weights — 2026-12-21
+
+**No fixed weighting reaches 5.00% on the existing two-frame
+search.** The [analysis](../benchmarks/results/20261221-agentbench-w11-decoder-weight-bound.json)
+kept every token sequence in the
+[local search](#agentbench-w11-reopening-local-frame-choices).
+It covered every positive acoustic weight, every nonnegative
+language weight and both signs of the word and token bonuses.
+Even ties could favor the reference.
+
+| Natural December speech | Sequences | Lower bound on macro U-WER | Independent lower bound |
+|---|---:|---:|---:|
+| Before the lexical check | 107,547 | 5.0006% | 5.0013% |
+| After the lexical check | 72,927 | 5.0084% | 5.0090% |
+
+Both calculations rounded the bounds down for display. They
+stopped when every remaining region of weights excluded success.
+The bounds are not measured recognition rates. Neither calculation
+required deletion safety or counted synthetic controls. The result
+does not cover a different search, input-dependent weights or a
+separate decision to keep the original reading.
