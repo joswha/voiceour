@@ -6808,3 +6808,23 @@ the original search. The first run exceeded the memory limit
 before decoding. Separate sequential runs stayed within the
 same limit and reproduced every previously stored score array
 byte for byte.
+
+## AgentBench W11: separating calls and tracing number recordings — 2026-12-21
+
+**Neither source qualified for the proposed training comparison.**
+The [source audit](../benchmarks/results/20261221-agentbench-w11-call-provenance.json)
+used publisher documentation and preparation scripts. It acquired
+no recordings.
+
+- [Vystadial English](https://lindat.mff.cuni.cz/repository/items/6d3b78ce-c25d-4f38-bdee-35ce14f8bfcd)
+  has a training partition. Its [Kaldi scripts](https://lindat.mff.cuni.cz/repository/items/d08982ac-19d2-43d6-b6ab-bec8703f3f2b)
+  use each recording’s filename as its speaker key. The
+  [number in the filename](https://github.com/UFAL-DSG/alex/blob/master/alex/corpustools/cued-audio2ufal-audio.py)
+  denotes a dialogue turn. All 500 recordings in the preview
+  had different timestamps. The inspected material did not identify
+  which turns belonged to the same call across partitions.
+- The [multi-digit study](https://arxiv.org/html/2402.01931v1)
+  reports 2,713 excerpts from Timers and Such. Those recordings
+  remain evaluation-only, including excerpts. The
+  [repository](https://github.com/chiragchh/SpokenMultiDigitVarietyDataset)
+  count alone does not establish each file’s origin.

@@ -1,0 +1,106 @@
+{
+  "plan": {
+    "protocol": "W11 separate natural speech supply. Before requesting any waveforms, audit the original\nCharles University Vystadial 2013 scripts under Apache 2.0. No external code execution, audio,\nrecognized words, model use, test labels or caller attributes. The English data licence is separately\nCC BY-SA 3.0. Do not treat a licence on scripts as a grant for recordings. Recover the exact training\nsplit procedure, whether a distinct call key is available, and whether the vocabulary table is\ntraining-only. Do not derive a test word list. Reject independent-speaker interpretations of call IDs.\n\nProspective use: natural commands with and without one interior word, not spoken identifiers or a\ntranscript replacement rule. Only a documented original training list may contribute. Require >=256\nrecording-disjoint pairs and >=128 unique shorter labels across >=32 distinct calls, in addition to\nthe earlier independent corpus controls. Exclude every call overlapping the original development or\ntest role, duplicate waveforms, prior training and held fingerprints, W7 runs and protected values. No\nsame-call pairs, ambiguous extra words, punctuation-only changes or substring matches. Count even if\nall term spellings are ordinary. No speech before checking partition and licensing. A source receipt\ndoes not authorize training or change the previous optional-word study. Retain all notices and failures.\n",
+    "script": "40f2340b5a72f0708a5c9dca64ce8314dd1326d5b1796113fcd912817234d2dc",
+    "source": {
+      "scripts": "https://lindat.mff.cuni.cz/repository/items/d08982ac-19d2-43d6-b6ab-bec8703f3f2b",
+      "english": "https://lindat.mff.cuni.cz/repository/items/6d3b78ce-c25d-4f38-bdee-35ce14f8bfcd",
+      "catalogue": "https://www.openslr.org/6/",
+      "paper": "https://aclanthology.org/L14-1443/",
+      "authors": "Matěj Korvas, Ondřej Plátek, Ondřej Dušek, Lukáš Žilka and Filip Jurčíček, 2014, Charles University, Faculty of Mathematics and Physics",
+      "script_licence": "Apache-2.0",
+      "recording_licence": "CC BY-SA 3.0",
+      "english_md5": "1d11887e54b8798de856a3bc80d22843",
+      "scripts_size": 100281692,
+      "scripts_md5": "1697afb04360e9ac2a6c4a5a55c7f63f",
+      "original": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/a333e2c3-fcbc-489c-8cff-e33dce9a0337/content"
+    }
+  },
+  "scripts": {
+    "plan": "e29eebe3ee5967da31a17f7fd4a12b2772f58f8bb7cf5654cb2a313c27694c06",
+    "metadata": "86d7c5d7fe04f3c984dbe4f6c865b43ab66ab43c437ce193a8c57d00c421750b",
+    "archive": "f10437adab99379b413979ae357f44ef430eb5bb179b39e010bdbf647bd2b456",
+    "count": 188,
+    "inventory": "1c073b5f39648e5da5f3de1b07f176ec9f772ae72bb2b8d0c74da83017777b65",
+    "members": {
+      "scripts/htk/README.rst": "1f368d4b11c1c0b68e8fa041e41af7c939f62fc0cdce1a828d5f552583857a3f",
+      "scripts/kaldi/LICENSE-APACHE-2.0.TXT": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "scripts/kaldi/s5/local/vystadial_create_LMs_dict.sh": "ab2b5ebcb83e5cb0945f8858a30cfa271b4a2ce7b780fa96327a1316930ec86d",
+      "scripts/kaldi/s5/local/vystadial_data_split.sh": "66a868e16608706572ff847b14b3881e43f560932dd88b959cf33f01b92c2782",
+      "scripts/kaldi/s5/run.sh": "b999b726ba2fb99f44f9390c52e6c3fe67a7cc705e64025334644687a037bde3",
+      "scripts/kaldi/README.rst": "6ea8d1f7dad4de475bca1691a2691bdbe32412eecfcdfe1f9b715446db9f5f9c",
+      "scripts/README.rst": "f51849653ce52408ea00afb0d9435d67cc12042fd290e704d9a1a4bcd23c2a58"
+    }
+  },
+  "report": {
+    "method": "Audit only documentation, not recordings, test transcripts or caller attributes. The publisher's\nEnglish listing is a truncated file preview, not a random sample. Checking uniqueness of timestamp\nstrings can refute a proposed key but not certify it. No date, filename or grouping is used to infer\na person or to reconstruct calls. A qualifying study needs an explicit grouping relation between\nturns of the same call across all publisher roles. Newly generated ASR transcripts never establish it.\nIndependent number supply: never reuse Timers and Such for training, even as cropped or converted audio.\n",
+    "script": "c54045ff2f2c70daf19be6df42239bcb816e2125ed46411b1007f4a2b03fd44b",
+    "sources": {
+      "catalogue": "https://lindat.mff.cuni.cz/repository/items/6d3b78ce-c25d-4f38-bdee-35ce14f8bfcd",
+      "file": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/e5d6597a-0e2c-4898-ac5f-a85164bcaa50",
+      "cued": "https://raw.githubusercontent.com/UFAL-DSG/alex/master/alex/corpustools/cued-audio2ufal-audio.py",
+      "conversion": "https://raw.githubusercontent.com/ufal/lindat-corpora-conversions/master/data/custom/vystadial/scripts/vystadial2manatee.py",
+      "digits": "https://raw.githubusercontent.com/chiragchh/SpokenMultiDigitVarietyDataset/main/README.md",
+      "paper": "https://arxiv.org/html/2402.01931v1"
+    },
+    "scripts": "8635240c9c35f330b5c94003c30a7e71c10d283a4dae0686122c639d7972f80a",
+    "static_files": {
+      "catalogue": "9864097c474d65d413dcf4e14e43e4f67b0f78a755e562de46b02a090c904e9a",
+      "file": "5629d2faef57753d5f81077539b3a0427d8bebeb6ffd0fdd3e7d3bd05d6c2dd6",
+      "cued": "668bd416d2e8df3acf37a6a9bc8500ed2945bb1874c47d403c1615ce9e9e6865",
+      "conversion": "ae62be7c0d9cbbdd5fe286af0f0ae6f3eb80b79e9b8eda3ccc7e1662af9c9690",
+      "digits": "188512849e98e1b0e723b108b04cacfd4b72afaf1932aa3b3613676ab78b8ebe",
+      "paper": "dc73d97b0ff76d19ee287c15c9dbf4e69fb8c8307edee54f122e333b16bde882"
+    },
+    "preview": {
+      "filenames": 1000,
+      "wav": 500,
+      "trn": 500,
+      "unique_stems": 500,
+      "paired_extensions": 500,
+      "turn_codes": 28,
+      "distinct_clocks": 500,
+      "repeated_clocks": 0,
+      "clocks_with_different_turns": 0,
+      "multi_turn_same_clock_intersections": 0,
+      "inventory": "242def4f5e5e589f2f7bfd94d75382b7de150984eed194acfa6cad89acad1826"
+    },
+    "call_source": {
+      "archive_bytes": 2793418303,
+      "partition_directories": true,
+      "kaldi_key": "one per waveform",
+      "numeric_field": "dialogue turn",
+      "verified_cross_partition_call_key": false,
+      "vocabulary_used": false,
+      "required": {
+        "pairs": 256,
+        "different_shorter_labels": 128,
+        "distinct_calls": 32
+      },
+      "admitted": false
+    },
+    "number_source": {
+      "repository": "https://github.com/chiragchh/SpokenMultiDigitVarietyDataset",
+      "listing": 5664,
+      "table_2": {
+        "timers_and_such": [
+          2502,
+          211
+        ],
+        "librispeech": [
+          2721,
+          230
+        ]
+      },
+      "shared_evaluation_source": true,
+      "admitted": false
+    },
+    "recordings_acquired": 0,
+    "transcripts_acquired": 0,
+    "new_exposures": 0
+  },
+  "report_sha256": "0acafe23f0ab07431a6ef6414d6b5e0248ddc3979e06f9f50511bd381b09552b",
+  "exclusions": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+  "scope": "Publisher documentation and script archives only. The truncated English archive listing is not a sample of distinct callers. File extensions and clock fields were checked without opening the data archive. No call log or raw transcription, test split, participant, demographic attribute, model weights for recognition, external executable or hosted ASR was used.",
+  "decision": "Do not acquire either collection for this training comparison. Vystadial has a published training partition but the inspected material did not establish call grouping across roles. The Kaldi mappings repeat the waveform identifier and the numerical field denotes a turn. Do not infer identity or group by an invented time threshold. The proposed digit set includes cropped Timers and Such material, which remains evaluation-only. Matching totals do not establish the upstream origin of any particular file."
+}
