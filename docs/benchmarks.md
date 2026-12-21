@@ -1017,6 +1017,34 @@ and `second` booleans. The scorer calculates the late switch from `stock`.
 Count a complete reading only when the entire normalized character string
 matches. Also count responses with both values correct.
 
+### W11: numerical commands
+
+[Timers and Such 1.0](https://doi.org/10.5281/zenodo.4623772) contains
+timers, alarms, arithmetic and conversions. The archived licence and
+[paper](https://arxiv.org/abs/2104.01604) specify CC0 1.0. Use the
+2,151 real recordings only for evaluation, including `train-real`.
+The 95 session identifiers do not establish 95 different speakers.
+
+```sh
+ab numeric acquire
+ab numeric verify
+ab numeric score "$PREDICTIONS" "$REPORT"
+```
+
+Run acquisition on the storage host. Only pinned byte ranges for the ZIP
+directory, licence, real recordings and associated labels are needed.
+Verification rebuilds the selection and checks every WAV offline.
+No demographic table or synthetic recording is used.
+
+Give the recognizer only audio. Supply one prediction per row of
+`w11/timers/evaluation.jsonl`, in order, with `id`, `stock`, `specialist`,
+`early`, `late`, `early_switch` and `late_switch`. The last two are booleans.
+The scorer checks the selected branches and recomputes the late switch.
+Count exact normalized commands, raw word edits and new deletion spans.
+Separately, a strict parser must recover the command type and all values,
+including signs, units, operand order and time of day. A failed parse
+earns no credit. Report parser coverage on the references too.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -1036,17 +1064,19 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 47,458 original or synthesized recordings from the
+The W11 index now excludes 49,609 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
 [headset recordings](#w11-matched-ami-microphones), the 138
-[isolated readings](#w11-isolated-spelling-and-digits) and all 6,144
-[matched value readings](#w11-matched-changes-to-critical-values).
+[isolated readings](#w11-isolated-spelling-and-digits), all 6,144
+[matched value readings](#w11-matched-changes-to-critical-values) and
+the 2,151 [numerical commands](#w11-numerical-commands).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-contrast.json),
+The [numerical audit](../benchmarks/results/20261221-agentbench-w11-eligibility-numeric.json),
+[contrast audit](../benchmarks/results/20261221-agentbench-w11-eligibility-contrast.json),
 [paired-source audit](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)
 and [previous audit](../benchmarks/results/20261221-agentbench-w11-eligibility-extended.json)
 all leave 16,937 possible takes across the same six unrestricted partitions.
@@ -3726,3 +3756,29 @@ Each microphone comparison covered the same 26,266 reference words.
 The six meetings share speakers. Neither setting reduced distant errors
 by 5% or preserved the deletion record of the
 [unchanged recognizer](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: real commands with numbers — 2026-12-21
+
+**No alternative preserved more complete commands than stock.**
+The [numerical speech study](../benchmarks/results/20261221-agentbench-w11-numeric.json)
+compared the same [2,151 real commands](#w11-numerical-commands) from
+95 sessions. No recording entered training. One published training
+prompt matched an earlier training sentence after punctuation removal.
+No waveform matched a prior exposure.
+
+| Native recognition | Complete normalized commands | Word errors / 13,456 | Exact intent and all values | Unparsed |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 1,397 | 1,345 | 1,565 | 565 |
+| Specialist | 1,337 | 1,547 | 1,505 | 628 |
+| Late switch | 1,396 | 1,356 | 1,555 | 574 |
+| Early switch | 1,395 | 1,360 | 1,565 | 566 |
+
+The early switch selected the specialist 17 times. It gained one
+complete value match and lost another. On the 240 `test-real` commands,
+stock matched all values 179 times and the early switch 178 times.
+
+An unparsed command is not necessarily a recognition error. The parser
+rejected 176 stock readings whose normalized words matched. It matched
+2,149 of the original labels. Two labels represented thirds at higher
+precision. No command was executed. This separate check does not
+replace [general confirmation](#w11-general-confirmation-inventory).

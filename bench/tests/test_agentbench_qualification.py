@@ -59,8 +59,9 @@ def test_additional_training_blocks_both_ami_microphones_and_talk_groups(tmp_pat
         q.exclusions(tmp_path)
 
 
-def test_contrast_history_omits_only_the_later_pairs_and_cannot_authorize_a_draw(tmp_path, monkeypatch):
-    source = tmp_path / "agentbench/w11/twins/takes.jsonl"
+@pytest.mark.parametrize("later", ["twins/takes.jsonl", "timers/evaluation.jsonl"])
+def test_contrast_history_omits_later_speech_and_cannot_authorize_a_draw(tmp_path, monkeypatch, later):
+    source = tmp_path / "agentbench/w11" / later
     prior = tmp_path / "other.jsonl"
     prior.write_bytes(q.canonical({"audio_sha256": "a", "reference": "prior recording"}))
     data = q.canonical({"audio_sha256": "b", "reference": "new spoken value"})

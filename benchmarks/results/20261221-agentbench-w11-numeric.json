@@ -1,0 +1,724 @@
+{
+  "source_record": {
+    "audio_format": {
+      "(16000, 1, 2)": 2151
+    },
+    "conflicting_groups": 0,
+    "counts": {
+      "dev-real": {
+        "SetAlarm": 41,
+        "SetTimer": 92,
+        "SimpleMath": 46,
+        "UnitConversion": 92,
+        "clips": 271,
+        "samples": 16769465
+      },
+      "test-real": {
+        "SetAlarm": 40,
+        "SetTimer": 80,
+        "SimpleMath": 40,
+        "UnitConversion": 80,
+        "clips": 240,
+        "samples": 16342208
+      },
+      "train-real": {
+        "SetAlarm": 273,
+        "SetTimer": 545,
+        "SimpleMath": 272,
+        "UnitConversion": 550,
+        "clips": 1640,
+        "samples": 110446080
+      }
+    },
+    "duplicate_groups": 0,
+    "groups": 95,
+    "license": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "loader": "d7c89dfa9703947f3a2da940b96dfe62ac3cc1a7ce6f1ccedd733dd0d1727857",
+    "manifest": "eca0b7ffe841e1371dcdacb24276d9bb34d18b1a0bd21ee3d865b7e32230ecc1",
+    "mapping": "ba2910db6c85b7c439d1f9f32a8065871ea2c951a3be58d023e52c2ad4dd3078",
+    "metadata": "33d743c50323671d505727286647db89419683e7fb46ed5af43820717917bf0f",
+    "original_csv": {
+      "dev-real": "01e85141831958cbd38db64c4da6e751182f77390e2576a5f2715ab8ad6547f6",
+      "test-real": "4ff4bc6adb862ce1784b44a181b3ed2c865561e3f450975e7e8a61b12dfcf5e7",
+      "train-real": "9c11434757cf36b9d885f0ff60bff04b19db7bcdd320e35bf8f15f0ec3aead31"
+    },
+    "protocol": "W11 separate real numeric-command transfer study. Loren Lugosch et al., Timers and Such v1.0,\nhttps://doi.org/10.5281/zenodo.4623772, CC0 1.0 by the archived LICENSE and https://arxiv.org/abs/2104.01604.\nZenodo metadata says Other (Open). Evaluation only: reserve all 2151 real requests, including train-real.\nDo not fetch artificial speech or demographic tables. Keep text and recordings outside Git. Store only\npseudonymous session groups for scoring. Never infer identity; sessions do not prove distinct speakers.\nEvaluate unmodified native stock, W10 specialist, fixed late switch and actual W11 unsplit selective switch\non every recording using only audio, no access to the labels at recognition. No code change or enrollment.\nPrimary endpoint: exact normalized whole command against the supplied transcription. Secondary: U-WER,\npaired deletion hazards and conservative exact intent + ALL numeric and nonnumeric slots, using one parser\non the complete hypothesis with no reference input or correction. Count absent/ambiguous parses as failures;\nreport the parser ceiling on the written labels. Separate dev-real, train-real and test-real; primary transfer\nrequires >=5% fewer incomplete normalized requests, at least as many complete slot matches on all-real and\ntest-real, no higher pooled raw errors and no new deletion hazards. No WER equivalence to general or jargon,\nno tuning on these outcomes, no command execution, no hardware activation or real microphone recording.\n",
+    "receipts": [
+      {
+        "first": 431925,
+        "last": 56360626,
+        "members": 571,
+        "sha256": "0f2ebbea24e1dfd333532a47a1eecf0aa657940e71fd7af0bee5870894f07798"
+      },
+      {
+        "first": 56360627,
+        "last": 112277545,
+        "members": 567,
+        "sha256": "30dd41a6796ff88061ad64e6a2a35190940e2fc68ab1f092899d70cefd0ed28e"
+      },
+      {
+        "first": 112277546,
+        "last": 160976543,
+        "members": 502,
+        "sha256": "aa43df0e8eee5714ed2ac16e84606a89d0e37763ed12a4220c0ebedc6aa422b6"
+      },
+      {
+        "first": 160979151,
+        "last": 161041528,
+        "members": 1,
+        "sha256": "c9ae1a8c50830bcdd0cda330baa0eca0551458c8e6ddac2cf4c0fcf5546cb796"
+      },
+      {
+        "first": 1392794604,
+        "last": 1392804710,
+        "members": 1,
+        "sha256": "c7afc37d565f974901dc5f1c19824862f1ec0661dcc8ac6e60d3186763ef895f"
+      },
+      {
+        "first": 3156444818,
+        "last": 3156450016,
+        "members": 1,
+        "sha256": "8ee358faabd068b1b1ad0f0c34363726dec7e0d7155dc974112f1690e4c75d51"
+      },
+      {
+        "first": 3159907685,
+        "last": 3186394868,
+        "members": 271,
+        "sha256": "2c604881a4f883450016efb78de3f80e6a9158a762e8dfe4a5875246603f0460"
+      },
+      {
+        "first": 13084322445,
+        "last": 13108412092,
+        "members": 240,
+        "sha256": "a20beae8f7c2a58c61b8de53549a3bbb360ebe1741eddbc82e2c5a8719ae20e5"
+      }
+    ],
+    "script": "f2b2216164184464e54f25defa3ad0cf4caa0f0ba8a780b49b392056d72542a2",
+    "sessions": {
+      "dev-real": 11,
+      "test-real": 10,
+      "train-real": 74
+    },
+    "shared_session_ids": 0,
+    "unique_audio": 2151,
+    "url": "https://zenodo.org/records/4623772/files/timers-and-such-v1.0.zip?download=1",
+    "zip_directory": "e6528f30c0c82711fe53fefe07b8d2e089b3acee3e4ffd7a54447d7f696bb6a7"
+  },
+  "admission": {
+    "protocol": "W11 separate complete-utterance numerical command diagnostic. Evaluate every original human clip,\nincluding the real training partition, only as a control with no updates, label hints or conditioning.\nRecord real outputs from stock greedy, specialist, late W5 switch and native unsplit W11 early selection\nin two matched runs within one switched file. Require unchanged stock and midpoint on repeat, and compare\nselected output with the corresponding forced pass. Also verify the actual shipping model in a separate\nprocess. Never activate the application, use any local microphone or play audio. Only the mono PCM reaches\nthe test process. No room, voice, intent, split, history or demographic fields reach the recognizer. These\nreceipts are research comparisons of whole commands, not estimates of application latency or control execution.\n",
+    "script": "a8f74b0517af39ada8d8c44cadf8005ea15e03cb0090b107b30121a8f433607b",
+    "input": "eca0b7ffe841e1371dcdacb24276d9bb34d18b1a0bd21ee3d865b7e32230ecc1",
+    "ledger": "ca29bbc6a876155fc164219eadbfea6dcdedc93d11fb101a92bc3d33862fb22f",
+    "engine": {
+      "protocol": "W11 unsplit scheduling probe. Always run the complete original stock graph, with the original\nself-conditioning states and logits marked as additional outputs, never a new ggml node. Collapse the\nintermediate labels with the same argmax and blank rule. Run the exact original fixed event head only\nwhen W10 cue or W5 change is present. If both are false, even two event votes can only ask for the late\nW5 result which we already know is false. Use the same frozen three-vote rule otherwise. Every switch\nnow needs the extra upper half. Compare current stock vs switched in both orders after all local training\nstops. Time from validation through clear, including route computation and the pipe exchange, not caller\nPCM transport or factory text stages. Require the exact existing decisions, midpoint and selected-branch\nraw transcripts on 3337 open recordings, repeatable short outputs, <=1.10x and <=50 ms on each matched\nraw short comparison, zero new deletion, first-use or control hazards. Include separate always-switched\ncost and long utterance overhead. This checks only feasibility, not W6 timing, a new model or qualification.\n",
+      "export": {
+        "executable": "f59e9758e4b1358fc7213e99c2b0126351aa45dd37d48d6376335e06f57b5766",
+        "head_sha256": "7ca48bc702e95707ddc160edb4ece43ed16f4aa85f62f772dc4b0b3fe847c2a0",
+        "head_bytes": 5325044
+      },
+      "base": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "scripts": {
+        "intact.py": "d12ef8e7187d2ac943936f25cb78c228e9053addd03bc9cc201373c5ee587026",
+        "branch.py": "7a7ab4c8972e5821b43c1092d515ce7c09ba792b0923ab1abda8882829451441",
+        "intact.cpp": "ba03c8a99dd924818c4cae965552e0b25aac61956c63b29bbf9e6deb45ff65ec",
+        "branch.cpp": "366f924f33ace0fb76acba6ec5621725fb6f2c727d0a6878e0797942526cbd9d",
+        "build-intact.sh": "e8a93cef6b012a66c4ac19387c8c8c83934d864a1692b6cc523208e6cd0aa00a"
+      }
+    },
+    "old_index": "61305456e83d617dd6f3a7c5fd36c947eb8cef533872f89f824259d93c5dff8b",
+    "exposure": {
+      "held_rows": 3546,
+      "check_shared_prompts": 0,
+      "screen_shared_prompts": 0,
+      "training_shared_prompts": 1,
+      "w11_shared_prompts": 0,
+      "held_audio_or_id_overlap": 0,
+      "inventory_audio_overlap": 0,
+      "distinct_folded_prompts": 1860
+    },
+    "words": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6"
+  },
+  "native": {
+    "source": "a47144a05d7d8b61b233dfc8bfa8ff30146b0c414cc35fdac5aeda04dca56cbb",
+    "predictions": "5e41f4913561ad8ef9f443d5eafe398b6c3912cbdaaaf8889880b8c4161ff146",
+    "counts": {
+      "rows": 2151,
+      "late": 807,
+      "early": 17,
+      "event_reads": 842
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "SetAlarm": {
+        "early": {
+          "all_slots": 276,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 133,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 470,
+          "new_spans": 0,
+          "rows": 354,
+          "unparsed": 78,
+          "words": 2221,
+          "wrong_slots": 0
+        },
+        "late": {
+          "all_slots": 258,
+          "all_slots_gains": 5,
+          "all_slots_losses": 23,
+          "complete": 120,
+          "complete_gains": 1,
+          "complete_losses": 14,
+          "errors": 500,
+          "new_spans": 0,
+          "rows": 354,
+          "unparsed": 96,
+          "words": 2221,
+          "wrong_slots": 0
+        },
+        "specialist": {
+          "all_slots": 237,
+          "all_slots_gains": 42,
+          "all_slots_losses": 81,
+          "complete": 70,
+          "complete_gains": 7,
+          "complete_losses": 70,
+          "errors": 618,
+          "new_spans": 0,
+          "rows": 354,
+          "unparsed": 117,
+          "words": 2221,
+          "wrong_slots": 0
+        },
+        "stock": {
+          "all_slots": 276,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 133,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 470,
+          "new_spans": 0,
+          "rows": 354,
+          "unparsed": 78,
+          "words": 2221,
+          "wrong_slots": 0
+        }
+      },
+      "SetTimer": {
+        "early": {
+          "all_slots": 631,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 532,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 240,
+          "new_spans": 0,
+          "rows": 717,
+          "unparsed": 84,
+          "words": 5002,
+          "wrong_slots": 2
+        },
+        "late": {
+          "all_slots": 622,
+          "all_slots_gains": 5,
+          "all_slots_losses": 14,
+          "complete": 539,
+          "complete_gains": 13,
+          "complete_losses": 6,
+          "errors": 230,
+          "new_spans": 0,
+          "rows": 717,
+          "unparsed": 93,
+          "words": 5002,
+          "wrong_slots": 2
+        },
+        "specialist": {
+          "all_slots": 613,
+          "all_slots_gains": 19,
+          "all_slots_losses": 37,
+          "complete": 533,
+          "complete_gains": 35,
+          "complete_losses": 34,
+          "errors": 234,
+          "new_spans": 0,
+          "rows": 717,
+          "unparsed": 101,
+          "words": 5002,
+          "wrong_slots": 3
+        },
+        "stock": {
+          "all_slots": 631,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 532,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 240,
+          "new_spans": 0,
+          "rows": 717,
+          "unparsed": 84,
+          "words": 5002,
+          "wrong_slots": 2
+        }
+      },
+      "SimpleMath": {
+        "early": {
+          "all_slots": 194,
+          "all_slots_gains": 1,
+          "all_slots_losses": 1,
+          "complete": 252,
+          "complete_gains": 1,
+          "complete_losses": 3,
+          "errors": 276,
+          "new_spans": 0,
+          "rows": 358,
+          "unparsed": 153,
+          "words": 1526,
+          "wrong_slots": 11
+        },
+        "late": {
+          "all_slots": 206,
+          "all_slots_gains": 34,
+          "all_slots_losses": 22,
+          "complete": 268,
+          "complete_gains": 33,
+          "complete_losses": 19,
+          "errors": 232,
+          "new_spans": 0,
+          "rows": 358,
+          "unparsed": 140,
+          "words": 1526,
+          "wrong_slots": 12
+        },
+        "specialist": {
+          "all_slots": 169,
+          "all_slots_gains": 39,
+          "all_slots_losses": 64,
+          "complete": 248,
+          "complete_gains": 48,
+          "complete_losses": 54,
+          "errors": 311,
+          "new_spans": 0,
+          "rows": 358,
+          "unparsed": 184,
+          "words": 1526,
+          "wrong_slots": 5
+        },
+        "stock": {
+          "all_slots": 194,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 254,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 261,
+          "new_spans": 0,
+          "rows": 358,
+          "unparsed": 152,
+          "words": 1526,
+          "wrong_slots": 12
+        }
+      },
+      "UnitConversion": {
+        "early": {
+          "all_slots": 464,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 478,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 374,
+          "new_spans": 0,
+          "rows": 722,
+          "unparsed": 251,
+          "words": 4707,
+          "wrong_slots": 7
+        },
+        "late": {
+          "all_slots": 469,
+          "all_slots_gains": 33,
+          "all_slots_losses": 28,
+          "complete": 469,
+          "complete_gains": 10,
+          "complete_losses": 19,
+          "errors": 394,
+          "new_spans": 0,
+          "rows": 722,
+          "unparsed": 245,
+          "words": 4707,
+          "wrong_slots": 8
+        },
+        "specialist": {
+          "all_slots": 486,
+          "all_slots_gains": 80,
+          "all_slots_losses": 58,
+          "complete": 486,
+          "complete_gains": 47,
+          "complete_losses": 39,
+          "errors": 384,
+          "new_spans": 0,
+          "rows": 722,
+          "unparsed": 226,
+          "words": 4707,
+          "wrong_slots": 10
+        },
+        "stock": {
+          "all_slots": 464,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 478,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 374,
+          "new_spans": 0,
+          "rows": 722,
+          "unparsed": 251,
+          "words": 4707,
+          "wrong_slots": 7
+        }
+      },
+      "all": {
+        "early": {
+          "all_slots": 1565,
+          "all_slots_gains": 1,
+          "all_slots_losses": 1,
+          "complete": 1395,
+          "complete_gains": 1,
+          "complete_losses": 3,
+          "errors": 1360,
+          "new_spans": 0,
+          "rows": 2151,
+          "unparsed": 566,
+          "words": 13456,
+          "wrong_slots": 20
+        },
+        "late": {
+          "all_slots": 1555,
+          "all_slots_gains": 77,
+          "all_slots_losses": 87,
+          "complete": 1396,
+          "complete_gains": 57,
+          "complete_losses": 58,
+          "errors": 1356,
+          "new_spans": 0,
+          "rows": 2151,
+          "unparsed": 574,
+          "words": 13456,
+          "wrong_slots": 22
+        },
+        "specialist": {
+          "all_slots": 1505,
+          "all_slots_gains": 180,
+          "all_slots_losses": 240,
+          "complete": 1337,
+          "complete_gains": 137,
+          "complete_losses": 197,
+          "errors": 1547,
+          "new_spans": 0,
+          "rows": 2151,
+          "unparsed": 628,
+          "words": 13456,
+          "wrong_slots": 18
+        },
+        "stock": {
+          "all_slots": 1565,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 1397,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 1345,
+          "new_spans": 0,
+          "rows": 2151,
+          "unparsed": 565,
+          "words": 13456,
+          "wrong_slots": 21
+        }
+      },
+      "dev-real": {
+        "early": {
+          "all_slots": 199,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 172,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 173,
+          "new_spans": 0,
+          "rows": 271,
+          "unparsed": 68,
+          "words": 1695,
+          "wrong_slots": 4
+        },
+        "late": {
+          "all_slots": 199,
+          "all_slots_gains": 3,
+          "all_slots_losses": 3,
+          "complete": 170,
+          "complete_gains": 0,
+          "complete_losses": 2,
+          "errors": 175,
+          "new_spans": 0,
+          "rows": 271,
+          "unparsed": 68,
+          "words": 1695,
+          "wrong_slots": 4
+        },
+        "specialist": {
+          "all_slots": 199,
+          "all_slots_gains": 23,
+          "all_slots_losses": 23,
+          "complete": 163,
+          "complete_gains": 14,
+          "complete_losses": 23,
+          "errors": 208,
+          "new_spans": 0,
+          "rows": 271,
+          "unparsed": 65,
+          "words": 1695,
+          "wrong_slots": 7
+        },
+        "stock": {
+          "all_slots": 199,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 172,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 173,
+          "new_spans": 0,
+          "rows": 271,
+          "unparsed": 68,
+          "words": 1695,
+          "wrong_slots": 4
+        }
+      },
+      "test-real": {
+        "early": {
+          "all_slots": 178,
+          "all_slots_gains": 0,
+          "all_slots_losses": 1,
+          "complete": 158,
+          "complete_gains": 0,
+          "complete_losses": 1,
+          "errors": 161,
+          "new_spans": 0,
+          "rows": 240,
+          "unparsed": 61,
+          "words": 1503,
+          "wrong_slots": 1
+        },
+        "late": {
+          "all_slots": 171,
+          "all_slots_gains": 8,
+          "all_slots_losses": 16,
+          "complete": 155,
+          "complete_gains": 7,
+          "complete_losses": 11,
+          "errors": 170,
+          "new_spans": 0,
+          "rows": 240,
+          "unparsed": 68,
+          "words": 1503,
+          "wrong_slots": 1
+        },
+        "specialist": {
+          "all_slots": 163,
+          "all_slots_gains": 18,
+          "all_slots_losses": 34,
+          "complete": 141,
+          "complete_gains": 13,
+          "complete_losses": 31,
+          "errors": 196,
+          "new_spans": 0,
+          "rows": 240,
+          "unparsed": 77,
+          "words": 1503,
+          "wrong_slots": 0
+        },
+        "stock": {
+          "all_slots": 179,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 159,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 159,
+          "new_spans": 0,
+          "rows": 240,
+          "unparsed": 60,
+          "words": 1503,
+          "wrong_slots": 1
+        }
+      },
+      "train-real": {
+        "early": {
+          "all_slots": 1188,
+          "all_slots_gains": 1,
+          "all_slots_losses": 0,
+          "complete": 1065,
+          "complete_gains": 1,
+          "complete_losses": 2,
+          "errors": 1026,
+          "new_spans": 0,
+          "rows": 1640,
+          "unparsed": 437,
+          "words": 10258,
+          "wrong_slots": 15
+        },
+        "late": {
+          "all_slots": 1185,
+          "all_slots_gains": 66,
+          "all_slots_losses": 68,
+          "complete": 1071,
+          "complete_gains": 50,
+          "complete_losses": 45,
+          "errors": 1011,
+          "new_spans": 0,
+          "rows": 1640,
+          "unparsed": 438,
+          "words": 10258,
+          "wrong_slots": 17
+        },
+        "specialist": {
+          "all_slots": 1143,
+          "all_slots_gains": 139,
+          "all_slots_losses": 183,
+          "complete": 1033,
+          "complete_gains": 110,
+          "complete_losses": 143,
+          "errors": 1143,
+          "new_spans": 0,
+          "rows": 1640,
+          "unparsed": 486,
+          "words": 10258,
+          "wrong_slots": 11
+        },
+        "stock": {
+          "all_slots": 1187,
+          "all_slots_gains": 0,
+          "all_slots_losses": 0,
+          "complete": 1066,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "errors": 1013,
+          "new_spans": 0,
+          "rows": 1640,
+          "unparsed": 437,
+          "words": 10258,
+          "wrong_slots": 16
+        }
+      }
+    },
+    "manifest": "eca0b7ffe841e1371dcdacb24276d9bb34d18b1a0bd21ee3d865b7e32230ecc1",
+    "paired95": {
+      "early": {
+        "all_slots": [
+          -3.0,
+          3.0
+        ],
+        "complete": [
+          -6.0,
+          2.0
+        ],
+        "errors": [
+          0.0,
+          36.0
+        ]
+      },
+      "late": {
+        "all_slots": [
+          -37.0,
+          17.0
+        ],
+        "complete": [
+          -25.0,
+          22.0
+        ],
+        "errors": [
+          -42.0,
+          65.0
+        ]
+      },
+      "specialist": {
+        "all_slots": [
+          -106.0,
+          -15.0
+        ],
+        "complete": [
+          -95.0,
+          -26.0
+        ],
+        "errors": [
+          113.0,
+          298.0
+        ]
+      }
+    },
+    "passed": {
+      "early": false,
+      "late": false,
+      "specialist": false
+    },
+    "predictions": "5e41f4913561ad8ef9f443d5eafe398b6c3912cbdaaaf8889880b8c4161ff146",
+    "reference_parses": {
+      "SetAlarm": 354,
+      "SetTimer": 717,
+      "SimpleMath": 358,
+      "UnitConversion": 720,
+      "all": 2149,
+      "dev-real": 269,
+      "test-real": 240,
+      "train-real": 1640
+    },
+    "scorer": "85c694b2a0c726b6ce58ceb3803f003894a0836f4a80d3c2559cc3bc3d57b4f4",
+    "sessions": 95,
+    "source": "https://zenodo.org/records/4623772/files/timers-and-such-v1.0.zip?download=1",
+    "switches": {
+      "early": 17,
+      "late": 807
+    }
+  },
+  "scope": "Evaluation only on all 2,151 real commands. No data from synthetic or demographic members. Single native switched file, forced and selective passes verified against the stock model in a separate process. Only PCM available at inference. The test-real partition stayed separate for reporting; train-real was used to understand label grammar, never as acoustic or language supervision. Neither the audience nor the task represents all developer speech. A session is not a verified speaker. This speech is outside the December reference and all VoiceCodeBench data. One train-real prompt matched an existing folded training prompt; no overlap of PCM or ID with any of 3,546 held rows, or of PCM with the qualification exposure index.",
+  "scoring": "Exact normalized transcript is the primary outcome, against the supplied written transcription, not against an ASR or synthetic label. Secondary measure: the independent strict parser reads every token of each hypothesis, then compares its complete structured result with the official intent and all semantic slots. An unparsed command gets no credit but does not establish a recognition failure. The parser rounds thirds to the nearest hundredth; two dev-real references for one third instead use the longer floating point approximation and fail the slot check. No label was repaired. Intervals use 10,000 paired resamples of 95 session groups. New deletion spans use the existing native paired gate. No instruction execution or timing.",
+  "reference_check": {
+    "field_order": [
+      "both_exact",
+      "exact_words_unparsed",
+      "exact_words_different_slots",
+      "different_words_exact_slots"
+    ],
+    "stock": [
+      1219,
+      176,
+      2,
+      346
+    ],
+    "early": [
+      1219,
+      174,
+      2,
+      346
+    ],
+    "late": [
+      1223,
+      171,
+      2,
+      332
+    ],
+    "specialist": [
+      1140,
+      193,
+      4,
+      365
+    ]
+  },
+  "source_notes": "Lugosch et al., Timers and Such: A Practical Benchmark for Spoken Language Understanding with Numbers, NeurIPS 2021. https://arxiv.org/abs/2104.01604 ; https://doi.org/10.5281/zenodo.4623772 . The paper and the archived LICENSE both say CC0 1.0; the record lists Other (Open). Verified only the pinned byte ranges, ZIP directory and extracted members. Fresh URL acquisition and offline verification reproduced the original manifest and all canonical audio. No claim to have acquired or hashed the entire 13,133,746,587-byte archive.",
+  "decision": "Reject all three variants. The specialist lost 60 complete commands and 60 complete slot matches. Late switching improved raw arithmetic edits but worsened alarm edits. Early switching selected 17 of 2,151 readings, gained one exact slot match and lost one, and added 15 word errors. No replacement case met the primary five percent reduction or the preservation checks jointly."
+}
