@@ -5512,3 +5512,23 @@ General speech used the checked local alternatives. None of these
 rules added a deletion span. The waveform model alone exceeded
 1 GB, and the comparison missed both requirements for teaching
 a smaller model.
+
+## AgentBench W11: limits of mixing pronunciation scores — 2026-12-21
+
+**No fixed pair of nonnegative weights can reach 397 developer
+values on these alternatives.** The
+[feasibility analysis](../benchmarks/results/20261221-agentbench-w11-pronunciation-bound.json)
+kept the 5,889 alternatives and the two
+[pronunciation scores](#agentbench-w11-independent-sounds-from-the-waveform)
+fixed. It accounted for every possible ranking winner, including
+ties, across all finite nonnegative weights.
+
+The 91 recordings had 1,875 distinct possible readings in total.
+Two independent calculations put recovery at **at most 396 of 440**
+even without limiting word errors. One allowed a different mix for
+each recording as long as the sum of the weights stayed fixed.
+
+Choosing both weights separately for each recording with the
+answers available could cover 403 values within 352 word errors.
+That is not a recognition result. The limit does not apply to
+other acoustic scores or a different set of alternatives.

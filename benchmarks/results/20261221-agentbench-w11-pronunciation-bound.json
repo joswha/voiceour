@@ -1,0 +1,102 @@
+{
+  "arrangement": {
+    "protocol": "W11 question: can ANY constant nonnegative weighting of the two frozen phone scores fix developer\nrecovery on the same recorded choices? Decision-space construction only. No data labels or ASR calls.\nRead the 1773 disjoint candidate groups, prior mean Granite phone log likelihoods and independent raw\nwaveform teacher scores. At a region rank all original competitors including intact at original margin zero,\nadding a times the two-head score and b times the waveform score. Order ties by intact, then original\noption order. The original intact recording at all regions is a separate baseline. No weights selected.\n\nRepresent all finite a,b >=0 by the rays (x,y,z) with x>0 and y,z>=0, a=y/x, b=z/x. Start with the\nclosed triangle in the plane x+y+z=1, retaining the strict first coordinate as an extra condition. Convert\neach binary64 input score to an exact integer with a common power-of-two denominator per group. Intersect\none recording's feasible cells with each new winner's halfspaces. A tied candidate must strictly beat each\nearlier competitor and weakly beat the later ones. Keep nonempty lower-dimensional cells as well. A strict\nsystem has a solution in a closed convex polygon iff each strict inequality holds at at least one vertex:\na positive combination of all vertices is then a witness. Zero-area ties are not discarded. Use only\ninteger arithmetic for every feasibility comparison and the resulting decisions. This is a geometric audit\nof already frozen inputs, not an approximation to an unpruned language or pronunciation search.\n\nPost-decision analysis: bound recovery under 352 word errors first with coefficients allowed to vary per\nrecording. Then bound any globally fixed mixture by repeatedly bisecting the three triangle edges and\nkeeping the four resulting subtriangles. For each subtriangle allow independent choices of any overlapping\ncell per recording. Drop cells only on certified separation. Within each cell count whole-utterance word\nerrors and complete values from the original scorer; no fractional choices. Stop subdividing when the\nupper bound is below 397 or at depth 12 or 25000 subdivisions. A remaining upper bound is not a feasible\nsetting. Unresolved cells are never a failure proof. Never emit reference-selected weights, readings or\ntraining data. The teacher is over budget even if the mathematics permits success. No blind evaluation.\n",
+    "script": "f25f09a87dc8765d6c752d4271ac0006dbcf3918d3c85a251f52eaaa8b781e8c",
+    "pins": {
+      "dense.jsonl": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "gap-training/dev-scores.jsonl": "1c3527ef7b51b157748936f331f281a394047da6838165a4d05f1afe1c7ae8d3",
+      "ipa-teacher/dev-ctc.jsonl": "033217b4627abe1725f398dfa6aea0e70e98dd5624cffcbd8231efcfe116c296",
+      "ipa-teacher/dev-decisions.jsonl": "f6405591a9dadce623e0824bd7d836c128215a68348e13225a3c4463faf9127b",
+      "omit-run/selected.jsonl": "8fa5b6edec736544fa73aa6131ce46d2af9e2cb8d3ff15287abeae2750e8d2b7"
+    },
+    "synthetic": {
+      "cells": 574,
+      "zero": 47,
+      "points": 33275
+    },
+    "counts": {
+      "cells": 1875,
+      "degenerate": 0,
+      "vertices": 7489,
+      "comparison": 728,
+      "rows": 91,
+      "local": 1773,
+      "alternatives": 5889
+    },
+    "maximum_cells": 262,
+    "max_bits": 104,
+    "archive": "590dee150a399191d36448a80fe4c5d31a497447b68a2781f11a10d7a5af6622"
+  },
+  "bounds": {
+    "method": "Reference-aware feasibility analysis of the fixed affine scoring family after building the full\ngeometric partition without any labels. No learned selector, recommended settings, messages, term labels\nor individual scores written out. Compare the 352-word edit budget to an optimistic minimum obtained\nby a dynamic program: for each number of values keep the fewest edits. Discard dominated outcomes only\nwhen both criteria permit. Verify each bound against the inverse program over budgets. A global choice\nmust fall in a common triangle; cells are allowed whenever their closed polygons intersect the triangle,\nincluding open edges and the formal face at infinity. This can only relax the upper bound. Every reported\nimpossibility also requires a shortfall after this relaxation. A developer bound is not generalization,\nqualification, an invitation to tune or a recognition result.\n",
+    "script": "4f44a7cc698c87d405d6c1b8fd68999d02448e054de7bcf0bf51147648e595fd",
+    "geometry": "cc0931e8334797da7c3cfa90bac989f26b43ecc79beb9b68ef434e7b851a4d88",
+    "scorer": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "synthetic": {
+      "plans": 50119,
+      "checks": 72,
+      "subdivision": 882
+    },
+    "budget": 352,
+    "target": 397,
+    "coverage": {
+      "rows": 91,
+      "cells": 1875,
+      "texts": 1875,
+      "baseline_errors": 348,
+      "baseline_values": 393,
+      "first_errors": 344,
+      "first_values": 395,
+      "variable": 86,
+      "possible_gains": 9
+    },
+    "bounds": {
+      "independent_recordings": {
+        "min_edits": 272,
+        "best_unlimited": 403,
+        "best_under_budget": 403,
+        "min_edits_for_target": 272
+      },
+      "work": {
+        "examined": 13,
+        "split": 3,
+        "unresolved": 0
+      },
+      "leaves": {
+        "1": 3,
+        "2": 3,
+        "3": 4
+      },
+      "fixed_under_budget_at_most": 396,
+      "fixed_target_edits_at_least": null,
+      "impossible": true
+    },
+    "independent_plus_intact": {
+      "min_edits": 272,
+      "best_unlimited": 403,
+      "best_under_budget": 403,
+      "min_edits_for_target": 272
+    }
+  },
+  "certificate": {
+    "protocol": "Independent certificate. Do not reuse the score-space clipping or edit-budget program from the\nfirst bound. Check every vertex and a strictly interior witness by integer comparison of the original\nthree scores. Compute exact rational intervals for the total relative pronunciation weight and each\nof the two component shares. Allow each recording to take any of its readings inside an overlapping\ninterval or box. Count the maximum values independently of edits. Sweep all closed interval endpoints;\nif this looser certificate is not conclusive, bisect the two coordinate axes together. A rectangle always\ncontains the corresponding true cell. Never write any coordinates, per-item counts or selected readings.\n",
+    "script": "825f092d2b21ca429c5f291e0952c8907b27d221b2d7c9eae623b76f0534d1a8",
+    "previous": "e8956053bad1140e9ae9b289f9c7f1d17b12284bdb12f6e64643eee7c99ebdfa",
+    "verification": {
+      "vertex_or_witness": 240254,
+      "cells": 1875
+    },
+    "independent": 403,
+    "levels": 2056,
+    "total_share_upper": 396,
+    "box_upper": 396,
+    "boxes": {
+      "visited": 16,
+      "expanded": 4,
+      "leaves": 12
+    }
+  },
+  "scope": "A bound on the exact affine decision rule over these recorded binary64 inputs, not an ASR result or a statement about other speech, new proposals, nonlinear calibration, acoustic training or different search. Development only, no qualification. Raw margins plus two nonnegative log scores, one coefficient per source shared across all recordings. Exact comparisons retain the original in ties. The intact unmodified reading without local decisions is an additional separate control at 393.",
+  "decision": "Stop searching constant weights for these pronunciation sources on this menu. Three independent upper calculations give at most 396 recoveries against the required 397. The box and interval bounds did not even require a word-error budget. The interval calculation permits the relative mix to vary per recording if the total coefficient stays fixed. Independently choosing both coefficients using reference information could cover 403 with at most 352 edits; that optimistic value is not a recognition result. No such choices or settings were saved."
+}
