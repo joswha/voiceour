@@ -6165,3 +6165,16 @@ The acoustic alternatives gave 377 combinations across 91 requests.
 Adding the compact language decisions raised the count to 1,313.
 All combinations were checked. Neither set could reach 397 values,
 even without a word-error limit. No selector was fitted.
+
+## AgentBench W11: mixing compact acoustic scores — 2026-12-21
+
+**No fixed nonnegative weights on the pronunciation and label-history
+scores could recover 397 developer values.** The [weight analysis](../benchmarks/results/20261221-agentbench-w11-compact-mixture-bound.json)
+combined scores before choosing a word, rather than combining
+the portions already chosen by each decoder.
+
+Two independent calculations found the same 52,323 possible
+decision patterns over all 91 recordings, including ties. Even
+without an edit limit, the maximum was 396 of 440 values. The
+prespecified equal mixture recovered 395 with 340 word edits.
+Selection on other speakers recovered 395 with 344 edits.

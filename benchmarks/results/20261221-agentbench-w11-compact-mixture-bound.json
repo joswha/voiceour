@@ -1,0 +1,468 @@
+{
+  "geometry": {
+    "all_joint_vectors_hash": "11c4231fa508a5c2c36efaeff2a0897c24d5222c756179d3a49d7bd0f4fa0435",
+    "all_local_cells_and_text_hash": "52df3e7cd5271f690edb39ce10034515c30d83e1e8e8c6650785e3f108f62162",
+    "all_local_paths_covered": true,
+    "committed_utc": "2026-12-21T14:42:19.989445+00:00",
+    "competitor_sweep": {
+      "open_intervals": 211240,
+      "side_visits": 421475,
+      "supports": 734,
+      "unique": 52323,
+      "variable_or_tied_regions": 447,
+      "vertices": 211511
+    },
+    "counts": {
+      "alternatives": 5889,
+      "cells": 1599,
+      "compact_path_checks": 182,
+      "control_checks": 364,
+      "distinct_texts": 1599,
+      "fixed_region_checks": 7092,
+      "lower_dimensional": 0,
+      "region_vertex_or_witness": 204468,
+      "regions": 1773,
+      "rows": 91,
+      "vertices": 6388
+    },
+    "encoding": "sorted packed positive regional-path indices, 16-bit little-endian per recording",
+    "equal_joint_sets": true,
+    "fixed_path_hash": "8500e311099371fcc5740f24a395101aa4ece17e8856a722f5c53ee7a4ffc3ef",
+    "fixed_text_hashes": {
+      "equal-mean": "4779f33aeb654fcfb3735e019e04fdf2ee5e406219e092d284599ccd9ae03b72",
+      "margin-only": "56a12477927110bf184dbdd4fb91aa94f657ce980cf3df85a97b41d9fd7dd894",
+      "original": "678447d1599bc1fcb43fac6b436579780cd7fe7c32da41e78c9c08e6ff07639c",
+      "phones": "2b5c0511e84c273be92cb2504dfcf57eaf43caaac2774fd2459671f6e6024b2b",
+      "uniform-small": "60e0e5fb66bc734a93008d391eb2bf4f96958fb6f06d5bca545ed60e772b5233"
+    },
+    "labels_opened": false,
+    "maximum_bits": 105,
+    "maximum_cells": 170,
+    "plan": "2461ce30298491e9137e2e04dd1f506ba67e94fc488fc8a4a10f9e68ddc4f67f",
+    "polygon_overlay": {
+      "open_intervals": 149128,
+      "sections": 219073,
+      "side_visits": 297493,
+      "unique": 52323,
+      "vertices": 149399,
+      "walls": 734
+    },
+    "synthetic": {
+      "budget": {
+        "checks": 72,
+        "plans": 50119,
+        "subdivision": 882
+      },
+      "clips": {
+        "cells": 574,
+        "points": 33275,
+        "zero": 47
+      },
+      "exhaustive": {
+        "global_patterns": 1052,
+        "instances": 54,
+        "lower_dimensional": 108
+      }
+    }
+  },
+  "launch-failure": {
+    "plan": "2461ce30298491e9137e2e04dd1f506ba67e94fc488fc8a4a10f9e68ddc4f67f",
+    "stage": "first run, before decisions or labels",
+    "error": "AssertionError at piececone_plan.py:121: inherited PYTHONPATH reset by the shell environment between calls",
+    "disposition": "Pass the exact prescribed PYTHONPATH on each invocation. No scoring, protocol, file pin, code or threshold change."
+  },
+  "plan": {
+    "arms": [
+      "original",
+      "margin-only",
+      "phones",
+      "uniform-small",
+      "equal-mean"
+    ],
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 95202
+    },
+    "budget": {
+      "extra_tokenizer": 1699784,
+      "fits": true,
+      "headroom": 137631046,
+      "interpretation": "File addition only. Switched GGUF is a size reference, not the floating-point dev instrument.",
+      "limit": 1000000000,
+      "measured": {
+        "cmudict": 3618488,
+        "compact_routes": 96742566,
+        "licence": 1754,
+        "monotone": 7434324,
+        "ordinary_words": 2483124,
+        "phone4": 5471500,
+        "phone8": 5471500,
+        "pieces": 6943,
+        "spelling": 1166467,
+        "switched_reference": 739972288
+      },
+      "paths": {
+        "cmudict": ".build/agentbench/w11/phones/cmudict.dict",
+        "compact_routes": ".build/agentbench/w11/compact/routes.npz",
+        "licence": ".build/agentbench/w11/phones/LICENSE",
+        "monotone": ".build/agentbench/w11/monotone/epoch-8.safetensors",
+        "ordinary_words": "Sources/VoiceCore/Resources/ordinary-words.txt",
+        "phone4": ".build/agentbench/w11/phones/4/epoch-8.safetensors",
+        "phone8": ".build/agentbench/w11/phones/8/epoch-8.safetensors",
+        "pieces": ".build/agentbench/w11/pieces.model",
+        "spelling": "benchmarks/data/agentbench/lm/spelling.txt",
+        "switched_reference": ".build/agentbench/w7/runs/v10/switched.gguf"
+      },
+      "total": 862368954,
+      "with_extra_tokenizer": 864068738
+    },
+    "cpu_workers": 1,
+    "created_utc": "2026-12-21T14:41:38.906738+00:00",
+    "env": {
+      "BLIS_NUM_THREADS": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "gate": {
+      "max_edits": 352,
+      "max_losing_folds": 0,
+      "min_gaining_folds": 2,
+      "min_values": 397
+    },
+    "homogeneous_fixed_points": {
+      "equal-mean": [
+        80,
+        1,
+        2
+      ],
+      "margin-only": [
+        1,
+        0,
+        0
+      ],
+      "phones": [
+        40,
+        1,
+        0
+      ],
+      "uniform-small": [
+        20,
+        0,
+        1
+      ]
+    },
+    "labels": {
+      "expected_only_until_decisions": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "path": "benchmarks/data/agentbench/vcb300/dev.jsonl"
+    },
+    "primary": "equal-mean",
+    "protocol": "W11 piececone, prospective open developer diagnostic only. No training, drawing, alignment,\nnew recognition, hints, waveform teacher, neural text score, span gate, renderer or generation.\nTest the existing four-run plus .15 clipped-stock routes with spelling menu only: all 91 public\nVoiceCodeBench dev recordings, 1773 disjoint regions, 5889 complete splice alternatives.\nFull recording evidence is computed on single splices in their original context, not re-scored\nafter combining winners. At each region the intact choice has zero advantage. A competitor has\nmargin + a*(P-P0) + b*(L+n/2). P is column 0 of gap-training/dev-scores (mean of unmodified\nblock 4 and 8 full CTC phone log scores; no gap term). L,n are the original monotone label-history\nlog-probability change and signed piece delta in spans-verified/speech, not a length recomputation.\nKeep intact on zero and first maximum otherwise. Exact rational arithmetic on stored binary64\nvalues, scaling to integers before subtracting. No refitting or selection from the continuous plane.\n\nFixed comparison order: separate unchanged original, margins alone (a=b=0), original phone\nscale (1/40,0), original uniform-small (0,1/20), then primary equal mean (1/80,1/40). Check prior\noriginal, margin, phone and uniform decisions row by row. Compare direct fractions, original\nfixed floating arithmetic and independent splice constructions. Hash every complete decision and\nall possible vectors before opening labels. No selected settings, coordinates, examples, transcripts\nor per-item performance will be saved or printed.\n\nFor all finite a,b >= 0 let (x,y,z) be proportional to (1,a,b). Per-record clip winner cells in\nthe projective triangle with strict x>0 and strict wins over earlier alternatives; keep points and\nlines. Check closure area unity, all vertices, strict relative-interior witnesses and observed ties.\nIndependently reconstruct uncentered exact scores. Sweep 1 derives all nonidentical pair equalities\nthat meet the weak upper envelope at any finite point using one-dimensional inequalities. Add both\naxes. On each line evaluate all finite crossings, every open interval and the first-order winners on\neach feasible side. Only owners of a crossing line can change there. A finite arrangement in the\npointed quadrant has a boundary interval for every 2D face; every 1D and 0D face is sampled directly.\nSweep 2 instead derives walls from clipped polygons, projects intersections onto a varying normalized\ncoordinate and composes signed open/closed event increments. A vertex strictly off a wall and any\nnontrivial section span a triangle certifying that side. Keep all feasible simultaneous and coincident\nties; never evaluate the excluded infinity face. Require exactly equal sets of full-corpus winner\nvectors, all local paths covered, and match both algorithms to joint brute clipping on synthetic edge\ncases including isolated ties, unbounded domains, repeated scores, high bit widths and empty rows.\n\nScore whole readings after commitment only. Report exact maximum recovery COUNT under <=352 word\nedits, also unrestricted, and existence with fold guard, never a setting. Include unchanged original\nseparately as a global decision. Relax independently via closed intervals in x/(x+y+z), accounting\nfor all endpoints, no edit restriction. Also relax by choosing weights separately per recording with\nand without optional intact; dual integer programs by recovery and by word edits must agree. Neither\nrelaxation certifies fixed feasibility. Any certificate disagreement is unresolved, never a negative\nproof. Repeatable geometry and feasibility on these recorded choices only; not a new held-out result.\n\nFor only the five predeclared arms use digit_score.developer with named ARMS. Standard three speaker\nfolds (tech-spelling-v1 hash order mod 3); minimize errors+3*misses on the other two, first tie.\nCheck metrics, selections and 10000 paired speaker bootstrap draws (95202) independently. Report\naggregate fixed and held outcomes, gross value changes, net gains per fold, complete recordings and\npaired percentile intervals vs unchanged (348 edits, 393 of 440). Both primary AND held must each\nrecover >=397 at <=352 word edits with >=2 gaining folds and none losing; no substitution. Reproduce\nprior margin 351/393, phone 344/395 and uniform-small 343/395. This cannot qualify a model. Count\nmeasured decimal file bytes against 1e9 with the switched GGUF reference, verified packed routes,\nspelling list, both heads, CMUdict with licence, ordinary words, monotone weights and pieces.model;\nstandalone Granite tokenizer sensitivity separately. No integrated, resident-memory or timing claim.\n",
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "source_sha256": {
+      ".build/agentbench/w11/byteprior/decisions.json": "5c0ce4ad42633e2becfcd2effc89a57c97092a6e68f6efabea705d1b141a48a2",
+      ".build/agentbench/w11/byteprior/validation.json": "65231bad0b7d790f7c62fa72adb8b6d3fc3bd96a4f8904b325058ac43718f3fe",
+      ".build/agentbench/w11/compact/neural.json": "2ecd472dd0e60a4e8581c1667c503bede778c05a6cae6a0bd2a1c7c14eead90c",
+      ".build/agentbench/w11/compact/report.json": "cd7653b4f4c7bca574232e49657904696f9803a36534ead8a637e1a06fbd71fa",
+      ".build/agentbench/w11/compact/routes.npz": "7b9f7d1fe538e856d6dd2cb323127520fce7a5d2522cbdc50e1c261b0a8af3f2",
+      ".build/agentbench/w11/dense.jsonl": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      ".build/agentbench/w11/gap-training/dev-decisions.jsonl": "2a748a87321aa2e1611ef5dde66e86b48fd3819f8ee72ec2857bd9bec36522ba",
+      ".build/agentbench/w11/gap-training/dev-scores.jsonl": "1c3527ef7b51b157748936f331f281a394047da6838165a4d05f1afe1c7ae8d3",
+      ".build/agentbench/w11/gap-training/fit.json": "d541607565b195538528fecadf6382e902b914ca5e2ab9d79f266cd6ad92356f",
+      ".build/agentbench/w11/gap-training/inference.json": "5538e9f51bceaffdb98963ba5ec255ff702f59794b9547337a3a7a8d0f9206e1",
+      ".build/agentbench/w11/monotone/epoch-8.safetensors": "c2f4a69a5e867614fc14bf5a887c1d813518e278e29cadca6f32bdc80dd79652",
+      ".build/agentbench/w11/monotone/fit.json": "753fccbfe8b21017f861eec4657d1c1fc7599012808b61a124d2be0c79301fdf",
+      ".build/agentbench/w11/omit-run/selected.jsonl": "8fa5b6edec736544fa73aa6131ce46d2af9e2cb8d3ff15287abeae2750e8d2b7",
+      ".build/agentbench/w11/phones/4/epoch-8.safetensors": "302986c34f5b90666a52aa0d0f29df9909078e8f9735c888c6a045d3c6bda90b",
+      ".build/agentbench/w11/phones/8/epoch-8.safetensors": "851b5ee0711a93bbee7677bbe459a9120eb4b22cc35cea0d0b35037a3dbef5f6",
+      ".build/agentbench/w11/phones/LICENSE": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+      ".build/agentbench/w11/phones/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+      ".build/agentbench/w11/phones/inputs.json": "267912babb227fbb02880c2859f4d2b96a514cc78fdb8d06c49a2d466dbb849d",
+      ".build/agentbench/w11/pieces.model": "370ea7af33263238ed56441f3f2043ce6c6eb9fb10719b719154a38a0c74500f",
+      ".build/agentbench/w11/protocol.json": "1b437fcd73796096f7de50bf00c1b21967c4099f242683b88a52bca15cc6fa5c",
+      ".build/agentbench/w11/spans-verified/report.json": "9d0501b0c808ebe8b78164ab6e40dd2c21b2d3c8f2639a5943540ed589e385d0",
+      ".build/agentbench/w11/spans-verified/speech.json": "7088bc541ac0041db9c948bb8be2a0086cf5faa59a08b07238408863db4bfaa5",
+      ".build/agentbench/w11/tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      ".build/agentbench/w11/tools/dense.py": "9692b88b6a202b405a14f44a0c21fbcc594ca00d90a473ec22f5b399c3d176fc",
+      ".build/agentbench/w11/tools/digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      ".build/agentbench/w11/tools/focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      ".build/agentbench/w11/tools/gap_scores.py": "fc170990c584afbbb877cd4a86417e529a7924f1402b4b3420b46821b9745f5b",
+      ".build/agentbench/w11/tools/piececone_plan.py": "b767dae571b6825b36a7fcd77d631797bb076f8ba5157c7550162b8b458cbb21",
+      ".build/agentbench/w11/tools/piececone_run.py": "7467a39655e7092e38e24bb6f7941a988b20a421874b5c0cbcd55d41250ceb60",
+      ".build/agentbench/w11/tools/piececone_sweeps.py": "9e1aed9431181662537714a8a99d5d836c4911bb824d3059a7027340d1f29a18",
+      ".build/agentbench/w11/tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      ".build/agentbench/w11/tools/spanscore.py": "0a0d3d1948bcf664ff9d0fb128df30ef9d40b5a66a747aa7fcdbdac73961048f",
+      ".build/agentbench/w11/tools/speech_boxes.py": "825f092d2b21ca429c5f291e0952c8907b27d221b2d7c9eae623b76f0534d1a8",
+      ".build/agentbench/w11/tools/speech_cones.py": "f25f09a87dc8765d6c752d4271ac0006dbcf3918d3c85a251f52eaaa8b781e8c",
+      ".build/agentbench/w11/tools/speech_limits.py": "4f44a7cc698c87d405d6c1b8fd68999d02448e054de7bcf0bf51147648e595fd",
+      ".build/agentbench/w11/tools/speechphones.py": "f36f5a646d6f7cd6ebef3014da5a15fcee630afd1a9268b448f54887ac438d8d",
+      ".build/agentbench/w11/tools/speller.py": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+      ".build/agentbench/w11/tools/transcore.py": "6d43607ec8a00bb993b5cd7b16bccab91a29ae76091d06e00c50964c8f80d0c2",
+      ".build/agentbench/w11/tools/transduce.py": "2c89c3c873801198a61d371b84c5e32c780cf1ad688cc543de48aab429af1989",
+      ".build/agentbench/w7/runs/v10/switched.gguf": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "Sources/VoiceCore/Resources/ordinary-words.txt": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+      "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "bench/agentbench/entities.py": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+      "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "bench/agentbench/voices.py": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36",
+      "bench/uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875",
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+      "benchmarks/results/20261221-agentbench-w11-compact-language.json": "a686d19b330582470994b11fee064a36b2ffc63130963ba06b7c79d50c3ec16c"
+    },
+    "versions": {
+      "numpy": "2.5.1",
+      "rapidfuzz": "3.14.5",
+      "whisper-normalizer": "0.1.12"
+    }
+  },
+  "report": {
+    "both_pass": false,
+    "bounds": {
+      "exact_constant": {
+        "including_separate_original_under_352": 396,
+        "threshold_feasible": false,
+        "threshold_with_fold_guard_feasible": false,
+        "under_352": 396,
+        "unrestricted": 396
+      },
+      "interpretation": "Only exact_constant tests a single shared pair. Relaxations are upper bounds, not decisions.",
+      "projection_endpoints": 1775,
+      "relaxed_closed_total_share_upper_unrestricted": 398,
+      "relaxed_independent_plus_original": {
+        "best_under_budget": 403,
+        "best_unlimited": 403
+      },
+      "relaxed_independent_recordings": {
+        "best_under_budget": 403,
+        "best_unlimited": 403
+      }
+    },
+    "budget": {
+      "extra_tokenizer": 1699784,
+      "fits": true,
+      "headroom": 137631046,
+      "interpretation": "File addition only. Switched GGUF is a size reference, not the floating-point dev instrument.",
+      "limit": 1000000000,
+      "measured": {
+        "cmudict": 3618488,
+        "compact_routes": 96742566,
+        "licence": 1754,
+        "monotone": 7434324,
+        "ordinary_words": 2483124,
+        "phone4": 5471500,
+        "phone8": 5471500,
+        "pieces": 6943,
+        "spelling": 1166467,
+        "switched_reference": 739972288
+      },
+      "paths": {
+        "cmudict": ".build/agentbench/w11/phones/cmudict.dict",
+        "compact_routes": ".build/agentbench/w11/compact/routes.npz",
+        "licence": ".build/agentbench/w11/phones/LICENSE",
+        "monotone": ".build/agentbench/w11/monotone/epoch-8.safetensors",
+        "ordinary_words": "Sources/VoiceCore/Resources/ordinary-words.txt",
+        "phone4": ".build/agentbench/w11/phones/4/epoch-8.safetensors",
+        "phone8": ".build/agentbench/w11/phones/8/epoch-8.safetensors",
+        "pieces": ".build/agentbench/w11/pieces.model",
+        "spelling": "benchmarks/data/agentbench/lm/spelling.txt",
+        "switched_reference": ".build/agentbench/w7/runs/v10/switched.gguf"
+      },
+      "total": 862368954,
+      "with_extra_tokenizer": 864068738
+    },
+    "fixed_and_held": {
+      "equal-mean": {
+        "changed_regions": 23,
+        "changed_texts": 22,
+        "complete": 55,
+        "errors": 340,
+        "fewer_edit_rows": 11,
+        "gains": 2,
+        "losses": 0,
+        "more_edit_rows": 4,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_errors_ci95": [
+          -17.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false,
+        "percent": 3.07,
+        "recovered": 395
+      },
+      "margin-only": {
+        "changed_regions": 5,
+        "changed_texts": 4,
+        "complete": 54,
+        "errors": 351,
+        "fewer_edit_rows": 0,
+        "gains": 0,
+        "losses": 0,
+        "more_edit_rows": 3,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          6.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.17,
+        "recovered": 393
+      },
+      "original": {
+        "changed_regions": 0,
+        "changed_texts": 0,
+        "complete": 54,
+        "errors": 348,
+        "fewer_edit_rows": 0,
+        "gains": 0,
+        "losses": 0,
+        "more_edit_rows": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "phones": {
+        "changed_regions": 21,
+        "changed_texts": 18,
+        "complete": 55,
+        "errors": 344,
+        "fewer_edit_rows": 7,
+        "gains": 2,
+        "losses": 0,
+        "more_edit_rows": 3,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          2.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false,
+        "percent": 3.11,
+        "recovered": 395
+      },
+      "rotation": {
+        "changed_regions": 24,
+        "changed_texts": 21,
+        "complete": 55,
+        "errors": 344,
+        "fewer_edit_rows": 8,
+        "gains": 2,
+        "losses": 0,
+        "more_edit_rows": 4,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_errors_ci95": [
+          -11.0,
+          2.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false,
+        "percent": 3.11,
+        "recovered": 395
+      },
+      "uniform-small": {
+        "changed_regions": 27,
+        "changed_texts": 22,
+        "complete": 55,
+        "errors": 343,
+        "fewer_edit_rows": 8,
+        "gains": 2,
+        "losses": 0,
+        "more_edit_rows": 3,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_errors_ci95": [
+          -11.0,
+          1.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false,
+        "percent": 3.1,
+        "recovered": 395
+      }
+    },
+    "geometry": "127efb9d7d77df54bd107925888215f83eed09a44bd1177f2aa0102c3783ed80",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "plan": "2461ce30298491e9137e2e04dd1f506ba67e94fc488fc8a4a10f9e68ddc4f67f",
+    "recordings": 91,
+    "reference_words": 11072,
+    "scope": "Open developer diagnostic only. No selection recommendation, general estimate, qualification, deployed recognition or timing.",
+    "scored_utc": "2026-12-21T14:42:24.550209+00:00",
+    "speaker_checks": {
+      "fixed_and_held_verified": 6,
+      "paired_draws": 10000,
+      "seed": 95202
+    },
+    "speakers": 26,
+    "values": 440
+  },
+  "validation": {
+    "plan_sha256": "2461ce30298491e9137e2e04dd1f506ba67e94fc488fc8a4a10f9e68ddc4f67f",
+    "geometry_sha256": "127efb9d7d77df54bd107925888215f83eed09a44bd1177f2aa0102c3783ed80",
+    "report_sha256": "3f4b66e236c9cb32af214d6476f7a862fe6a973dfeb87e80f4d3617b8c366f08",
+    "rejected_launch_sha256": "3297e59222a43ca76de7f8622355cf10b33346a47594ddf4051a46ec205324ce",
+    "launch_history": "Two run invocations stopped at the exact PYTHONPATH assertion before decisions or labels, including a retry with export. A separate import check also stopped with ModuleNotFoundError. The explicit env invocation below passed unchanged source and rule pins.",
+    "verified": "Read-only replay matched all decisions, metrics and bounds. Two distinct exact constructions (competitor lines with directional derivatives; polygon wall intersections with endpoint guards) agreed on 52323 joint choice vectors before labels. They also agreed with joint clipping on 54 synthetic instances including 108 lower-dimensional choices. Aggregate metrics and 10000 paired speaker draws were independently checked for five fixed arms and rotation.",
+    "decision": "Fails. Both primary and held recovered 395/440 against a 397 minimum, despite 340 and 344 word errors and fold gains of 1,1,0. The exact fixed-family maximum is 396 even without limiting edits. The total-share relaxation of 398 is inconclusive; 403 with independently chosen per-recording weights, with or without intact, is an upper bound only. The measured 862368954 bytes fit by file addition, not a deployed system. Open developer evidence only."
+  },
+  "scope": "Two exact partitions of all fixed nonnegative weight pairs, including boundaries. This result is for original complete-utterance scores on each single acoustic substitution and fixed ties. It excludes any data-dependent weighting or a change to the underlying word proposals. The upper limit of 403 requires independent per-recording choices informed by the answers. No weights selected using those answers were retained."
+}
