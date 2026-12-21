@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "credits": "TheStage AI, TheWhisper large-v3-turbo, unmodified public Transformers files from https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/tree/6990767a4b1c15bd7d3a77ba6953236bc8acdb1d.\nCC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . See LICENSE.\nAdapted by the publisher from openai/whisper-large-v3-turbo, Copyright (c) 2022 OpenAI, MIT, see LICENSE-OpenAI.\nTechnical report: https://app.thestage.ai/blog/TheWhisper-tech-report?id=7 . No engine, SDK, platform service or source recording.\n",
+    "fetch": "7d6f705bc4f01b584c9c519091e04133614db51f89b969846de0e6890a067a57",
+    "files": {
+      "README.md": {
+        "sha256": "171747f0796f5f765c34475ccbdde50a7917d66262d52d1948d8b8e9972448a8",
+        "size": 41452
+      },
+      "added_tokens.json": {
+        "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0",
+        "size": 34648
+      },
+      "config.json": {
+        "sha256": "984a0f6b4d7466213777f4a9356e1b915dd79b4e922dfebe0aa9be579950ad9e",
+        "size": 1269
+      },
+      "generation_config.json": {
+        "sha256": "b6389547b32829b5227dae526e9b9257fb737842a1cbbb6a15b5815be440bb24",
+        "size": 2851
+      },
+      "merges.txt": {
+        "sha256": "3a0648eef16988c6eec1923dc59f4a41d7952c2c1f31974a925afd0318b80625",
+        "size": 495736
+      },
+      "normalizer.json": {
+        "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+        "size": 52666
+      },
+      "preprocessor_config.json": {
+        "sha256": "654cf18d3e163b948ceaf9766da56ce0b52de265d58673cf61c9376f126bd499",
+        "size": 357
+      },
+      "special_tokens_map.json": {
+        "sha256": "baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74",
+        "size": 2186
+      },
+      "tokenizer.json": {
+        "sha256": "49555d555e27f36c887b0401bd197100f67f55bcf1970d4e274a7ace750b4cac",
+        "size": 2484647
+      },
+      "tokenizer_config.json": {
+        "sha256": "cce463e1978a72b7857998caab1427bd8652423cc7e706b79db1c923866eda15",
+        "size": 282872
+      },
+      "vocab.json": {
+        "sha256": "3375ae51ff20fe5ab2e656b6399d13d8e86b796be8085cb2924ed1a3e8bda26a",
+        "size": 1038409
+      }
+    },
+    "licence": {
+      "LICENSE": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e",
+      "LICENSE-OpenAI": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+    },
+    "method": "W11 assessment of the publicly downloadable Transformers checkpoint of TheWhisper large-v3-turbo,\nCC BY 4.0, TheStage AI, adapted from MIT OpenAI Whisper. No SDK, paid or compiled engine, credentials,\nsoftware download, evaluation output, raw dataset, hosted inference, training or samples. Only the root\nfiles listed below. The published training report names some of the same corpus families but does not\nestablish file-level isolation here. This is diagnostic only, never independent qualification. Test the\nfixed English token conventions of the earlier base and exact acoustic shape before transferring a weight.\n",
+    "predicted_size": 3235581408,
+    "reference": "674a45a1200fa2760f8c8c8a5b3686297a51c032445810952ef10766b11e3114",
+    "revision": "6990767a4b1c15bd7d3a77ba6953236bc8acdb1d",
+    "script": "34abe01318d79e8d335a63476227aadee740bdea5406d72ca148ebdcc2549d02",
+    "source": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/tree/6990767a4b1c15bd7d3a77ba6953236bc8acdb1d",
+    "vocabulary": {
+      "all_ids_equal": 51284,
+      "compatible": false,
+      "native_vocabulary": 51866,
+      "text_ids_equal": 49676,
+      "tuned_vocabulary": 51866
+    },
+    "weight": "e64bba564f1a50277c1731e5b7a4722a8fa6c1bde0c3da4759f642dec0533002",
+    "wrapper": "acca97882ec0e6d5479cea023343a9a61b4110267edb8c1b0459195a5b71f275"
+  },
+  "policy": {
+    "added": 582,
+    "base": "674a45a1200fa2760f8c8c8a5b3686297a51c032445810952ef10766b11e3114",
+    "block_digest": "4e327119ab914cb388d88c0cf329038c77db89b82ea6a942abe2b543267b041f",
+    "changed": 582,
+    "common": 51284,
+    "compatible_policy": true,
+    "first": 2,
+    "inputs": {
+      "feature_size": 128,
+      "hop_length": 160,
+      "n_fft": 400,
+      "n_samples": 480000,
+      "nb_max_frames": 3000,
+      "padding_side": "right",
+      "padding_value": 0.0,
+      "sampling_rate": 16000
+    },
+    "method": "Separate W11 release study after the all-ID equality condition failed before a weight download.\nDo not treat the two releases as the same vocabulary. Never transfer an ordinary output path, acoustic\nID, embedding row or tokenizer between them. Measure each model with its native vocabulary; compare\nthe effect of a named suppression policy WITHIN each model only. Before fetching any tuned weights,\nrequire exactly the same bytes AND id for every affected lexical token, start, end, first-step exclusion,\nand control token. Verify two supplied token dictionaries per release. Require identical default waveform\nparameters and identical embedding shape. A cross-release change may reflect both vocabulary and tensor\nchanges; it cannot isolate weight updates, licenses, training overlap or the publisher's SDK quality.\n\nOld and new use the previous open general audio and the same greedy 4-slot 30 s 128-bin float32 English\ntext decoder. Keep that decoder's full range 0..50257 including EOS, no time predictions, first exclusions\n220 and 50257 only on the first step, max 444 new tokens. Compare empty later block list against the 82\nshared blocked ordinary labels from OpenAI's original list. Its six reserved IDs are already outside the\nrange. Do not copy the publisher's high-rate repeat relaxation, adapt to previous utterances, use SDKs,\nexternal calls or examples. Require exact original OpenAI 1880 raw readings and tokens under its earlier\nblock list, input feature digests, and uncached verification of each decision to within .002 nats.\nA failed decision remains in the score and disqualifies that arm. Publish natural nine-source macro,\n4000 paired within-source cluster draws seed 20261218 and native hazards and protected markers on all\n1880. Fixed primary is tuned with no later exclusions. Only <=4.90 macro with no added native spans or\nchanged markers, no truncation failures, and >=.10 point gain over native merits separate transfer work.\nNo tuning, training, qualification, jargon, independent benchmark claim or access to a paid service.\n",
+    "ordinary": 82,
+    "prior": "c0f217ccfe8b16af81cbd308a6c2edaefe061b64ea8566b8f026a05b840bddd4",
+    "reassigned": 0,
+    "removed": 582,
+    "reserved": 1609,
+    "script": "6bef76d44848c9510668724bad7868c4b6f9e068d3ca6393f499b64b6e3b89b7",
+    "shared_exclusions": 88,
+    "vocab_size": 51866,
+    "wrapper": "cbef859ed889389da7e91bf94ebcf24e00c9d5d55e6d147411b6ff85e32e33c4"
+  },
+  "release": {
+    "header": 69088,
+    "parameters": 808878080,
+    "policy": "43db1661e3f6ad59c00f56d2e93da935ccdd845ee5fca4c82eef285bc36c7520",
+    "shapes": 587,
+    "total_bytes": 3240018501,
+    "weight": {
+      "sha256": "e64bba564f1a50277c1731e5b7a4722a8fa6c1bde0c3da4759f642dec0533002",
+      "size": 3235581408
+    }
+  },
+  "release_digest": "122b4fdfcec5cdf7c81fbe965451e7adf2ca6e53ce43d0fc04f30bcb4ab9d826",
+  "scope": "Public Transformers checkpoint only. TheStage AI, CC BY 4.0, adapted from MIT OpenAI Whisper. No SDK, paid or compiled engine, credentials or remote inference. The publisher names overlapping corpus families, not recording-level independence.",
+  "decision": "Reject full token interchangeability before weight acquisition. A separate frozen policy comparison admits only the 88 byte-identical blocked symbols with the same IDs and unchanged input and control conventions. Use each tokenizer only with its native model. A change at fixed decoder policy includes both weights and vocabulary. Neither release fits the model budget as supplied."
+}

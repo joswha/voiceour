@@ -7338,3 +7338,22 @@ The original weights use BF16. Conversion to FP16 changed
 refused that conversion before any recording entered the model.
 FP32 preserved every weight exactly. These checks establish
 neither recognition accuracy nor application performance.
+
+## AgentBench W11: vocabulary changes in TheWhisper — 2026-12-21
+
+**The two tokenizers are not interchangeable.** The
+[release check](../benchmarks/results/20261221-agentbench-w11-whisper-vocabularies.json)
+compared the public [TheStage AI checkpoint](https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/tree/6990767a4b1c15bd7d3a77ba6953236bc8acdb1d)
+with [OpenAI Whisper](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9).
+Of 51,866 IDs, 582 represent different symbols. Both vocabularies
+give the same ID and spelling to every token on OpenAI's list of
+88 exclusions. The text decoder can emit 82 of those without the
+list. The other six lie outside its output range.
+
+This permits a comparison with and without the list **within**
+each model. A comparison between releases also changes the
+vocabulary. The 12 public files total 3,240,018,501 bytes.
+Keep TheStage AI's [CC BY 4.0 attribution](https://creativecommons.org/licenses/by/4.0/)
+and OpenAI's MIT notice. The [training report](https://app.thestage.ai/blog/TheWhisper-tech-report?id=7)
+does not establish separation from the December recordings.
+No SDK, subscription or hosted recognition was used.
