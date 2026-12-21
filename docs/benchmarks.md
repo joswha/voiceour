@@ -7216,3 +7216,21 @@ allowed 105 changes. Independent calculations agreed on all
 Neither the fixed rule nor selection met both requirements.
 This comparison used nine recognizers. It did not qualify
 a local recognizer or authorize a new sample.
+
+## AgentBench W11: when a replacement keeps the word count — 2026-12-21
+
+**A change that deleted no words from either earlier reading
+could still lose two or more consecutive reference words.**
+The [alignment comparison](../benchmarks/results/20261221-agentbench-w11-nonshortening.json)
+started with the [similarity control](#agentbench-w11-similar-readings-from-different-recognizers--2026-12-21).
+It required a closer match to the group, the
+[acoustic check](#agentbench-w11-listening-for-one-more-word--2026-12-21)
+and no deletions under any best alignment from either native
+recognition or the control.
+
+The 52 accepted changes saved 36 natural word edits and added
+13. General macro U-WER fell from 4.96149% to 4.87583%.
+Comparing both readings to the reference revealed two new
+deletion spans against each baseline. All three group selections
+and all ten source selections kept the earlier control.
+Neither result qualified for training.
