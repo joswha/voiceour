@@ -5711,3 +5711,18 @@ occupies 6.86 GB on the research host. It separates training,
 training checks and general speech. Reuse requires the same frozen
 encoder, input identities, batch layout and precision. These are
 research stage times, not application measurements.
+
+## AgentBench W11: technical sequences in research meetings — 2026-12-21
+
+**The training annotations had 190 eligible turns, fewer than the
+640 needed.** The [supply check](../benchmarks/results/20261221-agentbench-w11-meeting-supply.json)
+used the [ICSI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/icsi/)
+under [CC BY 4.0](https://groups.inf.ed.ac.uk/ami/icsi/license.shtml).
+It counted 121,267 segments in the 70 meetings on the
+[training list](https://lhotse.readthedocs.io/en/latest/_modules/lhotse/recipes/icsi.html).
+It excluded digit exercises, overlapping speech and incomplete turns.
+
+Of the 190 turns, 187 contained separated initials and three
+combined letters and digits. The proposed training and check
+groups shared no participant keys or complete texts, but shared
+nine meetings and 13 target sequences. No audio was acquired.

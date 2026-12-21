@@ -1,0 +1,655 @@
+{
+  "freeze": {
+    "edge_cases": {
+      "balanced_gate": 1,
+      "canonical_text": 2,
+      "dedup_and_order": 1,
+      "explicit_spelling": 5,
+      "half_open_and_nested_overlap": 2,
+      "mixed_sequences": 6,
+      "nested_group_quota": 12,
+      "no_incidental_mixing": 8,
+      "noninitialisms_and_fillers": 7,
+      "privacy_and_quality": 11,
+      "prose_controls": 5,
+      "protected_minima": 1,
+      "repeat_sensitivity": 1,
+      "segment_screens": 8,
+      "structured_forms": 9,
+      "whole_opaque_key": 1
+    },
+    "method": {
+      "meeting_index.py": {
+        "bytes": 14166,
+        "sha256": "c3ad0d1fc196ceba612b86dc1dc8432f36fe4b2a42c8f610e7525a90dbf74566"
+      },
+      "meeting_index_cases.py": {
+        "bytes": 5823,
+        "sha256": "f3d7ec41fb742727ea030f3bb4092d685602523a8cf010f41c02c4ca8d81f07b"
+      },
+      "meeting_index_policy.py": {
+        "bytes": 12197,
+        "sha256": "34b051ee8a983e31ac13ef2f37df71644098b1f658426970ede0fec7d3001ba2"
+      },
+      "meeting_index_source.py": {
+        "bytes": 6207,
+        "sha256": "fad5786627b45eeb5ae64976eeef3607729e703956e7cf74368210d6f29dfffc"
+      }
+    },
+    "notice": {
+      "changes": "Training transcription metadata filtered and counted; aggregates only. No endorsement. As-is; no warranties. Privacy rights not granted by CC BY.",
+      "licence": "CC BY 4.0 International",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "ICSI Meeting Corpus, International Computer Science Institute, released via University of Edinburgh",
+      "terms_and_disclaimer": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "urls": {
+        "download": "https://groups.inf.ed.ac.uk/ami/icsi/download/",
+        "landing": "https://groups.inf.ed.ac.uk/ami/icsi/",
+        "licence": "https://groups.inf.ed.ac.uk/ami/icsi/license.shtml",
+        "mrt": "https://groups.inf.ed.ac.uk/ami/ICSICorpusAnnotations/ICSI_original_transcripts.zip"
+      }
+    },
+    "policy": {
+      "clean": "1–15 s inclusive; 3–40 lexical tokens incl. two context words, 0.75–5.5/s; exclude DigitTask by attribute presence before text, unknown keys, channel or CloseMic exceptions and any child markup except Emphasis.",
+      "general": "Any static form: compact or constrained spelled letter-digit sequence, explicitly separated initialism of >=3 letters, cued or multi-separator spoken path, spoken flag, cued version, symbolic operator expression. Not proof of software semantics.",
+      "limits": "No audio, external contamination checks or speaker identification. Shared meetings and target reuse are measured; no claim of independence, audibility, verbatim quality, or recognition benefit.",
+      "mixed": "Nested subset: mixed alone, requiring both letters and digits in the same designator. Not free co-occurrence, bare initialisms, operators, or version words before numbers.",
+      "no_repeated_targets": "Within each scope, reject turns containing internal repeats, then greedily accept shortest target lists first with hashed row tie-break, skipping any target used anywhere in either partition. Not a maximum matching.",
+      "partition": "One globally representative turn per folded complete text by hashed TRAIN ordinal and segment position. Whole participant groups, mixed-bearing first, descending supply, deterministic quota-balanced approximately 4:1; identical split for both scopes.",
+      "pass": "For each scope both size and key minima must hold after full-text deduplication with zero shared complete texts or participant keys. Target deduplication is a separate sensitivity count, not a gate.",
+      "privacy": "No profile/header parsing. Whole opaque participant key immediately SHA-256 grouped. Reject contact or name cues, non-whitelisted capitalization, long digits, unknown characters, fragments and hesitation forms. Heuristic, not certification of anonymity.",
+      "question": "Original ICSI conventional TRAIN meeting-turn metadata supply; no recordings or recognition.",
+      "sequences": "Target keys ignore spelling delimiters and normalize number words; versions, paths, flags and operators use canonical forms. Distinct by form, not by turn.",
+      "singleton_only": "Keep only turns for which every in-scope target occurs exactly once overall, including occurrences in the same turn.",
+      "thresholds": {
+        "check": {
+          "participant_keys": 4,
+          "turns": 128
+        },
+        "fit": {
+          "participant_keys": 12,
+          "turns": 512
+        }
+      },
+      "unit": "One original MRT Segment. Half-open intervals, no intersection with any other positive segment, including other annotations and same-key speech. No concatenation."
+    },
+    "runtime": {
+      "device": "CPU",
+      "python": "3.14.11",
+      "workers": 1
+    },
+    "scope_receipt": {
+      "bytes": 2258,
+      "sha256": "d022221df67cb836bc8a500c1e32ce25e185b2b6957bc546d352e45f4653b435"
+    },
+    "source": {
+      "download": {
+        "bytes": 8301,
+        "sha256": "4d3d3a5cd03f6385ca67411b43c4ae96c06e7784571e3d87cfb5e12ad3def2d1"
+      },
+      "landing": {
+        "bytes": 3297,
+        "sha256": "aff0071bb11ecaf2be3a0918db50d7f795d7cd115e3c3eab25e10f26cba2f656"
+      },
+      "licence": {
+        "bytes": 19367,
+        "sha256": "59054dc17c410f263f9699b5a88e36e9f4d54e237f6ca1dc1f9e59ec924f0a33"
+      },
+      "mrt": {
+        "bytes": 3720243,
+        "sha256": "9db98ebdd61a085b4f45f24f46e9c9f6c6f26c3c9cd41643a3b9e74362c85de7"
+      }
+    },
+    "train_members": {
+      "bytes": 17996792,
+      "count": 70,
+      "length_prefixed_sha256": "010485d1afd6d6a36896598cca754bdaac545656fdf1e6af293127348c4c0c5c"
+    },
+    "train_recipe": "https://lhotse.readthedocs.io/en/latest/_modules/lhotse/recipes/icsi.html",
+    "train_roster": {
+      "bytes": 489,
+      "count": 70,
+      "sha256": "eab07cef25087fe17fb9e59e51e724ff9aad6c630f86c54e43fd14e93dd66aea"
+    }
+  },
+  "report": {
+    "freeze": {
+      "bytes": 5738,
+      "sha256": "652b587f0c22b432b056602def33673141cd14d542c607d343e19e9b91d27212"
+    },
+    "inventory": {
+      "first_exclusion_or_technical": {
+        "channel_or_missing_key": 1352,
+        "context_or_rate": 813,
+        "digit_task": 4845,
+        "duration": 40386,
+        "markup_or_empty": 5914,
+        "no_target": 5170,
+        "overlap": 51090,
+        "privacy_or_lexical_screen": 11507,
+        "technical": 190
+      },
+      "general": {
+        "by_class_nonexclusive": {
+          "flag": {
+            "check": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "distinct_meetings": 0,
+            "distinct_sequences": 0,
+            "fit": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "meets_minima": false,
+            "participant_keys": 0,
+            "shared": {
+              "meetings": 0,
+              "participant_keys": 0,
+              "sequences": 0,
+              "whole_texts": 0
+            },
+            "turns": 0
+          },
+          "initialism": {
+            "check": {
+              "annotated_seconds": 98.907,
+              "distinct_sequences": 19,
+              "meetings": 12,
+              "participant_keys": 4,
+              "target_mentions": 35,
+              "turns": 34
+            },
+            "distinct_meetings": 48,
+            "distinct_sequences": 52,
+            "fit": {
+              "annotated_seconds": 445.465,
+              "distinct_sequences": 46,
+              "meetings": 45,
+              "participant_keys": 18,
+              "target_mentions": 158,
+              "turns": 153
+            },
+            "meets_minima": false,
+            "participant_keys": 22,
+            "shared": {
+              "meetings": 9,
+              "participant_keys": 0,
+              "sequences": 13,
+              "whole_texts": 0
+            },
+            "turns": 187
+          },
+          "mixed": {
+            "check": {
+              "annotated_seconds": 1.182,
+              "distinct_sequences": 1,
+              "meetings": 1,
+              "participant_keys": 1,
+              "target_mentions": 1,
+              "turns": 1
+            },
+            "distinct_meetings": 3,
+            "distinct_sequences": 3,
+            "fit": {
+              "annotated_seconds": 6.253,
+              "distinct_sequences": 2,
+              "meetings": 2,
+              "participant_keys": 1,
+              "target_mentions": 2,
+              "turns": 2
+            },
+            "meets_minima": false,
+            "participant_keys": 2,
+            "shared": {
+              "meetings": 0,
+              "participant_keys": 0,
+              "sequences": 0,
+              "whole_texts": 0
+            },
+            "turns": 3
+          },
+          "operator": {
+            "check": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "distinct_meetings": 0,
+            "distinct_sequences": 0,
+            "fit": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "meets_minima": false,
+            "participant_keys": 0,
+            "shared": {
+              "meetings": 0,
+              "participant_keys": 0,
+              "sequences": 0,
+              "whole_texts": 0
+            },
+            "turns": 0
+          },
+          "path": {
+            "check": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "distinct_meetings": 0,
+            "distinct_sequences": 0,
+            "fit": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "meets_minima": false,
+            "participant_keys": 0,
+            "shared": {
+              "meetings": 0,
+              "participant_keys": 0,
+              "sequences": 0,
+              "whole_texts": 0
+            },
+            "turns": 0
+          },
+          "version": {
+            "check": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "distinct_meetings": 0,
+            "distinct_sequences": 0,
+            "fit": {
+              "annotated_seconds": 0.0,
+              "distinct_sequences": 0,
+              "meetings": 0,
+              "participant_keys": 0,
+              "target_mentions": 0,
+              "turns": 0
+            },
+            "meets_minima": false,
+            "participant_keys": 0,
+            "shared": {
+              "meetings": 0,
+              "participant_keys": 0,
+              "sequences": 0,
+              "whole_texts": 0
+            },
+            "turns": 0
+          }
+        },
+        "check": {
+          "annotated_seconds": 100.089,
+          "distinct_sequences": 20,
+          "meetings": 12,
+          "participant_keys": 4,
+          "target_mentions": 36,
+          "turns": 35
+        },
+        "distinct_meetings": 48,
+        "distinct_sequences": 55,
+        "fit": {
+          "annotated_seconds": 451.718,
+          "distinct_sequences": 48,
+          "meetings": 45,
+          "participant_keys": 18,
+          "target_mentions": 160,
+          "turns": 155
+        },
+        "meets_minima": false,
+        "no_repeated_targets": {
+          "check": {
+            "annotated_seconds": 43.271,
+            "distinct_sequences": 15,
+            "meetings": 8,
+            "participant_keys": 4,
+            "target_mentions": 15,
+            "turns": 15
+          },
+          "distinct_meetings": 31,
+          "distinct_sequences": 55,
+          "fit": {
+            "annotated_seconds": 113.107,
+            "distinct_sequences": 40,
+            "meetings": 26,
+            "participant_keys": 14,
+            "target_mentions": 40,
+            "turns": 40
+          },
+          "meets_minima": false,
+          "participant_keys": 18,
+          "shared": {
+            "meetings": 3,
+            "participant_keys": 0,
+            "sequences": 0,
+            "whole_texts": 0
+          },
+          "turns": 55
+        },
+        "participant_keys": 22,
+        "shared": {
+          "meetings": 9,
+          "participant_keys": 0,
+          "sequences": 13,
+          "whole_texts": 0
+        },
+        "singleton_only": {
+          "check": {
+            "annotated_seconds": 10.767,
+            "distinct_sequences": 5,
+            "meetings": 5,
+            "participant_keys": 4,
+            "target_mentions": 5,
+            "turns": 5
+          },
+          "distinct_meetings": 18,
+          "distinct_sequences": 21,
+          "fit": {
+            "annotated_seconds": 49.441,
+            "distinct_sequences": 16,
+            "meetings": 13,
+            "participant_keys": 9,
+            "target_mentions": 16,
+            "turns": 16
+          },
+          "meets_minima": false,
+          "participant_keys": 13,
+          "shared": {
+            "meetings": 0,
+            "participant_keys": 0,
+            "sequences": 0,
+            "whole_texts": 0
+          },
+          "turns": 21
+        },
+        "turns": 190
+      },
+      "inputs": {
+        "mrt": {
+          "bytes": 3720243,
+          "sha256": "9db98ebdd61a085b4f45f24f46e9c9f6c6f26c3c9cd41643a3b9e74362c85de7"
+        },
+        "train_members": {
+          "bytes": 17996792,
+          "count": 70,
+          "length_prefixed_sha256": "010485d1afd6d6a36896598cca754bdaac545656fdf1e6af293127348c4c0c5c"
+        },
+        "train_roster": {
+          "bytes": 489,
+          "count": 70,
+          "sha256": "eab07cef25087fe17fb9e59e51e724ff9aad6c630f86c54e43fd14e93dd66aea"
+        }
+      },
+      "mixed": {
+        "check": {
+          "annotated_seconds": 1.182,
+          "distinct_sequences": 1,
+          "meetings": 1,
+          "participant_keys": 1,
+          "target_mentions": 1,
+          "turns": 1
+        },
+        "distinct_meetings": 3,
+        "distinct_sequences": 3,
+        "fit": {
+          "annotated_seconds": 6.253,
+          "distinct_sequences": 2,
+          "meetings": 2,
+          "participant_keys": 1,
+          "target_mentions": 2,
+          "turns": 2
+        },
+        "meets_minima": false,
+        "no_repeated_targets": {
+          "check": {
+            "annotated_seconds": 1.182,
+            "distinct_sequences": 1,
+            "meetings": 1,
+            "participant_keys": 1,
+            "target_mentions": 1,
+            "turns": 1
+          },
+          "distinct_meetings": 3,
+          "distinct_sequences": 3,
+          "fit": {
+            "annotated_seconds": 6.253,
+            "distinct_sequences": 2,
+            "meetings": 2,
+            "participant_keys": 1,
+            "target_mentions": 2,
+            "turns": 2
+          },
+          "meets_minima": false,
+          "participant_keys": 2,
+          "shared": {
+            "meetings": 0,
+            "participant_keys": 0,
+            "sequences": 0,
+            "whole_texts": 0
+          },
+          "turns": 3
+        },
+        "participant_keys": 2,
+        "shared": {
+          "meetings": 0,
+          "participant_keys": 0,
+          "sequences": 0,
+          "whole_texts": 0
+        },
+        "singleton_only": {
+          "check": {
+            "annotated_seconds": 1.182,
+            "distinct_sequences": 1,
+            "meetings": 1,
+            "participant_keys": 1,
+            "target_mentions": 1,
+            "turns": 1
+          },
+          "distinct_meetings": 3,
+          "distinct_sequences": 3,
+          "fit": {
+            "annotated_seconds": 6.253,
+            "distinct_sequences": 2,
+            "meetings": 2,
+            "participant_keys": 1,
+            "target_mentions": 2,
+            "turns": 2
+          },
+          "meets_minima": false,
+          "participant_keys": 2,
+          "shared": {
+            "meetings": 0,
+            "participant_keys": 0,
+            "sequences": 0,
+            "whole_texts": 0
+          },
+          "turns": 3
+        },
+        "turns": 3
+      },
+      "removed_repeated_texts": 0,
+      "segments": 121267,
+      "zero_duration": 0
+    },
+    "method": {
+      "meeting_index.py": {
+        "bytes": 14166,
+        "sha256": "c3ad0d1fc196ceba612b86dc1dc8432f36fe4b2a42c8f610e7525a90dbf74566"
+      },
+      "meeting_index_cases.py": {
+        "bytes": 5823,
+        "sha256": "f3d7ec41fb742727ea030f3bb4092d685602523a8cf010f41c02c4ca8d81f07b"
+      },
+      "meeting_index_policy.py": {
+        "bytes": 12197,
+        "sha256": "34b051ee8a983e31ac13ef2f37df71644098b1f658426970ede0fec7d3001ba2"
+      },
+      "meeting_index_source.py": {
+        "bytes": 6207,
+        "sha256": "fad5786627b45eeb5ae64976eeef3607729e703956e7cf74368210d6f29dfffc"
+      }
+    },
+    "notice": {
+      "changes": "Training transcription metadata filtered and counted; aggregates only. No endorsement. As-is; no warranties. Privacy rights not granted by CC BY.",
+      "licence": "CC BY 4.0 International",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "ICSI Meeting Corpus, International Computer Science Institute, released via University of Edinburgh",
+      "terms_and_disclaimer": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "urls": {
+        "download": "https://groups.inf.ed.ac.uk/ami/icsi/download/",
+        "landing": "https://groups.inf.ed.ac.uk/ami/icsi/",
+        "licence": "https://groups.inf.ed.ac.uk/ami/icsi/license.shtml",
+        "mrt": "https://groups.inf.ed.ac.uk/ami/ICSICorpusAnnotations/ICSI_original_transcripts.zip"
+      }
+    },
+    "thresholds": {
+      "check": {
+        "participant_keys": 4,
+        "turns": 128
+      },
+      "fit": {
+        "participant_keys": 12,
+        "turns": 512
+      }
+    },
+    "timing_s_not_app": {
+      "archive_fetch": 0.7226690409879666,
+      "measurement": {
+        "acquisition_verification_and_decompression": 0.030687334859976545,
+        "elapsed": 0.5668608330015559,
+        "overlap": 0.011615832947427407,
+        "partition_and_aggregate": 0.0017961249977815896,
+        "screen_and_match": 0.12903207816998474,
+        "structure": 0.3937294620263856
+      },
+      "offline_replay": {
+        "acquisition_verification_and_decompression": 0.030172458937158808,
+        "elapsed": 0.5832593750092201,
+        "overlap": 0.02566937785013579,
+        "partition_and_aggregate": 0.0017677090072538704,
+        "screen_and_match": 0.13022049810388125,
+        "structure": 0.39542933111079037
+      }
+    },
+    "verification": {
+      "checks": {
+        "balanced_gate": 1,
+        "canonical_text": 2,
+        "dedup_and_order": 1,
+        "explicit_spelling": 5,
+        "half_open_and_nested_overlap": 2,
+        "mixed_sequences": 6,
+        "nested_group_quota": 12,
+        "no_incidental_mixing": 8,
+        "noninitialisms_and_fillers": 7,
+        "privacy_and_quality": 11,
+        "prose_controls": 5,
+        "protected_minima": 1,
+        "repeat_sensitivity": 1,
+        "segment_screens": 8,
+        "structured_forms": 9,
+        "whole_opaque_key": 1
+      },
+      "independent_overlap_sweep": true,
+      "offline_replay_identical": true,
+      "reverse_segment_order": true,
+      "same_in_memory_bytes": true,
+      "same_selected_rows_and_assignments": true
+    }
+  },
+  "scope": {
+    "elapsed_s": {
+      "archive": 0.7358804579998832,
+      "notices": 0.7089806250005495,
+      "schema": 0.08427137500257231
+    },
+    "inputs": {
+      "download": {
+        "bytes": 8301,
+        "sha256": "4d3d3a5cd03f6385ca67411b43c4ae96c06e7784571e3d87cfb5e12ad3def2d1"
+      },
+      "landing": {
+        "bytes": 3297,
+        "sha256": "aff0071bb11ecaf2be3a0918db50d7f795d7cd115e3c3eab25e10f26cba2f656"
+      },
+      "licence": {
+        "bytes": 19367,
+        "sha256": "59054dc17c410f263f9699b5a88e36e9f4d54e237f6ca1dc1f9e59ec924f0a33"
+      },
+      "mrt": {
+        "bytes": 3720243,
+        "sha256": "9db98ebdd61a085b4f45f24f46e9c9f6c6f26c3c9cd41643a3b9e74362c85de7"
+      }
+    },
+    "notice": {
+      "changes": "Training transcription metadata filtered and counted; aggregates only. No endorsement. As-is; no warranties. Privacy rights not granted by CC BY.",
+      "licence": "CC BY 4.0 International",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "ICSI Meeting Corpus, International Computer Science Institute, released via University of Edinburgh",
+      "terms_and_disclaimer": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "urls": {
+        "download": "https://groups.inf.ed.ac.uk/ami/icsi/download/",
+        "landing": "https://groups.inf.ed.ac.uk/ami/icsi/",
+        "licence": "https://groups.inf.ed.ac.uk/ami/icsi/license.shtml",
+        "mrt": "https://groups.inf.ed.ac.uk/ami/ICSICorpusAnnotations/ICSI_original_transcripts.zip"
+      }
+    },
+    "source_tool": {
+      "bytes": 6207,
+      "sha256": "fad5786627b45eeb5ae64976eeef3607729e703956e7cf74368210d6f29dfffc"
+    },
+    "train_members": {
+      "bytes": 17996792,
+      "count": 70,
+      "length_prefixed_sha256": "010485d1afd6d6a36896598cca754bdaac545656fdf1e6af293127348c4c0c5c"
+    },
+    "train_roster": {
+      "bytes": 489,
+      "count": 70,
+      "sha256": "eab07cef25087fe17fb9e59e51e724ff9aad6c630f86c54e43fd14e93dd66aea"
+    },
+    "train_source": "https://lhotse.readthedocs.io/en/latest/_modules/lhotse/recipes/icsi.html",
+    "transcript_element_counts": {
+      "Comment": 11556,
+      "Emphasis": 23311,
+      "Foreign": 73,
+      "NonVocalSound": 3485,
+      "Pause": 6854,
+      "Pronounce": 934,
+      "Segment": 121267,
+      "Transcript": 70,
+      "Uncertain": 2594,
+      "VocalSound": 28522
+    }
+  },
+  "scope_note": "Read only the published ICSI annotation metadata for the 70 conventional training meetings. The split uses whole opaque participant keys, no demographics, and no repeated complete texts between roles. It is not a speaker-verification or audio-quality result. Shared meetings and target reuse are disclosed. The archive was handled in memory, with no waveform request, stored participant information or acquisition of any training speech.",
+  "decision": "Reject audio acquisition under this design. Prior to partition, 190 eligible technical turns cannot supply 512 fit plus 128 check turns. Only three of the 190 contained a mixed letter-digit value. No recording exposure or change to the original 79,666-row inventory."
+}
