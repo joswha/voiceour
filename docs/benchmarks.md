@@ -6955,3 +6955,27 @@ control with 396 recoveries missed the open minimum of 397.
 With the answers, choosing which of the 233 changes to accept
 could recover 400 values. No further evaluation was authorized
 by that calculation.
+
+## AgentBench W11: approximating temporal filters — 2026-12-21
+
+**A direct comparison found a new deletion that the counts
+against native recognition missed.** The
+[filter study](../benchmarks/results/20261221-agentbench-w11-temporal-filters.json)
+approximated 6,144 of Granite’s 12,288 seven-tap filters in
+blocks 2 through 7 with localized sinusoids. The approach
+drew on [Orukeet by Oruk](https://huggingface.co/oruk/orukeet),
+based on NVIDIA Parakeet TDT v3. It used no Orukeet weights
+and no training recordings.
+
+| Filter change | Developer edits | Values of 440 | General macro U-WER | New spans against native | New spans against original beam |
+|---|---:|---:|---:|---:|---:|
+| None | 348 | 393 | 5.3643% | 6 | 0 |
+| Apply the approximation | 346 | 393 | 5.3536% | 5 | 1 |
+| Reverse the correction | 344 | 394 | 5.3879% | 6 | 2 |
+| Shift the correction by two taps | 347 | 394 | 5.3826% | 5 | 1 |
+
+The approximation removed one span from the six flagged against
+native recognition. On another span, the original beam avoided
+a multiword deletion that both native recognition and the
+approximation made. All three general selections kept native
+recognition. Neither accuracy screen passed.
