@@ -5137,3 +5137,28 @@ across all three speaker groups. Starting instead from the
 [pronunciation control](#agentbench-w11-gaps-between-pronunciation-labels--2026-12-21)
 with 395 values left eight possible gains within two sound changes.
 This warrants testing whether the audio distinguishes those choices.
+
+## AgentBench W11: similar words from real recordings — 2026-12-21
+
+**The extra acoustic evidence lost five correct developer values
+and gained none.** The [comparison](../benchmarks/results/20261221-agentbench-w11-natural-sounds.json)
+paired words from different recordings of the same training source.
+Each pair differed by one or two dictionary sounds. The model
+heard each recording separately and chose between the two sounds
+or sound sequences. The surrounding words could differ.
+
+The larger fit used 32,768 pairs. Another 4,096 pairs shared
+neither recording groups nor pronunciation pairs with the fit.
+The check used the providers’ labels. It did not establish the
+exact sounds that the speakers made.
+
+| Input | Correct choices / 8,192 | Both directions correct / 4,096 | Developer word errors | Values / 440 |
+|---|---:|---:|---:|---:|
+| Pronunciation scores alone, no new model | — | — | 344 | 395 |
+| Pronunciation probabilities | 7,939 | 3,844 | 353 | 390 |
+| Speech spectrum | 6,737 | 2,743 | 348 | 394 |
+| Both with early encoder features | 7,912 | 3,818 | 348 | 390 |
+
+None of the six fits at 8,192 or 32,768 pairs recovered a new
+value against the pronunciation scores alone. All three speaker
+rotations kept those original scores. No new confirmation followed.

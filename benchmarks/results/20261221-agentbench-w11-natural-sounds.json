@@ -1,0 +1,1204 @@
+{
+  "supply": {
+    "protocol": "W11 training-only close-sound contrasts. Use only the earlier 9481 natural expansion fit rows and 3103\nrecording-disjoint training checks. Verify their exact earlier order. Match two distinct word occurrences\nin the SAME corpus, different recording groups and different speakers when named. Include only alphabetic\nwords with a direct first pronunciation in the original CMUdict and no grapheme fallback. Their shared\nprefix plus shared suffix must contain a sound. After removing those shared ends, each remainder has zero,\none or two phones and they differ by one or two phone edits. Each recorded word occurrence may enter one\npair, each unordered pronunciation pair at most 32 times per role. No complete sentences, carrier words,\nrecording IDs or spelling for learning. Keep both directions, never synthesize or modify a recording. The\npairing is by dictionary pronunciation, not a verified acoustical minimal pair. Recordings can differ in\nmany other ways. The input labels are provider labels, not human verification of these pronunciations.\n\nAssign one fifth of unordered pronunciation identities by fixed hash to checking and forbid them in fit.\nEach admitted spelling uses the same canonical lexical pronunciation, so its possible word pair also cannot\ncross roles. Require 8192 pairs from at least 3 sources and 1024 pair types for training, 1024 pairs / 3\nsources / 128 types for checking. Stop if that supply is absent. Cap at 32768 and 4096 respectively. Use\nnested 1/4 and all from training; make every decision before seeing new developer outcomes. The enrollment\nfor this fit is isolated from the check, not from all prior work on other models. No new audio or rights.\n",
+    "script": "e658f45ed3a91fa6d8c4e652e559df05302da206a8c7773cda1f08ef8d532d87",
+    "admission": "d541607565b195538528fecadf6382e902b914ca5e2ab9d79f266cd6ad92356f",
+    "training": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+    "roles": {
+      "fit": {
+        "counts": {
+          "pairs": 32768,
+          "pair_types": 10066,
+          "sources": 4,
+          "eligible_words": 237440,
+          "recordings": 9210,
+          "units": 39,
+          "max_pairs": 32
+        },
+        "by_source": {
+          "peoples": 19051,
+          "voxpopuli": 11452,
+          "ami-sdm": 508,
+          "ami-ihm": 1757
+        },
+        "changes": {
+          "1-2": 11106,
+          "0-1": 3238,
+          "2-2": 10974,
+          "1-1": 4056,
+          "0-2": 3394
+        },
+        "file": "5a60aa4f3f9f125180cf433d85922752c0d8a41631a95971e7d8384f18922c0d",
+        "pairs_verified": 32768,
+        "passed": true
+      },
+      "check": {
+        "counts": {
+          "pairs": 4096,
+          "pair_types": 1571,
+          "sources": 4,
+          "eligible_words": 65157,
+          "recordings": 2463,
+          "units": 39,
+          "max_pairs": 32
+        },
+        "by_source": {
+          "voxpopuli": 1325,
+          "ami-sdm": 408,
+          "peoples": 2114,
+          "ami-ihm": 249
+        },
+        "changes": {
+          "1-1": 597,
+          "2-2": 1568,
+          "0-1": 231,
+          "1-2": 1447,
+          "0-2": 253
+        },
+        "file": "08e34049cd81fad0f07e9c9781b1769098037ac9ac35de57a2ee49c714a71ed7",
+        "pairs_verified": 4096,
+        "passed": true
+      }
+    },
+    "word_pair_overlap": 0,
+    "passed": true
+  },
+  "signals": {
+    "policy": "W11 separate acoustic comparisons using exactly the previously admitted paired words. Both directions\nper pair. Keep the two original 37.5 Hz pronunciation heads fixed. Place each hypothesis independently in\nthe entire utterance by its most likely CTC path under the mean of their log probabilities. Average the\nmidpoints of the two differing sound spans, using the center between neighboring occurrences when the\nspan is empty. The acoustic window and the source of every sample are identical when exchanging choices.\nNo supervised timestamp, transcript quality, label confidence, word identity, recording origin or other\nutterance feature as input. For training only, one pronunciation comes from the source annotation and\none from another training word. At recognition use the two pre-existing acoustic hypotheses, never a\nreference. Include only known differences of at most two phones on each side, one or two edits total.\n\nUse nine original Granite ticks centered at the shared estimate. Repeat the edge tick where necessary.\nCompare evidence from 72 unstacked 80-band log mel frames, 27 pairs of original phone posteriors, and\nboth plus the pre-block-four acoustic state, all from the same raw clip. Record center phase modulo three.\nNo speed, new test audio or product claim. No second recognizer, personal or external context. A paired\nrecord with an unalignable choice on either side cannot contribute in either direction. Verify midpoint\nsymmetry and enforce unchanged pairing and source digests. Never use a paired check to fit a threshold.\n",
+    "script": "8a0dc1f7fa8ca80df903a7cf8c51b61d67a977a9e614432d0f2823e8eb41ef31",
+    "supply": "2bc96c20d4455fbb8a40364ef2c025519edcb2170f85d491eb60d73c531ba584",
+    "alignment": "3c6e19e0daa611ebe30f9b23733409eef5074d6e9fe0c37c83252ec698198f02",
+    "heads": {
+      "4": "302986c34f5b90666a52aa0d0f29df9909078e8f9735c888c6a045d3c6bda90b",
+      "8": "851b5ee0711a93bbee7677bbe459a9120eb4b22cc35cea0d0b35037a3dbef5f6"
+    },
+    "width": 2069,
+    "proof": 51,
+    "torch": "2.11.0+cu130",
+    "parts": {
+      "fit": {
+        "work": {
+          "recordings": 9210,
+          "ticks": 1217149,
+          "symmetry": 65536,
+          "aligned": 65536,
+          "edge": 3273
+        },
+        "recordings": "dfd23b546737701eda41f81b56eb3dcfc8c5d9ea84f2e813f7d21fd7b66b1e3f",
+        "paired": 32768,
+        "corpora": {
+          "ami-ihm": 0,
+          "ami-sdm": 1,
+          "peoples": 2,
+          "voxpopuli": 3
+        },
+        "query_sha": "e69136de727260fc81915c17d0ab234ac22e87dcf23b676129b9ef1d96dc5c20",
+        "matrix_sha": "2f1ebfe6b2a600c1d6668deafc942ee625062657fcef59cce265e1d8b90e5bbf",
+        "matrix_bytes": 2440691840
+      },
+      "check": {
+        "work": {
+          "recordings": 2463,
+          "ticks": 311666,
+          "symmetry": 8192,
+          "aligned": 8192,
+          "edge": 408
+        },
+        "recordings": "426a01510c2649a43b31239e7b9fe147c492215c0194def0888019515717993b",
+        "paired": 4096,
+        "corpora": {
+          "ami-ihm": 0,
+          "ami-sdm": 1,
+          "peoples": 2,
+          "voxpopuli": 3
+        },
+        "query_sha": "1db5b994eb8ca8838ca812ea893b39ae7769f74ed424a0c27c4008157f9f0ba4",
+        "matrix_sha": "2d0cae32ec5cabf7455e11979a0d077167d24b0a0a64d399d70df25b58598c24",
+        "matrix_bytes": 305086592
+      }
+    }
+  },
+  "developer_features": {
+    "policy": "W11 locked application, open speech only. Recover original local margins and the unchanged .025 phone\nchoice including its separate decisions at each region. Evaluate a possible single splice as a whole reading\nagainst that control, charging the sum of ALL local margins it foregoes. The separate no-phone control\nuses the same splices and the intact 393-value anchor. For either comparison, skip any proposal requiring\nan unknown changed phoneme, no acoustic difference, or more than two changed phones on either side of the\nmaximal common prefix and suffix. Confirm a lexical sound distance of one or two for each scored change.\n\nFor both hypotheses align from utterance start to end with the identical frozen average pair of phone heads.\nAnchor every nine-tick window exactly as in the paired training. Use only open PCM and the original archived\nacoustic predictions. Reproduce the full shape and likelihood digests before materializing any patch. Never\nuse a benchmark reference for timing, feature extraction, thresholds, fitting or decision. Keep source labels\nout of all feature files. Store positions in the raw alternatives for post-decision verification only.\n",
+    "script": "db1e184260c4d14388c8cafc14e34d6be6ec1907f01910af2ddd8e4f20ecab57",
+    "baseline": "5538e9f51bceaffdb98963ba5ec255ff702f59794b9547337a3a7a8d0f9206e1",
+    "inputs": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "waves": "d161c89177c51be90fdaf76dd47f2911713fefe3dd7cb1ca540778371730b4c6",
+    "library": "ba644f1f94df6938361c2beaccfebfd31d7235823ed564238413b8958e7a880a",
+    "windows": 51,
+    "coverage": {
+      "rows": 91,
+      "ticks": 74462,
+      "splices": 5889,
+      "baseline": 2099,
+      "phone": 1844,
+      "chains": 1983,
+      "comparisons": 1906
+    },
+    "crops": "0ebfecd31b335e99b4493e7c3f0554d83ef9ed14f6105af408e0b1208ade7791",
+    "device": "mps",
+    "torch": "2.11.0"
+  },
+  "settings": {
+    "method": "W11 training on opposite directions of actual word contrasts. Learn from the ordered acoustic patches\nonly. Compare the same network with frozen pronunciation posterior inputs, with the original 10 ms mel\nframes, and with both plus the input to block four (primary). Suppressed modalities are zero, never replaced\nwith other rows. Normalize each 80-ms modality independently by layer norm; mark the estimated center phase.\nPredict two generic phone slots with null padding. For each clip compare its true and rival query scores by\nlogistic loss. Each query also appears as the true one in the other utterance of that exact pair. Include\n.2 of the two-slot mean cross entropy to prevent unconstrained common shifts. Do not feed lexical identity,\nother words, task IDs, reference timings or other audio to the predictor. Fixed kernel, seeds, initialization,\nordered pairs, step size and clocks across input conditions. Fit the first quarter and all kept training pairs,\nnot separate cherry-picked populations. Six epochs, batches of 128 pairs, AdamW peak .0015, decay .01, warmup\n8%, gradient norm cap one. Check first three gradients with an independent CPU calculation and check exact\nantisymmetry for each condition. No checkpoint, mode or seed choice based on the check or developer labels.\n\nRequire the large primary to exceed 80% correct on held individual choices and 65% on both directions jointly,\nreduce incorrect individual choices by >=5% relative to the posterior-only model and improve both-direction\ncount with no source losing over two percentage points in individual accuracy. Also require the small primary\nto beat its matched posterior-only accuracy overall. The source annotation is the label. This is a mechanism\ncheck; never infer recognition gains from it. Compare all arms on open development even after a failure.\n\nThe recognition primary keeps the .025 phone control and compares it against each entire recorded single-splice\nreading, not combinations. Use only opportunities one or two known sounds apart (after trimming, each changed\nside must contain <=2 phones). Keep the original local decoder margin plus .025 phone evidence; charge the\nsum of all foregone local margins when replacing a reading. Add .5 times the new logit difference clipped at\n+/-12. Choose at most one competing reading for the full input, requiring strictly positive net advantage.\nControls use the same rule, plus a no-phone-control starting point with the primary scorer. Require 397/440,\n<=352 edits fixed and with speaker rotation, net improvement across >=2 folds and no negative fold, before\nany further consideration. Repeat any credible gains on three seeds, never select a model or seed post hoc.\n",
+    "script": "8128f2ecf5b9fb241cdb42b19e0bb06bd7faf9d70f48c72f8c1e43b33b8a2b9a",
+    "signals": "295114bb50c57fb98c554faaa9b396eebc0f48604942461fd8f81348376a2f79",
+    "seed": 20261221,
+    "sizes": [
+      8192,
+      32768
+    ],
+    "batch": 128,
+    "epochs": 6,
+    "torch": "2.11.0+cu130",
+    "arms": {
+      "post-8192": {
+        "mode": "post",
+        "pairs": 8192,
+        "weights": "b7420908110541c842b31e45ff502915da00c0ee54a65abff715ea3d07458e94",
+        "file": "post-8192.safetensors",
+        "bytes": 2095024,
+        "parameters": 523218,
+        "checks": [
+          {
+            "loss": 1.4686470031738281,
+            "cpu_loss": 1.4686471223831177,
+            "cosine": 0.9999999999996645,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4542760848999023,
+            "cpu_loss": 1.4542760848999023,
+            "cosine": 0.999999999999653,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4299848079681396,
+            "cpu_loss": 1.4299848079681396,
+            "cosine": 0.9999999999996194,
+            "swapped": 256
+          }
+        ],
+        "epochs": [
+          {
+            "steps": 64,
+            "nll_and_auxiliary": 0.8321419358253479
+          },
+          {
+            "steps": 128,
+            "nll_and_auxiliary": 0.42446276545524597
+          },
+          {
+            "steps": 192,
+            "nll_and_auxiliary": 0.33788496255874634
+          },
+          {
+            "steps": 256,
+            "nll_and_auxiliary": 0.27840736508369446
+          },
+          {
+            "steps": 320,
+            "nll_and_auxiliary": 0.23641899228096008
+          },
+          {
+            "steps": 384,
+            "nll_and_auxiliary": 0.20717419683933258
+          }
+        ],
+        "held": {
+          "all": {
+            "choices": 8192,
+            "pairs": 4096,
+            "both": 3785,
+            "neither": 3,
+            "correct": 7878,
+            "mean_nll": 0.1334701015831491,
+            "accuracy": 0.961669921875
+          },
+          "ami-ihm": {
+            "choices": 498,
+            "pairs": 249,
+            "both": 233,
+            "neither": 0,
+            "correct": 482,
+            "mean_nll": 0.09991589351221317,
+            "accuracy": 0.9678714859437751
+          },
+          "ami-sdm": {
+            "choices": 816,
+            "pairs": 408,
+            "both": 370,
+            "neither": 2,
+            "correct": 776,
+            "mean_nll": 0.19291334459626,
+            "accuracy": 0.9509803921568627
+          },
+          "peoples": {
+            "choices": 4228,
+            "pairs": 2114,
+            "both": 1961,
+            "neither": 1,
+            "correct": 4074,
+            "mean_nll": 0.11702372126341795,
+            "accuracy": 0.9635761589403974
+          },
+          "voxpopuli": {
+            "choices": 2650,
+            "pairs": 1325,
+            "both": 1221,
+            "neither": 0,
+            "correct": 2546,
+            "mean_nll": 0.14771146207841357,
+            "accuracy": 0.9607547169811321
+          }
+        }
+      },
+      "mel-8192": {
+        "mode": "mel",
+        "pairs": 8192,
+        "weights": "beba5744f79db7c72da41148752aaabbf170933018f157a25432157000e2c806",
+        "file": "mel-8192.safetensors",
+        "bytes": 2095024,
+        "parameters": 523218,
+        "checks": [
+          {
+            "loss": 1.4561278820037842,
+            "cpu_loss": 1.4561278820037842,
+            "cosine": 0.999999999999593,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4359616041183472,
+            "cpu_loss": 1.4359614849090576,
+            "cosine": 0.9999999999995842,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4253244400024414,
+            "cpu_loss": 1.425324559211731,
+            "cosine": 0.9999999999995284,
+            "swapped": 256
+          }
+        ],
+        "epochs": [
+          {
+            "steps": 64,
+            "nll_and_auxiliary": 1.2729445695877075
+          },
+          {
+            "steps": 128,
+            "nll_and_auxiliary": 1.0817785263061523
+          },
+          {
+            "steps": 192,
+            "nll_and_auxiliary": 0.9815798997879028
+          },
+          {
+            "steps": 256,
+            "nll_and_auxiliary": 0.8934519290924072
+          },
+          {
+            "steps": 320,
+            "nll_and_auxiliary": 0.8119060397148132
+          },
+          {
+            "steps": 384,
+            "nll_and_auxiliary": 0.7479709386825562
+          }
+        ],
+        "held": {
+          "all": {
+            "choices": 8192,
+            "pairs": 4096,
+            "both": 2435,
+            "neither": 170,
+            "correct": 6361,
+            "mean_nll": 0.49793349366696205,
+            "accuracy": 0.7764892578125
+          },
+          "ami-ihm": {
+            "choices": 498,
+            "pairs": 249,
+            "both": 146,
+            "neither": 10,
+            "correct": 385,
+            "mean_nll": 0.5347589607165256,
+            "accuracy": 0.7730923694779116
+          },
+          "ami-sdm": {
+            "choices": 816,
+            "pairs": 408,
+            "both": 220,
+            "neither": 27,
+            "correct": 601,
+            "mean_nll": 0.5951468650018594,
+            "accuracy": 0.7365196078431373
+          },
+          "peoples": {
+            "choices": 4228,
+            "pairs": 2114,
+            "both": 1262,
+            "neither": 87,
+            "correct": 3289,
+            "mean_nll": 0.4772958607841111,
+            "accuracy": 0.7779091769157994
+          },
+          "voxpopuli": {
+            "choices": 2650,
+            "pairs": 1325,
+            "both": 807,
+            "neither": 46,
+            "correct": 2086,
+            "mean_nll": 0.49400546280988084,
+            "accuracy": 0.7871698113207547
+          }
+        }
+      },
+      "joint-8192": {
+        "mode": "joint",
+        "pairs": 8192,
+        "weights": "8b50519d63a5a8ca2a6c67b937fce6675d4283e7575a53fb21c337104d23f55d",
+        "file": "joint-8192.safetensors",
+        "bytes": 2095024,
+        "parameters": 523218,
+        "checks": [
+          {
+            "loss": 1.477934718132019,
+            "cpu_loss": 1.477934718132019,
+            "cosine": 0.9999999999995762,
+            "swapped": 256
+          },
+          {
+            "loss": 1.444605827331543,
+            "cpu_loss": 1.444605827331543,
+            "cosine": 0.9999999999995492,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4345319271087646,
+            "cpu_loss": 1.4345319271087646,
+            "cosine": 0.9999999999995517,
+            "swapped": 256
+          }
+        ],
+        "epochs": [
+          {
+            "steps": 64,
+            "nll_and_auxiliary": 0.8933724761009216
+          },
+          {
+            "steps": 128,
+            "nll_and_auxiliary": 0.44301357865333557
+          },
+          {
+            "steps": 192,
+            "nll_and_auxiliary": 0.3140938878059387
+          },
+          {
+            "steps": 256,
+            "nll_and_auxiliary": 0.24683032929897308
+          },
+          {
+            "steps": 320,
+            "nll_and_auxiliary": 0.20958486199378967
+          },
+          {
+            "steps": 384,
+            "nll_and_auxiliary": 0.1895093470811844
+          }
+        ],
+        "held": {
+          "all": {
+            "choices": 8192,
+            "pairs": 4096,
+            "both": 3744,
+            "neither": 5,
+            "correct": 7835,
+            "mean_nll": 0.14743692938353134,
+            "accuracy": 0.9564208984375
+          },
+          "ami-ihm": {
+            "choices": 498,
+            "pairs": 249,
+            "both": 232,
+            "neither": 0,
+            "correct": 481,
+            "mean_nll": 0.11143669084288559,
+            "accuracy": 0.9658634538152611
+          },
+          "ami-sdm": {
+            "choices": 816,
+            "pairs": 408,
+            "both": 350,
+            "neither": 1,
+            "correct": 757,
+            "mean_nll": 0.24127700790299733,
+            "accuracy": 0.9276960784313726
+          },
+          "peoples": {
+            "choices": 4228,
+            "pairs": 2114,
+            "both": 1958,
+            "neither": 4,
+            "correct": 4068,
+            "mean_nll": 0.12416309451836029,
+            "accuracy": 0.9621570482497634
+          },
+          "voxpopuli": {
+            "choices": 2650,
+            "pairs": 1325,
+            "both": 1204,
+            "neither": 0,
+            "correct": 2529,
+            "mean_nll": 0.1624393401500598,
+            "accuracy": 0.9543396226415094
+          }
+        }
+      },
+      "post-32768": {
+        "mode": "post",
+        "pairs": 32768,
+        "weights": "320a4e4069bd393692789bf12db82b4bd475a54295e0af29afede1e4c6fc9f12",
+        "file": "post-32768.safetensors",
+        "bytes": 2095024,
+        "parameters": 523218,
+        "checks": [
+          {
+            "loss": 1.4443604946136475,
+            "cpu_loss": 1.444360613822937,
+            "cosine": 0.9999999999996602,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4488078355789185,
+            "cpu_loss": 1.448807716369629,
+            "cosine": 0.9999999999996798,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4401795864105225,
+            "cpu_loss": 1.440179467201233,
+            "cosine": 0.999999999999639,
+            "swapped": 256
+          }
+        ],
+        "epochs": [
+          {
+            "steps": 256,
+            "nll_and_auxiliary": 0.6184613704681396
+          },
+          {
+            "steps": 512,
+            "nll_and_auxiliary": 0.3487907648086548
+          },
+          {
+            "steps": 768,
+            "nll_and_auxiliary": 0.266582727432251
+          },
+          {
+            "steps": 1024,
+            "nll_and_auxiliary": 0.2125793993473053
+          },
+          {
+            "steps": 1280,
+            "nll_and_auxiliary": 0.17792128026485443
+          },
+          {
+            "steps": 1536,
+            "nll_and_auxiliary": 0.15573664009571075
+          }
+        ],
+        "held": {
+          "all": {
+            "choices": 8192,
+            "pairs": 4096,
+            "both": 3844,
+            "neither": 1,
+            "correct": 7939,
+            "mean_nll": 0.11259312163652911,
+            "accuracy": 0.9691162109375
+          },
+          "ami-ihm": {
+            "choices": 498,
+            "pairs": 249,
+            "both": 238,
+            "neither": 0,
+            "correct": 487,
+            "mean_nll": 0.09710898404944926,
+            "accuracy": 0.9779116465863453
+          },
+          "ami-sdm": {
+            "choices": 816,
+            "pairs": 408,
+            "both": 366,
+            "neither": 0,
+            "correct": 774,
+            "mean_nll": 0.1731519518732733,
+            "accuracy": 0.9485294117647058
+          },
+          "peoples": {
+            "choices": 4228,
+            "pairs": 2114,
+            "both": 2001,
+            "neither": 1,
+            "correct": 4114,
+            "mean_nll": 0.09659584891152134,
+            "accuracy": 0.9730368968779565
+          },
+          "voxpopuli": {
+            "choices": 2650,
+            "pairs": 1325,
+            "both": 1239,
+            "neither": 0,
+            "correct": 2564,
+            "mean_nll": 0.12237861753332739,
+            "accuracy": 0.9675471698113207
+          }
+        }
+      },
+      "mel-32768": {
+        "mode": "mel",
+        "pairs": 32768,
+        "weights": "43bb836be1b164d8a1cd183c7a8204b7194dd01684d0b4cdc9bbaaa32adc4c18",
+        "file": "mel-32768.safetensors",
+        "bytes": 2095024,
+        "parameters": 523218,
+        "checks": [
+          {
+            "loss": 1.4347972869873047,
+            "cpu_loss": 1.4347971677780151,
+            "cosine": 0.9999999999995892,
+            "swapped": 256
+          },
+          {
+            "loss": 1.450676679611206,
+            "cpu_loss": 1.450676441192627,
+            "cosine": 0.999999999999609,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4312949180603027,
+            "cpu_loss": 1.4312949180603027,
+            "cosine": 0.9999999999996342,
+            "swapped": 256
+          }
+        ],
+        "epochs": [
+          {
+            "steps": 256,
+            "nll_and_auxiliary": 1.1600490808486938
+          },
+          {
+            "steps": 512,
+            "nll_and_auxiliary": 0.9759072661399841
+          },
+          {
+            "steps": 768,
+            "nll_and_auxiliary": 0.8812552690505981
+          },
+          {
+            "steps": 1024,
+            "nll_and_auxiliary": 0.7995640635490417
+          },
+          {
+            "steps": 1280,
+            "nll_and_auxiliary": 0.7223009467124939
+          },
+          {
+            "steps": 1536,
+            "nll_and_auxiliary": 0.6574822068214417
+          }
+        ],
+        "held": {
+          "all": {
+            "choices": 8192,
+            "pairs": 4096,
+            "both": 2743,
+            "neither": 102,
+            "correct": 6737,
+            "mean_nll": 0.4191381733858775,
+            "accuracy": 0.8223876953125
+          },
+          "ami-ihm": {
+            "choices": 498,
+            "pairs": 249,
+            "both": 169,
+            "neither": 7,
+            "correct": 411,
+            "mean_nll": 0.4402368131683125,
+            "accuracy": 0.8253012048192772
+          },
+          "ami-sdm": {
+            "choices": 816,
+            "pairs": 408,
+            "both": 240,
+            "neither": 21,
+            "correct": 627,
+            "mean_nll": 0.5599908239954252,
+            "accuracy": 0.7683823529411765
+          },
+          "peoples": {
+            "choices": 4228,
+            "pairs": 2114,
+            "both": 1432,
+            "neither": 55,
+            "correct": 3491,
+            "mean_nll": 0.39831854213977286,
+            "accuracy": 0.825685903500473
+          },
+          "voxpopuli": {
+            "choices": 2650,
+            "pairs": 1325,
+            "both": 902,
+            "neither": 19,
+            "correct": 2208,
+            "mean_nll": 0.4050183678762499,
+            "accuracy": 0.8332075471698113
+          }
+        }
+      },
+      "joint-32768": {
+        "mode": "joint",
+        "pairs": 32768,
+        "weights": "dba7af395d5cb45ac86c99e0c5b258312e059a53c301633e919d5a52fa0ceca1",
+        "file": "joint-32768.safetensors",
+        "bytes": 2095024,
+        "parameters": 523218,
+        "checks": [
+          {
+            "loss": 1.4360504150390625,
+            "cpu_loss": 1.4360506534576416,
+            "cosine": 0.9999999999995499,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4686318635940552,
+            "cpu_loss": 1.4686318635940552,
+            "cosine": 0.9999999999995693,
+            "swapped": 256
+          },
+          {
+            "loss": 1.4479855298995972,
+            "cpu_loss": 1.4479855298995972,
+            "cosine": 0.9999999999995814,
+            "swapped": 256
+          }
+        ],
+        "epochs": [
+          {
+            "steps": 256,
+            "nll_and_auxiliary": 0.6516988277435303
+          },
+          {
+            "steps": 512,
+            "nll_and_auxiliary": 0.34777364134788513
+          },
+          {
+            "steps": 768,
+            "nll_and_auxiliary": 0.27247706055641174
+          },
+          {
+            "steps": 1024,
+            "nll_and_auxiliary": 0.21784429252147675
+          },
+          {
+            "steps": 1280,
+            "nll_and_auxiliary": 0.1794351488351822
+          },
+          {
+            "steps": 1536,
+            "nll_and_auxiliary": 0.15446200966835022
+          }
+        ],
+        "held": {
+          "all": {
+            "choices": 8192,
+            "pairs": 4096,
+            "both": 3818,
+            "neither": 2,
+            "correct": 7912,
+            "mean_nll": 0.12101029457663429,
+            "accuracy": 0.9658203125
+          },
+          "ami-ihm": {
+            "choices": 498,
+            "pairs": 249,
+            "both": 237,
+            "neither": 0,
+            "correct": 486,
+            "mean_nll": 0.09110322363983056,
+            "accuracy": 0.9759036144578314
+          },
+          "ami-sdm": {
+            "choices": 816,
+            "pairs": 408,
+            "both": 366,
+            "neither": 0,
+            "correct": 774,
+            "mean_nll": 0.18559706312503407,
+            "accuracy": 0.9485294117647058
+          },
+          "peoples": {
+            "choices": 4228,
+            "pairs": 2114,
+            "both": 1981,
+            "neither": 2,
+            "correct": 4093,
+            "mean_nll": 0.10503698962481137,
+            "accuracy": 0.968070009460738
+          },
+          "voxpopuli": {
+            "choices": 2650,
+            "pairs": 1325,
+            "both": 1234,
+            "neither": 0,
+            "correct": 2559,
+            "mean_nll": 0.13222767251148007,
+            "accuracy": 0.9656603773584905
+          }
+        }
+      }
+    },
+    "check": "d36b5a998aa525bf7507b7116037ac9aacf97b1a1be9e6ff766f5ae158e00197",
+    "gates": {
+      "individual": true,
+      "both": true,
+      "beats_posterior": false,
+      "by_source": true,
+      "small": false
+    },
+    "passes": false
+  },
+  "recognition": {
+    "policy": "W11 locked natural-pair trial. No tuning. Independent comparison on actual speech: a model receives\none symmetric patch and the changed phone slots, not the original words, another utterance, a row ID or\nevaluation label. Ordinary scoring controls use neither a patch nor a reference. Compare the calibrated\nhalf-logit advantage to the actual margin of replacing the complete .025 pronunciation reading with one\nsingle-splice hypothesis. Retain the intact reading on a tie. Independently replay the slot and hypothesis\ndecisions before open scoring, never combining multiple detected changes. Paired speaker bootstrap and\nspeaker-held model selection use the original developer protocol. No qualification from these results.\n",
+    "script": "4ce4fcccca95208b22d4ce8e5d957a5e7017cde2ec25688857fdd282da910db9",
+    "training": "579218bbfb771b00c2f4cdf62f5f55e552b118c047a3a271eb4db7a56ca7cae3",
+    "patches": "87276775496c35dbda11cd449fb480d1d58377c18c620a62d690e3d162c9dc3e",
+    "outputs": "0f2de54a2d1206629bfca6e580039fc33fcd7a546373effa90c31344e4964935",
+    "margins": "1385f209fbc561256226f0759e21e363a25fb58b6ceda3d0fd0df27de9f1a421",
+    "checks": {
+      "direct_slots": 11436,
+      "opposite": 11436,
+      "max_error": 2.0265579223632812e-06
+    },
+    "score_counts": {
+      "post-8192": 1844,
+      "mel-8192": 1844,
+      "joint-8192": 1844,
+      "post-32768": 1844,
+      "mel-32768": 1844,
+      "joint-32768": 1844,
+      "joint_without_phones": 2099
+    },
+    "changes": {
+      "post-8192": 35,
+      "mel-8192": 19,
+      "joint-8192": 31,
+      "post-32768": 41,
+      "mel-32768": 24,
+      "joint-32768": 38,
+      "joint_without_phones": 47
+    },
+    "primary": "joint-32768",
+    "settings": [
+      "baseline",
+      "phones",
+      "post-8192",
+      "mel-8192",
+      "joint-8192",
+      "post-32768",
+      "mel-32768",
+      "joint-32768",
+      "joint_without_phones"
+    ],
+    "vs_anchor": {
+      "post-8192": {
+        "gains": 0,
+        "losses": 4
+      },
+      "mel-8192": {
+        "gains": 0,
+        "losses": 0
+      },
+      "joint-8192": {
+        "gains": 0,
+        "losses": 4
+      },
+      "post-32768": {
+        "gains": 0,
+        "losses": 5
+      },
+      "mel-32768": {
+        "gains": 0,
+        "losses": 1
+      },
+      "joint-32768": {
+        "gains": 0,
+        "losses": 5
+      },
+      "joint_without_phones": {
+        "gains": 1,
+        "losses": 5
+      }
+    },
+    "developer": {
+      "arms": [
+        {
+          "params": "baseline",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "phones",
+          "errors": 344,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "post-8192",
+          "errors": 348,
+          "recovered": 391,
+          "fold_deltas": [
+            1,
+            -1,
+            -2
+          ]
+        },
+        {
+          "params": "mel-8192",
+          "errors": 348,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "joint-8192",
+          "errors": 350,
+          "recovered": 391,
+          "fold_deltas": [
+            -1,
+            -1,
+            0
+          ]
+        },
+        {
+          "params": "post-32768",
+          "errors": 353,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            -1,
+            -2
+          ]
+        },
+        {
+          "params": "mel-32768",
+          "errors": 348,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "params": "joint-32768",
+          "errors": 348,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            -1,
+            -2
+          ]
+        },
+        {
+          "params": "joint_without_phones",
+          "errors": 353,
+          "recovered": 389,
+          "fold_deltas": [
+            0,
+            -2,
+            -2
+          ]
+        }
+      ],
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.11,
+            "wer": 0.03106936416184971,
+            "ins": 48,
+            "del": 30,
+            "sub": 266,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.2,
+            "wer": 0.1319925802987406,
+            "ins": 881,
+            "del": 36,
+            "sub": 435,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 395,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 55
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 391,
+          "complete": 52,
+          "gains": 2,
+          "losses": 4,
+          "net_by_fold": [
+            1,
+            -1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -9.0,
+            10.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            8.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 350,
+          "percent": 3.16,
+          "recovered": 391,
+          "complete": 52,
+          "gains": 2,
+          "losses": 4,
+          "net_by_fold": [
+            -1,
+            -1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            12.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 353,
+          "percent": 3.19,
+          "recovered": 390,
+          "complete": 52,
+          "gains": 2,
+          "losses": 5,
+          "net_by_fold": [
+            0,
+            -1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -8.0,
+            2.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            18.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            1,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.024999999999636
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            9.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 390,
+          "complete": 53,
+          "gains": 2,
+          "losses": 5,
+          "net_by_fold": [
+            0,
+            -1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -9.0,
+            2.0
+          ],
+          "paired_errors_ci95": [
+            -14.0,
+            14.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 353,
+          "percent": 3.19,
+          "recovered": 389,
+          "complete": 53,
+          "gains": 1,
+          "losses": 5,
+          "net_by_fold": [
+            0,
+            -2,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -10.0,
+            1.0
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            19.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 344,
+        "percent": 3.11,
+        "recovered": 395,
+        "complete": 55,
+        "gains": 2,
+        "losses": 0,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          2.0
+        ],
+        "passed": false
+      }
+    },
+    "reachability": 396,
+    "estimate_bytes": 948182439,
+    "passes": false
+  },
+  "scope": "Training comparisons only. Both words in a pair were spoken in different real recordings. The recorded contexts can differ. The labels are the original provider words; acoustic identity and timing are not independently annotated. No occurrence reused in another pair and no unordered pronunciation pair in both roles. Source groups separated for this model, not necessarily for earlier training. One seed because no change passed the transfer screen. The developer experiment scored current acoustic alternatives, never benchmark words as input to training or inference. No new exposure or claim on the reserved benchmark.",
+  "decision": "Reject transfer of the natural-pair verifier. Large combined input gave 7,912/8,192 correct contrast directions and 3,818/4,096 pairs correct both ways; phone posteriors alone did better at each size. On complete developer requests the combined model displaced five correct values of the original pronunciation reading without adding one. Speaker rotations always retained that unmodified phone score. The full union covered only 396. No seed selection, promotion or qualification."
+}
