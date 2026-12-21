@@ -5254,3 +5254,23 @@ pronunciation models, not human sound timings.
 The larger spectral fit lost two values in each speaker group
 and recovered none. With language scores, general macro U-WER
 rose from 5.3643% to 5.4273%. Both had six new deletion spans.
+
+## AgentBench W11: isolated software pronunciations — 2026-12-21
+
+**Too few terms recurred across recording groups.** The
+[metadata audit](../benchmarks/results/20261221-agentbench-w11-libre-index.json)
+checked 112,140 file titles in the
+[English Lingua Libre category](https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-eng).
+It compared unambiguous single-word titles with 3,489 independently
+documented software spellings.
+
+| Requirement | Minimum | Found |
+|---|---:|---:|
+| Terms in at least three groups | 128 | 39 |
+| Distinct group and term combinations | 512 | 645 |
+| Groups with at least 12 terms | 8 | 10 |
+| Capital spellings in at least two groups | 24 | 3 |
+
+The 650 eligible titles contained 444 distinct terms. A filename
+does not verify the pronunciation, the speaker or the file licence.
+No recordings were requested.
