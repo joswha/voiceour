@@ -955,7 +955,7 @@ People's Speech has recording groups but no speaker IDs here.
 ### W11: matched AMI microphones
 
 The [AMI training release](https://huggingface.co/datasets/edinburghcstr/ami/tree/46f28f2503e2ec48f8867a84eef356c70476beab)
-provides a synchronized headset recording for each of the 5,000 distant
+provides a headset recording at the same timestamps as each of the 5,000 distant
 microphone clips in the expansion. Keep the AMI attribution and CC BY 4.0
 licence. These are additional views of the same words, not 5,000 new sentences.
 
@@ -964,6 +964,12 @@ Move the source list to the storage host. After `ab expansion verify "$MASK"`,
 run `ab channels acquire "$SOURCES"` and `ab channels verify "$SOURCES"`.
 Verification rebuilds the pairing from the original training shards and
 checks both WAVs, timestamps, transcript, speaker and meeting.
+Matching timestamps do not guarantee that the sounds align. Before comparing
+frames, run `ab channel_timing "$OUTPUT"` offline with a new output file.
+Keep the per-recording results with the local data. A positive `delay_samples`
+means the room microphone lags the headset at 16 kHz. A null result means
+the delay was not confirmed. Do not treat it as zero or reuse one delay
+for an entire meeting. The audit never changes the audio or manifest.
 
 Use only `role=learn` for channel training. The 3,232 pairs in 17 meetings
 have no speaker or meeting in common with the 1,768 pairs in six check
@@ -5427,3 +5433,26 @@ Keeping individually valid segments instead of requiring a complete
 file gave 13 matches in 2,523 segments. Eleven matches included
 spoken punctuation. These were automatic captions, not verified
 readings. No recordings were requested.
+
+## AgentBench W11: when the room microphone falls behind — 2026-12-21
+
+**A delay within one meeting hid most of the benefit of a second
+microphone.** The [signal comparison](../benchmarks/results/20261221-agentbench-w11-room-delay.json)
+checked all 5,000 [paired AMI recordings](#w11-matched-ami-microphones).
+The room signal lagged the headset by 172 to 178 ms in 71 check
+recordings. Both halves of each recording confirmed the delay.
+The median delay of that entire meeting was less than 5 ms.
+
+| Greedy recognition on 1,768 pairs | Word edits / 26,266 | Correct recordings |
+|---|---:|---:|
+| Room microphone | 2,282 | 816 |
+| Headset | 1,380 | 1,020 |
+| Reduce room sound using the original timestamps | 2,653 | 849 |
+| Reduce room sound using each pair's measured delay | 2,003 | 876 |
+
+The second comparison followed the timing investigation. On the 71
+affected recordings, edits fell from 736 to 90 after alignment.
+Across all six meetings, the reduction against the room microphone
+alone was 12.2%, below the 15% requirement. No single-input model
+was trained. The six meetings share participants. The test needed
+both signals and does not measure the [shipping recognizer](asr.md).

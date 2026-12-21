@@ -1,0 +1,1628 @@
+{
+  "paired": {
+    "method": "W11 training-only microphone opportunity. Test whether a simultaneous headset can indicate where to\nattenuate a room signal without transferring any positive amplitude, new frame, target text or model weight.\nEach admitted close and distant AMI pair has the same source interval, participant key, length and clock.\nThe close view is privileged information for this diagnostic. It is not a clean reference or an available\nsecond microphone in the product. It may also contain sound from other participants. Provider comparisons\nare not ground truth or evidence from an independent test. No new recordings or evaluation adaptation.\n\nUse the unchanged original 80 log-mel features and 10 ms step before deltas. One unit = 40 dB of power.\nCenter each channel per band at the recording's 90th percentile. Take the stronger of the headset's current\nand neighboring frames up to 10 ms either side. Suppress any excess of the centered distant power above\nthis maximum plus 4 dB. Bound attenuation by 18 dB and smooth across time and frequency with [1,2,1]/4,\nreplicating edges. Never go below the original -80 dB clip-relative or -100 dB absolute floor. Recompute\nall deltas. Timing, source samples and Granite weights unchanged. Compare the same attenuation averaged\nacross bands (time only), a half-recording rotation of the mask, and the original two microphones alone.\nThe model sees neither a microphone identifier nor evaluation text. Greedy only, as in previous channel work.\n\nOn all 1768 check pairs require >=15% fewer distant word edits than the original, recovery of at least one\nthird of the gap to headset, more correct readings than the original, improvement on at least four of six\nmeetings and fewer edits than both attenuation controls. Only then try predicting this mask from a single\nrecording: fit first 808 and all 3232 training pairs, same optimizer, require >=5% fewer distant edits,\nno overall increase on the smaller fit, <=.10 point headset and general regression without extra reference\ndeletion spans. No selection by corpus, speaker or metadata. The six meetings are one speaker component.\n",
+    "script": "6668d2ffa2f229e457071858a6af5420d74d2b44d474e38b23354016bb5866c7",
+    "stack": "ddd6c28c5c234d259bbffca43126a520f0edba0c021d9e6de617de0a352b41d4",
+    "earlier": "754bb3bda0313ff325fbc8f71813122060f3be0c52e1e61805d5dee17ebd3623",
+    "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+    "expansion": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+    "audit": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+    "torch": "2.11.0",
+    "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "tests": {
+      "checks": {
+        "lengths": 8,
+        "bins": 38080
+      },
+      "errors": {
+        "level": 2.220446049250313e-16,
+        "mask": 1.3877787807814457e-16,
+        "attenuated": 2.9802041945359292e-08,
+        "delta": 5.960464477539063e-08
+      }
+    },
+    "summary": {
+      "stack_error": 0.0,
+      "bins": {
+        "rows": 1768,
+        "times": 942068,
+        "bands": 75365440,
+        "above_4_db": 20258644,
+        "above_12_db": 5014170
+      }
+    },
+    "order": "bffed8c747181de13301fbc24d98fc0554bff32114444a59f17eb980615595a0",
+    "decisions": "39d10a638b322ff88545f4fb5721429c2712d71ebfbf54cdcfc8df73fe6b2b0c",
+    "scores": {
+      "far": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 200,
+            "correct": 193,
+            "improved": 0,
+            "worse": 0,
+            "delete": 87,
+            "replace": 95,
+            "insert": 18
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 697,
+            "correct": 212,
+            "improved": 0,
+            "worse": 0,
+            "replace": 294,
+            "delete": 313,
+            "insert": 90
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 459,
+            "correct": 148,
+            "improved": 0,
+            "worse": 0,
+            "insert": 96,
+            "replace": 228,
+            "delete": 135
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 102,
+            "replace": 217,
+            "delete": 222,
+            "rows": 340,
+            "words": 5095,
+            "edits": 541,
+            "correct": 127,
+            "improved": 0,
+            "worse": 0
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 230,
+            "correct": 66,
+            "improved": 0,
+            "worse": 0,
+            "replace": 93,
+            "delete": 87,
+            "insert": 50
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 155,
+            "correct": 70,
+            "improved": 0,
+            "worse": 0,
+            "replace": 78,
+            "delete": 64,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2282,
+          "correct": 816,
+          "delete": 908,
+          "replace": 1005,
+          "insert": 369
+        },
+        "rate": 8.688037767456027
+      },
+      "near": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 110,
+            "correct": 223,
+            "improved": 58,
+            "worse": 15,
+            "delete": 37,
+            "replace": 52,
+            "insert": 21
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "insert": 78,
+            "rows": 461,
+            "words": 7088,
+            "edits": 423,
+            "correct": 267,
+            "improved": 133,
+            "worse": 37,
+            "replace": 161,
+            "delete": 184
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 312,
+            "correct": 181,
+            "improved": 102,
+            "worse": 32,
+            "insert": 86,
+            "replace": 145,
+            "delete": 81
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "delete": 82,
+            "replace": 133,
+            "rows": 340,
+            "words": 5095,
+            "edits": 290,
+            "correct": 172,
+            "improved": 133,
+            "worse": 31,
+            "insert": 75
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 153,
+            "correct": 90,
+            "improved": 66,
+            "worse": 17,
+            "replace": 78,
+            "delete": 38,
+            "insert": 37
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 92,
+            "correct": 87,
+            "improved": 42,
+            "worse": 12,
+            "replace": 52,
+            "delete": 27,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 1380,
+          "correct": 1020,
+          "improved": 534,
+          "worse": 144,
+          "delete": 449,
+          "replace": 621,
+          "insert": 310
+        },
+        "rate": 5.253940455341506
+      },
+      "suppress": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 171,
+            "correct": 201,
+            "improved": 36,
+            "worse": 22,
+            "replace": 80,
+            "delete": 69,
+            "insert": 22
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 629,
+            "correct": 234,
+            "improved": 79,
+            "worse": 36,
+            "insert": 84,
+            "replace": 244,
+            "delete": 301
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 407,
+            "correct": 161,
+            "improved": 64,
+            "worse": 32,
+            "replace": 197,
+            "insert": 101,
+            "delete": 109
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 94,
+            "delete": 159,
+            "replace": 193,
+            "rows": 340,
+            "words": 5095,
+            "edits": 446,
+            "correct": 132,
+            "improved": 90,
+            "worse": 35
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 870,
+            "correct": 48,
+            "improved": 28,
+            "worse": 84,
+            "delete": 502,
+            "replace": 317,
+            "insert": 51
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 130,
+            "correct": 73,
+            "improved": 28,
+            "worse": 12,
+            "replace": 71,
+            "delete": 40,
+            "insert": 19
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2653,
+          "correct": 849,
+          "improved": 325,
+          "worse": 221,
+          "replace": 1102,
+          "delete": 1180,
+          "insert": 371
+        },
+        "rate": 10.10051016523262
+      },
+      "envelope": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 221,
+            "correct": 188,
+            "improved": 20,
+            "worse": 35,
+            "delete": 96,
+            "replace": 102,
+            "insert": 23
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 723,
+            "correct": 220,
+            "improved": 40,
+            "worse": 42,
+            "replace": 310,
+            "delete": 331,
+            "insert": 82
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 455,
+            "correct": 156,
+            "improved": 36,
+            "worse": 37,
+            "replace": 222,
+            "delete": 138,
+            "insert": 95
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 86,
+            "replace": 229,
+            "delete": 225,
+            "rows": 340,
+            "words": 5095,
+            "edits": 540,
+            "correct": 125,
+            "improved": 41,
+            "worse": 48
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 293,
+            "correct": 58,
+            "improved": 17,
+            "worse": 49,
+            "replace": 126,
+            "delete": 118,
+            "insert": 49
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 181,
+            "correct": 64,
+            "improved": 11,
+            "worse": 27,
+            "replace": 93,
+            "delete": 78,
+            "insert": 10
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2413,
+          "correct": 811,
+          "improved": 165,
+          "worse": 238,
+          "delete": 986,
+          "replace": 1082,
+          "insert": 345
+        },
+        "rate": 9.18678139039062
+      },
+      "rotated": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "replace": 316,
+            "delete": 227,
+            "rows": 297,
+            "words": 4401,
+            "edits": 606,
+            "correct": 98,
+            "improved": 6,
+            "worse": 153,
+            "insert": 63
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "delete": 422,
+            "rows": 461,
+            "words": 7088,
+            "edits": 877,
+            "correct": 162,
+            "improved": 32,
+            "worse": 124,
+            "replace": 353,
+            "insert": 102
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 744,
+            "correct": 91,
+            "improved": 28,
+            "worse": 159,
+            "replace": 356,
+            "delete": 280,
+            "insert": 108
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 109,
+            "delete": 399,
+            "replace": 316,
+            "rows": 340,
+            "words": 5095,
+            "edits": 824,
+            "correct": 83,
+            "improved": 30,
+            "worse": 154
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "replace": 266,
+            "rows": 178,
+            "words": 2968,
+            "edits": 641,
+            "correct": 18,
+            "improved": 6,
+            "worse": 131,
+            "delete": 319,
+            "insert": 56
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 427,
+            "correct": 27,
+            "improved": 3,
+            "worse": 90,
+            "replace": 157,
+            "delete": 248,
+            "insert": 22
+          }
+        },
+        "total": {
+          "replace": 1764,
+          "delete": 1895,
+          "rows": 1768,
+          "words": 26266,
+          "edits": 4119,
+          "correct": 479,
+          "improved": 105,
+          "worse": 811,
+          "insert": 460
+        },
+        "rate": 15.681870098225843
+      }
+    },
+    "improved_meetings": 5,
+    "checks": {
+      "margin": false,
+      "third": false,
+      "readings": true,
+      "meetings": true,
+      "controls": false
+    },
+    "passes": false
+  },
+  "clock": {
+    "protocol": "W11 measurement audit after the suppression experiment. Equal indexed times do not prove aligned\nsound. One of the six check meetings lost 640 words of edit performance while each of the others gained.\nDo not remove it. Check all 5000 original AMI pairs, both roles, using no transcripts, pre-existing ASR\nscores, speaker labels, inferred properties or audio beyond these already admitted intervals. One anonymous\nmeeting group per published recording key. Do not select a channel, offset, sign or cutoff on recognition.\n\nFor each pair estimate signed delay (room lags headset when positive). Estimator A: largest absolute\npeak of zero-padded phase-only waveform cross-correlation with 100-7200 Hz pass band. Estimator B:\nlargest Pearson correlation of log mean power in nonoverlapping 10 ms intervals, computed with separate\nmeans and variances on each overlap. Search at most +/-1000 ms, no more than one third of the recording.\nA pair votes only with phase peak >=8 times the RMS over searched lags, envelope correlation >=.25, and\nboth lags within 25 ms. Split each meeting by the SHA256 order of 'room-clock:' followed by the room ID,\nassigning alternating rows to two halves. Require >=10 votes and >=30% support in each half, median lags\nof the two estimates and of both halves within 20 ms, and median absolute waveform deviations <=10 ms.\nA recording has a large offset only when BOTH halves measure at least 30 ms absolute waveform delay.\nIf present, test all six meetings again using only the other half's median lag rounded to 10 ms, unchanged\nnear and far signals, no wrapping or suppression at uncovered frames. Apply the same rule to every meeting,\nincluding smaller reproducible offsets. Retain the failed initial result. This uses a second microphone's\nsignal only for diagnosis, never to claim an improvement from one input or qualify a model.\n",
+    "script": "19b05deb68accfb101943c5cc5b4a38b95d7b496247a32b62c161b8050e3e3d4",
+    "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+    "far": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+    "proof": {
+      "cases": {
+        "direct_correlations": 444,
+        "known_delays": 18
+      },
+      "max_pearson_error": 2.220446049250313e-16,
+      "max_power_lag_error_samples": 74
+    },
+    "source": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "observations": "658fd502c61b9cf5f3637a0ddb882b6df642b4e98ec102444eac62ac5e62d4b8",
+    "meetings": {
+      "4bed09681a2fe55d6753a06c22e94e2c41f20de464a72294c3f77142753308f0": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 138,
+            "votes": 134,
+            "support": true,
+            "wave": 74.0,
+            "power": 160.0,
+            "mad": 33.0
+          },
+          {
+            "rows": 137,
+            "votes": 134,
+            "support": true,
+            "wave": 64.0,
+            "power": 160.0,
+            "mad": 29.5
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+        "role": "check",
+        "parts": [
+          {
+            "rows": 149,
+            "votes": 148,
+            "support": true,
+            "wave": 30.0,
+            "power": 0.0,
+            "mad": 5.0
+          },
+          {
+            "rows": 148,
+            "votes": 146,
+            "support": true,
+            "wave": 29.0,
+            "power": 160.0,
+            "mad": 4.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "126ef4e488053ced358323f33106dbd30ef1d1ae91b74467c187096c2ca3fda6": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 113,
+            "votes": 98,
+            "support": true,
+            "wave": 40.0,
+            "power": 160.0,
+            "mad": 6.0
+          },
+          {
+            "rows": 112,
+            "votes": 94,
+            "support": true,
+            "wave": 39.0,
+            "power": 160.0,
+            "mad": 5.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+        "role": "check",
+        "parts": [
+          {
+            "rows": 231,
+            "votes": 229,
+            "support": true,
+            "wave": 33.0,
+            "power": 0.0,
+            "mad": 6.0
+          },
+          {
+            "rows": 230,
+            "votes": 230,
+            "support": true,
+            "wave": 33.0,
+            "power": 0.0,
+            "mad": 7.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "ff5b57a9d37a073dc32445e691fdd8135e78d61fb528c8d6417cdab1ba6613d4": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 114,
+            "votes": 112,
+            "support": true,
+            "wave": 62.0,
+            "power": 160.0,
+            "mad": 23.5
+          },
+          {
+            "rows": 114,
+            "votes": 113,
+            "support": true,
+            "wave": 63.0,
+            "power": 160.0,
+            "mad": 23.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "68f12ab262fa55dc8abfde92e5f251630732affe81e89001142a740786678f00": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 96,
+            "votes": 94,
+            "support": true,
+            "wave": 68.5,
+            "power": 160.0,
+            "mad": 26.0
+          },
+          {
+            "rows": 95,
+            "votes": 94,
+            "support": true,
+            "wave": 74.0,
+            "power": 160.0,
+            "mad": 35.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "f12f0926b3233bbdb4f2de60b090c2c9715d81a38df16b3663a798b74242830b": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 67,
+            "votes": 65,
+            "support": true,
+            "wave": 104.0,
+            "power": 160.0,
+            "mad": 48.0
+          },
+          {
+            "rows": 67,
+            "votes": 66,
+            "support": true,
+            "wave": 105.0,
+            "power": 160.0,
+            "mad": 48.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          1,
+          1
+        ]
+      },
+      "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+        "role": "check",
+        "parts": [
+          {
+            "rows": 176,
+            "votes": 173,
+            "support": true,
+            "wave": 31.0,
+            "power": 0.0,
+            "mad": 4.0
+          },
+          {
+            "rows": 175,
+            "votes": 174,
+            "support": true,
+            "wave": 33.0,
+            "power": 0.0,
+            "mad": 5.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "87f6f2ab3b0e5eff55e970c96d85b53077e1052e48cb3d0add08b5e3a6b92413": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 92,
+            "votes": 83,
+            "support": true,
+            "wave": 39.0,
+            "power": 160.0,
+            "mad": 3.0
+          },
+          {
+            "rows": 92,
+            "votes": 79,
+            "support": true,
+            "wave": 39.0,
+            "power": 160.0,
+            "mad": 6.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "b71b5144773e92f8ad5f450b870798c6e7e8b824a164078eb1ffce23338573b0": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 142,
+            "votes": 122,
+            "support": true,
+            "wave": 36.5,
+            "power": 160.0,
+            "mad": 5.5
+          },
+          {
+            "rows": 141,
+            "votes": 129,
+            "support": true,
+            "wave": 36.0,
+            "power": 160.0,
+            "mad": 8.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "269ec81b5a9368c6c8f7b99324b1febf53a3ac23b264647a162664cf7f1b2c5c": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 48,
+            "votes": 40,
+            "support": true,
+            "wave": 37.0,
+            "power": 160.0,
+            "mad": 3.0
+          },
+          {
+            "rows": 48,
+            "votes": 39,
+            "support": true,
+            "wave": 36.0,
+            "power": 160.0,
+            "mad": 4.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+        "role": "check",
+        "parts": [
+          {
+            "rows": 170,
+            "votes": 168,
+            "support": true,
+            "wave": 32.0,
+            "power": 0.0,
+            "mad": 9.0
+          },
+          {
+            "rows": 170,
+            "votes": 168,
+            "support": true,
+            "wave": 32.0,
+            "power": 0.0,
+            "mad": 7.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "c01f862da419509aed290c2b52fa8fc33ba76cdff911feab9a7561c892b13f06": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 149,
+            "votes": 136,
+            "support": true,
+            "wave": 65.5,
+            "power": 160.0,
+            "mad": 25.0
+          },
+          {
+            "rows": 149,
+            "votes": 135,
+            "support": true,
+            "wave": 86.0,
+            "power": 160.0,
+            "mad": 31.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          1,
+          0
+        ]
+      },
+      "86f18e6f3e59868b1b7a3ecd59c83cd79b586adf78c175ee9745cb15f0415b82": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 106,
+            "votes": 106,
+            "support": true,
+            "wave": 57.0,
+            "power": 160.0,
+            "mad": 15.5
+          },
+          {
+            "rows": 105,
+            "votes": 104,
+            "support": true,
+            "wave": 51.0,
+            "power": 0.0,
+            "mad": 11.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "169351deaa69753611853a01fb146440b1fb791c4e1d9c788a962ae963917f7b": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 141,
+            "votes": 132,
+            "support": true,
+            "wave": 114.0,
+            "power": 160.0,
+            "mad": 49.0
+          },
+          {
+            "rows": 140,
+            "votes": 129,
+            "support": true,
+            "wave": 112.0,
+            "power": 160.0,
+            "mad": 50.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          1,
+          1
+        ]
+      },
+      "123247cadb09a92a72e95b87bf15da6fb73b97601e7517f09a28968ad2929545": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 97,
+            "votes": 85,
+            "support": true,
+            "wave": 52.0,
+            "power": 160.0,
+            "mad": 8.0
+          },
+          {
+            "rows": 96,
+            "votes": 72,
+            "support": true,
+            "wave": 53.0,
+            "power": 160.0,
+            "mad": 5.5
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "d6ceee6d081719dda892ef750dcc5ab9231ea58dd0322e0a287ceea189d773a0": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 39,
+            "votes": 39,
+            "support": true,
+            "wave": 58.0,
+            "power": 160.0,
+            "mad": 10.0
+          },
+          {
+            "rows": 38,
+            "votes": 38,
+            "support": true,
+            "wave": 60.5,
+            "power": 160.0,
+            "mad": 21.5
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+        "role": "check",
+        "parts": [
+          {
+            "rows": 89,
+            "votes": 88,
+            "support": true,
+            "wave": 64.0,
+            "power": 160.0,
+            "mad": 32.5
+          },
+          {
+            "rows": 89,
+            "votes": 87,
+            "support": true,
+            "wave": 66.0,
+            "power": 160.0,
+            "mad": 39.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "d47e61e48380edf6dda074fdbfc01a3193cf623b687545de2ca49c3cbfce8137": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 74,
+            "votes": 72,
+            "support": true,
+            "wave": 105.0,
+            "power": 160.0,
+            "mad": 34.5
+          },
+          {
+            "rows": 73,
+            "votes": 72,
+            "support": true,
+            "wave": 109.0,
+            "power": 160.0,
+            "mad": 38.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          1,
+          1
+        ]
+      },
+      "d81da03c32af6e9c854b1d8b03ceb0d4224538114e2ada49d197ba080252e6a0": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 119,
+            "votes": 99,
+            "support": true,
+            "wave": 51.0,
+            "power": 160.0,
+            "mad": 15.0
+          },
+          {
+            "rows": 118,
+            "votes": 101,
+            "support": true,
+            "wave": 51.0,
+            "power": 160.0,
+            "mad": 16.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "799e4fcfd4f97dabdf3ad45293d75e93f4e2aa1d864cc01fab36cfaeb6fda6c0": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 77,
+            "votes": 67,
+            "support": true,
+            "wave": 57.0,
+            "power": 320.0,
+            "mad": 22.0
+          },
+          {
+            "rows": 77,
+            "votes": 64,
+            "support": true,
+            "wave": 53.0,
+            "power": 160.0,
+            "mad": 7.5
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "12c152d28ae80dd639acf3f714b73c47d54dc8afd6010ad3425aa77a97698a11": {
+        "role": "learn",
+        "parts": [
+          {
+            "rows": 9,
+            "votes": 9,
+            "support": false,
+            "wave": 42.0,
+            "power": 320.0,
+            "mad": 9.0
+          },
+          {
+            "rows": 9,
+            "votes": 8,
+            "support": false,
+            "wave": 55.0,
+            "power": 160.0,
+            "mad": 0.5
+          }
+        ],
+        "stable": false,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      },
+      "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+        "role": "check",
+        "parts": [
+          {
+            "rows": 71,
+            "votes": 70,
+            "support": true,
+            "wave": 41.0,
+            "power": 160.0,
+            "mad": 10.0
+          },
+          {
+            "rows": 70,
+            "votes": 69,
+            "support": true,
+            "wave": 43.0,
+            "power": 160.0,
+            "mad": 15.0
+          }
+        ],
+        "stable": true,
+        "large": false,
+        "offsets": [
+          0,
+          0
+        ]
+      }
+    },
+    "totals": {
+      "learn": {
+        "meetings": 17,
+        "stable": 16,
+        "large": 0,
+        "clips": 3232,
+        "votes": 2964
+      },
+      "check": {
+        "meetings": 6,
+        "stable": 6,
+        "large": 0,
+        "clips": 1768,
+        "votes": 1750
+      }
+    }
+  },
+  "sections": {
+    "method": "Post-diagnostic W11 signal study, not a new independent measurement. Meeting medians missed a late\nrun of large offsets. Test the original signal vote per recording, no per-meeting selection. Near and far\nare only acquisition roles, not labels for speaker identity. Verify signs and magnitudes of each observed\nlarge vote by the absolute peak of unweighted normalized, first-differenced PCM cross-correlation on the\nfirst and second halves separately, over +/-500 ms or half the available part. The halves are disjoint\nfrom each other but each contributed to the original estimate. Also compare the independently computed\nwinner to an explicit scalar overlap calculation. Require >=90% of the large check votes to be within 10 ms\non both halves before attributing the result to clock offsets. Do not select or exclude rows by that test.\n\nFor every pair with the original waveform and envelope vote, use that pair's original signed phase peak\nrounded to 10 ms. Use zero otherwise. On the headset side only, shift the per-band centered mel power to\nalign positions at that lag; use the previous percentile baseline and exact previous attenuation at all\nobserved times. Never wrap the signal. No suppression for uncovered room frames. Keep the time-rotated\nnegative control separate: rotate the final attenuation mask only. Same unchanged greedy ASR on every row.\nNo oracle choice of offset, model or output. Keep all 1768 check rows and the original word, complete-row,\nmeeting and control criteria. Preserve the initial failure. Changes to time alignment are not listening\nwith one microphone, qualification or a reason to tune this diagnostic on any benchmark.\n",
+    "script": "4d487c7e602e58f941969b46aa25f398313f473fc2776f82dc95b18ec3cc329f",
+    "previous": "e4380f0c006d137586865b0740a015a935ce13321c91dd06b1ad5ed550212927",
+    "estimates": "73c657dcd166f41c2a873220ff20f7d494509251d953fbfe853e22b17e1e3724",
+    "counts": {
+      "learn-shifted": 1084,
+      "learn-large": 1,
+      "check-shifted": 97,
+      "check-large": 71,
+      "check-halves": 142,
+      "check-confirmed": 71,
+      "learn-halves": 0,
+      "learn-confirmed": 0
+    },
+    "runs": {
+      "affected_meetings": 2,
+      "longest_observed": 68
+    },
+    "max_overlap_error": 2.220446049250313e-16,
+    "observations": "a2851ca2d6b133898060e48ebbe37c84193da7aecefda2618854ad8156a9c022",
+    "confirmed": true
+  },
+  "aligned": {
+    "script": "4d487c7e602e58f941969b46aa25f398313f473fc2776f82dc95b18ec3cc329f",
+    "test": "b084e44e862160257eb094d324a4b5cc28c64e75693a3e78be3d28f8392e8f6d",
+    "decisions": "97bb76dd5efd08d179f51a6f30840ca095c7e6992071b4aa5e9b78b600079d6c",
+    "proof": {
+      "frame_checks": 3475,
+      "unavailable": 152,
+      "max_error": 0.0
+    },
+    "work": {
+      "replayed": 718,
+      "shifted": 97,
+      "uncovered": 1234
+    },
+    "scores": {
+      "far": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 200,
+            "correct": 193,
+            "improved": 0,
+            "worse": 0,
+            "delete": 87,
+            "replace": 95,
+            "insert": 18
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 697,
+            "correct": 212,
+            "improved": 0,
+            "worse": 0,
+            "replace": 294,
+            "delete": 313,
+            "insert": 90
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 459,
+            "correct": 148,
+            "improved": 0,
+            "worse": 0,
+            "insert": 96,
+            "replace": 228,
+            "delete": 135
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 102,
+            "replace": 217,
+            "delete": 222,
+            "rows": 340,
+            "words": 5095,
+            "edits": 541,
+            "correct": 127,
+            "improved": 0,
+            "worse": 0
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 230,
+            "correct": 66,
+            "improved": 0,
+            "worse": 0,
+            "replace": 93,
+            "delete": 87,
+            "insert": 50
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 155,
+            "correct": 70,
+            "improved": 0,
+            "worse": 0,
+            "replace": 78,
+            "delete": 64,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2282,
+          "correct": 816,
+          "delete": 908,
+          "replace": 1005,
+          "insert": 369
+        },
+        "rate": 8.688037767456027
+      },
+      "near": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 110,
+            "correct": 223,
+            "improved": 58,
+            "worse": 15,
+            "delete": 37,
+            "replace": 52,
+            "insert": 21
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "insert": 78,
+            "rows": 461,
+            "words": 7088,
+            "edits": 423,
+            "correct": 267,
+            "improved": 133,
+            "worse": 37,
+            "replace": 161,
+            "delete": 184
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 312,
+            "correct": 181,
+            "improved": 102,
+            "worse": 32,
+            "insert": 86,
+            "replace": 145,
+            "delete": 81
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "delete": 82,
+            "replace": 133,
+            "rows": 340,
+            "words": 5095,
+            "edits": 290,
+            "correct": 172,
+            "improved": 133,
+            "worse": 31,
+            "insert": 75
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 153,
+            "correct": 90,
+            "improved": 66,
+            "worse": 17,
+            "replace": 78,
+            "delete": 38,
+            "insert": 37
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 92,
+            "correct": 87,
+            "improved": 42,
+            "worse": 12,
+            "replace": 52,
+            "delete": 27,
+            "insert": 13
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 1380,
+          "correct": 1020,
+          "improved": 534,
+          "worse": 144,
+          "delete": 449,
+          "replace": 621,
+          "insert": 310
+        },
+        "rate": 5.253940455341506
+      },
+      "suppress": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 171,
+            "correct": 201,
+            "improved": 36,
+            "worse": 22,
+            "replace": 80,
+            "delete": 69,
+            "insert": 22
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 629,
+            "correct": 234,
+            "improved": 79,
+            "worse": 36,
+            "insert": 84,
+            "replace": 244,
+            "delete": 301
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 407,
+            "correct": 161,
+            "improved": 64,
+            "worse": 32,
+            "replace": 197,
+            "insert": 101,
+            "delete": 109
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 93,
+            "delete": 159,
+            "replace": 192,
+            "rows": 340,
+            "words": 5095,
+            "edits": 444,
+            "correct": 131,
+            "improved": 90,
+            "worse": 34
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 224,
+            "correct": 76,
+            "improved": 41,
+            "worse": 20,
+            "replace": 92,
+            "delete": 86,
+            "insert": 46
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 128,
+            "correct": 73,
+            "improved": 29,
+            "worse": 11,
+            "replace": 71,
+            "delete": 41,
+            "insert": 16
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2003,
+          "correct": 876,
+          "improved": 339,
+          "worse": 155,
+          "replace": 876,
+          "delete": 765,
+          "insert": 362
+        },
+        "rate": 7.6258280667022005
+      },
+      "envelope": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "rows": 297,
+            "words": 4401,
+            "edits": 221,
+            "correct": 188,
+            "improved": 20,
+            "worse": 35,
+            "delete": 96,
+            "replace": 102,
+            "insert": 23
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "rows": 461,
+            "words": 7088,
+            "edits": 723,
+            "correct": 220,
+            "improved": 40,
+            "worse": 42,
+            "replace": 310,
+            "delete": 331,
+            "insert": 82
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 455,
+            "correct": 156,
+            "improved": 36,
+            "worse": 37,
+            "replace": 222,
+            "delete": 138,
+            "insert": 95
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 86,
+            "replace": 231,
+            "delete": 223,
+            "rows": 340,
+            "words": 5095,
+            "edits": 540,
+            "correct": 125,
+            "improved": 41,
+            "worse": 48
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "rows": 178,
+            "words": 2968,
+            "edits": 253,
+            "correct": 64,
+            "improved": 19,
+            "worse": 34,
+            "delete": 95,
+            "replace": 109,
+            "insert": 49
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 182,
+            "correct": 64,
+            "improved": 11,
+            "worse": 27,
+            "replace": 92,
+            "delete": 80,
+            "insert": 10
+          }
+        },
+        "total": {
+          "rows": 1768,
+          "words": 26266,
+          "edits": 2374,
+          "correct": 817,
+          "improved": 167,
+          "worse": 223,
+          "delete": 963,
+          "replace": 1066,
+          "insert": 345
+        },
+        "rate": 9.038300464478795
+      },
+      "rotated": {
+        "by_meeting": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "replace": 315,
+            "delete": 227,
+            "rows": 297,
+            "words": 4401,
+            "edits": 605,
+            "correct": 99,
+            "improved": 6,
+            "worse": 152,
+            "insert": 63
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "delete": 422,
+            "rows": 461,
+            "words": 7088,
+            "edits": 877,
+            "correct": 162,
+            "improved": 32,
+            "worse": 124,
+            "replace": 353,
+            "insert": 102
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "rows": 351,
+            "words": 5131,
+            "edits": 745,
+            "correct": 91,
+            "improved": 28,
+            "worse": 159,
+            "replace": 356,
+            "delete": 280,
+            "insert": 109
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 109,
+            "delete": 405,
+            "replace": 316,
+            "rows": 340,
+            "words": 5095,
+            "edits": 830,
+            "correct": 82,
+            "improved": 30,
+            "worse": 155
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "replace": 234,
+            "rows": 178,
+            "words": 2968,
+            "edits": 512,
+            "correct": 28,
+            "improved": 6,
+            "worse": 111,
+            "delete": 217,
+            "insert": 61
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "rows": 141,
+            "words": 1583,
+            "edits": 418,
+            "correct": 27,
+            "improved": 3,
+            "worse": 90,
+            "replace": 155,
+            "delete": 241,
+            "insert": 22
+          }
+        },
+        "total": {
+          "replace": 1729,
+          "delete": 1792,
+          "rows": 1768,
+          "words": 26266,
+          "edits": 3987,
+          "correct": 489,
+          "improved": 105,
+          "worse": 791,
+          "insert": 466
+        },
+        "rate": 15.179319272062743
+      }
+    },
+    "changes": {
+      "ordinary": {
+        "rows": 1697,
+        "words": 25148,
+        "far": 2186,
+        "near": 1320,
+        "prior": 1917,
+        "now": 1913
+      },
+      "large": {
+        "rows": 71,
+        "words": 1118,
+        "far": 96,
+        "near": 60,
+        "prior": 736,
+        "now": 90
+      }
+    },
+    "improved_meetings": 6,
+    "checks": {
+      "margin": false,
+      "third": false,
+      "readings": true,
+      "meetings": true,
+      "controls": true
+    },
+    "passes": false
+  },
+  "tool": {
+    "script": "3e04bee2b112132d675f86f29a8509ac5aa9a8cc034e70f5392f4ee1477ed515",
+    "result": "0f1ab0414b64fe146ed53f56614af63ef395bbfac485af8e8979f15cc5f812b2",
+    "counts": {
+      "check": {
+        "pairs": 1768,
+        "small": 1679,
+        "large": 71,
+        "unconfirmed": 18
+      },
+      "learn": {
+        "pairs": 3232,
+        "small": 2963,
+        "unconfirmed": 269
+      }
+    },
+    "matched": 5000,
+    "other_half_maxima": 0,
+    "max_score_difference": 1.226796442210798e-13
+  },
+  "shift": {
+    "observed_run": 68,
+    "supported_run": 71,
+    "samples": [
+      2748.0,
+      2761.0,
+      2842.0
+    ],
+    "milliseconds": [
+      171.75,
+      172.5625,
+      177.625
+    ]
+  },
+  "paired_change": {
+    "changed": 76,
+    "relative_reduction": 0.12226117440841366,
+    "share_of_gap": 0.3093126385809313
+  },
+  "scope": "Existing AMI train pairs only, no new waveform data. Equal timestamps and sample counts do not guarantee simultaneous sounds. The diagnostic uses headset features as privileged information; it cannot be deployed as single-input ASR. The mask transfers no positive energy but can convey information about the target speech. The original measurements used the unshifted paired intervals. The subsequent signal checks were motivated by one meeting, not an independent experiment. A delay includes propagation and recording effects and is not a diagnosis of a particular capture failure.",
+  "timing": "The room waveform trails the headset by 2748 to 2842 samples in 71 check pairs, all in one meeting. A single median per meeting selected zero ten-millisecond frames for every check half. Among supported observations the 71 form one run; including observations without support the longest uninterrupted run is 68. All 142 disjoint half-clip peaks confirmed these estimates within ten milliseconds. One large candidate on the fitting side failed both half checks. The permanent offline tool compares each half up to one second instead of 500 ms, constrained by overlap; no peaks changed on this release. Null means insufficient agreement.",
+  "decision": "With the original times, suppression saved errors in five meetings but added 640 in the sixth. In the 71 delayed pairs, 736 errors fell to 90 after correction. The recording-specific comparison retained all 1768 rows, and all six meetings improved vs the distant signal. It saved 279 of 2282 errors, short of the 15 percent required, and recovered 30.93 percent rather than one third of the original gap. Reject training the single-input model under this rule. This is not a new general result. No qualification, deployment or change to the original pairing."
+}
