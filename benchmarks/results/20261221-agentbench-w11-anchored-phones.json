@@ -1,0 +1,560 @@
+{
+  "scope": "Open developer comparison only. The two unmodified compact pronunciation heads always contribute equally. Complete existing hypotheses only, no additional model, term list, reference timing, new input or release.",
+  "archive": "be1debc6e45bdbea3697290baed7c08fe8621a3be71b0cc598695489ea3c6dbf",
+  "report": {
+    "scope": "W11 open developer diagnostic only; no training, timing or qualification.",
+    "protocol": "bad994c7f2f55074605521414e1dbd14e32ea7aac0a175ba247739ee7a2dd505",
+    "inference": "3258a1658e608521e8c1edd153973b0a06a26e230d38dba17064ecb201d20029",
+    "proof": "b8ff0661e0f64a1001f78df3c0ff8444a66eacb92ead88647f7806cb302d7392",
+    "dev_sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "decisions_sha256": "1408a2a6672491270cccab7b9a93cf13926dea39506fe5c2cacd6c4282b8be2f",
+    "scores_sha256": "7b2079e7a5d20707ac81882748eae57b15cb403dd09dc348f0e60a5551a9b602",
+    "audit_before_label_read": {
+      "counts": {
+        "reverse_head_targets": 21030,
+        "full_aligned": 5980,
+        "rows": 91,
+        "bare_025_neutral": 1415,
+        "one_each_025_eligible": 4137,
+        "one_each_025_neutral": 1009,
+        "bare_025_same_phones": 760,
+        "one_each_025_same_phones": 743,
+        "bare_025_eligible": 3714,
+        "regions": 1773,
+        "variants": 5889,
+        "rows_with_control_identity": 91
+      },
+      "max_reverse_log_error": 4.831690603168681e-13,
+      "max_full_log_error": 0.0
+    },
+    "coverage": {
+      "rows": 91,
+      "regions": 1773,
+      "variants": 5889,
+      "full_unique": 3835,
+      "event_unique": 10515,
+      "ticks": 223386,
+      "plain_checks": 18,
+      "bare_025_empty": 515,
+      "bare_025_identical": 877,
+      "bare_025_same_phones": 760,
+      "bare_025_contrast": 3714,
+      "bare_025_ambiguous_repeat": 23,
+      "one_each_025_contrast": 4137,
+      "one_each_025_identical": 877,
+      "one_each_025_same_phones": 743,
+      "one_each_025_ambiguous_repeat": 23,
+      "original_chosen": 0,
+      "full_025_chosen": 21,
+      "bare_025_chosen": 13,
+      "one_each_025_chosen": 19,
+      "one_each_025_missing_neighbor": 109
+    },
+    "dev": {
+      "arms": [
+        {
+          "params": "original",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "full_025",
+          "errors": 344,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "bare_025",
+          "errors": 345,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "one_each_025",
+          "errors": 343,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        2,
+        3,
+        1
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.12,
+            "wer": 0.03125,
+            "ins": 49,
+            "del": 30,
+            "sub": 267,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.22,
+            "wer": 0.13218783559504052,
+            "ins": 882,
+            "del": 36,
+            "sub": 436,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 394,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 344,
+          "percent": 3.11,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -10.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 345,
+          "percent": 3.12,
+          "recovered": 394,
+          "complete": 54,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 343,
+          "percent": 3.1,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -11.0,
+            0.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 346,
+        "percent": 3.12,
+        "recovered": 394,
+        "complete": 54,
+        "gains": 1,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          3.0
+        ],
+        "paired_errors_ci95": [
+          -7.0,
+          3.0
+        ],
+        "passed": false
+      }
+    },
+    "costs_on_other_folds": [
+      [
+        303,
+        300,
+        299,
+        299
+      ],
+      [
+        306,
+        301,
+        304,
+        300
+      ],
+      [
+        369,
+        357,
+        363,
+        357
+      ]
+    ],
+    "held_names": [
+      "bare_025",
+      "one_each_025",
+      "full_025"
+    ],
+    "outcome_arms": [
+      "original",
+      "full_025",
+      "bare_025",
+      "one_each_025",
+      "held"
+    ],
+    "changed_rows": {
+      "original": {},
+      "full_025": {
+        "original": 18
+      },
+      "bare_025": {
+        "original": 11,
+        "full_025": 7
+      },
+      "one_each_025": {
+        "original": 16,
+        "full_025": 2,
+        "bare_025": 7
+      }
+    },
+    "primary_relative_to": {
+      "full_025": {
+        "errors": 343,
+        "percent": 3.1,
+        "recovered": 395,
+        "complete": 55,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -3.0,
+          0.0
+        ]
+      },
+      "bare_025": {
+        "errors": 343,
+        "percent": 3.1,
+        "recovered": 395,
+        "complete": 55,
+        "gains": 1,
+        "losses": 0,
+        "net_by_fold": [
+          1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          3.0
+        ],
+        "paired_errors_ci95": [
+          -6.0,
+          2.0
+        ]
+      }
+    },
+    "bootstrap": {
+      "unit": "speaker",
+      "groups": 26,
+      "draws": 10000,
+      "seed": 95202
+    },
+    "decisions": {
+      "fixed_primary": false,
+      "speaker_held": false,
+      "both_required": false
+    },
+    "outcomes_sha256": "5f62b44cdc7799d220fed69666aa23e033ee41883bbfb04573f9d2e988775d65"
+  },
+  "inference": {
+    "protocol": "bad994c7f2f55074605521414e1dbd14e32ea7aac0a175ba247739ee7a2dd505",
+    "proof": "b8ff0661e0f64a1001f78df3c0ff8444a66eacb92ead88647f7806cb302d7392",
+    "scores": "7b2079e7a5d20707ac81882748eae57b15cb403dd09dc348f0e60a5551a9b602",
+    "decisions": "1408a2a6672491270cccab7b9a93cf13926dea39506fe5c2cacd6c4282b8be2f",
+    "created_utc": "2026-12-21T14:24:54.049669+00:00",
+    "counts": {
+      "rows": 91,
+      "regions": 1773,
+      "variants": 5889,
+      "full_unique": 3835,
+      "event_unique": 10515,
+      "ticks": 223386,
+      "plain_checks": 18,
+      "bare_025_empty": 515,
+      "bare_025_identical": 877,
+      "bare_025_same_phones": 760,
+      "bare_025_contrast": 3714,
+      "bare_025_ambiguous_repeat": 23,
+      "one_each_025_contrast": 4137,
+      "one_each_025_identical": 877,
+      "one_each_025_same_phones": 743,
+      "one_each_025_ambiguous_repeat": 23,
+      "original_chosen": 0,
+      "full_025_chosen": 21,
+      "bare_025_chosen": 13,
+      "one_each_025_chosen": 19,
+      "one_each_025_missing_neighbor": 109
+    },
+    "full_max_abs_log_error": 0.0,
+    "direct_max_abs_log_error": 9.35784782996052e-11,
+    "controls_identical_rows": [
+      91,
+      91
+    ],
+    "all_full_scores_aligned": 5980,
+    "schema": {
+      "heads": [
+        "early",
+        "middle"
+      ],
+      "choices": [
+        "original",
+        "full_025",
+        "bare_025",
+        "one_each_025"
+      ],
+      "variants": [
+        "region",
+        "option",
+        "gain",
+        "common_left",
+        "common_right",
+        "[bare,one_each]: [base_event,option_event] or neutral reason"
+      ],
+      "events": "bounded integer labels; logp is parallel by head; null means unreachable",
+      "full_logp": "base then every variant, both heads",
+      "picks": "one list of [region,option] per arm"
+    }
+  },
+  "protocol": {
+    "plan": "Prospective W11 local pronunciation diagnostic; dev-only, no training or qualification claim.\n\nEach ordered dense alternative is ONE complete existing token splice into the original path.\nDetokenize both complete paths before splitting with speechphones.PAT. For this pair remove their\nlongest equal lexical word prefix and suffix (case retained, before pronunciation). If the words are\nidentical or independent maximal trims overlap on either side (ambiguous repeated placements),\nboth local bonuses are zero. Otherwise the remaining spans define two cores. The no-neighbor control\nscores those cores only; the primary restores one adjacent common word on EACH side. Missing either\nrequired neighbor makes the primary neutral, not one-sided. Empty resulting phrases on either side\nare neutral, never assigned the probability of silence: a pure insertion/deletion with two available\nneighbors thus has two nonempty primary phrases (including the joined neighbors) but no bare score.\nAn unreachable member under either head also makes that pair neutral. Pronunciation-equivalent\nsequences get the identical event. Repeated occurrences anywhere remain eligible, without a count\nbonus. No location, outside alignment or additional context, and no changing words by generation.\n\nFor an eligible target y = | speechphones.encode(phrase) | use the full probability that y occurs\nat least once in | collapse(raw) |, including overlap and BOS/EOS. Each raw frame is independently\ndistributed as the float64 renormalized saved log probabilities. Collapse adjacent equal raw labels\nbefore removing blanks. Virtual markers are outside the collapse. Log-forward KMP with an absorbing\nfirst hit partitions mass by longest prefix suffix and blank/nonblank previous frame. Accept at EOS\nfrom the last live prefix as well. No beam, temporal filter, pruning, duration factor or length term.\nCheck independently by exhaustive raw paths, and by a literal suffix DFA with a reverse probability\nrecursion for every scored target/head. Agreement requires equal reachability and <1e-8 absolute log\nerror. Recompute the full control with the prior all-zero gap kernel and compare every aligned score\n(<1e-7 absolute log error), and check a direct CTC recursion at three ordered points on rows 0,45,90.\n\nArms in order: original; earlier .025 full-path mean phone score; no adjacent word; one each side\n(primary). Only local increment: .025 * mean over (early,middle) of log P(alternative)-log P(original).\nNo head selection, activation gate, threshold sweep or other weights. Neutral means zero increment,\nnot deleting the underlying gain. Strictly positive maximum over existing gains plus increment per\nregion; original wins ties at zero, first option wins other ties. Apply chosen disjoint splices intact.\nVerify both previous output controls and freeze all decisions before reading evaluation labels.\n\nOpen 91-row VoiceCodeBench dev only. Score with digit_score.developer and the ordered arms below.\nSelect each held fold's arm on the OTHER two folds by total leaderboard edits plus three times missed\nvalues (first minimum). Three folds by sorted SHA256('tech-spelling-v1:'+speaker_id), rank mod 3.\nPaired percentile intervals versus original resample all 26 speakers 10000 times (NumPy seed 95202).\nBoth fixed primary and held need >=397/440 values, <=352 edits, positive net recoveries on >=2 folds\nand no negative fold. Preserve all failures; do not infer general transfer, readiness or timing.\n",
+    "arms": [
+      "original",
+      "full_025",
+      "bare_025",
+      "one_each_025"
+    ],
+    "heads": [
+      "early",
+      "middle"
+    ],
+    "coefficient": 0.025,
+    "cpu_workers": 6,
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "numpy": "2.5.1",
+    "sha256": {
+      ".build/agentbench/w11/dense.jsonl": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      ".build/agentbench/w11/gap-training/dev-decisions.jsonl": "2a748a87321aa2e1611ef5dde66e86b48fd3819f8ee72ec2857bd9bec36522ba",
+      ".build/agentbench/w11/gap-training/dev-scores.jsonl": "1c3527ef7b51b157748936f331f281a394047da6838165a4d05f1afe1c7ae8d3",
+      ".build/agentbench/w11/gap-training/inference.json": "5538e9f51bceaffdb98963ba5ec255ff702f59794b9547337a3a7a8d0f9206e1",
+      ".build/agentbench/w11/islandphone/event.dylib": "6532ba891f3000f6c2647892a9d35d26748e17c1743daf5d10f3ddaad95fe283",
+      ".build/agentbench/w11/phones/LICENSE": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a",
+      ".build/agentbench/w11/phones/choices-dev.jsonl": "d8daddd24dccf04b6230fab49c5eb6419eb01cafb1277aa91dc8dd3639b516e3",
+      ".build/agentbench/w11/phones/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+      ".build/agentbench/w11/phones/dev.json": "e0ae2cad7b0f1452f26621f01766942e743b80dcfcc9c1534ce2b2ca972dc89c",
+      ".build/agentbench/w11/protocol.json": "1b437fcd73796096f7de50bf00c1b21967c4099f242683b88a52bca15cc6fa5c",
+      ".build/agentbench/w11/tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      ".build/agentbench/w11/tools/ctc_tail.py": "3c1f1a0ae536f23b93316293b60ff2dc62b4702e60c0dbc7fbf41af3b23bd5aa",
+      ".build/agentbench/w11/tools/dense.py": "9692b88b6a202b405a14f44a0c21fbcc594ca00d90a473ec22f5b399c3d176fc",
+      ".build/agentbench/w11/tools/digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      ".build/agentbench/w11/tools/draw_risk.py": "43fab1d70dad2d37ed1915beb1fe959a18485a1e6e05c424f5c7867ad6c3b472",
+      ".build/agentbench/w11/tools/focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      ".build/agentbench/w11/tools/gap_paths.cpp": "8a55b8ab5dfb437bc1f67d199914f17b91446988d7b007ccec6859fa16a6ae8b",
+      ".build/agentbench/w11/tools/gap_paths.dylib": "2a1488dfa1b61db5dfbd1b1294b0009cea17dbfec418055857354178be1f4684",
+      ".build/agentbench/w11/tools/gap_proof.py": "4de2e46bb867b7eb4c602bcf814ec67b37d60204b94b9efe66a3743e2ac6b2e4",
+      ".build/agentbench/w11/tools/gap_scores.py": "fc170990c584afbbb877cd4a86417e529a7924f1402b4b3420b46821b9745f5b",
+      ".build/agentbench/w11/tools/islandphone_check.py": "bea312d5d02a54603cf6b227e34417daaec0e1ee26ab6ba2ec8eb1637f011974",
+      ".build/agentbench/w11/tools/islandphone_ctc.cpp": "1f4ed0d59d4419021f2f21b4bb61b5442fc7c771c690d014d099be317a279fa8",
+      ".build/agentbench/w11/tools/islandphone_kernel.py": "89725354664e870556f39a2ed08d50c9af37a0e7383dec4e44250751a2fa8405",
+      ".build/agentbench/w11/tools/islandphone_run.py": "4d3db8e12c43643c09e94feac739c59adfc3b33c17b71346aad1cfb304eab37d",
+      ".build/agentbench/w11/tools/local_frame.py": "bb9ffb1c24632130b9ae94a4ce1196f8699b66bd5b424e2684cac10cb3d6ef6b",
+      ".build/agentbench/w11/tools/natural.py": "c4f924c1f07fe0117e86011899b1a9ec9f1757275e344763275d74190d0a8365",
+      ".build/agentbench/w11/tools/open_score.py": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7",
+      ".build/agentbench/w11/tools/radius.py": "6413572c72299f6e56bc9776474a656f521d2cfb45e8395afa68c88fec20d3c3",
+      ".build/agentbench/w11/tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      ".build/agentbench/w11/tools/speechphones.py": "f36f5a646d6f7cd6ebef3014da5a15fcee630afd1a9268b448f54887ac438d8d",
+      ".build/agentbench/w11/tools/spellmass.py": "db9def9f2e6672540fd51b823baf2b7fd7cd717fc69bd958420fafff65e4bb51",
+      "bench/agentbench/agent_requests.py": "cd0ff1f0e1de8266607e4c5caf1f7679ef10f5d35e63c3fcc757411dd1347e9f",
+      "bench/agentbench/analyze.py": "4c3733a9dc7267e0a63f7a00ac569024b6fa276258d9fe9dda3a0c1b1aaee8b6",
+      "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "bench/agentbench/challenger.py": "4cc0fc0b6612f510fe0be02ce873d01ba0839d2217ee89533ae68323f9d4ab99",
+      "bench/agentbench/common.py": "f6c6491830fbf0174dedcc8ef04f4afcbb750e181c6d9ac361364b2768a12d38",
+      "bench/agentbench/entities.py": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+      "bench/agentbench/fresh.py": "2b0b59e66c2ac05e845e5c883d12ce47de353575835580f14f77f245f1454aff",
+      "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/isolated.py": "c054993d7ea738a4afa10b7444a85bc2d3334a02b1213c59aead54db4230df9f",
+      "bench/agentbench/native.py": "768e47f4b722fc3bb98e37314ac21a7810778911ac55db40decdf0084628b91b",
+      "bench/agentbench/orthography.py": "2e4b12c14cae0400fc68315f46ae8b75d92a134b084ccca183f1d7902bd78ed0",
+      "bench/agentbench/phones.py": "6acc98ae87cc50155c5efb912d5f28aa6a3784c9df9397678ca3fe86105cf376",
+      "bench/agentbench/qualification.py": "718836951ac5314dd710654d81ca54dbcffc09c72f16342e12b3a353a97b2cbc",
+      "bench/agentbench/regression.py": "dd026a36d1ff1a578b2e1481a07c68d6a5e0d02131074fa2bc05133807525ba9",
+      "bench/agentbench/render.py": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+      "bench/agentbench/rescore.py": "f5afbb9fe271a38bed3ca7b1c267c753a5d69055e3d9b5e60350deb2302044c3",
+      "bench/agentbench/reserve.py": "e5b4fadeda9d902697363a0a69d46793673220fcdfcb77002e89aaa8724ccab7",
+      "bench/agentbench/score.py": "cde4a66722984c38c9de323a44d3104752483403fee443e9fa6b072fa984876b",
+      "bench/agentbench/search.py": "3c48a9ae7c35acdcc647afbc9d9213c5e5af7a9149f66dff29c164b6ee83e3df",
+      "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "bench/agentbench/structured.py": "bfa0988c41eabb2ac7fae6332beb98e54a57cf4237551f1e4489749d7e187b6b",
+      "bench/agentbench/tech.py": "1ad326fa2d87e6ac57a8c337e3109dce8be68fcf645762fc8f2258bca56b644e",
+      "bench/agentbench/train.py": "54cacf3935c18beab8046fc32039c037126e6632c4136006f5c47b72c94c70e8",
+      "bench/agentbench/transfer.py": "05167e1750fa074b7f0c209f67fc0495909fd7e0bd83aa33b38e95473ea3eddd",
+      "bench/agentbench/upper.py": "02777b4e05e8a703f39de12c8d15a4808b02c98bd52082685e38e9c8979a18fa",
+      "bench/agentbench/vcb.py": "a430f8cafb722905c03078275968a991780124b2c293cc5dcf0bbbee9106919d",
+      "bench/agentbench/vcb_board.py": "7a6c8c753616300df027bef41cc7f8aac59db5abcedf184a2b4dea41545b58c4",
+      "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "bench/agentbench/voices.py": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29",
+      "bench/agentbench/wave1.py": "5db63edf48f4f7670688cca27e6c587fd24dcc8067cdbd511428589807bd6773",
+      "bench/agentbench/wave1_score.py": "941e2f09d99d4e9850573a4e268ae26626b1becc9d95570bea9a9eaee41ebfb4",
+      "bench/agentbench/wave2.py": "086e89209e5c4ceb0eba27bf5a0e03fc774c290d2ece1abb50c7b1e107887af3",
+      "bench/agentbench/wave5.py": "f184ad03c88a929312e3db1ae17e87af91067ae0415e2e04c7a0e4579fe889c4",
+      "bench/agentbench/wave6.py": "cdc7209b889204101bc4c906f3649d54d4e6e512946583a80384916f419b556f",
+      "bench/agentbench/wave7.py": "43ff79dde7be1944357e589fe2c781e5fa4311e8d18edf40eef0178e0f6138fc",
+      "bench/agentbench/wave8.py": "fa878a63e933f7f0aa615b693ee06333b4a7d5bbfbb8f54c386d3cd51779629a",
+      "bench/agentbench/wave9.py": "a6cd240df18210980bce914b3efd325b25d9d4da1552857fb26e0431ee4c0b29",
+      "bench/agentbench/word_tail.py": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+      "bench/src/voiceour_bench/__init__.py": "4e79ae07b482c33bab6b95f0c31982e68eb99e1fca85a14fea42bcd45cff9aa8",
+      "bench/src/voiceour_bench/datasets_prep.py": "a43471bcbb5fbac1f94bac860037b2deacd0aa285e2e9b2b9d2aabee46963b6c",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+      "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36",
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e"
+    },
+    "ordered_posterior_sha256": "cbf78e6866b70c9b923838e28bb614e8b0cf46ebfffe9ded7eae91f1b44b9eeb",
+    "evaluation_only": {
+      "benchmarks/data/agentbench/vcb300/dev.jsonl": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca"
+    }
+  },
+  "proof": {
+    "counts": {
+      "raw_paths": 87381,
+      "overlap_paths": 5480,
+      "equal_labels_separated_by_blanks": 3658,
+      "boundary_only_paths": 50661,
+      "targets_per_method": 9855,
+      "impossible_per_method": 7629,
+      "random_reverse_checks": 138
+    },
+    "worst_abs_log_error": {
+      "forward_raw_log": 8.215650382226158e-15,
+      "reverse_raw_log": 8.215650382226158e-15,
+      "long_log": 5.4569682106375694e-12
+    },
+    "edge_cases": [
+      "empty-collapse",
+      "marker-alone",
+      "boundary-only",
+      "boundary-only-not-found",
+      "bos-eos",
+      "bos",
+      "eos",
+      "interior",
+      "left-not-bounded",
+      "right-not-bounded",
+      "raw-repeat",
+      "long-gap",
+      "repeat-after-gap",
+      "overlap",
+      "restart",
+      "unreachable"
+    ],
+    "rare_log": -3000.0,
+    "overlap": {
+      "event": 0.875,
+      "expected_occurrences": 1.25
+    },
+    "lexical": [
+      "identical",
+      "ambiguous_repeat",
+      "insertion",
+      "deletion",
+      "left_edge",
+      "right_edge",
+      "homophones",
+      "unambiguous_repeat"
+    ]
+  },
+  "decision": "Reject the anchored occurrence score. Relative to complete phone likelihood it saved one edit, changed two readings and neither gained nor lost a value. Fixed recovered 395 with 343 edits; speaker rotation recovered 394 with 346 edits and gained in just one fold. Both miss 397."
+}

@@ -6098,3 +6098,20 @@ Spoken Language Corpus](https://doi.org/10.15131/shef.data.19673772.v3)
 and [Voice Arena Dictation](https://huggingface.co/datasets/VoiceArena/Dictation_Dataset/tree/ab671bb28d33defac2955fda2a588e75599a368b).
 Voice Arena also publishes only a test partition. No recordings
 or individual annotations were requested.
+
+## AgentBench W11: listening for a phrase inside a request — 2026-12-21
+
+**Allowing unrelated speech outside the phrase saved one word
+edit but no additional values.** The [comparison](../benchmarks/results/20261221-agentbench-w11-anchored-phones.json)
+kept both pronunciation models fixed. It scored the probability
+that a proposed phrase occurred at least once, counting overlapping
+occurrences only once per possible reading.
+
+| Speech required to match | Developer edits | Recovered of 440 |
+|---|---:|---:|
+| Whole recording | 344 | 395 |
+| Changed words alone | 345 | 394 |
+| Changed words and one common word on each side | 343 | 395 |
+
+Selection on other speakers gave 346 edits and 394 values.
+Only one of the three speaker groups gained a value.
