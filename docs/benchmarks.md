@@ -6457,3 +6457,24 @@ Marking the disputed section gained two values and lost two.
 Even choosing the best complete reading per recording with
 the answers gave only 396. The two-recognizer comparison
 needed at least 399 to justify training a smaller model.
+
+## AgentBench W11: completing the final acoustic frame — 2026-12-21
+
+**One more opportunity to emit a label did not recover
+the last word more often.** The [comparison](../benchmarks/results/20261221-agentbench-w11-last-frame.json)
+added just enough silence to complete the last partial frame.
+This applied to 70 of 91 developer recordings and 1,532 of
+1,880 general inputs. The recording start never moved.
+
+| With language scores | Developer edits | Values / 440 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|
+| Original | 348 | 393 | 5.3643% | 6 |
+| Complete the frame | 347 | 394 | 5.3907% | 6 |
+| Same silence, discard the extra label position | 347 | 394 | 5.3896% | 6 |
+| Add a full 80 ms instead | 347 | 393 | 5.3994% | 6 |
+
+Discarding the extra label position gave identical normalized
+developer words to keeping it. Each approach got the last word
+right on 88 recordings. On natural general speech, completing
+the frame corrected four final words and lost five. Without
+language scores it introduced two new multiword deletion spans.
