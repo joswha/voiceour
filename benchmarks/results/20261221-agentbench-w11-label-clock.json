@@ -1,0 +1,739 @@
+{
+  "checked": {
+    "method": "Backward suffix sums versus the independent forward paths. Materialize the control\nlabel distribution in double precision for every real cell. No references or raw speech.\n",
+    "script": "e45de504b909bd8ab02fe426607557a1bfb5bb9017e8ed1ce55945818bc5eeca",
+    "kernel": "4d1de60c1bf77db9288c8c6b5a81dd24db4850c88977751f7635938d169696d8",
+    "binary": "e91900e11234fc3fed4fb9d0f0c707bdfdbab844b8efa24bca9562b1c48eab68",
+    "inference": "3327757c1fcaea10b004044ccc0cbca41104a491f5b2d48cd3d20bc2a7db431e",
+    "counts": {
+      "paths": 6480,
+      "windows": 1514,
+      "labels": 277793,
+      "cells": 35537161,
+      "ticks": 187371,
+      "regions": 1773
+    },
+    "maximum_absolute": [
+      7.815970093361102e-14,
+      4.618527782440651e-14,
+      1.1368683772161603e-13,
+      2.8421709430404007e-13
+    ],
+    "scores": "9a390a71a9f8992bd8569b99b05e8d0696bf9216eb77a133c77928868269533d"
+  },
+  "supply": {
+    "plan": "aa51d20f60c38ef1c1f8fb5b925a6bc29d3590ecb93443dd4268d251bed68627",
+    "proof": {
+      "counts": {
+        "paths": 41688,
+        "cases": 144,
+        "empty": 24,
+        "repeat": 72
+      },
+      "exhaustive_error": 3.2969098384683093e-07,
+      "normalization": 4.440892098500626e-16,
+      "conservation": 6.661338147750939e-16,
+      "substitution": 2.831196610486586e-07
+    },
+    "counts": {
+      "regions": 1773,
+      "crop_samples": 282459400,
+      "comparisons": 5889,
+      "available": 1514,
+      "unsupported": 1143,
+      "unavailable_original": 251,
+      "eligible": 4985,
+      "distinct": 6480,
+      "labels": 277793,
+      "rows": 91,
+      "covered": 91
+    },
+    "tokens": "5869906af6f853018d21a9f61bd1896552c1c8febeb64c6355f49ed11d9dfd33",
+    "passed": true
+  },
+  "plan": {
+    "protocol": "W11 separate acoustic teacher experiment. Is the timing of label identity informative when the\nmodel's prediction history already favors a common wording? No training or generation. Use NVIDIA\nParakeet TDT 0.6B v3 under CC BY 4.0, unchanged. Only the previous 1773 open developer windows with\n5889 complete alternatives to the four-run mean plus 15% stock, routes .3/1/1.5 and spelling. Use\nexactly the same original PCM, at least 3.84 s of context unless at an edge, 91 recordings. Force only\noriginal raw readings which round-trip via the original tokenizer; omit an unsupported challenger, keep\nthe incumbent if it cannot be scored. Require >=80% of all challenger comparisons, >=1500 regions with\nboth original and at least one challenger, all 91 recordings represented, before inference. No new audio,\nknowledge of values, labels, prompts, other conditions, independent draw, technical cohorts or training.\n\nFor each prefix h of each candidate and each real acoustic time t, compute complete joint softmax over\n8192 labels and blank, independently over durations 0..4. Let p(t,h,k) be the required next label's\nprobability, b(t,h) blank, e(t,h) the summed nonblank probability. Define Q(h,k) = sum_t p(t,h,k) /\nsum_t e(t,h). It is normalized across nonblank labels. Replace every p with e(t,h)*Q(h,k) to form a\ncounterfactual where the same prefix has the same average probability for every label and the original\nemission schedule, but the conditional label distribution is independent of acoustic time. Never change\nthe prefix state, audio, blank or duration probabilities. This is not a text-only prior: the entire\nrecording window enters Q. Exclude all padding. TDT training convention, all alignments, positive blank\nmust reach T exactly, no zero-duration blank, nonblank zero allowed. A = true log likelihood; E = same\nrecurrence with nonblank identity forced at total e (a path score, not a string probability); H = sum of\nlog Q for each emitted label; M = E+H is the marginalized-identity log likelihood since every path emits\nall target labels in order. Primary C = A-M isolates the contribution of the temporal variation in label\nidentity, not that of the encoder itself. Compare original, original reopened margin alone, A, E, H, M,\nA-E and C in this order. For each additional score take competitor minus original clipped to +/-8 nats,\nadd .25 times this difference to the reopened margin. Stay on original at zero, first maximum for ties,\napply once in the fixed nonoverlapping regions. No parameter sweep. Require more recovered values than\nA and M, plus both fixed C and three-way speaker-held (edits + 3*misses on other folds) at >=399 values,\n<=348 edits, >=54 complete, gains on at least two folds, none losing. Use standard paired 10000 draws\nby speaker, seed 95202. Two recognizers exceed the budget; even success cannot qualify or authorize a draw.\n\nRequire tiny exhaustive path and independent normalization checks including repeats and empty targets.\nFor all real candidates verify M by explicitly replacing all label scores. Compare independently by\nreverse recurrence from the saved joint cells. Maximum error .0005 nats per path score for float32\nsubstitution and .000001 nats for double algebra. Verify distributed whole untiled Transformer grids\nagainst the deduplicated projection (within .001 per cell, include padded/truncated frame accounting).\nLock all raw decisions before opening any evaluation reference. Report all controls and failures.\n",
+    "script": "f76368dbe53a3e3e48738c495333c891ffb340772c9d8d908130e642f948412f",
+    "shell": "c361d9e02fa46e49b65eea5e61928e0f63982004eeafc94d4c8a58ed67c588b3",
+    "pins": {
+      "listen/windows.jsonl": "3e2405a6961db5af2c6ac3b7ca8b2160f68dbebef3a80f32bef379dce9d79d34",
+      "listen/input.json": "9fe2eaa1b3d58af842fb2d6d40a8afdb45af0f268da2c5d414fb13795fb1c82d",
+      "duration/release.json": "1e5894690256b684555481b56a5b38840f391b5d35c8ab3115e75cb22ff6ca14",
+      "duration/timing.json": "041183badb802fb2b8b593a964eaf877d8341a31f1b1322b977985a68801cb68",
+      "tools/duration_run.py": "8108347d7db4d6f18450e963a3a6069475a35a54d670370f9634e1926075998f",
+      "tools/duration_source.py": "2264bb4817d718513b7a82d54c62865acb3701ae7566737f4bdbe5e90198fefd",
+      "tools/duration_proof.py": "2774be0a542914b957a5b3262dc321b934a0a45e276437d3cdaaec878542621b",
+      "tools/duration_flow.cpp": "ae4a7ca68a98f65b906bef5c08783c5f9549e12f311a5f445d98a6ba3a50147f",
+      "tools/duration_flow.so": "aa9b7f79a78ce56d23efb7380915c11405724ee9cc82c0558a8db635d6a4a682",
+      "focus/bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03"
+    },
+    "audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+    "original": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "arms": [
+      "original",
+      "margin",
+      "actual",
+      "emission",
+      "frequency",
+      "marginal",
+      "conditional",
+      "timed"
+    ],
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "credit": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+    "license": "CC BY 4.0"
+  },
+  "report": {
+    "choices": "996c44fd0f4371921e4654ba894f193f5042f059b5c1e354c55dd376fe9b2dbd",
+    "results": {
+      "arms": [
+        {
+          "params": "original",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "margin",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "actual",
+          "errors": 336,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            -1,
+            -2
+          ]
+        },
+        {
+          "params": "emission",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "frequency",
+          "errors": 349,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            0,
+            -3
+          ]
+        },
+        {
+          "params": "marginal",
+          "errors": 349,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            0,
+            -3
+          ]
+        },
+        {
+          "params": "conditional",
+          "errors": 336,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            -1,
+            -2
+          ]
+        },
+        {
+          "params": "timed",
+          "errors": 343,
+          "recovered": 393,
+          "fold_deltas": [
+            1,
+            -1,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        7,
+        2
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 336,
+          "percent": 3.03,
+          "recovered": 390,
+          "complete": 53,
+          "gains": 1,
+          "losses": 4,
+          "net_by_fold": [
+            0,
+            -1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            1.0
+          ],
+          "paired_errors_ci95": [
+            -23.0,
+            -1.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -2.0,
+            4.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 390,
+          "complete": 52,
+          "gains": 0,
+          "losses": 3,
+          "net_by_fold": [
+            0,
+            0,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            19.024999999999636
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 390,
+          "complete": 52,
+          "gains": 0,
+          "losses": 3,
+          "net_by_fold": [
+            0,
+            0,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            19.024999999999636
+          ],
+          "passed": false
+        },
+        {
+          "errors": 336,
+          "percent": 3.03,
+          "recovered": 390,
+          "complete": 53,
+          "gains": 1,
+          "losses": 4,
+          "net_by_fold": [
+            0,
+            -1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            1.0
+          ],
+          "paired_errors_ci95": [
+            -23.0,
+            -1.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 343,
+          "percent": 3.1,
+          "recovered": 393,
+          "complete": 55,
+          "gains": 1,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            -1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -12.0,
+            1.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 346,
+        "percent": 3.12,
+        "recovered": 390,
+        "complete": 52,
+        "gains": 0,
+        "losses": 3,
+        "net_by_fold": [
+          0,
+          -1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -10.0,
+          6.0
+        ],
+        "passed": false
+      }
+    },
+    "validation": {
+      "verification": {
+        "original": {
+          "changed": 0,
+          "rows_better": 0,
+          "rows_worse": 0
+        },
+        "margin": {
+          "changed": 2,
+          "rows_better": 0,
+          "rows_worse": 1
+        },
+        "actual": {
+          "changed": 43,
+          "rows_better": 19,
+          "rows_worse": 5
+        },
+        "emission": {
+          "changed": 8,
+          "rows_better": 2,
+          "rows_worse": 3
+        },
+        "frequency": {
+          "changed": 40,
+          "rows_better": 14,
+          "rows_worse": 9
+        },
+        "marginal": {
+          "changed": 44,
+          "rows_better": 14,
+          "rows_worse": 9
+        },
+        "conditional": {
+          "changed": 42,
+          "rows_better": 18,
+          "rows_worse": 4
+        },
+        "timed": {
+          "changed": 28,
+          "rows_better": 8,
+          "rows_worse": 4
+        },
+        "held": {
+          "changed": 22,
+          "rows_better": 8,
+          "rows_worse": 5
+        }
+      },
+      "union_only": 394,
+      "whole_recording_count_upper": 394,
+      "minimum_errors_at_upper": 322,
+      "independent_summaries": 9
+    },
+    "checks": {
+      "fixed": false,
+      "held": false,
+      "beats_actual": true,
+      "beats_marginal": true
+    },
+    "advance": false
+  },
+  "inference": {
+    "method": "Original NVIDIA joint network, deduplicated by exact label histories. Never mask a label,\nchange a prefix or carry decoder state across windows. A single forward through each original crop.\nThe saved cells suffice for a separate backwards replay with no model or timing kernel.\n",
+    "script": "a2f0d0d912d6780cbc194c4f89c5bd01fc55d1e3da4967a7572a7699d38f9d58",
+    "supply": "34b64365a91f7d518934f4be6a4439d76c3014322e0378a166221d9badc1313b",
+    "stats": {
+      "rows": 91,
+      "samples": 95354960,
+      "windows": 1514,
+      "ticks": 187371,
+      "padded_windows": 1414,
+      "omitted": 1414,
+      "unique_cells": 21836405,
+      "cells": 35537161,
+      "paths": 6480,
+      "labels": 277793,
+      "regions": 1773,
+      "alternatives": 5889,
+      "available": 4985
+    },
+    "scores": "3271b2135d79e6ba6fcdfe9d8ec3a3a40e25756c6eb393751103cf18be592b30",
+    "cells": "595736ccc1919c031fbbf090ac12682e2c27522edd15b6c6ae193f3a817e5e13",
+    "bytes": 1137292832,
+    "index": "1b37e90020ae4dc8f2ed550d0ec81fab95463df22f58ccf4041df938ef2ac55e",
+    "direct": [
+      {
+        "padded": true,
+        "cells": 3663,
+        "window": 0,
+        "maximum": 2.9682415402021434e-05
+      },
+      {
+        "padded": true,
+        "cells": 7203,
+        "window": 1,
+        "maximum": 2.691772823482097e-05
+      },
+      {
+        "padded": true,
+        "cells": 5782,
+        "window": 2,
+        "maximum": 2.152760089302319e-05
+      },
+      {
+        "padded": true,
+        "cells": 6466,
+        "window": 3,
+        "maximum": 2.5997526037713214e-05
+      },
+      {
+        "padded": true,
+        "cells": 5929,
+        "window": 4,
+        "maximum": 2.3273060939743573e-05
+      },
+      {
+        "padded": false,
+        "cells": 4551,
+        "window": 21,
+        "maximum": 3.423871663699174e-05
+      },
+      {
+        "padded": false,
+        "cells": 5875,
+        "window": 33,
+        "maximum": 2.8645890836287435e-05
+      },
+      {
+        "padded": false,
+        "cells": 4578,
+        "window": 34,
+        "maximum": 3.194455170785204e-05
+      },
+      {
+        "padded": false,
+        "cells": 4914,
+        "window": 45,
+        "maximum": 3.0428776454982653e-05
+      },
+      {
+        "padded": false,
+        "cells": 2400,
+        "window": 46,
+        "maximum": 2.1522152735542477e-05
+      },
+      {
+        "padded": true,
+        "cells": 5004,
+        "window": 68,
+        "maximum": 1.9558712004652534e-05
+      },
+      {
+        "padded": true,
+        "cells": 4046,
+        "window": 158,
+        "maximum": 2.1885421972456243e-05
+      },
+      {
+        "padded": true,
+        "cells": 4025,
+        "window": 242,
+        "maximum": 3.488367096338152e-05
+      },
+      {
+        "padded": false,
+        "cells": 6345,
+        "window": 310,
+        "maximum": 2.832690705645291e-05
+      },
+      {
+        "padded": false,
+        "cells": 3930,
+        "window": 388,
+        "maximum": 2.8940139692679168e-05
+      },
+      {
+        "padded": true,
+        "cells": 4170,
+        "window": 465,
+        "maximum": 2.0792518114376435e-05
+      },
+      {
+        "padded": true,
+        "cells": 5200,
+        "window": 541,
+        "maximum": 2.3886713421461536e-05
+      },
+      {
+        "padded": true,
+        "cells": 4250,
+        "window": 609,
+        "maximum": 2.6632145360139248e-05
+      },
+      {
+        "padded": true,
+        "cells": 7728,
+        "window": 706,
+        "maximum": 2.5300488260882048e-05
+      },
+      {
+        "padded": true,
+        "cells": 5600,
+        "window": 779,
+        "maximum": 2.558477910952206e-05
+      },
+      {
+        "padded": true,
+        "cells": 4284,
+        "window": 845,
+        "maximum": 1.8221610275759303e-05
+      },
+      {
+        "padded": true,
+        "cells": 5720,
+        "window": 916,
+        "maximum": 1.9509283490037888e-05
+      },
+      {
+        "padded": true,
+        "cells": 4560,
+        "window": 997,
+        "maximum": 1.887242029852132e-05
+      },
+      {
+        "padded": true,
+        "cells": 7191,
+        "window": 1090,
+        "maximum": 2.7843165185004182e-05
+      },
+      {
+        "padded": true,
+        "cells": 6816,
+        "window": 1161,
+        "maximum": 2.461828358235607e-05
+      },
+      {
+        "padded": true,
+        "cells": 6862,
+        "window": 1229,
+        "maximum": 2.493449014195903e-05
+      },
+      {
+        "padded": true,
+        "cells": 5054,
+        "window": 1315,
+        "maximum": 3.392566483739756e-05
+      },
+      {
+        "padded": true,
+        "cells": 5166,
+        "window": 1387,
+        "maximum": 1.9108275637336192e-05
+      },
+      {
+        "padded": true,
+        "cells": 3916,
+        "window": 1467,
+        "maximum": 2.8011103722747066e-05
+      },
+      {
+        "padded": true,
+        "cells": 5248,
+        "window": 1549,
+        "maximum": 1.966053450175309e-05
+      },
+      {
+        "padded": true,
+        "cells": 6688,
+        "window": 1631,
+        "maximum": 2.327554037151458e-05
+      },
+      {
+        "padded": true,
+        "cells": 5734,
+        "window": 1697,
+        "maximum": 2.6282637577423884e-05
+      },
+      {
+        "padded": true,
+        "cells": 3465,
+        "window": 1772,
+        "maximum": 2.3076020106316264e-05
+      }
+    ],
+    "max_substitution": 1.957310473699181e-06,
+    "peak_bytes": 3328438784
+  },
+  "choices": {
+    "method": "Decide all alternatives before using any development references. Independently replay the\nmargins and all nonoverlapping splices. Verify fixed and held outcomes with two speaker counters.\nThe union and recording-wise perfect selection are descriptive upper bounds only.\n",
+    "script": "5d733675397531cfce083e5482c470913e8e3f93186ed378b2b89631c6dbddc7",
+    "checked": "ff6792c2ae3f8483be6973034ab5246e066d463bf16f80e2f384c07f4fc1cb8d",
+    "pins": {
+      "plan": "aa51d20f60c38ef1c1f8fb5b925a6bc29d3590ecb93443dd4268d251bed68627",
+      "supply": "34b64365a91f7d518934f4be6a4439d76c3014322e0378a166221d9badc1313b",
+      "gpu": "a2f0d0d912d6780cbc194c4f89c5bd01fc55d1e3da4967a7572a7699d38f9d58",
+      "kernel": "4d1de60c1bf77db9288c8c6b5a81dd24db4850c88977751f7635938d169696d8",
+      "verifier": "e45de504b909bd8ab02fe426607557a1bfb5bb9017e8ed1ce55945818bc5eeca",
+      "base": "7760f9bf94252577f76dc12507ea4288ff32a084c2792c616cb30dfebf707ac1",
+      "rotation": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "proof": "5865b8dd831eed3318e1e7c7d479b2f8bd388b84454e9f29ee58829462b06259",
+      "scoring": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "selection": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      "paired": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca"
+    },
+    "summary": {
+      "eligible": 4985,
+      "clipped": 700,
+      "opposite": 1301,
+      "duplicate": 6,
+      "regions": 1773,
+      "available": 1514,
+      "paths": 6480,
+      "timed_not_actual": 52,
+      "timed_not_marginal": 84,
+      "abstained": 904
+    },
+    "changes": {
+      "original": 0,
+      "margin": 2,
+      "actual": 59,
+      "emission": 8,
+      "frequency": 54,
+      "marginal": 60,
+      "conditional": 56,
+      "timed": 39
+    },
+    "picks": "f35380e3d60acbd25ab2d1dee0e91da5616a29e0e6bd04542e36046fe1c65b74",
+    "examples": {
+      "eligible": 5,
+      "clipped": 1,
+      "opposite": 3,
+      "duplicate": 1,
+      "abstained": 2
+    },
+    "raw": "8e9c30a85495f8b4c5abc1bd9106f1875ee57c0cc2a822ae9fceebe9026eb780"
+  },
+  "files": {
+    "tools/when_check.py": "e45de504b909bd8ab02fe426607557a1bfb5bb9017e8ed1ce55945818bc5eeca",
+    "tools/when_gpu.py": "a2f0d0d912d6780cbc194c4f89c5bd01fc55d1e3da4967a7572a7699d38f9d58",
+    "tools/when_label.py": "f76368dbe53a3e3e48738c495333c891ffb340772c9d8d908130e642f948412f",
+    "tools/when_score.py": "5d733675397531cfce083e5482c470913e8e3f93186ed378b2b89631c6dbddc7",
+    "tools/when_reverse.cpp": "4d1de60c1bf77db9288c8c6b5a81dd24db4850c88977751f7635938d169696d8",
+    "tools/when-label.sh": "c361d9e02fa46e49b65eea5e61928e0f63982004eeafc94d4c8a58ed67c588b3",
+    "label-clock/checked.json": "ff6792c2ae3f8483be6973034ab5246e066d463bf16f80e2f384c07f4fc1cb8d",
+    "label-clock/choices.json": "996c44fd0f4371921e4654ba894f193f5042f059b5c1e354c55dd376fe9b2dbd",
+    "label-clock/decisions.jsonl": "8e9c30a85495f8b4c5abc1bd9106f1875ee57c0cc2a822ae9fceebe9026eb780",
+    "label-clock/inference.json": "3327757c1fcaea10b004044ccc0cbca41104a491f5b2d48cd3d20bc2a7db431e",
+    "label-clock/joint.bin": "595736ccc1919c031fbbf090ac12682e2c27522edd15b6c6ae193f3a817e5e13",
+    "label-clock/plan.json": "aa51d20f60c38ef1c1f8fb5b925a6bc29d3590ecb93443dd4268d251bed68627",
+    "label-clock/report.json": "eb1bdfdf0d24ceca61f44e624a1451a78f011e9416f9a8d16f6668e6cf0efce6",
+    "label-clock/reverse": "e91900e11234fc3fed4fb9d0f0c707bdfdbab844b8efa24bca9562b1c48eab68",
+    "label-clock/scores.jsonl": "3271b2135d79e6ba6fcdfe9d8ec3a3a40e25756c6eb393751103cf18be592b30",
+    "label-clock/supply.json": "34b64365a91f7d518934f4be6a4439d76c3014322e0378a166221d9badc1313b",
+    "logs/when-label-supply-v1.log": "136f69cce3cd09bfe66e901bc9126bc51b946ba347e177b3f42236577fb6b2ac",
+    "logs/when-label-run-v1.log": "c56b700b66fe480f559f9f32af18113de290b85031404f7901c2b5787bc17800"
+  },
+  "archive_sha256": "4857cbd9ba6fa089a6bded846c47251a0da20b95448c4088b4c193289482536f",
+  "scope": "Over-budget diagnostic only. Original open developer recordings and unmodified pre-existing candidate windows. No generation, other technical sets, unseen data, training, or app changes. NVIDIA Parakeet TDT 0.6B v3 under CC BY 4.0, used only to score Granite readings.",
+  "decision": "Reject the timing-specific score. Subtracting the marginal matched score preserved more values than either the actual or the marginal score by itself. It still traded one gain for one loss against the original. The speaker-held selection lost three. Even the combined coverage of the eight outputs was only 394 of 440 values."
+}

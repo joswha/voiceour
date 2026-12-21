@@ -6759,3 +6759,28 @@ every protected number and negation marker. The paired 95% interval
 for the change against the earlier vote was −0.13 to +0.04
 percentage points. The result missed the 4.90% requirement for
 training a smaller recognizer. No independent sample was drawn.
+
+## AgentBench W11: when a label fits the speech — 2026-12-21
+
+**The timing score saved five developer word edits but recovered
+no more complete values.** This [comparison](../benchmarks/results/20261221-agentbench-w11-label-clock.json)
+used [Parakeet TDT v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b)
+to score existing Granite alternatives. The control averaged
+each label’s probability over time for the same preceding tokens.
+It kept the original probabilities of blanks and durations.
+Subtracting the control score measured the effect of when
+each label was likely.
+
+| Additional score | Word edits | Values of 440 | Complete recordings of 91 |
+|---|---:|---:|---:|
+| None, original search | 348 | 393 | 54 |
+| Full transducer | 336 | 390 | 53 |
+| Time-averaged control | 349 | 390 | 52 |
+| Full score minus control | 343 | 393 | 55 |
+| Selection on other speakers | 346 | 390 | 52 |
+
+The tokenizer preserved 4,985 of 5,889 comparisons exactly.
+The timing score gained one value and lost another. Even with
+the answers, the eight outputs together covered only 394
+values. The two-recognizer method did not qualify to teach a
+smaller model.
