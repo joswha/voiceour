@@ -6178,3 +6178,17 @@ decision patterns over all 91 recordings, including ties. Even
 without an edit limit, the maximum was 396 of 440 values. The
 prespecified equal mixture recovered 395 with 340 word edits.
 Selection on other speakers recovered 395 with 344 edits.
+
+## AgentBench W11: groups of 64 language weights — 2026-12-21
+
+**Smaller groups reproduced every decision with span protection,
+but not the other language decisions.** The [comparison](../benchmarks/results/20261221-agentbench-w11-grouped-language.json)
+kept the [earlier scoring rules](#agentbench-w11-compact-scoring-of-speech-alternatives--2026-12-21).
+It stored one scale per 64 weights instead of one per row.
+Mean absolute error in 5,889 score differences fell from 0.20895
+to 0.15161 nats. The files total 991,688,935 bytes.
+
+With span protection the result stayed at 327 word edits and
+393 of 440 values. Without that protection the fixed rule added
+one word edit, as did selection on other speakers. No individual
+value was lost relative to the original floating-point scores.
