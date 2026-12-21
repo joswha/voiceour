@@ -5207,3 +5207,24 @@ That calculation allowed native, the checked beam and one checked
 rival per recording, without new deletion spans. One extra word
 error, even on the largest corpus, raises it to 5.001781%.
 This is not a recognition result. No independent draw followed.
+
+## AgentBench W11: enforcing the tokenizer’s merge order — 2026-12-21
+
+**Removing all detected tokenization conflicts recovered no new
+developer value.** Following [Vieira et al.](https://icml.cc/virtual/2025/poster/44596),
+the [decoder study](../benchmarks/results/20261221-agentbench-w11-canonical-pairs.json)
+checked whether the original tokenizer could produce adjacent
+pieces in that order. Two pieces can conflict even if they do not
+merge directly. The tokenizer can join their parts earlier.
+
+| Search | General readings with conflicts / 1,880 | Checked general macro U-WER | Developer values / 440 |
+|---|---:|---:|---:|
+| Original | 30 | 5.3964% | 393 |
+| Penalize direct conflicts | 23 | 5.3964% | 393 |
+| Penalize conflicts in merge order | 16 | 5.3939% | 393 |
+| Exclude conflicts | 0 | 5.3974% | 393 |
+
+The check covered ordinary pieces, not special tokens or raw
+byte sequences. All 10,156 raw readings agreed with independent
+word-level checks. Selection on other clusters gave 5.3964%.
+The penalty still left one new deletion span on the accent check.
