@@ -4374,3 +4374,15 @@ the 5.25% research threshold.
 Expected word edits gave 351 developer errors and the original
 393 of 440 values. Selection on other speakers recovered 392.
 Only 394 values appeared across all six decisions combined.
+
+## AgentBench W11: spoken and typed dictation prompts — 2026-12-21
+
+**Only eight prompts differed after normalization.** The
+[text review](../benchmarks/results/20261221-agentbench-w11-dual-prompts.json)
+used the original dictation track of BuilderHelm AI's
+[ZenVoice Speech Bench v1](https://huggingface.co/datasets/BuilderHelm/ZenVoice-Speech-Bench-v1/tree/d27405f1a3e2b24a5f4e6e16f67fecddbd981e21)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The publisher retained 182 of 200 prompts. The intended spoken
+and typed forms differed on 32, but only 14 word edits remained
+after normalization. The comparison required at least 15 distinct
+prompt pairs with different normalized words. No audio was acquired.
