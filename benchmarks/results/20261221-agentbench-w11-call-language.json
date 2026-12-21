@@ -1,0 +1,541 @@
+{
+  "training": {
+    "protocol": "W11 training text only. Build two independent domain 4-grams from the licensed MAEC transcripts,\nusing exactly the original Granite tokenizer and W7 Kneser-Ney smoothing, thresholds 1/2/3/3. No audio,\nposted financial data, evaluation sentences, topic hints or other acoustic-model results as supervision.\nRemove every duplicate file, then reserve companies by a one-in-five hash of the source ticker (not a\nverified company identity). Drop every non-alphabetic sentence except ordinary apostrophes, punctuation\nand hyphens; reject UNK, private-looking fields, URL syntax, digit values and lines outside 6-60 words.\nGuard the remainder against open evaluation word runs exactly as W7, and all alphabetic contiguous spoken\nor written developer values, by negative-only fingerprints. Fit on each folded line once, and discard any\nrepeated fit line from checking; withhold the same text across both sizes. Half size = first half of fit\ntickers by digest. Full and half use exactly the same vocabulary and cutoffs. Require >=500 fit and >=100\ncheck issuers, >=100000 fit lines, >=10 percent lower held mean nats per token than the routes LM at full\nsize, and <1GB deployed including the existing 929041049 bytes. The domain screen is not speech WER.\nThe resulting models remain internal, under the same CC BY-SA 4.0 attribution and license as the source.\n",
+    "script": "638c8f4af965476331f149d8a5c7f083ef0c17d6a195b1f3198df00cb99f0bb4",
+    "source": {
+      "protocol": "W11 separate public language-distribution source. MAEC, Li, Yang, Smyth and Dong (CIKM 2020),\nhttps://doi.org/10.1145/3340531.3412879 . Section 3.1 reports written consent from Seeking Alpha and\n3.6 describes the anonymized CC BY-SA 4.0 release. Use only its MAEC_Dataset text.txt files. Never read\nany named-person labels, prices, audio features or other archives into the study. No investment task or\nmodel downloads. Keep release, attribution and licence on the research host. Never execute archive code.\nCompare public text-only domain frequency with the already fixed routes 4-gram on raw native speech.\nWithhold companies by hash and report text prediction separately; require 500 fit companies, 100 held,\n100000 usable disjoint sentences, at least ten percent lower token cross entropy on held text, and a\ncombined model byte count <1 GB before acoustic tests. No held dataset masks as language-model input,\nonly W7 phrase exclusions. No gated, benchmark-test or current speaker transcripts as training data.\n",
+      "script": "8b826fdbc97a1ca46286e2d21f3ff14d0cb239a49995376cec5994a0c450a837",
+      "source": "https://github.com/Earnings-Call-Dataset/MAEC-A-Multimodal-Aligned-Earnings-Conference-Call-Dataset-for-Financial-Risk-Prediction/tree/65a109f5b1a8cb4c96e8337b749ce3db41f2c210",
+      "revision": "65a109f5b1a8cb4c96e8337b749ce3db41f2c210",
+      "tree": "fdebd752e9e42cc9a9f9ca5cb9697f3cbb771518",
+      "download": "https://codeload.github.com/Earnings-Call-Dataset/MAEC-A-Multimodal-Aligned-Earnings-Conference-Call-Dataset-for-Financial-Risk-Prediction/tar.gz/65a109f5b1a8cb4c96e8337b749ce3db41f2c210",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notices": {
+        "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+        "README.md": "abcc6ec24c024adc6a3a9eeeaf43943f579aa84a9ac658d2a5ea5275d14ceef4"
+      },
+      "attribution": "Jiazheng Li, Linyi Yang, Barry Smyth and Ruihai Dong. MAEC: A Multimodal Aligned Earnings Conference Call Dataset for Financial Risk Prediction, CIKM 2020. Source transcripts: Seeking Alpha. Reuse subject to CC BY-SA 4.0.",
+      "article": "https://researchrepository.ucd.ie/rest/bitstreams/46470/retrieve",
+      "files": 3443,
+      "bytes": 43792905,
+      "index": "74d4f99b9b2deb4dbb7f4926f1fc978735be05c885ef8feb0d66dba5e9ba45a1"
+    },
+    "files": {
+      "call-text/source.json": "3a6279a419353fc797b7af51508c25c76785a4cdcab7d9a5e3da0cd58836f258",
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+      "call-control/benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae"
+    },
+    "trainer": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "tokenizers": "0.23.3",
+    "eligible": {
+      "half": {
+        "tickers": 482,
+        "admitted_tickers": 480,
+        "files": 1415,
+        "count": 92135,
+        "rejected": {
+          "form": 68986,
+          "value": 2817,
+          "word_run": 162,
+          "repeated": 1290
+        },
+        "lines_sha256": "c9871cde02c372b62287ee93a1ac774d2c10a6c6fd7925672a4a383d0f1a1d1d",
+        "group_sha256": "50eaaf892a6efcc3d687a8cf3493c8eca3991d8f78058804e1aeb4873819c1d3"
+      },
+      "more": {
+        "tickers": 482,
+        "admitted_tickers": 482,
+        "files": 1314,
+        "count": 84942,
+        "rejected": {
+          "form": 62290,
+          "repeated": 1016,
+          "value": 2604,
+          "word_run": 162
+        },
+        "lines_sha256": "6204c67abbb02e48f805533f9ddb20bd514e633976105944b198fa6388c4edf9",
+        "group_sha256": "f91e753f750e8b16a6193056e6f88c1f1082687cf69aa7ae4b4f6447a6188f61"
+      },
+      "held": {
+        "tickers": 245,
+        "admitted_tickers": 245,
+        "files": 695,
+        "count": 42028,
+        "rejected": {
+          "value": 1265,
+          "form": 33781,
+          "repeated": 689,
+          "word_run": 91
+        },
+        "lines_sha256": "0752b26a3224343fa831c4c99f82048cfcb4e04ef1390a50cd7cc240ed32d5ce",
+        "group_sha256": "b5d97f34a7e78a090c1bb6784f71be4a600c07b593bf35543654c68c251b0269"
+      }
+    },
+    "counts": {
+      "repeated_files": 19,
+      "lines": 394258
+    },
+    "models": {
+      "half": {
+        "lines": 92135,
+        "meta": {
+          "order": 4,
+          "vocab": 16384,
+          "bos": 4,
+          "eos": 3,
+          "cutoffs": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "ngrams": [
+            16384,
+            130779,
+            134778,
+            100679
+          ],
+          "tokens": 2657432
+        },
+        "sha256": "848b825e95701609e0c79b85f7560977023e43162cc276944da8f6499948ba25",
+        "bytes": 4754628,
+        "total_bytes": 933795677
+      },
+      "full": {
+        "lines": 177077,
+        "meta": {
+          "order": 4,
+          "vocab": 16384,
+          "bos": 4,
+          "eos": 3,
+          "cutoffs": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "ngrams": [
+            16384,
+            197351,
+            244158,
+            201891
+          ],
+          "tokens": 5099474
+        },
+        "sha256": "37de8abfe0be34056c66372d3266a0bf3beb837b84b4cabbc3527ab012ab5156",
+        "bytes": 8027652,
+        "total_bytes": 937068701
+      }
+    },
+    "held": {
+      "routes": {
+        "sequences": 42028,
+        "tokens": 1162985,
+        "nats": 4.837477480929771
+      },
+      "half": {
+        "sequences": 42028,
+        "tokens": 1162985,
+        "nats": 3.716383094360817
+      },
+      "full": {
+        "sequences": 42028,
+        "tokens": 1162985,
+        "nats": 3.5923207856360544
+      }
+    },
+    "relative_reduction": 0.2573979310916391,
+    "eligible_for_audio": true
+  },
+  "speech": {
+    "arms": {
+      "native": {
+        "macro": 5.553774429245823,
+        "by_source": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.19911041673344218,
+        "hazards": 0,
+        "finance_edits_delta": 16,
+        "other_edits_delta": 42,
+        "paired95": [
+          0.06,
+          0.32
+        ],
+        "better": 54,
+        "worse": 93,
+        "passed": false
+      },
+      "base": {
+        "macro": 5.35466401251238,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": 0.0,
+        "hazards": 6,
+        "finance_edits_delta": 0,
+        "other_edits_delta": 0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "half": {
+        "macro": 5.363766725170196,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.54449027695934,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.412249705535924,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.850650692005784,
+          "voxpopuli": 5.8612171569728275
+        },
+        "delta": 0.009102712657816746,
+        "hazards": 6,
+        "finance_edits_delta": -3,
+        "other_edits_delta": 7,
+        "paired95": [
+          -0.05,
+          0.06
+        ],
+        "better": 13,
+        "worse": 17,
+        "passed": false
+      },
+      "latent": {
+        "macro": 5.36167150212257,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.54449027695934,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.412249705535924,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": 0.0070074896101900395,
+        "hazards": 6,
+        "finance_edits_delta": -5,
+        "other_edits_delta": 8,
+        "paired95": [
+          -0.06,
+          0.07
+        ],
+        "better": 13,
+        "worse": 15,
+        "passed": false
+      },
+      "token": {
+        "macro": 5.350051491367553,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.279936136242682,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.7473662466432556,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": -0.0046125211448259686,
+        "hazards": 6,
+        "finance_edits_delta": -1,
+        "other_edits_delta": 0,
+        "paired95": [
+          -0.03,
+          0.03
+        ],
+        "better": 9,
+        "worse": 8,
+        "passed": false
+      },
+      "replace": {
+        "macro": 5.530351169664744,
+        "by_source": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.662345315262227,
+          "fleurs": 4.4429708222811675,
+          "gigaspeech": 10.55359246171967,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.951044239838311
+        },
+        "delta": 0.175687157152364,
+        "hazards": 4,
+        "finance_edits_delta": -2,
+        "other_edits_delta": 52,
+        "paired95": [
+          0.08,
+          0.28
+        ],
+        "better": 47,
+        "worse": 85,
+        "passed": false
+      },
+      "guard-base": {
+        "macro": 5.396409311031255,
+        "by_source": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.0,
+        "hazards": 0,
+        "finance_edits_delta": 0,
+        "other_edits_delta": 0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "guard-half": {
+        "macro": 5.418457209272603,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": 0.022047898241346592,
+        "hazards": 0,
+        "finance_edits_delta": 1,
+        "other_edits_delta": 4,
+        "paired95": [
+          -0.01,
+          0.06
+        ],
+        "better": 4,
+        "worse": 9,
+        "passed": false
+      },
+      "guard-latent": {
+        "macro": 5.419635737288946,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.02322642625768898,
+        "hazards": 0,
+        "finance_edits_delta": 0,
+        "other_edits_delta": 5,
+        "paired95": [
+          -0.01,
+          0.06
+        ],
+        "better": 5,
+        "worse": 10,
+        "passed": false
+      },
+      "guard-token": {
+        "macro": 5.392033874073809,
+        "by_source": {
+          "ami": 6.63924794359577,
+          "common-voice": 6.546035125066525,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.8612171569728275
+        },
+        "delta": -0.004375436957446325,
+        "hazards": 0,
+        "finance_edits_delta": 0,
+        "other_edits_delta": -2,
+        "paired95": [
+          -0.03,
+          0.02
+        ],
+        "better": 7,
+        "worse": 5,
+        "passed": false
+      },
+      "guard-replace": {
+        "macro": 5.52006496986645,
+        "by_source": {
+          "ami": 6.756756756756757,
+          "common-voice": 7.131452900478978,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.376657824933687,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8854306412664341,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 5.8612171569728275
+        },
+        "delta": 0.12365565883519282,
+        "hazards": 0,
+        "finance_edits_delta": 2,
+        "other_edits_delta": 28,
+        "paired95": [
+          0.05,
+          0.21
+        ],
+        "better": 28,
+        "worse": 54,
+        "passed": false
+      }
+    },
+    "picked": [
+      "guard-token",
+      "guard-token",
+      "guard-token"
+    ],
+    "held": {
+      "macro": 5.392033874073809,
+      "by_source": {
+        "ami": 6.63924794359577,
+        "common-voice": 6.546035125066525,
+        "earnings22": 8.809664113140837,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.294464075382804,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": -0.004375436957446325,
+      "hazards": 0,
+      "finance_edits_delta": 0,
+      "other_edits_delta": -2,
+      "paired95": [
+        -0.03,
+        0.02
+      ],
+      "better": 7,
+      "worse": 5,
+      "passed": false
+    },
+    "posterior": {
+      "ami": {
+        "base_above_half": 127,
+        "chosen_above_half": 130,
+        "mean_on_chosen": 0.6614636026449419
+      },
+      "common-voice": {
+        "base_above_half": 18,
+        "chosen_above_half": 18,
+        "mean_on_chosen": 0.09147496365715022
+      },
+      "earnings22": {
+        "base_above_half": 124,
+        "chosen_above_half": 125,
+        "mean_on_chosen": 0.6310484249040766
+      },
+      "fleurs": {
+        "base_above_half": 1,
+        "chosen_above_half": 1,
+        "mean_on_chosen": 0.0052870264607618065
+      },
+      "gigaspeech": {
+        "base_above_half": 41,
+        "chosen_above_half": 48,
+        "mean_on_chosen": 0.24591026623281573
+      },
+      "jargon-tts": {
+        "base_above_half": 10,
+        "chosen_above_half": 10,
+        "mean_on_chosen": 0.10551108353696426
+      },
+      "ls-clean": {
+        "base_above_half": 11,
+        "chosen_above_half": 13,
+        "mean_on_chosen": 0.0766276290214275
+      },
+      "ls-other": {
+        "base_above_half": 14,
+        "chosen_above_half": 14,
+        "mean_on_chosen": 0.06890280869376318
+      },
+      "spgispeech": {
+        "base_above_half": 168,
+        "chosen_above_half": 170,
+        "mean_on_chosen": 0.8530148778840485
+      },
+      "voxpopuli": {
+        "base_above_half": 35,
+        "chosen_above_half": 36,
+        "mean_on_chosen": 0.18554087692259827
+      }
+    },
+    "passed": false,
+    "protocol": "W11 separate complete-utterance mixture. On the native Granite Q8 retained top 24, use the\nexisting beam 16, -12 nats extension floor and 0.2/0/1 routes fusion. Give every possible utterance a\n5 percent prior probability of using the new compact call model. At each prefix marginalize this one\nlatent variable exactly: .95 times the product of general token probabilities plus .05 times the product\nof specialized token probabilities. Use the difference between log mixtures on extending, including end.\nNo clipping, decay or hand-selected trigger; the same prior applies to every utterance. Compare estimating\nit independently at each token with a static .05 contribution, replacing routes entirely, and the same\nsequence mixture using only half the fit tickers. Never condition on recording provenance. Only complete\nCTC paths can be emitted. Also apply the fixed W11 lexical count veto to every proposal. Keep every\nnatural source and technical synthesis control in order, never include the latter in the natural score.\nRequire >=.10 pp improvement over matched language control for primary (full sequence with lexical guard)\nand held cluster selection, no additional deletion spans vs native, and non-increasing error on the other\nseven sources in aggregate as well as both earnings corpora in aggregate. Report effects within the two\nfinancial sources separately; these labels never reach decoding. Same conditions apart from the .10 margin\nat half size. No held-out qualification, adaptation to evaluation recordings or product performance claim.\n",
+    "script": "a43fe1a745a4db47f32827c20fc266dc754bc1fdf2eef93dfbb311c570426f68",
+    "fit": "4ba6b2a379bcf301ef4cfb438e66a0db3f9cf9085a19b6a1e9a53320deced18e",
+    "guard": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+    "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+    "predictions": "c1e4d427b2da00f2cf58dd4105e747714951bae46081b6054be0dfaf90b637bb",
+    "proof": {
+      "history_cases": 4095,
+      "extreme_ratios": 15,
+      "max_error": 7.105427357601002e-15
+    }
+  },
+  "scope": "Text-only MAEC frequency models; no audio or identity labels from the release. Counts group files by ticker, not verified company or speaker. The two speech source groups are reporting strata only. No test audio, benchmark values or speaker information entered training. The guard used only exclusions. No new draw or confirmation.",
+  "decision": "Reject. Held text cross entropy fell 25.74%, but the full utterance mixture saved five errors on the two financial speech sets and added eight elsewhere. With the lexical check, the primary rule did not improve either group. Cluster-held choices improved the matched checked baseline by only 0.0044 points, not 0.10. No change to production."
+}

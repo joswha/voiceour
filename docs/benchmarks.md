@@ -4258,3 +4258,24 @@ The fixed rule gained one developer value and lost one. Selection on
 other speakers recovered 392 of 440 values. General macro U-WER with
 language scores increased from 5.3547% to 5.3759%. Six new multiword
 deletion spans remained.
+
+## AgentBench W11: a language model for earnings calls — 2026-12-21
+
+**Better text prediction did not transfer to general speech.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-call-language.json)
+used only the anonymized [MAEC transcripts](https://github.com/Earnings-Call-Dataset/MAEC-A-Multimodal-Aligned-Earnings-Conference-Call-Dataset-for-Financial-Risk-Prediction).
+The [authors](https://doi.org/10.1145/3340531.3412879) report permission
+to release them under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+After duplicate and overlap exclusions, 177,077 sentences supplied
+the new model. On 42,028 sentences from 245 other ticker groups,
+token cross entropy fell 25.74%. Ticker groups do not verify identity.
+
+Giving the new model a 5% prior for each complete utterance saved
+five word edits on Earnings22 and SPGISpeech but added eight elsewhere.
+Its probability exceeded half on 130 AMI and 125 Earnings22 readings.
+No corpus label informed recognition.
+
+With the acoustic word-count check, all three held groups selected
+the fixed per-token mixture instead. General macro U-WER fell from
+5.3964% to 5.3920% without new multiword deletion spans. The gain
+missed the required 0.10 percentage points.
