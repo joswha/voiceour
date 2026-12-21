@@ -1,0 +1,231 @@
+{
+  "archive": {
+    "protocol": "W11 licence and supply audit only. University of Hamburg, The Spoken Wikipedia Corpora v2, CC BY-SA\n4.0, DOI 10.25592/uhhfdm.1875. Timo Baumann, Arne Köhn, Felix Hennig, The Spoken Wikipedia Corpus\nCollection, doi:10.1007/s10579-017-9410-y. Arne Köhn, Florian Stegen, Timo Baumann, Mining the Spoken\nWikipedia for Speech Data and Beyond, LREC 2016. Original Wikipedia authors and volunteer readers as\ncredited in each source. Read English annotations only to decide whether to acquire recordings. The\nalignment is automatic, not a verbatim transcript. Store upstream metadata and English annotation bytes\nunchanged. No article text or identities enter the repository. No archive extraction to member names.\n",
+    "script": "b5443dc45f05f1e0873ca3c9410fc339759baf4078607ec02cb5acd478b95061",
+    "source": "https://www.fdr.uni-hamburg.de/record/1875/files/swc-2.0.zip?download=1",
+    "zip_bytes": 37550398487,
+    "directory": "86919e4c8498b3ed53f608daa3e50ac1bf3322389b9b96c5fe60d47f23282edf",
+    "publisher_md5_whole_not_measured": "b6e8567e39cc0b44bc03b05e576fee69",
+    "metadata": {
+      "source.json": {
+        "source": "https://www.fdr.uni-hamburg.de/api/records/1875",
+        "sha256": "573837c196a634ca4256339f938d7954718c6107e3f08a6c1b7a8c8e17300d92"
+      },
+      "record.html": {
+        "source": "https://www.fdr.uni-hamburg.de/record/1875",
+        "sha256": "ce26b44a61a53effdf09a9dd0095dc7574eccfed2c525ccd28261013829e528c"
+      },
+      "citation.html": {
+        "source": "https://nats.gitlab.io/swc/",
+        "sha256": "7de222648e5f9826ed6ef4b6d9422d68f296f616c53db4f09e00167ee37bb6f5"
+      },
+      "swc.rnc": {
+        "source": "https://nats.gitlab.io/swc/swc.rnc",
+        "sha256": "e9ac0554f67b4b2f8731874c19a59c91512d9def66b9cf36af713d59da6ad7e6"
+      }
+    },
+    "range": [
+      23779233352,
+      23843872212
+    ],
+    "english": {
+      "name": "SWC_English_no_audio.tar.xz",
+      "bytes": 64628916,
+      "compressed": 64638776,
+      "crc": "0x7566017f",
+      "sha256": "f1e8442fc9f7d430009dbe3e01de7e9e24db8df80e4362f875c2df8a1616a134"
+    },
+    "recordings_fetched": 0,
+    "member_types": 6,
+    "members": [
+      [
+        "info.json",
+        1339
+      ],
+      [
+        "audiometa.txt",
+        1334
+      ],
+      [
+        "wiki.html",
+        1323
+      ],
+      [
+        "wiki.txt",
+        1323
+      ],
+      [
+        "wiki.xml",
+        1323
+      ],
+      [
+        "aligned.swc",
+        1314
+      ]
+    ],
+    "sizes": [
+      [
+        "aligned.swc",
+        438958352
+      ],
+      [
+        "wiki.html",
+        115911774
+      ],
+      [
+        "wiki.xml",
+        45136936
+      ],
+      [
+        "wiki.txt",
+        35447210
+      ],
+      [
+        "audiometa.txt",
+        1317156
+      ],
+      [
+        "info.json",
+        1273511
+      ]
+    ]
+  },
+  "sentences": {
+    "protocol": "W11 data supply triage. No audio download or training. Inventory all English alignments of Spoken\nWikipedia v2, including missing reader credit, licensing assertions and multipart readings. Only sentences\nwith a single credited recording and reader, containing 5–40 alphabetic words mapping to the same single\nnormalized tokens, each with a positive time interval and no more than one second between consecutive\nwords qualify for the strict screen. Require 2–20 seconds and 1–4.5 words/s. Exclude ignored text,\nheadings and extra introductions. Count equal case-insensitive hits in two frozen nonordinary software\nvocabularies; a homograph here does not establish a correct technical sense. Require 500 distinct strong\ncatalogue forms and 1000 distinct article-term occurrences before acquiring speech for a technical trial.\nA separate general-data branch would require >=10,000 strict sentences across >=100 credited readers.\nNeither threshold is authority to train. Never export raw article text, reader names or identifiers.\n",
+    "script": "ce6e079cb08f38dd13a1b67a0a4cecdeec4bbdedecd6bb7422f2da5c605f3ce8",
+    "source": "f1e8442fc9f7d430009dbe3e01de7e9e24db8df80e4362f875c2df8a1616a134",
+    "vocab": "afcfe57b3598aaffb08e87f7c9873c5106567a9d20dd3461c43f19e2aabff1c9",
+    "licenses": {
+      "CC-BY-SA": 1314
+    },
+    "language": {
+      "en": 1314
+    },
+    "credit_combinations": {
+      "(True, True)": 1132,
+      "(False, True)": 119,
+      "(True, False)": 47,
+      "(False, False)": 16
+    },
+    "summary": {
+      "articles": 1314,
+      "sentences": 176259,
+      "tokens": 35140,
+      "milliseconds": 14239730,
+      "articles_with_sentences": 656
+    },
+    "word_timings": {
+      "('end', 'pronunciation', 'start')": 6092,
+      "('pronunciation',)": 10659
+    },
+    "ordinary_patterns": {
+      "(True, True, False)": 11498,
+      "(False, False, False)": 2538,
+      "(True, False, False)": 295,
+      "(True, True, True)": 2184,
+      "(False, False, True)": 114,
+      "(True, False, True)": 27,
+      "(False, True, False)": 94,
+      "(False, True, True)": 1
+    },
+    "elements": {
+      "d": 1314,
+      "extra": 1314,
+      "s": 394235,
+      "t": 5697942,
+      "n": 5445709,
+      "p": 60616,
+      "ph": 3409087,
+      "ignored": 74198,
+      "section": 15690,
+      "sectiontitle": 15690,
+      "sectioncontent": 15690
+    },
+    "strict_sentences_by_license": {
+      "CC-BY-SA": {
+        "eligible_sentences": 2983
+      }
+    },
+    "screen": {
+      "not_alpha": 24606,
+      "untimed": 108059,
+      "time_range": 3058,
+      "accepted": 2983,
+      "length": 995,
+      "pace": 195,
+      "different": 215,
+      "uncredited_or_split": 36148
+    },
+    "reader_keys": 278,
+    "unique_phrases": 2979,
+    "articles": {
+      "documented": {
+        "catalogue": 3512,
+        "articles_with_hits": 242,
+        "article_term_pairs": 425,
+        "sentences_with_hits": 442,
+        "readers": 118,
+        "all_article_word_hits": 37086,
+        "all_distinct": 831,
+        "strict_word_hits": 517,
+        "strict_distinct": 152
+      },
+      "w1": {
+        "catalogue": 26883,
+        "articles_with_hits": 261,
+        "article_term_pairs": 479,
+        "sentences_with_hits": 492,
+        "readers": 126,
+        "all_article_word_hits": 44350,
+        "all_distinct": 1733,
+        "strict_word_hits": 582,
+        "strict_distinct": 202
+      }
+    },
+    "technical_sufficient": false,
+    "general_sufficient": false
+  },
+  "units": {
+    "protocol": "Independent W11 data question: does the alignment-only release cover technical and structured units\neven though it lacks sufficiently many fully timed sentences? Do NOT promote fragments to full sentences.\nRequire a single credited recording, an aligned anchor plus the two words immediately before and after,\nwithout overlaps or gaps longer than 500 ms. Anchor types: W11 verified nonordinary technical word in\nthe documented catalogue with a matching spoken form; exact spelling of an acronym one letter per timed\nnormalization; or a contiguous decimal digit string spoken digit by digit, not a calendar date or quantity.\nEach anchor has at least 60 ms and at most 1800 ms per normalization. No word requires sentence-wide timing.\nCount as supply only. Before an acoustic word experiment require >=500 distinct documented spellings, >=1000\narticle-term pairs, and >=200 spellings supported by three credited reader keys apiece, or for structured\nspeech >=1500 spelled letters and 1500 spoken digits with every symbol represented in >=20 different\noccurrences of its class. No test corpus selection, no recognition and no rights or accuracy inference.\n",
+    "script": "44ba2430601ddcf5f00d756a704f8e38510693faa6933f5aa6deb73c53045faa",
+    "source": "f1e8442fc9f7d430009dbe3e01de7e9e24db8df80e4362f875c2df8a1616a134",
+    "vocabulary": "afcfe57b3598aaffb08e87f7c9873c5106567a9d20dd3461c43f19e2aabff1c9",
+    "article_count": 1132,
+    "occurrences": {
+      "word_raw": 28858,
+      "word_aligned": 6248,
+      "letters_raw": 7573,
+      "letters_aligned": 731
+    },
+    "by_kind": {
+      "digits": {
+        "symbols": 0,
+        "distinct": 0,
+        "min_occurrences": 0
+      },
+      "letters": {
+        "symbols": 1843,
+        "distinct": 26,
+        "min_occurrences": 1
+      }
+    },
+    "readers": {
+      "word": 328,
+      "letters": 140
+    },
+    "distinct_words": 408,
+    "article_term_pairs": 3731,
+    "words_three_readers": 194,
+    "word_screen": false,
+    "structured_screen": false
+  },
+  "scope": "No English recording obtained or decoded. Retained unchanged licence and attribution materials, XML schema and original English no-audio annotations on the research host. The last 65,536 ZIP bytes locate the English annotations; verified range, compressed and uncompressed lengths, CRC-32 of the uncompressed member and its own SHA-256. No claim that the complete 37.55 GB ZIP was measured. Statistics are metadata, not human verification. No language training or change to the qualification inventory.",
+  "vocabulary": "The existing 26,883 W1 alphabetic nonordinary catalogue forms and their 3,512-word intersection with the W11 training prior inventory. A matching string may be an unrelated homograph. A reader key uses only a normalized source credit, not a verified speaker identity. Timing and pattern examples in the sentence audit use the first six documents only. Eligibility, licenses, and coverage use all 1,314 alignments. The isolated-unit audit also requires 60–1800 ms per neighboring normalization, and immediate two-token context on both sides.",
+  "links": [
+    "https://doi.org/10.25592/uhhfdm.1875",
+    "https://nats.gitlab.io/swc/",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://doi.org/10.1007/s10579-017-9410-y"
+  ],
+  "decision": "Do not acquire audio for either proposed training use. Only 2,979 distinct complete sentences qualified. The isolated-context count found 408 documented spellings, of which 194 had support from at least three reader keys. No qualifying digit string was explicitly normalized one digit at a time. This is not a claim that the recordings lack spoken digits."
+}

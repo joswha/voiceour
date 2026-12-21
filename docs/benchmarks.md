@@ -3654,3 +3654,26 @@ from 5.5373% to 5.5363%. With the final language model it moved from
 All speaker groups selected the original developer reading, with 348
 word errors and 393 of 440 values. This result does not justify a
 [recognizer change](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: spoken encyclopedia supply — 2026-12-21
+
+**The English annotations did not support the proposed training sets.**
+The [source audit](../benchmarks/results/20261221-agentbench-w11-encyclopedia.json)
+used only the English annotations from the University of Hamburg's
+[Spoken Wikipedia Corpora 2.0](https://doi.org/10.25592/uhhfdm.1875)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+No recordings were downloaded or decoded.
+
+Of 176,259 sentences in 1,314 articles, 2,983 passed the timing, word,
+length and reader checks. They contained 152 distinct matches to the
+technical catalogue. With timing required only on a word and its four
+neighbours, 408 spellings matched. Only 194 had at least three reader
+credits. Matches do not establish technical meaning.
+
+The annotations marked 1,843 separately timed letters in eligible
+acronyms but no eligible digit strings read one digit at a time.
+These are limits of the selection rule, not claims about the audio.
+Source: Köhn, Stegen and Baumann, *Mining the Spoken Wikipedia for
+Speech Data and Beyond*, LREC 2016.
+[Corpus and schema](https://nats.gitlab.io/swc/) ·
+[Alignment method](https://doi.org/10.1007/s10579-017-9410-y).
