@@ -976,6 +976,25 @@ have no speaker or meeting in common with the 1,768 pairs in six check
 meetings. Those six meetings form one connected group. Do not mix in old
 AMI replay: some of the check speakers occur there.
 
+To reproduce the [power-order comparison](#agentbench-w11-when-each-frequency-band-is-strongest--2026-12-21),
+start with the timing audit and use new output paths. The plan
+contains only the two audio identities, paths, lengths and rounded
+delay for each check pair. The recognizer does not load annotations.
+
+```sh
+ab band_order plan "$OUTPUT" "$SIGNALS"
+fit_env bench/agentbench/band_order.py predict "$SIGNALS" "$READINGS" --device mps
+ab band_order score "$READINGS" "$REPORT"
+```
+
+For the recorded CUDA run, use `--device cuda` and
+`torchaudio==2.11.0` with `torch==2.11.0` in `fit_env`.
+Keep the readings local. The command prints feature hashes
+for both microphones, the level control and the three ordering
+conditions. The earlier suppression comparison is separate.
+Only the check pairs enter this replay. The headset supplies
+information unavailable to a single-microphone recognizer.
+
 ### W11: two public dictation checks
 
 These are **evaluation only**, one speaker per source. Never feed their
