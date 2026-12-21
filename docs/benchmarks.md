@@ -1283,6 +1283,22 @@ the last word. Do not add probabilities across gaps. Inserting a
 copy before or after a word gives the same sequence. The
 calculation cannot add words to a reading.
 
+### W11: acoustic scores for local changes
+
+`ctc_splice.splice_scores(logp, base, edits)` compares complete
+token sequences, not isolated words. Supply finite log scores
+with one row per frame and blank in column 0. Keep the original
+scores if unused columns are omitted. Each edit is a separate
+`(start, stop, replacement)` on the collapsed nonblank `base`.
+Use the same half-open offsets as Python slices.
+
+The first result is the log probability of the original sequence.
+Each following result sums all alignments for one changed sequence
+in log space. An impossible sequence gives `-inf`. For example,
+removing a token between identical labels requires a blank between
+them. The calculation does not choose a reading or change the
+[recognizer](asr.md#model-contract-and-vendor-rules).
+
 ### W11: can the recognizer spell a reading?
 
 `ctc_surface.surface_path(ids, logp, pieces, target, floor)` checks
