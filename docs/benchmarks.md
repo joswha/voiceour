@@ -6544,3 +6544,18 @@ All three changes recovered the same extra developer value.
 On natural speech the proposed change saved 26 word edits
 and added 22. Three of the original six deletion spans
 disappeared, but three others appeared.
+
+## AgentBench W11: device instructions under noise — 2026-12-21
+
+**The [HANNA release](https://zenodo.org/records/7933500)
+does not list enough separately labelled requests.** The
+[inventory](../benchmarks/results/20261221-agentbench-w11-device-supply.json)
+checked the ten speaker archives through their file listings.
+They list ten original files and 2,000 versions with
+[added noise](https://zenodo.org/api/records/7933500/files/audio_data_generator.py/content).
+They do not list transcripts or individual command boundaries.
+
+The comparison required 16 separately labelled requests from
+each of at least eight speakers. Versions of one recording
+with different background sounds cannot supply independent
+requests. No audio or archive was downloaded.

@@ -1,0 +1,96 @@
+{
+  "scope": {
+    "question": "Can this release supply independently recorded English device instructions with labels for comparison under a matched stationary noise background? Record-level metadata and two previews already show one baseline and generated variants; this is a source inventory, not blind evidence.",
+    "requirement": "At least 16 original, separately delimited and labelled requests from each of 8 or more different recorded speaker groups (128 total). No splitting by guessed pauses, transcribing from a recognizer, inferring the text from intent or using the noise counter as a new recording. Count an original per unique source baseline only. Require a transcript or original publisher label key per request. At least two noise types paired to a baseline. No demographic data. Never request archives or waveforms. Metadata only.",
+    "catalog": "https://zenodo.org/api/records/7933500",
+    "previews": "https://zenodo.org/records/7933500/preview/speaker_{}.zip?include_deleted=0",
+    "generator": "https://zenodo.org/api/records/7933500/files/audio_data_generator.py/content",
+    "paper": "https://doi.org/10.1016/j.engappai.2023.106745",
+    "record": "https://doi.org/10.5281/zenodo.7933500",
+    "permission": "CC BY 4.0, English, public metadata only."
+  },
+  "identifier": "10.5281/zenodo.7933500",
+  "record_revision": 2,
+  "title": "HANNA Voice Commands Dataset",
+  "licence": "cc-by-4.0",
+  "file_inventory": {
+    "speaker_3.zip": {
+      "size": 1226417476,
+      "publisher_checksum": "md5:c5a861232b92922f34c40640c43ec359"
+    },
+    "noise.zip": {
+      "size": 1584314087,
+      "publisher_checksum": "md5:b84356a910a2a8792cc2e752b1f65bdb"
+    },
+    "speaker_7.zip": {
+      "size": 957778419,
+      "publisher_checksum": "md5:65a8a0bf29d727c3d8c8fbe1f491fa4a"
+    },
+    "speaker_10.zip": {
+      "size": 1006194740,
+      "publisher_checksum": "md5:c1f67cae711d6f6a6bbef426cd60ee31"
+    },
+    "speaker_9.zip": {
+      "size": 1118626733,
+      "publisher_checksum": "md5:1a46b3a3664c5d47b11520d018268208"
+    },
+    "speaker_2.zip": {
+      "size": 1484120200,
+      "publisher_checksum": "md5:ab43107d547e2a292f78c4067b0184f8"
+    },
+    "audio_data_generator.py": {
+      "size": 2522,
+      "publisher_checksum": "md5:3611d817641bcd4e80e9e2168e2078f0"
+    },
+    "speaker_1.zip": {
+      "size": 1243544553,
+      "publisher_checksum": "md5:43a2bcb935381d8b392f50f5f7f4d179"
+    },
+    "speaker_5.zip": {
+      "size": 1252683276,
+      "publisher_checksum": "md5:cdf43b3dab0e1dc55f5392003e8791dc"
+    },
+    "speaker_8.zip": {
+      "size": 941104873,
+      "publisher_checksum": "md5:eed1dc9523e7ac49a6cc8a6d55a7a433"
+    },
+    "speaker_6.zip": {
+      "size": 1418278376,
+      "publisher_checksum": "md5:b8bb46951a4e08715698d6065c1c9048"
+    },
+    "speaker_4.zip": {
+      "size": 1105298713,
+      "publisher_checksum": "md5:45279408929295398ce5301b4b03cd88"
+    }
+  },
+  "credit": "HANNA Voice Commands Dataset, Leo Ogrizek and Carolina Fortuna. Inventory of publicly listed archive entries only. https://creativecommons.org/licenses/by/4.0/",
+  "scope_sha256": "6a4ba4f2e126252718c73c261347c168369e8834903271781f2334dbfaba4fab",
+  "listing_sha256": "6748feae5865b2e979f2f0e3154f680e84abda5e0d6f7f63c1ac4ee7c9ac04ac",
+  "evidence": {
+    "source_record": "https://zenodo.org/records/7933500",
+    "example_speaker_preview": "https://zenodo.org/records/7933500/preview/speaker_1.zip?include_deleted=0",
+    "noise_preview": "https://zenodo.org/records/7933500/preview/noise.zip?include_deleted=0",
+    "method": "Read the file listings in all ten publisher ZIP previews. Match every member under the speaker folder against baseline/speaker_I_baseline.wav or TYPE/speaker_I_TYPE_J.wav, with I=1..10, J=0..49 and TYPE=factory,office,talking,traffic. Check against an independent count by folder. The audio generator reads a baseline and a noise sample, mixes a random segment of the noise with the recording and writes the type and counter in its filename. It was inspected as text, never executed. No recordings or ZIPs requested. The filenames do not state a transcript, prompt boundary, or the number of commands inside a recording. Checksums and archive sizes describe the publisher inventory, not local copies of the archives.",
+    "speaker_archives": 10,
+    "speaker_archive_bytes": 11754047359,
+    "listed_speaker_wavs": 2010,
+    "listed_baselines": 10,
+    "listed_noise_variants": 2000,
+    "per_noise_type": {
+      "factory": 500,
+      "office": 500,
+      "talking": 500,
+      "traffic": 500
+    },
+    "background_tracks": 4,
+    "listed_transcript_files": 0,
+    "listed_individually_labelled_baselines": 0,
+    "maximum_baseline_files_per_group": 1,
+    "minimum_individually_labelled_requests_per_group": 16,
+    "minimum_groups": 8,
+    "requested_wavs": 0,
+    "requested_archives": 0,
+    "admitted_recordings": 0
+  },
+  "decision": "Reject the proposed independent instruction comparison on this release. Even counting every baseline file as one labelled request could supply only ten originals, versus 128 required. The noise variants do not establish independently recorded commands. This is not a bound on words or commands spoken inside a baseline. No training or evaluation exposure. The existing recording exclusion inventory is unaffected."
+}
