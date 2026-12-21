@@ -1,0 +1,120 @@
+{
+  "menu": {
+    "protocol": "W11 separate reachability test for a purely within-recording spelling memory. Never consult another\nrequest, outside dictionary or evaluation labels to construct the allowed menu. Start with the unmodified\nfour-run + .15 contrast decoder and all 5889 frozen changes at the earlier 1773 disjoint cuts. In the exact\nminimal changed span of ASCII alphanumeric word tokens (strip common prefix, then suffix), require the new\nstring, joined and lowercased, to contain at least three characters and to occur as a contiguous complete\nrun of one or more words wholly inside the unchanged prefix OR suffix of this original reading. Thus a\ncompound and its spaced form may agree. No substring of a longer donor word qualifies. No pure deletions.\nCompare directed left-only and right-only versions. The optimistic multichange bound may reuse the same\noriginal witness even if another change affects that witness; actual outputs still come only from the\nold acoustic alternatives. Verify a separate direct substring/boundary test. No lexical filtering by known\ntechnical entity, type, speaker or measured term. No account of accuracy on recorded speech from an oracle.\n\nEnumerate all products where there are <=8192 per recording, including the original. Above that bound\ncredit all entities on that row and zero errors, report such relaxations, and never approve on them. Sum\nthe best attainable value count at <=352 word edits using both budget and count dynamic programs. Also\nmeasure the strictly smaller one-change menu. Require possible >=399/440 at this budget with increases\navailable on at least two of three speaker groups in the unrestricted both-directions product to justify\nan actual reuse rule. If eligible, score each independently supported region by its existing margin plus\nlog((count_new+.5)/(count_old+.5)), where counts are in those same unaltered strings, choose positives\nonly, and test fixed both and held selection over original and the three directions. Require >=397 values\nat <=352 edits and two positive speaker folds none negative fixed and held. If insufficient, stop before\nestimation. No waveforms, new training, independent trial, evaluated technical cohorts or promotion.\n",
+    "script": "171743b3b5b6e77cabb86d20c5323a68b16bcfd45015c1eb62b87029460c1292",
+    "proposals": {
+      "dense.jsonl": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "dense.json": "c185faf871337abef9f814b2dd8068456438673b2621c51279236088a976bbf5"
+    },
+    "tokens": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "proof": {
+      "donor_counts": 38227,
+      "splices": 9
+    },
+    "counts": {
+      "all_changes": 5889,
+      "left": 285,
+      "right": 280,
+      "both": 400,
+      "rows": 91,
+      "cuts": 1773,
+      "with_candidates": 301,
+      "affected": 81
+    },
+    "output": "0ea05c06522c7ac4a658417968a658d552271afb95d075899cc55c17716eaddf"
+  },
+  "bound": {
+    "method": "W11 measurement of the frozen copy_capacity proposals. Split work by unique acoustic choices, not\nwhole recordings; one request has thousands of combinations. Share each normalized reference across jobs,\nshare each decision across all four measures and use the exact original budget and relaxation. No guide or\nreference-selected transcript is saved. The original serial measurement timed out without a result.\n",
+    "script": "2848236bbe480a4d5f0b325caa03155d94bd069f2f812432ff0410c9440f99ea",
+    "solver": "4f44a7cc698c87d405d6c1b8fd68999d02448e054de7bcf0bf51147648e595fd",
+    "menus": "a55a2ce187d7a43442c3640f890cfe0781df63a660af6a05e9b9f24047a36fbc",
+    "reference": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "controls": {
+      "edits": 348,
+      "recovered": 393
+    },
+    "work": {
+      "left": {
+        "rows": 91,
+        "products": 5785,
+        "max_product": 1728
+      },
+      "right": {
+        "rows": 91,
+        "products": 7863,
+        "max_product": 4608
+      },
+      "both": {
+        "rows": 91,
+        "products": 93300,
+        "max_product": 73728,
+        "relaxed": 1
+      },
+      "one": {
+        "rows": 91,
+        "products": 491,
+        "max_product": 19
+      }
+    },
+    "limits": {
+      "left": {
+        "min_edits": 332,
+        "best_unlimited": 393,
+        "best_under_budget": 393,
+        "min_edits_for_target": null
+      },
+      "right": {
+        "min_edits": 321,
+        "best_unlimited": 394,
+        "best_under_budget": 394,
+        "min_edits_for_target": null
+      },
+      "both": {
+        "min_edits": 306,
+        "best_unlimited": 395,
+        "best_under_budget": 395,
+        "min_edits_for_target": null
+      },
+      "one": {
+        "min_edits": 323,
+        "best_unlimited": 394,
+        "best_under_budget": 394,
+        "min_edits_for_target": null
+      }
+    },
+    "per_fold_opportunity": {
+      "left": [
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        1,
+        0
+      ],
+      "both": [
+        1,
+        1,
+        0
+      ],
+      "one": [
+        0,
+        1,
+        0
+      ]
+    },
+    "eligible": false,
+    "shards": {
+      "jobs": 568,
+      "products": 24300,
+      "distinct_in_job": 24292,
+      "parity": 568
+    },
+    "pool_seconds": 6.980003042001044,
+    "seconds": 7.070582582993666
+  },
+  "scope": "Reference-aware upper bound only, using the existing developer acoustic choices and an unchanged donor elsewhere in the original recording. Donors consist of whole ASCII alphanumeric word runs, ignoring case and their intervening delimiters. This excludes pure deletions and does not limit another search, a shorter substring, or a phonetic rather than literal memory. No transcript or supporting word selected by the reference was retained.",
+  "verification": "The serial measurement exceeded its 50-second deadline without writing results. The fixed, reference-free membership index was preserved. A ten-worker measurement shared duplicate candidates and split products across jobs of at most 48. Each worker used the unchanged leaderboard normalizer and compound alignment, with 568 direct word_errors comparisons. The largest two-way menu of 73,728 combinations was credited all values at zero errors rather than enumerated, as specified before reference measurement.",
+  "decision": "Reject fitting the requested-memory selector in this experiment. Even the optimistic bound reaches at most 395 developer values with no error limit. Left-only reuse could reach 393, right-only 394, and the one-change bound is 394. None supplies 397 values, let alone the 399 set for this feasibility check. No transfer or promotion."
+}

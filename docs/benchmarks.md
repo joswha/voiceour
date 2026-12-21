@@ -5863,3 +5863,19 @@ one word edit on the 91 developer recordings. Both the original
 and early checks recovered 393 of 440 values. Applying a
 provisional penalty even on prefixes that could become known
 words did not raise this count.
+
+## AgentBench W11: reusing words from the same request — 2026-12-21
+
+**Literal repetition cannot supply 397 developer values on the
+current alternatives.** The [bound](../benchmarks/results/20261221-agentbench-w11-copy-capacity.json)
+allowed a new spelling only if the original reading contained
+it elsewhere as one or more complete words. It ignored spaces
+and case and required at least three letters or digits.
+
+Of 5,889 alternatives, 400 qualified. With the answers available,
+earlier words alone could support at most 393 of 440 values.
+Later words alone could support 394. Using both directions and
+combining changes could support at most 395, even without a
+word-error limit. That bound credited every value on the one
+recording with too many combinations to enumerate. No selector
+was trained.
