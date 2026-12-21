@@ -1,0 +1,166 @@
+{
+  "publisher": {
+    "title": "The Grid Audio-Visual Speech Corpus",
+    "authors": [
+      "Cooke, Martin",
+      "Barker, Jon",
+      "Cunningham, Stuart",
+      "Shao, Xu"
+    ],
+    "doi": "10.5281/zenodo.3625687",
+    "original_site": "https://spandh.dcs.shef.ac.uk/gridcorpus/",
+    "citation": "https://doi.org/10.1121/1.2229005",
+    "version": "1.0",
+    "revision": 5,
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "support": "Collection of this dataset was supported by a grant from the University of Sheffield Research Fund.",
+    "publisher_files": {
+      "alignments.zip": [
+        20091485,
+        "df892a5adea6595339b331cc065501f9"
+      ],
+      "audio_25k.zip": [
+        2607605854,
+        "4b3ac37b1a258f55d1eebe657de491a9"
+      ]
+    },
+    "sha256": "161bcf2548797e6cf0116541e8c76fdb34e014a1dd4d33d2909cb12e588232ee",
+    "script": "5e126e586bf99199d22ec3019dfa9fbf084ef03d8a66858c4cf79fd88c513475",
+    "protocol": "W11 measurement of real timed one-word contrast supply. Only the original unpartitioned clean GRID release\nby Cooke, Barker, Cunningham and Shao, DOI 10.5281/zenodo.3625687. Zenodo version 1.0, CC BY 4.0. The Sheffield\nsite describes research use: limit to internal ASR research. Never obtain a video, demographic or facial data,\nCHiME or any other derivative challenge file. Do not infer identity or demographics. No audio in this audit.\nUse the publisher alignment text as prompt and approximate times, not proof of actual words or exact cuts.\n\nExclude the four conventional LipNet unseen talker numbers 1, 2, 20, 22. Split the other recording groups and\nthe four fixed non-value carrier words by independent hash orders, every fourth held. Only matched cells are\neligible. Require alignment-to-filename agreement, six words with one isolated letter then one digit, all four\ncarrier words, nonoverlapping times, and no W7 word-run or developer-value exclusion. Repeated waveform\nidentities need separate checks before training. Form disjoint pairs, same source and same carrier, where only\none of the two symbol identities differs. Greedy deterministic matching, prefer less common digit-change\nedges when a recording could be used for either task, then hash order. Require >=800 fit and >=64 check pairs,\nincluding >=180 fit and >=16 check digit pairs, >=16 fit and >=4 check sources, 22 letter types and all 10\ndigit types on each side. Each label is a class, never a vocabulary hint. Stop before audio if supply fails.\n",
+    "layout": {
+      "structure": {
+        "(3, True)": 34000
+      },
+      "lines": {
+        "8": 31299,
+        "9": 2490,
+        "10": 193,
+        "11": 17,
+        "12": 1
+      },
+      "fields": {
+        "3": 274931
+      },
+      "ends": [
+        [
+          74500,
+          34000
+        ]
+      ],
+      "other": {
+        "": 35,
+        ".DS_Store": 1,
+        ".align": 34000
+      },
+      "distinct_words": 53,
+      "words_sha": "6bb84c9c59d2f7a65c63e42a5c2e9ccc7f375af2274410dcc926548912221ba7"
+    }
+  },
+  "screen": {
+    "protocol": "W11 measurement of real timed one-word contrast supply. Only the original unpartitioned clean GRID release\nby Cooke, Barker, Cunningham and Shao, DOI 10.5281/zenodo.3625687. Zenodo version 1.0, CC BY 4.0. The Sheffield\nsite describes research use: limit to internal ASR research. Never obtain a video, demographic or facial data,\nCHiME or any other derivative challenge file. Do not infer identity or demographics. No audio in this audit.\nUse the publisher alignment text as prompt and approximate times, not proof of actual words or exact cuts.\n\nExclude the four conventional LipNet unseen talker numbers 1, 2, 20, 22. Split the other recording groups and\nthe four fixed non-value carrier words by independent hash orders, every fourth held. Only matched cells are\neligible. Require alignment-to-filename agreement, six words with one isolated letter then one digit, all four\ncarrier words, nonoverlapping times, and no W7 word-run or developer-value exclusion. Repeated waveform\nidentities need separate checks before training. Form disjoint pairs, same source and same carrier, where only\none of the two symbol identities differs. Greedy deterministic matching, prefer less common digit-change\nedges when a recording could be used for either task, then hash order. Require >=800 fit and >=64 check pairs,\nincluding >=180 fit and >=16 check digit pairs, >=16 fit and >=4 check sources, 22 letter types and all 10\ndigit types on each side. Each label is a class, never a vocabulary hint. Stop before audio if supply fails.\n",
+    "release": "c55f80d91f3de89474d4dc8b6f4912e84b48393193515503e570bf454f6d295f",
+    "script": "efef52a5536d0d3d1da1aa8406849a991b98540432227a29b72a68433f973c74",
+    "masks": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "prior": "70c7350797097e256abdac23d65a2071fe8d3cc204dce02f74fc4082d4b215b9",
+    "source": 34000,
+    "excluded": {
+      "reserved": 4000,
+      "protected_value": 7975,
+      "crossed": 11509
+    },
+    "comparisons": 8500,
+    "possible_edges": {},
+    "supply": {
+      "fit": {
+        "eligible": 9399,
+        "pairs": 0,
+        "sources": 0,
+        "carriers": 0,
+        "prompts": 0,
+        "letter_pairs": 0,
+        "digit_pairs": 0,
+        "letters": 0,
+        "digits": 0,
+        "bigrams": 0,
+        "order": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "letter_histogram": [],
+        "digit_histogram": []
+      },
+      "check": {
+        "eligible": 1117,
+        "pairs": 0,
+        "sources": 0,
+        "carriers": 0,
+        "prompts": 0,
+        "letter_pairs": 0,
+        "digit_pairs": 0,
+        "letters": 0,
+        "digits": 0,
+        "bigrams": 0,
+        "order": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "letter_histogram": [],
+        "digit_histogram": []
+      }
+    },
+    "checks": {
+      "fit": {
+        "pairs": false,
+        "digit_pairs": false,
+        "sources": false,
+        "letters": false,
+        "digits": false
+      },
+      "check": {
+        "pairs": false,
+        "digit_pairs": false,
+        "sources": false,
+        "letters": false,
+        "digits": false
+      }
+    },
+    "passed": false
+  },
+  "independent": {
+    "script": "6c758aa774eab835eb547d54148893a87cdd20fa29c8374675930a1e17b839ab",
+    "screen": "4b5ed16f98c42c49ad9f8a9f45581925f1e8c28d2acb65d30a687087b6342728",
+    "before": {
+      "pairs": 43920,
+      "edits": {
+        "both": 43920
+      },
+      "unique_source_carriers": 7680,
+      "sources": 30,
+      "letters": 25,
+      "digits": 10,
+      "rows": 30000
+    },
+    "removed": 7975,
+    "fit": {
+      "pairs": 7608,
+      "edits": {
+        "both": 7608
+      },
+      "unique_source_carriers": 4152,
+      "sources": 22,
+      "letters": 24,
+      "digits": 6,
+      "rows": 9399
+    },
+    "check": {
+      "pairs": 892,
+      "edits": {
+        "both": 892
+      },
+      "unique_source_carriers": 501,
+      "sources": 8,
+      "letters": 24,
+      "digits": 6,
+      "rows": 1117
+    }
+  },
+  "scope": "Annotations only, CC BY 4.0 original GRID, Cooke et al. No video, audio, derivative challenge or demographic data. Exclude the four conventional LipNet unseen source groups (https://arxiv.org/abs/1611.01599). Carrier means the four command words outside the letter and digit. Before counts omit only those reserved groups. The independent computation uses the filename encodings instead of the six alignment labels.",
+  "decision": "Reject acquisition. Every available same-group, same-carrier pair changes both symbol words, even before the extra split and exclusions. No one-word contrasts for either role; do not weaken the requirement."
+}

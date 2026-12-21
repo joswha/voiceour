@@ -4728,3 +4728,20 @@ the original or had no competing reading. All 1,880 rows remained.
 
 Both ending rules passed checks against 5,273,702 enumerated paths.
 The comparison needs two recognizers and cannot qualify for deployment.
+
+## AgentBench W11: one-word contrasts in GRID — 2026-12-21
+
+**No same-speaker pair changed just the letter or just the digit.**
+The [annotation audit](../benchmarks/results/20261221-agentbench-w11-grid-supply.json)
+used only the word alignments in [Cooke et al.’s GRID release](https://doi.org/10.5281/zenodo.3625687)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+It set aside the four [LipNet](https://arxiv.org/abs/1611.01599)
+unseen groups. Among the remaining 30,000 commands, 43,920 pairs
+shared a source group and all four surrounding words. Both symbol
+words differed in every pair.
+
+After separating groups and surrounding phrases and excluding
+protected values, 8,500 such pairs remained. The timed labels and
+an independent count from filenames agreed. Neither the 800 required
+training pairs nor the 64 check pairs were available. No audio or
+video was acquired.
