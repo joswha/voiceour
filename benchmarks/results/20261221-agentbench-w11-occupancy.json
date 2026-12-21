@@ -1,0 +1,902 @@
+{
+  "preparation": {
+    "protocol": "W11 separate conditional-frame preference study. Reuse the complete fixed two-frame local rankings,\nlexical guard and trained source partitions. Fit on exactly the 4607/9481 training recordings where at least\none of the frozen checked top 16 or native matches the normalized provider text. Include all equivalent\npositives without choosing a spelling. Use every held menu on the 3103 session-separated training checks and\nall 1880 open controls regardless of correctness or activity. Do not select, filter, label or condition any\nopen recording using evaluation text. Not another expected edit tree, teacher vote or weight update.\n\nFor each choice and unchanged path integrate every alignment and compute d log Pr(choice) / d frame log\nweight minus its counterpart for native. Use only its positive and negative parts and their frame support.\nRetain contributions larger than 1e-8, bound discarded mass, and project against the tied original classifier\nrows only in the subsequent run. No arbitrary word substitutions. Independently validate the conditional\nmarginals and likelihood gradient with enumerated paths, then check every admitted raw sequence mass against\nthe previous spelling sum. Reproduce the order and acoustic, language and combined score margins of the frozen\ntraining and evaluation menus before any fitting. Evidence must not include source labels or text at inference.\n",
+    "script": "4107197703f0708c32f6e49ac915c357dec5520d327fe23bf96371d662fa76ad",
+    "kernel": "0e232f09d30a8791c941f351e2ad601f4b8788dd35291dc8b005b8c8597f8414",
+    "basis": "2274a9400e27d28a34e2679204ca64bea5fd0aca0049a7e42fc0069f9ea9105b",
+    "proof": {
+      "paths": 21844,
+      "cases": 3358,
+      "max_error": 3.552713678800501e-15,
+      "directions": 259,
+      "max_derivative_error": 1.275607619533048e-09
+    },
+    "parts": {
+      "fit": {
+        "matrix": "b19e4a5bbb92ad40994395cca51ff69160cac53e022649383c9c2f160960fdf6",
+        "lattices": "13251a3a44e52d36b78e669569a96dd549f8f7a98ed9fe43cafcebda3b04f3a3",
+        "examples": 4607,
+        "alternatives": 54160,
+        "frames": 440228,
+        "terms": 955675,
+        "max_margin_diff": 0.0,
+        "max_occupancy_error": 6.572520305780927e-14,
+        "max_discarded": 2.0556564717111314e-07,
+        "output": "c9301be8e78291c0255ce60c421134ddd73a1de071dd0167be70c70add8704f4"
+      },
+      "check": {
+        "matrix": "872d0b2f61d86e854fd0c7f86cba6c9ad1c3f48adc709a33bc027135a11eaa22",
+        "lattices": "ca3976ff12367315b2cec4aeba7669dc10d6b0e3ea02520f069750a588d9f972",
+        "examples": 3103,
+        "alternatives": 40588,
+        "frames": 348595,
+        "terms": 814998,
+        "max_margin_diff": 0.0,
+        "max_occupancy_error": 5.062616992290714e-14,
+        "max_discarded": 2.1993082377491646e-07,
+        "output": "43694bd70cb5fd60267752a5e8eac224a1d3c6fac067a069ed636bb19b3b33ee"
+      },
+      "general": {
+        "matrix": "1b7df8cd10c0635a082676e39d17321ce0ef3639473e1b0c28ea2514300f60f1",
+        "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+        "examples": 1880,
+        "alternatives": 20471,
+        "frames": 158862,
+        "terms": 317142,
+        "max_margin_diff": 0.0,
+        "max_occupancy_error": 6.039613253960852e-14,
+        "max_discarded": 3.7398574281866104e-07,
+        "output": "c7d441889bfb87c62c6d2a23b31c20eff77877df853cabe84ce0cceccc3938bd"
+      }
+    }
+  },
+  "pooling": {
+    "method": "W11 separate conditional occupancy pooling on the existing local menu, prior to model fitting. At each\nframe and original raw label, take the difference between occupancy under all alignments of the alternative\nand all alignments of native. Normalize its positive and negative parts separately and average the corresponding\noriginal Granite output rows. Average their acoustic support over the inputs to blocks four and eight and the\nfull final states, using absolute difference as frame weight. No change to a Granite weight, lexical signal,\nallowed candidate, pronunciation or scoring reference. Only cached output statistics at inference. The open\ncontrols have no labels in this pipeline. Use only training-side speakers absent from the check split.\n",
+    "script": "940d9aadc9687ad79c686a1cedb1fd224085faf9e6fed28a06c7f710c69a6a71",
+    "admission": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+    "split": "b50499f706c3ff64aa67ab5c6b086f57ff9d5f4723f0deae1d1ac0048c6b022f",
+    "occupancy": "ec9b914cc20a336d669314e6d8f63510a0c62eda0420f4b9062beb7adf7d4c18",
+    "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "torch": "2.11.0+cu130",
+    "sets": {
+      "fit": {
+        "count": 4607,
+        "frames": 440228,
+        "choices": 54160,
+        "cases": 150,
+        "max_relative_discrepancy": 1.8835661580469213e-07,
+        "sha256": "42c3c080a7d7943a601ccef8f33af3983574c0232e673e9eeef7b7cc152512bc",
+        "size": 554598528
+      },
+      "check": {
+        "count": 3103,
+        "frames": 348595,
+        "choices": 40588,
+        "cases": 150,
+        "max_relative_discrepancy": 2.3718993168542725e-07,
+        "sha256": "6dde9e39f825fecc9029d71aeb64a046d775da64328cc2b96096af549aada3d2",
+        "size": 415621248
+      },
+      "general": {
+        "count": 1880,
+        "frames": 158862,
+        "choices": 20471,
+        "cases": 150,
+        "max_relative_discrepancy": 1.8026242578637375e-07,
+        "sha256": "38d6b11c7a3edbef6aee63d5aa88bb592c8dca8cea0b406c15300da08e54dbae",
+        "size": 209623168
+      }
+    }
+  },
+  "training": {
+    "protocol": "W11 separate conditional-likelihood criterion, not regression of expected edits. Keep the unmodified\nchecked local score as offset. Condition on the presence of a fully correct alternative in each TRAINING\nmenu, not on model success. Increase summed probability of every exact normalized spelling jointly. At\ninference never use this condition: decide on every row including no-alternative, unsupported and difficult\nutterances. Features: positive and negative conditional occupancies projected into the original classifier\nrows, plus their change-weighted mean actual audio states before blocks 4 and 8 and at the final output.\nSame shared 64D projection for either label pool. Its difference is modulated by one plus tanh of the\nhidden projection. A learned linear score bounded to four nats by tanh is odd in the proposed-vs-original\nlabel swap; keep native on ties. Matched token-only control uses no acoustic state, only the change in\noutput row evidence and its original Granite score. Charge both conditions for the same parameters.\n\nUse the first 1024 and all 4607 exact-coverage fit menus in their original hashed order. AdamW .0007 peak,\n.08 warmup, decay .01, norm clip 1, 32 whole menus per step, 6 epochs, seed 20261221. Check padded CUDA\nagainst independent per-utterance CPU autograd on each first three steps. Require primary aligned large fit\nto beat both fixed checked local and token-only on the full 3103-session-separated training check, improve\nover fixed checked local on >=3 of 4 sources, add no new deletion hazards there and have no overall loss at\nsmall size. Require <=5.25 raw general macro U-WER and no additional deletion spans fixed and cluster-held,\nwith the earlier checked beam available. Never train on an evaluation output. No technical tuning, sealed\nopening, new data, per-utterance context or suggestion, generated words or timing/qualification claim.\n",
+    "script": "e8a81e69daaacc3cefd46eeddb2ff9f47ff347cee7ed0847b4ef2134af38f901",
+    "features": "698b28538934171f4e5e76f0cdeaae9397cf108c3a7f54d07e2b8873f40bf2a4",
+    "fits": {
+      "label-1024": {
+        "examples": 1024,
+        "choices": 12163,
+        "positive_greedy": 826,
+        "mode": "label",
+        "seed": 20261221,
+        "schedule": "f819aeb8bc9ae5ef34eafadd4898763e497659379f2dfefb631020ae3db1975f",
+        "agreement": [
+          {
+            "cpu": 0.9692772626876831,
+            "cuda": 0.9692772626876831,
+            "cosine": 0.9999999999999418
+          },
+          {
+            "cpu": 0.9078574180603027,
+            "cuda": 0.9078574180603027,
+            "cosine": 0.9999999999999034
+          },
+          {
+            "cpu": 0.3680618405342102,
+            "cuda": 0.3680618405342102,
+            "cosine": 0.9999999999999203
+          }
+        ],
+        "epochs": [
+          {
+            "step": 32,
+            "loss": 0.6746117472648621
+          },
+          {
+            "step": 64,
+            "loss": 0.6417514085769653
+          },
+          {
+            "step": 96,
+            "loss": 0.6187578439712524
+          },
+          {
+            "step": 128,
+            "loss": 0.5951222777366638
+          },
+          {
+            "step": 160,
+            "loss": 0.5808518528938293
+          },
+          {
+            "step": 192,
+            "loss": 0.5682030320167542
+          }
+        ],
+        "bytes": 1049400,
+        "params": 262272,
+        "sha256": "282184e8439bbfa38a131df3cbfcb7a634c827772f2e25d47151fcaefea3771f"
+      },
+      "aligned-1024": {
+        "examples": 1024,
+        "choices": 12163,
+        "positive_greedy": 826,
+        "mode": "aligned",
+        "seed": 20261221,
+        "schedule": "f819aeb8bc9ae5ef34eafadd4898763e497659379f2dfefb631020ae3db1975f",
+        "agreement": [
+          {
+            "cpu": 0.9692772626876831,
+            "cuda": 0.9692772626876831,
+            "cosine": 0.9999999999999163
+          },
+          {
+            "cpu": 0.9078742861747742,
+            "cuda": 0.907874345779419,
+            "cosine": 0.9999999999998755
+          },
+          {
+            "cpu": 0.3680649399757385,
+            "cuda": 0.3680649399757385,
+            "cosine": 0.9999999999998579
+          }
+        ],
+        "epochs": [
+          {
+            "step": 32,
+            "loss": 0.6732276082038879
+          },
+          {
+            "step": 64,
+            "loss": 0.626105785369873
+          },
+          {
+            "step": 96,
+            "loss": 0.5609511733055115
+          },
+          {
+            "step": 128,
+            "loss": 0.4707329273223877
+          },
+          {
+            "step": 160,
+            "loss": 0.4019007980823517
+          },
+          {
+            "step": 192,
+            "loss": 0.3586626648902893
+          }
+        ],
+        "bytes": 1049400,
+        "params": 262272,
+        "sha256": "54da6f13df494b294e6ba058d61cfc97ee15c43a0d1eea177a80a7cf96dde935"
+      },
+      "label-4607": {
+        "examples": 4607,
+        "choices": 54160,
+        "positive_greedy": 3746,
+        "mode": "label",
+        "seed": 20261221,
+        "schedule": "eddb4bc9665442b559b063eab4cab6143bae50ae72a360e90008e1dc04915480",
+        "agreement": [
+          {
+            "cpu": 1.3089302778244019,
+            "cuda": 1.3089302778244019,
+            "cosine": 0.9999999999999178
+          },
+          {
+            "cpu": 0.44888415932655334,
+            "cuda": 0.44888418912887573,
+            "cosine": 0.9999999999999102
+          },
+          {
+            "cpu": 0.4080392122268677,
+            "cuda": 0.4080392122268677,
+            "cosine": 0.9999999999997543
+          }
+        ],
+        "epochs": [
+          {
+            "step": 144,
+            "loss": 0.6337391427108204
+          },
+          {
+            "step": 288,
+            "loss": 0.61126622870089
+          },
+          {
+            "step": 432,
+            "loss": 0.5980960952762101
+          },
+          {
+            "step": 576,
+            "loss": 0.5906569868203277
+          },
+          {
+            "step": 720,
+            "loss": 0.5819863115910571
+          },
+          {
+            "step": 864,
+            "loss": 0.5748647396285543
+          }
+        ],
+        "bytes": 1049400,
+        "params": 262272,
+        "sha256": "3c140841bcb90f7174d80f86b7d8d7df519d8740ffc685b659cf9f7847bacdec"
+      },
+      "aligned-4607": {
+        "examples": 4607,
+        "choices": 54160,
+        "positive_greedy": 3746,
+        "mode": "aligned",
+        "seed": 20261221,
+        "schedule": "eddb4bc9665442b559b063eab4cab6143bae50ae72a360e90008e1dc04915480",
+        "agreement": [
+          {
+            "cpu": 1.3089302778244019,
+            "cuda": 1.3089302778244019,
+            "cosine": 0.9999999999999225
+          },
+          {
+            "cpu": 0.4488826394081116,
+            "cuda": 0.4488827586174011,
+            "cosine": 0.9999999999998734
+          },
+          {
+            "cpu": 0.4080398678779602,
+            "cuda": 0.4080398380756378,
+            "cosine": 0.9999999999997735
+          }
+        ],
+        "epochs": [
+          {
+            "step": 144,
+            "loss": 0.6256157833866942
+          },
+          {
+            "step": 288,
+            "loss": 0.5830346801572336
+          },
+          {
+            "step": 432,
+            "loss": 0.5472028172142934
+          },
+          {
+            "step": 576,
+            "loss": 0.5029656170297916
+          },
+          {
+            "step": 720,
+            "loss": 0.4532445001322715
+          },
+          {
+            "step": 864,
+            "loss": 0.40751389275151945
+          }
+        ],
+        "bytes": 1049400,
+        "params": 262272,
+        "sha256": "d621ae994600d2b61ff3705cf1a94b7fa036618a6ad3f8caaf2672f3f75c33c1"
+      }
+    },
+    "torch": "2.11.0+cu130",
+    "scoring": {
+      "check": {
+        "output": "c98f6c4a332f3101f84fade9b6b805ededda41f737a2eb932ba11089ee1deed7",
+        "anti_symmetry_error": 0.0,
+        "counts": {
+          "label-1024": {
+            "changed": 1137,
+            "different": 1216,
+            "largest": 3.302194833755493
+          },
+          "aligned-1024": {
+            "changed": 1122,
+            "different": 1246,
+            "largest": 3.955120086669922
+          },
+          "label-4607": {
+            "changed": 1122,
+            "different": 1218,
+            "largest": 3.464055061340332
+          },
+          "aligned-4607": {
+            "changed": 1201,
+            "different": 1318,
+            "largest": 3.9970948696136475
+          }
+        }
+      },
+      "general": {
+        "output": "b978490b28e0b48a62cdd3126156bcfd8f1a40ec78b637817287c006f758c037",
+        "anti_symmetry_error": 0.0,
+        "counts": {
+          "label-1024": {
+            "changed": 552,
+            "different": 523,
+            "largest": 2.9439685344696045
+          },
+          "aligned-1024": {
+            "changed": 555,
+            "different": 521,
+            "largest": 3.811870574951172
+          },
+          "label-4607": {
+            "changed": 522,
+            "different": 538,
+            "largest": 3.4639246463775635
+          },
+          "aligned-4607": {
+            "changed": 570,
+            "different": 602,
+            "largest": 3.9962847232818604
+          }
+        }
+      }
+    }
+  },
+  "inference": {
+    "protocol": "Rebuild each decision independently in float32 from ordered changes over native posteriors. Evaluate\nall 3103 held training examples, including those with no reference match. Evaluate all open general rows and\ncompare to the fixed best checked local score and the checked beam. No secret or technical evaluation.",
+    "script": "28df4442d1a7992f036358c4edcb4e9232facb257505c0d9e23ea1c1682d409b",
+    "fit": "b3248105d24049f857f785ccb23267a96a15eb57d98fc357dee9ca681ee8d2a0",
+    "check": {
+      "native": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4511,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 1460
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 183,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 312
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 509,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 514
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3050,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 60
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 769,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "spans": 0,
+          "perfect": 574
+        }
+      },
+      "original": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4521,
+          "changed": 1267,
+          "improved": 81,
+          "worse": 97,
+          "spans": 1,
+          "perfect": 1449
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 182,
+          "changed": 183,
+          "improved": 12,
+          "worse": 11,
+          "spans": 0,
+          "perfect": 312
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 507,
+          "changed": 317,
+          "improved": 30,
+          "worse": 30,
+          "spans": 0,
+          "perfect": 506
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3063,
+          "changed": 461,
+          "improved": 22,
+          "worse": 37,
+          "spans": 1,
+          "perfect": 60
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 769,
+          "changed": 306,
+          "improved": 17,
+          "worse": 19,
+          "spans": 0,
+          "perfect": 571
+        }
+      },
+      "label-1024": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4583,
+          "changed": 1137,
+          "improved": 131,
+          "worse": 206,
+          "spans": 2,
+          "perfect": 1443
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 176,
+          "changed": 135,
+          "improved": 26,
+          "worse": 19,
+          "spans": 0,
+          "perfect": 316
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 525,
+          "changed": 260,
+          "improved": 42,
+          "worse": 58,
+          "spans": 0,
+          "perfect": 504
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3092,
+          "changed": 457,
+          "improved": 36,
+          "worse": 79,
+          "spans": 2,
+          "perfect": 57
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 790,
+          "changed": 285,
+          "improved": 27,
+          "worse": 50,
+          "spans": 0,
+          "perfect": 566
+        }
+      },
+      "aligned-1024": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4555,
+          "changed": 1122,
+          "improved": 132,
+          "worse": 182,
+          "spans": 2,
+          "perfect": 1433
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 187,
+          "changed": 149,
+          "improved": 22,
+          "worse": 26,
+          "spans": 0,
+          "perfect": 312
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 535,
+          "changed": 274,
+          "improved": 41,
+          "worse": 65,
+          "spans": 0,
+          "perfect": 496
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3050,
+          "changed": 439,
+          "improved": 47,
+          "worse": 54,
+          "spans": 2,
+          "perfect": 60
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 783,
+          "changed": 260,
+          "improved": 22,
+          "worse": 37,
+          "spans": 0,
+          "perfect": 565
+        }
+      },
+      "label-4607": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4583,
+          "changed": 1122,
+          "improved": 151,
+          "worse": 229,
+          "spans": 1,
+          "perfect": 1438
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 187,
+          "changed": 141,
+          "improved": 24,
+          "worse": 28,
+          "spans": 0,
+          "perfect": 314
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 531,
+          "changed": 257,
+          "improved": 43,
+          "worse": 65,
+          "spans": 0,
+          "perfect": 499
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3084,
+          "changed": 433,
+          "improved": 39,
+          "worse": 77,
+          "spans": 1,
+          "perfect": 59
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 781,
+          "changed": 291,
+          "improved": 45,
+          "worse": 59,
+          "spans": 0,
+          "perfect": 566
+        }
+      },
+      "aligned-4607": {
+        "all": {
+          "rows": 3103,
+          "words": 76149,
+          "edits": 4520,
+          "changed": 1201,
+          "improved": 174,
+          "worse": 190,
+          "spans": 1,
+          "perfect": 1443
+        },
+        "ami-ihm": {
+          "rows": 447,
+          "words": 6828,
+          "edits": 186,
+          "changed": 170,
+          "improved": 26,
+          "worse": 29,
+          "spans": 0,
+          "perfect": 311
+        },
+        "ami-sdm": {
+          "rows": 842,
+          "words": 11612,
+          "edits": 524,
+          "changed": 285,
+          "improved": 45,
+          "worse": 59,
+          "spans": 0,
+          "perfect": 504
+        },
+        "peoples": {
+          "rows": 838,
+          "words": 34110,
+          "edits": 3019,
+          "changed": 493,
+          "improved": 78,
+          "worse": 54,
+          "spans": 1,
+          "perfect": 63
+        },
+        "voxpopuli": {
+          "rows": 976,
+          "words": 23599,
+          "edits": 791,
+          "changed": 253,
+          "improved": 25,
+          "worse": 48,
+          "spans": 0,
+          "perfect": 565
+        }
+      }
+    },
+    "general": {
+      "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "output": "fc5b99ef4790acbd9f80db72329368baea896eb5d4436319f429d2cb1d746bd7",
+      "arms": {
+        "native": {
+          "macro": 5.553774429245823,
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "hazards": 0,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "original": {
+          "macro": 5.426360674367178,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.247349823321555,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "interval": [
+            -0.2,
+            -0.06
+          ],
+          "hazards": 0,
+          "changed": 551,
+          "improved": 54,
+          "worse": 26,
+          "passed": false
+        },
+        "label-1024": {
+          "macro": 5.503422677278199,
+          "by_source": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.70569451836083,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.912621359223301,
+            "voxpopuli": 5.973501010554682
+          },
+          "interval": [
+            -0.13,
+            0.04
+          ],
+          "hazards": 0,
+          "changed": 539,
+          "improved": 63,
+          "worse": 59,
+          "passed": false
+        },
+        "aligned-1024": {
+          "macro": 5.577529978706118,
+          "by_source": {
+            "ami": 7.344300822561692,
+            "common-voice": 6.70569451836083,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 8.076923076923077,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.6127527216174182,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 6.018414551987425
+          },
+          "interval": [
+            -0.07,
+            0.11
+          ],
+          "hazards": 1,
+          "changed": 541,
+          "improved": 63,
+          "worse": 74,
+          "passed": false
+        },
+        "label-4607": {
+          "macro": 5.501411539477185,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.70569451836083,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.332449160035367,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.6749611197511665,
+            "spgispeech": 2.974592026440818,
+            "voxpopuli": 6.018414551987425
+          },
+          "interval": [
+            -0.15,
+            0.05
+          ],
+          "hazards": 0,
+          "changed": 508,
+          "improved": 68,
+          "worse": 61,
+          "passed": false
+        },
+        "aligned-4607": {
+          "macro": 5.581737375764466,
+          "by_source": {
+            "ami": 6.933019976498238,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.487179487179487,
+            "gigaspeech": 10.412249705535924,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.6127527216174182,
+            "spgispeech": 3.098533360875852,
+            "voxpopuli": 6.040871322703795
+          },
+          "interval": [
+            -0.07,
+            0.13
+          ],
+          "hazards": 2,
+          "changed": 554,
+          "improved": 67,
+          "worse": 83,
+          "passed": false
+        },
+        "checked-beam": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "interval": [
+            -0.24,
+            -0.08
+          ],
+          "hazards": 0,
+          "changed": 497,
+          "improved": 58,
+          "worse": 27,
+          "passed": false
+        }
+      },
+      "selected": [
+        "checked-beam",
+        "checked-beam",
+        "checked-beam"
+      ],
+      "held": {
+        "macro": 5.396409311031255,
+        "by_source": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "interval": [
+          -0.24,
+          -0.08
+        ],
+        "hazards": 0,
+        "changed": 497,
+        "improved": 58,
+        "worse": 27,
+        "passed": false
+      }
+    },
+    "tests": {
+      "training_check": true,
+      "breadth": false,
+      "safety": false,
+      "smaller": false,
+      "fixed": false,
+      "held": false
+    },
+    "passed": false
+  },
+  "scope": "A context-free speech research comparison only. The previous Q8 native local menus decide the candidate texts for general speech, and float CUDA supplies the extra hidden features on that same audio. Training menus come from separate train-only speech. No technical or qualification exposure. The projection files stay on Ubuntu. The mechanism differs from label-only training in that the aligned control sees a change-weighted summary of its own audio states; both see the acoustic output-row mixtures.",
+  "decision": "Reject the exact-coverage objective. The 4607-clip aligned preference fit saved just one edit against the original local ranking on 3103 separate training checks, despite 174 improvements against native. The general estimate rose to 5.5817% with two additional deletion spans. All three cluster selections chose the preceding checked beam. No additional seeds or deployment."
+}

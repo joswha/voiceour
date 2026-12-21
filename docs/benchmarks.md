@@ -4948,3 +4948,20 @@ clusters kept the stricter rule in all three groups. It improved
 The stricter rule was a secondary comparison on previously examined
 controls. Its 0.1071-point general improvement meets the 0.10-point
 research check, not the general accuracy or promotion requirements.
+
+## AgentBench W11: acoustic evidence for local changes — 2026-12-21
+
+**Learning which recording frames supported a change did not improve
+general recognition.** The [comparison](../benchmarks/results/20261221-agentbench-w11-occupancy.json)
+summed all alignments for each reading. Differences in the probability
+of each frame label identified which acoustic features to compare.
+Training used only the 4,607 of 9,481 recordings where a checked
+choice matched the normalized provider text. Checks included all
+recordings, whether or not a match was possible.
+
+On 3,103 separate training checks, the original local ranking made
+4,521 edits. The larger fit made 4,520 with acoustic features and
+4,583 without them. On the general reference, the acoustic fit raised
+macro U-WER from 5.4264% to 5.5817% and added two deletion spans.
+Selection on other clusters retained the earlier checked beam in
+all three groups.
