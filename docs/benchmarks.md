@@ -4168,3 +4168,18 @@ The 95 eligible strings from 50 groups each changed class once.
 The study required at least 25 strings with two changes and two
 digits. Counting longer number words did not supply any. No audio
 was acquired.
+
+## AgentBench W11: predicting unchanged neighbors — 2026-12-21
+
+**Neither model recovered more values.** The
+[neighbor comparison](../benchmarks/results/20261221-agentbench-w11-neighbors.json)
+asked which acoustic reading made the same surrounding words more
+predictable. It hid one neighboring word at a time. The models
+scored the original words without generating text.
+
+On 91 developer recordings, [ELECTRA](https://huggingface.co/google/electra-small-generator)
+recovered 391 values. [ModernBERT](https://huggingface.co/answerdotai/ModernBERT-base)
+recovered 393 but exceeded the size limit. Selection on other speakers
+gave 392 for each model, against 393 originally. On general speech,
+the checked selections gave 5.4062% and 5.4082% macro U-WER,
+respectively, without new multiword deletion spans.
