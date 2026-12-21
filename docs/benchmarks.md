@@ -6931,3 +6931,27 @@ Although 10,308 orders gave a general macro U-WER below 5%,
 the minimum was 4.98865%. That was only 0.01325 percentage
 points better than the earlier method. The minimum uses the
 answers to compare orders. No order was retained for recognition.
+
+## AgentBench W11: agreement between common pauses — 2026-12-21
+
+**Agreement on a correction did not protect complete values.**
+The [comparison](../benchmarks/results/20261221-agentbench-w11-branch-pauses.json)
+aligned the five [upper-block readings](#agentbench-w11-restoring-parts-of-the-specialist--2026-12-21)
+at 2,793 common pauses. Within each reading, every feasible
+alignment had to agree on the number of labels before the cut.
+Two of the three restored versions had to propose the same
+change. The original acoustic scores allowed 233 of 236 changes.
+
+| Selection | Developer word edits | Values of 440 | Complete recordings of 91 |
+|---|---:|---:|---:|
+| Original | 348 | 393 | 54 |
+| Two agree and the change is possible | 370 | 382 | 47 |
+| All three agree and the change is possible | 340 | 394 | 55 |
+| Two agree with the uniform control and the change is possible | 342 | 396 | 57 |
+| Selection on other speakers | 346 | 394 | 55 |
+
+The primary rule gained six values but lost 17. Even the
+control with 396 recoveries missed the open minimum of 397.
+With the answers, choosing which of the 233 changes to accept
+could recover 400 values. No further evaluation was authorized
+by that calculation.

@@ -1,0 +1,363 @@
+{
+  "plan": {
+    "protocol": "W11 separate branch-stability diagnostic. Use the existing complete developer predictions from the\nfour-run mean, returning one of convolution, attention, both FFNs to stock in turn, and the matched uniform\ncontrol. No raw text, label, benchmark normalization or source-specific vocabulary enters decisions. Fixed\nstored extension lists, .15 clipped contrast and earlier routes/spelling width 16. No new training or\nrecordings. More than one full upper computation is only a possible teacher, not a practical result.\n\nDoes agreement across architecturally distinct interventions suffice where trained-seed perturbations did\nnot? Require the same partition of time, never align written words across models. A usable pause ends with\ntwo frames of >=.95 blank probability in every branch, >=15 steps from the previous cut, with >=4 following\nframes. At its last frame ALL feasible CTC paths of each complete winner must agree on how many labels have\nbeen consumed, with a blank reachable there simultaneously with all earlier accepted cuts. Choose earliest,\nmust advance and leave at least one following word-opening token in every sequence. Blank stays if listed;\nrepeats may stay below the extension floor, but new nonblank labels require >=-12 nats or frame rank one.\nRepeated consecutive labels need blank separation. This is path existence, not an above-threshold posterior.\nValidate all path/pause sets independently and enumerate small lattices including repeats and missing blank.\n\nFor each aligned interval keep the entire original raw token run unless two or more of the three structural\nrestorations choose the same exact different token run AND the run is feasible in the original acoustic\nlattice within that interval (ending in a blank at an internal cut). This is the primary. Controls: no\nfeasibility requirement, agreement of all three with feasibility, majority plus same uniform choice with\nfeasibility, uniform alone with feasibility. Apply all approved intervals once. No new tokens and no\nranking by answers. Independently validate every constructed parent-supported path. Lock before labels.\nReport developer counts, 10000 paired draws by speaker seed 95202 and three-way speaker-held choices based\non other-fold edits+3*misses. Require fixed and held >=399 values, <=348 edits, >=54 complete, gains on at\nleast two folds with none losing; primary must beat the uniform-only control on values. After decisions,\ncount the best possible result even with the answers under arbitrary acceptance of supported majority\nintervals by whole-recording enumeration and exact edit-budget DP (up to 4096 options per recording;\notherwise credit all its values at no cost in an explicit optimistic upper bound). This cannot qualify a\nrecognizer or justify a draw. No general speech, technical cohorts, private or sealed data.\n",
+    "script": "984a824623b1e22569f4f76f9af50c25b8ee17b7ea838a0c9d1c6d7c94a29c1e",
+    "measure": "1206c9802397d59b5bd27b5fbd76b2647c6a02539dd31e5ca27e90c47df93bc8",
+    "inputs": {
+      "plan.json": "38ec72493f406a666e072cead54a21f690438fe7e8c66ba78c62288be802c74f",
+      "decisions.npz": "5570b14161333de3260f5bfe2db8abc02fd61a04b0191fa6d9d8094d96ebf2d0",
+      "verification.json": "022b52ecb774f78f04738627ca478a35850eb97efa80c383912daee30ed278c5",
+      "report.json": "e3f935bdded1763dbe55523f8b8731546d2074a15d0095b40f1a535cf5cafc49"
+    },
+    "helpers": {
+      "eventbypass_measure.py": "b42f106159facee74a00342bac6e24c9e6d3dbc4d19941d7e7a6d8ded4a2a183",
+      "eventbypass_plan.py": "8f4c62af37b79cf3f112558374ff4558e81aa285ab6d80454faf9ab58edc025f",
+      "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "dialtime_score.py": "5865b8dd831eed3318e1e7c7d479b2f8bd388b84454e9f29ee58829462b06259",
+      "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7"
+    },
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "order": [
+      "original",
+      "conv",
+      "attention",
+      "ffn",
+      "uniform"
+    ],
+    "arms": [
+      "original",
+      "majority",
+      "unanimous",
+      "plus_uniform",
+      "uniform_only",
+      "supported"
+    ],
+    "primary": "supported"
+  },
+  "report": {
+    "method": "Read locked predictions only. Score the same 91 developer recordings. Reference-aware interval\nsubset bounds are measurement only. Retain neither their labels nor their choices, only counts.\n",
+    "script": "1206c9802397d59b5bd27b5fbd76b2647c6a02539dd31e5ca27e90c47df93bc8",
+    "choices": "958de6b3e9a66d00ebf00ddc26f498aeb44c3d51b182af552f5633c294647839",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "outcome": {
+      "arms": [
+        {
+          "params": "original",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "majority",
+          "errors": 370,
+          "recovered": 382,
+          "fold_deltas": [
+            -1,
+            -5,
+            -5
+          ]
+        },
+        {
+          "params": "unanimous",
+          "errors": 340,
+          "recovered": 394,
+          "fold_deltas": [
+            2,
+            1,
+            -2
+          ]
+        },
+        {
+          "params": "plus_uniform",
+          "errors": 342,
+          "recovered": 396,
+          "fold_deltas": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "uniform_only",
+          "errors": 366,
+          "recovered": 390,
+          "fold_deltas": [
+            1,
+            -1,
+            -3
+          ]
+        },
+        {
+          "params": "supported",
+          "errors": 370,
+          "recovered": 382,
+          "fold_deltas": [
+            -1,
+            -5,
+            -5
+          ]
+        }
+      ],
+      "selected": [
+        3,
+        3,
+        2
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 370,
+          "percent": 3.34,
+          "recovered": 382,
+          "complete": 47,
+          "gains": 6,
+          "losses": 17,
+          "net_by_fold": [
+            -1,
+            -5,
+            -5
+          ],
+          "paired_recovered_ci95": [
+            -21.0,
+            -1.0
+          ],
+          "paired_errors_ci95": [
+            3.9750000000000227,
+            40.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 340,
+          "percent": 3.07,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 3,
+          "losses": 2,
+          "net_by_fold": [
+            2,
+            1,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -4.0,
+            7.0
+          ],
+          "paired_errors_ci95": [
+            -18.0,
+            2.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 342,
+          "percent": 3.09,
+          "recovered": 396,
+          "complete": 57,
+          "gains": 4,
+          "losses": 1,
+          "net_by_fold": [
+            2,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            10.0
+          ],
+          "paired_errors_ci95": [
+            -20.0,
+            7.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 366,
+          "percent": 3.31,
+          "recovered": 390,
+          "complete": 56,
+          "gains": 5,
+          "losses": 8,
+          "net_by_fold": [
+            1,
+            -1,
+            -3
+          ],
+          "paired_recovered_ci95": [
+            -11.0,
+            6.0
+          ],
+          "paired_errors_ci95": [
+            -2.0,
+            38.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 370,
+          "percent": 3.34,
+          "recovered": 382,
+          "complete": 47,
+          "gains": 6,
+          "losses": 17,
+          "net_by_fold": [
+            -1,
+            -5,
+            -5
+          ],
+          "paired_recovered_ci95": [
+            -21.0,
+            -1.0
+          ],
+          "paired_errors_ci95": [
+            3.9750000000000227,
+            40.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 346,
+        "percent": 3.12,
+        "recovered": 394,
+        "complete": 55,
+        "gains": 4,
+        "losses": 3,
+        "net_by_fold": [
+          2,
+          1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          8.0
+        ],
+        "paired_errors_ci95": [
+          -16.0,
+          11.0
+        ],
+        "passed": false
+      }
+    },
+    "validation": {
+      "verification": {
+        "original": {
+          "changed": 0,
+          "rows_better": 0,
+          "rows_worse": 0
+        },
+        "majority": {
+          "changed": 85,
+          "rows_better": 15,
+          "rows_worse": 30
+        },
+        "unanimous": {
+          "changed": 52,
+          "rows_better": 12,
+          "rows_worse": 5
+        },
+        "plus_uniform": {
+          "changed": 40,
+          "rows_better": 13,
+          "rows_worse": 9
+        },
+        "uniform_only": {
+          "changed": 55,
+          "rows_better": 11,
+          "rows_worse": 19
+        },
+        "supported": {
+          "changed": 85,
+          "rows_better": 15,
+          "rows_worse": 30
+        },
+        "held": {
+          "changed": 45,
+          "rows_better": 10,
+          "rows_worse": 9
+        }
+      },
+      "union_only": 401,
+      "whole_recording_count_upper": 401,
+      "minimum_errors_at_upper": 325,
+      "independent_summaries": 7
+    },
+    "coverage": {
+      "rows": 91,
+      "optional": 233,
+      "eligible_rows": 85,
+      "options": 1120,
+      "union": 400,
+      "whole": 400,
+      "minimum_edits": 314,
+      "limit_348": 400,
+      "limit_352": 400
+    },
+    "checks": {
+      "primary": false,
+      "held": false,
+      "beats_uniform": false
+    },
+    "advance": false
+  },
+  "locked": {
+    "plan": "ca8db36b208f514b97139580f93917aa3955ab269076fc0b47033a821484fd9e",
+    "proof": {
+      "lattices": 98,
+      "paths": 3716,
+      "targets": 686,
+      "unavailable": 333,
+      "repeats": 466,
+      "frames": 3133
+    },
+    "stats": {
+      "winners": 455,
+      "positions": 372310,
+      "quiet": 15022,
+      "pauses": 2793,
+      "intervals": 2884,
+      "different": 501,
+      "unsupported": 3,
+      "unanimous_displacement": 91,
+      "at_least_one": 483,
+      "original": 0,
+      "majority": 236,
+      "unanimous": 91,
+      "plus_uniform": 64,
+      "uniform_only": 100,
+      "supported": 233,
+      "whole_checks": 455
+    },
+    "calendar": "0b9538485f7a4787b0762ef45fc6e184585d82eed329fb0d9030dad8c18a1105",
+    "raw": "24bb37eff373abe36eaf5c300316c74f53861929bd7c35650ddbd441199e47c8"
+  },
+  "report_sha256": "74120d99c3c84790656a36dffcf4e9073c3a71b1492ce16f7280104ed44840b5",
+  "scope": "One read-only study on the verified developer upper-branch outputs. The restoration branches share data and weights; they are interventions, not independent samples. The feasibility check uses only the stored top 24 labels and the original extension floor, not the entire vocabulary or a claim that the beam retains a prefix. Multiple upper passes are a diagnostic. No production changes.",
+  "decision": "Reject the fixed cross-branch vote. Of 236 local majority changes, 233 remained possible on the original acoustic frames. These gained six complete developer values but lost 17. Requiring the matched uniform control to agree gave 396, below the 397 ordinary open minimum. Three speaker rotations together recovered 394. Choosing supported subsets with reference knowledge could reach 400; the answers were not used to select any recognizer."
+}
