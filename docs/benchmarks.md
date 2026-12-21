@@ -4903,3 +4903,26 @@ meaning. Another changed from one wrong interpretation to another.
 General macro U-WER was 5.4532% with the fixed rule and 5.4451%
 with selection on other clusters. Neither added a deletion span.
 The numerical safety failure rules out use despite those gains.
+
+## AgentBench W11: competing spoken quantities — 2026-12-21
+
+**The acoustic check recovered 35 numerical meanings without losing a
+correct interpretation or introducing a new wrong one.** It still missed
+the general improvement requirement. The [comparison](../benchmarks/results/20261221-agentbench-w11-number-competition.json)
+kept changes supported by both number-blind language models. Two
+earlier pronunciation models checked the 76 changes involving numbers
+across all 5,013 controls. The primary rule required the proposed
+reading to beat the original and each alternative that omitted or
+replaced one number marker. None of those alternatives could be delivered.
+
+| Decision | Correct interpretations / 2,151 | Complete normalized commands | General macro U-WER |
+|---|---:|---:|---:|
+| Native | 1,565 | 1,397 | 5.5538% |
+| Both pronunciation models prefer the change | 1,598 | 1,425 | 5.4655% |
+| Mean log probability beats every competitor | 1,600 | 1,429 | 5.4606% |
+| Both models beat every competitor | 1,593 | 1,419 | 5.4621% |
+
+The primary rule gained 34 complete normalized commands and lost two.
+The fixed and cluster-held general improvements were 0.0932 and
+0.0883 points, respectively, without new deletion spans. Both missed
+the 0.10-point research threshold. These are previously used controls.
