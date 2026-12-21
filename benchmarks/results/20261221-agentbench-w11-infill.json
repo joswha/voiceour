@@ -1,0 +1,861 @@
+{
+  "scope": "No generation, executable model code, prompt tuning or extra speech. Candidate likelihoods only. The model weights alone are 988,097,824 bytes and exceed the file limit together with the acoustic recognizer. The initial local input command was missing tokenizers; the pinned offline version was then supplied. The first GPU attempt stopped on a mask size mismatch before saving any scores; the corrected run sliced every target and its terminal mask identically.",
+  "acquisition": "57749f6bc08d9923211cc4f57c28427caa8777eda463909ad80307a6f613fa86",
+  "wrapper": "d43f2887a50c83658a0e483cfb47eae58e78a94b0b3b783572b1f05b921e5e5c",
+  "decision": "Reject the right-context teacher. The extra conditional evidence recovered one developer value but cost an edit; speaker-held selection retained 393. All six developer arms together cover only 394. On protected general speech the primary reached 5.4167% without a new deletion, above 4.90%; each held fold preferred the earlier checked beam. No student, product change, confirmation or draw.",
+  "receipt": {
+    "method": "Original Qwen2.5-Coder-0.5B BASE. No chat or generation calls. Only local candidate-likelihood\ncomparisons on existing raw speech hypotheses, using native Transformers and publisher safetensors. No\nservice, API keys, audio, benchmark training, model code, prompt injection, held or private data. Preserve\nthe original licence and all original attribution. Over-budget score diagnostic on Ubuntu only.\n",
+    "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/tree/8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+    "revision": "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+    "license": "Apache-2.0",
+    "script": "5f64dd7dc3f06ced60bc3d68c58ce6fc8ec6b1b37889c23bbe8c39b915eda0e5",
+    "fetch": "7d6f705bc4f01b584c9c519091e04133614db51f89b969846de0e6890a067a57",
+    "notice": "f559316a8a2748c4e20327ee5af3621802ac31473dd99749641e988e8e0d5828",
+    "markers": {
+      "<|endoftext|>": 151643,
+      "<|fim_prefix|>": 151659,
+      "<|fim_middle|>": 151660,
+      "<|fim_suffix|>": 151661,
+      "<|fim_pad|>": 151662
+    },
+    "files": {
+      "LICENSE": {
+        "size": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "README.md": {
+        "size": 4053,
+        "sha256": "576b562811f28f4b9cea78ee63e95dc1a5d7dc6a58f80e62032417c4cde2ee6f"
+      },
+      "config.json": {
+        "size": 659,
+        "sha256": "e6bf24d1cf58278dcb4ded7e885b71cb1c56299b34c8046b1b64395d17b1891f"
+      },
+      "generation_config.json": {
+        "size": 139,
+        "sha256": "215d4506cf90f3590fe821bee47dc92e99caa06f2c1b36076693b5209980009c"
+      },
+      "merges.txt": {
+        "size": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      "tokenizer.json": {
+        "size": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "tokenizer_config.json": {
+        "size": 7228,
+        "sha256": "283ec39d07ebfd1904aa2dee3c7d73524ed96c489fdb3915629900d3ab3ac319"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "model.safetensors": {
+        "size": 988097824,
+        "sha256": "aff8914ec707fcaf9e2d4dc97197cded50b1c63e1d3a7a82e56f54d83ea47f80"
+      }
+    },
+    "bytes": 999601563
+  },
+  "plan": {
+    "method": "W11 separate scoring-only experiment. Does right-side information change the odds of an already\nproposed reading? Standard base Qwen2.5-Coder-0.5B prefix/suffix/middle conditioning tokens, not chat.\nNo generation or instructions, context retrieval, filename, category, metadata or special handling of\nwords. Run offline on ordinary BPE pieces from existing ASR paths only. Neither model input nor selection\nmay use any recorded reference. Over-budget diagnostic only; keep general and developer menus distinct.\n\nFor each rival compare its raw complete utterance to the original. Encode before cutting. Remove the\nlongest equal BPE prefix, then longest nonoverlapping equal suffix. Keep at most 48 common tokens each\nside. Use disjoint centers, even if one is empty. Exclude exactly identical pairs with score delta zero;\nno filtering of content. Check UTF8 round-trip on the full BPE sequence and reject a special or added\ntoken from speech. BPE cuts can divide a character. Never decode a fragment into a replacement string.\nScore the center tokens plus one end event conditional on prefix-marker P, left context, suffix-marker S,\nright context and middle-marker M. End mass sums the eight distinct publisher stopping IDs. Repeat the\nidentical central-token and end likelihood without the right context, still P left S M. Primary: existing\nacoustic + lexical margin plus .10 times the CHANGE in right-context information, i.e. (both - left)\nfor the candidate minus (both - left) for the incumbent. No per-token offset on this double contrast.\nAblations: unchanged, margin alone, left and both direct odds with the original 2 nats per added LM token\ninside the .10 weight, and the same double contrast without the stop mass. Ties in menu order. No sweep.\n\nScore all 5889 open developer splices; independent decisions on each region with intact gain zero. For\ngeneral use the original eight strongest checked two-frame options and native if absent; compare to the\nfirst in this list, keep original absolute margins. Include native and checked beam controls. Verify all\nbases and previous outputs before measuring. No other candidate, timing, domain recognition or rewrite.\nBefore scoring freeze all contexts, stop markers, mappings, weights and decision tests. Floating point\nnative Qwen2 with eager or SDPA attention, no automatic code or cache, on Ubuntu only. Compare full\nvocabulary normalization to a separate literal single-context forward on shortest, median, longest and\nempty targets where available, including both boundaries and the marginal stop, max log error <=.002.\n\nAdvance only as a prospective teacher: >=399 of 440 values, <=348 edits, no fewer intact developer\nrequests, at least two net-positive speaker folds and none losing, BOTH fixed primary and three-way held\nchoice by edits + 3*misses on other speakers. Or <=4.90 general macro over nine natural sources with no\nnew native reference deletion spans on ALL 1880 recordings fixed and cluster-held (other groups minimize\nmacro subject to zero hazards there). Use the existing paired 10000 speaker and 4000 cluster draws. A\nfavorable diagnostic cannot qualify or authorize a draw; a failure stops distillation on this source.\n",
+    "script": "3b97b2ad399ad75877f6c63fcc7067889e48ae1084f35e22f77ac666ad8ef9b8",
+    "release": "8b6b0fb2c7bf9d620d5db1d31c8a8be5774d16cfd18627427e2b58c3da1333d7",
+    "pins": {
+      "gap-training/inference.json": "5538e9f51bceaffdb98963ba5ec255ff702f59794b9547337a3a7a8d0f9206e1",
+      "gap-training/report.json": "dd0175ad6b1ab9af1771b4c8343bf3695ab65ce555ea4d11b8d7770e5f3f85cb",
+      "tools/local_frame.py": "bb9ffb1c24632130b9ae94a4ce1196f8699b66bd5b424e2684cac10cb3d6ef6b",
+      "tools/gap_scores.py": "fc170990c584afbbb877cd4a86417e529a7924f1402b4b3420b46821b9745f5b",
+      "tools/gap_evaluate.py": "7cf8e13043415750b6d5b834aee5e3749347221271ee6ae43db93f0ff765db01",
+      "tools/digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      "tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7"
+    },
+    "tokens": "0.23.3",
+    "formatter": "https://github.com/QwenLM/Qwen2.5-Coder/blob/f20915b7/examples/Qwen2.5-Coder-fim.py",
+    "stopping": [
+      151643,
+      151645,
+      151659,
+      151660,
+      151661,
+      151662,
+      151663,
+      151664
+    ],
+    "condition": [
+      151659,
+      151661,
+      151660
+    ],
+    "edges": 7,
+    "cuts": 48,
+    "primary": "right",
+    "scale": 0.1,
+    "length": 2,
+    "arms": {
+      "dev": [
+        "original",
+        "margin",
+        "left",
+        "both",
+        "content",
+        "right"
+      ],
+      "general": [
+        "native",
+        "checked-beam",
+        "margin",
+        "left",
+        "both",
+        "content",
+        "right"
+      ]
+    },
+    "roles": {
+      "dev": {
+        "menus": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+        "counts": {
+          "rows": 91,
+          "candidates": 5980,
+          "pairs": 5889,
+          "identical": 7,
+          "empty_base": 902,
+          "empty_change": 484,
+          "no_right": 7,
+          "no_left": 59
+        },
+        "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+        "mapping": "6aeb8712a80be98696e419ee5b6a2aa40549d369b4f76d8663334d984f3e5256",
+        "controls": "2a748a87321aa2e1611ef5dde66e86b48fd3819f8ee72ec2857bd9bec36522ba"
+      },
+      "general": {
+        "menus": "a9738d0173eaba9d549a43d9e65c654fb82611b965147934434ddbd4cf0104f4",
+        "counts": {
+          "rows": 1880,
+          "candidates": 13314,
+          "pairs": 11434,
+          "identical": 0,
+          "empty_base": 1787,
+          "empty_change": 1724,
+          "no_right": 1168,
+          "no_left": 1495
+        },
+        "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+        "mapping": "1c753029d7d5f9c9d0072a1c0ace49e9fcefd7cc1c334a536af919af07f01400",
+        "controls": "07d436038c7ea7998e6291874cef10c58ea498c22d7bb36870b8ce1ff9c41d57"
+      }
+    },
+    "max_input": 109,
+    "rows": "95f6aa5d1f35899243883cdf6688d32356945eec49ca4ba7cfb5b367600a5b0e",
+    "counts": {
+      "distinct": 53891,
+      "total_input": 1943249,
+      "total_scored": 181933,
+      "empty": 8137,
+      "no_right": 27111,
+      "no_left": 3815
+    }
+  },
+  "inference": {
+    "method": "Frozen Qwen2.5-Coder-0.5B context-score pass, no generation. Verify tied weights and all stored\nBF16 values after loading as float32. Only forward passes over pre-indexed, immutable BPE inputs. Score\nthe entire center including a possible zero-length center and total probability of the original set of\neight distinct terminating symbols. Slice the available hidden states before the vocabulary projection,\nnever the vocabulary. Verify first and last boundaries independently, direct single rows at unpadded\nlengths versus sorted right-padding and the mean of no scores (empty center) as an exact zero sum.\n",
+    "script": "ee90e2042b0f2fa8b0f48f428428b0afef8f8399e03ad9d5970c0b68374cc896",
+    "plan": "a6371c5812bb3a30f056f364cbcea920d25e287461688c6c414b2741797edbb4",
+    "engine": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "publisher": "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+    "unmatched": {},
+    "loader": {
+      "parameters": 494032768,
+      "tensors": 290,
+      "tied": true
+    },
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "attention": "sdpa",
+    "checks": [
+      {
+        "index": 28464,
+        "width": 4,
+        "tokens": 3,
+        "center": 0,
+        "max": 2.5956272077465314e-05,
+        "end": 2.5956272077465314e-05,
+        "error_sum": 2.5956272077465314e-05
+      },
+      {
+        "index": 2817,
+        "width": 5,
+        "tokens": 5,
+        "center": 2,
+        "max": 1.4290984404752294e-05,
+        "end": 6.053843121023306e-06,
+        "error_sum": 1.1456561644251906e-05
+      },
+      {
+        "index": 1,
+        "width": 9,
+        "tokens": 9,
+        "center": 0,
+        "max": 1.3165420911676051e-05,
+        "end": 1.3165420911676051e-05,
+        "error_sum": 1.3165420911676051e-05
+      },
+      {
+        "index": 0,
+        "width": 10,
+        "tokens": 10,
+        "center": 1,
+        "max": 6.000808466022356e-06,
+        "end": 6.546620099356915e-07,
+        "error_sum": 6.655470475180891e-06
+      },
+      {
+        "index": 45667,
+        "width": 15,
+        "tokens": 15,
+        "center": 1,
+        "max": 1.924686800824915e-06,
+        "end": 1.924686800824915e-06,
+        "error_sum": 1.3134100758094291e-06
+      },
+      {
+        "index": 42734,
+        "width": 27,
+        "tokens": 27,
+        "center": 1,
+        "max": 9.061436500701348e-06,
+        "end": 9.061436500701348e-06,
+        "error_sum": 2.3088637668422507e-06
+      },
+      {
+        "index": 26491,
+        "width": 30,
+        "tokens": 30,
+        "center": 1,
+        "max": 4.000670753345759e-06,
+        "end": 4.000670753345759e-06,
+        "error_sum": 5.379458208221166e-06
+      },
+      {
+        "index": 6867,
+        "width": 52,
+        "tokens": 52,
+        "center": 1,
+        "max": 1.059722445972966e-05,
+        "end": 1.059722445972966e-05,
+        "error_sum": 1.6723643531335597e-05
+      },
+      {
+        "index": 18126,
+        "width": 67,
+        "tokens": 66,
+        "center": 63,
+        "max": 4.392538828845716e-05,
+        "end": 2.479352373851995e-05,
+        "error_sum": 0.00011927236101882954
+      },
+      {
+        "index": 2558,
+        "width": 81,
+        "tokens": 81,
+        "center": 1,
+        "max": 1.8794733677829356e-05,
+        "end": 1.2907058430933205e-05,
+        "error_sum": 3.170179210876256e-05
+      },
+      {
+        "index": 15536,
+        "width": 100,
+        "tokens": 100,
+        "center": 1,
+        "max": 8.977545534527565e-06,
+        "end": 7.044419574331329e-06,
+        "error_sum": 1.6021965109302982e-05
+      },
+      {
+        "index": 4590,
+        "width": 109,
+        "tokens": 109,
+        "center": 10,
+        "max": 1.482114763451392e-05,
+        "end": 9.015225407749128e-06,
+        "error_sum": 2.5396123483290012e-05
+      }
+    ],
+    "termination_error": 1.1102230246251565e-16,
+    "counts": {
+      "rows": 53891,
+      "batches": 594,
+      "padded": 1947801,
+      "scored": 181933,
+      "input": 1943249,
+      "empty": 8137
+    },
+    "scores": "90ddd35f3c4460d28e0097d93a86b9c4ccaf8ca06fa4105a138df205f1a906b7",
+    "all_terms": "fe11041d89f78e289cf8df3d1c5a4e64d30b1cbd16b046bb518f351c75de69a8",
+    "peak_gpu_bytes": 2300792320,
+    "seconds": 221.3910042049829,
+    "mask_fix": {
+      "prior": "bec27ece0ad6d5c5c086639139b54872adb2b495c6623cd24df8ae38cef27245",
+      "log": "698513654e2577f7bfb6e5af789d124daa6ace912173f8cdb352eafe89c920c8",
+      "checked_positions": 267,
+      "boundary": 256,
+      "change": "Slice the end mask with each vocabulary block. No likelihood table or decision was written by the stopped run."
+    }
+  },
+  "decisions": {
+    "method": "Produce both sets of decisions before any scoring access. All five adjustments per option have\nidentical left and shared right contexts for original and rival. Verify double contrast symmetries and\nempty contexts explicitly. Reproduce the original and the positive-margin rule from separate archived\nchoices, and every general search baseline from the earlier checked two-frame comparison. No generation.\n",
+    "script": "6a9e5b34359e14237815f8fc152fec126cac8763fbefc995871f1613059504bd",
+    "inference": "3b9bcfd63b8ec0d0710f7e24bd54fdb35d811cf43e115a6e93043a5ec7e39e89",
+    "roles": {
+      "dev": {
+        "sha256": "e974fe709b93aff4e0e7469e11417707a705590dced68c004d93f1311fb34323",
+        "counts": {
+          "verified": 5882,
+          "empty": 1372,
+          "regions": 1773,
+          "decisions": 8865,
+          "left_edits": 39,
+          "rows": 91,
+          "candidates": 5980,
+          "checked": 182,
+          "original_different": 0,
+          "margin_different": 4,
+          "left_different": 28,
+          "both_different": 23,
+          "content_different": 11,
+          "right_different": 20,
+          "identical": 7,
+          "both_edits": 29,
+          "right_edits": 24,
+          "content_edits": 12,
+          "margin_edits": 5,
+          "direct_cells": 8865
+        },
+        "absolute_changes": {
+          "margin": {
+            "mean": 0.0,
+            "median": 0.0,
+            "maximum": 0.0
+          },
+          "left": {
+            "mean": 0.3860310807369958,
+            "median": 0.3114546537399292,
+            "maximum": 2.8661681056022648
+          },
+          "both": {
+            "mean": 0.35968119986278013,
+            "median": 0.27548012733459476,
+            "maximum": 2.378334665298462
+          },
+          "content": {
+            "mean": 0.12791430205237603,
+            "median": 0.09273015260696411,
+            "maximum": 1.7423007249832154
+          },
+          "right": {
+            "mean": 0.23672592823877886,
+            "median": 0.18468708992004396,
+            "maximum": 1.5036626756191254
+          }
+        }
+      },
+      "general": {
+        "sha256": "a57bcdabdc6d30405315ee8f256afffecc27964efee69bb8d0e7c6bb802ec0eb",
+        "counts": {
+          "verified": 11434,
+          "regions": 1880,
+          "decisions": 9400,
+          "rows": 1880,
+          "candidates": 13314,
+          "checked": 5640,
+          "native_different": 0,
+          "checked-beam_different": 503,
+          "margin_different": 557,
+          "left_different": 524,
+          "both_different": 560,
+          "content_different": 575,
+          "right_different": 609,
+          "no_right": 1168,
+          "empty": 3511,
+          "direct_cells": 9400
+        },
+        "absolute_changes": {
+          "margin": {
+            "mean": 0.0,
+            "median": 0.0,
+            "maximum": 0.0
+          },
+          "left": {
+            "mean": 0.37410101606854207,
+            "median": 0.3021624565124512,
+            "maximum": 3.189571738243103
+          },
+          "both": {
+            "mean": 0.3730789806710478,
+            "median": 0.29089623093605044,
+            "maximum": 3.2868476390838626
+          },
+          "content": {
+            "mean": 0.1079177814605344,
+            "median": 0.07557153701782227,
+            "maximum": 2.417226530611515
+          },
+          "right": {
+            "mean": 0.21376746738547203,
+            "median": 0.16261349320411683,
+            "maximum": 2.2787827506661418
+          }
+        }
+      }
+    }
+  },
+  "report": {
+    "method": "Post-decision replay of the held general selection and developer comparison. Compare original and\nalternative text on every recorded request; do not score a language suggestion as a newly recognized word.\nThree-way selection by other speakers' cost or least hazardous macro on other clusters. Preserve paired\nestimates and gate failures; the changed branches are not one deployment candidate.\n",
+    "script": "40a5ee838eee32470c4a2278b781e86aaff420364d77709b7fde0cf70a362034",
+    "decisions": "187cd38c9ddf73f2d591c45edeba3973b1d0caa35bd53d3e871353018fef284d",
+    "labels": {
+      "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+    },
+    "developer": {
+      "arms": [
+        {
+          "params": "original",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "margin",
+          "errors": 351,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "left",
+          "errors": 352,
+          "recovered": 391,
+          "fold_deltas": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "params": "both",
+          "errors": 352,
+          "recovered": 391,
+          "fold_deltas": [
+            0,
+            0,
+            -2
+          ]
+        },
+        {
+          "params": "content",
+          "errors": 348,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "right",
+          "errors": 349,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        4,
+        0,
+        4
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 352,
+          "percent": 3.18,
+          "recovered": 391,
+          "complete": 54,
+          "gains": 0,
+          "losses": 2,
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -6.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            17.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 352,
+          "percent": 3.18,
+          "recovered": 391,
+          "complete": 54,
+          "gains": 0,
+          "losses": 2,
+          "net_by_fold": [
+            0,
+            0,
+            -2
+          ],
+          "paired_recovered_ci95": [
+            -6.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -6.0,
+            15.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 394,
+          "complete": 54,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -6.0,
+            5.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 394,
+          "complete": 54,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -5.0,
+            7.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          6.024999999999636
+        ],
+        "passed": false
+      },
+      "gate": false,
+      "coverage": 394
+    },
+    "general": {
+      "arms": {
+        "native": {
+          "macro": 5.553774429245823,
+          "by_source": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "hazards": 0,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "checked-beam": {
+          "macro": 5.396409311031255,
+          "by_source": {
+            "ami": 6.580493537015276,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.809664113140837,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 7.3076923076923075,
+            "ls-clean": 0.778105715052321,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.1573651182145658,
+          "interval": [
+            -0.24,
+            -0.08
+          ],
+          "hazards": 0,
+          "changed": 497,
+          "improved": 58,
+          "worse": 27,
+          "passed": false
+        },
+        "margin": {
+          "macro": 5.426360674367178,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.599254922831293,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.247349823321555,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.12741375487864337,
+          "interval": [
+            -0.2,
+            -0.06
+          ],
+          "hazards": 0,
+          "changed": 551,
+          "improved": 54,
+          "worse": 26,
+          "passed": false
+        },
+        "left": {
+          "macro": 5.438791247184418,
+          "by_source": {
+            "ami": 6.933019976498238,
+            "common-voice": 6.546035125066525,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.488335925349922,
+            "spgispeech": 2.8919644701507954,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.11498318206140366,
+          "interval": [
+            -0.18,
+            -0.05
+          ],
+          "hazards": 0,
+          "changed": 514,
+          "improved": 52,
+          "worse": 26,
+          "passed": false
+        },
+        "both": {
+          "macro": 5.424257216616981,
+          "by_source": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.546035125066525,
+            "earnings22": 8.956982911019447,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.884615384615385,
+            "ls-clean": 0.8049369466058492,
+            "ls-other": 2.488335925349922,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.12951721262884044,
+          "interval": [
+            -0.2,
+            -0.06
+          ],
+          "hazards": 0,
+          "changed": 550,
+          "improved": 55,
+          "worse": 28,
+          "passed": false
+        },
+        "content": {
+          "macro": 5.419646707835785,
+          "by_source": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.492815327301757,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.27090694935218,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.928587469121941
+          },
+          "delta": -0.1341277214100369,
+          "interval": [
+            -0.2,
+            -0.07
+          ],
+          "hazards": 0,
+          "changed": 569,
+          "improved": 55,
+          "worse": 28,
+          "passed": false
+        },
+        "right": {
+          "macro": 5.416697976063492,
+          "by_source": {
+            "ami": 6.698002350176263,
+            "common-voice": 6.546035125066525,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.294464075382804,
+            "jargon-tts": 8.26923076923077,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.8713075810782898,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.1370764531823293,
+          "interval": [
+            -0.21,
+            -0.06
+          ],
+          "hazards": 0,
+          "changed": 602,
+          "improved": 59,
+          "worse": 31,
+          "passed": false
+        }
+      },
+      "selections": [
+        "checked-beam",
+        "checked-beam",
+        "checked-beam"
+      ],
+      "held": {
+        "macro": 5.396409311031255,
+        "by_source": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": -0.1573651182145658,
+        "interval": [
+          -0.24,
+          -0.08
+        ],
+        "hazards": 0,
+        "changed": 497,
+        "improved": 58,
+        "worse": 27,
+        "passed": false
+      },
+      "passed": false
+    },
+    "advance": false
+  }
+}

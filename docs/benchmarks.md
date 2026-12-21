@@ -6135,3 +6135,20 @@ When the span detector protected structured values, both precisions
 gave 327 word edits and 393 of 440 values. Without that protection,
 the fixed language adjustment went from 346 to 347 edits. It lost
 one correct value and gained another.
+
+## AgentBench W11: scoring a gap with words on both sides — 2026-12-21
+
+**Right context recovered one developer value but added one word
+edit.** The [comparison](../benchmarks/results/20261221-agentbench-w11-infill.json)
+used [Qwen2.5-Coder-0.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/tree/8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301)
+to score existing acoustic alternatives. It used the publisher’s
+[infill order](https://github.com/QwenLM/Qwen2.5-Coder/blob/f20915b7/examples/Qwen2.5-Coder-fim.py)
+without generating text. Each reading was scored with and without
+the following words. The change in odds favored 394 of 440 values
+at 349 word edits. Selection on other speakers gave 393 values
+at 351 edits.
+
+On the checked general alternatives, the same rule gave 5.4167%
+macro U-WER without new deletion spans. All three group selections
+preferred the earlier checked beam at 5.3964%. Neither cleared
+the 4.90% requirement for a training teacher.
