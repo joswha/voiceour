@@ -4021,3 +4021,23 @@ checks, edits fell from 774 to 765, but one new multiword deletion
 appeared. None of the 24 nonspeech controls gained text. This
 [research result](../benchmarks/results/20261221-agentbench-w11-word-tail.json)
 does not qualify the decoder for deployment.
+
+## AgentBench W11: word-count checks on complete requests — 2026-12-21
+
+**Fewer errors did not guarantee the right instruction.** The
+[transfer study](../benchmarks/results/20261221-agentbench-w11-tail-controls.json)
+kept the [word-count rule](#w11-acoustic-word-counts) fixed. No command
+was executed and no recording supplied training data.
+
+| Timers and Such, 2,151 real commands | Word edits | All words correct | All values correct | Parsed with wrong values |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 1,345 | 1,397 | 1,565 | 21 |
+| Routes beam | 1,090 | 1,489 | 1,717 | 31 |
+| Beam with checks | 1,208 | 1,451 | 1,666 | 25 |
+
+The [strict parser](#w11-numerical-commands) accepted 105 more correct
+commands but rejected four previously correct ones. Four previously
+unparsed requests acquired incorrect values. On 160 public coding
+requests, 85 were intact instead of 82, but one new unsupported
+catalogue word appeared. On 69 paired responses the checked beam
+gained one spelling and kept the same 54 complete digit strings.
