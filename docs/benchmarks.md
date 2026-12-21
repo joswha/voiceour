@@ -3549,3 +3549,24 @@ permits the beam only without lexical deletions or digit and polarity changes.
 The last row gained 0.0989 percentage points, below the 0.10 research
 requirement before rounding. This is not a confirmation result or a
 change to the [shipping recognizer](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: plausible spellings inside compound names — 2026-12-21
+
+**A language score could not recover most missing values from this search.**
+The [compound study](../benchmarks/results/20261221-agentbench-w11-compounds.json)
+found a single alternative that restored a missing value in 18 of 47
+cases, even with the reference available for diagnosis. Only two such
+alternatives were within one natural log unit of the original score.
+
+The actual comparison used no references to choose words. It scored
+whole spellings and possible pairs of component words with
+[Robyn Speer's wordfreq](https://doi.org/10.5281/zenodo.7199437).
+Keep the [3.1.1 release](https://pypi.org/project/wordfreq/3.1.1/)
+with its data credits, including OpenSubtitles and the freely available
+SUBTLEX lists by Marc Brysbaert and colleagues. No list is distributed here.
+
+The fixed rule increased developer word errors from 348 to 350 and kept
+393 of 440 values. General macro U-WER rose from 5.3547% to 5.3737%.
+Both readings had six new deletion spans against native stock. All three
+developer speaker groups selected the original reading. This result
+does not justify a [recognizer change](asr.md#model-contract-and-vendor-rules).

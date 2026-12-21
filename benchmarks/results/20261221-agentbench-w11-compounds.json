@@ -1,0 +1,648 @@
+{
+  "protocol": "W11 lexical structure. The spelling list makes every two-part decomposition with listed parts equally\ngood. Test an independently published prior over how credible the parts actually are. Use the original\nwordfreq 3.1.1 release, *not* any benchmark name or value. A single alphabetic lexical form of four or\nmore letters has evidence min(1, public frequency / 1e-5). The compound model also adds products of the\nevidence for the left and right components, over every cut leaving at least three letters per part. Add\nnothing if either frequency is missing. Cap the total at one; floor log evidence at minus eight. Capitals\nthat spell a sequence are not eligible. Only consider existing acoustic alternatives changing one word with\nall other words, punctuation and digits identical. Never change polarity. Retain the original fused acoustic\nmargin, add .5 times gain in log evidence (primary), compare .25 and 1, plus the same three unsegmented\ncontrols. Test developer and general apart on the previous W11 complete splices. No generation, no\nvocabulary update, no user hints. Require fixed compound at .5 and rotation with >=397 developer recoveries\nand <=352 word edits plus gains on two groups, none losing; or >=.10 point gain vs native fused general\nand zero new hazards (fixed and group-held). Test separately on the 882 original synthetic checks. This\nis open research. No tuning on evaluation cohorts, no promotion or blind evaluation.\n",
+  "script": "371936fdd8e2c32649974e8e11dc8544ccc1064f08d13ab23f3a4118b8f08c8d",
+  "release": {
+    "author": "Robyn Speer",
+    "package": "wordfreq 3.1.1",
+    "doi": "https://doi.org/10.5281/zenodo.7199437",
+    "release": "https://pypi.org/project/wordfreq/3.1.1/",
+    "wheel": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473",
+    "bytes": 60268713,
+    "archive_bytes": 56834549,
+    "files": {
+      "wordfreq/data/large_en.msgpack.gz": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+      "wordfreq/__init__.py": "a50df96622a21a7bcab6a8fc8a8ce7abff8cb47e5dcf532341215640c337c1d0",
+      "wordfreq-3.1.1.dist-info/METADATA": "fab1698966706a4b5fbfc9e50f7b4eafd96d78b21f75d491235b477bc26081e1",
+      "wordfreq-3.1.1.dist-info/LICENSE.txt": "262b51ebd3e7e29d3e5b82cb1fceefcf0a0db5627f119d4ad85157adfb6e16fe"
+    },
+    "entries": 321180,
+    "attribution": "Keep the unmodified release, LICENSE.txt and its complete METADATA credits. Code Apache 2.0, data CC BY-SA 4.0. Includes Google Books Ngrams, Leeds, Wikipedia, ParaCrawl, OpenSubtitles and freely available SUBTLEX by Marc Brysbaert and colleagues (including Boris New, Emmanuel Keuleers, Pawel Mandera and Walter van Heuven); source attributions in package. No data republished."
+  },
+  "synthetic": {
+    "usage": {
+      "rows": 882,
+      "alternatives": 14270,
+      "eligible": 4027,
+      "different": 2180,
+      "rejected_splice": 3
+    },
+    "scores": [
+      {
+        "errors": 1250,
+        "misses": 462
+      },
+      {
+        "errors": 1248,
+        "misses": 463
+      },
+      {
+        "errors": 1241,
+        "misses": 459
+      },
+      {
+        "errors": 1256,
+        "misses": 468
+      },
+      {
+        "errors": 1254,
+        "misses": 464
+      },
+      {
+        "errors": 1247,
+        "misses": 463
+      },
+      {
+        "errors": 1286,
+        "misses": 486
+      }
+    ],
+    "inputs": {
+      "inputs.json": "24bac641c96c3b3901b34a631224a3d891e713314b7e05e27d23b1ee9b5043a8",
+      "paths.jsonl": "b643148f1d691f5c02a5a7d204e6406ebac6266966b96c6fe84facfc3f80dab8",
+      "labels.jsonl": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+      "train-evidence.jsonl": "24ab265ad3da95ffe4b0fc46759aff4dc5762ebcf114f4e8df44d434907f8c5b",
+      "dev-evidence.jsonl": "c8b90d7d706ec07cf7a9e61f6eeb3e19e8a537d7bbff2f8c610bab67ea003a28"
+    }
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": [
+          "base",
+          0.0
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "compound",
+          0.5
+        ],
+        "errors": 350,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "compound",
+          0.25
+        ],
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "compound",
+          1.0
+        ],
+        "errors": 355,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "params": [
+          "single",
+          0.5
+        ],
+        "errors": 351,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "single",
+          0.25
+        ],
+        "errors": 350,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          "single",
+          1.0
+        ],
+        "errors": 354,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 355,
+        "percent": 3.21,
+        "recovered": 392,
+        "complete": 53,
+        "gains": 1,
+        "losses": 2,
+        "net_by_fold": [
+          0,
+          -1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -4.0,
+          2.0
+        ],
+        "paired_errors_ci95": [
+          1.0,
+          14.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 351,
+        "percent": 3.17,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          6.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 354,
+        "percent": 3.2,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          1.0,
+          11.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    "passed": false,
+    "stats": {
+      "rows": 91,
+      "alternatives": 5889,
+      "eligible": 1635,
+      "different": 616
+    },
+    "inputs": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "outputs": "38244c95a9763e557251c06997a60618f4406a292ae72f90b091d9c55213e4df"
+  },
+  "general": {
+    "arms": [
+      {
+        "rule": [
+          "base",
+          0.0
+        ],
+        "macro": 5.35466401251238,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "compound",
+          0.5
+        ],
+        "macro": 5.37370177874012,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.279936136242682,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.155614500442087,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": 0.019037766227739974,
+        "interval": [
+          -0.01,
+          0.05
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "compound",
+          0.25
+        ],
+        "macro": 5.368104324147295,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": 0.013440311634915733,
+        "interval": [
+          -0.0,
+          0.04
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "compound",
+          1.0
+        ],
+        "macro": 5.372327577069772,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.226716338477914,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.155614500442087,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.7060653188180406,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.793846844823714
+        },
+        "delta": 0.017663564557391292,
+        "interval": [
+          -0.02,
+          0.06
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "single",
+          0.5
+        ],
+        "macro": 5.371599506073305,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.111405835543766,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.8612171569728275
+        },
+        "delta": 0.016935493560925174,
+        "interval": [
+          -0.01,
+          0.05
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "single",
+          0.25
+        ],
+        "macro": 5.350489156871453,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.279936136242682,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.089301503094607,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 6.538461538461538,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": -0.004174855640926861,
+        "interval": [
+          -0.02,
+          0.02
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "single",
+          1.0
+        ],
+        "macro": 5.368772646405996,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.69180907483795,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.6438569206842923,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.014108633893616789,
+        "interval": [
+          -0.03,
+          0.06
+        ],
+        "hazards": 6,
+        "passed": false
+      },
+      {
+        "rule": [
+          "stock",
+          0.0
+        ],
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.19911041673344218,
+        "interval": [
+          0.06,
+          0.32
+        ],
+        "hazards": 0,
+        "passed": false
+      }
+    ],
+    "held": {
+      "macro": 5.553774429245823,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.19911041673344218,
+      "interval": [
+        0.06,
+        0.32
+      ],
+      "hazards": 0,
+      "passed": false
+    },
+    "selected": [
+      7,
+      7,
+      7
+    ],
+    "passed": false,
+    "stats": {
+      "rows": 1880,
+      "alternatives": 15917,
+      "eligible": 2346,
+      "different": 1244
+    },
+    "inputs": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+    "outputs": "9b5edcb6f82602bcfca204e2d01ca243243beff2e132261ded8f9528e2f601fc"
+  },
+  "scope": "Decision on open development speech; no qualification, benchmark-specific names, runtime measurement or shipping change. A hindsight diagnostic guided the choice of hypothesis, not individual replacement decisions. Counts in the synthetic check refer to held voices within its own generator.",
+  "opportunity": {
+    "method": "Count a value as reachable if any one pre-existing W11 dense splice in that recording restores it. Take the largest margin among such paths; count an edit by the exact leaderboard scoring function on the complete recording. No changes were made to the splice list or scorer. These are diagnostic oracle counts, not a recognizer result.",
+    "missed": 47,
+    "script_recovers_missed": 47,
+    "reachable": 18,
+    "within_one_nat": 2,
+    "within_three_nats": 10,
+    "no_other_value_lost_on_closest": 18,
+    "no_word_error_increase_on_closest": 16,
+    "one_lexical_substitution": 15,
+    "both_forms_absent_from_spelling_CMU_catalogue_and_ordinary_inventory": 6
+  },
+  "decision": "Reject: the primary segmented spelling prior added two development word errors with no recovered values gained, and 0.0190 points on general macro with six new spans. No setting increased net development recovery. All speaker rotations preferred the original and general held selection returned native stock."
+}
