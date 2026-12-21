@@ -1,0 +1,156 @@
+{
+  "scope": "Offline representation of the existing W7 routes model only. The switched Q8 file and spelling list are untouched. The compact file includes the source notice. Runtime state, search memory, app integration and latency are not measured. No additional language-model or multi-recognizer accuracy is assumed.",
+  "correction": "The first direct reader failed on an unaligned typed memoryview from an NPZ member. NumPy now reads the same integer arrays through mapped views. Kept the original packed file; its byte and language identity passed all checks.",
+  "earlier_reader": "0d7cc4ebaf812f0146f4c43ce81837f1aadc93b8f3e8e0308c4a2d5ffeba7792",
+  "comparison": {
+    "method": "W11 separate footprint feasibility test, no accuracy or speed claim. Compare with the exact archived\n16,590,743 n-gram routes model on every stored transition, plus one actual missing token per non-full\ncontext. Validate state chains against the original suffix links including terminal-order transitions.\nCheck all original raw arrays against the packed ones. Use the same C++ width-16 accumulation with the two\nPython score rules and a pinned subset of the Python reference. Reproduce earlier stock readings and all\nnatural lexical decisions for the baseline column on 3103 held training, 882 synthetic checks, 91 open\ndeveloper and 1880 open general rows. No labels or new speech. Only the original decoded texts are controls.\nDo not choose a smaller but numerically different representation. Require <=100000000 file bytes including\nsource receipt and notice, zero altered tokens, decisions, score bits or transitions. This check creates no\napplication data and measures neither loaded working memory nor latency. Never train, tune, evaluate sealed\nor technical cohorts, or request a new qualification sample on this evidence.\n",
+    "script": "e0be59c21092004906ef035cf4f49ab1f2bddd0d1d6f52638bdb9e7ca0903f72",
+    "implementation": "19d2848d87081772d5ba7b5ba910b142265e52fe35f3795a26becbbe1ddecb6a",
+    "reference": "64cde84da055fc21a7db024cb5f4618617cfba7e7e54279509fec5d1ce174310",
+    "module_pins": {
+      "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9"
+    },
+    "accelerator": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+    "source": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "notice": "e6c811ac52445dbd3c2430d9d4b9b1ff95f352e70dc87740ff7c78c98a1e9962",
+    "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "switched": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+    "packed": "7b9f7d1fe538e856d6dd2cb323127520fce7a5d2522cbdc50e1c261b0a8af3f2",
+    "meta": {
+      "order": 4,
+      "vocab": 16384,
+      "bos": 4,
+      "eos": 3,
+      "cutoffs": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "ngrams": [
+        16384,
+        2667006,
+        6512328,
+        7395025
+      ],
+      "tokens": 165030678
+    },
+    "columns": {
+      "directory": 574736,
+      "delta": 9339460,
+      "wide": 2067520,
+      "token": 33181488,
+      "logp": 33181488,
+      "bow": 18391438,
+      "meta": 560,
+      "notice": 3918
+    },
+    "shape": {
+      "directory": [
+        143684
+      ],
+      "delta": [
+        143684,
+        65
+      ],
+      "wide": [
+        7952,
+        65
+      ],
+      "token": [
+        16590744
+      ],
+      "logp": [
+        16590744
+      ],
+      "bow": [
+        9195719
+      ],
+      "meta": [],
+      "notice": [
+        3918
+      ]
+    },
+    "bytes": {
+      "original": 187902294,
+      "packed": 96742566,
+      "switched": 739972288,
+      "spelling": 1166467,
+      "old_total": 929041049,
+      "new_total": 837881321,
+      "remaining": 162118679
+    },
+    "workers": 8,
+    "sets": {
+      "natural": {
+        "control": "b44a2b8f49f6de60e27b802b3778773488d09e8130fec458ebfe685fc6117071",
+        "inputs": [
+          "ca3976ff12367315b2cec4aeba7669dc10d6b0e3ea02520f069750a588d9f972"
+        ],
+        "token_digest": "5be5fef9e4fe7b5f69c42ea1b38b3e2ac9e629c196f35abdebbc2689587330f1",
+        "counts": {
+          "rows": 3103,
+          "ticks": 348595,
+          "labels": 102466,
+          "decodes": 6206,
+          "python": 152,
+          "checked": 3103
+        }
+      },
+      "synthetic": {
+        "control": "934fb8f7551ed82fa8f85c63008adf85f0f50d40bc8ce6e4adca19d6a2ff7771",
+        "inputs": [
+          "b079f31d6d7200550ffcdeff0aa40ae2b9a1c35879958d66fb87baa48de2bd2b",
+          "66f03dd88539b2b8e3a3576785816be54f884a3bcd024fdceb771d227eaf49f3"
+        ],
+        "token_digest": "4181d380a431a2aece56c8d0caa656fd0ad45bec8167db3eca604165241d789d",
+        "counts": {
+          "rows": 882,
+          "ticks": 219053,
+          "labels": 54996,
+          "decodes": 1764,
+          "python": 44
+        }
+      },
+      "dev": {
+        "control": "58814002b15a9e65dc67e0f6bdc527e36024347dae584d5711496a8b6471a50b",
+        "inputs": [
+          "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+          "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+        ],
+        "token_digest": "edab1092bddc892eaf6a78250f21fee2c93a18d4cde0dbdda4765d6f8bcf1398",
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "labels": 17982,
+          "decodes": 182,
+          "python": 6
+        }
+      },
+      "general": {
+        "control": "1fc0afca62b420bfd8c0f8106d8bb83ea6ffe1cea57d08b86c1b9d49f2bccff4",
+        "inputs": [
+          "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d"
+        ],
+        "token_digest": "f140c33a9df4f2fbc14a0628dddefb93bc65f6b2f71c72563503cef140a424da",
+        "counts": {
+          "rows": 1880,
+          "ticks": 158862,
+          "labels": 46844,
+          "decodes": 3760,
+          "python": 92,
+          "checked": 1880
+        }
+      }
+    },
+    "proof": {
+      "contexts": 9195718,
+      "miss": 9195718,
+      "children": 16574359,
+      "unigrams": 16384
+    }
+  },
+  "decision": "Retain the lossless representation for research. The complete packed file is 96,742,566 bytes. It saves 91,159,728 bytes while preserving every tested transition and the complete beam output on all 5,956 inputs. No recognition change or permission for another draw."
+}

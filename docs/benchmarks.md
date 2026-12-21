@@ -1229,6 +1229,26 @@ batch of logits and each clip’s unpadded frame count. Only the
 requested labels are retained. The [comparison](#agentbench-w11-reusing-frozen-speech-features--2026-12-21)
 checks exact order as well as probability.
 
+### W11: compact language scores
+
+For offline search, pack the four-gram model without changing its
+probabilities. Use a new output file. Keep the original data and
+notice. The packed file includes the notice and source digest.
+
+```sh
+mkdir -p "$X/compact"
+ab compact_lm pack "$D/lm/tokens-routes.npz" "$D/lm/NOTICE-routes" "$X/compact/routes.npz"
+ab compact_lm verify "$D/lm/tokens-routes.npz" "$D/lm/NOTICE-routes" "$X/compact/routes.npz"
+```
+
+Pass `compact_lm.CompactLM(path)` to `beam.Fusion` instead of
+`beam.LM` in an offline experiment. The scorer maps the packed
+file directly. Its state carries each usable suffix of the
+current history. Do not mix states between the two scorers.
+The verifier checks every child range, suffix and probability
+against the original. File size does not measure process memory
+or recognition latency.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -6052,3 +6072,20 @@ Timing agreement changed two of the 3,103 training checks but
 none of the 1,880 general readings. Selection on other recording
 groups gave 5.5264% and one new deletion span. The timing check
 used the floating-point model in addition to the native output.
+
+## AgentBench W11: compact four-gram storage — 2026-12-21
+
+**The [packed model](#w11-compact-language-scores) saved 91,159,728
+bytes without changing any of 5,956 search results.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-compact-routes.json)
+checked all 16,590,743 stored n-grams and a missing continuation
+for every one of the 9,195,718 nonempty histories. Every decoded
+token and all 4,983 lexical decisions matched.
+
+| Research files | Original bytes | Packed bytes |
+|---|---:|---:|
+| Routes four-gram | 187,902,294 | 96,742,566 |
+| With switched recognizer and spelling list | 929,041,049 | 837,881,321 |
+
+This leaves 162,118,679 bytes under the file limit. The comparison
+does not establish the speed of a native decoder.
