@@ -5916,3 +5916,27 @@ The largest hidden-state difference was 0.00654, above the 0.001
 warning level. Four lower-ranked label positions changed, but
 the first label matched on all 8,980 frames. This check did not
 measure word errors.
+
+## AgentBench W11: keeping native words near disagreements — 2026-12-21
+
+**The eight-recognizer vote still lost two reference spans
+after local protection.** The [comparison](../benchmarks/results/20261221-agentbench-w11-local-conservation.json)
+kept original word forms and aligned each recording without its
+reference. It tested whether to use these votes for training,
+not whether to run eight recognizers on the device.
+
+| How the vote was constrained | General macro U-WER | New deletion spans |
+|---|---:|---:|
+| No protection | 4.7259% | 14 |
+| Keep digits and negation markers | 4.7418% | 13 |
+| Also protect supported words and losses of two or more words | 4.7624% | 8 |
+| Never shorten a changed passage | 4.8659% | 4 |
+| Also keep native wording around conflicting word counts | 4.9706% | 2 |
+| Restore the entire recording instead | 5.0466% | 2 |
+
+The local rule changed 327 recordings without deleting a word
+relative to the native output. One insertion and a separate
+set of three substitutions each exposed a new two-word deletion
+when aligned to the reference. Both recordings had fewer word
+errors overall. All three cluster selections kept native speech
+recognition at 5.5538%. No student was trained.
