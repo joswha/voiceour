@@ -3252,3 +3252,23 @@ arm. The larger one used 512 steps and 2,048 draws. Both used seed 20261221.
 The targets and their order matched, but duration determined batch membership.
 The mixed arm used 1,030 real recordings. All five students added multiword
 deletions against native stock. Do not expand this recipe.
+
+## AgentBench W11: terminology from the current recording — 2026-12-21
+
+**Words in the same recording did not reliably identify the right technical
+term.** The [context study](../benchmarks/results/20261221-agentbench-w11-topic.json)
+counted word associations in public documentation and training captions.
+Only words in the first recognition pass could support a term in the next
+pass. No notes, session history or workspace supplied hints.
+[Model contract](asr.md#model-contract-and-vendor-rules).
+
+| Selection on nine other talks | Misses against Qwen / 886 | Unsupported against Qwen | Misses on agreement subset / 432 | Unsupported on agreement subset |
+| --- | ---: | ---: | ---: | ---: |
+| Original beam | 90 | 60 | 19 | 13 |
+| Unconditional term preference | 80 | 81 | 16 | 14 |
+| Strongest supporting word | 82 | 69 | 16 | 15 |
+| Second strongest supporting word | 85 | 66 | 16 | 14 |
+
+These are machine comparisons, not verified references. The median recording
+supported 2,032 possible terms with one cue and 1,518 with two. Both settings
+introduced extra unsupported terms, as did their higher-weight controls.
