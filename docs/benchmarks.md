@@ -6872,3 +6872,22 @@ All 2,122 alternatives with a lower distance failed the omission
 checks. The 42 edits saved at the original distance came from
 ties on 32 natural recordings. Neither minimum shows how to
 choose the right words without the answers.
+
+## AgentBench W11: checking which recordings trained a public model — 2026-12-21
+
+**The [release audit](../benchmarks/results/20261221-agentbench-w11-release-lineage.json)
+excluded two comparisons before any weights were downloaded.**
+
+- [Orukeet](https://huggingface.co/oruk/orukeet) by Oruk builds
+  on NVIDIA Parakeet TDT v3. Its Q8 file fits the size limit.
+  The [r3 training record](https://github.com/Oruk-AI/orukeet/blob/main/training/librispeech_ft/README.md)
+  lists all 2,939 LibriSpeech `test-other` recordings for training
+  and selection. That includes the 200 source recordings in
+  the December screen. Drawing other recordings from that
+  partition cannot restore independence.
+- [VoiceCode ASR](https://huggingface.co/KhawajaAfnan/voicecode-asr)
+  reports training v14 on 105 clips from the source of our
+  [spelling and number check](#w11-isolated-spelling-and-digits).
+  The exact file overlap is unknown. Its smaller listed GGUF
+  and required audio projection total 1,749,178,560 bytes,
+  above the 1 GB limit.

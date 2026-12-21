@@ -1,0 +1,92 @@
+{
+  "audit": {
+    "method": "Check release eligibility before any model download. Public metadata and publisher documentation\nonly. Never query any ASR service or open a prediction file, source example, protected script, training\nimplementation or weight blob. No transcript or identity is an input. An evaluation partition intentionally\nused for adaptation or checkpoint selection is ineligible for a held claim. An evaluation-only source\nused for training disqualifies a model as an independent control of that instrument. Licence, size,\nseparation and accuracy are different questions. Do not equate reported exact complete instructions with\nour word-error or entity endpoints. Do not infer direct training on VoiceCodeBench from its reported use\nfor evaluation or selection. Size counts every required GGUF, not a component's reported label.\n",
+    "script": "b1653da6814d2fd705841af96730daed194301f07593fe2a4f64f1cf0113f99f",
+    "release": {
+      "orukeet": {
+        "card": "https://huggingface.co/oruk/orukeet/blob/1fb87865d4f49b9b8b805e8c70d38200a229a07d/README.md",
+        "revision": "1fb87865d4f49b9b8b805e8c70d38200a229a07d",
+        "license": "cc-by-sa-4.0",
+        "metadata": "e14b0bb3497c67c4b34245091af4ade5340ba38ef5f79fcd513af3f7cf961ec3",
+        "root": "dc137c93285de4d0f38598662b174118a3bdc3c616a16d14240e0f1fc20d8d10",
+        "readme": "5f09a61b4dc00689f9f497707367c5d940738eb79d06d7867f79d8ee115f3782",
+        "listed_not_downloaded": {
+          "orukeet-v0.1.0-q8.gguf": {
+            "bytes": 714456704,
+            "publisher_sha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd"
+          },
+          "orukeet-transcribe-cpp-Q8_0.gguf": {
+            "bytes": 739508608,
+            "publisher_sha256": "cad2f52ac91cad829279422301989687c2cf02e19157352ed25ea501b90dbb7e"
+          }
+        }
+      },
+      "voicecode": {
+        "card": "https://huggingface.co/KhawajaAfnan/voicecode-asr/blob/c7191bcf4c8008e4d816dc8a6bccbc35d953728c/README.md",
+        "revision": "c7191bcf4c8008e4d816dc8a6bccbc35d953728c",
+        "license": "apache-2.0",
+        "metadata": "42aac1a8a38c3b4834b6c524d3c31f0324f2f50ecd45d3fcfc477780d3762be8",
+        "root": "0d2a8817e220f5d3989544dce4d2f1a56050853084702d90b47a0c3a6eec62c5",
+        "readme": "264e75a52279e8858b2537169860c2b1e968ef7cbc32a1c705e83dd1b64476c4",
+        "listed_not_downloaded": {
+          "voicecode-asr-mmproj-f16.gguf": {
+            "bytes": 641773888,
+            "publisher_sha256": "61d0b94aab726ea4c5db75ee9b3337e98c04298f3cee7c0ae2559c6b30e59399"
+          },
+          "voicecode-asr-q4_k_m.gguf": {
+            "bytes": 1107404672,
+            "publisher_sha256": "c6f2399399491a09d56cad0e3176f725d5543a48c43844eb382323af5089a09c"
+          },
+          "voicecode-asr-q8_0.gguf": {
+            "bytes": 1834422144,
+            "publisher_sha256": "ee9ccc6ce88ebce13c722832ab53ed83b206bbfe3b2c6aac6aa1b748b5384ebd"
+          }
+        }
+      }
+    },
+    "audit": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+    "corroboration": {
+      "adaptation": {
+        "url": "https://raw.githubusercontent.com/Oruk-AI/orukeet/main/training/librispeech_ft/README.md",
+        "sha256": "5f4b8d85c84a16bda2ab6e9e3ca82386c6938b25b4745e1de9d594ce3f34030d"
+      },
+      "family": {
+        "url": "https://raw.githubusercontent.com/Oruk-AI/orukeet/main/training/README.md",
+        "sha256": "eefe4887a5fcf487976c928fd2db61e8b28cf0ba3ef7837063f188e1ee5a1f7b"
+      }
+    },
+    "cap": 1000000000,
+    "orukeet_r3": {
+      "used_for_adaptation_and_selection": "LibriSpeech test-other",
+      "published_fit_positions": 2939,
+      "screen_source_positions": 200,
+      "potential_future_positions_before_pcm": 2637,
+      "eligible_for_general": false
+    },
+    "voicecode_v14": {
+      "training_source": "sakshee05/alphanumeric-audio-dataset",
+      "human_clips_reported": 105,
+      "source_groups_reported": 35,
+      "projector": 641773888,
+      "paired_gguf_bytes": {
+        "q4": 1749178560,
+        "q8": 2476196032
+      },
+      "eligible_for_paired_control": false,
+      "fits_paired_gguf": false,
+      "ensemble_selected_on_benchmark": true
+    },
+    "weights_fetched": 0,
+    "prediction_files_fetched": 0,
+    "new_audio": 0
+  },
+  "report_sha256": "f03f5fb3ce511333bd5eaad917fd09eab0201e654385a6bbceae2b3d36588906",
+  "paired": {
+    "manifest": "755132a43b4930cb0d7089e0c9c71760fb6d2e859b6718eab9822e38fe9600f2",
+    "study": "c8f35026efe7aed7d4e0faa1a2ef11a8aa037661c193513b0ba0bbe37ac4e966",
+    "clips": 138,
+    "source": "https://huggingface.co/datasets/sakshee05/alphanumeric-audio-dataset/tree/5d6afe2c9525e14dc93b1638818d5dfa85e36d3d"
+  },
+  "scope": "Publisher model cards, file inventories and training records only. Use reported split membership, not individual recording matches. No new weights, waveforms, predictions or training examples. No reported quality comparison is substituted for our endpoints.",
+  "decision": "Exclude Orukeet r3 from independent general evaluation: the publisher used LibriSpeech test-other for fitting and selection. Exclude VoiceCode ASR v14 from independent evaluation on the randomized response source: the publisher reports training on that source. This does not establish exact file matches. Its two listed GGUF configurations also exceed the file budget with the required audio projection. The benchmark was used to choose the reported ensemble, not described as an acoustic training set."
+}
