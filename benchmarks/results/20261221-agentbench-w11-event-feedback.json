@@ -1,0 +1,866 @@
+{
+  "decode": {
+    "forward": "75529c408678ab6bcf472b47ce3e64c334324a20711c9784f0aba9c5c407ffff",
+    "workers": 8,
+    "jsonl_open_blocked": true,
+    "parts": {
+      "general": {
+        "seconds": 3.2225685000012163,
+        "summed_worker_seconds": {
+          "read_contrast": 1.4838503309874795,
+          "accelerated": 11.065425277425675,
+          "python_parity": 8.11721138629946
+        },
+        "peak_worker_bytes": 443826176,
+        "counts": {
+          "searches": 9400,
+          "frames": 794310,
+          "python_original": 1880,
+          "python_first": 12,
+          "python_last": 12,
+          "python_mean": 12,
+          "python_proportional": 12
+        },
+        "rows": 1880,
+        "checked_tokens_sha256": "d9c1603e6107946f3c917edee8112671cda9de0f3c827e35bc7b77dc59dc001a",
+        "choices": "6cd97e4eb4ecf0f142ee3d488f4f610300fc719d3ad221a4a082f17f4d0af7f9"
+      },
+      "dev": {
+        "seconds": 1.8181586249847896,
+        "summed_worker_seconds": {
+          "read_contrast": 1.0557118360011373,
+          "accelerated": 3.0149250408867374,
+          "python_parity": 5.055545864132
+        },
+        "peak_worker_bytes": 370589696,
+        "counts": {
+          "searches": 455,
+          "frames": 372310,
+          "python_original": 91,
+          "python_first": 12,
+          "python_last": 12,
+          "python_mean": 12,
+          "python_proportional": 12
+        },
+        "rows": 91,
+        "checked_tokens_sha256": "32d5445469e6eb1231949fd00f2e3fb027c2af1e6f32325f03eaa831764b9cc1",
+        "choices": "cf53b0841767c453e06f1699085e8f5e31f256688a6dc47d9d4726029921b16a"
+      }
+    },
+    "seconds": 5.1076946670073085
+  },
+  "forward": {
+    "plan": "e8fb614752d42a253efa51baf118439dc390bf5bb24c62e6256eb6bbd0611d58",
+    "device": "mps",
+    "torch_threads": 5,
+    "interop_threads": 1,
+    "precision": "F32",
+    "labels": 16384,
+    "depth": 8,
+    "readout": "top24 F16",
+    "jsonl_open_blocked": true,
+    "parts": {
+      "general": {
+        "seconds": 41.52977204200579,
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0,
+          "batches": 157,
+          "rows": 1880,
+          "frames": 158862,
+          "padded_frames": 15730,
+          "checked_positions": 16,
+          "original_file_matches": 1880,
+          "original_nonblank_mass": 49801.45778757293,
+          "event_nonblank_mass": 46596.246501316615
+        },
+        "max_errors": {
+          "total_mass": 1.593027263879776e-06,
+          "negative": 0.0,
+          "native_link": 0.0,
+          "sample_first": 2.567602708225536e-08,
+          "sample_last": 2.9287918534848245e-08,
+          "sample_mean": 3.13234642668192e-08,
+          "sample_proportional": 8.359014869174786e-08,
+          "padded_nonblank": 0.0,
+          "blank_transfer": 5.364418029785156e-07,
+          "symmetry": 1.7881393432617188e-07,
+          "control": 3.5762786865234375e-07,
+          "expected_count_relative": 6.257406948641587e-08
+        },
+        "input_order": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+        "padded_shapes_sha256": "54a5062031c46c9bd21a4482c18b3eb8dae00b9538f82be9cf2188fffec863b2",
+        "lattices": {
+          "original": "9dde114a550e154c2b7edc866cffd8e6e299f553abbeb6e6d75d07d402f350b8",
+          "first": "99a5d5a1e9bbc632d728a0e7b54cb35d49aa0805b25170d97f8d33bb0ec8fb9b",
+          "last": "d7daa80a572dff3852de2ec0e99239141f97f788f32e08948ad02d87cefd5328",
+          "mean": "0a3018e47dc7ce38e26450c66dd7e3b99c6f5855bc317aa3a649e751593a861f",
+          "proportional": "d877f35d7b8782d7019aaa2ac370c4569bdf0ca7a29d67eb7a6dff8d8b63f0e6"
+        }
+      },
+      "stock-dev": {
+        "seconds": 15.75715154199861,
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0,
+          "batches": 31,
+          "rows": 91,
+          "frames": 74462,
+          "padded_frames": 1554,
+          "checked_positions": 16,
+          "original_file_matches": 91,
+          "original_nonblank_mass": 18329.822645720626,
+          "event_nonblank_mass": 17342.15075194088
+        },
+        "max_errors": {
+          "total_mass": 1.4093238860368729e-06,
+          "negative": 0.0,
+          "native_link": 0.0,
+          "sample_first": 2.714113578328181e-08,
+          "sample_last": 2.1196237987020083e-08,
+          "sample_mean": 4.256773156186e-08,
+          "sample_proportional": 4.585726776085153e-08,
+          "padded_nonblank": 0.0,
+          "blank_transfer": 4.0384475141763687e-07,
+          "symmetry": 1.9371509552001953e-07,
+          "control": 2.980232238769531e-07,
+          "expected_count_relative": 1.1427778884220326e-08
+        },
+        "input_order": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "padded_shapes_sha256": "377a981dea8ea39ff84ed158e505138af67368e2c7b0ff9f5a27e7889ad09bdf",
+        "lattices": {
+          "original": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee",
+          "first": "be51fd4762befb6fa8f71617bf80f93e6afa16efae4bb11225e7a5e5060e6e46",
+          "last": "03ced65e65b93b446c93f81e9ddab8b9db0e911e838355e10f3f18832e94ec3c",
+          "mean": "ae786a91b84cd3b1f947097989f148b63eced4b155cb988d7ff5c7a6f641c1cc",
+          "proportional": "af6b53b74ccd039cd6590e7302fc16ff364b1669202b6802282ef67d3ed010ec"
+        }
+      },
+      "dev": {
+        "seconds": 14.50321187498048,
+        "counts": {
+          "original_id_differences": 0,
+          "original_lp_differences": 0,
+          "batches": 31,
+          "rows": 91,
+          "frames": 74462,
+          "padded_frames": 1554,
+          "checked_positions": 16,
+          "original_file_matches": 91,
+          "original_nonblank_mass": 18329.822645720626,
+          "event_nonblank_mass": 17342.15075194088
+        },
+        "max_errors": {
+          "total_mass": 1.4093238860368729e-06,
+          "negative": 0.0,
+          "native_link": 0.0,
+          "sample_first": 2.714113578328181e-08,
+          "sample_last": 2.1196237987020083e-08,
+          "sample_mean": 4.256773156186e-08,
+          "sample_proportional": 4.585726776085153e-08,
+          "padded_nonblank": 0.0,
+          "blank_transfer": 4.0384475141763687e-07,
+          "symmetry": 1.9371509552001953e-07,
+          "control": 2.980232238769531e-07,
+          "expected_count_relative": 1.1427778884220326e-08
+        },
+        "input_order": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "padded_shapes_sha256": "377a981dea8ea39ff84ed158e505138af67368e2c7b0ff9f5a27e7889ad09bdf",
+        "lattices": {
+          "original": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+          "first": "d683061240b9f371378546a04ed4b9a652a54fec3d42708b26ba145991a4c73b",
+          "last": "7c2bf88b41301cb9e53207389b621b5f44812ac252444bec60e11565952162ee",
+          "mean": "291cc4791c94a00938b6a0d1f1a0476bc68a98e6f32cc2fff3663a38c45f2e6b",
+          "proportional": "277c1a28a44806e3dc1b2b0357793b6e2205ecca1d75c8d90a2008d9cd506fdc"
+        }
+      }
+    },
+    "load_seconds": 1.0965019169962034,
+    "seconds": 72.88718195797992
+  },
+  "plan": {
+    "protocol": "W11 Mac, open development only. No training, text changes, language at the midpoint, timing shifts,\nextra seeds, new speech, or qualification. Project just id and audio_bytes from the two pinned open lists;\nrequire the manifest-order concatenation of lower-case SHA-256 hex of each unmodified block-8 file to\nhash to the existing index, and recheck during inference. Neither inference nor decoding reads references.\nCache h only, F32. Use midpass.py's full.load, ordinary model then unchanged four-run upper mean, one\nMPS process, F32 eager, 5 CPU threads, 12/3 length-sorted general/dev, same padding and release per batch.\nAt the native link P=softmax(out(h)), k=1..16383. First and last nonblank masses are P[t,k] times one\nminus P[t-1,k] and P[t+1,k] respectively. Neighbor outside that utterance is certain blank. Add removed\nmass only to blank 0. Primary mean is their arithmetic average before out_mid. Proportional control has\nidentical mean blank at every frame, scales all nonblanks by mean retained mass / original nonblank mass,\nand has zero nonblanks if originally empty. Padded neighbors and transformed padding are certain blank.\nOriginal uses the unmodified link including its padding. Same upper blocks, masks, and tied readout.\nFinal top 24 F32 log probabilities stored as F16 with uint16 ids, unpadded as in midpass.py. Validate\nby explicit CTC enumeration and poisoned right padding; require <1e-10 CPU double error, <1e-5 F32 mass,\nblank, control, sampled event/edge and original-vs-full.blocks errors. Report full prior lattice parity;\nrequire exact original decisions and token parity vs Python. Freeze output before opening scoring labels.\nFixed 16-wide routes beam, -12 nats extension floor. General ordinary stock .2/0/1 and diagnostic greedy.\nDev: same event rule on both branches, four-run mean lattice + .15 times stock-minus-mean log probabilities\nclipped to +/-4 using the stock last entry for missing labels, normalize, stable sort. .3/1/1.5 and same\nspelling x1. Compare accelerated search token-for-token with original beam (original contrast implementation)\non every intact input and each other arm at indices floor(j*N/12), j=0..11 per set. Check all intact text\nagainst the recorded midpass outputs. All 91 dev / 440 values, all 1880 general after both choices locked.\nOrder original, first, last, mean (primary), proportional. Never pick an arm from open scores as primary.\nDev: identical tech-spelling-v1 26-speaker three-fold rotation minimizing edits + 3*misses on other folds;\n10,000 paired speaker draws seed 95202. Require >=397 recovered, <=352 leaderboard edits, net gains vs\noriginal on at least two folds and no fold losing. General: preserve: cluster hash mod 3; on other folds\nexclude every arm with a new multiword deletion span vs native, minimize nine-natural-set macro U-WER,\nthen fewer changes vs native, including native last as a choice. Same 4000 within-set cluster draws seed\n20261218. Require macro <=5.25%, >=.10 percentage point gain vs original matched beam, zero new spans\nvs native across all 1880. Advance only with primary AND held meeting the dev test OR primary AND held\nmeeting the general beam test. Greedy and other fixed arms descriptive only. Not a promotion or timing gate.\n",
+    "order": [
+      "original",
+      "first",
+      "last",
+      "mean",
+      "proportional"
+    ],
+    "primary": "mean",
+    "inputs_sha256": "96ee7d3c525b5b1b0e0a5923e40ca723d68d1d2307062f30c45625fa24bd9b56",
+    "old_report_sha256": "f0a388f033ba4a9c93f16dc910459bf2a01a36a480d10e0b245125589669b83f",
+    "accelerator_proof_sha256": "bf068aaa674a0c3f34efb29f1587b9a1b99b2249722514853c305056fd13c6ce",
+    "methods": {
+      ".build/agentbench/w11/tools/eventbypass_plan.py": "8f4c62af37b79cf3f112558374ff4558e81aa285ab6d80454faf9ab58edc025f",
+      ".build/agentbench/w11/tools/eventbypass_forward.py": "962e39ffc121849eb3c4216c3ab9d7390942e2bc5e876ae27a35ac55badad8cc",
+      ".build/agentbench/w11/tools/eventbypass_measure.py": "b42f106159facee74a00342bac6e24c9e6d3dbc4d19941d7e7a6d8ded4a2a183",
+      ".build/agentbench/w11/tools/midpass.py": "d5b10e76acc37d99300bcbec5595309c63ad5610930d6539187a9c3b6047d64c",
+      ".build/agentbench/w11/tools/midpass_score.py": "5fec6db743850ed64c97db9ed92d6e85eddf96013e104e1e242154a35260bab0",
+      ".build/agentbench/w11/tools/shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      ".build/agentbench/w11/tools/alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      ".build/agentbench/w11/tools/natural.py": "c4f924c1f07fe0117e86011899b1a9ec9f1757275e344763275d74190d0a8365",
+      ".build/agentbench/w11/tools/focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      ".build/agentbench/w11/tools/open_score.py": "5f080fb7cbfa23574d2236f4eb33e0fbd00dbd3408e3f5ef1b126a531f02c0d7",
+      "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "bench/agentbench/full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "bench/agentbench/train.py": "54cacf3935c18beab8046fc32039c037126e6632c4136006f5c47b72c94c70e8",
+      "bench/agentbench/upper.py": "02777b4e05e8a703f39de12c8d15a4808b02c98bd52082685e38e9c8979a18fa",
+      "bench/agentbench/fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/wave6.py": "cdc7209b889204101bc4c906f3649d54d4e6e512946583a80384916f419b556f",
+      "bench/agentbench/wave1.py": "5db63edf48f4f7670688cca27e6c587fd24dcc8067cdbd511428589807bd6773",
+      "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "bench/agentbench/fast_beam.cpp": "de0373ad2da34b09312bd3177e0c3926d0f41f6a31b01f08f5637845c16e5de3",
+      ".build/agentbench/w11/fast/prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+      "bench/src/voiceour_bench/report.py": "e0fd0b2aee912b1d987a7743280ea761851fdd75eaf7c2b5d49a7fd9ff33da36",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539"
+    },
+    "versions": {
+      "torch": "2.11.0",
+      "torchaudio": "2.11.1",
+      "gguf": "0.19.0",
+      "transformers": "5.27.1",
+      "sentencepiece": "0.2.1",
+      "safetensors": "0.8.0",
+      "whisper-normalizer": "0.1.12",
+      "rapidfuzz": "3.14.5",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0"
+    },
+    "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+    "checkpoint": {
+      "repo": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "revision": "1dd23f46f6d4e6eae2531982ba2e33220086dd97",
+      "sha256": {
+        "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+        "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+        "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+        "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+        "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+      }
+    },
+    "mean": {
+      "sha256": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "record": "4a8b56ff023b0dad84ec7a00655800bfe1319ae22bdc3971e4968d65df7c8a0b",
+      "component_weights": [
+        "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+        "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+        "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+        "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c"
+      ]
+    },
+    "scoring": {
+      ".build/agentbench/w7/runs/stock-cuda/general.jsonl": "b6282ba865ba44f8cccba5338d3c50be8abe878ffbfff47671646322675cc5ec",
+      ".build/agentbench/cross-heads/weak/stock-cuda.general.jsonl": "190312413a6ac5ae14b58f6dc36fb23e519dddc5821c5491ad4701a58c3519ba",
+      ".build/agentbench/w10/native/B/general.timed.jsonl": "e41c2ba42d4c98ee54664a92aa2a068e8a2dfa5ad8ae0f48abcb4e3b9dd039e1",
+      ".build/agentbench/w10/native/B/general.seed.jsonl": "575b6ea43e2d992e3304d5757dcf1d64df87b7c10a6606f3b22c058111972d6c",
+      ".build/agentbench/w10/native/B/general.empty.jsonl": "ef7217b08392fd7b52438b6fac937f2c13cdd81d05eeb830bf477ee1e5535b65"
+    },
+    "language": {
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "benchmarks/data/agentbench/lm/tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+      "benchmarks/data/agentbench/lm/spelling.txt": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d"
+    },
+    "source": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880,
+        "index": "ad6f9f058179e39ea6804e8db175cd05681f99490dc43669a9a055613e178688",
+        "mid": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+        "original_lattices": {
+          "general": "9dde114a550e154c2b7edc866cffd8e6e299f553abbeb6e6d75d07d402f350b8"
+        },
+        "old_predictions": "6af1370c736d36d65cfb298d124b155c20495116036929c9b509a20802c27681"
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91,
+        "index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+        "mid": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+        "original_lattices": {
+          "dev": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+          "stock-dev": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee"
+        },
+        "old_predictions": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff"
+      }
+    },
+    "proof": {
+      "cases": 13,
+      "paths": 7705,
+      "labels": 4,
+      "max_error": 2.3314683517128287e-15,
+      "poison_padding": true
+    },
+    "seconds": 3.298871083999984
+  },
+  "report": {
+    "plan": "e8fb614752d42a253efa51baf118439dc390bf5bb24c62e6256eb6bbd0611d58",
+    "forward": "75529c408678ab6bcf472b47ce3e64c334324a20711c9784f0aba9c5c407ffff",
+    "decode": "3836f788a389a08f28d1439f15a47c2aba10ba1d71bc8549d378e29baad211d4",
+    "order": [
+      "original",
+      "first",
+      "last",
+      "mean",
+      "proportional"
+    ],
+    "primary": "mean",
+    "matched_prior_rows": {
+      "general": 1880,
+      "dev": 91
+    },
+    "seconds": {
+      "plan": 3.298871083999984,
+      "forward": 72.88718195797992,
+      "decode": 5.1076946670073085,
+      "score_dev": 1.9440233329951297,
+      "score_general": 2.0083231669850647,
+      "score": 4.036978749994887
+    },
+    "dev": {
+      "rows": 91,
+      "groups": 26,
+      "values": 440,
+      "fixed": {
+        "original": {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        "first": {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            2.0
+          ],
+          "passed": false
+        },
+        "last": {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            2.0
+          ],
+          "passed": false
+        },
+        "mean": {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            2.0
+          ],
+          "passed": false
+        },
+        "proportional": {
+          "errors": 347,
+          "percent": 3.13,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            2.0
+          ],
+          "passed": false
+        }
+      },
+      "held": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "selected": [
+        "original",
+        "first",
+        "first"
+      ],
+      "passed": false
+    },
+    "greedy": {
+      "rows": 1880,
+      "natural": 1800,
+      "fixed": {
+        "original": {
+          "macro": 5.537278457251071,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "first": {
+          "macro": 5.546484766100886,
+          "corpus": {
+            "ami": 7.050528789659224,
+            "common-voice": 6.865353911655136,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.928587469121941
+          },
+          "delta": 0.00920630884981538,
+          "interval": [
+            -0.02,
+            0.05
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 32,
+          "improved": 5,
+          "worse": 4,
+          "passed": false
+        },
+        "last": {
+          "macro": 5.521294613879781,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.883673927689198
+          },
+          "delta": -0.015983843371289913,
+          "interval": [
+            -0.04,
+            0.01
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 32,
+          "improved": 7,
+          "worse": 2,
+          "passed": false
+        },
+        "mean": {
+          "macro": 5.527678518225094,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.865353911655136,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.009599939025976813,
+          "interval": [
+            -0.03,
+            0.01
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 29,
+          "improved": 5,
+          "worse": 2,
+          "passed": false
+        },
+        "proportional": {
+          "macro": 5.530295976672941,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.865353911655136,
+            "earnings22": 8.927519151443724,
+            "fleurs": 4.398762157382847,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.906130698405569
+          },
+          "delta": -0.006982480578129672,
+          "interval": [
+            -0.03,
+            0.01
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 30,
+          "improved": 5,
+          "worse": 3,
+          "passed": false
+        },
+        "native": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.016495971994751276,
+          "interval": [
+            -0.02,
+            0.05
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 67,
+          "improved": 8,
+          "worse": 12,
+          "passed": false
+        }
+      },
+      "held": {
+        "macro": 5.521294613879781,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.398762157382847,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": -0.015983843371289913,
+        "interval": [
+          -0.04,
+          0.01
+        ],
+        "clusters": 895,
+        "hazards": 0,
+        "changed": 32,
+        "improved": 7,
+        "worse": 2,
+        "passed": false
+      },
+      "selected": [
+        "last",
+        "last",
+        "last"
+      ],
+      "passed": false
+    },
+    "fused": {
+      "rows": 1880,
+      "natural": 1800,
+      "fixed": {
+        "original": {
+          "macro": 5.364266044124863,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.1335101679929265,
+            "gigaspeech": 10.318021201413428,
+            "jargon-tts": 7.5,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.8093369138607724,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 0,
+          "improved": 0,
+          "worse": 0,
+          "passed": false
+        },
+        "first": {
+          "macro": 5.361491175304764,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.226716338477914,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.155614500442087,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 7.115384615384615,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.768023135715761,
+            "voxpopuli": 5.838760386256456
+          },
+          "delta": -0.002774868820099417,
+          "interval": [
+            -0.03,
+            0.02
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 22,
+          "improved": 6,
+          "worse": 6,
+          "passed": false
+        },
+        "last": {
+          "macro": 5.35558603335689,
+          "corpus": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.333155934007451,
+            "earnings22": 8.69180907483795,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 7.115384615384615,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5194401244167963,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": -0.008680010767972042,
+          "interval": [
+            -0.03,
+            0.01
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 22,
+          "improved": 6,
+          "worse": 4,
+          "passed": false
+        },
+        "mean": {
+          "macro": 5.3596762467406185,
+          "corpus": {
+            "ami": 6.756756756756757,
+            "common-voice": 6.279936136242682,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 7.115384615384615,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": -0.004589797384244346,
+          "interval": [
+            -0.03,
+            0.02
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 25,
+          "improved": 6,
+          "worse": 6,
+          "passed": false
+        },
+        "proportional": {
+          "macro": 5.366204514138452,
+          "corpus": {
+            "ami": 6.81551116333725,
+            "common-voice": 6.279936136242682,
+            "earnings22": 8.750736593989393,
+            "fleurs": 4.177718832891247,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 7.115384615384615,
+            "ls-clean": 0.7512744834987926,
+            "ls-other": 2.5505443234836704,
+            "spgispeech": 2.788680024788267,
+            "voxpopuli": 5.816303615540085
+          },
+          "delta": 0.0019384700135882701,
+          "interval": [
+            -0.02,
+            0.02
+          ],
+          "clusters": 895,
+          "hazards": 6,
+          "changed": 24,
+          "improved": 5,
+          "worse": 6,
+          "passed": false
+        },
+        "native": {
+          "macro": 5.553774429245823,
+          "corpus": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.971793507184673,
+            "earnings22": 8.868591632292281,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.365135453474677,
+            "jargon-tts": 8.653846153846153,
+            "ls-clean": 0.9122618728199624,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 3.0159058045858296,
+            "voxpopuli": 5.973501010554682
+          },
+          "delta": 0.18950838512095883,
+          "interval": [
+            0.05,
+            0.31
+          ],
+          "clusters": 895,
+          "hazards": 0,
+          "changed": 606,
+          "improved": 56,
+          "worse": 93,
+          "passed": false
+        }
+      },
+      "held": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.18950838512095883,
+        "interval": [
+          0.05,
+          0.31
+        ],
+        "clusters": 895,
+        "hazards": 0,
+        "changed": 606,
+        "improved": 56,
+        "worse": 93,
+        "passed": false
+      },
+      "selected": [
+        "native",
+        "native",
+        "native"
+      ],
+      "passed": false
+    },
+    "advance": false
+  },
+  "archive": {
+    "manifest": "0f53238a5c591da94a070034b866dfd2ac03ddd0fc57483df1252a265d306ae8",
+    "files": 10322
+  },
+  "scope": "Open-only fixed comparison. The first and last frame of a CTC emission refer to raw label runs, not verified word times. The control changed the blank mass by the same amount as the primary. No speaker-based choice of recognition settings, source hints or extra language model. Runtimes are for this development pass only. No timing, product, training or blind qualification.",
+  "decision": "Reject. Every intervention reached 394 of 440 without a net gain across two speaker groups. The held choice recovered 393 with 348 errors. The primary mean reduced the general rate by 0.00459 points, with six new multiword deletion spans. Choosing only among safe outputs on other clusters selected native in all three folds."
+}

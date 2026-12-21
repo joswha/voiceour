@@ -5726,3 +5726,17 @@ Of the 190 turns, 187 contained separated initials and three
 combined letters and digits. The proposed training and check
 groups shared no participant keys or complete texts, but shared
 nine meetings and 13 target sequences. No audio was acquired.
+
+## AgentBench W11: feedback at the edges of a sound — 2026-12-21
+
+**Counting each run of repeated labels once gained one developer
+value in one speaker group.** The [comparison](../benchmarks/results/20261221-agentbench-w11-event-feedback.json)
+fed the middle of the recognizer the probability of starting
+or ending a run instead of repeating the same label. The mean
+of the two estimates recovered 394 of 440 values with 347 edits.
+Selection on other speakers returned 393 with 348 edits.
+
+On general speech the mean gave 5.3597% against 5.3643% for the
+original beam. Both had six new deletion spans. All 2,062 original
+prediction files matched, and the accelerated search matched
+the Python decoder on all 2,067 token comparisons.
