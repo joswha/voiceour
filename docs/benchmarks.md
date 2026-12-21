@@ -7672,3 +7672,24 @@ extension cutoff allowed one more complete set. That set cost
 more than three nats. The minimum for another search was eight requests
 with their neighboring words. This check requires the scripted
 words. The leaderboard estimate also credits equivalent forms.
+
+## AgentBench W11: compact TranscribePsy2 files — 2026-12-21
+
+**The Q8_0 file fits the size limit. Its blank label differs
+from the original model’s.** The [release check](../benchmarks/results/20261221-agentbench-w11-verbatim-transducer.json)
+verified Tether AI Research’s [two verbatim files](https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs/tree/73eabe20227ab95d3bc4610331e62758df8614a0).
+Keep the Apache 2.0 licence, the publisher’s attributions and the
+CC BY 4.0 credit for [NVIDIA Parakeet TDT v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b).
+
+| TranscribePsy2-0.6B | File bytes | Blank label |
+|---|---:|---:|
+| F16 | 1,407,570,464 | 8,202 |
+| Q8_0 | 749,639,392 | 8,202 |
+
+All 8,192 previous spellings retained their numbers. Ten new
+symbols precede the blank. Neither file includes the editing mode.
+Two calculations checked all 1,354 stored arrays. A separate
+double-precision calculation checked all 24 layers of both models
+on synthetic inputs. These are not timing or recognition results.
+The [training description](https://huggingface.co/qvac/TranscribePsy2-0.6B/tree/262713ce81f8284619a16847a53c98554b07ee4c)
+names several evaluation corpora. File-level overlap is unknown.

@@ -1,0 +1,353 @@
+{
+  "pins": {
+    "metadata": "7b50ee80cb2b44fd8971287494a2a1a56a1bd9cf6054f7fd1a87a097387de474",
+    "release": "56896aee157031c906a5a02d7d68e2ea282ae9cfca7ee7792d803341342afe06",
+    "structure": "9a37951dffa3df96dda7d4f38c5749652dab805e7753387e73b7150c49a5d70a",
+    "tables": "6bb6d9ef14ef3e86ccb24e5f8e502624a3436de1ce0d463237e4e3c120cb3532",
+    "verification": "8b91c672f0fd309dac371ec4c5d3b9bde2175b2537407b3782339eccb887e6f2",
+    "alphabet": "321333cde9ccfaa17a3283b61c3b63d7b422cbb71cd8593e7fbb156bd3420a26"
+  },
+  "metadata": {
+    "credit": "Tether Data, S.A. de C.V. dba Tether AI Research. QVAC TranscribePsy2-0.6B, official GGUF weights, unchanged.\nhttps://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs/tree/73eabe20227ab95d3bc4610331e62758df8614a0\nBase release: https://huggingface.co/qvac/TranscribePsy2-0.6B/tree/262713ce81f8284619a16847a53c98554b07ee4c\nApache 2.0 (see LICENSE, ATTRIBUTIONS.md and both original cards). https://huggingface.co/blog/qvac/transcribepsy2\nAdapted by the publisher from NVIDIA Parakeet TDT 0.6B v3, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/\nhttps://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b\nVerbatim only. Local research. Decode weights in memory; no changes to releases.\n",
+    "fetch": "7d6f705bc4f01b584c9c519091e04133614db51f89b969846de0e6890a067a57",
+    "files": {
+      "ATTRIBUTIONS.md": {
+        "sha256": "7722e2941e06fe211038a87b8e032dbf927efb17d668d9971693c9b7b978f00f",
+        "size": 110012
+      },
+      "README.md": {
+        "sha256": "8b1692b34fef08292c997f701626c4b3827c01a7871213fdcf9bbce05907be61",
+        "size": 15310
+      },
+      "SHA256SUMS": {
+        "sha256": "30a89b107be4bc2aed0516ed8f4640ae3e92a4390db49ccc18bca4a1f7172c22",
+        "size": 393
+      }
+    },
+    "licences": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LICENSE-parent": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e"
+    },
+    "method": "Original QVAC TranscribePsy2-0.6B GGUF: compare the publisher-recommended Q8_0 and its\nsame-release F16 control with the verified original NVIDIA TDT v3 model. The purpose is to test\nadaptation of the transducer, not a precision-only language experiment. Keep Apache 2.0, complete\nattributions, parent CC BY 4.0, release cards and official checksums. No other model files, pickle,\nremote model code, executable engine, new agreement, clean-mode adapter, label download or network\nrecognition. Original training spans Common Voice, AMI, LibriSpeech and VoxPopuli. Test-file overlap\nis unresolved. Neither a sample disjoint from pretraining nor an official leaderboard measurement.\nSize of the serialized model is separate from runtime resource use. Never use dataset-specific modes.\n",
+    "original": "1e5894690256b684555481b56a5b38840f391b5d35c8ab3115e75cb22ff6ca14",
+    "script": "0d681e2265d9a998630e9349db32feba63e29de5eda0a6660b146b406e281152",
+    "shell": "c72b0e66e91836585b8d8c71e356566b97565c1c73c94699f8e0cedafff6699b",
+    "source": "https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs/tree/73eabe20227ab95d3bc4610331e62758df8614a0",
+    "training": "https://huggingface.co/qvac/TranscribePsy2-0.6B/tree/262713ce81f8284619a16847a53c98554b07ee4c",
+    "training_card": "bbe2827520ee20620bd7dfa656caca15dd149c077e86154fc2aa4d42e0523f4e",
+    "weights": {
+      "transcribepsy2-0.6b-f16.gguf": {
+        "sha256": "1a0bebd50dc11797cb18c86d1bf6cc10ae1b12a51cfd4f3c7ddd4fc84fabe218",
+        "size": 1407570464
+      },
+      "transcribepsy2-0.6b-q8_0.gguf": {
+        "sha256": "e214ad8a0ffbb3001d9e8148b925cf39590f5ae680b37a2a1a0e85aae50c65f4",
+        "size": 749639392
+      }
+    }
+  },
+  "release": {
+    "bytes": 2157335571,
+    "files": {
+      "transcribepsy2-0.6b-f16.gguf": {
+        "sha256": "1a0bebd50dc11797cb18c86d1bf6cc10ae1b12a51cfd4f3c7ddd4fc84fabe218",
+        "size": 1407570464
+      },
+      "transcribepsy2-0.6b-q8_0.gguf": {
+        "sha256": "e214ad8a0ffbb3001d9e8148b925cf39590f5ae680b37a2a1a0e85aae50c65f4",
+        "size": 749639392
+      }
+    },
+    "fits": {
+      "transcribepsy2-0.6b-f16.gguf": false,
+      "transcribepsy2-0.6b-q8_0.gguf": true
+    },
+    "metadata": "7b50ee80cb2b44fd8971287494a2a1a56a1bd9cf6054f7fd1a87a097387de474"
+  },
+  "layout": {
+    "assets": {
+      "float": {
+        "elements": {
+          "F16": 702152320,
+          "F32": 399392
+        },
+        "fields": {
+          "GGUF.kv_count": 46,
+          "GGUF.tensor_count": 677,
+          "GGUF.version": 3,
+          "general.architecture": "parakeet-ctc",
+          "general.description": "TranscribePsy2-0.6B",
+          "general.file_type": 1,
+          "general.name": "parakeet-tdt-1024-24l",
+          "parakeet.encoder.att_context_size_left": -1,
+          "parakeet.encoder.att_context_size_right": -1,
+          "parakeet.encoder.att_context_style": "regular",
+          "parakeet.encoder.causal_downsampling": false,
+          "parakeet.encoder.conv_context_size": "None",
+          "parakeet.encoder.conv_context_style": "regular",
+          "parakeet.encoder.conv_kernel": 9,
+          "parakeet.encoder.conv_norm_type": "batch_norm",
+          "parakeet.encoder.d_model": 1024,
+          "parakeet.encoder.ff_dim": 4096,
+          "parakeet.encoder.head_dim": 128,
+          "parakeet.encoder.n_heads": 8,
+          "parakeet.encoder.n_layers": 24,
+          "parakeet.encoder.pos_emb_max_len": 5000,
+          "parakeet.encoder.subsampling_conv_channels": 256,
+          "parakeet.encoder.subsampling_factor": 8,
+          "parakeet.encoder.subsampling_freq_bins": 16,
+          "parakeet.encoder.untie_biases": true,
+          "parakeet.encoder.use_bias": false,
+          "parakeet.encoder.xscaling": false,
+          "parakeet.model.type": "tdt",
+          "parakeet.preproc.hop_length": 160,
+          "parakeet.preproc.log_zero_guard_value": 5.960464477539063e-08,
+          "parakeet.preproc.n_fft": 512,
+          "parakeet.preproc.n_mels": 128,
+          "parakeet.preproc.normalize": "per_feature",
+          "parakeet.preproc.preemph": 0.9700000286102295,
+          "parakeet.preproc.sample_rate": 16000,
+          "parakeet.preproc.win_length": 400,
+          "parakeet.tdt.blank_id": 8202,
+          "parakeet.tdt.durations": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "parakeet.tdt.joint_hidden": 640,
+          "parakeet.tdt.num_durations": 5,
+          "parakeet.tdt.pred_hidden": 640,
+          "parakeet.tdt.pred_rnn_layers": 2,
+          "parakeet.tdt.vocab_size": 8202,
+          "tokenizer.ggml.model": "sentencepiece",
+          "tokenizer.ggml.scores": [
+            8202,
+            "b0af571217204362102dc7482cec92a66a14f281f4d8d18f4ce47c9a4cd4a928"
+          ],
+          "tokenizer.ggml.sentencepiece_model": [
+            361045,
+            "48f140dce34af1d02fe3157c8ba7c8bc747dacbdc3e834e2cd101287057f0146"
+          ],
+          "tokenizer.ggml.token_type": [
+            8202,
+            "9241b504b673bc42614f772354a5092ec869aae34593d6d5d5980da8acbe6186"
+          ],
+          "tokenizer.ggml.tokens": [
+            8202,
+            "a4bfe4dfcff9811432b4dcffa35613777d0df3fad10da65f1a7142f47cc29a5a"
+          ],
+          "tokenizer.ggml.unk_token_id": 0
+        },
+        "header": 1668256,
+        "sizes": {
+          "F16": 1404304640,
+          "F32": 1597568
+        },
+        "types": {
+          "F16": 326,
+          "F32": 351
+        }
+      },
+      "small": {
+        "elements": {
+          "F16": 359168,
+          "F32": 399392,
+          "Q8_0": 701793152
+        },
+        "fields": {
+          "GGUF.kv_count": 46,
+          "GGUF.tensor_count": 677,
+          "GGUF.version": 3,
+          "general.architecture": "parakeet-ctc",
+          "general.description": "TranscribePsy2-0.6B",
+          "general.file_type": 7,
+          "general.name": "parakeet-tdt-1024-24l",
+          "parakeet.encoder.att_context_size_left": -1,
+          "parakeet.encoder.att_context_size_right": -1,
+          "parakeet.encoder.att_context_style": "regular",
+          "parakeet.encoder.causal_downsampling": false,
+          "parakeet.encoder.conv_context_size": "None",
+          "parakeet.encoder.conv_context_style": "regular",
+          "parakeet.encoder.conv_kernel": 9,
+          "parakeet.encoder.conv_norm_type": "batch_norm",
+          "parakeet.encoder.d_model": 1024,
+          "parakeet.encoder.ff_dim": 4096,
+          "parakeet.encoder.head_dim": 128,
+          "parakeet.encoder.n_heads": 8,
+          "parakeet.encoder.n_layers": 24,
+          "parakeet.encoder.pos_emb_max_len": 5000,
+          "parakeet.encoder.subsampling_conv_channels": 256,
+          "parakeet.encoder.subsampling_factor": 8,
+          "parakeet.encoder.subsampling_freq_bins": 16,
+          "parakeet.encoder.untie_biases": true,
+          "parakeet.encoder.use_bias": false,
+          "parakeet.encoder.xscaling": false,
+          "parakeet.model.type": "tdt",
+          "parakeet.preproc.hop_length": 160,
+          "parakeet.preproc.log_zero_guard_value": 5.960464477539063e-08,
+          "parakeet.preproc.n_fft": 512,
+          "parakeet.preproc.n_mels": 128,
+          "parakeet.preproc.normalize": "per_feature",
+          "parakeet.preproc.preemph": 0.9700000286102295,
+          "parakeet.preproc.sample_rate": 16000,
+          "parakeet.preproc.win_length": 400,
+          "parakeet.tdt.blank_id": 8202,
+          "parakeet.tdt.durations": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "parakeet.tdt.joint_hidden": 640,
+          "parakeet.tdt.num_durations": 5,
+          "parakeet.tdt.pred_hidden": 640,
+          "parakeet.tdt.pred_rnn_layers": 2,
+          "parakeet.tdt.vocab_size": 8202,
+          "tokenizer.ggml.model": "sentencepiece",
+          "tokenizer.ggml.scores": [
+            8202,
+            "b0af571217204362102dc7482cec92a66a14f281f4d8d18f4ce47c9a4cd4a928"
+          ],
+          "tokenizer.ggml.sentencepiece_model": [
+            361045,
+            "48f140dce34af1d02fe3157c8ba7c8bc747dacbdc3e834e2cd101287057f0146"
+          ],
+          "tokenizer.ggml.token_type": [
+            8202,
+            "9241b504b673bc42614f772354a5092ec869aae34593d6d5d5980da8acbe6186"
+          ],
+          "tokenizer.ggml.tokens": [
+            8202,
+            "a4bfe4dfcff9811432b4dcffa35613777d0df3fad10da65f1a7142f47cc29a5a"
+          ],
+          "tokenizer.ggml.unk_token_id": 0
+        },
+        "header": 1668256,
+        "sizes": {
+          "F16": 718336,
+          "F32": 1597568,
+          "Q8_0": 745655224
+        },
+        "types": {
+          "F16": 29,
+          "F32": 351,
+          "Q8_0": 297
+        }
+      }
+    },
+    "parent_parameters": 627057310,
+    "parent_types": {
+      "F32": 699,
+      "I64": 24
+    },
+    "release": "56896aee157031c906a5a02d7d68e2ea282ae9cfca7ee7792d803341342afe06",
+    "script": "f36a28062f190c2707c07db1200cd44c3480c41360caa7dfb7469050162a0c07"
+  },
+  "tables": {
+    "blank": {
+      "float": {
+        "blank_l2": 0.0,
+        "blank_nonzero": 0
+      },
+      "small": {
+        "blank_l2": 0.0,
+        "blank_nonzero": 0
+      }
+    },
+    "counts": {
+      "arrays": 1354,
+      "packed_rows": 147456,
+      "parameters_checked": 1405103424,
+      "q8_elements": 701793152,
+      "unchanged_arrays": 380
+    },
+    "mapped": 651,
+    "mapped_digest": "fb233d1fdced700dfef28f91e84ab3d51127a5b6715cd2fb0b3ce5e5fc357201",
+    "method": "CPU check of the shipped GGUF tables only. The adaptation has ten extra symbols and a new\nblank position. Never substitute the parent label boundary or assume numbering. Compare the embedded\nSentencePiece model to the embedded token, score and category columns. Check F16 and Q8_0 storage\nindependently, including redundant packed and individual attention matrices, fused channel scales,\nblank vector, architecture contract and signal frontend. The clean-mode adapter is absent in both files.\nNo waveform, model execution, new software or training. Keep original assets unmodified.\n",
+    "parameters": 627020944,
+    "q8_vs_f16": {
+      "changed": 699979204,
+      "maximum": 0.17578125
+    },
+    "script": "0c5c80f981ecb53debfa34477ea58ceeade1a667acd6fd7d2b299c1ceee83e4b",
+    "shell": "fa3e08b27235956e35b4869e1f307ee901c27b0e19c236c268ab1e91cee3866d",
+    "structure": "9a37951dffa3df96dda7d4f38c5749652dab805e7753387e73b7150c49a5d70a",
+    "values": {
+      "float": "db98a6a4b9df56f466f02458871d32fbb06bb63c3f63f549e88b1638e008849a",
+      "small": "06efc8de0c478185571a6d0662bc42cd4ed21a7743b49188243cb54d00854b9d"
+    },
+    "vocabulary": {
+      "difference": 10,
+      "file": "321333cde9ccfaa17a3283b61c3b63d7b422cbb71cd8593e7fbb156bd3420a26",
+      "model": "3ace347f78e1b289c671441109aac146ed5a7ce8560043986e6e19938b6bcac7",
+      "offsets": {
+        "0": 8192
+      },
+      "parent": 8192,
+      "shared": 8192,
+      "size": 8202,
+      "types": {
+        "1": 7918,
+        "2": 1,
+        "4": 283
+      }
+    }
+  },
+  "verification": {
+    "checks": {
+      "float": {
+        "counts": {
+          "comparisons": 56,
+          "elements": 842112,
+          "encoder": 2,
+          "feature_inputs": 3,
+          "features": 28672,
+          "layers": 48,
+          "predictor": 2,
+          "scores": 2,
+          "subsampling": 2
+        },
+        "maxima": {
+          "features": 2.6003952119824092e-05,
+          "filter": 1.2080768595051354e-08,
+          "relative": 1.6288139376536545e-06,
+          "scaled": 0.00026316029626031074,
+          "window": 2.258600273298809e-08
+        }
+      },
+      "small": {
+        "counts": {
+          "comparisons": 56,
+          "elements": 842112,
+          "encoder": 2,
+          "feature_inputs": 3,
+          "features": 28672,
+          "layers": 48,
+          "predictor": 2,
+          "scores": 2,
+          "subsampling": 2
+        },
+        "maxima": {
+          "features": 2.6003952119824092e-05,
+          "filter": 1.2080768595051354e-08,
+          "relative": 1.4464958203785879e-06,
+          "scaled": 0.00017040070812641213,
+          "window": 2.258600273298809e-08
+        }
+      }
+    },
+    "method": "CPU arithmetic before any recognition. Use the existing Transformers 5.27.1 Parakeet TDT\narchitecture, explicit adapted blank, eager float32, replace each already-folded BatchNorm by\nits serialized channel affine. Verify a complete bijection from GGUF learned tensors, accounting\nseparately for the frontend and duplicate qkv blocks. Compare GGUF and parent frontend definitions,\nrequire relative filter and window errors below 1%, and normalized feature error below .05 on the\nsynthetic probes. Use identical unmodified parent features for every arm in the later paired test.\nThis is not the publisher's executable and does not test native quantized arithmetic or timings.\n\nFor both releases compare against a second double precision calculation reading GGUF parameters\ndirectly by original names: all three convolutions and two pointwise subsamplers, all 24 blocks,\ndirect signed-distance table lookup, explicit gated convolution and folded normalization, both\nrecurrent layers, projections and full joint scores. Compare at the entry to each operation on the\nsame inputs, not after propagating errors. Max coordinate error divided by 1+abs(reference) below\n.002 and normalized vector error below .0001 per check. Require the complete assembled model and\nindividual layers to agree. No reference, corpus waveform, training, GPU or text generation.\n",
+    "script": "fc54e71953138781c029efc4737317ae99f49fb4c15d75c9b7adf2417372b37f",
+    "tables": "6bb6d9ef14ef3e86ccb24e5f8e502624a3436de1ce0d463237e4e3c120cb3532",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1"
+  },
+  "tokenizer_storage": {
+    "bytes": 1444180,
+    "format": "The embedded model holds 361045 byte values stored in little-endian 32-bit integers. The layout hashes those integers. The token comparison hashes their byte values. Both releases matched separately under both interpretations."
+  },
+  "decision": "The two GGUFs passed the arithmetic and vocabulary checks for a separate offline comparison. The Q8_0 file fits the file-size limit; F16 does not. Use the actual 8202-token boundary, not the parent blank ID. Never use the clean-mode adapter. Training corpus overlap is unresolved. No recognition, memory, timing or qualification result."
+}
