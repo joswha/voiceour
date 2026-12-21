@@ -7613,3 +7613,17 @@ The full past-level filter saved 120 edits and added 168 against
 the provider text. Only two of six meetings improved. The middle
 95% of the meeting resamples gave one to 93 more edits.
 The meetings share speakers. No filter advanced to general speech.
+
+## AgentBench W11: a public coding-agent dictation set — 2026-12-21
+
+**The test partition contained 28 distinct sentence IDs,
+fewer than the required 32.** The [metadata check](../benchmarks/results/20261221-agentbench-w11-delegation-metadata.json)
+examined the publisher's standalone [Claude Dictations release](https://huggingface.co/datasets/Hebrish/Claude-Dictations/tree/3e33c4cc5bac7a7deec6e05d47fccca7d5a4aa58).
+None of its 29 take IDs matched the 18,249 public Tech Sentences
+IDs. Both sets have the same contributor.
+
+The [publisher](https://huggingface.co/datasets/Hebrish/Dataset-Index/blob/aea74253be8bea14b8975682146fb02a2a1187ee/README.md)
+permits reuse. The card specifies CC BY 4.0 with separate
+sentence attribution. No test take matched the earlier
+Tech Sentences rules for establishing that attribution.
+No audio was requested and no training row was substituted.

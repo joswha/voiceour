@@ -1,0 +1,74 @@
+{
+  "plan": {
+    "catalogue": "1ad326fa2d87e6ac57a8c337e3109dce8be68fcf645762fc8f2258bca56b644e",
+    "exclusions": "63a4c04cdec5e41fb8f49166c9e8d31d6a28a93de458769b3ae80bbe3dd302e6",
+    "limits": {
+      "sentences": 32,
+      "sessions": 4
+    },
+    "metadata": "https://huggingface.co/datasets/Hebrish/Claude-Dictations/blob/3e33c4cc5bac7a7deec6e05d47fccca7d5a4aa58/meta/test.jsonl",
+    "method": "Mac-only source screening for an additional open, single-reader evaluation of complete spoken\ninstructions, never training. Hebrish/Claude-Dictations is the author's public, separately licensed\nrelease. The publisher explicitly describes these topic releases as published for browsing and reuse.\nDo not access the restricted master, any third-party mirror, other split, source history, original chat,\nlocation, device data, speaker characteristics, names, model, utterance text, account, credential or\naudio. Do not retain source metadata rows or a raw card. Check the original Git blob ID and digest of\nthe published card and test metadata, limiting the fields imported from the take index in Arrow. Only\ncounts and release provenance may leave this process. No enrollment request or new agreement.\n\nThe speaker already occurs in Tech Sentences. No independence of recording sessions or speakers,\nno blind, qualification, invitation or endorsement claim; even if licensed, all admitted data remain\nevaluation-only. Check all new take IDs against every take ID of the two original Tech Sentences\ncatalogues on the Mac; no use of sessions, words or outcomes from any held data. Require a later\nseparate current-exclusion and held id/audio_sha256 check before any ASR. Compare at most one take\nper sentence, fixed order by SHA256('open-delegation:'+take ID). Never fill from a different split.\nFor this source audit count only CC BY prompt origins under the independent previous Tech Sentences\nallowlist (on-demand, generated:, handwritten:), 2..120 s, measured unclipped, no edited or uncertain\nwritten form, original script status, stt or unset capture, bank mode, no original-take ID match,\nknown sample format, valid byte range and a session and sentence ID. Require at least 32 different\neligible sentences from >=4 recording sessions before requesting any audio. The prompts are edited\nsource material for reading, never verified spontaneous instructions or a verbatim transcript.\n",
+    "previous": {
+      "meta/test.jsonl": "d2128205f33d1777367bac1bafd6ed4a24f2fd2a329fcc19e5963fbf8e9c29da",
+      "meta/train.jsonl": "fcfa217349af6046df5e4793a70abf99dfda59061cfcaa0d6c5d797cb7ad8c5a"
+    },
+    "projection": [
+      "id",
+      "sentence_id",
+      "session_id",
+      "prompt_source",
+      "mode",
+      "capture_mode",
+      "transcript_status",
+      "audio_format",
+      "shard",
+      "clipped",
+      "edited",
+      "written_form_uncertain",
+      "audio_offset",
+      "audio_length",
+      "sample_rate",
+      "bit_depth",
+      "duration_s"
+    ],
+    "publisher": "https://huggingface.co/datasets/Hebrish/Dataset-Index/tree/aea74253be8bea14b8975682146fb02a2a1187ee",
+    "script": "c8f69529ebf6266f05d66f14d7f23f35c7534eb21238874eaac5dcb3e026dfce",
+    "source": "https://huggingface.co/datasets/Hebrish/Claude-Dictations/tree/3e33c4cc5bac7a7deec6e05d47fccca7d5a4aa58"
+  },
+  "summary": {
+    "admitted": false,
+    "counts": {
+      "bytes_requested": 0,
+      "eligible": 0,
+      "eligible_ms": 0,
+      "overlap": 0,
+      "previous": {
+        "test": 3230,
+        "train": 15019
+      },
+      "recognitions": 0,
+      "sentences": 28,
+      "sessions": 0,
+      "shards": 18,
+      "takes": 29
+    },
+    "filter": {
+      "attribution_not_established": 29
+    },
+    "license_classes": {
+      "unrecognized": 29
+    },
+    "ordered": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan": "2229d60ab5e9639157879fec3978d6c753b1a31aaf136b03267e94defb9a50ba",
+    "rights": "CC BY 4.0, with specific text attribution by prompt_source. Official standalone public release only.",
+    "verified": {
+      "card": "d27bbe65988d5e4f1c3eef94108332054d1943a562ceec9d7559ee0eff5b98eb",
+      "publisher_index": "bbd50d013ad91b34c73d5df0ae40312a5f84010a274d3d33318fcfd0ea83660e",
+      "test_metadata": "7ccf291d218bf428398d1de31a73b64ebdc7495f3e93b63d67037296034ae5b9"
+    }
+  },
+  "summary_pin": "078107ae805b40c14241eb6c517998c28b316527ce044f38baf35f861fe087d5",
+  "unchanged_exclusions": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+  "scope": "Hebrish / Daniel Rosehill, official standalone Claude-Dictations subset. The publisher separately releases this subset under CC BY 4.0 with per-prompt attribution. Counts only. This is the same contributor as Tech Sentences, not an independent speaker. No public recording, prompt text, original chat, restricted master or training split was requested. The byte count concerns audio, not the public metadata request.",
+  "decision": "Reject the proposed test-only acquisition. Even before exclusions, just 28 sentence IDs were available for the fixed 32-sentence screen. None of the 29 take records matched the earlier permitted origin classes for sentence attribution. This does not dispute the public audio licence. No fallback to training media or other copies, no new waveform exposure, no accuracy measurement."
+}
