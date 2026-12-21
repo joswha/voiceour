@@ -5324,3 +5324,27 @@ paired 95% interval was 6 to 38 fewer word edits. No rule
 recovered the 399 values required to train a smaller model.
 The Nano release, stock model and language model alone took
 1,609,221,631 bytes. This two-encoder comparison cannot qualify.
+
+## AgentBench W11: learning corrections in context — 2026-12-21
+
+**The gain on one training source did not transfer to general speech.**
+The [comparison](../benchmarks/results/20261221-agentbench-w11-conditional-corrections.json)
+used 1,950 recordings totaling 7.27 hours. The partial target left
+gaps where Parakeet disagreed with a corrected transcript. The
+conditional fit learned the extra information in the corrections
+beyond the words already supported by both recognizers.
+
+| Training, with the same language model | Edits on separate source checks / 76,149 words | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Stock | 4,509 | 5.3643% | 6 |
+| Complete transcripts | 4,323 | 5.6425% | 17 |
+| Partial transcripts | 4,246 | 5.5153% | 5 |
+| Conditional corrections | 4,317 | 5.4641% | 7 |
+
+On 3,103 separate recordings, the conditional fit removed 223
+disagreements with People's Speech labels but added 31 across
+the other three sources. These are provider comparisons, not
+verified human accuracy. On the nine natural December sets, the
+paired 95% interval was 0.02 to 0.19 points worse than stock.
+The smaller fit on 487 clips also increased general errors.
+Deletion spans compare each reading with native Granite.
