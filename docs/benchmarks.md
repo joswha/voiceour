@@ -5162,3 +5162,25 @@ exact sounds that the speakers made.
 None of the six fits at 8,192 or 32,768 pairs recovered a new
 value against the pronunciation scores alone. All three speaker
 rotations kept those original scores. No new confirmation followed.
+
+## AgentBench W11: similar words proposed by the recognizer — 2026-12-21
+
+**The same model performed much worse when the recognizer supplied
+the competing words.** The [comparison](../benchmarks/results/20261221-agentbench-w11-hard-phrases.json)
+kept the [six models](#agentbench-w11-similar-words-from-real-recordings--2026-12-21)
+fixed. Of 3,103 check recordings, 2,820 had a competing reading
+within two dictionary sounds. Only the highest-ranked eligible
+competitor entered the comparison.
+
+The provider’s text and Parakeet agreed on the direction of the
+change in 1,605 cases. They favored the competitor in 187 and the
+original in 1,418. The combined model chose the competitor in 94
+of the former and retained the original in 981 of the latter.
+Giving those two rates equal weight yielded 59.72%, against
+96.58% on the balanced word pairs.
+
+Adding the original recognition score saved 72 supported word
+edits but introduced 170. Across all comparisons, disagreement
+with the provider increased by 130 edits. These are differences
+from existing annotations and another recognizer, not verified
+human error counts.
