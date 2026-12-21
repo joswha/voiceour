@@ -6685,3 +6685,27 @@ others with 368,086 target labels. The targets came from
 dictionary pronunciations of the providers’ words, not
 measurements of individual sounds. Neither model qualified
 for a word recognition test.
+
+## AgentBench W11: listening between output frames — 2026-12-21
+
+**The extra acoustic information recovered no additional developer
+values.** The [comparison](../benchmarks/results/20261221-agentbench-w11-half-step-context.json)
+gave the first attention block after downsampling access to the
+intermediate 40 ms states. The output interval stayed at 80 ms.
+One control averaged neighboring states. The other shuffled the
+extra key and value pairs inside each attention window.
+
+| Input to attention | Developer word edits | Values of 440 | General macro U-WER with language model | New deletion spans |
+|---|---:|---:|---:|---:|
+| Original | 348 | 393 | 5.3643% | 6 |
+| Intermediate states | 349 | 393 | 5.3501% | 6 |
+| Interpolated states | 353 | 394 | 5.3404% | 7 |
+| Shuffled pairs | 349 | 393 | 5.3569% | 7 |
+| Selection on other groups | 353 | 391 | 5.5538% | 0 |
+
+The intermediate states removed one deletion span but introduced
+another. The paired 95% interval for the general change was
+−0.092 to +0.035 percentage points. All three general selections
+kept native recognition. Without language scores, greedy recognition
+improved from 5.5373% to 5.4896% with no new spans. That separate
+check fell short of a tenth of a point. Neither screen passed.
