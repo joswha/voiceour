@@ -7627,3 +7627,25 @@ permits reuse. The card specifies CC BY 4.0 with separate
 sentence attribution. No test take matched the earlier
 Tech Sentences rules for establishing that attribution.
 No audio was requested and no training row was substituted.
+
+## AgentBench W11: checking technical spellings at different start times — 2026-12-21
+
+**Requiring support at three other start times lost five
+technical terms overall against Qwen.** The [comparison](../benchmarks/results/20261221-agentbench-w11-term-onsets.json)
+kept the [original proposals](#agentbench-w11-hearing-the-boundaries-of-technical-terms--2026-12-21).
+It accepted a change only if its spelling cost less than the
+original on all three readings with 20, 40 and 60 ms of added
+initial silence. No reading received a term bonus during this check.
+
+| Selection on nine FOSDEM talks | Misses against Qwen of 886 | Unsupported | Misses on agreement subset of 432 | Unsupported |
+|---|---:|---:|---:|---:|
+| Stock beam | 90 | 60 | 19 | 13 |
+| Check original start only | 98 | 57 | 19 | 10 |
+| Check three other starts | 95 | 59 | 19 | 11 |
+| Check three other starts, positive bonuses only | 87 | 62 | 17 | 13 |
+
+The primary rule changed 44 readings. Even with the answers,
+the permitted choices could not reduce Qwen misses below 87.
+The required 5% reduction needed 85 or fewer. The second
+comparison uses 800 clips where Cohere and Parakeet agreed.
+Neither comparison measures human transcription accuracy.
