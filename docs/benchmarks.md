@@ -3707,3 +3707,22 @@ without either complete value. Most substitutions involved singular
 and plural endings. Each paired interval for the total difference in
 misses included zero. All developer speaker groups selected the original
 model. No new [confirmation](../research/prereg/agentbench-w7.md) ran.
+
+## AgentBench W11: reducing late reflections — 2026-12-21
+
+**The signal change saved too few words on distant microphones.**
+The [single-channel experiment](../benchmarks/results/20261221-agentbench-w11-delayed.json)
+estimated late reflections from earlier samples in the same recording.
+It used [delayed linear prediction](https://ieeexplore.ieee.org/document/5547558/)
+without the headset signal, recognizer training or access to a reference.
+
+| Subtraction | Distant errors | Headset errors | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| None | 2,282 | 1,380 | 5.5373% | 0 |
+| Half | 2,275 | 1,376 | 5.5645% | 3 |
+| Full | 2,277 | 1,373 | 5.5178% | 6 |
+
+Each microphone comparison covered the same 26,266 reference words.
+The six meetings share speakers. Neither setting reduced distant errors
+by 5% or preserved the deletion record of the
+[unchanged recognizer](asr.md#model-contract-and-vendor-rules).

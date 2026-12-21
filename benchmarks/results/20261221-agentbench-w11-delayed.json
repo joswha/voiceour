@@ -1,0 +1,843 @@
+{
+  "protocol": "W11 separate signal-domain study. Replace the waveform feeding the unmodified stock frontend with a\nsingle-channel delayed-prediction residual. Original method: Nakatani et al., Speech Dereverberation Based\non Variance-Normalized Delayed Linear Prediction, IEEE TASLP 18(7), 2010, https://ieeexplore.ieee.org/document/5547558/ .\nIndependent implementation: 32 ms STFT, 16 ms hop, square-root Hann on analysis and synthesis. Use six\ndelays from 48 to 128 ms, initialize with the observation, then three weighted complex least-squares updates.\nWeights are inverse three-frame local residual power floored at -50 dB relative to the strongest smoothed\nframe per bin and 1e-18 absolutely. Apply diagonal loading .001 times the mean weighted column energy.\nCompare full cancellation and the fixed primary, mixing half the prediction into the subtraction. No peak\nnormalization, external channel, learning, recording identity or test text. One acoustic pass per arm. Same\nfloating point greedy decoder and real inputs as the W11 feature restoration comparison; no audio retained.\nTest every row. Require >=5% fewer distant word edits without >.10 point headset or general loss, or >=.10\npoint general improvement, in either case zero new multiword deletion spans. Check accents separately. A\npositive result needs separate held safety, speech onset and matched short latency checks. No technical\ncohort selection, qualification, active devices or playback. Six meetings are one speaker component.\n",
+  "script": "d9a23b494fada7fa716a4055b74f1a539cf0a5f2a81469934344a7c77b070cab",
+  "tests": {
+    "reconstructions": 11,
+    "reconstruction_error": 1.3322676295501878e-15,
+    "complex_fits": 60,
+    "least_squares_error": 2.316346651491203e-13,
+    "delay_layout_error": 0.0,
+    "held_echo_error_ratio": 0.31228759379646875
+  },
+  "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+  "expansion": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+  "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+  "accent": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d",
+  "torch": "2.11.0",
+  "numpy": "2.5.1",
+  "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+  "predictions": {
+    "far": "ceb63872465c11f4749969c4d926e10e69e9221ef9b82f4d84710fbc4c764b69",
+    "near": "ee8380ab9584e71a3ee6263dd7cb44ac212e3a6f73d5b12e5535bf9fb8fdc6f3",
+    "general": "fc6559a5dad24660a4084bb5c7bff2ae8776618128bb83d8a5ef36e350943600",
+    "accent": "3bbfa01eaa6b03fdd6d50e5823f7eddc782d9786107e7c01ee17b034878ecd1c"
+  },
+  "performance": {
+    "far": {
+      "stock": {
+        "counts": {
+          "clips": 1768,
+          "words": 26266,
+          "edits": 2282,
+          "complete": 816,
+          "delete": 908,
+          "replace": 1005,
+          "insert": 369
+        },
+        "rate": 8.688037767456027,
+        "groups": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "clips": 297,
+            "words": 4401,
+            "edits": 200,
+            "better": 0,
+            "worse": 0,
+            "complete": 193,
+            "delete": 87,
+            "replace": 95,
+            "insert": 18
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "clips": 461,
+            "words": 7088,
+            "edits": 697,
+            "better": 0,
+            "worse": 0,
+            "complete": 212,
+            "replace": 294,
+            "delete": 313,
+            "insert": 90
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "clips": 351,
+            "words": 5131,
+            "edits": 459,
+            "better": 0,
+            "worse": 0,
+            "complete": 148,
+            "insert": 96,
+            "replace": 228,
+            "delete": 135
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 102,
+            "replace": 217,
+            "delete": 222,
+            "clips": 340,
+            "words": 5095,
+            "edits": 541,
+            "better": 0,
+            "worse": 0,
+            "complete": 127
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "clips": 178,
+            "words": 2968,
+            "edits": 230,
+            "better": 0,
+            "worse": 0,
+            "complete": 66,
+            "replace": 93,
+            "delete": 87,
+            "insert": 50
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "clips": 141,
+            "words": 1583,
+            "edits": 155,
+            "better": 0,
+            "worse": 0,
+            "complete": 70,
+            "replace": 78,
+            "delete": 64,
+            "insert": 13
+          }
+        }
+      },
+      "half": {
+        "counts": {
+          "clips": 1768,
+          "words": 26266,
+          "edits": 2275,
+          "better": 90,
+          "worse": 82,
+          "complete": 818,
+          "delete": 910,
+          "replace": 993,
+          "insert": 372
+        },
+        "rate": 8.661387344856468,
+        "groups": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "clips": 297,
+            "words": 4401,
+            "edits": 206,
+            "better": 9,
+            "worse": 11,
+            "complete": 192,
+            "delete": 92,
+            "replace": 94,
+            "insert": 20
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "clips": 461,
+            "words": 7088,
+            "edits": 696,
+            "better": 15,
+            "worse": 16,
+            "complete": 212,
+            "replace": 289,
+            "delete": 316,
+            "insert": 91
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "clips": 351,
+            "words": 5131,
+            "edits": 448,
+            "better": 19,
+            "worse": 14,
+            "complete": 155,
+            "replace": 223,
+            "delete": 127,
+            "insert": 98
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "replace": 214,
+            "delete": 219,
+            "clips": 340,
+            "words": 5095,
+            "edits": 532,
+            "better": 30,
+            "worse": 23,
+            "complete": 128,
+            "insert": 99
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "clips": 178,
+            "words": 2968,
+            "edits": 236,
+            "better": 8,
+            "worse": 9,
+            "complete": 63,
+            "replace": 92,
+            "delete": 93,
+            "insert": 51
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "clips": 141,
+            "words": 1583,
+            "edits": 157,
+            "better": 9,
+            "worse": 9,
+            "complete": 68,
+            "replace": 81,
+            "delete": 63,
+            "insert": 13
+          }
+        }
+      },
+      "full": {
+        "counts": {
+          "clips": 1768,
+          "words": 26266,
+          "edits": 2277,
+          "better": 131,
+          "worse": 126,
+          "complete": 819,
+          "delete": 906,
+          "replace": 989,
+          "insert": 382
+        },
+        "rate": 8.669001751313486,
+        "groups": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "clips": 297,
+            "words": 4401,
+            "edits": 207,
+            "better": 11,
+            "worse": 16,
+            "complete": 190,
+            "delete": 85,
+            "replace": 99,
+            "insert": 23
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "clips": 461,
+            "words": 7088,
+            "edits": 701,
+            "better": 26,
+            "worse": 28,
+            "complete": 213,
+            "replace": 283,
+            "delete": 325,
+            "insert": 93
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "clips": 351,
+            "words": 5131,
+            "edits": 452,
+            "better": 31,
+            "worse": 31,
+            "complete": 156,
+            "replace": 224,
+            "delete": 124,
+            "insert": 104
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "insert": 97,
+            "replace": 217,
+            "delete": 217,
+            "clips": 340,
+            "words": 5095,
+            "edits": 531,
+            "better": 36,
+            "worse": 29,
+            "complete": 125
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "clips": 178,
+            "words": 2968,
+            "edits": 234,
+            "better": 15,
+            "worse": 14,
+            "complete": 66,
+            "replace": 91,
+            "delete": 93,
+            "insert": 50
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "clips": 141,
+            "words": 1583,
+            "edits": 152,
+            "better": 12,
+            "worse": 8,
+            "complete": 69,
+            "replace": 75,
+            "delete": 62,
+            "insert": 15
+          }
+        }
+      }
+    },
+    "near": {
+      "stock": {
+        "counts": {
+          "clips": 1768,
+          "words": 26266,
+          "edits": 1380,
+          "complete": 1020,
+          "delete": 449,
+          "replace": 621,
+          "insert": 310
+        },
+        "rate": 5.253940455341506,
+        "groups": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "clips": 297,
+            "words": 4401,
+            "edits": 110,
+            "better": 0,
+            "worse": 0,
+            "complete": 223,
+            "delete": 37,
+            "replace": 52,
+            "insert": 21
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "insert": 78,
+            "clips": 461,
+            "words": 7088,
+            "edits": 423,
+            "better": 0,
+            "worse": 0,
+            "complete": 267,
+            "replace": 161,
+            "delete": 184
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "clips": 351,
+            "words": 5131,
+            "edits": 312,
+            "better": 0,
+            "worse": 0,
+            "complete": 181,
+            "insert": 86,
+            "replace": 145,
+            "delete": 81
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "delete": 82,
+            "replace": 133,
+            "clips": 340,
+            "words": 5095,
+            "edits": 290,
+            "better": 0,
+            "worse": 0,
+            "complete": 172,
+            "insert": 75
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "clips": 178,
+            "words": 2968,
+            "edits": 153,
+            "better": 0,
+            "worse": 0,
+            "complete": 90,
+            "replace": 78,
+            "delete": 38,
+            "insert": 37
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "clips": 141,
+            "words": 1583,
+            "edits": 92,
+            "better": 0,
+            "worse": 0,
+            "complete": 87,
+            "replace": 52,
+            "delete": 27,
+            "insert": 13
+          }
+        }
+      },
+      "half": {
+        "counts": {
+          "clips": 1768,
+          "words": 26266,
+          "edits": 1376,
+          "better": 26,
+          "worse": 23,
+          "complete": 1019,
+          "delete": 438,
+          "replace": 631,
+          "insert": 307
+        },
+        "rate": 5.2387116424274724,
+        "groups": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "clips": 297,
+            "words": 4401,
+            "edits": 112,
+            "better": 1,
+            "worse": 3,
+            "complete": 222,
+            "delete": 37,
+            "replace": 54,
+            "insert": 21
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "insert": 80,
+            "clips": 461,
+            "words": 7088,
+            "edits": 425,
+            "better": 5,
+            "worse": 6,
+            "complete": 262,
+            "replace": 165,
+            "delete": 180
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "clips": 351,
+            "words": 5131,
+            "edits": 314,
+            "better": 5,
+            "worse": 7,
+            "complete": 179,
+            "insert": 85,
+            "replace": 149,
+            "delete": 80
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "delete": 80,
+            "replace": 133,
+            "clips": 340,
+            "words": 5095,
+            "edits": 284,
+            "better": 11,
+            "worse": 5,
+            "complete": 175,
+            "insert": 71
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "clips": 178,
+            "words": 2968,
+            "edits": 149,
+            "better": 3,
+            "worse": 1,
+            "complete": 93,
+            "replace": 78,
+            "delete": 34,
+            "insert": 37
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "clips": 141,
+            "words": 1583,
+            "edits": 92,
+            "better": 1,
+            "worse": 1,
+            "complete": 88,
+            "replace": 52,
+            "delete": 27,
+            "insert": 13
+          }
+        }
+      },
+      "full": {
+        "counts": {
+          "clips": 1768,
+          "words": 26266,
+          "edits": 1373,
+          "better": 43,
+          "worse": 34,
+          "complete": 1022,
+          "delete": 436,
+          "replace": 628,
+          "insert": 309
+        },
+        "rate": 5.227290032741948,
+        "groups": {
+          "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+            "clips": 297,
+            "words": 4401,
+            "edits": 113,
+            "better": 1,
+            "worse": 4,
+            "complete": 222,
+            "delete": 36,
+            "replace": 55,
+            "insert": 22
+          },
+          "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+            "insert": 83,
+            "clips": 461,
+            "words": 7088,
+            "edits": 428,
+            "better": 8,
+            "worse": 11,
+            "complete": 264,
+            "replace": 163,
+            "delete": 182
+          },
+          "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+            "clips": 351,
+            "words": 5131,
+            "edits": 316,
+            "better": 7,
+            "worse": 10,
+            "complete": 177,
+            "insert": 85,
+            "replace": 149,
+            "delete": 82
+          },
+          "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+            "delete": 76,
+            "replace": 134,
+            "clips": 340,
+            "words": 5095,
+            "edits": 280,
+            "better": 17,
+            "worse": 6,
+            "complete": 177,
+            "insert": 70
+          },
+          "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+            "clips": 178,
+            "words": 2968,
+            "edits": 147,
+            "better": 6,
+            "worse": 2,
+            "complete": 92,
+            "replace": 76,
+            "delete": 33,
+            "insert": 38
+          },
+          "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+            "clips": 141,
+            "words": 1583,
+            "edits": 89,
+            "better": 4,
+            "worse": 1,
+            "complete": 90,
+            "replace": 51,
+            "delete": 27,
+            "insert": 11
+          }
+        }
+      }
+    },
+    "general": {
+      "stock": {
+        "macro": 5.537278457251071,
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "by_source": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "new_spans": 0,
+        "changed": 0
+      },
+      "half": {
+        "macro": 5.564482848007164,
+        "delta": 0.027204390756093204,
+        "interval": [
+          -0.02,
+          0.07
+        ],
+        "by_source": {
+          "ami": 6.933019976498238,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.7371695178849142,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.951044239838311
+        },
+        "new_spans": 3,
+        "changed": 103
+      },
+      "full": {
+        "macro": 5.517783251487173,
+        "delta": -0.019495205763898262,
+        "interval": [
+          -0.08,
+          0.04
+        ],
+        "by_source": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.332449160035367,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 5.928587469121941
+        },
+        "new_spans": 6,
+        "changed": 180
+      }
+    },
+    "accent": {
+      "stock": {
+        "counts": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 775,
+          "complete": 285,
+          "delete": 429,
+          "replace": 290,
+          "insert": 56
+        },
+        "rate": 13.87645478961504,
+        "groups": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 694,
+            "better": 0,
+            "worse": 0,
+            "complete": 55,
+            "delete": 419,
+            "replace": 228,
+            "insert": 47
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 10,
+            "better": 0,
+            "worse": 0,
+            "complete": 22,
+            "replace": 8,
+            "insert": 2
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 11,
+            "better": 0,
+            "worse": 0,
+            "complete": 6,
+            "replace": 8,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 32,
+            "better": 0,
+            "worse": 0,
+            "complete": 45,
+            "replace": 22,
+            "delete": 6,
+            "insert": 4
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 7,
+            "better": 0,
+            "worse": 0,
+            "complete": 16,
+            "insert": 1,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 18,
+            "clips": 157,
+            "words": 1065,
+            "edits": 21,
+            "better": 0,
+            "worse": 0,
+            "complete": 141,
+            "delete": 2,
+            "insert": 1
+          }
+        }
+      },
+      "half": {
+        "counts": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 771,
+          "better": 11,
+          "worse": 7,
+          "complete": 284,
+          "delete": 423,
+          "replace": 291,
+          "insert": 57
+        },
+        "rate": 13.804834377797672,
+        "groups": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 689,
+            "better": 9,
+            "worse": 5,
+            "complete": 55,
+            "delete": 413,
+            "replace": 230,
+            "insert": 46
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 11,
+            "better": 1,
+            "worse": 1,
+            "complete": 22,
+            "insert": 3,
+            "replace": 8
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 11,
+            "better": 0,
+            "worse": 0,
+            "complete": 6,
+            "replace": 8,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 31,
+            "better": 1,
+            "worse": 0,
+            "complete": 45,
+            "replace": 21,
+            "delete": 6,
+            "insert": 4
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 8,
+            "better": 0,
+            "worse": 1,
+            "complete": 15,
+            "insert": 2,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 18,
+            "clips": 157,
+            "words": 1065,
+            "edits": 21,
+            "better": 0,
+            "worse": 0,
+            "complete": 141,
+            "delete": 2,
+            "insert": 1
+          }
+        }
+      },
+      "full": {
+        "counts": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 768,
+          "better": 14,
+          "worse": 8,
+          "complete": 285,
+          "delete": 426,
+          "replace": 287,
+          "insert": 55
+        },
+        "rate": 13.751119068934646,
+        "groups": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 688,
+            "better": 12,
+            "worse": 7,
+            "complete": 55,
+            "delete": 416,
+            "replace": 227,
+            "insert": 45
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 9,
+            "better": 1,
+            "worse": 0,
+            "complete": 23,
+            "replace": 7,
+            "insert": 2
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 11,
+            "better": 0,
+            "worse": 0,
+            "complete": 6,
+            "replace": 8,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 31,
+            "better": 1,
+            "worse": 0,
+            "complete": 45,
+            "replace": 21,
+            "delete": 6,
+            "insert": 4
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 8,
+            "better": 0,
+            "worse": 1,
+            "complete": 15,
+            "insert": 2,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 18,
+            "clips": 157,
+            "words": 1065,
+            "edits": 21,
+            "better": 0,
+            "worse": 0,
+            "complete": 141,
+            "delete": 2,
+            "insert": 1
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "half": {
+      "distant_relative": 0.0030674846625766694,
+      "headset_points": -0.01522881291403344,
+      "microphone": false,
+      "general": false
+    },
+    "full": {
+      "distant_relative": 0.002191060473269113,
+      "headset_points": -0.026650422599558077,
+      "microphone": false,
+      "general": false
+    }
+  },
+  "scope": "Independent front-end intervention only. Greedy stock probabilities, no paired supervision, no labels in signal processing. Identical control transcripts on all 5,960 files versus the earlier feature restoration comparison. Each channel is processed in isolation. Readings are saved only as aggregate public evidence. The meeting comparison is descriptive because all six check meetings are connected by speakers.",
+  "decision": "Reject: each condition slightly decreased distant-microphone errors but missed the five percent relative threshold. The small general change at full strength included zero under paired resampling and introduced six new multiword deletion spans. No latency or product claim."
+}
