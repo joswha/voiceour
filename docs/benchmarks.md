@@ -5592,3 +5592,32 @@ All three general searches had six new deletion spans before
 the lexical check and none after it. Choosing among the checked
 readings with the answers available could give 3.9534%. That
 is a limit on the alternatives, not the result of a recognizer.
+
+## AgentBench W11: estimating the recognizer’s own token frequencies — 2026-12-21
+
+**Replacing the token bonus lost eleven developer values.** The
+[experiment](../benchmarks/results/20261221-agentbench-w11-event-prior.json)
+estimated how often each token followed another in the recognizer’s
+output. It used the probabilities of all timings on the retained
+labels of 9,481 real and 2,849 synthetic training recordings.
+It discounted frequent transitions when applying the language model.
+
+| Rule | Developer word edits | Values / 440 | General macro U-WER after lexical check |
+|---|---:|---:|---:|
+| Original bonus | 348 | 393 | 5.3964% |
+| Single-token frequencies | 357 | 391 | 5.4266% |
+| Pairs on the most likely frame paths | 398 | 383 | 5.4337% |
+| Pairs across all timings | 393 | 382 | 5.4301% |
+
+The last rule also increased missed values from 462 to 473 on
+882 separate synthetic recordings. None of the checked rules
+introduced a new multiword deletion on general speech.
+
+### Offline search throughput
+
+Ten Mac workers ran 35,736 searches on 5,956 saved inputs in
+54.71 seconds, excluding startup. Search and conversion to text took
+98% of the measured time inside the workers. On the same 60 short
+training clips, ten workers took 0.34 seconds on average, against
+0.65 seconds for five. The two orders gave identical text. This
+measures research throughput, not application latency.
