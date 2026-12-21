@@ -6274,3 +6274,22 @@ Selection on other speakers gave 343 word edits and 395 values,
 two short of the development minimum. All three general rotations
 kept native recognition to avoid new deletions. A second calculation
 verified 4,174 complete likelihoods, including repeated labels.
+
+## AgentBench W11: lecture rights and missing spoken words — 2026-12-21
+
+**Neither source passed the [supply check](../benchmarks/results/20261221-agentbench-w11-omitted-speech.json).**
+No recordings were requested.
+
+- The [SlideSpeech paper](https://arxiv.org/abs/2309.05396) lists
+  435 computer science videos in its training material. The
+  [project licence](https://slidespeech.github.io/#Download)
+  names the metadata. The authors
+  describe the corpus as intended for academic research only.
+  That did not establish permission to use the recordings here.
+- The [speechocean762 training annotations](https://github.com/jimbozhang/speechocean762/tree/613968e3b0b789fc33936fb5eba1973176ba7d11)
+  gave no pair of readings of the same prompt. The check needed
+  64 pairs with one or two words missing in one reading. Across
+  15,849 word occurrences rated by five judges, none received four
+  “no voice” scores. All 2,500 prompts were distinct even without
+  spaces and punctuation. This includes 420 readings initially
+  excluded because the sentence and word annotations differed.

@@ -1,0 +1,188 @@
+{
+  "scope": "Supply checks for real human speech, before requesting a waveform. The two sources address technical exposure and natural readback omissions separately. No audio, features, held or private data, individual attributes or recognition. The pronunciation release has one joint annotation file; only objects on its training list were parsed. No published test partition files requested. No change to eligibility or training inputs.",
+  "lecture": {
+    "source": "https://www.openslr.org/144/",
+    "author_release": "https://slidespeech.github.io/",
+    "paper": "https://arxiv.org/abs/2309.05396",
+    "publisher_scripts": "https://github.com/Mashiro009/slidespeech_dl",
+    "credit": "Haoxu Wang, Fan Yu, Xian Shi, Yuezhang Wang, Shiliang Zhang, Ming Li. SlideSpeech: A Large Scale Slide-Enriched Audio-Visual Corpus. ICASSP 2024. https://doi.org/10.1109/ICASSP48485.2024.10448079",
+    "train_catalogue": {
+      "videos": 1659,
+      "computer_science_videos": 435,
+      "computer_science_hours": 161.0,
+      "labels": "ASR candidates filtered using subtitle agreement. The authors do not describe the training words as human-verified."
+    },
+    "use": "OpenSLR lists CC BY-SA 4.0, but the project download page specifically names the metadata. Paper section 3 limits intended corpus use to academic research. The release scripts obtain recordings from the original video service. No per-recording reuse permission documented in the inspected sources.",
+    "decision": "Do not request the video, speech or combined annotation archives for product-directed research. No speech exposure."
+  },
+  "word_accuracy": {
+    "plan": {
+      "method": "W11 training-annotation supply only. Is there human evidence to separate a real omitted word from\nan acoustic recognizer failing to hear it? Source: speechocean762 (Junbo Zhang et al., Interspeech 2021,\nhttps://arxiv.org/abs/2104.01378). Publisher codebook: on WORD accuracy, 0 means no voice, 1 means hard\nto distinguish, not the same label. The paper combines 0-1; use the finer release convention only as a\nproxy, never a verified verbatim reference. Five individual ratings, not a threshold on the mean score.\nOpenSLR lists CC BY 4.0; the publisher documents free commercial and non-commercial use. Internal ASR\nsupply research only. Request only training text and group mapping and the shared original word-rating\nmetadata. Parse only records on the train list, by exact key ranges. No test directory, signal, identity\ninspection, demographic file, ASR, fitting, benchmark text, external service inference or use of individual\nratings as a learner attribute. Anonymous group equality only. No raw clip or individual names in reports.\n\nCount each contiguous gap of one or two prompt words that >=4 of 5 judges marked zero, including first or\nlast positions. For a pair require exactly that gap, >=2 other words and at least four ratings >=7 on every\nother word. The reference partner needs the identical full prompt, a different source group, and >=4 ratings\n>=7 for EVERY word. No reuse of a row. Compute maximum cardinality and verify independently using the\nclosed form for the complete bipartite graph minus within-group edges. Report counts for adjacent gaps\nseparately. Require >=64 pairs, >=32 prompts and >=32 source groups eligible on EACH side before considering\nany audio, contamination checks or re-scoring. This is a feasibility maximum; passing would still need\nscreening and a new evaluation plan. Do not fetch any audio during this step, even if the screen passes.\n",
+      "minimum": {
+        "gap_groups": 32,
+        "pairs": 64,
+        "prompts": 32,
+        "spoken_groups": 32
+      },
+      "refusal": {
+        "log": "04146ce11e171f6627b3c71df0ad7ef568928ec29ce82c06aac19ee49f08d31f",
+        "plan": "a27259e62f70a3fc80024843d320cc1bef5bc16f03cb103259b9f3ab86eff7ea",
+        "reason": "First extraction stopped on a training text, scored sentence or scored word mismatch. Preserve the refusal; admit only aligned rows. Count every excluded reading as one extra possible pair in a separate generous bound.",
+        "script": "4d604e1c9f60cae451b2aa5cb2280e8cfe3360c30bf64f07088f98fa3ca88d8e"
+      },
+      "script": "f780093ebc26b24d47a738abd63e187d55af9c31d14fb89073f58772ae16b09c",
+      "selected_files": {
+        "resource/scores-detail.json": [
+          19692352,
+          "47eb0c1dac88ba2ffef48f3082e39ee23155842b"
+        ],
+        "train/text": [
+          99228,
+          "2a552ffc869ccec69fc9d4dcd61ef2747f369908"
+        ],
+        "train/utt2spk": [
+          37500,
+          "2748200ab9de96fe67360869fce54e1bc1740327"
+        ]
+      },
+      "source": {
+        "catalogue": "https://www.openslr.org/101/",
+        "credit": "Junbo Zhang, Zhiwen Zhang, Yongqing Wang, Zhiyong Yan, Qiong Song, Yukai Huang, Ke Li, Daniel Povey, Yujun Wang. speechocean762: An Open-Source Non-native English Speech Corpus For Pronunciation Assessment. Interspeech 2021.",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "licence_note": "OpenSLR attribution terms. The authors also list free commercial and non-commercial use. No distribution or acquisition of recordings.",
+        "publication": "https://arxiv.org/abs/2104.01378",
+        "repository": "https://github.com/jimbozhang/speechocean762"
+      },
+      "tree": "a9df904dee32c82b519b5518d4af34414d890d89"
+    },
+    "report": {
+      "checks": {
+        "gap_groups": false,
+        "pairs": false,
+        "prompts": false,
+        "spoken_groups": false
+      },
+      "classification": {
+        "complete": 1434,
+        "other": 636,
+        "short": 10,
+        "unaligned": 420
+      },
+      "eligible": false,
+      "groups": 104,
+      "labels": 12747,
+      "matched": {
+        "all": {
+          "edges": 0,
+          "gap_groups": 0,
+          "pairs": 0,
+          "prompts": 0,
+          "spoken_groups": 0
+        },
+        "double": {
+          "edges": 0,
+          "gap_groups": 0,
+          "pairs": 0,
+          "prompts": 0,
+          "spoken_groups": 0
+        },
+        "single": {
+          "edges": 0,
+          "gap_groups": 0,
+          "pairs": 0,
+          "prompts": 0,
+          "spoken_groups": 0
+        }
+      },
+      "no_voice_votes": {
+        "0": 12682,
+        "1": 60,
+        "2": 3,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "position": {},
+      "prompts": 2080,
+      "rows": 2500,
+      "script": "f780093ebc26b24d47a738abd63e187d55af9c31d14fb89073f58772ae16b09c",
+      "source": "0976e7eaa1bce324857eafde271fe2d4e505b37f15cc45bf4892035fbc351633",
+      "tests": {
+        "graphs": 7108,
+        "patterns": 3905
+      },
+      "upper_with_all_mismatches": 420
+    },
+    "source": {
+      "files": {
+        "resource/scores-detail.json": {
+          "blob": "47eb0c1dac88ba2ffef48f3082e39ee23155842b",
+          "bytes": 19692352,
+          "sha256": "8a90ff40558fe8032d9bfa919429dcae267c0ec3fbdedf1dca30c0515ea989e1",
+          "url": "https://raw.githubusercontent.com/jimbozhang/speechocean762/613968e3b0b789fc33936fb5eba1973176ba7d11/resource/scores-detail.json"
+        },
+        "train/text": {
+          "blob": "2a552ffc869ccec69fc9d4dcd61ef2747f369908",
+          "bytes": 99228,
+          "sha256": "32073dd72e20edb4ad051b7b49979d5cab4c2158c2d6396a08e3dfad6ad9ffe1",
+          "url": "https://raw.githubusercontent.com/jimbozhang/speechocean762/613968e3b0b789fc33936fb5eba1973176ba7d11/train/text"
+        },
+        "train/utt2spk": {
+          "blob": "2748200ab9de96fe67360869fce54e1bc1740327",
+          "bytes": 37500,
+          "sha256": "e83546f91fa7444547b8c690ef004ad514eee1f7066d38ec87f7a6c847c84737",
+          "url": "https://raw.githubusercontent.com/jimbozhang/speechocean762/613968e3b0b789fc33936fb5eba1973176ba7d11/train/utt2spk"
+        }
+      },
+      "plan": "6b7a3778c931d3a7443a1e900318fe0e0855ca61a9718796133b6dbde9747cad",
+      "projection": "9e14b5d7c092b4794dd5394be6d21bd2f4771e9588267939306c3bb1b04fb9b7",
+      "quality": {
+        "different_lengths": 0,
+        "mismatch": 420,
+        "same_ascii_letters_digits": 420,
+        "sentence_differs_from_words": 420,
+        "sheet_differs_from_rating": 420
+      },
+      "revision": "613968e3b0b789fc33936fb5eba1973176ba7d11"
+    },
+    "bound": {
+      "alignment": {
+        "length_match": 2498,
+        "missing_key": 0,
+        "token_letters_digits_agree": 2498,
+        "unaligned": 420,
+        "word_matches_sheet": 2500
+      },
+      "all_rows_with_quorum": 0,
+      "all_words": 15849,
+      "could_support_minimum": false,
+      "exact": {
+        "cross_source": 0,
+        "distinct": 2500,
+        "repeated": 0,
+        "row_disjoint_upper": 0
+      },
+      "groups": 125,
+      "pair_upper": 0,
+      "parent": "3abce44370b7d1aa98084c18c54087c98012f533f56c9bc9ee2cd3895156dc39",
+      "protocol": "Independent generous upper bounds, not a second selection policy. The first strict pass excluded 420\ntraining rows. Count every train prompt even if it is misaligned or otherwise ineligible. A pair still\nneeds one repeated prompt and a distinct recording group; check repeated word sequences and the further\nrelaxation that ignores punctuation and spaces. Independently count every training word with four or five\nzero word-accuracy scores, even ignoring position, neighbors, disagreement or repeated prompt constraints.\nCompare the non-disputed ratings with the stored projection. Do not retain prompts, IDs or any signal.\n",
+      "rows": 2500,
+      "script": "ab842b371c3f26b429983eb22d08faadb9105f7e5d2a6716f55272a94a61cc45",
+      "without_punctuation_or_spaces": {
+        "cross_source": 0,
+        "distinct": 2500,
+        "repeated": 0,
+        "row_disjoint_upper": 0
+      },
+      "zero_scores": {
+        "0": 15552,
+        "1": 284,
+        "2": 10,
+        "3": 3,
+        "4": 0,
+        "5": 0
+      }
+    }
+  },
+  "decision": "Reject both acquisitions. The lecture catalogue is not a recording-level rights grant. In the pronunciation training split there was no word with four zero ratings and no repeated prompt. Exact alignment across all three text layers failed for 420 items. The independent all-row bound used the original training list and separate word labels even for those 420 items. Their inclusion cannot supply any qualifying pair. Ratings estimate pronunciation quality; they do not confirm what a speaker said."
+}
