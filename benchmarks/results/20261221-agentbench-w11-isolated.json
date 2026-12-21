@@ -1,0 +1,233 @@
+{
+  "protocol": {
+    "scope": "W11 external stress test of the frozen structure routing policy, not whole instructions or qualification. No training, no score selection, no personal vocabulary. Never infer demographic traits or speaker identity. Do not retain or print demographics or source response IDs. No addresses. No speaker interaction or playback.",
+    "source": "sakshee05/alphanumeric-audio-dataset",
+    "revision": "5d6afe2c9525e14dc93b1638818d5dfa85e36d3d",
+    "license": "MIT, Copyright (c) 2024 Sakshee Patil. Retain the source notice. The public collection protocol describes randomized names and phone numbers, speaker consent and anonymization.",
+    "sample": "All available correctly indexed source files in audio_data/Names and audio_data/Numbers. Require unique file bindings and one anonymous response key per participant. Convert to 16 kHz mono PCM16 locally. No truncation. Track any missing audio, bad format, empty or non-ASCII spelling, nonphone, and duplicate audio or group. Do not select by recognition scores. Keep repeat prompts in the same descriptive study, report counts, not a population claim.",
+    "frozen": "Use the W10 switched Q8 file 4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177, and the W11 primary three-vote selector from the first split-engine executable c89de014c846b264692c2ad7e0395583ec9460fb39a9e8eb2be432c7fa7f8c28 (event head dump 7ca48bc702e95707ddc160edb4ece43ed16f4aa85f62f772dc4b0b3fe847c2a0). No candidate sees source text, category, file name or labels. Compare its greedy output with stock, unconditional specialist and original W5 late switch without LM. Run the new route before any accuracy is measured.",
+    "measurement": "For randomized spelled names, compare the complete sequence of ASCII name letters flattened across spaces, hyphens and apostrophes. For randomized phone numbers, preserve every digit including leading zeros and ignore conventional grouping. Whole-string equality of the recognizer's sequence after frozen vcb_score._atoms and removing breaks is primary; report character edit counts on the same strings and the looser vcb_score.recovered diagnostic. Count switches. Report each task separately and success on both tasks for the same anonymous response group. Bootstrap whole participant keys 10000 times with seed 20261221. A scheduling success here requires retaining every previously correct exact string of the W5 late switch AND strictly more exact strings than stock on BOTH tasks. Failing this means that the controls on long prompts cannot establish transfer to these shorter readings. No official benchmark or speaker-general performance claim."
+  },
+  "inputs": {
+    "source": {
+      "plan": "3b6a812f8c4d662f0cc2e532f30e4eee778a4cfd7cf8192fb2786476821db612",
+      "source": "sakshee05/alphanumeric-audio-dataset",
+      "revision": "5d6afe2c9525e14dc93b1638818d5dfa85e36d3d",
+      "LICENSE": "696da3aaea2f44f88b6bf9c38a058593fe4fbc55dab2d76be6ba152ee0e01013",
+      "README.md": "6faac53e03db87e3f2a6f812304d3f098bcf32e7c957451d54d1dbb679d0859b",
+      "docs/collection_protocol.md": "7ab109edeea4e845edb2cef6bdca06d08130fd11127e4439df726ca6bead36f5",
+      "docs/dataset_description.md": "2b7cda47d727e58746eadf98189d39db4547afc6f25722dd3b7ce7c82696ffd3",
+      "table": "d39f8a761512c929d3e076220467493c54491674928573f0e8d7b2af77b7dd8c"
+    },
+    "protocol": "3b6a812f8c4d662f0cc2e532f30e4eee778a4cfd7cf8192fb2786476821db612",
+    "code": "bd277daeb149cd9f8d35a16e95bbd710625ef2ce0d97ef2ec7c4aa61101c4fb2",
+    "manifest": "61c92b390c3609c3fe70b46240edc95be59306be8f8d55d4e8b68525fd222e93",
+    "rates": {
+      "44100": 62,
+      "16000": 2,
+      "48000": 71,
+      "24000": 2,
+      "22050": 2
+    },
+    "groups": 70,
+    "paired": 69,
+    "exclusions": {
+      "duplicate_pcm": 1
+    },
+    "tasks": {
+      "spelling": 70,
+      "digits": 69
+    },
+    "distinct_targets": {
+      "spelling": 70,
+      "digits": 69
+    },
+    "seconds": 1153.417,
+    "duration_max": 22.4769375,
+    "soxr": "1.0.0",
+    "soundfile": "0.14.0",
+    "before_decoding": {
+      "excluded_duplicate_pair": 2,
+      "clips": 138,
+      "groups": 69,
+      "seconds": 1148.1903125,
+      "ordered_wav_sha256": "d8b6b1a3ae32dd312ca2caeafce349702716fa59a07e252868295c844944c5e1"
+    }
+  },
+  "client": "440532146e30dc5119448b63ce06b7f31ee506ae0cb8c2cb7939038391057fd3",
+  "early": "c89de014c846b264692c2ad7e0395583ec9460fb39a9e8eb2be432c7fa7f8c28",
+  "head": "7ca48bc702e95707ddc160edb4ece43ed16f4aa85f62f772dc4b0b3fe847c2a0",
+  "rule": {
+    "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+    "middle": "404b812d3a9e9af4413d1890f873d64eef90a80a87bee806322f0abcb8e4297b",
+    "weights": [
+      3.025718462960595,
+      0.599545263889908,
+      0.3560663359737527,
+      0.0,
+      0.5784325477713236,
+      2.3312947780308813,
+      0.25893304318650623,
+      0.648646386253677,
+      0.47208286394275956,
+      3.3493534159669616
+    ],
+    "level": 7.126656925214617,
+    "gate_sha256": "ebfb1c55e6db0d8195596e78c43de797141b1662989141fa9e7fdf1993d2989a",
+    "cues_sha256": "dcd62dc148c8f4a111080e61ca27e95f474c0d39e586aa896c9cce9dee32d2c6",
+    "script_sha256": "3bdafcbee750d14f6c6ab36d7e1c57a889e3fa60726b639a7da5470197897464"
+  },
+  "prediction_sha256": {
+    "both": "391036c9e64a37d47f5d692b341958422cd159c1c7046784f3330d0f3d23b19a",
+    "early": "b987f8063975726f462b3bfebc16991dbeb06ee373820179da07461a6faf5c8e"
+  },
+  "counts": {
+    "digits": {
+      "stock": {
+        "clips": 69,
+        "characters": 675,
+        "errors": 54,
+        "exact": 54,
+        "recovered": 54,
+        "blank": 0
+      },
+      "specialist": {
+        "clips": 69,
+        "characters": 675,
+        "errors": 25,
+        "exact": 61,
+        "recovered": 61,
+        "blank": 0
+      },
+      "late": {
+        "clips": 69,
+        "characters": 675,
+        "errors": 36,
+        "exact": 58,
+        "recovered": 58,
+        "blank": 0
+      },
+      "early": {
+        "clips": 69,
+        "characters": 675,
+        "errors": 34,
+        "exact": 59,
+        "recovered": 59,
+        "blank": 0
+      }
+    },
+    "spelling": {
+      "stock": {
+        "clips": 69,
+        "characters": 808,
+        "errors": 85,
+        "exact": 46,
+        "recovered": 47,
+        "blank": 0
+      },
+      "specialist": {
+        "clips": 69,
+        "characters": 808,
+        "errors": 78,
+        "exact": 46,
+        "recovered": 47,
+        "blank": 0
+      },
+      "late": {
+        "clips": 69,
+        "characters": 808,
+        "errors": 82,
+        "exact": 45,
+        "recovered": 46,
+        "blank": 0
+      },
+      "early": {
+        "clips": 69,
+        "characters": 808,
+        "errors": 83,
+        "exact": 45,
+        "recovered": 46,
+        "blank": 0
+      }
+    }
+  },
+  "switches": {
+    "digits": {
+      "early": 25,
+      "late": 13,
+      "second": 11,
+      "graph_text_difference": 0
+    },
+    "spelling": {
+      "early": 36,
+      "late": 38,
+      "second": 19,
+      "graph_text_difference": 0
+    }
+  },
+  "paired": {
+    "digits": {
+      "stock": {
+        "gains": 5,
+        "losses": 0,
+        "net95_exact": [
+          1.0,
+          10.0
+        ],
+        "net95_edits": [
+          -40.0,
+          -5.0
+        ]
+      },
+      "late": {
+        "gains": 1,
+        "losses": 0,
+        "net95_exact": [
+          0.0,
+          3.0
+        ],
+        "net95_edits": [
+          -5.0,
+          0.0
+        ]
+      }
+    },
+    "spelling": {
+      "stock": {
+        "gains": 2,
+        "losses": 3,
+        "net95_exact": [
+          -5.0,
+          3.0
+        ],
+        "net95_edits": [
+          -10.0,
+          4.0
+        ]
+      },
+      "late": {
+        "gains": 0,
+        "losses": 0,
+        "net95_exact": [
+          0.0,
+          0.0
+        ],
+        "net95_edits": [
+          0.0,
+          3.0
+        ]
+      }
+    }
+  },
+  "complete": {
+    "stock": 36,
+    "specialist": 42,
+    "late": 38,
+    "early": 39
+  },
+  "pass": false,
+  "scope": "External isolated randomized readings, not whole instructions or qualification. Source prompts are intended values rather than verified verbatim transcripts. The unit is a matched anonymous survey response. No demographic data or identities entered recognition. No training or tuning on the study.",
+  "source_url": "https://huggingface.co/datasets/sakshee05/alphanumeric-audio-dataset/tree/5d6afe2c9525e14dc93b1638818d5dfa85e36d3d",
+  "paired_manifest": "755132a43b4930cb0d7089e0c9c71760fb6d2e859b6718eab9822e38fe9600f2",
+  "decision": "Reject transfer of the earlier scheduling result: digits improved but spelling did not. The 139-row receipt is the intermediate source inventory. One response had identical PCM for two different tasks. Both assignments were excluded before recognition. The complete comparison used 138 recordings across 69 pairs."
+}

@@ -940,6 +940,29 @@ The scorer uses the W5 decision on `stock` for both switches. It counts exact
 normalized utterances, word edits, new deletion spans and polarity marker
 differences. None establishes that an agent could complete the instruction.
 
+### W11: isolated spelling and digits
+
+Use the [randomized readings](https://huggingface.co/datasets/sakshee05/alphanumeric-audio-dataset/tree/5d6afe2c9525e14dc93b1638818d5dfa85e36d3d)
+by Sakshee Patil (MIT, 2024) only for evaluation. Keep the licence, card,
+collection protocol and description. Do not retain the survey, demographics
+or source response identifiers. Never request address audio. The prompts
+specify intended values, not verified verbatim speech.
+
+```sh
+uv --no-config run --frozen --project bench --with soxr==1.0.0 python bench/agentbench/isolated.py acquire
+ab isolated verify
+ab isolated score "$BOTH" "$EARLY" "$REPORT"
+```
+
+Convert the recordings to mono 16 kHz PCM16. If a waveform has two
+assignments, exclude both before recognition. Keep only complete pairs.
+Pass only audio to the recognizer. Use `w11/randomized/paired.jsonl` order
+for both prediction files. Both need `id`. The first gives `stock` and
+`specialist` text. The second gives `early` text and the `early_switch`
+and `second` booleans. The scorer calculates the late switch from `stock`.
+Count a complete reading only when the entire normalized character string
+matches. Also count responses with both values correct.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -3154,3 +3177,25 @@ general speech. Each of the general comparisons added one multiword deletion.
 Even the best fixed choice for each input recovered only 395 values.
 The lowest unguarded general result was 5.2910%, with six new deletions.
 The development and general comparisons used separate searches.
+
+## AgentBench W11: isolated readings by 69 response groups — 2026-12-21
+
+**Early switching improved complete digit strings but not spelling.**
+The [paired study](../benchmarks/results/20261221-agentbench-w11-isolated.json)
+used [randomized prompts](#w11-isolated-spelling-and-digits).
+One of 70 response groups assigned the same audio to both tasks.
+Neither assignment was scored. The remaining 138 recordings received no
+text hints. The [shipping recognizer](asr.md#model-contract-and-vendor-rules)
+did not change.
+
+| Greedy recognition | Complete digit strings / 69 | Complete spellings / 69 | Both correct / 69 |
+| --- | ---: | ---: | ---: |
+| Stock | 54 | 46 | 36 |
+| Specialist | 61 | 46 | 42 |
+| Late switch | 58 | 45 | 38 |
+| Early switch with fallback | 59 | 45 | 39 |
+
+Compared with stock, early switching gained five digit strings and lost
+none. It gained two spellings and lost three. It preserved every reading
+the late switch got right. The requirement for gains over stock on both
+tasks failed. These isolated values do not measure complete instructions.
