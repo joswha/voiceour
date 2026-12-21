@@ -1,0 +1,543 @@
+{
+  "plan": {
+    "all_positive": 85,
+    "disagreements": 173,
+    "encoding": "input order, big-endian uint32 ordinal and binary64 A,S,R,A-S,A-R",
+    "equal_to_zero": [
+      0,
+      0,
+      0
+    ],
+    "evidence_sha256": "192bb7e3f76807900bd8cedd04b4fd9868cd2ee2fdbebc499f713d916dcd2f71",
+    "existing_choice_counts": {
+      "actual": 147,
+      "both": 73,
+      "minus-reverse": 85,
+      "minus-silence": 77,
+      "reverse": 119,
+      "silence": 120
+    },
+    "fixed": 1707,
+    "grid_axis_cells": [
+      148,
+      101,
+      103
+    ],
+    "grid_cells": 1539644,
+    "lcm": "897377883967598026805165891940",
+    "macro_units_divisor": "8076400955708382241246493027460",
+    "macro_units_multiplier": 100,
+    "method": "Finite-sample capacity question, not a recognizer, a fit or an operating point. Only the open\n1880 archived waveform-comparison rows. Keep latent on the 1707 agreements. On exactly 173 raw\ndisagreements the only action is the complete archived zero reading instead of the complete latent\nreading. No waveform processing, inference, extra alternatives or new data. No references until\nthis protocol, the scripts, score bytes, order, coordinate arithmetic, ties and relations are locked.\n\nA,S,R are zero minus latent unnormalized log scores on actual, silent and reversed audio. Use\nbinary64 as archived, subtract in that order, then B=A-S and C=A-R; no rounding or tolerance.\nAction implies action at every coordinatewise non-smaller point, including all tied points. Primary\n(A,B,C) requires A>0. Compare the same 3D order without A>0, A alone, and min(B,C) alone with\nA>0. For clarity check A alone both unrestricted and positive. For the minimum use the literal\nall-points implication with a nonpositive-A veto, and separately the conditional scalar order on\nthe A>0 subdomain only (others always latent). These are fixed interpretations, not a selection.\nSeparately enumerate all strict conjunctive upper orthants of (A,B,C) with nonnegative cutoffs.\nEach axis includes the empty support and all entire positive tie blocks in descending prefixes.\nEquality at an open boundary keeps latent. No candidate ordering or tie-breaking uses a label.\n\nUse the unmodified paired gate for native-relative new multiword spans; require identical ordered\ndigit/polarity markers on paired-gate tokens. Safe forbids either difference on ALL 1880 rows.\nFree drops only the span constraint. Latent must have zero of both, zero must have six spans and\nno marker change. Measure raw Whisper-English-normalized edit counts. Natural macro percent is\n100/9 times the sum of errors divided by each of nine fixed source denominators. Synthetic rows\ncarry zero objective weight, not zero constraints. No source-specific decisions. Exact integer\nunits from the denominator LCM, compare to 49/10 percent by cross-product. Report the two\nunrestricted binary oracles only as identities against the earlier comparison. References serve\nonly to bound these fixed classes; no learned parameters, recommendations, output transcripts,\nrow statistics, risk maps, winning sets, cutoff values or policies are retained.\n\nCheck every existing binary waveform control and native against its published totals; verify\nnative hashes against the independent empty-shortlist archive and both endpoints against the\nearlier omission archive and its separate published aggregates. Solve integer maximum closure\nby min-cut; verify feasible integral flow, equal cut, closure and objective before discarding the\nwitness. Independently rebuild arithmetic and order, edit counts and span containment; use a\nweighted bipartite conflict-cover dual on 3D, all tied scalar prefixes, and a separate 3D prefix\nsum enumeration of the strict grid. Exhaustive tiny instances include ties, vetoes, huge integer\nweights and zero-weight constraints. Require exact agreement. Fixed archive only; not a new draw,\nqualification, generalization, training or latency evidence.",
+    "order_sha256": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+    "orders": {
+      "actual": {
+        "classes": 173,
+        "eligible_by_sign": 173,
+        "implications": 14878,
+        "order_sha256": "df30203e3ea116a44db460a7a2d142105eb3bdf57ea2381f40ac793b52ecad9f",
+        "tied_classes": 0,
+        "tied_pairs": 0
+      },
+      "actual_positive": {
+        "classes": 173,
+        "eligible_by_sign": 147,
+        "implications": 14878,
+        "order_sha256": "ef5055de637884c135fe33cca4b23b1131df16c8045911ea3762f2570ebb41d2",
+        "tied_classes": 0,
+        "tied_pairs": 0
+      },
+      "minimum_conditional": {
+        "classes": 147,
+        "eligible_by_sign": 147,
+        "implications": 10731,
+        "order_sha256": "efb4e0f89abc6231bd8badcbb4d9f1bfbdc639beff19e37ea18fe7dbf59f23c5",
+        "tied_classes": 0,
+        "tied_pairs": 0
+      },
+      "minimum_positive": {
+        "classes": 173,
+        "eligible_by_sign": 147,
+        "implications": 14878,
+        "order_sha256": "473869c8ced0141017baf324cfeeaad341fa4cd6c0f82fbb2a7db58ed406bea7",
+        "tied_classes": 0,
+        "tied_pairs": 0
+      },
+      "primary": {
+        "classes": 173,
+        "eligible_by_sign": 147,
+        "implications": 8976,
+        "order_sha256": "26ebc0c96b78c8d03c0d5125890e51b26503db2ee2aa435a01bfb1488af116e6",
+        "tied_classes": 0,
+        "tied_pairs": 0
+      },
+      "three_unrestricted": {
+        "classes": 173,
+        "eligible_by_sign": 173,
+        "implications": 8976,
+        "order_sha256": "1e0f698c07b1afebbf58467065a1ef802c5d28039e3b6f2efa5e9de59e78305b",
+        "tied_classes": 0,
+        "tied_pairs": 0
+      }
+    },
+    "pins": {
+      ".build/agentbench/w10/native/B/general.empty.jsonl": "ef7217b08392fd7b52438b6fac937f2c13cdd81d05eeb830bf477ee1e5535b65",
+      ".build/agentbench/w11/latentgap/decisions.jsonl": "09b7a31fe683d052fc043b99f1afe62a581357daf367823d35d5c2f63ffc0306",
+      ".build/agentbench/w11/latentgap/plan.json": "ebe97f804c3760081a0fe67207b4a1a06a7458e042137893c72d66fbefe2d61f",
+      ".build/agentbench/w11/latentgap/report.json": "0958622b7f081191feabe4a50280b2d4b1ff2228217bd957b744277bd417b0f0",
+      ".build/agentbench/w11/latentgap/search.json": "70001a6003522e9331d2e2000bb35a5c49e203486aea2057ed21e7cb3e539b29",
+      ".build/agentbench/w11/latentgap/verification.json": "97a34d4bdf1de8ef2f0d495c3fac4a2caa755440f4e95b25416b21efbf25f9ca",
+      ".build/agentbench/w11/tools/soundorder_exact.py": "a0d1a310cc31f950ea50b4df2b7dc780b2bae658f2c6a95fea20b6a5ef91094d",
+      ".build/agentbench/w11/tools/soundorder_plan.py": "27237f0f1a1dafa02e8672400778511420988ce865228db04684218d7c109eb1",
+      ".build/agentbench/w11/tools/soundorder_proof.py": "7e4a1e6bd0b6409590ff9bef1c328c78d90c6cdd0a436ba3890c9a4ad2023c7a",
+      ".build/agentbench/w11/tools/soundorder_run.sh": "13829b06e9689a9440a8d52a4018b2c4ffef1e1eb3a708607b60473e8dc5bfe7",
+      ".build/agentbench/w11/tools/soundproof-run.sh": "04b56d99a7b63dfb251965b9b0df419e74ffd57a3bae69f7265e55155a47c79e",
+      ".build/agentbench/w11/tools/soundproof_decide.py": "1987ee552c3f065874a50c3154100709ada7315da30be1c60cf7c53b311cf049",
+      ".build/agentbench/w11/tools/soundproof_gpu.py": "0fcbde241a5cf420918810ed367a2a435d0ba859694466bcd8d1916bd5b07024",
+      ".build/agentbench/w11/tools/soundproof_plan.py": "aea05d23789b20ee6921fc049c4c0b370110b7c2b12920b4d1a01a330bc00bc9",
+      ".build/agentbench/w11/tools/soundproof_score.py": "6a099d1c635c6f8b758ec04b770355c0568e77a8af2509f9e5024838d4fd7349",
+      ".build/agentbench/w11/voice-proof/choices.json": "4c8b40a33522808bf316f6fa935a6f0c44734053c276f2319b093b7b89ea306e",
+      ".build/agentbench/w11/voice-proof/decisions.jsonl": "e2e62199c45016103dc50bffefa7438854a341e79e6f1a0daeb0a59995eae866",
+      ".build/agentbench/w11/voice-proof/eligibility.json": "c1064255ab2aa1f0c305aa067d44c020fbacadd92419d353b4e26151cf30baa9",
+      ".build/agentbench/w11/voice-proof/inference.json": "3c8a36520c199510b363cd1ce4c2411a5df81a5162899a6608d52d7746728acf",
+      ".build/agentbench/w11/voice-proof/plan.json": "10e96a155084bb876b28abfe0c1c08721706e7d8c35e0c21b23a09c34dc5b03c",
+      ".build/agentbench/w11/voice-proof/receipt.json": "674a45a1200fa2760f8c8c8a5b3686297a51c032445810952ef10766b11e3114",
+      ".build/agentbench/w11/voice-proof/report.json": "3b351210c35456c2a92a1bc9c60ab94a980f3bca5a4cf89c026742b1148b0d31",
+      ".build/agentbench/w11/voice-proof/requests.jsonl": "be378aafd72f23962176f9ae9de846774ab1126fd45125f5120945646e47c852",
+      ".build/agentbench/w11/voice-proof/scores.json": "9b96bd4741ac25d0c9d62a7ecb45f6506a4a4d420feaaa4f9ecb15669ea73f7a",
+      ".build/agentbench/w7/devbox/eval/general.jsonl": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/word_tail.py": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+      "bench/uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875",
+      "benchmarks/data/asr-screen-20261212/speech.manifest.jsonl": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "benchmarks/results/20261221-agentbench-w11-omission-uncertainty.json": "a310a14dec0b4e58c89a82d938075f423a1f2407ad7a7d7bc52986b11d13456c",
+      "benchmarks/results/20261221-agentbench-w11-waveform-verification.json": "83014ee327921f2e43404e437728ad2e84cd3e6ea13b7e6205d20ea4fb2e3bca"
+    },
+    "prior_failures_preserved": {
+      "corrected_wave_lengths": 3,
+      "reader_fallbacks": 2,
+      "upstream_repair": {
+        "earlier": {
+          "plan.json": "bb8e9b9c19106409d5e55a0f91a2f19f98ecb6762adaf2c177bd925343c635ac",
+          "requests.jsonl": "b454039cc46e14888bc839271ce69d8b866f2cee7350e6ebf1539d18e694935f",
+          "soundproof_gpu.py": "f29d6ff07a53dde8793e3d74f1526a37299b6f669da1aa6d2d4d80f2c51e3881",
+          "soundproof_plan.py": "bedba310148334d8eff7c8a182b879d0ef9d9e464181c5359b40b9745ec19f19"
+        },
+        "log": "b996ad60a6c29a55141a0bcc8eaa1c9866d2793d0159cf321d47751ff82625ea",
+        "reason": "The first pre-inference check assumed 44 non-sample bytes per WAV. Three files include a FLLR chunk. Use RIFF frame counts checked against duration and complete signal length; identical 173 input pairs and scoring rule."
+      }
+    },
+    "rows": 1880,
+    "runtime": {
+      "python": "3.14.11",
+      "unicode": "16.0.0",
+      "versions": {
+        "jiwer": "4.0.0",
+        "numpy": "2.5.1",
+        "rapidfuzz": "3.14.5",
+        "whisper-normalizer": "0.1.12"
+      }
+    },
+    "source_words": {
+      "ami": 1702,
+      "common-voice": 1879,
+      "earnings22": 3394,
+      "fleurs": 4524,
+      "gigaspeech": 4245,
+      "ls-clean": 3727,
+      "ls-other": 3215,
+      "spgispeech": 4841,
+      "voxpopuli": 4453
+    },
+    "target_percent": "49/10",
+    "unavailable": 0
+  },
+  "report": {
+    "controls": {
+      "actual": {
+        "at_most_4_90": true,
+        "changed": 410,
+        "macro_percent": 4.804961143178389,
+        "marker_changes": 0,
+        "natural_errors": 1507,
+        "natural_spans": 6,
+        "new_spans": 6,
+        "units": "388067927689075807455899640579"
+      },
+      "both": {
+        "at_most_4_90": false,
+        "changed": 354,
+        "macro_percent": 4.930804715722398,
+        "marker_changes": 0,
+        "natural_errors": 1540,
+        "natural_spans": 4,
+        "new_spans": 4,
+        "units": "398231559184717698048895411792"
+      },
+      "latent": {
+        "at_most_4_90": false,
+        "changed": 307,
+        "macro_percent": 5.050098687873694,
+        "marker_changes": 0,
+        "natural_errors": 1579,
+        "natural_spans": 0,
+        "new_spans": 0,
+        "units": "407866218691647488757610795768"
+      },
+      "minus-reverse": {
+        "at_most_4_90": false,
+        "changed": 364,
+        "macro_percent": 4.913959365011856,
+        "marker_changes": 0,
+        "natural_errors": 1535,
+        "natural_spans": 4,
+        "new_spans": 4,
+        "units": "396871061118939044953613299861"
+      },
+      "minus-silence": {
+        "at_most_4_90": false,
+        "changed": 357,
+        "macro_percent": 4.926214295928507,
+        "marker_changes": 0,
+        "natural_errors": 1538,
+        "natural_spans": 4,
+        "new_spans": 4,
+        "units": "397860818476612927122720999112"
+      },
+      "native": {
+        "at_most_4_90": false,
+        "changed": 0,
+        "macro_percent": 5.553774429245822,
+        "marker_changes": 0,
+        "natural_errors": 1718,
+        "natural_spans": 0,
+        "new_spans": 0,
+        "units": "448545091081497324083930809168"
+      },
+      "reverse": {
+        "at_most_4_90": true,
+        "changed": 391,
+        "macro_percent": 4.852381727290377,
+        "marker_changes": 0,
+        "natural_errors": 1520,
+        "natural_spans": 4,
+        "new_spans": 4,
+        "units": "391897804197498872944527750627"
+      },
+      "silence": {
+        "at_most_4_90": true,
+        "changed": 392,
+        "macro_percent": 4.849297019891724,
+        "marker_changes": 0,
+        "natural_errors": 1521,
+        "natural_spans": 3,
+        "new_spans": 3,
+        "units": "391648670859673302957064742461"
+      },
+      "zero": {
+        "at_most_4_90": true,
+        "changed": 428,
+        "macro_percent": 4.774466286044904,
+        "marker_changes": 0,
+        "natural_errors": 1498,
+        "natural_spans": 6,
+        "new_spans": 6,
+        "units": "385605040756105127741409056665"
+      }
+    },
+    "divisor": "8076400955708382241246493027460",
+    "floors": {
+      "actual": {
+        "free": {
+          "at_most_4_90": true,
+          "macro_percent": 4.774466286044904,
+          "units": "385605040756105127741409056665"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 5.033746272720679,
+          "units": "406545532077947994840359943558"
+        }
+      },
+      "actual_positive": {
+        "free": {
+          "at_most_4_90": true,
+          "macro_percent": 4.792451145149666,
+          "units": "387057570088724983087436854119"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 5.033746272720679,
+          "units": "406545532077947994840359943558"
+        }
+      },
+      "binary_identity": {
+        "free": {
+          "at_most_4_90": true,
+          "macro_percent": 4.603040449043388,
+          "units": "371760002818183613948616939047"
+        },
+        "safe": {
+          "at_most_4_90": true,
+          "macro_percent": 4.626243974612339,
+          "units": "373634012578992381489821258481"
+        }
+      },
+      "minimum_conditional": {
+        "free": {
+          "at_most_4_90": true,
+          "macro_percent": 4.804961143178389,
+          "units": "388067927689075807455899640579"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 5.046824936809725,
+          "units": "407601817429429575373166138758"
+        }
+      },
+      "minimum_positive": {
+        "free": {
+          "at_most_4_90": false,
+          "macro_percent": 5.009250182876903,
+          "units": "404567129643694037529351416886"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 5.046824936809725,
+          "units": "407601817429429575373166138758"
+        }
+      },
+      "orthants": {
+        "free": {
+          "at_most_4_90": false,
+          "macro_percent": 4.911096864682502,
+          "units": "396639874114981999877058452875"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 4.984145993432262,
+          "units": "402539614647464186107265723968"
+        }
+      },
+      "primary": {
+        "free": {
+          "at_most_4_90": true,
+          "macro_percent": 4.789811585350884,
+          "units": "386844388655909581928611066269"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 4.9776177260344285,
+          "units": "402012365596954434035112277498"
+        }
+      },
+      "three_unrestricted": {
+        "free": {
+          "at_most_4_90": true,
+          "macro_percent": 4.7663219117400555,
+          "units": "384947268431911902986640289027"
+        },
+        "safe": {
+          "at_most_4_90": false,
+          "macro_percent": 4.9776177260344285,
+          "units": "402012365596954434035112277498"
+        }
+      }
+    },
+    "integral_certificates": {
+      "actual": {
+        "free": {
+          "closed_cut": "13845037937921513792792117618",
+          "feasible_flow": "13845037937921513792792117618",
+          "supply": "36106215873463874808993856721"
+        },
+        "safe": {
+          "closed_cut": "34785529259764380891743004511",
+          "feasible_flow": "34785529259764380891743004511",
+          "supply": "36106215873463874808993856721"
+        }
+      },
+      "actual_positive": {
+        "free": {
+          "closed_cut": "15297567270541369138819915072",
+          "feasible_flow": "15297567270541369138819915072",
+          "supply": "36106215873463874808993856721"
+        },
+        "safe": {
+          "closed_cut": "34785529259764380891743004511",
+          "feasible_flow": "34785529259764380891743004511",
+          "supply": "36106215873463874808993856721"
+        }
+      },
+      "minimum_conditional": {
+        "free": {
+          "closed_cut": "16307924870892193507282701532",
+          "feasible_flow": "16307924870892193507282701532",
+          "supply": "36106215873463874808993856721"
+        },
+        "safe": {
+          "closed_cut": "35841814611245961424549199711",
+          "feasible_flow": "35841814611245961424549199711",
+          "supply": "36106215873463874808993856721"
+        }
+      },
+      "minimum_positive": {
+        "free": {
+          "closed_cut": "32807126825510423580734477839",
+          "feasible_flow": "32807126825510423580734477839",
+          "supply": "36106215873463874808993856721"
+        },
+        "safe": {
+          "closed_cut": "35841814611245961424549199711",
+          "feasible_flow": "35841814611245961424549199711",
+          "supply": "36106215873463874808993856721"
+        }
+      },
+      "orthants": {
+        "cells": 1539644,
+        "safe_cells": 550579
+      },
+      "primary": {
+        "free": {
+          "closed_cut": "15084385837725967979994127222",
+          "feasible_flow": "15084385837725967979994127222",
+          "supply": "36106215873463874808993856721"
+        },
+        "safe": {
+          "closed_cut": "30252362778770820086495338451",
+          "feasible_flow": "30252362778770820086495338451",
+          "supply": "36106215873463874808993856721"
+        }
+      },
+      "three_unrestricted": {
+        "free": {
+          "closed_cut": "13187265613728289038023349980",
+          "feasible_flow": "13187265613728289038023349980",
+          "supply": "36106215873463874808993856721"
+        },
+        "safe": {
+          "closed_cut": "30252362778770820086495338451",
+          "feasible_flow": "30252362778770820086495338451",
+          "supply": "36106215873463874808993856721"
+        }
+      }
+    },
+    "macro_percent": "100 * units / divisor",
+    "plan_sha256": "34b3eafe26dc8bc1e8f902ee48617f5714462a3ee836b8cfe032c630bdb6e377",
+    "scope": "Reference-informed exact capacity only. Safe requires zero native-relative new spans and marker changes over all 1880; free drops spans only."
+  },
+  "proof": {
+    "evidence_sha256": "192bb7e3f76807900bd8cedd04b4fd9868cd2ee2fdbebc499f713d916dcd2f71",
+    "exact_floor_units": {
+      "actual": {
+        "free": "385605040756105127741409056665",
+        "safe": "406545532077947994840359943558"
+      },
+      "actual_positive": {
+        "free": "387057570088724983087436854119",
+        "safe": "406545532077947994840359943558"
+      },
+      "binary_identity": {
+        "free": "371760002818183613948616939047",
+        "safe": "373634012578992381489821258481"
+      },
+      "minimum_conditional": {
+        "free": "388067927689075807455899640579",
+        "safe": "407601817429429575373166138758"
+      },
+      "minimum_positive": {
+        "free": "404567129643694037529351416886",
+        "safe": "407601817429429575373166138758"
+      },
+      "orthants": {
+        "free": "396639874114981999877058452875",
+        "safe": "402539614647464186107265723968"
+      },
+      "primary": {
+        "free": "386844388655909581928611066269",
+        "safe": "402012365596954434035112277498"
+      },
+      "three_unrestricted": {
+        "free": "384947268431911902986640289027",
+        "safe": "402012365596954434035112277498"
+      }
+    },
+    "independent_certificates": {
+      "actual": {
+        "free": {
+          "prefixes_including_empty": 174
+        },
+        "safe": {
+          "prefixes_including_empty": 174
+        }
+      },
+      "actual_positive": {
+        "free": {
+          "prefixes_including_empty": 174
+        },
+        "safe": {
+          "prefixes_including_empty": 174
+        }
+      },
+      "minimum_conditional": {
+        "free": {
+          "prefixes_including_empty": 148
+        },
+        "safe": {
+          "prefixes_including_empty": 148
+        }
+      },
+      "minimum_positive": {
+        "free": {
+          "prefixes_including_empty": 174
+        },
+        "safe": {
+          "prefixes_including_empty": 174
+        }
+      },
+      "orthants": {
+        "cells": 1539644,
+        "safe_cells": 550579
+      },
+      "primary": {
+        "free": {
+          "available_gain": "31407880689733021271613383826",
+          "integral_matching": "10386050653995114442613654327",
+          "weighted_cover": "10386050653995114442613654327"
+        },
+        "safe": {
+          "available_gain": "7181088890656128732177954895",
+          "integral_matching": "1327235795963074009679436625",
+          "weighted_cover": "1327235795963074009679436625"
+        }
+      },
+      "three_unrestricted": {
+        "free": {
+          "available_gain": "36106215873463874808993856721",
+          "integral_matching": "13187265613728289038023349980",
+          "weighted_cover": "13187265613728289038023349980"
+        },
+        "safe": {
+          "available_gain": "7181088890656128732177954895",
+          "integral_matching": "1327235795963074009679436625",
+          "weighted_cover": "1327235795963074009679436625"
+        }
+      }
+    },
+    "independent_control_rows": 1880,
+    "independent_disputes": 173,
+    "methods": "Fraction subtraction rounded to binary64 after each difference; scalar edit DP, explicit paired interval containment, independent marker predicate and rational weights. Independent 3D bipartite flow/cover equality, exhaustive scalar tie prefixes, 3D grid prefix sums. All integer bounds equal.",
+    "plan_sha256": "34b3eafe26dc8bc1e8f902ee48617f5714462a3ee836b8cfe032c630bdb6e377",
+    "report_sha256": "1a3012d2a7dcc7a05061998a145e282a88b492dd09d38847b89a039ebe7c72ba",
+    "synthetic_exhaustion": {
+      "grid_cells": 1356,
+      "instances": 36,
+      "subsets": 2496
+    },
+    "verifier_sha256": "7e4a1e6bd0b6409590ff9bef1c328c78d90c6cdd0a436ba3890c9a4ad2023c7a"
+  },
+  "scope": "Capacity only, using the earlier fixed comparisons. The less restrictive reading replaces the more restrictive one on a complete recording or not at all. The bound grants knowledge of all reference errors and spans while requiring acceptance whenever each relevant acoustic cue is at least as strong as on another accepted recording. No fitted policy, automation threshold, independent observation or qualifying model.",
+  "decision": "Reject fitting a monotone selector on these three scores. With no new spans or changed markers even the best monotone assignment reaches only 4.97762%, whether or not a positive real-audio score advantage is required. Strict independent nonnegative thresholds can reach at best 4.98415%. Neither has the required 4.90% margin. The lower unrestricted binary figure uses the answers and imposes no evidence order."
+}

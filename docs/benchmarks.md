@@ -6416,3 +6416,20 @@ The agreement subset contains 800 clips where Cohere and
 Parakeet agreed on all normalized words. Both comparisons use
 machine readings, not verified transcripts. Neither supported
 further testing of the documented order.
+
+## AgentBench W11: limits of stronger acoustic evidence — 2026-12-21
+
+**No monotone rule on the three [sound scores](#agentbench-w11-checking-disputed-words-against-sound--2026-12-21)
+could meet the 4.90% teacher requirement without new deletions.**
+The [calculation](../benchmarks/results/20261221-agentbench-w11-acoustic-order.json)
+asked when to accept the less conservative reading. Accepting
+a change also required accepting every change with at least as
+much support on all three measures: the original recording and
+its score advantages over silence and reversed speech.
+
+Even with the answers, the lowest general macro U-WER without
+new spans or marker changes was 4.97762%. Requiring separate
+nonnegative thresholds gave 4.98415% across all 1,539,644
+threshold combinations. These bounds apply to the 173 disputed
+recordings and the fixed readings elsewhere. Neither is a
+recognizer result.
