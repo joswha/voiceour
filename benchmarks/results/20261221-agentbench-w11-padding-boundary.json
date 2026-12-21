@@ -1,0 +1,626 @@
+{
+  "scope": "Boundary diagnostic on stored Granite intermediate states only. The 36 replayed lattices include both upper branches of the same six development inputs. This is not a recognition or transfer result.",
+  "method": "W11 padedge, bounded Mac diagnostic, not a candidate or qualification. In the exact pinned\nGranite Speech 5 eager model, each upper block passes the same prefix mask to local 128-frame\nattention and to the convolution. After pointwise projection + GLU, invalid inputs are ALREADY\nzero-filled immediately before its only temporal convolution: 2048 independent seven-tap filters,\nstride/dilation one, implicit zero extension by three. Eval BN uses fixed statistics; all other\noperations except masked attention are pointwise in time. No upper subsampling. Thus for t<n the\nconvolution only uses j in [max(0,t-3),min(n-1,t+3)], identically to cropping the clip. Outputs at\ninvalid times need not be zero, but are excluded as keys and re-masked at the next convolution.\nInduction over 8..15 rules out an additional right-edge clipping intervention for finite ordinary\nstates. Earlier documented twelve-clip parity and distancecue's padded-input poison checks support\nthis; test immediately at the GLU boundary, including the last partial and fully empty windows.\n\nNo tuning, text, waveform, decoder, training, sealed or technical data. Authenticate the full prior\nmidpass roots for open general 1880 and dev 91, old lattices and distancecue originals by SHA256;\nread only h in the selected states. Block JSONL opens throughout. Use first and middle batch by\nindex floor(B/2) in the exact distancecue full.by_length order (12 general, 3 dev) for stock on\ngeneral and dev, then four-run mean on dev. Same collator stride 16, self-conditioning, position\ntable, windows, attention, valid clock, weights, eval, F32 eager, top24 u16 + F16 logp. Require\nbyte match to both originals for every replayed NPZ. One MPS process, low/high 0.2/0.3, five Torch\nCPU threads, one interop, single BLAS, release idle buffers between shapes. No timing claims.\n\nCompare original against (1) explicitly zeroing invalid positions just before EACH depthwise conv,\n(2) poisoning invalid h with -19 and every invalid pointwise_lin1 output with +11 before GLU,\nWITHOUT re-clipping after the native mask, and (3) independent physical one-clip slices from h,\nno external mask, including their original readout. Measure valid state errors at EVERY block,\nbyte parity and top1/24 differences. Require (1) and (2) exactly equal throughout. Separately\nreport any (3) shape-related discrepancies, with 1e-3 max absolute hidden error as a numerical\nwarning, not as evidence of dependence on invalid values. Require exact zero at every masked\nconvolution input in all batched arms. Also use deterministic nonspeech tensors, n=1,2,3,4,127,\n128,129,141,142,143,144 in one width-144 batch per branch. Inspect actual eager calls there as\nin distancecue, requiring masked columns receive zero valid-query probability, position and\nprobability checks <1e-4. At original convolution inputs for synthetic and real batches check F64\nseven-tap cross-correlation with physical bounds (first/last three frames, midpoint and both sides\nof every attention cut, all channels). Positive sensitivity control on synthetic tensors only:\nfeed +1 AFTER the native mask on invalid positions to an isolated copy of the depthwise operation;\nrequire effects inside last three valid frames on every padded row, exactly none further in, never\npropagate this output. Verify compact traces independently via pinned safetensors and numpy full\nconvolution with cropped sequences and reversed filters. Require scaled abs/(1+sum(abs(products)))\n<1e-5 on both convolution checks. No new scores or held selection for a structural identity; stop\nafter the bounded proof. A failed invariant is a diagnostic failure, not a new candidate.",
+  "sources": {
+    "general": {
+      "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "count": 1880,
+      "index": "ad6f9f058179e39ea6804e8db175cd05681f99490dc43669a9a055613e178688",
+      "mid": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+      "original_lattices": {
+        "general": "9dde114a550e154c2b7edc866cffd8e6e299f553abbeb6e6d75d07d402f350b8"
+      },
+      "old_predictions": "6af1370c736d36d65cfb298d124b155c20495116036929c9b509a20802c27681"
+    },
+    "dev": {
+      "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "count": 91,
+      "index": "509e7cf0e3c62baf73f0c9866e0d12bf03fb1acae26d045db6351db6afdbfef5",
+      "mid": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+      "original_lattices": {
+        "dev": "9fd9f4baf5a312999f04f2c2d76ab9c320ed4f30e88331213bde3934c5178e88",
+        "stock-dev": "a424228a3d3abe67bc1c178b3198783a9a319802e410170ceccb46907ada7dee"
+      },
+      "old_predictions": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff"
+    }
+  },
+  "modeling": "a19f5867c22795dd1a67e9992841c83980919a31cb27d31a17948f4ba00ed5bf",
+  "scripts": {
+    ".build/agentbench/w11/tools/padedge_plan.py": "e8482adb1885379589a7774e038b5823ba3c2452266f3f23cfb0c4d0e1160d8f",
+    ".build/agentbench/w11/tools/padedge_forward.py": "1a974b86c24e345bfb594dfa55f9728a7f7494521e2f482e5cf84ef449d6d36a",
+    ".build/agentbench/w11/tools/padedge_verify.py": "1557763338843f70d93e34a3c12db367e78f75f29993d986bbe2f15dc6e3f9ec"
+  },
+  "versions": {
+    "torch": "2.11.0",
+    "torchaudio": "2.11.1",
+    "gguf": "0.19.0",
+    "transformers": "5.27.1",
+    "sentencepiece": "0.2.1",
+    "safetensors": "0.8.0",
+    "whisper-normalizer": "0.1.12",
+    "rapidfuzz": "3.14.5",
+    "numpy": "2.5.1",
+    "pyarrow": "24.0.0"
+  },
+  "witness_channels": [
+    0,
+    683,
+    1365,
+    2047
+  ],
+  "archive": "2e285013eb0442f9fe52c4f65a066f4c0daf4370ad64aebacf53ddf1bf102c3d",
+  "batches": {
+    "general": [
+      {
+        "lengths": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8
+        ],
+        "width": 16,
+        "counts": {
+          "masked_cells": 5554176,
+          "observed_boundaries": 24,
+          "conv_cells": 1277952,
+          "tail_cells": 589824,
+          "reclips": 8,
+          "poison_injections": 8,
+          "single_top1": 0,
+          "single_ids": 0,
+          "single_lp": 3
+        },
+        "errors": {
+          "scaled_conv": 1.1727381345169126e-07,
+          "abs_conv": 1.6787089407444e-06
+        },
+        "valid_hidden_max_abs": {
+          "clip": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "poison": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "single": [
+            6.866455078125e-05,
+            4.1961669921875e-05,
+            0.0001220703125,
+            6.103515625e-05,
+            4.76837158203125e-05,
+            3.147125244140625e-05,
+            7.2479248046875e-05,
+            1.4543533325195312e-05
+          ]
+        },
+        "attention": {}
+      },
+      {
+        "lengths": [
+          77,
+          77,
+          77,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78
+        ],
+        "width": 80,
+        "counts": {
+          "masked_cells": 1327104,
+          "observed_boundaries": 24,
+          "conv_cells": 1376256,
+          "tail_cells": 589824,
+          "reclips": 8,
+          "poison_injections": 8,
+          "single_top1": 0,
+          "single_ids": 0,
+          "single_lp": 21
+        },
+        "errors": {
+          "scaled_conv": 1.592932289940476e-07,
+          "abs_conv": 1.4924480638001114e-06
+        },
+        "valid_hidden_max_abs": {
+          "clip": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "poison": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "single": [
+            8.0108642578125e-05,
+            0.00011444091796875,
+            0.00035858154296875,
+            0.000438690185546875,
+            0.000522613525390625,
+            0.000560760498046875,
+            6.103515625e-05,
+            0.00014591217041015625
+          ]
+        },
+        "attention": {}
+      }
+    ],
+    "stock-dev": [
+      {
+        "lengths": [
+          492,
+          507,
+          563
+        ],
+        "width": 576,
+        "counts": {
+          "masked_cells": 8159232,
+          "observed_boundaries": 24,
+          "conv_cells": 671744,
+          "tail_cells": 147456,
+          "reclips": 8,
+          "poison_injections": 8,
+          "single_top1": 0,
+          "single_ids": 0,
+          "single_lp": 37
+        },
+        "errors": {
+          "scaled_conv": 1.049347991762954e-07,
+          "abs_conv": 1.252917865457448e-06
+        },
+        "valid_hidden_max_abs": {
+          "clip": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "poison": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "single": [
+            7.605552673339844e-05,
+            7.200241088867188e-05,
+            0.0009860992431640625,
+            0.0060882568359375,
+            0.00653839111328125,
+            0.0041046142578125,
+            0.0015106201171875,
+            0.0012958049774169922
+          ]
+        },
+        "attention": {}
+      },
+      {
+        "lengths": [
+          793,
+          810,
+          819
+        ],
+        "width": 832,
+        "counts": {
+          "masked_cells": 3637248,
+          "observed_boundaries": 24,
+          "conv_cells": 933888,
+          "tail_cells": 147456,
+          "reclips": 8,
+          "poison_injections": 8,
+          "single_top1": 0,
+          "single_ids": 2,
+          "single_lp": 50
+        },
+        "errors": {
+          "scaled_conv": 1.7199513414755474e-07,
+          "abs_conv": 2.3481032336292174e-06
+        },
+        "valid_hidden_max_abs": {
+          "clip": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "poison": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "single": [
+            6.532669067382812e-05,
+            6.651878356933594e-05,
+            0.0002079010009765625,
+            0.000469207763671875,
+            0.0006084442138671875,
+            0.0005035400390625,
+            7.2479248046875e-05,
+            0.0010509490966796875
+          ]
+        },
+        "attention": {}
+      }
+    ],
+    "dev": [
+      {
+        "lengths": [
+          492,
+          507,
+          563
+        ],
+        "width": 576,
+        "counts": {
+          "masked_cells": 8159232,
+          "observed_boundaries": 24,
+          "conv_cells": 671744,
+          "tail_cells": 147456,
+          "reclips": 8,
+          "poison_injections": 8,
+          "single_top1": 0,
+          "single_ids": 2,
+          "single_lp": 34
+        },
+        "errors": {
+          "scaled_conv": 1.0858309201617549e-07,
+          "abs_conv": 8.646933906675258e-07
+        },
+        "valid_hidden_max_abs": {
+          "clip": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "poison": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "single": [
+            8.571147918701172e-05,
+            8.463859558105469e-05,
+            0.00324249267578125,
+            0.00262451171875,
+            0.00030517578125,
+            0.0001068115234375,
+            6.866455078125e-05,
+            0.0006935596466064453
+          ]
+        },
+        "attention": {}
+      },
+      {
+        "lengths": [
+          793,
+          810,
+          819
+        ],
+        "width": 832,
+        "counts": {
+          "masked_cells": 3637248,
+          "observed_boundaries": 24,
+          "conv_cells": 933888,
+          "tail_cells": 147456,
+          "reclips": 8,
+          "poison_injections": 8,
+          "single_top1": 0,
+          "single_ids": 0,
+          "single_lp": 41
+        },
+        "errors": {
+          "scaled_conv": 1.1636956655645405e-07,
+          "abs_conv": 1.4308407791929767e-06
+        },
+        "valid_hidden_max_abs": {
+          "clip": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "poison": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "single": [
+            7.796287536621094e-05,
+            7.736682891845703e-05,
+            0.00018310546875,
+            0.000457763671875,
+            0.00032806396484375,
+            0.000152587890625,
+            6.866455078125e-05,
+            0.0002741813659667969
+          ]
+        },
+        "attention": {}
+      }
+    ]
+  },
+  "synthetic": {
+    "stock": {
+      "lengths": [
+        1,
+        2,
+        3,
+        4,
+        127,
+        128,
+        129,
+        141,
+        142,
+        143,
+        144
+      ],
+      "width": 144,
+      "counts": {
+        "masked_cells": 30474240,
+        "observed_boundaries": 24,
+        "conv_cells": 1097728,
+        "tail_cells": 491520,
+        "positive_rows": 80,
+        "affected_tail": 216,
+        "reclips": 8,
+        "poison_injections": 8
+      },
+      "errors": {
+        "scaled_conv": 1.1328705902618568e-07,
+        "abs_conv": 8.720817277207971e-07
+      },
+      "valid_hidden_max_abs": {
+        "clip": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "poison": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "single": [
+          3.814697265625e-05,
+          2.4318695068359375e-05,
+          2.6702880859375e-05,
+          0.00030517578125,
+          0.00017547607421875,
+          8.392333984375e-05,
+          7.43865966796875e-05,
+          1.3276934623718262e-05
+        ]
+      },
+      "attention": {
+        "counts": {
+          "calls": 8,
+          "folded_windows": 176,
+          "all_pad_windows": 48,
+          "sentinel_cells": 15171584,
+          "forbidden_cells": 517248,
+          "position_terms": 73792,
+          "probability_terms": 73792
+        },
+        "max_errors": {
+          "scaled_position": 4.708194213994671e-07,
+          "probability": 1.4369401910574453e-06,
+          "abs_position": 2.864547839820375e-06
+        }
+      },
+      "lattices": {}
+    },
+    "mean": {
+      "lengths": [
+        1,
+        2,
+        3,
+        4,
+        127,
+        128,
+        129,
+        141,
+        142,
+        143,
+        144
+      ],
+      "width": 144,
+      "counts": {
+        "masked_cells": 30474240,
+        "observed_boundaries": 24,
+        "conv_cells": 1097728,
+        "tail_cells": 491520,
+        "positive_rows": 80,
+        "affected_tail": 216,
+        "reclips": 8,
+        "poison_injections": 8
+      },
+      "errors": {
+        "scaled_conv": 1.0126416215279788e-07,
+        "abs_conv": 6.569895578678597e-07
+      },
+      "valid_hidden_max_abs": {
+        "clip": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "poison": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "single": [
+          3.24249267578125e-05,
+          2.6702880859375e-05,
+          2.9087066650390625e-05,
+          0.0005645751953125,
+          0.000213623046875,
+          6.866455078125e-05,
+          6.866455078125e-05,
+          1.1444091796875e-05
+        ]
+      },
+      "attention": {
+        "counts": {
+          "calls": 8,
+          "folded_windows": 176,
+          "all_pad_windows": 48,
+          "sentinel_cells": 15171584,
+          "forbidden_cells": 517248,
+          "position_terms": 73792,
+          "probability_terms": 73792
+        },
+        "max_errors": {
+          "scaled_position": 4.3484952339684454e-07,
+          "probability": 8.256305514819928e-07,
+          "abs_position": 2.816456361465214e-06
+        }
+      },
+      "lattices": {}
+    }
+  },
+  "audit": {
+    "plan": "7b1d407e129d6a08f711ec8781091469e2e2b958df98d98fdab0911f57f83f1a",
+    "forward": "6aa4665260a146c7dde9e92e90bab2bf9f33b4f4f430b53d37eb97137d48758f",
+    "witness": "56c3806227ce36612cd22831434631343f66cda0ad95b89b078e179ba15e448b",
+    "branches": {
+      "stock": {
+        "cells": 61696,
+        "max_scaled_error": 1.044067591779854e-07
+      },
+      "mean": {
+        "cells": 61696,
+        "max_scaled_error": 1.1274017514458077e-07
+      }
+    },
+    "control_roots": {
+      "general": "c45562eda76e110a78a57c98c23d184ea2743203555f6b840eb05f5faa78b4ce",
+      "stock-dev": "31887bbe89ff47bfa7b8ecc68f2bd461f62e5afea24ff3c5f841bd27ecd2f81d",
+      "dev": "e4fd71b8a6b283e705baed0943b1459e4f7a800450b3680486e77a61eba47b38"
+    },
+    "totals": {
+      "replayed": 36,
+      "single_bytes_equal": 10,
+      "real_frames": 8980,
+      "real_padded": 620,
+      "single_top1": 0,
+      "single_ids": 4,
+      "single_lp": 186,
+      "positive_rows": 160,
+      "affected_tail": 432,
+      "forbidden_attention_cells": 1034496,
+      "observed_boundaries": 192,
+      "masked_cells": 91422720,
+      "conv_cells": 8060928,
+      "tail_cells": 2752512
+    },
+    "maxima": {
+      "scaled_conv": 1.7199513414755474e-07,
+      "abs_conv": 2.3481032336292174e-06,
+      "clip": 0,
+      "poison": 0,
+      "single": 0.00653839111328125
+    },
+    "unpadded_warning": true,
+    "decision": "No additional clipping operator; no decode, held scoring or qualification.",
+    "reader": {
+      "sha256": "1dbc03299c411d21feda4bc7447eb473f5731b95d1b19ab5a94600efc6daa6f4",
+      "reason": "CPU entrypoint for the frozen verifier. NumPy lacks bfloat16 here, and ml-dtypes is not\ncached. Change only how the stock filter is read; keep every verifier assertion and criterion.\nThe original plan and completed MPS output stay pinned, with this reader added to the archive.",
+      "stock": "BF16->F32, exact upper bits; low 16 bits zero",
+      "mean": "F32"
+    }
+  },
+  "decision": "Do not add another convolution mask. The existing upper blocks eliminate the invalid positions before temporal convolution. Explicit clearing and deliberate perturbations before the mask leave every valid output and all 36 lattices unchanged. Physical single-clip runs exceeded the predeclared 0.001 numerical warning, differed on four top-24 indices and 186 log probabilities, but never changed the first label. Do not equate different computation shapes or infer speech accuracy from tensor equality."
+}

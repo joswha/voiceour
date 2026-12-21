@@ -5898,3 +5898,21 @@ Parakeet and the provider agreed on the normalized words.
 The last rule saved 186 discrepancies on People’s Speech but
 added 45 elsewhere. The general regression was 0.151 points,
 with a paired 95% interval of 0.04 to 0.29 points.
+
+## AgentBench W11: padding at the end of speech — 2026-12-21
+
+**A second padding mask did not change the upper encoder.**
+The [boundary check](../benchmarks/results/20261221-agentbench-w11-padding-boundary.json)
+found zeros at all 91,422,720 padded positions inspected before
+temporal convolution. Clearing those positions again or changing
+their inputs before the existing mask left all 36 prediction
+tables unchanged. Deliberately changing the zeros after masking
+affected the last three frames or fewer in all 160 padded
+test cases.
+
+Processing one recording at a time was not numerically identical
+to processing batches. Only ten tables matched byte for byte.
+The largest hidden-state difference was 0.00654, above the 0.001
+warning level. Four lower-ranked label positions changed, but
+the first label matched on all 8,980 frames. This check did not
+measure word errors.
