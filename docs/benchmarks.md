@@ -4487,3 +4487,26 @@ instructions, including matches on single words. Two separate counts
 left 395 training and 270 check prompts. The training side contained
 57 distinct runs of at least three digits, against 300 required.
 These limits apply to the filtered selection, not the source corpus.
+
+## AgentBench W11: limits of choosing complete readings — 2026-12-21
+
+**No selector on these checked readings can reach 5%.** The
+[feasibility calculation](../benchmarks/results/20261221-agentbench-w11-selection-bound.json)
+used the reference to take the fewest possible errors on each
+recording, never combining fragments. With fixed denominators,
+those minima give an exact lower bound on macro U-WER for each
+set of choices. They are **not recognizer results**.
+
+| Cumulative choices, including native | Unrestricted minimum | No new deletion spans | Also require the word-count check |
+| --- | ---: | ---: | ---: |
+| 2, ordinary beam | 5.1422% | 5.1514% | 5.3035% |
+| 7, continuous paths | 5.0673% | 5.0803% | 5.2515% |
+| 8, character prefix | 4.9961% | 5.0091% | 5.2241% |
+| 13, other character fits | 4.9407% | 4.9564% | 5.1995% |
+| 16, word pieces and attention | 4.8992% | 4.9122% | 5.1737% |
+
+With the deletion condition alone, 147 of 1,800 natural recordings
+could improve. Getting below 5% would require improvements on at
+least 111, even without losses elsewhere. With both checks, only
+95 could improve. No reference-selected output was saved or used
+to train a selector. The independent draw remains unopened.
