@@ -4472,3 +4472,18 @@ The 95% interval for the net gain was −2 to +4 across speakers.
 With the acoustic word-count check, all three general rotations
 selected conditional attention. Macro U-WER was 5.3889% without
 new deletion spans. Neither research threshold held.
+
+## AgentBench W11: connected numbers in simulated commands — 2026-12-21
+
+**The eligible instructions covered only six digits.** The
+[supply check](../benchmarks/results/20261221-agentbench-w11-readback-supply.json)
+examined the 10,078 original [ATCOSIM](https://www.spsc.tugraz.at/databases-and-tools/atcosim-air-traffic-control-simulation-speech-corpus.html)
+annotations from EUROCONTROL Experimental Centre and Graz University
+of Technology under their [research permission](https://www2.spsc.tugraz.at/databases/ATCOSIM/DOC/license.txt).
+It acquired no audio.
+
+The conservative value exclusions removed 4,152 otherwise eligible
+instructions, including matches on single words. Two separate counts
+left 395 training and 270 check prompts. The training side contained
+57 distinct runs of at least three digits, against 300 required.
+These limits apply to the filtered selection, not the source corpus.

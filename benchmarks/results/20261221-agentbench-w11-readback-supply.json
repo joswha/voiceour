@@ -1,0 +1,125 @@
+{
+  "supply": {
+    "protocol": "W11 training source screen: ATCOSIM, Hofbauer, Petrik and Hering (LREC 2008), EUROCONTROL\nExperimental Centre and Graz University of Technology. Permission for internal R&D including commercial\nR&D, not external redistribution. No operational aviation use, personnel assessment, external publication\nof scripts, recordings or derived weights. Audit only public orthographic annotations for the availability\nof naturally spoken consecutive digits and multiple distinct fields in the same simulated instruction.\nNo audio or archive access at this stage. Retain the licence, digests and aggregate counts only. Never log\nor store source paths, personnel identifiers, comments, profiles or any demographic data. Use the speaker\ncode as an opaque in-memory equality key; assign 8 fit and 2 check groups by hash of their first CSV line\nnumber, without seeing outcomes. Sessions also stay together. Only uncorrupted 1-12 s, 5-30 word complete\nalphabetic annotations with at least one contiguous 3-digit run and without other cardinal scales, repeats\nor ambiguous oh. Remove all copies of duplicate whole prompts and any W7 phrase or open developer value\nmatches (opaque negative filters). Require >=800 fit and >=200 check, all ten digits seen at least 50 and\n10 times respectively, >=300 and >=75 distinct runs of three or more digits, and >=400 and >=100 commands\nwith two or more fields of at least two digits. This is a feasibility study, not enrolment or a benchmark.\nCheck the source again, confirm independent controls and extend the no-draw inventory before any training.\n",
+    "source": "https://www2.spsc.tugraz.at/databases/ATCOSIM/",
+    "licence": "https://www2.spsc.tugraz.at/databases/ATCOSIM/DOC/license.txt",
+    "attribution": "ATCOSIM, Konrad Hofbauer, Stefan Petrik and Horst Hering. Copyright EUROCONTROL Experimental Centre and Graz University of Technology. Research and development only. No redistribution.",
+    "script": "b73eff2c88656240b9fe6241225ebf87b5ca152bc132a7fd268257e6d1ced4ba",
+    "guard": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+    "guards": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "metadata": {
+      "count": 10078,
+      "groups": 10,
+      "sessions": 50,
+      "flags": {
+        "0": 10066,
+        "1": 12
+      },
+      "wordlist": 859,
+      "different_from_list": 681,
+      "digests": {
+        "DOC/license.txt": "6040aa7fae0eb8db247c535e0476cc1d0c0a4f9cd8a49e8cd2a1ced209167015",
+        "TXTdata/wordlist.txt": "aca86f52f9b3fa2abddcfdb9a043a4eb64003133203838c98d74b014f9ad2cad",
+        "TXTdata/fulldata.csv": "e4dffacf8ddab03c6c0dfa7f80bc6d3e711b75ba6d473ae89437d0ab5d0418b9"
+      }
+    },
+    "excluded": {
+      "markup_or_other_number": 1491,
+      "blocked": 4152,
+      "duplicate": 2514,
+      "short": 289,
+      "duration_or_words": 955,
+      "flagged": 12
+    },
+    "counts": {
+      "fit": {
+        "clips": 395,
+        "groups": 8,
+        "sessions": 35,
+        "milliseconds": 1578570,
+        "digits": 1788,
+        "min_digit": 0,
+        "fields": 602,
+        "multiple": 142,
+        "run_lengths": {
+          "3": 408,
+          "4": 119,
+          "5": 1
+        },
+        "distinct_runs": 57,
+        "order": "d840d44dfd95fde36ee08a0a689538a5f1e793d974efd9b004a26e67affd2b92"
+      },
+      "check": {
+        "clips": 270,
+        "groups": 2,
+        "sessions": 15,
+        "milliseconds": 996413,
+        "digits": 1253,
+        "min_digit": 0,
+        "fields": 424,
+        "multiple": 119,
+        "run_lengths": {
+          "3": 327,
+          "4": 55
+        },
+        "distinct_runs": 47,
+        "order": "546722474c381f8a3347ff797a766bb64720020fa4f350e69009ca64fec857b9"
+      }
+    },
+    "gates": {
+      "groups": true,
+      "clips": false,
+      "digit_supply": false,
+      "variety": false,
+      "multiple": false
+    },
+    "sufficient": false
+  },
+  "replay": {
+    "protocol": "Independent orthographic supply check only. Parse the source again using the documented single-line\nCSV convention, extract digit runs by regular expression and count all exclusion reasons before access to\nany media. Report only anonymous aggregate intersections. Do not retain source indices, raw code fields,\ntranscripts or demographics. Never use a relaxed rule to obtain a recording.\n",
+    "script": "d314f2098a0619b2471d651e224b8183c3afeeb73e812da3a3c0814210a59cbe",
+    "source": "87766d0fc039428948ca3bffd1b38e09de09569606afb4fee399c9b40f84379f",
+    "partition_totals": {
+      "fit": {
+        "distinct_digits": 6,
+        "long_fields": 528,
+        "digit_totals_sorted": [
+          0,
+          0,
+          0,
+          0,
+          111,
+          191,
+          329,
+          347,
+          378,
+          432
+        ]
+      },
+      "check": {
+        "distinct_digits": 6,
+        "long_fields": 382,
+        "digit_totals_sorted": [
+          0,
+          0,
+          0,
+          0,
+          76,
+          107,
+          236,
+          260,
+          272,
+          302
+        ]
+      }
+    },
+    "blocked_counts": {
+      "value": 4152
+    }
+  },
+  "scope": "Public dataset licensing and orthographic counts only. No sound file, operational use, personnel assessment, training, command execution or external reproduction of the corpus. The value exclusion is deliberately conservative, including single words. Counts apply to this filter and are not counts of everything the original corpus contains.",
+  "decision": "Reject acquisition under this protocol. The 395 fit and 270 check prompts left after the complete exclusions cover only six digits in each group. Fit variety, multiple fields and total examples also miss their minima. Keep the 76,318-row recording inventory unchanged."
+}
