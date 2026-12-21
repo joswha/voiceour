@@ -5391,3 +5391,19 @@ Both models supported 14 changes. Against Qwen, these gained
 four terms and lost one. Neither machine comparison met the
 requirement for no increase in unsupported terms. No general
 or independent lecture evaluation followed.
+
+## AgentBench W11: alternative pronunciations — 2026-12-21
+
+**No alternative pronunciation changed the selected text.** The
+[study](../benchmarks/results/20261221-agentbench-w11-pronunciation-variants.json)
+kept both pronunciation models fixed. It summed the probabilities
+of all permitted readings of a sentence, including different ways
+to say letters and numbers. After removing stress marks, 8,175 of
+126,052 dictionary words had more than one pronunciation.
+
+On developer speech, 49 of 5,889 alternatives changed their score
+relative to the original by more than one nat. All six pronunciation
+rules still gave the same text on every recording. They retained
+344 word errors and 395 of 440 values. On general speech, the
+same rules gave 5.4062% macro U-WER with no new deletion spans.
+Selection on other recording groups gave 5.4065%.
