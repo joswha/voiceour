@@ -4613,3 +4613,28 @@ rose from 174 to 180 edits.
 On developer speech, errors rose from 348 to 361. The change
 gained three values and lost four. Selection on other speakers
 kept the original specialist in all three groups.
+
+## AgentBench W11: spoken letters and digits — 2026-12-21
+
+**The training annotations passed all five supply checks.** The
+[range audit](../benchmarks/results/20261221-agentbench-w11-symbol-supply.json)
+read only metadata from the 30 `equations_train` shards of
+[Speech2LaTeX](https://huggingface.co/datasets/marsianin500/Speech2Latex/tree/404612abca0f035617fe81fa644f86b554854a80)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+It identified 21,681 English human readings using the
+[authors’ source distinction](https://arxiv.org/html/2508.03542v2#S3.SS3).
+It excluded synthetic speech and did not request test data or audio.
+
+| Requirement | Fit (minimum) | Check (minimum) |
+|---|---:|---:|
+| Eligible annotations | 2,992 (1,024) | 437 (128) |
+| Source groups | 20 (12) | 7 (4) |
+| Distinct folded prompts | 1,560 (400) | 376 (75) |
+| Letters occurring at least ten times | 23 (16) | 22 (12) |
+| Prompts switching between letters and digits at least twice | 2,204 (200) | 316 (32) |
+
+The two sets share no source group, sentence ID or folded prompt.
+Different IDs can still denote the same formula. The automatic reading
+had to preserve at least 75% of the prompt’s symbol events in order.
+Neither text is a verified transcript. These counts establish neither
+usable audio nor recognition accuracy.

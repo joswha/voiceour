@@ -1,0 +1,2165 @@
+{
+  "protocol": "W11 training-annotation screen only. Korzh et al., Speech-to-LaTeX, https://arxiv.org/abs/2508.03542,\noriginal marsianin500/Speech2Latex release CC BY 4.0, section 3.3. Restrict to the original equations_train\npartition, English human recordings (is_tts=0). No access to any audio column, other equation version,\nsentences, test data, code, formula content or reference speech. Use HTTPS footer and selected column ranges\nonly. Keep no identifier, speaker characteristic, quotation or personal metadata. Check range lengths and\nrecord range hashes and upstream shard pins without claiming verification of full files. Pronunciations are\nread prompts; the second text is an automatic transcription. Neither is assumed to be verified speech.\nScreen single letter and digit terminology: require 2 or more Latin letters spoken separately (excluding\na and i as ambiguous) and 1 or more digit words in the same complete 5-60 word English prompt. Admit only\nalphabetic text, single digits and ordinary punctuation. Require at least one such letter and one such digit\nin the automatic reading, and at least 75% of the prompt's symbols in the same order. Exclude all W7 text\nruns and protected open developer values. Hold out a quarter of source groups and a quarter of sentence IDs\nby separate hash orders. Discard cross-cells and any spoken prompt shared across fit and check. Require\nat least 1024 fit and 128 check takes, 12 and 4 groups, 400 and 75 distinct prompts, 16 and 12 distinct\nnon-ambiguous letters, with at least 10 occurrences of each counted letter. Require 200 fit and 32 check\nsequences with two or more changes between letter and digit. No acquisition if a supply gate fails. Before\nany use verify the identity and rights of the original media and extend the disjoint inventory on the Mac.\n",
+  "script": "8bd51173be78c8f7d81db1a6cf9ab1eae906237897b1df0a870bd0a20506266f",
+  "guard": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+  "exclusions": {
+    "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+    "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+  },
+  "release": {
+    "source": "https://huggingface.co/datasets/marsianin500/Speech2Latex/tree/404612abca0f035617fe81fa644f86b554854a80",
+    "revision": "404612abca0f035617fe81fa644f86b554854a80",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "authors": "Korzh et al., Speech-to-LaTeX: New Models and Datasets for Converting Spoken Equations and Sentences, arXiv:2508.03542",
+    "card": "eff75f448a2618242c617ca5fb247562ab4a9d01254e09246eecfb85bec764a2",
+    "split": "equations_train",
+    "size": 56386287069,
+    "shards": [
+      [
+        "data/equations_train-00000-of-00030.parquet",
+        2578507219,
+        "41d4520c3f8aeccd3ee89bfa0e89cf3c709d341e42fc6f0a776ebc3903f6ae71"
+      ],
+      [
+        "data/equations_train-00001-of-00030.parquet",
+        2750841782,
+        "717c2bb70d427aff5020e54353da05b4d152fc1b186c0e18c2e9b6f8d1a1e160"
+      ],
+      [
+        "data/equations_train-00002-of-00030.parquet",
+        3253290136,
+        "ae6f9d1043e6e8ded41711cf2faceeba3f0613f5bad4f2339b79c03d3b937055"
+      ],
+      [
+        "data/equations_train-00003-of-00030.parquet",
+        2749912265,
+        "19d696b5afec00e7afd3ada73abcba153e34df431273aae4576494092e36d116"
+      ],
+      [
+        "data/equations_train-00004-of-00030.parquet",
+        2583107651,
+        "0bf5f3ffbf2e7b71b07710e758497a32e105cc9cda1e7bfbc4ce0c1b2aa672d4"
+      ],
+      [
+        "data/equations_train-00005-of-00030.parquet",
+        2066996270,
+        "688122b852b5044fc7a9692ffdb1fceaf98d18437032e50d73bdb42ea51d67b0"
+      ],
+      [
+        "data/equations_train-00006-of-00030.parquet",
+        1666073732,
+        "9c9c007d8b44d98d53c189d6444233df6963b9490f095d81f6369af94ce79720"
+      ],
+      [
+        "data/equations_train-00007-of-00030.parquet",
+        1603133537,
+        "a0cea26823abbb3f76b18e5edddee054cc92230dc6b040ce7fa68f36c1f7b3fc"
+      ],
+      [
+        "data/equations_train-00008-of-00030.parquet",
+        986729509,
+        "a680c685ddf7dd176948e928f8d52df645744bc5e8f2b0828d50a0e12de3615f"
+      ],
+      [
+        "data/equations_train-00009-of-00030.parquet",
+        642154037,
+        "8810742af8bee9e85ef34901e89394342872abda50b170908ca14f4bb4bb319c"
+      ],
+      [
+        "data/equations_train-00010-of-00030.parquet",
+        711512242,
+        "856b3a2e3948a639b589f9e9270128a62407c1d428eca6d55f46a88875c46756"
+      ],
+      [
+        "data/equations_train-00011-of-00030.parquet",
+        671387248,
+        "d247cae0b35a1d90eb6dd9450430ae504b92b894ec0c6e1d7eadc513660b5b27"
+      ],
+      [
+        "data/equations_train-00012-of-00030.parquet",
+        663625149,
+        "423f4dfe65aff1b2f7dcd16d686770d66dd6ccbe7296502e9f4c69574e518350"
+      ],
+      [
+        "data/equations_train-00013-of-00030.parquet",
+        649660503,
+        "c090dd3dc374ca55817b55c63bb030e627826c5fabdc915e7154fd402d0462fa"
+      ],
+      [
+        "data/equations_train-00014-of-00030.parquet",
+        682612585,
+        "61343060bff386af6b16a0269939ca2b55025ab2884a4bc0479ee27fc5e30bd6"
+      ],
+      [
+        "data/equations_train-00015-of-00030.parquet",
+        715787951,
+        "09ffb120a4a2dd0ddbf02b1d23e18ce01f8cb286df5804114e0fb451b2db28d6"
+      ],
+      [
+        "data/equations_train-00016-of-00030.parquet",
+        1300193745,
+        "b63e3e1acbe70c4d2dd6e6735efaec7430c7ac33c111beb863d6ab02279c499a"
+      ],
+      [
+        "data/equations_train-00017-of-00030.parquet",
+        1466861767,
+        "6ad344ca925380fda461b98a20efb88568d74dba7afd2f2e6a88c3ebbb6fa42c"
+      ],
+      [
+        "data/equations_train-00018-of-00030.parquet",
+        1092515066,
+        "f7f40060aec8db9e2d864be67b08cec4f0ce951cd07d6bcaf929b2cbf34ad9d2"
+      ],
+      [
+        "data/equations_train-00019-of-00030.parquet",
+        1637257463,
+        "4a824be9eb6d15a2b0b20b7be39b266bd761f5e259f2b31dea3fbb039ec232a2"
+      ],
+      [
+        "data/equations_train-00020-of-00030.parquet",
+        2286240407,
+        "c8cd7e5b2f19a8c4aad6e70bee9117df42ea221bbefa8430d580665e6c23879e"
+      ],
+      [
+        "data/equations_train-00021-of-00030.parquet",
+        2302829760,
+        "dfdd392c3b724a417f57f09943af1e301846f879b3b66cea9360fecb93c777b5"
+      ],
+      [
+        "data/equations_train-00022-of-00030.parquet",
+        2333023976,
+        "710fd030a24e3efabdba1ea250fcab40bf8180ea5348e26fb1b1058e9e19ad68"
+      ],
+      [
+        "data/equations_train-00023-of-00030.parquet",
+        2695497429,
+        "8ac0b2d555c4171c7a72227a4d509675c3e5468feac54ad766c001e4907c4e1d"
+      ],
+      [
+        "data/equations_train-00024-of-00030.parquet",
+        2821261223,
+        "4b7997ea042c51e2325f27a169d5a822650fb11ee61ef687a47464c8fc01c56d"
+      ],
+      [
+        "data/equations_train-00025-of-00030.parquet",
+        2875029270,
+        "6231c0924aa242e8d79f59c17d8963f1474f25694cff67f1a7491a649921a297"
+      ],
+      [
+        "data/equations_train-00026-of-00030.parquet",
+        2783961207,
+        "5160a1a39a03ec600308227fe42b979c4d347999f71ac78b1cca8e9bcc1e6f3a"
+      ],
+      [
+        "data/equations_train-00027-of-00030.parquet",
+        2582006161,
+        "8a56fbf91168ae6e846f5cad8fcfedd5562217d73210d8571ce63c5bb62d6cd8"
+      ],
+      [
+        "data/equations_train-00028-of-00030.parquet",
+        2588470671,
+        "f1b746d462f2d615fcb9f0b7ab207d8eb07813a860253ffacf6673f3b96f8165"
+      ],
+      [
+        "data/equations_train-00029-of-00030.parquet",
+        2645807108,
+        "0e4593d1a7022001ced4c1a995823b08261ba1bf584893177b75ae5b56fe05c5"
+      ]
+    ]
+  },
+  "pyarrow": "24.0.0",
+  "files": [
+    {
+      "index": 0,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 48,
+      "source_labels": {
+        "eng-0": 4762
+      },
+      "ranges": [
+        [
+          2578507211,
+          2578507219,
+          "c3eeda2446310cd4778b588b5f074ad47bea6f65ff08d5738d46967d7f4f97e8"
+        ],
+        [
+          2578425390,
+          2578507211,
+          "e686d5a2b1b349a39db2c250aaad88b1b942ea44132a18e4bcd3ba0b485afa8c"
+        ],
+        [
+          4,
+          7810,
+          "0d9847123dd87ddf6c85026bc0edc9069fd2b75f8ca762c4631fbe047feaa3a9"
+        ],
+        [
+          71693159,
+          71700499,
+          "8ad929e55caf967a1d34b6430a440d21d0401ea38faa99cb526d1de7b4287cfe"
+        ],
+        [
+          133131614,
+          133140546,
+          "f55182835a414cf401ec91ec1035ace7fd875287e7bac3ea0311d388ce534ad3"
+        ],
+        [
+          197011018,
+          197019881,
+          "4d54a553970984287b5370a46c6a1494c4311a688f2ced89943f0c856c4ea797"
+        ],
+        [
+          258666869,
+          258673075,
+          "df8f1395f83c3fefeb95d7e5cb9512f866c6fab02b98cad07815227e0f7bb3cc"
+        ],
+        [
+          322391329,
+          322397909,
+          "dac24c99a640aa967b01c2a30fcbfdcba5c3cd847a056357efff9de2d20a1865"
+        ],
+        [
+          375632981,
+          375639096,
+          "066416d8b374181f9aa21b805e3c72a5bac713f2c00cf6082a939877a5c3b95d"
+        ],
+        [
+          419286009,
+          419293004,
+          "3f556b6227b208b36b5ea7e40f23b1453c06bc9a7d725d7daaad83fe3447dac5"
+        ],
+        [
+          463073094,
+          463078613,
+          "21ac06d4dd998b7e9639141713483590d1874e96d341c1e59eb3286c219d95f8"
+        ],
+        [
+          510029148,
+          510036786,
+          "a25cd696f60933d14b538aa0411ad9e176c5d1104c0536faf79a948461fdadd6"
+        ],
+        [
+          560244897,
+          560254092,
+          "3ebfae28a5cdae493c0ced42b1aeaf8a75254900d83d2cce77e46697ae649ed5"
+        ],
+        [
+          616882609,
+          616890894,
+          "0263b52b6a364f4af24a4567b825a7c2c5a647b26da00ce6e817ffede7045a3f"
+        ],
+        [
+          677627658,
+          677634530,
+          "ae4f3493a66781dda7584a860e0b4635e63e225519674cb85125480fdc36aed4"
+        ],
+        [
+          729093531,
+          729101408,
+          "21ebae5c2583f59f5940a9f00644b7f7c9c0c7dc41b7bf82bb86636fe77e5ed9"
+        ],
+        [
+          785670560,
+          785675915,
+          "a1e6633ca1f2e904189e8522725cb902bf834637226063cdf4d1c09063e7c528"
+        ],
+        [
+          822832604,
+          822837382,
+          "ebb738ac8716db073eea33d613c7323e3e81d9f5a83fc70c5a83c597b6bf8e34"
+        ],
+        [
+          861877414,
+          861883020,
+          "9c2fbf951daac0276d4cd399fe68d7056d6c12458d4281ebce5b72a93083b8b5"
+        ],
+        [
+          909157176,
+          909162485,
+          "a37acae328bbccd75b4d2edd92a58085ba47ee69375192bc1818a2e1397d1ce8"
+        ],
+        [
+          957861756,
+          957866654,
+          "ea4df66ae98f7788d48f56df77092500cbd3fdfd632d977ab5ac8626fc15cae3"
+        ],
+        [
+          1006602029,
+          1006608617,
+          "bba8b0a4cbe42d642edd39c6d74c291aeb9a6640ff3731dfc41c86a13de8586f"
+        ],
+        [
+          1066455235,
+          1066461904,
+          "04794a681046e4e6fa8eaf4f057226c6b4b0a18f29569b8feb00695dfcf4ab4d"
+        ],
+        [
+          1114497102,
+          1114503721,
+          "06159e5c3f445ff8ebd66f4fa8a9ac3ade902f677670812f99859cfb86f45cfd"
+        ],
+        [
+          1161740982,
+          1161747896,
+          "7ef9df9716ec4b8724e5858946f61996bc227e02b5497305ffde0d64c2ba143b"
+        ],
+        [
+          1211395464,
+          1211401294,
+          "c043738accd32041f052a389be24008462f33db86979244fecfc99778114c0ba"
+        ],
+        [
+          1262496348,
+          1262503580,
+          "fff5b7e90bd94732d01481d5ccc0653180216a5fc24edfdb0dbb69a6a45e4d98"
+        ],
+        [
+          1306546621,
+          1306552771,
+          "f577f95b16e83badd151acd90bbbe31913fa70c868f4541576a7ed8023b5a0dc"
+        ],
+        [
+          1350777343,
+          1350783846,
+          "12731fd7582a7fc28b600995ed473722ef6c3e614290a63bea46d7d33746a529"
+        ],
+        [
+          1395471717,
+          1395476662,
+          "df6eff380ee8fd3b5a6c2062b4e00105bcd047b54545968a621ce35b860c78b1"
+        ],
+        [
+          1439109053,
+          1439115871,
+          "4a6e6f38081403ebf5716ad61c3fc68dfca12cf6d74a61e090b92eb2d0e45247"
+        ],
+        [
+          1484100898,
+          1484108383,
+          "80c108180489a628ca627f489befb7eee4e648a047e0ef8c3400aed1722edb51"
+        ],
+        [
+          1526765793,
+          1526771959,
+          "74f284fd9727e9e5d2dcae8819a1e6bef3c23a52760217c1d21d2c0734fd1a6e"
+        ],
+        [
+          1565431577,
+          1565437133,
+          "017000467370c55b5d184624459cb8ef2194591173429f4dc7e0220b09d2fc60"
+        ],
+        [
+          1622660687,
+          1622667256,
+          "e2c4408b723da1954731152630265f2eae1bc800a9b1b47c6a2b0234e356507c"
+        ],
+        [
+          1676956233,
+          1676963723,
+          "e7b59d60417837f906ff11ed37b7f8dccc3fc0a3d564ceeb7ca634535c481286"
+        ],
+        [
+          1740406569,
+          1740413757,
+          "de92ef07fa37b7dd04a7a7689c080782dfe2fb89d769d869af74982004022751"
+        ],
+        [
+          1796803446,
+          1796810688,
+          "874ee46b85ab7b04f3c8abf8609233a1811d051a2b85f2beaeee9024a6ff1acc"
+        ],
+        [
+          1855742559,
+          1855748498,
+          "4fc8786008065cb98f7cc80eb28a142d60c8fef1b154fc564ef799ff60692927"
+        ],
+        [
+          1910702018,
+          1910709064,
+          "d233a851f53e0b6bc40359bf44c27bb6c3e069d25c1c20fff1349473a39eccb7"
+        ],
+        [
+          1970444031,
+          1970450984,
+          "20049bbe530eabb26fd105df551d0c7f5122abefabe9eb0ce1561d2db21af90b"
+        ],
+        [
+          2028940608,
+          2028946881,
+          "5a41f2ec099863e91bdf2f80c372147393c583a5d1c493211e4e25f513edca53"
+        ],
+        [
+          2113366296,
+          2113372022,
+          "6730c2a7586200ff7d4b54a7a4dd0df4b6e3a6fc7e2752a0816118648e250467"
+        ],
+        [
+          2184276458,
+          2184283446,
+          "2ffbfdc7f5d02ff812a19c9a4d24e9f46c97512d5d03fddf443834a4c868c761"
+        ],
+        [
+          2251652673,
+          2251659110,
+          "3b54d99aa4c1af425cdffbd0156ce3621a88893e38f0ad1cc57ac2de3a28e9dd"
+        ],
+        [
+          2319814169,
+          2319820427,
+          "8128ec74085d008aafdce585efc5943c9c0fbbeee297fac9750178dee8d93eaf"
+        ],
+        [
+          2383404114,
+          2383410201,
+          "9048da77d724779931caa16cc54c196205e5ab4db1717714b2c3fe4dca5d0bce"
+        ],
+        [
+          2441687920,
+          2441693966,
+          "ff4342e75c89267ff2168ed8accb08ff447b8dbef0a501270727d39349e310c4"
+        ],
+        [
+          2491203808,
+          2491209779,
+          "04935e1eee483270b8ccd3fda3599da76338552d25b5122bf46fddafcac870d3"
+        ],
+        [
+          2544057673,
+          2544061817,
+          "16349b0066bc265edeed62f677c6a0814aedd81334320b7247c31ed8325704a6"
+        ]
+      ],
+      "bytes": 397830,
+      "protected": 384,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 1,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 48,
+      "source_labels": {
+        "eng-0": 4762
+      },
+      "ranges": [
+        [
+          2750841774,
+          2750841782,
+          "9c0785ede789773597edf729c4d033b84af7bef69f53eadbd2ae0bd56fe8b6a7"
+        ],
+        [
+          2750756240,
+          2750841774,
+          "d9911ec904bf9cf63c6124bf8407895984b65767f37f912802b6e59074268e79"
+        ],
+        [
+          4,
+          5508,
+          "5a80e3103e25c906ec3a8dd2f923de37fdb297f2c4cc8d6d33cfc109c8848c70"
+        ],
+        [
+          49256448,
+          49263017,
+          "d0bb60d4a7a5f72d52ef0c5f22fe4b4917f15936068411366265b12d0790851f"
+        ],
+        [
+          116983033,
+          116988762,
+          "310c41807b2c00aecef271c27f6a6ce44cfe55b464d240b1ae548147e9f6e147"
+        ],
+        [
+          168518195,
+          168524765,
+          "2c02f1693cfd774022c97930f54d9532cda7105bb93e5e43667a97c4edc22476"
+        ],
+        [
+          228113404,
+          228120277,
+          "ec54725dd817c5466b2ef62ae95eb6508da085210a286fa0318510d8ac957d8c"
+        ],
+        [
+          289371762,
+          289377966,
+          "df32cfe28ad1689a0267ced33ac525e07ca79a1728181306b5d0aec4f84381c3"
+        ],
+        [
+          377489509,
+          377494358,
+          "aef2207b2b280c286e5cce3da19aaac21efd2c71ccce1b84f8cdb7f29d0a6d8d"
+        ],
+        [
+          425288660,
+          425294928,
+          "b3d51d1af461275bc78a91682f73faf1fbeb701dd495048ac5abed3589618cb7"
+        ],
+        [
+          476577034,
+          476584540,
+          "b0569f21b3f94b260b3eb3346d4b7538b07b36c19dff24749b73e0ae816cbb5d"
+        ],
+        [
+          534993134,
+          534999743,
+          "5a7c0ae511decced805f006bfe5d9be4e69e98b41306382bcd01cb9f025534b8"
+        ],
+        [
+          594238631,
+          594244999,
+          "76e712ef1a8f91d97557e382b2efa625b25cd6a2b6e9af8182b55a3f738d4847"
+        ],
+        [
+          654934092,
+          654942004,
+          "0b883e2d53b5b4827689d05b5e058c73cb565812c7f0ead3e677e9f62e5e4c8a"
+        ],
+        [
+          728551998,
+          728559404,
+          "d4c2ddd6b1d281ed87c0aab381cb696956ff5770226c8c4acc3b4fac58996d8c"
+        ],
+        [
+          797550548,
+          797557065,
+          "86a4c17d92ec82af97a10f9f76b9ac2f4e0f4f87cb5d20678922af6c0a5a57ac"
+        ],
+        [
+          848511598,
+          848518731,
+          "124e1fa6ebff5d0371a75fa84169b171fed918458a6c1fb0bbb15d69d7a32008"
+        ],
+        [
+          901073621,
+          901079963,
+          "3343f7d816082c17f887a9f13f978c231dd4ff463f350b21c387339244371de3"
+        ],
+        [
+          957421897,
+          957430882,
+          "942a9360c367934a13080a8808b20ca7c87057e52149a044f3cb61b922287827"
+        ],
+        [
+          1035024067,
+          1035032240,
+          "eb7e5461d4f137736e78cedc36d226f74c8eb9dad8a3528cbfbcbac75ba7e78d"
+        ],
+        [
+          1107446659,
+          1107453999,
+          "14cabf0d42bf68e4d847276794f27aea2be95a0230f07fb8ea7c033592c52502"
+        ],
+        [
+          1174991124,
+          1175001133,
+          "f9adf710d6cba2dcf8d66ff06191ed5a15f5245eac7eb4a1f1d279e30f2a6f1d"
+        ],
+        [
+          1253878826,
+          1253887847,
+          "e09f571a150a6fa452ace17d1a8f3cd74d8169654810f4a0c1887fd40bca1031"
+        ],
+        [
+          1328056179,
+          1328063975,
+          "4b412dcb8e14c974c4e9d2b7453aca98105a76c8443e582be6bf5e6c8133113c"
+        ],
+        [
+          1415336596,
+          1415344106,
+          "e3722435b20eda32a74b675b62a8a5f738f50d83b02b684d95d65ad863223303"
+        ],
+        [
+          1471509477,
+          1471515172,
+          "19176719a6da114863d2f56923e7ddb678430eeec7ec80d6b9b0af2ae458204e"
+        ],
+        [
+          1510244745,
+          1510249519,
+          "b1115495193532384004a986c0ea1f2fa9c2e62276487691bf7f6228b1c5230f"
+        ],
+        [
+          1545092283,
+          1545097531,
+          "21a6dc2af683927d38b3dd18127964e58eee40275e5e8e0bd0b28d1148a9f747"
+        ],
+        [
+          1584654548,
+          1584659530,
+          "865659092a15e8ec675eedcb8d419bdfda206410242e7ddddd47e9e8e8481af1"
+        ],
+        [
+          1620878601,
+          1620882939,
+          "f09f7d95a6ba6e0aed8c580b7785e9c07cb2ab4af8590bd575caa4580541aacc"
+        ],
+        [
+          1662564430,
+          1662570134,
+          "c82a128c4f6e8dab86e746df52d92ea3824b72db0c923bbf037587ede9f2d981"
+        ],
+        [
+          1709160213,
+          1709167252,
+          "cef47eb6cddce8f54c4ec5a16ca693dd5835c4e326fb3817a5bef246d9905344"
+        ],
+        [
+          1772966200,
+          1772974185,
+          "0d1214b0cc9ee333cf80e05dc46b388ace1478de9694a235974438627307a4f0"
+        ],
+        [
+          1862080632,
+          1862088593,
+          "5c872bc42fa83f3088faaef25d96b47b482bce6252662d1db378c5edff1e6bdc"
+        ],
+        [
+          1947476182,
+          1947482572,
+          "d68b93729561ceeb734e348b8002929f03a3f8c42f93bbfa1d0e8defc73534fe"
+        ],
+        [
+          2015651722,
+          2015658398,
+          "f1fae80ef51d0f9de58a4dd7894abe199f65fbf2a288fd4a0c1fe02582511bdc"
+        ],
+        [
+          2082762616,
+          2082768804,
+          "c1422477c8b08c9d1a3506b3f265af34df8e43023a606d3ead8d3821a386d58c"
+        ],
+        [
+          2145230120,
+          2145236407,
+          "1b0883008c22b3d70a49f3f7fbf3c39fe0caa9a995bc38a4e2bef6101543081f"
+        ],
+        [
+          2217555748,
+          2217564752,
+          "6eab1cb5c8d0a1ac2f80cc01dad67b476b51c75cf763ba79a80546ebdf3e8f43"
+        ],
+        [
+          2308739059,
+          2308744623,
+          "015d8a41f1c572cff05eeb441d7341f4878f85d09716b727db0b3cd08e855521"
+        ],
+        [
+          2348167181,
+          2348172893,
+          "aaa3cbeed5bc610cfe8a630d101dd176432b14b7bcafb1b43f61dba7a6448c12"
+        ],
+        [
+          2387384598,
+          2387390000,
+          "bf4a07fb8205d70202853e1c555bf0fa40967779796b1ebf802aa1a2375881ff"
+        ],
+        [
+          2432212292,
+          2432217614,
+          "874e40f0894b6989b449939cafbccfb71f6460ffa44ee192b29d439312abbf5d"
+        ],
+        [
+          2479525969,
+          2479532818,
+          "32deb5a4193807af500ae5a12781eb07ec5fd013e33a24566bdc81f346183039"
+        ],
+        [
+          2531928419,
+          2531934532,
+          "435567678d6792ae9bf0edce5eab8cdc11ffa0e5ca5aae77df6c2781e3d65a91"
+        ],
+        [
+          2568150111,
+          2568157740,
+          "cb8122eb35a808f4c2e7eb17694c3592769a6afb7414665720616a06c8220b9a"
+        ],
+        [
+          2609512246,
+          2609518357,
+          "8c490f492e706b626c0341dab610fd189023808f2bcc81c7d37538876e507cdb"
+        ],
+        [
+          2653329382,
+          2653335751,
+          "ea87277960779ec46f15aea42edcac3bfa2f54d9e58abf0cb2a9536f0f341977"
+        ],
+        [
+          2684204834,
+          2684210586,
+          "b51969d7dc69eb1337e17b59b2bc4fc6bd557bfc50b12e5155447199b07a347b"
+        ],
+        [
+          2718039788,
+          2718044563,
+          "95dc8c74014f1c57ff5a9e7b838cac007d306bbf6c4995ee2968ebb867accaa4"
+        ]
+      ],
+      "bytes": 402604,
+      "protected": 384,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 2,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 48,
+      "source_labels": {
+        "eng-0": 4762
+      },
+      "ranges": [
+        [
+          3253290128,
+          3253290136,
+          "97186bfceeca552a0ae58dcbc69eabb56456f474a4e09af49ed62fa90e91cbcb"
+        ],
+        [
+          3253202379,
+          3253290128,
+          "cb8000fff119b356831a9d5139dc8f270e18366362eee2b5ed9315a1317ef3bc"
+        ],
+        [
+          4,
+          6166,
+          "33e68900c88d15651c2db4d4ccf51e7594adc134b1c37dc24f6554cafcb99b85"
+        ],
+        [
+          53564016,
+          53570813,
+          "13d2a9c5619b425f866750fda61ab8e98c9579721b3369f0045f0e1355fe1ccc"
+        ],
+        [
+          112155956,
+          112162084,
+          "6f20e47af5d8b1606db6943276411f75a88a1c8181f7bc46be81e29b6de9c9df"
+        ],
+        [
+          174828961,
+          174836656,
+          "f5a23c34880edcaeec23988ba75368135522d07dfc5208a93f8ab8468fe65c51"
+        ],
+        [
+          240463837,
+          240473286,
+          "d66b432aa201f87ca1f9d9156c568a1ec377904b35b994ed43f5c46c44ab6a49"
+        ],
+        [
+          316396950,
+          316406096,
+          "5c9e1ee32c620b6dcf4c91eb7d7e324804f202412eb971fb650511c97c249fb4"
+        ],
+        [
+          403530857,
+          403540646,
+          "fe4bb584ed54b56cd52dc968ff53249111d031722797af6c499b36ee75606421"
+        ],
+        [
+          504455991,
+          504462253,
+          "d62925ae0605ae9519ca76b17c810a4d347099e5f438440b5ed1117eece8da4d"
+        ],
+        [
+          552242718,
+          552249403,
+          "0dad74d6c83bd947d63327f1a1981176a57030e01b32a4f1c351adcc8e3564d6"
+        ],
+        [
+          625349624,
+          625356154,
+          "179cb27773fb864562a788da96f76cb2ce0a4b9ff5fca153fb330cbb46ab6da7"
+        ],
+        [
+          687938166,
+          687944949,
+          "12d8b67c2793bbca4b7a3a4c9699269b5809056c0bf35c6f133bd9c1685519d9"
+        ],
+        [
+          751481139,
+          751487719,
+          "45f6ce1702e73be4087a38ab47ed6bd5b83891860e8c3a86565f25abc9ac6822"
+        ],
+        [
+          806208401,
+          806214380,
+          "0bdafd53b187b7fe3fe9f04b36cd3e4dd625c0c007ceab82d09dfa41934a8943"
+        ],
+        [
+          859562401,
+          859569394,
+          "843cecc9a9809f2a1febc0f0006eb6b59937b21158f8aaa0bcb7ef4bc65ffd04"
+        ],
+        [
+          921836894,
+          921842709,
+          "7fbdd968ed7b379ec4271ce66175ddd741070644f955c57851771549c28def08"
+        ],
+        [
+          971405059,
+          971412167,
+          "a282f35e28085322f568004e03af0c72b005718e3f08af38fdf80c8541616988"
+        ],
+        [
+          1028843597,
+          1028850676,
+          "14b2cd878012e406ef83eeafbcfaa8556d2afcb8a6ab1d6cbe374da3e1ef0047"
+        ],
+        [
+          1128066689,
+          1128072559,
+          "fd8fe0f0ba0ca99385bc4de1d965d41c3e2c821c7d85bfed941058ac764a7252"
+        ],
+        [
+          1183729252,
+          1183733205,
+          "1d5119c956f09aa8554466b8c2c4c844efb4114deb6aa1256fa3ba3b28f46bd5"
+        ],
+        [
+          1236271997,
+          1236277158,
+          "2fe4a5c05e1577d75679a2045bf22594e5c1b4f68e934d7eb3d030c38da2ece5"
+        ],
+        [
+          1291075396,
+          1291082403,
+          "a308fb583575adeb1b65607c56b2e8fcddf388d36f2f1b5d5f4c12f7ba1d003f"
+        ],
+        [
+          1353138196,
+          1353144874,
+          "9060199c8cd9a5a38fea98fb87e0b80e2338117b3d5b11a6e47521eec183c82c"
+        ],
+        [
+          1416228682,
+          1416235166,
+          "96c0698a65740d1f9682a4227d55a1f050abe8db652f3585778b0a2ba906b6b2"
+        ],
+        [
+          1477694378,
+          1477700423,
+          "abd252e103615c70c98bb431a2f283480bdcb767c053b58e26e6a5eab55498bc"
+        ],
+        [
+          1532603572,
+          1532610418,
+          "f139c73f602ba45d946e7f19072496559a6414694ca4fd793e726454fd8f1221"
+        ],
+        [
+          1590693849,
+          1590698769,
+          "b1647fa072728297c22630b067ff40aa216d525abc5ba39771d1a0fa686e0e5f"
+        ],
+        [
+          1655644221,
+          1655649145,
+          "9ea4b071723d120e889641e1243cbe1a33d3360ba2807f4699a61a308904a1a6"
+        ],
+        [
+          1719006845,
+          1719011988,
+          "ed161499cdf041a7a281953b379e4207150245c4d805f8cfd4ade84bde87d54b"
+        ],
+        [
+          1773543553,
+          1773552002,
+          "8a38a515feb2e03e8623f07893e757e065c60d2c0ad0b0e2e7bdf4b94f403ae3"
+        ],
+        [
+          1857735848,
+          1857744017,
+          "1e4a8def6fed5e22db6dd69925b57930e2660272a157fccebe009cd15648e85f"
+        ],
+        [
+          1940053409,
+          1940062056,
+          "325b62debfb6732940df3c4af2c0441857aa743d3a161cf444d4ca9bd5289bc7"
+        ],
+        [
+          2029121758,
+          2029129752,
+          "4123f708dabbfc4c149bef3141d56d94631978b3af2eb51ed6d1c4840a1d40e4"
+        ],
+        [
+          2107065283,
+          2107072880,
+          "f0a761820c219b0e3938dcae036488f91b48c53c5b0f5f3960d4d356c7085cc9"
+        ],
+        [
+          2183115507,
+          2183122817,
+          "4aa6cc751d48f33f23a64c706040cd33af7629e79c1d69a7e2b1d42137fcf07b"
+        ],
+        [
+          2242822404,
+          2242828858,
+          "7d494f0ca64355661d0d91699b33f770069dbcbe7161c9aa19cf7dd1bfb831f9"
+        ],
+        [
+          2305870030,
+          2305876376,
+          "20e39e3fbd442e20c4237a8e9157902d1a9bc8df8afcb4058350166894561140"
+        ],
+        [
+          2363618597,
+          2363624599,
+          "b3021ab9c7d7e450d0a863527d5974ac1ea2ee9601382b312f208eada0532de1"
+        ],
+        [
+          2413175278,
+          2413181646,
+          "123139c499aac448e7a35a7fe93f25d6d6e99a86070cf4d100e29a3814c05b76"
+        ],
+        [
+          2470680414,
+          2470687247,
+          "a8ea6b7a8c3ba2f02b8535d8f126f0f19d61afd2ee8b21ccbc0865f68040787b"
+        ],
+        [
+          2541002466,
+          2541008032,
+          "cee9587a8a225f912147ceb8048744aa3a9ad112cd3fb0a42ba0c16f8c807cbe"
+        ],
+        [
+          2597495308,
+          2597504089,
+          "7285251d9348ea71d4990999686b371000120f229d537f31c5582d1daddd8bba"
+        ],
+        [
+          2683817735,
+          2683826107,
+          "c12854ffedc69632c752957faf50de9627c9d3140bf53ce1a7cd94cd9abe2651"
+        ],
+        [
+          2769977415,
+          2769986642,
+          "332c6076f09fb4cfa35c6733f2e7ccf01146e4ef92b856aed45c4c23d3ce13b7"
+        ],
+        [
+          2871462839,
+          2871473071,
+          "4678bfefd5c70d14a2374d39559bb57dd4b9232f9652526293734b1977e95682"
+        ],
+        [
+          2979377291,
+          2979385221,
+          "44b1d9db60fee3301609712192c0bd69a6463da5c20731681c05a4b3f66d4399"
+        ],
+        [
+          3080968290,
+          3080977128,
+          "8a916a08b9eba0a08011effe0cc3e7befef3a577fbe73875206a3fd40b9d6c2c"
+        ],
+        [
+          3158203988,
+          3158211552,
+          "a4243af5a22324ce1d9e5425b3665b9272602ffb80dd90c075a232f89c79f031"
+        ],
+        [
+          3218224494,
+          3218229287,
+          "e33cd65b77e76fa295b282e1d73d3e870644c9fa456c132d71df39b98964aa92"
+        ]
+      ],
+      "bytes": 423240,
+      "protected": 384,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 3,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 48,
+      "source_labels": {
+        "eng-0": 4762
+      },
+      "ranges": [
+        [
+          2749912257,
+          2749912265,
+          "8f39ac7357d15b0f5a7be57cbc8b59107990b7bb604c8ca0d4636b6f064986c1"
+        ],
+        [
+          2749826743,
+          2749912257,
+          "f8811b925cfe6d5462aab2e40d3a5217e80903d112cb35f930c6c022f2da64b8"
+        ],
+        [
+          4,
+          8319,
+          "472edc06ec18ecccaecce614612d583f7ac18166ed6ff891652fe32f013cec8c"
+        ],
+        [
+          67744219,
+          67754660,
+          "8ffde93117372e79b49ec814c51c601f58af1aedc18d107a8818f0fd9365d386"
+        ],
+        [
+          151398010,
+          151405122,
+          "c7955e38bf6b5b35e540bc5597ba69baabd437ff979d7de1b867716a6c1d7215"
+        ],
+        [
+          222042962,
+          222053050,
+          "c7a0789eea6935c7ebeff24d9c34006340cc41cb53089419e8e0e0c339736481"
+        ],
+        [
+          308723596,
+          308733517,
+          "9e0e544ebe7b50bb2462580fc350c2265ea63bc28a10d3d9e8ba2665224bb9f2"
+        ],
+        [
+          398731491,
+          398739381,
+          "2bcd9aef69f6415ad7bb28e083f04e833ada065723712ffda620c190ad444cbb"
+        ],
+        [
+          480300918,
+          480310507,
+          "5f11f83e08457a8c49ddb37b7788920a4f95f229d869b6fccb533af2a827c920"
+        ],
+        [
+          559222937,
+          559228676,
+          "40f7d3b8ca00fa73c3e29dac6c816e1389b63b81815bdf11c84a165b54e8a2a1"
+        ],
+        [
+          598694069,
+          598699252,
+          "cf161904a4eb95a7c4b526a0b00ec9b03f59322f0d4232fa9af1739318a4b158"
+        ],
+        [
+          635282612,
+          635287670,
+          "ccec6b7bf690464fcbd8b3110e3e2870bf6954e318b5e9d7dbbec4942e047677"
+        ],
+        [
+          671525558,
+          671531058,
+          "94705cec4516ceb73bafbbed764bb1eb74162053c55a9b6a5fb51557f7e78935"
+        ],
+        [
+          712732117,
+          712737475,
+          "4675b4ba64977f97ff3c918baa3e4f3af47c052b91fbabca914d515d62ba74dc"
+        ],
+        [
+          756970134,
+          756974776,
+          "009dfe92f210c4488fef7df2c6ac8bd08ee114e02276710b3ce0415cfccd37bf"
+        ],
+        [
+          801318617,
+          801324784,
+          "459a90db4c6e0c37c964324f183ca2a1ab53a8a0aaa54d8737ac8161aa218afd"
+        ],
+        [
+          853640052,
+          853646712,
+          "b7c61d01faa05d7269897e880b19f32ccf180eb5f5eda20b612af966068d4696"
+        ],
+        [
+          915926438,
+          915933534,
+          "fbf0b0dbb2eab383039cd77cd8e6b03910c0d54fa0f295c76730836fc3f4c5f2"
+        ],
+        [
+          978738655,
+          978745871,
+          "6b64eb0e522750ead3a5de72ab100d54fddafdfbcff76a34ca0864154772f2e7"
+        ],
+        [
+          1030671613,
+          1030678313,
+          "1fb4149b7b36c6448818b4aade18927f3fe6a415aede1a3a767cc46178a4c1e4"
+        ],
+        [
+          1077848698,
+          1077855487,
+          "3ec1f7386f6ffb3b8690b66189b3b29cdb70c9d55053a6704786c179f67536db"
+        ],
+        [
+          1125340844,
+          1125347347,
+          "5aace6849ee65464f8c40cc23d7817dad9a16315c4fd6032391eada8b1958c45"
+        ],
+        [
+          1170074496,
+          1170082997,
+          "a4e8da166363d56e91a048ef0bd402a2a27c32ec8b51870f5c7451853a27c921"
+        ],
+        [
+          1235627592,
+          1235634373,
+          "5f67e612eaf5178a185c4598055b4d28317a99cd94cede7b6d058586250dc84e"
+        ],
+        [
+          1280684228,
+          1280691230,
+          "631da68a1195b00b9dfabc2850454e187c39dec2b3f237abb7490cce4064ef1d"
+        ],
+        [
+          1326177247,
+          1326186820,
+          "a8ed086353806d8c9d478fa692e214717a8e5380d7f4a84262cfa24382efc764"
+        ],
+        [
+          1405494420,
+          1405502020,
+          "ea57a87e060518985caca44c63b17d45147c3abe4fa1e1720eb7dbcbd950b1ac"
+        ],
+        [
+          1486534289,
+          1486541241,
+          "53d1fc2d0a77aede96ee8115a42f99183c0cdd38ad032ff92fff997d4779be7b"
+        ],
+        [
+          1552675881,
+          1552682812,
+          "b4617c1aa4f69c8a1cd868e4b4aae387cf3a5b6d305969b730bf03df57a580d6"
+        ],
+        [
+          1612178692,
+          1612185103,
+          "12d74ae2c0e07af5b66e1da976bfe4c0867673365d3359d878f16b2b354fefce"
+        ],
+        [
+          1670965677,
+          1670974883,
+          "305b4cb703a9c5e143fb1d6188ecad16ad97c5c63221bbb4339552f03fa0608e"
+        ],
+        [
+          1740141084,
+          1740147160,
+          "f928bb70bf5946e7c66a5446890d111c50329fb1ca76c947360ccc04f248bf4a"
+        ],
+        [
+          1788813267,
+          1788818161,
+          "6c209b382e0babde431a6bc4dca2cec51527224027be47895334dfbaac599a4e"
+        ],
+        [
+          1833140616,
+          1833146044,
+          "4488d595a4d36598b4d0a6d5072dc157041d279d8beb89bce878d70ab88d4ca2"
+        ],
+        [
+          1875630926,
+          1875636201,
+          "6c542b01d078a0a24e4fc6c2877d9a7bc8178d79d5c52d587e295fc9192a0f80"
+        ],
+        [
+          1930698008,
+          1930703983,
+          "9267d52afe81282bba8e0c5d6b511609a757d5a4bed49ed3642bd4931372a0f2"
+        ],
+        [
+          1992399931,
+          1992406718,
+          "7460acce0497b343fe470df229a4d6a98d3d533307cf480f4f080ce0e80a590b"
+        ],
+        [
+          2057720405,
+          2057725430,
+          "18751c8a3df9cd60b266d695341346ab496481c3a843db526a57bdec36c6bdd5"
+        ],
+        [
+          2109440599,
+          2109446349,
+          "01c4253f40dcd527e8953c99347a19e4cf94a21d76f3c9c172e44fff19232720"
+        ],
+        [
+          2159592920,
+          2159599284,
+          "66116e3e39beba67dc38a6826c3066e2aa87642c1742bdb6aa62f6a05ce71b58"
+        ],
+        [
+          2213136182,
+          2213142090,
+          "e6f136087f952c927d37df4404779044b35063f2dd12c41092fb105f2d7e5596"
+        ],
+        [
+          2269085375,
+          2269090823,
+          "152323dbfaae8d1b8e435040d8a00517829d0053df7bf057252e2d3c054ab8c2"
+        ],
+        [
+          2327870221,
+          2327877865,
+          "0d2c3235a55643e6007f5130ed631153337e84fc4d3968258646aa85b0b20aee"
+        ],
+        [
+          2391380975,
+          2391388458,
+          "af1aea48861dc10ff555419bc99c66277b407413a51024de882346386e024991"
+        ],
+        [
+          2451751182,
+          2451757616,
+          "74687676f31826b322f2c977feee00a88c84521b6228eb8a2f19328e62131920"
+        ],
+        [
+          2503751336,
+          2503757620,
+          "a066e7aa0767d922c35f0b6ee40259f9c37415cce960b9915cb02216c40e4068"
+        ],
+        [
+          2552606822,
+          2552611987,
+          "b41b7b70995b23747999836b9a9da62ba6d834b0373812638ca77eac8e320931"
+        ],
+        [
+          2597940332,
+          2597947401,
+          "bcede271c89ab520f8db4044139c3239fa2f9542da283d0fa38a69d878db83bc"
+        ],
+        [
+          2660102243,
+          2660109103,
+          "ffdcb517f935aee82dfb79cd5af143a9894a2feac19abc55665f060f0943c713"
+        ],
+        [
+          2719777747,
+          2719782408,
+          "ec3d8b00a99fa180c00fe9950e5d12bfa4339929434a047170db60e19ab27669"
+        ]
+      ],
+      "bytes": 410976,
+      "protected": 384,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 4,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 27,
+      "source_labels": {
+        "ru-0": 2129,
+        "eng-0": 2633
+      },
+      "ranges": [
+        [
+          2583107643,
+          2583107651,
+          "94d1de97f7faadf723e7c193f36d1a66077c555b848d99428d451fc41a8ca4e0"
+        ],
+        [
+          2583020592,
+          2583107643,
+          "308f06dcfbcbabb177c97cf478197adfe6f61d1a91c95175a8699ddc29cea8c4"
+        ],
+        [
+          4,
+          6361,
+          "0ff6a687171d2e841e6fc1788481d13cabb9c2e7263997f7f423b5b9438112ac"
+        ],
+        [
+          62898232,
+          62905193,
+          "c51969983fa5b42ba073b54ae2cc759a70b09ec239522308797f0522e7afe8fa"
+        ],
+        [
+          120369584,
+          120375924,
+          "7cdc42f550e3100229945ae5e61ce99333b4d530a401c07dcfe01f6149d51648"
+        ],
+        [
+          173418062,
+          173424862,
+          "ca3ea07e74e9a5c34ced5984717495a5960cbb0528e44a1f69b1b9122868308b"
+        ],
+        [
+          220416850,
+          220423182,
+          "ac1ca43bce39672af9a789155950898315e051acadd0064794cbfea68aba34d5"
+        ],
+        [
+          270993246,
+          270999639,
+          "c11d5e9fec3fabcd873b99ef9a061cca99420b526dffb6068f4ce754672ad5d2"
+        ],
+        [
+          316933015,
+          316939535,
+          "d0b15838d06ec9aea168f7336cd48b16c1f787cab8c8998c45e282548cf14ca9"
+        ],
+        [
+          389909713,
+          389915640,
+          "45612aabe2a511ebeb3d5196ebf0c2f932360f4022985d3f9faa2e7112534681"
+        ],
+        [
+          442178468,
+          442185496,
+          "108787a4f229e7c5600192b3be85431149c495f4a8e9e820ebd5e0c2d32d44b4"
+        ],
+        [
+          496941974,
+          496948839,
+          "2910ea0d7e2ade5cd50e9524f938304327b84378ac39fef75d225f2ba38d9b7d"
+        ],
+        [
+          547753397,
+          547758685,
+          "3cce5182706035ee73aaa7c66378607d19642751700affdd6cc02ada9b2d042c"
+        ],
+        [
+          599706024,
+          599713425,
+          "6dd262d67ef549e4305ecffae38ae85ccd68c9a0603894891561e10c3f5f3787"
+        ],
+        [
+          652854562,
+          652861918,
+          "622b72e35bfa073a64fd9885e4947474799fd8a3934fd81f76fb96b00c16be03"
+        ],
+        [
+          697746581,
+          697756329,
+          "307783cdd1188e32a8d76e6599e1b4f1e351d31cf8399694d9b5a89cd2910029"
+        ],
+        [
+          772358355,
+          772369099,
+          "79fb108592e54f6bd86bb1302d8d7ce3a087fe60860dd34c6e67c1b8633ba950"
+        ],
+        [
+          856886288,
+          856893330,
+          "08481faf59c0670ec7b7e0324eecc79e18b1913aefc80513add6df1ca3686c32"
+        ],
+        [
+          908146069,
+          908154105,
+          "7f0a69a8a32467650356194f07ce815529189f2a2eb5d85e322f5a2f8e0de01b"
+        ],
+        [
+          969502489,
+          969510320,
+          "f6860eb8b7675852f5141f3e350f19a63d94b75d79622a458ee09d00389606f1"
+        ],
+        [
+          1031024255,
+          1031030964,
+          "d4662d66a85aab0d25933f5946eb07f9ef45d373103222d5a837c7a50eeea740"
+        ],
+        [
+          1074528924,
+          1074535562,
+          "3e4c7c3dcd583ced5649c55b2aecc5696739fd6f12fb33d37777a5a9b35db7c7"
+        ],
+        [
+          1118275336,
+          1118281371,
+          "038282c1d168175e39156ab437a42c886af4fa2797ffa0d2eafed65a96a06aad"
+        ],
+        [
+          1165660898,
+          1165667559,
+          "ad90fb2ca7e280f4981d60d67ddab037b98c0827ce3defa8d95f8fb11eeada32"
+        ],
+        [
+          1209332159,
+          1209338178,
+          "324872f145553655304f9f31dfd74ff950b96001852d9cbe42d2f1c20424630d"
+        ],
+        [
+          1259592343,
+          1259599848,
+          "d305658799c80c65096ac41579c2150a99f5485113b99458a8ef0df9acbea6c8"
+        ],
+        [
+          1311180295,
+          1311190722,
+          "c0fecd8c1bcb3fd269c2fff13abc20bd879dc4e4ce7af112c6f4df46657753a0"
+        ],
+        [
+          1396803783,
+          1396814189,
+          "9f87b582c1ec2ad2efa937c61ac1a489fc87009b8010250f33919cca002404a1"
+        ],
+        [
+          1489588740,
+          1489596693,
+          "a4eef8feb6f152302293395e968264c03af24fdbd0192835e9284aa5e2786f42"
+        ]
+      ],
+      "bytes": 284381,
+      "protected": 510,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 5,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-0": 4762
+      },
+      "ranges": [
+        [
+          2066996262,
+          2066996270,
+          "3b2d94303043825547f9203fa55486f0e1f73710cf8d195a578256d0471a71f2"
+        ],
+        [
+          2066910889,
+          2066996262,
+          "41806374df49e72bf049697683699412870b0d03578ed47986742a8015ccadfb"
+        ]
+      ],
+      "bytes": 85381,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 6,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-0": 4762
+      },
+      "ranges": [
+        [
+          1666073724,
+          1666073732,
+          "d8c36c0f87ad6e3249fdbf074f2ac5b633afa3381e87d20ad8153542d6ec6fbb"
+        ],
+        [
+          1665988116,
+          1666073724,
+          "356fcae33fc8a5c8927275f8ea70f6abf9acce8191dbe2ec5e21a32a051496c4"
+        ]
+      ],
+      "bytes": 85616,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 7,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-0": 4762
+      },
+      "ranges": [
+        [
+          1603133529,
+          1603133537,
+          "5125c025006077f1e452f771efbb4290fa22acf10938eeba28e86ab2f4d90cee"
+        ],
+        [
+          1603048345,
+          1603133529,
+          "1dce24e08be6ab9bf866945c73ed7b9f4ae2f02f5e5199670a73f71130d2c171"
+        ]
+      ],
+      "bytes": 85192,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 8,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 1,
+      "source_labels": {
+        "ru-0": 1674,
+        "ru-1": 3088
+      },
+      "ranges": [
+        [
+          986729501,
+          986729509,
+          "b9d7245ed20cc6f1b8773304e25e15f9a1951f8a9667ef8f66a6ac261a8db587"
+        ],
+        [
+          986646530,
+          986729501,
+          "9eba5bed0958ca64e9de347e6e857642dd1af6fd4b953f9344c3c663c589da9b"
+        ],
+        [
+          611186809,
+          611194160,
+          "a19628590119a0f28a2b58bee177cd9f937d5cd3f2b55aa8f6e356c6b3a31480"
+        ]
+      ],
+      "bytes": 90330,
+      "protected": 666,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 9,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4762
+      },
+      "ranges": [
+        [
+          642154029,
+          642154037,
+          "8575127078f28853e9e6c5e52e5c063bdfc99317764ce3f032bd361d01b8acbb"
+        ],
+        [
+          642067271,
+          642154029,
+          "eb85468c1c0dda84d8264275dfaf5232e3163548f2cb8008c9406707c33f6132"
+        ]
+      ],
+      "bytes": 86766,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 10,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4762
+      },
+      "ranges": [
+        [
+          711512234,
+          711512242,
+          "9ab95eacd076a82bb40335038d69a84065ed59b24ee0e1d0f67c9437d609cb87"
+        ],
+        [
+          711423784,
+          711512234,
+          "884c530c18b1196635f643e0e80dd5952068ecccbc7dfc3178c8213ee14b3c74"
+        ]
+      ],
+      "bytes": 88458,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 11,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4762
+      },
+      "ranges": [
+        [
+          671387240,
+          671387248,
+          "35866018452d5fc03dc9621f1f07a1f236057a9907c06c48e7a770c347190d27"
+        ],
+        [
+          671300175,
+          671387240,
+          "56dae275f2cc251855da2b564a7b4465b8fc388d1f2b3b3d32320ee6e74d46a6"
+        ]
+      ],
+      "bytes": 87073,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 12,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4762
+      },
+      "ranges": [
+        [
+          663625141,
+          663625149,
+          "1f1fbecac6d3615b979cb6f6097820a2b6bc1ff6076e616a2d503b20bff91fa0"
+        ],
+        [
+          663540650,
+          663625141,
+          "ae3b50d4635f3ed395fb82119e93eab3dd4686c134919806cd2aa3f01f79d1a2"
+        ]
+      ],
+      "bytes": 84499,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 13,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4762
+      },
+      "ranges": [
+        [
+          649660495,
+          649660503,
+          "6b4aa064e610b5b0354f10f50322020385422eb0b6026b7ad7e44affcd1bbaed"
+        ],
+        [
+          649575146,
+          649660495,
+          "ccd88391c16cc352b2c44060f2158b4ba21838a7db80e2cab35da73e4c75fe80"
+        ]
+      ],
+      "bytes": 85357,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 14,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4762
+      },
+      "ranges": [
+        [
+          682612577,
+          682612585,
+          "2fea02b92efacaab2d88f93595e3a160543995cc8378c6989adeea4fe308f629"
+        ],
+        [
+          682525980,
+          682612577,
+          "56dc43ea3dcb7264c1afa1fd8c347c1b01f04a0b5e4c8a07d13e8fdd7b966771"
+        ]
+      ],
+      "bytes": 86605,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 15,
+      "rows": 4762,
+      "groups": 48,
+      "groups_read": 1,
+      "source_labels": {
+        "ru-1": 4562,
+        "eng-1": 200
+      },
+      "ranges": [
+        [
+          715787943,
+          715787951,
+          "208852ac38e31294c35d63bcde03ef29bfa41d34f77d594ff5cf4ade77908ecc"
+        ],
+        [
+          715700595,
+          715787943,
+          "0e01295a86394574df0923bd5fef139c46a67894013edbc51763165cdd3a076b"
+        ],
+        [
+          642995244,
+          643001197,
+          "4d26b1bf8aa514438496a8dc5286fdb9907a6458aa2a0631b4b1da6237716de5"
+        ]
+      ],
+      "bytes": 93309,
+      "protected": 666,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 16,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          1300193737,
+          1300193745,
+          "4c5e2a5795932c8b74ddf83a7ac44206884406d3185d00491b56de9d91e05d42"
+        ],
+        [
+          1300108063,
+          1300193737,
+          "646e4b56ec818753b3556610ea55842a0b77adbe5d3b7d8c5ded2dd0c313d39d"
+        ]
+      ],
+      "bytes": 85682,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 17,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          1466861759,
+          1466861767,
+          "ca02c5b7e8b07b92917d3055b1126a3537c5c24b1636e695d8ef05f83dcbf905"
+        ],
+        [
+          1466770225,
+          1466861759,
+          "00698600bc3453090f0b05395dd90331c9073982aed32ea4281c4b679b58a69e"
+        ]
+      ],
+      "bytes": 91542,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 18,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          1092515058,
+          1092515066,
+          "035322267768de48e8fbf5e839e297ffb04a155f1d1c3f06bef13d0abd79eeb5"
+        ],
+        [
+          1092427751,
+          1092515058,
+          "51b252b7c0a586b8903bb647dec3ddc0d105f3b78be481faf387ca5d9799d079"
+        ]
+      ],
+      "bytes": 87315,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 19,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 1,
+      "source_labels": {
+        "eng-1": 3293,
+        "ru-1": 1468
+      },
+      "ranges": [
+        [
+          1637257455,
+          1637257463,
+          "7badc022db1c51535fb87d762c63fe57ba38ea7d1284d56b1c4aa15414c75961"
+        ],
+        [
+          1637152385,
+          1637257455,
+          "c987f4f96649c52905dede2f913442da17d3d298f4ad3e316360b45c30f51342"
+        ],
+        [
+          900117025,
+          900124622,
+          "0b995fdb9e03998d0bd57e24c3c0c14893dbce33f897f7ed016de80d0ddf3313"
+        ]
+      ],
+      "bytes": 112675,
+      "protected": 666,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 20,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4761
+      },
+      "ranges": [
+        [
+          2286240399,
+          2286240407,
+          "5b32ab649677d7aee93fe318bea9c5d3f9e09d5ce25bc1296fa7360eb78967b1"
+        ],
+        [
+          2286107957,
+          2286240399,
+          "2372ed9a87c7f184c496f9af60dc08536a7c72204d5c0c493c741d4150db92f0"
+        ]
+      ],
+      "bytes": 132450,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 21,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4761
+      },
+      "ranges": [
+        [
+          2302829752,
+          2302829760,
+          "a48116404b13d5f7ea4ab4706dba7b6f0bb5dcc99fdf01f5ab6439d9adcfbaa6"
+        ],
+        [
+          2302695484,
+          2302829752,
+          "50fe226f8dafce4e12ff072828ad23c353892eba21b1289d393c0093bb7e659f"
+        ]
+      ],
+      "bytes": 134276,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 22,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "ru-1": 4761
+      },
+      "ranges": [
+        [
+          2333023968,
+          2333023976,
+          "193fd233ce5734dc928a4ee012866f0eb589b3eeb9d22c9f3d462a65af7d591f"
+        ],
+        [
+          2332890953,
+          2333023968,
+          "04a5c29e34fa85c1932d5188a5a35270e1a379192c103eb3da5d1545f2309032"
+        ]
+      ],
+      "bytes": 133023,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 23,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 1,
+      "source_labels": {
+        "ru-1": 1042,
+        "eng-1": 3719
+      },
+      "ranges": [
+        [
+          2695497421,
+          2695497429,
+          "30708d1e9ddc8385f8a9d278bce73a2b71f34126929e849dd07def8cf6ced38a"
+        ],
+        [
+          2695378436,
+          2695497421,
+          "fdfe71f14fd57d5a26d76e2e3de9d023a98ec51d4e516bb19819464832e00f21"
+        ],
+        [
+          488041063,
+          488055786,
+          "d5d5e2b12dd7895023996b85bf5d54da1ebc4ed5fcc9c7043a22520634f370d4"
+        ]
+      ],
+      "bytes": 133716,
+      "protected": 666,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 24,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          2821261215,
+          2821261223,
+          "be817e40803a955baaeea527ba5493759db82eca0c9cc10e761140368bf2890f"
+        ],
+        [
+          2821145870,
+          2821261215,
+          "34757f0c66bc49539e03039b887080f6e5d5265c2fbae7f0939224af6b6418e6"
+        ]
+      ],
+      "bytes": 115353,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 25,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          2875029262,
+          2875029270,
+          "6d3902705c0f990dd4a6f1ec21bed62c4a6b506cc9c21873bc1224c1fa9b1df3"
+        ],
+        [
+          2874911522,
+          2875029262,
+          "90185dcf3e69b0cbee78dd9d292eab4ff8f11fef05739b66d2574c932cdfde81"
+        ]
+      ],
+      "bytes": 117748,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 26,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 1,
+      "source_labels": {
+        "eng-1": 4757,
+        "ru-1": 4
+      },
+      "ranges": [
+        [
+          2783961199,
+          2783961207,
+          "4ff66c799656b06b2e4636ff258172a878f5f45a03bafb1e6d17f1c220348808"
+        ],
+        [
+          2783849186,
+          2783961199,
+          "385bdfcc50bfc5bd482c025455c4674b6d0758728f9d5746a2fde8b478e5ab42"
+        ],
+        [
+          2096045616,
+          2096056206,
+          "b48638a9d678327c9094ede75cfebc428622cbcba93ae13b82ab19d4c851248d"
+        ]
+      ],
+      "bytes": 122611,
+      "protected": 666,
+      "columns": [
+        "is_tts",
+        "language",
+        "pronunciation",
+        "sentence_id",
+        "spk",
+        "whisper_text"
+      ]
+    },
+    {
+      "index": 27,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          2582006153,
+          2582006161,
+          "3d8f28a1bfd9662aa8d0f104cb4971ab2697b5048f61aa6083bbe25dcd7d7ceb"
+        ],
+        [
+          2581889931,
+          2582006153,
+          "76eed9d6b068e39442b0fed801714d54c5ac4330eaff70b29d566d1a8c512d48"
+        ]
+      ],
+      "bytes": 116230,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 28,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          2588470663,
+          2588470671,
+          "e71cdd92fd0736fbd3d898d2b3459a09d2843bc006db4079759e8c36a3d9ef52"
+        ],
+        [
+          2588355358,
+          2588470663,
+          "8b2d02dedf3ee43df846893a1545d157aef57974be3987312ebac3e872d7aa9e"
+        ]
+      ],
+      "bytes": 115313,
+      "protected": 672,
+      "columns": []
+    },
+    {
+      "index": 29,
+      "rows": 4761,
+      "groups": 48,
+      "groups_read": 0,
+      "source_labels": {
+        "eng-1": 4761
+      },
+      "ranges": [
+        [
+          2645807100,
+          2645807108,
+          "351500797dd84e946167c683bade243d6514877f222637c04f3a17f79d3b296d"
+        ],
+        [
+          2645691140,
+          2645807100,
+          "2a6d6ee9c1fcbe831ef4c7e12970fd896f2115a73a8be27e2274fa1af0d3a8d8"
+        ]
+      ],
+      "bytes": 115968,
+      "protected": 672,
+      "columns": []
+    }
+  ],
+  "counts": {
+    "human": 21681,
+    "speakers": 27,
+    "forms": 7952,
+    "source_letter_types": 24,
+    "excluded": {
+      "crossed": 2315,
+      "symbol_mix": 10565,
+      "automatic": 787,
+      "protected": 1228,
+      "format": 3305,
+      "missing": 1,
+      "repeated": 51
+    },
+    "eligible": {
+      "fit": {
+        "takes": 2992,
+        "groups": 20,
+        "formula_groups": 1591,
+        "spoken_forms": 1560,
+        "letters": 9593,
+        "types": 23,
+        "recurrent": 23,
+        "digits": 6231,
+        "switches": {
+          "1": 788,
+          "2": 927,
+          "3": 729,
+          "4": 213,
+          "5": 247,
+          "6": 32,
+          "7": 34,
+          "8": 8,
+          "9": 6,
+          "11": 6,
+          "15": 2
+        },
+        "repeated_switch": 2204,
+        "order": "cc21de3d4de9129534273f39c8b999866c844e1ee9faa8b8e7aab27dd92b12dc"
+      },
+      "check": {
+        "takes": 437,
+        "groups": 7,
+        "formula_groups": 378,
+        "spoken_forms": 376,
+        "letters": 1392,
+        "types": 23,
+        "recurrent": 22,
+        "digits": 935,
+        "switches": {
+          "3": 113,
+          "5": 36,
+          "2": 131,
+          "7": 4,
+          "4": 27,
+          "1": 121,
+          "6": 1,
+          "9": 2,
+          "8": 2
+        },
+        "repeated_switch": 316,
+        "order": "043f56f94cd8caea09e1caa3b56776e87cb3f6f4f420a80930807d8879a936da"
+      }
+    },
+    "gates": {
+      "takes": true,
+      "groups": true,
+      "spoken_forms": true,
+      "recurrent": true,
+      "repeated_switch": true
+    },
+    "sufficient": true
+  },
+  "scope": "Annotation eligibility only. The 284 range receipts cover 4,491,519 bytes across 30 original equations_train shards. No recording was decoded and no WAV was admitted. Corpus sentence IDs are not necessarily unique normalized formulas.",
+  "decision": "All five supply requirements passed. Check the original media, normalized formula overlap, waveform identity and qualification exclusions before considering any training. Do not treat agreement with the automatic reading as human accuracy."
+}
