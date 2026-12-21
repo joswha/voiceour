@@ -1,0 +1,745 @@
+{
+  "fit": {
+    "protocol": "W11 second paired objective. Match the headset's speech posteriors rather than its hidden values. A\nsmall temporal residual sees the input of block 8 but adds its output at the last hidden state. The original\nshared CTC head, self-conditioning and full encoder are frozen. Same 3232 training pairs and disjoint 1768\nchecks as channel_fit (no ordinary replay). Full 16,384-label softmax, not a renormalized shortlist. The\nheadset input has its own unmodified frame posterior as target in all arms. On the distant input compare:\n(1) headset KL on every frame, (2) headset KL within 2 frames of its nonblank peak, (3) the same selection\nbut pool posterior mass within consecutive triplets before KL to tolerate local peak offsets. The third is\nprimary. Blank selection motivated by Hilmes et al., Interspeech 2025, doi:10.21437/Interspeech.2025-760.\nUse true clip frames only. Average precision is not a recognition score. Check each arm's first three full\ntraining gradients against CPU, freeze at epoch 3. No reference as a target or extra audio at runtime.\nRequire >=5% relative fewer distant errors on other meetings, <=0.10 pp regression on the matched headset\nand general recordings and zero new multiword deletion spans vs native stock. General improvement requires\n>=0.10 pp and zero added hazards. A positive result needs seed replication and further held data.\n",
+    "script": "90ab02d61abe140dca9b35c387fa31cfebd3d061f183b043b703f96397c0945d",
+    "pairing_script": "9d12b24a5706bf4aab5d6491ddf0b26cf198d37b0380e2986551b0c56c91b484",
+    "near": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+    "far": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+    "exclusions": "aec78466a31cb8c99c6ab8fb606d516a32a512040f46038ba4c4251e84aba217",
+    "torch": "2.11.0",
+    "seed": 20261221,
+    "arms": {
+      "all": {
+        "epochs": [
+          {
+            "mean_batch_kl": 0.38791473558463085,
+            "selected": 187039,
+            "total": 187039,
+            "steps": 218
+          },
+          {
+            "mean_batch_kl": 0.3690536244336618,
+            "selected": 187039,
+            "total": 187039,
+            "steps": 436
+          },
+          {
+            "mean_batch_kl": 0.353003173519712,
+            "selected": 187039,
+            "total": 187039,
+            "steps": 654
+          }
+        ],
+        "agreement": [
+          {
+            "loss": 0.3581240475177765,
+            "cpu_loss": 0.35812434554100037,
+            "cosine": 0.9999999985746889,
+            "padded_loss_delta": 0.0,
+            "selected": 773
+          },
+          {
+            "loss": 0.3699033856391907,
+            "cpu_loss": 0.36990419030189514,
+            "cosine": 0.9999999979611693,
+            "padded_loss_delta": 0.0,
+            "selected": 752
+          },
+          {
+            "loss": 0.4305844008922577,
+            "cpu_loss": 0.43058550357818604,
+            "cosine": 0.9999999977189964,
+            "padded_loss_delta": 0.0,
+            "selected": 1088
+          }
+        ],
+        "parameters": 525440,
+        "sha256": "7b1fddafe3ad03ea60194cb7e70c760dc40e7b196f474ae89f911721e7f30077",
+        "bytes": 2102064
+      },
+      "nearby": {
+        "epochs": [
+          {
+            "mean_batch_kl": 0.4469070714821509,
+            "selected": 155887,
+            "total": 187039,
+            "steps": 218
+          },
+          {
+            "mean_batch_kl": 0.42452085243725995,
+            "selected": 155887,
+            "total": 187039,
+            "steps": 436
+          },
+          {
+            "mean_batch_kl": 0.405439432949648,
+            "selected": 155887,
+            "total": 187039,
+            "steps": 654
+          }
+        ],
+        "agreement": [
+          {
+            "loss": 0.39718741178512573,
+            "cpu_loss": 0.39718782901763916,
+            "cosine": 0.9999999989809221,
+            "padded_loss_delta": 0.0,
+            "selected": 690
+          },
+          {
+            "loss": 0.4310508072376251,
+            "cpu_loss": 0.4310518205165863,
+            "cosine": 0.9999999986336074,
+            "padded_loss_delta": 5.960464477539063e-08,
+            "selected": 636
+          },
+          {
+            "loss": 0.49418705701828003,
+            "cpu_loss": 0.4941880702972412,
+            "cosine": 0.9999999990680953,
+            "padded_loss_delta": 0.0,
+            "selected": 901
+          }
+        ],
+        "parameters": 525440,
+        "sha256": "0f3bebc5293d8e488ff316deff3cc898a83b451d925d7c1a01ae9e4d306663d2",
+        "bytes": 2102064
+      },
+      "pool": {
+        "epochs": [
+          {
+            "mean_batch_kl": 0.12117603424628941,
+            "selected": 155887,
+            "total": 187039,
+            "steps": 218
+          },
+          {
+            "mean_batch_kl": 0.11380854553175629,
+            "selected": 155887,
+            "total": 187039,
+            "steps": 436
+          },
+          {
+            "mean_batch_kl": 0.10881298982085438,
+            "selected": 155887,
+            "total": 187039,
+            "steps": 654
+          }
+        ],
+        "agreement": [
+          {
+            "loss": 0.09315602481365204,
+            "cpu_loss": 0.09315580874681473,
+            "cosine": 0.9999999992978539,
+            "padded_loss_delta": 0.0,
+            "selected": 690
+          },
+          {
+            "loss": 0.1535075157880783,
+            "cpu_loss": 0.15350785851478577,
+            "cosine": 0.9999999994624038,
+            "padded_loss_delta": 2.9802322387695312e-08,
+            "selected": 636
+          },
+          {
+            "loss": 0.14131276309490204,
+            "cpu_loss": 0.14131304621696472,
+            "cosine": 0.9999999995957314,
+            "padded_loss_delta": 0.0,
+            "selected": 901
+          }
+        ],
+        "parameters": 525440,
+        "sha256": "70e2d732248e0663610c0281c15e7cde456f2f3144555e3b4cf2c13d471f64dd",
+        "bytes": 2102064
+      }
+    }
+  },
+  "outcomes": {
+    "protocol": "One stock encoder and one residual per pass. No headset, domain indicator, reference, personal terms or\nsecond recognition at runtime. Batched extraction shares only the unchanged prefix between comparisons. The\nfull vocabulary always competes. Devices, batch sizes and padding match within each comparison. Measure raw\ngreedy ASR. Compare general loss against matched floating point and deletion outcomes against native stock.\nThe six held AMI meetings share a speaker component, so episode totals are descriptive and not independent\nresampling units. No model selection or training using the measurements. Replay and check sets remain disjoint.\n",
+    "input": "e1441cbb164132a04f23a195c4d9d42c61c0d1ca181e64e2e8bfee3cff40fc61",
+    "code": "04bd566a3dd105eefd35b12b319e28a96ad191f352ce116a50268cea6a862c52",
+    "predictions": {
+      "far": "57269682f19aa68cffded9f26eba976210f5bf3fa91faecca37522a803eed74c",
+      "near": "c397ed635b206f8f13a8389d9148ff9c5b221732d10089d02f6f00c50cebd457",
+      "general": "d71d0146ab28b55271303f8fd13f841a92b7f4d65b8b5af5b15e7f0afc4c791d",
+      "accent": "fc86ebf054cdc0e0cc8195017abdb108c048c0d3f63c326585155a3f6ace6585"
+    },
+    "performance": {
+      "far": {
+        "stock": {
+          "clips": 1768,
+          "errors": 2282,
+          "words": 26266,
+          "complete": 816,
+          "changed": 0,
+          "rate": 8.688037767456027,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 200,
+              "words": 4401,
+              "complete": 193,
+              "changed": 0
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 697,
+              "words": 7088,
+              "complete": 212,
+              "changed": 0
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 459,
+              "words": 5131,
+              "complete": 148,
+              "changed": 0
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 541,
+              "words": 5095,
+              "complete": 127,
+              "changed": 0
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 230,
+              "words": 2968,
+              "complete": 66,
+              "changed": 0
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 155,
+              "words": 1583,
+              "complete": 70,
+              "changed": 0
+            }
+          }
+        },
+        "all": {
+          "clips": 1768,
+          "errors": 2451,
+          "words": 26266,
+          "complete": 759,
+          "changed": 642,
+          "rate": 9.331455113073936,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 232,
+              "words": 4401,
+              "complete": 180,
+              "changed": 74
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 743,
+              "words": 7088,
+              "complete": 194,
+              "changed": 168
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 468,
+              "words": 5131,
+              "complete": 146,
+              "changed": 131
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 570,
+              "words": 5095,
+              "complete": 116,
+              "changed": 137
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 265,
+              "words": 2968,
+              "complete": 59,
+              "changed": 81
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 173,
+              "words": 1583,
+              "complete": 64,
+              "changed": 51
+            }
+          }
+        },
+        "nearby": {
+          "clips": 1768,
+          "errors": 2463,
+          "words": 26266,
+          "complete": 755,
+          "changed": 689,
+          "rate": 9.377141551816036,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 241,
+              "words": 4401,
+              "complete": 178,
+              "changed": 83
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 752,
+              "words": 7088,
+              "complete": 192,
+              "changed": 179
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 480,
+              "words": 5131,
+              "complete": 144,
+              "changed": 153
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 563,
+              "words": 5095,
+              "complete": 116,
+              "changed": 143
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 253,
+              "words": 2968,
+              "complete": 60,
+              "changed": 83
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 174,
+              "words": 1583,
+              "complete": 65,
+              "changed": 48
+            }
+          }
+        },
+        "pool": {
+          "clips": 1768,
+          "errors": 2463,
+          "words": 26266,
+          "complete": 784,
+          "changed": 629,
+          "rate": 9.377141551816036,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 231,
+              "words": 4401,
+              "complete": 183,
+              "changed": 82
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 739,
+              "words": 7088,
+              "complete": 207,
+              "changed": 148
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 491,
+              "words": 5131,
+              "complete": 141,
+              "changed": 135
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 583,
+              "words": 5095,
+              "complete": 117,
+              "changed": 146
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 256,
+              "words": 2968,
+              "complete": 67,
+              "changed": 73
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 163,
+              "words": 1583,
+              "complete": 69,
+              "changed": 45
+            }
+          }
+        }
+      },
+      "near": {
+        "stock": {
+          "clips": 1768,
+          "errors": 1380,
+          "words": 26266,
+          "complete": 1020,
+          "changed": 0,
+          "rate": 5.253940455341506,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 110,
+              "words": 4401,
+              "complete": 223,
+              "changed": 0
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 423,
+              "words": 7088,
+              "complete": 267,
+              "changed": 0
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 312,
+              "words": 5131,
+              "complete": 181,
+              "changed": 0
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 290,
+              "words": 5095,
+              "complete": 172,
+              "changed": 0
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 153,
+              "words": 2968,
+              "complete": 90,
+              "changed": 0
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 92,
+              "words": 1583,
+              "complete": 87,
+              "changed": 0
+            }
+          }
+        },
+        "all": {
+          "clips": 1768,
+          "errors": 1449,
+          "words": 26266,
+          "complete": 987,
+          "changed": 371,
+          "rate": 5.516637478108581,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 115,
+              "words": 4401,
+              "complete": 220,
+              "changed": 37
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 451,
+              "words": 7088,
+              "complete": 247,
+              "changed": 106
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 329,
+              "words": 5131,
+              "complete": 174,
+              "changed": 92
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 300,
+              "words": 5095,
+              "complete": 172,
+              "changed": 77
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 159,
+              "words": 2968,
+              "complete": 88,
+              "changed": 38
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 95,
+              "words": 1583,
+              "complete": 86,
+              "changed": 21
+            }
+          }
+        },
+        "nearby": {
+          "clips": 1768,
+          "errors": 1476,
+          "words": 26266,
+          "complete": 991,
+          "changed": 417,
+          "rate": 5.619431965278307,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 117,
+              "words": 4401,
+              "complete": 222,
+              "changed": 47
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 455,
+              "words": 7088,
+              "complete": 248,
+              "changed": 114
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 333,
+              "words": 5131,
+              "complete": 177,
+              "changed": 106
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 307,
+              "words": 5095,
+              "complete": 171,
+              "changed": 87
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 165,
+              "words": 2968,
+              "complete": 89,
+              "changed": 42
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 99,
+              "words": 1583,
+              "complete": 84,
+              "changed": 21
+            }
+          }
+        },
+        "pool": {
+          "clips": 1768,
+          "errors": 1420,
+          "words": 26266,
+          "complete": 1006,
+          "changed": 305,
+          "rate": 5.406228584481839,
+          "by_meeting": {
+            "e9489e639f492667d37ef46e2e31aac643a22aae7a66ed54e450414b45108a0a": {
+              "clips": 297,
+              "errors": 111,
+              "words": 4401,
+              "complete": 221,
+              "changed": 35
+            },
+            "c2efdc2db85f9fbf7c178a71f69ad8297e4fc929d08d7b35cfb7acaca43d0061": {
+              "clips": 461,
+              "errors": 434,
+              "words": 7088,
+              "complete": 261,
+              "changed": 81
+            },
+            "e2b817f9bc446bdb9ca5e110e454558a21ed8ff1909b77dfa51f3ad4ad35c532": {
+              "clips": 351,
+              "errors": 319,
+              "words": 5131,
+              "complete": 178,
+              "changed": 66
+            },
+            "5a0d662736330a14aff9adf4bd2941e19c7a589f57452cc9831f1e31f5919d5a": {
+              "clips": 340,
+              "errors": 301,
+              "words": 5095,
+              "complete": 170,
+              "changed": 79
+            },
+            "d7db9a5227f91ae5f1fb8fda7d726690f4f9f64d8fe50d94aa3d7f45e63951e2": {
+              "clips": 178,
+              "errors": 161,
+              "words": 2968,
+              "complete": 88,
+              "changed": 25
+            },
+            "e98f9396be15dc6b3cd533c5a285843d724e06a957e06a777e5f2fec8c916c88": {
+              "clips": 141,
+              "errors": 94,
+              "words": 1583,
+              "complete": 88,
+              "changed": 19
+            }
+          }
+        }
+      },
+      "general": {
+        "stock": {
+          "rows": 1880,
+          "macro_points": 5.537278457251071,
+          "split_points": {
+            "ami": 6.8742655699177435,
+            "common-voice": 6.9185737094199045,
+            "earnings22": 8.898055391868002,
+            "fleurs": 4.420866489832007,
+            "gigaspeech": 10.341578327444052,
+            "jargon-tts": 8.461538461538462,
+            "ls-clean": 0.8317681781593775,
+            "ls-other": 2.581648522550544,
+            "spgispeech": 2.9952489155133235,
+            "voxpopuli": 5.973501010554682
+          },
+          "matched_change_points": 0.0,
+          "paired95_points": [
+            0.0,
+            0.0
+          ],
+          "new_deletions": 0,
+          "changed": 0
+        },
+        "all": {
+          "rows": 1880,
+          "macro_points": 6.227105978592468,
+          "split_points": {
+            "ami": 7.050528789659224,
+            "common-voice": 7.929749866950505,
+            "earnings22": 9.428403064230995,
+            "fleurs": 5.879752431476569,
+            "gigaspeech": 11.1660777385159,
+            "jargon-tts": 10.0,
+            "ls-clean": 1.1269117252481888,
+            "ls-other": 3.265940902021773,
+            "spgispeech": 3.5942986986159884,
+            "voxpopuli": 6.6022905906130696
+          },
+          "matched_change_points": 0.6898275213413976,
+          "paired95_points": [
+            0.54,
+            0.86
+          ],
+          "new_deletions": 22,
+          "changed": 480
+        },
+        "nearby": {
+          "rows": 1880,
+          "macro_points": 6.286698802564216,
+          "split_points": {
+            "ami": 7.285546415981199,
+            "common-voice": 8.302288451303886,
+            "earnings22": 9.546258102533884,
+            "fleurs": 5.85764809902741,
+            "gigaspeech": 11.1660777385159,
+            "jargon-tts": 10.192307692307692,
+            "ls-clean": 1.1000804936946607,
+            "ls-other": 3.265940902021773,
+            "spgispeech": 3.6562693658335053,
+            "voxpopuli": 6.400179654165731
+          },
+          "matched_change_points": 0.7494203453131456,
+          "paired95_points": [
+            0.6,
+            0.93
+          ],
+          "new_deletions": 18,
+          "changed": 497
+        },
+        "pool": {
+          "rows": 1880,
+          "macro_points": 5.703128910112152,
+          "split_points": {
+            "ami": 7.050528789659224,
+            "common-voice": 7.450771687067589,
+            "earnings22": 9.222156747200943,
+            "fleurs": 4.553492484526967,
+            "gigaspeech": 10.3886925795053,
+            "jargon-tts": 8.846153846153847,
+            "ls-clean": 0.8585994097129058,
+            "ls-other": 2.6438569206842923,
+            "spgispeech": 3.1191902499483577,
+            "voxpopuli": 6.040871322703795
+          },
+          "matched_change_points": 0.16585045286108202,
+          "paired95_points": [
+            0.08,
+            0.26
+          ],
+          "new_deletions": 4,
+          "changed": 302
+        }
+      },
+      "accent": {
+        "stock": {
+          "clips": 544,
+          "errors": 775,
+          "words": 5585,
+          "complete": 285,
+          "changed": 0,
+          "rate": 13.87645478961504,
+          "by_meeting": {}
+        },
+        "all": {
+          "clips": 544,
+          "errors": 812,
+          "words": 5585,
+          "complete": 273,
+          "changed": 151,
+          "rate": 14.538943598925695,
+          "by_meeting": {}
+        },
+        "nearby": {
+          "clips": 544,
+          "errors": 806,
+          "words": 5585,
+          "complete": 274,
+          "changed": 154,
+          "rate": 14.431512981199642,
+          "by_meeting": {}
+        },
+        "pool": {
+          "clips": 544,
+          "errors": 765,
+          "words": 5585,
+          "complete": 280,
+          "changed": 107,
+          "rate": 13.697403760071621,
+          "by_meeting": {}
+        }
+      }
+    },
+    "screen": {
+      "all": {
+        "distant_relative_gain": -0.07405784399649429,
+        "headset_change_points": 0.2626970227670755,
+        "channel_pass": false,
+        "general_pass": false
+      },
+      "nearby": {
+        "distant_relative_gain": -0.07931638913234007,
+        "headset_change_points": 0.3654915099368008,
+        "channel_pass": false,
+        "general_pass": false
+      },
+      "pool": {
+        "distant_relative_gain": -0.07931638913234007,
+        "headset_change_points": 0.15228812914033352,
+        "channel_pass": false,
+        "general_pass": false
+      }
+    }
+  },
+  "method": "Same 3,232 training pairs and six held meetings as the feature experiment. AdamW peak .0003, 8% warmup and linear decay, 0.01 decay, unit gradient norm clip, batch 16 pairs, 1,280 frame cap. Three-frame residual network: concatenated pre-injection block 8 inputs, 128 hidden units and SiLU, projection added to the 1,024-dimensional final state. Equal identity and headset supervision. Retain the output from every label. Adjacent selection keeps frames at distance at most two from the highest label being nonblank on the teacher. Pooling sums selected probabilities in consecutive nonoverlapping triples on both sides before taking the KL. Never smooth the clean identity loss. Pointwise and pooled objectives and their gradients matched independent direct calculations, including partial triples, empty selections and padding. No candidate submission or technical cohort selection.",
+  "decision": "Reject. No arm reduced distant word errors. Local pooling limited the general regression but still raised the macro by 0.166 points and introduced four deletion spans."
+}

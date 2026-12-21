@@ -3324,3 +3324,49 @@ Omitted words have no token to classify.
 
 Each general comparison added one multiword deletion. Neither detector
 met the development or general requirements. No confirmation followed.
+
+## AgentBench W11: independent readings of additional training speech — 2026-12-21
+
+**Few provider corrections had independent support.** In the
+[training audit](../benchmarks/results/20261221-agentbench-w11-training-quality.json),
+Granite and Parakeet agreed against the provider on 2,750 recordings.
+Parakeet agreed with the provider against Granite on 506, accounting for
+718 possible word edits. These are whole normalized readings, not verified
+corrections or evaluation WER. Parakeet returned 123 empty normalized readings.
+
+| Training source | Recordings | Granite disagreement | Parakeet disagreement | Provider changes supported by Parakeet |
+| --- | ---: | ---: | ---: | ---: |
+| AMI headset | 4,018 | 4.29% | 10.63% | 94 |
+| AMI distant | 5,000 | 9.40% | 20.89% | 112 |
+| People's Speech | 5,000 | 10.53% | 11.54% | 151 |
+| VoxPopuli | 5,000 | 3.89% | 5.06% | 149 |
+
+Use the named speaker or, when unknown, the recording to check for earlier
+exposure in the W5 pool. Of the 506 changes, only 202 came from new groups:
+one for each AMI microphone, 141 for People's Speech and 59 for VoxPopuli.
+The [source record](#w11-additional-conversational-training-speech) covers
+different segments, not necessarily different speakers.
+
+## AgentBench W11: teaching recognition from a second microphone — 2026-12-21
+
+**Cleaner speech helped the teacher but not the student.** On the same 5,000
+training intervals, stock Granite made 3,281 edits against the provider on
+headset audio versus 6,480 on distant audio. The headset improved 1,710
+readings and worsened 371.
+
+The [posterior study](../benchmarks/results/20261221-agentbench-w11-posterior.json)
+kept the [microphone split](#w11-matched-ami-microphones) and matched
+probabilities over all 16,384 labels. One rule kept only frames within two
+steps of a nonblank teacher prediction, following
+[Hilmes et al.](https://www.isca-archive.org/interspeech_2025/hilmes25_interspeech.html).
+Another also combined those probabilities in groups of three frames before
+comparison. Neither used the headset at recognition time.
+
+| Training target | Distant errors / 26,266 | Headset errors / 26,266 | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| Stock control | 2,282 | 1,380 | 5.5373% | 0 |
+| All frames | 2,451 | 1,449 | 6.2271% | 22 |
+| Near nonblank predictions | 2,463 | 1,476 | 6.2867% | 18 |
+| Near nonblank predictions, grouped | 2,463 | 1,420 | 5.7031% | 4 |
+
+Reject all three. No change to the [shipping model](asr.md#model-contract-and-vendor-rules).
