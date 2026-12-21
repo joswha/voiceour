@@ -5811,3 +5811,24 @@ training admissions without reading evaluation text. Seven
 eligible clips had full names and 68 had short forms. Two codes
 occurred in both forms, but only across different talks. This
 measures machine text, not how the presenters pronounced a name.
+
+## AgentBench W11: guiding the search before a word ends — 2026-12-21
+
+**The eight-recognizer teacher narrowly crossed 5% but failed
+its safety and accuracy requirements.** This [diagnostic](../benchmarks/results/20261221-agentbench-w11-teacher-prefix.json)
+used agreement between earlier recognizers to guide the stock
+beam before it discarded alternatives. Each final reading had
+to come from the original acoustic predictions.
+
+| Guide | General macro U-WER | New multiword deletion spans |
+|---|---:|---:|
+| At word completion | 5.058903% | 3 |
+| While the word is incomplete | 4.999407% | 4 |
+| Incomplete word with the original lexical check instead | 5.166229% | 1 |
+
+The first two rules protected digit and negation markers and
+rejected deletions that any of the eight readings revealed.
+Even one more error on the largest natural source would put
+the second result above 5%. The teacher needed at most 4.90%
+with no new spans to justify training. It is not a single
+recognizer and cannot start an independent qualification draw.

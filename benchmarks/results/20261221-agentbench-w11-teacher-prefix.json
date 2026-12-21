@@ -1,0 +1,599 @@
+{
+  "arrangement": {
+    "protocol": "W11 separate capability test for a training teacher, not a local candidate. Unlike choosing among\npreviously generated short rivals, expose the agreement signal to the CTC beam before pruning. Existing\nnative unmodified Q8 top-24 speech probabilities, same width 16, -12 nats extension floor and .2/0/1 routes.\nEvery raw text must be a complete native CTC path; no transcription is copied from the vote. The guide is\nthe plurality alignment around the medoid of eight already recorded open ASR readings. For the auxiliary\ncomparison keep maximal ASCII alphanumeric runs with case folded after removing ASCII apostrophes. Ignore\nmuted tokens. Penalize each complete word edit against the guide by log(99) nats, with no fitted parameters.\n\nFor a completed word prefix w and target T, let D[j] be edit distance from w to T[:j]. Its best possible\nfinal cost is min D. With an unfinished word s, take the minimum of 1+min D and min D[j] over positions\nj whose next target word starts with s. Any eventual completed word must either be deleted, substituted\nor match at such a position. These minima can always be achieved with an unrestricted suffix. Use this\nbound in the primary; compare delaying until closure, the first three systems and the single medoid.\nAt the actual end require exact final distance, not the optimistic bound. Always use complete speech inputs.\n\nThe primary safety rule reverts to native when any of the eight raw readings witnesses a new multiword\ndeletion span, or any of the original protected digits or negative markers changes. Also report unrestricted,\nwitness-only and original .01 lexical tail controls, plus previous stock controls. No reference information,\ncorpus ID, programme, prompt, workspace, prior speech or personal vocabulary in recognition. Require the\nfixed protected eight-way guide with preview to produce <=4.90 macro and zero new reference spans before\nconsidering any compact training attempt. The eight readers exceed all deployment limits. No qualification,\ntraining, new audio, tuning on technical tests, direct transcript repair or new benchmark access.\n",
+    "script": "1e349594d26c5145c4aac3ba55b3dfbf123850e0879803fb326fb8db382a7892",
+    "pins": {
+      "tools/teacherlimit.py": "72d1db65aac2b3b81e853827631eaca052318cc00f1b61d959d0018b446897a9",
+      "../cross-heads/teacher.py": "fc95582f389a8fd550bc1bee36c4b12400ec9c84ee54f8b99d9587bf7951a769",
+      "../cross-heads/vote.py": "a4189ecfefd828a2a8c319bc70ed8ab76dfca615972dfb37bf6238687fdc7e44",
+      "../cross-heads/teacher.json": "3ee534583c0b41f2827e234f67574a07a7411897e43456ffdbd301f1d77bb0a2",
+      "fast/comparison.json": "bf068aaa674a0c3f34efb29f1587b9a1b99b2249722514853c305056fd13c6ce",
+      "tools/event_decode.py": "252b0d7bc119ec317a16f33ae7bb4bd6ef5f274570f689b8323381014f21c77b",
+      "event-prior/search.json": "64cde84da055fc21a7db024cb5f4618617cfba7e7e54279509fec5d1ce174310",
+      "backward/search.json": "60f5ae8cec14f54506582c43a879a07f6c2f4249c7ab944a1a4572f9e3733384"
+    },
+    "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "lm": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae",
+    "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+    "library": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+    "order": [
+      "granite-470m-prod",
+      "cohere-2b",
+      "granite-4.1-2b-nar",
+      "granite-5.0-2b",
+      "granite-4.1-2b",
+      "canary-qwen-2.5b",
+      "qwen3-asr-1.7b",
+      "cohere-nano"
+    ],
+    "arms": [
+      "native",
+      "beam",
+      "checked",
+      "preview-raw",
+      "preview-witness",
+      "preview-lexical",
+      "preview-protected",
+      "closure-raw",
+      "closure-witness",
+      "closure-lexical",
+      "closure-protected",
+      "three-raw",
+      "three-witness",
+      "three-lexical",
+      "three-protected",
+      "medoid-raw",
+      "medoid-witness",
+      "medoid-lexical",
+      "medoid-protected"
+    ],
+    "counts": {
+      "python": 255,
+      "terminal": 7520,
+      "preview_markers": 16,
+      "preview_veto": 23,
+      "closure_markers": 17,
+      "closure_veto": 22,
+      "three_markers": 12,
+      "three_veto": 11,
+      "medoid_markers": 16,
+      "medoid_veto": 21,
+      "rows": 1880,
+      "ticks": 158862,
+      "tail_evaluations": 379,
+      "verified_tails": 28,
+      "unique": 2942,
+      "preview_change": 57
+    },
+    "proof": {
+      "prefixes": 11204,
+      "completions": 50838,
+      "unfinished": 7456
+    },
+    "max_error": 1.0658141036401503e-14,
+    "output": "c5af4430f1bab1ff10548460ea79d8254ec48a52442826402626c58e5ced6d68",
+    "seconds": 3.7882676250010263
+  },
+  "measurement": {
+    "method": "Locked measurements on the 1880 previous decisions. Natural nine-corpus macro only, hazards on all\ninputs relative to unmodified native output. The primary uses the eight-reader preview with protected\nmarkers and teacher veto. Do not select among controls or treat several live readers as a candidate.\n",
+    "script": "d23cab3fd9ed51a85a30e7ac264067fe0a34b23d6da0d5c5e3abfe68a213ffdd",
+    "decisions": "51714aff2ac0567c7cd4fc74544fb0fe5ca4a5f0c3867a8342f3043776edff59",
+    "counts": {
+      "comparisons": 2942,
+      "recordings": 1880
+    },
+    "words": {
+      "ami": 1702,
+      "common-voice": 1879,
+      "earnings22": 3394,
+      "fleurs": 4524,
+      "gigaspeech": 4245,
+      "jargon-tts": 520,
+      "ls-clean": 3727,
+      "ls-other": 3215,
+      "spgispeech": 4841,
+      "voxpopuli": 4453
+    },
+    "scores": {
+      "native": {
+        "macro": 5.553774429245823,
+        "edits": {
+          "ami": 117,
+          "common-voice": 131,
+          "earnings22": 301,
+          "fleurs": 200,
+          "gigaspeech": 440,
+          "jargon-tts": 45,
+          "ls-clean": 34,
+          "ls-other": 83,
+          "spgispeech": 146,
+          "voxpopuli": 266
+        },
+        "delta": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "hazards": 0,
+        "hazard_rows": 0,
+        "changed": 0,
+        "helped": 0,
+        "hurt": 0,
+        "eligible": false
+      },
+      "beam": {
+        "macro": 5.35466401251238,
+        "edits": {
+          "ami": 115,
+          "common-voice": 119,
+          "earnings22": 296,
+          "fleurs": 187,
+          "gigaspeech": 438,
+          "jargon-tts": 36,
+          "ls-clean": 28,
+          "ls-other": 82,
+          "spgispeech": 135,
+          "voxpopuli": 260
+        },
+        "delta": -0.19911041673344218,
+        "paired95": [
+          -0.32,
+          -0.06
+        ],
+        "hazards": 6,
+        "hazard_rows": 6,
+        "changed": 607,
+        "helped": 93,
+        "hurt": 54,
+        "eligible": false
+      },
+      "checked": {
+        "macro": 5.396409311031255,
+        "edits": {
+          "ami": 112,
+          "common-voice": 124,
+          "earnings22": 299,
+          "fleurs": 189,
+          "gigaspeech": 437,
+          "jargon-tts": 38,
+          "ls-clean": 29,
+          "ls-other": 82,
+          "spgispeech": 139,
+          "voxpopuli": 263
+        },
+        "delta": -0.1573651182145658,
+        "paired95": [
+          -0.24,
+          -0.08
+        ],
+        "hazards": 0,
+        "hazard_rows": 0,
+        "changed": 503,
+        "helped": 58,
+        "hurt": 27,
+        "eligible": false
+      },
+      "preview-raw": {
+        "macro": 4.965630586075168,
+        "edits": {
+          "ami": 94,
+          "common-voice": 113,
+          "earnings22": 279,
+          "fleurs": 163,
+          "gigaspeech": 428,
+          "jargon-tts": 34,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 118,
+          "voxpopuli": 255
+        },
+        "delta": -0.5881438431706534,
+        "paired95": [
+          -0.76,
+          -0.41
+        ],
+        "hazards": 15,
+        "hazard_rows": 15,
+        "changed": 713,
+        "helped": 189,
+        "hurt": 69,
+        "eligible": false
+      },
+      "preview-witness": {
+        "macro": 4.982158093781829,
+        "edits": {
+          "ami": 94,
+          "common-voice": 115,
+          "earnings22": 278,
+          "fleurs": 163,
+          "gigaspeech": 432,
+          "jargon-tts": 34,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 118,
+          "voxpopuli": 254
+        },
+        "delta": -0.5716163354639932,
+        "paired95": [
+          -0.73,
+          -0.41
+        ],
+        "hazards": 4,
+        "hazard_rows": 4,
+        "changed": 690,
+        "helped": 181,
+        "hurt": 63,
+        "eligible": false
+      },
+      "preview-lexical": {
+        "macro": 5.166228614306823,
+        "edits": {
+          "ami": 104,
+          "common-voice": 120,
+          "earnings22": 287,
+          "fleurs": 166,
+          "gigaspeech": 434,
+          "jargon-tts": 34,
+          "ls-clean": 30,
+          "ls-other": 73,
+          "spgispeech": 127,
+          "voxpopuli": 265
+        },
+        "delta": -0.3875458149389994,
+        "paired95": [
+          -0.5,
+          -0.27
+        ],
+        "hazards": 1,
+        "hazard_rows": 1,
+        "changed": 595,
+        "helped": 131,
+        "hurt": 49,
+        "eligible": false
+      },
+      "preview-protected": {
+        "macro": 4.9994065426749525,
+        "edits": {
+          "ami": 95,
+          "common-voice": 115,
+          "earnings22": 279,
+          "fleurs": 164,
+          "gigaspeech": 432,
+          "jargon-tts": 34,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 118,
+          "voxpopuli": 256
+        },
+        "delta": -0.554367886570869,
+        "paired95": [
+          -0.71,
+          -0.39
+        ],
+        "hazards": 4,
+        "hazard_rows": 4,
+        "changed": 675,
+        "helped": 175,
+        "hurt": 61,
+        "eligible": false
+      },
+      "closure-raw": {
+        "macro": 5.041487799420291,
+        "edits": {
+          "ami": 99,
+          "common-voice": 115,
+          "earnings22": 284,
+          "fleurs": 166,
+          "gigaspeech": 431,
+          "jargon-tts": 30,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 119,
+          "voxpopuli": 254
+        },
+        "delta": -0.5122866298255309,
+        "paired95": [
+          -0.66,
+          -0.35
+        ],
+        "hazards": 12,
+        "hazard_rows": 12,
+        "changed": 710,
+        "helped": 179,
+        "hurt": 70,
+        "eligible": false
+      },
+      "closure-witness": {
+        "macro": 5.046889180719441,
+        "edits": {
+          "ami": 99,
+          "common-voice": 117,
+          "earnings22": 282,
+          "fleurs": 166,
+          "gigaspeech": 432,
+          "jargon-tts": 30,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 119,
+          "voxpopuli": 253
+        },
+        "delta": -0.5068852485263813,
+        "paired95": [
+          -0.65,
+          -0.36
+        ],
+        "hazards": 3,
+        "hazard_rows": 3,
+        "changed": 688,
+        "helped": 172,
+        "hurt": 61,
+        "eligible": false
+      },
+      "closure-lexical": {
+        "macro": 5.214888226503724,
+        "edits": {
+          "ami": 108,
+          "common-voice": 120,
+          "earnings22": 290,
+          "fleurs": 169,
+          "gigaspeech": 437,
+          "jargon-tts": 34,
+          "ls-clean": 30,
+          "ls-other": 73,
+          "spgispeech": 127,
+          "voxpopuli": 264
+        },
+        "delta": -0.338886202742097,
+        "paired95": [
+          -0.45,
+          -0.23
+        ],
+        "hazards": 1,
+        "hazard_rows": 1,
+        "changed": 581,
+        "helped": 121,
+        "hurt": 45,
+        "eligible": false
+      },
+      "closure-protected": {
+        "macro": 5.05890271271687,
+        "edits": {
+          "ami": 100,
+          "common-voice": 117,
+          "earnings22": 283,
+          "fleurs": 167,
+          "gigaspeech": 430,
+          "jargon-tts": 30,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 119,
+          "voxpopuli": 255
+        },
+        "delta": -0.49487171652895134,
+        "paired95": [
+          -0.63,
+          -0.35
+        ],
+        "hazards": 3,
+        "hazard_rows": 3,
+        "changed": 672,
+        "helped": 166,
+        "hurt": 58,
+        "eligible": false
+      },
+      "three-raw": {
+        "macro": 5.0185748757823845,
+        "edits": {
+          "ami": 101,
+          "common-voice": 112,
+          "earnings22": 283,
+          "fleurs": 169,
+          "gigaspeech": 427,
+          "jargon-tts": 38,
+          "ls-clean": 27,
+          "ls-other": 72,
+          "spgispeech": 124,
+          "voxpopuli": 250
+        },
+        "delta": -0.5351995534634378,
+        "paired95": [
+          -0.68,
+          -0.39
+        ],
+        "hazards": 12,
+        "hazard_rows": 12,
+        "changed": 630,
+        "helped": 158,
+        "hurt": 42,
+        "eligible": false
+      },
+      "three-witness": {
+        "macro": 5.036497079425214,
+        "edits": {
+          "ami": 101,
+          "common-voice": 115,
+          "earnings22": 282,
+          "fleurs": 169,
+          "gigaspeech": 427,
+          "jargon-tts": 38,
+          "ls-clean": 27,
+          "ls-other": 73,
+          "spgispeech": 124,
+          "voxpopuli": 250
+        },
+        "delta": -0.5172773498206094,
+        "paired95": [
+          -0.65,
+          -0.38
+        ],
+        "hazards": 5,
+        "hazard_rows": 5,
+        "changed": 619,
+        "helped": 154,
+        "hurt": 39,
+        "eligible": false
+      },
+      "three-lexical": {
+        "macro": 5.220705986118236,
+        "edits": {
+          "ami": 109,
+          "common-voice": 120,
+          "earnings22": 288,
+          "fleurs": 174,
+          "gigaspeech": 434,
+          "jargon-tts": 39,
+          "ls-clean": 29,
+          "ls-other": 73,
+          "spgispeech": 130,
+          "voxpopuli": 263
+        },
+        "delta": -0.33306844312758643,
+        "paired95": [
+          -0.44,
+          -0.23
+        ],
+        "hazards": 1,
+        "hazard_rows": 1,
+        "changed": 538,
+        "helped": 104,
+        "hurt": 30,
+        "eligible": false
+      },
+      "three-protected": {
+        "macro": 5.053745528318337,
+        "edits": {
+          "ami": 102,
+          "common-voice": 115,
+          "earnings22": 283,
+          "fleurs": 170,
+          "gigaspeech": 427,
+          "jargon-tts": 38,
+          "ls-clean": 27,
+          "ls-other": 73,
+          "spgispeech": 124,
+          "voxpopuli": 252
+        },
+        "delta": -0.5000289009274851,
+        "paired95": [
+          -0.63,
+          -0.37
+        ],
+        "hazards": 5,
+        "hazard_rows": 5,
+        "changed": 607,
+        "helped": 148,
+        "hurt": 38,
+        "eligible": false
+      },
+      "medoid-raw": {
+        "macro": 4.9709264755715985,
+        "edits": {
+          "ami": 95,
+          "common-voice": 113,
+          "earnings22": 280,
+          "fleurs": 160,
+          "gigaspeech": 431,
+          "jargon-tts": 32,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 118,
+          "voxpopuli": 253
+        },
+        "delta": -0.5828479536742237,
+        "paired95": [
+          -0.74,
+          -0.41
+        ],
+        "hazards": 15,
+        "hazard_rows": 15,
+        "changed": 707,
+        "helped": 190,
+        "hurt": 70,
+        "eligible": false
+      },
+      "medoid-witness": {
+        "macro": 4.982219066382565,
+        "edits": {
+          "ami": 95,
+          "common-voice": 115,
+          "earnings22": 279,
+          "fleurs": 160,
+          "gigaspeech": 433,
+          "jargon-tts": 32,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 118,
+          "voxpopuli": 252
+        },
+        "delta": -0.5715553628632579,
+        "paired95": [
+          -0.73,
+          -0.41
+        ],
+        "hazards": 4,
+        "hazard_rows": 4,
+        "changed": 686,
+        "helped": 183,
+        "hurt": 63,
+        "eligible": false
+      },
+      "medoid-lexical": {
+        "macro": 5.155748173935518,
+        "edits": {
+          "ami": 104,
+          "common-voice": 120,
+          "earnings22": 286,
+          "fleurs": 162,
+          "gigaspeech": 435,
+          "jargon-tts": 34,
+          "ls-clean": 30,
+          "ls-other": 73,
+          "spgispeech": 127,
+          "voxpopuli": 265
+        },
+        "delta": -0.39802625531030356,
+        "paired95": [
+          -0.52,
+          -0.28
+        ],
+        "hazards": 1,
+        "hazard_rows": 1,
+        "changed": 597,
+        "helped": 134,
+        "hurt": 49,
+        "eligible": false
+      },
+      "medoid-protected": {
+        "macro": 5.001962712021952,
+        "edits": {
+          "ami": 96,
+          "common-voice": 115,
+          "earnings22": 280,
+          "fleurs": 161,
+          "gigaspeech": 433,
+          "jargon-tts": 32,
+          "ls-clean": 28,
+          "ls-other": 75,
+          "spgispeech": 118,
+          "voxpopuli": 255
+        },
+        "delta": -0.5518117172238702,
+        "paired95": [
+          -0.7,
+          -0.39
+        ],
+        "hazards": 4,
+        "hazard_rows": 4,
+        "changed": 671,
+        "helped": 176,
+        "hurt": 61,
+        "eligible": false
+      }
+    },
+    "primary": "preview-protected",
+    "advance": false,
+    "seconds": 2.622357708023628
+  },
+  "scope": "Eight archived recognizer outputs were required, including stock and seven other readings. Only the extension floor, four-gram and spelling policy of the stock branch were used. This is a feasibility study of a potential teacher: the 4.90% and zero-spans criteria precede any attempt to fit a compact predictor. No model was trained, no reference was supplied to search, and no new test sample or application claim follows.",
+  "decision": "Reject the proposed teacher. Full consonant and vowel prefixes were not required: the bound concerns incomplete lexical words, not acoustic phoneme units. The protected primary reached 4.999407% on the open nine-source macro but introduced four multiword deletion spans. Even one additional word error in the largest stratum would exceed 5.00%. Waiting for word closure on the same terminal objective gave 5.058903% and three spans. The frozen lexical veto raised the preview result to 5.166229% with one new span. Neither the accuracy margin nor the deletion condition held, and the extra recognizers are outside the budget."
+}
