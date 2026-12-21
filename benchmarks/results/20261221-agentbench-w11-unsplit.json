@@ -1,0 +1,936 @@
+{
+  "protocol": "W11 unsplit scheduling probe. Always run the complete original stock graph, with the original\nself-conditioning states and logits marked as additional outputs, never a new ggml node. Collapse the\nintermediate labels with the same argmax and blank rule. Run the exact original fixed event head only\nwhen W10 cue or W5 change is present. If both are false, even two event votes can only ask for the late\nW5 result which we already know is false. Use the same frozen three-vote rule otherwise. Every switch\nnow needs the extra upper half. Compare current stock vs switched in both orders after all local training\nstops. Time from validation through clear, including route computation and the pipe exchange, not caller\nPCM transport or factory text stages. Require the exact existing decisions, midpoint and selected-branch\nraw transcripts on 3337 open recordings, repeatable short outputs, <=1.10x and <=50 ms on each matched\nraw short comparison, zero new deletion, first-use or control hazards. Include separate always-switched\ncost and long utterance overhead. This checks only feasibility, not W6 timing, a new model or qualification.\n",
+  "details": {
+    "protocol": "Reapply factory text stages to the actual experimental transcripts. This does not turn a raw-engine\ntime into a production measurement. Count changes from the switched model's recorded branch separately\nfrom routing decisions that differ from the float simulation. Evaluate fixed open controls without tuning.\n",
+    "open": {
+      "dev": {
+        "rows": 91,
+        "specialist": 91,
+        "second_pass": 91,
+        "abstained": 2,
+        "readout_runs": 91,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 1,
+        "warm_ms": {
+          "p50": 93.7663125,
+          "p95": 123.0353769
+        },
+        "sha256": "e85dd3ac82bb358fd6eee55a4072936920c69761a422f34c5751b3c3f2b0c898",
+        "signals": {
+          "111": 89,
+          "101": 2
+        },
+        "score": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 3.68,
+              "wer": 0.03675939306358381,
+              "ins": 48,
+              "del": 47,
+              "sub": 312,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 13.76,
+              "wer": 0.1375573562432881,
+              "ins": 878,
+              "del": 49,
+              "sub": 482,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 40,
+          "recovered": 377,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 46
+          }
+        }
+      },
+      "general": {
+        "rows": 1880,
+        "specialist": 1,
+        "second_pass": 1,
+        "abstained": 1,
+        "readout_runs": 41,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 1,
+        "warm_ms": {
+          "p50": 20.78125,
+          "p95": 27.3371881
+        },
+        "sha256": "e76ac471d211b2901d4d1a095bec4718144d7bf49d78093fbdb48f79de705379",
+        "signals": {
+          "000": 28,
+          "0--": 1839,
+          "100": 11,
+          "101": 1,
+          "111": 1
+        },
+        "raw": {
+          "macro_uwer": 0.05551318392307027,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04398762157382847,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.030159058045858295,
+            "voxpopuli": 0.05973501010554682
+          }
+        },
+        "new_deletions": 0
+      },
+      "reserve": {
+        "rows": 15,
+        "specialist": 0,
+        "second_pass": 0,
+        "abstained": 0,
+        "readout_runs": 3,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 0,
+        "warm_ms": {
+          "p50": 20.464520999999998,
+          "p95": 22.66324835
+        },
+        "sha256": "508b9dd8692f083e987c4f15cf64495fc090edea724960fcb06b50a1e2f19d8d",
+        "signals": {
+          "0--": 12,
+          "000": 3
+        }
+      },
+      "transfer": {
+        "rows": 38,
+        "specialist": 0,
+        "second_pass": 0,
+        "abstained": 0,
+        "readout_runs": 0,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 0,
+        "warm_ms": {
+          "p50": 20.215875,
+          "p95": 22.4066004
+        },
+        "sha256": "d9dc6d64c0d1710a0341f3ed002823e1d5a279e547b5d6c5a438553afe88d2ef",
+        "signals": {
+          "0--": 38
+        }
+      },
+      "speakers": {
+        "rows": 82,
+        "specialist": 0,
+        "second_pass": 0,
+        "abstained": 0,
+        "readout_runs": 2,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 0,
+        "warm_ms": {
+          "p50": 20.500584,
+          "p95": 23.736125
+        },
+        "sha256": "48cef2a2eaa5676f2e8ad6fec0101edaee8515d0035cefcad95664db6008f20a",
+        "signals": {
+          "0--": 80,
+          "100": 1,
+          "000": 1
+        }
+      },
+      "news": {
+        "rows": 12,
+        "specialist": 0,
+        "second_pass": 0,
+        "abstained": 4,
+        "readout_runs": 7,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 1,
+        "warm_ms": {
+          "p50": 34.708625,
+          "p95": 37.1078125
+        },
+        "sha256": "3b5887cdbe4175bb30e4b6f5801d095ef870d5cfd4bd1b0310e3bb0267c7d657",
+        "signals": {
+          "101": 4,
+          "100": 3,
+          "0--": 5
+        }
+      },
+      "controls": {
+        "rows": 62,
+        "specialist": 0,
+        "second_pass": 0,
+        "abstained": 0,
+        "readout_runs": 1,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 0,
+        "warm_ms": {
+          "p50": 18.72825,
+          "p95": 21.39625
+        },
+        "sha256": "6590f5d83eedd16a283da4c44c2b3d7b270f2c57eec16a8038772ba343878ade",
+        "signals": {
+          "0--": 61,
+          "010": 1
+        }
+      },
+      "syntax": {
+        "rows": 72,
+        "specialist": 15,
+        "second_pass": 15,
+        "abstained": 4,
+        "readout_runs": 26,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 0,
+        "warm_ms": {
+          "p50": 20.382082999999998,
+          "p95": 32.3002495
+        },
+        "sha256": "1c0c0e1b8cdf2a8346582f502f02fc06371b9cfeda592a1ca781c13e3ee89e49",
+        "signals": {
+          "010": 2,
+          "0--": 46,
+          "000": 8,
+          "111": 12,
+          "011": 2,
+          "110": 2
+        }
+      },
+      "noise": {
+        "rows": 24,
+        "specialist": 0,
+        "second_pass": 0,
+        "abstained": 0,
+        "readout_runs": 0,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 0,
+        "warm_ms": {
+          "p50": 18.716625,
+          "p95": 20.1634709
+        },
+        "sha256": "edeb8f92377e79bfb4a4a371ef09b8a4d0d30cf91cb7f26928156e165db69f60",
+        "signals": {
+          "0--": 24
+        }
+      },
+      "accents": {
+        "rows": 544,
+        "specialist": 1,
+        "second_pass": 1,
+        "abstained": 1,
+        "readout_runs": 8,
+        "stock_mismatches": 0,
+        "midpoint_mismatches": 0,
+        "mismatches": 0,
+        "route_differences": 0,
+        "versus_split": 1,
+        "warm_ms": {
+          "p50": 19.112125,
+          "p95": 25.297983099999996
+        },
+        "sha256": "c08e1129c25aa666a0f6107b9640a18927c576caa62aafb08a58755e9a7d7ea8",
+        "signals": {
+          "0--": 536,
+          "101": 1,
+          "000": 6,
+          "111": 1
+        }
+      }
+    },
+    "paired_decodes": 517,
+    "paired_differences": 0,
+    "raw_vs_selected_branch": 0,
+    "raw_vs_stock": 105,
+    "open_rows": 3337,
+    "specialist": 108,
+    "checks": {
+      "general": {
+        "raw": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        },
+        "factory": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        },
+        "rendered": {
+          "point_delta": -0.002456036938795758,
+          "benefit_gate": "reject",
+          "reasons": [
+            "BENEFIT_POINT_MISS"
+          ],
+          "new_spans": 0,
+          "not_inferior": true
+        }
+      },
+      "fresh": {
+        "misses": 102,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.06844106463878327,
+        "rendered_uwer": 0.06844106463878327
+      },
+      "common": {
+        "misses": 141,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.07661452065784195,
+        "rendered_uwer": 0.07661452065784195
+      },
+      "reserve": {
+        "misses": 11,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.07655502392344497,
+        "rendered_uwer": 0.07655502392344497
+      },
+      "search": {
+        "misses": 92,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.05333333333333334,
+        "rendered_uwer": 0.05333333333333334
+      },
+      "rescore": {
+        "misses": 44,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.049019607843137254,
+        "rendered_uwer": 0.049019607843137254
+      },
+      "transfer": {
+        "misses": 30,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.061068702290076333,
+        "rendered_uwer": 0.061068702290076333
+      },
+      "speakers": {
+        "misses": 85,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.10416666666666667,
+        "rendered_uwer": 0.10532407407407407
+      },
+      "news": {
+        "misses": 29,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.05965909090909091,
+        "rendered_uwer": 0.05965909090909091
+      },
+      "controls": {
+        "misses": 22,
+        "lost": 0,
+        "fixed": 0,
+        "new_forbidden": 0,
+        "forbidden": 0,
+        "raw_uwer": 0.047706422018348627,
+        "rendered_uwer": 0.044036697247706424
+      },
+      "syntax": {
+        "misses": 29,
+        "lost": 0,
+        "fixed": 1,
+        "new_forbidden": 0,
+        "forbidden": 23,
+        "raw_uwer": 0.1581858407079646,
+        "rendered_uwer": 0.05752212389380531
+      },
+      "noise": {
+        "raw": 0,
+        "factory": 0
+      }
+    },
+    "timing": {
+      "protocol": "W11 unsplit scheduling probe. Always run the complete original stock graph, with the original\nself-conditioning states and logits marked as additional outputs, never a new ggml node. Collapse the\nintermediate labels with the same argmax and blank rule. Run the exact original fixed event head only\nwhen W10 cue or W5 change is present. If both are false, even two event votes can only ask for the late\nW5 result which we already know is false. Use the same frozen three-vote rule otherwise. Every switch\nnow needs the extra upper half. Compare current stock vs switched in both orders after all local training\nstops. Time from validation through clear, including route computation and the pipe exchange, not caller\nPCM transport or factory text stages. Require the exact existing decisions, midpoint and selected-branch\nraw transcripts on 3337 open recordings, repeatable short outputs, <=1.10x and <=50 ms on each matched\nraw short comparison, zero new deletion, first-use or control hazards. Include separate always-switched\ncost and long utterance overhead. This checks only feasibility, not W6 timing, a new model or qualification.\n",
+      "export": {
+        "executable": "f59e9758e4b1358fc7213e99c2b0126351aa45dd37d48d6376335e06f57b5766",
+        "head_sha256": "7ca48bc702e95707ddc160edb4ece43ed16f4aa85f62f772dc4b0b3fe847c2a0",
+        "head_bytes": 5325044
+      },
+      "base": "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c",
+      "native": "4b5a2dbe294ad1a7431cfbb6f977dbc72d5cf8fa6946a045efe0532d1a37b177",
+      "scripts": {
+        "intact.py": "d12ef8e7187d2ac943936f25cb78c228e9053addd03bc9cc201373c5ee587026",
+        "branch.py": "7a7ab4c8972e5821b43c1092d515ce7c09ba792b0923ab1abda8882829451441",
+        "intact.cpp": "ba03c8a99dd924818c4cae965552e0b25aac61956c63b29bbf9e6deb45ff65ec",
+        "branch.cpp": "366f924f33ace0fb76acba6ec5621725fb6f2c727d0a6878e0797942526cbd9d",
+        "build-intact.sh": "e8a93cef6b012a66c4ac19387c8c8c83934d864a1692b6cc523208e6cd0aa00a"
+      },
+      "repetitions": {
+        "B1": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.563582999999998,
+              "p95": 20.7454671
+            },
+            "sha256": "d1f61673c07550c3479a96db04796e69c2026a143630f030ed1f4ffc3b7f2a8f",
+            "signals": {
+              "": 128
+            }
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.620667,
+              "p95": 21.1388955
+            },
+            "sha256": "acc3a70bc89976f4ef922f2f9caa90f055da8d83abb662ad59271045f583e2e3",
+            "signals": {
+              "": 192
+            }
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.649292000000003,
+              "p95": 21.199029299999996
+            },
+            "sha256": "b772967efe90aa48b720a8abdca033835d1406d5476b590c266a73defdea3775",
+            "signals": {
+              "": 128
+            }
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 20.22575,
+              "p95": 21.998114800000003
+            },
+            "sha256": "befbb6c2cba7fa65801aa63738c6b397a78921379c8e6001c986087d497361f4",
+            "signals": {
+              "": 69
+            }
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.649,
+              "p95": 21.295816799999997
+            }
+          }
+        },
+        "C1": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 4,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.999417,
+              "p95": 21.5136206
+            },
+            "sha256": "339db381185c90425b0ea9eb38a39d14f56336fdc79e11d4b4bd49a88204f7a4",
+            "signals": {
+              "0--": 124,
+              "100": 4
+            }
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 1,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 1,
+            "warm_ms": {
+              "p50": 20.020083,
+              "p95": 22.340103999999997
+            },
+            "sha256": "747e8703e0e7022455f5aee43c7e57af8bb77f093b978a9890fa03dc33e111f6",
+            "signals": {
+              "0--": 191,
+              "100": 1
+            }
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.936708,
+              "p95": 22.727208699999995
+            },
+            "sha256": "b69fa7de8b8934a76d698b7c4853270fb65d9e85d0072f5724bfb8928ad8ca6b",
+            "signals": {
+              "0--": 128
+            }
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 20.7769585,
+              "p95": 23.13599605
+            },
+            "sha256": "f03a67bed988c2d8bcbdd2437945112438d694f2e3e224fcbd6b36bcafa24685",
+            "signals": {
+              "0--": 69
+            }
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 20.065917000000002,
+              "p95": 22.447008399999998
+            }
+          }
+        },
+        "C2": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 4,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.838416000000002,
+              "p95": 21.072287600000003
+            },
+            "sha256": "b1db823a1ddd05c120b2fb0574ac31eaac90c71cf171209b45a0d20f2b8f2d1c",
+            "signals": {
+              "0--": 124,
+              "100": 4
+            }
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 1,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 1,
+            "warm_ms": {
+              "p50": 19.845833,
+              "p95": 22.357958
+            },
+            "sha256": "b8be94919bdea47e59e25693ec7436e1e5675740c819499d160dca8df8c37364",
+            "signals": {
+              "0--": 191,
+              "100": 1
+            }
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.89,
+              "p95": 22.4518708
+            },
+            "sha256": "272f4092381155ec95ca2502a4540ef55c5803f0aa018fbe987896e9e1dd2d29",
+            "signals": {
+              "0--": 128
+            }
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 20.809354,
+              "p95": 22.836962399999997
+            },
+            "sha256": "62fe2ff49a06c9eda6f508d60e425970062bd1817e442b733a7b9a7765719a91",
+            "signals": {
+              "0--": 69
+            }
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.915709,
+              "p95": 22.3941084
+            }
+          }
+        },
+        "B2": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.557458,
+              "p95": 20.892483
+            },
+            "sha256": "7766f50bb54a0dd867122888f93d7811d51818f71b7758d40eaf9ede92af13a8",
+            "signals": {
+              "": 128
+            }
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.542834,
+              "p95": 21.137792000000005
+            },
+            "sha256": "d7bfee905d48f8477c740466e11c8bcf341de3c827728d9aa1360b07518b266c",
+            "signals": {
+              "": 192
+            }
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 19.545792000000002,
+              "p95": 21.570282999999996
+            },
+            "sha256": "ac87156f4e36afbd2304653e912b6c194c38c7a55b38fb461448b80e7f95b3ac",
+            "signals": {
+              "": 128
+            }
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 0,
+            "second_pass": 0,
+            "abstained": 0,
+            "readout_runs": 0,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 0,
+            "versus_split": 0,
+            "warm_ms": {
+              "p50": 20.384562,
+              "p95": 22.85370845
+            },
+            "sha256": "368f323c640f7d6d184027f291ad97436e31559116cf476abc1d0e0121a0bae4",
+            "signals": {
+              "": 69
+            }
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 19.642166,
+              "p95": 21.6079414
+            }
+          }
+        },
+        "F": {
+          "fresh": {
+            "rows": 128,
+            "specialist": 128,
+            "second_pass": 128,
+            "abstained": 0,
+            "readout_runs": 128,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 128,
+            "versus_split": 71,
+            "warm_ms": {
+              "p50": 30.394833,
+              "p95": 31.93365
+            },
+            "sha256": "9e7be9d9157fe770cfff419e8fd380030587173bc0c9523e555268ff530b7801",
+            "signals": {
+              "000": 124,
+              "100": 4
+            }
+          },
+          "common": {
+            "rows": 192,
+            "specialist": 192,
+            "second_pass": 192,
+            "abstained": 0,
+            "readout_runs": 192,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 192,
+            "versus_split": 120,
+            "warm_ms": {
+              "p50": 30.398625,
+              "p95": 33.873979
+            },
+            "sha256": "54ac0c11f87843fd80ef46481b2d43953b83896dd5caf594c061106806ffd752",
+            "signals": {
+              "000": 191,
+              "100": 1
+            }
+          },
+          "search": {
+            "rows": 128,
+            "specialist": 128,
+            "second_pass": 128,
+            "abstained": 0,
+            "readout_runs": 128,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 128,
+            "versus_split": 84,
+            "warm_ms": {
+              "p50": 30.304582999999997,
+              "p95": 35.7591374
+            },
+            "sha256": "d310ea5f3c387b1ef292ce455294b201483a5f860a39227e641c9833b9ba82ea",
+            "signals": {
+              "000": 128
+            }
+          },
+          "rescore": {
+            "rows": 69,
+            "specialist": 69,
+            "second_pass": 69,
+            "abstained": 0,
+            "readout_runs": 69,
+            "stock_mismatches": 0,
+            "midpoint_mismatches": 0,
+            "mismatches": 0,
+            "route_differences": 69,
+            "versus_split": 42,
+            "warm_ms": {
+              "p50": 31.324896000000003,
+              "p95": 36.064081800000004
+            },
+            "sha256": "7b1da073f024c00870b49b09121727d5adb2a30352d27f26b626dcc3ba80fc92",
+            "signals": {
+              "000": 69
+            }
+          },
+          "short": {
+            "samples": 513,
+            "ms": {
+              "p50": 30.457834,
+              "p95": 35.211549999999995
+            }
+          }
+        }
+      },
+      "ratios": {
+        "1": 1.054057170514352,
+        "2": 1.0363832438012812
+      }
+    }
+  },
+  "dev_stock": {
+    "rows": 91,
+    "specialist": 0,
+    "second_pass": 0,
+    "abstained": 0,
+    "readout_runs": 0,
+    "stock_mismatches": 0,
+    "midpoint_mismatches": 0,
+    "mismatches": 0,
+    "route_differences": 0,
+    "versus_split": 0,
+    "warm_ms": {
+      "p50": 52.8975415,
+      "p95": 72.35186875
+    },
+    "sha256": "103298365fe6e07686f8853a85436f6199be5e56b390b8ee7fd89937d7f22a7a",
+    "signals": {
+      "": 91
+    },
+    "score": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 10.56,
+          "wer": 0.10558164739884393,
+          "ins": 65,
+          "del": 543,
+          "sub": 561,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 9.64,
+          "wer": 0.09635848872400664,
+          "ins": 403,
+          "del": 57,
+          "sub": 527,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 113,
+      "recovered": 291,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 16
+      }
+    }
+  },
+  "reference": "743318497d99e602d86b12cfede3cfd8b6671ec3879fa7dcfb02384488ceb16b",
+  "method": "Build a standalone probe against release CGgml, original Granite encoder, GGUF reader and frontend, no vendor or shipping edits. Keep the two existing self-conditioning outputs live by marking their storage, without adding graph operations. Run stock first, including its original unsplit upper layers. Take the intermediate argmax. If it has no cue and W5 also leaves stock alone, the original three-way route cannot switch. Otherwise run the same Accelerate readout, compute the original three votes, and call the existing alternate upper entry point when selected. The stock and alternate API share the stored post-injection states. Same pinned W10 switched file and W11 first-seed head. No reading of the eight technical cohorts to choose a model, cue or threshold.",
+  "limits": "The 513 warm short samples in each C pass include zero specialist switches. B1,C1,C2,B2,F order. F forces every short recording onto the alternate after the original pass, and is not the measured policy. The 91 longer development recordings all switched; their separate timings have only one pass per arm, not a paired timing qualification. The existing factory stages ran separately for scoring. No new blind evaluation. Whether two alternate upper halves count as one resident recognizer and which general promotion gate to use remain open.",
+  "decision": "This implementation meets the isolated short-engine feasibility limits in both orders and reproduces all 3,337 switch decisions, stock outputs and selected raw transcripts. It spends an extra upper pass on all 108 switches, rather than only when the early rule abstains. Reject for promotion: the absolute accuracy endpoints and general benefit gate are still unmet. No production change."
+}

@@ -3414,3 +3414,31 @@ relative improvement over synthetic speech held in one comparison against
 Qwen and all six on the agreement subset. All 12 paired models added new
 multiword deletions on general speech. The original decision stands.
 [Model contract](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: selecting a branch after the full stock pass — 2026-12-21
+
+**The intact graph met both short raw-engine timing limits.** The
+[native probe](../benchmarks/results/20261221-agentbench-w11-unsplit.json)
+kept the [earlier selection rule](#agentbench-w11-choosing-the-upper-blocks-before-decoding-twice--2026-12-21)
+but finished stock recognition before deciding whether to run the alternate
+upper blocks. It matched the previous decisions, stock text and expected
+text of the selected branch on all 3,337 open recordings. The split graph
+had differed from the selected branch on five.
+
+| Short raw-engine p95, 513 warm samples | Stock | Intact graph | Ratio |
+| --- | ---: | ---: | ---: |
+| Stock first | 21.30 ms | 22.45 ms | 1.054 |
+| Stock last | 21.61 ms | 22.39 ms | 1.036 |
+
+No short recording selected the specialist. Forcing all short recordings
+to switch gave 35.21 ms p95. Every one of the 108 actual switches required
+a second pass through the upper blocks. On the 91 longer development
+recordings, all switched. Their single comparison gave 123.04 ms p95
+versus 72.35 ms for stock.
+
+These are not W6 timings. The factory stages ran separately. No first-use
+hit was lost. No new forbidden form, nonspeech output or multiword deletion
+appeared. Raw general macro U-WER was 5.5513%. The general benefit gate
+failed and the non-inferiority reading held. Only one technical cohort
+was below 5% rendered U-WER. No change to the
+[shipping engine](asr.md#model-contract-and-vendor-rules) follows.
