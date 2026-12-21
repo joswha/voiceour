@@ -1045,6 +1045,29 @@ Separately, a strict parser must recover the command type and all values,
 including signs, units, operand order and time of day. A failed parse
 earns no credit. Report parser coverage on the references too.
 
+### W11: short words from real speakers
+
+Use Pete Warden's [Speech Commands v0.02](https://arxiv.org/abs/1804.03209)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+On the storage host, `ab keywords acquire` keeps the
+[original archive](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz),
+licence and attribution. `ab keywords verify` reproduces the selection
+offline and checks the original PCM in every canonical WAV.
+
+Only the publisher's training partition supplies examples. Exclude
+all validation and test speakers, duplicate audio and background noise.
+Separate speakers by a second hash before sampling one take per speaker
+per round. Use `role=fit` for learning and `role=check` for the
+within-training comparison. The ten digits are positive examples.
+The other 25 words test false activations. These short recordings
+cannot establish recognition of continuous numbers.
+
+The [source check](../benchmarks/results/20261221-agentbench-w11-keywords.json)
+selected 21,760 fit recordings from 1,656 speaker groups and 2,720
+check recordings from 407 other groups. None shared a waveform with
+the publisher's reserved partitions. No identifier or audio hash
+overlapped the 3,546 held Voiceour recordings.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -1064,17 +1087,21 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 49,609 original or synthesized recordings from the
+The W11 index now excludes 74,089 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
 [headset recordings](#w11-matched-ami-microphones), the 138
 [isolated readings](#w11-isolated-spelling-and-digits), all 6,144
-[matched value readings](#w11-matched-changes-to-critical-values) and
-the 2,151 [numerical commands](#w11-numerical-commands).
+[matched value readings](#w11-matched-changes-to-critical-values),
+the 2,151 [numerical commands](#w11-numerical-commands) and
+24,480 [short words](#w11-short-words-from-real-speakers).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
+The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json)
+leaves 16,926 possible takes before canonical PCM checks. The short
+word prompts exclude 11 additional AMI recordings.
 The [numerical audit](../benchmarks/results/20261221-agentbench-w11-eligibility-numeric.json),
 [contrast audit](../benchmarks/results/20261221-agentbench-w11-eligibility-contrast.json),
 [paired-source audit](../benchmarks/results/20261221-agentbench-w11-eligibility-paired.json)

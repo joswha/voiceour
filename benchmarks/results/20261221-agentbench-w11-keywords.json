@@ -1,0 +1,187 @@
+{
+  "supply": {
+    "protocol": "W11 training supply. Pete Warden, Speech Commands: A Dataset for Limited-Vocabulary Speech\nRecognition, https://arxiv.org/abs/1804.03209 . Speech Commands v0.02, Creative Commons Attribution 4.0,\nhttps://creativecommons.org/licenses/by/4.0/ . Original TensorFlow archive, corpus and notices retained\nunmodified. Training partition only. Exclude every speaker named in testing_list.txt or validation_list.txt,\nbackground noise, every duplicate training waveform, recordings shorter than .4s or longer than 1s, and\nsilent/very low peak files (<.02). Never determine speaker identity or demographics. By anonymous speaker\nhash put one fifth into an isolated within-training check. Draw 1536 original training recordings per\ndigit and 256 per other word for fitting and 192 per digit and 32 per other word to check. Sample complete\nspeaker rounds in seeded order. Keep the original label and canonical mono PCM16, not speaker-derived\nconditioning, presentation artifacts or synthesized commands. Refuse any group shortfall, held crossing,\nunknown format or nonunique audio after canonicalization. Mac-only two-field held identity checks and\nupdated qualification inventory are mandatory before learning. No model or evaluation selection here.\n",
+    "script": "556ed258bc029bc1dfd7bc354fe94d775b210523b329e8a1a0b7074a7569ab5f",
+    "archive": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz",
+    "bytes": 2428923189,
+    "sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+    "notices": {
+      "README.md": "b415da1f2d880bcce33b2958fcba9bba46013c1bc5592fa4aaa85759d9308b6f",
+      "LICENSE": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e",
+      "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+      "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+    },
+    "heldout_split_sizes": [
+      11005,
+      9981
+    ],
+    "protected_speaker_groups": 506,
+    "histogram": {
+      "speech": 105829,
+      "protected": 20986
+    },
+    "invalid": {
+      "identical": 2943,
+      "duration": 48,
+      "low_peak": 7
+    },
+    "available_words": {
+      "eight": 2907,
+      "sheila": 1592,
+      "nine": 3048,
+      "yes": 3055,
+      "one": 3019,
+      "no": 2987,
+      "left": 2950,
+      "tree": 1403,
+      "bed": 1564,
+      "bird": 1662,
+      "go": 2991,
+      "wow": 1693,
+      "seven": 3079,
+      "marvin": 1689,
+      "dog": 1697,
+      "three": 2865,
+      "two": 2975,
+      "house": 1698,
+      "backward": 1253,
+      "down": 3013,
+      "six": 2953,
+      "five": 3137,
+      "off": 2867,
+      "right": 2886,
+      "cat": 1637,
+      "zero": 3124,
+      "four": 2843,
+      "forward": 1199,
+      "stop": 2984,
+      "up": 2844,
+      "visual": 1244,
+      "learn": 1210,
+      "on": 2963,
+      "happy": 1610,
+      "follow": 1204
+    },
+    "selection": {
+      "fit": {
+        "clips": 21760,
+        "digits": 15360,
+        "samples": 339286238
+      },
+      "check": {
+        "clips": 2720,
+        "digits": 1920,
+        "samples": 42314534
+      }
+    },
+    "by_role": {
+      "fit": {
+        "backward": 256,
+        "bed": 256,
+        "bird": 256,
+        "cat": 256,
+        "dog": 256,
+        "down": 256,
+        "eight": 1536,
+        "five": 1536,
+        "follow": 256,
+        "forward": 256,
+        "four": 1536,
+        "go": 256,
+        "happy": 256,
+        "house": 256,
+        "learn": 256,
+        "left": 256,
+        "marvin": 256,
+        "nine": 1536,
+        "no": 256,
+        "off": 256,
+        "on": 256,
+        "one": 1536,
+        "right": 256,
+        "seven": 1536,
+        "sheila": 256,
+        "six": 1536,
+        "stop": 256,
+        "three": 1536,
+        "tree": 256,
+        "two": 1536,
+        "up": 256,
+        "visual": 256,
+        "wow": 256,
+        "yes": 256,
+        "zero": 1536
+      },
+      "check": {
+        "backward": 32,
+        "bed": 32,
+        "bird": 32,
+        "cat": 32,
+        "dog": 32,
+        "down": 32,
+        "eight": 192,
+        "five": 192,
+        "follow": 32,
+        "forward": 32,
+        "four": 192,
+        "go": 32,
+        "happy": 32,
+        "house": 32,
+        "learn": 32,
+        "left": 32,
+        "marvin": 32,
+        "nine": 192,
+        "no": 32,
+        "off": 32,
+        "on": 32,
+        "one": 192,
+        "right": 32,
+        "seven": 192,
+        "sheila": 32,
+        "six": 192,
+        "stop": 32,
+        "three": 192,
+        "tree": 32,
+        "two": 192,
+        "up": 32,
+        "visual": 32,
+        "wow": 32,
+        "yes": 32,
+        "zero": 192
+      }
+    },
+    "speakers": {
+      "fit": 1656,
+      "check": 407
+    },
+    "original_to_canonical": "6f991fe6fc21a3d282bcc28743777704f64aecce355c140897f5b8279de6c713",
+    "manifest": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74"
+  },
+  "prior": {
+    "held": {
+      "overlap": 0,
+      "rows": 3546
+    },
+    "mask": "02b239fe7418f1daa83d2a7e29f4241ab19582f75651e93ee6efd80c4ae07d7d",
+    "prior": {
+      "overlap": 0,
+      "rows": 277103
+    },
+    "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+    "speakers": {
+      "check": 407,
+      "fit": 1656
+    }
+  },
+  "publisher": {
+    "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+    "script": "129034fd56a45d60595f9f57e7da47e71db3bc431a4b699a1ab4a4a5fbeb52a9",
+    "publisher_held_rows": 20986,
+    "distinct_held_pcm": 20692,
+    "distinct_train_pcm": 24480,
+    "overlap": {}
+  },
+  "builder": "318e0c9a5367dbd38a58b0d4aad4ff11ca26b33960cfaa03c6da297418bd6222",
+  "source_checksums": "https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/datasets/speech_commands/checksums.tsv",
+  "scope": "Public English keyword training and control only. Rebuilt independently from the pinned original archive, reproduced the selected manifest exactly and verified all 24,480 selected waveform hashes. Held official PCM identities checked for exclusion only; no recognition or reference use. Nonidentifying source prefix groups, not verified unique human identities. Mac only two-field comparison for sealed exposure. No app, hardware, language-stage or qualification change."
+}
