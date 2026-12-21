@@ -3391,3 +3391,26 @@ Combining their log probabilities gained three values but lost 30, for
 366 of 440. Averaging the probabilities gave 392. Both studies selected
 the original beam on all three speaker rotations. No confirmation or
 [shipping model](asr.md#model-contract-and-vendor-rules) change followed.
+
+## AgentBench W11: matched speech across three training seeds — 2026-12-21
+
+**Real speech reduced overall disagreement, but synthetic speech missed
+fewer technical terms against Qwen.** The
+[replication](../benchmarks/results/20261221-agentbench-w11-conference-replication.json)
+kept the [original pairs](#agentbench-w11-matched-conference-training--2026-12-21)
+and repeated both sizes with seeds 20261222 and 20261223. Repeated seeds
+do not add independent speakers. Both references are machine readings.
+
+| Training source | Clips | Qwen edits across seeds | Missed catalogue terms / 886 | Internal word deletions |
+| --- | ---: | ---: | ---: | ---: |
+| Real | 512 | 1,742–1,759 | 98–102 | 388–407 |
+| Synthetic | 512 | 1,815–1,852 | 90–96 | 489–520 |
+| Real | 2,048 | 1,704–1,734 | 100–106 | 342–374 |
+| Synthetic | 2,048 | 1,783–1,804 | 92–94 | 425–443 |
+
+Real speech reduced internal deletions in all six matched comparisons.
+The count excludes deletion runs at either end of the reference. The 5%
+relative improvement over synthetic speech held in one comparison against
+Qwen and all six on the agreement subset. All 12 paired models added new
+multiword deletions on general speech. The original decision stands.
+[Model contract](asr.md#model-contract-and-vendor-rules).

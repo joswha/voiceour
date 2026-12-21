@@ -1,0 +1,3368 @@
+{
+  "trials": {
+    "20261221-512": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.6665478524327214,
+          "paired95_points": [
+            -0.9201394543185398,
+            -0.4343690746172914
+          ],
+          "relative_reduction": 0.09609455292908531,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.684931506849315,
+          "paired95_points": [
+            -1.030959255560173,
+            -0.3965863990414811
+          ],
+          "relative_reduction": 0.20425531914893616,
+          "five_percent": true
+        }
+      },
+      "synthetic": {
+        "qwen": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.19960791302798075,
+          "paired95_points": [
+            -0.33856022808268,
+            -0.07303962402533637
+          ],
+          "relative_reduction": 0.03085399449035813,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.2925228310502283,
+          "paired95_points": [
+            -0.4576659038901602,
+            -0.15214820428746925
+          ],
+          "relative_reduction": 0.09879518072289156,
+          "five_percent": true
+        }
+      }
+    },
+    "20261222-512": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.6701122794510782,
+          "paired95_points": [
+            -0.9178123583622904,
+            -0.4374587037219392
+          ],
+          "relative_reduction": 0.09660842754367935,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.6992009132420092,
+          "paired95_points": [
+            -1.0820782085045404,
+            -0.3812044018854413
+          ],
+          "relative_reduction": 0.20851063829787234,
+          "five_percent": true
+        }
+      },
+      "synthetic": {
+        "qwen": {
+          "talks_improved": 7,
+          "talks_worse": 2,
+          "paired_change_points": -0.24238103724826235,
+          "paired95_points": [
+            -0.41273974806098546,
+            -0.09615307593719963
+          ],
+          "relative_reduction": 0.03723986856516977,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 6,
+          "talks_worse": 2,
+          "paired_change_points": -0.3210616438356164,
+          "paired95_points": [
+            -0.6578449943583414,
+            -0.05605515116410437
+          ],
+          "relative_reduction": 0.1079136690647482,
+          "five_percent": true
+        }
+      }
+    },
+    "20261223-512": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.7271431117447871,
+          "paired95_points": [
+            -0.9969591954326333,
+            -0.471090625635464
+          ],
+          "relative_reduction": 0.10483042137718397,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.7348744292237442,
+          "paired95_points": [
+            -1.1330125717833308,
+            -0.3684041764090858
+          ],
+          "relative_reduction": 0.21914893617021278,
+          "five_percent": true
+        }
+      },
+      "synthetic": {
+        "qwen": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.3920869720192479,
+          "paired95_points": [
+            -0.5876471439589923,
+            -0.20156709559429847
+          ],
+          "relative_reduction": 0.05939524838012959,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.4708904109589041,
+          "paired95_points": [
+            -0.8020845499582456,
+            -0.16894220863364384
+          ],
+          "relative_reduction": 0.15242494226327943,
+          "five_percent": true
+        }
+      }
+    },
+    "20261221-2048": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.8625913384423454,
+          "paired95_points": [
+            -1.2538414660713868,
+            -0.5459399895238819
+          ],
+          "relative_reduction": 0.12435765673175746,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.7919520547945206,
+          "paired95_points": [
+            -1.2830277955155813,
+            -0.37051929543970624
+          ],
+          "relative_reduction": 0.23617021276595745,
+          "five_percent": true
+        }
+      },
+      "synthetic": {
+        "qwen": {
+          "talks_improved": 6,
+          "talks_worse": 2,
+          "paired_change_points": -0.28871858848690074,
+          "paired95_points": [
+            -0.5770312282372053,
+            -0.06848973109004557
+          ],
+          "relative_reduction": 0.0453781512605042,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 5,
+          "talks_worse": 2,
+          "paired_change_points": -0.3139269406392694,
+          "paired95_points": [
+            -0.6402305880738979,
+            -0.03719177518328459
+          ],
+          "relative_reduction": 0.10918114143920596,
+          "five_percent": true
+        }
+      }
+    },
+    "20261222-2048": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.8233826412404206,
+          "paired95_points": [
+            -1.17934661471189,
+            -0.5367762066129241
+          ],
+          "relative_reduction": 0.11870503597122302,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 7,
+          "talks_worse": 2,
+          "paired_change_points": -0.7562785388127854,
+          "paired95_points": [
+            -1.2256741925763945,
+            -0.33238366571699907
+          ],
+          "relative_reduction": 0.225531914893617,
+          "five_percent": true
+        }
+      },
+      "synthetic": {
+        "qwen": {
+          "talks_improved": 7,
+          "talks_worse": 1,
+          "paired_change_points": -0.24238103724826235,
+          "paired95_points": [
+            -0.44978269325243586,
+            -0.08616232905847931
+          ],
+          "relative_reduction": 0.03813796971396523,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 5,
+          "talks_worse": 4,
+          "paired_change_points": -0.2497146118721461,
+          "paired95_points": [
+            -0.5636796777943283,
+            0.026815011018368147
+          ],
+          "relative_reduction": 0.08771929824561403,
+          "five_percent": true
+        }
+      }
+    },
+    "20261223-2048": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.7556585278916415,
+          "paired95_points": [
+            -1.0877167803640344,
+            -0.4764665836429147
+          ],
+          "relative_reduction": 0.10894141829393628,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.7348744292237442,
+          "paired95_points": [
+            -1.1727871940451897,
+            -0.33121037913283063
+          ],
+          "relative_reduction": 0.21914893617021278,
+          "five_percent": true
+        }
+      },
+      "synthetic": {
+        "qwen": {
+          "talks_improved": 6,
+          "talks_worse": 1,
+          "paired_change_points": -0.24950989128497594,
+          "paired95_points": [
+            -0.43724464196114976,
+            -0.0930557478108124
+          ],
+          "relative_reduction": 0.038802660753880266,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.3638698630136986,
+          "paired95_points": [
+            -0.6498504428441301,
+            -0.13009186736276318
+          ],
+          "relative_reduction": 0.12200956937799043,
+          "five_percent": true
+        }
+      }
+    }
+  },
+  "primary": "9af644f523f4cd2b581c071514daae3bf8c0e1b43907ef69b3d7e3f53d21e696",
+  "protocol": "Two additional optimizer and replay shuffle seeds for each original matched pair, no new data or tuning. Same 512 and 2048 targets, larger training mix control not repeated. The original safety and relative-disagreement gate already failed, so positive direction alone cannot qualify. Contrast held talk disagreement with the independent Qwen proxy and the co-teacher agreement subset. Estimate student minus comparator by 10k paired talk resamples with seed 20261221. Keep the original synthetic recordings for both repeats, not a resynthesis. Seed differences do not add independent talks. Attribution by normalized W1 nonordinary terms and deletion location is exploratory, not a new threshold.",
+  "replication": {
+    "catalog_sha256": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+    "clips": 1563,
+    "decodes": {
+      "c-real-2048-20261222": "2358bba9aa2711061385268489aa95542ebb127bfdf60dd32569bf18dd5acdc4",
+      "c-real-2048-20261223": "91671f1148fd3ae32a3d356766b0d89b6269195b34609eadcd998ec98094a350",
+      "c-real-512-20261222": "bf4705cd99b130d5d2325344ffce2886e35f8a2522ca3d105bfd114aad1d5a29",
+      "c-real-512-20261223": "6b13db2fcf2518415ff7750c587fb310357659fd7a33af55b44f3e6901955a31",
+      "c-synthetic-2048-20261222": "579dfdf3d018d2e3a396850b5a9e25260f2753de3a0182ef6c844a292edc4838",
+      "c-synthetic-2048-20261223": "c8274f423a0d4706d3842a5671df0523dcb93d928f8966c3847ecf2eea26262f",
+      "c-synthetic-512-20261222": "b15040e5f53f3dc7e9f999fb8463b570a5624846c50f484fe69055df3ac155f0",
+      "c-synthetic-512-20261223": "bfbded3c74131d3d924fedd28355f4490b4c09998abe034928e7a2fa85bd5601",
+      "cohere-transcribe-2-nano": "660ed9e9e300c3cc11d10b473cd9b3f71d70052b8cb76b2f0e1bf63020826e56",
+      "parakeet-tdt-0.6b-v3": "5df4cc84d56310dab56338a51f928c8ba2533d7879fea97b6e742a054e1247b9",
+      "qwen3-asr-1.7b": "0e454eb7e1ec7288ae551f2ff14899f9041d7303e01539ab8ea990a2d646341a",
+      "stock": "e48e3251577e95e82eb3bb64ffb71c62412300a3db556b7abddbce3e8df0b3e8"
+    },
+    "eligibility_sha256": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b",
+    "manifest_sha256": "54f8f9e78acbd511919ffa55555b881483fc195fa8c4f6ec29af44fd96df45fd",
+    "ordinary_sha256": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+    "pairs": {
+      "cohere-transcribe-2-nano/parakeet-tdt-0.6b-v3": {
+        "edits": 1904,
+        "same": 800,
+        "words": 28271
+      },
+      "qwen3-asr-1.7b/cohere-transcribe-2-nano": {
+        "edits": 1460,
+        "same": 777,
+        "words": 28055
+      },
+      "qwen3-asr-1.7b/parakeet-tdt-0.6b-v3": {
+        "edits": 2314,
+        "same": 633,
+        "words": 28055
+      },
+      "stock/cohere-transcribe-2-nano": {
+        "edits": 1674,
+        "same": 715,
+        "words": 27466
+      },
+      "stock/parakeet-tdt-0.6b-v3": {
+        "edits": 2475,
+        "same": 609,
+        "words": 27466
+      },
+      "stock/qwen3-asr-1.7b": {
+        "edits": 1946,
+        "same": 640,
+        "words": 27466
+      },
+      "vtt/cohere-transcribe-2-nano": {
+        "edits": 3643,
+        "same": 365,
+        "words": 28002
+      },
+      "vtt/parakeet-tdt-0.6b-v3": {
+        "edits": 4180,
+        "same": 332,
+        "words": 28002
+      },
+      "vtt/qwen3-asr-1.7b": {
+        "edits": 3630,
+        "same": 358,
+        "words": 28002
+      },
+      "vtt/stock": {
+        "edits": 3448,
+        "same": 380,
+        "words": 28002
+      }
+    },
+    "programme_speakers": 9,
+    "proxies": {
+      "c-real-2048-20261222": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 39,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 39,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 43,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 36,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 46,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 43,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 57,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 31,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 364,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 228,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 174,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 214,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 213,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 319,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 184,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 123,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 143,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 117,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1715,
+            "words": 28055
+          }
+        }
+      },
+      "c-real-2048-20261223": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 32,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 43,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 41,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 35,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 45,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 44,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 62,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 35,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 367,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 226,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 176,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 211,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 214,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 320,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 192,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 124,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 149,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 122,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1734,
+            "words": 28055
+          }
+        }
+      },
+      "c-real-512-20261222": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 34,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 42,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 44,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 36,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 51,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 39,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 62,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 34,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 372,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 229,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 175,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 215,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 213,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 318,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 194,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 122,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 167,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 125,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1758,
+            "words": 28055
+          }
+        }
+      },
+      "c-real-512-20261223": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 33,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 44,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 43,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 35,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 46,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 42,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 61,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 33,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 367,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 217,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 175,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 213,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 216,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 320,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 189,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 126,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 163,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 123,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1742,
+            "words": 28055
+          }
+        }
+      },
+      "c-synthetic-2048-20261222": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 35,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 48,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 58,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 33,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 56,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 29,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 39,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 67,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 34,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 399,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 229,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 184,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 226,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 213,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 323,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 194,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 121,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 170,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 123,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1783,
+            "words": 28055
+          }
+        }
+      },
+      "c-synthetic-2048-20261223": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 36,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 49,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 56,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 36,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 61,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 33,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 42,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 67,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 38,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 418,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 226,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 184,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 226,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 214,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 329,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 200,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 121,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 173,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 131,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1804,
+            "words": 28055
+          }
+        }
+      },
+      "c-synthetic-512-20261222": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 34,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 54,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 62,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 35,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 56,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 31,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 36,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 73,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 36,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 417,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 228,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 192,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 228,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 214,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 327,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 202,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 120,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 185,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 130,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1826,
+            "words": 28055
+          }
+        }
+      },
+      "c-synthetic-512-20261223": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 34,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 54,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 63,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 40,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 59,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 34,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 39,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 75,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 35,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 433,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 233,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 191,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 231,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 225,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 331,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 202,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 121,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 189,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 129,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1852,
+            "words": 28055
+          }
+        }
+      },
+      "stock": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 38,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 59,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 68,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 40,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 63,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 40,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 41,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 81,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 40,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 470,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 240,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 210,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 243,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 231,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 347,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 217,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 132,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 200,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 126,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1946,
+            "words": 28055
+          }
+        }
+      }
+    },
+    "readings": {
+      "cohere-transcribe-2-nano": {
+        "catalog_tokens": 890,
+        "catalog_types": 208,
+        "clips_with_catalog_token": 630,
+        "empty": 0,
+        "words": 28271
+      },
+      "parakeet-tdt-0.6b-v3": {
+        "catalog_tokens": 847,
+        "catalog_types": 201,
+        "clips_with_catalog_token": 609,
+        "empty": 21,
+        "words": 27819
+      },
+      "qwen3-asr-1.7b": {
+        "catalog_tokens": 886,
+        "catalog_types": 213,
+        "clips_with_catalog_token": 624,
+        "empty": 0,
+        "words": 28055
+      },
+      "stock": {
+        "catalog_tokens": 843,
+        "catalog_types": 195,
+        "clips_with_catalog_token": 609,
+        "empty": 0,
+        "words": 27466
+      },
+      "vtt": {
+        "catalog_tokens": 807,
+        "catalog_types": 167,
+        "clips_with_catalog_token": 592,
+        "empty": 0,
+        "words": 28002
+      }
+    },
+    "scope": "Machine disagreement only. The first reading supplies the denominator; blank or failed is empty.",
+    "seconds": 10573.8
+  },
+  "general": {
+    "normalizer": "0.1.12",
+    "manifests": {
+      "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "accents": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d"
+    },
+    "arms": {
+      "c-real-512-20261222": {
+        "digests": {
+          "greedy": "decb8295a83426e8345d030d3ea53e4b11e0187ed7b4f3e8846a7558fe2c0d9a",
+          "fused": "96f8f6a6900a8c25794e315dd17198707919e8bc1ac897d7bfc4a2fd93dfba52",
+          "dev": "a8def936efe57cf09f24845218a6b54f6a797cefea39376c7a12b4d6644f49bb",
+          "accent": "701cf81f46e220edf22792b1a45e29e509588652446d80c4d805553fd4fa1c32"
+        },
+        "sha256": "634ec7155c2d0834a753da7136b2b5a5b696ff316bf4474d7b4ecac464fafb04",
+        "tech": [
+          "3d5c2fad1964091fdfb2d74f0461f1923c405555281956d48829c61dc684626b"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 512,
+            "trained": 512,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 512,
+            "draws": 512,
+            "taught": 0,
+            "unused": 5488,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999943793965531,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261222,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 128
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05568072391130531,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04597701149425287,
+            "gigaspeech": 0.10341578327444052,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.008585994097129058,
+            "ls-other": 0.0255054432348367,
+            "spgispeech": 0.03098533360875852,
+            "voxpopuli": 0.059510442398383115
+          },
+          "delta_points": 0.030793933879459848,
+          "delta_ci95_points": [
+            -0.05,
+            0.12
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 6
+        },
+        "fused": {
+          "macro_uwer": 0.05358954714806274,
+          "split_uwer": {
+            "ami": 0.06698002350176263,
+            "common-voice": 0.06386375731772219,
+            "earnings22": 0.08456098998232174,
+            "fleurs": 0.041998231653404064,
+            "gigaspeech": 0.103886925795053,
+            "jargon-tts": 0.06923076923076923,
+            "ls-clean": 0.007512744834987926,
+            "ls-other": 0.026438569206842923,
+            "spgispeech": 0.02912621359223301,
+            "voxpopuli": 0.05793846844823714
+          },
+          "delta_points": -0.005311329318589418,
+          "delta_ci95_points": [
+            -0.08,
+            0.07
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 9
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.61,
+              "wer": 0.1061235549132948,
+              "ins": 68,
+              "del": 540,
+              "sub": 567,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 9.88,
+              "wer": 0.09879917992775554,
+              "ins": 417,
+              "del": 60,
+              "sub": 535,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 111,
+          "recovered": 285,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 11
+          }
+        },
+        "accent_uwer": 0.12873769024171888
+      },
+      "c-synthetic-512-20261222": {
+        "digests": {
+          "greedy": "558a015dceabcb552c4b22a824742c29f1e1bb1f124dd232565453915c118778",
+          "fused": "26740c806e7dd22be615c195eabc0c7a6e20c3bc1e9ce06cb85717a7611bdaa6",
+          "dev": "fcecc7edea9b418fed8761192a0fc536ebf37834737852f95df575ca03ea0011",
+          "accent": "8dc9d8193b3aef38cb673b7a0c62aee64cc01894b1744bdc34afa0356442e740"
+        },
+        "sha256": "05484256bf66eab17f3e0d4a948960e16ed8106ea3714c894c20c9fc5434cdf3",
+        "tech": [
+          "93ae26f2ad5a7f97366e210b0113bccfe2e4a9445d4072c87bde8c760ef84c5f"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 512,
+            "trained": 512,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 512,
+            "draws": 512,
+            "taught": 0,
+            "unused": 5488,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999981864547466,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261222,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 128
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05636803647350263,
+          "split_uwer": {
+            "ami": 0.0699177438307873,
+            "common-voice": 0.07131452900478978,
+            "earnings22": 0.09045374189746612,
+            "fleurs": 0.04420866489832007,
+            "gigaspeech": 0.10435806831566549,
+            "jargon-tts": 0.09423076923076923,
+            "ls-clean": 0.00965924335927019,
+            "ls-other": 0.027371695178849145,
+            "spgispeech": 0.031191902499483577,
+            "voxpopuli": 0.05883673927689198
+          },
+          "delta_points": 0.09952519009919214,
+          "delta_ci95_points": [
+            -0.0,
+            0.23
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 4
+        },
+        "fused": {
+          "macro_uwer": 0.05440657863753693,
+          "split_uwer": {
+            "ami": 0.06698002350176263,
+            "common-voice": 0.06599254922831294,
+            "earnings22": 0.08809664113140837,
+            "fleurs": 0.04089301503094606,
+            "gigaspeech": 0.10435806831566549,
+            "jargon-tts": 0.06923076923076923,
+            "ls-clean": 0.008317681781593774,
+            "ls-other": 0.026438569206842923,
+            "spgispeech": 0.02974592026440818,
+            "voxpopuli": 0.05883673927689198
+          },
+          "delta_points": 0.07639181962882952,
+          "delta_ci95_points": [
+            0.0,
+            0.15
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 5
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.67,
+              "wer": 0.10666546242774566,
+              "ins": 73,
+              "del": 521,
+              "sub": 587,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.29,
+              "wer": 0.10289954115005369,
+              "ins": 438,
+              "del": 58,
+              "sub": 558,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 116,
+          "recovered": 278,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 9
+          }
+        },
+        "accent_uwer": 0.13554162936436884
+      },
+      "c-real-2048-20261222": {
+        "digests": {
+          "greedy": "9ef309dcd86b18769f8c6eda310bb25491e9954c09a87406420953c674676f10",
+          "fused": "561c0352603c04e91c4002dd2ce61d1a137cd482d01cf6866bf672c0c2977467",
+          "dev": "d907795386855c07d29d2036c5575c87d1205e7f5736183c6357703ed647cd56",
+          "accent": "52030ff4192b18bfcb417e7c595808f1fd8454c65f1a71ec20974e405de49440"
+        },
+        "sha256": "4fa98f0faf023efe02f0c6dab84f026b0f3d8f1572c08bb3bb37803c010f8957",
+        "tech": [
+          "a1a491c837b19373b4be3ea505415cc2758ae467bd4377fa17a19fc0fd921d33"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 2048,
+            "trained": 2048,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 2048,
+            "draws": 2048,
+            "taught": 0,
+            "unused": 3952,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999995583320884,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261222,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 512
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05583673027293257,
+          "split_uwer": {
+            "ami": 0.06756756756756757,
+            "common-voice": 0.06971793507184673,
+            "earnings22": 0.08780200353565115,
+            "fleurs": 0.045313881520778074,
+            "gigaspeech": 0.10341578327444052,
+            "jargon-tts": 0.09423076923076923,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.03201817806238381,
+            "voxpopuli": 0.06175611947002021
+          },
+          "delta_points": 0.046394570042186084,
+          "delta_ci95_points": [
+            -0.06,
+            0.14
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 9
+        },
+        "fused": {
+          "macro_uwer": 0.054383871332523426,
+          "split_uwer": {
+            "ami": 0.06756756756756757,
+            "common-voice": 0.06599254922831294,
+            "earnings22": 0.08691809074837949,
+            "fleurs": 0.04288240495137047,
+            "gigaspeech": 0.10270906949352179,
+            "jargon-tts": 0.07692307692307693,
+            "ls-clean": 0.008049369466058493,
+            "ls-other": 0.026438569206842923,
+            "spgispeech": 0.028713075810782897,
+            "voxpopuli": 0.06018414551987424
+          },
+          "delta_points": 0.07412108912747906,
+          "delta_ci95_points": [
+            -0.0,
+            0.15
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 10
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.84,
+              "wer": 0.10838150289017341,
+              "ins": 69,
+              "del": 545,
+              "sub": 586,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.08,
+              "wer": 0.10075173289075466,
+              "ins": 414,
+              "del": 64,
+              "sub": 554,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 106,
+          "recovered": 277,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 12
+          }
+        },
+        "accent_uwer": 0.12855863921217547
+      },
+      "c-synthetic-2048-20261222": {
+        "digests": {
+          "greedy": "8ce8ef7043891c6713754c2c4c8156a4b46c24ebac70a012b82726f1a91db929",
+          "fused": "09ada77a4c54f4b5e5e35a21e7ad41a139ffe387382cfdf6c40a614b8a159e09",
+          "dev": "2874c255bbf288b335d3044f5fff06253e643af8350fc1c38655d4032e18d16d",
+          "accent": "d3b66b20200a7b452e2deac60a798b777e7e0d12fe57b7e221e75cf30c25134d"
+        },
+        "sha256": "578549fd0581dd2ea747d7f45c62297cd798b4631fb09c2d8a6149ca2be1a950",
+        "tech": [
+          "4250ced13464e13ef71320b08f666a5b830e9e8bf01a316d95a053459d0a8898"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 2048,
+            "trained": 2048,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 2048,
+            "draws": 2048,
+            "taught": 0,
+            "unused": 3952,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999995845137833,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261222,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 512
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05625932891699544,
+          "split_uwer": {
+            "ami": 0.07285546415981199,
+            "common-voice": 0.07025013304949441,
+            "earnings22": 0.08927519151443725,
+            "fleurs": 0.045313881520778074,
+            "gigaspeech": 0.10247349823321555,
+            "jargon-tts": 0.09038461538461538,
+            "ls-clean": 0.008854306412664341,
+            "ls-other": 0.026438569206842923,
+            "spgispeech": 0.03181160917165875,
+            "voxpopuli": 0.05906130698405569
+          },
+          "delta_points": 0.08865443444847329,
+          "delta_ci95_points": [
+            -0.03,
+            0.22
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 6
+        },
+        "fused": {
+          "macro_uwer": 0.05467027862386888,
+          "split_uwer": {
+            "ami": 0.06933019976498238,
+            "common-voice": 0.06652474720596062,
+            "earnings22": 0.08603417796110784,
+            "fleurs": 0.041335101679929265,
+            "gigaspeech": 0.10341578327444052,
+            "jargon-tts": 0.075,
+            "ls-clean": 0.008317681781593774,
+            "ls-other": 0.026749611197511663,
+            "spgispeech": 0.030365626936583352,
+            "voxpopuli": 0.05995957781271053
+          },
+          "delta_points": 0.10276181826202493,
+          "delta_ci95_points": [
+            0.01,
+            0.2
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 8
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 11.03,
+              "wer": 0.11027817919075145,
+              "ins": 82,
+              "del": 524,
+              "sub": 615,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.61,
+              "wer": 0.10612125353900224,
+              "ins": 437,
+              "del": 61,
+              "sub": 589,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 112,
+          "recovered": 273,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 10
+          }
+        },
+        "accent_uwer": 0.13178155774395703
+      },
+      "c-real-512-20261223": {
+        "digests": {
+          "greedy": "59328a8887889ff9762ff5c57db1fee46d20a4b40ab7df080d41691e50cae8e7",
+          "fused": "93de2203a6b389c1e8ad7b0908950aa4438159f6d9c6cce6b920373942ccebd8",
+          "dev": "0be991e679ac1177b819e17975d07cd2b024fe314ed130b77253f903e222b0c3",
+          "accent": "6f543b19269ff4641de5f371bb168c6a80d4a23bef17dc35c688f0cb933aee52"
+        },
+        "sha256": "2a173a1d3581cb3215392e177bc793c05a9e44b1026fd8496f0dfb0dedf0f47e",
+        "tech": [
+          "3d5c2fad1964091fdfb2d74f0461f1923c405555281956d48829c61dc684626b"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 512,
+            "trained": 512,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 512,
+            "draws": 512,
+            "taught": 0,
+            "unused": 5488,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999970435960085,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261223,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 128
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.0553088314229825,
+          "split_uwer": {
+            "ami": 0.0681551116333725,
+            "common-voice": 0.06865353911655135,
+            "earnings22": 0.0886859163229228,
+            "fleurs": 0.04487179487179487,
+            "gigaspeech": 0.10247349823321555,
+            "jargon-tts": 0.08653846153846154,
+            "ls-clean": 0.008854306412664341,
+            "ls-other": 0.025194401244167962,
+            "spgispeech": 0.031605040280933694,
+            "voxpopuli": 0.0592858746912194
+          },
+          "delta_points": -0.00639531495282098,
+          "delta_ci95_points": [
+            -0.09,
+            0.08
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 5
+        },
+        "fused": {
+          "macro_uwer": 0.05375583175679304,
+          "split_uwer": {
+            "ami": 0.06639247943595769,
+            "common-voice": 0.06546035125066525,
+            "earnings22": 0.08573954036535061,
+            "fleurs": 0.04155614500442087,
+            "gigaspeech": 0.10341578327444052,
+            "jargon-tts": 0.07115384615384615,
+            "ls-clean": 0.007512744834987926,
+            "ls-other": 0.025816485225505444,
+            "spgispeech": 0.02974592026440818,
+            "voxpopuli": 0.05816303615540085
+          },
+          "delta_points": 0.011317131554440663,
+          "delta_ci95_points": [
+            -0.06,
+            0.09
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 9
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.64,
+              "wer": 0.10639450867052024,
+              "ins": 73,
+              "del": 532,
+              "sub": 573,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.08,
+              "wer": 0.10084936053890461,
+              "ins": 426,
+              "del": 61,
+              "sub": 546,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 115,
+          "recovered": 285,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 10
+          }
+        },
+        "accent_uwer": 0.13017009847806624
+      },
+      "c-synthetic-512-20261223": {
+        "digests": {
+          "greedy": "609402c6e38f70f77ec3bcdbe4e84b86fb3018230d4ec7d90dc302bd21348dfe",
+          "fused": "c314ffeb432c5b746e314fcc9db4467680cc6cd5d59e23d620f55351ed318039",
+          "dev": "b317c8a87dd90b3535df5506e66d9b5a780e7053bd36ff9a7fb403dbf39f5c04",
+          "accent": "55aa663d72418e564198e952369d99a4f2e98637267281db3f97b720420ede11"
+        },
+        "sha256": "540ac613ce29f47e286bc985ca0f28419d2897ecfceb0277950467412c603d3e",
+        "tech": [
+          "93ae26f2ad5a7f97366e210b0113bccfe2e4a9445d4072c87bde8c760ef84c5f"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 512,
+            "trained": 512,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 512,
+            "draws": 512,
+            "taught": 0,
+            "unused": 5488,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999978211972042,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261223,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 128
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05619377867818992,
+          "split_uwer": {
+            "ami": 0.0681551116333725,
+            "common-voice": 0.07184672698243746,
+            "earnings22": 0.09045374189746612,
+            "fleurs": 0.04420866489832007,
+            "gigaspeech": 0.10459363957597173,
+            "jargon-tts": 0.10192307692307692,
+            "ls-clean": 0.009390931043734908,
+            "ls-other": 0.027371695178849145,
+            "spgispeech": 0.029539351373683125,
+            "voxpopuli": 0.06018414551987424
+          },
+          "delta_points": 0.08209941056792151,
+          "delta_ci95_points": [
+            -0.02,
+            0.2
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 6
+        },
+        "fused": {
+          "macro_uwer": 0.05410400472238073,
+          "split_uwer": {
+            "ami": 0.06521739130434782,
+            "common-voice": 0.06492815327301757,
+            "earnings22": 0.08898055391868002,
+            "fleurs": 0.04177718832891247,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.0673076923076923,
+            "ls-clean": 0.007512744834987926,
+            "ls-other": 0.026438569206842923,
+            "spgispeech": 0.028919644701507954,
+            "voxpopuli": 0.059510442398383115
+          },
+          "delta_points": 0.046134428113209607,
+          "delta_ci95_points": [
+            -0.02,
+            0.13
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 7
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.71,
+              "wer": 0.10711705202312138,
+              "ins": 75,
+              "del": 527,
+              "sub": 584,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.3,
+              "wer": 0.10299716879820366,
+              "ins": 433,
+              "del": 59,
+              "sub": 563,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 116,
+          "recovered": 284,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 11
+          }
+        },
+        "accent_uwer": 0.13554162936436884
+      },
+      "c-real-2048-20261223": {
+        "digests": {
+          "greedy": "058477b196216ac9a6ff2cf6ffafa8aa42eab0aeb5703633d9513c05bdf32ee2",
+          "fused": "882342c669c02af55d5495e472cfa705467f177f51c3f5cdec0b1069c78f7000",
+          "dev": "fc9c758d3d9bd321b5989e53e02eb5fccb39e77bea3d19bf539a7b0b4d3f087c",
+          "accent": "83c928f9aa5ffe374d804781d9d8c1d44a2365f4eda109fb08cfa458b7484bb7"
+        },
+        "sha256": "5e9f5f7849db093a2ab1efb77653125caaa3cb23872a1e4bb7f7e9e0d99a302c",
+        "tech": [
+          "a1a491c837b19373b4be3ea505415cc2758ae467bd4377fa17a19fc0fd921d33"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 2048,
+            "trained": 2048,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 2048,
+            "draws": 2048,
+            "taught": 0,
+            "unused": 3952,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999999985958796,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261223,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 512
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05616271871468171,
+          "split_uwer": {
+            "ami": 0.07168037602820211,
+            "common-voice": 0.06652474720596062,
+            "earnings22": 0.09074837949322334,
+            "fleurs": 0.046861184792219276,
+            "gigaspeech": 0.10247349823321555,
+            "jargon-tts": 0.09230769230769231,
+            "ls-clean": 0.009122618728199625,
+            "ls-other": 0.026749611197511663,
+            "spgispeech": 0.03201817806238381,
+            "voxpopuli": 0.0592858746912194
+          },
+          "delta_points": 0.07899341421710017,
+          "delta_ci95_points": [
+            -0.02,
+            0.19
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 11
+        },
+        "fused": {
+          "macro_uwer": 0.054141667525565894,
+          "split_uwer": {
+            "ami": 0.06874265569917744,
+            "common-voice": 0.06492815327301757,
+            "earnings22": 0.08603417796110784,
+            "fleurs": 0.041335101679929265,
+            "gigaspeech": 0.1022379269729093,
+            "jargon-tts": 0.07692307692307693,
+            "ls-clean": 0.008317681781593774,
+            "ls-other": 0.027060653188180406,
+            "spgispeech": 0.029332782482958068,
+            "voxpopuli": 0.0592858746912194
+          },
+          "delta_points": 0.0499007084317263,
+          "delta_ci95_points": [
+            -0.03,
+            0.13
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 12
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.84,
+              "wer": 0.10838150289017341,
+              "ins": 68,
+              "del": 540,
+              "sub": 592,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.23,
+              "wer": 0.10231377526115396,
+              "ins": 413,
+              "del": 66,
+              "sub": 569,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 112,
+          "recovered": 284,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 15
+          }
+        },
+        "accent_uwer": 0.12855863921217547
+      },
+      "c-synthetic-2048-20261223": {
+        "digests": {
+          "greedy": "989604bf7239091a33794ca8a1bbe5bf6d603e04b8928f6342a4bcaf502c660a",
+          "fused": "cca146ac9a5848d3920197c3523520cb322e863b2d9875b84fff04d2639fb07c",
+          "dev": "973e363884a9e6eff304b9b04c6c5b3f06f7c3a6fef2d8c3b627e6bcddc10fe0",
+          "accent": "0a814d45746f0ea64b95e42f1bfc1e1ec6de26f76794ea448d757daa1e5052f6"
+        },
+        "sha256": "f6058a013f9559253fef2e02439f22a8fb87f7736a249871534d059648efc8e9",
+        "tech": [
+          "4250ced13464e13ef71320b08f666a5b830e9e8bf01a316d95a053459d0a8898"
+        ],
+        "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+        "rows": {
+          "held_out": 5021,
+          "technical": {
+            "train": 2048,
+            "trained": 2048,
+            "skipped": {}
+          },
+          "replay": {
+            "train": 6000,
+            "replayed": 2048,
+            "draws": 2048,
+            "taught": 0,
+            "unused": 3952,
+            "skipped": {}
+          }
+        },
+        "min_cosine": 0.9999999996353044,
+        "settings": {
+          "blocks": [
+            12,
+            15
+          ],
+          "epochs": 2,
+          "lr": 1e-05,
+          "batch": 8,
+          "replay_batch": 4,
+          "kl_weight": 0.65,
+          "seed": 20261223,
+          "max_frames": 1600,
+          "device": "cuda",
+          "steps": 512
+        },
+        "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+        "environment": {
+          "python": "3.14.7",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+          "threads": 6,
+          "cuda": "13.0",
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "OMP_NUM_THREADS": "6",
+          "VECLIB_MAXIMUM_THREADS": null,
+          "torch": "2.11.0",
+          "transformers": "5.27.1",
+          "numpy": "2.5.5",
+          "gguf": "0.19.0",
+          "safetensors": "0.8.0"
+        },
+        "greedy": {
+          "macro_uwer": 0.05684193369745009,
+          "split_uwer": {
+            "ami": 0.07050528789659224,
+            "common-voice": 0.07184672698243746,
+            "earnings22": 0.08986446670595168,
+            "fleurs": 0.04619805481874448,
+            "gigaspeech": 0.10247349823321555,
+            "jargon-tts": 0.08076923076923077,
+            "ls-clean": 0.009927555674805473,
+            "ls-other": 0.027993779160186624,
+            "spgispeech": 0.03325759140673414,
+            "voxpopuli": 0.059510442398383115
+          },
+          "delta_points": 0.14691491249393776,
+          "delta_ci95_points": [
+            0.04,
+            0.27
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 8
+        },
+        "fused": {
+          "macro_uwer": 0.054517205333423045,
+          "split_uwer": {
+            "ami": 0.06756756756756757,
+            "common-voice": 0.06546035125066525,
+            "earnings22": 0.08750736593989393,
+            "fleurs": 0.03978779840848806,
+            "gigaspeech": 0.10365135453474676,
+            "jargon-tts": 0.07307692307692308,
+            "ls-clean": 0.008585994097129058,
+            "ls-other": 0.027993779160186624,
+            "spgispeech": 0.030365626936583352,
+            "voxpopuli": 0.05973501010554682
+          },
+          "delta_points": 0.08745448921744152,
+          "delta_ci95_points": [
+            -0.01,
+            0.2
+          ],
+          "clusters": 895,
+          "new_multiword_deletions": 10
+        },
+        "dev_greedy": {
+          "rows": 91,
+          "wer": {
+            "leaderboard": {
+              "percent": 10.87,
+              "wer": 0.10865245664739884,
+              "ins": 84,
+              "del": 528,
+              "sub": 591,
+              "reference_words": 11072,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            },
+            "canonical": {
+              "percent": 10.4,
+              "wer": 0.10397344527970322,
+              "ins": 437,
+              "del": 58,
+              "sub": 570,
+              "reference_words": 10243,
+              "recordings_scored": 91,
+              "recordings_excluded": 0
+            }
+          },
+          "entities": 440,
+          "exact": 113,
+          "recovered": 280,
+          "complete_recordings": {
+            "exact": 0,
+            "recovered": 12
+          }
+        },
+        "accent_uwer": 0.13213965980304387
+      }
+    }
+  },
+  "attribution": {
+    "primary": {
+      "terms": {
+        "protocol": "Post-hoc attribution, not selection. Does reduced disagreement on nine held conference talks reflect\ntechnical term gains, or more ordinary word changes? Count normalized W1 nonordinary terms using the W11\nterms experiment. Report gained and lost occurrences per utterance versus stock, unsupported terms, and\nmissing/extra words and fully matching utterances. Separate words seen and not seen in actual 2,048-clip\ntraining targets; do not make a new lexicon from dev. Reconcile every total against the original proxy\nscores. Never use these counts to alter a transcript, training set or technical cohort decision.\n",
+        "script": "21fb8fc761d3c9ece3d96681eba8e24c9ec138ec5183390a36010c70cc50df92",
+        "comparison": "bafa632c1c037db3e4dc5b480982af58a2bd2fb00d8437e48fbc0387b071ea09",
+        "catalog": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+        "ordinary": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+        "training": "a1a491c837b19373b4be3ea505415cc2758ae467bd4377fa17a19fc0fd921d33",
+        "training_terms": 314
+      },
+      "boundary": {
+        "protocol": "Post-hoc FOSDEM attribution on fixed students. Split deletion and insertion runs using normalized word\nalignment, not audio timing. Edge means a contiguous run of reference deletions touches the first or last\nreference word (or of insertions touches the first or last hypothesis word). Count an all-deleted clip once\nin its own bucket. Also record paired stock differences by session. No new settings or interpretation as\nhuman WER. An endpoint effect would not establish transfer to complete commands or intact minutes of speech.\n",
+        "inputs": "1844766dbf7061916bb7744573554b61257503570a5c9bdbea57899599b4f0f7",
+        "script": "d4cfb2ba5041e9e2844da146df238d38e056a9e1075b1eb7afa7ea9c9f2e18a9"
+      },
+      "arms": {
+        "mixed-2048": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1715,
+            "complete": 685,
+            "terms": 886,
+            "misses": 93,
+            "unsupported": 65,
+            "new_correct": 12,
+            "insertions": 339,
+            "deletions": 614,
+            "substitutions": 762,
+            "new_complete": 78,
+            "lost_complete": 33,
+            "unseen_terms": 234,
+            "unseen_misses": 62,
+            "unseen_unsupported": 29,
+            "unseen_new_correct": 6,
+            "lost": 2,
+            "unseen_lost": 1,
+            "insert_initial": 123,
+            "insert_internal": 158,
+            "delete_internal": 366,
+            "delete_terminal": 150,
+            "delete_initial": 98,
+            "insert_terminal": 58
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 375,
+            "complete": 549,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 49,
+            "deletions": 209,
+            "substitutions": 117,
+            "new_complete": 45,
+            "unseen_terms": 97,
+            "lost_complete": 19,
+            "unsupported": 10,
+            "new_correct": 4,
+            "unseen_misses": 13,
+            "unseen_new_correct": 2,
+            "lost": 2,
+            "unseen_unsupported": 7,
+            "unseen_lost": 1,
+            "delete_initial": 28,
+            "delete_internal": 144,
+            "insert_initial": 15,
+            "insert_internal": 17,
+            "insert_terminal": 17,
+            "delete_terminal": 37
+          }
+        },
+        "real-2048": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1704,
+            "complete": 694,
+            "terms": 886,
+            "misses": 100,
+            "unsupported": 63,
+            "insertions": 339,
+            "deletions": 598,
+            "substitutions": 767,
+            "new_complete": 80,
+            "lost_complete": 26,
+            "unseen_terms": 234,
+            "unseen_misses": 67,
+            "unseen_unsupported": 30,
+            "new_correct": 6,
+            "unseen_new_correct": 3,
+            "lost": 3,
+            "unseen_lost": 3,
+            "insert_initial": 121,
+            "insert_internal": 163,
+            "delete_internal": 342,
+            "delete_terminal": 154,
+            "delete_initial": 102,
+            "insert_terminal": 55
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 359,
+            "complete": 557,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 48,
+            "deletions": 190,
+            "substitutions": 121,
+            "new_complete": 46,
+            "unseen_terms": 97,
+            "lost_complete": 12,
+            "unsupported": 11,
+            "new_correct": 4,
+            "unseen_misses": 14,
+            "unseen_unsupported": 10,
+            "unseen_new_correct": 2,
+            "lost": 2,
+            "unseen_lost": 2,
+            "delete_initial": 27,
+            "delete_internal": 126,
+            "insert_initial": 14,
+            "insert_internal": 17,
+            "insert_terminal": 17,
+            "delete_terminal": 37
+          }
+        },
+        "real-512": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1759,
+            "complete": 676,
+            "terms": 886,
+            "misses": 99,
+            "unsupported": 63,
+            "insertions": 326,
+            "deletions": 665,
+            "substitutions": 768,
+            "new_complete": 57,
+            "lost_complete": 21,
+            "unseen_terms": 234,
+            "unseen_misses": 67,
+            "unseen_unsupported": 29,
+            "new_correct": 6,
+            "lost": 2,
+            "unseen_lost": 2,
+            "unseen_new_correct": 2,
+            "insert_initial": 121,
+            "insert_internal": 146,
+            "delete_internal": 407,
+            "delete_terminal": 165,
+            "delete_initial": 93,
+            "insert_terminal": 59
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 374,
+            "complete": 552,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 46,
+            "deletions": 216,
+            "substitutions": 112,
+            "new_complete": 37,
+            "lost_complete": 8,
+            "unseen_terms": 97,
+            "unsupported": 14,
+            "unseen_misses": 14,
+            "unseen_unsupported": 11,
+            "new_correct": 3,
+            "lost": 1,
+            "unseen_lost": 1,
+            "unseen_new_correct": 1,
+            "delete_initial": 26,
+            "delete_internal": 154,
+            "insert_initial": 16,
+            "insert_internal": 13,
+            "insert_terminal": 17,
+            "delete_terminal": 36
+          }
+        },
+        "stock": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1946,
+            "complete": 640,
+            "terms": 886,
+            "misses": 103,
+            "unsupported": 60,
+            "insertions": 293,
+            "deletions": 882,
+            "substitutions": 771,
+            "unseen_terms": 234,
+            "unseen_misses": 67,
+            "unseen_unsupported": 25,
+            "insert_initial": 118,
+            "insert_internal": 115,
+            "delete_internal": 595,
+            "delete_terminal": 179,
+            "delete_initial": 108,
+            "insert_terminal": 60
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 470,
+            "complete": 523,
+            "terms": 432,
+            "misses": 21,
+            "insertions": 46,
+            "deletions": 301,
+            "substitutions": 123,
+            "unseen_terms": 97,
+            "unseen_misses": 14,
+            "unsupported": 10,
+            "unseen_unsupported": 7,
+            "delete_initial": 36,
+            "delete_internal": 219,
+            "insert_initial": 16,
+            "insert_internal": 14,
+            "insert_terminal": 16,
+            "delete_terminal": 46
+          }
+        },
+        "synthetic-2048": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1785,
+            "complete": 676,
+            "terms": 886,
+            "misses": 93,
+            "unsupported": 59,
+            "new_correct": 15,
+            "insertions": 341,
+            "deletions": 662,
+            "substitutions": 782,
+            "new_complete": 72,
+            "lost_complete": 36,
+            "unseen_terms": 234,
+            "unseen_misses": 63,
+            "unseen_unsupported": 23,
+            "unseen_new_correct": 9,
+            "lost": 5,
+            "unseen_lost": 5,
+            "insert_initial": 126,
+            "insert_internal": 151,
+            "delete_internal": 425,
+            "delete_terminal": 141,
+            "insert_terminal": 64,
+            "delete_initial": 96
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 403,
+            "complete": 536,
+            "terms": 432,
+            "misses": 18,
+            "insertions": 53,
+            "deletions": 233,
+            "substitutions": 117,
+            "new_complete": 33,
+            "unseen_terms": 97,
+            "lost": 4,
+            "lost_complete": 20,
+            "unseen_misses": 13,
+            "unseen_lost": 4,
+            "unsupported": 6,
+            "new_correct": 7,
+            "unseen_new_correct": 5,
+            "unseen_unsupported": 3,
+            "delete_initial": 30,
+            "delete_internal": 166,
+            "insert_initial": 17,
+            "insert_internal": 17,
+            "insert_terminal": 19,
+            "delete_terminal": 37
+          }
+        },
+        "synthetic-512": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1815,
+            "complete": 671,
+            "terms": 886,
+            "misses": 96,
+            "unsupported": 60,
+            "new_correct": 11,
+            "insertions": 315,
+            "deletions": 736,
+            "substitutions": 764,
+            "new_complete": 54,
+            "lost_complete": 23,
+            "unseen_terms": 234,
+            "unseen_misses": 62,
+            "unseen_unsupported": 27,
+            "unseen_new_correct": 7,
+            "lost": 4,
+            "unseen_lost": 2,
+            "insert_initial": 119,
+            "insert_internal": 133,
+            "delete_internal": 489,
+            "delete_terminal": 160,
+            "delete_initial": 87,
+            "insert_terminal": 63
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 415,
+            "complete": 539,
+            "terms": 432,
+            "misses": 22,
+            "insertions": 45,
+            "deletions": 253,
+            "substitutions": 117,
+            "new_complete": 28,
+            "unseen_terms": 97,
+            "lost_complete": 12,
+            "unsupported": 12,
+            "new_correct": 3,
+            "unseen_misses": 14,
+            "unseen_new_correct": 2,
+            "lost": 4,
+            "unseen_unsupported": 9,
+            "unseen_lost": 2,
+            "delete_initial": 26,
+            "delete_internal": 188,
+            "insert_initial": 13,
+            "insert_internal": 14,
+            "insert_terminal": 18,
+            "delete_terminal": 39
+          }
+        }
+      }
+    },
+    "repeats": {
+      "terms": {
+        "protocol": "Post-hoc attribution, not selection. Does reduced disagreement on nine held conference talks reflect\ntechnical term gains, or more ordinary word changes? Count normalized W1 nonordinary terms using the W11\nterms experiment. Report gained and lost occurrences per utterance versus stock, unsupported terms, and\nmissing/extra words and fully matching utterances. Separate words seen and not seen in actual 2,048-clip\ntraining targets; do not make a new lexicon from dev. Reconcile every total against the original proxy\nscores. Never use these counts to alter a transcript, training set or technical cohort decision.\n",
+        "script": "21fb8fc761d3c9ece3d96681eba8e24c9ec138ec5183390a36010c70cc50df92",
+        "comparison": "c8d391dbce12f3e2aad7e849a30fe7b01c7cac5f10b310b04425821bee191645",
+        "catalog": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+        "ordinary": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+        "training": "a1a491c837b19373b4be3ea505415cc2758ae467bd4377fa17a19fc0fd921d33",
+        "training_terms": 314
+      },
+      "boundary": {
+        "protocol": "Post-hoc FOSDEM attribution on fixed students. Split deletion and insertion runs using normalized word\nalignment, not audio timing. Edge means a contiguous run of reference deletions touches the first or last\nreference word (or of insertions touches the first or last hypothesis word). Count an all-deleted clip once\nin its own bucket. Also record paired stock differences by session. No new settings or interpretation as\nhuman WER. An endpoint effect would not establish transfer to complete commands or intact minutes of speech.\n",
+        "inputs": "402715f373bf99ba1e0bec39718684d4b440077d4fc9e817f95e9cda05a3e1d0",
+        "script": "d4cfb2ba5041e9e2844da146df238d38e056a9e1075b1eb7afa7ea9c9f2e18a9"
+      },
+      "arms": {
+        "c-real-2048-20261222": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1715,
+            "complete": 694,
+            "terms": 886,
+            "misses": 106,
+            "unsupported": 65,
+            "new_correct": 5,
+            "insertions": 336,
+            "deletions": 615,
+            "substitutions": 764,
+            "new_complete": 82,
+            "lost_complete": 28,
+            "unseen_terms": 234,
+            "unseen_misses": 71,
+            "unseen_unsupported": 30,
+            "unseen_new_correct": 2,
+            "lost": 8,
+            "unseen_lost": 6,
+            "insert_initial": 123,
+            "insert_internal": 158,
+            "delete_internal": 353,
+            "delete_terminal": 162,
+            "delete_initial": 100,
+            "insert_terminal": 55
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 364,
+            "complete": 553,
+            "terms": 432,
+            "misses": 22,
+            "insertions": 48,
+            "deletions": 193,
+            "substitutions": 123,
+            "new_complete": 47,
+            "unseen_terms": 97,
+            "lost": 4,
+            "lost_complete": 17,
+            "unseen_misses": 16,
+            "unseen_lost": 3,
+            "new_correct": 3,
+            "unseen_new_correct": 1,
+            "unsupported": 13,
+            "unseen_unsupported": 11,
+            "delete_initial": 27,
+            "delete_internal": 128,
+            "insert_initial": 15,
+            "insert_internal": 19,
+            "insert_terminal": 14,
+            "delete_terminal": 38
+          }
+        },
+        "c-real-2048-20261223": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1734,
+            "complete": 689,
+            "terms": 886,
+            "misses": 105,
+            "unsupported": 68,
+            "insertions": 335,
+            "deletions": 632,
+            "substitutions": 767,
+            "new_complete": 75,
+            "lost_complete": 26,
+            "unseen_terms": 234,
+            "unseen_misses": 68,
+            "unseen_unsupported": 33,
+            "lost": 5,
+            "new_correct": 3,
+            "unseen_lost": 2,
+            "unseen_new_correct": 1,
+            "insert_initial": 123,
+            "insert_internal": 156,
+            "delete_internal": 374,
+            "delete_terminal": 158,
+            "delete_initial": 100,
+            "insert_terminal": 56
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 367,
+            "complete": 553,
+            "terms": 432,
+            "misses": 21,
+            "insertions": 47,
+            "deletions": 200,
+            "substitutions": 120,
+            "new_complete": 43,
+            "unseen_terms": 97,
+            "lost_complete": 13,
+            "unsupported": 14,
+            "unseen_misses": 15,
+            "unseen_unsupported": 12,
+            "new_correct": 3,
+            "lost": 3,
+            "unseen_lost": 2,
+            "unseen_new_correct": 1,
+            "delete_initial": 26,
+            "delete_internal": 137,
+            "insert_initial": 15,
+            "insert_internal": 16,
+            "insert_terminal": 16,
+            "delete_terminal": 37
+          }
+        },
+        "c-real-512-20261222": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1758,
+            "complete": 678,
+            "terms": 886,
+            "misses": 102,
+            "unsupported": 59,
+            "insertions": 335,
+            "deletions": 649,
+            "substitutions": 774,
+            "new_complete": 64,
+            "lost_complete": 26,
+            "unseen_terms": 234,
+            "unseen_misses": 67,
+            "unseen_unsupported": 25,
+            "new_correct": 4,
+            "lost": 3,
+            "unseen_new_correct": 2,
+            "unseen_lost": 2,
+            "insert_initial": 121,
+            "insert_internal": 154,
+            "delete_internal": 391,
+            "delete_terminal": 165,
+            "delete_initial": 93,
+            "insert_terminal": 60
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 372,
+            "complete": 555,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 50,
+            "deletions": 210,
+            "substitutions": 112,
+            "new_complete": 42,
+            "unseen_terms": 97,
+            "lost_complete": 10,
+            "unseen_misses": 13,
+            "unsupported": 10,
+            "new_correct": 4,
+            "lost": 2,
+            "unseen_unsupported": 8,
+            "unseen_new_correct": 2,
+            "unseen_lost": 1,
+            "delete_initial": 27,
+            "delete_internal": 146,
+            "insert_initial": 16,
+            "insert_internal": 18,
+            "insert_terminal": 16,
+            "delete_terminal": 37
+          }
+        },
+        "c-real-512-20261223": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1742,
+            "complete": 685,
+            "terms": 886,
+            "misses": 98,
+            "unsupported": 59,
+            "new_correct": 6,
+            "insertions": 338,
+            "deletions": 641,
+            "substitutions": 763,
+            "new_complete": 69,
+            "lost_complete": 24,
+            "unseen_terms": 234,
+            "unseen_misses": 65,
+            "unseen_unsupported": 24,
+            "unseen_new_correct": 3,
+            "lost": 1,
+            "unseen_lost": 1,
+            "insert_initial": 122,
+            "insert_internal": 160,
+            "delete_internal": 388,
+            "delete_terminal": 161,
+            "delete_initial": 92,
+            "insert_terminal": 56
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 367,
+            "complete": 554,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 49,
+            "deletions": 205,
+            "substitutions": 113,
+            "new_complete": 41,
+            "unseen_terms": 97,
+            "lost_complete": 10,
+            "unseen_misses": 14,
+            "unsupported": 10,
+            "new_correct": 3,
+            "unseen_unsupported": 7,
+            "lost": 1,
+            "unseen_lost": 1,
+            "unseen_new_correct": 1,
+            "delete_initial": 25,
+            "delete_internal": 142,
+            "insert_initial": 16,
+            "insert_internal": 17,
+            "insert_terminal": 16,
+            "delete_terminal": 38
+          }
+        },
+        "c-synthetic-2048-20261222": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1783,
+            "complete": 672,
+            "terms": 886,
+            "misses": 92,
+            "unsupported": 62,
+            "insertions": 339,
+            "deletions": 656,
+            "substitutions": 788,
+            "new_complete": 72,
+            "lost_complete": 40,
+            "unseen_terms": 234,
+            "unseen_misses": 62,
+            "unseen_unsupported": 23,
+            "lost": 2,
+            "unseen_lost": 1,
+            "new_correct": 13,
+            "unseen_new_correct": 6,
+            "insert_initial": 125,
+            "insert_internal": 150,
+            "delete_internal": 426,
+            "delete_terminal": 138,
+            "delete_initial": 92,
+            "insert_terminal": 64
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 399,
+            "complete": 538,
+            "terms": 432,
+            "misses": 17,
+            "insertions": 53,
+            "deletions": 230,
+            "substitutions": 116,
+            "new_complete": 36,
+            "unseen_terms": 97,
+            "lost_complete": 21,
+            "unsupported": 7,
+            "new_correct": 5,
+            "unseen_misses": 11,
+            "unseen_new_correct": 3,
+            "unseen_unsupported": 4,
+            "lost": 1,
+            "delete_initial": 28,
+            "delete_internal": 165,
+            "insert_initial": 17,
+            "insert_internal": 15,
+            "insert_terminal": 21,
+            "delete_terminal": 37
+          }
+        },
+        "c-synthetic-2048-20261223": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1804,
+            "complete": 664,
+            "terms": 886,
+            "misses": 94,
+            "unsupported": 61,
+            "insertions": 334,
+            "deletions": 688,
+            "substitutions": 782,
+            "new_complete": 64,
+            "lost_complete": 40,
+            "unseen_terms": 234,
+            "unseen_misses": 63,
+            "unseen_unsupported": 23,
+            "lost": 5,
+            "unseen_lost": 3,
+            "new_correct": 14,
+            "unseen_new_correct": 7,
+            "insert_initial": 120,
+            "insert_internal": 151,
+            "delete_internal": 443,
+            "delete_terminal": 147,
+            "delete_initial": 98,
+            "insert_terminal": 63
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 418,
+            "complete": 532,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 52,
+            "deletions": 239,
+            "substitutions": 127,
+            "new_complete": 31,
+            "unseen_terms": 97,
+            "lost": 3,
+            "lost_complete": 22,
+            "unseen_misses": 13,
+            "unseen_lost": 2,
+            "unsupported": 8,
+            "new_correct": 5,
+            "unseen_new_correct": 3,
+            "unseen_unsupported": 5,
+            "delete_initial": 29,
+            "delete_internal": 171,
+            "insert_initial": 16,
+            "insert_internal": 16,
+            "insert_terminal": 20,
+            "delete_terminal": 39
+          }
+        },
+        "c-synthetic-512-20261222": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1826,
+            "complete": 671,
+            "terms": 886,
+            "misses": 90,
+            "unsupported": 57,
+            "insertions": 322,
+            "deletions": 753,
+            "substitutions": 751,
+            "new_complete": 49,
+            "lost_complete": 18,
+            "unseen_terms": 234,
+            "unseen_misses": 59,
+            "unseen_unsupported": 21,
+            "new_correct": 13,
+            "unseen_new_correct": 8,
+            "insert_initial": 125,
+            "insert_internal": 133,
+            "delete_internal": 504,
+            "delete_terminal": 158,
+            "delete_initial": 91,
+            "insert_terminal": 64
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 417,
+            "complete": 546,
+            "terms": 432,
+            "misses": 16,
+            "insertions": 47,
+            "deletions": 260,
+            "substitutions": 110,
+            "new_complete": 29,
+            "unseen_terms": 97,
+            "lost_complete": 6,
+            "unsupported": 9,
+            "new_correct": 5,
+            "unseen_misses": 10,
+            "unseen_new_correct": 4,
+            "unseen_unsupported": 5,
+            "delete_internal": 195,
+            "insert_initial": 16,
+            "insert_internal": 13,
+            "insert_terminal": 18,
+            "delete_initial": 26,
+            "delete_terminal": 39
+          }
+        },
+        "c-synthetic-512-20261223": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1852,
+            "complete": 664,
+            "terms": 886,
+            "misses": 95,
+            "unsupported": 58,
+            "insertions": 307,
+            "deletions": 783,
+            "substitutions": 762,
+            "new_complete": 44,
+            "lost_complete": 20,
+            "unseen_terms": 234,
+            "unseen_misses": 62,
+            "unseen_unsupported": 24,
+            "new_correct": 10,
+            "unseen_new_correct": 6,
+            "lost": 2,
+            "unseen_lost": 1,
+            "insert_initial": 119,
+            "insert_internal": 129,
+            "delete_internal": 520,
+            "delete_terminal": 168,
+            "delete_initial": 95,
+            "insert_terminal": 59
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 433,
+            "complete": 534,
+            "terms": 432,
+            "misses": 19,
+            "insertions": 43,
+            "deletions": 272,
+            "substitutions": 118,
+            "new_complete": 22,
+            "unseen_terms": 97,
+            "lost_complete": 11,
+            "unsupported": 10,
+            "new_correct": 4,
+            "unseen_misses": 12,
+            "unseen_new_correct": 3,
+            "unseen_unsupported": 7,
+            "lost": 2,
+            "unseen_lost": 1,
+            "delete_initial": 28,
+            "delete_internal": 203,
+            "insert_initial": 13,
+            "insert_internal": 13,
+            "insert_terminal": 17,
+            "delete_terminal": 41
+          }
+        },
+        "stock": {
+          "qwen": {
+            "clips": 1563,
+            "words": 28055,
+            "edits": 1946,
+            "complete": 640,
+            "terms": 886,
+            "misses": 103,
+            "unsupported": 60,
+            "insertions": 293,
+            "deletions": 882,
+            "substitutions": 771,
+            "unseen_terms": 234,
+            "unseen_misses": 67,
+            "unseen_unsupported": 25,
+            "insert_initial": 118,
+            "insert_internal": 115,
+            "delete_internal": 595,
+            "delete_terminal": 179,
+            "delete_initial": 108,
+            "insert_terminal": 60
+          },
+          "agreement": {
+            "clips": 800,
+            "words": 14016,
+            "edits": 470,
+            "complete": 523,
+            "terms": 432,
+            "misses": 21,
+            "insertions": 46,
+            "deletions": 301,
+            "substitutions": 123,
+            "unseen_terms": 97,
+            "unseen_misses": 14,
+            "unsupported": 10,
+            "unseen_unsupported": 7,
+            "delete_initial": 36,
+            "delete_internal": 219,
+            "insert_initial": 16,
+            "insert_internal": 14,
+            "insert_terminal": 16,
+            "delete_terminal": 46
+          }
+        }
+      }
+    }
+  },
+  "runner_sha256": "8ade08edaa75af482080605b5c9af7cebdc324d6b0e7c3e59c68137bed096218",
+  "decision": "Reject expansion. Across all six comparisons, the real student reduced total disagreement on both proxies and internal deletions, but the synthetic student missed fewer technical terms against Qwen. The 5% relative Qwen margin was reached in one of six comparisons and the agreement margin in six. Every student introduced multiword deletions on general speech. Mixed was run only at the original seed. Do not equate matches to machine readings with true speech correctness or take repeated seeds for new speaker samples."
+}
