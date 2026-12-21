@@ -3199,3 +3199,35 @@ Compared with stock, early switching gained five digit strings and lost
 none. It gained two spellings and lost three. It preserved every reading
 the late switch got right. The requirement for gains over stock on both
 tasks failed. These isolated values do not measure complete instructions.
+
+## AgentBench W11: matched conference training — 2026-12-21
+
+**Real speech reduced disagreement more than synthesized readings of the
+same text. It failed the transfer and deletion requirements.** The
+[paired study](../benchmarks/results/20261221-agentbench-w11-conference.json)
+used [weak supervision](#w11-paired-supervision) from 21 training talks
+and tested on nine other talks. These counts describe disagreement with
+other recognizers, not human word errors. The
+[shipping model](asr.md#model-contract-and-vendor-rules) did not change.
+
+| Training source | Clips | Hours | Edits against Qwen / 28,055 | Edits on agreement subset / 14,016 | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock CUDA | 0 | 0 | 1,946 | 470 | 5.5373% | 0 |
+| Real | 512 | 1.06 | 1,759 | 374 | 5.5657% | 5 |
+| Synthetic | 512 | 0.80 | 1,815 | 415 | 5.6235% | 5 |
+| Real | 2,048 | 4.20 | 1,704 | 359 | 5.6069% | 10 |
+| Synthetic | 2,048 | 3.18 | 1,785 | 403 | 5.6103% | 6 |
+| Mixed | 2,048 | 3.70 | 1,715 | 375 | 5.6478% | 5 |
+
+Qwen did not supply training labels. On all 1,563 eligible clips, the real
+arms reduced disagreement against Qwen by 3.09% and 4.54% relative to the
+matched synthetic arms. Both missed 5%. On the 800 clips where Cohere and
+Parakeet agreed, reductions were 9.88% and 10.92%. Both recognizers also
+supplied training labels on other talks. All four paired 95% intervals
+favored real speech when resampling the nine talks.
+
+The smaller comparison used 128 optimizer steps and 512 replay draws per
+arm. The larger one used 512 steps and 2,048 draws. Both used seed 20261221.
+The targets and their order matched, but duration determined batch membership.
+The mixed arm used 1,030 real recordings. All five students added multiword
+deletions against native stock. Do not expand this recipe.

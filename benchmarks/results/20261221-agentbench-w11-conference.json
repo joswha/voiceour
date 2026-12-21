@@ -1,0 +1,1741 @@
+{
+  "inputs": {
+    "arms": {
+      "mixed-2048": {
+        "clips": 2048,
+        "real": 1030,
+        "seconds": 13310.286,
+        "sha256": "22abb22e25c8a562effc6f76e7ad89b482221c7980d97176e3d3857e78f8e58d"
+      },
+      "real-2048": {
+        "clips": 2048,
+        "real": 2048,
+        "seconds": 15123.28,
+        "sha256": "a1a491c837b19373b4be3ea505415cc2758ae467bd4377fa17a19fc0fd921d33"
+      },
+      "real-512": {
+        "clips": 512,
+        "real": 512,
+        "seconds": 3799.6,
+        "sha256": "3d5c2fad1964091fdfb2d74f0461f1923c405555281956d48829c61dc684626b"
+      },
+      "synthetic-2048": {
+        "clips": 2048,
+        "real": 0,
+        "seconds": 11440.435,
+        "sha256": "4250ced13464e13ef71320b08f666a5b830e9e8bf01a316d95a053459d0a8898"
+      },
+      "synthetic-512": {
+        "clips": 512,
+        "real": 0,
+        "seconds": 2894.746,
+        "sha256": "93ae26f2ad5a7f97366e210b0113bccfe2e4a9445d4072c87bde8c760ef84c5f"
+      }
+    },
+    "excluded_pairs": {
+      "duration": 1
+    },
+    "source": "429cceabb71e54dad49ec27df2b856be43c7df964a371be6f3cce8054d0a271d",
+    "synthesis": "97afa1e0fa98bd793f74585f7bb4474201064334d7fec8fd64fd3e21ed111d95"
+  },
+  "protocol": {
+    "scope": "W11 public technology talks (FOSDEM 2025). Internal weak supervision only. No human WER or candidate qualification.",
+    "data": "First 24 eligible training sessions in the fixed acquisition order for the cheap paired arm. Evaluate independently on 10 different programme speakers and talks assigned before segmentation. Archive the full 25 h pool without training on it unless transfer improves. No outputs or spellings from the eight technical cohorts used in development. No Apple voice, benchmark scripts, private audio or VCB training.",
+    "labels": "Keep original VTT only as a diagnostic. Obtain three recognizer readings on train (stock, Parakeet TDT v3, Cohere Nano). Reject any decode error, empty text, text sharing W7's forbidden runs, speech longer than 12 s, less than four words, implausible rate, or disagreement of more than 20% of longer normalized word count between either pair of teachers or 30% from Granite to either teacher. Take only complete majority-supported corrections to Granite. Rejected high-disagreement clips remain available for future review; no automatic labels count as ground truth.",
+    "paired_training": "Within this pool alternate speakers deterministically in seeded order. Compare real audio and a matched reading of each of the identical targets by licensed voices. Two nested training sizes up to 512 and 2048 clips, same counts, optimizer steps, seed, replay and supervision between conditions; also a mixed 50/50 arm at the larger size. Report actual audio hours, script coverage and attrition. Train Granite blocks 12–15 at 1e-5 for two epochs with KL weight 0.65, 8/4 CTC/KL clips per step, 1600 frames and seed 20261221. Mixed arm alternates real/synthetic by occurrence per speaker. Each text used once per epoch. If few eligible labels, reduce sizes symmetrically and report this.",
+    "development": "Compare stock and students against held-out reference-free teacher agreement on unseen talks (exact normalized agreement of Cohere/Parakeet, also measure all rows against an independent Qwen3-ASR-1.7B transcript). No Granite or content hints in proxy reference selection. Report coverage, teacher edit disagreement and ordinary general speech macro WER, new multiword deletion hazards, accent test and human VCB dev transfer separately. No fitting on these teachers' dev text or scores. Seek 5% relative reduction vs base and matched synthetic control on both agreement and Qwen proxies across both sizes and no more than 0.10 point general loss. This is a feasibility decision, never proof of human accuracy.",
+    "quality": "Report per-teacher disagreement with machine captions rather than labeling it WER. Measure technical density using a preexisting project-independent spelling source and report per-session variability. No training on dev, no quote logging."
+  },
+  "transfer": {
+    "mixed-2048": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.8233826412404206,
+          "paired95_points": [
+            -1.0984736292969832,
+            -0.577933419040312
+          ],
+          "relative_reduction": 0.11870503597122302,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 0,
+          "paired_change_points": -0.677796803652968,
+          "paired95_points": [
+            -1.0158939180109428,
+            -0.3646256929162261
+          ],
+          "relative_reduction": 0.20212765957446807,
+          "five_percent": true
+        }
+      },
+      "synthetic-2048": {
+        "qwen": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.24950989128497594,
+          "paired95_points": [
+            -0.42963428691187255,
+            -0.09554748710108923
+          ],
+          "relative_reduction": 0.0392156862745098,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 6,
+          "talks_worse": 2,
+          "paired_change_points": -0.1997716894977169,
+          "paired95_points": [
+            -0.39448472397932716,
+            -0.025493093280359293
+          ],
+          "relative_reduction": 0.06947890818858561,
+          "five_percent": true
+        }
+      }
+    },
+    "real-2048": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.8625913384423454,
+          "paired95_points": [
+            -1.2538414660713868,
+            -0.5459399895238819
+          ],
+          "relative_reduction": 0.12435765673175746,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.7919520547945206,
+          "paired95_points": [
+            -1.2830277955155813,
+            -0.37051929543970624
+          ],
+          "relative_reduction": 0.23617021276595745,
+          "five_percent": true
+        }
+      },
+      "synthetic-2048": {
+        "qwen": {
+          "talks_improved": 6,
+          "talks_worse": 2,
+          "paired_change_points": -0.28871858848690074,
+          "paired95_points": [
+            -0.5770312282372053,
+            -0.06848973109004557
+          ],
+          "relative_reduction": 0.0453781512605042,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 5,
+          "talks_worse": 2,
+          "paired_change_points": -0.3139269406392694,
+          "paired95_points": [
+            -0.6402305880738979,
+            -0.03719177518328459
+          ],
+          "relative_reduction": 0.10918114143920596,
+          "five_percent": true
+        }
+      }
+    },
+    "real-512": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.6665478524327214,
+          "paired95_points": [
+            -0.9201394543185398,
+            -0.4343690746172914
+          ],
+          "relative_reduction": 0.09609455292908531,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.684931506849315,
+          "paired95_points": [
+            -1.030959255560173,
+            -0.3965863990414811
+          ],
+          "relative_reduction": 0.20425531914893616,
+          "five_percent": true
+        }
+      },
+      "synthetic-512": {
+        "qwen": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.19960791302798075,
+          "paired95_points": [
+            -0.33856022808268,
+            -0.07303962402533637
+          ],
+          "relative_reduction": 0.03085399449035813,
+          "five_percent": false
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.2925228310502283,
+          "paired95_points": [
+            -0.4576659038901602,
+            -0.15214820428746925
+          ],
+          "relative_reduction": 0.09879518072289156,
+          "five_percent": true
+        }
+      }
+    },
+    "synthetic-2048": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.5738727499554447,
+          "paired95_points": [
+            -0.7429460935524229,
+            -0.40978837093675174
+          ],
+          "relative_reduction": 0.08273381294964029,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 9,
+          "talks_worse": 0,
+          "paired_change_points": -0.4780251141552511,
+          "paired95_points": [
+            -0.6932486460216096,
+            -0.288362458520855
+          ],
+          "relative_reduction": 0.1425531914893617,
+          "five_percent": true
+        }
+      }
+    },
+    "synthetic-512": {
+      "stock": {
+        "qwen": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.4669399394047407,
+          "paired95_points": [
+            -0.6239197335694111,
+            -0.3080219816331093
+          ],
+          "relative_reduction": 0.06731757451181912,
+          "five_percent": true
+        },
+        "agreement": {
+          "talks_improved": 8,
+          "talks_worse": 1,
+          "paired_change_points": -0.3924086757990868,
+          "paired95_points": [
+            -0.6027055880317929,
+            -0.1921938199826795
+          ],
+          "relative_reduction": 0.11702127659574468,
+          "five_percent": true
+        }
+      }
+    }
+  },
+  "training_general": {
+    "mixed-2048": {
+      "digests": {
+        "greedy": "e1e2c8f3b04760bdd8541f409a2fbaf4ae0dcb84c6e475290cf653be2ad8d689",
+        "fused": "05dd8a1a50a38193b18b57a46285c85d3f3033ea06339dfe5f6ae9cd90fde8f3",
+        "dev": "f4055dac4b8e2c2bc4d1513b299110412d58a8f415e3e1189f28d2eb4571c86f",
+        "accent": "51b004858648f4cfac2d0098643d3ab3d39c330b8b67ce19f0862fe6b4b6f6e3"
+      },
+      "sha256": "bfa9108b613ba570c45684a1f5d729e13e4da25aae48baa9ba56c1ae1634e84c",
+      "tech": [
+        "22abb22e25c8a562effc6f76e7ad89b482221c7980d97176e3d3857e78f8e58d"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 5021,
+        "technical": {
+          "train": 2048,
+          "trained": 2048,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 2048,
+          "draws": 2048,
+          "taught": 0,
+          "unused": 3952,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.99999999677965,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 1e-05,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.65,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 512
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.056477704308443934,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.07025013304949441,
+          "earnings22": 0.09074837949322334,
+          "fleurs": 0.04509283819628647,
+          "gigaspeech": 0.10318021201413427,
+          "jargon-tts": 0.09423076923076923,
+          "ls-clean": 0.010195867990340756,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.032844453625284036,
+          "voxpopuli": 0.06018414551987424
+        },
+        "delta_points": 0.1104919735933222,
+        "delta_ci95_points": [
+          0.0,
+          0.22
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 5
+      },
+      "fused": {
+        "macro_uwer": 0.05401852936035849,
+        "split_uwer": {
+          "ami": 0.06698002350176263,
+          "common-voice": 0.06599254922831294,
+          "earnings22": 0.08573954036535061,
+          "fleurs": 0.04045092838196287,
+          "gigaspeech": 0.10247349823321555,
+          "jargon-tts": 0.0673076923076923,
+          "ls-clean": 0.008317681781593774,
+          "ls-other": 0.026749611197511663,
+          "spgispeech": 0.02995248915513324,
+          "voxpopuli": 0.059510442398383115
+        },
+        "delta_points": 0.03758689191098549,
+        "delta_ci95_points": [
+          -0.04,
+          0.12
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 9
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.97,
+            "wer": 0.10973627167630058,
+            "ins": 88,
+            "del": 521,
+            "sub": 606,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.51,
+            "wer": 0.10514497705750268,
+            "ins": 446,
+            "del": 60,
+            "sub": 571,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 114,
+        "recovered": 270,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 10
+        }
+      },
+      "accent_uwer": 0.12927484333034914,
+      "text_sequence_sha256": "025c8ffb58b9804d2d03f2b88fcadbbde75757de53b3b9a4118eea646a07c9f8",
+      "synthetic_voices": 440,
+      "recorded_presenters": 21
+    },
+    "real-2048": {
+      "digests": {
+        "greedy": "47db030f13281649114eb98d8f3db1fe72564543d52e613e43ffac2ed298c813",
+        "fused": "cd26c16c4b796893e45aa8cafa516794a267699631303d4b2d4a7c3f96edc997",
+        "dev": "1d9d08839ab55976814583a7b1879b4f1203b3c5f15aeaf6fe3b5fa5f8452312",
+        "accent": "029232a7205b351ac85e4ddb71ea59933b2949837a75bacab404d2200f646e56"
+      },
+      "sha256": "df5eec1f2e7321395d5794ff7bb28a282f290722f459806c0ffd1e8ab1a2f2bb",
+      "tech": [
+        "a1a491c837b19373b4be3ea505415cc2758ae467bd4377fa17a19fc0fd921d33"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 5021,
+        "technical": {
+          "train": 2048,
+          "trained": 2048,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 2048,
+          "draws": 2048,
+          "taught": 0,
+          "unused": 3952,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999990106992,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 1e-05,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.65,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 512
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.056069122614865984,
+        "split_uwer": {
+          "ami": 0.07050528789659224,
+          "common-voice": 0.06865353911655135,
+          "earnings22": 0.08839127872716558,
+          "fleurs": 0.045313881520778074,
+          "gigaspeech": 0.10270906949352179,
+          "jargon-tts": 0.09038461538461538,
+          "ls-clean": 0.009390931043734908,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.032637884734558975,
+          "voxpopuli": 0.05995957781271053
+        },
+        "delta_points": 0.06963380423552777,
+        "delta_ci95_points": [
+          -0.02,
+          0.16
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 10
+      },
+      "fused": {
+        "macro_uwer": 0.054029478299596985,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.06599254922831294,
+          "earnings22": 0.08603417796110784,
+          "fleurs": 0.041335101679929265,
+          "gigaspeech": 0.10247349823321555,
+          "jargon-tts": 0.08076923076923077,
+          "ls-clean": 0.007512744834987926,
+          "ls-other": 0.025816485225505444,
+          "spgispeech": 0.02974592026440818,
+          "voxpopuli": 0.058612171569728276
+        },
+        "delta_points": 0.03868178583483504,
+        "delta_ci95_points": [
+          -0.08,
+          0.14
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 11
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.77,
+            "wer": 0.1077492774566474,
+            "ins": 69,
+            "del": 545,
+            "sub": 579,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.04,
+            "wer": 0.10036122229815483,
+            "ins": 413,
+            "del": 69,
+            "sub": 546,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 113,
+        "recovered": 289,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 11
+        }
+      },
+      "accent_uwer": 0.12820053715308863,
+      "text_sequence_sha256": "025c8ffb58b9804d2d03f2b88fcadbbde75757de53b3b9a4118eea646a07c9f8",
+      "synthetic_voices": 0,
+      "recorded_presenters": 21
+    },
+    "real-512": {
+      "digests": {
+        "greedy": "70af08ac02725cf01507e3a0b1dc6a50979502b1052ecd77f121278fa4dee21f",
+        "fused": "932e8d9234c7a4d7a279025c721b9952a14c3d48038f9745665316c05f998637",
+        "dev": "5c5912063db4b0a4b31bbe2993934e31c0ee85a17cbf7347665c1cfbd05cbbfb",
+        "accent": "a1c9af0e38f1d459cfda6d7354a3823aed228de59e07b017d26ca3ff1d628886"
+      },
+      "sha256": "4edbf02e04356eb27380ad9f444e79144ac02e09855e743020826d53b174ad7c",
+      "tech": [
+        "3d5c2fad1964091fdfb2d74f0461f1923c405555281956d48829c61dc684626b"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 5021,
+        "technical": {
+          "train": 512,
+          "trained": 512,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 512,
+          "draws": 512,
+          "taught": 0,
+          "unused": 5488,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999908668814,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 1e-05,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.65,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 128
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.05565670832860895,
+        "split_uwer": {
+          "ami": 0.0681551116333725,
+          "common-voice": 0.07025013304949441,
+          "earnings22": 0.0886859163229228,
+          "fleurs": 0.045313881520778074,
+          "gigaspeech": 0.10294464075382803,
+          "jargon-tts": 0.08653846153846154,
+          "ls-clean": 0.008317681781593774,
+          "ls-other": 0.026127527216174184,
+          "spgispeech": 0.031605040280933694,
+          "voxpopuli": 0.059510442398383115
+        },
+        "delta_points": 0.028392375609824636,
+        "delta_ci95_points": [
+          -0.05,
+          0.11
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 5
+      },
+      "fused": {
+        "macro_uwer": 0.054074196068400956,
+        "split_uwer": {
+          "ami": 0.06933019976498238,
+          "common-voice": 0.06226716338477914,
+          "earnings22": 0.08721272834413671,
+          "fleurs": 0.04266136162687887,
+          "gigaspeech": 0.10341578327444052,
+          "jargon-tts": 0.0673076923076923,
+          "ls-clean": 0.007244432519452643,
+          "ls-other": 0.026438569206842923,
+          "spgispeech": 0.030159058045858295,
+          "voxpopuli": 0.05793846844823714
+        },
+        "delta_points": 0.04315356271523248,
+        "delta_ci95_points": [
+          -0.03,
+          0.12
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 12
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.6,
+            "wer": 0.10603323699421965,
+            "ins": 72,
+            "del": 540,
+            "sub": 562,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 9.89,
+            "wer": 0.0988968075759055,
+            "ins": 421,
+            "del": 64,
+            "sub": 528,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 114,
+        "recovered": 293,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 12
+        }
+      },
+      "accent_uwer": 0.13052820053715308,
+      "text_sequence_sha256": "0e8d479943aab072424bf77bf3905e4886f0f2a62cfe2421c31fc9f797a9ccdb",
+      "synthetic_voices": 0,
+      "recorded_presenters": 21
+    },
+    "synthetic-2048": {
+      "digests": {
+        "greedy": "8209c6e4d73501863d3e1e5ff3cd428282887757386d040b60a2d2fb8c265202",
+        "fused": "05930ecfa756020402c55028c0abb045f1485d49b52f0eba36783f18b1136504",
+        "dev": "1fd15eaac9e5db7e8cd5da57a1cb3ba2a13f6c95ef36e2eaeb179f9b04e12884",
+        "accent": "4d3197cb29878dfdaccc6a9dd3332e869dea95bb1d216dff0ddce610bc991212"
+      },
+      "sha256": "a02b065b85e8183c7f83aef284f1946a36be13c5050cffae0259819cb36d0336",
+      "tech": [
+        "4250ced13464e13ef71320b08f666a5b830e9e8bf01a316d95a053459d0a8898"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 5021,
+        "technical": {
+          "train": 2048,
+          "trained": 2048,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 2048,
+          "draws": 2048,
+          "taught": 0,
+          "unused": 3952,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999898299288,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 1e-05,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.65,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 512
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.05610296220646044,
+        "split_uwer": {
+          "ami": 0.0699177438307873,
+          "common-voice": 0.06971793507184673,
+          "earnings22": 0.08927519151443725,
+          "fleurs": 0.04509283819628647,
+          "gigaspeech": 0.10270906949352179,
+          "jargon-tts": 0.08846153846153847,
+          "ls-clean": 0.009122618728199625,
+          "ls-other": 0.027993779160186624,
+          "spgispeech": 0.03181160917165875,
+          "voxpopuli": 0.0592858746912194
+        },
+        "delta_points": 0.07301776339497301,
+        "delta_ci95_points": [
+          -0.04,
+          0.2
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 6
+      },
+      "fused": {
+        "macro_uwer": 0.054256502412571024,
+        "split_uwer": {
+          "ami": 0.0681551116333725,
+          "common-voice": 0.06492815327301757,
+          "earnings22": 0.08632881555686506,
+          "fleurs": 0.041335101679929265,
+          "gigaspeech": 0.10294464075382803,
+          "jargon-tts": 0.07307692307692308,
+          "ls-clean": 0.008317681781593774,
+          "ls-other": 0.027060653188180406,
+          "spgispeech": 0.02995248915513324,
+          "voxpopuli": 0.0592858746912194
+        },
+        "delta_points": 0.06138419713223943,
+        "delta_ci95_points": [
+          -0.03,
+          0.16
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 6
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 11.02,
+            "wer": 0.1101878612716763,
+            "ins": 83,
+            "del": 533,
+            "sub": 604,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.42,
+            "wer": 0.10416870057600312,
+            "ins": 430,
+            "del": 60,
+            "sub": 577,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 116,
+        "recovered": 276,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 11
+        }
+      },
+      "accent_uwer": 0.13178155774395703,
+      "text_sequence_sha256": "025c8ffb58b9804d2d03f2b88fcadbbde75757de53b3b9a4118eea646a07c9f8",
+      "synthetic_voices": 750,
+      "recorded_presenters": 0
+    },
+    "synthetic-512": {
+      "digests": {
+        "greedy": "b60152a04117f21ff42bfb6f8fec2496ad93ff1d88b2f2ee30f26e31c47f754f",
+        "fused": "e6c31bd82a4bb565fb736df1294862865294318457e507e79418b14ae3974d9a",
+        "dev": "af06d67b9d9f28aafe6ad2a5f0326998a076e309a3c0fcfe48c65304f36e9326",
+        "accent": "2c6d55796c07885573b669b2ca42b448423de5447864e1c5446747087692f174"
+      },
+      "sha256": "28e0e1e27efb4c616fda47a3a088e2c81eddc1a1877aaeab24feca272e6ee1d0",
+      "tech": [
+        "93ae26f2ad5a7f97366e210b0113bccfe2e4a9445d4072c87bde8c760ef84c5f"
+      ],
+      "replay": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133",
+      "rows": {
+        "held_out": 5021,
+        "technical": {
+          "train": 512,
+          "trained": 512,
+          "skipped": {}
+        },
+        "replay": {
+          "train": 6000,
+          "replayed": 512,
+          "draws": 512,
+          "taught": 0,
+          "unused": 5488,
+          "skipped": {}
+        }
+      },
+      "min_cosine": 0.9999999946799423,
+      "settings": {
+        "blocks": [
+          12,
+          15
+        ],
+        "epochs": 2,
+        "lr": 1e-05,
+        "batch": 8,
+        "replay_batch": 4,
+        "kl_weight": 0.65,
+        "seed": 20261221,
+        "max_frames": 1600,
+        "device": "cuda",
+        "steps": 128
+      },
+      "script_sha256": "e847fcb713e278efed3e296423466a7ef831759188e16e99673bc79b45ac8810",
+      "environment": {
+        "python": "3.14.7",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "threads": 6,
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+        "OMP_NUM_THREADS": "6",
+        "VECLIB_MAXIMUM_THREADS": null,
+        "torch": "2.11.0",
+        "transformers": "5.27.1",
+        "numpy": "2.5.5",
+        "gguf": "0.19.0",
+        "safetensors": "0.8.0"
+      },
+      "greedy": {
+        "macro_uwer": 0.056234721082444684,
+        "split_uwer": {
+          "ami": 0.06874265569917744,
+          "common-voice": 0.06918573709419905,
+          "earnings22": 0.0901591043017089,
+          "fleurs": 0.044650751547303275,
+          "gigaspeech": 0.103886925795053,
+          "jargon-tts": 0.09230769230769231,
+          "ls-clean": 0.009390931043734908,
+          "ls-other": 0.028926905132192846,
+          "spgispeech": 0.03098533360875852,
+          "voxpopuli": 0.06018414551987424
+        },
+        "delta_points": 0.08619365099339776,
+        "delta_ci95_points": [
+          -0.01,
+          0.2
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 5
+      },
+      "fused": {
+        "macro_uwer": 0.05457481783356583,
+        "split_uwer": {
+          "ami": 0.06698002350176263,
+          "common-voice": 0.06492815327301757,
+          "earnings22": 0.08780200353565115,
+          "fleurs": 0.04266136162687887,
+          "gigaspeech": 0.10435806831566549,
+          "jargon-tts": 0.06923076923076923,
+          "ls-clean": 0.008317681781593774,
+          "ls-other": 0.026438569206842923,
+          "spgispeech": 0.02995248915513324,
+          "voxpopuli": 0.05973501010554682
+        },
+        "delta_points": 0.09321573923171964,
+        "delta_ci95_points": [
+          0.02,
+          0.16
+        ],
+        "clusters": 895,
+        "new_multiword_deletions": 7
+      },
+      "dev_greedy": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 10.82,
+            "wer": 0.10820086705202313,
+            "ins": 76,
+            "del": 526,
+            "sub": 596,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 10.35,
+            "wer": 0.10348530703895344,
+            "ins": 434,
+            "del": 59,
+            "sub": 567,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 112,
+        "recovered": 280,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 11
+        }
+      },
+      "accent_uwer": 0.13464637421665174,
+      "text_sequence_sha256": "0e8d479943aab072424bf77bf3905e4886f0f2a62cfe2421c31fc9f797a9ccdb",
+      "synthetic_voices": 290,
+      "recorded_presenters": 0
+    }
+  },
+  "proxies": {
+    "catalog_sha256": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+    "clips": 1563,
+    "decodes": {
+      "cohere-transcribe-2-nano": "660ed9e9e300c3cc11d10b473cd9b3f71d70052b8cb76b2f0e1bf63020826e56",
+      "mixed-2048": "2b69fd21ae57a889f5065f7e79485b91bd19739eb3f4af51ddb2231629e8ee94",
+      "parakeet-tdt-0.6b-v3": "5df4cc84d56310dab56338a51f928c8ba2533d7879fea97b6e742a054e1247b9",
+      "qwen3-asr-1.7b": "0e454eb7e1ec7288ae551f2ff14899f9041d7303e01539ab8ea990a2d646341a",
+      "real-2048": "bb43c72ee0e25d1f4ee71d2bfa0bfb2f21d869f2b3ac77053707db834ba0007b",
+      "real-512": "dbf2178a47bd24398c9466fdc06c8e011ff2ef2864f7774b2a2b4ef50f47d81e",
+      "stock": "e48e3251577e95e82eb3bb64ffb71c62412300a3db556b7abddbce3e8df0b3e8",
+      "synthetic-2048": "a2d2dffd80ca1b5c26799d7fdaf6e77b62ef1a311944f7eca2162b715bad4a13",
+      "synthetic-512": "5601dcef940ddbc1be9703c7cd72e1b7abe9806d560f2deb24b6bf111837059b"
+    },
+    "eligibility_sha256": "cfe261fa5c841ba4bc049250d874d92a01c2a564605a335593cbba5bd5d0e63b",
+    "manifest_sha256": "54f8f9e78acbd511919ffa55555b881483fc195fa8c4f6ec29af44fd96df45fd",
+    "ordinary_sha256": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+    "pairs": {
+      "cohere-transcribe-2-nano/parakeet-tdt-0.6b-v3": {
+        "edits": 1904,
+        "same": 800,
+        "words": 28271
+      },
+      "qwen3-asr-1.7b/cohere-transcribe-2-nano": {
+        "edits": 1460,
+        "same": 777,
+        "words": 28055
+      },
+      "qwen3-asr-1.7b/parakeet-tdt-0.6b-v3": {
+        "edits": 2314,
+        "same": 633,
+        "words": 28055
+      },
+      "stock/cohere-transcribe-2-nano": {
+        "edits": 1674,
+        "same": 715,
+        "words": 27466
+      },
+      "stock/parakeet-tdt-0.6b-v3": {
+        "edits": 2475,
+        "same": 609,
+        "words": 27466
+      },
+      "stock/qwen3-asr-1.7b": {
+        "edits": 1946,
+        "same": 640,
+        "words": 27466
+      },
+      "vtt/cohere-transcribe-2-nano": {
+        "edits": 3643,
+        "same": 365,
+        "words": 28002
+      },
+      "vtt/parakeet-tdt-0.6b-v3": {
+        "edits": 4180,
+        "same": 332,
+        "words": 28002
+      },
+      "vtt/qwen3-asr-1.7b": {
+        "edits": 3630,
+        "same": 358,
+        "words": 28002
+      },
+      "vtt/stock": {
+        "edits": 3448,
+        "same": 380,
+        "words": 28002
+      }
+    },
+    "programme_speakers": 9,
+    "proxies": {
+      "mixed-2048": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 35,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 43,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 48,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 35,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 49,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 41,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 63,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 31,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 375,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 229,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 178,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 208,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 211,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 316,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 187,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 114,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 152,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 120,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1715,
+            "words": 28055
+          }
+        }
+      },
+      "real-2048": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 33,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 37,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 40,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 38,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 47,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 31,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 42,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 58,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 33,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 359,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 224,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 171,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 205,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 215,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 320,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 188,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 123,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 141,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 117,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1704,
+            "words": 28055
+          }
+        }
+      },
+      "real-512": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 35,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 47,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 44,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 34,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 49,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 37,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 63,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 35,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 374,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 226,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 177,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 213,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 216,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 319,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 196,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 124,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 165,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 123,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1759,
+            "words": 28055
+          }
+        }
+      },
+      "stock": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 38,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 59,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 68,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 40,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 63,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 40,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 41,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 81,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 40,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 470,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 240,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 210,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 243,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 231,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 347,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 217,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 132,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 200,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 126,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1946,
+            "words": 28055
+          }
+        }
+      },
+      "synthetic-2048": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 33,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 50,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 56,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 38,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 58,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 30,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 38,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 66,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 34,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 403,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 224,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 182,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 223,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 214,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 324,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 198,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 117,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 176,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 127,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1785,
+            "words": 28055
+          }
+        }
+      },
+      "synthetic-512": {
+        "agreement": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 63,
+              "edits": 37,
+              "words": 1069
+            },
+            "fosdem-2025-4397": {
+              "clips": 96,
+              "edits": 53,
+              "words": 1367
+            },
+            "fosdem-2025-4677": {
+              "clips": 90,
+              "edits": 56,
+              "words": 1358
+            },
+            "fosdem-2025-4717": {
+              "clips": 75,
+              "edits": 36,
+              "words": 1115
+            },
+            "fosdem-2025-4773": {
+              "clips": 107,
+              "edits": 55,
+              "words": 1749
+            },
+            "fosdem-2025-4886": {
+              "clips": 59,
+              "edits": 34,
+              "words": 1465
+            },
+            "fosdem-2025-5242": {
+              "clips": 151,
+              "edits": 42,
+              "words": 2924
+            },
+            "fosdem-2025-5301": {
+              "clips": 96,
+              "edits": 69,
+              "words": 1805
+            },
+            "fosdem-2025-6355": {
+              "clips": 63,
+              "edits": 33,
+              "words": 1164
+            }
+          },
+          "total": {
+            "clips": 800,
+            "edits": 415,
+            "words": 14016
+          }
+        },
+        "qwen": {
+          "by_talk": {
+            "fosdem-2025-4231": {
+              "clips": 156,
+              "edits": 232,
+              "words": 2818
+            },
+            "fosdem-2025-4397": {
+              "clips": 165,
+              "edits": 189,
+              "words": 2415
+            },
+            "fosdem-2025-4677": {
+              "clips": 169,
+              "edits": 224,
+              "words": 2707
+            },
+            "fosdem-2025-4717": {
+              "clips": 187,
+              "edits": 212,
+              "words": 2946
+            },
+            "fosdem-2025-4773": {
+              "clips": 252,
+              "edits": 328,
+              "words": 4270
+            },
+            "fosdem-2025-4886": {
+              "clips": 138,
+              "edits": 197,
+              "words": 3443
+            },
+            "fosdem-2025-5242": {
+              "clips": 197,
+              "edits": 125,
+              "words": 3866
+            },
+            "fosdem-2025-5301": {
+              "clips": 167,
+              "edits": 181,
+              "words": 3163
+            },
+            "fosdem-2025-6355": {
+              "clips": 132,
+              "edits": 127,
+              "words": 2427
+            }
+          },
+          "total": {
+            "clips": 1563,
+            "edits": 1815,
+            "words": 28055
+          }
+        }
+      }
+    },
+    "readings": {
+      "cohere-transcribe-2-nano": {
+        "catalog_tokens": 890,
+        "catalog_types": 208,
+        "clips_with_catalog_token": 630,
+        "empty": 0,
+        "words": 28271
+      },
+      "parakeet-tdt-0.6b-v3": {
+        "catalog_tokens": 847,
+        "catalog_types": 201,
+        "clips_with_catalog_token": 609,
+        "empty": 21,
+        "words": 27819
+      },
+      "qwen3-asr-1.7b": {
+        "catalog_tokens": 886,
+        "catalog_types": 213,
+        "clips_with_catalog_token": 624,
+        "empty": 0,
+        "words": 28055
+      },
+      "stock": {
+        "catalog_tokens": 843,
+        "catalog_types": 195,
+        "clips_with_catalog_token": 609,
+        "empty": 0,
+        "words": 27466
+      },
+      "vtt": {
+        "catalog_tokens": 807,
+        "catalog_types": 167,
+        "clips_with_catalog_token": 592,
+        "empty": 0,
+        "words": 28002
+      }
+    },
+    "scope": "Machine disagreement only. The first reading supplies the denominator; blank or failed is empty.",
+    "seconds": 10573.8
+  },
+  "paired_real_pass": false,
+  "manifest_sha256": {
+    "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "accents": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d"
+  },
+  "scope": "Open machine proxy comparison only. Of the original ten development talks, nine remained after caption review. Subsequent agreement comparisons use eligible rows exclusively. Bootstrap: 10,000 paired draws of nine programme talks, seed 20261221, percentile 95% interval, student minus comparator. Compare raw general speech against stock on CUDA. Hazards versus incumbent native text. A successful feasibility decision also requires no new deletions.",
+  "decision": "Do not expand the paired recipe. Real recordings lowered disagreement against both machine references at both sizes, including against the same texts read by synthetic voices. The Qwen-relative margins against synthesized speech of 3.09% and 4.54% are below 5%. All five arms introduce new general multiword deletions. The positive direction warrants replication, not advancement. The mixed arm is descriptive only.",
+  "general_baseline": {
+    "greedy_cuda_macro_points": 5.537278457251071,
+    "fused_cuda_macro_points": 5.364266044124863,
+    "native_macro_points": 5.553774429245823
+  },
+  "controls": "Same target order and optimizer settings per size, but real recordings are longer. Batches are bucketed by duration; equal schedules do not imply identical batches. Use eligible FOSDEM sessions only. Qwen was not used for training targets. Cohere and Parakeet supplied weak training labels on other sessions."
+}
