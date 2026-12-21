@@ -3842,3 +3842,23 @@ errors and 393 of 440 values. The original 16-sequence search gave
 348 errors and the same values. General macro U-WER ranged from
 5.3522% to 5.3587%. All four searches introduced six or seven deletion
 spans against [native stock](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: when to join single words — 2026-12-21
+
+**Joining words before the encoder helped the digit detector, but not
+the complete recognizer.** The [sequence study](../benchmarks/results/20261221-agentbench-w11-word-streams.json)
+used identical recordings, crops and training schedules in three
+conditions. Each group contained words recorded by one speaker.
+Only the training features were joined. No new audio was synthesized.
+
+| Three seeds | Complete virtual strings / 291 | Complete real numbers from detector / 69 | Complete real numbers from recognizer / 69 |
+| --- | ---: | ---: | ---: |
+| Separate words | 148–165 | 10–17 | 61 |
+| Join after two encoder layers | 185–195 | 12–18 | 61 |
+| Join before the encoder | 245–256 | 35–39 | 61 |
+
+The early grouping recovered 19 to 25 more real numbers than separate
+words. It also emitted digits on 63 to 64 of the 69 letter readings.
+Even with the reference, choosing one eligible change could recover
+only 62 numbers. No arm improved the developer or general result.
+The [recognizer](asr.md#model-contract-and-vendor-rules) is unchanged.

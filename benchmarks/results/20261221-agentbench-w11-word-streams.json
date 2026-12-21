@@ -1,0 +1,1882 @@
+{
+  "protocol": "W11 virtual contexts. No recognition target reaches search. Frozen candidate sets: full W11 dev\nand general plus new same-search lists on the independent telephone and spelling study. Preserve the\nsame sequence of nondigit words and operators and require one changed run already containing four\ndigits in at least one path. Score full digit sequences with each trained readout. No head can introduce\nnew words or digits. A phone number must match all digits; spellings are the simultaneous negative check.\nReport any improvement in virtual and naturally continuous standalone digit recovery separately, even\nwhen posterior evidence cannot propagate into the candidate pool. No blind confirmation or timing claim.\n",
+  "script": "b3d85063fdad856063bba4716a370fc281ed0a1baa1e0f80aadb9e3e6db653a4",
+  "inputs": {
+    "protocol": "W11 virtual contexts to unedited speech. Fixed primary early grouping; identical readout and acoustic\ncomparison across three seeds. Report standalone CTC event sequences (not proposed text), complete raw\npaired readings under the unchanged developer branch, and availability of competing values. Compare typed\nsequence support instead of nearest-frame bonuses. Retain the original acoustic prefix unless an existing\nalternative has the same non-digit words, changes at most two digits and has a run with at least four digits\non one side. Score the exact CTC probability of ALL recognized digits (literal or spoken) with the shared\nhead. Add .2 times the resulting complete log odds clipped to +/-20 to the original fused acoustic margin.\nDigit event code never uses an evaluation reference, intended number length, user context or task field.\nFor each arm require three more exact phone numbers per seed with no spelling loss, no developer regression\nand no new paired hazards or general regression. An improvement on isolated or virtual groups alone does not\njustify another evaluation. Report direct transfer even if the acoustic list cannot meet these thresholds.\nThe check on natural numbers is descriptive: the same 69 anonymous response groups were used in earlier\nexperiments. Neither the general confirmation pool nor the technical cohorts enter selection or evaluation.\n",
+    "script": "95bc3f98137e3e789565d5c6296c4f2c2bbd91a64d13343b3b6c2b74017233b7",
+    "fits": "0955ed8c0a176733654c0a4bfc26a6daf1f11e23f3386bbd4c43dae44de8b3bd",
+    "arms": [
+      [
+        20261221,
+        "single"
+      ],
+      [
+        20261221,
+        "late"
+      ],
+      [
+        20261221,
+        "early"
+      ],
+      [
+        20261222,
+        "single"
+      ],
+      [
+        20261222,
+        "late"
+      ],
+      [
+        20261222,
+        "early"
+      ],
+      [
+        20261223,
+        "single"
+      ],
+      [
+        20261223,
+        "late"
+      ],
+      [
+        20261223,
+        "early"
+      ]
+    ],
+    "files": {
+      "continuous": {
+        "rows": 138,
+        "source": "755132a43b4930cb0d7089e0c9c71760fb6d2e859b6718eab9822e38fe9600f2",
+        "lattices": "4a3682605641e8307d1d9815141c582aa61950d27c61409a91f09c95f75a4cf2"
+      },
+      "dev": {
+        "rows": 91,
+        "source": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "lattices": "84bff7991951253118aed56a5104c7c0c23a56a9f0985e58595d2a494f1adfea"
+      },
+      "general": {
+        "rows": 1880,
+        "source": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "lattices": "7fa9a30f6252c80f6b139894c125d509bfd3ef0d0475b54880a0f7e8233b522a"
+      }
+    }
+  },
+  "training": {
+    "protocol": "W11 training exposure intervention. Match the 21,760 fit and 2720 check recordings exactly. In every\ncondition use the same crop in stacked acoustic features per word, the same source group order, input\nframes, training label sequence, optimizer steps and CTC target alphabet, including empty targets for\nnegative words. In single, reset CTC and acoustic context for every word. In late, serialize outputs of\nblock 1 and train the digit head on the whole group. In early (primary), serialize the cropped 20 ms\nfrontend feature rows before input projection and use the exact same transcriber. Use no new waveform,\nevaluation value or random synthesis. All sequences are virtual groups from one unmodified source session.\nReal continuous speech may be different. Crop to whole 80 ms units with power >=1 percent of that take's\npeak plus one unit either side where possible and a minimum of four. AdamW .001 peak, norm clip three,\n8 percent warmup, decay .01, six epochs, shuffled packs containing <=96 original recordings. Compare 3 seeds.\nKeep the acoustic encoder frozen and train just the same adjacent-frame digit detector. Require gains on\nspeaker-separated virtual strings and on authentic continuous speech; no selection on check recordings.\n",
+    "script": "c94162d4a179ae777b068704bbc54cc0caa072697b45897e98a26f4dfa7662ee",
+    "head": "aed30fef829e35b3a10d847493000dcf2cb0185a1f543a5eef663af356fd6024",
+    "plan": {
+      "protocol": "W11 virtual contexts. Partition and source waveforms are the frozen Speech Commands training selection.\nKeep every recording once in each condition. Construct feature sequences only, no new audio. Same speaker\nand role, 12 source recordings at most per group. Shuffle labels by a deterministic hash independent of\nASR. Put other words before and after the digits as negative context. Never import an identifier from a\nbenchmark. On the Mac only, veto an ordering that yields a matching longer digit string from the open dev\nvalues or real telephone checks, matches a previous longer virtual number in the opposite role, or violates\nthe language training word-run guard. Isolated words and shorter strings repeat by design. Only the index\nof the selected original speech recordings goes to the compute host. Never inspect a sealed transcript.\n",
+      "script": "a2d2890677ff621f9b947e1b6a2bb239c8e95e388350361a5d1d1067b57e2134",
+      "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+      "groups": "96c42de5942b373a423b60b430a2f6f80a5ac2edf5b055f63204a15af247512d",
+      "counts": {
+        "fit": {
+          "groups": 2603,
+          "words": 21760,
+          "digits": 15360,
+          "contiguous": 2338,
+          "repeat": 695,
+          "with_filler": 2477
+        },
+        "check": {
+          "groups": 431,
+          "words": 2720,
+          "digits": 1920,
+          "contiguous": 291,
+          "repeat": 0,
+          "with_filler": 361
+        }
+      },
+      "discarded_orderings": {
+        "digit_overlap": 9
+      },
+      "exclusions": "8e81189dadf76b37bfe7404e5b6377791dd96b8e2a8b72c73c78843b69f6fc42"
+    },
+    "examples": {
+      "fit": {
+        "groups": 2603,
+        "words": 21760,
+        "digits": 15360,
+        "frames": 167050,
+        "long": 2338
+      },
+      "check": {
+        "groups": 431,
+        "words": 2720,
+        "digits": 1920,
+        "frames": 21179,
+        "long": 291
+      }
+    },
+    "torch": "2.11.0+cu130",
+    "fits": {
+      "20261221": {
+        "single": {
+          "epochs": [
+            {
+              "step": 236,
+              "loss": 0.9214600506950827
+            },
+            {
+              "step": 473,
+              "loss": 0.15483159457936008
+            },
+            {
+              "step": 710,
+              "loss": 0.09082632625804228
+            },
+            {
+              "step": 947,
+              "loss": 0.051518945132984835
+            },
+            {
+              "step": 1184,
+              "loss": 0.032070852728451
+            },
+            {
+              "step": 1422,
+              "loss": 0.023592494515811697
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 14.744444847106934,
+              "cuda": 14.744443893432617,
+              "cosine": 0.9999999999999338
+            },
+            {
+              "cpu": 12.105460166931152,
+              "cuda": 12.105461120605469,
+              "cosine": 0.9999999999999407
+            },
+            {
+              "cpu": 12.43056583404541,
+              "cuda": 12.43056583404541,
+              "cosine": 0.9999999999999325
+            }
+          ],
+          "schedule": "638db0907e3c08e3714f75bd150a480314bad16b8444de4e0173a7d647e08930",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 26,
+              "exact": 774,
+              "emitted": 26
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 97,
+              "exact": 1823,
+              "emitted": 1843
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 60,
+              "exact": 98,
+              "emitted": 244
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 226,
+              "exact": 152,
+              "emitted": 1406
+            }
+          },
+          "sha256": "7be8933fb2a1407f1b615fd77dc99af0f826e2bc6be83b2581aad01196185c68",
+          "bytes": 1579372
+        },
+        "late": {
+          "epochs": [
+            {
+              "step": 236,
+              "loss": 0.7639126945944393
+            },
+            {
+              "step": 473,
+              "loss": 0.13130489798153147
+            },
+            {
+              "step": 710,
+              "loss": 0.07720018835628734
+            },
+            {
+              "step": 947,
+              "loss": 0.04896864049574908
+            },
+            {
+              "step": 1184,
+              "loss": 0.030172031065996956
+            },
+            {
+              "step": 1422,
+              "loss": 0.02044665673199822
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 13.467225074768066,
+              "cuda": 13.467225074768066,
+              "cosine": 0.9999999999788005
+            },
+            {
+              "cpu": 10.871939659118652,
+              "cuda": 10.871940612792969,
+              "cosine": 0.9999999999981732
+            },
+            {
+              "cpu": 11.144381523132324,
+              "cuda": 11.144381523132324,
+              "cosine": 0.9999999999975808
+            }
+          ],
+          "schedule": "638db0907e3c08e3714f75bd150a480314bad16b8444de4e0173a7d647e08930",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 17,
+              "exact": 783,
+              "emitted": 17
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 89,
+              "exact": 1831,
+              "emitted": 1845
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 55,
+              "exact": 104,
+              "emitted": 249
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 166,
+              "exact": 195,
+              "emitted": 1470
+            }
+          },
+          "sha256": "a46dccde2ee1b692136c25f8d5e6dfa81413dcbb5f1396128590b1d10ac5bdff",
+          "bytes": 1579372
+        },
+        "early": {
+          "epochs": [
+            {
+              "step": 236,
+              "loss": 0.8191111845128677
+            },
+            {
+              "step": 473,
+              "loss": 0.12043035170611213
+            },
+            {
+              "step": 710,
+              "loss": 0.06716747844920438
+            },
+            {
+              "step": 947,
+              "loss": 0.041902713214649875
+            },
+            {
+              "step": 1184,
+              "loss": 0.024902910344740924
+            },
+            {
+              "step": 1422,
+              "loss": 0.017093333076028262
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 14.824207305908203,
+              "cuda": 14.82420539855957,
+              "cosine": 0.9999999999956406
+            },
+            {
+              "cpu": 12.21761703491211,
+              "cuda": 12.21761703491211,
+              "cosine": 0.9999999999952625
+            },
+            {
+              "cpu": 12.675254821777344,
+              "cuda": 12.67525577545166,
+              "cosine": 0.9999999999972028
+            }
+          ],
+          "schedule": "638db0907e3c08e3714f75bd150a480314bad16b8444de4e0173a7d647e08930",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 5,
+              "exact": 795,
+              "emitted": 5
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 316,
+              "exact": 1604,
+              "emitted": 1618
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 41,
+              "exact": 110,
+              "emitted": 281
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 59,
+              "exact": 256,
+              "emitted": 1591
+            }
+          },
+          "sha256": "418a144294d70d8eceb392f2acf87595fe0638f883365c0e76caf7c74f36b6ad",
+          "bytes": 1579372
+        }
+      },
+      "20261222": {
+        "single": {
+          "epochs": [
+            {
+              "step": 237,
+              "loss": 0.933396193560432
+            },
+            {
+              "step": 474,
+              "loss": 0.14334524940041934
+            },
+            {
+              "step": 711,
+              "loss": 0.08689880932078642
+            },
+            {
+              "step": 948,
+              "loss": 0.04998018040376551
+            },
+            {
+              "step": 1185,
+              "loss": 0.03168188263388241
+            },
+            {
+              "step": 1423,
+              "loss": 0.02283932040719425
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 13.383544921875,
+              "cuda": 13.383544921875,
+              "cosine": 0.999999999999932
+            },
+            {
+              "cpu": 15.701751708984375,
+              "cuda": 15.701753616333008,
+              "cosine": 0.9999999999999216
+            },
+            {
+              "cpu": 14.01727294921875,
+              "cuda": 14.01727294921875,
+              "cosine": 0.9999999999999256
+            }
+          ],
+          "schedule": "56cef46ecfbdfc934a9dad500391ec31f1b2eea087ffa46fd9babde6eee67e06",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 36,
+              "exact": 764,
+              "emitted": 36
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 80,
+              "exact": 1840,
+              "emitted": 1861
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 55,
+              "exact": 103,
+              "emitted": 251
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 223,
+              "exact": 148,
+              "emitted": 1407
+            }
+          },
+          "sha256": "f951b0a2a5d7ce0855dd573b51fb87b03f4210c516cbb4b2c8931ca6ed6bd176",
+          "bytes": 1579372
+        },
+        "late": {
+          "epochs": [
+            {
+              "step": 237,
+              "loss": 0.8475786994485294
+            },
+            {
+              "step": 474,
+              "loss": 0.12762024823357077
+            },
+            {
+              "step": 711,
+              "loss": 0.07911028581507065
+            },
+            {
+              "step": 948,
+              "loss": 0.046871179692885456
+            },
+            {
+              "step": 1185,
+              "loss": 0.0303069787866929
+            },
+            {
+              "step": 1423,
+              "loss": 0.021342134475708006
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 11.865241050720215,
+              "cuda": 11.865242004394531,
+              "cosine": 0.9999999999929505
+            },
+            {
+              "cpu": 13.755967140197754,
+              "cuda": 13.755967140197754,
+              "cosine": 0.9999999999823003
+            },
+            {
+              "cpu": 12.475317001342773,
+              "cuda": 12.47531795501709,
+              "cosine": 0.9999999999970541
+            }
+          ],
+          "schedule": "56cef46ecfbdfc934a9dad500391ec31f1b2eea087ffa46fd9babde6eee67e06",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 20,
+              "exact": 780,
+              "emitted": 20
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 94,
+              "exact": 1826,
+              "emitted": 1845
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 54,
+              "exact": 101,
+              "emitted": 249
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 172,
+              "exact": 185,
+              "emitted": 1459
+            }
+          },
+          "sha256": "c5cd32aa4e410e22714d55359d8644b0dc388ee646e0e0d738168a3e876a27a0",
+          "bytes": 1579372
+        },
+        "early": {
+          "epochs": [
+            {
+              "step": 237,
+              "loss": 0.8721468757180607
+            },
+            {
+              "step": 474,
+              "loss": 0.11988941641414867
+            },
+            {
+              "step": 711,
+              "loss": 0.07230160657097312
+            },
+            {
+              "step": 948,
+              "loss": 0.043344637926887065
+            },
+            {
+              "step": 1185,
+              "loss": 0.02839988540200626
+            },
+            {
+              "step": 1423,
+              "loss": 0.01912962969611673
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 11.812874794006348,
+              "cuda": 11.812873840332031,
+              "cosine": 0.9999999999877728
+            },
+            {
+              "cpu": 13.77084732055664,
+              "cuda": 13.770849227905273,
+              "cosine": 0.9999999999437452
+            },
+            {
+              "cpu": 12.871899604797363,
+              "cuda": 12.871899604797363,
+              "cosine": 0.9999999999825131
+            }
+          ],
+          "schedule": "56cef46ecfbdfc934a9dad500391ec31f1b2eea087ffa46fd9babde6eee67e06",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 2,
+              "exact": 798,
+              "emitted": 2
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 311,
+              "exact": 1609,
+              "emitted": 1620
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 36,
+              "exact": 112,
+              "emitted": 273
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 71,
+              "exact": 245,
+              "emitted": 1600
+            }
+          },
+          "sha256": "4e56edea8e656fe3fa72e727dea30b68a4b7b9a2b45876ba23883336075161c3",
+          "bytes": 1579372
+        }
+      },
+      "20261223": {
+        "single": {
+          "epochs": [
+            {
+              "step": 237,
+              "loss": 1.0274556777056525
+            },
+            {
+              "step": 474,
+              "loss": 0.13971113317153033
+            },
+            {
+              "step": 711,
+              "loss": 0.08293841866885915
+            },
+            {
+              "step": 949,
+              "loss": 0.049842150071088005
+            },
+            {
+              "step": 1185,
+              "loss": 0.030952969719381895
+            },
+            {
+              "step": 1422,
+              "loss": 0.022345657909617705
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 18.42182159423828,
+              "cuda": 18.42182159423828,
+              "cosine": 0.9999999999999102
+            },
+            {
+              "cpu": 15.752266883850098,
+              "cuda": 15.752265930175781,
+              "cosine": 0.9999999999999185
+            },
+            {
+              "cpu": 17.214330673217773,
+              "cuda": 17.214330673217773,
+              "cosine": 0.9999999999999267
+            }
+          ],
+          "schedule": "7492f5a24b93faf80fed114bdae05960bd315bc82d58c861adb2f8881523b497",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 31,
+              "exact": 769,
+              "emitted": 31
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 102,
+              "exact": 1818,
+              "emitted": 1844
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 56,
+              "exact": 101,
+              "emitted": 250
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 214,
+              "exact": 165,
+              "emitted": 1425
+            }
+          },
+          "sha256": "4cc49872190c738e099eb5e011fa4aba304cf35189db9e59ff71e1be60829e6e",
+          "bytes": 1579372
+        },
+        "late": {
+          "epochs": [
+            {
+              "step": 237,
+              "loss": 1.0323620066923254
+            },
+            {
+              "step": 474,
+              "loss": 0.13133446188534006
+            },
+            {
+              "step": 711,
+              "loss": 0.07914013582117417
+            },
+            {
+              "step": 949,
+              "loss": 0.0513461617862477
+            },
+            {
+              "step": 1185,
+              "loss": 0.03244695943944594
+            },
+            {
+              "step": 1422,
+              "loss": 0.022499770276686724
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 15.782112121582031,
+              "cuda": 15.782112121582031,
+              "cosine": 0.9999999999615736
+            },
+            {
+              "cpu": 13.243365287780762,
+              "cuda": 13.243365287780762,
+              "cosine": 0.9999999999780108
+            },
+            {
+              "cpu": 14.394110679626465,
+              "cuda": 14.394110679626465,
+              "cosine": 0.9999999999626276
+            }
+          ],
+          "schedule": "7492f5a24b93faf80fed114bdae05960bd315bc82d58c861adb2f8881523b497",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 21,
+              "exact": 779,
+              "emitted": 21
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 113,
+              "exact": 1807,
+              "emitted": 1825
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 53,
+              "exact": 103,
+              "emitted": 254
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 179,
+              "exact": 185,
+              "emitted": 1462
+            }
+          },
+          "sha256": "37cb7d3a90bd2e938e3cbd48a150bd2772a36c7815b4b41de1c3b892db16bc4e",
+          "bytes": 1579372
+        },
+        "early": {
+          "epochs": [
+            {
+              "step": 237,
+              "loss": 1.3492562686695773
+            },
+            {
+              "step": 474,
+              "loss": 0.11195443097282859
+            },
+            {
+              "step": 711,
+              "loss": 0.0694131851196289
+            },
+            {
+              "step": 949,
+              "loss": 0.04451396605547737
+            },
+            {
+              "step": 1185,
+              "loss": 0.029637533075669232
+            },
+            {
+              "step": 1422,
+              "loss": 0.02200484275817871
+            }
+          ],
+          "gradient": [
+            {
+              "cpu": 15.764323234558105,
+              "cuda": 15.764323234558105,
+              "cosine": 0.9999999999752474
+            },
+            {
+              "cpu": 13.444028854370117,
+              "cuda": 13.4440279006958,
+              "cosine": 0.9999999999929572
+            },
+            {
+              "cpu": 14.927215576171875,
+              "cuda": 14.927216529846191,
+              "cosine": 0.9999999999722616
+            }
+          ],
+          "schedule": "7492f5a24b93faf80fed114bdae05960bd315bc82d58c861adb2f8881523b497",
+          "held": {
+            "isolated_other": {
+              "clips": 800,
+              "digits": 0,
+              "errors": 3,
+              "exact": 797,
+              "emitted": 3
+            },
+            "isolated_digits": {
+              "clips": 1920,
+              "digits": 1920,
+              "errors": 291,
+              "exact": 1629,
+              "emitted": 1636
+            },
+            "short": {
+              "clips": 140,
+              "digits": 297,
+              "errors": 37,
+              "exact": 112,
+              "emitted": 280
+            },
+            "four_plus": {
+              "clips": 291,
+              "digits": 1623,
+              "errors": 65,
+              "exact": 246,
+              "emitted": 1594
+            }
+          },
+          "sha256": "300bec663ce5e46bc1db87a733b3e5964234af4f440e4023edfaec5d3f35ad89",
+          "bytes": 1579372
+        }
+      }
+    }
+  },
+  "files": {
+    "continuous": {
+      "counts": {
+        "rows": 138,
+        "alternatives": 1083,
+        "eligible_rows": 11,
+        "eligible": 42,
+        "digit_sequences": 45
+      },
+      "input": "ffd1deb88430081f001cfd0dbd86a3b511c3d992938ba09987261442499a71d8",
+      "output": "75bc24af35a09da7eb175fb3f3fa5f5db086412b1bd2510d228308f05970398d"
+    },
+    "dev": {
+      "counts": {
+        "rows": 91,
+        "alternatives": 5889,
+        "eligible_rows": 33,
+        "eligible": 80,
+        "digit_sequences": 104
+      },
+      "input": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "output": "788a687e78b3e4d02c18d59cab641bce495f9a67bd061957a42bff7750761fd9"
+    },
+    "general": {
+      "counts": {
+        "rows": 1880,
+        "alternatives": 15917,
+        "eligible_rows": 8,
+        "eligible": 23,
+        "digit_sequences": 28
+      },
+      "input": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+      "output": "09e88b3270d84a3c4d09d06462ec662969ba5a338353c4f1dbbd77c5e3cb9eae"
+    }
+  },
+  "continuous": {
+    "arms": [
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    ],
+    "direct": [
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 220,
+        "exact": 10,
+        "spelling_activations": 51,
+        "spelling_digits": 126
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 166,
+        "exact": 16,
+        "spelling_activations": 62,
+        "spelling_digits": 205
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 68,
+        "exact": 35,
+        "spelling_activations": 63,
+        "spelling_digits": 332
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 176,
+        "exact": 17,
+        "spelling_activations": 57,
+        "spelling_digits": 183
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 157,
+        "exact": 12,
+        "spelling_activations": 61,
+        "spelling_digits": 195
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 73,
+        "exact": 36,
+        "spelling_activations": 63,
+        "spelling_digits": 320
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 166,
+        "exact": 15,
+        "spelling_activations": 62,
+        "spelling_digits": 234
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 157,
+        "exact": 18,
+        "spelling_activations": 57,
+        "spelling_digits": 247
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 65,
+        "exact": 39,
+        "spelling_activations": 64,
+        "spelling_digits": 356
+      }
+    ],
+    "oracle_single_change": {
+      "digits": 62,
+      "spelling": 49
+    },
+    "paired_early_minus_single": [
+      [
+        [
+          17.0,
+          33.0
+        ],
+        [
+          -185.0,
+          -116.97500000000036
+        ]
+      ],
+      [
+        [
+          10.0,
+          28.0
+        ],
+        [
+          -135.0,
+          -70.0
+        ]
+      ],
+      [
+        [
+          16.0,
+          32.0
+        ],
+        [
+          -130.0,
+          -74.0
+        ]
+      ]
+    ]
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": [
+          "parent"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "single"
+        ],
+        "errors": 350,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "late"
+        ],
+        "errors": 350,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "early"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "single"
+        ],
+        "errors": 349,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "late"
+        ],
+        "errors": 350,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "early"
+        ],
+        "errors": 349,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "single"
+        ],
+        "errors": 349,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "late"
+        ],
+        "errors": 349,
+        "recovered": 392,
+        "fold_deltas": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "early"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          -1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    }
+  },
+  "general": [
+    {
+      "rule": [
+        "parent"
+      ],
+      "macro": 5.35466401251238,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "single"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "late"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "early"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "single"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "late"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "early"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "single"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "late"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "early"
+      ],
+      "macro": 5.3571592092586435,
+      "corpus": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.721272834413671,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 6.923076923076923,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.788680024788267,
+        "voxpopuli": 5.8612171569728275
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 1,
+      "new_hazards_vs_beam_rows": 0
+    }
+  ],
+  "passing_arms": [],
+  "scope": "Same recorded training words paired into virtual streams without creating any waveform, changing an individual audio file or combining speakers. Each arm saw all 21,760 fit examples once per epoch. Three pairs of training schedules and contexts were compared on the same within-training checks and separate real continuous speech, not on independent trials. No technical cohort selection, benchmark adaptation, sealed opening or promotion.",
+  "caveat": "A virtual group joins independently spoken words, not continuous speech. 695 fit groups but no virtual check group contained an adjacent equal digit pair. The readout alone is not a recognizer: at least one false digit appeared on 63–64 of 69 genuine letter readings after early grouping. The complete recognizer was never given its output as a rewrite. The general speech baseline below is native Q8 with routes (all 1,880 texts matched the raw16 control), unlike the earlier isolated word study using float logits.",
+  "decision": "The same-speaker groups before the two lower blocks improved standalone recognition by 25, 19 and 24 real digit strings vs the cropped single-word baseline. All three 95% resampled change intervals exclude zero. The unchanged full recognizer was still better. Even with hindsight, changing one eligible region reached at most 62 of 69. No scoring arm exceeded 61, the developer baseline of 393, or the general beam. Reject the scoring method; retain the measured advantage of joining speaker-consistent feature groups early."
+}
