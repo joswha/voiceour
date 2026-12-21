@@ -6891,3 +6891,26 @@ excluded two comparisons before any weights were downloaded.**
   The exact file overlap is unknown. Its smaller listed GGUF
   and required audio projection total 1,749,178,560 bytes,
   above the 1 GB limit.
+
+## AgentBench W11: two additional speech recognizers — 2026-12-21
+
+**Both extra readings increased general word errors.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-additional-readers.json)
+ran [Parakeet TDT v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/tree/541d1f99c6b0c3cd0b11a95167540bb8edefd82b)
+and [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9)
+separately on all 1,880 open recordings. Each additional reading
+could prevent a change under the same omission checks.
+
+| Readings | Natural word edits | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Earlier eight | 1,565 | 5.0019% | 0 |
+| Add Parakeet | 1,578 | 5.0433% | 1 |
+| Add Whisper | 1,582 | 5.0645% | 0 |
+| Both added, rank only the earlier choices | 1,585 | 5.0816% | 0 |
+| Both added, also propose changes | 1,588 | 5.0886% | 0 |
+
+With ten readings, the expanded search helped 13 natural
+recordings and hurt 27. The paired 95% interval against the
+earlier eight was +0.03 to +0.15 percentage points.
+All three cluster selections kept the earlier method. Neither
+method qualified to teach a smaller recognizer.
