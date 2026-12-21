@@ -1,0 +1,1708 @@
+{
+  "scope": "Open acoustic comparison on existing synthesis and developer recordings only, no teacher-generated transcription or known hints. Original Facebook Wav2Vec2 Base 960h (Apache 2.0) is independent of the Granite model family, not evidence of independence of training corpora. The five readouts share a frozen encoder. Only the two compared training sizes are nested. The comparison already exceeds 1 GB with one additional readout: the switched recognizer with routes and spelling is 929,041,049 bytes, the waveform model file 377,607,901. No deployable or qualification result.",
+  "release": {
+    "method": "Original Facebook Wav2Vec2 Base pretrained and fine-tuned on LibriSpeech 960 h. Keep the unmodified\nApache 2.0 weights on Ubuntu for an independent 50 Hz character diagnostic. Not an independent evaluation\nof LibriSpeech. No training corpus, custom code, pickle weights, example audio, credentials or application\nartifacts. Check the original release and all seven selected files, not a third-party conversion.\n",
+    "script": "c75b7e5f61fff01b2e3eeed0203f4560478e8a2d2eb1f8c12560836769fc671a",
+    "fetch": "7d6f705bc4f01b584c9c519091e04133614db51f89b969846de0e6890a067a57",
+    "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "source": "https://huggingface.co/facebook/wav2vec2-base-960h/tree/22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "notice": "e7a1926dc9d2ef186d0b85cd885ea66a8caa7b97d101d437449eea763afd68ce",
+    "files": {
+      "README.md": {
+        "size": 4431,
+        "sha256": "fc52a0adfa64e446800f9944c6cf9b90da3127aba548860ea5714516ec8c18c7"
+      },
+      "config.json": {
+        "size": 1596,
+        "sha256": "d3ec255c063d9f95057b553b19c20135b259875834a4fe9deb218a6be25b4cf3"
+      },
+      "preprocessor_config.json": {
+        "size": 159,
+        "sha256": "b225d617c025463b9e157e06afea8b90dc7078fc70b013c533328423e0486b4a"
+      },
+      "special_tokens_map.json": {
+        "size": 85,
+        "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+      },
+      "tokenizer_config.json": {
+        "size": 163,
+        "sha256": "dc790594f5bc351a4311c6624f40acd95850d4aaf2a5cb3c656c9b610720b608"
+      },
+      "vocab.json": {
+        "size": 291,
+        "sha256": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64"
+      },
+      "model.safetensors": {
+        "size": 377607901,
+        "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a"
+      }
+    },
+    "bytes": 377614626
+  },
+  "protocol": {
+    "protocol": "W11 independent representation screen. Does the sixth frozen layer of Wav2Vec2 Base 960h retain\nspoken distinctions its own readout discards? Publisher model plus current recognizer, a teacher only.\nNo external audio, prompts, examples, personal data, labels from evaluation for training or vocabulary,\nheld technical cohorts, blind use, qualification draw, deployment or new application behavior. No general\nqualification from this. Authoritative training and derived data stay in the Ubuntu W11 area.\n\nUse the previously guarded focus synthesis only. Hash voice-split-v1:<voice> first byte mod 5 == 0\nfor 882 checks; use the other 2849 in event-prior:<id> SHA256 order, also its first quarter (712).\nVerify disjoint voices, audio, scripts and alignment with existing no-reference menus and base decodes.\n91 unpadded developer signals, no evaluation scripts. Verify all PCM and 16 kHz. Single-recording public\nnormalizer, no mask, float32 frozen evaluation (SDPA), 400 samples then stride 320. Save float16 layer\n6 and layer 12 features for both trained arms, original float32 log probabilities unchanged separately.\nVerify actual hidden states at layer outputs, final reprojection, parameter count and normalization.\nNo dropout, no update to publisher or Granite. A shared type of CTC readout: learned layer norm, mask\npadding to zero, concatenate previous, current, next 768-wide frames, affine to 256, SiLU, affine to\n32, full log softmax. Train six epochs, loss summed over complete utterances divided by target length\nsum, AdamW .001 linear rise 8% then linear decay, .01 decay, norm clip three. Same Torch initialization\nseed 20261221 for each fit. At each size use full.by_length with max 12 recordings and 12000 frames,\nrandom.Random(seed) shuffle batches in place each epoch. First three updates per fit: extra 64 padding\non CPU vs CUDA, gradient cosine >=.9999, absolute loss gap <=.001*max(1,loss CPU). No checkpoint\nselection. Freeze all four fits before any check scoring. Repeat only credible success with 20261222\nand 20261223, never select the seed. Compare different training sizes without claiming replication.\n\nUse ASCII words with internal apostrophes, folding curly apostrophes. Separate digit runs, say digits\nfor leading zeros or >4 digits, otherwise cardinal. Separate all-capital 2-4 letter initialisms unless\nvoices.written_large. Uppercase the result and join by |. Check every target. No field grammar, hints,\nreference-aligned windows or word list learned from the check sets. Require all training targets feasible;\nif any candidate lacks frames then leave that entire recording unchanged in all adjusted arms and count it.\nCompare full utterances by exact log-sums over every CTC alignment normalized across all 32 labels.\nRequire exhaustive small cases, including empty, repeated and impossible labels, plus independent double\nPyTorch CTC within 1e-6 at the first, middle and last distinct target every 41st synthetic and 7th dev\nrecording (zero-indexed) on EVERY readout. Check these before any recognition ranking. For each disjoint\nregion, prefer its original at score zero, else original Granite alternative margin plus .025 times the\nlog probability difference vs unchanged transcript. Ties in menu order, splice once in input order. No\nlength bonus, weight tuning, repeated passes or upper bound used for selection. Control for the few\npositive original margins by reporting margin-only too. Score separately: unchanged, margin-only,\npublisher, 6-quarter, 12-quarter, 6-full (primary), 12-full. For analysis only count the missed values\ncovered by a single alternative and whether the corresponding complete target has higher acoustic mass\nthan the original, by length; no reference-based choice. Evaluate only after writing every decision.\n\nRequire 1250 word edits, 462 misses, 462 intact of 882, 1537 values, 32091 reference words in original\nsynthetic decisions; 348 edits, 393 of 440 values in developer decisions. For the primary require >=5%\nfewer synthetic misses and non-increased edit+3*miss cost at BOTH sizes. Require >=399 developer values,\n<=348 word edits, no loss in intact recordings, >=2 net-positive folds none losing, BOTH fixed 6-full\nand held (other two folds minimize total edits+3*misses, priority in order above). Use earlier 26-speaker\nsplit and 10000 paired speaker or voice resamples. No further fitting on failure. No sealed evaluations.\n",
+    "inputs": {
+      "release": "2b752cf0b7af3570483b955fd81bb589e28d6812a18eeab55ecf32ea0561a0db",
+      "focus": "67849ba52f9fa5cad221a0f91d13c42df07333db224fa2417fee6ee39bb8dac1",
+      "roles": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+      "synthetic": "b643148f1d691f5c02a5a7d204e6406ebac6266966b96c6fe84facfc3f80dab8",
+      "dev": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "dev_audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+      "dev_score": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "previous": "49bbe6860f361087d4ee912bb6775273da10e03b8d1abe55901a9b51b8b0e084",
+      "synthetic_base": "934fb8f7551ed82fa8f85c63008adf85f0f50d40bc8ce6e4adca19d6a2ff7771",
+      "dev_base": "58814002b15a9e65dc67e0f6bdc527e36024347dae584d5711496a8b6471a50b",
+      "vocabulary": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64",
+      "inventory": "f389839a650868bb44dbb100c2571c2c8d09e0179001e53327537675c8651ee8",
+      "audit": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b"
+    },
+    "methods": {
+      "letters_plan.py": "baaa1ca66d87820f1cebfd76d4687957a97c37e1c7799f80a20776d6983f2168",
+      "letters_source.py": "c75b7e5f61fff01b2e3eeed0203f4560478e8a2d2eb1f8c12560836769fc671a",
+      "ipa_infer.py": "54808bdca1ab83e8b537a80eebae728d26cbdcd528130f5a2a1e57ad1f78322a",
+      "gap_proof.py": "4de2e46bb867b7eb4c602bcf814ec67b37d60204b94b9efe66a3743e2ac6b2e4",
+      "gap_paths.cpp": "8a55b8ab5dfb437bc1f67d199914f17b91446988d7b007ccec6859fa16a6ae8b",
+      "event_prior.py": "daad558fb18ec52519a13fbfe502d161ad5e24caf34492572b6c4c167b909203",
+      "alternatives.py": "21b0b22730f3dc7ecba3ddc4c6299db760606107608dd7ed6f7c3e99345fd1a7",
+      "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "regional_score.py": "edd03ee15f9dc33b9286db643e1737c885e3816d9443a4e9f7f17eab235ca545"
+    },
+    "dependencies": {
+      "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+      "full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+      "train.py": "54cacf3935c18beab8046fc32039c037126e6632c4136006f5c47b72c94c70e8",
+      "voices.py": "e915da1f913f9b6a05e6c3b98d00374265050f2c626e68f2d29bd67c9be57b29",
+      "entities.py": "6b92a46bf79dfcff3ffe1b2e09eb9f19a24dc63bc0da4ceee888914ef2351868",
+      "words": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+      "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e"
+    },
+    "arms": [
+      "original",
+      "margin",
+      "publisher",
+      "6-quarter",
+      "12-quarter",
+      "6-full",
+      "12-full"
+    ],
+    "seeds": [
+      20261221,
+      20261222,
+      20261223
+    ],
+    "primary": "6-full",
+    "weight": 0.025,
+    "quarter": "e40af2664c8361bcd7e9e87aaa7c0709ab5deee66e84578d1ac91ec085e19220",
+    "voices": [
+      547,
+      149
+    ],
+    "unique_scripts": 3731,
+    "sets": {
+      "fit": {
+        "counts": {
+          "rows": 2849,
+          "candidates": 2849,
+          "units": 662652,
+          "distinct": 2849,
+          "identical_to_original": 0
+        },
+        "symbols": {
+          "4": 121108,
+          "5": 69461,
+          "6": 51788,
+          "7": 39967,
+          "8": 41620,
+          "9": 35541,
+          "10": 30751,
+          "11": 30902,
+          "12": 42691,
+          "13": 35214,
+          "14": 26444,
+          "15": 24646,
+          "16": 15008,
+          "17": 9941,
+          "18": 8077,
+          "19": 15938,
+          "20": 10148,
+          "21": 9362,
+          "22": 7040,
+          "23": 12286,
+          "24": 5686,
+          "25": 7257,
+          "26": 4631,
+          "27": 750,
+          "28": 3979,
+          "29": 466,
+          "30": 893,
+          "31": 1057
+        },
+        "different_words": 5268,
+        "order": "c4dfe87d1ad48e7695b256f6350a9dc12053ee753ccc5a289152e4133a5f5f02",
+        "file": "83676db3ee24ad86fff8ed8da3df8b4f489f47323795be65aaa48b42b78e8c9e"
+      },
+      "synthetic": {
+        "counts": {
+          "regions": 3029,
+          "positive_margins": 54,
+          "rows": 882,
+          "candidates": 15152,
+          "units": 3543461,
+          "distinct": 12909,
+          "identical_to_original": 1405
+        },
+        "symbols": {
+          "4": 664040,
+          "5": 363065,
+          "6": 279925,
+          "7": 214310,
+          "8": 229051,
+          "9": 185897,
+          "10": 161105,
+          "11": 166287,
+          "12": 228739,
+          "13": 182251,
+          "14": 141233,
+          "15": 133233,
+          "16": 74953,
+          "17": 51498,
+          "18": 45442,
+          "19": 82665,
+          "20": 55256,
+          "21": 49946,
+          "22": 36887,
+          "23": 67115,
+          "24": 29708,
+          "25": 38122,
+          "26": 23642,
+          "27": 3183,
+          "28": 21794,
+          "29": 2670,
+          "30": 4360,
+          "31": 7084
+        },
+        "different_words": 7381,
+        "order": "90bd3db1d2e8ac463f3942b383cc1d66c87106f3a04229989e6ff2211e61a0c9",
+        "file": "0f4724dfe2feb21a4cd62cae310654eaa5d43be880ce549a936810ceee6e5c26"
+      },
+      "dev": {
+        "counts": {
+          "regions": 1773,
+          "positive_margins": 6,
+          "rows": 91,
+          "candidates": 5980,
+          "units": 4670134,
+          "distinct": 3938,
+          "identical_to_original": 1562
+        },
+        "symbols": {
+          "4": 882717,
+          "5": 529145,
+          "6": 377919,
+          "7": 283366,
+          "8": 284482,
+          "9": 265983,
+          "10": 243300,
+          "11": 198614,
+          "12": 254263,
+          "13": 230905,
+          "14": 163476,
+          "15": 151568,
+          "16": 99608,
+          "17": 67278,
+          "18": 55920,
+          "19": 125669,
+          "20": 80805,
+          "21": 62333,
+          "22": 43165,
+          "23": 87428,
+          "24": 43546,
+          "25": 54107,
+          "26": 36246,
+          "27": 9095,
+          "28": 19158,
+          "29": 2772,
+          "30": 5289,
+          "31": 11977
+        },
+        "different_words": 3106,
+        "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+        "file": "f3793157a1c9061eeefd2636cd0a43aa3e87a5c8af9b565718f3a9deb7f6e30b"
+      }
+    },
+    "tests": 4
+  },
+  "features": {
+    "method": "Frozen diagnostic: verify every original weight and raw signal; compute one normalized recording at a\ntime without an attention mask, padding, chunking or alignment labels. Save disjoint role files in manifest\norder. F16 contiguous [time,768] matrices per layer, separate normalized F32 publisher log outputs for\nchecks, exact time offsets from decoded PCM. Hooks record both layers and a separate run verifies the\nreported layer indexing, original projection, normalization and convolution clock. No ranking or evaluation.\n",
+    "plan": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+    "script": "96eec39cdbeac9c8a3b6669e282d34c83e3dce9928900dfeeafd1aa34cbef6ef",
+    "weights": {
+      "size": 377607901,
+      "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a"
+    },
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "attention": "sdpa",
+    "parameters": 94395552,
+    "equal_tensors": 212,
+    "loader_problems": {},
+    "proof": {
+      "counts": {
+        "paths": 21844,
+        "trials": 1471,
+        "direct": 21
+      },
+      "max_error": 3.9968028886505635e-15
+    },
+    "binary": "cb7c03fc93b5e5b3bb70161eab5e9a54f4c705a2d5ed0f969b0a8e3874d3b2f8",
+    "device": "NVIDIA GeForce RTX 2070 SUPER",
+    "mask_verification": {
+      "previous": "2e604efba8c6f1394df15e90cb5d0a3238df1177f25e84f114da155a6d8b271d",
+      "stopped_log": "480fbac4931d9f6aa5c827934bf31eca12c2675b70cbd88427c8a2151151c9db",
+      "stopped_missing_key": "wav2vec2.masked_spec_embed",
+      "publisher_time_probability": 0.05,
+      "inference_time_probability": 0.0,
+      "identical_test_logits": 3168
+    },
+    "sets": {
+      "fit": {
+        "role": "fit",
+        "order": "c4dfe87d1ad48e7695b256f6350a9dc12053ee753ccc5a289152e4133a5f5f02",
+        "plan": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+        "engine": "96eec39cdbeac9c8a3b6669e282d34c83e3dce9928900dfeeafd1aa34cbef6ef",
+        "counts": {
+          "rows": 2849,
+          "samples": 874258688,
+          "ticks": 2729925,
+          "candidates": 2849,
+          "infeasible": 0,
+          "retained": 0
+        },
+        "files": {
+          "layer6": {
+            "bytes": 4193164800,
+            "sha256": "32a521c7a7c8b7b7b4ef4e03455e092d1c650f16d6936cadd099f4ece6833132"
+          },
+          "layer12": {
+            "bytes": 4193164800,
+            "sha256": "8c2653a5270cb47c9c282f3445b7ea6da42b728e5b5515d665d7457fe969b148"
+          }
+        },
+        "checks": [
+          {
+            "index": 0,
+            "samples": 216373,
+            "frames": 675,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 992,
+            "samples": 65759,
+            "frames": 205,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 1192,
+            "samples": 831534,
+            "frames": 2598,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 1424,
+            "samples": 319393,
+            "frames": 997,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          }
+        ],
+        "normalization_max": 0.0,
+        "seconds": 160.33666373003507,
+        "index": "3b33b67c32474084043b2a56a19bf9b04c9d3834f345e6b836bb2200ca37ab1b"
+      },
+      "synthetic": {
+        "role": "synthetic",
+        "order": "90bd3db1d2e8ac463f3942b383cc1d66c87106f3a04229989e6ff2211e61a0c9",
+        "plan": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+        "engine": "96eec39cdbeac9c8a3b6669e282d34c83e3dce9928900dfeeafd1aa34cbef6ef",
+        "counts": {
+          "rows": 882,
+          "samples": 280805340,
+          "ticks": 876843,
+          "candidates": 15152,
+          "infeasible": 0,
+          "retained": 0
+        },
+        "files": {
+          "layer6": {
+            "bytes": 1346830848,
+            "sha256": "075a1616c914f88f6093c22a89cf50e3372e43c882a3b7686ae3a165b091d374"
+          },
+          "layer12": {
+            "bytes": 1346830848,
+            "sha256": "1ad2dc128ff4f6c531ecd0f17d5be498025a466802f76a26f94a9400d0acf79f"
+          },
+          "publisher": {
+            "bytes": 112235904,
+            "sha256": "7208afb9d1acfb716ec1b2fe2564184ad52319850ea5b398a2dc0dfdaa52824e"
+          }
+        },
+        "checks": [
+          {
+            "index": 0,
+            "samples": 405640,
+            "frames": 1267,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 361,
+            "samples": 686012,
+            "frames": 2143,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 441,
+            "samples": 410562,
+            "frames": 1282,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 549,
+            "samples": 88422,
+            "frames": 276,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          }
+        ],
+        "normalization_max": 2.7834748017596667e-07,
+        "seconds": 52.30963110300945,
+        "index": "3b3072e40f1b6c2e2a07eee9056bacee0a83b575886d41feb7a22974774dddf8"
+      },
+      "dev": {
+        "role": "dev",
+        "order": "b4a4675dd566a3e77d745457c260af38c04457b28ea613bfefad2a9eb95809ae",
+        "plan": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+        "engine": "96eec39cdbeac9c8a3b6669e282d34c83e3dce9928900dfeeafd1aa34cbef6ef",
+        "counts": {
+          "rows": 91,
+          "samples": 95354960,
+          "ticks": 297900,
+          "candidates": 5980,
+          "infeasible": 0,
+          "retained": 0
+        },
+        "files": {
+          "layer6": {
+            "bytes": 457574400,
+            "sha256": "2949cfe89f8888c69e7af4c6bea4329ec193d66214a9c436da5db04e5a9290ab"
+          },
+          "layer12": {
+            "bytes": 457574400,
+            "sha256": "a9c0f3ebee04eb1613da8097c1f2d79cac6c53437a424d735e2e7c33993fc6c1"
+          },
+          "publisher": {
+            "bytes": 38131200,
+            "sha256": "85ef3c3ccdd02c39c2311f35b94acdb1844cf97d716b09733faf95cc69d366e8"
+          }
+        },
+        "checks": [
+          {
+            "index": 0,
+            "samples": 840000,
+            "frames": 2624,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 45,
+            "samples": 1053640,
+            "frames": 3292,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 59,
+            "samples": 630720,
+            "frames": 1970,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          },
+          {
+            "index": 89,
+            "samples": 1690560,
+            "frames": 5282,
+            "waveform": 0.0,
+            "layers": 0.0,
+            "projection": 0.0
+          }
+        ],
+        "normalization_max": 2.802559315728814e-07,
+        "seconds": 22.85210109304171,
+        "index": "6188d9c79eda676bf7b47ef8b416b753032e5e8f75022d7197aeb503d3345531"
+      }
+    },
+    "peak_gpu_bytes": 1812770304
+  },
+  "training": {
+    "method": "Frozen two-depth two-size fit. No optimizer access to either check file, no validation-directed step,\nno learning on the publisher readout. Verify the matched inputs, initial parameters, gradients, schedules,\ndecoded frame counts and feature streams. Finish and persist ALL fits before reloading the saved heads for\nprediction. Verify each normalized matrix against an unpadded implementation with explicit convolution.\n",
+    "script": "5ad16e83b89e9f89055171eac03c0961f9fc866d69c4dba1de48b340d1688618",
+    "plan": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+    "features": "bd91c5f833d72bd86587a217ca5051364f9e1d6ac18c812d5b0768f9ba5c820f",
+    "fits": {
+      "6-quarter": {
+        "seed": 20261221,
+        "initial": "52a23facffcb9b2dd04ba4bf2d88f8aed6a683e364caf95ef1aafc5ae1c56ee2",
+        "clips": 712,
+        "steps": 408,
+        "batches": 68,
+        "frames": 670212,
+        "parameters": 599840,
+        "sha256": "4e4c5b1ffca49d6eafd2bc6863e6e3caa6db607e7f634362f00ce9a158bc7e26",
+        "bytes": 2399824,
+        "final": "cbdebe6972baf7d14b378d160356805db0e5c552edcbf3e033e418a82b3bec60",
+        "epochs": [
+          {
+            "nll": 4.117607009095611,
+            "units": 165363,
+            "max_gradient": 24.540353775024414,
+            "step": 68
+          },
+          {
+            "nll": 1.2813927462505073,
+            "units": 165363,
+            "max_gradient": 1.4508030414581299,
+            "step": 136
+          },
+          {
+            "nll": 0.9951188621074589,
+            "units": 165363,
+            "max_gradient": 1.1098819971084595,
+            "step": 204
+          },
+          {
+            "nll": 0.8844373229507118,
+            "units": 165363,
+            "max_gradient": 1.1347017288208008,
+            "step": 272
+          },
+          {
+            "nll": 0.8260539234395342,
+            "units": 165363,
+            "max_gradient": 1.3428314924240112,
+            "step": 340
+          },
+          {
+            "nll": 0.7926021065071922,
+            "units": 165363,
+            "max_gradient": 1.0309760570526123,
+            "step": 408
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 13.672414779663086,
+            "cuda": 13.672414779663086,
+            "cosine": 0.9999999944082556,
+            "extra": 64,
+            "clips": 7,
+            "ticks": 11590
+          },
+          {
+            "cpu": 12.903444290161133,
+            "cuda": 12.903444290161133,
+            "cosine": 0.9999999986731721,
+            "extra": 64,
+            "clips": 10,
+            "ticks": 11905
+          },
+          {
+            "cpu": 12.653300285339355,
+            "cuda": 12.653300285339355,
+            "cosine": 0.9999999980900736,
+            "extra": 64,
+            "clips": 8,
+            "ticks": 11165
+          }
+        ],
+        "schedule": "935ad6a0d5a98faa99b772b0bdad2135bd386e087abc7ac193068d2022ff1ea7",
+        "seconds": 7.377719387994148
+      },
+      "6-full": {
+        "seed": 20261221,
+        "initial": "52a23facffcb9b2dd04ba4bf2d88f8aed6a683e364caf95ef1aafc5ae1c56ee2",
+        "clips": 2849,
+        "steps": 1644,
+        "batches": 274,
+        "frames": 2729925,
+        "parameters": 599840,
+        "sha256": "4ea8bed95d6ff6f8a9a94cf3afc0ce31937497bc18411152afef27bd2a682677",
+        "bytes": 2399824,
+        "final": "2237d707973878f5f15b71aa0198a606a7559073092311e85ecc0eccfda739cf",
+        "epochs": [
+          {
+            "nll": 2.304460588608067,
+            "units": 662652,
+            "max_gradient": 21.724618911743164,
+            "step": 274
+          },
+          {
+            "nll": 0.787949802408993,
+            "units": 662652,
+            "max_gradient": 1.1327861547470093,
+            "step": 548
+          },
+          {
+            "nll": 0.6784549211008009,
+            "units": 662652,
+            "max_gradient": 1.271976351737976,
+            "step": 822
+          },
+          {
+            "nll": 0.6158080242562657,
+            "units": 662652,
+            "max_gradient": 1.1721926927566528,
+            "step": 1096
+          },
+          {
+            "nll": 0.5713013716936671,
+            "units": 662652,
+            "max_gradient": 0.9576097130775452,
+            "step": 1370
+          },
+          {
+            "nll": 0.540817164345604,
+            "units": 662652,
+            "max_gradient": 0.9644956588745117,
+            "step": 1644
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 17.041744232177734,
+            "cuda": 17.041744232177734,
+            "cosine": 0.9999999907517991,
+            "extra": 64,
+            "clips": 6,
+            "ticks": 10709
+          },
+          {
+            "cpu": 10.444458961486816,
+            "cuda": 10.444459915161133,
+            "cosine": 0.9999999985938097,
+            "extra": 64,
+            "clips": 12,
+            "ticks": 11161
+          },
+          {
+            "cpu": 14.52697467803955,
+            "cuda": 14.52697467803955,
+            "cosine": 0.9999999984404395,
+            "extra": 64,
+            "clips": 9,
+            "ticks": 11865
+          }
+        ],
+        "schedule": "2984cd080609ddf602c084c2b6b8d4457a324ba813711b1237d5b02a10162fdd",
+        "seconds": 24.924479891953524
+      },
+      "12-quarter": {
+        "seed": 20261221,
+        "initial": "52a23facffcb9b2dd04ba4bf2d88f8aed6a683e364caf95ef1aafc5ae1c56ee2",
+        "clips": 712,
+        "steps": 408,
+        "batches": 68,
+        "frames": 670212,
+        "parameters": 599840,
+        "sha256": "83459beae255e6792927dc95d458d4bdf7b6b14fc67f68c03ef48a4776eed620",
+        "bytes": 2399824,
+        "final": "b28cd6a2fa88ee6ffe4ed9bd4ee40ae1938cd9bfc5259e075c427b246daaa2ef",
+        "epochs": [
+          {
+            "nll": 2.677203012073396,
+            "units": 165363,
+            "max_gradient": 39.98829650878906,
+            "step": 68
+          },
+          {
+            "nll": 0.7199140024931812,
+            "units": 165363,
+            "max_gradient": 3.1457273960113525,
+            "step": 136
+          },
+          {
+            "nll": 0.6671553936704728,
+            "units": 165363,
+            "max_gradient": 2.412404775619507,
+            "step": 204
+          },
+          {
+            "nll": 0.6413506362468379,
+            "units": 165363,
+            "max_gradient": 2.1046812534332275,
+            "step": 272
+          },
+          {
+            "nll": 0.6273889849606556,
+            "units": 165363,
+            "max_gradient": 1.8784315586090088,
+            "step": 340
+          },
+          {
+            "nll": 0.6170762673914362,
+            "units": 165363,
+            "max_gradient": 1.915615200996399,
+            "step": 408
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 13.55178165435791,
+            "cuda": 13.55178165435791,
+            "cosine": 0.9999999940156327,
+            "extra": 64,
+            "clips": 7,
+            "ticks": 11590
+          },
+          {
+            "cpu": 12.617528915405273,
+            "cuda": 12.617528915405273,
+            "cosine": 0.9999999995036862,
+            "extra": 64,
+            "clips": 10,
+            "ticks": 11905
+          },
+          {
+            "cpu": 12.011160850524902,
+            "cuda": 12.011159896850586,
+            "cosine": 0.9999999997781474,
+            "extra": 64,
+            "clips": 8,
+            "ticks": 11165
+          }
+        ],
+        "schedule": "935ad6a0d5a98faa99b772b0bdad2135bd386e087abc7ac193068d2022ff1ea7",
+        "seconds": 7.61871265002992
+      },
+      "12-full": {
+        "seed": 20261221,
+        "initial": "52a23facffcb9b2dd04ba4bf2d88f8aed6a683e364caf95ef1aafc5ae1c56ee2",
+        "clips": 2849,
+        "steps": 1644,
+        "batches": 274,
+        "frames": 2729925,
+        "parameters": 599840,
+        "sha256": "d7351c36e82b56dd9c2468a690fe91b68773d69a89bc99ab2f9608719308fdff",
+        "bytes": 2399824,
+        "final": "fecdb10a58475cf138144168a584c267754f90aba6bf4ebe6bd6b75ab5946319",
+        "epochs": [
+          {
+            "nll": 1.4582071124274698,
+            "units": 662652,
+            "max_gradient": 46.6147346496582,
+            "step": 274
+          },
+          {
+            "nll": 0.601021028157836,
+            "units": 662652,
+            "max_gradient": 2.1266493797302246,
+            "step": 548
+          },
+          {
+            "nll": 0.571355357647824,
+            "units": 662652,
+            "max_gradient": 2.6218018531799316,
+            "step": 822
+          },
+          {
+            "nll": 0.5509909681956637,
+            "units": 662652,
+            "max_gradient": 2.030153751373291,
+            "step": 1096
+          },
+          {
+            "nll": 0.5359955537936132,
+            "units": 662652,
+            "max_gradient": 2.105217933654785,
+            "step": 1370
+          },
+          {
+            "nll": 0.5243299076791806,
+            "units": 662652,
+            "max_gradient": 1.6044634580612183,
+            "step": 1644
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 16.886503219604492,
+            "cuda": 16.886503219604492,
+            "cosine": 0.9999999918004407,
+            "extra": 64,
+            "clips": 6,
+            "ticks": 10709
+          },
+          {
+            "cpu": 10.320162773132324,
+            "cuda": 10.32016372680664,
+            "cosine": 0.9999999993713735,
+            "extra": 64,
+            "clips": 12,
+            "ticks": 11161
+          },
+          {
+            "cpu": 14.288129806518555,
+            "cuda": 14.288131713867188,
+            "cosine": 0.9999999996329462,
+            "extra": 64,
+            "clips": 9,
+            "ticks": 11865
+          }
+        ],
+        "schedule": "2984cd080609ddf602c084c2b6b8d4457a324ba813711b1237d5b02a10162fdd",
+        "seconds": 25.19633809797233
+      }
+    },
+    "torch": "2.11.0+cu130",
+    "peak_bytes": 320888320
+  },
+  "predictions": {
+    "fit": "6917321316c0e3e0d001b8b7ac85e014a86711fb30625465c825dc2a313897c1",
+    "sets": {
+      "synthetic": {
+        "6-quarter": {
+          "sha256": "716da5adf4245ae7dcc55149783197f69512c19ac30514d6cd15abc5e0678df8",
+          "bytes": 112235904,
+          "rows": 882,
+          "frames": 876843,
+          "normalization_max": 2.818785286295977e-07,
+          "explicit_convolution": {
+            "549": 1.3114260802638e-05,
+            "0": 1.6647707563599567e-05,
+            "441": 1.3606740541405316e-05,
+            "361": 1.596853917718022e-05
+          },
+          "seconds": 1.013697701971978
+        },
+        "6-full": {
+          "sha256": "36ac2c8dbd4f740ad3460459cf361d9ee62d0257eabd0caf1ad030d9a5944df2",
+          "bytes": 112235904,
+          "rows": 882,
+          "frames": 876843,
+          "normalization_max": 2.676842140170166e-07,
+          "explicit_convolution": {
+            "549": 1.878079324058035e-05,
+            "0": 1.8411232886705875e-05,
+            "441": 2.4953888491552334e-05,
+            "361": 2.505512326678172e-05
+          },
+          "seconds": 0.9513461099704728
+        },
+        "12-quarter": {
+          "sha256": "d52cfd6574f0b6fb5e0de4e0263f09775b949ed59a7b611d7d01c7ecb73e9c78",
+          "bytes": 112235904,
+          "rows": 882,
+          "frames": 876843,
+          "normalization_max": 2.7985609629688213e-07,
+          "explicit_convolution": {
+            "549": 1.4519934026679948e-05,
+            "0": 1.2667212750727685e-05,
+            "441": 1.376343569958749e-05,
+            "361": 1.539333336708637e-05
+          },
+          "seconds": 0.8988356480258517
+        },
+        "12-full": {
+          "sha256": "d173d2fc09730c036cfebd777257d44519972decbf6bff423c000802ca5ecbd4",
+          "bytes": 112235904,
+          "rows": 882,
+          "frames": 876843,
+          "normalization_max": 2.830607387371842e-07,
+          "explicit_convolution": {
+            "549": 1.2860152086346943e-05,
+            "0": 1.7350759598855348e-05,
+            "441": 1.3027295825196461e-05,
+            "361": 1.789868478141443e-05
+          },
+          "seconds": 0.895031307998579
+        }
+      },
+      "dev": {
+        "6-quarter": {
+          "sha256": "5f2cc8821b99ab48b8983de49a7666f66707092b1f7fbc15adfc9231d81b4eca",
+          "bytes": 38131200,
+          "rows": 91,
+          "frames": 297900,
+          "normalization_max": 2.678772362818549e-07,
+          "explicit_convolution": {
+            "59": 1.734293196520298e-05,
+            "0": 6.873274262630957e-06,
+            "45": 1.6424156331851236e-05,
+            "89": 8.422718885015001e-06
+          },
+          "seconds": 0.4509931869688444
+        },
+        "6-full": {
+          "sha256": "55d2305aa053c9d8005bb59eb359e887023bad289a1c36357c7c04b52946683f",
+          "bytes": 38131200,
+          "rows": 91,
+          "frames": 297900,
+          "normalization_max": 2.8562022102995854e-07,
+          "explicit_convolution": {
+            "59": 2.42040261468901e-05,
+            "0": 1.0080930902489627e-05,
+            "45": 2.5201668055530035e-05,
+            "89": 8.552479393131307e-06
+          },
+          "seconds": 0.46185989800142124
+        },
+        "12-quarter": {
+          "sha256": "0ecc82a99c2abbe4b915284af88643ab4d288e3883e49a987be8f0e4434f6393",
+          "bytes": 38131200,
+          "rows": 91,
+          "frames": 297900,
+          "normalization_max": 2.731303102576632e-07,
+          "explicit_convolution": {
+            "59": 1.6445039566548303e-05,
+            "0": 7.569496002446385e-06,
+            "45": 1.5379252669589505e-05,
+            "89": 9.21400783227e-06
+          },
+          "seconds": 0.4597502119722776
+        },
+        "12-full": {
+          "sha256": "69b7a1fd373094e120aa4e47f2f4378cdf5116e1d37834881242e3af07f22e5d",
+          "bytes": 38131200,
+          "rows": 91,
+          "frames": 297900,
+          "normalization_max": 2.7031195104498806e-07,
+          "explicit_convolution": {
+            "59": 1.9435695957525922e-05,
+            "0": 8.371189267109003e-06,
+            "45": 1.908656434679301e-05,
+            "89": 1.0723883232088838e-05
+          },
+          "seconds": 0.4621215339866467
+        }
+      }
+    },
+    "peak_bytes": 320888320
+  },
+  "likelihoods": {
+    "method": "Score all original and edited complete targets against all five emissions. Sum all alignments, not\nViterbi, using the existing shared-prefix/shared-suffix chart with gap weight zero. Preserve full softmax\nnormalization before projecting to relevant symbols. Verification uses short exhaustive raw paths and\nindependent PyTorch CTC on unprojected columns at the preregistered indices plus every unreachable case.\nNo beam weights, margins, reference labels or speaker metadata. Store signed log probabilities and explicit\ninfeasibility statuses before any decisions are formed. CPU only.\n",
+    "script": "95d36b000f2acde01f1587694212342ab73ae30ec07c58d3186450897bed768a",
+    "plan": "3b8638949c418e7a44ddfd0bf1942d296eb57d90ff8e7b41b2edffa8794ca72a",
+    "predictions": "d6cb3a1574cccf370ecce42b88d8efa41adea47bf004c0692c3e9d5466a84f52",
+    "proof": {
+      "counts": {
+        "paths": 21844,
+        "trials": 1471,
+        "direct": 21
+      },
+      "max_error": 3.9968028886505635e-15
+    },
+    "reader_order": [
+      "publisher",
+      "6-quarter",
+      "12-quarter",
+      "6-full",
+      "12-full"
+    ],
+    "workers": 6,
+    "sample_count_review": {
+      "script": "d2a0c979fe186fc923aa159697473d0024e1358b759f04b077ab3e2baffa0ad6",
+      "log": "44041e81182632c2d73c27fb3438289fe7eed7199d690859f02cec5d43c4e557",
+      "prior_synthetic": "323c5896ba8b7bc5f091d1e1fb3598c63d2ea6b63a924fcf8a94e26a8b87daac",
+      "change": "Include decoded samples in the aggregate identity check. Require identical original likelihoods, not just identical selections."
+    },
+    "sets": {
+      "synthetic": {
+        "sha256": "323c5896ba8b7bc5f091d1e1fb3598c63d2ea6b63a924fcf8a94e26a8b87daac",
+        "counts": {
+          "rows": 882,
+          "samples": 280805340,
+          "ticks": 876843,
+          "candidates": 15152,
+          "infeasible": 0,
+          "retained": 0
+        },
+        "checks": {
+          "publisher": {
+            "direct": 53,
+            "max_error": 6.856737400084967e-12,
+            "normalization_max": 2.7834751889873404e-07,
+            "cells": 399346484,
+            "unique": 12909
+          },
+          "6-quarter": {
+            "direct": 53,
+            "max_error": 5.9117155615240335e-12,
+            "normalization_max": 2.818785683716562e-07,
+            "cells": 399346484,
+            "unique": 12909
+          },
+          "12-quarter": {
+            "direct": 53,
+            "max_error": 3.957723038183758e-12,
+            "normalization_max": 2.7985613548532735e-07,
+            "cells": 399346484,
+            "unique": 12909
+          },
+          "6-full": {
+            "direct": 53,
+            "max_error": 7.51754214434186e-12,
+            "normalization_max": 2.6768424996302435e-07,
+            "cells": 399346484,
+            "unique": 12909
+          },
+          "12-full": {
+            "direct": 53,
+            "max_error": 4.035882739117369e-12,
+            "normalization_max": 2.8306077875458074e-07,
+            "cells": 399346484,
+            "unique": 12909
+          }
+        },
+        "inputs": "279d0e48d396a047081fb94c180bbd20383a2ddea0b39cf251116d5724dd6c38",
+        "seconds": 28.943014963995665
+      },
+      "dev": {
+        "sha256": "e41e4b5d4e39cf265847877d877383faa3203d934dc45240a4178a8a0b588488",
+        "counts": {
+          "rows": 91,
+          "samples": 95354960,
+          "ticks": 297900,
+          "candidates": 5980,
+          "infeasible": 0,
+          "retained": 0
+        },
+        "checks": {
+          "publisher": {
+            "direct": 39,
+            "max_error": 4.143885234952904e-11,
+            "normalization_max": 2.8025597082710686e-07,
+            "cells": 490221913,
+            "unique": 3938
+          },
+          "6-quarter": {
+            "direct": 39,
+            "max_error": 1.3301360013429075e-11,
+            "normalization_max": 2.6787727231332293e-07,
+            "cells": 490221913,
+            "unique": 3938
+          },
+          "12-quarter": {
+            "direct": 39,
+            "max_error": 1.1937117960769683e-11,
+            "normalization_max": 2.7313034754931955e-07,
+            "cells": 490221913,
+            "unique": 3938
+          },
+          "6-full": {
+            "direct": 39,
+            "max_error": 2.404476617812179e-11,
+            "normalization_max": 2.856201803204709e-07,
+            "cells": 490221913,
+            "unique": 3938
+          },
+          "12-full": {
+            "direct": 39,
+            "max_error": 9.805489753489383e-12,
+            "normalization_max": 2.7031191467135704e-07,
+            "cells": 490221913,
+            "unique": 3938
+          }
+        },
+        "inputs": "aa068a48643a2365c027a3cc80eb3be2219e1f0274ca2240933c1087ada2abeb",
+        "seconds": 38.8732318149996
+      }
+    }
+  },
+  "ranking": {
+    "method": "Frozen independent character decisions from the recorded acoustic menus. Every regional change\ncompares two complete-utterance scores with unchanged context on every other region. Keep separate\nacoustic and margin-only choices. No greedy word matching, no labels, no recursion on a changed transcript.\nIndependent checks rebuild the output by replacing segments in reverse order and compare every selection\nusing absolute rather than relative scores away from roundoff. No evaluation script may enter this stage.\n",
+    "script": "e39ac70d5d7cf946d4446a89aa3dc28f271c939696caf3426df47f61e28417c3",
+    "sums": "9549e43f1cba761c7e3d36c6a67b3ebe51e99fd0d142cf8dd5d78632eac3eca5",
+    "arms": [
+      "original",
+      "margin",
+      "publisher",
+      "6-quarter",
+      "12-quarter",
+      "6-full",
+      "12-full"
+    ],
+    "sets": {
+      "synthetic": {
+        "sha256": "19157b74fb5d54fc77150a0b6b56d8ba77e42bf5a78ffc21fbd696c971c24b33",
+        "counts": {
+          "rows": 882,
+          "candidates": 15152,
+          "regions": 3029,
+          "direct": 18174,
+          "original_changed": 0,
+          "margin_changed": 26,
+          "publisher_changed": 94,
+          "6-quarter_changed": 69,
+          "12-quarter_changed": 71,
+          "6-full_changed": 73,
+          "12-full_changed": 73,
+          "compositions": 6174,
+          "publisher_splices": 112,
+          "12-full_splices": 85,
+          "6-quarter_splices": 77,
+          "12-quarter_splices": 80,
+          "6-full_splices": 81,
+          "margin_splices": 29
+        }
+      },
+      "dev": {
+        "sha256": "abe06e0dd75bc677231ee879298ff1413263bb6d8627c893e3ddb39a776dc6c7",
+        "counts": {
+          "rows": 91,
+          "candidates": 5980,
+          "regions": 1773,
+          "direct": 10638,
+          "publisher_splices": 17,
+          "6-quarter_splices": 15,
+          "12-quarter_splices": 15,
+          "6-full_splices": 15,
+          "12-full_splices": 16,
+          "original_changed": 0,
+          "margin_changed": 4,
+          "publisher_changed": 15,
+          "6-quarter_changed": 14,
+          "12-quarter_changed": 13,
+          "6-full_changed": 14,
+          "12-full_changed": 14,
+          "compositions": 637,
+          "margin_splices": 5
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "method": "Post-decision measured recognition and paired tests only. Use original synthetic held-voice controls\nand the 91 open developer signals. Evaluate every recording and the same three speaker partitions. For\nanalysis only, count which missed values have a single supporting splice and how often the competing\nstring has greater total acoustic likelihood. Classification by target length compares an alternative\nwith its own original, not between encoders. Counts of favorable individual values are NOT recognition.\n",
+    "script": "7b835b013295c9d17f1663f7adfc77256de3cd4bfc0edab31520ee319627da58",
+    "ranked": "ab0d64c352ee118468b7b7763be181b021b39606d79cb849acea40cb3967c788",
+    "synthetic": {
+      "original": {
+        "word_errors": 1250,
+        "reference_words": 32091,
+        "missed_values": 462,
+        "entities": 1537,
+        "complete": 462,
+        "cost": 2636,
+        "paired95_change": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "margin": {
+        "word_errors": 1236,
+        "reference_words": 32091,
+        "missed_values": 461,
+        "entities": 1537,
+        "complete": 462,
+        "cost": 2619,
+        "paired95_change": [
+          [
+            -27.0,
+            -3.0
+          ],
+          [
+            -3.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "publisher": {
+        "word_errors": 1229,
+        "reference_words": 32091,
+        "missed_values": 459,
+        "entities": 1537,
+        "complete": 464,
+        "cost": 2606,
+        "paired95_change": [
+          [
+            -41.0,
+            -2.0
+          ],
+          [
+            -11.0,
+            5.0
+          ],
+          [
+            -6.0,
+            10.0
+          ]
+        ]
+      },
+      "6-quarter": {
+        "word_errors": 1224,
+        "reference_words": 32091,
+        "missed_values": 458,
+        "entities": 1537,
+        "complete": 464,
+        "cost": 2598,
+        "paired95_change": [
+          [
+            -44.0,
+            -10.0
+          ],
+          [
+            -10.0,
+            2.0
+          ],
+          [
+            -4.0,
+            8.0
+          ]
+        ]
+      },
+      "12-quarter": {
+        "word_errors": 1230,
+        "reference_words": 32091,
+        "missed_values": 460,
+        "entities": 1537,
+        "complete": 463,
+        "cost": 2610,
+        "paired95_change": [
+          [
+            -36.0,
+            -5.0
+          ],
+          [
+            -8.0,
+            3.0
+          ],
+          [
+            -4.0,
+            6.0
+          ]
+        ]
+      },
+      "6-full": {
+        "word_errors": 1223,
+        "reference_words": 32091,
+        "missed_values": 456,
+        "entities": 1537,
+        "complete": 466,
+        "cost": 2591,
+        "paired95_change": [
+          [
+            -44.0,
+            -11.0
+          ],
+          [
+            -12.0,
+            0.0
+          ],
+          [
+            -1.0,
+            10.0
+          ]
+        ]
+      },
+      "12-full": {
+        "word_errors": 1228,
+        "reference_words": 32091,
+        "missed_values": 460,
+        "entities": 1537,
+        "complete": 463,
+        "cost": 2608,
+        "paired95_change": [
+          [
+            -38.0,
+            -7.0
+          ],
+          [
+            -8.0,
+            4.0
+          ],
+          [
+            -5.0,
+            7.0
+          ]
+        ]
+      }
+    },
+    "developer": {
+      "arms": [
+        {
+          "params": "original",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "margin",
+          "errors": 351,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "publisher",
+          "errors": 350,
+          "recovered": 394,
+          "fold_deltas": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "6-quarter",
+          "errors": 346,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "12-quarter",
+          "errors": 348,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "6-full",
+          "errors": 346,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "params": "12-full",
+          "errors": 348,
+          "recovered": 395,
+          "fold_deltas": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        5,
+        3,
+        3
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 350,
+          "percent": 3.16,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 2,
+          "losses": 1,
+          "net_by_fold": [
+            0,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -2.0,
+            4.0
+          ],
+          "paired_errors_ci95": [
+            -5.0,
+            9.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 346,
+          "percent": 3.12,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            4.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -6.0,
+            6.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 346,
+          "percent": 3.12,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -8.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 395,
+          "complete": 55,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            1,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            7.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 347,
+        "percent": 3.13,
+        "recovered": 395,
+        "complete": 55,
+        "gains": 2,
+        "losses": 0,
+        "net_by_fold": [
+          1,
+          1,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          5.0
+        ],
+        "paired_errors_ci95": [
+          -7.0,
+          5.0
+        ],
+        "passed": false
+      },
+      "value_union": 395
+    },
+    "acoustic_contrasts": {
+      "coverage": {
+        "intact": 393,
+        "degrade_values": 166,
+        "degrade_alternatives": 675,
+        "missed": 47,
+        "restore_values": 18,
+        "restore_alternatives": 26
+      },
+      "restoring": {
+        "publisher": {
+          "longer_options": 12,
+          "longer_eligible_values": 8,
+          "any_favored_values": 14,
+          "shorter_options": 12,
+          "shorter_eligible_values": 8,
+          "longer_favored": 9,
+          "longer_favored_values": 7,
+          "shorter_favored": 8,
+          "shorter_favored_values": 5,
+          "same_options": 2,
+          "same_favored": 2,
+          "same_eligible_values": 2,
+          "same_favored_values": 2
+        },
+        "6-quarter": {
+          "longer_options": 12,
+          "longer_eligible_values": 8,
+          "any_favored_values": 11,
+          "shorter_options": 12,
+          "shorter_eligible_values": 8,
+          "longer_favored": 8,
+          "longer_favored_values": 6,
+          "shorter_favored": 7,
+          "shorter_favored_values": 4,
+          "same_options": 2,
+          "same_favored": 1,
+          "same_eligible_values": 2,
+          "same_favored_values": 1
+        },
+        "12-quarter": {
+          "longer_options": 12,
+          "longer_eligible_values": 8,
+          "any_favored_values": 13,
+          "shorter_options": 12,
+          "shorter_eligible_values": 8,
+          "longer_favored": 9,
+          "longer_favored_values": 7,
+          "shorter_favored": 7,
+          "shorter_favored_values": 4,
+          "same_options": 2,
+          "same_favored": 2,
+          "same_eligible_values": 2,
+          "same_favored_values": 2
+        },
+        "6-full": {
+          "longer_options": 12,
+          "longer_eligible_values": 8,
+          "any_favored_values": 10,
+          "shorter_options": 12,
+          "shorter_eligible_values": 8,
+          "longer_favored": 7,
+          "longer_favored_values": 5,
+          "shorter_favored": 7,
+          "shorter_favored_values": 4,
+          "same_options": 2,
+          "same_favored": 1,
+          "same_eligible_values": 2,
+          "same_favored_values": 1
+        },
+        "12-full": {
+          "longer_options": 12,
+          "longer_eligible_values": 8,
+          "any_favored_values": 13,
+          "shorter_options": 12,
+          "shorter_eligible_values": 8,
+          "longer_favored": 8,
+          "longer_favored_values": 6,
+          "shorter_favored": 8,
+          "shorter_favored_values": 5,
+          "same_options": 2,
+          "same_favored": 2,
+          "same_eligible_values": 2,
+          "same_favored_values": 2
+        }
+      },
+      "damaging": {
+        "publisher": {
+          "same_options": 256,
+          "longer_options": 198,
+          "longer_favored": 42,
+          "same_favored": 21,
+          "same_eligible_values": 115,
+          "longer_eligible_values": 77,
+          "same_favored_values": 16,
+          "longer_favored_values": 13,
+          "any_favored_values": 36,
+          "shorter_options": 221,
+          "shorter_favored": 36,
+          "shorter_eligible_values": 79,
+          "shorter_favored_values": 20,
+          "identical": 12
+        },
+        "6-quarter": {
+          "same_options": 256,
+          "longer_options": 198,
+          "longer_favored": 38,
+          "same_favored": 41,
+          "same_eligible_values": 115,
+          "longer_eligible_values": 77,
+          "same_favored_values": 25,
+          "longer_favored_values": 11,
+          "any_favored_values": 44,
+          "shorter_options": 221,
+          "shorter_favored": 55,
+          "shorter_eligible_values": 79,
+          "shorter_favored_values": 25,
+          "identical": 12
+        },
+        "12-quarter": {
+          "same_options": 256,
+          "longer_options": 198,
+          "longer_favored": 48,
+          "same_favored": 21,
+          "same_eligible_values": 115,
+          "longer_eligible_values": 77,
+          "same_favored_values": 17,
+          "longer_favored_values": 14,
+          "any_favored_values": 38,
+          "shorter_options": 221,
+          "shorter_favored": 41,
+          "shorter_eligible_values": 79,
+          "shorter_favored_values": 22,
+          "identical": 12
+        },
+        "6-full": {
+          "same_options": 256,
+          "longer_options": 198,
+          "longer_favored": 46,
+          "same_favored": 23,
+          "same_eligible_values": 115,
+          "longer_eligible_values": 77,
+          "same_favored_values": 18,
+          "longer_favored_values": 16,
+          "any_favored_values": 38,
+          "shorter_options": 221,
+          "shorter_favored": 44,
+          "shorter_eligible_values": 79,
+          "shorter_favored_values": 22,
+          "identical": 12
+        },
+        "12-full": {
+          "same_options": 256,
+          "longer_options": 198,
+          "longer_favored": 42,
+          "same_favored": 23,
+          "same_eligible_values": 115,
+          "longer_eligible_values": 77,
+          "same_favored_values": 18,
+          "longer_favored_values": 11,
+          "any_favored_values": 35,
+          "shorter_options": 221,
+          "shorter_favored": 43,
+          "shorter_eligible_values": 79,
+          "shorter_favored_values": 21,
+          "identical": 12
+        }
+      }
+    },
+    "screen": {
+      "quarter": false,
+      "full": false,
+      "fixed": false,
+      "held": false
+    },
+    "advance": false
+  },
+  "receipts": {
+    "loader.json": "287091927426c3ac89834bcc03f1eeeb8f32e451b523ea0bb6e004c62c130497",
+    "encoded.json": "bd91c5f833d72bd86587a217ca5051364f9e1d6ac18c812d5b0768f9ba5c820f",
+    "fit.json": "6917321316c0e3e0d001b8b7ac85e014a86711fb30625465c825dc2a313897c1",
+    "predictions.json": "d6cb3a1574cccf370ecce42b88d8efa41adea47bf004c0692c3e9d5466a84f52",
+    "sums.json": "9549e43f1cba761c7e3d36c6a67b3ebe51e99fd0d142cf8dd5d78632eac3eca5",
+    "ranked.json": "ab0d64c352ee118468b7b7763be181b021b39606d79cb849acea40cb3967c788",
+    "report.json": "9150fca88c304898563104a7d7971544dcc813ef738c202ac8e09ebb767a0786"
+  },
+  "launcher": "aaade5f12728791783ad73031bacb4cc46e865dcb4fabb7f8acf782506f9dc9c",
+  "decision": "Reject the intermediate representation as a teacher. It removed six of 462 synthetic misses at full size, not the required 24. Both depths at both sizes recovered the same 395 of 440 values on developer speech. The held rotation recovered 395 with 347 edits. The union of the seven actual readings still covered only 395. Of 18 missed values with a correcting single change, the main readout favored a correction over the original for ten, but it also favored an alternative capable of damaging 38 correct values. This likelihood comparison does not select transcripts. No further fitting or draw."
+}

@@ -5940,3 +5940,32 @@ set of three substitutions each exposed a new two-word deletion
 when aligned to the reference. Both recordings had fewer word
 errors overall. All three cluster selections kept native speech
 recognition at 5.5538%. No student was trained.
+
+## AgentBench W11: characters from a separate waveform encoder — 2026-12-21
+
+**Neither layer supplied enough additional complete values.**
+The [experiment](../benchmarks/results/20261221-agentbench-w11-waveform-characters.json)
+kept [Wav2Vec2 Base 960h](https://huggingface.co/facebook/wav2vec2-base-960h/tree/22aad52d435eb6dbaf354bdad9b0da84ce7d6156)
+frozen. Identical character readouts learned from 712 or 2,849
+synthetic recordings. The 882 synthetic checks came from 149
+other voices. Each proposed change was scored as a complete
+utterance, with all character alignments included.
+
+| Additional score | Missed synthetic values of 1,537 | Developer word edits | Recovered of 440 |
+|---|---:|---:|---:|
+| Original reading | 462 | 348 | 393 |
+| Original alternative margins alone | 461 | 351 | 393 |
+| Publisher readout | 459 | 350 | 394 |
+| Layer 6, smaller fit | 458 | 346 | 395 |
+| Layer 12, smaller fit | 460 | 348 | 395 |
+| Layer 6, full fit | 456 | 346 | 395 |
+| Layer 12, full fit | 460 | 348 | 395 |
+
+The full layer 6 fit saved six synthetic misses against a
+requirement of 24. It favored a correcting alternative for ten
+of the 18 missed developer values that a single change could
+recover. It also favored damaging alternatives for 38 correct
+values. Selection on other speakers recovered 395 values with
+347 word edits. Even with the answers, the seven outputs together
+contained only 395 values. The two-model comparison exceeds the
+device budget. No student was trained.
