@@ -1,0 +1,365 @@
+{
+  "plan": {
+    "arms": [
+      "room",
+      "headset",
+      "suppress",
+      "amplitude",
+      "broadband",
+      "groups",
+      "order"
+    ],
+    "channels": "53efe02ce1d99aec3073bb344128db997caf9721c71c8a74e070b88c6cdc7d56",
+    "counts": {
+      "available": 1750,
+      "frames_outside": 1234,
+      "large": 71,
+      "rows": 1768,
+      "shifted": 97,
+      "suppression_shift": 97,
+      "unchanged": 18
+    },
+    "fields": [
+      "id",
+      "audio_path",
+      "audio_sha256",
+      "audio_bytes",
+      "audio_s"
+    ],
+    "inputs": {
+      "audit": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "baseline": "f73660521b572f44541c6c7b7a0f52bcacb0271f4d0918fdf8f88b96105b29e5",
+      "far": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+      "index": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "pairs": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0",
+      "timing": "0f1ab0414b64fe146ed53f56614af63ef395bbfac485af8e8979f15cc5f812b2"
+    },
+    "prior": "97bb76dd5efd08d179f51a6f30840ca095c7e6992071b4aa5e9b78b600079d6c",
+    "protocol": "W11 separate privileged microphone screen, existing AMI training pairs only. Can an estimate of\nWHEN a band is strong recover speech without changing the amount of energy in any band? Keep every\nroom log-mel value once in its original band. In the verified time overlap only, assign its sorted\nvalues to the headset's temporal ranks in the corresponding band. Break ties with the existing room\nvalue, then earlier time. No amplitude, phase, waveform or absolute level comes from the headset in\nthis primary. This preserves the complete empirical distribution of log-mel levels separately in each\nroom band, not the waveform or the energy at each instant. The headset's order contains speech and is\nnot a single-microphone feature. Use the existing verified delay per pair, rounded to the closest 10 ms,\nno wrap, no change on unconfirmed pairs. Recompute the first differences with the same endpoints.\n\nControls: use only the mean log-mel level over the headset's 80 bands for the order; use the local mean\nwithin each ten-band group instead; or replace the room's amplitude distribution with the headset's but\nretain room rank (time breaks ties). For every rank condition verify every value with an independent\nstable-sort construction; test positive, negative, zero and unconfirmed delay, silence/ties, strict\nmonotone recalibration and edges. Keep the two unmodified microphones and the previous 4 dB suppression\nreference, replayed with its original timing convention. Standard float32 stock greedy on CUDA with the\nsame 10-clip byte-bucket recipe. No model selection or exclusion by recognition results. Require matched\ncontrol agreement with previous Metal decisions within .5% of clips per control (report every difference).\n\nUse all original 1768 check intervals in six meetings of one connected component. Measure against provider\nannotations only after locking raw results. Require >=15% fewer room edits, recover >=1/3 of the gap to\nheadset, more complete recordings, improvements in at least four meetings, fewer edits than coarse order,\nbroadband order, amplitude only and the earlier suppression. Only then fit a one-input estimator on a\nquarter and all admissible, protected training pairs out of 3232 (up to 808 and 3232). Never use check\nsignals for a fit. Require >=5% fewer distant word edits than stock at full size, no aggregate increase at\nquarter size, <=.10 pp loss on headset and general and no new general multiword deletions. Promising\nlearned changes require three seeds and further tests. This is not human verification or qualification.\n",
+    "scripts": {
+      "rankband-gpu.sh": "028ab40c7c13f58f6c86b111832808b79ea1fdaf8f9712aaf45111c58067a272",
+      "rankband.py": "e90166e7b4614c48e1e6e044ecbf6dc0e4904ba4326b6783bc89c49551c818f9",
+      "rankband_cuda.py": "18e6c7974b61fdafb0eb9ec56b1390fa9237791e8b57cd5a458d43d15009d1e2",
+      "rankband_score.py": "dabdd3c812e4a6cc236f942760e9b8ec2792a55c1c2ea5f66249e3353822f5e2"
+    },
+    "signals": "e3a7574184080706c582e26142f172b81cb074b8fac89e1038867e90b45ae875",
+    "split": {
+      "check": 1768,
+      "learn": 3232
+    }
+  },
+  "inference": {
+    "method": "Matched two-channel observation with the same float32 recognizer in every condition. The three\norder conditions assign only original room values. The magnitude-only arm assigns sorted close levels.\n",
+    "plan": "75f6e30864097da1e75c4766f0cea757dcd584806c4f5c4e1d3e30567d5af8a9",
+    "script": "18e6c7974b61fdafb0eb9ec56b1390fa9237791e8b57cd5a458d43d15009d1e2",
+    "model": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+    "stats": {
+      "rows": 1768,
+      "frames": 942068,
+      "cells": 75365440,
+      "timed": 1750,
+      "overlap": 934856,
+      "untouched": 7212,
+      "checked": 299153920,
+      "permuted": 224365440,
+      "changed_bins": 74296958,
+      "tie_cells": 598284,
+      "unknown": 18,
+      "batches": 177,
+      "readings": 12376
+    },
+    "proof": {
+      "unknown": 6,
+      "cases": 30,
+      "independent_bins": 135840,
+      "ties": 204300
+    },
+    "stack_delta": 0.0,
+    "features": {
+      "room": "64bda1bf4e8c213a7031681e8cce290c59ffff55872a1799cc3629616ce01e8b",
+      "headset": "878c8ad4a5beadef7813a539b7d5017fcfb1fc25aba4951eefdf65641cb2e57d",
+      "suppress": "9661d83d4fb1b83fc4edcd6e461de35aa2d1462df60a05bf2eebe857c738cf39",
+      "amplitude": "da0c5c6c10f03777e76e9f2af374612a9601199e825f0c7498e53981b61f1bb2",
+      "broadband": "8243d09440cf76811d41f2fd10d69c9c9d3bc9e01b298298ea324d40221cc387",
+      "groups": "9343410100100cc927a9245277fa640ded55ffb4787605a4b34b0b41f935ff8f",
+      "order": "e1a159b7c8878a5bbc7a578dfbfd40bfcdd4fc5422421cee4caa5d8119b95261"
+    },
+    "tokens": {
+      "room": "3a30d2c76e83ea3f851d17222850c931a4cd979ba4d6505e1fb42651a568b6ab",
+      "headset": "65866eb458e638f147c1785d71e14730843ace3069bcd1123fce4dfa69dd490c",
+      "suppress": "7643de8ece1d2bd7b2db192ff5d360fd35a6052d372e1ab596f02fd563c2db1c",
+      "amplitude": "952b089c8275c7cfef57330811678dc7caa2cfc02a9d5272864e4f184373ab27",
+      "broadband": "3a2af4ee6677617f465bd54136fcc157088c5deb1f48f82ff9dcd4fc0e11bb5b",
+      "groups": "a10b3d7147411706a341c15ed7c08b3b91e66fdbab1ff168feb32b0a1cc6ca6f",
+      "order": "d4bd9b05aa5943cf1c5134a1534baa12c6fffa61f6949059eec04ce1e7ce821b"
+    },
+    "output": "e0dec776616e0b6dae5d4dac8eaf76c0132c1f8099c7daeba85d542e34e7c448",
+    "gpu_peak": 2351783936
+  },
+  "report": {
+    "advance": true,
+    "components": 1,
+    "groups": 6,
+    "inference": "467512c50d90fbc5572f8ebdea18b4ff147cd8f4930971e58eb51baf7e69acb8",
+    "meeting_counts": "7773c30cd1b187df0100296e05d7aec851213bbd52c81c77c1f62a7d1eab01d6",
+    "method": "Provider differences on original AMI training checks, not human error or generalization.\nThe six meetings share participants. Exhaustive six-meeting resampling describes variation over\nthese meetings only. Account for all 1768 pairs and every difference from earlier stock controls.\n",
+    "resamples": 46656,
+    "scores": {
+      "amplitude": {
+        "delta_by_meeting": [
+          542,
+          603,
+          274,
+          447,
+          317,
+          182
+        ],
+        "fewer": 0,
+        "more": 6,
+        "rate": 17.692073402878247,
+        "resampled_change": [
+          1676.0,
+          3075.0
+        ],
+        "total": {
+          "added": 2551,
+          "better": 113,
+          "complete": 408,
+          "deletion": 2349,
+          "edits": 4647,
+          "insertion": 664,
+          "lost": 442,
+          "restored": 34,
+          "rows": 1768,
+          "saved": 186,
+          "substitution": 1634,
+          "words": 26266,
+          "worse": 982
+        }
+      },
+      "broadband": {
+        "delta_by_meeting": [
+          4526,
+          6384,
+          2695,
+          4656,
+          4188,
+          1423
+        ],
+        "fewer": 0,
+        "more": 6,
+        "rate": 99.57359323840707,
+        "resampled_change": [
+          16146.0,
+          31029.0
+        ],
+        "total": {
+          "added": 23885,
+          "better": 6,
+          "complete": 7,
+          "deletion": 26125,
+          "edits": 26154,
+          "insertion": 5,
+          "lost": 809,
+          "restored": 0,
+          "rows": 1768,
+          "saved": 13,
+          "substitution": 24,
+          "words": 26266,
+          "worse": 1725
+        }
+      },
+      "groups": {
+        "delta_by_meeting": [
+          1840,
+          2485,
+          1815,
+          2544,
+          1570,
+          958
+        ],
+        "fewer": 0,
+        "more": 6,
+        "rate": 51.37440036549151,
+        "resampled_change": [
+          8686.0,
+          13713.0
+        ],
+        "total": {
+          "added": 11270,
+          "better": 29,
+          "complete": 84,
+          "deletion": 10494,
+          "edits": 13494,
+          "insertion": 232,
+          "lost": 740,
+          "restored": 8,
+          "rows": 1768,
+          "saved": 58,
+          "substitution": 2768,
+          "words": 26266,
+          "worse": 1596
+        }
+      },
+      "headset": {
+        "delta_by_meeting": [
+          -251,
+          -274,
+          -77,
+          -147,
+          -90,
+          -63
+        ],
+        "fewer": 6,
+        "more": 0,
+        "rate": 5.253940455341506,
+        "resampled_change": [
+          -1310.0,
+          -517.0
+        ],
+        "total": {
+          "added": 177,
+          "better": 534,
+          "complete": 1020,
+          "deletion": 449,
+          "edits": 1380,
+          "insertion": 310,
+          "lost": 75,
+          "restored": 279,
+          "rows": 1768,
+          "saved": 1079,
+          "substitution": 621,
+          "words": 26266,
+          "worse": 144
+        }
+      },
+      "order": {
+        "delta_by_meeting": [
+          -205,
+          -240,
+          -40,
+          -114,
+          -64,
+          -40
+        ],
+        "fewer": 6,
+        "more": 0,
+        "rate": 6.011573897814666,
+        "resampled_change": [
+          -1100.0,
+          -338.0
+        ],
+        "total": {
+          "added": 233,
+          "better": 475,
+          "complete": 970,
+          "deletion": 514,
+          "edits": 1579,
+          "insertion": 350,
+          "lost": 87,
+          "restored": 241,
+          "rows": 1768,
+          "saved": 936,
+          "substitution": 715,
+          "words": 26266,
+          "worse": 175
+        }
+      },
+      "room": {
+        "delta_by_meeting": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fewer": 0,
+        "more": 0,
+        "rate": 8.688037767456027,
+        "resampled_change": [
+          0.0,
+          0.0
+        ],
+        "total": {
+          "added": 0,
+          "better": 0,
+          "complete": 816,
+          "deletion": 908,
+          "edits": 2282,
+          "insertion": 369,
+          "lost": 0,
+          "restored": 0,
+          "rows": 1768,
+          "saved": 0,
+          "substitution": 1005,
+          "words": 26266,
+          "worse": 0
+        }
+      },
+      "suppress": {
+        "delta_by_meeting": [
+          -97,
+          -68,
+          -6,
+          -52,
+          -29,
+          -27
+        ],
+        "fewer": 6,
+        "more": 0,
+        "rate": 7.6258280667022005,
+        "resampled_change": [
+          -425.0,
+          -144.0
+        ],
+        "total": {
+          "added": 229,
+          "better": 339,
+          "complete": 876,
+          "deletion": 765,
+          "edits": 2003,
+          "insertion": 362,
+          "lost": 69,
+          "restored": 129,
+          "rows": 1768,
+          "saved": 508,
+          "substitution": 876,
+          "words": 26266,
+          "worse": 155
+        }
+      }
+    },
+    "script": "dabdd3c812e4a6cc236f942760e9b8ec2792a55c1c2ea5f66249e3353822f5e2",
+    "tests": {
+      "beats_amplitude": true,
+      "beats_broadband": true,
+      "beats_groups": true,
+      "beats_suppress": true,
+      "gap": true,
+      "meetings": true,
+      "readings": true,
+      "room": true
+    },
+    "unmodified_controls": {
+      "headset": {
+        "changed": 0,
+        "normalized": 0,
+        "previous": 1380
+      },
+      "room": {
+        "changed": 0,
+        "normalized": 0,
+        "previous": 2282
+      },
+      "suppress": {
+        "changed": 0,
+        "normalized": 0,
+        "previous": 2003
+      }
+    }
+  },
+  "report_sha256": "8dc0081aa53a0c90985c6f2c24cdc24e8b05fd04af6bb2887a0b46341d35d59c",
+  "scope": "Privileged signal feasibility, not single-microphone recognition. Six AMI check meetings share participants and form one connected component. Full transcripts use provider labels, not a human audit. No fit or qualification in this comparison. The close recording supplies timing and can itself contain other speakers.",
+  "decision": "Proceed to single-input estimation under the stated training split and controls. Reordering every room band by headset rank saved 703 of 2282 word discrepancies and recovered 77.94% of the difference from the headset. All six meetings improved. Sharing the same rank across bands failed. No product, general or independent-test claim."
+}

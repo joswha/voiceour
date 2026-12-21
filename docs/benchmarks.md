@@ -6979,3 +6979,29 @@ native recognition. On another span, the original beam avoided
 a multiword deletion that both native recognition and the
 approximation made. All three general selections kept native
 recognition. Neither accuracy screen passed.
+
+## AgentBench W11: when each frequency band is strongest — 2026-12-21
+
+**Timing from a second microphone reduced word discrepancies
+by 30.81%.** The [paired comparison](../benchmarks/results/20261221-agentbench-w11-band-order.json)
+kept every measured room level in its original frequency band.
+It placed the highest room level at the time of the highest
+headset level, then the second highest, and so on. The
+[delay check](#agentbench-w11-when-the-room-microphone-falls-behind--2026-12-21) determined the
+overlap. The 18 pairs without a confirmed delay stayed unchanged.
+
+| Input to Granite | Word edits of 26,266 | Complete matches of 1,768 |
+|---|---:|---:|
+| Room microphone | 2,282 | 816 |
+| Headset | 1,380 | 1,020 |
+| Earlier suppression using headset levels | 2,003 | 876 |
+| Headset levels in room order | 4,647 | 408 |
+| One headset order for all 80 bands | 26,154 | 7 |
+| One order per ten bands | 13,494 | 84 |
+| Separate order for each band | 1,579 | 970 |
+
+Separate ordering reduced discrepancies in all six meetings.
+It restored 241 complete readings and lost 87 against the
+provider annotations. These meetings share participants.
+The result supports testing whether one microphone can predict
+that order. It does not show a gain with one microphone.
