@@ -4093,3 +4093,18 @@ and introduced no unsupported catalogue words.
 On 2,151 numerical commands the parser gained 84 correct readings
 but lost three. Incorrect interpretations rose from 21 to 23. These
 are the same open recordings, not an independent confirmation.
+
+## AgentBench W11: spoken values across complete paths — 2026-12-21
+
+**Removing the decoder’s probability cutoff made only one more
+missed spoken form possible.** The [path study](../benchmarks/results/20261221-agentbench-w11-spoken-paths.json)
+measured the probability of each spoken value after recognition.
+It required complete words at both ends. The measurement did not
+give the recognizer a reference or produce a new transcript.
+
+The original search missed 47 of 440 values. With the usual cutoff,
+39 missed spoken forms were possible somewhere in the recording.
+Only ten had a path within three nats of the best acoustic path.
+Seven of those ten already had a local alternative that recovered
+the value. A possible spoken form does not establish a correct
+instruction or a higher score.
