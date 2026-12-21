@@ -1,0 +1,1607 @@
+{
+  "protocol": "Score paired-reader CTC event training at the last epoch only. Do not select or align with evaluation\ntext. Outcomes: raw edits, correct full utterances and complete prompt groups; separate marginal intervals\nresample readers and prompts separately. Neither interval accounts for both crossed effects. Check the\nsame models on the separate original accent instrument and December general set. Test the fixed reader\nagainst contemporaneous stock, CTC and one-hot event controls, not against a selected baseline.\n",
+  "script": "4229f34f115c098e9304df4f958c0bb6e6e30b91fb76f464f91cf5685415ecee",
+  "inputs": {
+    "protocol": "W11 second paired speech control: repeated words in actual human voices. No new audio. Use training\nrows of VCTK, OpenSLR 83, OpenSLR 70, NCHLT and speechocean762 from the preexisting public pool. Do not\nuse conversation, microphones or synthetic voices. Group by folded phrase and retain at most one row per\nspeaker per prompt. Accept cross-source repeats only when all normalized provider sequences are identical.\nAssign each speaker to check by a fixed one-in-four hash. If two or more check readers\nread that prompt, reserve it entirely and check every such reading. Otherwise use only non-check speakers.\nRemove prompt overlap with the separate 544 accent controls. No checks are selected on successful ASR.\nTraining pairs share a provider sentence of at least four words and at most 22s per take. Require normalized\nagreement between the W7 corrected training label and the provider, plus a clean mate (zero stock edits).\nPair stock mistakes with clean readings first, then pair remaining clean readings. Both recordings take the\nsame acoustically supported label of the clean mate. Refuse shared speaker, source take, folded prompt, WAV,\nidentifier, or W7 word-run contamination. Keep each split independent in this experiment; the original\npublic train partitions were used in previous studies, so do not imply new benchmark speech or globally\nunseen speakers. Drop whole pairs if either clip cannot align to the target. Require >=800 hard pairs and\n>=500 word edits available on independent check speech before interpreting gains. No speaker attribution,\naccent inference or use of demographics. Keep benchmark identities on the Mac; store only aggregate safety\ncounts, never held benchmark rows or reference text. The new fold manifests contain public train rows only.\n",
+    "script": "0d78e1584d268ac5f93d62884acf5136590aa1ac4a0e1ff8f52d1381db42269a",
+    "source": "429107b4150130bb36059a825152709a08c2d32aedd36d87156131786f2af43d",
+    "corrected": "7c7e7380dee8225be62a56c8f2359bedfffee8ab67f771df59bad946f70a7dfd",
+    "accents": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d",
+    "eligible_prompts": 15727,
+    "multi_reader_prompts": 7162,
+    "skipped": {
+      "outside": 7574,
+      "scope": 7614,
+      "repeated_reader": 2,
+      "exposure": 3188,
+      "label": 66,
+      "inconsistent_group": 34
+    },
+    "counts": {
+      "hard_pairs": 1180,
+      "train_stock_edits": 1593,
+      "from_shared_prompts": 1251,
+      "hard_from_shared_prompts": 469,
+      "cross_source_pairs": 414,
+      "fit_id": 12174,
+      "check_id": 3980,
+      "fit_audio_sha256": 12174,
+      "check_audio_sha256": 3980,
+      "fit_speaker": 273,
+      "check_speaker": 84,
+      "fit_take": 12174,
+      "check_take": 3980,
+      "fit_prompt": 4241,
+      "check_prompt": 1356
+    },
+    "pairs": 6087,
+    "held_rows": 3546,
+    "by_corpus": {
+      "check:vctk": {
+        "clips": 2497,
+        "words": 20074,
+        "milliseconds": 8385945
+      },
+      "fit:vctk": {
+        "clips": 8123,
+        "words": 57448,
+        "milliseconds": 26235386
+      },
+      "fit:slr83": {
+        "clips": 3142,
+        "words": 39002,
+        "milliseconds": 18444208
+      },
+      "check:slr83": {
+        "clips": 1345,
+        "words": 18790,
+        "milliseconds": 8137896
+      },
+      "fit:slr70": {
+        "clips": 755,
+        "words": 8832,
+        "milliseconds": 4298065
+      },
+      "check:slr70": {
+        "clips": 79,
+        "words": 937,
+        "milliseconds": 592898
+      },
+      "fit:nchlt": {
+        "clips": 154,
+        "words": 708,
+        "milliseconds": 491280
+      },
+      "check:nchlt": {
+        "clips": 59,
+        "words": 245,
+        "milliseconds": 171240
+      }
+    },
+    "fit": "9f6abc8afb938c8e804a747e3cec2321adf0b830fc882297049a9b61f2a58ce2",
+    "check": "975f85922497cc5e40270bd34d2303ffb28d18a218a74ca2729bd5fe47310b15"
+  },
+  "training": {
+    "protocol": "W11 cross-reader training. Compare ordinary CTC and full frame KL to two event objectives. Freeze\nstock Granite before every run. Estimate the exact conditional time of FIRST emission of each individual\nreference token in both recordings, summing CTC paths rather than requiring identical durations or peaks.\nUse a 128-hidden-unit change to the final acoustic state from that state and its pre-injection block 8\ninput. Fit both recordings by CTC, retaining KL to the full 16,384-way posterior, coefficient 1.5. The\nfirst recording always has zero initial word edits on the provider label. In the soft arm, add .5 times\ncross entropy between its frozen event-pooled posterior and the other recording's new event-pooled\nposterior, sharing no frames or speaker. In the matched hard arm, target the single correct ID on the\nsame events instead. Alignments stay frozen. No alignment, reference, mate, speaker or second pass at\ninference. Matched full-vocabulary greedy and routes 0.2/0/1 comparisons on the 3980 check recordings,\n544 separate accent controls and December general set. Require >=5% fewer check errors than stock and\nfewer than both training controls, no new deletion hazards or accent regression and >=.10 point general\nimprovement in the same mode. No technical tuning. Reject and stop this recipe on failure. Two epochs,\nAdamW .00035 peak, 8% warmup and linear decay, weight decay .01, norm clip one. Seed 20261221. Maximum\n12 pairs or 1280 padded frames per step. Check first three gradients CPU/device for each arm and compare\nthe restricted CPU CTC calculation with full competition. No candidate submission or product change.\n",
+    "script": "14e09965f10fc760e2fa15393f71ec8f4071bcd55b1b60ac78cf8b84d0400cd7",
+    "projection": "6df79b69ddf43c421b7cc0d2c404134b539dc221dbde5d3997a7878e438023d8",
+    "data": "721f77ee83ddf2c9661ba2d4d4db0c77c5756654d72ed72a35fab504d7614257",
+    "seed": 20261221,
+    "torch": "2.11.0",
+    "examples": {
+      "pairs": 6087,
+      "hard": 1180,
+      "events": 78017,
+      "frames": 613711
+    },
+    "arms": {
+      "ctc": {
+        "epochs": [
+          {
+            "step": 621,
+            "ctc": 0.12427255511283875,
+            "kl": 0.0017907139845192432,
+            "event_ce": 0.0
+          },
+          {
+            "step": 1242,
+            "ctc": 0.10008326917886734,
+            "kl": 0.003272551577538252,
+            "event_ce": 0.0
+          }
+        ],
+        "agreement": [
+          {
+            "loss": 0.036918289959430695,
+            "cpu_loss": 0.03691372647881508,
+            "cosine": 0.9999999839490599,
+            "padded_loss_delta": 7.450580596923828e-09,
+            "full_vs_restricted_cosine": 0.9999999994079748
+          },
+          {
+            "loss": 0.06901400536298752,
+            "cpu_loss": 0.06900731474161148,
+            "cosine": 0.9999999913474944,
+            "padded_loss_delta": 1.4901161193847656e-08,
+            "full_vs_restricted_cosine": 0.9999999988181802
+          },
+          {
+            "loss": 0.05034060403704643,
+            "cpu_loss": 0.05033612623810768,
+            "cosine": 0.9999999874887557,
+            "padded_loss_delta": 3.3527612686157227e-08,
+            "full_vs_restricted_cosine": 0.9999999991815809
+          }
+        ],
+        "parameters": 393344,
+        "sha256": "0bc8e1698faab35fe19eebd2292fddc05bf5f5465d29591fc1b3088976718b68",
+        "bytes": 1573616
+      },
+      "hard": {
+        "epochs": [
+          {
+            "step": 621,
+            "ctc": 0.12484763562679291,
+            "kl": 0.0022650279570370913,
+            "event_ce": 0.15741890668869019
+          },
+          {
+            "step": 1242,
+            "ctc": 0.0997302234172821,
+            "kl": 0.00408738199621439,
+            "event_ce": 0.13080672919750214
+          }
+        ],
+        "agreement": [
+          {
+            "loss": 0.04298008233308792,
+            "cpu_loss": 0.04297478497028351,
+            "cosine": 0.9999999824689192,
+            "padded_loss_delta": 7.450580596923828e-09,
+            "full_vs_restricted_cosine": 0.9999999987218933
+          },
+          {
+            "loss": 0.11836160719394684,
+            "cpu_loss": 0.11835379898548126,
+            "cosine": 0.9999999950202387,
+            "padded_loss_delta": 1.4901161193847656e-08,
+            "full_vs_restricted_cosine": 0.9999999989262469
+          },
+          {
+            "loss": 0.09453218430280685,
+            "cpu_loss": 0.09452709555625916,
+            "cosine": 0.999999995032121,
+            "padded_loss_delta": 2.2351741790771484e-08,
+            "full_vs_restricted_cosine": 0.9999999996850403
+          }
+        ],
+        "parameters": 393344,
+        "sha256": "3cdced4c9b277ae6eb572057451e68570e076b3a7a7a3bbd17f1dec1cbe8054a",
+        "bytes": 1573616
+      },
+      "reader": {
+        "epochs": [
+          {
+            "step": 621,
+            "ctc": 0.12425471097230911,
+            "kl": 0.0020310156978666782,
+            "event_ce": 0.20381394028663635
+          },
+          {
+            "step": 1242,
+            "ctc": 0.09997088462114334,
+            "kl": 0.0034992091823369265,
+            "event_ce": 0.18403767049312592
+          }
+        ],
+        "agreement": [
+          {
+            "loss": 0.10380492359399796,
+            "cpu_loss": 0.10379989445209503,
+            "cosine": 0.9999999812050366,
+            "padded_loss_delta": 0.0,
+            "full_vs_restricted_cosine": 0.9999999978420195
+          },
+          {
+            "loss": 0.14952917397022247,
+            "cpu_loss": 0.14952178299427032,
+            "cosine": 0.9999999939190634,
+            "padded_loss_delta": 0.0,
+            "full_vs_restricted_cosine": 0.9999999986725292
+          },
+          {
+            "loss": 0.146092027425766,
+            "cpu_loss": 0.14608727395534515,
+            "cosine": 0.9999999953968828,
+            "padded_loss_delta": 4.470348358154297e-08,
+            "full_vs_restricted_cosine": 0.9999999993398627
+          }
+        ],
+        "parameters": 393344,
+        "sha256": "13680deefffb8f8bbfabc61c01bc85097d553fc0f8ee5e672d974ef43f0952d4",
+        "bytes": 1573616
+      }
+    },
+    "checks": {
+      "check": "975f85922497cc5e40270bd34d2303ffb28d18a218a74ca2729bd5fe47310b15",
+      "accents": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d",
+      "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+    }
+  },
+  "proof": {
+    "queries": 600,
+    "repeats": 240,
+    "disallowed": 4,
+    "posterior": 8.881784197001252e-15,
+    "logprob": 3.552713678800501e-15,
+    "gradient": {
+      "ctc": {
+        "loss": 7.903034210205078,
+        "cpu_loss": 7.903034210205078,
+        "cosine": 0.9999999999990457,
+        "padded_loss_delta": 0.0,
+        "full_vs_restricted_cosine": 0.999999999999453
+      },
+      "hard": {
+        "loss": 9.925639152526855,
+        "cpu_loss": 9.925639152526855,
+        "cosine": 0.9999999999992186,
+        "padded_loss_delta": 0.0,
+        "full_vs_restricted_cosine": 0.9999999999996039
+      },
+      "reader": {
+        "loss": 9.956901550292969,
+        "cpu_loss": 9.956900596618652,
+        "cosine": 0.9999999999990288,
+        "padded_loss_delta": 0.0,
+        "full_vs_restricted_cosine": 0.9999999999994549
+      }
+    },
+    "script": "d138c652054b9205a55f280c2406ae482a0e003e2bd2a229f1218ca1ad43d550",
+    "target": "14e09965f10fc760e2fa15393f71ec8f4071bcd55b1b60ac78cf8b84d0400cd7"
+  },
+  "predictions": {
+    "check": "b78f5164eebaa88e5ba0a7e8bc9bdc16fe50b3fa812fd7efb89b0a79451f1f5a",
+    "accents": "6461c8d81a89749118b8ac790b68e20fbfaa8005fbeef2d378d65c4b773eb1a5",
+    "general": "dba701f59e5c1e8548cc504fe8354c7aca134fe9b9ea5bf5dc744c9b44f91ada"
+  },
+  "lattices": {
+    "check": "c6e12f194ef7387b92eb21dbb536f88bcc38795438ac0ff1036fe7f68b3c1a1a",
+    "accents": "5f3cea5e46f8861beb0aab3492a5df1fdfaffa1c5310b51e2edb44f2075248e0",
+    "general": "4e72cda6082af48eb0f1975d72dcb79b6909218a556e573ed0560c2372086bd1"
+  },
+  "check": {
+    "greedy": {
+      "stock": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 962,
+          "complete": 3357,
+          "replace": 667,
+          "delete": 169,
+          "insert": 126
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 262,
+            "complete": 2283,
+            "replace": 202,
+            "delete": 35,
+            "insert": 25
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 641,
+            "complete": 981,
+            "replace": 417,
+            "delete": 127,
+            "insert": 97
+          },
+          "slr70": {
+            "replace": 37,
+            "clips": 79,
+            "words": 937,
+            "edits": 45,
+            "complete": 45,
+            "delete": 5,
+            "insert": 3
+          },
+          "nchlt": {
+            "replace": 11,
+            "clips": 59,
+            "words": 245,
+            "edits": 14,
+            "complete": 48,
+            "insert": 1,
+            "delete": 2
+          }
+        },
+        "all_readers_correct": 975
+      },
+      "ctc": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 1070,
+          "complete": 3337,
+          "replace": 739,
+          "delete": 188,
+          "insert": 143
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 293,
+            "complete": 2276,
+            "replace": 217,
+            "delete": 48,
+            "insert": 28
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 714,
+            "complete": 965,
+            "replace": 471,
+            "delete": 132,
+            "insert": 111
+          },
+          "slr70": {
+            "replace": 38,
+            "clips": 79,
+            "words": 937,
+            "edits": 47,
+            "complete": 48,
+            "insert": 3,
+            "delete": 6
+          },
+          "nchlt": {
+            "replace": 13,
+            "clips": 59,
+            "words": 245,
+            "edits": 16,
+            "complete": 48,
+            "delete": 2,
+            "insert": 1
+          }
+        },
+        "by_speaker": {
+          "groups": 84,
+          "better": 9,
+          "worse": 30,
+          "delta": 108,
+          "ci95": [
+            63.0,
+            156.02499999999964
+          ]
+        },
+        "newly_correct": 42,
+        "lost_correct": 62,
+        "by_prompt": {
+          "groups": 1356,
+          "better": 32,
+          "worse": 70,
+          "delta": 108,
+          "ci95": [
+            41.0,
+            201.0
+          ]
+        },
+        "all_readers_correct": 970
+      },
+      "hard": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 1063,
+          "complete": 3328,
+          "replace": 743,
+          "delete": 169,
+          "insert": 151
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 287,
+            "complete": 2278,
+            "replace": 217,
+            "delete": 41,
+            "insert": 29
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 715,
+            "complete": 953,
+            "replace": 476,
+            "delete": 121,
+            "insert": 118
+          },
+          "slr70": {
+            "replace": 37,
+            "clips": 79,
+            "words": 937,
+            "edits": 45,
+            "complete": 49,
+            "insert": 3,
+            "delete": 5
+          },
+          "nchlt": {
+            "replace": 13,
+            "clips": 59,
+            "words": 245,
+            "edits": 16,
+            "complete": 48,
+            "delete": 2,
+            "insert": 1
+          }
+        },
+        "by_speaker": {
+          "groups": 84,
+          "better": 10,
+          "worse": 29,
+          "delta": 101,
+          "ci95": [
+            60.0,
+            146.0
+          ]
+        },
+        "newly_correct": 47,
+        "lost_correct": 76,
+        "by_prompt": {
+          "groups": 1356,
+          "better": 37,
+          "worse": 72,
+          "delta": 101,
+          "ci95": [
+            31.0,
+            197.0
+          ]
+        },
+        "all_readers_correct": 962
+      },
+      "reader": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 1085,
+          "complete": 3326,
+          "replace": 749,
+          "delete": 187,
+          "insert": 149
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 284,
+            "complete": 2279,
+            "replace": 215,
+            "delete": 38,
+            "insert": 31
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 741,
+            "complete": 950,
+            "replace": 484,
+            "delete": 142,
+            "insert": 115
+          },
+          "slr70": {
+            "replace": 38,
+            "clips": 79,
+            "words": 937,
+            "edits": 46,
+            "complete": 48,
+            "delete": 6,
+            "insert": 2
+          },
+          "nchlt": {
+            "replace": 12,
+            "clips": 59,
+            "words": 245,
+            "edits": 14,
+            "complete": 49,
+            "insert": 1,
+            "delete": 1
+          }
+        },
+        "by_speaker": {
+          "groups": 84,
+          "better": 5,
+          "worse": 34,
+          "delta": 123,
+          "ci95": [
+            81.0,
+            168.0
+          ]
+        },
+        "newly_correct": 39,
+        "lost_correct": 70,
+        "by_prompt": {
+          "groups": 1356,
+          "better": 30,
+          "worse": 70,
+          "delta": 123,
+          "ci95": [
+            59.0,
+            212.0
+          ]
+        },
+        "all_readers_correct": 966
+      }
+    },
+    "fused": {
+      "stock": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 860,
+          "complete": 3410,
+          "replace": 576,
+          "delete": 165,
+          "insert": 119
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 237,
+            "complete": 2304,
+            "replace": 180,
+            "delete": 32,
+            "insert": 25
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 572,
+            "complete": 1007,
+            "replace": 353,
+            "delete": 128,
+            "insert": 91
+          },
+          "slr70": {
+            "replace": 32,
+            "clips": 79,
+            "words": 937,
+            "edits": 39,
+            "complete": 49,
+            "delete": 5,
+            "insert": 2
+          },
+          "nchlt": {
+            "replace": 11,
+            "clips": 59,
+            "words": 245,
+            "edits": 12,
+            "complete": 50,
+            "insert": 1
+          }
+        },
+        "all_readers_correct": 1009
+      },
+      "ctc": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 899,
+          "complete": 3405,
+          "replace": 598,
+          "delete": 166,
+          "insert": 135
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 244,
+            "complete": 2304,
+            "replace": 182,
+            "delete": 34,
+            "insert": 28
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 600,
+            "complete": 1000,
+            "replace": 372,
+            "delete": 125,
+            "insert": 103
+          },
+          "slr70": {
+            "replace": 32,
+            "clips": 79,
+            "words": 937,
+            "edits": 40,
+            "complete": 52,
+            "insert": 3,
+            "delete": 5
+          },
+          "nchlt": {
+            "replace": 12,
+            "clips": 59,
+            "words": 245,
+            "edits": 15,
+            "complete": 49,
+            "insert": 1,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 84,
+          "better": 11,
+          "worse": 20,
+          "delta": 39,
+          "ci95": [
+            13.0,
+            69.0
+          ]
+        },
+        "newly_correct": 33,
+        "lost_correct": 38,
+        "by_prompt": {
+          "groups": 1356,
+          "better": 27,
+          "worse": 37,
+          "delta": 39,
+          "ci95": [
+            -7.0,
+            100.0
+          ]
+        },
+        "all_readers_correct": 1007
+      },
+      "hard": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 923,
+          "complete": 3392,
+          "replace": 620,
+          "delete": 153,
+          "insert": 150
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 250,
+            "complete": 2301,
+            "replace": 186,
+            "delete": 32,
+            "insert": 32
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 618,
+            "complete": 990,
+            "replace": 390,
+            "delete": 114,
+            "insert": 114
+          },
+          "slr70": {
+            "replace": 32,
+            "clips": 79,
+            "words": 937,
+            "edits": 40,
+            "complete": 52,
+            "insert": 3,
+            "delete": 5
+          },
+          "nchlt": {
+            "replace": 12,
+            "clips": 59,
+            "words": 245,
+            "edits": 15,
+            "complete": 49,
+            "insert": 1,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 84,
+          "better": 9,
+          "worse": 29,
+          "delta": 63,
+          "ci95": [
+            33.0,
+            96.0
+          ]
+        },
+        "newly_correct": 35,
+        "lost_correct": 53,
+        "by_prompt": {
+          "groups": 1356,
+          "better": 31,
+          "worse": 49,
+          "delta": 63,
+          "ci95": [
+            10.0,
+            140.0
+          ]
+        },
+        "all_readers_correct": 1002
+      },
+      "reader": {
+        "all": {
+          "clips": 3980,
+          "words": 40046,
+          "edits": 907,
+          "complete": 3397,
+          "replace": 607,
+          "delete": 163,
+          "insert": 137
+        },
+        "by_source": {
+          "vctk": {
+            "clips": 2497,
+            "words": 20074,
+            "edits": 243,
+            "complete": 2304,
+            "replace": 181,
+            "delete": 31,
+            "insert": 31
+          },
+          "slr83": {
+            "clips": 1345,
+            "words": 18790,
+            "edits": 608,
+            "complete": 993,
+            "replace": 381,
+            "delete": 125,
+            "insert": 102
+          },
+          "slr70": {
+            "replace": 33,
+            "clips": 79,
+            "words": 937,
+            "edits": 41,
+            "complete": 51,
+            "insert": 3,
+            "delete": 5
+          },
+          "nchlt": {
+            "replace": 12,
+            "clips": 59,
+            "words": 245,
+            "edits": 15,
+            "complete": 49,
+            "insert": 1,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 84,
+          "better": 10,
+          "worse": 27,
+          "delta": 47,
+          "ci95": [
+            20.0,
+            76.0
+          ]
+        },
+        "newly_correct": 33,
+        "lost_correct": 46,
+        "by_prompt": {
+          "groups": 1356,
+          "better": 31,
+          "worse": 46,
+          "delta": 47,
+          "ci95": [
+            5.0,
+            104.0
+          ]
+        },
+        "all_readers_correct": 1007
+      }
+    }
+  },
+  "accents": {
+    "greedy": {
+      "stock": {
+        "all": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 775,
+          "complete": 285,
+          "delete": 429,
+          "replace": 290,
+          "insert": 56
+        },
+        "by_source": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 694,
+            "complete": 55,
+            "delete": 419,
+            "replace": 228,
+            "insert": 47
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 10,
+            "complete": 22,
+            "replace": 8,
+            "insert": 2
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 11,
+            "complete": 6,
+            "replace": 8,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 32,
+            "complete": 45,
+            "replace": 22,
+            "delete": 6,
+            "insert": 4
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 7,
+            "complete": 16,
+            "insert": 1,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 18,
+            "clips": 157,
+            "words": 1065,
+            "edits": 21,
+            "complete": 141,
+            "delete": 2,
+            "insert": 1
+          }
+        }
+      },
+      "ctc": {
+        "all": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 784,
+          "complete": 281,
+          "delete": 429,
+          "replace": 291,
+          "insert": 64
+        },
+        "by_source": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 699,
+            "complete": 52,
+            "delete": 416,
+            "replace": 228,
+            "insert": 55
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 10,
+            "complete": 22,
+            "insert": 3,
+            "replace": 7
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 11,
+            "complete": 6,
+            "replace": 8,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 38,
+            "complete": 43,
+            "replace": 25,
+            "delete": 9,
+            "insert": 4
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 7,
+            "complete": 16,
+            "insert": 1,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 17,
+            "clips": 157,
+            "words": 1065,
+            "edits": 19,
+            "complete": 142,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 60,
+          "better": 9,
+          "worse": 14,
+          "delta": 9,
+          "ci95": [
+            -7.0,
+            26.0
+          ]
+        },
+        "newly_correct": 4,
+        "lost_correct": 8
+      },
+      "hard": {
+        "all": {
+          "insert": 90,
+          "clips": 544,
+          "words": 5585,
+          "edits": 776,
+          "complete": 282,
+          "delete": 365,
+          "replace": 321
+        },
+        "by_source": {
+          "edacc": {
+            "insert": 78,
+            "clips": 258,
+            "words": 3288,
+            "edits": 690,
+            "complete": 53,
+            "delete": 354,
+            "replace": 258
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 11,
+            "complete": 22,
+            "insert": 3,
+            "replace": 8
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 12,
+            "complete": 6,
+            "replace": 9,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 35,
+            "complete": 44,
+            "replace": 23,
+            "delete": 7,
+            "insert": 5
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 8,
+            "complete": 15,
+            "insert": 2,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 17,
+            "clips": 157,
+            "words": 1065,
+            "edits": 20,
+            "complete": 142,
+            "delete": 2,
+            "insert": 1
+          }
+        },
+        "by_speaker": {
+          "groups": 60,
+          "better": 17,
+          "worse": 14,
+          "delta": 1,
+          "ci95": [
+            -18.0,
+            21.0
+          ]
+        },
+        "newly_correct": 9,
+        "lost_correct": 12
+      },
+      "reader": {
+        "all": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 782,
+          "complete": 280,
+          "delete": 360,
+          "replace": 333,
+          "insert": 89
+        },
+        "by_source": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 694,
+            "complete": 55,
+            "delete": 349,
+            "replace": 267,
+            "insert": 78
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 10,
+            "complete": 22,
+            "insert": 3,
+            "replace": 7
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 12,
+            "complete": 5,
+            "replace": 9,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 37,
+            "complete": 43,
+            "replace": 25,
+            "delete": 7,
+            "insert": 5
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 7,
+            "complete": 15,
+            "replace": 6,
+            "insert": 1
+          },
+          "vctk": {
+            "replace": 19,
+            "clips": 157,
+            "words": 1065,
+            "edits": 22,
+            "complete": 140,
+            "delete": 2,
+            "insert": 1
+          }
+        },
+        "by_speaker": {
+          "groups": 60,
+          "better": 14,
+          "worse": 15,
+          "delta": 7,
+          "ci95": [
+            -14.0,
+            29.0
+          ]
+        },
+        "newly_correct": 7,
+        "lost_correct": 12
+      }
+    },
+    "fused": {
+      "stock": {
+        "all": {
+          "clips": 544,
+          "words": 5585,
+          "edits": 766,
+          "complete": 288,
+          "delete": 418,
+          "replace": 285,
+          "insert": 63
+        },
+        "by_source": {
+          "edacc": {
+            "clips": 258,
+            "words": 3288,
+            "edits": 691,
+            "complete": 54,
+            "delete": 408,
+            "replace": 231,
+            "insert": 52
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 8,
+            "complete": 23,
+            "replace": 7,
+            "insert": 1
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 13,
+            "complete": 6,
+            "insert": 3,
+            "replace": 8,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 30,
+            "complete": 46,
+            "replace": 19,
+            "delete": 6,
+            "insert": 5
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 7,
+            "complete": 16,
+            "insert": 2,
+            "replace": 5
+          },
+          "vctk": {
+            "replace": 15,
+            "clips": 157,
+            "words": 1065,
+            "edits": 17,
+            "complete": 143,
+            "delete": 2
+          }
+        }
+      },
+      "ctc": {
+        "all": {
+          "insert": 70,
+          "clips": 544,
+          "words": 5585,
+          "edits": 763,
+          "complete": 287,
+          "delete": 410,
+          "replace": 283
+        },
+        "by_source": {
+          "edacc": {
+            "insert": 60,
+            "clips": 258,
+            "words": 3288,
+            "edits": 690,
+            "complete": 53,
+            "delete": 400,
+            "replace": 230
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 7,
+            "complete": 24,
+            "replace": 6,
+            "insert": 1
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 10,
+            "complete": 7,
+            "replace": 7,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 31,
+            "complete": 45,
+            "replace": 20,
+            "delete": 6,
+            "insert": 5
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 9,
+            "complete": 14,
+            "insert": 3,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 14,
+            "clips": 157,
+            "words": 1065,
+            "edits": 16,
+            "complete": 144,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 60,
+          "better": 15,
+          "worse": 11,
+          "delta": -3,
+          "ci95": [
+            -21.0,
+            16.0
+          ]
+        },
+        "newly_correct": 6,
+        "lost_correct": 7
+      },
+      "hard": {
+        "all": {
+          "insert": 99,
+          "clips": 544,
+          "words": 5585,
+          "edits": 776,
+          "complete": 283,
+          "delete": 367,
+          "replace": 310
+        },
+        "by_source": {
+          "edacc": {
+            "insert": 86,
+            "clips": 258,
+            "words": 3288,
+            "edits": 697,
+            "complete": 53,
+            "delete": 357,
+            "replace": 254
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 7,
+            "complete": 24,
+            "replace": 6,
+            "insert": 1
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 12,
+            "complete": 6,
+            "replace": 8,
+            "insert": 2,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 32,
+            "complete": 44,
+            "replace": 20,
+            "delete": 6,
+            "insert": 6
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 10,
+            "complete": 13,
+            "insert": 4,
+            "replace": 6
+          },
+          "vctk": {
+            "replace": 16,
+            "clips": 157,
+            "words": 1065,
+            "edits": 18,
+            "complete": 143,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 60,
+          "better": 13,
+          "worse": 16,
+          "delta": 10,
+          "ci95": [
+            -10.0,
+            31.0
+          ]
+        },
+        "newly_correct": 5,
+        "lost_correct": 10
+      },
+      "reader": {
+        "all": {
+          "insert": 101,
+          "clips": 544,
+          "words": 5585,
+          "edits": 778,
+          "complete": 283,
+          "delete": 362,
+          "replace": 315
+        },
+        "by_source": {
+          "edacc": {
+            "insert": 89,
+            "clips": 258,
+            "words": 3288,
+            "edits": 699,
+            "complete": 53,
+            "delete": 352,
+            "replace": 258
+          },
+          "nchlt": {
+            "clips": 29,
+            "words": 85,
+            "edits": 7,
+            "complete": 24,
+            "replace": 6,
+            "insert": 1
+          },
+          "slr70": {
+            "clips": 12,
+            "words": 134,
+            "edits": 10,
+            "complete": 7,
+            "replace": 7,
+            "insert": 1,
+            "delete": 2
+          },
+          "slr83": {
+            "clips": 66,
+            "words": 859,
+            "edits": 33,
+            "complete": 43,
+            "replace": 21,
+            "delete": 6,
+            "insert": 6
+          },
+          "speechocean762": {
+            "clips": 22,
+            "words": 154,
+            "edits": 11,
+            "complete": 13,
+            "insert": 4,
+            "replace": 7
+          },
+          "vctk": {
+            "replace": 16,
+            "clips": 157,
+            "words": 1065,
+            "edits": 18,
+            "complete": 143,
+            "delete": 2
+          }
+        },
+        "by_speaker": {
+          "groups": 60,
+          "better": 13,
+          "worse": 17,
+          "delta": 12,
+          "ci95": [
+            -8.0,
+            33.0
+          ]
+        },
+        "newly_correct": 6,
+        "lost_correct": 11
+      }
+    }
+  },
+  "general": {
+    "greedy": {
+      "stock": {
+        "macro_points": 5.537278457251071,
+        "change": 0.0,
+        "split": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "new_spans": 0,
+        "changed": 0
+      },
+      "ctc": {
+        "macro_points": 5.765458534186662,
+        "change": 0.2281800769355907,
+        "split": {
+          "ami": 7.109283196239718,
+          "common-voice": 7.291112293773284,
+          "earnings22": 9.133765468473777,
+          "fleurs": 4.641909814323608,
+          "gigaspeech": 10.577149587750295,
+          "jargon-tts": 9.038461538461538,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.9548989113530326,
+          "spgispeech": 3.160504028093369,
+          "voxpopuli": 6.1082416348529085
+        },
+        "paired95": [
+          0.13,
+          0.34
+        ],
+        "new_spans": 3,
+        "changed": 385
+      },
+      "hard": {
+        "macro_points": 5.852359075901333,
+        "change": 0.31508061865026243,
+        "split": {
+          "ami": 7.344300822561692,
+          "common-voice": 7.344332091538052,
+          "earnings22": 9.045374189746612,
+          "fleurs": 4.575596816976128,
+          "gigaspeech": 10.671378091872791,
+          "jargon-tts": 8.846153846153847,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 3.1104199066874028,
+          "spgispeech": 3.2224746953108863,
+          "voxpopuli": 6.445093195598473
+        },
+        "paired95": [
+          0.19,
+          0.47
+        ],
+        "new_spans": 3,
+        "changed": 485
+      },
+      "reader": {
+        "macro_points": 5.86721278269496,
+        "change": 0.32993432544388984,
+        "split": {
+          "ami": 7.1680376028202115,
+          "common-voice": 7.557211282597126,
+          "earnings22": 9.251620506776664,
+          "fleurs": 4.641909814323608,
+          "gigaspeech": 10.671378091872791,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.9237947122861585,
+          "spgispeech": 3.2018178062383806,
+          "voxpopuli": 6.557377049180328
+        },
+        "paired95": [
+          0.21,
+          0.47
+        ],
+        "new_spans": 3,
+        "changed": 451
+      }
+    },
+    "fused": {
+      "stock": {
+        "macro_points": 5.364266044124863,
+        "change": 0.0,
+        "split": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "new_spans": 6,
+        "changed": 0
+      },
+      "ctc": {
+        "macro_points": 5.537619753601044,
+        "change": 0.1733537094761809,
+        "split": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.244031830238727,
+          "gigaspeech": 10.789163722025913,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.9390931043734907,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.912621359223301,
+          "voxpopuli": 6.242982259151134
+        },
+        "paired95": [
+          0.09,
+          0.26
+        ],
+        "new_spans": 7,
+        "changed": 273
+      },
+      "hard": {
+        "macro_points": 5.603740902073549,
+        "change": 0.23947485794868634,
+        "split": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.199823165340407,
+          "gigaspeech": 10.906949352179033,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.8854306412664341,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 6.355266112732989
+        },
+        "paired95": [
+          0.13,
+          0.36
+        ],
+        "new_spans": 3,
+        "changed": 382
+      },
+      "reader": {
+        "macro_points": 5.579122447300829,
+        "change": 0.21485640317596583,
+        "split": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.927519151443724,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.789163722025913,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.974592026440818,
+          "voxpopuli": 6.355266112732989
+        },
+        "paired95": [
+          0.12,
+          0.33
+        ],
+        "new_spans": 3,
+        "changed": 344
+      }
+    }
+  },
+  "decisions": {
+    "greedy": {
+      "sufficient": true,
+      "gain": false,
+      "controls": false,
+      "accent": false,
+      "general": false,
+      "preservation": false
+    },
+    "fused": {
+      "sufficient": true,
+      "gain": false,
+      "controls": false,
+      "accent": false,
+      "general": false,
+      "preservation": false
+    }
+  },
+  "passed": false,
+  "scope": "A new pairing of public W5 training recordings only. Scripts, speaker identifiers, take identifiers and WAVs were disjoint for this comparison, not globally new. Original supplies: VCTK, OpenSLR 83, OpenSLR 70 and NCHLT. No speechocean762 reading formed a retained pair. The initial within-source-only inventory had 711 hard pairs, below 800. Allowing prompts shared by corpora only after checking identical normalized providers yielded 1180. The sample rule and training threshold did not use any outcomes of the new fits. Training sources are already in the qualification exclusion inventory. No blind opening, technical selection or product change.",
+  "method": "A repeat of a token is another target occurrence. Compute forward probabilities reaching each nonblank state for the first time and weight by the probability of completing the reference. The resulting time weights sum to one per target occurrence, independently per recording. Compare the clear speaker’s full posterior at those events to the second speaker’s own event averages. The hard control uses the same pooled probabilities and a one-hot target. Every arm includes sequence CTC and full frame KL. The compact CTC calculation adds log Z_full minus log Z_subset per valid frame to the restricted negative log probability. Compare its gradients with the full-column CPU control. First-emission probabilities and sequence masses were compared with exhaustive four-class paths through length six. Both controls and both speakers saw the same CTC target.",
+  "decision": "Reject: cross-speaker transfer added 123 greedy edits and 47 fused edits on held readings of 1,356 prompts, with 100 and 36 respectively from OpenSLR 83. Both controls also regressed on held prompts. None improved natural macro U-WER. No further seeds, native or confirmation work."
+}

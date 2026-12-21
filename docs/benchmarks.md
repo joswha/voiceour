@@ -3614,3 +3614,27 @@ Overlapping windows recovered four values but lost seven. Selection on
 other speakers recovered 390 values. Every changed layout also added
 deletion spans with greedy recognition. The
 [shipping recognizer](asr.md#model-contract-and-vendor-rules) is unchanged.
+
+## AgentBench W11: two people reading the same sentence — 2026-12-21
+
+**Learning from a second reader increased errors on other voices.**
+The [paired reading study](../benchmarks/results/20261221-agentbench-w11-readers.json)
+formed 6,087 pairs from the public accent training pool. One recording
+in each pair matched the provider's words under stock recognition.
+The comparison used the estimated time of each token's first occurrence
+in each reading. The speakers did not need to talk at the same speed.
+
+The check used 3,980 recordings of 1,356 prompts from 84 other speakers.
+Neither the speakers nor the prompts entered this fit. The pool had
+already been used in earlier research.
+
+| With the language model | Check errors on 40,046 words | Prompts correct for all readers | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 860 | 1,009 | 5.3643% | 6 |
+| Transcript only | 899 | 1,007 | 5.5376% | 7 |
+| Transcript and target token | 923 | 1,002 | 5.6037% | 3 |
+| Transcript and other reader's probabilities | 907 | 1,007 | 5.5791% | 3 |
+
+OpenSLR 83 accounted for 36 of the 47 additional errors in the last
+row. The same comparison without the language model added 123 errors.
+No arm justified a [recognizer change](asr.md#model-contract-and-vendor-rules).
