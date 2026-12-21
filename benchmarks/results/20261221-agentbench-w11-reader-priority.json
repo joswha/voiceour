@@ -1,0 +1,1138 @@
+{
+  "choice-lock": {
+    "admissible_per_row": {
+      "1": 1765,
+      "2": 100,
+      "3": 2,
+      "4": 9,
+      "6": 1,
+      "64": 1,
+      "8": 2
+    },
+    "all_decisions_sha256": "594f9ce513db6ed630af5348ac8288f11e6d28f8ef6984ab78d5780c2d5674f8",
+    "ambiguity": {
+      "admissible": 2093,
+      "all_mixed_orders": 0,
+      "distinct_patterns": 1923,
+      "distinct_vectors": 2054,
+      "max_orders_per_pattern": 360,
+      "menu_tie_breaks": 0,
+      "mixed_tie_breaks": 0,
+      "mixed_unreachable_rows": 0,
+      "order_row_changes": 2404080,
+      "order_row_remaining_ties": 0,
+      "order_sensitive_rows": 115,
+      "orders": 40320,
+      "reachable": 2017,
+      "reachable_nonmixed": 137,
+      "rows": 1880,
+      "rows_with_remaining_tie": 0,
+      "rows_with_vector_collisions": 6,
+      "singleton_patterns": 37,
+      "tied_rows": 115,
+      "unreachable": 76,
+      "vector_collisions": 39
+    },
+    "commitments": {
+      "admissibility_sha256": "39f66e0a74ecb114fedbffb18268080c7ddfeec4599b021110ece291fcc828dc",
+      "latent_raw": "09b7a31fe683d052fc043b99f1afe62a581357daf367823d35d5c2f63ffc0306",
+      "menu_cost_witness_sha256": "034db5d4ac2c021b3c951744d89ebce6f8d8f6d77715f8b1bb73ce938c66a5b6",
+      "raw": "a901023c97ca790eae882eb2fb79fd0c2ec7a3a1cbd454516fae98ab84e61eb6"
+    },
+    "guards": {
+      "accepted_fresh": 305367,
+      "accepted_from_complete": 118,
+      "accepted_from_latent": 1832,
+      "accepted_from_multiple": 81,
+      "accepted_from_native": 7,
+      "accepted_from_single": 55,
+      "accepted_lexical": 6905835,
+      "accepted_observed": 16744,
+      "admissible": 2093,
+      "equal": 2840,
+      "equal_rejected": 747,
+      "first_witness_fresh": 1973,
+      "first_witness_lexical": 797,
+      "first_witness_observed": 99,
+      "higher": 55041,
+      "lower": 2122,
+      "lower_survivors": 0,
+      "mixed_not_menu_zero": 48,
+      "native_lexical_identity": 1556,
+      "per_order_fresh": 272901,
+      "per_order_lexical": 6090910,
+      "per_order_observed": 15040,
+      "rows": 1880,
+      "rows_with_equal_alternatives": 233,
+      "rows_with_lower": 181
+    },
+    "largest_multiple_sets": 30219,
+    "original_counts_reproduced": true,
+    "original_coverage": {
+      "accepted_distinct": 53,
+      "complete_from_complete": 36,
+      "complete_from_latent": 1844,
+      "complete_paths": 13160,
+      "complete_risk": 8270,
+      "complete_risk_saved": 124,
+      "different_controls": 36,
+      "distinct_lexical": 60003,
+      "duplicates": 37431,
+      "failed_readers": 2,
+      "fallback_rows": 2,
+      "first_witness_fresh": 1557,
+      "first_witness_lexical": 560,
+      "first_witness_observed": 81,
+      "lower_risk": 4204,
+      "lower_risk_pruned": 1953,
+      "member_locked": 445,
+      "member_locked_with_neighbors": 381,
+      "member_open": 7110,
+      "mixed_from_complete": 31,
+      "mixed_from_latent": 1832,
+      "mixed_from_multiple": 9,
+      "mixed_from_single": 8,
+      "mixed_risk": 8226,
+      "mixed_risk_saved": 168,
+      "multiple_sets": 90451,
+      "multiple_skipped": 13835,
+      "multiple_visited": 76616,
+      "ordered_options": 97434,
+      "primary_not_complete": 17,
+      "primary_not_latent": 48,
+      "primary_strict_over_complete": 17,
+      "rank_pruned": 55872,
+      "rows": 1880,
+      "rows_capped": 1,
+      "rows_with_multiple": 539,
+      "single_sets": 3898,
+      "tested": 2251,
+      "tied_with_latent": 1336,
+      "vote_locked": 36,
+      "vote_locked_with_neighbors": 28,
+      "vote_open": 620,
+      "worse_than_latent": 52583
+    },
+    "original_search": "e6a60e97e1feb4ed776a82299c9b302b34e6d8ff5e4945ad3708d13d8a397774",
+    "plan": "e9191b4133a4df998bd33df5a3dd21c0b49a90765ef8f27b9be6780f77983ca9",
+    "proof": "1fd60fa445d7b1ad15ffd9ed062884191cc7381742051c8023c70e7a45a242fb",
+    "reachable_per_row": {
+      "1": 1765,
+      "2": 105,
+      "3": 3,
+      "4": 5,
+      "5": 1,
+      "8": 1
+    },
+    "scope": "All eligibility, fallback and decision patterns locked without scoring modules or labels.",
+    "vectors_per_row": {
+      "1": 1765,
+      "2": 100,
+      "3": 5,
+      "36": 1,
+      "4": 8,
+      "6": 1
+    }
+  },
+  "plan": {
+    "archived_input_order_is_not_a_fitted_order": true,
+    "audio_manifest": "5618fec03d1900ffa080a5a0392ce37ab0116e3db25eaf28607a0788e6fc0a65",
+    "bench": {
+      "bench/agentbench/general_errors.py": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e",
+      "bench/agentbench/word_tail.py": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+      "bench/src/voiceour_bench/metrics.py": "307eb4f113bda8e72faa513fce4885befde425ed7a80036deab6354e8a50a539",
+      "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+      "bench/src/voiceour_bench/paired_gate.py": "a685cea5e8f02e5e48a94fb5bd169b9feb94b77640f22d782b6cdedd8095a875",
+      "bench/uv.lock": "51a33e1c1d9695b4a5aea808b9eecfd513204daa20d969578a68ae6bab714875"
+    },
+    "cap": 16384,
+    "choice_commitment": "Native archive order; options, vectors and guards by canonical JSONL hash. Variable rows in archive order, then all lexicographic permutations, little-endian uint16 slots. Omitted rows always slot 0.",
+    "controls": [
+      "native",
+      "latent",
+      "complete",
+      "mixed"
+    ],
+    "expected_capped_entries": 97434,
+    "expected_capped_row_oracle_percent": {
+      "exact": "1964822632106101351502117766265/403820047785419112062324651373",
+      "percent": 4.8655896181513105
+    },
+    "expected_distinct_lexical": 60003,
+    "expected_mixed_macro_percent": {
+      "exact": "673288614480907815947423488520/134606682595139704020774883791",
+      "percent": 5.0018959051682215
+    },
+    "expected_native_substitutions": 2,
+    "expected_rows": 1880,
+    "family": "Reference-free. The original capped morepanel menu, including locked islands, exact\nnative boundaries, complete paths, all singles, first 16384 multiple sets and earliest\nlexical representatives. Reproduce the original search first. Test EVERY lower and\nequal risk representative relative to that row's actual mixed winner. Reject lower\nrisks by a strict witness or abort. For each tie and the mixed incumbent itself require\nzero possible OR forced interval losses on observed and every gap times every lexical\nclass and a fresh type. Identity is equality; repeated teachers share proofs, not risk\nweights. A first failing teacher and witness class suffice for rejection.\n\nEvery remaining choice is fixed before scoring. The incumbent is slot zero, then\noriginal menu order. For every permutation of the eight distinct reader positions\n(including duplicate votes), minimize the tuple of individual unit lexical distances\nin that order, using stable first occurrence at complete equality. The same permutation\napplies to every recording. Independent replay uses the other scanner, interval layers,\nbit-vector and scalar costs, reverse optimal edges, full alphabet expansion and recursive\npriority filtering, not the primary tuple minima. Equal decision patterns mean identical\nfirst-lexical choices on every row, including synthetic. Retain only aggregate hashes.\n",
+    "fresh_phases": [
+      "freeze",
+      "proof",
+      "measure"
+    ],
+    "invocation": "From repository root, export every thread_limits variable as 1. PYTHONPATH=$PWD/bench/agentbench:$PWD/.build/agentbench/w11/tools uv --no-config run --frozen --offline --no-sync --project bench python -B .build/agentbench/w11/tools/tieorder_run.py PHASE vN",
+    "latentgap": {
+      "decisions.jsonl": "09b7a31fe683d052fc043b99f1afe62a581357daf367823d35d5c2f63ffc0306",
+      "edges.json": "c5a0f89ef8ce465d983f250681ad122b8b232a8c83ac8f978439d0caf725c26f",
+      "plan.json": "ebe97f804c3760081a0fe67207b4a1a06a7458e042137893c72d66fbefe2d61f",
+      "report.json": "0958622b7f081191feabe4a50280b2d4b1ff2228217bd957b744277bd417b0f0",
+      "search.json": "70001a6003522e9331d2e2000bb35a5c49e203486aea2057ed21e7cb3e539b29",
+      "verification.json": "97a34d4bdf1de8ef2f0d495c3fac4a2caa755440f4e95b25416b21efbf25f9ca"
+    },
+    "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+    "menufloor_v3": {
+      "plan.json": "2379fad5d49553fefea683b562a93ecedfb471f9fc173782c022684f1f3c4ca4",
+      "proof.json": "7e47e699254394d9c05680560f6057be531b8c3e56bc27415712b443ccb32b88",
+      "report.json": "b93266c6ebbc0f9d350bfa4c2ebd346ac1a5e7c683c716eac230c135a405af1b",
+      "verification.json": "379b757c496995fbb81ac69341ea59db877c73f00f95da406ddf93c12458b1fd"
+    },
+    "metric_columns": [
+      "ls-clean",
+      "ls-other",
+      "ami",
+      "earnings22",
+      "gigaspeech",
+      "spgispeech",
+      "voxpopuli",
+      "common-voice",
+      "fleurs",
+      "jargon-tts",
+      "new_spans",
+      "marker_changes"
+    ],
+    "metrics": "Post choice lock ONLY. Score every locked option once. Neither actual reference safety\nnor normalized errors ever change a row choice. Reject an entire permutation for any\nnew paired_gate reference deletion span vs native or any word_tail protected-sequence\nchange vs native on ANY of the 1880 recordings. Also minimize over all permutations\nignoring only these two actual checks as an explicitly optimistic bound. No replacement\nof an unsafe row by mixed. Nine equal-weight natural sources, 200 rows each, 31980 words;\n80 synthetic excluded from macro, included in all safety checks. Minimize integer\nnatural word errors, integer all-row errors and exact macro percent separately. Count\norders and distinct all-record patterns meeting each threshold: gain >=1/10 percentage\npoint vs exact old mixed (also native for context), <=49/10%, strictly <5%, jointly.\nReproduce the previous independent-row safe tie bound by taking minimum error counts\nonly. Count how often locally attainable savings are unreachable under any priority.\nThese are reference-informed bounds, not evaluated recognizers or selected orders.\n",
+    "metrics_commitment": "Every permutation in lexicographic order, columns below as little-endian int64. First ten columns are word-error counts.",
+    "morepanel": {
+      "decisions.jsonl": "a901023c97ca790eae882eb2fb79fd0c2ec7a3a1cbd454516fae98ab84e61eb6",
+      "edges.json": "f72a52169eb39d56e8c1582fa875cc3223835e1e65a5403d27354a43c451682f",
+      "plan.json": "464126244a53dfa50196bc6a52a8d6a3d6c99f1394ca26e54bc4afeff966fdb6",
+      "report.json": "0177506b4f15b44d1e42662409a17320cee176b5473055a73d0f851650bf60bb",
+      "search.json": "e6a60e97e1feb4ed776a82299c9b302b34e6d8ff5e4945ad3708d13d8a397774",
+      "verification.json": "e0890ce5445ea5fb662d3f981799eac35c209189896044649eafe1d14791fb6a"
+    },
+    "original_guard": "Input is exactly eight raw strings, in archived order, after failed members copy native.\nStart from the frozen raw medoid vote. Keep native surfaces for matches and any island\ncontaining a digit or polarity marker on either side. Exhaust every subset of remaining\nislands. Compare case-folded raw lexical parts of those same atoms, not formatted chunks:\nNFKC; letter/digit runs with internal apostrophes, punctuation boundaries, no English\nnormalization or numerical equivalence. Risk is total unit word distance to the eight\nobservations (including repetitions), i.e. eight times uniform empirical expected edits.\nBreak risk ties towards more vote islands, then vote on earlier islands first.\n\nEach panel member, including native, supplies a zero-gap reference proxy. It also supplies\none proxy per gap (including ends) and insertion class: all lexical types anywhere in the\npanel plus one fresh symbol. This covers any missing single word under equality-only costs.\nAn insertion is never an output option. Preserve multiplicity, even when two events have\nthe same resulting word sequence. For each proxy, consider ALL minimum-edit alignments to\nnative and separately to the proposal. An interval of >=2 contiguous deleted words is\npossible if any optimal path deletes it, forced if all do. Subintervals count: an old longer\nspan covers a shorter one. A witness is a possible interval not possible for native OR a\nforced one not forced for native. No arbitrary alignment tie break, no penalty just for\nnative ambiguity. Not equivalent to guarding one chosen alignment: if both sides can but\nneed not delete a pair, pairing differently chosen optima could still expose a loss.\n\nDirect = entire marker-protected raw vote. Zero = least risk subject to no zero-gap witness.\nLatent (fixed primary) = identical optimization with no witness over the union of original\nand single-insertion proxies. Native is always admissible. Neither the finite uncertainty\nset nor the raw alignment rules certify actual reference safety. No reference, identifier,\nsplit, metric, paired gate, model, prior outcome or fitted parameter enters these decisions.\n",
+    "original_menu": "Frozen additional raw menu, one recording at a time. No identifiers, metadata, priors,\nlabels, normalized scoring words, gate or saved decisions. The old latent choice (including\nits original island tie preference) is recomputed unchanged from the eight inputs.\n\nUse the original atom, medoid vote, alignment and marker rules. Native is a common backbone.\nAlign each of the other seven complete readings and the original vote separately to native.\nBetween consecutive exact matched keys keep or replace the WHOLE disagreement, including\nadjacent insertions, displacements and deletions. If either side has a locked atom, keep all\nnative atoms in that island; no unlocked sub-fragments. All matching surfaces are native.\nEach member's complete protected path uses all its open islands and no others. Proposals are\nindexed by [native start,stop) and the entire raw replacement; coalesce identical splices.\nA mix may use two splices only if at least one unchanged native anchor separates them, so\nneither splice consumes the other's flanking matches or recuts an adjacent displacement.\nNo synthetic words or new spellings. Only inter-atom whitespace can be recut.\n\nFirst admit latent, native and the seven complete protected paths in panel order. This prefix\nalone is the whole-reading control. For the primary append ALL individual open splices (also\nfrom the vote), then compatible sets of at least two splices, ordered by increasing number\nof changed islands, then lexicographic splice-index sequence. Splice order: native start,\nstop, then first proposing source in archived order, vote last. Visit at most 16384 multiple\nsplice sets per recording; singles and complete paths are unconditional outside that budget.\nCount all compatible sets by interval DP before clipping. Count actual distinct lexical\noutputs separately; two sets or complete paths may emit the same surface or lexical sequence.\n\nFor both optimizations minimize the exact sum of unit lexical edit distances to ALL eight\nreadings with multiplicity; tie in menu order (latent first, native second). Equal lexical\noutputs share risk and safety; retain the earliest. Latent is already certified. Check only\nstrictly better ranks in increasing rank order, stopping at the first safe one in each menu.\nNo safety relaxation: use latentgap possible AND forced interval containment, observed and\nevery gap with every panel lexical type plus a fresh type. Identical teacher duplicates are\nlogically identical tests. A single witness suffices to reject; first-failing class is counted\nin distinct teacher order, observed, then fresh, then lexical within each teacher. Never use\nthe insertion proxies as output words. No cost, cutoff or vote weight is learned.\n",
+    "permutations": 40320,
+    "prior_code": {
+      "conserve_align.py": "ebf5e54777ad2e0083f4869989c0fdf924931588d62bea8c307d71755bb12e64",
+      "conserve_check.py": "1e672fb07ad189bdfe0d6459578b596df5ad2ecabeba4b570f5df8019d69bc27",
+      "conserve_measure.py": "1c095faf06fb10bcadc5cee343bffe354de21408f35dcfaf4a409e197d9ed2a9",
+      "conserve_plan.py": "27adb84c2c2e5e5db1e000777159b4cd13ebb68102c2413d0d5bfeac08e4c44c",
+      "conserve_verify.py": "0e6b12735aee968e1ed9f5a64d5600a6850f5baaae2a762f55f4695a37f5c61b",
+      "latentgap_check.py": "3d727620bb0e47485aa548d17ac1caef07c102fe8cdac9e07feb587675b8a690",
+      "latentgap_measure.py": "aea07e7f96b9d125a80668e5ec8d51c758cc5b8860bb5e7d285e9d2802d04112",
+      "latentgap_rule.py": "d1b74a6fc998239a270f2ec22d433b15dc0645b0b0e4dbe107cb4d8e5bcfc090",
+      "latentgap_run.py": "18b01bcbf95775c8deda2ed79b639249ba25bfa7d2aa86a19766de9ce3dc03cc",
+      "menufloor_proof.py": "f4a36b54d87a78ccb3d9027722bcf45899397806d0950c082f17ba1ca766e648",
+      "menufloor_run.py": "f53a46cd216b66c93ab53ea3cde5029f59400877b7c056840f95d2a735adb574",
+      "menufloor_solver.py": "2ce356aa2db53599f65c4560ee302347608976d01c01c934f225fb79731de694",
+      "morepanel_archive.py": "dc3048e675f8ebf633b063a889efae7fc189dc6265aabbbd45b9c5ddb0596315",
+      "morepanel_check.py": "0b875aec24648741893346adc4be24f0d87453a498494e33e3cde60ad08e0c7b",
+      "morepanel_measure.py": "95026d6a0fb6257697ee6491658aa273e9d87d2aad42362d0012551774a7f5b9",
+      "morepanel_rule.py": "47e327e056eeef68e59284c95c61f339ae4f3c5a3d2604f1a664b4f9ca2ea283",
+      "morepanel_run.py": "de79c3ca0506b24fc1dde689b8b7ccb31dfd2af187e5d376c941f3c29d30cfb2"
+    },
+    "proof": "Synthetic precondition. Reproduce the original exhaustive certificate, then recover the\nfull admissible risk-tie sets without any pruning: binary eight-reader panels, all four/four\ntiny pairs and protected, repeated, empty, aliased and clipped cases. Enumerate compatible\nsplice masks, all edit scripts on observed and all single-insertion proxies, and every\nreader order on each distinct ambiguous vector table. Also exhaust small equal-sum vector\ntables with repeats and explicit eight-position complete-equality, menu fallback and\nunreachable choices. Compare both solvers to a third direct sort. Exhaust a tiny scoring\nfamily including a synthetic hazard, marker-only rejection, identical patterns, empty safe\nfamily, exact equalities at all thresholds and incompatible individual row minima.\n",
+    "protocol": "Open W11 reference-informed feasibility, never a recognition result, fitted priority,\nqualification, training, transfer, deployment or authorization to draw. No saved examples,\nper-order results, best or fitted reader ordering, chosen indices, targets, references or\nindividual decisions. Only aggregate counts and commitments. Exactly eight archived\nDecember raw readings, 1880 records and two recorded failures substituted by native.\nNo models, audio, downloads, technical or sealed sets. CPU, four single-thread workers.\n\n1. Exclusively freeze the complete protocol, all script snapshots, inherited benchmark,\nreader, input, language environment, control, answer-manifest and oracle digests. 2. Require\nbounded exhaustive synthetic proofs. 3. Rebuild original raw search, every lower and tied\nrisk check, both old decision streams and every common priority decision, using ONLY raw\nreadings. Match the entire original coverage and witness stream. Lock aggregate proofs to\ndisk before loading the manifest, historical scores, evaluation normalizer or safety gate.\n4. Score those immutable choices in memory. Confirm all original controls, gate metrics and\nthe capped first-lexical safe row bound; compare whole-order mathematical minima exactly.\n5. Independently re-derive the proof, raw lock and full report read-only; require identical\naggregate counts, hashes, fractions and cutoffs. Never replace or delete failed attempts.\n",
+    "python": "3.14.11",
+    "raw_inputs": {
+      "canary-qwen-2.5b": "21af91b8a9703f877dee296fafd79fd8607e86eeaf04f792a723a1e5b3fb9aac",
+      "cohere-2b": "d955b82d832383e3e507d7314d08d3a7c34e1715bfd77f13f11cec766ea30d7a",
+      "cohere-nano": "8b7c4afe84a44524afafc49c8f6145c946f4039c512430c70d4c2bc2f74fce30",
+      "granite-4.1-2b": "869017a0e4cebe074992835fc3b1666bcba137c69e9c1b1a48e0bcc472126367",
+      "granite-4.1-2b-nar": "708a1e5a638deeb58f57ff621808dd7f5234a9febaef7d693af7a9cac593c0c0",
+      "granite-470m-prod": "b4a811a4a96dd4f698e4ced48dd152dc9a6051de33bb1327f1c53a5be50c2a06",
+      "granite-5.0-2b": "70db1fdc4af26ae12b6bf2d66f689d33b92a2880992e5f2e03b5d6df39a2175e",
+      "qwen3-asr-1.7b": "9211aa28a2bb95efbe0348ae7afe88a4bdc1c681100a2e4c66ec34b9a54415bc"
+    },
+    "read_only_phase": "verify",
+    "reader_order": [
+      "granite-470m-prod",
+      "cohere-2b",
+      "granite-4.1-2b-nar",
+      "granite-5.0-2b",
+      "granite-4.1-2b",
+      "canary-qwen-2.5b",
+      "qwen3-asr-1.7b",
+      "cohere-nano"
+    ],
+    "scripts": {
+      "tieorder_family.py": "9f3b91da3d79cf3ab176a1a1ff4ba3442cfdf7d2425fc95d07ea7283bb8efbff",
+      "tieorder_proof.py": "fa4648423f785a0928c7dc12f97e9364fe2828a5a66ba0688fbd521f598346de",
+      "tieorder_run.py": "d3fcbdc57b10b45f85b95b43cb2dd61a98198b967e4891e2fb3aa412607354a8",
+      "tieorder_scores.py": "8aaa88d231ccd3942062c0c3867d7eb6c21a51d94644fab055ade35b2278e732"
+    },
+    "sources": [
+      "ls-clean",
+      "ls-other",
+      "ami",
+      "earnings22",
+      "gigaspeech",
+      "spgispeech",
+      "voxpopuli",
+      "common-voice",
+      "fleurs",
+      "jargon-tts"
+    ],
+    "thread_limits": {
+      "BLIS_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "RAYON_NUM_THREADS": 1,
+      "VECLIB_MAXIMUM_THREADS": 1
+    },
+    "unicode": "16.0.0",
+    "versions": {
+      "jiwer": "4.0.0",
+      "numpy": "2.5.1",
+      "rapidfuzz": "3.14.5",
+      "whisper-normalizer": "0.1.12"
+    },
+    "workers": 4
+  },
+  "report": {
+    "all_order_metrics_sha256": "a719bbbdd436e0922aaf52a7e533ea212cd201b6ba912d3700d4860a24c446e6",
+    "ambiguity": {
+      "admissible": 2093,
+      "all_mixed_orders": 0,
+      "distinct_patterns": 1923,
+      "distinct_vectors": 2054,
+      "max_orders_per_pattern": 360,
+      "menu_tie_breaks": 0,
+      "mixed_tie_breaks": 0,
+      "mixed_unreachable_rows": 0,
+      "order_row_changes": 2404080,
+      "order_row_remaining_ties": 0,
+      "order_sensitive_rows": 115,
+      "orders": 40320,
+      "reachable": 2017,
+      "reachable_nonmixed": 137,
+      "rows": 1880,
+      "rows_with_remaining_tie": 0,
+      "rows_with_vector_collisions": 6,
+      "singleton_patterns": 37,
+      "tied_rows": 115,
+      "unreachable": 76,
+      "vector_collisions": 39
+    },
+    "choice_lock": "931a90308b6970c5817c502f2c568fe1b577f2f86726d6e1c9f15f254e228f4b",
+    "controls_and_local_bound": {
+      "capped_first_lexical_at_most_mixed": {
+        "errors_by_source": {
+          "ami": 102,
+          "common-voice": 102,
+          "earnings22": 272,
+          "fleurs": 155,
+          "gigaspeech": 417,
+          "jargon-tts": 33,
+          "ls-clean": 28,
+          "ls-other": 64,
+          "spgispeech": 132,
+          "voxpopuli": 251
+        },
+        "macro": {
+          "exact": "1964822632106101351502117766265/403820047785419112062324651373",
+          "percent": 4.8655896181513105
+        },
+        "natural": {
+          "errors": 1523,
+          "helped_mixed": 32,
+          "hurt_mixed": 0,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 8076,
+          "rows": 1800,
+          "saved_vs_mixed": 42,
+          "words": 31980
+        },
+        "synthetic": {
+          "errors": 33,
+          "helped_mixed": 1,
+          "hurt_mixed": 0,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 150,
+          "rows": 80,
+          "saved_vs_mixed": 1,
+          "words": 520
+        }
+      },
+      "complete": {
+        "errors_by_source": {
+          "ami": 102,
+          "common-voice": 108,
+          "earnings22": 281,
+          "fleurs": 161,
+          "gigaspeech": 426,
+          "jargon-tts": 34,
+          "ls-clean": 30,
+          "ls-other": 74,
+          "spgispeech": 133,
+          "voxpopuli": 259
+        },
+        "macro": {
+          "exact": "2031863412315090882384333311005/403820047785419112062324651373",
+          "percent": 5.031606091520195
+        },
+        "natural": {
+          "errors": 1574,
+          "helped_mixed": 2,
+          "hurt_mixed": 8,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 8120,
+          "rows": 1800,
+          "saved_vs_mixed": -9,
+          "words": 31980
+        },
+        "synthetic": {
+          "errors": 34,
+          "helped_mixed": 0,
+          "hurt_mixed": 0,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 150,
+          "rows": 80,
+          "saved_vs_mixed": 0,
+          "words": 520
+        }
+      },
+      "latent": {
+        "errors_by_source": {
+          "ami": 98,
+          "common-voice": 114,
+          "earnings22": 283,
+          "fleurs": 162,
+          "gigaspeech": 427,
+          "jargon-tts": 34,
+          "ls-clean": 30,
+          "ls-other": 74,
+          "spgispeech": 133,
+          "voxpopuli": 258
+        },
+        "macro": {
+          "exact": "2039331093458237443788053978840/403820047785419112062324651373",
+          "percent": 5.050098687873694
+        },
+        "natural": {
+          "errors": 1579,
+          "helped_mixed": 12,
+          "hurt_mixed": 21,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 8241,
+          "rows": 1800,
+          "saved_vs_mixed": -14,
+          "words": 31980
+        },
+        "synthetic": {
+          "errors": 34,
+          "helped_mixed": 0,
+          "hurt_mixed": 0,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 153,
+          "rows": 80,
+          "saved_vs_mixed": 0,
+          "words": 520
+        }
+      },
+      "mixed": {
+        "errors_by_source": {
+          "ami": 102,
+          "common-voice": 107,
+          "earnings22": 277,
+          "fleurs": 158,
+          "gigaspeech": 427,
+          "jargon-tts": 34,
+          "ls-clean": 30,
+          "ls-other": 73,
+          "spgispeech": 133,
+          "voxpopuli": 258
+        },
+        "macro": {
+          "exact": "673288614480907815947423488520/134606682595139704020774883791",
+          "percent": 5.0018959051682215
+        },
+        "natural": {
+          "errors": 1565,
+          "helped_mixed": 0,
+          "hurt_mixed": 0,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 8076,
+          "rows": 1800,
+          "saved_vs_mixed": 0,
+          "words": 31980
+        },
+        "synthetic": {
+          "errors": 34,
+          "helped_mixed": 0,
+          "hurt_mixed": 0,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 150,
+          "rows": 80,
+          "saved_vs_mixed": 0,
+          "words": 520
+        }
+      },
+      "native": {
+        "errors_by_source": {
+          "ami": 117,
+          "common-voice": 131,
+          "earnings22": 301,
+          "fleurs": 200,
+          "gigaspeech": 440,
+          "jargon-tts": 45,
+          "ls-clean": 34,
+          "ls-other": 83,
+          "spgispeech": 146,
+          "voxpopuli": 266
+        },
+        "macro": {
+          "exact": "2242725455407486620419654045840/403820047785419112062324651373",
+          "percent": 5.553774429245822
+        },
+        "natural": {
+          "errors": 1718,
+          "helped_mixed": 63,
+          "hurt_mixed": 175,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 9613,
+          "rows": 1800,
+          "saved_vs_mixed": -153,
+          "words": 31980
+        },
+        "synthetic": {
+          "errors": 45,
+          "helped_mixed": 1,
+          "hurt_mixed": 10,
+          "marker_changes": 0,
+          "new_spans": 0,
+          "risk": 209,
+          "rows": 80,
+          "saved_vs_mixed": -11,
+          "words": 520
+        }
+      }
+    },
+    "eligibility": {
+      "accepted_fresh": 305367,
+      "accepted_from_complete": 118,
+      "accepted_from_latent": 1832,
+      "accepted_from_multiple": 81,
+      "accepted_from_native": 7,
+      "accepted_from_single": 55,
+      "accepted_lexical": 6905835,
+      "accepted_observed": 16744,
+      "admissible": 2093,
+      "equal": 2840,
+      "equal_rejected": 747,
+      "first_witness_fresh": 1973,
+      "first_witness_lexical": 797,
+      "first_witness_observed": 99,
+      "higher": 55041,
+      "lower": 2122,
+      "lower_survivors": 0,
+      "mixed_not_menu_zero": 48,
+      "native_lexical_identity": 1556,
+      "per_order_fresh": 272901,
+      "per_order_lexical": 6090910,
+      "per_order_observed": 15040,
+      "rows": 1880,
+      "rows_with_equal_alternatives": 233,
+      "rows_with_lower": 181
+    },
+    "families": {
+      "optimistic_unrestricted": {
+        "feasible": true,
+        "gain_vs_mixed_pp": {
+          "exact": "1435684183556123560982615/108349892080874459904031299",
+          "percent": 0.013250444056598608
+        },
+        "gain_vs_native_pp": {
+          "exact": "228210406916876845089165786385/403820047785419112062324651373",
+          "percent": 0.565128968134199
+        },
+        "margin_to_4_90_pp": {
+          "exact": "-357968143420561262250974677273/4038200477854191120623246513730",
+          "percent": -0.08864546111162304
+        },
+        "margin_to_5_00_pp": {
+          "exact": "4585190436485784981134997410/403820047785419112062324651373",
+          "percent": 0.011354538888376963
+        },
+        "margin_to_gain_requirement_pp": {
+          "exact": "-93993050245313224294205149/1083498920808744599040312990",
+          "percent": -0.08674955594340139
+        },
+        "meets_at_minimum": {
+          "all_three": false,
+          "at_most_4_90": false,
+          "below_5_00": true,
+          "gain_ge_0_10_vs_mixed": false,
+          "gain_ge_0_10_vs_native": true,
+          "same_macro_as_mixed": false,
+          "strictly_better_than_mixed": true
+        },
+        "minima": {
+          "all_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1592
+          },
+          "macro_percent": {
+            "orders": 60,
+            "patterns": 6,
+            "value": {
+              "exact": "2014515048490609775330488259455/403820047785419112062324651373",
+              "percent": 4.988645461111623
+            }
+          },
+          "natural_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1557
+          }
+        },
+        "orders": 40320,
+        "passing_orders": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 10308,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 40320,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 12566
+        },
+        "passing_patterns": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 259,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 1923,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 364
+        },
+        "patterns": 1923
+      },
+      "safe": {
+        "feasible": true,
+        "gain_vs_mixed_pp": {
+          "exact": "1435684183556123560982615/108349892080874459904031299",
+          "percent": 0.013250444056598608
+        },
+        "gain_vs_native_pp": {
+          "exact": "228210406916876845089165786385/403820047785419112062324651373",
+          "percent": 0.565128968134199
+        },
+        "margin_to_4_90_pp": {
+          "exact": "-357968143420561262250974677273/4038200477854191120623246513730",
+          "percent": -0.08864546111162304
+        },
+        "margin_to_5_00_pp": {
+          "exact": "4585190436485784981134997410/403820047785419112062324651373",
+          "percent": 0.011354538888376963
+        },
+        "margin_to_gain_requirement_pp": {
+          "exact": "-93993050245313224294205149/1083498920808744599040312990",
+          "percent": -0.08674955594340139
+        },
+        "meets_at_minimum": {
+          "all_three": false,
+          "at_most_4_90": false,
+          "below_5_00": true,
+          "gain_ge_0_10_vs_mixed": false,
+          "gain_ge_0_10_vs_native": true,
+          "same_macro_as_mixed": false,
+          "strictly_better_than_mixed": true
+        },
+        "minima": {
+          "all_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1592
+          },
+          "macro_percent": {
+            "orders": 60,
+            "patterns": 6,
+            "value": {
+              "exact": "2014515048490609775330488259455/403820047785419112062324651373",
+              "percent": 4.988645461111623
+            }
+          },
+          "natural_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1557
+          }
+        },
+        "orders": 40320,
+        "passing_orders": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 10308,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 40320,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 12566
+        },
+        "passing_patterns": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 259,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 1923,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 364
+        },
+        "patterns": 1923
+      }
+    },
+    "local_bound_gain_vs_mixed_pp": {
+      "exact": "64680624367358515088311045/474524145458776864938101823",
+      "percent": 0.1363062870169111
+    },
+    "locked_option_scores_sha256": "b844fd7aed1563ee245757afa130efb369c697c3d0e708b3e8e6ed8e4e66b1a1",
+    "opportunity": {
+      "natural": {
+        "actual_unsafe_options": 0,
+        "alternatives": 211,
+        "better_error_alternatives": 42,
+        "changes_markers": 0,
+        "equal_error_alternatives": 124,
+        "improved_reachable_safe_rows": 32,
+        "improved_safe_options": 42,
+        "improved_safe_rows": 32,
+        "lost_local_savings": 0,
+        "new_spans": 0,
+        "options": 2011,
+        "options_with_spans": 0,
+        "order_sensitive_rows": 113,
+        "rows": 1800,
+        "rows_with_full_local_saving_reachable": 32,
+        "tied_rows": 113,
+        "worse_error_alternatives": 45
+      },
+      "synthetic": {
+        "actual_unsafe_options": 0,
+        "alternatives": 2,
+        "better_error_alternatives": 1,
+        "changes_markers": 0,
+        "equal_error_alternatives": 0,
+        "improved_reachable_safe_rows": 1,
+        "improved_safe_options": 1,
+        "improved_safe_rows": 1,
+        "lost_local_savings": 0,
+        "new_spans": 0,
+        "options": 82,
+        "options_with_spans": 0,
+        "order_sensitive_rows": 2,
+        "rows": 80,
+        "rows_with_full_local_saving_reachable": 1,
+        "tied_rows": 2,
+        "worse_error_alternatives": 1
+      }
+    },
+    "plan": "e9191b4133a4df998bd33df5a3dd21c0b49a90765ef8f27b9be6780f77983ca9",
+    "prior_metrics_sha256": "adbc40be563aa415013a19927b0411984b62f53ee78f14720e1a7d378219b723",
+    "proof": "1fd60fa445d7b1ad15ffd9ed062884191cc7381742051c8023c70e7a45a242fb",
+    "safety_partition": {
+      "both": {
+        "orders": 0,
+        "patterns": 0
+      },
+      "markers_only": {
+        "orders": 0,
+        "patterns": 0
+      },
+      "neither": {
+        "orders": 40320,
+        "patterns": 1923
+      },
+      "spans_only": {
+        "orders": 0,
+        "patterns": 0
+      }
+    },
+    "scope": "Reference-informed exhaustive feasibility bounds only. No order identified, selected, trained, qualified or deployed.",
+    "source_words": {
+      "ami": 1702,
+      "common-voice": 1879,
+      "earnings22": 3394,
+      "fleurs": 4524,
+      "gigaspeech": 4245,
+      "jargon-tts": 520,
+      "ls-clean": 3727,
+      "ls-other": 3215,
+      "spgispeech": 4841,
+      "voxpopuli": 4453
+    },
+    "units": "Macro percentages and percentage-point gains; integer minima independent. Safety on all 1880, natural macro on 1800.",
+    "violations_summed_over_orders": {
+      "marker_changes": 0,
+      "new_spans": 0
+    }
+  },
+  "verification": {
+    "all_decisions_sha256": "594f9ce513db6ed630af5348ac8288f11e6d28f8ef6984ab78d5780c2d5674f8",
+    "all_order_metrics_sha256": "a719bbbdd436e0922aaf52a7e533ea212cd201b6ba912d3700d4860a24c446e6",
+    "ambiguity": {
+      "admissible": 2093,
+      "all_mixed_orders": 0,
+      "distinct_patterns": 1923,
+      "distinct_vectors": 2054,
+      "max_orders_per_pattern": 360,
+      "menu_tie_breaks": 0,
+      "mixed_tie_breaks": 0,
+      "mixed_unreachable_rows": 0,
+      "order_row_changes": 2404080,
+      "order_row_remaining_ties": 0,
+      "order_sensitive_rows": 115,
+      "orders": 40320,
+      "reachable": 2017,
+      "reachable_nonmixed": 137,
+      "rows": 1880,
+      "rows_with_remaining_tie": 0,
+      "rows_with_vector_collisions": 6,
+      "singleton_patterns": 37,
+      "tied_rows": 115,
+      "unreachable": 76,
+      "vector_collisions": 39
+    },
+    "choice_lock": "931a90308b6970c5817c502f2c568fe1b577f2f86726d6e1c9f15f254e228f4b",
+    "eligibility": {
+      "accepted_fresh": 305367,
+      "accepted_from_complete": 118,
+      "accepted_from_latent": 1832,
+      "accepted_from_multiple": 81,
+      "accepted_from_native": 7,
+      "accepted_from_single": 55,
+      "accepted_lexical": 6905835,
+      "accepted_observed": 16744,
+      "admissible": 2093,
+      "equal": 2840,
+      "equal_rejected": 747,
+      "first_witness_fresh": 1973,
+      "first_witness_lexical": 797,
+      "first_witness_observed": 99,
+      "higher": 55041,
+      "lower": 2122,
+      "lower_survivors": 0,
+      "mixed_not_menu_zero": 48,
+      "native_lexical_identity": 1556,
+      "per_order_fresh": 272901,
+      "per_order_lexical": 6090910,
+      "per_order_observed": 15040,
+      "rows": 1880,
+      "rows_with_equal_alternatives": 233,
+      "rows_with_lower": 181
+    },
+    "families": {
+      "optimistic_unrestricted": {
+        "feasible": true,
+        "gain_vs_mixed_pp": {
+          "exact": "1435684183556123560982615/108349892080874459904031299",
+          "percent": 0.013250444056598608
+        },
+        "gain_vs_native_pp": {
+          "exact": "228210406916876845089165786385/403820047785419112062324651373",
+          "percent": 0.565128968134199
+        },
+        "margin_to_4_90_pp": {
+          "exact": "-357968143420561262250974677273/4038200477854191120623246513730",
+          "percent": -0.08864546111162304
+        },
+        "margin_to_5_00_pp": {
+          "exact": "4585190436485784981134997410/403820047785419112062324651373",
+          "percent": 0.011354538888376963
+        },
+        "margin_to_gain_requirement_pp": {
+          "exact": "-93993050245313224294205149/1083498920808744599040312990",
+          "percent": -0.08674955594340139
+        },
+        "meets_at_minimum": {
+          "all_three": false,
+          "at_most_4_90": false,
+          "below_5_00": true,
+          "gain_ge_0_10_vs_mixed": false,
+          "gain_ge_0_10_vs_native": true,
+          "same_macro_as_mixed": false,
+          "strictly_better_than_mixed": true
+        },
+        "minima": {
+          "all_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1592
+          },
+          "macro_percent": {
+            "orders": 60,
+            "patterns": 6,
+            "value": {
+              "exact": "2014515048490609775330488259455/403820047785419112062324651373",
+              "percent": 4.988645461111623
+            }
+          },
+          "natural_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1557
+          }
+        },
+        "orders": 40320,
+        "passing_orders": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 10308,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 40320,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 12566
+        },
+        "passing_patterns": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 259,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 1923,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 364
+        },
+        "patterns": 1923
+      },
+      "safe": {
+        "feasible": true,
+        "gain_vs_mixed_pp": {
+          "exact": "1435684183556123560982615/108349892080874459904031299",
+          "percent": 0.013250444056598608
+        },
+        "gain_vs_native_pp": {
+          "exact": "228210406916876845089165786385/403820047785419112062324651373",
+          "percent": 0.565128968134199
+        },
+        "margin_to_4_90_pp": {
+          "exact": "-357968143420561262250974677273/4038200477854191120623246513730",
+          "percent": -0.08864546111162304
+        },
+        "margin_to_5_00_pp": {
+          "exact": "4585190436485784981134997410/403820047785419112062324651373",
+          "percent": 0.011354538888376963
+        },
+        "margin_to_gain_requirement_pp": {
+          "exact": "-93993050245313224294205149/1083498920808744599040312990",
+          "percent": -0.08674955594340139
+        },
+        "meets_at_minimum": {
+          "all_three": false,
+          "at_most_4_90": false,
+          "below_5_00": true,
+          "gain_ge_0_10_vs_mixed": false,
+          "gain_ge_0_10_vs_native": true,
+          "same_macro_as_mixed": false,
+          "strictly_better_than_mixed": true
+        },
+        "minima": {
+          "all_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1592
+          },
+          "macro_percent": {
+            "orders": 60,
+            "patterns": 6,
+            "value": {
+              "exact": "2014515048490609775330488259455/403820047785419112062324651373",
+              "percent": 4.988645461111623
+            }
+          },
+          "natural_edits": {
+            "orders": 330,
+            "patterns": 6,
+            "value": 1557
+          }
+        },
+        "orders": 40320,
+        "passing_orders": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 10308,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 40320,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 12566
+        },
+        "passing_patterns": {
+          "all_three": 0,
+          "at_most_4_90": 0,
+          "below_5_00": 259,
+          "gain_ge_0_10_vs_mixed": 0,
+          "gain_ge_0_10_vs_native": 1923,
+          "same_macro_as_mixed": 0,
+          "strictly_better_than_mixed": 364
+        },
+        "patterns": 1923
+      }
+    },
+    "mode": "Independent read-only reconstruction; synthetic exhaustion, raw search, choices, scores and exact extrema identical.",
+    "opportunity": {
+      "natural": {
+        "actual_unsafe_options": 0,
+        "alternatives": 211,
+        "better_error_alternatives": 42,
+        "changes_markers": 0,
+        "equal_error_alternatives": 124,
+        "improved_reachable_safe_rows": 32,
+        "improved_safe_options": 42,
+        "improved_safe_rows": 32,
+        "lost_local_savings": 0,
+        "new_spans": 0,
+        "options": 2011,
+        "options_with_spans": 0,
+        "order_sensitive_rows": 113,
+        "rows": 1800,
+        "rows_with_full_local_saving_reachable": 32,
+        "tied_rows": 113,
+        "worse_error_alternatives": 45
+      },
+      "synthetic": {
+        "actual_unsafe_options": 0,
+        "alternatives": 2,
+        "better_error_alternatives": 1,
+        "changes_markers": 0,
+        "equal_error_alternatives": 0,
+        "improved_reachable_safe_rows": 1,
+        "improved_safe_options": 1,
+        "improved_safe_rows": 1,
+        "lost_local_savings": 0,
+        "new_spans": 0,
+        "options": 82,
+        "options_with_spans": 0,
+        "order_sensitive_rows": 2,
+        "rows": 80,
+        "rows_with_full_local_saving_reachable": 1,
+        "tied_rows": 2,
+        "worse_error_alternatives": 1
+      }
+    },
+    "original_and_row_bound_reproduced": true,
+    "plan": "e9191b4133a4df998bd33df5a3dd21c0b49a90765ef8f27b9be6780f77983ca9",
+    "proof": "1fd60fa445d7b1ad15ffd9ed062884191cc7381742051c8023c70e7a45a242fb",
+    "report": "54939dc8fe4f2a9622ac2451fab317012627ec730f26f0b1212f24ca1f8e7b81",
+    "safety_partition": {
+      "both": {
+        "orders": 0,
+        "patterns": 0
+      },
+      "markers_only": {
+        "orders": 0,
+        "patterns": 0
+      },
+      "neither": {
+        "orders": 40320,
+        "patterns": 1923
+      },
+      "spans_only": {
+        "orders": 0,
+        "patterns": 0
+      }
+    },
+    "status": "verified"
+  },
+  "proof": {
+    "plan": "e9191b4133a4df998bd33df5a3dd21c0b49a90765ef8f27b9be6780f77983ca9",
+    "proof": {
+      "checks": {
+        "accepted": 407,
+        "boundary_insertions": 10192,
+        "clipped": 3,
+        "distinct_script_problems": 2400,
+        "earliest_not_zero": 3,
+        "eight_reader_tables": 43,
+        "empty": 268,
+        "exhaustive_proxy_tests": 10704,
+        "lexical_alias": 12,
+        "menu_fallback": 40358,
+        "mixed_fallback": 60668,
+        "multiple_admissible": 69,
+        "priority_comparisons": 1734304,
+        "priority_tables": 147,
+        "repeated": 30,
+        "tiny_occurrences": 3334,
+        "tiny_panels": 332,
+        "unreachable_distinct_vectors": 2
+      },
+      "exhaustive_eight_binary_panels": 256,
+      "exhaustive_four_four_panels": 49,
+      "previous": {
+        "checks": {
+          "bit_costs": 1225,
+          "budget_checks": 1318,
+          "clipped": 6,
+          "disjoint": 40,
+          "duplicate_words": 245,
+          "empty": 395,
+          "exhaustive_proxy_tests": 22376,
+          "extra_winner": 22,
+          "locked_neighbors": 3,
+          "options": 6874,
+          "panels": 659,
+          "tied": 85,
+          "witness_triples": 3375
+        },
+        "complete_target_panels": 8,
+        "coverage": "Synthetic only; no recordings or references.",
+        "exhaustive_eight_binary_panels": 256,
+        "exhaustive_four_four_panels": 49,
+        "exhaustive_repeated_ternary_panels": 343,
+        "previous_guard": {
+          "bounded_alphabet": 2,
+          "direct_control_proof": {
+            "disjoint_nonempty_pairs": 32,
+            "exhaustive_pairs": 961,
+            "repeat_pairs": 936,
+            "targeted": 16,
+            "tie_panels": 343,
+            "with_insertions": 424
+          },
+          "maximum_original_length": 3,
+          "novel_representatives": 2,
+          "targeted_panels": 8,
+          "tests": {
+            "ambiguous_intervals": 644,
+            "any_loss": 9358,
+            "boundaries": 1740,
+            "cases": 3165,
+            "competing_minima": 1672,
+            "enumerated_scripts": 195957,
+            "forced_only": 192,
+            "identity": 2430,
+            "independent_subsets": 373,
+            "insertions": 2940,
+            "lexical_different_from_novel": 648,
+            "novel": 1470,
+            "optimal_scripts": 6427,
+            "paired_proxies": 36450,
+            "panels": 224,
+            "repeats": 3000,
+            "triples": 3375
+          }
+        }
+      },
+      "scoring": {
+        "exact_minima": 9,
+        "families": 4
+      },
+      "targeted_panels": 9
+    },
+    "scope": "Synthetic, including all script optima and tiny family scores."
+  },
+  "verification_sha256": "8b59b919e3569432b1183b2aa5c31f85bb6be4eb8c6016bd3b70a37ab739bac5",
+  "scope": "All priority orders over the eight raw readers in the earlier capped diagnostic. Reference-informed family bounds, not ASR performance, selection, qualification, or generalization. No order, individual oracle decision or reference retained.",
+  "decision": "Stop fixed lexicographic reader priority searches. Of 40320 orders, 10308 are below 5% on these same open rows, but none reaches 4.90% or improves the earlier protected mixture by 0.10 percentage point. All observed gains available at risk ties are individually possible, but not with a common priority order. No student or independent draw."
+}

@@ -6914,3 +6914,20 @@ recordings and hurt 27. The paired 95% interval against the
 earlier eight was +0.03 to +0.15 percentage points.
 All three cluster selections kept the earlier method. Neither
 method qualified to teach a smaller recognizer.
+
+## AgentBench W11: breaking ties by recognizer priority — 2026-12-21
+
+**No fixed priority order could reach 4.90%.** The
+[calculation](../benchmarks/results/20261221-agentbench-w11-reader-priority.json)
+kept only readings with the lowest total distance to the eight
+recognizers that passed the omission checks. On 115 recordings
+more than one reading remained. Each priority order preferred
+the smallest distance to its first recognizer, then its second,
+and so on.
+
+The 40,320 orders produced 1,923 distinct sets of decisions.
+None added a deletion span or changed a protected marker.
+Although 10,308 orders gave a general macro U-WER below 5%,
+the minimum was 4.98865%. That was only 0.01325 percentage
+points better than the earlier method. The minimum uses the
+answers to compare orders. No order was retained for recognition.
