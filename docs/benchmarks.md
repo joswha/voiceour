@@ -1265,6 +1265,24 @@ the beam reading. It is absent from the decision (`null`) when the
 lexical check alone settles the choice. This check does not replace
 the [paired promotion gate](#paired-fixed-corpus-promotion-gate).
 
+### W11: acoustic support for an extra word
+
+`ctc_gap.gap_scores(logp, words, probes)` measures the
+[support for a possible omission](#agentbench-w11-listening-for-one-more-word--2026-12-21).
+Use finite character log probabilities, one row per frame.
+Column 0 is blank, column 1 is the word delimiter, and
+the remaining columns are letters. Omit unsupported labels
+without changing the probabilities of the others. Each word is
+a tuple of letter IDs. Each probe is a pair of the number of
+preceding words and a word to insert.
+
+The result gives log probabilities for the unchanged sequence,
+any one nonempty word at each gap, and the requested spellings.
+Every word ends with a delimiter after CTC collapse, including
+the last word. Do not add probabilities across gaps. Inserting a
+copy before or after a word gives the same sequence. The
+calculation cannot add words to a reading.
+
 ### W11: parallel search on saved predictions
 
 For research on saved CTC frames, compile the optional CPU kernel
@@ -7169,3 +7187,32 @@ gave similar readings more weight. That control saved eight
 errors on LibriSpeech other. Changes elsewhere canceled in the
 natural error count. It missed the 4.90% requirement for a teacher.
 Eight recognizers do not meet the device budget. No new sample was drawn.
+
+## AgentBench W11: listening for one more word — 2026-12-21
+
+**The acoustic check saved 49 word edits but allowed two new
+multiword deletions.** The [comparison](../benchmarks/results/20261221-agentbench-w11-acoustic-insertions.json)
+kept the same 173 disagreements between the two
+[omission checks](#agentbench-w11-when-a-teacher-also-misses-a-word--2026-12-21).
+[Wav2Vec2 Base 960h](https://huggingface.co/facebook/wav2vec2-base-960h/tree/22aad52d435eb6dbaf354bdad9b0da84ce7d6156)
+could represent all eight readings on 139 of them. The other
+34 kept the more conservative reading.
+
+For each possible loss, the [letter calculation](#w11-acoustic-support-for-an-extra-word)
+compared the probability of a reading with an extra word to
+the probability without it. A ratio of 1% or more for any
+reader at any disputed gap prevented the change. The fixed rule
+allowed 105 changes. Independent calculations agreed on all
+37,362 probability sums, including the reversed-frame control.
+
+| What could prevent a change | General macro U-WER | New deletion spans |
+|---|---:|---:|
+| Every earlier omission check | 5.0501% | 0 |
+| A supported omission that could cause a loss | 4.8633% | 2 |
+| Any word at a disputed gap | 4.9624% | 1 |
+| Any word at any gap | 5.0236% | 0 |
+| Selection on other recording groups | 5.0049% | 1 |
+
+Neither the fixed rule nor selection met both requirements.
+This comparison used nine recognizers. It did not qualify
+a local recognizer or authorize a new sample.

@@ -1,0 +1,955 @@
+{
+  "plan": {
+    "arms": [
+      "native",
+      "markers",
+      "zero",
+      "latent",
+      "wider",
+      "everywhere",
+      "pooled",
+      "reversed",
+      "supported"
+    ],
+    "control": {
+      "decisions.jsonl": "09b7a31fe683d052fc043b99f1afe62a581357daf367823d35d5c2f63ffc0306",
+      "plan.json": "ebe97f804c3760081a0fe67207b4a1a06a7458e042137893c72d66fbefe2d61f",
+      "report.json": "0958622b7f081191feabe4a50280b2d4b1ff2228217bd957b744277bd417b0f0",
+      "search.json": "70001a6003522e9331d2e2000bb35a5c49e203486aea2057ed21e7cb3e539b29",
+      "verification.json": "97a34d4bdf1de8ef2f0d495c3fac4a2caa755440f4e95b25416b21efbf25f9ca"
+    },
+    "count": {
+      "disputed": 173,
+      "equal_raw": 1707,
+      "labels": 346,
+      "requests": 173,
+      "rows": 1880,
+      "samples": 23041857,
+      "shorter_by_words": 72
+    },
+    "gap": "5cc97346a78fbfba4d693299522253fe66ce8dcb6796a6886b771e7321275391",
+    "indices": "925cf229d97863bf22f45c6cb22693d9a1d17a4207f31dc8cd2ba0fd530c10fc",
+    "limit": 0.01,
+    "method": "W11 separate open general diagnostic, never a teacher fit or product. Replace panel-distance and\nwhole-alternative tests with direct acoustic evidence for the missing words that would expose a multiword\nloss. Use the exact same 173 zero/latent differences across 1880 raw December recordings including 80\nsynthetic. Native, markers, zero and latent choices are immutable. Reconstruct the original eight readers\nincluding two native fallbacks. For each distinct reader and each gap, test original no-insertion, every\npanel lexical type, and one fresh type using the old all-optimal possible AND forced deletion profiles\nversus native. A witness is a new possible OR a new forced interval of at least two words. Require zero to\nhave no witness without insertions. Require latent to have none even with one insertion. Use the alternative\nzero only when all relevant omission witnesses are acoustically disfavored. Neither insertion probes nor\nwaveform transcriptions can be output. No English scoring normalization or reference in any choice.\n\nUse the unmodified Facebook Wav2Vec2 Base 960h character recognizer on exactly those 173 original 16 kHz\nwaveforms, one at a time, no cropping or padding. Require complete F32 probabilities of all 32 labels and\nindependent recomputation of every output using CPU double linear projection (<.001 scaled absolute error).\nReuse the prior verified original release. No claim of independence from LibriSpeech. Supply only indices\nand sample counts to the original audio-only manifest. All raw panel strings and choices stay on this Mac.\n\nCharacter columns: blank, bar delimiter, A-Z and apostrophe in published index order. Drop three specials\nwithout reallocating their probability. For each reader use the prior lexical tokens verbatim in uppercase\nASCII; one delimiter at the end of each word including the last. Any unrepresentable word in any reading\nor infeasible no-gap spelling keeps latent for all new arms. Do not spell out numbers. Count refusals;\nrequire at least 64 fully covered disagreements for further work. Sum over every CTC alignment. For a gap\nwhere a fresh word causes loss, use the mass of ALL nonempty strings over the letter alphabet (a conservative\nsuperset including any safe spellings). Otherwise sum the disjoint masses only for the panel words that\nwould expose loss at this gap. Compare this mass with the same reader's complete unmodified path sum. Do\nnot add positions: duplicate outputs can arise in different gaps. Ratio is evidence, not a posterior.\n\nFixed primary: require every such gap-to-unchanged ratio for every reader strictly below .01, the earlier\nword-tail risk scale. Control wider: same but any extra word at each hazardous gap. Everywhere: any word\nat any gap in any reading. Pooled: weight each reader's largest hazardous-gap mass by panel multiplicity,\nratio of that sum to total unchanged mass with multiplicity. Time foil: reverse frames of the original\nposteriors, same primary rule. Never change thresholds or choose a substitute. Test by explicit path\nenumeration including repeated letters, empty sequences, boundaries, adjacent copies and special labels.\nIndependently replay all witnesses with the prior reverse deletion routine and every real gap with a\nframe-by-frame recurrence. Require maximum absolute log mass difference <1e-6 and identical decisions.\n\nLock choices before any reference access. Use former native-relative paired_gate hazards and protected\nmarkers on all 1880, 9-source natural macro U-WER, 4000 paired within-source cluster draws seed 20261218.\nThree clusters folds as earlier (first four bytes SHA256 preserve: plus cluster, big-endian mod 3). On\nother groups reject any span or marker change, minimize natural macro then changed rows then listed order.\nRequire BOTH primary and held <=4.90% macro, >=0.10 point reduction vs native, and zero new reference spans\nor marker changes; primary must change a different set of readings than the reversed control. Diagnostic\nonly; no selection by controls, training choice, source draw, new recordings, timing or qualification.\n",
+    "minimum": 64,
+    "order": "d1ebc9672f1dcaf17bfbcd05c9a0e37c35f30b27a37d2b7a822802e1a316b0d6",
+    "pins": {
+      "../w7/devbox/eval/general.jsonl": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+      "tools/conserve_align.py": "ebf5e54777ad2e0083f4869989c0fdf924931588d62bea8c307d71755bb12e64",
+      "tools/conserve_plan.py": "27adb84c2c2e5e5db1e000777159b4cd13ebb68102c2413d0d5bfeac08e4c44c",
+      "tools/latentgap_check.py": "3d727620bb0e47485aa548d17ac1caef07c102fe8cdac9e07feb587675b8a690",
+      "tools/latentgap_rule.py": "d1b74a6fc998239a270f2ec22d433b15dc0645b0b0e4dbe107cb4d8e5bcfc090",
+      "tools/letters_encode.py": "96eec39cdbeac9c8a3b6669e282d34c83e3dce9928900dfeeafd1aa34cbef6ef",
+      "tools/letters_source.py": "c75b7e5f61fff01b2e3eeed0203f4560478e8a2d2eb1f8c12560836769fc671a",
+      "tools/soundproof_plan.py": "aea05d23789b20ee6921fc049c4c0b370110b7c2b12920b4d1a01a330bc00bc9",
+      "voice-proof/plan.json": "10e96a155084bb876b28abfe0c1c08721706e7d8c35e0c21b23a09c34dc5b03c",
+      "voice-proof/requests.jsonl": "be378aafd72f23962176f9ae9de846774ab1126fd45125f5120945646e47c852",
+      "wave-letters/release.json": "2b752cf0b7af3570483b955fd81bb589e28d6812a18eeab55ecf32ea0561a0db",
+      "wave-letters/release/vocab.json": "19727f8944fe6459fc3f240ae2c198395b740f6a029bd23e06656266b83bcf64"
+    },
+    "release": "https://huggingface.co/facebook/wav2vec2-base-960h/tree/22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "scripts": {
+      "spare-word.sh": "eaeaba9f48b4d8da1454639c24036f99d357ac8f0808cea0d2cc1c48c52a13db",
+      "spare_cross.py": "cbecba9a95690960f9ad5b3a72517cadc4e578c6139538e8bee5cc914f8f417d",
+      "spare_decide.py": "95bf2f00c7a7a86a4b8f64aeb249d0f757f5bf6acbd105741b4ac05b2a4c9758",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3",
+      "spare_score.py": "d00b12e1223cb53e3f190418526efcebabff936a3ce40873316d2fe2595a4380",
+      "spare_wave.py": "d5ccda7965f4efa736fe9418c90d2bc181876de4b80e9c79f984db9ddb19e8c2"
+    },
+    "selection": [
+      "native",
+      "latent",
+      "zero",
+      "supported",
+      "wider",
+      "everywhere",
+      "pooled"
+    ]
+  },
+  "proof": {
+    "method": "Independent character sum: explicit per-frame fixed-label recurrences and a reverse suffix\nrecurrence for a single unrestricted word. Validate both against all raw paths on tiny alphabets.\nNo recognizer labels or observed outputs in the synthetic tests.\n",
+    "peak": 4.4565240386873484e-11,
+    "plan": "24dc206dc6fd01d0388a30f81fe36fccbaf92ed2ad139c46732fbfe292b3087d",
+    "tests": {
+      "extended": 4,
+      "extended_checks": 108,
+      "paths": 488281,
+      "probes": 5166,
+      "states": 5706,
+      "tests": 171,
+      "wildcards": 369
+    }
+  },
+  "wave": {
+    "counts": {
+      "clips": 173,
+      "frames": 71857,
+      "labels": 2299424,
+      "samples": 23041857
+    },
+    "gpu_peak": 642676224,
+    "method": "Original 50 Hz character model, one entire recording at a time. Raw waveform only, no reader\noutputs or supplied label. Save 32 full-precision log probabilities at every frame. Verify every\nloaded parameter, exact input shape, temporal dimension, vocabulary and projection independently.\n",
+    "output": "1cf47c18c430481fb06a02656ed12563e7d545e8ac22253732dfb6bf649125db",
+    "peak": {
+      "input": 0,
+      "mass": 2.681453578068371e-07,
+      "projection": 1.2424286849799716e-06
+    },
+    "plan": "24dc206dc6fd01d0388a30f81fe36fccbaf92ed2ad139c46732fbfe292b3087d",
+    "tensors": 212,
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "weights": {
+      "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a",
+      "size": 377607901
+    }
+  },
+  "choices": {
+    "arms": [
+      "native",
+      "markers",
+      "zero",
+      "latent",
+      "wider",
+      "everywhere",
+      "pooled",
+      "reversed",
+      "supported"
+    ],
+    "counts": {
+      "any_gap": 34564,
+      "changed_vs_reversed": 51,
+      "covered": 139,
+      "denominators": 1534,
+      "disputed": 173,
+      "everywhere": 15,
+      "failures": 2,
+      "fixed_gap": 1264,
+      "frames": 71857,
+      "fresh": 491,
+      "gaps": 22776,
+      "hazard_gaps": 1222,
+      "lexical": 13115,
+      "pooled": 128,
+      "readers": 983,
+      "reversed": 56,
+      "rows": 1880,
+      "supported": 105,
+      "unrepresented": 34,
+      "wider": 70
+    },
+    "decisions": "c08c834fd0ed7cb99736c9d8cebc642b734c868362579a4d35237cc8412bbf2a",
+    "eligible": true,
+    "method": "Rebuild each lexical witness against an actual panel reading. An unencodable report,\nincluding a number in any raw reader, cannot remove a veto. Preserve all earlier choices.\nNo references, normalizers for scoring, per-source information, fallback transcripts or noise\nin this computation, except original raw readings and the original two native substitutions.\n",
+    "minimum_margin": 0.0017407646010001443,
+    "proof": "624deca842948b4d1815e5379fe6479cc61a133c459f889725d275d0e0811a65",
+    "verification": {
+      "actual_sums": 37362,
+      "max_log_error": 2.3803181647963356e-11
+    },
+    "wave": "215b4ce60ce45c10e8c8fdf2447912567e9207cee67fb04406829ba31edb5e68",
+    "witness_hash": "3015282b5e7ff8f4fb45cf2036c995d97309d636c60994af867ced4e3e047856"
+  },
+  "report": {
+    "advance": false,
+    "bootstrap": {
+      "clusters": 895,
+      "draws": 4000,
+      "scope": "Within-source cluster resampling; held predictions fixed without reselection.",
+      "seed": 20261218
+    },
+    "checks": {
+      "coverage": true,
+      "held": false,
+      "primary": false,
+      "specific": true
+    },
+    "choices": "ca43e431bfb896ed42bbe0d7a0f1ed718553c6303bd55b64baa178809da55693",
+    "method": "Score only locked choices; report native-relative hazards over all 1880 and paired natural rates.\nA separate check uses dynamic word distances, explicit span containment and weighted draws by source.\nNo changed recognition controls, reference-based vetoes, threshold tuning or follow-on data selection.\n",
+    "metric_sha256": "d160a4cf9e253f259f472b07e8ebad50c330b1c8ef54f535ea4d9789bbcede8e",
+    "scores": {
+      "everywhere": {
+        "changed": 320,
+        "delta": -0.5301987047137112,
+        "macro": 5.023575724532112,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1569,
+        "natural_spans": 0,
+        "new_spans": 0,
+        "paired95": [
+          -0.69,
+          -0.37
+        ],
+        "sources": {
+          "ami": {
+            "errors": 98,
+            "new_spans": 0,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 114,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 283,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 159,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 424,
+            "new_spans": 0,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 30,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 72,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 130,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 259,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.026522963341583005,
+          "edits_added": 2,
+          "edits_saved": 12,
+          "improved": 9,
+          "paired95": [
+            -0.05,
+            -0.0
+          ],
+          "worse": 2
+        }
+      },
+      "held": {
+        "changed": 335,
+        "delta": -0.5488991313580729,
+        "macro": 5.004875297887749,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1564,
+        "natural_spans": 1,
+        "new_spans": 1,
+        "paired95": [
+          -0.71,
+          -0.39
+        ],
+        "sources": {
+          "ami": {
+            "errors": 97,
+            "new_spans": 1,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 113,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 282,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 159,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 426,
+            "new_spans": 0,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 30,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 73,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 126,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 258,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.045223389985944676,
+          "edits_added": 10,
+          "edits_saved": 25,
+          "improved": 18,
+          "paired95": [
+            -0.09,
+            -0.01
+          ],
+          "worse": 9
+        }
+      },
+      "latent": {
+        "changed": 307,
+        "delta": -0.5036757413721281,
+        "macro": 5.050098687873694,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1579,
+        "natural_spans": 0,
+        "new_spans": 0,
+        "paired95": [
+          -0.65,
+          -0.35
+        ],
+        "sources": {
+          "ami": {
+            "errors": 98,
+            "new_spans": 0,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 114,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 283,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 162,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 427,
+            "new_spans": 0,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 30,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 74,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 133,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 258,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": 0.0,
+          "edits_added": 0,
+          "edits_saved": 0,
+          "improved": 0,
+          "paired95": [
+            0.0,
+            0.0
+          ],
+          "worse": 0
+        }
+      },
+      "markers": {
+        "changed": 440,
+        "delta": -0.8119287644300766,
+        "macro": 4.741845664815745,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1489,
+        "natural_spans": 13,
+        "new_spans": 13,
+        "paired95": [
+          -1.04,
+          -0.57
+        ],
+        "sources": {
+          "ami": {
+            "errors": 95,
+            "new_spans": 3,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 97,
+            "new_spans": 1,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 268,
+            "new_spans": 2,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 143,
+            "new_spans": 1,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 413,
+            "new_spans": 6,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 32,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 32,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 69,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 118,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 254,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.30825302305794844,
+          "edits_added": 55,
+          "edits_saved": 145,
+          "improved": 101,
+          "paired95": [
+            -0.44,
+            -0.15
+          ],
+          "worse": 43
+        }
+      },
+      "native": {
+        "changed": 0,
+        "delta": 0.0,
+        "macro": 5.553774429245823,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1718,
+        "natural_spans": 0,
+        "new_spans": 0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "sources": {
+          "ami": {
+            "errors": 117,
+            "new_spans": 0,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 131,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 301,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 200,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 440,
+            "new_spans": 0,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 45,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 83,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 146,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 266,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": 0.5036757413721281,
+          "edits_added": 203,
+          "edits_saved": 64,
+          "improved": 54,
+          "paired95": [
+            0.35,
+            0.65
+          ],
+          "worse": 159
+        }
+      },
+      "pooled": {
+        "changed": 395,
+        "delta": -0.7125348321194224,
+        "macro": 4.8412395971264,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1524,
+        "natural_spans": 2,
+        "new_spans": 2,
+        "paired95": [
+          -0.93,
+          -0.49
+        ],
+        "sources": {
+          "ami": {
+            "errors": 94,
+            "new_spans": 1,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 98,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 279,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 153,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 417,
+            "new_spans": 1,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 32,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 73,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 122,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 254,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.20885909074729417,
+          "edits_added": 39,
+          "edits_saved": 94,
+          "improved": 68,
+          "paired95": [
+            -0.32,
+            -0.08
+          ],
+          "worse": 30
+        }
+      },
+      "reversed": {
+        "changed": 342,
+        "delta": -0.6193536660107144,
+        "macro": 4.934420763235107,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1551,
+        "natural_spans": 2,
+        "new_spans": 2,
+        "paired95": [
+          -0.8,
+          -0.43
+        ],
+        "sources": {
+          "ami": {
+            "errors": 96,
+            "new_spans": 1,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 104,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 276,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 156,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 426,
+            "new_spans": 1,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 32,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 74,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 129,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 258,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.11567792463858617,
+          "edits_added": 15,
+          "edits_saved": 43,
+          "improved": 29,
+          "paired95": [
+            -0.19,
+            -0.05
+          ],
+          "worse": 11
+        }
+      },
+      "supported": {
+        "changed": 377,
+        "delta": -0.6904265679375302,
+        "macro": 4.863347861308292,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1530,
+        "natural_spans": 2,
+        "new_spans": 2,
+        "paired95": [
+          -0.88,
+          -0.49
+        ],
+        "sources": {
+          "ami": {
+            "errors": 94,
+            "new_spans": 1,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 100,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 280,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 153,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 418,
+            "new_spans": 1,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 73,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 125,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 253,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.18675082656540204,
+          "edits_added": 30,
+          "edits_saved": 79,
+          "improved": 56,
+          "paired95": [
+            -0.28,
+            -0.09
+          ],
+          "worse": 23
+        }
+      },
+      "wider": {
+        "changed": 357,
+        "delta": -0.5913453701041848,
+        "macro": 4.962429059141638,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1549,
+        "natural_spans": 1,
+        "new_spans": 1,
+        "paired95": [
+          -0.76,
+          -0.42
+        ],
+        "sources": {
+          "ami": {
+            "errors": 99,
+            "new_spans": 1,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 110,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 279,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 158,
+            "new_spans": 0,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 420,
+            "new_spans": 0,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 34,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 30,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 73,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 125,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 255,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.0876696287320567,
+          "edits_added": 19,
+          "edits_saved": 49,
+          "improved": 37,
+          "paired95": [
+            -0.15,
+            -0.03
+          ],
+          "worse": 16
+        }
+      },
+      "zero": {
+        "changed": 428,
+        "delta": -0.7793081432009181,
+        "macro": 4.774466286044904,
+        "marker_changes": 0,
+        "meets_numbers": false,
+        "natural_errors": 1498,
+        "natural_spans": 6,
+        "new_spans": 6,
+        "paired95": [
+          -0.99,
+          -0.56
+        ],
+        "sources": {
+          "ami": {
+            "errors": 95,
+            "new_spans": 1,
+            "words": 1702
+          },
+          "common-voice": {
+            "errors": 98,
+            "new_spans": 0,
+            "words": 1879
+          },
+          "earnings22": {
+            "errors": 271,
+            "new_spans": 0,
+            "words": 3394
+          },
+          "fleurs": {
+            "errors": 143,
+            "new_spans": 1,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "errors": 416,
+            "new_spans": 4,
+            "words": 4245
+          },
+          "jargon-tts": {
+            "errors": 32,
+            "new_spans": 0,
+            "words": 520
+          },
+          "ls-clean": {
+            "errors": 32,
+            "new_spans": 0,
+            "words": 3727
+          },
+          "ls-other": {
+            "errors": 73,
+            "new_spans": 0,
+            "words": 3215
+          },
+          "spgispeech": {
+            "errors": 117,
+            "new_spans": 0,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "errors": 253,
+            "new_spans": 0,
+            "words": 4453
+          }
+        },
+        "versus_latent": {
+          "delta": -0.27563240182878995,
+          "edits_added": 47,
+          "edits_saved": 128,
+          "improved": 91,
+          "paired95": [
+            -0.4,
+            -0.15
+          ],
+          "worse": 36
+        }
+      }
+    },
+    "selection": [
+      "everywhere",
+      "wider",
+      "everywhere"
+    ]
+  },
+  "report_sha256": "581be540ae852a5a29801938aa60278ad042a4b2a92404e36ecf9ae4d3807630",
+  "pre_inference_stop": {
+    "unit_log_sha256": "a857a2bc8c0a83cd0a19d1b4e11fd6f1d2e31ce0fe75a377af112e658b587e34",
+    "reason": "The relative audio manifest was absent beside the remote research directory. Linked the existing verified audio-only manifest at the expected location. No code, data, schedule or decision change."
+  },
+  "scope": "Over-budget diagnostic using the same eight archived readings plus the original character recognizer. Not independent of LibriSpeech. No fitted parameters, deployment measurement, new data, draw or training permission.",
+  "decision": "Reject. On the 139 disagreements with complete supported spellings the fixed veto allowed 105 changes. Across the nine natural sources this saved 49 edits relative to full omission protection but added two multiword deletion spans. The cluster-held selection also missed the accuracy and safety limits."
+}
