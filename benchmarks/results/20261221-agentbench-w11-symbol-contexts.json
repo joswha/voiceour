@@ -1,0 +1,229 @@
+{
+  "plan": {
+    "arms": [
+      "strict",
+      "free_group",
+      "left",
+      "right"
+    ],
+    "inputs": {
+      "qualification/spoken-audit.json": "4c1b60272d88ef32a8d201831bd1c73edf0f3b1ea255d70be67aab81190e4498",
+      "qualification/spoken.json": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+      "symbol-text/README.md": "eff75f448a2618242c617ca5fb247562ab4a9d01254e09246eecfb85bec764a2",
+      "symbols/admission.json": "d72c5456eb817219bf201824eaa68e3aca4d2c4b0c99982d248b4d521483f637",
+      "symbols/identity.json": "402a23fccce0d078ce958dc40b26a1fa1b3fb612bb86c3e2bd166a28c917e412",
+      "symbols/recordings.jsonl": "0d5d5b13a5a8478ca8c7aef2c238cd898c9b8eedd74d56f32ef27c0aeb8bf67d",
+      "symbols/source.json": "0fce0c2153bfa319aad702fc6291b108abd60e9a06ca721d793649d4f7daa5e0",
+      "tools/symbol_target.py": "a95f3ee3cb4dddfaf77529243cf60603e148e95054dcf305c9412c68c661d111"
+    },
+    "method": "W11 training supply, ASR research only. No audio access, formula, synthesis, CROPPING, text edits,\nexternal download, expression evaluation, speaker embeddings, generated targets or evaluation outcome.\nOriginal Speech2LaTeX English human equations_train selection only; keep Korzh et al.'s card, notice\nand CC BY 4.0 with source. Pronunciation prompts and publisher recognizer agreement are not verified\nspeech. Require the exact ordered unambiguous symbol projection to agree with the automatic reading.\n\nCan we learn the acoustic difference of two isolated letters or two digits in real continuous speech,\nwhile holding both adjacent words AND the anonymized source group the same? Same category at the\ncentral position, different symbol. Keep literal alphabetic words or single digit strings, lower-case;\nexclude a/i, ordinal fragments and digits within a run. Require a word on both sides; a common context\nis the exact preceding and following word. Disallow ambiguous positions (the same pair of neighbors\nand symbol category more than once in one recording), equal source IDs, equal folded sentences or\nsame physical recordings. Do not equate group identity with a measured acoustic speaker attribute.\n\nRetain the original disjoint fit/check roles. Assign each utterance within its role to the anchor\nor partner side by bit zero of SHA-256('slot-anchor-v1:' + source ID), so no sentence ID can be\nboth. One utterance at most once. Find maximum bipartite matching by augmenting paths, with ties by\nstable hash of the existing recording ID. Verify maximal cardinality independently by a vertex cover\nand a second matching; count unsplit eligible rows and their optimistic capacity separately. Compare\nagainst counts with only the source-group condition removed and counts with a single neighbor.\nOnly the original strict protocol can authorize a paired-learning test: >=256 nonoverlapping pairs,\n>=8 represented groups and >=64 pairs per category in fit; >=32 pairs, >=3 represented groups,\n>=8 per category in check. Require >=8 distinct letters and >=5 digits common to the matched parts.\nChecks measure prompt disagreement only. Never train from check. No threshold or role adjustment,\nno reopening exhausted or sealed sources, no change to the exclusion inventory or evaluation sets.\n",
+    "roles": [
+      "fit",
+      "check"
+    ],
+    "script": "b1e83dba8d6fdd0803d57b51604ed2d0916ea96c6a11e57ca34b616163d57838"
+  },
+  "report": {
+    "admit": true,
+    "checks": {
+      "check_digits": true,
+      "check_groups": true,
+      "check_letters": true,
+      "check_pairs": true,
+      "common_digits": true,
+      "common_letters": true,
+      "fit_digits": true,
+      "fit_groups": true,
+      "fit_letters": true,
+      "fit_pairs": true
+    },
+    "common_digits": 7,
+    "common_letters": 21,
+    "counts": {
+      "check": {
+        "free_group": {
+          "counts": {
+            "ambiguous": 99,
+            "anchors": 68,
+            "digit_symbols": 7,
+            "digits": 10,
+            "distinct_pairs": 46,
+            "edges": 245,
+            "groups": 4,
+            "letter_symbols": 23,
+            "letters": 43,
+            "matched_rows": 106,
+            "pairs": 53,
+            "slots": 727,
+            "unrestricted_edges": 531,
+            "unrestricted_rows": 158,
+            "upper": 79
+          },
+          "minimum_vertex_cover": 53,
+          "sha256": "56442f0833031765a22fab2b221cbd3518d899bbdb8a7ec3309808f8aab1073d"
+        },
+        "left": {
+          "counts": {
+            "ambiguous": 244,
+            "anchors": 98,
+            "digit_symbols": 7,
+            "digits": 24,
+            "distinct_pairs": 50,
+            "edges": 771,
+            "groups": 3,
+            "letter_symbols": 22,
+            "letters": 54,
+            "matched_rows": 156,
+            "pairs": 78,
+            "slots": 727,
+            "unrestricted_edges": 1514,
+            "unrestricted_rows": 180,
+            "upper": 90
+          },
+          "minimum_vertex_cover": 78,
+          "sha256": "2a698806b6fe099a92303823d7382ead204d0c74f9115c84bc5868918abe2c39"
+        },
+        "right": {
+          "counts": {
+            "ambiguous": 217,
+            "anchors": 103,
+            "digit_symbols": 7,
+            "digits": 15,
+            "distinct_pairs": 50,
+            "edges": 677,
+            "groups": 3,
+            "letter_symbols": 22,
+            "letters": 61,
+            "matched_rows": 152,
+            "pairs": 76,
+            "slots": 727,
+            "unrestricted_edges": 1377,
+            "unrestricted_rows": 186,
+            "upper": 93
+          },
+          "minimum_vertex_cover": 76,
+          "sha256": "ad30b9ae9fba03db0e3556e5a979ae5e2bc20a96a33c8dc5690bf6489c5f7b45"
+        },
+        "strict": {
+          "counts": {
+            "ambiguous": 99,
+            "anchors": 53,
+            "digit_symbols": 7,
+            "digits": 8,
+            "distinct_pairs": 38,
+            "edges": 102,
+            "groups": 3,
+            "letter_symbols": 21,
+            "letters": 33,
+            "matched_rows": 82,
+            "pairs": 41,
+            "slots": 727,
+            "unrestricted_edges": 219,
+            "unrestricted_rows": 132,
+            "upper": 66
+          },
+          "minimum_vertex_cover": 41,
+          "sha256": "83d03b927c3556fe126640d4d3a6743b14e88eb27a0586f26b1ce60b3c5cf95d"
+        }
+      },
+      "fit": {
+        "free_group": {
+          "counts": {
+            "ambiguous": 711,
+            "anchors": 785,
+            "digit_symbols": 10,
+            "digits": 294,
+            "distinct_pairs": 150,
+            "edges": 20532,
+            "groups": 20,
+            "letter_symbols": 23,
+            "letters": 440,
+            "matched_rows": 1468,
+            "pairs": 734,
+            "slots": 6871,
+            "unrestricted_edges": 41308,
+            "unrestricted_rows": 1729,
+            "upper": 864
+          },
+          "minimum_vertex_cover": 734,
+          "sha256": "31a497deef22894a3bd8cf4ef7b990e8a180c1ab1244a7f38fc0afc6cdb4931f"
+        },
+        "left": {
+          "counts": {
+            "ambiguous": 1928,
+            "anchors": 827,
+            "digit_symbols": 10,
+            "digits": 303,
+            "distinct_pairs": 158,
+            "edges": 13008,
+            "groups": 19,
+            "letter_symbols": 23,
+            "letters": 482,
+            "matched_rows": 1570,
+            "pairs": 785,
+            "slots": 6871,
+            "unrestricted_edges": 25931,
+            "unrestricted_rows": 1741,
+            "upper": 870
+          },
+          "minimum_vertex_cover": 785,
+          "sha256": "6d10511bcd113c85e5915b2b8dc9d167a5c2bd1cc538091bbcb01f322fed04ff"
+        },
+        "right": {
+          "counts": {
+            "ambiguous": 1653,
+            "anchors": 820,
+            "digit_symbols": 10,
+            "digits": 284,
+            "distinct_pairs": 165,
+            "edges": 12946,
+            "groups": 18,
+            "letter_symbols": 23,
+            "letters": 485,
+            "matched_rows": 1538,
+            "pairs": 769,
+            "slots": 6871,
+            "unrestricted_edges": 25872,
+            "unrestricted_rows": 1754,
+            "upper": 877
+          },
+          "minimum_vertex_cover": 769,
+          "sha256": "768c2ada89092d92874328d5ce36863d3952d3ff9b3ebebd5087ce456779105e"
+        },
+        "strict": {
+          "counts": {
+            "ambiguous": 711,
+            "anchors": 539,
+            "digit_symbols": 10,
+            "digits": 167,
+            "distinct_pairs": 147,
+            "edges": 1976,
+            "groups": 18,
+            "letter_symbols": 23,
+            "letters": 289,
+            "matched_rows": 912,
+            "pairs": 456,
+            "slots": 6871,
+            "unrestricted_edges": 3934,
+            "unrestricted_rows": 1358,
+            "upper": 679
+          },
+          "minimum_vertex_cover": 456,
+          "sha256": "9cbc1e1542c3978c3c7915d5efa03b3dd7fb0f39f24a2c2de025281f04938e28"
+        }
+      }
+    },
+    "plan": "e6066638d363ecdc5a7611c8746571d52f2d75900e4fdb2d88de10ec53c43e77",
+    "selection": "5ecf950834661c0c01f045e990ce08408e5d6c81d9911a09a43d5d81e259a6de",
+    "synthetic_graphs": 512,
+    "totals": {
+      "check": 251,
+      "check_admitted": 212,
+      "fit": 2496,
+      "fit_admitted": 1914
+    }
+  },
+  "report_digest": "98f5dc626b9a2b73b4d136cec3a7520a1754690cf03e8336dfe4486184c669f2",
+  "scope": "Re-use only the original English human equations_train selection from Korzh et al., Speech2LaTeX, CC BY 4.0, https://huggingface.co/datasets/marsianin500/Speech2Latex/tree/404612abca0f035617fe81fa644f86b554854a80. Restricted here to speech recognition research. Automatic agreement with a prompt does not establish spoken identity, verified transcription or speaker independence.",
+  "decision": "Admit a separately frozen discrimination trial. The two sides of each pair differ in one local symbol, with two identical flanking words and the same anonymous group. Other parts of each complete recording can differ. The check has only three source groups; a within-pair benefit cannot establish transfer."
+}

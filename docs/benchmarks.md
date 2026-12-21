@@ -7498,3 +7498,24 @@ all 162,627 token decisions. All 1,880 original blocked readings
 matched the earlier run exactly. The public checkpoint with
 symbols available failed the accuracy and safety requirements.
 This comparison does not establish independent training data.
+
+## AgentBench W11: different symbols between the same words — 2026-12-21
+
+**The original human recordings supplied 456 training pairs
+and 41 check pairs.** The [supply check](../benchmarks/results/20261221-agentbench-w11-symbol-contexts.json)
+kept the [Speech2LaTeX partitions](#w11-mixed-letters-and-digits).
+Each pair had two different letters or two different digits
+between the same two words in prompts from one source group.
+The rest of the prompts could differ. No recording occurred twice.
+
+| Partition | Letter pairs | Digit pairs | Source groups |
+|---|---:|---:|---:|
+| Training | 289 | 167 | 18 |
+| Check | 33 | 8 | 3 |
+
+Two matching procedures and a minimum vertex cover confirmed
+the largest pair counts under the fixed split of sentence IDs.
+The two partitions shared 21 letter types and seven digit types.
+Agreement between the prompt and the automatic symbol reading
+did not verify what the speaker said. The counts justify testing
+paired training, not a recognition claim.
