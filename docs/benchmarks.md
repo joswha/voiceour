@@ -3828,3 +3828,17 @@ Neither readout improved the 393 developer values. Limiting the change
 to competition between digits preserved general recognition. Allowing
 competition against other words increased general error in every run.
 Neither approach justified a [model change](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: keeping distinct spellings during search — 2026-12-21
+
+**More distinct spellings did not recover another developer value.**
+The [prefix study](../benchmarks/results/20261221-agentbench-w11-prefix-groups.json)
+kept up to four token sequences for each of 16 spellings before each
+search cut. They shared a rank but retained separate acoustic and
+language probabilities. A second rule ignored word boundaries too.
+
+Both rules and the ordinary 64-sequence search gave 350 developer word
+errors and 393 of 440 values. The original 16-sequence search gave
+348 errors and the same values. General macro U-WER ranged from
+5.3522% to 5.3587%. All four searches introduced six or seven deletion
+spans against [native stock](asr.md#model-contract-and-vendor-rules).
