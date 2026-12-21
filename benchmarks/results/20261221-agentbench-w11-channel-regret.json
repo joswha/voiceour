@@ -1,0 +1,432 @@
+{
+  "plan": {
+    "alternatives": 5889,
+    "audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "budget": 16000000000,
+    "cells": 12239007,
+    "columns": "4254d76b7c9cf6773d582c6913c208d2238fad9a996dd7e9748526234196739c",
+    "ctc": "b924efbcdabe2286b2fd0fd1d22e467691e48a81e14bd486a5c89184e0fc9af0",
+    "curves": [
+      0,
+      1,
+      -1,
+      2,
+      -2,
+      3,
+      -3
+    ],
+    "features": "4ef9f2eaa1868c9eac16a479fd6d6c70f764c663d548d8c56503b278fbbd99ca",
+    "frames": 74462,
+    "gap": "5cc97346a78fbfba4d693299522253fe66ce8dcb6796a6886b771e7321275391",
+    "inputs": {
+      "mean": "561483e793ef5e4b5a6ebc4f73374ed8038ed24e6d053b5ca73197933b4fce33",
+      "stock": "87f3268e9f23813bf29c24286da4781796472566c31ab3e7ad499366c4878a47"
+    },
+    "method": "W11 separate complete-path decision experiment. No new model, data, training, solution from\nan earlier refusal or estimation of a speaker property. Does minimizing worst loss to the best\navailable alternative per response help across an unknown static microphone response? This is not\nthe earlier learned equalizer or a frequency displacement. Prior unchanged 91 developer requests,\nall 1773 disjoint regions, 5889 existing single token splices. No evaluation text, corpus cues,\nprofile, personal vocabulary, speaker identity or returned-word rewriting. No closed data.\n\nUse the first three nonconstant cosines of the earlier mel axis, both signs, 3 dB peak before\nsampling, plus unchanged. No tuning. Change each normalized log-power level by the same amount at\nevery time in its band. Leave centered deltas alone, mathematically identical when recomputed before\nrounding. Never move a frame or use another recording. Execute one unchanged stock or four-run mean\nper Metal process, FP32 CPU frontend, same three-utterance batch geometry and sampled driver+RSS\nlimit <16 billion bytes. Reproduce earlier original top-24 scores for all 74462 frames of each\nbranch. For all seven responses use exact log-softmax over the full 16384 labels before retaining\nonly the blank and all columns needed anywhere on a proposal. Do not assign missing labels a floor.\nNumerical checks: reproduce all columns on replay, compare independent CPU log softmax to Metal at\nthe first, middle and last valid frame for every batch member, <.001 absolute. No altered audio files.\n\nAt each frame add .15 times stock minus specialist log probability clipped to +/-4 nats. The\nper-frame normalizer cancels for complete-path differences on the same input. Integrate every\nalignment of the base and of each separate entire token splice. For each change, subtract the\nbase log mass, then subtract this same difference on unchanged input. Add that double difference\nto the original margin, retaining the original decoder language and spelling terms. The default has\nmargin zero for every response. Within each region and response find the greatest resulting margin.\nRegret of a proposal is the largest shortfall against those maxima. Primary: minimize regret. Ties\nby original then earlier proposal. Apply each regional winner once in disjoint original order. Compare\nunchanged, nominal margin, arithmetic mean across responses, maximum of the minimum margin, most votes\nfor first place, reversed response change in the regret rule, and minimum regret. No choice of a\nparticular response as a transcript. Validate every likelihood against a separate C++ gap recursion\nwith all timing factors zero (max absolute log difference <1e-6); verify proposals, ties and decisions\nindependently. Keep both original decisions and disagreement counts; reject a winner discrepancy.\n\nOnly after locking predictions: measure development recovery with the existing estimated judge,\n10000 paired speaker-group draws seed 95202, earlier three speaker rotations minimizing edits plus\nthree times misses. Require fixed and held >=397 at <=352 word edits with >=54 complete requests,\nnet gains in at least two groups and none losing vs 393. Fixed must beat mean, nominal and reverse\non recovery. No average or union as substitute. On failure no general, jargon, further responses,\ntiming or confirmation. Extra forwards are exploratory and do not establish native feasibility.\n",
+    "modes": [
+      "original",
+      "nominal",
+      "average",
+      "floor",
+      "votes",
+      "reverse",
+      "regret"
+    ],
+    "pins": {
+      "dense.jsonl": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "grain-clock/mean.json": "0d632c5eed0753f2de69f67028219194ded3eb9b16cdea34040299e66ab89492",
+      "grain-clock/plan.json": "a8d621685be1d21f7778e4cf4ada6d598368028599161a4d1ad8e0a57d922965",
+      "grain-clock/stock.json": "0b4713c07208c06ceb413e2459fb3c41d931af666a6962b31a05df73dbac5d18",
+      "tools/equalizer.py": "4c70a2adb90052c594864a36a9c9c38ab98f48d01068883165d4f762e46ff13e",
+      "tools/gap_paths.cpp": "8a55b8ab5dfb437bc1f67d199914f17b91446988d7b007ccec6859fa16a6ae8b",
+      "tools/gap_paths.dylib": "2a1488dfa1b61db5dfbd1b1294b0009cea17dbfec418055857354178be1f4684",
+      "tools/gap_proof.py": "4de2e46bb867b7eb4c602bcf814ec67b37d60204b94b9efe66a3743e2ac6b2e4",
+      "tools/route_blank_score.py": "cf7ee018744d157a7ca2aee8b76fb9e375dbf88cb498b5768b2a65294dedd46f"
+    },
+    "primary": "regret",
+    "raw": "11541748dec77be697ad93a2fb9f904a1ae1365b7f62ddf179cb097b2e7741e5",
+    "regions": 1773,
+    "scripts": {
+      "regret-run.sh": "d4d6bb59edb8700204d0dcce0605ffc05138a3871d4811f7fc3c0e1466313d3f",
+      "regret_choose.py": "5dd6c7fedfbde850f50a097cb283dba605eea3d57fccc3ae6b14fcb8bc7fa3b9",
+      "regret_inputs.py": "199ae95051722aac09b4e2d2e09e6215ed361c6692a5b9b6728539ed9ed00297",
+      "regret_plan.py": "f9886e8d8d8f31a31c840ab35136f7bdb5f24637373d3da2970ed1576ff26691",
+      "regret_score.py": "830ea9c7fcd0ebd6fe6034e5149164f3c96abc53e8c49a71e8395aea1c0b1588",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    },
+    "shifts": "a6fe4d3aa72fa3844d9bf328b0e012bd1405cd134b4458f80a31f5821211eab9",
+    "weights": {
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc"
+    }
+  },
+  "stock": {
+    "absolute": 4.0441249211653485e-06,
+    "delta": 2.9802322387695312e-08,
+    "features": [
+      "4ef9f2eaa1868c9eac16a479fd6d6c70f764c663d548d8c56503b278fbbd99ca",
+      "5c03b6a371256ea11c0606e7785581628b716dbd5f4d69553bf2e408516450e7",
+      "d8da802c8e02a770c48409bad1fe8caeb056a8e374858ef3f9818e5c41168305",
+      "d3e537c3fcbf7940958ca585b8c9049853c445a93051542a08e414559ad11948",
+      "ac609e41d8f0328d792b90a51001a5066d07aaaae9c9c5efbdc609966d5b4c16",
+      "3048b5a0891c3f9ba351be96bfd2cc5f52e6c81c346efd11d4ccb1c77b55b8ca",
+      "53312ad2dce046f181ac0d321176ac466df6b6d000431ce36ebc973c8c984517"
+    ],
+    "method": "One fixed model at a time; normalize every full row before storing selected columns. No\nwaveform modification. The alternative implementation recomputes all 80 differences directly.\n",
+    "offsets": "aab780fb0710808d5536224c97f580e8998434af6d41e2679ccd9007da0e7566",
+    "output": "ac474063ce7a3bc8fa12fee964350a06a59a4bf4bb8e33560e0a5ae02a50f7b6",
+    "peak": {
+      "driver": 4736401408,
+      "rss": 3349856256
+    },
+    "plan": "50ce6c621d5651cb0b0f711b3bab404de9ec1413bb032f5e2dd20e9a26baed2c",
+    "role": "stock",
+    "stats": {
+      "checked": 31309824,
+      "frames": 74462,
+      "historical": 91,
+      "replayed": 85673049,
+      "rows": 637,
+      "selected": 85673049,
+      "ticks": 521234
+    },
+    "torch": "2.11.0",
+    "weights": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc"
+  },
+  "mean": {
+    "absolute": 4.077020157922107e-06,
+    "delta": 2.9802322387695312e-08,
+    "features": [
+      "4ef9f2eaa1868c9eac16a479fd6d6c70f764c663d548d8c56503b278fbbd99ca",
+      "5c03b6a371256ea11c0606e7785581628b716dbd5f4d69553bf2e408516450e7",
+      "d8da802c8e02a770c48409bad1fe8caeb056a8e374858ef3f9818e5c41168305",
+      "d3e537c3fcbf7940958ca585b8c9049853c445a93051542a08e414559ad11948",
+      "ac609e41d8f0328d792b90a51001a5066d07aaaae9c9c5efbdc609966d5b4c16",
+      "3048b5a0891c3f9ba351be96bfd2cc5f52e6c81c346efd11d4ccb1c77b55b8ca",
+      "53312ad2dce046f181ac0d321176ac466df6b6d000431ce36ebc973c8c984517"
+    ],
+    "method": "One fixed model at a time; normalize every full row before storing selected columns. No\nwaveform modification. The alternative implementation recomputes all 80 differences directly.\n",
+    "offsets": "aab780fb0710808d5536224c97f580e8998434af6d41e2679ccd9007da0e7566",
+    "output": "728bb45891b19686776f5ebcdc4ada0209ad8135a29903a95a8f50a72bd1165d",
+    "peak": {
+      "driver": 4736401408,
+      "rss": 3349184512
+    },
+    "plan": "50ce6c621d5651cb0b0f711b3bab404de9ec1413bb032f5e2dd20e9a26baed2c",
+    "role": "mean",
+    "stats": {
+      "checked": 31309824,
+      "frames": 74462,
+      "historical": 91,
+      "replayed": 85673049,
+      "rows": 637,
+      "selected": 85673049,
+      "ticks": 521234
+    },
+    "torch": "2.11.0",
+    "weights": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+  },
+  "lock": {
+    "counts": {
+      "alternatives": 5889,
+      "frames": 74462,
+      "regions": 1773,
+      "rows": 91,
+      "selected": 12411
+    },
+    "inputs": {
+      "mean": "9ccb93851285e8db18459fb818e7470caad0299d1b4fe47e6dc0f8a54a881686",
+      "stock": "7afd1875912811df7b40665d7bdffa221f1473ae2616c70381954ea8eb543463"
+    },
+    "method": "Calculate exact probability changes on the locked top columns. Both calculations sum every\nalignment. The replay uses the original batched C++ probability recurrence with zero timing table.\nCompare costs before rounding, scores and token splices. Read no references here.\n",
+    "output": "aae0114b1cf10eefcc34c376a2d9e4234ba43635082ea052577d413313bf6cc1",
+    "plan": "50ce6c621d5651cb0b0f711b3bab404de9ec1413bb032f5e2dd20e9a26baed2c",
+    "scores": "73bd7b33c1fccc4e415bc9895d7972aac35c00f4cfc43a07b485dc8c310566b9",
+    "selections": "6f3dcbdef905aeb8cd76c2daf7934ef4df15600b0a1b1473428b150186b5fd9b"
+  },
+  "verified": {
+    "all_paths": 5980,
+    "checked": 41860,
+    "lock": "8cefa5be132ae0a5eb1a75d5e0428a06f533e562c8c01e6c7d46dffe39c52fce",
+    "max_error": 6.275513442233205e-11
+  },
+  "report": {
+    "advance": false,
+    "dev": {
+      "arms": [
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "original",
+          "recovered": 393
+        },
+        {
+          "errors": 351,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "nominal",
+          "recovered": 393
+        },
+        {
+          "errors": 347,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ],
+          "params": "average",
+          "recovered": 394
+        },
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "floor",
+          "recovered": 393
+        },
+        {
+          "errors": 351,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "votes",
+          "recovered": 393
+        },
+        {
+          "errors": 351,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "reverse",
+          "recovered": 393
+        },
+        {
+          "errors": 347,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "regret",
+          "recovered": 393
+        }
+      ],
+      "paired": [
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 351,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.17,
+          "recovered": 393
+        },
+        {
+          "complete": 55,
+          "errors": 347,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            2.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false,
+          "percent": 3.13,
+          "recovered": 394
+        },
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 351,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.17,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 351,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            -2.0,
+            8.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.17,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 347,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            -4.0,
+            2.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.13,
+          "recovered": 393
+        }
+      ],
+      "rotation": {
+        "complete": 54,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          -3.0,
+          3.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "selected": [
+        0,
+        2,
+        2
+      ],
+      "union": 394
+    },
+    "lock": "8cefa5be132ae0a5eb1a75d5e0428a06f533e562c8c01e6c7d46dffe39c52fce",
+    "method": "Reference comparison follows independent paths. Preserve original grouping, selection,\njudge and paired resamples. Extra signal responses may never be selected or deployed.\n",
+    "tests": {
+      "controls": false,
+      "fixed": false,
+      "held": false
+    },
+    "verification": "ff7adb0d6566b57b3a245c8640561c11d8f1937c06972a99420588512986304a"
+  },
+  "pins": {
+    "plan": "50ce6c621d5651cb0b0f711b3bab404de9ec1413bb032f5e2dd20e9a26baed2c",
+    "stock": "7afd1875912811df7b40665d7bdffa221f1473ae2616c70381954ea8eb543463",
+    "mean": "9ccb93851285e8db18459fb818e7470caad0299d1b4fe47e6dc0f8a54a881686",
+    "lock": "8cefa5be132ae0a5eb1a75d5e0428a06f533e562c8c01e6c7d46dffe39c52fce",
+    "verified": "ff7adb0d6566b57b3a245c8640561c11d8f1937c06972a99420588512986304a",
+    "report": "c79948e8c794c3415723e55e25642f5ed79350b3b5c07eae717a769513b6d735"
+  },
+  "verification": "Both models reproduced all 74,462 original top-24 frames. Every retained full-vocabulary column was computed twice. A separate C++ gap recurrence with zero timing factors matched all 41,860 complete-path likelihood changes, and a second selection rule reproduced every decision and token splice.",
+  "decision": "Reject minimax regret across simulated microphone responses. It saved one word edit and gained no value over the original. The mean across responses recovered 394 but is a control. Selection on other speakers did not advance either. No general, technical or timing comparison follows."
+}

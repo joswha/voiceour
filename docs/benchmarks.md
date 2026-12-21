@@ -7752,3 +7752,27 @@ Only two of the four possible gains were missing from the
 The count test required eight gains, including four beyond that
 control. No detector was trained. The counts come from dictionary
 pronunciations, not measured syllables.
+
+## AgentBench W11: the worst case across microphone responses — 2026-12-21
+
+**Protecting against the worst simulated microphone response
+recovered no additional developer value.** The
+[comparison](../benchmarks/results/20261221-agentbench-w11-channel-regret.json)
+raised or lowered the frequency bands along three smooth curves,
+by up to 3 dB, without moving a frame. It then measured how much
+each of six changed inputs altered the [complete probability](#w11-acoustic-scores-for-local-changes)
+of 5,889 existing alternatives.
+
+| How the seven inputs were combined | Word errors of 11,072 | Values of 440 | Complete requests of 91 |
+|---|---:|---:|---:|
+| Original search | 348 | 393 | 54 |
+| Mean score | 347 | 394 | 55 |
+| Best worst score | 348 | 393 | 54 |
+| Most first places | 351 | 393 | 54 |
+| Reverse the measured changes | 351 | 393 | 54 |
+| Smallest worst regret | 347 | 393 | 54 |
+
+Regret is the shortfall against the best alternative for the
+same input. All seven rules together contained 394 correct
+values. Selection on other speakers returned the original count.
+The rule needed 397 values. No further evaluation followed.
