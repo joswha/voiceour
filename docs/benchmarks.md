@@ -7321,3 +7321,20 @@ groups selected the intact specialist. A reporting error
 interrupted the calculation when no combination of the intact
 and summed readings could reach 399. An independent calculation
 confirmed the limit of 398 without changing any reading.
+
+## AgentBench W11: Odesa Mini size and precision — 2026-12-21
+
+**Odesa-1 Mini exceeds the device budget even at four bits
+per parameter.** The [release check](../benchmarks/results/20261221-agentbench-w11-mini-release.json)
+verified eight original [SperoAI files](https://huggingface.co/SperoAI/odesa-1-mini/tree/ccc89bf1a71db2c3f97f521a0a2b59862a6b71a7)
+under Apache 2.0. Its 2,038,052,480 parameters would require
+1,019,026,240 bytes at that width, before any other data.
+The [publisher's nine sets](https://huggingface.co/SperoAI/odesa-1-mini/blob/ccc89bf1a71db2c3f97f521a0a2b59862a6b71a7/README.md)
+include URGENT24 and Monsoon, not Common Voice and FLEURS.
+Their average does not measure the December endpoint.
+
+The original weights use BF16. Conversion to FP16 changed
+316,358 values, including 2,033 that became zero. The check
+refused that conversion before any recording entered the model.
+FP32 preserved every weight exactly. These checks establish
+neither recognition accuracy nor application performance.

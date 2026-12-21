@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "control": "Builtin Qwen3 ASR only. Ignore the published AutoConfig mapping. Do not fetch any implementation from the release.",
+    "declared_parameters": 2038052480,
+    "declared_weights": {
+      "sha256": "f6409b09d7c6aaad24aebabab1bfab287a84aaa959a52ee7c1b4f8f9f6345df4",
+      "size": 4076193048
+    },
+    "fetch": "7d6f705bc4f01b584c9c519091e04133614db51f89b969846de0e6890a067a57",
+    "files": {
+      "README.md": {
+        "sha256": "565ae81e73b55b86972fdecf624417be4fd31ccbc8f68468655635b9b53892a7",
+        "size": 7584
+      },
+      "chat_template.jinja": {
+        "sha256": "f50e6b694fbf4a683206e37869990d68333fe95d285730f084c838a34b0d98c2",
+        "size": 1434
+      },
+      "config.json": {
+        "sha256": "5bc1d99c141fc866b61efca97dcbc6412a38db25ff0934c38bf7b46fa09485a2",
+        "size": 2479
+      },
+      "generation_config.json": {
+        "sha256": "4658fa5dc7ececbe2d559a5f28954db4e030ef24918ce60732a8d09740a56f1d",
+        "size": 165
+      },
+      "processor_config.json": {
+        "sha256": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+        "size": 487
+      },
+      "tokenizer.json": {
+        "sha256": "bd2a97b55c8f7f9c328c73ee9b9178771037e9f566dfca8e238a063d41cbac92",
+        "size": 11429377
+      },
+      "tokenizer_config.json": {
+        "sha256": "940657ec4b19a2486cd8f95d2967a7a2acbeb6064663ece8ab3833ec455530b3",
+        "size": 1446
+      }
+    },
+    "licence": "Apache-2.0",
+    "licence_digest": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "method": "SperoAI Odesa-1 Mini, by PatientDesk AI and Spero Voice Lab. Original publisher files only,\nApache 2.0. No Fast, Pro, API, training set, example speech, custom code, pickle, new agreement or\ncredential. The publisher claims no public benchmark audio or transcript in training or distillation;\nnot independently verified. Their ALL-9 inventory does not equal Voiceour's December nine. Verify the\nreleased configuration, support for an empty-context English request in local Transformers 5.27.1,\nCPU-only synthetic feature tests and a parameter inventory on meta before any weight transfer. Only an\nover-budget offline research reader. All weights and local cache contents remain on Ubuntu.\n",
+    "notice": "9a3d30e071f187539cac423c498f309b67861ba52bdd2717b891e72111022b6f",
+    "revision": "ccc89bf1a71db2c3f97f521a0a2b59862a6b71a7",
+    "script": "ec315e9a173e803652998b0656387732670078a2e38a6e1452420b12f9c4b214",
+    "source": "https://huggingface.co/SperoAI/odesa-1-mini/tree/ccc89bf1a71db2c3f97f521a0a2b59862a6b71a7",
+    "wrapper": "250d8eca30888e7963ba8d5abaabf949fbbbccc38a6b578463757f2d1aaaf691"
+  },
+  "preflight": {
+    "accepted": true,
+    "condition": "8ad8c274da2e9fbfa22ae063c873d884abacfa5cfd3482d2e9e668c158171d3b",
+    "layout": "3964533820fdd3620f0c733e34b27ee09ee425d7a18f701e5ac3062fd8b92e02",
+    "metadata": "30836a9cf1baaa9a05b058078ab2cb9fb1e9c9cbc144710efb3e1de62bf8a0b6",
+    "method": "Model-free admission check. No real recordings or inference. Load the standard Qwen3ASR\nclasses directly from installed Transformers, with remote code disabled. Require the exact parameter\ncount on meta. Verify forced-English control IDs, one audio span, samples, frame and token clocks\non short synthetic pulses and tones with exact and partial 10 ms, one second and 30 second boundaries.\nDo not use the repetition-removal output helper. Keep raw tokens separate from their text.\n",
+    "parameters": 2038052480,
+    "probes": [
+      [
+        1,
+        50,
+        7,
+        25,
+        100
+      ],
+      [
+        7999,
+        50,
+        7,
+        25,
+        100
+      ],
+      [
+        8000,
+        50,
+        7,
+        25,
+        100
+      ],
+      [
+        8001,
+        50,
+        7,
+        25,
+        100
+      ],
+      [
+        15999,
+        99,
+        13,
+        31,
+        100
+      ],
+      [
+        16000,
+        100,
+        13,
+        31,
+        100
+      ],
+      [
+        16001,
+        100,
+        13,
+        31,
+        100
+      ],
+      [
+        16160,
+        101,
+        14,
+        32,
+        200
+      ],
+      [
+        32161,
+        201,
+        27,
+        45,
+        300
+      ],
+      [
+        479999,
+        2999,
+        390,
+        408,
+        3000
+      ],
+      [
+        480000,
+        3000,
+        390,
+        408,
+        3000
+      ],
+      [
+        480160,
+        3001,
+        391,
+        409,
+        3100
+      ]
+    ],
+    "runtime": {
+      "Qwen2Tokenizer": "fac4e6576bfe2369731be147a4e530f262bdf32f2ac50436f96f0d8bdd2fc628",
+      "Qwen3ASRConfig": "22efa4e3ded9e290cad48ff26bfb260e3fe04a938332f8c13d26b4635fcc0baa",
+      "Qwen3ASRFeatureExtractor": "95d23cca9645546b9f6a97885eace5c02a95f5048bf3616e03f00041fd993a74",
+      "Qwen3ASRForConditionalGeneration": "9e32f84d714999d085de8f597884f6971170931c559aae8049a9d5f65c20b60e",
+      "Qwen3ASRProcessor": "4bd1b9fa368495af7ad2fc9f707a2c76ca24d3759f8ebff054f7911161e4ac3a"
+    },
+    "script": "31e1bcdf41be0a5a7e5b28b01a79b8ae92ddfd3c41edbd7f0bacccbf9ec11dcb",
+    "tokenizer": "Qwen2Tokenizer",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1"
+  },
+  "release": {
+    "header": 88080,
+    "layout": "3964533820fdd3620f0c733e34b27ee09ee425d7a18f701e5ac3062fd8b92e02",
+    "metadata": "30836a9cf1baaa9a05b058078ab2cb9fb1e9c9cbc144710efb3e1de62bf8a0b6",
+    "preflight": "03d0bcf10d33629ae4cffec0b22e5614f300c7a9891da3335e5dcf164ea3271d",
+    "tensors": 707,
+    "total": 4087636020,
+    "weights": {
+      "sha256": "f6409b09d7c6aaad24aebabab1bfab287a84aaa959a52ee7c1b4f8f9f6345df4",
+      "size": 4076193048
+    }
+  },
+  "conversion": {
+    "audio": 0,
+    "counts": {
+      "changed_tensors": 358,
+      "elements": 2038052480,
+      "half_changed": 316358,
+      "half_nonfinite": 0,
+      "half_zeros": 2033,
+      "tensors": 707
+    },
+    "half_admitted": false,
+    "method": "CPU-only precision admission. Check every original BF16 weight before any real audio.\nThe proposed Turing run requires a lossless FP16 round-trip, not merely finite tensor values.\nCompare the conversion with a second implementation. Always prove bit-exact FP32 extension.\nThe original release stays unchanged even if the Turing operating point is refused.\n",
+    "peak_delta": 2.9802322387695312e-08,
+    "release": "75a7b3da004955e0a640761ac8d082a40a6bd7d8b7a7e2abf3c51c011f13dc36",
+    "script": "4dc3fcc17fb7fdc960857d6797d7b0b26802b5931a2b3969582f9e5442cc80f9",
+    "single_exact": true,
+    "wrapper": "20595b5c07588644ffc5a892998413fefa2ceb24dc4ed0af7c0275c4f6f891b9"
+  },
+  "rejected_precision_plan": "939ca871142508c5d43be6cdb73456766477c480d3a5b88de981f28bd855da20",
+  "conversion_sha256": "de22f66b5f05e38a8b5801083a6e2cf14143a46776818dcb3681b5b062b5a5cd",
+  "scope": "Check the original open Mini only. No private data, audio exposure, reference evaluations, custom model Python or commercial service. The source documentation reports no benchmark speech in training; not independently verified. Its cleaned public comparison includes URGENT24 and Monsoon rather than the December Common Voice and FLEURS sources. Do not equate reported scores.",
+  "decision": "This model is an offline comparator only. Even 4 bits per parameter would require 1019026240 bytes without metadata. Reject the proposed half-precision runtime before inference: it cannot retain all the supplied values. A separate exact single-precision comparison can use the original weights."
+}
