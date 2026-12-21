@@ -1,0 +1,618 @@
+{
+  "protocol": "Matched fixed midpoint influence. Score the final output only; the two passes of the state graph\nare marginals over the same surviving arcs, not transcripts. Check the original full 440-value screen\non developer release and matched greedy and language comparisons on all 1,880 December rows. Keep\nspeaker groups and sentence groups intact in rotations. No model selection by technical cohort output.\n",
+  "script": "5fec6db743850ed64c97db9ed92d6e85eddf96013e104e1e242154a35260bab0",
+  "inputs": {
+    "protocol": "W11 intermediate recognition. At the self-conditioning input, replace only the probabilities used by\nthe existing bypass. Do not mix final outputs, generate text, train parameters or change a frame. At\nblock 8 use both halves of a forward-backward pass on a pruned finite-state graph. Merge paths with the\nsame 4-gram state and last CTC frame token, allowing a repeated label only after an intervening blank.\nAt each frame keep at most 16 states by cumulative fused mass on the 24 strongest labels at >=-12 nats\n(always allow top and blank when present). Compute exact frame marginals on those SAME arcs both with\nand without the fixed 0.2/0/1 routes LM. Count the end-of-utterance factor. Tilt the full midpoint logits\nby the difference in log marginal clipped to +/-3; no adjustment on absent arcs. Primary half strength\nwith the original blank probability preserved, vs half strength unrestricted and full strength lexical.\nSame block 8 input is shared between stock and four-run upper branches. Greedy and original general LM;\nopen dev uses the same clipped stock contrast, routes and spelling as the existing baseline. Require\n0.10 point improvement and no new deletion hazards on matched general mode both fixed and cluster-held,\nor >=397 values at <=352 leaderboard edits on open dev fixed and speaker-held, improvements across two\nfolds and none losing. No qualification, technical tuning or timing claim. Compute and LM use at the\nmidpoint are experimental; stock, model weights, renderer and sidecar protocol are unchanged.\n",
+    "script": "d5b10e76acc37d99300bcbec5595309c63ad5610930d6539187a9c3b6047d64c",
+    "implementation": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "oracle": {
+      "paths": 5460,
+      "max_mass": 2.55351295663786e-15,
+      "max_log_partition": 3.1086244689504383e-15
+    },
+    "inputs": {
+      "general": {
+        "sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "count": 1880
+      },
+      "dev": {
+        "sha256": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "count": 91
+      }
+    },
+    "weights": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "mid": {
+      "general": "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+      "dev": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90"
+    },
+    "torch": "2.11.0"
+  },
+  "graphs": {
+    "input": "96ee7d3c525b5b1b0e0a5923e40ca723d68d1d2307062f30c45625fa24bd9b56",
+    "stats": {
+      "general": {
+        "sum": [
+          158862.0,
+          5728414.0,
+          137507.0,
+          43876.0,
+          110108.0,
+          -1398.4130445865694
+        ],
+        "pins": "2c1827f4811d818ac6e8cc7485ead696708c5bbb0f3d2dc401be41ca39d3e6a8"
+      },
+      "dev": {
+        "sum": [
+          74462.0,
+          2458922.0,
+          57193.0,
+          9030.0,
+          56853.0,
+          -3104.148076386976
+        ],
+        "pins": "b431064022821db96cabdcc4db11b152d466e440983704f03c6d2a268100b817"
+      }
+    },
+    "fields": [
+      "frames",
+      "arcs",
+      "active",
+      "clipped",
+      "blank",
+      "log_evidence"
+    ]
+  },
+  "passes": {
+    "graphs": "73cbd99c7a5a49fa3aa4df4918c2b2b7ddf220cc9a2149aed4490e44e16e92b9",
+    "checks": {
+      "general": {
+        "path": 0.0,
+        "blank": 1.1920928955078125e-06,
+        "total_mass": 1.3113021850585938e-06
+      },
+      "stock-dev": {
+        "path": 0.0,
+        "blank": 1.1324882507324219e-06,
+        "total_mass": 1.3113021850585938e-06
+      },
+      "dev": {
+        "path": 0.0,
+        "blank": 1.1324882507324219e-06,
+        "total_mass": 1.3113021850585938e-06
+      }
+    }
+  },
+  "files": {
+    "dev": {
+      "lattices": "7512d98d8875b3247db343036a9a0daed3316cd497e60895b57abf76fef3f389",
+      "predictions": "116f12503fc9a206161551681a1e413398bf9775c2433a4d5f54bd2c7d536eff",
+      "rows": 91
+    },
+    "general": {
+      "lattices": "2f69db9bbf2bc9d384e2c76af129fba8f2884639c8e54590104c9930a86902e6",
+      "predictions": "6af1370c736d36d65cfb298d124b155c20495116036929c9b509a20802c27681",
+      "rows": 1880
+    }
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": "base",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "lexical",
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "free",
+        "errors": 350,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "strong",
+        "errors": 350,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          0,
+          -1
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": {
+      "base": {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      "lexical": {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      "free": {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          5.0
+        ],
+        "passed": false
+      },
+      "strong": {
+        "errors": 350,
+        "percent": 3.16,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 0,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -3.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          7.0
+        ],
+        "passed": false
+      }
+    },
+    "rotation": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    "passed": false,
+    "reachable": 393
+  },
+  "greedy": {
+    "arms": {
+      "base": {
+        "macro": 5.537278457251071,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 0,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "lexical": {
+        "macro": 5.53630845669615,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.376657824933687,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8585994097129058,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.951044239838311
+        },
+        "delta": -0.0009700005549209689,
+        "interval": [
+          -0.01,
+          0.01
+        ],
+        "hazards": 0,
+        "changed": 13,
+        "improved": 3,
+        "worse": 2,
+        "passed": false
+      },
+      "free": {
+        "macro": 5.540734479369613,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.003456022118541559,
+        "interval": [
+          -0.01,
+          0.02
+        ],
+        "hazards": 0,
+        "changed": 17,
+        "improved": 2,
+        "worse": 3,
+        "passed": false
+      },
+      "strong": {
+        "macro": 5.537358878719342,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.332449160035367,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.951044239838311
+        },
+        "delta": 8.042146827198165e-05,
+        "interval": [
+          -0.02,
+          0.02
+        ],
+        "hazards": 0,
+        "changed": 18,
+        "improved": 4,
+        "worse": 3,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.016495971994751276,
+        "interval": [
+          -0.02,
+          0.05
+        ],
+        "hazards": 0,
+        "changed": 67,
+        "improved": 8,
+        "worse": 12,
+        "passed": false
+      }
+    },
+    "held": {
+      "macro": 5.547222186281993,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.9185737094199045,
+        "earnings22": 8.898055391868002,
+        "fleurs": 4.398762157382847,
+        "gigaspeech": 10.341578327444052,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.6127527216174182,
+        "spgispeech": 2.9952489155133235,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.009943729030922104,
+      "interval": [
+        -0.0,
+        0.03
+      ],
+      "hazards": 0,
+      "changed": 10,
+      "improved": 1,
+      "worse": 3,
+      "passed": false
+    },
+    "selected": [
+      3,
+      0,
+      1
+    ],
+    "passed": false
+  },
+  "fused": {
+    "arms": {
+      "base": {
+        "macro": 5.364266044124863,
+        "corpus": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "hazards": 6,
+        "changed": 0,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "lexical": {
+        "macro": 5.3646510727695285,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.111405835543766,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.00038502864466543853,
+        "interval": [
+          -0.02,
+          0.02
+        ],
+        "hazards": 6,
+        "changed": 10,
+        "improved": 2,
+        "worse": 2,
+        "passed": false
+      },
+      "free": {
+        "macro": 5.367107109708324,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.002841065583460998,
+        "interval": [
+          -0.02,
+          0.02
+        ],
+        "hazards": 6,
+        "changed": 9,
+        "improved": 2,
+        "worse": 3,
+        "passed": false
+      },
+      "strong": {
+        "macro": 5.367924823833497,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.386375731772219,
+          "earnings22": 8.780200353565116,
+          "fleurs": 4.111405835543766,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "delta": 0.0036587797086345348,
+        "interval": [
+          -0.02,
+          0.02
+        ],
+        "hazards": 6,
+        "changed": 16,
+        "improved": 2,
+        "worse": 3,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.18950838512095883,
+        "interval": [
+          0.05,
+          0.31
+        ],
+        "hazards": 0,
+        "changed": 606,
+        "improved": 56,
+        "worse": 93,
+        "passed": false
+      }
+    },
+    "held": {
+      "macro": 5.553774429245823,
+      "corpus": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "delta": 0.18950838512095883,
+      "interval": [
+        0.05,
+        0.31
+      ],
+      "hazards": 0,
+      "changed": 606,
+      "improved": 56,
+      "worse": 93,
+      "passed": false
+    },
+    "selected": [
+      4,
+      4,
+      4
+    ],
+    "passed": false
+  },
+  "scope": "Development diagnostic only. At block 8 apply the existing routes language model before self-conditioning. No trained tensors or generated words. All time paths remain in their original coordinates. This is not a native or latency result; no qualification or new blind estimate.",
+  "numerical_method": "Enumerate 4^T paths through T=1…6 for a bigram whose score depends on the preceding nonblank label and whose end has a separate cost. Compare frame probabilities and log normalizers with merged-state forward and backward probabilities in both the acoustic and fused graph. Also check probability sums for pruned state limits of 1, 2 and 4. In the actual model check unaltered upper states and probability mass against the original implementation.",
+  "decision": "Reject: all midpoint choices together reached only the same 393 complete developer values as before. The primary changed 13 greedy outputs but saved less than 0.001 percentage point of macro U-WER. Each final language-model beam retained six new multiword deletion spans."
+}

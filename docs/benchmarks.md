@@ -3638,3 +3638,19 @@ already been used in earlier research.
 OpenSLR 83 accounted for 36 of the 47 additional errors in the last
 row. The same comparison without the language model added 123 errors.
 No arm justified a [recognizer change](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: language evidence inside the recognizer — 2026-12-21
+
+**No setting recovered a developer value that the original missed.**
+The [feedback experiment](../benchmarks/results/20261221-agentbench-w11-feedback.json)
+applied the existing language model halfway through recognition. It
+compared the probabilities of the same paths with and without language
+evidence. The primary setting kept the probability of a blank unchanged.
+An independent calculation checked 5,460 short paths.
+
+The fixed rule changed 13 greedy readings. General macro U-WER moved
+from 5.5373% to 5.5363%. With the final language model it moved from
+5.3643% to 5.3647%, with six new deletion spans in each case.
+All speaker groups selected the original developer reading, with 348
+word errors and 393 of 440 values. This result does not justify a
+[recognizer change](asr.md#model-contract-and-vendor-rules).
