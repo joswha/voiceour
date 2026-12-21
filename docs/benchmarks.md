@@ -7568,3 +7568,25 @@ models. The six decoders agreed word for word on 90 of 91
 developer requests. Each gave 344 word edits and recovered
 394 of 440 values. Each gained one value in each of the first
 two speaker groups and lost one in the third. No further evaluation followed.
+
+## AgentBench W11: changing acoustic sources during a pause — 2026-12-21
+
+**Changing sources after two blanks gained one developer
+value but lost another.** The [comparison](../benchmarks/results/20261221-agentbench-w11-source-paths.json)
+allowed each path to use either the specialist or the original
+model. On a new choice, the specialist had probability 0.85.
+The search added the probabilities of all source choices for each
+retained prefix. A change did not reset the text or repeat history.
+
+| How often the source could change | Developer word edits | Values of 440 | Complete requests of 91 |
+|---|---:|---:|---:|
+| Earlier decoder with fixed correction | 348 | 393 | 54 |
+| Never, one source per path | 368 | 391 | 54 |
+| Every frame | 356 | 390 | 54 |
+| After the first blank in each run | 353 | 393 | 55 |
+| After the second blank in each run | 352 | 393 | 55 |
+
+Two calculations agreed on all 364 winning paths. All three
+speaker groups kept the earlier decoder. Even including the
+specialist alone, the six sets of readings contained only 394
+correct values in total.

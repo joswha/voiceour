@@ -1,0 +1,394 @@
+{
+  "plan": {
+    "arms": [
+      "original",
+      "specialist",
+      "never",
+      "each",
+      "first",
+      "two"
+    ],
+    "audio": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "check": "Freeze tests and inputs before scoring. The main pass records probabilities in a dynamically\nscaled prefix tree. The verification pass uses deferred source transitions and no layer scaling.\nRequire exact optimized and Python decisions for both non-latent controls as well as direct agreement\nof latent log scores and complete winning paths. No label, reference, corpus or previous outcome is\navailable to either new search. The earlier baseline only checks parity after all decisions commit.\n",
+    "kernel": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+    "language": "11c0d6ba28679a30d6f79b82d84da9669fbccdb82a73a8543185d272c50e3577",
+    "lattices": [
+      "5716c2a3d7cc6cfa625601a068ba2edff269ef634f6ba795d1654f884fec24e0",
+      "a9aa7658892eea0a2bd4ae6d2f74feaf8ba4d376b4c5ad4717f32c96d9382624"
+    ],
+    "method": "W11 separate branch model on the open 91 developer recordings. Marginalize an uncertain acoustic\nsource on each actual CTC path, not only on a winner alignment or a predetermined split. Use the original\nspecialist and stock top-24 tables, independently normalize each frame of each table, omit absent IDs.\nInitial source masses .85 specialist and .15 stock. Retain the source until two consecutive blanks end\nfor the first time in each blank run (primary two). After that second blank, draw a fresh source from\nthe original prior exactly once. Allow leading blanks too. A change to the same source is possible.\nCompare redrawing after the first blank instead, after every frame (label or blank), and never. Do not\nreset any CTC, language or spelling history on a draw. Repeats depend on the actual last raw token, not\non which source emitted it. Use each source's own -12 normalized extension floor, leader always included.\nEvery listed blank or repeat remains available. No filtering by target words, context, identity, score,\nother recordings, location, temporal alignment, transcript or outcome, no training or selection within a\nrecording. Unlike the earlier joint-token test, source changes can happen without any explicit cuts,\ntoken-synchronous lists or frozen outside continuation. No log posterior ratio for this new model.\n\nUse a common beam of 16 distinct entire prefixes, not 16 per route. Sum the six ending masses before\npruning. Apply routes .3/1/1.5 with spelling at emission and finalize at EOS; traversal order unchanged\nprefix then specialist shortlist then previously unseen stock extensions. Stable ties. Control = exactly\noriginal .15 clipped contrast before global search, plus raw specialist. Reproduce earlier stock-contrast\ntexts and token paths. Check the hidden recursion on exhaustive raw label AND source paths, missing\ntokens, first/second blank runs, crossing repeats, silent labels, ties and independent frame mixtures.\nReplay every real path with a log-domain source transition recursion before using references, with identical\nwinning tokens and log scores within 1e-6. Retain all errors. No new vocabulary or prompts.\n\nUse open acoustic-layer WER and the earlier complete-value proxy on all 91, 10000 paired speaker draws\nseed 95202. Select the least edits plus 3 per missed value on other groups of tech-spelling-v1:, with\nfixed priority original, specialist, never, each, first, two. Both fixed two and held must recover >=397\nat <=352 edits, >=54 complete, gains on at least two groups and none losing against 393. Fixed must\nbeat the other three latent-source controls in values. No additional evaluation if refused. No claim\nabout independent speech, timing, one-resident status, general WER, seal or actual performance of a\nshippable recognizer. Never claim access to more than the previously stored 24 labels per branch.\n",
+    "modules": {
+      "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "compact_lm.py": "289368364797c9a0da5618f6f3589d24a42f32a714a0d70421e6fed37dd584e4",
+      "desktop_decode.py": "048c78f87b36a9fb3e98ae9d2df619d1fbe5812bf14602790e20a9322e9310e7",
+      "fast_beam.cpp": "de0373ad2da34b09312bd3177e0c3926d0f41f6a31b01f08f5637845c16e5de3",
+      "fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7"
+    },
+    "original": "58144b7998bfa2eb1acb953e0eeff6419643a18594e1113530742e152d7a0549",
+    "original_paths": "5570b14161333de3260f5bfe2db8abc02fd61a04b0191fa6d9d8094d96ebf2d0",
+    "primary": "two",
+    "prior": [
+      0.85,
+      0.15
+    ],
+    "rows": 91,
+    "scripts": {
+      "digit_score.py": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+      "focus_score.py": "1c10f49639a572de710270cb39fea427a78605013d22a60678dce983826bbbeb",
+      "route_blank.py": "2b0fdac8a825a956eafc1764526b39b7947cb4200bd0b29415f8e11495fd7071",
+      "route_blank_score.py": "cf7ee018744d157a7ca2aee8b76fb9e375dbf88cb498b5768b2a65294dedd46f",
+      "route_blank_trial.py": "dd31cc69371bfaac76002c9bfc0a4bb3a139d7ade39918a7263dad5ed7166aa7",
+      "shape.py": "556e9d609bdc3cd26da0540f636ef0cd9612dbd4b5c14c597820d9ffd450c3b7",
+      "source-paths.sh": "5a15e603aa1b55aec39e86ab146d539a714c7068d55d66c5b65af6c7c10e1176",
+      "spare_plan.py": "dedc82fea440b9c808e87d61777f446ace61406fc9c917739625ee066bcbe9c3"
+    },
+    "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e"
+  },
+  "proof": {
+    "counts": {
+      "complete_sums": 3718,
+      "crossed_repeats": 18947,
+      "mixtures": 6,
+      "one_source": 12,
+      "paths": 447888,
+      "permitted": 82241,
+      "pruned": 144,
+      "ties": 4
+    },
+    "errors": {
+      "fused": 8.881784197001252e-16,
+      "path_sum": 1.6653345369377348e-16,
+      "pruned": 1.3322676295501878e-15
+    },
+    "plan": "30537f15617e9a5cc9805282dfebcd195ca4a99491fade738f4ce69756dd8f9c"
+  },
+  "lock": {
+    "costs": "86ba1ffeeae5d4e2e22dc12c64e2dd014414e45dc8daf2959f9f3948eb0b8a8b",
+    "counts": {
+      "controls": 182,
+      "frames": 74462,
+      "hidden": 364,
+      "leader_shift": 7133,
+      "rows": 91,
+      "union_frames": 74449,
+      "unique": 162
+    },
+    "output": "11541748dec77be697ad93a2fb9f904a1ae1365b7f62ddf179cb097b2e7741e5",
+    "plan": "30537f15617e9a5cc9805282dfebcd195ca4a99491fade738f4ce69756dd8f9c",
+    "previous": "58144b7998bfa2eb1acb953e0eeff6419643a18594e1113530742e152d7a0549",
+    "proof": "334887443f81e8db90cbfded4fc266631f1a2ed761ecb9e24bb9a45575d52b4f",
+    "sequences": "b2232c0745edafcd3be06351d53d2d8f4720468751601d138ffc0ea211415a44"
+  },
+  "verified": {
+    "by_rule": {
+      "each": 7.958078640513122e-13,
+      "first": 8.526512829121202e-14,
+      "never": 2.842170943040401e-14,
+      "two": 1.4210854715202004e-13
+    },
+    "checked": 364,
+    "lock": "44e9612110d4caf6f855df2e90af9a89f76352aaf08afd39a79752adb922dd2d",
+    "original_sequences": 91,
+    "scores": "d07efe64b9b00d3d7a0c0cdcc8beb48b303a725eaef3370a847680fc4878365a",
+    "worst": 7.958078640513122e-13
+  },
+  "report": {
+    "advance": false,
+    "developer": {
+      "arms": [
+        {
+          "errors": 348,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ],
+          "params": "original",
+          "recovered": 393
+        },
+        {
+          "errors": 355,
+          "fold_deltas": [
+            1,
+            -1,
+            -1
+          ],
+          "params": "specialist",
+          "recovered": 392
+        },
+        {
+          "errors": 368,
+          "fold_deltas": [
+            1,
+            -2,
+            -1
+          ],
+          "params": "never",
+          "recovered": 391
+        },
+        {
+          "errors": 356,
+          "fold_deltas": [
+            1,
+            -2,
+            -2
+          ],
+          "params": "each",
+          "recovered": 390
+        },
+        {
+          "errors": 353,
+          "fold_deltas": [
+            1,
+            0,
+            -1
+          ],
+          "params": "first",
+          "recovered": 393
+        },
+        {
+          "errors": 352,
+          "fold_deltas": [
+            1,
+            0,
+            -1
+          ],
+          "params": "two",
+          "recovered": 393
+        }
+      ],
+      "paired": [
+        {
+          "complete": 54,
+          "errors": 348,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false,
+          "percent": 3.14,
+          "recovered": 393
+        },
+        {
+          "complete": 54,
+          "errors": 355,
+          "gains": 1,
+          "losses": 2,
+          "net_by_fold": [
+            1,
+            -1,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -1.0,
+            16.0
+          ],
+          "paired_recovered_ci95": [
+            -4.0,
+            2.0
+          ],
+          "passed": false,
+          "percent": 3.21,
+          "recovered": 392
+        },
+        {
+          "complete": 54,
+          "errors": 368,
+          "gains": 1,
+          "losses": 3,
+          "net_by_fold": [
+            1,
+            -2,
+            -1
+          ],
+          "paired_errors_ci95": [
+            1.0,
+            50.0
+          ],
+          "paired_recovered_ci95": [
+            -6.0,
+            2.0
+          ],
+          "passed": false,
+          "percent": 3.32,
+          "recovered": 391
+        },
+        {
+          "complete": 54,
+          "errors": 356,
+          "gains": 1,
+          "losses": 4,
+          "net_by_fold": [
+            1,
+            -2,
+            -2
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            17.0
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            1.0
+          ],
+          "passed": false,
+          "percent": 3.22,
+          "recovered": 390
+        },
+        {
+          "complete": 55,
+          "errors": 353,
+          "gains": 1,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            0,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -5.0,
+            16.0
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            3.0
+          ],
+          "passed": false,
+          "percent": 3.19,
+          "recovered": 393
+        },
+        {
+          "complete": 55,
+          "errors": 352,
+          "gains": 1,
+          "losses": 1,
+          "net_by_fold": [
+            1,
+            0,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -6.0,
+            14.0
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            3.0
+          ],
+          "passed": false,
+          "percent": 3.18,
+          "recovered": 393
+        }
+      ],
+      "rotation": {
+        "complete": 54,
+        "errors": 348,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "percent": 3.14,
+        "recovered": 393
+      },
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "union": 394
+    },
+    "equal_text": [
+      [
+        91,
+        61,
+        61,
+        62,
+        63,
+        61
+      ],
+      [
+        61,
+        91,
+        90,
+        52,
+        55,
+        53
+      ],
+      [
+        61,
+        90,
+        91,
+        52,
+        55,
+        53
+      ],
+      [
+        62,
+        52,
+        52,
+        91,
+        78,
+        73
+      ],
+      [
+        63,
+        55,
+        55,
+        78,
+        91,
+        82
+      ],
+      [
+        61,
+        53,
+        53,
+        73,
+        82,
+        91
+      ]
+    ],
+    "lock": "44e9612110d4caf6f855df2e90af9a89f76352aaf08afd39a79752adb922dd2d",
+    "method": "Reference scoring after every decision and independent log replay. Report only aggregates.\nNo optimization of branch probabilities or cutoff lengths, and no held benchmark reuse.\n",
+    "tests": {
+      "controls": false,
+      "fixed": false,
+      "held": false
+    },
+    "verification": "3ffc5e1398a21b866355b069e6bbec8c3fa45a4ad4353a1e1732ab7914b363f0"
+  },
+  "digests": {
+    "plan": "30537f15617e9a5cc9805282dfebcd195ca4a99491fade738f4ce69756dd8f9c",
+    "proof": "334887443f81e8db90cbfded4fc266631f1a2ed761ecb9e24bb9a45575d52b4f",
+    "lock": "44e9612110d4caf6f855df2e90af9a89f76352aaf08afd39a79752adb922dd2d",
+    "verified": "3ffc5e1398a21b866355b069e6bbec8c3fa45a4ad4353a1e1732ab7914b363f0",
+    "report": "859bd9d4d6f57d7cabe2eb2e6121bc3bf97abf45ab643f485b7a6ec34badae62"
+  },
+  "scope": "Single utterance, open developer inputs only. All latent routes draw from the same existing pair of 24-label tables. These are beam decisions with marginalized source and alignment states inside the retained prefixes, not an unconstrained global optimum or a one-model deployment result.",
+  "decision": "Reject the two-blank redraw. It traded one gain for one loss and added four developer edits. The six outputs together covered 394 values; every held selection retained the original. Neither a second resident model nor a confirmation follows."
+}
