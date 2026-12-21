@@ -1,0 +1,371 @@
+{
+  "protocol": "Post-decision analysis only. Count all candidate spellings as distinct raw readings. Measure\nreference minima after preventing every new deletion span. Do not retain a preferred path, model input\nor training target on an evaluation recording. The unrestricted acoustic menu cannot prune choices by\nany reference. All gains and intervals compare against native; selection is made on other clusters.\n",
+  "script": "9cf91ba20d014be32a0ccaed26541c941cd8ba5b59b4bcaeb4f24d31ba1a5845",
+  "search": {
+    "protocol": "W11 separate general search. Instead of choosing a completed beam recording and vetoing it, reopen\none raw alignment decision anywhere or two decisions up to four frames apart. Derive a candidate only\nfrom a raw assignment no more than seven nats below the framewise maximum in total. Keep every distinct\ncollapsed label sequence, including the original. No new words, beam threshold, programme hints, extra\nmodel or parameter learning. Rescore using its full CTC probability across ALL alignments on the top-24\nlattice (not only the generating path), plus the untouched 0.2/0/1 routes score with EOS. Compare both\nspaces before and after the unchanged 1% W11 lexical veto on every candidate BEFORE ranking. Primary:\npairs with veto. Require <=5.25 general macro U-WER and no additional reference deletion spans, fixed\nand cluster-held, with the original native and word-count checked prefix beam as selectable controls.\nFreeze every candidate and all original scores before inspecting references. Separately compute the\nreference-aware attainable minimum on these exact menus after removing new spans. Report possible gains\nby score rank and loss to the winning permitted sequence. Only consider learning a scorer if the checked\nminimum is below 4.90% and the best four choices per row can reach <5%. A reference-based result never\nqualifies, selects a training row, triggers a draw, or reaches an application. No further cohort testing.\n",
+    "script": "bb9ffb1c24632130b9ae94a4ce1196f8699b66bd5b424e2684cac10cb3d6ef6b",
+    "tools": {
+      "spellmass.dylib": "ad1367b09a60834540843a24e4e6cad6ddf28cee33bd42304e3f93a92f75d24c",
+      "spellmass.cpp": "a4fabf950b41ed7e4636a1ae10f1fe0ef9d9e9d3db01da2af2141fa1b12c8e3a",
+      "ctc_tail.dylib": "3becc539346077ffe9d3751f6c76b93ceb181774ce47aeda806315de93ef40e0",
+      "ctc_tail.cpp": "e8684327f91a1a22c3bf2a065bb85c20690187100b7d6644e2830648e888d82a",
+      "word_tail.py": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+      "beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+      "tokens-routes.npz": "d5ab083cc89c8e3c2287283550fdfde35864fefe1428e496759228312df6a2ae"
+    },
+    "previous": "e26b54b9f8021360535a5fa58fc803a5f76a9246164a391d2c96ed29012da2d6",
+    "input": {
+      "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "counts": {
+        "rows": 1880,
+        "beam_veto": 31,
+        "joint_veto": 26,
+        "posteriors": 218,
+        "uncertain_bytes": 136,
+        "max_mass_failure": 0,
+        "piece_veto": 93
+      },
+      "lattices": "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d",
+      "output": "f7321c39ecc88cc698d46bcb015d71b4430db2d6d910d6f2d0e53ca326ff7de6"
+    },
+    "proof": {
+      "paths": 21844,
+      "unique": 213,
+      "ctc_sums": 213,
+      "max_log_error": 2.3092638912203256e-14,
+      "cost_boundary": true,
+      "unresolved_tokens": 128
+    },
+    "work": {
+      "rows": 1880,
+      "frames": 158862,
+      "assignments": 176687,
+      "sequences": 111672,
+      "readings": 109538,
+      "allowed": 74521,
+      "tail_sums": 2466,
+      "single": 51690
+    },
+    "replayed": 753,
+    "menus": "a9738d0173eaba9d549a43d9e65c654fb82611b965147934434ddbd4cf0104f4",
+    "outputs": "db150af8abef761ea925db57738772e522d63f7aa7940b66850bbedee003e357",
+    "rules": [
+      "native",
+      "checked-beam",
+      "one",
+      "two",
+      "one-safe",
+      "two-safe"
+    ]
+  },
+  "arms": {
+    "native": {
+      "macro": 5.553774429245823,
+      "by_source": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.971793507184673,
+        "earnings22": 8.868591632292281,
+        "fleurs": 4.420866489832007,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.653846153846153,
+        "ls-clean": 0.9122618728199624,
+        "ls-other": 2.581648522550544,
+        "spgispeech": 3.0159058045858296,
+        "voxpopuli": 5.973501010554682
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 0,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "passed": false
+    },
+    "checked-beam": {
+      "macro": 5.396409311031255,
+      "by_source": {
+        "ami": 6.580493537015276,
+        "common-voice": 6.599254922831293,
+        "earnings22": 8.809664113140837,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.294464075382804,
+        "jargon-tts": 7.3076923076923075,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.906130698405569
+      },
+      "interval": [
+        -0.24,
+        -0.08
+      ],
+      "hazards": 0,
+      "changed": 497,
+      "improved": 58,
+      "worse": 27,
+      "passed": false
+    },
+    "one": {
+      "macro": 5.430237667254393,
+      "by_source": {
+        "ami": 6.8742655699177435,
+        "common-voice": 6.652474720596062,
+        "earnings22": 8.809664113140837,
+        "fleurs": 4.199823165340407,
+        "gigaspeech": 10.365135453474677,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8585994097129058,
+        "ls-other": 2.488335925349922,
+        "spgispeech": 2.829993802933278,
+        "voxpopuli": 5.793846844823714
+      },
+      "interval": [
+        -0.2,
+        -0.05
+      ],
+      "hazards": 3,
+      "changed": 584,
+      "improved": 69,
+      "worse": 37,
+      "passed": false
+    },
+    "two": {
+      "macro": 5.361999540388436,
+      "by_source": {
+        "ami": 6.63924794359577,
+        "common-voice": 6.546035125066525,
+        "earnings22": 8.780200353565116,
+        "fleurs": 4.155614500442087,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.5194401244167963,
+        "spgispeech": 2.768023135715761,
+        "voxpopuli": 5.726476532674601
+      },
+      "interval": [
+        -0.28,
+        -0.1
+      ],
+      "hazards": 3,
+      "changed": 600,
+      "improved": 84,
+      "worse": 40,
+      "passed": false
+    },
+    "one-safe": {
+      "macro": 5.472897069051296,
+      "by_source": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.812134113890367,
+        "earnings22": 8.927519151443724,
+        "fleurs": 4.244031830238727,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8317681781593775,
+        "ls-other": 2.488335925349922,
+        "spgispeech": 2.912621359223301,
+        "voxpopuli": 5.906130698405569
+      },
+      "interval": [
+        -0.14,
+        -0.02
+      ],
+      "hazards": 0,
+      "changed": 536,
+      "improved": 44,
+      "worse": 24,
+      "passed": false
+    },
+    "two-safe": {
+      "macro": 5.426360674367178,
+      "by_source": {
+        "ami": 6.756756756756757,
+        "common-voice": 6.599254922831293,
+        "earnings22": 8.927519151443724,
+        "fleurs": 4.177718832891247,
+        "gigaspeech": 10.247349823321555,
+        "jargon-tts": 8.461538461538462,
+        "ls-clean": 0.8317681781593775,
+        "ls-other": 2.5194401244167963,
+        "spgispeech": 2.8713075810782898,
+        "voxpopuli": 5.906130698405569
+      },
+      "interval": [
+        -0.2,
+        -0.06
+      ],
+      "hazards": 0,
+      "changed": 551,
+      "improved": 54,
+      "worse": 26,
+      "passed": false
+    }
+  },
+  "selections": [
+    "checked-beam",
+    "checked-beam",
+    "checked-beam"
+  ],
+  "held": {
+    "macro": 5.396409311031255,
+    "by_source": {
+      "ami": 6.580493537015276,
+      "common-voice": 6.599254922831293,
+      "earnings22": 8.809664113140837,
+      "fleurs": 4.177718832891247,
+      "gigaspeech": 10.294464075382804,
+      "jargon-tts": 7.3076923076923075,
+      "ls-clean": 0.778105715052321,
+      "ls-other": 2.5505443234836704,
+      "spgispeech": 2.8713075810782898,
+      "voxpopuli": 5.906130698405569
+    },
+    "interval": [
+      -0.24,
+      -0.08
+    ],
+    "hazards": 0,
+    "changed": 497,
+    "improved": 58,
+    "worse": 27,
+    "passed": false
+  },
+  "limits": {
+    "one": {
+      "1": {
+        "floor": 5.286308733642757,
+        "edits": 1639,
+        "improvable": 69
+      },
+      "2": {
+        "floor": 5.057181782177718,
+        "edits": 1571,
+        "improvable": 136
+      },
+      "4": {
+        "floor": 4.629492416451253,
+        "edits": 1449,
+        "improvable": 253
+      },
+      "8": {
+        "floor": 4.269374227493653,
+        "edits": 1336,
+        "improvable": 359
+      },
+      "16": {
+        "floor": 3.9913907811281018,
+        "edits": 1253,
+        "improvable": 440
+      },
+      "all": {
+        "floor": 3.7712965791617115,
+        "edits": 1189,
+        "improvable": 492
+      }
+    },
+    "two": {
+      "1": {
+        "floor": 5.215413064053326,
+        "edits": 1619,
+        "improvable": 83
+      },
+      "2": {
+        "floor": 4.94812568075667,
+        "edits": 1543,
+        "improvable": 154
+      },
+      "4": {
+        "floor": 4.572511602999316,
+        "edits": 1430,
+        "improvable": 260
+      },
+      "8": {
+        "floor": 4.168302997673791,
+        "edits": 1310,
+        "improvable": 366
+      },
+      "16": {
+        "floor": 3.9097088229095585,
+        "edits": 1229,
+        "improvable": 439
+      },
+      "all": {
+        "floor": 3.4188949709123033,
+        "edits": 1088,
+        "improvable": 533
+      }
+    },
+    "one-safe": {
+      "1": {
+        "floor": 5.385991889948976,
+        "edits": 1668,
+        "improvable": 44
+      },
+      "2": {
+        "floor": 5.187893856035239,
+        "edits": 1611,
+        "improvable": 99
+      },
+      "4": {
+        "floor": 4.878930853540449,
+        "edits": 1522,
+        "improvable": 186
+      },
+      "8": {
+        "floor": 4.603750596296361,
+        "edits": 1441,
+        "improvable": 263
+      },
+      "16": {
+        "floor": 4.379575861742784,
+        "edits": 1377,
+        "improvable": 325
+      },
+      "all": {
+        "floor": 4.242873125680344,
+        "edits": 1337,
+        "improvable": 359
+      }
+    },
+    "two-safe": {
+      "1": {
+        "floor": 5.329471205748484,
+        "edits": 1654,
+        "improvable": 54
+      },
+      "2": {
+        "floor": 5.130556709514988,
+        "edits": 1596,
+        "improvable": 109
+      },
+      "4": {
+        "floor": 4.863203931291472,
+        "edits": 1512,
+        "improvable": 190
+      },
+      "8": {
+        "floor": 4.530831019561029,
+        "edits": 1417,
+        "improvable": 276
+      },
+      "16": {
+        "floor": 4.289561841894707,
+        "edits": 1349,
+        "improvable": 337
+      },
+      "all": {
+        "floor": 3.93872945607729,
+        "edits": 1255,
+        "improvable": 408
+      }
+    }
+  },
+  "passed": false,
+  "selector_margin": true,
+  "scope": "Open general search. Assignments count the generating raw alignments; the full acoustic score sums all retained alignments of each collapsed token sequence. Readings are distinct per recording. Ranking prunes unsafe proposals first in each checked arm. Each reference-aware minimum includes native as a fallback and excludes new reference spans, even in the otherwise unchecked menus. No reference output was returned to the search.",
+  "verification": "The first replay supplied the C++ transition table to the NumPy verifier. Their unknown-byte sentinels use different columns. The corrected study reconciles all table entries, including the 128 unresolved labels, before using each implementation with its own table. The interrupted replay supplied no measurements.",
+  "decision": "Reject the present score but advance the local candidate space to a training-only selector study. Checked two-frame ranking gave 5.4264% with no new deletion spans. Held selections chose the earlier checked beam instead. With reference knowledge only, selection among four admissible candidates plus native could reach 4.8632%, and the entire menu 3.9387%. Neither is a recognition result or a reason to draw a new sample."
+}

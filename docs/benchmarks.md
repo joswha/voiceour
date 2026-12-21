@@ -4537,3 +4537,23 @@ from calibration, not from earlier training.
 
 The larger joint fit gained four values and lost eleven.
 All three speaker rotations chose the original four-run mean.
+
+## AgentBench W11: reopening local frame choices — 2026-12-21
+
+**The new choices included better readings, but the scoring rule
+did not find enough of them.** The [local search](../benchmarks/results/20261221-agentbench-w11-local-frame.json)
+varied one frame anywhere or two frames up to four positions apart.
+It rescored each resulting sequence over the complete recording.
+The checked rule rejected unsafe alternatives before ranking.
+
+| Frames reconsidered | Unchecked macro U-WER | New deletion spans | Checked macro U-WER | New spans after checks |
+| --- | ---: | ---: | ---: | ---: |
+| One | 5.4302% | 3 | 5.4729% | 0 |
+| Up to two | 5.3620% | 3 | 5.4264% | 0 |
+
+All three cluster rotations kept the earlier checked beam at
+5.3964%. A separate calculation used the reference to measure
+what a selector could achieve without adding deletion spans.
+With native as a fallback, the first four checked choices gave
+a minimum of 4.8632% and the full set gave 3.9387%. These bounds
+justify a training experiment, not a new general draw.
