@@ -1,0 +1,525 @@
+{
+  "replay": {
+    "protocol": "W11 separate estimation of run-to-run uncertainty at recognition rather than in individual weight\nmatrices. Keep exactly the earlier four-run development mean. Three runs share all 32881 training examples,\n6000 replay recordings, replay weight .5, rate, optimizer and two epochs. Omit one of these runs at a time\nand average the other two, retaining the fourth heavy-replay contribution at one quarter in every estimate.\nReconstruct every changed float32 tensor from float64 sums. The three seeds used two devices and batch\nplans; the heavy-replay member shares a seed with a regular run. This is a delete-one sensitivity experiment,\nnot an unbiased population estimate. No seed selection, fitting, change to ordinary recognition or ensemble\nclaim. Multiple upper passes and weight sets are over the deployment limit.\n\nRead only the earlier 91 reference-free developer inputs and the immutable menus. Reuse the same frozen\nblock-eight states and 74462 ticks. Scores are based on the complete untruncated 16384-way frame log\nprobabilities for stock, the original mean and all three omissions. For each of the 5889 raw alternatives\nand the original, sum CTC over the entire clip and every possible timing. Apply the same .15 stock-minus-\nspecialist log posterior contrast clipped at +/-4 nats before summing. The omitted frame normalizers cancel\nfrom all same-input log odds. No top-k floor or forced blank in these auxiliary probability ratios.\n\nKeep the original beam and its proposals, language, spelling and local margins fixed. At each region, let\nD0 be the original margins, including zero for intact. For omission j add to each D0 the difference of the\nomission and original full-sequence log odds against intact. Let Pj be softmax over this group's adjusted\nmargins. Primary: rank by 3*P0 - 2*mean(Pj), a jackknife extrapolation, NOT a probability distribution.\nAlso compare the original recording, original local margins, extrapolation in log margins instead, averaging\nprobabilities, averaging log margins, minimum log margin, majority first choice with a tie returning intact,\nand mean minus jackknife standard error. Combine disjoint region decisions. No use of speaker, evaluation\ntext or chosen transcript as training data. Require primary and other-speaker choices to reach >=399 values,\n<=348 word edits, no fewer complete requests, two improving folds and none losing before considering any\ncompact estimated uncertainty model. No general qualification, technical tuning or new blind confirmation.\n",
+    "script": "9f399fa4424392e7c8ae7d68d1e10c604dc3cc950b97ecf22b2b568fa171ce75",
+    "family": "63b5b2955de28c0b53d03f887b460a5f3f469ff3e00357e4a096f76eb604fb5e",
+    "previous": "1245bf9e0d9c0ef576b2016977ad0a665bbadc4e33e87e8badcdd8203d99029d",
+    "inputs": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+    "mid": "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+    "menu": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "weights": {
+      "counts": {
+        "tensors": 248,
+        "parameters": 219513856
+      },
+      "members": [
+        {
+          "name": "x1k8b",
+          "record": "44d5665fbdbf493d02066615b441489e2bb6aef5bc6e595cf19f82d2e176960c",
+          "weights": "35b8096f2aeace8e3300ce3162fada32e0a34730592962d761c1e874ed079aef",
+          "device": "cuda",
+          "seed": 20261219,
+          "replay": 0.5,
+          "replay_source": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+        },
+        {
+          "name": "x1k8c",
+          "record": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e",
+          "weights": "2efae5ce339eb647cf7cfd408a379f89d48f48596d8f2015727b2f323b7fd46c",
+          "device": "mps",
+          "seed": 20261220,
+          "replay": 0.5,
+          "replay_source": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+        },
+        {
+          "name": "x1k8d",
+          "record": "7daec8b92ac016cc660856153ab2094b1b6c5e916645c16e8315cec4e0a8f9ac",
+          "weights": "522d44e6d38dbf4f9ba663c00e036c491d39bfa9af11e97eb79e2aa9c4cffb41",
+          "device": "mps",
+          "seed": 20261221,
+          "replay": 0.5,
+          "replay_source": "ba25067e1eea6f785215537f2f982f555fcd00db19d1caffaf92f28cad4aa133"
+        },
+        {
+          "name": "x1k8w90",
+          "record": "3f204367b2d531c90359613f175d7107b37336bb64fd2e1d3ec2eed51cff99e6",
+          "weights": "413886031397894ab0d7202d75329ffe6480d47b0c70b004f500001dbc3fdc6c",
+          "device": "cuda",
+          "seed": 20261219,
+          "replay": 0.9,
+          "replay_source": "6134fd13027883cde30c2f849a4d0de581252668bc43651b9a1a184ea61b5f10"
+        }
+      ],
+      "sha256": {
+        "drop-b": "c9fd942e956a1605dc552af130807b589dfb03c6c24834e1930346089073034c",
+        "drop-c": "e944c5722b8b4207afde470d1784ddaced7482906f04a15de20b79b8318d2a75",
+        "drop-d": "73c091a64ab924712ad827fb9fbe65a0c01618076a0b87dbbc38d4976dafa7bd",
+        "mean": "dd4b0484e0e8212e5bf9c1319fcb85c2e7e036f3a0462a7cfaaf6b8027ddb015"
+      },
+      "identity_error": 4.336808689942018e-19,
+      "weights": {
+        "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+      }
+    },
+    "torch": "2.11.0",
+    "views": {
+      "stock": {
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "kept": 12239007,
+          "untruncated": 1219985408,
+          "raw_differences": 0
+        },
+        "max_control_error": 0.0,
+        "archive": "d59ff1eaca4b0d146731c84b56704dbcd149f458e54b601c60dc1cff99b9ab64"
+      },
+      "mean": {
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "kept": 12239007,
+          "untruncated": 1219985408,
+          "raw_differences": 0
+        },
+        "max_control_error": 0.0,
+        "archive": "1bda000c245a85b4dc79598680904ac27293313ab07cc53d1ebac667617b522b"
+      },
+      "drop-b": {
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "kept": 12239007,
+          "untruncated": 1219985408
+        },
+        "max_control_error": 0.0,
+        "archive": "6558018945a253cd40875b6dcaa159ccf2454403b966f734790c6fb100ab0e0e"
+      },
+      "drop-c": {
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "kept": 12239007,
+          "untruncated": 1219985408
+        },
+        "max_control_error": 0.0,
+        "archive": "bf40f64d5a8560a91f1a5a26e09292e3a94116c3c098a1719a1b98f3e0194872"
+      },
+      "drop-d": {
+        "counts": {
+          "rows": 91,
+          "ticks": 74462,
+          "kept": 12239007,
+          "untruncated": 1219985408
+        },
+        "max_control_error": 0.0,
+        "archive": "7fc7ee184d4556cec6745fa8a356ca68dd21c67b3243817d40f419c3a4e97d9e"
+      }
+    }
+  },
+  "ranking": {
+    "method": "Use complete original label sequences, never re-encoded display text. A fixed sequence uses only\nits own labels and blank, so gather these columns from an already normalized all-label posterior. A\nfinal common log normalizer at each time would subtract the same constant from every CTC score. Use\nlog odds to remove it. Compare independently to explicit CTC on renormalized columns and to every raw\npath up to seven frames. The leave-one-out probability extrapolation may be negative; use only for rank.\nThe calibrated margins include unchanged original local language, acoustic and spelling evidence. They\nare not whole-recording probabilities. No supervised data, reference texts or oracle choices in scoring.\n",
+    "script": "504eb6da0f91f2800cfcd9726be2f32d615cb90880dddaae792f21d2491459d7",
+    "source": "6bd72bf7e8ba37a48eb2d11a2c0302dc4779ad2ab1b239abac6824ef364eb114",
+    "proof": {
+      "checks": {
+        "paths": 21844,
+        "sequences": 1471,
+        "chart": 42636,
+        "ordinary": 14,
+        "permutations": 200,
+        "identity": 200
+      },
+      "max_error": 3.552713678800501e-15
+    },
+    "stats": {
+      "rows": 91,
+      "ticks": 74462,
+      "sequences": 5980,
+      "alternatives": 5889,
+      "axes": 14629,
+      "cells": 161742044,
+      "comparisons": 88,
+      "regions": 1773,
+      "nonprobability": 159,
+      "unanimous": 1695,
+      "split_three": 1,
+      "omit_changed": 79,
+      "move": 6,
+      "spread_one": 637
+    },
+    "maximum_error": 9.064748951459478e-12,
+    "changes": {
+      "baseline": 0,
+      "local": 4,
+      "jack-probability": 7,
+      "jack-margin": 11,
+      "mean-probability": 13,
+      "mean-margin": 13,
+      "minimum": 3,
+      "majority": 17,
+      "lower": 2
+    },
+    "scores": "d14bee30b30626e148c5ba2bd9aea5e010681f47e521819bbad46a33b576ebfc",
+    "decisions": "8fa5b6edec736544fa73aa6131ce46d2af9e2cb8d3ff15287abeae2750e8d2b7",
+    "rules": [
+      "baseline",
+      "local",
+      "jack-probability",
+      "jack-margin",
+      "mean-probability",
+      "mean-margin",
+      "minimum",
+      "majority",
+      "lower"
+    ],
+    "engine": "8a55b8ab5dfb437bc1f67d199914f17b91446988d7b007ccec6859fa16a6ae8b",
+    "lib": "2a1488dfa1b61db5dfbd1b1294b0009cea17dbfec418055857354178be1f4684",
+    "direct": "4de2e46bb867b7eb4c602bcf814ec67b37d60204b94b9efe66a3743e2ac6b2e4"
+  },
+  "results": {
+    "method": "Post-decision replay of unpruned full-path comparisons between omitted runs. Check all nine rankings\nby directly reconstructing each probability vector and delete-one pseudo-values, all regional winners,\nand the delivered strings. Only then measure open word errors, complete requests and recovery by speaker.\nA reference-aware coverage count is not an achievable decision or a qualification result.\n",
+    "script": "d386c1259031b44cb486001eafd1924a57cf799703c68585dc76bf39be2c674a",
+    "rank": "fc48dbb746eceddb2e050304278b5da83328b33ed6f7bee418dacbb28e00b792",
+    "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "measurement": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+    "checks": {
+      "regions": 1773,
+      "alternatives": 5889,
+      "rankings": 15957,
+      "rows": 91,
+      "paths": 23920,
+      "decisions": 819
+    },
+    "developer": {
+      "arms": [
+        {
+          "params": "baseline",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "local",
+          "errors": 351,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "jack-probability",
+          "errors": 352,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "jack-margin",
+          "errors": 356,
+          "recovered": 390,
+          "fold_deltas": [
+            0,
+            -2,
+            -1
+          ]
+        },
+        {
+          "params": "mean-probability",
+          "errors": 345,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "mean-margin",
+          "errors": 346,
+          "recovered": 394,
+          "fold_deltas": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "minimum",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "majority",
+          "errors": 346,
+          "recovered": 395,
+          "fold_deltas": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "lower",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        4,
+        7,
+        7
+      ],
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            6.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 352,
+          "percent": 3.18,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            1.0,
+            8.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 356,
+          "percent": 3.22,
+          "recovered": 390,
+          "complete": 52,
+          "gains": 0,
+          "losses": 3,
+          "net_by_fold": [
+            0,
+            -2,
+            -1
+          ],
+          "paired_recovered_ci95": [
+            -7.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            3.0,
+            15.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 345,
+          "percent": 3.12,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            1.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 346,
+          "percent": 3.12,
+          "recovered": 394,
+          "complete": 55,
+          "gains": 1,
+          "losses": 0,
+          "net_by_fold": [
+            1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            3.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 346,
+          "percent": 3.12,
+          "recovered": 395,
+          "complete": 56,
+          "gains": 2,
+          "losses": 0,
+          "net_by_fold": [
+            2,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            5.0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            3.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 346,
+        "percent": 3.12,
+        "recovered": 394,
+        "complete": 55,
+        "gains": 1,
+        "losses": 0,
+        "net_by_fold": [
+          1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          3.0
+        ],
+        "paired_errors_ci95": [
+          -7.0,
+          3.0
+        ],
+        "passed": false
+      }
+    },
+    "collective_coverage": 395,
+    "tests": {
+      "fixed": false,
+      "held": false
+    },
+    "advance": false
+  },
+  "scope": "Open 91 recordings only. The method holds the high-replay quarter fixed, and each pseudovalue experiment uses all three omissions. Training examples and some seeds are shared, so the omitted estimates are dependent. CPU CTC checks included all 21844 small paths and 88 real sequence comparisons. Both original stock and mean controls reproduced all 74462 original frame decisions. The jackknife values outside [0,1] are used only to compare ranks. Several upper parameter sets and full passes are outside the target device envelope.",
+  "decision": "The primary changed six region decisions versus the local maximum. It gave 352 edits and recovered 393 values, no net recovery gain. The omission majority gained two values concentrated in a single speaker group. The held choice recovered 394. All nine settings combined covered only 395 values with reference knowledge. Reject learning a compact uncertainty estimator on these decisions. No original model or product change."
+}

@@ -5471,3 +5471,24 @@ on the room microphone alone. Reordering the same reductions by
 amplitude similarity gave 2,217. Neither matched the 2,003 edits
 from [aligned level differences](#agentbench-w11-when-the-room-microphone-falls-behind).
 The 3.5% reduction missed the 15% requirement for training.
+
+## AgentBench W11: sensitivity to individual training runs — 2026-12-21
+
+**Omitting one run at a time did not identify enough corrections.**
+The [comparison](../benchmarks/results/20261221-agentbench-w11-omit-runs.json)
+kept the heavy replay run at one quarter of the total weight.
+It omitted each of three matched runs in turn and recomputed
+the probability of every competing sequence across all timings.
+All three choices agreed in 1,695 of 1,773 regions.
+
+| Open developer comparison | Word edits | Values / 440 | Recordings with every value / 91 |
+|---|---:|---:|---:|
+| Original beam | 348 | 393 | 54 |
+| Jackknife estimate of the ranking | 352 | 393 | 54 |
+| Majority of the three omissions | 346 | 395 | 56 |
+| Selection on other speakers | 346 | 394 | 55 |
+
+Both majority gains came from one speaker group. Even with
+the answers available, all nine rules together covered only
+395 values. The test needed several sets of model weights.
+It did not qualify a compact recognizer.
