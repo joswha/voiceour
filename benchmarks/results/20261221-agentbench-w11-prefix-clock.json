@@ -1,0 +1,743 @@
+{
+  "protocol": "Post-recognition only. Score the same complete-recording decisions; no test-time tuning of attention.\nGeneral selection excludes any option with even one additional span on the other clusters. Development\nselection minimizes leaderboard errors plus three times missed values on the other speaker groups. Raw\nand checked pass criteria are separate, with conditional timing checked on general and raw on developer.\n",
+  "script": "cbc3b08b8ffec73ef974bab95ef884a0d85df86b9550ffb09734e8a0b3428e7a",
+  "training": {
+    "protocol": "W11 separate conditional attention architecture. Share only the unmodified Granite signal entering\nblock 8 and the exact frozen W11 512-piece CTC readout. Two matched causal attention decoders score\ncomplete existing candidates, never generate text. No correct alignment input. The first uses the first\ntick where cumulative expected CTC emits crosses j+1/2, or end of audio. The second uses the conditional\nmean tick of the next new emission given only the first j label identities. Treat no further emission as\nan event at the audio end. No knowledge of label j+1, the remaining target length or its alignment.\nAdd a Gaussian bias of width 3 ticks around either predicted time to each cross-attention logit. Same\nlabels, unmasked gradient mode, random initialization and schedule. No trainable change to the acoustic\nmodel or the timing distribution. Two layers of causal self-attention, acoustic attention and nonlinear\nfeed-forward at 192 channels; 4 heads. Predict 511 pieces and EOS from BOS and preceding pieces. Train\non all and only the 59,864 fixed mixed examples. Eight epochs, batch <=32, <=8192 padded ticks, AdamW\npeak .0012, .06 warm-up, linear decay, weight decay .01, norm clip 3, seed 20261221. Require first three\nCPU and MPS gradient cosines >=.9999 plus padding, causal and clock identities. Retain the final epoch.\nCompare the fixed dense 91 development and native general alternative paths by full teacher-forced log\nlikelihood including EOS. No recognition using any script, labels, history from other clips, workspace or\nvocabulary hint. Same original path scores, add .05 times the log-likelihood difference plus .5 nat per\nadditional piece inside that weight. Compare original CTC, count and conditional timing, each separately.\nRequire >=397 at <=352 word edits in fixed and speaker-held selection with >=2 folds improving and none\nlosing, or <=5.25 general with no new deletion spans fixed and held. Conditional must also beat count on\nthe target metric. No technical tuning, sealed, timing, promotion, qualification or on-device claim.\n",
+    "files": {
+      "pieces/fit.json": "9e51b57a1ab1078426b0049dc1e08d1e203870a7464e2e204bece1147013e4a9",
+      "pieces/epoch-8.safetensors": "9d40b417e7584c4ea33064c20c7e7f5b7e1a6f467dbe4da53e03b2415b917692",
+      "pieces.model": "370ea7af33263238ed56441f3f2043ce6c6eb9fb10719b719154a38a0c74500f",
+      "pieces.jsonl": "61b830a7dc92cfbb99feb740d3742869888046516277f19ddb07a8c1cbd30206",
+      "tools/speller.py": "9bd36937766e7f7105c6bbe5564e4d03568023dd204b99e73a560a4ac515c742",
+      "tools/pieces.py": "6bd3b4b2f06be3edc87e455493640d6baf745ab4f994f99f831e23b15f38c29a"
+    },
+    "inputs": {
+      "inputs": {
+        ".build/agentbench/w11/pieces.jsonl": "61b830a7dc92cfbb99feb740d3742869888046516277f19ddb07a8c1cbd30206"
+      },
+      "frames": 7126982,
+      "train_clips": 59864,
+      "excluded": {},
+      "feature_identity": {
+        "version": 1,
+        "checkpoint": "a6b07e40d842c383c5ac486b41ce68ab986c0ba5b0f04617f549b5050e28b91d",
+        "block": 8,
+        "dtype": "float16",
+        "device": "mps"
+      },
+      "parent_record": "b817f50748036ff8cda3d7b78e79f5388309f089d3d5da80f3516531c7675f9e"
+    },
+    "clocks": {
+      "ticks": 14253964,
+      "queries": 2685018,
+      "mean_absolute_clock_gap": 1.1766132907143347,
+      "mean_deviation": 0.3003315619173117,
+      "mean_final_stop": 0.9830154197243409,
+      "early_stop_majorities": 573,
+      "empty_logmass_error": 2.1094237467877974e-15,
+      "sha256": "3d82f098c94bda02fbbd9007c6a1b09d118fcc123aed56511e82871eff92c969"
+    },
+    "proof": {
+      "paths": 5460,
+      "prefixes": 606,
+      "suffix_independence": 600,
+      "max_error": 1.7763568394002505e-15,
+      "near_certain_repetition": true
+    },
+    "implementation": {
+      "clock_fit.py": "a75f9882fb86fe7a51f785e228d6caa3b45822c15db5064504c6776306353a76",
+      "next_tick.dylib": "2e021ef3e4c84798dbd8aa6725c3ba93f5074663b5eb21332753b33417e4d2c0",
+      "next_tick.cpp": "da4778751b568de1121abca9d155092bf2a5e717fd51de29145be1499cceff67",
+      "full.py": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03"
+    },
+    "torch": "2.11.0",
+    "fits": {
+      "count": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "steps": 2342,
+            "events": 2685018,
+            "mean": 1.311339162189213
+          },
+          {
+            "epoch": 2,
+            "steps": 4684,
+            "events": 2685018,
+            "mean": 0.39786515820879254
+          },
+          {
+            "epoch": 3,
+            "steps": 7026,
+            "events": 2685018,
+            "mean": 0.3035044053249839
+          },
+          {
+            "epoch": 4,
+            "steps": 9368,
+            "events": 2685018,
+            "mean": 0.2431385097513128
+          },
+          {
+            "epoch": 5,
+            "steps": 11710,
+            "events": 2685018,
+            "mean": 0.19631643456382628
+          },
+          {
+            "epoch": 6,
+            "steps": 14052,
+            "events": 2685018,
+            "mean": 0.1549381758099259
+          },
+          {
+            "epoch": 7,
+            "steps": 16394,
+            "events": 2685018,
+            "mean": 0.11819333143902859
+          },
+          {
+            "epoch": 8,
+            "steps": 18736,
+            "events": 2685018,
+            "mean": 0.08806845721464703
+          }
+        ],
+        "agreement": [
+          {
+            "cpu_padded": 6.4321393966674805,
+            "device": 6.432139873504639,
+            "cosine": 0.9999999999997646,
+            "padding": 0.0,
+            "causality": 0.0
+          },
+          {
+            "cpu_padded": 6.4350481033325195,
+            "device": 6.435049057006836,
+            "cosine": 0.9999999999997722,
+            "padding": 4.76837158203125e-07,
+            "causality": 0.0
+          },
+          {
+            "cpu_padded": 6.423690319061279,
+            "device": 6.423689365386963,
+            "cosine": 0.999999999999791,
+            "padding": 0.0,
+            "causality": 0.0
+          }
+        ],
+        "sha256": "f6231c9dca66b423b71b95199f90b82c7001c5abc565103b8615c4f5aae0d9ac",
+        "bytes": 7118888,
+        "parameters": 1778624,
+        "order": "b1e35b3f0957ff65ba3cb03eac439d5fbe57303967fdf9196b0d30b1182397a1",
+        "seed": 20261221,
+        "deployed_bytes": 942484424
+      },
+      "prefix": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "steps": 2342,
+            "events": 2685018,
+            "mean": 1.012715256242722
+          },
+          {
+            "epoch": 2,
+            "steps": 4684,
+            "events": 2685018,
+            "mean": 0.22126868932605911
+          },
+          {
+            "epoch": 3,
+            "steps": 7026,
+            "events": 2685018,
+            "mean": 0.16853747763160415
+          },
+          {
+            "epoch": 4,
+            "steps": 9368,
+            "events": 2685018,
+            "mean": 0.13085622607447372
+          },
+          {
+            "epoch": 5,
+            "steps": 11710,
+            "events": 2685018,
+            "mean": 0.09976739682963674
+          },
+          {
+            "epoch": 6,
+            "steps": 14052,
+            "events": 2685018,
+            "mean": 0.07309423984882162
+          },
+          {
+            "epoch": 7,
+            "steps": 16394,
+            "events": 2685018,
+            "mean": 0.0502172362144718
+          },
+          {
+            "epoch": 8,
+            "steps": 18736,
+            "events": 2685018,
+            "mean": 0.03328143110620366
+          }
+        ],
+        "agreement": [
+          {
+            "cpu_padded": 6.433505058288574,
+            "device": 6.433505535125732,
+            "cosine": 0.9999999999997519,
+            "padding": 1.430511474609375e-06,
+            "causality": 0.0
+          },
+          {
+            "cpu_padded": 6.43396520614624,
+            "device": 6.43396520614624,
+            "cosine": 0.9999999999997813,
+            "padding": 4.76837158203125e-07,
+            "causality": 0.0
+          },
+          {
+            "cpu_padded": 6.423630237579346,
+            "device": 6.4236297607421875,
+            "cosine": 0.999999999999769,
+            "padding": 0.0,
+            "causality": 0.0
+          }
+        ],
+        "sha256": "85dc58362676180f240259f843d9f0bdf0810a7da1f0afa61c81e8e6a1551545",
+        "bytes": 7118888,
+        "parameters": 1778624,
+        "order": "b1e35b3f0957ff65ba3cb03eac439d5fbe57303967fdf9196b0d30b1182397a1",
+        "seed": 20261221,
+        "deployed_bytes": 942484424
+      }
+    }
+  },
+  "inference": {
+    "protocol": "Locked comparison on the original supported alternatives. Only previous acoustic hypotheses go to\nthe two decoders. Compare the sum of all target log probabilities and termination; change the score of\none alternative at a time with the rest of each recording kept. Retain the winning full-utterance path\nunless an option has a positive combined margin. Apply winning changes in non-overlapping original\nregions; do not generate or replace a missing token. Include the 512-piece CTC control under identical\nconditions and the 1% lexical count veto on general. Never choose a model on real command labels.\n",
+    "script": "3c5ffffea99c2fc4334d6cb5a286a5d7e939cc36253c3f6fe3e74d00763ab94d",
+    "fit": "cf290e0ac2b64a61dcbab762f6716d909377018e10612c2f218eb96f20d3264f",
+    "tokenizer": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+    "guard": "c5a959336c60997be4821f57c0b04b73cd2daa6f3607e72d06ab9a279f83e3cb",
+    "arms": [
+      "original",
+      "ctc",
+      "count",
+      "prefix"
+    ],
+    "coverage": {
+      "dev": {
+        "rows": 91,
+        "source": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+        "original": "e31fe00c3d387d637cc8032c5cfd8b75ed1fa4ef6057b840d4873da64de30717",
+        "pins": [
+          "5c9a9c1659132bf76e35587e577b1f2f17c6c00f36cfd3a769828b46409bca90",
+          "4b64f259c9b7d0ae13651f9b12663161ca424dfaf6feb90d7ca1fdd9848a7864"
+        ],
+        "paths": 4063,
+        "alternatives": 5889,
+        "refused": 0,
+        "ctc_checks": 4063,
+        "ctc_max_error": 0.0014016393204966775,
+        "batch_checks_per_model": 10,
+        "attention_max_error": 1.430511474609375e-05,
+        "scores": "2e87f1f9eeb44ee54ca2e4fd796ed820d6c8ccebf18aac725692c20459f331e6",
+        "choices": "c86d8c2ce9fc17105f00c764e0323aadef3520c3a98b434e757d60dc8245fead"
+      },
+      "general": {
+        "rows": 1880,
+        "source": "61ec89c9b3ac4fb9b444273fadc30616403584240e947b9610e58a4a69313e77",
+        "original": "aa13a84bb01e0fee83b79716ae2ca425d967e3b9fcb67719b5f22fc788e0bac7",
+        "pins": [
+          "faadf359537050495d858a48239536a83cbe90ba6c77e0c420c9c889358fb61a",
+          "b4a6a62a204f3e2e6d54c7f555c28d76a3766796264ab7f8788c89986583a8a1",
+          "72c0fa23ef2e4c259e63c42f0e4b22217cb227075e17ae7330798418ce9f492d"
+        ],
+        "paths": 9507,
+        "alternatives": 15917,
+        "refused": 0,
+        "ctc_checks": 9507,
+        "ctc_max_error": 0.00024776057777836646,
+        "batch_checks_per_model": 10,
+        "attention_max_error": 2.6226043701171875e-05,
+        "scores": "90092eef389928a51419bc45610163d43be88b06857d37df77d55cf240c39745",
+        "choices": "af327fb95582b78995af010b93fe16b4eb065d6ededd2fdc874c29e76a84a00c"
+      }
+    }
+  },
+  "manifests": {
+    "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "general": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd"
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": "original",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "ctc",
+        "errors": 342,
+        "recovered": 394,
+        "fold_deltas": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "count",
+        "errors": 522,
+        "recovered": 356,
+        "fold_deltas": [
+          -15,
+          -9,
+          -13
+        ]
+      },
+      {
+        "params": "prefix",
+        "errors": 340,
+        "recovered": 394,
+        "fold_deltas": [
+          1,
+          1,
+          -1
+        ]
+      }
+    ],
+    "selected": [
+      3,
+      1,
+      3
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.12,
+          "wer": 0.031159682080924855,
+          "ins": 49,
+          "del": 30,
+          "sub": 266,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.21,
+          "wer": 0.13209020794689055,
+          "ins": 882,
+          "del": 36,
+          "sub": 435,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 342,
+        "percent": 3.09,
+        "recovered": 394,
+        "complete": 55,
+        "gains": 2,
+        "losses": 1,
+        "net_by_fold": [
+          1,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          -2.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -13.0,
+          1.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 522,
+        "percent": 4.71,
+        "recovered": 356,
+        "complete": 38,
+        "gains": 0,
+        "losses": 37,
+        "net_by_fold": [
+          -15,
+          -9,
+          -13
+        ],
+        "paired_recovered_ci95": [
+          -57.0,
+          -21.0
+        ],
+        "paired_errors_ci95": [
+          118.0,
+          233.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 340,
+        "percent": 3.07,
+        "recovered": 394,
+        "complete": 54,
+        "gains": 2,
+        "losses": 1,
+        "net_by_fold": [
+          1,
+          1,
+          -1
+        ],
+        "paired_recovered_ci95": [
+          -2.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -19.0,
+          2.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 345,
+      "percent": 3.12,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 2,
+      "losses": 2,
+      "net_by_fold": [
+        1,
+        0,
+        -1
+      ],
+      "paired_recovered_ci95": [
+        -4.0,
+        4.0
+      ],
+      "paired_errors_ci95": [
+        -12.0,
+        5.0
+      ],
+      "passed": false
+    },
+    "reachable": 395
+  },
+  "general": {
+    "arms": {
+      "original": {
+        "macro": 5.35466401251238,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.788680024788267,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": 0.0,
+        "hazards": 6,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "changed_vs_native": 607,
+        "improved": 0,
+        "worse": 0,
+        "passed": false
+      },
+      "ctc": {
+        "macro": 5.359686464648796,
+        "corpus": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.279936136242682,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.221927497789567,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.838760386256456
+        },
+        "delta": 0.005022452136415911,
+        "hazards": 4,
+        "interval": [
+          -0.06,
+          0.06
+        ],
+        "changed_vs_native": 609,
+        "improved": 11,
+        "worse": 17,
+        "passed": false
+      },
+      "count": {
+        "macro": 5.4033256281232305,
+        "corpus": {
+          "ami": 6.521739130434782,
+          "common-voice": 6.546035125066525,
+          "earnings22": 8.662345315262227,
+          "fleurs": 4.5092838196286475,
+          "gigaspeech": 10.22379269729093,
+          "jargon-tts": 6.923076923076923,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.6749611197511665,
+          "spgispeech": 2.829993802933278,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": 0.04866161561085082,
+        "hazards": 6,
+        "interval": [
+          -0.03,
+          0.14
+        ],
+        "changed_vs_native": 622,
+        "improved": 32,
+        "worse": 46,
+        "passed": false
+      },
+      "prefix": {
+        "macro": 5.3955816297650045,
+        "corpus": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.111405835543766,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 6.730769230769231,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.04091761725262499,
+        "hazards": 6,
+        "interval": [
+          -0.02,
+          0.11
+        ],
+        "changed_vs_native": 604,
+        "improved": 21,
+        "worse": 30,
+        "passed": false
+      },
+      "checked-original": {
+        "macro": 5.396409311031255,
+        "corpus": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.809664113140837,
+          "fleurs": 4.177718832891247,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.041745298518876366,
+        "hazards": 0,
+        "interval": [
+          -0.06,
+          0.12
+        ],
+        "changed_vs_native": 503,
+        "improved": 27,
+        "worse": 35,
+        "passed": false
+      },
+      "checked-ctc": {
+        "macro": 5.402238664917467,
+        "corpus": {
+          "ami": 6.580493537015276,
+          "common-voice": 6.546035125066525,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.244031830238727,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.778105715052321,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.850650692005784,
+          "voxpopuli": 5.883673927689198
+        },
+        "delta": 0.0475746524050878,
+        "hazards": 0,
+        "interval": [
+          -0.07,
+          0.14
+        ],
+        "changed_vs_native": 507,
+        "improved": 34,
+        "worse": 45,
+        "passed": false
+      },
+      "checked-count": {
+        "macro": 5.424890972133972,
+        "corpus": {
+          "ami": 6.756756756756757,
+          "common-voice": 6.652474720596062,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.310344827586207,
+          "gigaspeech": 10.27090694935218,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.850650692005784,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.07022695962159214,
+        "hazards": 0,
+        "interval": [
+          -0.04,
+          0.17
+        ],
+        "changed_vs_native": 518,
+        "improved": 39,
+        "worse": 57,
+        "passed": false
+      },
+      "checked-prefix": {
+        "macro": 5.388930038621108,
+        "corpus": {
+          "ami": 6.462984723854289,
+          "common-voice": 6.599254922831293,
+          "earnings22": 8.839127872716558,
+          "fleurs": 4.199823165340407,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.115384615384615,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.5194401244167963,
+          "spgispeech": 2.850650692005784,
+          "voxpopuli": 5.906130698405569
+        },
+        "delta": 0.03426602610872834,
+        "hazards": 0,
+        "interval": [
+          -0.08,
+          0.13
+        ],
+        "changed_vs_native": 501,
+        "improved": 42,
+        "worse": 50,
+        "passed": false
+      },
+      "native": {
+        "macro": 5.553774429245823,
+        "corpus": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.971793507184673,
+          "earnings22": 8.868591632292281,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.365135453474677,
+          "jargon-tts": 8.653846153846153,
+          "ls-clean": 0.9122618728199624,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 3.0159058045858296,
+          "voxpopuli": 5.973501010554682
+        },
+        "delta": 0.19911041673344218,
+        "hazards": 0,
+        "interval": [
+          0.06,
+          0.32
+        ],
+        "changed_vs_native": 0,
+        "improved": 54,
+        "worse": 93,
+        "passed": false
+      }
+    },
+    "selected": [
+      "checked-prefix",
+      "checked-prefix",
+      "checked-prefix"
+    ],
+    "held": {
+      "macro": 5.388930038621108,
+      "corpus": {
+        "ami": 6.462984723854289,
+        "common-voice": 6.599254922831293,
+        "earnings22": 8.839127872716558,
+        "fleurs": 4.199823165340407,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.115384615384615,
+        "ls-clean": 0.8049369466058492,
+        "ls-other": 2.5194401244167963,
+        "spgispeech": 2.850650692005784,
+        "voxpopuli": 5.906130698405569
+      },
+      "delta": 0.03426602610872834,
+      "hazards": 0,
+      "interval": [
+        -0.08,
+        0.13
+      ],
+      "changed_vs_native": 501,
+      "improved": 42,
+      "worse": 50,
+      "passed": false
+    }
+  },
+  "checks": {
+    "dev": {
+      "fixed": false,
+      "held": false,
+      "beats_count": true
+    },
+    "general": {
+      "fixed": false,
+      "held": false,
+      "beats_count": true
+    }
+  },
+  "passed": false,
+  "scope": "Two alternative scoring networks on exactly the same 59,864 mixed training clips and 7,126,982 mid-encoder frames. No new audio. Conditional timing uses the distribution of next onset given earlier labels only. The count control uses only the expected number of earlier events. Both decoders see the same shifted labels. The 942,484,424-byte estimate includes one scoring network, not the pair, with the frozen wordpiece head, vocabulary, switched file, routes and spelling. This is not a native performance measurement.",
+  "decision": "Reject. Conditional timing was much better than the count clock, but the improvement over the original developer beam was eight word edits and one net value. One speaker fold lost a value, and held choices retained only the original 393 recoveries. Checked general selection missed 5.25%. No technical, native or confirmation result follows."
+}

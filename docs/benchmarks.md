@@ -4448,3 +4448,27 @@ term occurrences against Qwen and one against the agreement subset.
 The fixed rule changed 25 normalized readings and left 90 and 19
 misses, respectively. It added one unsupported term against Qwen.
 Neither machine comparison measures human accuracy.
+
+## AgentBench W11: when to listen for the next word piece — 2026-12-21
+
+**Using earlier labels reduced word errors, but one speaker
+group lost a value.** The [attention comparison](../benchmarks/results/20261221-agentbench-w11-prefix-clock.json)
+trained two models on the same 59,864 recordings. One estimated
+the next position by counting likely emissions. The other also
+used the identities of the preceding pieces. Neither received
+the next piece or its correct timing. Both scored existing
+acoustic alternatives without generating words.
+
+| Developer readings | Word errors | Values recovered / 440 |
+| --- | ---: | ---: |
+| Original search | 348 | 393 |
+| Word-piece CTC | 342 | 394 |
+| Attention by count | 522 | 356 |
+| Attention with earlier labels | 340 | 394 |
+| Selection on other speakers | 345 | 393 |
+
+The fixed conditional result gained two values and lost one.
+The 95% interval for the net gain was −2 to +4 across speakers.
+With the acoustic word-count check, all three general rotations
+selected conditional attention. Macro U-WER was 5.3889% without
+new deletion spans. Neither research threshold held.
