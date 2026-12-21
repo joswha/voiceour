@@ -1,0 +1,1530 @@
+{
+  "protocol": "W11 separate English-release scoring. Original uncorrected provider texts for the held training\ncheck; these recordings were selected in the earlier real-list study under a maximum disagreement rule,\nso that comparison can favor the multilingual parent. Evaluate full public general speech and other open\ncontrols only for the original unadapted English teacher at this step. Reference-aware bounds are never\nrecognizer scores. No metadata or transcript is an inference input. Original model pretraining can overlap\nthese corpora; do not infer generalization to independent speakers from earlier checkpoints or our checks.\n",
+  "script": "beceaf5a390dc74ab08093c6f306c3b29797fc576d6eab05bc325b97a15861b9",
+  "inference": {
+    "protocol": "W11 separate architecture question. The released English and multilingual 470M TurboCTC networks\nuse the same 20 ms features and 80 ms hidden states but different BPE vocabularies. Can learned coordinate\nchanges preserve lexical evidence between independent pretraining runs? A stitched recognizer uses exactly\none trajectory: the source lower blocks, one affine map, the other upper blocks including its own original\nself conditioning and output alphabet. Never mix token IDs or average two transcripts. Fit only matched\npre-injection activations on training recordings; never read evaluation references in the fits. Compare\nboth directions at depths 2, 4 and 8. Ridge penalty .001 times the mean input variance, plus an orthogonal\ncontrol on the same centered moments with a single fitted scale. Use 1024 and 4096 unlabelled recordings,\nexactly 256 or 1024 per source from the fixed W11 real-list training partition. Evaluate all larger bridges\nand smaller ridge maps on its 3103 other training checks with the frozen source exclusions. Keep both\nunmodified controls, run only one acoustic model on the GPU at a time, require identity through an explicit\nno-op bridge on a separate batch and verify the moment solve independently. A bridge merits a general\nscreen only if at most 2% more word edits than its intact receiving model overall, within 5% on each source,\nand no more than 5% relative increase over stock overall. Compare the original English release separately\non open general, accent, noise and developer recordings to estimate whether it merits acoustic teacher\nwork. Require fewer raw general edits by at least .10 macro points and zero new deletion spans or 397 values\nat <=352 developer errors. Greedy only. Report theoretical layer compatibility separately from quantitative\nresults. No external model code, no app changes, no native timing or multilingual claim.\n",
+    "script": "7bb427d01dfa7ffb769ddebed2759e2c7d388343d3f7c2509aa0f7cfe4447679",
+    "release": {
+      "protocol": "W11 separate diagnostic, original English-only IBM Granite Speech 5.0 TurboCTC versus the\nmultilingual model. Isolated research directory; never replace the shipping pin or app cache. Read only\nmodel data, notices and tokenizer configuration from the earlier release explicitly linked on IBM's\nmultilingual card. No remote code, custom classes, online inference, microphone or playback. Require the\npublished model size and SHA-256, all non-LFS Git object IDs at that immutable revision, an explicit\nApache-2.0 card and the same frontend configuration. Retain source credits and license off-repository.\n",
+      "script": "567ddde159fb7417c4975fcfab7cb8d4c4ff2fecbf0ea7a5e08d2ae133549eaa",
+      "publisher": "IBM Granite Speech Team",
+      "model": "ibm-granite/granite-speech-5.0-470m-turboctc",
+      "revision": "947f59af40db9791170a0628cf0f3f4812d720f1",
+      "url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc/tree/947f59af40db9791170a0628cf0f3f4812d720f1",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "notice": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "current_card": "f751783521b10f7a063bde101b66d4617ec65d8ec878f24af0847160da902684",
+      "files": {
+        "generation_config.json": {
+          "bytes": 158,
+          "sha256": "e9eef52b79e24b329889157f75e02aea236c429552a4a986dd5fffb349809208"
+        },
+        "tokenizer_config.json": {
+          "bytes": 222,
+          "sha256": "5c7ddc8d2a6b0f6b009e0a7629af67f5d29a98d5e722fe435cf1be2da84c778f"
+        },
+        "preprocessor_config.json": {
+          "bytes": 327,
+          "sha256": "4ff826570a74cd33092d467b16eb1c5c22c46c6f1b78a35aed1decdf90f4a3fe"
+        },
+        "processor_config.json": {
+          "bytes": 430,
+          "sha256": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb"
+        },
+        "config.json": {
+          "bytes": 926,
+          "sha256": "41b72a7596bebe5106573f9e0f64c6b0acdac145373386946e7d1ef277fe0c9f"
+        },
+        "README.md": {
+          "bytes": 8258,
+          "sha256": "0beb4674c3a7494c316884bd43e00ba2b158ea81c37ab96f443afcddae6299bb"
+        },
+        "tokenizer.json": {
+          "bytes": 1137492,
+          "sha256": "3ee80b02f0119a040a70eb909c20fac8271c173d7e71d195a3b35f77780061e6"
+        },
+        "model.safetensors": {
+          "bytes": 946180704,
+          "sha256": "8b98a8c34fd5fcb081caef719638eded31bb6d197d62053eefc5c1703aaf1ad4"
+        }
+      }
+    },
+    "multilingual": {
+      "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+      "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+      "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+      "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+    },
+    "inputs": {
+      "partition": "b50499f706c3ff64aa67ab5c6b086f57ff9d5f4723f0deae1d1ac0048c6b022f",
+      "selection": {
+        "1024": {
+          "clips": 1024,
+          "groups": 500,
+          "corpora": {
+            "ami-ihm": 256,
+            "ami-sdm": 256,
+            "peoples": 256,
+            "voxpopuli": 256
+          },
+          "milliseconds": 8579848,
+          "order": "a7fb957fb9d88ddd6200453617f25300144019dfa958266fcb38172c0829d20d"
+        },
+        "4096": {
+          "clips": 4096,
+          "groups": 1283,
+          "corpora": {
+            "ami-ihm": 1024,
+            "ami-sdm": 1024,
+            "peoples": 1024,
+            "voxpopuli": 1024
+          },
+          "milliseconds": 34255019,
+          "order": "7558a63aa583aa4a5b0da00b625e07a7f72e5de0beb41d2c37a816a47c425ab6"
+        }
+      },
+      "held": {
+        "clips": 3103,
+        "groups": 601,
+        "corpora": {
+          "ami-ihm": 447,
+          "ami-sdm": 842,
+          "peoples": 838,
+          "voxpopuli": 976
+        },
+        "milliseconds": 27971649,
+        "order": "0046bb66380a02b71c18f238d9fb1ea72fc6a498c581017497236255c163ef55"
+      },
+      "provenance": {
+        "expansion": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+        "training": "1b7f2834b4b56f0eecaf276b3e66b9ca1d6c6471eaf218cfd4a8c7e13e885057",
+        "held": "d5af31e485a6f55fc038c2b4be37d1d349482517be4479e86156532841b4e500"
+      }
+    },
+    "oracle": {
+      "augmented_lstsq": 8.881784197001252e-16,
+      "known_rotation": 4.6629367034256575e-15
+    },
+    "torch": "2.11.0+cu130",
+    "replay": {
+      "english": {
+        "max_error": 0.0,
+        "checked": 36
+      },
+      "multilingual": {
+        "max_error": 0.0,
+        "checked": 36
+      }
+    },
+    "weights": {
+      "0": 0.03995949863946946,
+      "1": 0.016044366939937105,
+      "2": 0.008454074437241995,
+      "3": 0.008244652517883713,
+      "4": 0.00986690957316718,
+      "5": 0.008153211234479403,
+      "6": 0.010604006645788458,
+      "7": 0.008577898557400761,
+      "8": 0.009447106484301125,
+      "9": 0.009434802476904973,
+      "10": 0.01040813895780673,
+      "11": 0.007869141354399891,
+      "12": 0.005698475491986577,
+      "13": 0.004747909554672608,
+      "14": 0.003385687380088536,
+      "15": 0.002873204221559517
+    },
+    "shared_labels": {
+      "same_id": 0,
+      "shared": 1846
+    },
+    "cka": {
+      "1024-2": {
+        "frames": 106892,
+        "linear_cka": 0.977793055883226,
+        "unaligned_correlation": 0.20079276761603096
+      },
+      "4096-2": {
+        "frames": 426808,
+        "linear_cka": 0.9776874527563155,
+        "unaligned_correlation": 0.20083191565485992
+      },
+      "1024-4": {
+        "frames": 106892,
+        "linear_cka": 0.9533795918668025,
+        "unaligned_correlation": 0.14623221691842775
+      },
+      "4096-4": {
+        "frames": 426808,
+        "linear_cka": 0.9533816085809521,
+        "unaligned_correlation": 0.14646398428392968
+      },
+      "1024-8": {
+        "frames": 106892,
+        "linear_cka": 0.5700115243808103,
+        "unaligned_correlation": 0.05778797832186643
+      },
+      "4096-8": {
+        "frames": 426808,
+        "linear_cka": 0.570548160064861,
+        "unaligned_correlation": 0.05819860764922969
+      }
+    },
+    "projections": {
+      "english-multilingual-2-1024-ridge": {
+        "residual": 2.7501449612463687e-15,
+        "weight": "e2ec2d8e7c990b9ec35abe1877932a2bb8343d461c4f9aed3db77c853935cf9f",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.2856569392780839
+      },
+      "multilingual-english-2-1024-ridge": {
+        "residual": 2.7471187101949364e-15,
+        "weight": "3d59f32b524b0f2c3631152c53cc633645670d743c402e591ad999e20cdd6752",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.2706032469656909
+      },
+      "english-multilingual-2-4096-ridge": {
+        "residual": 2.8446467386258642e-15,
+        "weight": "4b38190be65805146a25e7f5cb6b31d1e32ca03b4907967da77d02c8ea715904",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.2842111407895536
+      },
+      "english-multilingual-2-4096-rotation": {
+        "residual": 3.9968028886505635e-15,
+        "weight": "e8a17eec858e2193950e02313537673f8c98b27ac95228a3a33de223cde8ac9b",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.3470625510728444
+      },
+      "multilingual-english-2-4096-ridge": {
+        "residual": 2.7105160174701476e-15,
+        "weight": "56b6d8ba07a4edb6190ba9296559c4cc3ed6d08a7ea318b65c8a015b52451fbc",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.2692815511123784
+      },
+      "multilingual-english-2-4096-rotation": {
+        "residual": 2.886579864025407e-15,
+        "weight": "af62a8674bedc4cd8d8f03f104ac7f79fdd20e452fcbe776504a53f8f8647fd6",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.34111987560790347
+      },
+      "english-multilingual-4-1024-ridge": {
+        "residual": 3.1930762303983867e-15,
+        "weight": "6e780959a543f36c1d373d821109a815c16ffadbe7c63b63c6f8c96966bb23dc",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.34758792465044314
+      },
+      "multilingual-english-4-1024-ridge": {
+        "residual": 2.9699830614980796e-15,
+        "weight": "814c2f54073420acb951e39dc6e53c1fbf83acd5e9ae3222c5d951baaa7c56f7",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.34464823958553314
+      },
+      "english-multilingual-4-4096-ridge": {
+        "residual": 3.027914355999932e-15,
+        "weight": "dfa2a7f0d90a2201ec3b91eb950200f163c11518ba279c13997e316506fd3f2c",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.3447767275550409
+      },
+      "english-multilingual-4-4096-rotation": {
+        "residual": 5.10702591327572e-15,
+        "weight": "6f36dc9d8a04f7564fc44af5e240bbb007e227126db6b71d74d85039f2dcda70",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.42825459348267425
+      },
+      "multilingual-english-4-4096-ridge": {
+        "residual": 3.2153657228569844e-15,
+        "weight": "3efa24a1b3b49719be89ee1260b04cedb9c773a31c7f74635442489ee32454ab",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.3419681137376853
+      },
+      "multilingual-english-4-4096-rotation": {
+        "residual": 3.3306690738754696e-15,
+        "weight": "a882f0d6704f82a33be11595c75774bb72c37fac7df9683fe609fc2aea83e42c",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.4284121511020793
+      },
+      "english-multilingual-8-1024-ridge": {
+        "residual": 1.2506789002875872e-15,
+        "weight": "8b84229ffcb53c05ff63fca968eb233f4c61e03ec0a715d99f21e8b05fecd5d1",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.5746308425866861
+      },
+      "multilingual-english-8-1024-ridge": {
+        "residual": 1.2640632271544204e-15,
+        "weight": "0dc85a33bbf33cb54f1948732aa924109faa5d5de39c7c34f857f3f0e22efd37",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.5964855955876266
+      },
+      "english-multilingual-8-4096-ridge": {
+        "residual": 1.2395394892766736e-15,
+        "weight": "65ebd0c7783b43dc3d4530b6afa0fbfb8c078a741fe3969a5146e9967f19f01b",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.5691511683093003
+      },
+      "english-multilingual-8-4096-rotation": {
+        "residual": 3.552713678800501e-15,
+        "weight": "f385a5bead424dad058ba1b944fa6e5933c8e5785e385292a8ef7e89b29b15c2",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.6439938243705586
+      },
+      "multilingual-english-8-4096-ridge": {
+        "residual": 1.2512679942786461e-15,
+        "weight": "51e1035005708fb6abaf0ec8096e66dba3b352030b525be92b2537b3615e9445",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.5907325094631046
+      },
+      "multilingual-english-8-4096-rotation": {
+        "residual": 3.3306690738754696e-15,
+        "weight": "8e30aab0ce55871bbcb5711891d9fb161f5d06764f6da9679c935c76b9295c33",
+        "bytes": 4198560,
+        "relative_state_rmse": 0.6619328428830575
+      }
+    },
+    "held": {
+      "multilingual-english-2-1024-ridge": "72570b7081030b91ee24547b3e6ffe28489d75850960f5d8f615959f7db3a000",
+      "multilingual-english-2-4096-ridge": "30c52516473d545d360e6be1dc7ade41b963ab6cdb6c7f6ac669f0e9d805d159",
+      "multilingual-english-2-4096-rotation": "7f812c890d3beeeacbaa162bc77a6c582df16846b2ebf0d2cdc2791b610be775",
+      "multilingual-english-4-1024-ridge": "b7f919159c11cfac2b44c3b273bc0c61e230f995d7b33bb92489a15c196fd9e1",
+      "multilingual-english-4-4096-ridge": "f5e4f574a347cfa4068fdf2bc437f356e6e63dfe696b2a14760b89a27b550f35",
+      "multilingual-english-4-4096-rotation": "c506fc6ad14caec9d139605dcdf64fb0a94f08722c25fc453637a91e7f571aa7",
+      "multilingual-english-8-1024-ridge": "cbe1134d8579db2f8e383127b7945db8b4a69842e396b103a5a080f25aa55803",
+      "multilingual-english-8-4096-ridge": "a7f1a2c2454ef1305b8c7e38e77f1cc0058ae9cefaf513dfffdd383a97269814",
+      "multilingual-english-8-4096-rotation": "185caca14e18817a8497ffde50a73fa692383d99373906208b3a6e6d9099366e",
+      "english-multilingual-2-1024-ridge": "601808fbb536d6e273f9d3e45a7c1d4d4ebe3a8d2a8a819288d5f79ea6f95c77",
+      "english-multilingual-2-4096-ridge": "2ac2d2bc36f2df23525deca567e5dbc67e6988fe40cbfcb4f45b7f6de216f5a3",
+      "english-multilingual-2-4096-rotation": "5f72c64f877345d22044d2d986e33d45e632f509fa44819f2582f645484821f6",
+      "english-multilingual-4-1024-ridge": "df5c639067581dae4a6760bf68d14b2503e259fac15939fb9dfd04c092a406b2",
+      "english-multilingual-4-4096-ridge": "542ed1240b4c615bfb1dcab3393a944a7f26596f07ea7579e7c03a71bb8ade50",
+      "english-multilingual-4-4096-rotation": "1cfd3bc54f5d3f2ca1bf2ba64159917e381c9faae6f6668338b7e84a708e69f2",
+      "english-multilingual-8-1024-ridge": "1741fd1a776d71cb1b7467213b12dee3f301a487842cb4d2c148ea1a06ee6001",
+      "english-multilingual-8-4096-ridge": "e7686aec81d4c1842545d62ddf8db3bea3391b664c4ebe4ae8c5452ec3d80e60",
+      "english-multilingual-8-4096-rotation": "f1c1045269fd085d8f292bba761b034d78877e6e0272063ff08734be2c0c947c",
+      "english": "ef289d045dbe7609bbb68ea4e5ada067038167a4198db09ec2b2e0dda081370b",
+      "multilingual": "145b3f076ef40037a9912e95278c6a8f706bc390526b4b56b9430882f606bcda"
+    },
+    "open": {
+      "general": {
+        "rows": 1880,
+        "input": "791f2f81d88390ed8a7626b533cfd66a0eab615dd4586cc2d5f6ba2ee4d371b4",
+        "output": "d60e451905e155dddac4e15da60cc66f64e397a37fba936884572bb7f073dc01"
+      },
+      "accents-check": {
+        "rows": 544,
+        "input": "30193f812f69e8f47e2c8122eaf70440334a3cb86bafb1e33d00b45a1191c186",
+        "output": "6cb6aa72f7e571be20bb51768486a25fd5879ed49f0c8c9286b7da443cd3042c"
+      },
+      "c.noise": {
+        "rows": 24,
+        "input": "ad8c01cee1a9377660822b08ff3a6f3964a7ce1dd4d238754d87e53daeeb4d74",
+        "output": "f14d5f1b193327db98d6108568554f5612588a5397601c953774bb1f12b37894"
+      },
+      "dev": {
+        "rows": 91,
+        "input": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96",
+        "output": "f517c7aa41f0321e6400ce54047503f5d8378585dfb929e927e6111d7b8372d3"
+      }
+    }
+  },
+  "study": "7cc1fd07cea293dfcb7287f9ecfa4d227e62c11245df962b9d04a4a87dc3b2ee",
+  "transfer": "841b89883407998c360cebce7de5b3563987bdaf00ecfc3143875c0e346e0805",
+  "held": {
+    "matched_stock_normalized": 3102,
+    "rows": 3103,
+    "passed": [],
+    "results": {
+      "multilingual-english-2-1024-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3547,
+          "perfect": 1886,
+          "delete": 1176,
+          "replace": 1681,
+          "insert": 690
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 53,
+            "perfect": 404,
+            "empty": 0,
+            "delete": 22,
+            "replace": 25,
+            "insert": 6
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 226,
+            "perfect": 677,
+            "empty": 0,
+            "replace": 93,
+            "insert": 38,
+            "delete": 95
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2906,
+            "perfect": 68,
+            "empty": 0,
+            "replace": 1406,
+            "delete": 928,
+            "insert": 572
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 362,
+            "perfect": 737,
+            "empty": 0,
+            "delete": 131,
+            "insert": 74,
+            "replace": 157
+          }
+        },
+        "relative": 1.0174985656913367,
+        "passed": false
+      },
+      "multilingual-english-2-4096-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3545,
+          "perfect": 1887,
+          "delete": 1170,
+          "replace": 1687,
+          "insert": 688
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 52,
+            "perfect": 405,
+            "empty": 0,
+            "delete": 21,
+            "replace": 25,
+            "insert": 6
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 224,
+            "perfect": 678,
+            "empty": 0,
+            "replace": 92,
+            "insert": 38,
+            "delete": 94
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2905,
+            "perfect": 68,
+            "empty": 0,
+            "replace": 1409,
+            "delete": 925,
+            "insert": 571
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 364,
+            "perfect": 736,
+            "empty": 0,
+            "delete": 130,
+            "replace": 161,
+            "insert": 73
+          }
+        },
+        "relative": 1.016924842226047,
+        "passed": false
+      },
+      "multilingual-english-2-4096-rotation": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3569,
+          "perfect": 1869,
+          "insert": 682,
+          "delete": 1183,
+          "replace": 1704
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 55,
+            "perfect": 403,
+            "empty": 0,
+            "insert": 9,
+            "delete": 24,
+            "replace": 22
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 232,
+            "perfect": 669,
+            "empty": 0,
+            "replace": 105,
+            "delete": 93,
+            "insert": 34
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2905,
+            "perfect": 68,
+            "empty": 0,
+            "replace": 1411,
+            "delete": 932,
+            "insert": 562
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 377,
+            "perfect": 729,
+            "empty": 0,
+            "delete": 134,
+            "replace": 166,
+            "insert": 77
+          }
+        },
+        "relative": 1.0238095238095237,
+        "passed": false
+      },
+      "multilingual-english-4-1024-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3646,
+          "perfect": 1821,
+          "delete": 1232,
+          "replace": 1730,
+          "insert": 684
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 71,
+            "perfect": 390,
+            "empty": 0,
+            "delete": 31,
+            "replace": 31,
+            "insert": 9
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 290,
+            "perfect": 636,
+            "empty": 0,
+            "replace": 128,
+            "insert": 54,
+            "delete": 108
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2894,
+            "perfect": 71,
+            "empty": 0,
+            "replace": 1408,
+            "delete": 948,
+            "insert": 538
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 391,
+            "perfect": 724,
+            "empty": 0,
+            "delete": 145,
+            "replace": 163,
+            "insert": 83
+          }
+        },
+        "relative": 1.0458978772231784,
+        "passed": false
+      },
+      "multilingual-english-4-4096-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3637,
+          "perfect": 1827,
+          "delete": 1236,
+          "replace": 1716,
+          "insert": 685
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 71,
+            "perfect": 392,
+            "empty": 0,
+            "delete": 32,
+            "replace": 30,
+            "insert": 9
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 282,
+            "perfect": 639,
+            "empty": 0,
+            "replace": 124,
+            "insert": 49,
+            "delete": 109
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2893,
+            "perfect": 70,
+            "empty": 0,
+            "replace": 1398,
+            "delete": 951,
+            "insert": 544
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 391,
+            "perfect": 726,
+            "empty": 0,
+            "delete": 144,
+            "replace": 164,
+            "insert": 83
+          }
+        },
+        "relative": 1.0433161216293747,
+        "passed": false
+      },
+      "multilingual-english-4-4096-rotation": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3687,
+          "perfect": 1811,
+          "replace": 1741,
+          "delete": 1256,
+          "insert": 690
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 74,
+            "perfect": 386,
+            "empty": 0,
+            "replace": 29,
+            "delete": 36,
+            "insert": 9
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 292,
+            "perfect": 641,
+            "empty": 0,
+            "replace": 137,
+            "insert": 51,
+            "delete": 104
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2921,
+            "perfect": 64,
+            "empty": 0,
+            "replace": 1407,
+            "delete": 965,
+            "insert": 549
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 400,
+            "perfect": 720,
+            "empty": 0,
+            "delete": 151,
+            "insert": 81,
+            "replace": 168
+          }
+        },
+        "relative": 1.0576592082616179,
+        "passed": false
+      },
+      "multilingual-english-8-1024-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4225,
+          "perfect": 1603,
+          "replace": 1934,
+          "insert": 823,
+          "delete": 1468
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 109,
+            "perfect": 360,
+            "empty": 0,
+            "replace": 46,
+            "insert": 10,
+            "delete": 53
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 406,
+            "perfect": 575,
+            "empty": 0,
+            "replace": 179,
+            "delete": 174,
+            "insert": 53
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3072,
+            "perfect": 59,
+            "empty": 0,
+            "replace": 1439,
+            "insert": 612,
+            "delete": 1021
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 638,
+            "perfect": 609,
+            "empty": 0,
+            "delete": 220,
+            "replace": 270,
+            "insert": 148
+          }
+        },
+        "relative": 1.2119908204245553,
+        "passed": false
+      },
+      "multilingual-english-8-4096-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4236,
+          "perfect": 1606,
+          "replace": 1949,
+          "delete": 1478,
+          "insert": 809
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 109,
+            "perfect": 361,
+            "empty": 0,
+            "replace": 45,
+            "delete": 54,
+            "insert": 10
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 399,
+            "perfect": 572,
+            "empty": 0,
+            "replace": 176,
+            "delete": 173,
+            "insert": 50
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3097,
+            "perfect": 58,
+            "empty": 0,
+            "replace": 1459,
+            "delete": 1033,
+            "insert": 605
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 631,
+            "perfect": 615,
+            "empty": 0,
+            "delete": 218,
+            "replace": 269,
+            "insert": 144
+          }
+        },
+        "relative": 1.2151462994836488,
+        "passed": false
+      },
+      "multilingual-english-8-4096-rotation": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4655,
+          "perfect": 1503,
+          "replace": 2004,
+          "delete": 1888,
+          "insert": 763
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 135,
+            "perfect": 341,
+            "empty": 0,
+            "replace": 60,
+            "delete": 66,
+            "insert": 9
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 463,
+            "perfect": 547,
+            "empty": 0,
+            "replace": 189,
+            "delete": 236,
+            "insert": 38
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3317,
+            "perfect": 47,
+            "empty": 0,
+            "replace": 1454,
+            "delete": 1309,
+            "insert": 554
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 740,
+            "perfect": 568,
+            "empty": 0,
+            "delete": 277,
+            "replace": 301,
+            "insert": 162
+          }
+        },
+        "relative": 1.3353413654618473,
+        "passed": false
+      },
+      "english-multilingual-2-1024-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4664,
+          "perfect": 1426,
+          "replace": 2131,
+          "delete": 1630,
+          "insert": 903
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 185,
+            "perfect": 313,
+            "empty": 0,
+            "replace": 96,
+            "delete": 69,
+            "insert": 20
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 620,
+            "perfect": 484,
+            "empty": 0,
+            "replace": 318,
+            "insert": 88,
+            "delete": 214
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3074,
+            "perfect": 60,
+            "empty": 0,
+            "replace": 1409,
+            "delete": 1070,
+            "insert": 595
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 785,
+            "perfect": 569,
+            "empty": 0,
+            "replace": 308,
+            "delete": 277,
+            "insert": 200
+          }
+        },
+        "relative": 1.0339170915539793,
+        "passed": false
+      },
+      "english-multilingual-2-4096-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4657,
+          "perfect": 1432,
+          "replace": 2137,
+          "delete": 1625,
+          "insert": 895
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 188,
+            "perfect": 312,
+            "empty": 0,
+            "replace": 96,
+            "delete": 71,
+            "insert": 21
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 620,
+            "perfect": 486,
+            "empty": 0,
+            "replace": 318,
+            "insert": 89,
+            "delete": 213
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3070,
+            "perfect": 61,
+            "empty": 0,
+            "replace": 1417,
+            "delete": 1066,
+            "insert": 587
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 779,
+            "perfect": 573,
+            "empty": 0,
+            "replace": 306,
+            "delete": 275,
+            "insert": 198
+          }
+        },
+        "relative": 1.0323653291953003,
+        "passed": false
+      },
+      "english-multilingual-2-4096-rotation": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4667,
+          "perfect": 1424,
+          "replace": 2130,
+          "delete": 1633,
+          "insert": 904
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 186,
+            "perfect": 314,
+            "empty": 0,
+            "replace": 93,
+            "delete": 72,
+            "insert": 21
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 608,
+            "perfect": 487,
+            "empty": 0,
+            "replace": 316,
+            "insert": 93,
+            "delete": 199
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3093,
+            "perfect": 58,
+            "empty": 0,
+            "replace": 1415,
+            "delete": 1088,
+            "insert": 590
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 780,
+            "perfect": 565,
+            "empty": 0,
+            "replace": 306,
+            "delete": 274,
+            "insert": 200
+          }
+        },
+        "relative": 1.0345821325648414,
+        "passed": false
+      },
+      "english-multilingual-4-1024-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4659,
+          "perfect": 1419,
+          "insert": 921,
+          "replace": 2116,
+          "delete": 1622
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 203,
+            "perfect": 305,
+            "empty": 0,
+            "insert": 31,
+            "replace": 100,
+            "delete": 72
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 627,
+            "perfect": 481,
+            "empty": 0,
+            "replace": 299,
+            "delete": 227,
+            "insert": 101
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3050,
+            "perfect": 61,
+            "empty": 0,
+            "replace": 1412,
+            "insert": 580,
+            "delete": 1058
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 779,
+            "perfect": 572,
+            "empty": 0,
+            "replace": 305,
+            "delete": 265,
+            "insert": 209
+          }
+        },
+        "relative": 1.0328086898692086,
+        "passed": false
+      },
+      "english-multilingual-4-4096-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4670,
+          "perfect": 1419,
+          "insert": 919,
+          "replace": 2122,
+          "delete": 1629
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 206,
+            "perfect": 304,
+            "empty": 0,
+            "insert": 32,
+            "replace": 102,
+            "delete": 72
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 626,
+            "perfect": 481,
+            "empty": 0,
+            "replace": 301,
+            "delete": 227,
+            "insert": 98
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3059,
+            "perfect": 60,
+            "empty": 0,
+            "replace": 1413,
+            "insert": 582,
+            "delete": 1064
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 779,
+            "perfect": 574,
+            "empty": 0,
+            "replace": 306,
+            "delete": 266,
+            "insert": 207
+          }
+        },
+        "relative": 1.0352471735757038,
+        "passed": false
+      },
+      "english-multilingual-4-4096-rotation": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4686,
+          "perfect": 1392,
+          "replace": 2164,
+          "insert": 928,
+          "delete": 1594,
+          "empty": 1
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 204,
+            "perfect": 301,
+            "empty": 0,
+            "replace": 95,
+            "insert": 30,
+            "delete": 79
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 649,
+            "perfect": 467,
+            "empty": 1,
+            "replace": 328,
+            "insert": 102,
+            "delete": 219
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3049,
+            "perfect": 62,
+            "empty": 0,
+            "replace": 1425,
+            "delete": 1033,
+            "insert": 591
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 784,
+            "perfect": 562,
+            "empty": 0,
+            "replace": 316,
+            "delete": 263,
+            "insert": 205
+          }
+        },
+        "relative": 1.0387940589669695,
+        "passed": false
+      },
+      "english-multilingual-8-1024-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4697,
+          "perfect": 1406,
+          "replace": 2129,
+          "delete": 1724,
+          "insert": 844
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 205,
+            "perfect": 311,
+            "empty": 0,
+            "replace": 102,
+            "delete": 77,
+            "insert": 26
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 590,
+            "perfect": 487,
+            "empty": 0,
+            "insert": 93,
+            "replace": 289,
+            "delete": 208
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3070,
+            "perfect": 58,
+            "empty": 0,
+            "replace": 1410,
+            "delete": 1143,
+            "insert": 517
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 832,
+            "perfect": 550,
+            "empty": 0,
+            "replace": 328,
+            "delete": 296,
+            "insert": 208
+          }
+        },
+        "relative": 1.0412325426734648,
+        "passed": false
+      },
+      "english-multilingual-8-4096-ridge": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4722,
+          "perfect": 1398,
+          "delete": 1758,
+          "replace": 2117,
+          "insert": 847
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 207,
+            "perfect": 308,
+            "empty": 0,
+            "delete": 83,
+            "replace": 100,
+            "insert": 24
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 593,
+            "perfect": 485,
+            "empty": 0,
+            "insert": 94,
+            "replace": 288,
+            "delete": 211
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3091,
+            "perfect": 56,
+            "empty": 0,
+            "replace": 1401,
+            "delete": 1167,
+            "insert": 523
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 831,
+            "perfect": 549,
+            "empty": 0,
+            "replace": 328,
+            "delete": 297,
+            "insert": 206
+          }
+        },
+        "relative": 1.0467745510973177,
+        "passed": false
+      },
+      "english-multilingual-8-4096-rotation": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4956,
+          "perfect": 1364,
+          "replace": 2178,
+          "delete": 1965,
+          "insert": 813
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 216,
+            "perfect": 301,
+            "empty": 0,
+            "replace": 108,
+            "delete": 83,
+            "insert": 25
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 606,
+            "perfect": 481,
+            "empty": 0,
+            "insert": 105,
+            "replace": 300,
+            "delete": 201
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3262,
+            "perfect": 47,
+            "empty": 0,
+            "replace": 1423,
+            "delete": 1359,
+            "insert": 480
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 872,
+            "perfect": 535,
+            "empty": 0,
+            "replace": 347,
+            "delete": 322,
+            "insert": 203
+          }
+        },
+        "relative": 1.09864774994458,
+        "passed": false
+      },
+      "english": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 3486,
+          "perfect": 1903,
+          "delete": 1172,
+          "replace": 1659,
+          "insert": 655
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 49,
+            "perfect": 405,
+            "empty": 0,
+            "delete": 20,
+            "replace": 22,
+            "insert": 7
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 197,
+            "perfect": 690,
+            "empty": 0,
+            "replace": 81,
+            "insert": 33,
+            "delete": 83
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 2880,
+            "perfect": 72,
+            "empty": 0,
+            "replace": 1394,
+            "delete": 939,
+            "insert": 547
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 360,
+            "perfect": 736,
+            "empty": 0,
+            "delete": 130,
+            "replace": 162,
+            "insert": 68
+          }
+        }
+      },
+      "multilingual": {
+        "total": {
+          "clips": 3103,
+          "words": 76149,
+          "errors": 4511,
+          "perfect": 1460,
+          "replace": 2065,
+          "delete": 1558,
+          "insert": 888
+        },
+        "by_corpus": {
+          "ami-ihm": {
+            "clips": 447,
+            "words": 6828,
+            "errors": 183,
+            "perfect": 312,
+            "empty": 0,
+            "replace": 93,
+            "delete": 66,
+            "insert": 24
+          },
+          "ami-sdm": {
+            "clips": 842,
+            "words": 11612,
+            "errors": 509,
+            "perfect": 514,
+            "empty": 0,
+            "replace": 251,
+            "insert": 79,
+            "delete": 179
+          },
+          "peoples": {
+            "clips": 838,
+            "words": 34110,
+            "errors": 3050,
+            "perfect": 60,
+            "empty": 0,
+            "replace": 1420,
+            "delete": 1043,
+            "insert": 587
+          },
+          "voxpopuli": {
+            "clips": 976,
+            "words": 23599,
+            "errors": 769,
+            "perfect": 574,
+            "empty": 0,
+            "replace": 301,
+            "delete": 270,
+            "insert": 198
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "general": {
+      "manifest": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+      "raw_macro": 5.667731882902171,
+      "by_corpus": {
+        "ami": 7.755581668625147,
+        "common-voice": 6.865353911655136,
+        "earnings22": 8.898055391868002,
+        "fleurs": 4.575596816976128,
+        "gigaspeech": 10.412249705535924,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.778105715052321,
+        "ls-other": 2.332814930015552,
+        "spgispeech": 3.036562693658335,
+        "voxpopuli": 6.355266112732989
+      },
+      "delta_vs_float": 0.13045342565109966,
+      "paired95": [
+        -0.07,
+        0.35
+      ],
+      "better": 186,
+      "worse": 233,
+      "new_deletions": 37,
+      "oracle_best_of_two": 4.62023048665684,
+      "passed": false
+    },
+    "dev": {
+      "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+      "leaderboard": {
+        "percent": 11.56,
+        "wer": 0.11560693641618497,
+        "ins": 66,
+        "del": 663,
+        "sub": 551,
+        "reference_words": 11072,
+        "recordings_scored": 91,
+        "recordings_excluded": 0
+      },
+      "values": 260,
+      "complete": 6,
+      "passed": false
+    },
+    "accents-check": {
+      "manifest": "e70f79739e092887c1e3b8d2309ed06492323bd936d2e2eed13e3c510f33b97d",
+      "by_source": {
+        "edacc": {
+          "words": 3288,
+          "edits": 672,
+          "clips": 258
+        },
+        "nchlt": {
+          "words": 85,
+          "edits": 6,
+          "clips": 29
+        },
+        "slr70": {
+          "words": 134,
+          "edits": 19,
+          "clips": 12
+        },
+        "slr83": {
+          "words": 859,
+          "edits": 32,
+          "clips": 66
+        },
+        "speechocean762": {
+          "words": 154,
+          "edits": 12,
+          "clips": 22
+        },
+        "vctk": {
+          "words": 1065,
+          "edits": 23,
+          "clips": 157
+        }
+      },
+      "totals": {
+        "words": 5585,
+        "edits": 764,
+        "clips": 544
+      }
+    },
+    "c.noise": {
+      "manifest": "8eeb8a0107dfd4447c9c2518a20c197a35a3fcade48f5554c8b644dcfb3526f4",
+      "count": 24,
+      "nonempty": 24,
+      "new": 23
+    }
+  },
+  "scope": "Separate floating-point diagnostics on public, previously open data. One connected recognizer per measured output. No numerical token transfer or language-model decoding, no native model, timing or qualification. Check results compare with provider text, not independently verified transcripts. Only 3,102 of the 3,103 multilingual predictions matched the earlier run after normalization. The word error total was unchanged.",
+  "limits": "The earlier IBM card lists AMI, VoxPopuli, Earnings-22 and other public sources in pretraining. Prior exposure may overlap this study; the 3,103 within-training examples were also preselected by multilingual model disagreement. The four source totals are neither independent nor evidence of effectiveness on new speakers. The general oracle takes the lower error count per recording from the two intact recognizers using its reference. It is not a recognition score.",
+  "decision": "No bridge passed all source constraints. The closest overall fit from multilingual to English, after two blocks with 4,096 recordings, incurred 3,545 vs 3,486 edits, but distant microphone edits rose from 197 to 224. No bridge advanced to a general screen. The intact English release gave 5.6677% general macro U-WER and 37 new deletion spans. It emitted alphanumeric text on all 24 nonspeech controls, 23 new. Reject direct substitution or cross-release initialization."
+}

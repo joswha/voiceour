@@ -4136,3 +4136,21 @@ the shifts. Five new multiword deletion spans remained. This rule
 and selection on other speakers each recovered 393 of 440 values.
 No single rule reached the 397 values possible by choosing separately
 for each value with the reference.
+
+## AgentBench W11: combining two Granite releases — 2026-12-21
+
+**None of 18 combinations preserved accuracy on every source.**
+The [encoder comparison](../benchmarks/results/20261221-agentbench-w11-encoder-bridge.json)
+joined the first two, four or eight blocks of one release to the
+remaining blocks of the other. It learned the conversion from 1,024
+or 4,096 training recordings without using their transcripts.
+
+On 3,103 separate training checks, the closest combination gave
+3,545 word errors against 3,486 for the intact English model. On
+distant microphones alone it raised errors from 197 to 224. These
+are comparisons with provider labels. Pretraining may overlap them.
+
+The [original English release](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc/tree/947f59af40db9791170a0628cf0f3f4812d720f1)
+alone gave 5.6677% general macro U-WER and recovered 260 of 440
+developer values. It added 37 multiword deletion spans and produced
+text on all 24 nonspeech controls.
