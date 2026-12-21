@@ -5274,3 +5274,29 @@ documented software spellings.
 The 650 eligible titles contained 444 distinct terms. A filename
 does not verify the pronunciation, the speaker or the file licence.
 No recordings were requested.
+
+## AgentBench W11: keeping agreed speech in order — 2026-12-21
+
+**Whole transcripts came closer to Qwen on all nine talks, but
+technical terms missed the target.** The
+[experiment](../benchmarks/results/20261221-agentbench-w11-ordered-labels.json)
+kept the agreed parts of each training transcript in order.
+Where the teachers disagreed, the recognizer could emit any
+number of pieces, including none. The method draws on
+[partial sequence training](https://arxiv.org/abs/2201.12208).
+
+Of 4,957 training clips, 3,883 had at least one gap. The comparison
+kept 138,958 of 146,449 original pieces. A control shifted the
+gaps halfway along each transcript. All fits used the same batches.
+
+| Training labels | Edits against Qwen / 28,055 | Missed terms / 886 | Unsupported terms | Misses on agreement subset / 432 |
+|---|---:|---:|---:|---:|
+| Stock, no training | 1,882 | 90 | 60 | 19 |
+| Complete transcripts | 1,759 | 85 | 57 | 15 |
+| Shifted gaps | 1,760 | 85 | 59 | 15 |
+| Gaps at disagreements | 1,707 | 86 | 60 | 15 |
+
+The reduction against Qwen was 175 edits. Resampling the nine
+talks gave a 95% interval of 109 to 241 fewer edits. The term
+check required at most 85 misses. These are machine comparisons,
+not human accuracy. The lecture models did not advance.
