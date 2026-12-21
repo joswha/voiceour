@@ -4297,3 +4297,36 @@ prevent the loss. Protecting only the numbers lost three correct parses.
 General macro U-WER was 5.4433% with the fixed rule and 5.4457%
 with selection on other clusters. Neither added a multiword deletion
 span. The general improvement did not offset the command failures.
+
+## AgentBench W11: consistency across two masked readings — 2026-12-21
+
+**Consistency training raised general errors at both sizes.** The
+[matched comparison](../benchmarks/results/20261221-agentbench-w11-cross-view.json)
+trained the last two encoder blocks on the same real recordings
+in the same order. Following [Yao et al.](https://arxiv.org/abs/2410.05101),
+the third condition asked the predictions to agree across two
+different time and frequency masks. Recognition used unmasked audio.
+
+| Training | General macro U-WER with language scores | New multiword deletion spans vs native |
+| --- | ---: | ---: |
+| Unchanged CUDA control | 5.3643% | 6 |
+| Clean, 1,536 recordings | 5.3773% | 6 |
+| Masked, 1,536 | 5.4083% | 5 |
+| Masked with consistency, 1,536 | 5.4127% | 10 |
+| Clean, 6,000 | 5.3578% | 5 |
+| Masked, 6,000 | 5.3889% | 5 |
+| Masked with consistency, 6,000 | 5.4652% | 11 |
+
+The larger consistency model also lost one developer value when
+it supplied the stock correction. Selection on other speakers
+recovered the original 393 of 440 values. Selection on other
+general clusters chose native output in all three language-score
+comparisons.
+
+Two preliminary versions failed the 0.9999 CPU/CUDA gradient
+cosine check. Even at identical weights, disabling gradients for
+the teacher changed CUDA logits by up to 0.00116. Matching the
+forward computations before detaching the teacher output removed
+that difference. All 18 preliminary checks and their 18 training
+repeats passed, with a minimum cosine of 0.9999895. No weight
+from either failed version entered the comparison.
