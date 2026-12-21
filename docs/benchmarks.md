@@ -6152,3 +6152,16 @@ On the checked general alternatives, the same rule gave 5.4167%
 macro U-WER without new deletion spans. All three group selections
 preferred the earlier checked beam at 5.3964%. Neither cleared
 the 4.90% requirement for a training teacher.
+
+## AgentBench W11: mixing portions of completed readings — 2026-12-21
+
+**Even a selector that knew the answers could recover only 395
+of 440 values.** The [bound](../benchmarks/results/20261221-agentbench-w11-arbitration-bound.json)
+allowed any combination of the portions already selected by the
+pronunciation and label-history decoders. It tested each resulting
+request as a whole.
+
+The acoustic alternatives gave 377 combinations across 91 requests.
+Adding the compact language decisions raised the count to 1,313.
+All combinations were checked. Neither set could reach 397 values,
+even without a word-error limit. No selector was fitted.

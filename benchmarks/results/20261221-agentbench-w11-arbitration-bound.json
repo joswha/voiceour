@@ -1,0 +1,225 @@
+{
+  "scope": "No score training or new signal. Only region choices already selected by the two frozen pronunciation readouts together and by the compact transducer branches. The extended relaxation includes even the int8 variants that failed their fidelity check. File accounting includes the ordinary word inventory used to distinguish capitalized words from initialisms. The 5,071 bytes for the optional detector were not needed by the previous constant-mixture control.",
+  "decision": "Do not fit a selector or apply the conditional crossover. Even choosing each region with the answers available recovers at most 395 values. Changing an entire expert per recording or preserving all 393 earlier values gives the same ceiling. A stronger objective, not another router on these emitted readings, is needed.",
+  "verified": {
+    "method": "Independent upper certificate: recover each original archive's region choices directly from its\nindices again, assemble by Cartesian product over actual replacement strings of token IDs, without\nloading the previous combined choices. Score every full utterance. Sum the per-recording maxima with\nno cost constraint and independently retain the least edit count at that maximum. A feasible count is\nnot a recognition result. No text, row score or favorable setting is published here.\n",
+    "script": "bd707c8cf2927639ef942cf5a9d0e836c2cc76612193c5766470adcabbc39f97",
+    "result": "5c8766899ec045d136f1cae14595519f51feaa1f4f601fc087b25d1dda79292b",
+    "distinct_full_texts": 1313,
+    "summary": {
+      "acoustic-whole": {
+        "paths": 161,
+        "free_values": 395,
+        "free_cost": 319,
+        "free_min": 319,
+        "preserve_values": 395,
+        "preserve_cost": 319,
+        "preserve_min": 319
+      },
+      "acoustic-regions": {
+        "paths": 377,
+        "free_values": 395,
+        "free_cost": 312,
+        "free_min": 312,
+        "preserve_values": 395,
+        "preserve_cost": 312,
+        "preserve_min": 312
+      },
+      "plus_int8-whole": {
+        "paths": 266,
+        "free_values": 395,
+        "free_cost": 306,
+        "free_min": 306,
+        "preserve_values": 395,
+        "preserve_cost": 306,
+        "preserve_min": 306
+      },
+      "plus_int8-regions": {
+        "paths": 1313,
+        "free_values": 395,
+        "free_cost": 297,
+        "free_min": 297,
+        "preserve_values": 395,
+        "preserve_cost": 297,
+        "preserve_min": 297
+      }
+    }
+  },
+  "result": {
+    "protocol": "7b4fd94622f99bd0bcada8e86da8890ff5631a01cd22147075fb7b7b2bac0d7f",
+    "dev": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "scorer": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+    "counts": {
+      "acoustic_products": 377,
+      "plus_int8_products": 1313,
+      "jobs": 116,
+      "compared": 1313,
+      "unique_per_shard": 1313,
+      "whole_checks": 116
+    },
+    "opportunity": {
+      "original": [
+        0,
+        0,
+        0
+      ],
+      "acoustic-whole": [
+        1,
+        1,
+        0
+      ],
+      "acoustic-regions": [
+        1,
+        1,
+        0
+      ],
+      "plus_int8-whole": [
+        1,
+        1,
+        0
+      ],
+      "plus_int8-regions": [
+        1,
+        1,
+        0
+      ]
+    },
+    "limits": {
+      "original": {
+        "free": {
+          "min_edits": 348,
+          "best_unlimited": 393,
+          "best_under_budget": 393,
+          "min_edits_for_target": null
+        },
+        "preserve": {
+          "min_edits": 348,
+          "best_unlimited": 393,
+          "best_under_budget": 393,
+          "min_edits_for_target": null
+        }
+      },
+      "acoustic-whole": {
+        "free": {
+          "min_edits": 319,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        },
+        "preserve": {
+          "min_edits": 319,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        }
+      },
+      "acoustic-regions": {
+        "free": {
+          "min_edits": 312,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        },
+        "preserve": {
+          "min_edits": 312,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        }
+      },
+      "plus_int8-whole": {
+        "free": {
+          "min_edits": 306,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        },
+        "preserve": {
+          "min_edits": 306,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        }
+      },
+      "plus_int8-regions": {
+        "free": {
+          "min_edits": 297,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        },
+        "preserve": {
+          "min_edits": 297,
+          "best_unlimited": 395,
+          "best_under_budget": 395,
+          "min_edits_for_target": null
+        }
+      }
+    },
+    "eligibility": false
+  },
+  "freeze": {
+    "method": "W11 question: can a better detector or arbitration rule recover the missing values using only\nwhat existing compact decoders actually selected in each disjoint region? No new weighting, threshold\nfitting, generated proposal, alignment, language call, speech exposure or ranking by developer labels.\nInclude every original, full, bare and one-neighbor phone decision and all five compact monotone decisions\non each of the 1773 regions. Include the union with all eleven int8 span and density controls separately\nas a generous upper allowing even numerically rejected arms and an over-budget combination, not a model.\nCompare allowing one intact archived reading per recording versus any simultaneous combination of region\nchoices. No change to a replacement's tokens. Deduplicate identical paths. Check every expert's original\ntext digest, and both forward construction and reverse replacement. Freeze all proposals before measuring.\n\nUse all 91 complete developer recordings after the freeze. Enumerate at most 16384 joint readings per\nrecording and family; give any larger set every value and zero edits for a conservative upper. Compare\nfull utterance word and entity costs exactly, not sums of independently changed value counts. Cross-check\nby cost-indexed and recovery-indexed dynamic programming, including a separate bound preserving every\noriginally correct value. No reference-selected individual decision, text or operating point is retained.\nRequire room for >=399 developer values within 352 word errors on the compact joint menu, potential in\nat least two speaker folds, and no unresolved menu before testing even untrained arbitration. If eligible,\ncompare original, anchored phones, large monotone readout, and one frozen rule: if any previously estimated\nstructured span probability among a region's alternatives is >=.5, take the anchored phone decision there;\nelse take the uniform-large transducer decision. Require >=397 and <=352 with >=2 gaining folds and none\nlosing fixed and selected on other speakers. Otherwise stop. Not generalization, timing or qualification.\n",
+    "script": "142ba736364252b41dff3f13322d95706b4d703836cf482d0cb732a8be6b2399",
+    "pins": {
+      "dense.jsonl": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+      "gap-training/fit.json": "d541607565b195538528fecadf6382e902b914ca5e2ab9d79f266cd6ad92356f",
+      "islandphone/dev-scores.jsonl": "7b2079e7a5d20707ac81882748eae57b15cb403dd09dc348f0e60a5551a9b602",
+      "islandphone/dev-decisions.jsonl": "1408a2a6672491270cccab7b9a93cf13926dea39506fe5c2cacd6c4282b8be2f",
+      "byteprior/validation.json": "65231bad0b7d790f7c62fa72adb8b6d3fc3bd96a4f8904b325058ac43718f3fe",
+      "byteprior/decisions.json": "5c0ce4ad42633e2becfcd2effc89a57c97092a6e68f6efabea705d1b141a48a2",
+      "tools/speech_limits.py": "4f44a7cc698c87d405d6c1b8fd68999d02448e054de7bcf0bf51147648e595fd",
+      "tools/speech_cones.py": "f25f09a87dc8765d6c752d4271ac0006dbcf3918d3c85a251f52eaaa8b781e8c",
+      "compact/routes.npz": "7b9f7d1fe538e856d6dd2cb323127520fce7a5d2522cbdc50e1c261b0a8af3f2"
+    },
+    "edges": {
+      "plans": 50119,
+      "checks": 72,
+      "subdivision": 882
+    },
+    "sizes": {
+      "files": {
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w7/runs/v10/switched.gguf": 739972288,
+        "benchmarks/data/agentbench/lm/spelling.txt": 1166467,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/compact/routes.npz": 96742566,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/phones/cmudict.dict": 3618488,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/phones/LICENSE": 1754,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/phones/4/epoch-8.safetensors": 5471500,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/phones/8/epoch-8.safetensors": 5471500,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/monotone/epoch-8.safetensors": 7434324,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/pieces.model": 6943,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/spans-verified/weights.npy": 4208,
+        "/Users/vlad/Desktop/voiceoour/.build/agentbench/w11/spans-verified/vocab.json": 863,
+        "Sources/VoiceCore/Resources/ordinary-words.txt": 2483124
+      },
+      "acoustic": 862374025,
+      "language": 138771825,
+      "plus_int8": 1001145850
+    },
+    "counts": {
+      "rows": 91,
+      "regions": 1773,
+      "phone_controls": 364,
+      "other_controls": 1456
+    },
+    "stats": {
+      "acoustic": {
+        "whole": 161,
+        "regional": 377,
+        "variable": 83,
+        "unresolved": 0,
+        "choices": 1857,
+        "peak": 128
+      },
+      "plus_int8": {
+        "whole": 266,
+        "regional": 1313,
+        "variable": 157,
+        "unresolved": 0,
+        "choices": 1950,
+        "peak": 288
+      }
+    },
+    "file": "7d50126123b0182cef102d34a6e9c7267bb23927a91d0be44e2112823094baa1"
+  }
+}
