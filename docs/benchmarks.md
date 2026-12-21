@@ -4060,3 +4060,18 @@ Each fit reduced word errors, but even choosing separately for each
 value with the reference available would recover only 395. None
 reached the required 397. These are separate open developer and
 general searches, not a result on all 300 recordings.
+
+## AgentBench W11: word frequencies in written identifiers — 2026-12-21
+
+**Common path and domain words did not recover more values.** The
+[component study](../benchmarks/results/20261221-agentbench-w11-path-roles.json)
+counted 8,407 components in domain names, paths, extensions and flags
+from the [public documentation](#w2-common-software-terms). It used
+no workspace context. A different reading had to match the original
+after rendering except for one component.
+
+On 26 of 91 developer recordings, a competing reading met those
+conditions. Even choosing by reference could recover at most 395 of
+440 values. Selection on other speakers recovered 393 with 349 word
+errors, one more error than the original beam. The fixed rule also
+left misses unchanged on 882 generated recordings.

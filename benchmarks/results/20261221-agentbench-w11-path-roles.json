@@ -1,0 +1,332 @@
+{
+  "protocol": "W11 second-pass written identifier evidence on previously frozen paths. Parse only the unmodified W5\nrenderings of alternative ASR outputs. An eligible change differs at one 3–20 letter component of the\nsame recognized flag, URL, e-mail domain or file path; every other rendered word, digit, separator\nand space must be unchanged. Never insert an identifier, supply an episode-specific dictionary or\nscore against the target. For every role and every word take log(1 + document count). Compare the\nrole-specific count, any-role count and their difference at fixed weight .5, clipping the difference\nbetween candidate and anchor to four nats before weighting. Primary = role-specific. Also evaluate an\nopen compound variant with document support equal to the largest geometric mean over splits into two\nknown components, keeping whole-word support when stronger. Select at most one change per utterance,\nalways taking the original in a tie. Use the same rule on 882 held generated recordings and 91 open\ndeveloper recordings. Require >=397 recoveries at <=352 word edits in fixed and speaker-held selection,\ngain on two folds and no losses on another, plus no loss of overall synthetic values. Count oracle\ncoverage after decoding and never use the evaluation cohorts for setting selection. No qualification.\n",
+  "script": "a45474bbcca25738c00406b7804d8ac37f68405b84914826450e877683d13ddf",
+  "sources": {
+    "protocol": "W11 separate written component prior. Use only 84 licensed W2 repositories already pinned and\nscreened. Unlike the W2 prose prior, count literal host labels, path ingredients, filename extensions\nand command-line flags. Never retrieve a link or execute examples. Ignore URL arguments, assignments,\nemail addresses, repository owner paths, long strings and identifiers containing numbers. Retain only\n3–20 letter atoms supported by three or more independent documents overall. Never keep complete links,\npaths, flags, user handles or code snippets. Store counts by role only; do not export any vocabulary.\nDrop any source line matching the W7 forbidden runs or any extracted structured value matching a\ncomplete protected open canonical. No use of developer vocabulary in the model, no sealed access. For\nscreening require 1000 distinct retained components across at least 10 publishers and 20000 document\noccurrences. Keep the W2 notices and attribution beside the counts in research storage. Source scripts\nand model text do not use prior technical holdouts or the user's own repository as input.\n",
+    "script": "7eac576cb9ad2ac35589aa6070dbb08526c8f7e6f81f31b77a7da9e3a48ec508",
+    "reader": "0d925eba3f826dd248b4ecf1d1bd06bf8d231582716bcc874ad66419e9780fe1",
+    "source": "5c3e35e5a96d319fb896e1d7d63aa90d59244e5812ca1a314dda49e34e475498",
+    "licences": "benchmarks/data/agentbench/w2/prior/licences",
+    "provenance": "benchmarks/data/agentbench/w2/prior/provenance.json",
+    "coverage": {
+      "documents_with_components": 23477,
+      "guarded_lines": 55,
+      "documents": 27009,
+      "roles": 4,
+      "vocabulary": 8407,
+      "sources": 84,
+      "notices": 92,
+      "publishers": 58,
+      "component_documents": 390840
+    },
+    "by_role": {
+      "domain": {
+        "distinct": 2492,
+        "documents": 63748
+      },
+      "segment": {
+        "distinct": 7524,
+        "documents": 275787
+      },
+      "extension": {
+        "distinct": 785,
+        "documents": 14395
+      },
+      "flag": {
+        "distinct": 3266,
+        "documents": 50356
+      }
+    },
+    "pass": true,
+    "table": "76df2f520cbbd1902b7a06796c6b587be3e23ca170e713a059fdf7d152426def",
+    "bytes": 195832
+  },
+  "renderer": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+  "generated": {
+    "coverage": {
+      "recordings": 882,
+      "alternatives": 14270,
+      "eligible_rows": 185,
+      "domain": 238,
+      "distinct_scores": 202,
+      "segment": 128,
+      "extension": 19,
+      "flag": 5
+    },
+    "upper_single_change": 1102,
+    "paths": "b643148f1d691f5c02a5a7d204e6406ebac6266966b96c6fe84facfc3f80dab8",
+    "labels": "78a0cafeecd36283bb78db5c852a2840fa73fab96dac0b7168ffcc7fa7f56a0e",
+    "predictions": "310ed7ed3bfb1ddc85b50c578c6066c4f5651c1820ada9266e9ca18d54a6cf99",
+    "arms": {
+      "base": {
+        "errors": 1250,
+        "misses": 462,
+        "changed": 0
+      },
+      "specific": {
+        "errors": 1251,
+        "misses": 462,
+        "changed": 34
+      },
+      "all": {
+        "errors": 1254,
+        "misses": 461,
+        "changed": 50
+      },
+      "ratio": {
+        "errors": 1249,
+        "misses": 462,
+        "changed": 19
+      },
+      "compound": {
+        "errors": 1250,
+        "misses": 461,
+        "changed": 35
+      }
+    }
+  },
+  "dev": {
+    "coverage": {
+      "recordings": 91,
+      "alternatives": 5889,
+      "eligible_rows": 26,
+      "domain": 42,
+      "distinct_scores": 20,
+      "flag": 2,
+      "segment": 10
+    },
+    "upper_single_change": 395,
+    "paths": "05220aa7b982e1b832fd1c3e0645bef7553587e17fb8b0a9daa9640771f20b67",
+    "labels": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+    "predictions": "bc00bbc19dea26b73621d7c367fd34363bc9a8eba18afec3936952fc6da71a3a",
+    "scores": {
+      "arms": [
+        {
+          "params": "base",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "specific",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "all",
+          "errors": 348,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "ratio",
+          "errors": 351,
+          "recovered": 392,
+          "fold_deltas": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "params": "compound",
+          "errors": 349,
+          "recovered": 393,
+          "fold_deltas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "selected": [
+        0,
+        2,
+        0
+      ],
+      "held": {
+        "rows": 91,
+        "wer": {
+          "leaderboard": {
+            "percent": 3.15,
+            "wer": 0.03152095375722543,
+            "ins": 51,
+            "del": 30,
+            "sub": 268,
+            "reference_words": 11072,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          },
+          "canonical": {
+            "percent": 13.25,
+            "wer": 0.1324807185394904,
+            "ins": 884,
+            "del": 36,
+            "sub": 437,
+            "reference_words": 10243,
+            "recordings_scored": 91,
+            "recordings_excluded": 0
+          }
+        },
+        "entities": 440,
+        "exact": 39,
+        "recovered": 393,
+        "complete_recordings": {
+          "exact": 0,
+          "recovered": 54
+        }
+      },
+      "paired": [
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 348,
+          "percent": 3.14,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            -3.0,
+            3.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 351,
+          "percent": 3.17,
+          "recovered": 392,
+          "complete": 53,
+          "gains": 0,
+          "losses": 1,
+          "net_by_fold": [
+            -1,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            -3.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            8.0
+          ],
+          "passed": false
+        },
+        {
+          "errors": 349,
+          "percent": 3.15,
+          "recovered": 393,
+          "complete": 54,
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            3.0
+          ],
+          "passed": false
+        }
+      ],
+      "rotation": {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      }
+    }
+  },
+  "passed": false,
+  "scope": "Separate open-data ranking diagnostic. Fixed real-document counts read without any active repository, project-specific, user or per-recording hints. Only the complete acoustic candidate, not its rendering or any consulted string, could be delivered. No generated name, vocabulary change, technical test, sealed access or release.",
+  "details": "Counts are distinct component-document pairs. A component in several roles in a file contributes once overall and once per role. Alternative coverage counts comparable rendered single-component differences within two nats, the maximum bonus. The oracle can choose separately by entity and never enters selection. The extra table is 195832 bytes and remains unpublished. Retain the W2 provenance and 92 source notices with it.",
+  "decision": "Reject: the whole-path lexical comparison touched 26 developer recordings. With the reference available, only two more values were accessible. No actual rule gained a net value. No evidence for changing the acoustic score or shipping a word list."
+}
