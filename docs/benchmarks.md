@@ -4674,3 +4674,32 @@ Different IDs can still denote the same formula. The automatic reading
 had to preserve at least 75% of the prompt’s symbol events in order.
 Neither text is a verified transcript. These counts establish neither
 usable audio nor recognition accuracy.
+
+## AgentBench W11: mixed symbol transfer — 2026-12-21
+
+**Better agreement on read prompts did not preserve more developer
+instructions.** The [comparison](../benchmarks/results/20261221-agentbench-w11-symbol-transfer.json)
+kept 1,536 synthetic training recordings common to four fits. Each
+added 256 or 1,024 synthetic or human readings. The human additions
+came from 1,774 fitting recordings with matching prompt and automatic
+symbol sequences and at least 75% ordered support from stock Granite.
+Training counts and steps matched, not content or audio duration.
+
+The readout reported individual letters, digits and intervening
+speech. On all 251 [held readings](#w11-mixed-letters-and-digits),
+the larger human fit reduced symbol edits from 555 to 128 against
+1,370 prompt symbols. Stock recognition already made 127 such edits.
+Three of the seven groups supplied 245 readings.
+
+| Developer beam | Word edits | Recovered / 440 | Complete recordings / 91 |
+|---|---:|---:|---:|
+| Original | 348 | 393 | 54 |
+| Human, 1,024, identity score | 349 | 391 | 53 |
+| Human, 1,024, joint sequence score | 344 | 394 | 55 |
+| Selection on other speakers | 346 | 394 | 55 |
+
+The primary identity score compared acoustic support with the training
+frequency within each symbol class. Exact digit strings stayed at
+61 of 69 and exact spellings fell from 49 to 48. General macro U-WER
+was 5.3571% with five new deletion spans. Even the union of all nine
+developer readings covered only 395 values. No further confirmation.
