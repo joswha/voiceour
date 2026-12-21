@@ -3809,3 +3809,22 @@ rejected 176 stock readings whose normalized words matched. It matched
 2,149 of the original labels. Two labels represented thirds at higher
 precision. No command was executed. This separate check does not
 replace [general confirmation](#w11-general-confirmation-inventory).
+
+## AgentBench W11: isolated digits versus continuous numbers — 2026-12-21
+
+**Better single-word recognition did not recover another complete number.**
+The [digit study](../benchmarks/results/20261221-agentbench-w11-digit-transfer.json)
+compared two readouts of the same acoustic features across three seeds.
+One allowed a digit to span several frames. The other required one
+frame per digit. Both used the same [real words](#w11-short-words-from-real-speakers).
+
+| Readout | Correct single digits / 1,920 | Activations on 800 other words | Complete strings alone / 69 | Complete strings with the recognizer / 69 |
+| --- | ---: | ---: | ---: | ---: |
+| Multiple frames | 1,839–1,850 | 29–30 | 16–22 | 61 |
+| Single frame | 1,753–1,814 | 24–32 | 3–6 | 61 |
+
+The original recognizer already recovered 61 strings in this comparison.
+Neither readout improved the 393 developer values. Limiting the change
+to competition between digits preserved general recognition. Allowing
+competition against other words increased general error in every run.
+Neither approach justified a [model change](asr.md#model-contract-and-vendor-rules).

@@ -1,0 +1,2478 @@
+{
+  "protocol": "Score real word supervision in continuous speech. Keyword evidence is frozen and uses no reference.\nLabel IDs include all literal single numerals and full word-initial English digit names in Granite's\nvocabulary, including oh. Use the same digit-only adjustment or open boost for every utterance. No model\ncan output a digit not on a retained native path. Primary arm is single-frame event, fixed group mass.\nBranches are diagnostics run separately, not routed by recording labels. No blinded or technical test.\n",
+  "script": "5e926f8e0a96fd83f29fada8e13098ad9ab32baead421555ba6d4b6bc90abdd7",
+  "experiment": {
+    "protocol": "Frozen single-word transfer. Six fixed keyword readouts share the input of block 2 with Granite.\nNo changed downstream weights. Predict ten spoken digits or blank at every frame. For each of the 24\nexisting frame alternatives representing exactly one digit (numeral or digit word) add .5 log(1+s/.01)\nwhere s is the maximum matching head probability in +/- two frames. Primary: preserve the entire probability\nmass of the digit alternatives as one group, so only competing digit identities can change. Contrast: allow\nthe change against every token including blank. Never offer an extra path, change a phrase, or infer the\nkind of request for a recording. Compare the same ordinary beam and final fixed .15 clipped stock contrast\nunder each setting. Stock and four-run branches measured separately, not routed from dataset metadata.\nMeasure the isolated words, developer branch on the 69 public continuous number readings with 69 spelling\ncontrols, its 91 open developer recordings, and the stock branch on all general rows. For continuous\nrecognition require >=3 additional exact digit strings with no loss of spelling totals per seed, no extra\ndeveloper word errors or lost values, no increase in general errors or deletion hazards vs matched beam.\nA developer advance still requires >=397 complete values and <=352 edits fixed and in rotations, gains in\nat least two speaker folds with none losing. No confirmation, no selection on the technical cohorts. Keep\nstandalone head emissions descriptive only: the keyword readout cannot itself transcribe instructions.\n",
+    "script": "4d5f0455f881a88ea692a145e2928ad1e31a889a884198accb92acfc0d98a64f",
+    "fits": {
+      "20261221": {
+        "protocol": "W11 training on isolated real speech, not synthetic concatenation. Use only Speech Commands 0.02\ntraining-side utterances in the current exclusion inventory. One shared Granite trunk; pre-block-2 states,\nalready at the final 80ms clock. A 128-hidden-unit classifier reads adjacent frames, emitting one of ten\ndigits or blank. Every different word targets an empty digit string. Fixed original groups: 15360 digits\nand 6400 negatives fitted; 1920 digits and 800 negatives held out by speaker group. Compare ordinary CTC\nwith exactly one occupied positive frame (primary). Both train on identical labeled recordings with a\ncomplete 11-way normalization, matched batches and seeds. Compare objective and gradient to exhaustive\npaths. Six epochs, AdamW .001 peak, warm up 8%, linear decay, batch 96, clip norm three, decay .01.\nRequire at least 90% exactly correct digit sequences and <=5% activation on the other words for transfer.\nDo not use the official test/validation speakers except for source-side identity separation. No user\nspeech, sentence synthesis, speaker recognition or acoustic-model updates. Retain raw matched counts.\nFor continuous speech, compare a frozen single-pass acoustic correction using these heads against its\nfull beam. Never offer a spelling outside the native CTC shortlist or supply an utterance-specific grammar.\nNo test eligibility or runtime claim from a single-word result. No sealed or technical opening.\n",
+        "script": "aed30fef829e35b3a10d847493000dcf2cb0185a1f543a5eef663af356fd6024",
+        "admission": {
+          "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+          "audit": "db2ea7a98b26b2797e169a737306230dcbc3b23fc7ed9f8c95ea508b145e47b0",
+          "mask": "8e81189dadf76b37bfe7404e5b6377791dd96b8e2a8b72c73c78843b69f6fc42",
+          "prior": {
+            "held": {
+              "overlap": 0,
+              "rows": 3546
+            },
+            "mask": "02b239fe7418f1daa83d2a7e29f4241ab19582f75651e93ee6efd80c4ae07d7d",
+            "prior": {
+              "overlap": 0,
+              "rows": 277103
+            },
+            "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+            "speakers": {
+              "check": 407,
+              "fit": 1656
+            }
+          },
+          "publisher": {
+            "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+            "script": "129034fd56a45d60595f9f57e7da47e71db3bc431a4b699a1ab4a4a5fbeb52a9",
+            "publisher_held_rows": 20986,
+            "distinct_held_pcm": 20692,
+            "distinct_train_pcm": 24480,
+            "overlap": {}
+          },
+          "eligible": true
+        },
+        "seed": 20261221,
+        "oracle": {
+          "cases": 36,
+          "value": 8.881784197001252e-16,
+          "gradient": 7.771561172376096e-16
+        },
+        "frames": {
+          "fit": 254497,
+          "check": 31748
+        },
+        "torch": "2.11.0+cu130",
+        "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "arms": {
+          "ctc": {
+            "epochs": [
+              {
+                "step": 227,
+                "loss": 0.9962830487419577
+              },
+              {
+                "step": 454,
+                "loss": 0.10549116695628447
+              },
+              {
+                "step": 681,
+                "loss": 0.057866595773135916
+              },
+              {
+                "step": 908,
+                "loss": 0.03389284190009622
+              },
+              {
+                "step": 1135,
+                "loss": 0.020673127735362333
+              },
+              {
+                "step": 1362,
+                "loss": 0.01552427937002743
+              }
+            ],
+            "gradient": [
+              {
+                "cpu": 21.7216854095459,
+                "cuda": 21.7216854095459,
+                "cosine": 0.9999999999999423
+              },
+              {
+                "cpu": 21.110994338989258,
+                "cuda": 21.110992431640625,
+                "cosine": 0.9999999999999432
+              },
+              {
+                "cpu": 19.420825958251953,
+                "cuda": 19.420825958251953,
+                "cosine": 0.9999999999999452
+              }
+            ],
+            "parameters": 394763,
+            "sha256": "e3b5b05500cb122b81acc5d0fa2bb43488de1c662ed3f0b9490005492b47db8c",
+            "bytes": 1579372,
+            "held": {
+              "digits": {
+                "clips": 1920,
+                "exact": 1846,
+                "nonempty": 1865,
+                "multiple": 5
+              },
+              "words": {
+                "other": {
+                  "clips": 800,
+                  "exact": 771,
+                  "nonempty": 29,
+                  "multiple": 0
+                },
+                "eight": {
+                  "clips": 192,
+                  "exact": 189,
+                  "nonempty": 189,
+                  "multiple": 0
+                },
+                "five": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 187,
+                  "multiple": 0
+                },
+                "four": {
+                  "clips": 192,
+                  "exact": 180,
+                  "nonempty": 181,
+                  "multiple": 0
+                },
+                "nine": {
+                  "clips": 192,
+                  "exact": 184,
+                  "nonempty": 184,
+                  "multiple": 0
+                },
+                "one": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 187,
+                  "multiple": 0
+                },
+                "seven": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 188,
+                  "multiple": 0
+                },
+                "six": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 190,
+                  "multiple": 2
+                },
+                "three": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 183,
+                  "multiple": 1
+                },
+                "two": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 186,
+                  "multiple": 0
+                },
+                "zero": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 190,
+                  "multiple": 2
+                }
+              },
+              "passed": true
+            }
+          },
+          "event": {
+            "epochs": [
+              {
+                "step": 227,
+                "loss": 1.172954693962546
+              },
+              {
+                "step": 454,
+                "loss": 0.2145991605870864
+              },
+              {
+                "step": 681,
+                "loss": 0.14222721773035385
+              },
+              {
+                "step": 908,
+                "loss": 0.09130551955279181
+              },
+              {
+                "step": 1135,
+                "loss": 0.058935967613669
+              },
+              {
+                "step": 1362,
+                "loss": 0.040916818730971395
+              }
+            ],
+            "gradient": [
+              {
+                "cpu": 22.475616455078125,
+                "cuda": 22.475614547729492,
+                "cosine": 0.9999999999999558
+              },
+              {
+                "cpu": 21.785303115844727,
+                "cuda": 21.78530502319336,
+                "cosine": 0.99999999999996
+              },
+              {
+                "cpu": 20.091663360595703,
+                "cuda": 20.091665267944336,
+                "cosine": 0.9999999999999568
+              }
+            ],
+            "parameters": 394763,
+            "sha256": "4b8aee43447daa277157f784d68556b247c84c8462ef52acfdb40457164e2b25",
+            "bytes": 1579372,
+            "held": {
+              "digits": {
+                "clips": 1920,
+                "exact": 1804,
+                "nonempty": 1824,
+                "multiple": 1
+              },
+              "words": {
+                "other": {
+                  "clips": 800,
+                  "exact": 769,
+                  "nonempty": 31,
+                  "multiple": 0
+                },
+                "eight": {
+                  "clips": 192,
+                  "exact": 183,
+                  "nonempty": 184,
+                  "multiple": 0
+                },
+                "five": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 183,
+                  "multiple": 0
+                },
+                "four": {
+                  "clips": 192,
+                  "exact": 173,
+                  "nonempty": 174,
+                  "multiple": 0
+                },
+                "nine": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 186,
+                  "multiple": 0
+                },
+                "one": {
+                  "clips": 192,
+                  "exact": 178,
+                  "nonempty": 179,
+                  "multiple": 0
+                },
+                "seven": {
+                  "clips": 192,
+                  "exact": 183,
+                  "nonempty": 189,
+                  "multiple": 0
+                },
+                "six": {
+                  "clips": 192,
+                  "exact": 183,
+                  "nonempty": 188,
+                  "multiple": 0
+                },
+                "three": {
+                  "clips": 192,
+                  "exact": 175,
+                  "nonempty": 177,
+                  "multiple": 0
+                },
+                "two": {
+                  "clips": 192,
+                  "exact": 181,
+                  "nonempty": 181,
+                  "multiple": 0
+                },
+                "zero": {
+                  "clips": 192,
+                  "exact": 181,
+                  "nonempty": 183,
+                  "multiple": 1
+                }
+              },
+              "passed": true
+            }
+          }
+        }
+      },
+      "20261222": {
+        "protocol": "W11 training on isolated real speech, not synthetic concatenation. Use only Speech Commands 0.02\ntraining-side utterances in the current exclusion inventory. One shared Granite trunk; pre-block-2 states,\nalready at the final 80ms clock. A 128-hidden-unit classifier reads adjacent frames, emitting one of ten\ndigits or blank. Every different word targets an empty digit string. Fixed original groups: 15360 digits\nand 6400 negatives fitted; 1920 digits and 800 negatives held out by speaker group. Compare ordinary CTC\nwith exactly one occupied positive frame (primary). Both train on identical labeled recordings with a\ncomplete 11-way normalization, matched batches and seeds. Compare objective and gradient to exhaustive\npaths. Six epochs, AdamW .001 peak, warm up 8%, linear decay, batch 96, clip norm three, decay .01.\nRequire at least 90% exactly correct digit sequences and <=5% activation on the other words for transfer.\nDo not use the official test/validation speakers except for source-side identity separation. No user\nspeech, sentence synthesis, speaker recognition or acoustic-model updates. Retain raw matched counts.\nFor continuous speech, compare a frozen single-pass acoustic correction using these heads against its\nfull beam. Never offer a spelling outside the native CTC shortlist or supply an utterance-specific grammar.\nNo test eligibility or runtime claim from a single-word result. No sealed or technical opening.\n",
+        "script": "aed30fef829e35b3a10d847493000dcf2cb0185a1f543a5eef663af356fd6024",
+        "admission": {
+          "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+          "audit": "db2ea7a98b26b2797e169a737306230dcbc3b23fc7ed9f8c95ea508b145e47b0",
+          "mask": "8e81189dadf76b37bfe7404e5b6377791dd96b8e2a8b72c73c78843b69f6fc42",
+          "prior": {
+            "held": {
+              "overlap": 0,
+              "rows": 3546
+            },
+            "mask": "02b239fe7418f1daa83d2a7e29f4241ab19582f75651e93ee6efd80c4ae07d7d",
+            "prior": {
+              "overlap": 0,
+              "rows": 277103
+            },
+            "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+            "speakers": {
+              "check": 407,
+              "fit": 1656
+            }
+          },
+          "publisher": {
+            "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+            "script": "129034fd56a45d60595f9f57e7da47e71db3bc431a4b699a1ab4a4a5fbeb52a9",
+            "publisher_held_rows": 20986,
+            "distinct_held_pcm": 20692,
+            "distinct_train_pcm": 24480,
+            "overlap": {}
+          },
+          "eligible": true
+        },
+        "seed": 20261222,
+        "oracle": {
+          "cases": 36,
+          "value": 8.881784197001252e-16,
+          "gradient": 7.771561172376096e-16
+        },
+        "frames": {
+          "fit": 254497,
+          "check": 31748
+        },
+        "torch": "2.11.0+cu130",
+        "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "arms": {
+          "ctc": {
+            "epochs": [
+              {
+                "step": 227,
+                "loss": 1.1279018626493567
+              },
+              {
+                "step": 454,
+                "loss": 0.106822047514074
+              },
+              {
+                "step": 681,
+                "loss": 0.058450749341179345
+              },
+              {
+                "step": 908,
+                "loss": 0.03495016378514907
+              },
+              {
+                "step": 1135,
+                "loss": 0.021901750564575197
+              },
+              {
+                "step": 1362,
+                "loss": 0.01638307992149802
+              }
+            ],
+            "gradient": [
+              {
+                "cpu": 25.2106990814209,
+                "cuda": 25.210697174072266,
+                "cosine": 0.9999999999999285
+              },
+              {
+                "cpu": 25.05851173400879,
+                "cuda": 25.058513641357422,
+                "cosine": 0.9999999999999342
+              },
+              {
+                "cpu": 23.514921188354492,
+                "cuda": 23.514923095703125,
+                "cosine": 0.9999999999999349
+              }
+            ],
+            "parameters": 394763,
+            "sha256": "882fdfede51478b60282a2b3fbb05b5b40b23a840d5da33d511f81389e716460",
+            "bytes": 1579372,
+            "held": {
+              "digits": {
+                "clips": 1920,
+                "exact": 1850,
+                "nonempty": 1868,
+                "multiple": 6
+              },
+              "words": {
+                "other": {
+                  "clips": 800,
+                  "exact": 771,
+                  "nonempty": 29,
+                  "multiple": 0
+                },
+                "eight": {
+                  "clips": 192,
+                  "exact": 188,
+                  "nonempty": 189,
+                  "multiple": 0
+                },
+                "five": {
+                  "clips": 192,
+                  "exact": 184,
+                  "nonempty": 187,
+                  "multiple": 1
+                },
+                "four": {
+                  "clips": 192,
+                  "exact": 181,
+                  "nonempty": 182,
+                  "multiple": 0
+                },
+                "nine": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 186,
+                  "multiple": 0
+                },
+                "one": {
+                  "clips": 192,
+                  "exact": 187,
+                  "nonempty": 187,
+                  "multiple": 0
+                },
+                "seven": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 187,
+                  "multiple": 1
+                },
+                "six": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 189,
+                  "multiple": 0
+                },
+                "three": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 186,
+                  "multiple": 1
+                },
+                "two": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 186,
+                  "multiple": 1
+                },
+                "zero": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 189,
+                  "multiple": 2
+                }
+              },
+              "passed": true
+            }
+          },
+          "event": {
+            "epochs": [
+              {
+                "step": 227,
+                "loss": 1.2973891314338235
+              },
+              {
+                "step": 454,
+                "loss": 0.20487403869628906
+              },
+              {
+                "step": 681,
+                "loss": 0.12970887352438534
+              },
+              {
+                "step": 908,
+                "loss": 0.08822546566233916
+              },
+              {
+                "step": 1135,
+                "loss": 0.0555873197667739
+              },
+              {
+                "step": 1362,
+                "loss": 0.038042520074283374
+              }
+            ],
+            "gradient": [
+              {
+                "cpu": 26.98615074157715,
+                "cuda": 26.98615074157715,
+                "cosine": 0.9999999999999643
+              },
+              {
+                "cpu": 26.20587921142578,
+                "cuda": 26.20587921142578,
+                "cosine": 0.9999999999999603
+              },
+              {
+                "cpu": 24.832853317260742,
+                "cuda": 24.832853317260742,
+                "cosine": 0.9999999999999569
+              }
+            ],
+            "parameters": 394763,
+            "sha256": "b735b51b098ac59218645cebfde53c31fb9c1ae21d025d551cf19d8e270fbfff",
+            "bytes": 1579372,
+            "held": {
+              "digits": {
+                "clips": 1920,
+                "exact": 1814,
+                "nonempty": 1832,
+                "multiple": 1
+              },
+              "words": {
+                "other": {
+                  "clips": 800,
+                  "exact": 776,
+                  "nonempty": 24,
+                  "multiple": 0
+                },
+                "eight": {
+                  "clips": 192,
+                  "exact": 188,
+                  "nonempty": 188,
+                  "multiple": 0
+                },
+                "five": {
+                  "clips": 192,
+                  "exact": 183,
+                  "nonempty": 184,
+                  "multiple": 0
+                },
+                "four": {
+                  "clips": 192,
+                  "exact": 175,
+                  "nonempty": 177,
+                  "multiple": 0
+                },
+                "nine": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 185,
+                  "multiple": 0
+                },
+                "one": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 184,
+                  "multiple": 1
+                },
+                "seven": {
+                  "clips": 192,
+                  "exact": 181,
+                  "nonempty": 188,
+                  "multiple": 0
+                },
+                "six": {
+                  "clips": 192,
+                  "exact": 183,
+                  "nonempty": 186,
+                  "multiple": 0
+                },
+                "three": {
+                  "clips": 192,
+                  "exact": 176,
+                  "nonempty": 177,
+                  "multiple": 0
+                },
+                "two": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 182,
+                  "multiple": 0
+                },
+                "zero": {
+                  "clips": 192,
+                  "exact": 179,
+                  "nonempty": 181,
+                  "multiple": 0
+                }
+              },
+              "passed": true
+            }
+          }
+        }
+      },
+      "20261223": {
+        "protocol": "W11 training on isolated real speech, not synthetic concatenation. Use only Speech Commands 0.02\ntraining-side utterances in the current exclusion inventory. One shared Granite trunk; pre-block-2 states,\nalready at the final 80ms clock. A 128-hidden-unit classifier reads adjacent frames, emitting one of ten\ndigits or blank. Every different word targets an empty digit string. Fixed original groups: 15360 digits\nand 6400 negatives fitted; 1920 digits and 800 negatives held out by speaker group. Compare ordinary CTC\nwith exactly one occupied positive frame (primary). Both train on identical labeled recordings with a\ncomplete 11-way normalization, matched batches and seeds. Compare objective and gradient to exhaustive\npaths. Six epochs, AdamW .001 peak, warm up 8%, linear decay, batch 96, clip norm three, decay .01.\nRequire at least 90% exactly correct digit sequences and <=5% activation on the other words for transfer.\nDo not use the official test/validation speakers except for source-side identity separation. No user\nspeech, sentence synthesis, speaker recognition or acoustic-model updates. Retain raw matched counts.\nFor continuous speech, compare a frozen single-pass acoustic correction using these heads against its\nfull beam. Never offer a spelling outside the native CTC shortlist or supply an utterance-specific grammar.\nNo test eligibility or runtime claim from a single-word result. No sealed or technical opening.\n",
+        "script": "aed30fef829e35b3a10d847493000dcf2cb0185a1f543a5eef663af356fd6024",
+        "admission": {
+          "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+          "audit": "db2ea7a98b26b2797e169a737306230dcbc3b23fc7ed9f8c95ea508b145e47b0",
+          "mask": "8e81189dadf76b37bfe7404e5b6377791dd96b8e2a8b72c73c78843b69f6fc42",
+          "prior": {
+            "held": {
+              "overlap": 0,
+              "rows": 3546
+            },
+            "mask": "02b239fe7418f1daa83d2a7e29f4241ab19582f75651e93ee6efd80c4ae07d7d",
+            "prior": {
+              "overlap": 0,
+              "rows": 277103
+            },
+            "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+            "speakers": {
+              "check": 407,
+              "fit": 1656
+            }
+          },
+          "publisher": {
+            "source": "2cfe81a5ab4d2bf1e2812bb66458379e29f0dd6756ad5202f978e821edf6cf74",
+            "script": "129034fd56a45d60595f9f57e7da47e71db3bc431a4b699a1ab4a4a5fbeb52a9",
+            "publisher_held_rows": 20986,
+            "distinct_held_pcm": 20692,
+            "distinct_train_pcm": 24480,
+            "overlap": {}
+          },
+          "eligible": true
+        },
+        "seed": 20261223,
+        "oracle": {
+          "cases": 36,
+          "value": 8.881784197001252e-16,
+          "gradient": 7.771561172376096e-16
+        },
+        "frames": {
+          "fit": 254497,
+          "check": 31748
+        },
+        "torch": "2.11.0+cu130",
+        "base": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+        "arms": {
+          "ctc": {
+            "epochs": [
+              {
+                "step": 227,
+                "loss": 1.244970074821921
+              },
+              {
+                "step": 454,
+                "loss": 0.11744794284596163
+              },
+              {
+                "step": 681,
+                "loss": 0.06464051078347599
+              },
+              {
+                "step": 908,
+                "loss": 0.03651783326092888
+              },
+              {
+                "step": 1135,
+                "loss": 0.023604387395522175
+              },
+              {
+                "step": 1362,
+                "loss": 0.017255424050723805
+              }
+            ],
+            "gradient": [
+              {
+                "cpu": 27.92812156677246,
+                "cuda": 27.92812156677246,
+                "cosine": 0.9999999999999171
+              },
+              {
+                "cpu": 27.566736221313477,
+                "cuda": 27.56673812866211,
+                "cosine": 0.9999999999998842
+              },
+              {
+                "cpu": 25.942052841186523,
+                "cuda": 25.942052841186523,
+                "cosine": 0.9999999999999085
+              }
+            ],
+            "parameters": 394763,
+            "sha256": "c73a18b70119c5fcd098d09572f4141cae4cf957ade4439d4ef47ba93be6e00e",
+            "bytes": 1579372,
+            "held": {
+              "digits": {
+                "clips": 1920,
+                "exact": 1839,
+                "nonempty": 1864,
+                "multiple": 5
+              },
+              "words": {
+                "other": {
+                  "clips": 800,
+                  "exact": 770,
+                  "nonempty": 30,
+                  "multiple": 0
+                },
+                "eight": {
+                  "clips": 192,
+                  "exact": 189,
+                  "nonempty": 190,
+                  "multiple": 0
+                },
+                "five": {
+                  "clips": 192,
+                  "exact": 178,
+                  "nonempty": 181,
+                  "multiple": 0
+                },
+                "four": {
+                  "clips": 192,
+                  "exact": 180,
+                  "nonempty": 180,
+                  "multiple": 0
+                },
+                "nine": {
+                  "clips": 192,
+                  "exact": 183,
+                  "nonempty": 184,
+                  "multiple": 0
+                },
+                "one": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 185,
+                  "multiple": 0
+                },
+                "seven": {
+                  "clips": 192,
+                  "exact": 182,
+                  "nonempty": 189,
+                  "multiple": 0
+                },
+                "six": {
+                  "clips": 192,
+                  "exact": 184,
+                  "nonempty": 190,
+                  "multiple": 1
+                },
+                "three": {
+                  "clips": 192,
+                  "exact": 186,
+                  "nonempty": 188,
+                  "multiple": 1
+                },
+                "two": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 187,
+                  "multiple": 1
+                },
+                "zero": {
+                  "clips": 192,
+                  "exact": 187,
+                  "nonempty": 190,
+                  "multiple": 2
+                }
+              },
+              "passed": true
+            }
+          },
+          "event": {
+            "epochs": [
+              {
+                "step": 227,
+                "loss": 1.4478504854090073
+              },
+              {
+                "step": 454,
+                "loss": 0.22955322265625
+              },
+              {
+                "step": 681,
+                "loss": 0.15350039987003103
+              },
+              {
+                "step": 908,
+                "loss": 0.1051368376787971
+              },
+              {
+                "step": 1135,
+                "loss": 0.06940060783835018
+              },
+              {
+                "step": 1362,
+                "loss": 0.048973487405215996
+              }
+            ],
+            "gradient": [
+              {
+                "cpu": 30.252710342407227,
+                "cuda": 30.25271224975586,
+                "cosine": 0.9999999999999483
+              },
+              {
+                "cpu": 30.172584533691406,
+                "cuda": 30.172588348388672,
+                "cosine": 0.999999999999952
+              },
+              {
+                "cpu": 28.11493492126465,
+                "cuda": 28.11493492126465,
+                "cosine": 0.9999999999999524
+              }
+            ],
+            "parameters": 394763,
+            "sha256": "606d174bf67f1f4de688dd5a2fe97afae7b0927dffb8925b1be484d9c76ef0ce",
+            "bytes": 1579372,
+            "held": {
+              "digits": {
+                "clips": 1920,
+                "exact": 1753,
+                "nonempty": 1775,
+                "multiple": 2
+              },
+              "words": {
+                "other": {
+                  "clips": 800,
+                  "exact": 768,
+                  "nonempty": 32,
+                  "multiple": 0
+                },
+                "eight": {
+                  "clips": 192,
+                  "exact": 185,
+                  "nonempty": 186,
+                  "multiple": 0
+                },
+                "five": {
+                  "clips": 192,
+                  "exact": 168,
+                  "nonempty": 169,
+                  "multiple": 0
+                },
+                "four": {
+                  "clips": 192,
+                  "exact": 167,
+                  "nonempty": 169,
+                  "multiple": 1
+                },
+                "nine": {
+                  "clips": 192,
+                  "exact": 175,
+                  "nonempty": 178,
+                  "multiple": 0
+                },
+                "one": {
+                  "clips": 192,
+                  "exact": 172,
+                  "nonempty": 173,
+                  "multiple": 0
+                },
+                "seven": {
+                  "clips": 192,
+                  "exact": 175,
+                  "nonempty": 183,
+                  "multiple": 1
+                },
+                "six": {
+                  "clips": 192,
+                  "exact": 179,
+                  "nonempty": 183,
+                  "multiple": 0
+                },
+                "three": {
+                  "clips": 192,
+                  "exact": 175,
+                  "nonempty": 176,
+                  "multiple": 0
+                },
+                "two": {
+                  "clips": 192,
+                  "exact": 176,
+                  "nonempty": 177,
+                  "multiple": 0
+                },
+                "zero": {
+                  "clips": 192,
+                  "exact": 181,
+                  "nonempty": 181,
+                  "multiple": 0
+                }
+              },
+              "passed": true
+            }
+          }
+        }
+      }
+    },
+    "order": [
+      [
+        20261221,
+        "ctc"
+      ],
+      [
+        20261221,
+        "event"
+      ],
+      [
+        20261222,
+        "ctc"
+      ],
+      [
+        20261222,
+        "event"
+      ],
+      [
+        20261223,
+        "ctc"
+      ],
+      [
+        20261223,
+        "event"
+      ]
+    ],
+    "inference": {
+      "continuous": {
+        "recordings": 138,
+        "frames": 14299,
+        "source": "755132a43b4930cb0d7089e0c9c71760fb6d2e859b6718eab9822e38fe9600f2",
+        "lattices": "925ccfbdad35f3ef1a227898a9883ed4c3a5c7239d4fd335c0cff7fa6c3910f7"
+      },
+      "dev": {
+        "recordings": 91,
+        "frames": 74462,
+        "source": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+        "lattices": "f002076a9c33f26917c0c0d68497d8d11460303cc5013ec43fbf57a11864e806"
+      },
+      "general": {
+        "recordings": 1880,
+        "frames": 158862,
+        "source": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+        "lattices": "67ebc8c0bfcb53b4062bf3e8c85f1a8f3e7cfd1f411a4a879f8f18538ad48ce4"
+      }
+    },
+    "encoder": {
+      "stock": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "dev": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152"
+    },
+    "continuous-parent": "8332474dc309611168c3e083b680cd9f1d3992e4961561bb2eadee396a015b75"
+  },
+  "outputs": {
+    "continuous": {
+      "inputs": [
+        "925ccfbdad35f3ef1a227898a9883ed4c3a5c7239d4fd335c0cff7fa6c3910f7",
+        "8332474dc309611168c3e083b680cd9f1d3992e4961561bb2eadee396a015b75"
+      ],
+      "sha256": "e55298583282850377168b1298bdd76873810d5b63dfd00c3513bf6c4c925f5a",
+      "coverage": {
+        "clips": 138,
+        "frames": 14299,
+        "offered": 131,
+        "multiple": 1570
+      }
+    },
+    "dev": {
+      "inputs": [
+        "f002076a9c33f26917c0c0d68497d8d11460303cc5013ec43fbf57a11864e806",
+        "4f7f56e6f1b118f345307191d9bd031f8ee7916889b44ca9e5ab426a88a14457",
+        "99baa991018a046b700ce421d6a875e09c41e49b7a4ad2718159773cc9c7aab9"
+      ],
+      "sha256": "577b1af15f8bf46034f6134a8b9f8485127220ddfb6eb1971bd410c938df697c",
+      "coverage": {
+        "clips": 91,
+        "frames": 74462,
+        "offered": 91,
+        "multiple": 2808
+      }
+    },
+    "general": {
+      "inputs": [
+        "67ebc8c0bfcb53b4062bf3e8c85f1a8f3e7cfd1f411a4a879f8f18538ad48ce4",
+        "96308b0a639b1f6e66b6990947c6ee37032e8a012cbe88e9c5afd7bd4d419e62"
+      ],
+      "sha256": "632d79c05a44dd05b0b63f14b5780df967a79e8499c40ca9e029881158f80582",
+      "coverage": {
+        "clips": 1880,
+        "frames": 158862,
+        "offered": 1531,
+        "multiple": 1470
+      }
+    }
+  },
+  "continuous": {
+    "arms": [
+      {
+        "rule": [
+          "base",
+          "none",
+          "none"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261221,
+          "ctc",
+          "group"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261221,
+          "ctc",
+          "free"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261221,
+          "event",
+          "group"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261221,
+          "event",
+          "free"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261222,
+          "ctc",
+          "group"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261222,
+          "ctc",
+          "free"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261222,
+          "event",
+          "group"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261222,
+          "event",
+          "free"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261223,
+          "ctc",
+          "group"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261223,
+          "ctc",
+          "free"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261223,
+          "event",
+          "group"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      {
+        "rule": [
+          20261223,
+          "event",
+          "free"
+        ],
+        "digits": {
+          "clips": 69,
+          "characters": 675,
+          "errors": 25,
+          "exact": 61,
+          "recovered": 61,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "spelling": {
+          "clips": 69,
+          "characters": 808,
+          "errors": 72,
+          "exact": 49,
+          "recovered": 50,
+          "blank": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    ],
+    "isolated_readout": [
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 136,
+        "exact": 21,
+        "spelling_activations": 62,
+        "spelling_digits": 220
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 212,
+        "exact": 3,
+        "spelling_activations": 56,
+        "spelling_digits": 146
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 161,
+        "exact": 16,
+        "spelling_activations": 61,
+        "spelling_digits": 204
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 186,
+        "exact": 5,
+        "spelling_activations": 63,
+        "spelling_digits": 243
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 136,
+        "exact": 22,
+        "spelling_activations": 59,
+        "spelling_digits": 245
+      },
+      {
+        "clips": 69,
+        "characters": 675,
+        "errors": 208,
+        "exact": 6,
+        "spelling_activations": 63,
+        "spelling_digits": 243
+      }
+    ]
+  },
+  "dev": {
+    "arms": [
+      {
+        "params": [
+          "base",
+          "none",
+          "none"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "ctc",
+          "group"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "ctc",
+          "free"
+        ],
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "event",
+          "group"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261221,
+          "event",
+          "free"
+        ],
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "ctc",
+          "group"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "ctc",
+          "free"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "event",
+          "group"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261222,
+          "event",
+          "free"
+        ],
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "ctc",
+          "group"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "ctc",
+          "free"
+        ],
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "event",
+          "group"
+        ],
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": [
+          20261223,
+          "event",
+          "free"
+        ],
+        "errors": 349,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 53,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 53,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 53,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 53,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 53,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 349,
+        "percent": 3.15,
+        "recovered": 393,
+        "complete": 53,
+        "gains": 1,
+        "losses": 1,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          3.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    }
+  },
+  "general": [
+    {
+      "rule": [
+        "base",
+        "none",
+        "none"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "ctc",
+        "group"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "ctc",
+        "free"
+      ],
+      "macro": 5.366761240871126,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 6,
+      "improved": 0,
+      "worse": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "event",
+        "group"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261221,
+        "event",
+        "free"
+      ],
+      "macro": 5.366761240871126,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 6,
+      "improved": 0,
+      "worse": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "ctc",
+        "group"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "ctc",
+        "free"
+      ],
+      "macro": 5.366761240871126,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 7,
+      "improved": 0,
+      "worse": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "event",
+        "group"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261222,
+        "event",
+        "free"
+      ],
+      "macro": 5.366761240871126,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 6,
+      "improved": 0,
+      "worse": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "ctc",
+        "group"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "ctc",
+        "free"
+      ],
+      "macro": 5.366761240871126,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 5,
+      "improved": 0,
+      "worse": 1,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "event",
+        "group"
+      ],
+      "macro": 5.364266044124863,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.816303615540085
+      },
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "hazards": 6,
+      "changed": 0,
+      "improved": 0,
+      "worse": 0,
+      "new_hazards_vs_beam_rows": 0
+    },
+    {
+      "rule": [
+        20261223,
+        "event",
+        "free"
+      ],
+      "macro": 5.366761240871126,
+      "corpus": {
+        "ami": 6.81551116333725,
+        "common-voice": 6.333155934007451,
+        "earnings22": 8.750736593989393,
+        "fleurs": 4.1335101679929265,
+        "gigaspeech": 10.318021201413428,
+        "jargon-tts": 7.5,
+        "ls-clean": 0.7512744834987926,
+        "ls-other": 2.5505443234836704,
+        "spgispeech": 2.8093369138607724,
+        "voxpopuli": 5.838760386256456
+      },
+      "delta": 0.002495196746263443,
+      "interval": [
+        0.0,
+        0.01
+      ],
+      "hazards": 6,
+      "changed": 6,
+      "improved": 0,
+      "worse": 1,
+      "new_hazards_vs_beam_rows": 0
+    }
+  ],
+  "decisions": [
+    {
+      "rule": [
+        20261221,
+        "ctc",
+        "group"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": true,
+      "general": true,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261221,
+        "ctc",
+        "free"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": false,
+      "general": false,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261221,
+        "event",
+        "group"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": true,
+      "general": true,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261221,
+        "event",
+        "free"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": false,
+      "general": false,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261222,
+        "ctc",
+        "group"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": true,
+      "general": true,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261222,
+        "ctc",
+        "free"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": false,
+      "general": false,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261222,
+        "event",
+        "group"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": true,
+      "general": true,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261222,
+        "event",
+        "free"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": false,
+      "general": false,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261223,
+        "ctc",
+        "group"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": true,
+      "general": true,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261223,
+        "ctc",
+        "free"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": false,
+      "general": false,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261223,
+        "event",
+        "group"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": true,
+      "general": true,
+      "development_advance": false
+    },
+    {
+      "rule": [
+        20261223,
+        "event",
+        "free"
+      ],
+      "digits": false,
+      "spellings": true,
+      "developer": false,
+      "general": false,
+      "development_advance": false
+    }
+  ],
+  "consistent": [],
+  "scope": "A shared-layer keyword experiment on 21,760 public training recordings and 2,720 other training-partition recordings. The held word groups were never used in fitting. The separate continuous check is the same evaluation-only 69 pairs from the W11 spelling study. The developer branch and numerical checks use the four-run mean and frozen stock contrast plus spelling. The general branch is unaltered stock with the original routes LM. No sealed or technical opening or product change.",
+  "numerical_method": "Enumerated every path in three labels, one through six frames with two padded frames. Compared the objective value and derivatives on empty and single targets. Six fitted heads, three device comparisons to padded CPU per head. Inference checked both adjustments on 500 additional synthetic probability rows per rule against direct scalar probabilities, including missing and repeated labels and preserving the digit group mass.",
+  "max_probability_error": 8.881784197001252e-16,
+  "decision": "Reject: each held one-word score passed the screening rule, but none gained a complete continuous number string or new developer value. Single-frame supervision was weaker at transferring standalone digit recognition. The more permissive adjustment increased the general score in every run. Do not select or qualify a head from this class-level check."
+}
