@@ -4594,3 +4594,22 @@ check it gave 5.2010% and two new spans. No voting method met
 the 4.90% margin without new spans. This comparison exceeds the
 device limits and does not justify training a smaller model
 on these votes.
+
+## AgentBench W11: matched real and synthetic sounds — 2026-12-21
+
+**Moving real speech closer to synthetic speech increased recognition
+errors.** The [paired comparison](../benchmarks/results/20261221-agentbench-w11-event-shift.json)
+matched word pieces across lectures and synthesized readings of
+the same training text. It estimated the average difference at
+the first emission of each piece and separately on the remaining
+frames. Recognition needed no matching recording.
+
+With 1,024 training pairs, all 137 pairs from other presenters and
+synthetic voices showed a difference in the measured direction.
+Applying half the difference reduced squared distance at word-piece
+emissions by 20.6%. Disagreement with the weak labels on real speech
+rose from 174 to 180 edits.
+
+On developer speech, errors rose from 348 to 361. The change
+gained three values and lost four. Selection on other speakers
+kept the original specialist in all three groups.

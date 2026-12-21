@@ -1,0 +1,529 @@
+{
+  "protocol": "Score paired calibration holdouts against the existing weak training labels, not as human WER.\nCompare the fixed specialist after the unmodified stock contrast, language scores and spelling. Use\nall 91 open developer recordings and speaker rotations, no reference-derived correction or other hints.\n",
+  "script": "80abc98371cc063cf3f63058103441f5893d05210e15f70fcf410bdf0ccf44ac",
+  "study": {
+    "protocol": "W11 separate content-matched source contrast. Can the literal specialist hear a real value better\nif its upper layers receive activations closer to those of synthesized speech? Use only previously admitted\npaired training takes. Withhold every fourth real presenter and every fourth synthetic voice in independent\ndigest orders. Check only pairs with BOTH withheld, fit only pairs with NEITHER withheld, never cross the\ntwo sources. Each pair has identical words under the same earlier weak labels, not verified transcripts.\nAt the block-8 input calculate exact CTC marginal probabilities of each label's FIRST emission conditioned\non the shared training string. Per utterance, average the hidden frames matched to labels, then separately\naverage the remaining mass. Compute paired differences (synthetic minus real) with equal clip weights.\nAt inference add half of the two differences weighted by the original unconditioned nonblank and blank\nprobabilities, after the frozen self-conditioning signal. Only the specialist branch changes. No paired\nsample, reference, speaker indicator, stored profile or previous speech required at inference. Compare\nfull strength, reverse sign, one unaligned mean shift and no change. Primary half strength at 1024 pairs,\nsmaller check 256 pairs by nested hash. Check on all eligible held pairs and developer speech. Require\nat least 75% of held event differences in the fitted direction, lower pooled distance on held real versus\nits synthetic partner, improvement of held real weak-label errors, no loss at smaller size, and at least\n397 values at no more than 352 word errors on dev fixed and held, with two improving speaker folds and\nnone losing. Direction separation establishes neither accuracy nor a causal property of speakers. No\ncohort selection, new audio, inference prompt, production change or qualification.\n",
+    "script": "4a508b5d9e405b25743f868dd925ef85c754096177a269f22c7bba574e4fb525",
+    "engine": "fb6aa000be82afa6aefc1deff51ce313b7f54b2a31e106c60833cb5d2725df03",
+    "timestamp": "14e09965f10fc760e2fa15393f71ec8f4071bcd55b1b60ac78cf8b84d0400cd7",
+    "pairing": "26866578f4583b65f58f5fc14be31ed3fd7a24e5c10df348a94a4c48a81713f6",
+    "train": {
+      "pairs": 1093,
+      "events": 28779,
+      "real_frames": 101308,
+      "synthetic_frames": 74529
+    },
+    "test": {
+      "pairs": 137,
+      "events": 3957,
+      "real_frames": 12829,
+      "synthetic_frames": 10219
+    },
+    "pooling_error": 3.375077994860476e-14,
+    "arms": [
+      "parent",
+      "small",
+      "event",
+      "full",
+      "reverse",
+      "mean"
+    ],
+    "weights": [
+      0.0,
+      0.5,
+      0.5,
+      1.0,
+      -0.5,
+      0.5
+    ],
+    "fitted": {
+      "small": {
+        "inputs": {
+          "pairs": 256,
+          "talks": 15,
+          "voices": 137,
+          "milliseconds": [
+            1941120,
+            1431355
+          ],
+          "digests": [
+            "e16c69ecce2d488baaa089c95465402cb928b8d47d6f56c971be195f6d93c5b9",
+            "b69fe56a146d380805aa38dc1cd074103ff6c2cf2f7f566979394225b8e01da7"
+          ]
+        },
+        "geometry": {
+          "positive": [
+            137,
+            137,
+            137
+          ],
+          "distance_ratio": [
+            0.7951644565014311,
+            0.7546488224675719,
+            0.7566687741223023
+          ],
+          "direct_error": 4.74409407758003e-07,
+          "norms": [
+            4.346035573579169,
+            6.028919436981403,
+            5.590170884100679
+          ]
+        }
+      },
+      "large": {
+        "inputs": {
+          "pairs": 1024,
+          "talks": 15,
+          "voices": 395,
+          "milliseconds": [
+            7647000,
+            5647641
+          ],
+          "digests": [
+            "9ab1542c377e63bfab4e6554855595c38951b913f2aba8c730d36e123bfe49a0",
+            "79acb9139573653bc0b90c6f7871f835f6f0e91d182e00014e24f5190f65a7e0"
+          ]
+        },
+        "geometry": {
+          "positive": [
+            137,
+            137,
+            137
+          ],
+          "distance_ratio": [
+            0.7943707412567678,
+            0.7543549894949875,
+            0.7554963595535303
+          ],
+          "direct_error": 4.637577557531358e-07,
+          "norms": [
+            4.290086284798101,
+            5.940265750580761,
+            5.509167059084445
+          ]
+        }
+      }
+    },
+    "torch": "2.11.0+cu130",
+    "parent": "ffcd9482d85ceb41a260a02be5d3b236c85406f796f43b45d771169f95eb7152",
+    "model": {
+      "config.json": "aabd64a2da736a1a1c21237c896b71628f6dd7364f1f5ec8a77f5e04b3ef1011",
+      "generation_config.json": "ad32e8b87734e621ede4a52e64072a90b42b1599973a7c008efc1268541ea034",
+      "model.safetensors": "5b569c3744c42a9172ac976881539926b66176d03fbaaa3c51b5d2960067f6fc",
+      "processor_config.json": "3d7c14d3ed7a5218b2fd6797eaa5b3aa615c681938bd1734a510d7a6f8c1b9fb",
+      "tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "tokenizer_config.json": "2f61ece3468bf7ca7a1b6dd3fd5b809814315bea9c298feea035fda4931b9f02"
+    },
+    "held_sample": {
+      "pairs": 137,
+      "talks": 6,
+      "voices": 72,
+      "milliseconds": [
+        1028280,
+        821612
+      ],
+      "digests": [
+        "1ffc74ed5479422f18e2d960311b34b60a0199e15e397987211f652e3a0c658a",
+        "d3bb345569b5d3669e846b2a828616c3b327e5dd06069a0e5bba7cda51a35b1b"
+      ]
+    },
+    "shifts": "e1d8d3ce59ff0db6a203c1e1cc9f0d2d0e70760d9e12971f7df2ae15e431043b",
+    "held": {
+      "rows": 274,
+      "frames": 23048,
+      "identity": 0.0,
+      "output": "5d6c6034f199a955dd09cf7aa8254d4686ddb45116688434ec48fa6ea3993be0",
+      "lattices": {}
+    },
+    "dev": {
+      "rows": 91,
+      "frames": 74462,
+      "identity": 0.0,
+      "output": "788baf0c94bdcc0d15b235a4205c089d7af55e07f7b3006bcc0d441bbf1ed866",
+      "lattices": {
+        "parent": "ec6f2917e50873fd8a606765055220e3e9e987c245909eaa340905f3044d2926",
+        "small": "87655f863550297f60735c7124f39a21f7cc51f545b5a99d56c09b8eec3ee89d",
+        "event": "e9ec4fed15cfe0b0af1a0d8b66672fef18760488f22b9db7eb0fce1045e77647",
+        "full": "8c3071410924eb2e740fee4f2aabbda3c5b7bac54fca89f21f76b55d33d54bc0",
+        "reverse": "b6e64df7b19df06c149a1447c16f405e87dae7cc234c637817cd857bc9d965bd",
+        "mean": "8da1855e5c0df8589dd7523771bdafb6d8eade300282db6f54362631a47007e6"
+      },
+      "source": "55bfeb1c588fc145bb75c39cd7e3c5bb55a8bfb2be908fa86c77787aa3306a96"
+    }
+  },
+  "proof": "6aa54ecdd1bbaf7e660699813d0858aa30c3a57bb330320a3bc0c3ecfb83e611",
+  "transfer": "60b83aa40fd395f0f38953005e67a60f395f63e3d693274a917f586f78728b33",
+  "dev": {
+    "arms": [
+      {
+        "params": "parent",
+        "errors": 348,
+        "recovered": 393,
+        "fold_deltas": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "params": "small",
+        "errors": 359,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          1,
+          -2
+        ]
+      },
+      {
+        "params": "event",
+        "errors": 361,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          1,
+          -2
+        ]
+      },
+      {
+        "params": "full",
+        "errors": 375,
+        "recovered": 393,
+        "fold_deltas": [
+          1,
+          1,
+          -2
+        ]
+      },
+      {
+        "params": "reverse",
+        "errors": 364,
+        "recovered": 387,
+        "fold_deltas": [
+          -1,
+          -1,
+          -4
+        ]
+      },
+      {
+        "params": "mean",
+        "errors": 355,
+        "recovered": 392,
+        "fold_deltas": [
+          0,
+          1,
+          -2
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0,
+      0
+    ],
+    "held": {
+      "rows": 91,
+      "wer": {
+        "leaderboard": {
+          "percent": 3.14,
+          "wer": 0.03143063583815029,
+          "ins": 51,
+          "del": 30,
+          "sub": 267,
+          "reference_words": 11072,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        },
+        "canonical": {
+          "percent": 13.24,
+          "wer": 0.13238309089134043,
+          "ins": 884,
+          "del": 36,
+          "sub": 436,
+          "reference_words": 10243,
+          "recordings_scored": 91,
+          "recordings_excluded": 0
+        }
+      },
+      "entities": 440,
+      "exact": 39,
+      "recovered": 393,
+      "complete_recordings": {
+        "exact": 0,
+        "recovered": 54
+      }
+    },
+    "paired": [
+      {
+        "errors": 348,
+        "percent": 3.14,
+        "recovered": 393,
+        "complete": 54,
+        "gains": 0,
+        "losses": 0,
+        "net_by_fold": [
+          0,
+          0,
+          0
+        ],
+        "paired_recovered_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          0.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 359,
+        "percent": 3.24,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 3,
+        "losses": 4,
+        "net_by_fold": [
+          0,
+          1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -2.0,
+          25.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 361,
+        "percent": 3.26,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 3,
+        "losses": 4,
+        "net_by_fold": [
+          0,
+          1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          0.0,
+          27.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 375,
+        "percent": 3.39,
+        "recovered": 393,
+        "complete": 55,
+        "gains": 3,
+        "losses": 3,
+        "net_by_fold": [
+          1,
+          1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          5.0
+        ],
+        "paired_errors_ci95": [
+          10.0,
+          46.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 364,
+        "percent": 3.29,
+        "recovered": 387,
+        "complete": 52,
+        "gains": 1,
+        "losses": 7,
+        "net_by_fold": [
+          -1,
+          -1,
+          -4
+        ],
+        "paired_recovered_ci95": [
+          -13.0,
+          0.0
+        ],
+        "paired_errors_ci95": [
+          2.0,
+          31.0
+        ],
+        "passed": false
+      },
+      {
+        "errors": 355,
+        "percent": 3.21,
+        "recovered": 392,
+        "complete": 54,
+        "gains": 3,
+        "losses": 4,
+        "net_by_fold": [
+          0,
+          1,
+          -2
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -4.0,
+          19.0
+        ],
+        "passed": false
+      }
+    ],
+    "rotation": {
+      "errors": 348,
+      "percent": 3.14,
+      "recovered": 393,
+      "complete": 54,
+      "gains": 0,
+      "losses": 0,
+      "net_by_fold": [
+        0,
+        0,
+        0
+      ],
+      "paired_recovered_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_errors_ci95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    }
+  },
+  "manifest": "0995c3594ee1890c413408ac86ebca1b4341bedf9dfc8cdbf8fdfc7cec1208ca",
+  "choices": "f07b23bff1b52d2b30e894ab6170366b2b7195e4f9790c0ce8598e5bb3af41f2",
+  "attainable_union": 396,
+  "weak_labels": {
+    "real": {
+      "parent": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 174,
+        "perfect": 54,
+        "improved": 0,
+        "worse": 0
+      },
+      "small": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 180,
+        "perfect": 53,
+        "improved": 5,
+        "worse": 10
+      },
+      "event": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 180,
+        "perfect": 53,
+        "improved": 5,
+        "worse": 10
+      },
+      "full": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 188,
+        "perfect": 50,
+        "improved": 13,
+        "worse": 22
+      },
+      "reverse": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 181,
+        "perfect": 50,
+        "improved": 10,
+        "worse": 15
+      },
+      "mean": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 180,
+        "perfect": 52,
+        "improved": 6,
+        "worse": 10
+      }
+    },
+    "synthetic": {
+      "parent": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 214,
+        "perfect": 52,
+        "improved": 0,
+        "worse": 0
+      },
+      "small": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 212,
+        "perfect": 51,
+        "improved": 13,
+        "worse": 11
+      },
+      "event": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 211,
+        "perfect": 52,
+        "improved": 13,
+        "worse": 10
+      },
+      "full": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 220,
+        "perfect": 53,
+        "improved": 14,
+        "worse": 17
+      },
+      "reverse": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 211,
+        "perfect": 48,
+        "improved": 12,
+        "worse": 10
+      },
+      "mean": {
+        "clips": 137,
+        "words": 2948,
+        "edits": 213,
+        "perfect": 51,
+        "improved": 13,
+        "worse": 12
+      }
+    }
+  },
+  "checks": {
+    "direction": true,
+    "distance": true,
+    "held_real": false,
+    "small": false,
+    "fixed": false,
+    "held": false
+  },
+  "passed": false,
+  "scope": "Same-script contrast between training-only real and synthetic recordings. Each fit assigns one weight to each matched clip pair, not one weight to each frame. The first entry in every geometry vector is the event-weighted measure, followed by the remaining frame mass and the unconditioned average. The measurements of direction and squared distance are representation checks, not recognizer accuracy.",
+  "decision": "Reject. At the larger fit, every one of the 137 held pairs had positive projection on the event difference, and shifting the real representation reduced mean squared event distance by 20.6%. Yet disagreement with real weak labels rose by six edits. On developer speech the primary gained three and lost four values. All speaker rotations chose the original."
+}
