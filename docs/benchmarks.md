@@ -3467,3 +3467,25 @@ the full vocabulary, not the training lists.
 
 Each update gained one human value and lost another. Neither justified
 confirmation or a [model change](asr.md#model-contract-and-vendor-rules).
+
+## AgentBench W11: learning from natural speech alternatives — 2026-12-21
+
+**The improvement was concentrated in People's Speech.** The
+[natural speech experiment](../benchmarks/results/20261221-agentbench-w11-real-lists.json)
+trained on 994,961 alternatives in 82,850 regions of 12,167 recordings.
+One model learned the provider's preferences. The other required Parakeet
+to agree on the direction of each change. Both used the same schedule
+and tested with the full vocabulary.
+
+| Fused recognition | Errors on 3,103 training checks | Of those, People's Speech | General macro U-WER | New deletion spans |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 4,509 | 3,065 | 5.3643% | 6 |
+| Provider | 4,275 | 2,819 | 5.4209% | 9 |
+| Provider with independent support | 4,342 | 2,886 | 5.3707% | 6 |
+
+Across the other three training sources combined, each model added 12
+errors. The checks used different speaker or recording groups from the
+fit and excluded high initial disagreement. They do not replace the
+[independent draw](#w11-general-confirmation-inventory). All greedy and
+fused comparisons failed the improvement and safety requirements.
+[Model contract](asr.md#model-contract-and-vendor-rules).

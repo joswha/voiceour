@@ -1,0 +1,492 @@
+{
+  "protocol": "Frozen matched CUDA greedy and ordinary routes beam comparisons on complete real-speech output.\nEach source's held denominator comes from the fixed detector training check. Those rows exclude >20%\nstarting disagreement, and the same speaker or recording never fits a correction. Only the December\nnine-set macro and deletion checks can justify further work. No test corpus selection or duration routing.\n",
+  "script": "4d80b593d1fd8b59815416fd7989ac115235275d46f7be6e9b653c2146488984",
+  "inputs": {
+    "protocol": "Transfer of regional ASR training to real speech. New evidence is from 19,018 training recordings with\nstored logits, provider labels and independent Parakeet TDT support. Use only the detector training split;\nexclude its 3,103 check groups and all matched-microphone check participants/meetings. Use all trained\nutterances with a frozen list and provider error <=20%. Compare provider relative word edits vs supported\nrelative word edits. In the latter, move a choice only if both Parakeet and the provider agree on the sign\nof the change against the complete original hypothesis, using the smaller magnitude. No evaluation text\nsupplies labels. Compressed training instructions contain ONLY selected IDs and token sequences and costs,\nnot the provider transcripts or teacher readings. Cut at the same blank times as in frozen W11 general\nsearch; internal cuts omit the final forced blank. Report no data as new blind tests.\n",
+    "script": "eb662b23c66d120bbed81761f3118593c3c359c8726794b3a615c9ba65e2859f",
+    "input": "8841cfc90b31d1dafc0f343de66c8142c69e4c33d5f4807571a87935ddcb23ea",
+    "expansion": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+    "training": "1b7f2834b4b56f0eecaf276b3e66b9ca1d6c6471eaf218cfd4a8c7e13e885057",
+    "held": "d5af31e485a6f55fc038c2b4be37d1d349482517be4479e86156532841b4e500",
+    "independent": "455ac071eb4952875e9e8dd778f0fbb90eda845c553a0970fde3c4aebc019d64",
+    "fit_groups": 2543,
+    "check_groups": 601,
+    "held_rows": 3103,
+    "by_corpus": {
+      "ami-ihm": {
+        "clips": 2753,
+        "words": 40383,
+        "base": 1402,
+        "blank_teacher": 21,
+        "regions": 10218,
+        "choices": 129473,
+        "frames": 160628,
+        "provider_signal": 9298,
+        "agreement_signal": 8627,
+        "possible_provider": 1097,
+        "possible_agree": 231
+      },
+      "ami-sdm": {
+        "clips": 1790,
+        "words": 25368,
+        "base": 1292,
+        "blank_teacher": 12,
+        "regions": 6526,
+        "choices": 86987,
+        "frames": 103843,
+        "provider_signal": 6056,
+        "agreement_signal": 5488,
+        "possible_provider": 879,
+        "possible_agree": 222
+      },
+      "peoples": {
+        "clips": 3704,
+        "words": 147860,
+        "base": 13786,
+        "blank_teacher": 23,
+        "regions": 37552,
+        "choices": 432822,
+        "frames": 620321,
+        "provider_signal": 35303,
+        "agreement_signal": 33669,
+        "possible_provider": 6391,
+        "possible_agree": 2696
+      },
+      "voxpopuli": {
+        "clips": 3920,
+        "words": 90427,
+        "base": 2831,
+        "blank_teacher": 0,
+        "regions": 28554,
+        "choices": 345679,
+        "frames": 432101,
+        "provider_signal": 28024,
+        "agreement_signal": 27665,
+        "possible_provider": 2051,
+        "possible_agree": 385
+      }
+    },
+    "total": {
+      "clips": 12167,
+      "words": 304038,
+      "base": 19311,
+      "blank_teacher": 56,
+      "regions": 82850,
+      "choices": 994961,
+      "frames": 1316893,
+      "provider_signal": 78681,
+      "agreement_signal": 75449,
+      "possible_provider": 10418,
+      "possible_agree": 3534
+    }
+  },
+  "fit": {
+    "protocol": "W11 training transfer: apply the exact regional list objective from structured speech to unmodified\nstock Granite and the independent natural expansion. Compare word improvements versus provider with\nthose supported in the same direction by Parakeet TDT. On disagreements, the supported list retains\noriginal margins. Same full-frame regularizer, schedule, batches and seed 20261221. Fit on 12,167\nrecordings only. No AMI speaker from the channel check participates. Decode all 16,384 tokens without\ncandidate constraints at testing. Compare greedy and ordinary W10 routes beam .2/0/1 vs stock matched;\nprimary supported fused. Require >=.10 pp macro improvement and zero extra multiword deletions against\nnative shipping, with fewer held word errors on at least two of four training sources and no aggregate\nheld regression. No developer tuning, other cohort testing or independent qualification unless passed.\n",
+    "script": "237e66f186086c5917c82942bd0be32bca0c73c45770e4c74c7ab6d867d08d2e",
+    "loss_impl": "6df79b69ddf43c421b7cc0d2c404134b539dc221dbde5d3997a7878e438023d8",
+    "data": "b50499f706c3ff64aa67ab5c6b086f57ff9d5f4723f0deae1d1ac0048c6b022f",
+    "samples": {
+      "clips": 12167,
+      "regions": 82850,
+      "frames": 1316893,
+      "choices": 994961
+    },
+    "seed": 20261221,
+    "torch": "2.11.0+cu130",
+    "arms": {
+      "provider": {
+        "epochs": [
+          {
+            "step": 2599,
+            "loss": 0.09062525629997253,
+            "list": 0.0869898572564125,
+            "frame": 0.002423574449494481
+          },
+          {
+            "step": 5198,
+            "loss": 0.07776154577732086,
+            "list": 0.07266747206449509,
+            "frame": 0.0033960340078920126
+          },
+          {
+            "step": 7797,
+            "loss": 0.06823854893445969,
+            "list": 0.062315426766872406,
+            "frame": 0.003948772791773081
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 0.015425636433064938,
+            "device": 0.015425598248839378,
+            "cosine": 0.9999999993670401
+          },
+          {
+            "cpu": 0.07758942991495132,
+            "device": 0.07758946716785431,
+            "cosine": 0.9999999999217337,
+            "full_cosine": 0.9999999999996344,
+            "full_delta": 4.470348358154297e-08
+          },
+          {
+            "cpu": 0.04556964337825775,
+            "device": 0.04556963965296745,
+            "cosine": 0.999999999890175
+          }
+        ],
+        "parameters": 393344,
+        "bytes": 1573616,
+        "sha256": "07e67bfda74133b3c3de8295f2a03264298cdc35a195813b2f1cb43348a41125"
+      },
+      "supported": {
+        "epochs": [
+          {
+            "step": 2599,
+            "loss": 0.046750232577323914,
+            "list": 0.04315395653247833,
+            "frame": 0.0023974888026714325
+          },
+          {
+            "step": 5198,
+            "loss": 0.03733918070793152,
+            "list": 0.03295819088816643,
+            "frame": 0.002920615952461958
+          },
+          {
+            "step": 7797,
+            "loss": 0.03252061828970909,
+            "list": 0.02778575010597706,
+            "frame": 0.0031565960962325335
+          }
+        ],
+        "agreement": [
+          {
+            "cpu": 0.013680005446076393,
+            "device": 0.013679960742592812,
+            "cosine": 0.9999999992950683
+          },
+          {
+            "cpu": 0.05083474889397621,
+            "device": 0.05083480104804039,
+            "cosine": 0.9999999997447605,
+            "full_cosine": 0.9999999999996673,
+            "full_delta": 5.21540641784668e-08
+          },
+          {
+            "cpu": 0.025760145857930183,
+            "device": 0.0257602296769619,
+            "cosine": 0.9999999998056427
+          }
+        ],
+        "parameters": 393344,
+        "bytes": 1573616,
+        "sha256": "39d194b7ff624a6b10b527c1d2ec6f7abf2b7deb1774f493d4e562ee3eedd88b"
+      }
+    }
+  },
+  "predictions": {
+    "held": "2f01f08c10c154ad4acb91e583640f6e0f70691f9b680c54f34cea63889e896d",
+    "general": "c5dd82ac51015c9916c270140154d470f43c63874ec9ad9af6055dbe7e60dc7f"
+  },
+  "lattices": "356f6c81b3c247e2a4d9e0b1b9a1dc409e90b40a2a9252c16d3711a1236e122d",
+  "held": {
+    "stock": {
+      "ami-ihm": {
+        "rows": 447,
+        "words": 6828,
+        "greedy": 183,
+        "greedy_complete": 312,
+        "fused": 172,
+        "fused_complete": 315
+      },
+      "ami-sdm": {
+        "rows": 842,
+        "words": 11612,
+        "greedy": 509,
+        "greedy_complete": 514,
+        "fused": 496,
+        "fused_complete": 508
+      },
+      "peoples": {
+        "rows": 838,
+        "words": 34110,
+        "greedy": 3050,
+        "greedy_complete": 60,
+        "fused": 3065,
+        "fused_complete": 57
+      },
+      "voxpopuli": {
+        "rows": 976,
+        "words": 23599,
+        "greedy": 769,
+        "greedy_complete": 574,
+        "fused": 776,
+        "fused_complete": 571
+      },
+      "all": {
+        "rows": 3103,
+        "words": 76149,
+        "greedy": 4511,
+        "greedy_complete": 1460,
+        "fused": 4509,
+        "fused_complete": 1451
+      }
+    },
+    "provider": {
+      "ami-ihm": {
+        "rows": 447,
+        "words": 6828,
+        "greedy": 182,
+        "greedy_complete": 315,
+        "fused": 166,
+        "fused_complete": 321
+      },
+      "ami-sdm": {
+        "rows": 842,
+        "words": 11612,
+        "greedy": 525,
+        "greedy_complete": 509,
+        "fused": 500,
+        "fused_complete": 519
+      },
+      "peoples": {
+        "rows": 838,
+        "words": 34110,
+        "greedy": 2809,
+        "greedy_complete": 71,
+        "fused": 2819,
+        "fused_complete": 72
+      },
+      "voxpopuli": {
+        "rows": 976,
+        "words": 23599,
+        "greedy": 789,
+        "greedy_complete": 573,
+        "fused": 790,
+        "fused_complete": 565
+      },
+      "all": {
+        "rows": 3103,
+        "words": 76149,
+        "greedy": 4305,
+        "greedy_complete": 1468,
+        "fused": 4275,
+        "fused_complete": 1477
+      }
+    },
+    "supported": {
+      "ami-ihm": {
+        "rows": 447,
+        "words": 6828,
+        "greedy": 178,
+        "greedy_complete": 317,
+        "fused": 173,
+        "fused_complete": 316
+      },
+      "ami-sdm": {
+        "rows": 842,
+        "words": 11612,
+        "greedy": 514,
+        "greedy_complete": 510,
+        "fused": 489,
+        "fused_complete": 516
+      },
+      "peoples": {
+        "rows": 838,
+        "words": 34110,
+        "greedy": 2891,
+        "greedy_complete": 66,
+        "fused": 2886,
+        "fused_complete": 67
+      },
+      "voxpopuli": {
+        "rows": 976,
+        "words": 23599,
+        "greedy": 801,
+        "greedy_complete": 564,
+        "fused": 794,
+        "fused_complete": 564
+      },
+      "all": {
+        "rows": 3103,
+        "words": 76149,
+        "greedy": 4384,
+        "greedy_complete": 1457,
+        "fused": 4342,
+        "fused_complete": 1463
+      }
+    }
+  },
+  "general": {
+    "stock": {
+      "greedy": {
+        "macro_points": 5.537278457251071,
+        "change": 0.0,
+        "split": {
+          "ami": 6.8742655699177435,
+          "common-voice": 6.9185737094199045,
+          "earnings22": 8.898055391868002,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.341578327444052,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.9952489155133235,
+          "voxpopuli": 5.973501010554682
+        },
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "new_spans": 0,
+        "changed": 0
+      },
+      "fused": {
+        "macro_points": 5.364266044124863,
+        "change": 0.0,
+        "split": {
+          "ami": 6.81551116333725,
+          "common-voice": 6.333155934007451,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.1335101679929265,
+          "gigaspeech": 10.318021201413428,
+          "jargon-tts": 7.5,
+          "ls-clean": 0.7512744834987926,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.8093369138607724,
+          "voxpopuli": 5.816303615540085
+        },
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "new_spans": 6,
+        "changed": 0
+      }
+    },
+    "provider": {
+      "greedy": {
+        "macro_points": 5.673606089455818,
+        "change": 0.13632763220474786,
+        "split": {
+          "ami": 7.403055229142185,
+          "common-voice": 7.131452900478978,
+          "earnings22": 9.133765468473777,
+          "fleurs": 4.376657824933687,
+          "gigaspeech": 10.412249705535924,
+          "jargon-tts": 9.23076923076923,
+          "ls-clean": 0.8854306412664341,
+          "ls-other": 2.6127527216174182,
+          "spgispeech": 2.9539351373683123,
+          "voxpopuli": 6.15315517628565
+        },
+        "paired95": [
+          0.05,
+          0.23
+        ],
+        "new_spans": 5,
+        "changed": 235
+      },
+      "fused": {
+        "macro_points": 5.420915815037672,
+        "change": 0.05664977091280897,
+        "split": {
+          "ami": 6.991774383078731,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.750736593989393,
+          "fleurs": 4.022988505747127,
+          "gigaspeech": 10.3886925795053,
+          "jargon-tts": 8.076923076923077,
+          "ls-clean": 0.8317681781593775,
+          "ls-other": 2.581648522550544,
+          "spgispeech": 2.829993802933278,
+          "voxpopuli": 5.951044239838311
+        },
+        "paired95": [
+          -0.02,
+          0.13
+        ],
+        "new_spans": 9,
+        "changed": 167
+      }
+    },
+    "supported": {
+      "greedy": {
+        "macro_points": 5.624168119860631,
+        "change": 0.08688966260955949,
+        "split": {
+          "ami": 7.226792009400705,
+          "common-voice": 7.07823310271421,
+          "earnings22": 9.015910430170889,
+          "fleurs": 4.420866489832007,
+          "gigaspeech": 10.3886925795053,
+          "jargon-tts": 8.461538461538462,
+          "ls-clean": 0.9659243359270191,
+          "ls-other": 2.5505443234836704,
+          "spgispeech": 2.974592026440818,
+          "voxpopuli": 5.995957781271053
+        },
+        "paired95": [
+          0.01,
+          0.18
+        ],
+        "new_spans": 4,
+        "changed": 195
+      },
+      "fused": {
+        "macro_points": 5.370684072558616,
+        "change": 0.006418028433752798,
+        "split": {
+          "ami": 6.698002350176263,
+          "common-voice": 6.439595529536987,
+          "earnings22": 8.721272834413671,
+          "fleurs": 4.067197170645446,
+          "gigaspeech": 10.294464075382804,
+          "jargon-tts": 7.3076923076923075,
+          "ls-clean": 0.8049369466058492,
+          "ls-other": 2.488335925349922,
+          "spgispeech": 2.8713075810782898,
+          "voxpopuli": 5.951044239838311
+        },
+        "paired95": [
+          -0.07,
+          0.08
+        ],
+        "new_spans": 6,
+        "changed": 153
+      }
+    }
+  },
+  "decisions": {
+    "provider-greedy": {
+      "better_sources": [
+        "ami-ihm",
+        "peoples"
+      ],
+      "passed": false
+    },
+    "provider-fused": {
+      "better_sources": [
+        "ami-ihm",
+        "peoples"
+      ],
+      "passed": false
+    },
+    "supported-greedy": {
+      "better_sources": [
+        "ami-ihm",
+        "peoples"
+      ],
+      "passed": false
+    },
+    "supported-fused": {
+      "better_sources": [
+        "ami-sdm",
+        "peoples"
+      ],
+      "passed": false
+    }
+  },
+  "scope": "Matched raw stock and two listwise updates on the same natural recording group split. Neither saw the six matched-microphone check meetings or their speakers. Held expansion is a diagnostic preselected by baseline disagreement and is not the independent general sample. Full softmax for frame KL, predictions from the unpruned model, and CPU gradient comparisons at start. The general evaluation and held group outputs both include empty readings.",
+  "decision": "Reject: each fit improved the aggregate provider comparison, but most of the gain came from People’s Speech and the improvement did not transfer to the nine natural corpora. All four settings still introduced deletion spans. No additional seeds or blind evaluation."
+}
