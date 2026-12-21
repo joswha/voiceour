@@ -1,0 +1,965 @@
+{
+  "scope": "Offline comparison using existing software documentation and the internal FOSDEM 2025 machine readings. The static pairs use no talk hints, catalogue access, workspace, user input, benchmark words as positive training examples or vocabulary edits. No new files from external sources. No claim about verified words, first use, qualification, native performance or unseen participants. Paths in the input inventory are relative to the project root. Retain the source licences and original attributions.",
+  "plan": {
+    "method": "W11 separate phrase-order experiment. Can lexical adjacency, not a document topic, prevent false\ntechnical words? Freeze the original W2 documents and the earlier 16463 nonordinary alphabetic forms\nin at least three documents. No W1 catalogue, captions, evaluation prompts, speaker, project or topic\nsignal builds the inventory. No new documents. Use prior.py's source licences, exclusions, digest dedup\nand prose parsers. Keep the 84 original source and attribution files in the prior tree. No redistribution.\nPer document tally ordered neighbors once each. Require two different lowercased ASCII alphabetic words of\n3..40 letters, separated only by whitespace, at least one a qualifying form; punctuation and digits are\nhard boundaries. Only use parsed lines 20..5000 characters; exclude the previous protected runs and opaque\nvalue matches on the full line before any evidence counts. Keep phrases in >=3 different documents. The\nforward rule earns 1.5 nats per matching completed adjacent pair, including at the end of the utterance.\nA phrase can include two technical words or share a word with the next phrase. A word alone earns nothing.\nControls use the same pairs backwards, unordered or only in the forward direction with evidence from at\nleast two publishers, plus the old single-form bonus and plain routes. No activation for a partial word.\n\nOffline CPU, no generation, spelling correction, training or eval text in recognition. Use all 1563 original\nFOSDEM development stock lattices, width 16, floor -12, .2/0/1 routes, unchanged CTC collapse and unmodified\nscores elsewhere. Both original branches must reproduce every archived reading. Verify each new scorer\nagainst Python on every changed output and every 41st input. Independently audit the incremental score\nof every selected path. Keep outputs before measurements. Only after freezing, compare to Qwen, and to\nCohere/Parakeet on the 800 complete normalized agreement clips, nine-talk cluster bootstrap as in the\noriginal transcript comparison. A technical target is the same W1 nonordinary item, not the W2 list.\nBoth proxy references must show >=5% fewer misses vs original with no overall increase in unsupported\ncatalogue words or normalized word edits. Forward must beat the reverse control in misses to support a\ndirectional interpretation. Only the fixed forward rule can advance; then require general safety and\nindependent lecture coverage. No candidate, human WER or confirmation claim on these machine readings.\n",
+    "script": "65e17d84a277241f09a19e016d84b050c78c8cfaab1a9b808e80ad80e46eed44",
+    "inputs": {
+      "benchmarks/data/agentbench/w2/prior/provenance.json": "5c3e35e5a96d319fb896e1d7d63aa90d59244e5812ca1a314dda49e34e475498",
+      "benchmarks/data/agentbench/w2/prior/forms.jsonl": "110201fdc6494a7c06fc3e92245660302ca66207a65f932d7dcf5d05c862659b",
+      "Sources/VoiceCore/Resources/ordinary-words.txt": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+      ".build/agentbench/w11/junctures/input.json": "35396a00ea943e0fffff036a8af86aff39356b8611deb868f925ea0c7aed9528",
+      ".build/agentbench/w11/bitrows/routes.npz": "11c0d6ba28679a30d6f79b82d84da9669fbccdb82a73a8543185d272c50e3577",
+      ".build/agentbench/w11/tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+      ".build/agentbench/w11/fast/prefix.so": "db2b7868b1e95fe78f42e26b7acecd70f4ccd9562f2bfd142e2d9f9a867312b5",
+      "benchmarks/data/agentbench/ibm/granite-speech-5.0-470m-turboctc/1dd23f46f6d4e6eae2531982ba2e33220086dd97/tokenizer.json": "a1c3ca763ce0690faf0df3456365358547acfdf766122c9e4a69be8e8708042e",
+      "bench/agentbench/prior.py": "0d925eba3f826dd248b4ecf1d1bd06bf8d231582716bcc874ad66419e9780fe1",
+      "bench/agentbench/compact_lm.py": "289368364797c9a0da5618f6f3589d24a42f32a714a0d70421e6fed37dd584e4",
+      "bench/agentbench/fast_beam.py": "5c9cba6cf0a927d86b6cd3037091d5e50e0418524586ae63fd489574f5e4630c",
+      "bench/agentbench/spelling.py": "465187fbf8a7b0d55868d59a2c0b80f9fd152166bb3bf9123cdc6bf011629db9",
+      "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5"
+    },
+    "guards": {
+      "expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+      "tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9"
+    },
+    "arms": [
+      "stock",
+      "single",
+      "forward",
+      "reverse",
+      "unordered",
+      "publishers"
+    ],
+    "terms": 16463,
+    "minimum_documents": 3,
+    "bonus_nats": 1.5,
+    "provenance": {
+      "sources": 84,
+      "publishers": 58,
+      "documents": 27009,
+      "bytes": 199397380,
+      "download_bytes": 425408098
+    },
+    "licence_locations": [
+      "benchmarks/data/agentbench/w2/prior/provenance.json",
+      "benchmarks/data/agentbench/w2/prior/licences"
+    ],
+    "candidate_control": "a5de5eae8490ecc6b8b60f2b2112ed2e562d85c9c5c2bde8ff6e2e98387ab339",
+    "lattices": "e117655a8d2a394c4a05413f45ceb36e3e56871d4ef91c0afe2a4413d7c5099f"
+  },
+  "evidence": {
+    "plan": "17c7da1905926a8e0065a1d26f3f2edace9757cc865db4fda7399ad2a51a6f7a",
+    "pairs": "29d70b52ecfb1b127a5719b415a0ec3cb5d62dbf0ed92af336d24dc6545d6b2e",
+    "counts": {
+      "documents": 27009,
+      "bytes": 199397380,
+      "lines": 841031,
+      "oracle_lines": 34983,
+      "potential": 619034,
+      "used": 598299,
+      "guard_value": 20512,
+      "guard_run": 223
+    },
+    "distinct_before_cut": 684094,
+    "retained": 136552,
+    "two_publishers": 114304,
+    "both_orders": 21898,
+    "terms_covered": 7111,
+    "bytes": 2642158,
+    "retained_docs": 1584935,
+    "original_counts": 27009
+  },
+  "search": {
+    "method": "CPU search on saved technical stock lattices. No source-specific terms, speaker identity or reference\nin the scorer. Every occurrence uses only its two words upon closure. Real punctuation resets context;\na muted token never changes the history. Check each scalar score against independent full text counting.\n",
+    "script": "1d2205be8d2a36b706bf6fa03fa1be409907e61e07901aa3d44f5a626569ef9f",
+    "evidence": "8ee0388d29e98dec61e3149a31cba74184537d9a8c730a0470874cdac09d576c",
+    "output": "d80d3dd9831d40e86adeba058c01547cb2dea867ee0d95ee4240ae646dcb8760",
+    "counts": {
+      "rows": 1563,
+      "ticks": 131868,
+      "searches": 9378,
+      "python": 647,
+      "stock_changed": 0,
+      "single_changed": 98,
+      "forward_matches": 1769,
+      "forward_active": 901,
+      "full_checks": 6252,
+      "forward_changed": 87,
+      "reverse_matches": 763,
+      "reverse_active": 518,
+      "reverse_changed": 61,
+      "unordered_matches": 1834,
+      "unordered_active": 918,
+      "unordered_changed": 94,
+      "publishers_matches": 1715,
+      "publishers_active": 888,
+      "publishers_changed": 84,
+      "prior_verified": 3126
+    },
+    "scores_max_error": 3.552713678800501e-15,
+    "lattices": "e117655a8d2a394c4a05413f45ceb36e3e56871d4ef91c0afe2a4413d7c5099f",
+    "token_hash": "86dae0364f3eb0c425ca075fe73588a5c7ed74ed0038f4adca9d651f2b988b97",
+    "fixtures": 59049,
+    "workers": 5
+  },
+  "report": {
+    "method": "Score only after all recognition decisions are fixed. Independent term occurrence recount using\ntoken multiplicity; verify the original machine comparison, total edits and paired talk resampling.\nAn optimistic bound grants the best term count independently per clip across the actual phrase outputs,\nignoring unsupported terms and word errors. It cannot change any score or authorize training.\n",
+    "script": "8d30d250839aa0160a396dc74ba5738e0acb439322370b283d0f1cc8851e5aff",
+    "pins": {
+      "report": "5982f9ba90f03eaf7e3e9a568185a76cd3e16043fd52413e7c1483598f94b4ae",
+      "measurement": "786a9fccb1103eb46248391a121897b5175db418c43f551817b727544d786b05",
+      "terms": "21fb8fc761d3c9ece3d96681eba8e24c9ec138ec5183390a36010c70cc50df92",
+      "reader": "bfe93c43d1da0008fe9fd246417fa0e1f3c781850958528e2c6813e2998b0575",
+      "parent": "35396a00ea943e0fffff036a8af86aff39356b8611deb868f925ea0c7aed9528",
+      "alignment": "a0c9f89ad1717502b2e9b2ba131537aa4287e7eafad7ca04bc298898e33e163e"
+    },
+    "search": "f4149cebc3427b39210fb398b5303b11b6b202619e4553bde08ea9b23572373c",
+    "catalogue": "3456464c469680a39651d5187de9b1c73e94e06d99d45ec8eff3808199ac6b25",
+    "eligibility": "865b7afc7b4ff95e13d39c386cd02420697a509e585e594b2248ca1cff80fa6e",
+    "scores": {
+      "qwen": {
+        "stock": {
+          "total": {
+            "clips": 1563,
+            "words": 28055,
+            "terms": 886,
+            "misses": 90,
+            "unsupported": 60,
+            "edits": 1882,
+            "insertions": 289,
+            "deletions": 883,
+            "substitutions": 710,
+            "complete": 663,
+            "lost": 0,
+            "new_correct": 0,
+            "new_complete": 0,
+            "lost_complete": 0
+          },
+          "changed": 0,
+          "paired": {
+            "edits": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "misses": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "deletions": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "complete": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "single": {
+          "total": {
+            "clips": 1563,
+            "words": 28055,
+            "terms": 886,
+            "misses": 82,
+            "unsupported": 82,
+            "edits": 1878,
+            "insertions": 292,
+            "deletions": 865,
+            "substitutions": 721,
+            "complete": 664,
+            "lost": 2,
+            "new_correct": 10,
+            "new_complete": 12,
+            "lost_complete": 11
+          },
+          "changed": 96,
+          "paired": {
+            "edits": {
+              "delta": -4,
+              "improved": 5,
+              "worse": 3,
+              "ci95": [
+                -26.0,
+                23.0
+              ]
+            },
+            "misses": {
+              "delta": -8,
+              "improved": 5,
+              "worse": 1,
+              "ci95": [
+                -15.0,
+                -1.0
+              ]
+            },
+            "unsupported": {
+              "delta": 22,
+              "improved": 0,
+              "worse": 7,
+              "ci95": [
+                11.0,
+                34.0
+              ]
+            },
+            "deletions": {
+              "delta": -18,
+              "improved": 7,
+              "worse": 1,
+              "ci95": [
+                -34.0,
+                -5.0
+              ]
+            },
+            "complete": {
+              "delta": 1,
+              "improved": 4,
+              "worse": 3,
+              "ci95": [
+                -6.0,
+                8.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "forward": {
+          "total": {
+            "clips": 1563,
+            "words": 28055,
+            "terms": 886,
+            "misses": 87,
+            "unsupported": 67,
+            "edits": 1873,
+            "insertions": 293,
+            "deletions": 870,
+            "substitutions": 710,
+            "complete": 665,
+            "lost": 0,
+            "new_correct": 3,
+            "new_complete": 6,
+            "lost_complete": 4
+          },
+          "changed": 47,
+          "paired": {
+            "edits": {
+              "delta": -9,
+              "improved": 3,
+              "worse": 2,
+              "ci95": [
+                -27.0,
+                8.0
+              ]
+            },
+            "misses": {
+              "delta": -3,
+              "improved": 3,
+              "worse": 0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 7,
+              "improved": 0,
+              "worse": 3,
+              "ci95": [
+                0.0,
+                16.0
+              ]
+            },
+            "deletions": {
+              "delta": -13,
+              "improved": 6,
+              "worse": 0,
+              "ci95": [
+                -22.0,
+                -5.0
+              ]
+            },
+            "complete": {
+              "delta": 2,
+              "improved": 2,
+              "worse": 1,
+              "ci95": [
+                -2.0,
+                7.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "reverse": {
+          "total": {
+            "clips": 1563,
+            "words": 28055,
+            "terms": 886,
+            "misses": 88,
+            "unsupported": 63,
+            "edits": 1880,
+            "insertions": 291,
+            "deletions": 879,
+            "substitutions": 710,
+            "complete": 663,
+            "lost": 0,
+            "new_correct": 2,
+            "new_complete": 3,
+            "lost_complete": 3
+          },
+          "changed": 27,
+          "paired": {
+            "edits": {
+              "delta": -2,
+              "improved": 3,
+              "worse": 3,
+              "ci95": [
+                -12.0,
+                8.0
+              ]
+            },
+            "misses": {
+              "delta": -2,
+              "improved": 2,
+              "worse": 0,
+              "ci95": [
+                -5.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 3,
+              "improved": 0,
+              "worse": 2,
+              "ci95": [
+                0.0,
+                7.0
+              ]
+            },
+            "deletions": {
+              "delta": -4,
+              "improved": 4,
+              "worse": 1,
+              "ci95": [
+                -9.0,
+                1.0
+              ]
+            },
+            "complete": {
+              "delta": 0,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -4.0,
+                5.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "unordered": {
+          "total": {
+            "clips": 1563,
+            "words": 28055,
+            "terms": 886,
+            "misses": 86,
+            "unsupported": 66,
+            "edits": 1868,
+            "insertions": 293,
+            "deletions": 869,
+            "substitutions": 706,
+            "complete": 666,
+            "lost": 0,
+            "new_correct": 4,
+            "new_complete": 7,
+            "lost_complete": 4
+          },
+          "changed": 52,
+          "paired": {
+            "edits": {
+              "delta": -14,
+              "improved": 5,
+              "worse": 2,
+              "ci95": [
+                -30.0,
+                0.0
+              ]
+            },
+            "misses": {
+              "delta": -4,
+              "improved": 4,
+              "worse": 0,
+              "ci95": [
+                -7.0,
+                -1.0
+              ]
+            },
+            "unsupported": {
+              "delta": 6,
+              "improved": 0,
+              "worse": 3,
+              "ci95": [
+                0.0,
+                13.0
+              ]
+            },
+            "deletions": {
+              "delta": -14,
+              "improved": 7,
+              "worse": 1,
+              "ci95": [
+                -23.0,
+                -5.0
+              ]
+            },
+            "complete": {
+              "delta": 3,
+              "improved": 3,
+              "worse": 1,
+              "ci95": [
+                -1.0,
+                8.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "publishers": {
+          "total": {
+            "clips": 1563,
+            "words": 28055,
+            "terms": 886,
+            "misses": 87,
+            "unsupported": 67,
+            "edits": 1875,
+            "insertions": 293,
+            "deletions": 871,
+            "substitutions": 711,
+            "complete": 664,
+            "lost": 0,
+            "new_correct": 3,
+            "new_complete": 5,
+            "lost_complete": 4
+          },
+          "changed": 44,
+          "paired": {
+            "edits": {
+              "delta": -7,
+              "improved": 3,
+              "worse": 2,
+              "ci95": [
+                -24.0,
+                9.0
+              ]
+            },
+            "misses": {
+              "delta": -3,
+              "improved": 3,
+              "worse": 0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 7,
+              "improved": 0,
+              "worse": 3,
+              "ci95": [
+                0.0,
+                16.0
+              ]
+            },
+            "deletions": {
+              "delta": -12,
+              "improved": 6,
+              "worse": 0,
+              "ci95": [
+                -20.0,
+                -5.0
+              ]
+            },
+            "complete": {
+              "delta": 1,
+              "improved": 2,
+              "worse": 1,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        }
+      },
+      "agreement": {
+        "stock": {
+          "total": {
+            "clips": 800,
+            "words": 14016,
+            "terms": 432,
+            "misses": 19,
+            "unsupported": 13,
+            "edits": 452,
+            "insertions": 45,
+            "deletions": 303,
+            "substitutions": 104,
+            "complete": 536,
+            "lost": 0,
+            "new_correct": 0,
+            "new_complete": 0,
+            "lost_complete": 0
+          },
+          "changed": 0,
+          "paired": {
+            "edits": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "misses": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "deletions": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "complete": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "single": {
+          "total": {
+            "clips": 800,
+            "words": 14016,
+            "terms": 432,
+            "misses": 18,
+            "unsupported": 16,
+            "edits": 444,
+            "insertions": 47,
+            "deletions": 295,
+            "substitutions": 102,
+            "complete": 541,
+            "lost": 2,
+            "new_correct": 3,
+            "new_complete": 9,
+            "lost_complete": 4
+          },
+          "changed": 25,
+          "paired": {
+            "edits": {
+              "delta": -8,
+              "improved": 4,
+              "worse": 2,
+              "ci95": [
+                -21.0,
+                5.0
+              ]
+            },
+            "misses": {
+              "delta": -1,
+              "improved": 3,
+              "worse": 1,
+              "ci95": [
+                -6.0,
+                5.0
+              ]
+            },
+            "unsupported": {
+              "delta": 3,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -2.0,
+                10.0
+              ]
+            },
+            "deletions": {
+              "delta": -8,
+              "improved": 6,
+              "worse": 0,
+              "ci95": [
+                -12.0,
+                -4.0
+              ]
+            },
+            "complete": {
+              "delta": 5,
+              "improved": 4,
+              "worse": 2,
+              "ci95": [
+                -2.0,
+                12.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "forward": {
+          "total": {
+            "clips": 800,
+            "words": 14016,
+            "terms": 432,
+            "misses": 18,
+            "unsupported": 14,
+            "edits": 449,
+            "insertions": 49,
+            "deletions": 299,
+            "substitutions": 101,
+            "complete": 535,
+            "lost": 0,
+            "new_correct": 1,
+            "new_complete": 3,
+            "lost_complete": 4
+          },
+          "changed": 15,
+          "paired": {
+            "edits": {
+              "delta": -3,
+              "improved": 3,
+              "worse": 3,
+              "ci95": [
+                -13.0,
+                4.0
+              ]
+            },
+            "misses": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 0,
+              "ci95": [
+                -3.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 1,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            },
+            "deletions": {
+              "delta": -4,
+              "improved": 3,
+              "worse": 0,
+              "ci95": [
+                -8.0,
+                0.0
+              ]
+            },
+            "complete": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -7.0,
+                5.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "reverse": {
+          "total": {
+            "clips": 800,
+            "words": 14016,
+            "terms": 432,
+            "misses": 18,
+            "unsupported": 13,
+            "edits": 450,
+            "insertions": 48,
+            "deletions": 301,
+            "substitutions": 101,
+            "complete": 535,
+            "lost": 0,
+            "new_correct": 1,
+            "new_complete": 2,
+            "lost_complete": 3
+          },
+          "changed": 8,
+          "paired": {
+            "edits": {
+              "delta": -2,
+              "improved": 3,
+              "worse": 1,
+              "ci95": [
+                -8.0,
+                4.0
+              ]
+            },
+            "misses": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 0,
+              "ci95": [
+                -3.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 0,
+              "improved": 0,
+              "worse": 0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "deletions": {
+              "delta": -2,
+              "improved": 2,
+              "worse": 0,
+              "ci95": [
+                -5.0,
+                0.0
+              ]
+            },
+            "complete": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 1,
+              "ci95": [
+                -6.0,
+                3.0
+              ]
+            }
+          },
+          "proxy_gate": true
+        },
+        "unordered": {
+          "total": {
+            "clips": 800,
+            "words": 14016,
+            "terms": 432,
+            "misses": 18,
+            "unsupported": 14,
+            "edits": 447,
+            "insertions": 49,
+            "deletions": 298,
+            "substitutions": 100,
+            "complete": 536,
+            "lost": 0,
+            "new_correct": 1,
+            "new_complete": 4,
+            "lost_complete": 4
+          },
+          "changed": 17,
+          "paired": {
+            "edits": {
+              "delta": -5,
+              "improved": 3,
+              "worse": 1,
+              "ci95": [
+                -14.0,
+                1.0
+              ]
+            },
+            "misses": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 0,
+              "ci95": [
+                -3.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 1,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            },
+            "deletions": {
+              "delta": -5,
+              "improved": 4,
+              "worse": 0,
+              "ci95": [
+                -9.0,
+                -1.0
+              ]
+            },
+            "complete": {
+              "delta": 0,
+              "improved": 2,
+              "worse": 2,
+              "ci95": [
+                -6.0,
+                6.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        },
+        "publishers": {
+          "total": {
+            "clips": 800,
+            "words": 14016,
+            "terms": 432,
+            "misses": 18,
+            "unsupported": 14,
+            "edits": 449,
+            "insertions": 49,
+            "deletions": 299,
+            "substitutions": 101,
+            "complete": 535,
+            "lost": 0,
+            "new_correct": 1,
+            "new_complete": 3,
+            "lost_complete": 4
+          },
+          "changed": 15,
+          "paired": {
+            "edits": {
+              "delta": -3,
+              "improved": 3,
+              "worse": 3,
+              "ci95": [
+                -13.0,
+                4.0
+              ]
+            },
+            "misses": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 0,
+              "ci95": [
+                -3.0,
+                0.0
+              ]
+            },
+            "unsupported": {
+              "delta": 1,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            },
+            "deletions": {
+              "delta": -4,
+              "improved": 3,
+              "worse": 0,
+              "ci95": [
+                -8.0,
+                0.0
+              ]
+            },
+            "complete": {
+              "delta": -1,
+              "improved": 1,
+              "worse": 2,
+              "ci95": [
+                -7.0,
+                5.0
+              ]
+            }
+          },
+          "proxy_gate": false
+        }
+      }
+    },
+    "opportunity": {
+      "qwen": {
+        "best_with_answers": 85,
+        "possible_reductions": 5,
+        "recordings_improvable": 5,
+        "changed_any_pair_rule": 56,
+        "improved_forward": 3,
+        "forward_differs_reverse": 40
+      },
+      "agreement": {
+        "best_with_answers": 17,
+        "possible_reductions": 2,
+        "recordings_improvable": 2,
+        "changed_any_pair_rule": 17,
+        "improved_forward": 1,
+        "forward_differs_reverse": 13
+      }
+    },
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 20261221,
+      "talks": 9,
+      "comparisons": 60
+    },
+    "checks": {
+      "qwen": false,
+      "agreement": false
+    },
+    "beats_reverse": {
+      "qwen": true,
+      "agreement": false
+    },
+    "advance": false
+  },
+  "report_sha256": "4e88939a8a027c939dd2d403dcf3cd8a9ec4d35bf97184ecfc9fa668cf84e3cb",
+  "decision": "Reject the ordered phrase rule. On all nine talks it reduced missing terms by three but added seven unsupported occurrences versus Qwen. On the agreement subset it saved one miss and added one unsupported term. Reversal recovered the same total there. With the answers, the complete outputs of all four phrase rules offered at most five fewer misses versus Qwen. No application, general or independent transfer test follows this result."
+}

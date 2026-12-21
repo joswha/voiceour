@@ -6395,3 +6395,24 @@ threshold and cannot start another general draw.
 Three WAV files contained 4,096 bytes outside the audio samples,
 not 44. The first run stopped before recognition. Reading the
 frame count from each file preserved all 173 comparisons.
+
+## AgentBench W11: word order in software documentation — 2026-12-21
+
+**Fewer terms were missing, but more unsupported terms appeared.**
+The [phrase test](../benchmarks/results/20261221-agentbench-w11-phrase-order.json)
+used 136,552 ordered word pairs from 27,009 software documents.
+Each pair appeared in at least three documents. Only a complete
+pair received credit during recognition.
+
+| Credit on nine talks | Misses vs Qwen / 886 | Unsupported vs Qwen | Misses on agreement subset / 432 | Unsupported on subset |
+|---|---:|---:|---:|---:|
+| None | 90 | 60 | 19 | 13 |
+| Individual terms | 82 | 82 | 18 | 16 |
+| Pairs in documented order | 87 | 67 | 18 | 14 |
+| Pairs in reverse order | 88 | 63 | 18 | 13 |
+| Pairs in either order | 86 | 66 | 18 | 14 |
+
+The agreement subset contains 800 clips where Cohere and
+Parakeet agreed on all normalized words. Both comparisons use
+machine readings, not verified transcripts. Neither supported
+further testing of the documented order.
