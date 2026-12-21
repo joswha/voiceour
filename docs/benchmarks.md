@@ -6736,3 +6736,26 @@ method on both comparisons. With the first 268 pairs, that method
 also missed two more Qwen terms than stock. These comparisons
 measure agreement with other recognizers, not accuracy against
 verified human transcripts.
+
+## AgentBench W11: including minority readings — 2026-12-21
+
+**The eight-recognizer comparison reached 5.0019%, not below
+5%.** The [expanded search](../benchmarks/results/20261221-agentbench-w11-minority-readings.json)
+kept the previous checks for a word that any recognizer might
+have missed. It also considered alternatives that lost the vote.
+Combining two changes required at least one unchanged word between
+them. The search examined 76,616 of 90,451 possible combinations
+of multiple changes. One recording reached the search limit.
+
+| Available readings | Natural word edits | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|
+| Native | 1,718 | 5.5538% | 0 |
+| Native and parts of the vote | 1,579 | 5.0501% | 0 |
+| Also consider complete protected readings | 1,574 | 5.0316% | 0 |
+| Also combine changes across readings | 1,565 | 5.0019% | 0 |
+
+All three cluster selections chose the expanded search. It kept
+every protected number and negation marker. The paired 95% interval
+for the change against the earlier vote was −0.13 to +0.04
+percentage points. The result missed the 4.90% requirement for
+training a smaller recognizer. No independent sample was drawn.
