@@ -1,0 +1,1148 @@
+{
+  "scope": "Two separate training-data feasibility calculations, not recognition tests. No new audio, exposure change or training. The first uses provider labels from existing real speech and no predictions, not the technical cohorts. The second uses only AMI training pairs and archived stock controls, excluding check meetings. A script difference and a recording error are not interchangeable. The speaker and recording safeguards are separate in each study.",
+  "optional_word": {
+    "supply": {
+      "audio_accessed": false,
+      "impossible_even_with_reselection": [
+        "carriers",
+        "pairs"
+      ],
+      "inventory": {
+        "by_corpus": {
+          "ami-ihm": 659,
+          "ami-sdm": 101,
+          "fleurs": 578,
+          "ls-clean": 1146,
+          "ls-other": 1459,
+          "peoples": 1035,
+          "slr70": 2073,
+          "slr83": 7882,
+          "vctk": 19329,
+          "voxpopuli": 1452
+        },
+        "distinct_complete_labels": 17790,
+        "flow": {
+          "digits": 778,
+          "input_rows": 70147,
+          "kept": 35714,
+          "long_join_or_cut": 600,
+          "original_roles_edacc": 7574,
+          "original_roles_nchlt": 7318,
+          "original_roles_speechocean762": 2183,
+          "other_mic_meeting": 409,
+          "permitted_roles": 39176,
+          "prior_ranker_groups_or_recordings": 4126,
+          "prior_reader_groups": 8761,
+          "protected": 1693,
+          "too_short": 20,
+          "unsupported_format": 942,
+          "w7_run": 29
+        }
+      },
+      "minimum": {
+        "carriers": 128,
+        "families": 2,
+        "groups": 32,
+        "pairs": 256
+      },
+      "passes_all": false,
+      "plan_sha256": "d2f792fd55072acdaf22022c8a37b9fb64b5a4d581c9728d27e7fff691a9ff4f",
+      "selected_passes": {
+        "carriers": false,
+        "families": true,
+        "groups": true,
+        "pairs": false
+      },
+      "stages": {
+        "eligible": {
+          "both_named": 1685,
+          "both_recording_keys": 0,
+          "by_corpus": {
+            "slr70": 13,
+            "slr83": 812,
+            "vctk": 860
+          },
+          "carriers": 69,
+          "clips": 575,
+          "families": 3,
+          "groups": 163,
+          "label_pair_types_by_corpus": 69,
+          "pairs": 1685,
+          "signals": {
+            "negative": {
+              "anywhere": 232,
+              "extra": 2
+            },
+            "number_word": {
+              "anywhere": 127,
+              "extra": 0
+            },
+            "rare_technical_shape": {
+              "anywhere": 0,
+              "extra": 0
+            },
+            "repeated": {
+              "anywhere": 1520,
+              "extra": 1248
+            }
+          }
+        },
+        "selected": {
+          "both_named": 92,
+          "both_recording_keys": 0,
+          "by_corpus": {
+            "slr70": 6,
+            "slr83": 31,
+            "vctk": 55
+          },
+          "carriers": 69,
+          "clips": 184,
+          "families": 3,
+          "groups": 100,
+          "label_pair_types_by_corpus": 69,
+          "pairs": 92,
+          "signals": {
+            "negative": {
+              "anywhere": 15,
+              "extra": 1
+            },
+            "number_word": {
+              "anywhere": 6,
+              "extra": 0
+            },
+            "rare_technical_shape": {
+              "anywhere": 0,
+              "extra": 0
+            },
+            "repeated": {
+              "anywhere": 47,
+              "extra": 34
+            }
+          }
+        },
+        "structural": {
+          "both_named": 1688,
+          "both_recording_keys": 3,
+          "by_corpus": {
+            "ami-ihm": 3,
+            "slr70": 13,
+            "slr83": 812,
+            "vctk": 860
+          },
+          "carriers": 72,
+          "clips": 579,
+          "families": 4,
+          "groups": 166,
+          "label_pair_types_by_corpus": 72,
+          "pairs": 1688,
+          "signals": {
+            "negative": {
+              "anywhere": 232,
+              "extra": 2
+            },
+            "number_word": {
+              "anywhere": 127,
+              "extra": 0
+            },
+            "rare_technical_shape": {
+              "anywhere": 0,
+              "extra": 0
+            },
+            "repeated": {
+              "anywhere": 1523,
+              "extra": 1251
+            }
+          }
+        },
+        "unambiguous": {
+          "both_named": 1685,
+          "both_recording_keys": 0,
+          "by_corpus": {
+            "slr70": 13,
+            "slr83": 812,
+            "vctk": 860
+          },
+          "carriers": 69,
+          "clips": 575,
+          "families": 3,
+          "groups": 163,
+          "label_pair_types_by_corpus": 69,
+          "pairs": 1685,
+          "signals": {
+            "negative": {
+              "anywhere": 232,
+              "extra": 2
+            },
+            "number_word": {
+              "anywhere": 127,
+              "extra": 0
+            },
+            "rare_technical_shape": {
+              "anywhere": 0,
+              "extra": 0
+            },
+            "repeated": {
+              "anywhere": 1520,
+              "extra": 1248
+            }
+          }
+        }
+      },
+      "upper_bounds": {
+        "eligible": {
+          "carriers": 69,
+          "endpoint_parity": 93,
+          "families": 3,
+          "groups": 163,
+          "vertex_cover": 92
+        },
+        "structural": {
+          "carriers": 72,
+          "endpoint_parity": 95,
+          "families": 4,
+          "groups": 166,
+          "vertex_cover": 94
+        }
+      }
+    },
+    "plan": {
+      "dependencies_sha256": {
+        ".build/agentbench/cross-heads/rank.py": "c8de0cc670bb38ed011726edc06327a24b276fcffa57d015b95537e1f788a3f5",
+        ".build/agentbench/w11/expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+        ".build/agentbench/w11/tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+        ".build/agentbench/w11/tools/read_aloud.py": "0d78e1584d268ac5f93d62884acf5136590aa1ac4a0e1ff8f52d1381db42269a",
+        ".build/agentbench/w11/tools/spoken_context.py": "297b742ab9beddc0ed1c5a6f9060692427180ac76e38489127c8d94934f295b1",
+        "bench/agentbench/pool.py": "c0980b2e4fd0dd57c919de4f6a2e7ee1a2297b124dac013ea69dba27857796da",
+        "bench/agentbench/qualification.py": "718836951ac5314dd710654d81ca54dbcffc09c72f16342e12b3a353a97b2cbc",
+        "bench/agentbench/qualification_sources.json": "78bbcd225884add68dec5d200488533d2dcd5d08b8ac25cf682c014b8dffd24c"
+      },
+      "frozen_utc": "2026-12-21T15:25:40.823195+00:00",
+      "inputs_sha256": {
+        "accents": "429107b4150130bb36059a825152709a08c2d32aedd36d87156131786f2af43d",
+        "pool": "f12fc32b3fcfb5a71be6203f1327b4cdf1948980afbba852de762a5f81983562"
+      },
+      "method": "W11 optional-word supply, provider text only. Freeze before enumerating matches.\nNo waveform, ASR, synthesis, training, supplementation, held inputs or historical outcomes.\nOnly the two original W5 pool manifests. Parse selected binary columns with qualification.manifest_rows;\nproject roles first and never decode a rejected role's reference. Pinned builders establish rights and\noriginal screen separation; no new check access. Retain the source notices. Restrict to real train\nutterances: original general training partitions, OpenSLR 70 and 83 (CC BY-SA 4.0) and VCTK first\nmicrophone (CC BY 4.0). Reject EdAcc (dev/test), NCHLT and speechocean762 (mixed original roles),\nall long cuts/joins, duplicate WAV digests and every non-training row. Use the existing training studies'\nnegative group rules: withhold the full ranker hash fifth of general speakers or unnamed recording groups\n(even beyond the historical odd-row replay subset) and their entire recordings; withhold the paired-reader\nhash quarter of accent speakers even if no earlier pair was formed. No access to those studies' data.\nFor AMI use one microphone per meeting, preferring IHM; no mix. No source pseudolabels or corrections.\nBefore counting matches, reject whole labels with spoken_context's original W7 filtered word-run or\nopaque value overlap, in that order. Keep whitespace-delimited ASCII letter words with internal straight\nor curly apostrophes; fold English case, map curly apostrophes to straight, remove only surrounding\nprose punctuation and punctuation-only tokens. Reject the entire label on digits, markup, non-English\nletters, other symbols or ambiguous internal punctuation. Keep number words literally. Never align a\nfragment, normalize numbers, merge tokens or tolerate substitutions. Need at least two words for a carrier.\nStructural = same manifest corpus, full longer label one word longer, at least one interior deletion\nexactly reproduces the complete shorter label. Count each clip pair once, even if several positions work.\nUnique = exactly one possible deletion over ALL positions including endpoints. Eligible = unique plus\ndifferent known speakers and different recording keys wherever present. Single-reader accent sources\nwithout session keys require two named speakers and distinct waveforms. Unknown speakers require two\nreal distinct recording groups. FLEURS has sentence keys, not independent source groups: structural only.\nCount globally distinct shorter sequences, not insertion sites; collapse LibriSpeech splits and AMI mics\nfor corpus diversity. Source group = provider speaker if named, else recording, never a clip; not verified\nidentity. Summarize nonexclusive extra-word and anywhere-in-longer signals: English negative markers\nincluding contracted negation, spelled cardinals/ordinals, token recurrence anywhere, rare technical shape\n(<=5 retained clips containing the normalized token, and internal lower-to-upper case or 2-8 uppercase\nletters with some lowercase prose; heuristic, not verified meaning). No spellings or row evidence retained.\nIndex complete phrases and look up each interior deletion. Verify independently by first/last-word\nbuckets and longest common prefix/suffix. Disjoint pairs are maximum-cardinality bipartite matchings by\nword-count parity: odd roots then neighbors in ascending original row order, first shortest augmenting\npath. No clip in either role twice. Also bound relaxed supply allowing ambiguity and same-source readings.\nUpper bounds: global union of shorter labels, participating source groups/families, sum of smaller parity\nside over corpus/first/last buckets, and matching-size vertex covers. Gate on the selected eligible set:\n>=128 distinct shorter phrases AND >=256 disjoint pairs AND >=2 corpus families AND >=32 source groups.\nOnly a supply screen. A positive result would not itself authorize audio. Distinct provider labels are not\nevidence of spoken omissions. The prior 2500-distinct-prompt screen sought identical scripts; no reuse.\n",
+      "minimum": {
+        "carriers": 128,
+        "families": 2,
+        "groups": 32,
+        "pairs": 256
+      },
+      "projection": [
+        "reference",
+        "id",
+        "audio_sha256",
+        "corpus",
+        "split",
+        "speaker_id",
+        "recording_id"
+      ],
+      "pyarrow": "24.0.0",
+      "python": "3.14.11",
+      "read_only_replay": "env PYTHONPATH=\"$PWD/bench/agentbench:$PWD/.build/agentbench/w11/tools\" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 uv --no-config run --frozen --offline --project bench python -B -u .build/agentbench/w11/tools/optionalword_verify.py",
+      "scripts_sha256": {
+        "optionalword_plan.py": "fdb8476a1b2005eeebf1c7423dcc49c79a06687d4e8c820aafe240d485f80eee",
+        "optionalword_supply.py": "b42016adf4e53a82226c699eb335ea23f79f4734d979cf2e1c28406bdcc3df12",
+        "optionalword_verify.py": "da53cd914fe7791cbb3ff96c9519eabb2342961f7b954185c9fc5be6dfea7199"
+      }
+    },
+    "validation": {
+      "controls": {
+        "ambiguities_including_boundary": 238,
+        "bipartite_graphs": 512,
+        "sequence_pairs": 10920,
+        "whole_word_substitutions": 1536
+      },
+      "independent_exact_replay": true,
+      "method": "Independent enrollment, lexing, prefix/suffix join, layered path reconstruction and cover certificate.\nOnly --record creates a verification receipt. Default replay does not write anything.\n",
+      "passes_all": false,
+      "plan_sha256": "d2f792fd55072acdaf22022c8a37b9fb64b5a4d581c9728d27e7fff691a9ff4f",
+      "read_only_replay": "env PYTHONPATH=\"$PWD/bench/agentbench:$PWD/.build/agentbench/w11/tools\" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 uv --no-config run --frozen --offline --project bench python -B -u .build/agentbench/w11/tools/optionalword_verify.py",
+      "supply_sha256": "ec21ec53c04e1cf9b465d84956a4da42da380e912f38f711afef8bc1e637d80a",
+      "upper_bounds": {
+        "eligible": {
+          "carriers": 69,
+          "endpoint_parity": 93,
+          "families": 3,
+          "groups": 163,
+          "vertex_cover": 92
+        },
+        "structural": {
+          "carriers": 72,
+          "endpoint_parity": 95,
+          "families": 4,
+          "groups": 166,
+          "vertex_cover": 94
+        }
+      }
+    }
+  },
+  "room": {
+    "summary": {
+      "admission": {
+        "accepted": 1941,
+        "guard": 113,
+        "not_confirmed": 1178
+      },
+      "admitted": 1941,
+      "components_descending_learn_size": [
+        {
+          "admitted": 409,
+          "gaps": {
+            "clips": 30,
+            "events": 32,
+            "exactly_two": 3,
+            "label_types": 23,
+            "multi": 5,
+            "singles": 27,
+            "three_plus": 2,
+            "word_types": 24,
+            "words": 39
+          },
+          "insertions": {
+            "clips": 12,
+            "events": 12,
+            "exactly_two": 2,
+            "label_types": 10,
+            "multi": 2,
+            "singles": 10,
+            "three_plus": 0,
+            "word_types": 12,
+            "words": 14
+          },
+          "learn": 656,
+          "max_multi": 1,
+          "max_pairs": 19,
+          "meetings": 3,
+          "paired": {
+            "clips": 19,
+            "events": 19,
+            "exactly_two": 1,
+            "label_types": 11,
+            "multi": 1,
+            "singles": 18,
+            "three_plus": 0,
+            "word_types": 11,
+            "words": 20
+          },
+          "viable": {
+            "clips": 19,
+            "events": 19,
+            "exactly_two": 1,
+            "label_types": 11,
+            "multi": 1,
+            "singles": 18,
+            "three_plus": 0,
+            "word_types": 11,
+            "words": 20
+          }
+        },
+        {
+          "admitted": 375,
+          "gaps": {
+            "clips": 15,
+            "events": 15,
+            "exactly_two": 1,
+            "label_types": 12,
+            "multi": 1,
+            "singles": 14,
+            "three_plus": 0,
+            "word_types": 11,
+            "words": 16
+          },
+          "insertions": {
+            "clips": 8,
+            "events": 8,
+            "exactly_two": 0,
+            "label_types": 8,
+            "multi": 1,
+            "singles": 7,
+            "three_plus": 1,
+            "word_types": 14,
+            "words": 15
+          },
+          "learn": 620,
+          "max_multi": 0,
+          "max_pairs": 7,
+          "meetings": 3,
+          "paired": {
+            "clips": 7,
+            "events": 7,
+            "exactly_two": 0,
+            "label_types": 4,
+            "multi": 0,
+            "singles": 7,
+            "three_plus": 0,
+            "word_types": 4,
+            "words": 7
+          },
+          "viable": {
+            "clips": 7,
+            "events": 7,
+            "exactly_two": 0,
+            "label_types": 4,
+            "multi": 0,
+            "singles": 7,
+            "three_plus": 0,
+            "word_types": 4,
+            "words": 7
+          }
+        },
+        {
+          "admitted": 332,
+          "gaps": {
+            "clips": 24,
+            "events": 25,
+            "exactly_two": 1,
+            "label_types": 15,
+            "multi": 1,
+            "singles": 24,
+            "three_plus": 0,
+            "word_types": 15,
+            "words": 26
+          },
+          "insertions": {
+            "clips": 9,
+            "events": 9,
+            "exactly_two": 1,
+            "label_types": 4,
+            "multi": 1,
+            "singles": 8,
+            "three_plus": 0,
+            "word_types": 5,
+            "words": 10
+          },
+          "learn": 602,
+          "max_multi": 0,
+          "max_pairs": 13,
+          "meetings": 4,
+          "paired": {
+            "clips": 13,
+            "events": 13,
+            "exactly_two": 0,
+            "label_types": 9,
+            "multi": 0,
+            "singles": 13,
+            "three_plus": 0,
+            "word_types": 9,
+            "words": 13
+          },
+          "viable": {
+            "clips": 13,
+            "events": 14,
+            "exactly_two": 0,
+            "label_types": 9,
+            "multi": 0,
+            "singles": 14,
+            "three_plus": 0,
+            "word_types": 9,
+            "words": 14
+          }
+        },
+        {
+          "admitted": 239,
+          "gaps": {
+            "clips": 16,
+            "events": 16,
+            "exactly_two": 1,
+            "label_types": 12,
+            "multi": 1,
+            "singles": 15,
+            "three_plus": 0,
+            "word_types": 13,
+            "words": 17
+          },
+          "insertions": {
+            "clips": 10,
+            "events": 11,
+            "exactly_two": 2,
+            "label_types": 10,
+            "multi": 2,
+            "singles": 9,
+            "three_plus": 0,
+            "word_types": 10,
+            "words": 13
+          },
+          "learn": 419,
+          "max_multi": 1,
+          "max_pairs": 10,
+          "meetings": 2,
+          "paired": {
+            "clips": 10,
+            "events": 10,
+            "exactly_two": 1,
+            "label_types": 6,
+            "multi": 1,
+            "singles": 9,
+            "three_plus": 0,
+            "word_types": 7,
+            "words": 11
+          },
+          "viable": {
+            "clips": 10,
+            "events": 10,
+            "exactly_two": 1,
+            "label_types": 6,
+            "multi": 1,
+            "singles": 9,
+            "three_plus": 0,
+            "word_types": 7,
+            "words": 11
+          }
+        },
+        {
+          "admitted": 197,
+          "gaps": {
+            "clips": 10,
+            "events": 10,
+            "exactly_two": 0,
+            "label_types": 10,
+            "multi": 2,
+            "singles": 8,
+            "three_plus": 2,
+            "word_types": 17,
+            "words": 18
+          },
+          "insertions": {
+            "clips": 5,
+            "events": 5,
+            "exactly_two": 0,
+            "label_types": 4,
+            "multi": 0,
+            "singles": 5,
+            "three_plus": 0,
+            "word_types": 4,
+            "words": 5
+          },
+          "learn": 321,
+          "max_multi": 0,
+          "max_pairs": 3,
+          "meetings": 2,
+          "paired": {
+            "clips": 3,
+            "events": 3,
+            "exactly_two": 0,
+            "label_types": 3,
+            "multi": 0,
+            "singles": 3,
+            "three_plus": 0,
+            "word_types": 3,
+            "words": 3
+          },
+          "viable": {
+            "clips": 3,
+            "events": 3,
+            "exactly_two": 0,
+            "label_types": 3,
+            "multi": 0,
+            "singles": 3,
+            "three_plus": 0,
+            "word_types": 3,
+            "words": 3
+          }
+        },
+        {
+          "admitted": 166,
+          "gaps": {
+            "clips": 19,
+            "events": 19,
+            "exactly_two": 4,
+            "label_types": 17,
+            "multi": 5,
+            "singles": 14,
+            "three_plus": 1,
+            "word_types": 21,
+            "words": 25
+          },
+          "insertions": {
+            "clips": 4,
+            "events": 4,
+            "exactly_two": 0,
+            "label_types": 4,
+            "multi": 0,
+            "singles": 4,
+            "three_plus": 0,
+            "word_types": 4,
+            "words": 4
+          },
+          "learn": 283,
+          "max_multi": 1,
+          "max_pairs": 9,
+          "meetings": 1,
+          "paired": {
+            "clips": 9,
+            "events": 9,
+            "exactly_two": 1,
+            "label_types": 8,
+            "multi": 1,
+            "singles": 8,
+            "three_plus": 0,
+            "word_types": 9,
+            "words": 10
+          },
+          "viable": {
+            "clips": 9,
+            "events": 9,
+            "exactly_two": 1,
+            "label_types": 8,
+            "multi": 1,
+            "singles": 8,
+            "three_plus": 0,
+            "word_types": 9,
+            "words": 10
+          }
+        },
+        {
+          "admitted": 127,
+          "gaps": {
+            "clips": 6,
+            "events": 6,
+            "exactly_two": 1,
+            "label_types": 5,
+            "multi": 1,
+            "singles": 5,
+            "three_plus": 0,
+            "word_types": 5,
+            "words": 7
+          },
+          "insertions": {
+            "clips": 1,
+            "events": 1,
+            "exactly_two": 0,
+            "label_types": 1,
+            "multi": 0,
+            "singles": 1,
+            "three_plus": 0,
+            "word_types": 1,
+            "words": 1
+          },
+          "learn": 184,
+          "max_multi": 0,
+          "max_pairs": 4,
+          "meetings": 1,
+          "paired": {
+            "clips": 4,
+            "events": 4,
+            "exactly_two": 0,
+            "label_types": 3,
+            "multi": 0,
+            "singles": 4,
+            "three_plus": 0,
+            "word_types": 3,
+            "words": 4
+          },
+          "viable": {
+            "clips": 4,
+            "events": 4,
+            "exactly_two": 0,
+            "label_types": 3,
+            "multi": 0,
+            "singles": 4,
+            "three_plus": 0,
+            "word_types": 3,
+            "words": 4
+          }
+        },
+        {
+          "admitted": 96,
+          "gaps": {
+            "clips": 5,
+            "events": 5,
+            "exactly_two": 0,
+            "label_types": 3,
+            "multi": 0,
+            "singles": 5,
+            "three_plus": 0,
+            "word_types": 3,
+            "words": 5
+          },
+          "insertions": {
+            "clips": 2,
+            "events": 2,
+            "exactly_two": 0,
+            "label_types": 2,
+            "multi": 1,
+            "singles": 1,
+            "three_plus": 1,
+            "word_types": 4,
+            "words": 4
+          },
+          "learn": 147,
+          "max_multi": 0,
+          "max_pairs": 2,
+          "meetings": 1,
+          "paired": {
+            "clips": 2,
+            "events": 2,
+            "exactly_two": 0,
+            "label_types": 1,
+            "multi": 0,
+            "singles": 2,
+            "three_plus": 0,
+            "word_types": 1,
+            "words": 2
+          },
+          "viable": {
+            "clips": 2,
+            "events": 2,
+            "exactly_two": 0,
+            "label_types": 1,
+            "multi": 0,
+            "singles": 2,
+            "three_plus": 0,
+            "word_types": 1,
+            "words": 2
+          }
+        }
+      ],
+      "decisions_sha256": {
+        "admission": "fba6ee373549934633a9f13427cd430ef7f598f41779c406718484c045cd22d5",
+        "foil": "dcf6cf10297322bb47e9b15d2e86b5820501e4b16c7fa00646338b06f11859ec",
+        "losses": "c845ad33478d624091c8ed92b6b296d3d8c9073e0a1856606edddb190d9974a0",
+        "maximum": "cb8b8332a8d11840fdbb83594e40e75e7629e84a0366728ccb4f12fe352efd6a",
+        "multi": "598792df6dd87ee7f451132c6a6e2b5d411c7a6d9054cc4df8dcc56336096d50",
+        "paths": "118f5baea33cf759ca61626d1d00506481e7c9745436d1d792b0437d2eaab72d",
+        "stages": "d6e0f6b26e51de235e5d8efc1fbb8d1f68dee0a42c01a3744706dc8fe887e2a0",
+        "witness": "cb8b8332a8d11840fdbb83594e40e75e7629e84a0366728ccb4f12fe352efd6a"
+      },
+      "excluded_audio_membership_checks": 6464,
+      "gaps": {
+        "anchor_rejects": 4,
+        "anchored": {
+          "clips": 125,
+          "events": 128,
+          "exactly_two": 11,
+          "label_types": 64,
+          "multi": 16,
+          "singles": 112,
+          "three_plus": 5,
+          "word_types": 59,
+          "words": 153
+        },
+        "anchored_by_width": {
+          "single": {
+            "clips": 111,
+            "events": 112,
+            "exactly_two": 0,
+            "label_types": 48,
+            "multi": 0,
+            "singles": 112,
+            "three_plus": 0,
+            "word_types": 48,
+            "words": 112
+          },
+          "three_plus": {
+            "clips": 5,
+            "events": 5,
+            "exactly_two": 0,
+            "label_types": 5,
+            "multi": 5,
+            "singles": 0,
+            "three_plus": 5,
+            "word_types": 16,
+            "words": 19
+          },
+          "two": {
+            "clips": 11,
+            "events": 11,
+            "exactly_two": 11,
+            "label_types": 11,
+            "multi": 11,
+            "singles": 0,
+            "three_plus": 0,
+            "word_types": 17,
+            "words": 22
+          }
+        },
+        "anchored_no_constituent_elsewhere": {
+          "clips": 101,
+          "events": 103,
+          "exactly_two": 6,
+          "label_types": 56,
+          "multi": 11,
+          "singles": 92,
+          "three_plus": 5,
+          "word_types": 56,
+          "words": 123
+        },
+        "anchored_token_shape": {
+          "long_ascii": 39,
+          "short_ascii": 114
+        },
+        "edge_rejects": 114,
+        "forced": {
+          "clips": 231,
+          "events": 246,
+          "exactly_two": 31,
+          "label_types": 120,
+          "multi": 49,
+          "singles": 197,
+          "three_plus": 18,
+          "word_types": 118,
+          "words": 338
+        }
+      },
+      "gate": {
+        "impossible_even_individually": [
+          "multi_pairs",
+          "pairs",
+          "word_types"
+        ],
+        "individual_upper": {
+          "components": 8,
+          "multi_pairs": 3,
+          "pairs": 67,
+          "word_types": 27
+        },
+        "passed": false,
+        "required": {
+          "components": 4,
+          "multi_pairs": 16,
+          "pairs": 128,
+          "word_types": 32
+        },
+        "simultaneous": {
+          "components": 8,
+          "multi_pairs": 3,
+          "pairs": 67,
+          "word_types": 27
+        }
+      },
+      "identical": 1255,
+      "insertion_foil": {
+        "anchor_rejects": 0,
+        "anchored": {
+          "clips": 51,
+          "events": 52,
+          "exactly_two": 5,
+          "label_types": 35,
+          "multi": 7,
+          "singles": 45,
+          "three_plus": 2,
+          "word_types": 44,
+          "words": 66
+        },
+        "anchored_by_width": {
+          "single": {
+            "clips": 44,
+            "events": 45,
+            "exactly_two": 0,
+            "label_types": 29,
+            "multi": 0,
+            "singles": 45,
+            "three_plus": 0,
+            "word_types": 29,
+            "words": 45
+          },
+          "three_plus": {
+            "clips": 2,
+            "events": 2,
+            "exactly_two": 0,
+            "label_types": 2,
+            "multi": 2,
+            "singles": 0,
+            "three_plus": 2,
+            "word_types": 11,
+            "words": 11
+          },
+          "two": {
+            "clips": 5,
+            "events": 5,
+            "exactly_two": 5,
+            "label_types": 4,
+            "multi": 5,
+            "singles": 0,
+            "three_plus": 0,
+            "word_types": 7,
+            "words": 10
+          }
+        },
+        "anchored_no_constituent_elsewhere": {
+          "clips": 36,
+          "events": 36,
+          "exactly_two": 4,
+          "label_types": 27,
+          "multi": 4,
+          "singles": 32,
+          "three_plus": 0,
+          "word_types": 28,
+          "words": 40
+        },
+        "anchored_token_shape": {
+          "long_ascii": 22,
+          "short_ascii": 44
+        },
+        "edge_rejects": 34,
+        "forced": {
+          "clips": 85,
+          "events": 86,
+          "exactly_two": 7,
+          "label_types": 55,
+          "multi": 11,
+          "singles": 75,
+          "three_plus": 4,
+          "word_types": 62,
+          "words": 109
+        }
+      },
+      "learn": 3232,
+      "normalized_distance": 1472,
+      "optimistic": {
+        "calipers": {
+          "clip_edges": 333,
+          "components": 8,
+          "control_clips": 276,
+          "control_windows": 338,
+          "event_window_edges": 370,
+          "interval_upper_multi": 3,
+          "interval_upper_pairs": 74,
+          "viable": {
+            "clips": 74,
+            "events": 75,
+            "exactly_two": 3,
+            "label_types": 26,
+            "multi": 3,
+            "singles": 72,
+            "three_plus": 0,
+            "word_types": 27,
+            "words": 78
+          }
+        },
+        "component": {
+          "clip_edges": 4746,
+          "components": 8,
+          "control_clips": 1359,
+          "control_windows": 3304,
+          "event_window_edges": 6239,
+          "interval_upper_multi": 9,
+          "interval_upper_pairs": 111,
+          "viable": {
+            "clips": 111,
+            "events": 113,
+            "exactly_two": 9,
+            "label_types": 53,
+            "multi": 9,
+            "singles": 104,
+            "three_plus": 0,
+            "word_types": 50,
+            "words": 122
+          }
+        },
+        "meeting": {
+          "clip_edges": 2205,
+          "components": 8,
+          "control_clips": 1017,
+          "control_windows": 1983,
+          "event_window_edges": 2913,
+          "interval_upper_multi": 9,
+          "interval_upper_pairs": 102,
+          "viable": {
+            "clips": 102,
+            "events": 104,
+            "exactly_two": 9,
+            "label_types": 46,
+            "multi": 9,
+            "singles": 95,
+            "three_plus": 0,
+            "word_types": 43,
+            "words": 113
+          }
+        },
+        "primary": {
+          "clip_edges": 236,
+          "components": 8,
+          "control_clips": 195,
+          "control_windows": 239,
+          "event_window_edges": 263,
+          "interval_upper_multi": 3,
+          "interval_upper_pairs": 67,
+          "viable": {
+            "clips": 67,
+            "events": 68,
+            "exactly_two": 3,
+            "label_types": 26,
+            "multi": 3,
+            "singles": 65,
+            "three_plus": 0,
+            "word_types": 27,
+            "words": 71
+          }
+        }
+      },
+      "paired": {
+        "anchor_rejects": 0,
+        "anchored": {
+          "clips": 67,
+          "events": 67,
+          "exactly_two": 3,
+          "label_types": 26,
+          "multi": 3,
+          "singles": 64,
+          "three_plus": 0,
+          "word_types": 27,
+          "words": 70
+        },
+        "anchored_by_width": {
+          "single": {
+            "clips": 64,
+            "events": 64,
+            "exactly_two": 0,
+            "label_types": 23,
+            "multi": 0,
+            "singles": 64,
+            "three_plus": 0,
+            "word_types": 23,
+            "words": 64
+          },
+          "three_plus": {
+            "clips": 0,
+            "events": 0,
+            "exactly_two": 0,
+            "label_types": 0,
+            "multi": 0,
+            "singles": 0,
+            "three_plus": 0,
+            "word_types": 0,
+            "words": 0
+          },
+          "two": {
+            "clips": 3,
+            "events": 3,
+            "exactly_two": 3,
+            "label_types": 3,
+            "multi": 3,
+            "singles": 0,
+            "three_plus": 0,
+            "word_types": 6,
+            "words": 6
+          }
+        },
+        "anchored_no_constituent_elsewhere": {
+          "clips": 49,
+          "events": 49,
+          "exactly_two": 1,
+          "label_types": 22,
+          "multi": 1,
+          "singles": 48,
+          "three_plus": 0,
+          "word_types": 23,
+          "words": 50
+        },
+        "anchored_token_shape": {
+          "long_ascii": 12,
+          "short_ascii": 58
+        },
+        "edge_rejects": 0,
+        "forced": {
+          "clips": 67,
+          "events": 67,
+          "exactly_two": 3,
+          "label_types": 26,
+          "multi": 3,
+          "singles": 64,
+          "three_plus": 0,
+          "word_types": 27,
+          "words": 70
+        }
+      },
+      "plan_sha256": "41462daed68eebffc9f75dc3b11ac2b4a6527513e3034efcd2aab05430812e97",
+      "provider_words": 23666,
+      "room_words": 23259,
+      "scope": "Normalized provider/headset agreement versus distant stock. Not verified omissions, actual word times, model benefit or generalization."
+    },
+    "plan": {
+      "admission_order_sha256": "117767c67a61df5fb920210f3356a1a40da0ad3a3e34bb2912afe13532812305",
+      "code_sha256": {
+        "roomgap_count.py": "fd4458d96cbe2c8cbb67dcabec70d38e154a751a132dc599bf3b92031b34eace",
+        "roomgap_plan.py": "2a4c7ec61157a1ff49b7f078b62db03a4d64b38b09e261c71cd6f5de486052d6",
+        "roomgap_verify.py": "e551360f31c266e95e84db2b3fb238185b16c27b9f4d65a9d161eb47799cf379"
+      },
+      "dependencies": {
+        "more-itertools": {
+          "runtime_files_sha256": "bae3f49cbe9bb4626833d8248999e5899bd21dc23286bb8799b1ad0b1ec3da15",
+          "version": "11.1.0"
+        },
+        "regex": {
+          "runtime_files_sha256": "70289963431114656a4cad04ec766fca1cf90ea4616b1b12131bf48aecf8386e",
+          "version": "2026.6.28"
+        },
+        "whisper-normalizer": {
+          "runtime_files_sha256": "148278b2bba6c4a3664274db838db58a86c992ea736c9b0529e793d0269f1419",
+          "version": "0.1.12"
+        }
+      },
+      "gate": {
+        "components": 4,
+        "multi_pairs": 16,
+        "pairs": 128,
+        "word_types": 32
+      },
+      "inputs_sha256": {
+        ".build/agentbench/w11/expansion/mask.json": "8dff01ec88224951e55febc1336f3ab9c93f81422e1b91e5be52be1c51c1c4e3",
+        ".build/agentbench/w11/expansion/stock.jsonl": "33f651216d06a06973c505983f8eac30c46907d046acd994c7695f8e0f50f3e0",
+        ".build/agentbench/w11/expansion/train.jsonl": "d2c2d8ea729d9e01c0c87964dfad514c25ced9f79a0f255717d95c2b98ad772c",
+        ".build/agentbench/w11/microphones/near.jsonl": "7bcd3373a75d0440858b2677e6f9a62eae849732fc63bfb182d4b39533cae676",
+        ".build/agentbench/w11/qualification/embedded-audit.json": "0d7b7279bad10392debd613eb49b6b8e1ffb2d77f4189a39ff5f1fbf177c800b",
+        ".build/agentbench/w11/qualification/embedded.json": "f389839a650868bb44dbb100c2571c2c8d09e0179001e53327537675c8651ee8",
+        ".build/agentbench/w11/talkcount/plan.json": "b7e5e4ce73b021391976dbd758463c0f5286283d12085b1e4a50a7899c3f85e6",
+        ".build/agentbench/w11/talkcount/supply.json": "92962abcbdbb4326b8b855d5931a52c6d40fbefc6d58edc7cf6464693d1c467b",
+        ".build/agentbench/w11/tools/call-guard.json": "15c65ddfc1dd0cfcfbebc889175c05e3b17c34e372e4c174e5cd37c2d30ee1a9",
+        ".build/agentbench/w11/tools/talkcount.py": "06e369a099d867717b0df823ffbd105adb04303169c423ce4fa618227f671624",
+        "bench/agentbench/beam.py": "2543db758b9512fc40ad40b45611640d30c2afed8091e5120262da352b3424a5",
+        "bench/src/voiceour_bench/normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+        "benchmarks/data/agentbench/w11/microphones/pairs.jsonl": "6ea8b52950027a1e5f89640e82c221ca8ef1c7a5f972b396a209b46ab408f2d0"
+      },
+      "method": "Pinned AMI training-only, pre-fitting supply test. No recordings, models, or held outcomes.\n\nUse the existing AMI paired train manifests and stock predictions only. Hash mixed files as opaque\nbytes; project role=learn before decoding paired rows and allowlist the corresponding identifiers\nbefore decoding any other rows. Check both views' identity, same participant, interval, transcript,\nlength and unique audio digests. Qualification fingerprints are negatives only: require membership\nin the existing W11 exclusion inventory, reject either prior screen or check membership. Preserve\nthe entire original meeting/participant component graph, even across subsequent rejections. Never\ncompare speakers to select controls. Components are ranked by descending learn size only in output.\n\nAdmit exactly the talkcount subset: nonempty Whisper English normalized stock headset equals\nnormalized provider; reject either raw string tripping the original W7 or value fingerprint guard.\nRequire the exact previous 1,941-index order digest, not only the count. No lattice, model, waveform,\nchannel-delay assumption, timing sidecar, fitting or held comparison. The only other prediction is\nthe unmodified stock distant reading from that same interval. Disagreement is NOT human truth.\n\nAlign normalized word sequences by unit insertion/deletion/substitution cost, exact matches free.\nA forced loss deletes a particular occurrence in every optimum, even if its type recurs elsewhere.\nUse maximal consecutive forced runs, never subruns; a gap requires a uniquely fixed exact match on\neach immediately flanking word in every optimum, adjacent across the gap on the opposite side.\nNo boundary sentinels. Report all forced runs, boundary and other anchor rejections, anchored losses\nand the exact reversed-direction insertion foil. Separate one, exactly two, three-plus and two-plus\nwords. Count distinct normalized targets and individual word types, not raw strings or character\nedits; classify individual tokens by decimal presence, short (1-3) or longer ASCII letters, other.\nAlso show stricter lexical absence where no constituent type occurs anywhere in the other reading.\n\nA control contains the identical COMPLETE normalized target, including order and repetitions,\ninside a contiguous run of invariant exact matches including one real word before and after it.\nRequire a different clip, same meeting (hence same connected component), and no meeting-time overlap.\nPrimary controls require whole-clip three-way normalized agreement. Ratio of longer to shorter\nclip duration <= 3/2 and of slower to faster room seconds per normalized output word <= 3/2.\nCompare the room-only word-boundary fraction before the gap to the room-only control target midpoint\nfraction; require absolute difference <= 1/5. These are single-channel timing proxies, not observed\nword times. Use integer sample durations and rational comparisons. Ban all reuse of clips or overlap\nof half-open AMI centisecond intervals in the same meeting across the complete selected set.\n\nReport nested optimistic supplies: all anchored events ignoring controls; invariant control windows\nin the same component, then same meeting, then with both duration and room timing calipers, then\nclean primary controls. All candidate edges exclude self/overlap. For these optimistic counts ignore\ncompetition for controls and conflicts across pairs. Tighten count bounds by interval capacities.\nCompute exact maximum primary disjoint pair count and separately the maximum with multiword gaps\nonly: maximum bipartite matching per meeting, recursively excluding one endpoint of each temporal\nconflict among matched clips. Use wider targets first, then learn order for duplicate clip edges;\nvisit gap vertices by widest available target, fewest neighbors, learn order, and neighbors by width\nthen learn order. Branch on the first conflicting clips in time order; keep the larger packing, then\nmore multiword pairs, then lexical index order. Report a simultaneous witness, not a combination of\nseparate maxima. If individual necessary bounds permit the gate but the maximum-count witness misses\nit, explicitly search joint feasibility. Gate: >=128 pairs, >=32 distinct individual normalized gap\nword types, >=4 original components, >=16 paired maximal gaps of >=2 words, all simultaneously.\nNo fitting on either result. Reconstruct membership, guard, every alignment decision, every offered\ncontrol and packing bounds independently; enumerate all edit paths on binary sequences of length 0-4.\n",
+      "python": "3.14.11 (main, Dec 15 2026, 20:36:31) [Clang 23.1.3 ]",
+      "source": "AMI meeting corpus, edinburghcstr/ami@46f28f2503e2ec48f8867a84eef356c70476beab, CC BY 4.0"
+    },
+    "proof": {
+      "admitted_replayed": 1941,
+      "candidate_edges_verified": {
+        "calipers": 370,
+        "component": 6239,
+        "meeting": 2913,
+        "primary": 263
+      },
+      "exhaustive": {
+        "optima": 2027,
+        "paths": 127241,
+        "sequence_pairs": 961,
+        "tied_pairs": 474
+      },
+      "gate": {
+        "impossible_even_individually": [
+          "multi_pairs",
+          "pairs",
+          "word_types"
+        ],
+        "individual_upper": {
+          "components": 8,
+          "multi_pairs": 3,
+          "pairs": 67,
+          "word_types": 27
+        },
+        "passed": false,
+        "required": {
+          "components": 4,
+          "multi_pairs": 16,
+          "pairs": 128,
+          "word_types": 32
+        },
+        "simultaneous": {
+          "components": 8,
+          "multi_pairs": 3,
+          "pairs": 67,
+          "word_types": 27
+        }
+      },
+      "learn_replayed": 3232,
+      "optimal_alignment_ties": 193,
+      "plan_sha256": "41462daed68eebffc9f75dc3b11ac2b4a6527513e3034efcd2aab05430812e97",
+      "summary_sha256": "9ecf71d784604f91565ce6b3e3c23aa91ebe6ad60ccf9d6c29e5a7ac3c5a61b7",
+      "verification": "Independent membership/guards, exact path multiplicities, all position decisions, runs, control edges, aggregate counts and packing bounds. No recordings or human verification.",
+      "word_positions_verified": 46925
+    }
+  },
+  "decision": "Reject both proposed sources of paired supervision. One extra word within otherwise identical complete labels yields at most 92 disjoint pairs covering 69 shorter phrases. In the 1941 admitted AMI learn pairs, 128 forced room gaps have an exact match immediately before and after the gap. At most 67 admit disjoint in-meeting controls and only three include two or more words. Neither less restrictive supply calculation reaches its own threshold. No verified spoken omission follows from the labels or recognition disagreement."
+}

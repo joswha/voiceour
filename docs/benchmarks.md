@@ -6333,3 +6333,21 @@ Verification covered all 16,590,743 stored scores and one missing
 continuation for each of 9,195,718 nonempty histories. All 5,956
 recognition results and 4,983 lexical checks matched the previous
 table. This measures file size, not memory use or latency.
+
+## AgentBench W11: matched examples of missing words — 2026-12-21
+
+**Neither [pairing method](../benchmarks/results/20261221-agentbench-w11-gap-supply.json)
+found enough examples for training.** The two checks measure
+different kinds of disagreement. Neither verifies what a person said.
+
+- Among 35,714 eligible training transcripts, 1,685 pairs differed
+  by exactly one interior word. Without reusing recordings, at most
+  92 pairs remained. They covered 69 shorter phrases. Training
+  required 256 pairs and 128 phrases.
+- On the [paired microphones](#w11-matched-ami-microphones), the room
+  transcript lacked words present in both the headset transcript
+  and the provider’s text. There were 128 gaps with an unambiguous
+  match on both sides. At most 67 had separate matched controls
+  from the same meeting. Only three of those gaps contained
+  multiple words. Training required 128 pairs, including 16 with
+  multiple words missing.
