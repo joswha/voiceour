@@ -7,16 +7,16 @@ import VoiceCore
 
 /// The stock look, held to the renderer `main` shipped before the Island Garage was ported onto it.
 ///
-/// Every digest below was printed by these cases running on `main` at `96fa829`, whose body is the
-/// gel laid on its spine, on the island and around the notch collar, lit by the Studio room and
-/// metered per layout. Comparing the patched code with itself cannot catch a stock constant that
-/// drifted or an expression that was reassociated, because both sides move together; frozen bits
-/// from the shipped implementation can. The overlay goldens pin the same property through whole
-/// frames, but only at a few poses' pinned substep. These cases also reach emergence, a live meter,
-/// every outcome gesture, Reduce Motion turned on mid-swing, containment under adversarial meters,
-/// uneven step batching, a lean, arrival kicks, a moving panel, a swallow and a hand-off, on the
-/// island and on the collar; the gains the calibration solves; the rooms and metered responses of
-/// three seeds on both layouts; and four rastered frames in both contrasts.
+/// Every island digest below was printed by these cases running on `main` at `96fa829`, whose body
+/// is the gel laid on its spine, lit by the Studio room and metered per layout; the collar's were
+/// printed when it was given its haze. Comparing the patched code with itself cannot catch a stock
+/// constant that drifted or an expression that was reassociated, because both sides move together;
+/// frozen bits from the shipped implementation can. The overlay goldens pin the same property
+/// through whole frames, but only at a few poses' pinned substep. These cases also reach emergence,
+/// a live meter, every outcome gesture, Reduce Motion turned on mid-swing, containment under
+/// adversarial meters, uneven step batching, a lean, arrival kicks, a moving panel, a swallow and a
+/// hand-off, on the island and on the collar; the gains the calibration solves; the rooms and
+/// metered responses of three seeds on both layouts; and four rastered frames in both contrasts.
 @MainActor
 struct MercuryStockBaselineTests {
     /// The balance the calibration solves for the gel law, rounded. Where calibration is not the
@@ -247,7 +247,7 @@ struct MercuryStockBaselineTests {
                     arrival: MercuryArrival(id: 1, swayRate: -60, aspectRate: -1.2)
                 ),
             ],
-            digest: 0x71ad_209e_805c_e2dd
+            digest: 0x9586_d661_f329_9ef7
         ),
         Trajectory(
             name: "emerges as the bead, hears the room, speaks and trails off",
@@ -260,39 +260,39 @@ struct MercuryStockBaselineTests {
                 Stage(.speaking, frames(30)),
                 Stage(.utterance, ticks(40)),
             ],
-            digest: 0x0bb2_fada_8dba_e099
+            digest: 0x618e_f740_a56f_8ab1
         ),
         Trajectory(
-            name: "spreads along the ears over a full-screen app, gives the walls back to the pointer, then listens",
+            name: "frames the housing, gives the walls back to the pointer, then listens",
             place: .collar,
             seed: 11,
             stages: [
-                Stage(.speaking, frames(100, of: 3), context: MercuryPoseContext(fullScreen: true)),
-                Stage(.speaking, frames(60), context: MercuryPoseContext(pointerInBand: true, fullScreen: true)),
+                Stage(.speaking, frames(100, of: 3)),
+                Stage(.speaking, frames(60), context: MercuryPoseContext(pointerInBand: true)),
                 Stage(.listening, frames(60, of: 2)),
             ],
-            digest: 0x9122_39ff_05f4_97c5
+            digest: 0xf95d_0cad_5f21_5ec0
         ),
         Trajectory(
             name: "processing into the copy-only gather",
             place: .collar,
             seed: 5,
             stages: [Stage(.processing), Stage(.gathered, frames(90))],
-            digest: 0xd229_f0b9_b2f3_7711
+            digest: 0x8127_eaeb_25f7_b22a
         ),
         Trajectory(
             name: "processing into the lurch",
             place: .collar,
             seed: 23,
             stages: [Stage(.processing), Stage(.lurch, frames(60) + frames(15, of: 4))],
-            digest: 0xeb54_fbc5_c9ad_998b
+            digest: 0xaa67_effa_9cc8_edad
         ),
         Trajectory(
             name: "processing into the collapse",
             place: .collar,
             seed: 19,
             stages: [Stage(.processing), Stage(.collapse, frames(60) + frames(15, of: 4))],
-            digest: 0x29a4_b25b_8765_5c41
+            digest: 0x5e08_84d7_1262_d91e
         ),
         Trajectory(
             name: "emerges, with Reduce Motion turned on mid-growth",
@@ -300,14 +300,14 @@ struct MercuryStockBaselineTests {
             seed: 29,
             emerging: true,
             stages: [Stage(.speaking, frames(20)), Stage(.speaking, frames(60), reduceMotion: true)],
-            digest: 0x42fc_74ec_a4a9_7557
+            digest: 0x0dbb_a08f_38c9_2977
         ),
         Trajectory(
-            name: "a saturated meter presses the spread frame against its walls and ceiling",
+            name: "a saturated meter presses the frame against its walls and ceiling",
             place: .collar,
             seed: 1,
-            stages: [Stage(.saturated, frames(240), context: MercuryPoseContext(fullScreen: true))],
-            digest: 0xbf3a_5ecc_b8dc_6531
+            stages: [Stage(.saturated, frames(240))],
+            digest: 0xce04_807f_a3c3_23ea
         ),
         Trajectory(
             name: "kicked, carried and leaned as it emerges, then drained",
@@ -322,7 +322,7 @@ struct MercuryStockBaselineTests {
                 Stage(.listening, frames(60, of: 2), lean: 0.5),
                 Stage(.listening, frames(60), context: MercuryPoseContext(draining: true), lean: -1),
             ],
-            digest: 0x2b89_2905_89d2_1045
+            digest: 0xc0d1_b318_ab58_0314
         ),
         Trajectory(
             name: "speaks on the calibrated gains",
@@ -337,7 +337,7 @@ struct MercuryStockBaselineTests {
             seed: MercuryMetrics.defaultSeed,
             calibrated: true,
             stages: [Stage(.speaking, [600])],
-            digest: 0x35af_3178_77b7_bd01
+            digest: 0x39ef_1674_68f2_d033
         ),
     ]
 
@@ -378,13 +378,13 @@ struct MercuryStockBaselineTests {
     }
 
     nonisolated static let lightings: [Lighting] = [
-        Lighting(seed: 2, room: 0xf5fd_be23_27f7_2b48, island: 0x87af_d1cc_1f13_01d3, collar: 0x3659_5282_1a3b_23f2),
-        Lighting(seed: 19, room: 0xaa03_4047_7281_09a4, island: 0x9ecd_ed6c_44a3_2905, collar: 0xd02c_921c_607c_a392),
+        Lighting(seed: 2, room: 0xf5fd_be23_27f7_2b48, island: 0x87af_d1cc_1f13_01d3, collar: 0xcf45_720c_7fbd_eee5),
+        Lighting(seed: 19, room: 0xaa03_4047_7281_09a4, island: 0x9ecd_ed6c_44a3_2905, collar: 0x9dbb_6492_fcf5_c8be),
         Lighting(
             seed: MercuryMetrics.defaultSeed,
             room: 0x9c76_41ea_b5b8_a953,
             island: 0xd1f9_f0c5_e112_2d84,
-            collar: 0x12c8_505e_dccd_58ac
+            collar: 0x8d1a_3806_2bc5_4d78
         ),
     ]
 
@@ -440,11 +440,11 @@ struct MercuryStockBaselineTests {
             digest: 0x4960_895c_1320_b4e1
         ),
         Raster(
-            name: "speaking along the ears",
+            name: "speaking around the housing",
             place: .collar,
             seed: MercuryMetrics.defaultSeed,
-            stages: [Stage(.speaking, [360], context: MercuryPoseContext(fullScreen: true))],
-            digest: 0xbde2_8a52_5bf4_c943
+            stages: [Stage(.speaking, [360])],
+            digest: 0xe714_73ef_93bf_8241
         ),
         Raster(
             name: "the collapse, in increased contrast",
@@ -452,7 +452,7 @@ struct MercuryStockBaselineTests {
             seed: 11,
             increasedContrast: true,
             stages: [Stage(.processing), Stage(.collapse, [90])],
-            digest: 0xc00d_fec8_39a4_078c
+            digest: 0x09fa_3817_5de6_d63c
         ),
     ]
 
@@ -461,6 +461,7 @@ struct MercuryStockBaselineTests {
         let layout = raster.place.layout
         let simulation = try Self.run(raster.stages, on: raster.place, seed: raster.seed, calibrated: true)
         let environment = MercuryEnvironment(world: .roomOfTen, seed: raster.seed)
+        let appearance = MercuryAppearance(increasedContrast: raster.increasedContrast)
         let image = try #require(
             MercuryRasterizer().image(
                 field: MercuryField(
@@ -474,8 +475,8 @@ struct MercuryStockBaselineTests {
                     bodySeed: raster.seed,
                     layout: layout
                 ),
-                appearance: MercuryAppearance(increasedContrast: raster.increasedContrast),
-                scale: MercuryMetrics.rasterScale
+                appearance: appearance,
+                scale: appearance.rasterScale(on: layout)
             )
         )
         var hash = FNV()

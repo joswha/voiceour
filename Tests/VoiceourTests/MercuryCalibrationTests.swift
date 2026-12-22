@@ -54,8 +54,7 @@ struct MercuryCalibrationTests {
     /// A collar is metered on its own bodies: the listening and speaking collars of the
     /// housing it is worn on, which show only the outer half of a chin and walls and so sweep
     /// a different part of the room than the island's whole crown. Their pooled median lands
-    /// on the target as the island's does, and the response that puts it there is not the
-    /// island's.
+    /// on the target its haze lifts, and the response that puts it there is not the island's.
     @Test(arguments: [OverlayDisplay.fixtureNotch, .fixtureWideNotch])
     func everyCollarIsMeteredOnItsOwnBodies(display: OverlayDisplay) {
         let calibration = MercuryCalibration.shared
@@ -66,7 +65,7 @@ struct MercuryCalibrationTests {
                 let environment = MercuryEnvironment(world: world, seed: seed)
                 let achieved = calibration.displayLuminance(for: environment, bodySeed: seed, layout: collar)
                 #expect(
-                    abs(achieved - MercuryMetrics.targetDisplayLuminance) <= 0.01,
+                    abs(achieved - MercuryMetrics.targetDisplayLuminance * MercuryHaze.exposure) <= 0.01,
                     "\(display.id) \(world.rawValue) seed \(seed) metered to \(achieved)"
                 )
                 let response = calibration.displayResponse(for: environment, bodySeed: seed, layout: collar)
@@ -77,9 +76,8 @@ struct MercuryCalibrationTests {
     }
 
     /// The bounded response is per room, per look and per layout, so every session lands on
-    /// its own look's median, under the island's p98 highlight anchor or the collar's p99. The
-    /// look reaches the metering whole: its tuned, body-kitted bodies under its paint, in its
-    /// room, to its tone's targets.
+    /// its own look's median, which a collar's haze lifts. The look reaches the metering whole:
+    /// its tuned, body-kitted bodies under its paint, in its room, to its tone's targets.
     @Test(arguments: IslandLook.allCases)
     func everyLookIsMeteredToItsOwnMedianOnEveryLayout(island: IslandLook) {
         let calibration = MercuryCalibration.shared
@@ -90,6 +88,7 @@ struct MercuryCalibrationTests {
             underglowStrength: look.underglowStrength
         ).median
         for layout in [RecordingOverlayLayout.island, .forDisplay(.fixtureNotch)] {
+            let target = layout.kind == .collar ? target * MercuryHaze.exposure : target
             for seed in [UInt64(2), 19, MercuryMetrics.defaultSeed] {
                 let environment = MercuryEnvironment(
                     world: look.world,
@@ -108,6 +107,28 @@ struct MercuryCalibrationTests {
                 )
             }
         }
+    }
+
+    /// Two anchors stretch any room onto the same two targets, so a nearly even one would be drawn
+    /// as a bright line beside a dark one. A collar's response is never steeper than a room of
+    /// `MercuryHaze.sceneContrast` makes it, a more contrasted room keeps its own, and a tone's
+    /// contrast still tells. The island, a mirror, stretches every room.
+    @Test func aCollarNeverStretchesAnEvenRoom() {
+        func exponent(contrast: Double, on display: OverlayDisplay, tone: Double = 0) -> Double {
+            var look = MercuryLook.stock
+            look.tone.contrast = tone
+            return MercuryCalibration.displayResponse(
+                anchors: MercurySceneAnchors(median: 0.7, highlight: 0.7 * contrast),
+                look: look,
+                paint: .stock,
+                layout: .forDisplay(display)
+            ).exponent
+        }
+        let floor = exponent(contrast: MercuryHaze.sceneContrast, on: .fixtureNotch)
+        #expect(exponent(contrast: 1.05, on: .fixtureNotch) == floor)
+        #expect(exponent(contrast: 12, on: .fixtureNotch) < floor)
+        #expect(exponent(contrast: 1.05, on: .fixtureNotch, tone: 1) > floor)
+        #expect(exponent(contrast: 1.05, on: .fixtureNotchless) > 10 * floor)
     }
 
     /// A look's response is solved on the look's own scene: its paint and its tuned,

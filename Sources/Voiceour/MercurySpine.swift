@@ -11,13 +11,12 @@ import Foundation
 ///
 /// Canvas-local points: origin at the canvas centre, +y up.
 ///
-/// **The inner half lies under the housing.** The collar's spine is the housing's edge, so
-/// the half of the ribbon with `n < 0` falls inside the black camera housing, or above the
-/// screen along the ears. There ``chart(at:)`` answers nil, and nothing is drawn or hit. The
-/// visible body therefore begins exactly at the hardware's edge. The notch's own rim becomes
-/// the liquid's contact line, the way a drop meets the wall it wets. Nothing has to draw a
-/// rim (rims are banned), and a crest pressed against a hard black edge reads as liquid held
-/// by the notch rather than as a shape floating near it.
+/// **The inner half lies under the housing.** The collar's spine is the housing's edge, which the
+/// layout draws in a little so that it always lies under the hardware. The half of the ribbon with
+/// `n < 0` falls inside that outline, or above the screen along the ears. There ``chart(at:)``
+/// answers nil, and nothing is drawn or hit. The visible body therefore comes out from under the
+/// hardware with no edge of its own: the notch's rim is the liquid's contact line, the way a drop
+/// meets the wall it wets, and how it leaves that rim is ``MercuryHaze``'s.
 ///
 /// **The metric belongs in the normal.** The field is written in chart coordinates,
 /// `φ = r(s) − |n − c(s)|`, so its gradient is `φ_s ∇s + φ_n ∇n`, with `∇n = N` and
@@ -44,15 +43,15 @@ import Foundation
 /// the circle's tangent points, and the walls, ears and bottom run keep their lengths. That
 /// fixes `S = 1.62051r` (a circle's is `1.57080r`) and `κ_p = 1.14038/r`, so
 /// `R_p = 0.87690r`, centred `0.12150r` from the circle's centre along each axis, toward the
-/// bend's corner. The bend is squarer than the circle, by `0.04873r` at its middle: 0.69 pt
-/// at the 185×32 pt housing's `ρ = 14.08`, 0.78 pt at `ρ = 16`, and 0.22 pt on a fillet.
+/// bend's corner. The bend is squarer than the circle, by `0.04873r` at its middle: 0.59 pt
+/// around the 185×32 pt housing, `ρ = 12.08`, 0.68 pt at `ρ = 14`, and 0.22 pt on a fillet.
 ///
 /// **The housing keeps its circular corners.** The spine's convex corner stands outside the
 /// hardware's rim by up to that much, ``rimGap``. The housing alone decides where the chart is
 /// nil, and the rim's antialiasing reads the distance outside it, ``Chart/rimDistance``, not
 /// the spine's offset. The sliver between the rim and the spine charts to offsets down to
-/// `−rimGap`. The body's inner half covers it, so the liquid still meets the hardware, and its
-/// visible lip at each corner's middle is that much thicker.
+/// `−rimGap`. The haze covers it from the rim out, so the liquid still meets the hardware, and
+/// its lip at each corner's middle is that much thicker.
 ///
 /// **The fillet's plateau bounds the band film.** Offsets of a concave arc converge on its
 /// centre and collapse there at `n = R_p`: the metric vanishes, the whole plateau is equally
@@ -203,8 +202,8 @@ struct MercurySpine: Sendable, Equatable {
     /// How far down each wall the taper swells from the band film to the full body, from the
     /// fillet's end.
     ///
-    /// The collar frames the notch, so its sides are the full body: a film there read as no frame
-    /// at all, a lozenge under the notch. Only where the walls meet the screen's top edge must
+    /// How deep a side stands is the melt's to say (`MercuryHaze.melt(at:length:)`), so the walls
+    /// leave it the whole ceiling. Only where they meet the screen's top edge must the spine hold
     /// the body thin, to the film a fillet's plateau can hold, and to stay nearer its wall than
     /// the top edge: a wall's offsets chart onto the wall only up to the bisector of the two,
     /// as far out as the point lies below the edge. The blend therefore runs over the top 12 pt
@@ -407,7 +406,8 @@ struct MercurySpine: Sendable, Equatable {
     ///   the film to the full body, flat at both ends, so the taper is C¹ and the edge has no
     ///   kink.
     ///
-    /// So the body frames the notch on three sides and thins only where it meets the bezel.
+    /// So a body may stand beside the notch as deep as below it, and is held thin only where it
+    /// meets the bezel. A collar's own melt keeps its sides far thinner than that.
     func taper(at s: Double) -> Double {
         guard case .collar(let outline) = kind else { return 1 }
         let local = s > restCenter ? length - s : s

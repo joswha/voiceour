@@ -80,9 +80,10 @@ final class MercurySurfaceView: NSView {
         /// that frame advances under, in place of the drive's own. Never for a pinned harness frame,
         /// and nil in the harness, which moves no panel.
         var panelMotion: MercuryPanelMotion?
-        /// Pixels per layout point the engine rasterizes at. The production scale everywhere
-        /// but the Settings showroom's magnified stage, which draws the same body at twice its
-        /// size and needs twice the pixels to stay sharp; each scale is its own cached frame.
+        /// Pixels per layout point the engine rasterizes at. The production scale everywhere,
+        /// which on a collar is `MercuryAppearance.rasterScale(on:)`, but the Settings showroom's
+        /// magnified stage, which draws the same body at twice its size and needs twice the
+        /// pixels to stay sharp; each scale is its own cached frame.
         var rasterScale: CGFloat = MercuryMetrics.rasterScale
         /// The large Settings surface renders four times the pixels plus a reflection.
         var isPreview = false

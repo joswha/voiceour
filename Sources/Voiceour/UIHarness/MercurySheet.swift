@@ -769,7 +769,7 @@
                     response: shippingResponse,
                     appearance: appearance,
                     paint: paint,
-                    scale: MercuryMetrics.rasterScale
+                    scale: appearance.rasterScale(on: layout)
                 )
             }
 
@@ -1058,8 +1058,13 @@
         }
 
         /// The hardware a collar is worn on, in its own black: the camera housing, which hangs
-        /// from the screen's top edge between its walls with its two rounded bottom corners,
-        /// and the bezel above that edge.
+        /// from the screen's top edge with its two rounded bottom corners, and the bezel above
+        /// that edge.
+        ///
+        /// The housing is the one a photograph of a 16-inch MacBook Pro's panel measured, 0.75 pt
+        /// narrower on each side than macOS reports and turned through 9 pt corners. Drawn as
+        /// reported, or on the body's own spine, it would hide the strip of ground a body rooted
+        /// too far out leaves beside the real edge.
         ///
         /// A composite like the ground, never part of the render. The body is drawn exactly as
         /// the panel draws it, with nothing inside the housing; this only puts back what a real
@@ -1070,34 +1075,19 @@
             cell: CGRect,
             in context: CGContext
         ) {
-            guard case .collar(let outline) = layout.spine.kind else { return }
-            // Canvas-local points have their origin at the canvas centre and +y up, as the
-            // sheet's own axes do.
-            func point(_ x: Double, _ y: Double) -> CGPoint {
-                CGPoint(x: canvas.midX + CGFloat(x), y: canvas.midY + CGFloat(y))
-            }
-            let corner = outline.cornerRadius
-            let housing = CGMutablePath()
-            housing.move(to: point(outline.minX, outline.top))
-            // Each arc adds the straight run before it: down the left wall, then the bottom.
-            housing.addArc(
-                center: point(outline.minX + corner, outline.bottom + corner),
-                radius: CGFloat(corner),
-                startAngle: .pi,
-                endAngle: 3 * .pi / 2,
-                clockwise: false
-            )
-            housing.addArc(
-                center: point(outline.maxX - corner, outline.bottom + corner),
-                radius: CGFloat(corner),
-                startAngle: 3 * .pi / 2,
-                endAngle: 2 * .pi,
-                clockwise: false
-            )
-            housing.addLine(to: point(outline.maxX, outline.top))
-            housing.closeSubpath()
+            guard layout.kind == .collar else { return }
+            let corner: CGFloat = 9
+            // The status element hangs directly under the reported housing, exactly as wide. The
+            // housing runs on up into the bezel, which hides its top corners.
+            let reported = layout.statusRect
+            let housing = CGRect(
+                x: canvas.midX - reported.width / 2,
+                y: canvas.maxY - reported.minY,
+                width: reported.width,
+                height: reported.minY + 2 * corner
+            ).insetBy(dx: 0.75, dy: 0)
             context.setFillColor(gray: 0, alpha: 1)
-            context.addPath(housing)
+            context.addPath(CGPath(roundedRect: housing, cornerWidth: corner, cornerHeight: corner, transform: nil))
             context.fillPath()
             context.fill(CGRect(x: cell.minX, y: canvas.maxY, width: cell.width, height: cell.maxY - canvas.maxY))
         }

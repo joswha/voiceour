@@ -265,10 +265,7 @@ struct MercuryBodyShapeTests {
         let collar = RecordingOverlayLayout.forDisplay(.fixtureNotch)
         let limits = Self.limits(along: collar.spine)
         let speaking = Self.live(levels: [0.5, 0.5])
-        let contexts = [
-            MercuryPoseContext(), MercuryPoseContext(pointerInBand: true), MercuryPoseContext(fullScreen: true),
-        ]
-        for context in contexts {
+        for context in [MercuryPoseContext(), MercuryPoseContext(pointerInBand: true)] {
             let pose = MercuryPose.target(for: speaking, collar: collar.spine, context: context)
             let still = Self.target(length: Double(pose.length), halfHeight: Double(pose.halfHeight))
             for sway in [-MercuryMetrics.maxSway, MercuryMetrics.maxSway] {
@@ -620,7 +617,7 @@ struct MercuryBodyShapeTests {
 
     /// Every rung of the pose ladder as the simulation hands it to the body shape: idle, warming,
     /// listening, speaking, processing and the three outcome gestures. On the `collar` spine,
-    /// speaking also comes with the pointer in the menu-bar band and over a full-screen app.
+    /// speaking also comes with the pointer in the menu-bar band.
     @MainActor
     private static func ladder(collar: MercurySpine?) -> [Shape.Target] {
         let processing = RecordingOverlayModel()
@@ -632,9 +629,8 @@ struct MercuryBodyShapeTests {
             outcome(.error(.inferenceFailed)),
         ].map { MercuryPose.target(for: $0, collar: collar) }
         if let collar {
-            poses += [MercuryPoseContext(pointerInBand: true), MercuryPoseContext(fullScreen: true)].map {
-                MercuryPose.target(for: speaking, collar: collar, context: $0)
-            }
+            let retracted = MercuryPoseContext(pointerInBand: true)
+            poses.append(MercuryPose.target(for: speaking, collar: collar, context: retracted))
         }
         return poses.map { pose in
             Shape.Target(

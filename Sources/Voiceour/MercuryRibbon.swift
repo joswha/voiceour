@@ -117,7 +117,8 @@ final class MercuryEngine {
         var source: MercuryPose?
     }
 
-    /// A live session's room, a showroom's and two recent ones; 150 KiB of lit texels per room.
+    /// A live session's room, a showroom's and two recent ones; 150 KiB of lit texels per room,
+    /// and as much again for one a collar is lit by.
     private static let roomCapacity = 4
     /// An entry is a few hundred bytes, so dozens of recent looks stay metered on both
     /// layouts.
@@ -397,7 +398,7 @@ final class MercuryEngine {
         )
         return Lighting(
             paint: paint,
-            response: MercuryCalibration.displayResponse(anchors: anchors, look: look, paint: paint),
+            response: MercuryCalibration.displayResponse(anchors: anchors, look: look, paint: paint, layout: layout),
             layout: layout
         )
     }
@@ -477,18 +478,21 @@ struct MercuryRibbon: View {
 
     var body: some View {
         let layout = model.layout
+        let appearance = MercuryAppearance(
+            increasedContrast: a11y.contrast == .increased,
+            reducedTransparency: a11y.reduceTransparency
+        )
         MercurySurface(
             configuration: MercurySurfaceView.Configuration(
                 seed: seed(),
                 look: MercuryLook(island: island()),
                 drive: MercurySimulation.Drive.target(for: model, reduceMotion: a11y.reduceMotion),
-                appearance: MercuryAppearance(
-                    increasedContrast: a11y.contrast == .increased
-                ),
+                appearance: appearance,
                 layout: layout,
                 pinnedStep: RenderOverrides.mercuryStep,
                 onFrame: onFrame,
-                panelMotion: panelMotion
+                panelMotion: panelMotion,
+                rasterScale: appearance.rasterScale(on: layout)
             ),
             hitRegion: hitRegion
         )

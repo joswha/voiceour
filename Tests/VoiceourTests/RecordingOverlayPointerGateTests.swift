@@ -8,14 +8,12 @@ import Testing
 /// regions are real fields, laid by the ladder the panel's own drive climbs.
 @MainActor
 struct RecordingOverlayPointerGateTests {
-    /// The speaking collar over a full-screen app spreads its film along the walls and ears into
-    /// the band, so the band holds drawn mercury that the gate must still refuse. Below the band the
-    /// gate takes exactly what the field covers, and the chin under the housing is the body's.
+    /// The speaking collar climbs the walls into the menu-bar band, so the band holds drawn
+    /// mercury that the gate must still refuse. Below the band the gate takes exactly what the
+    /// field covers, and the chin under the housing is the body's.
     @Test func theCollarIgnoresItsBandAndTakesItsChin() {
         let layout = RecordingOverlayLayout.forDisplay(.fixtureNotch)
-        let model = Self.speaking(on: layout)
-        model.update(poseContext: MercuryPoseContext(fullScreen: true))
-        let (region, field) = Self.drawn(model)
+        let (region, field) = Self.drawn(Self.speaking(on: layout))
         let canvas = layout.canvasRect
 
         var coveredInBand = 0
@@ -102,17 +100,17 @@ struct RecordingOverlayPointerGateTests {
             housing: housing,
             displayFrame: display.frame
         )
-        #expect(panel == CGRect(x: 707, y: 1_058, width: 314, height: 59))
+        #expect(panel == CGRect(x: 749, y: 1_051, width: 230, height: 66))
 
         #expect(
             RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 864, y: 1_077), panelFrame: panel)
-                == CGPoint(x: 157, y: 40)
+                == CGPoint(x: 115, y: 40)
         )
         #expect(
-            RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 707, y: 1_058), panelFrame: panel)
-                == CGPoint(x: 0, y: 59)
+            RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 749, y: 1_051), panelFrame: panel)
+                == CGPoint(x: 0, y: 66)
         )
-        #expect(RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 1_021, y: 1_100), panelFrame: panel) == nil)
+        #expect(RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 979, y: 1_100), panelFrame: panel) == nil)
         #expect(RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 600, y: 1_100), panelFrame: panel) == nil)
 
         // 2 pt under the housing, in global coordinates, is the chin the collar takes.

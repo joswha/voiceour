@@ -1,11 +1,24 @@
 import CoreGraphics
 import Foundation
 
-/// Accessibility state the opaque body renders against.
+/// Accessibility state the body renders against.
 struct MercuryAppearance: Equatable {
     var increasedContrast: Bool
+    var reducedTransparency = false
 
     static let standard = MercuryAppearance(increasedContrast: false)
+
+    /// The collar ends in a defined edge instead of haze: a reader who asked for more contrast, or
+    /// for less transparency, asked for an outline. The island is opaque to its edge either way.
+    var isCrisp: Bool { increasedContrast || reducedTransparency }
+
+    /// Pixels per layout point the body is drawn at on `layout`: ``MercuryMetrics/rasterScale``
+    /// where it has an edge, and one where it ends in haze. Haze dissolves over points rather than
+    /// pixels, so the layer's linear filter gives back all a second pixel would have shown, at a
+    /// quarter of the work on every frame.
+    func rasterScale(on layout: RecordingOverlayLayout) -> CGFloat {
+        layout.kind == .collar && !isCrisp ? 1 : MercuryMetrics.rasterScale
+    }
 }
 
 /// CPU rasterizer for the one procedural mercury body.
@@ -13,8 +26,14 @@ struct MercuryAppearance: Equatable {
 /// The scalar field remains the sole coverage and hit-test oracle. Its sampled radius
 /// also lifts a half-elliptic crown, at the field's own aspect, whose exact total gradient
 /// supplies the surface normal. A static generated RGB room, the look's paint table and a
-/// bounded two-anchor response complete the material; no highlight, rim or gradient is
-/// authored.
+/// bounded two-anchor response complete the material; on the island no highlight, rim or
+/// gradient is authored.
+///
+/// **The collar is shaded through its haze.** Its cover stage reads ``MercuryHaze/Section``
+/// instead of the field's edge ramp: opacity, the light the ink lets through, and a crown lifted
+/// over the haze's own footprint. Its light stage reads the room's roughest level, because haze
+/// scatters what it reflects. Pixels the ink keeps black are written where they are covered and
+/// never shaded. The island takes none of these steps, and its bytes are the ones it always had.
 ///
 /// Every pixel is charted onto the spine. Pixels with no chart, under the camera housing or
 /// above the screen's top edge, stay clear. On a horizontal straight run, which is the whole
@@ -38,12 +57,12 @@ struct MercuryAppearance: Equatable {
 /// divides and table reads, and the processor overlaps successive pixels' chains only as far
 /// as its instruction window reaches, which across one long loop body is barely past the next
 /// pixel. So each row takes four short passes instead: cover charts, samples and covers each
-/// marked pixel and queues those the body covers; reflect finds where each queued pixel's
+/// marked pixel and queues those with something to shade; reflect finds where each queued pixel's
 /// reflection leaves the crown; light reads the room there through the paint's reflectance;
 /// and write takes each through the display response into the bitmap, or hands it to
 /// calibration. Within a pass the pixels are independent, so their chains overlap. Every
 /// pixel takes exactly the steps of
-/// ``sceneRadiance(of:at:epsilon:crownAspect:environment:paint:)``, in the same order, and
+/// ``sceneRadiance(of:at:epsilon:crownAspect:room:paint:)``, in the same order, and
 /// calibration's samples arrive in the same order.
 ///
 /// **A look adds no per-pixel work.** It reaches a frame as two values taken once per
@@ -53,10 +72,12 @@ struct MercuryAppearance: Equatable {
 final class MercuryRasterizer {
     private var context: CGContext?
     /// Per pixel column, the bit pattern of the last horizontal chart's arc length and the
-    /// station sample at it. A cache of ``MercuryField/stationSample(at:)``, never a second
-    /// evaluator: a key that does not match is simply recomputed.
+    /// station sample at it, or on a collar the cross-section there. A cache of
+    /// ``MercuryField/stationSample(at:)`` and ``MercuryField/section(at:pixelSize:isCrisp:)``,
+    /// never a second evaluator: a key that does not match is simply recomputed.
     private var stationKeys: UnsafeMutablePointer<UInt64>?
     private var stationSamples: UnsafeMutablePointer<MercuryField.StationSample>?
+    private var sections: UnsafeMutablePointer<MercuryHaze.Section>?
     /// One row's covered pixels, then their reflections and their scene radiance, as each
     /// stage hands them to the next. A row never queues more pixels than the canvas is wide.
     private var queue: UnsafeMutablePointer<QueuedPixel>?
@@ -92,11 +113,15 @@ final class MercuryRasterizer {
         var base: Int
     }
 
-    /// A pixel the body covers, as the cover stage leaves it for the stages that shade it.
+    /// A pixel the body covers and lights, as the cover stage leaves it for the stages that shade it.
     private struct QueuedPixel {
+        /// What the crown is lifted from: the field's own sample, or a collar section's.
         var sample: MercuryField.Sample
         var horizontal: Double
         var coverage: Double
+        /// The share of the displayed light the collar's ink lets through; 1 on the island, whose
+        /// write stage never reads it.
+        var light: Double
         var column: Int
     }
 
@@ -118,6 +143,7 @@ final class MercuryRasterizer {
     isolated deinit {
         stationKeys?.deallocate()
         stationSamples?.deallocate()
+        sections?.deallocate()
         queue?.deallocate()
         reflections?.deallocate()
         radiances?.deallocate()
@@ -177,23 +203,28 @@ final class MercuryRasterizer {
 
     // MARK: - One pixel
 
-    /// The share of a pixel of size `pixelSize`, centred on a charted point, that the body
-    /// covers.
-    ///
-    /// The field's own ramp is `½ + φ/(|∇φ|·h)`, clamped. On the housing's own edge the
-    /// hardware takes its share too. The chart ends at the rim, so a pixel whose centre lies
-    /// `d` outside it keeps only the `½ + d/h` of itself that lies outside, and the rim is
-    /// antialiased rather than drawn by centre. That `d` is the chart's
-    /// ``MercurySpine/Chart/rimDistance``, the housing's own distance: on a convex corner the
-    /// eased spine stands up to ``MercurySpine/rimGap`` outside the circular rim, so its
-    /// offset is not. The ears and fillets meet the screen's top edge, which is the canvas
-    /// edge, and the island meets nothing.
+    /// The share of a pixel of size `pixelSize` that an island body covers, from the field at its
+    /// centre: the field's own ramp `½ + φ/(|∇φ|·h)`, clamped.
     @inline(__always)
-    static func coverage(of sample: MercuryField.Sample, chart: MercurySpine.Chart, pixelSize: Double) -> Double {
+    static func coverage(of sample: MercuryField.Sample, pixelSize: Double) -> Double {
         let fieldGradient = sample.gradient
         let gradientLength = (fieldGradient * fieldGradient).sum().squareRoot()
         guard gradientLength > 1e-9 else { return 0 }
-        let body = ramp(sample.value, width: gradientLength * pixelSize)
+        return ramp(sample.value, width: gradientLength * pixelSize)
+    }
+
+    /// The opacity a collar's `section` gives the pixel of size `pixelSize` centred on `chart`'s
+    /// point.
+    ///
+    /// On the housing's own edge the hardware takes its share. The chart ends at the rim, so a
+    /// pixel whose centre lies `d` outside it keeps only the `½ + d/h` of itself that lies
+    /// outside, and the rim is antialiased rather than drawn by centre. That `d` is the chart's
+    /// ``MercurySpine/Chart/rimDistance``, the housing's own distance: on a convex corner the
+    /// eased spine stands up to ``MercurySpine/rimGap`` outside the circular rim, so its
+    /// offset is not. The ears and fillets meet the screen's top edge, which is the canvas edge.
+    @inline(__always)
+    static func coverage(of section: MercuryHaze.Section, chart: MercurySpine.Chart, pixelSize: Double) -> Double {
+        let body = section.coverage(at: chart.normalOffset)
         guard chart.bordersHousing else { return body }
         return body * ramp(chart.rimDistance, width: pixelSize)
     }
@@ -213,23 +244,24 @@ final class MercuryRasterizer {
 
     /// The linear scene radiance a covered point reflects: the room, seen off the crown the
     /// sample lifts at `crownAspect` from the finite eye, times the paint's reflectance. The
-    /// defaults are the stock look's: the shipped crown and liquid mercury.
+    /// defaults are the stock look's: the shipped crown and liquid mercury. `room` is the level
+    /// the body reflects, mirrored by the island and scattered by the collar's haze.
     ///
     /// The pixel loop runs its two halves as separate stages:
     /// ``reflection(of:at:epsilon:crownAspect:)`` for every covered pixel of a row, then
-    /// ``radiance(of:environment:paint:)``.
+    /// ``radiance(of:room:paint:)``.
     @inline(__always)
     static func sceneRadiance(
         of sample: MercuryField.Sample,
         at point: SIMD2<Double>,
         epsilon: Double,
         crownAspect: Double = MercuryMetrics.crownAspect,
-        environment: MercuryEnvironment,
+        room: MercuryEnvironment.Level,
         paint: MercuryPaintLookup = .stock
     ) -> SIMD3<Double> {
         radiance(
             of: reflection(of: sample, at: point, epsilon: epsilon, crownAspect: crownAspect),
-            environment: environment,
+            room: room,
             paint: paint.table
         )
     }
@@ -277,12 +309,12 @@ final class MercuryRasterizer {
     @inline(__always)
     private static func radiance(
         of reflection: Reflection,
-        environment: MercuryEnvironment,
+        room: MercuryEnvironment.Level,
         paint: MercuryPaintLookup.Table
     ) -> SIMD3<Double> {
-        let room = environment.radiance(reflection.direction)
+        let light = room.radiance(reflection.direction)
         return SIMD3<Double>(
-            Double(room.x), Double(room.y), Double(room.z)
+            Double(light.x), Double(light.y), Double(light.z)
         ) * paint.fresnel(cosine: reflection.incidence)
     }
 
@@ -317,11 +349,13 @@ final class MercuryRasterizer {
         if columnCapacity < width {
             stationKeys?.deallocate()
             stationSamples?.deallocate()
+            sections?.deallocate()
             queue?.deallocate()
             reflections?.deallocate()
             radiances?.deallocate()
             stationKeys = UnsafeMutablePointer<UInt64>.allocate(capacity: width)
             stationSamples = UnsafeMutablePointer<MercuryField.StationSample>.allocate(capacity: width)
+            sections = UnsafeMutablePointer<MercuryHaze.Section>.allocate(capacity: width)
             queue = UnsafeMutablePointer<QueuedPixel>.allocate(capacity: width)
             reflections = UnsafeMutablePointer<Reflection>.allocate(capacity: width)
             radiances = UnsafeMutablePointer<SIMD3<Double>>.allocate(capacity: width)
@@ -354,8 +388,8 @@ final class MercuryRasterizer {
         sampleStride: Int = 1,
         samples: inout [SIMD3<Float>]?
     ) {
-        guard let data = context.data, let stationKeys, let stationSamples, let queue, let reflections, let radiances,
-            let mask
+        guard let data = context.data, let stationKeys, let stationSamples, let sections, let queue, let reflections,
+            let radiances, let mask
         else { return }
         let width = context.width
         let height = context.height
@@ -388,6 +422,10 @@ final class MercuryRasterizer {
         let boxes = bendBoxes
         let keptCharts = bendCharts
         let keptStates = bendChartStates
+        // Only a collar has kept charts to lay out, and only a collar has haze.
+        let isHazed: Bool
+        if case .collar = spine.kind { isHazed = true } else { isHazed = false }
+        let isCrisp = appearance.isCrisp
         let collecting = samples != nil
         var skip = 0
         let selectedResponse: MercuryDisplayResponse?
@@ -406,10 +444,12 @@ final class MercuryRasterizer {
         // Taken once: a lazy global would check its initializer at every one of a pixel's reads.
         let optics = MercuryOptics.tables
         // The look's two per-frame inputs, also taken once: the paint's table, read through its
-        // address, and the crown's aspect. The table borrows `paint`'s storage, which outlives
-        // every row: a parameter is guaranteed alive for the whole call.
+        // address, and the crown's aspect. The table borrows `paint`'s storage, and the room's
+        // level `environment`'s; both outlive every row, because a parameter is guaranteed alive
+        // for the whole call.
         let reflectance = paint.table
         let crownAspect = field.crownAspect
+        let room = isHazed ? environment.scattered : environment.mirrored
         for row in rows {
             let vertical = canvasMaxY - (Double(row) + 0.5) * pixelSize
             let words = mask + row * wordsPerRow
@@ -460,23 +500,56 @@ final class MercuryRasterizer {
                             guard let fresh = spine.chart(at: point) else { continue }
                             chart = fresh
                         }
-                        let station: MercuryField.StationSample
-                        if chart.isHorizontal {
-                            let key = chart.arcLength.bitPattern
-                            if stationKeys[columnIndex] != key {
-                                stationKeys[columnIndex] = key
-                                stationSamples[columnIndex] = field.stationSample(at: chart.arcLength)
+                        let entry: QueuedPixel
+                        if isHazed {
+                            let section: MercuryHaze.Section
+                            if chart.isHorizontal {
+                                let key = chart.arcLength.bitPattern
+                                if stationKeys[columnIndex] != key {
+                                    stationKeys[columnIndex] = key
+                                    sections[columnIndex] = field.section(
+                                        at: chart.arcLength, pixelSize: pixelSize, isCrisp: isCrisp)
+                                }
+                                section = sections[columnIndex]
+                            } else {
+                                section = field.section(at: chart.arcLength, pixelSize: pixelSize, isCrisp: isCrisp)
                             }
-                            station = stationSamples[columnIndex]
+                            let offset = chart.normalOffset
+                            guard offset < section.reach else { continue }
+                            let coverage = Self.coverage(of: section, chart: chart, pixelSize: pixelSize)
+                            guard coverage > 0 else { continue }
+                            let light = section.light(at: offset)
+                            // Calibration meters the liquid a reader sees, not the ink over it.
+                            if collecting, coverage <= 0.5 || light < 0.5 { continue }
+                            guard light > 0 else {
+                                bytes[(row * width + columnIndex) * 4 + 3] = Self.alphaByte(coverage)
+                                continue
+                            }
+                            entry = QueuedPixel(
+                                sample: section.crown(at: offset, on: chart), horizontal: horizontal,
+                                coverage: coverage, light: light, column: columnIndex)
                         } else {
-                            station = field.stationSample(at: chart.arcLength)
+                            let station: MercuryField.StationSample
+                            if chart.isHorizontal {
+                                let key = chart.arcLength.bitPattern
+                                if stationKeys[columnIndex] != key {
+                                    stationKeys[columnIndex] = key
+                                    stationSamples[columnIndex] = field.stationSample(at: chart.arcLength)
+                                }
+                                station = stationSamples[columnIndex]
+                            } else {
+                                station = field.stationSample(at: chart.arcLength)
+                            }
+                            guard station.radius > 0 else { continue }
+                            let sample = field.sample(at: point, chart: chart, station: station)
+                            let coverage = Self.coverage(of: sample, pixelSize: pixelSize)
+                            guard coverage > 0 else { continue }
+                            if collecting, coverage <= 0.5 { continue }
+                            entry = QueuedPixel(
+                                sample: sample, horizontal: horizontal, coverage: coverage, light: 1,
+                                column: columnIndex)
                         }
-                        guard station.radius > 0 else { continue }
-                        let sample = field.sample(at: point, chart: chart, station: station)
-                        let coverage = Self.coverage(of: sample, chart: chart, pixelSize: pixelSize)
-                        guard coverage > 0 else { continue }
                         if collecting {
-                            guard coverage > 0.5 else { continue }
                             // Count covered pixels across row boundaries, before the
                             // expensive reflection and lighting passes.
                             if skip > 0 {
@@ -485,8 +558,7 @@ final class MercuryRasterizer {
                             }
                             skip = sampleStride - 1
                         }
-                        queue[queued] = QueuedPixel(
-                            sample: sample, horizontal: horizontal, coverage: coverage, column: columnIndex)
+                        queue[queued] = entry
                         queued += 1
                     }
                 }
@@ -501,7 +573,7 @@ final class MercuryRasterizer {
                 )
             }
             for entry in 0..<queued {
-                radiances[entry] = Self.radiance(of: reflections[entry], environment: environment, paint: reflectance)
+                radiances[entry] = Self.radiance(of: reflections[entry], room: room, paint: reflectance)
             }
             // Write.
             if collecting {
@@ -511,7 +583,8 @@ final class MercuryRasterizer {
                 }
             } else if let displayLookup {
                 for entry in 0..<queued {
-                    let display = displayLookup.map(radiances[entry])
+                    var display = displayLookup.map(radiances[entry])
+                    if isHazed { display *= queue[entry].light }
                     let coverage = queue[entry].coverage
                     let index = (row * width + queue[entry].column) * 4
                     if coverage >= 1 {
@@ -534,7 +607,7 @@ final class MercuryRasterizer {
     /// they were charted on exactly these.
     ///
     /// Each bend gets the box of pixels around it: a convex corner's quadrant, out to the
-    /// farthest the body can reach past it, the spine's ceiling and its ramp; a fillet's square.
+    /// farthest the haze of a body at the spine's ceiling reaches past it; a fillet's square.
     /// A pixel outside every box is simply charted afresh, so the boxes decide only what is kept.
     private func prepareBendCharts(spine: MercurySpine, canvas: CGRect, pixelSize: Double, width: Int, height: Int) {
         let key = BendChartKey(spine: spine, canvas: canvas, pixelSize: pixelSize)
@@ -544,7 +617,7 @@ final class MercuryRasterizer {
         guard case .collar(let outline) = spine.kind else { return }
         let canvasMinX = Double(canvas.minX)
         let canvasMaxY = Double(canvas.maxY)
-        let reach = spine.maxHalfHeight + 5
+        let reach = MercuryHaze.reach(ofDepth: spine.maxHalfHeight) + 1
         let corner = outline.cornerRadius
         let fillet = outline.filletRadius
         let regions = [

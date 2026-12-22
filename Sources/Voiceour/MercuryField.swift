@@ -55,12 +55,12 @@ struct MercuryField {
 
     /// A box around one piece of the body, and how far past it the coverage ramp reaches.
     ///
-    /// The rasterizer covers a pixel of size `h` only where `φ > −½·h·|∇φ|`. Inside the span
-    /// `φ` falls by exactly one per point of normal offset past an edge, so a covered centre
+    /// The rasterizer covers an island pixel of size `h` only where `φ > −½·h·|∇φ|`. Inside the
+    /// span `φ` falls by exactly one per point of normal offset past an edge, so a covered centre
     /// lies at most `½·h·|∇φ|` past its piece, along the normal; beyond the span the cap is a
-    /// true distance, with `|∇φ| = 1`. Every pixel centre the rasterizer can cover therefore
-    /// lies in some extent's box grown by `rampReach · h`, which is what lets it skip every
-    /// pixel outside them.
+    /// true distance, with `|∇φ| = 1`. A collar's haze ends inside its piece's own box. Every pixel
+    /// centre the rasterizer can cover therefore lies in some extent's box grown by
+    /// `rampReach · h`, which is what lets it skip every pixel outside them.
     struct Extent: Equatable {
         /// The box's least corner, canvas-local.
         var lower: SIMD2<Double>
@@ -313,6 +313,23 @@ struct MercuryField {
         )
     }
 
+    /// The collar's cross-section at arc length `s`: ``MercuryHaze/Section`` on the depth this
+    /// field lays there, and none past either end of the body, where a collar's depth has run
+    /// out. What the rasterizer covers and shades the collar by, read off the one station table
+    /// the hit test reads, so its half-transparent line is the silhouette itself.
+    func section(at arcLength: Double, pixelSize: Double, isCrisp: Bool) -> MercuryHaze.Section {
+        guard arcLength > spanStart, arcLength < spanEnd else { return .none }
+        let station = stationSample(at: arcLength)
+        let depth = station.center + station.radius
+        guard depth > 0 else { return .none }
+        return MercuryHaze.Section(
+            depth: depth,
+            slope: (station.centerSlope + station.radiusSlope) / slopeLength,
+            pixelSize: pixelSize,
+            isCrisp: isCrisp
+        )
+    }
+
     // MARK: - Extents
 
     /// The span's extents: each station interval, split wherever the spine hands over from one
@@ -337,7 +354,9 @@ struct MercuryField {
     ///   its own squarer spine, at most `spine.rimGap` deep, so a corner piece's range starts
     ///   there.
     ///
-    /// Everywhere else a piece's range starts at the spine.
+    /// Everywhere else a piece's range starts at the spine. It ends where the haze does, at
+    /// `MercuryHaze.reach(ofDepth:)` of the deepest edge on the piece: the reach only grows with
+    /// the depth, so no covered point of the piece lies past it.
     ///
     /// The ramp's reach comes from the steepest climb the edges can make along the piece,
     /// `|φ_s| ≤ T·|e_a|/max(L, 1) + |T′|·|e|`, and `|∇φ| = √(1 + (φ_s/metric)²)`. Off the
@@ -393,8 +412,8 @@ struct MercuryField {
                 var outer = outerEdge >= 0 ? taper.greatest * outerEdge : taper.least * outerEdge
                 var inner = innerEdge >= 0 ? taper.least * innerEdge : taper.greatest * innerEdge
                 if outline != nil {
-                    outer = Swift.max(outer, 0)
-                    inner = Swift.max(inner, curvature > 0 ? -spine.rimGap : 0)
+                    outer = MercuryHaze.reach(ofDepth: Swift.max(outer, 0))
+                    inner = curvature > 0 ? -spine.rimGap : 0
                 }
                 let corners = (
                     startFoot.point + inner * startFoot.normal,

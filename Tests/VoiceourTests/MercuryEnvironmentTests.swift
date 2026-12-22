@@ -108,7 +108,7 @@ struct MercuryEnvironmentTests {
                 epsilon * sin(angle),
                 -1
             )
-            let value = environment.radiance(direction)
+            let value = environment.mirrored.radiance(direction)
             minimum = SIMD3(
                 Swift.min(minimum.x, value.x),
                 Swift.min(minimum.y, value.y),
@@ -313,8 +313,8 @@ struct MercuryEnvironmentTests {
             let stock = shipped.room
             let environment = MercuryEnvironment(world: world, seed: shipped.seed, lighting: lit)
 
-            let glowing = Self.double(environment.radiance(axis))
-            let added = glowing - Self.double(stock.radiance(axis))
+            let glowing = Self.double(environment.mirrored.radiance(axis))
+            let added = glowing - Self.double(stock.mirrored.radiance(axis))
             let addedLuminance = MercuryDisplayResponse.luminance(added)
             let hueError = added / addedLuminance - color
             #expect(addedLuminance > 0.3, "\(context) axis gained \(addedLuminance)")
@@ -325,7 +325,7 @@ struct MercuryEnvironmentTests {
             #expect(glowing.z > glowing.x && glowing.z > glowing.y, "\(context) axis \(glowing)")
 
             let topGain = MercuryDisplayResponse.luminance(
-                Self.double(environment.radiance(top)) - Self.double(stock.radiance(top))
+                Self.double(environment.mirrored.radiance(top)) - Self.double(stock.mirrored.radiance(top))
             )
             #expect(abs(topGain) < 2e-3, "\(context) top gained \(topGain)")
 
@@ -477,7 +477,7 @@ struct MercuryEnvironmentTests {
     private static func peakLuminance(_ environment: MercuryEnvironment) -> Double {
         var peak = 0.0
         for direction in denseDirections {
-            let value = double(environment.radiance(direction))
+            let value = double(environment.mirrored.radiance(direction))
             peak = Swift.max(peak, MercuryDisplayResponse.luminance(value))
         }
         return peak

@@ -304,11 +304,10 @@ struct RecordingOverlayConductorTests {
     ]
 }
 
-/// The controller's pure geometry: where the collar's panel goes, how far the body leans, and when
-/// the frontmost window is full screen.
+/// The controller's pure geometry: where the collar's panel goes and how far the body leans.
 struct RecordingOverlayHandOffGeometryTests {
-    /// Centred on the housing and flush with the top edge, the collar's canvas lays its outline on
-    /// the housing: the outline's walls land on the housing's.
+    /// Centred on the housing and flush with the top edge, the collar's canvas roots its body 2 pt
+    /// under the hardware: the outline's walls and its bottom lie that far inside the housing's.
     @Test(arguments: [OverlayDisplay.fixtureNotch, .fixtureWideNotch])
     func theCollarHangsFromTheTopEdgeAroundItsHousing(display: OverlayDisplay) throws {
         let housing = try #require(display.housing)
@@ -326,9 +325,9 @@ struct RecordingOverlayHandOffGeometryTests {
         #expect(frame.maxY == display.frame.maxY)
         #expect(frame.midX == housing.midX)
         // Canvas-local x, origin at the canvas centre, in global x.
-        #expect(abs(Double(frame.midX) + outline.minX - Double(housing.minX)) < 1e-9)
-        #expect(abs(Double(frame.midX) + outline.maxX - Double(housing.maxX)) < 1e-9)
-        #expect(abs(Double(frame.midY) + outline.bottom - Double(housing.minY)) < 1e-9)
+        #expect(abs(Double(frame.midX) + outline.minX - Double(housing.minX) - 2) < 1e-9)
+        #expect(abs(Double(frame.midX) + outline.maxX - Double(housing.maxX) + 2) < 1e-9)
+        #expect(abs(Double(frame.midY) + outline.bottom - Double(housing.minY) - 2) < 1e-9)
     }
 
     @Test func theLeanIsTheWindowsOffsetInHalfDisplayWidthsHeldToOne() {
@@ -359,18 +358,6 @@ struct RecordingOverlayHandOffGeometryTests {
         #expect(
             RecordingOverlayController.lean(towardWindow: window(centredAt: 10), anchorX: anchor, displayFrame: .zero)
                 == 0)
-    }
-
-    @Test func aWindowIsFullScreenWhenItFillsTheDisplayToWithinAPoint() {
-        let display = OverlayDisplay.fixtureNotch.frame
-        #expect(RecordingOverlayController.isFullScreen(window: display, displayFrame: display))
-        #expect(
-            RecordingOverlayController.isFullScreen(window: display.insetBy(dx: 0.5, dy: 0.5), displayFrame: display))
-        #expect(!RecordingOverlayController.isFullScreen(window: display.insetBy(dx: 0, dy: 2), displayFrame: display))
-        // A maximised window stops at the menu bar: the band beside the notch is still menus.
-        let maximised = OverlayDisplay.fixtureNotch.visibleFrame
-        #expect(!RecordingOverlayController.isFullScreen(window: maximised, displayFrame: display))
-        #expect(!RecordingOverlayController.isFullScreen(window: nil, displayFrame: display))
     }
 
     /// Quartz measures down from the primary display's top edge; AppKit measures up from its

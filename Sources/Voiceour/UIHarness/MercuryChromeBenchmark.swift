@@ -11,13 +11,13 @@
     /// Three stock corpora on purpose. The 4,096-seed screen samples a fixed reflection manifold
     /// cheaply enough to bound the random room. The 64-seed raster corpus then verifies
     /// the real body, Fresnel, coverage, tone response and 8-bit output. The 64-seed collar
-    /// corpus holds the collar around the 185×32 housing to the same per-seed bounds, lit by
+    /// corpus holds the collar around the 185×32 housing to its haze's own per-seed bounds, lit by
     /// the response each seed's own collar bodies solve, as the engine lights them. None is a
     /// substitute for the contact sheets; each rejects failure modes an eye can miss.
     ///
     /// Both user rooms run the 4,096-seed screen on the stock look. The look corpus then
     /// holds every named look, on the island and on that collar, and the corners of tone,
-    /// underglow, temperature and metal, to the same luminance bounds through the path a
+    /// underglow, temperature and metal, to their layout's luminance bounds through the path a
     /// session takes: the look's room lighting, paint table, metered response and tuned body.
     /// One non-stock look repeats the 120 Hz budgets, because a look may change bake-time
     /// inputs only.
@@ -116,8 +116,8 @@
             var engineLayerCoreFractionAt120Hz: Double
         }
 
-        /// The collar around the 185×32 housing: its 64-seed corpus under the distribution
-        /// screen's per-seed bounds, and the speaking collar's raster cost.
+        /// The collar around the 185×32 housing: its 64-seed corpus under the haze's per-seed
+        /// bounds, and the speaking collar's raster cost.
         struct CollarSummary: Codable {
             /// The canvas the collar is drawn on, points, width then height.
             var canvas: [Double]
@@ -134,6 +134,13 @@
             var worstGroundSeparation: Double
             var failedSeeds: Int
             var failureCounts: [String: Int]
+            var haze: RasterCost
+            /// The same body under Reduce Transparency, which ends it in an edge and draws it at
+            /// twice the scale.
+            var crisp: RasterCost
+        }
+
+        struct RasterCost: Codable {
             var rasterP50Milliseconds: Double
             var rasterP95Milliseconds: Double
             var rasterP99Milliseconds: Double
@@ -259,21 +266,8 @@
                         + "\(format(collar.increasedContrastNearWhiteFraction)) > 0.02"
                 )
             }
-            if collar.rasterP50Milliseconds > 0.55 {
-                failures.append(
-                    "collar raster p50 \(format(collar.rasterP50Milliseconds))ms > 0.55ms"
-                )
-            }
-            if collar.rasterP99Milliseconds > 0.70 {
-                failures.append(
-                    "collar raster p99 \(format(collar.rasterP99Milliseconds))ms > 0.70ms"
-                )
-            }
-            if collar.rasterCoreFractionAt120Hz > 0.066 {
-                failures.append(
-                    "collar 120 Hz raster CPU \(format(collar.rasterCoreFractionAt120Hz)) > 0.066 core"
-                )
-            }
+            failures += rasterFailures(collar.haze, arm: "collar ")
+            failures += rasterFailures(collar.crisp, arm: "crisp collar ")
             failures += frameFailures(lookPerformance, arm: "\(performanceLook.displayName) ")
             let lookCases = [("look", looks.looks + looks.corners), ("collar look", looks.collarLooks)]
             for (kind, summaries) in lookCases {
@@ -312,9 +306,11 @@
                 " collarFailed=\(collar.failedSeeds)/\(collar.seeds)"
                 + " collarWhite=\(format(collar.nearWhiteFraction))/"
                 + "\(format(collar.increasedContrastNearWhiteFraction))"
-                + " collarRaster=\(format(collar.rasterP50Milliseconds))/"
-                + "\(format(collar.rasterP99Milliseconds))ms"
-                + " collarCPU@120=\(format(collar.rasterCoreFractionAt120Hz))core"
+                + " collarRaster=\(format(collar.haze.rasterP50Milliseconds))/"
+                + "\(format(collar.haze.rasterP99Milliseconds))ms"
+                + " collarCPU@120=\(format(collar.haze.rasterCoreFractionAt120Hz))core"
+                + " crispCollarRaster=\(format(collar.crisp.rasterP50Milliseconds))/"
+                + "\(format(collar.crisp.rasterP99Milliseconds))ms"
             print(
                 "mercury-benchmark: seeds=\(distribution.seeds)"
                     + " failed=\(distribution.failedSeeds)"
@@ -363,7 +359,7 @@
             listeningDirections: [SIMD3<Double>],
             speakingDirections: [SIMD3<Double>]
         ) -> DistributionSummary {
-            var tally = DistributionTally()
+            var tally = DistributionTally(bounds: .mirror)
             // Spectral Weather has no per-direction form outside its bake, so its screen
             // runs the bake itself at the two manifolds' directions.
             let weatherBasis =
@@ -450,11 +446,79 @@
             return sky.map(\.double)
         }
 
-        /// The distribution screen's per-seed bounds and their running verdict over a corpus:
-        /// one definition of a failed seed, which both rooms' 4,096-seed screens and the collar
-        /// corpus apply.
+        /// What a body's displayed luminance must hold in every room, over the pixels it meters.
+        ///
+        /// The two materials fail in opposite ways. Chrome goes flat: without black cards beside
+        /// real highlights it reads as grey plastic. Haze goes hard: contrast inside its lip draws
+        /// a bright wire beside a dark one. So the island's bounds demand contrast and the
+        /// collar's limit it.
+        private struct Bounds {
+            var median: ClosedRange<Double>
+            var highlight: ClosedRange<Double>
+            /// The least 95th percentile less the 5th.
+            var leastSpan: Double
+            /// The most 95th percentile over the 5th. Like colour, a stock-only gate: a coat that
+            /// splits its light into bands is one a reader chose.
+            var mostContrast: Double
+            /// The most of the body at or under 0.01. Chrome needs real black-card structure, so it
+            /// is rejected only when that takes over more than a quarter of the body; an earlier
+            /// 10% bound mislabeled the material cue itself as a failure.
+            var crushed: Double
+            /// The most colour the whole body may take from its room.
+            var cast: Double
+            /// The body grows out of the housing's black, which stands off any light ground.
+            var isInked: Bool
+
+            static let mirror = Bounds(
+                median: 0.18...0.55,
+                highlight: 0.60...0.92,
+                leastSpan: 0.30,
+                mostContrast: .infinity,
+                crushed: 0.25,
+                cast: 0.06,
+                isInked: false
+            )
+
+            static let haze = Bounds(
+                median: 0.35...0.65,
+                highlight: 0.40...0.92,
+                leastSpan: 0,
+                mostContrast: 6,
+                crushed: 0.02,
+                cast: 0.07,
+                isInked: true
+            )
+
+            static func bounds(on layout: RecordingOverlayLayout) -> Bounds {
+                layout.kind == .collar ? haze : mirror
+            }
+
+            /// The bounds one body's `stats` break, one entry per ground for the ground bound, and
+            /// the least it stands off a dark, a mid and a light ground.
+            @MainActor
+            func verdict(on stats: Percentiles) -> (violations: [String], separation: Double) {
+                var violations: [String] = []
+                if !median.contains(stats.p50) { violations.append("median") }
+                if !highlight.contains(stats.p95) { violations.append("highlight") }
+                if stats.p95 - stats.p05 < leastSpan { violations.append("flat") }
+                var least = Double.infinity
+                for ground in [0.075, 0.45, 0.95] {
+                    let separation = Swift.max(
+                        contrastRatio(isInked ? 0 : stats.p05, ground),
+                        contrastRatio(stats.p95, ground)
+                    )
+                    least = Swift.min(least, separation)
+                    if separation < 1.5 { violations.append("ground") }
+                }
+                return (violations, least)
+            }
+        }
+
+        /// The per-seed bounds' running verdict over a corpus: one definition of a failed seed,
+        /// which both rooms' 4,096-seed screens and the collar corpus apply.
         @MainActor
         private struct DistributionTally {
+            let bounds: Bounds
             private(set) var listeningMedians: [Double] = []
             private(set) var speakingMedians: [Double] = []
             private(set) var darkTails: [Double] = []
@@ -468,10 +532,15 @@
             private(set) var failureCounts: [String: Int] = [:]
 
             /// Holds one seed's displayed listening and speaking samples to every bound. A
-            /// violation is tallied per body for the median, highlight and span bounds, per body
-            /// and ground for the ground bound, and once per seed for the area, saturation and
-            /// cast bounds.
-            mutating func screen(listening: [SIMD3<Double>], speaking: [SIMD3<Double>]) {
+            /// violation is tallied per body for the bounds on its luminance, per body and ground
+            /// for the ground bound, and once per seed for the area, saturation and cast bounds.
+            /// `nearWhite` is the worse body's near-white share where the samples are not what is
+            /// drawn.
+            mutating func screen(
+                listening: [SIMD3<Double>],
+                speaking: [SIMD3<Double>],
+                nearWhite: Double? = nil
+            ) {
                 let listeningStats = percentiles(listening.map(MercuryDisplayResponse.luminance).sorted())
                 let speakingStats = percentiles(speaking.map(MercuryDisplayResponse.luminance).sorted())
                 listeningMedians.append(listeningStats.p50)
@@ -480,7 +549,7 @@
                 highlightTails.append(contentsOf: [listeningStats.p95, speakingStats.p95])
 
                 let crushed = Swift.max(crushedFraction(listening), crushedFraction(speaking))
-                let ceiling = Swift.max(nearCeilingFraction(listening), nearCeilingFraction(speaking))
+                let ceiling = nearWhite ?? Swift.max(nearCeilingFraction(listening), nearCeilingFraction(speaking))
                 let saturation = Swift.max(saturationP95(listening), saturationP95(speaking))
                 let roomCast = Swift.max(cast(listening), cast(speaking))
                 worstCrushed = Swift.max(worstCrushed, crushed)
@@ -490,30 +559,12 @@
 
                 var violations: [String] = []
                 for stats in [listeningStats, speakingStats] {
-                    if stats.p50 < 0.18 || stats.p50 > 0.55 {
-                        violations.append("median")
-                    }
-                    if stats.p95 < 0.60 || stats.p95 > 0.92 {
-                        violations.append("highlight")
-                    }
-                    if stats.p95 - stats.p05 < 0.30 {
-                        violations.append("flat")
-                    }
-                    for ground in [0.075, 0.45, 0.95] {
-                        let separation = Swift.max(
-                            contrastRatio(stats.p05, ground),
-                            contrastRatio(stats.p95, ground)
-                        )
-                        worstGround = Swift.min(worstGround, separation)
-                        if separation < 1.5 {
-                            violations.append("ground")
-                        }
-                    }
+                    let verdict = bounds.verdict(on: stats)
+                    violations += verdict.violations
+                    worstGround = Swift.min(worstGround, verdict.separation)
+                    if stats.p95 > bounds.mostContrast * stats.p05 { violations.append("hard") }
                 }
-                // Chrome needs real black-card structure. Reject only when it takes over
-                // more than a quarter of the body; the earlier 10% bound mislabeled the
-                // material cue itself as a failure.
-                if crushed > 0.25 {
+                if crushed > bounds.crushed {
                     violations.append("crushed")
                 }
                 if ceiling > 0.02 {
@@ -522,7 +573,7 @@
                 if saturation > 0.12 {
                     violations.append("saturation")
                 }
-                if roomCast > 0.06 {
+                if roomCast > bounds.cast {
                     violations.append("cast")
                 }
                 for violation in violations {
@@ -851,8 +902,24 @@
                 medianTarget: MercuryMetrics.increasedContrastMedian,
                 highlightTarget: MercuryMetrics.increasedContrastHighlight
             )
+            let bounds = Bounds.bounds(on: layout)
             var failures: [String] = []
             if increased == nil { failures.append("increasedContrastSolve") }
+            /// What a reader sees near white of a collar, whose ink and haze darken what the
+            /// response lights. Nil on the island, whose samples are the pixels themselves.
+            func drawnNearWhite(_ field: MercuryField, _ appearance: MercuryAppearance) -> Double? {
+                guard layout.kind == .collar else { return nil }
+                return nearWhiteFraction(
+                    of: rasterizer.image(
+                        field: field,
+                        environment: environment,
+                        response: response,
+                        appearance: appearance,
+                        paint: paint,
+                        scale: appearance.rasterScale(on: layout)
+                    )
+                )
+            }
             for (pose, field) in fields.enumerated() {
                 let scene = rasterizer.sampleSceneRadiance(
                     field: field,
@@ -870,25 +937,19 @@
                 tally.darkTails.append(stats.p05)
                 tally.highlightTails.append(stats.p95)
                 tally.narrowestSpan = Swift.min(tally.narrowestSpan, stats.p95 - stats.p05)
-                if stats.p50 < 0.18 || stats.p50 > 0.55 { failures.append("median") }
-                if stats.p95 < 0.60 || stats.p95 > 0.92 { failures.append("highlight") }
-                if stats.p95 - stats.p05 < 0.30 { failures.append("flat") }
-                for ground in [0.075, 0.45, 0.95] {
-                    let separation = Swift.max(
-                        contrastRatio(stats.p05, ground),
-                        contrastRatio(stats.p95, ground)
-                    )
-                    tally.worstGround = Swift.min(tally.worstGround, separation)
-                    if separation < 1.5 { failures.append("ground") }
-                }
+                let verdict = bounds.verdict(on: stats)
+                failures += verdict.violations
+                tally.worstGround = Swift.min(tally.worstGround, verdict.separation)
                 let crushed = crushedFraction(display)
-                let ceiling = nearCeilingFraction(display)
+                let ceiling = drawnNearWhite(field, .standard) ?? nearCeilingFraction(display)
                 tally.worstCrushed = Swift.max(tally.worstCrushed, crushed)
                 tally.worstCeiling = Swift.max(tally.worstCeiling, ceiling)
-                if crushed > 0.25 { failures.append("crushed") }
+                if crushed > bounds.crushed { failures.append("crushed") }
                 if ceiling > 0.02 { failures.append("ceiling") }
                 if let increased {
-                    let white = nearCeilingFraction(scene.map(increased.map))
+                    let white =
+                        drawnNearWhite(field, MercuryAppearance(increasedContrast: true))
+                        ?? nearCeilingFraction(scene.map(increased.map))
                     tally.worstIncreasedWhite = Swift.max(tally.worstIncreasedWhite, white)
                     if white > 0.02 { failures.append("increasedContrastWhite") }
                 }
@@ -1040,12 +1101,14 @@
 
         /// Wall time per frame over 240 rasters of one body in `paint`, then the CPU 1,200 more
         /// cost as a fraction of one core at 120 Hz. `rasterizer` must already have drawn this
-        /// canvas once, so neither measure carries its context allocation.
+        /// canvas once at this scale, so neither measure carries its context allocation.
         private static func rasterTiming(
             field: MercuryField,
             environment: MercuryEnvironment,
             response: MercuryDisplayResponse,
+            appearance: MercuryAppearance = .standard,
             paint: MercuryPaintLookup,
+            scale: CGFloat = scale,
             rasterizer: MercuryRasterizer
         ) -> (p50: Double, p95: Double, p99: Double, coreFractionAt120Hz: Double) {
             var durations: [Double] = []
@@ -1056,7 +1119,7 @@
                     field: field,
                     environment: environment,
                     response: response,
-                    appearance: .standard,
+                    appearance: appearance,
                     paint: paint,
                     scale: scale
                 )
@@ -1074,7 +1137,7 @@
                         field: field,
                         environment: environment,
                         response: response,
-                        appearance: .standard,
+                        appearance: appearance,
                         paint: paint,
                         scale: scale
                     )?.width ?? 0
@@ -1173,13 +1236,9 @@
             )
         }
 
-        /// The 120 Hz budgets. Every look is held to the stock ones: a look changes only
-        /// bake-time inputs and per-instance scalars, never per-pixel work. `arm` names a
+        /// The 120 Hz raster budgets, which every body on every layout is held to. `arm` names a
         /// non-stock arm in its messages.
-        private static func frameFailures(
-            _ cost: some MercuryFrameCost,
-            arm: String
-        ) -> [String] {
+        private static func rasterFailures(_ cost: some MercuryRasterCost, arm: String) -> [String] {
             var failures: [String] = []
             if cost.rasterP50Milliseconds > 0.55 {
                 failures.append(
@@ -1196,6 +1255,16 @@
                     "\(arm)120 Hz raster CPU \(format(cost.rasterCoreFractionAt120Hz)) > 0.066 core"
                 )
             }
+            return failures
+        }
+
+        /// The whole frame's 120 Hz budgets. Every look is held to the stock ones: a look changes
+        /// only bake-time inputs and per-instance scalars, never per-pixel work.
+        private static func frameFailures(
+            _ cost: some MercuryFrameCost,
+            arm: String
+        ) -> [String] {
+            var failures = rasterFailures(cost, arm: arm)
             if cost.engineLayerP50Milliseconds > 0.65 {
                 failures.append(
                     "\(arm)engine+layer p50 \(format(cost.engineLayerP50Milliseconds))ms > 0.65ms"
@@ -1232,41 +1301,43 @@
         /// `MercuryCalibration` meters on that seed's collar bodies. The collar shows only its
         /// outer half, below and beside the housing, so it reflects a different part of the room
         /// than the island's whole crown, and a response metered on the island's body is not the
-        /// collar's. The distribution screen's per-seed bounds apply unchanged, to the shipping
-        /// raster's own samples rather than to a reflection manifold, and near-white is bounded
-        /// in both bodies under both contrast settings.
+        /// collar's. The haze's bounds apply to the shipping raster's own samples, before the ink
+        /// darkens them, rather than to a reflection manifold. Near-white is bounded in both
+        /// bodies under both contrast settings, as they are drawn.
         private static func collarScreen(gains: MercuryGains) -> CollarSummary {
             let layout = UIFixtures.collarLayout(on: .fixtureNotch)
             let calibration = MercuryCalibration.shared
             let rasterizer = MercuryRasterizer()
-            var tally = DistributionTally()
+            var tally = DistributionTally(bounds: .haze)
             var worstIncreasedWhite = 0.0
             for index in 0..<rasterSeeds {
                 let seed = benchmarkSeed(index)
                 let room = MercuryEnvironment(world: .roomOfTen, seed: seed)
                 let response = calibration.displayResponse(for: room, bodySeed: seed, layout: layout)
-                let increased = response.remapped(
-                    medianTarget: MercuryMetrics.increasedContrastMedian,
-                    highlightTarget: MercuryMetrics.increasedContrastHighlight
-                )!
-                let listening = rasterizer.sampleSceneRadiance(
-                    field: field(speaking: false, seed: seed, gains: gains, layout: layout),
-                    environment: room,
-                    scale: scale
-                ).map(\.double)
-                let speaking = rasterizer.sampleSceneRadiance(
-                    field: field(speaking: true, seed: seed, gains: gains, layout: layout),
-                    environment: room,
-                    scale: scale
-                ).map(\.double)
-                tally.screen(
-                    listening: listening.map(response.map),
-                    speaking: speaking.map(response.map)
-                )
+                let bodies = [false, true].map {
+                    field(speaking: $0, seed: seed, gains: gains, layout: layout)
+                }
+                let displayed = bodies.map {
+                    rasterizer.sampleSceneRadiance(field: $0, environment: room, scale: scale)
+                        .map { response.map($0.double) }
+                }
+                func nearWhite(_ appearance: MercuryAppearance) -> Double {
+                    bodies.map {
+                        nearWhiteFraction(
+                            of: rasterizer.image(
+                                field: $0,
+                                environment: room,
+                                response: response,
+                                appearance: appearance,
+                                scale: appearance.rasterScale(on: layout)
+                            )
+                        )
+                    }.max() ?? 1
+                }
+                tally.screen(listening: displayed[0], speaking: displayed[1], nearWhite: nearWhite(.standard))
                 worstIncreasedWhite = Swift.max(
                     worstIncreasedWhite,
-                    nearCeilingFraction(listening.map(increased.map)),
-                    nearCeilingFraction(speaking.map(increased.map))
+                    nearWhite(MercuryAppearance(increasedContrast: true))
                 )
             }
 
@@ -1277,22 +1348,33 @@
             let timingResponse = calibration.displayResponse(for: timingRoom, bodySeed: timingSeed, layout: layout)
             let timedBody = field(speaking: true, seed: timingSeed, gains: gains, layout: layout)
             let timingRasterizer = MercuryRasterizer()
-            // The first frame allocates this canvas's context. The island's cold frame already
-            // gates that cost, so the collar's timing starts warm, as the island's does.
-            _ = timingRasterizer.image(
-                field: timedBody,
-                environment: timingRoom,
-                response: timingResponse,
-                appearance: .standard,
-                scale: scale
-            )
-            let timing = rasterTiming(
-                field: timedBody,
-                environment: timingRoom,
-                response: timingResponse,
-                paint: .stock,
-                rasterizer: timingRasterizer
-            )
+            func cost(_ appearance: MercuryAppearance) -> RasterCost {
+                let scale = appearance.rasterScale(on: layout)
+                // The first frame allocates this canvas's context. The island's cold frame already
+                // gates that cost, so the collar's timing starts warm, as the island's does.
+                _ = timingRasterizer.image(
+                    field: timedBody,
+                    environment: timingRoom,
+                    response: timingResponse,
+                    appearance: appearance,
+                    scale: scale
+                )
+                let timing = rasterTiming(
+                    field: timedBody,
+                    environment: timingRoom,
+                    response: timingResponse,
+                    appearance: appearance,
+                    paint: .stock,
+                    scale: scale,
+                    rasterizer: timingRasterizer
+                )
+                return RasterCost(
+                    rasterP50Milliseconds: timing.p50,
+                    rasterP95Milliseconds: timing.p95,
+                    rasterP99Milliseconds: timing.p99,
+                    rasterCoreFractionAt120Hz: timing.coreFractionAt120Hz
+                )
+            }
             return CollarSummary(
                 canvas: [Double(layout.canvasRect.width), Double(layout.canvasRect.height)],
                 seeds: rasterSeeds,
@@ -1308,10 +1390,8 @@
                 worstGroundSeparation: tally.worstGround,
                 failedSeeds: tally.failed,
                 failureCounts: tally.failureCounts,
-                rasterP50Milliseconds: timing.p50,
-                rasterP95Milliseconds: timing.p95,
-                rasterP99Milliseconds: timing.p99,
-                rasterCoreFractionAt120Hz: timing.coreFractionAt120Hz
+                haze: cost(.standard),
+                crisp: cost(MercuryAppearance(increasedContrast: false, reducedTransparency: true))
             )
         }
 
@@ -1406,6 +1486,32 @@
             return Double(
                 samples.filter { MercuryDisplayResponse.luminance($0) >= 0.93 }.count
             ) / Double(samples.count)
+        }
+
+        /// The share of the pixels a drawn body covers by half or more that show at or over the
+        /// same 0.93 of linear light, off the shipping raster's own premultiplied sRGB bytes.
+        private static func nearWhiteFraction(of image: CGImage?) -> Double {
+            guard let image, let data = image.dataProvider?.data as Data? else { return 1 }
+            var covered = 0
+            var white = 0
+            data.withUnsafeBytes { raw in
+                guard let base = raw.bindMemory(to: UInt8.self).baseAddress else { return }
+                for row in 0..<image.height {
+                    for column in 0..<image.width {
+                        let offset = row * image.bytesPerRow + column * 4
+                        let alpha = base[offset + 3]
+                        guard alpha > 127 else { continue }
+                        covered += 1
+                        let encoded = SIMD3(base[offset], base[offset + 1], base[offset + 2])
+                        var linear = SIMD3<Double>()
+                        for channel in 0..<3 {
+                            linear[channel] = pow((Double(encoded[channel]) / Double(alpha) + 0.055) / 1.055, 2.4)
+                        }
+                        if MercuryDisplayResponse.luminance(linear) >= 0.93 { white += 1 }
+                    }
+                }
+            }
+            return covered > 0 ? Double(white) / Double(covered) : 1
         }
 
         private static func crushedFraction(_ samples: [SIMD3<Double>]) -> Double {
@@ -1542,16 +1648,21 @@
         }
     }
 
-    /// The steady-state frame cost both performance arms report and are gated on.
-    private protocol MercuryFrameCost {
+    /// One body's raster cost, as every arm reports it and is gated on it.
+    private protocol MercuryRasterCost {
         var rasterP50Milliseconds: Double { get }
         var rasterP99Milliseconds: Double { get }
         var rasterCoreFractionAt120Hz: Double { get }
+    }
+
+    /// The steady-state frame cost both performance arms report and are gated on.
+    private protocol MercuryFrameCost: MercuryRasterCost {
         var engineLayerP50Milliseconds: Double { get }
         var engineLayerP99Milliseconds: Double { get }
         var engineLayerCoreFractionAt120Hz: Double { get }
     }
 
+    extension MercuryChromeBenchmark.RasterCost: MercuryRasterCost {}
     extension MercuryChromeBenchmark.PerformanceSummary: MercuryFrameCost {}
     extension MercuryChromeBenchmark.LookPerformanceSummary: MercuryFrameCost {}
 

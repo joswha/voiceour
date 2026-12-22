@@ -117,8 +117,9 @@ final class MercuryEnvironment {
     /// `lighting.levelRoughness`, resolved once for the bake and the level search.
     private let levelRoughness: [Float]
 
-    /// Only level zero is sampled in production. Keep that pointer on the hot path;
-    /// allocate and light the diagnostic levels only if a roughness probe requests them.
+    /// The smooth level is the one every room needs. The roughest joins it in a room a collar is
+    /// lit by, and the middle one only for a roughness probe; each is allocated and lit on first
+    /// use.
     private let seed: UInt64
     private let smooth: UnsafeMutablePointer<SIMD3<Float>>
     private var rough: [Int: UnsafeMutablePointer<SIMD3<Float>>] = [:]
@@ -152,12 +153,24 @@ final class MercuryEnvironment {
         _ = frozen
     }
 
-    /// Production's fixed smooth-mercury level. Separate so the raster hot path never
-    /// performs a roughness search that can only return level zero.
-    @inline(__always)
-    func radiance(_ direction: SIMD3<Float>) -> SIMD3<Float> {
-        Self.sample(UnsafePointer(smooth), direction: direction)
+    /// One lit level, read by its address. A frame takes it once, so no pixel searches for the
+    /// level or checks whether it is baked. It borrows the room's storage and must not outlive it.
+    @MainActor
+    struct Level {
+        fileprivate let table: UnsafePointer<SIMD3<Float>>
+
+        @inline(__always)
+        func radiance(_ direction: SIMD3<Float>) -> SIMD3<Float> {
+            MercuryEnvironment.sample(table, direction: direction)
+        }
     }
+
+    /// The smooth level, at the look's own finish: the room as a polished body mirrors it.
+    var mirrored: Level { Level(table: UnsafePointer(smooth)) }
+
+    /// The roughest level, `0.25` whatever a look's finish: the room as the collar's haze scatters
+    /// it.
+    var scattered: Level { Level(table: table(for: levelRoughness.count - 1)) }
 
     /// Prefiltered linear-RGB radiance for tests and the debug roughness levels, blended
     /// across ``MercuryRoomLighting/levelRoughness`` of this room's lighting.
@@ -241,7 +254,8 @@ final class MercuryEnvironment {
     /// prefilter roughness, so rooms of one seed share every level their lightings
     /// prefilter alike, whatever their colour temperature or underglow.
     private static var levelCache: [CachedLevel] = []
-    /// The four rooms the engine can keep live. One level is 150 KiB.
+    /// The smooth level of each of the four rooms the engine can keep live, or both levels of two
+    /// rooms that lit a collar. One level is 150 KiB.
     private static let levelCacheCapacity = 4
 
     /// The smooth level establishes the reference before normalization and underglow.

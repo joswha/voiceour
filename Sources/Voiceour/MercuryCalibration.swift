@@ -77,7 +77,8 @@ struct MercuryCalibration {
         Self.displayResponse(
             anchors: sceneAnchors(for: environment, bodySeed: bodySeed, layout: layout, look: look),
             look: look,
-            paint: MercuryPaintLookup.lookup(for: look.paint)
+            paint: MercuryPaintLookup.lookup(for: look.paint),
+            layout: layout
         )
     }
 
@@ -96,7 +97,7 @@ struct MercuryCalibration {
             tune: look.tune,
             layout: layout
         )
-        let response = Self.displayResponse(anchors: anchors, look: look, paint: paint)
+        let response = Self.displayResponse(anchors: anchors, look: look, paint: paint, layout: layout)
         return Self.median(
             samples.map {
                 MercuryDisplayResponse.luminance(
@@ -109,9 +110,8 @@ struct MercuryCalibration {
     /// The scene half of ``displayResponse(for:bodySeed:layout:look:)``: the anchors
     /// `environment` meters to under `look`'s paint table, sampled over the bodies that
     /// `bodySeed` and `look`'s tune settle into in both live poses, laid out as `layout` draws
-    /// them, with `layout`'s own highlight percentile. Nothing else in `look` reaches them, so a
-    /// caller that keeps them per room, paint, tune and layout solves a new tone without
-    /// sampling.
+    /// them. Nothing else in `look` reaches them, so a caller that keeps them per room, paint,
+    /// tune and layout solves a new tone without sampling.
     ///
     /// Stock bodies under the stock table sample what the shipped renderer samples, so the
     /// stock look's anchors are the shipped ones bit for bit.
@@ -135,16 +135,27 @@ struct MercuryCalibration {
     /// two targets, the look's tone anchors. Stock, they are the shipped constants
     /// themselves, so over the stock anchors the stock look's response is the shipped one bit
     /// for bit.
+    ///
+    /// `layout` is the one the anchors were metered on. A collar is lit through its haze: its
+    /// median target is ``MercuryHaze/exposure`` times the look's, and its room counts for no less
+    /// than ``MercuryHaze/sceneContrast``. Increase Contrast re-solves the same anchors, so it
+    /// inherits that floor.
     static func displayResponse(
         anchors: MercurySceneAnchors,
         look: MercuryLook,
-        paint: MercuryPaintLookup
+        paint: MercuryPaintLookup,
+        layout: RecordingOverlayLayout
     ) -> MercuryDisplayResponse {
-        let targets = MercuryToneAnchors.targets(
+        var anchors = anchors
+        var targets = MercuryToneAnchors.targets(
             albedo: paint.albedo,
             tone: look.tone,
             underglowStrength: look.underglowStrength
         )
+        if layout.kind == .collar {
+            anchors.highlight = Swift.max(anchors.highlight, MercuryHaze.sceneContrast * anchors.median)
+            targets.median *= MercuryHaze.exposure
+        }
         guard
             let response = MercuryDisplayResponse.solve(
                 sceneMedian: anchors.median,
@@ -161,7 +172,7 @@ struct MercuryCalibration {
 
     /// One scene sampling and the anchors read from it, so
     /// ``displayLuminance(for:bodySeed:layout:look:)`` reads the very samples the response was
-    /// solved on: the pooled median, and the pooled percentile `layout`'s highlight lands on.
+    /// solved on: the pooled median and the pooled highlight percentile.
     private func meter(
         environment: MercuryEnvironment,
         bodySeed: UInt64,
@@ -187,7 +198,7 @@ struct MercuryCalibration {
         }
         let anchors = MercurySceneAnchors(
             median: values[values.count / 2],
-            highlight: values[values.count * Self.highlightPercentile(for: layout) / 100]
+            highlight: values[values.count * MercuryMetrics.highlightPercentile / 100]
         )
         return (samples, anchors)
     }
@@ -420,12 +431,6 @@ struct MercuryCalibration {
         return samples
     }
 
-    /// The pooled percentile `layout`'s highlight anchor lands on. See
-    /// `MercuryMetrics.collarHighlightPercentile`.
-    private static func highlightPercentile(for layout: RecordingOverlayLayout) -> Int {
-        layout.kind == .collar ? MercuryMetrics.collarHighlightPercentile : MercuryMetrics.highlightPercentile
-    }
-
     /// One metering's two settled bodies and what settled them.
     private struct MeteringBodies {
         var gains: MercuryGains
@@ -534,8 +539,7 @@ struct MercuryCalibration {
 }
 
 /// The two scene luminances a display response is solved against: the median and the
-/// highlight percentile of one metering's pooled in-body samples, the 98th on the island and
-/// the 99th on a collar (`MercuryMetrics.highlightPercentile`, `collarHighlightPercentile`).
+/// `MercuryMetrics.highlightPercentile` of one metering's pooled in-body samples.
 ///
 /// They depend on the room, the paint table, the body seed, the tune and the layout, and
 /// never on the tone, which moves only the targets: a new tone re-solves over the same

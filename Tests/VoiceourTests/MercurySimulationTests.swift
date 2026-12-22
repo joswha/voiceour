@@ -665,11 +665,11 @@ struct MercurySimulationTests {
 
     /// The collar's ladder frames the housing. Listening and speaking both take the bottom, the
     /// corners, the walls and the fillets unless the pointer is in the menu-bar band, where they
-    /// keep the chin; over a full-screen app speaking also runs out along the ears; and no pose
-    /// is longer than the spine. Every rung is the island-ceiling rung deepened by the collar's
-    /// ceiling over the island's, and none is held by the height wall at rest. The drive the
-    /// ribbon builds lets a collar body grow as long as its spine and as deep as its ceiling, and
-    /// keeps the island's at 168 × 17 pt.
+    /// keep the chin; every other pose is a drop under the housing, longer than the island's by
+    /// what its melting ends take and at least as deep a share of its ceiling; and no pose is
+    /// longer than the spine, or held by the height wall at rest. The drive the ribbon builds lets
+    /// a collar body grow as long as its spine and as deep as its ceiling, and keeps the island's
+    /// at 168 × 17 pt.
     @Test func theCollarLadderClimbsTheHousing() throws {
         let layout = try #require(
             RecordingOverlayLayout.collar(housingSize: CGSize(width: 185, height: 32), bandHeight: 33)
@@ -677,55 +677,45 @@ struct MercurySimulationTests {
         let regions = layout.spine.regions
         let speaking = Self.model(Self.speaking)
         let listening = Self.model(Self.quiet)
-        func length(_ context: MercuryPoseContext, of model: RecordingOverlayModel? = nil) -> Double {
-            Double(MercuryPose.target(for: model ?? speaking, collar: layout.spine, context: context).length)
+        func length(_ context: MercuryPoseContext, of model: RecordingOverlayModel) -> Double {
+            Double(MercuryPose.target(for: model, collar: layout.spine, context: context).length)
         }
         let chin = regions.bottom + 2 * regions.corner
         let frame = chin + 2 * regions.wall + 2 * regions.fillet
-        let open = length(MercuryPoseContext())
-        let retracted = length(MercuryPoseContext(pointerInBand: true))
-        let spread = length(MercuryPoseContext(fullScreen: true))
-        #expect(abs(open - frame) < 1e-9)
-        #expect(abs(length(MercuryPoseContext(), of: listening) - frame) < 1e-9)
-        #expect(abs(length(MercuryPoseContext(fullScreen: true), of: listening) - frame) < 1e-9)
-        #expect(abs(retracted - chin) < 1e-9)
-        #expect(abs(length(MercuryPoseContext(pointerInBand: true), of: listening) - chin) < 1e-9)
-        #expect(abs(spread - (frame + 1.4 * regions.ear)) < 1e-9)
-        #expect(length(MercuryPoseContext(pointerInBand: true, fullScreen: true)) == retracted)
+        let open = MercuryPoseContext()
+        let retracted = MercuryPoseContext(pointerInBand: true)
+        for model in [speaking, listening] {
+            #expect(abs(length(open, of: model) - frame) < 1e-9)
+            #expect(abs(length(retracted, of: model) - chin) < 1e-9)
+        }
 
         let processing = RecordingOverlayModel()
         processing.update(.transcribing)
-        let models = [
-            Self.model(Self.speaking, live: false), Self.model(Self.quiet), speaking, processing,
+        let drops = [
+            Self.model(Self.speaking, live: false), processing,
             Self.outcome(.copiedOnly(reason: "target_terminal")),
             Self.outcome(.insertFailed(reason: "no focused element")),
-            Self.outcome(.error(.inferenceFailed)),
         ]
         let wall = MercurySimulation.maxBodyHalfHeight(ceiling: layout.spine.maxHalfHeight)
-        for model in models {
-            for context in [
-                MercuryPoseContext(), MercuryPoseContext(pointerInBand: true),
-                MercuryPoseContext(fullScreen: true), MercuryPoseContext(pointerInBand: true, fullScreen: true),
-            ] {
+        for model in drops + [speaking, listening, Self.outcome(.error(.inferenceFailed))] {
+            for context in [open, retracted] {
                 let pose = MercuryPose.target(for: model, collar: layout.spine, context: context)
                 #expect(pose.length > 0)
                 #expect(Double(pose.length) <= layout.spine.length)
                 #expect(Double(pose.halfHeight) <= wall)
             }
         }
-        // Warming, processing and the lurch keep the island's lengths, so their depths show the
-        // deepening alone.
         let deepening = CGFloat(layout.spine.maxHalfHeight) / MercuryMetrics.maxHalfHeight
-        for model in [Self.model(Self.speaking, live: false), processing, models[5]] {
+        for model in drops {
             let island = MercuryPose.target(for: model)
             let collared = MercuryPose.target(for: model, collar: layout.spine)
-            #expect(collared.length == island.length)
-            #expect(abs(collared.halfHeight - island.halfHeight * deepening) < 1e-9)
+            #expect(collared.length > island.length && Double(collared.length) < regions.bottom)
+            #expect(collared.halfHeight >= island.halfHeight * deepening - 1e-9)
         }
 
         speaking.update(layout: layout)
         let collared = MercurySimulation.Drive.target(for: speaking, reduceMotion: false)
-        #expect(Double(collared.pose.length) == open)
+        #expect(abs(Double(collared.pose.length) - frame) < 1e-9)
         #expect(collared.maxLength == layout.spine.length)
         #expect(collared.maxHalfHeight == layout.spine.maxHalfHeight)
         let island = MercurySimulation.Drive.target(for: Self.model(Self.speaking), reduceMotion: false)
@@ -752,8 +742,7 @@ struct MercurySimulationTests {
         ]
         let ladders: [MercurySpine?] = [nil, layout.spine]
         let drains = [
-            MercuryPoseContext(draining: true),
-            MercuryPoseContext(pointerInBand: true, fullScreen: true, draining: true),
+            MercuryPoseContext(draining: true), MercuryPoseContext(pointerInBand: true, draining: true),
         ]
         for model in models {
             for collar in ladders {
@@ -798,16 +787,15 @@ struct MercurySimulationTests {
         )
         let model = Self.model(Self.speaking)
         model.update(layout: layout)
-        let fullScreen = MercuryPoseContext(fullScreen: true)
-        model.update(poseContext: fullScreen)
+        let retracted = MercuryPoseContext(pointerInBand: true)
+        model.update(poseContext: retracted)
         model.update(lean: -0.5)
         let arrival = MercuryArrival(id: 3, swayRate: -60, aspectRate: -1.2)
         model.present(arrival: arrival)
 
         let drive = MercurySimulation.Drive.target(for: model, reduceMotion: false)
-        let spread = MercuryPose.target(for: model, collar: layout.spine, context: fullScreen)
-        #expect(drive.pose == spread)
-        #expect(drive.pose.length > MercuryPose.target(for: model, collar: layout.spine).length)
+        #expect(drive.pose == MercuryPose.target(for: model, collar: layout.spine, context: retracted))
+        #expect(drive.pose.length < MercuryPose.target(for: model, collar: layout.spine).length)
         #expect(drive.lean == -0.5)
         #expect(drive.arrival == arrival)
 
@@ -816,9 +804,38 @@ struct MercurySimulationTests {
         #expect(model.arrival == nil)
         #expect(!model.isDismissing)
         #expect(model.layout == layout)
-        #expect(model.poseContext == fullScreen)
+        #expect(model.poseContext == retracted)
         #expect(model.lean == -0.5)
         #expect(MercurySimulation.Drive.target(for: model, reduceMotion: false).arrival == nil)
+    }
+
+    /// A collar wells up out of the notch. The shimmer is a fixed number of points, larger than a
+    /// body just leaving the hardware is deep, and on the first collar the drawn depth jumped
+    /// between 1 and 12 pt within three frames. Whatever the seed, at every 60 Hz frame of the
+    /// first second the drop and the lip draw within a factor of 1.6 of the body's own depth, which
+    /// only grows until it reaches its pose, and no frame draws more than 4 pt deeper or
+    /// shallower than the one before.
+    @Test func aCollarWellsUpOutOfTheNotchWithoutFlicker() throws {
+        let layout = RecordingOverlayLayout.forDisplay(.fixtureNotch)
+        for seed in UInt64(1)...8 {
+            for model in [Self.model(Self.quiet, live: false), Self.model(Self.quiet)] {
+                model.update(layout: layout)
+                let drive = MercurySimulation.Drive.target(for: model, reduceMotion: false)
+                let simulation = MercurySimulation(seed: seed, gains: Self.gains)
+                simulation.reset(to: drive, emerging: true)
+                var previous = 0.0
+                for frame in 1...60 {
+                    simulation.advance(steps: 2, drive: drive)
+                    let body = simulation.geometry
+                    let drawn = -Double(body.bottom.min() ?? 0)
+                    let share = drawn / Double(body.halfHeight)
+                    let label = "seed \(seed), \(drive.pose.length) pt, frame \(frame)"
+                    #expect(share > 1 / 1.6 && share < 1.6, "\(label): drew \(share) of its depth")
+                    #expect(abs(drawn - previous) < 4, "\(label): jumped from \(previous) to \(drawn) pt")
+                    previous = drawn
+                }
+            }
+        }
     }
 
     // MARK: - The tune
@@ -872,7 +889,7 @@ struct MercurySimulationTests {
     /// station of the drawn body stays inside its ceiling and, on the collar, inside the reach its
     /// wall leaves it at the arc length the field lays it; its ends stay on the track every body
     /// rides; and a live body never thins below 0.3 pt anywhere, nor below 0.6 pt under the
-    /// syllable.
+    /// syllable. A collar, whose ends melt to nothing, is held to that before its melt.
     @Test(arguments: MercuryTuneExtremes.all)
     func everyTuneStaysInsideTheIslandAndTheCollar(tune: MercuryTune) {
         for layout in [RecordingOverlayLayout.island, .forDisplay(.fixtureNotch)] {
@@ -892,7 +909,7 @@ struct MercurySimulationTests {
                     finite = finite && Self.isFinite(geometry)
                     worst = Swift.max(worst, Self.breach(geometry, drive: segment.drive))
                     if let floor = segment.floor {
-                        thinnest = Swift.min(thinnest, Self.thinnest(geometry) - floor)
+                        thinnest = Swift.min(thinnest, Self.thinnest(geometry, on: layout) - floor)
                     }
                 }
             }
@@ -1187,7 +1204,8 @@ struct MercurySimulationTests {
     /// The kit keeps the ladder's bodies distinct in kind. At the smallest size, the thinnest
     /// build and both together, the island's warming is still a compact bead and its listening a
     /// long lens 60 pt longer, and speech still makes the lip longer and deeper; the collar, which
-    /// keeps its lengths, keeps the same bead and lens, and its speaking frame stays the deeper.
+    /// keeps its lengths, keeps the same drop and lip, and its speaking frame stays the deeper. A
+    /// collar's drop is a bell, whose melting ends take half its length.
     @Test func theKitKeepsEveryPoseDistinct() {
         let collar = RecordingOverlayLayout.forDisplay(.fixtureNotch)
         for tune in [MercuryTuneCorner.kitMin.tune, MercuryTune(size: 0.85), MercuryTune(build: 0.80)] {
@@ -1205,7 +1223,8 @@ struct MercurySimulationTests {
                 let (warming, listening, speaking) = (geometries[0], geometries[1], geometries[2])
                 let context = "\(tune), \(layout.kind)"
                 #expect(listening.length - warming.length >= 60, "\(context)")
-                #expect(warming.length / (2 * warming.halfHeight) <= 4.5, "\(context)")
+                #expect(
+                    warming.length / (2 * warming.halfHeight) <= (layout.kind == .collar ? 6 : 4.5), "\(context)")
                 #expect(listening.length / (2 * listening.halfHeight) >= 7.5, "\(context)")
                 #expect(speaking.halfHeight > listening.halfHeight, "\(context)")
                 if layout.kind == .collar {
@@ -1591,9 +1610,17 @@ struct MercurySimulationTests {
         return worst
     }
 
-    /// The drawn body's least half-thickness, `(top − bottom) / 2`, over its stations.
-    private static func thinnest(_ geometry: MercurySimulation.Geometry) -> Double {
-        zip(geometry.top, geometry.bottom).map { (Double($0) - Double($1)) / 2 }.min() ?? 0
+    /// The drawn body's least half-thickness, `(top − bottom) / 2`, over its stations; on a collar,
+    /// over those between its ends, before each melts.
+    private static func thinnest(_ geometry: MercurySimulation.Geometry, on layout: RecordingOverlayLayout) -> Double {
+        let length = Double(geometry.length)
+        let last = geometry.top.count - 1
+        let isCollar = layout.kind == .collar
+        return (isCollar ? 1...last - 1 : 0...last).map { station in
+            let fromEnd = length * Double(Swift.min(station, last - station)) / Double(last)
+            let melt = isCollar ? MercuryHaze.melt(at: fromEnd, length: length) : 1
+            return (Double(geometry.top[station]) - Double(geometry.bottom[station])) / 2 / melt
+        }.min() ?? 0
     }
 
     private static func isFinite(_ geometry: MercurySimulation.Geometry) -> Bool {

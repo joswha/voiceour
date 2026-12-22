@@ -708,10 +708,10 @@ struct MercuryEngineTests {
     }
 
     /// A collar frame covers exactly its canvas at the raster scale, and not one of its
-    /// pixels inside the camera housing is set. The body runs along nine tenths of the
-    /// spine, so the walls, the fillets and both ears carry mercury right beside the housing
-    /// edge; the housing is rebuilt from its outline here rather than read through the chart
-    /// the rasterizer consults.
+    /// pixels inside the outline it is laid on is set. The body runs along nine tenths of the
+    /// spine, so the walls and the fillets carry mercury right beside that edge; the outline is
+    /// rebuilt from its measures here rather than read through the chart the rasterizer
+    /// consults.
     @Test(arguments: [OverlayDisplay.fixtureNotch, .fixtureWideNotch])
     func collarPinnedFramesFillTheirCanvasAndNeverDrawInsideTheHousing(display: OverlayDisplay) throws {
         let layout = RecordingOverlayLayout.forDisplay(display)
@@ -1030,40 +1030,41 @@ struct RecordingOverlayLayoutTests {
         #expect(island.bandHeight == 0)
     }
 
-    /// The canvas reaches the 4.5 pt fillet, the 56 pt ear and 4 pt more beyond each wall,
-    /// and the collar's 24 pt ceiling + 3 pt below the housing, which hangs centred from its top
-    /// edge. The status element is the chin's strip directly under the housing.
+    /// The outline is the housing's drawn in 2 pt on both sides and below, its corner with it. The
+    /// canvas reaches the 4.5 pt fillet, the 16 pt ear and 4 pt more beyond each wall, and below
+    /// the housing it holds the haze of the 24 pt ceiling. The status element is the chin's strip
+    /// directly under the housing.
     @Test func notchedDisplaysWearACollarHungFromTheTopEdge() throws {
         let expectations: [(display: OverlayDisplay, canvas: CGSize, status: CGRect, outline: MercurySpine.Outline)] = [
             (
                 .fixtureNotch,
-                CGSize(width: 314, height: 59),
-                CGRect(x: 64.5, y: 32, width: 185, height: 27),
+                CGSize(width: 230, height: 66),
+                CGRect(x: 22.5, y: 32, width: 185, height: 27),
                 MercurySpine.Outline(
-                    minX: -92.5,
-                    maxX: 92.5,
-                    bottom: -2.5,
-                    top: 29.5,
-                    cornerRadius: 0.44 * 32,
+                    minX: -90.5,
+                    maxX: 90.5,
+                    bottom: 3,
+                    top: 33,
+                    cornerRadius: 0.44 * 32 - 2,
                     filletRadius: 4.5,
-                    earLength: 56,
+                    earLength: 16,
                     bandFilm: 3.5,
                     maxHalfHeight: 24
                 )
             ),
             (
                 .fixtureWideNotch,
-                CGSize(width: 349, height: 65),
-                CGRect(x: 64.5, y: 38, width: 220, height: 27),
+                CGSize(width: 265, height: 72),
+                CGRect(x: 22.5, y: 38, width: 220, height: 27),
                 // 0.44 × 38 = 16.72 rounds to the largest corner, 16 pt.
                 MercurySpine.Outline(
-                    minX: -110,
-                    maxX: 110,
-                    bottom: -5.5,
-                    top: 32.5,
-                    cornerRadius: 16,
+                    minX: -108,
+                    maxX: 108,
+                    bottom: 0,
+                    top: 36,
+                    cornerRadius: 14,
                     filletRadius: 4.5,
-                    earLength: 56,
+                    earLength: 16,
                     bandFilm: 3.5,
                     maxHalfHeight: 24
                 )
@@ -1180,11 +1181,13 @@ private enum Drives {
 
     /// The speaking drive on a body nine tenths of the spine long, which the collar's whole
     /// spine lets it grow to: it covers the bottom and both corners, climbs the walls, turns
-    /// the fillets and runs out along both ears.
+    /// the fillets and melts away along both ears.
     static func collar(spine: MercurySpine) -> MercurySimulation.Drive {
         var drive = speaking()
         drive.pose.length = CGFloat(0.9 * spine.length)
         drive.maxLength = spine.length
+        drive.maxHalfHeight = spine.maxHalfHeight
+        drive.spine = spine
         return drive
     }
 

@@ -1,14 +1,11 @@
 import CoreGraphics
 
-/// What the controller knows about the pointer, the frontmost window and a hand-off between displays
-/// that changes how far the collar reaches. The island's ladder reads only `draining`.
+/// What the controller knows about the pointer and a hand-off between displays that changes how far
+/// the collar reaches. The island's ladder reads only `draining`.
 struct MercuryPoseContext: Equatable, Sendable {
-    /// The pointer is in the menu-bar band beside the housing. The speaking body gives the walls back,
-    /// so no film lies in the band the user is reaching into for a menu or a status item.
+    /// The pointer is in the menu-bar band beside the housing. The live body gives the walls back,
+    /// so nothing lies in the band the user is reaching into for a menu or a status item.
     var pointerInBand = false
-    /// The frontmost window fills the display, so the band beside the notch is empty black. The
-    /// speaking body spreads its film along the ears into it.
-    var fullScreen = false
     /// The body is being handed to another display, and the panel moves only once it is empty. Both
     /// ladders ask for nothing, so the body swallows itself into the edge it is leaving.
     var draining = false
@@ -70,30 +67,26 @@ struct MercuryPose: Equatable {
     /// at 130 × 8, 1.33 at 130 × 8.6 and 1.17 at 140 × 9.3, of 4,096. A residual tail of these
     /// uniform-room listening failures remains, as it did under the legacy liquid law at 0.9 per
     /// instant; the benchmark's gate at 600 substeps is the designed single draw from it, and it
-    /// draws none. The collar's lip is 8.6 pt deep, which brought its darkest room's listening
-    /// collar from 26 % crushed to 23 %, under the 25 % bound, and its speaking body keeps 11.5 pt:
-    /// shallower collars darkened their medians below the 0.18 bound.
+    /// draws none.
     ///
-    /// Those collar depths are on the island's 17 pt ceiling. A collar's own ceiling is deeper,
-    /// because only the body's outer half shows below the housing, and every collar rung is
-    /// deepened by the ratio of the two: under the 24 pt ceiling the lip is 12.1 pt deep and the
-    /// speaking chin 16.2. Each rung keeps its containment budget `ln(ceiling / H0)` exactly, so its
-    /// crests stand the same share of its depth: the same ladder, larger.
+    /// The collar's rungs are written on the island's 17 pt ceiling and deepened to its own. Only
+    /// the body's outer half shows below the housing, so a collar's ceiling is deeper, and every
+    /// rung is deepened by the ratio of the two: under the 24 pt ceiling the lip is 13.6 pt deep and
+    /// the speaking chin 17.5. Each rung keeps its containment budget `ln(ceiling / H0)` exactly, so
+    /// its crests stand the same share of its depth.
     ///
     /// The collar takes its lengths from the outline's bottom run `B` and, per side, its
-    /// corner `C`, wall `W`, fillet `F` and ear `E`:
+    /// corner `C`, wall `W` and fillet `F`:
     ///
     /// - Listening and speaking frame the notch: they take the bottom, both corners, both walls
-    ///   and both fillets, `B + 2 C + 2 W + 2 F`, so the body wraps the housing on three sides and
-    ///   meets the screen's top edge on either side of it. The taper keeps the frame's sides the
-    ///   full body and thins it only where it turns into the bezel. With the pointer in the
-    ///   menu-bar band either gives the walls back, `B + 2 C`. Over a full-screen app, where the
-    ///   band beside the notch is empty black, speaking also runs seven tenths along each ear,
-    ///   `+ 1.4 E`. On the 185x32 notch these are 244, 203 and 322 of the spine's 356 pt.
-    /// - The error collapse spans eight tenths of the bottom, so both of its drips hang under the
-    ///   housing. The copy-only bead is a little shorter and taller than the island's, a drop
-    ///   under the notch for its gesture's kick to jiggle. Warming, processing and the lurch
-    ///   keep the island's lengths, which already fit inside the bottom run.
+    ///   and both fillets, `B + 2 C + 2 W + 2 F`, so the body starts from nothing where each wall
+    ///   meets the screen's top edge and gathers under the housing (`MercuryHaze.melt(at:length:)`).
+    ///   With the pointer in the menu-bar band either gives the walls back, `B + 2 C`. On the
+    ///   185x32 notch these are 237 and 196 of the spine's 269 pt.
+    /// - Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing, so
+    ///   a collar's is asked for about 1.7 times as long as the island's to stand as wide. The
+    ///   shortest outcome, the gather, is a tenth deeper, and the collapse, whose two drips the
+    ///   pinch and the melt would both thin, half as deep again.
     ///
     /// On both ladders the lurch also carries `skew` 0.4, a lopsided 70/30 lean, and the
     /// collapse `neck` 0.7, which pinches it into two drips joined by a thread.
@@ -130,10 +123,10 @@ struct MercuryPose: Equatable {
             case .gathered:
                 return regions == nil
                     ? MercuryPose(length: 70, halfHeight: 11.0, lateralOffset: 0, driveScale: 0, gesture: gesture)
-                    : MercuryPose(length: 64, halfHeight: 12.0, lateralOffset: 0, driveScale: 0, gesture: gesture)
+                    : MercuryPose(length: 108, halfHeight: 12.0, lateralOffset: 0, driveScale: 0, gesture: gesture)
             case .lurch:
                 return MercuryPose(
-                    length: 78,
+                    length: regions == nil ? 78 : 132,
                     halfHeight: 11.0,
                     lateralOffset: 8,
                     skew: 0.4,
@@ -142,8 +135,8 @@ struct MercuryPose: Equatable {
                 )
             case .collapse:
                 return MercuryPose(
-                    length: regions.map { CGFloat(0.8 * $0.bottom) } ?? 92,
-                    halfHeight: 6.6,
+                    length: regions.map { CGFloat(1.2 * $0.bottom) } ?? 92,
+                    halfHeight: regions == nil ? 6.6 : 9.6,
                     lateralOffset: 0,
                     neck: 0.7,
                     driveScale: 0,
@@ -154,20 +147,26 @@ struct MercuryPose: Equatable {
         if model.isWarmingUp {
             // A compact nucleating bead, not the long live-microphone lens. The warm-up
             // window can last 1.4 seconds on Bluetooth and must differ in kind at a glance.
-            return MercuryPose(length: 58, halfHeight: 8.5, lateralOffset: 0, driveScale: 0, gesture: nil)
+            return MercuryPose(
+                length: regions == nil ? 58 : 96,
+                halfHeight: 8.5,
+                lateralOffset: 0,
+                driveScale: 0,
+                gesture: nil
+            )
         }
         if model.isListening {
             // The speaking body is deliberately not the tallest one it could be. The
             // containment budget is `ln(maxHalfHeight / H0)`, so every point of mean
             // thickness is amplitude the crests cannot have: at 13.6 the budget was 0.22
-            // and the crests were a 10 % ripple on a fat lozenge. At 11.5 it is 0.39, and
-            // the body necks and swells the way a driven liquid ridge does; the island's
-            // 9.5, which its raster cost sets, leaves 0.58.
+            // and the crests were a 10 % ripple on a fat lozenge. The collar's 12.4 leaves it
+            // 0.32, and the body necks and swells the way a driven liquid ridge does; the
+            // island's 9.5, which its raster cost sets, leaves 0.58.
             let speaking =
                 regions.map {
                     MercuryPose(
-                        length: frameLength(along: $0, context: context, spreading: true),
-                        halfHeight: 11.5,
+                        length: frameLength(along: $0, context: context),
+                        halfHeight: 12.4,
                         lateralOffset: 0,
                         driveScale: 1,
                         gesture: nil
@@ -176,8 +175,8 @@ struct MercuryPose: Equatable {
             let listening =
                 regions.map {
                     MercuryPose(
-                        length: frameLength(along: $0, context: context, spreading: false),
-                        halfHeight: 8.6,
+                        length: frameLength(along: $0, context: context),
+                        halfHeight: 9.6,
                         lateralOffset: 0,
                         driveScale: 1,
                         gesture: nil
@@ -186,25 +185,22 @@ struct MercuryPose: Equatable {
             return model.isSpeaking ? speaking : listening
         }
         if model.isProcessing {
-            return MercuryPose(length: 84, halfHeight: 12.5, lateralOffset: 0, driveScale: 0, gesture: nil)
+            return MercuryPose(
+                length: regions == nil ? 84 : 144,
+                halfHeight: 12.5,
+                lateralOffset: 0,
+                driveScale: 0,
+                gesture: nil
+            )
         }
         return .idle
     }
 
-    /// The live collar's length: the frame around the notch, the chin and both corners alone while
-    /// the pointer is in the menu-bar band, and, for a `spreading` speaking body over a full-screen
-    /// app, seven tenths of each ear as well.
-    private static func frameLength(
-        along regions: MercurySpine.Regions,
-        context: MercuryPoseContext,
-        spreading: Bool
-    ) -> CGFloat {
+    /// The live collar's length: the frame around the notch, or the chin and both corners alone
+    /// while the pointer is in the menu-bar band.
+    private static func frameLength(along regions: MercurySpine.Regions, context: MercuryPoseContext) -> CGFloat {
         let chin = regions.bottom + 2 * regions.corner
         guard !context.pointerInBand else { return CGFloat(chin) }
-        var length = chin + 2 * regions.wall + 2 * regions.fillet
-        if spreading, context.fullScreen {
-            length += 1.4 * regions.ear
-        }
-        return CGFloat(length)
+        return CGFloat(chin + 2 * regions.wall + 2 * regions.fillet)
     }
 }

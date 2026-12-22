@@ -244,7 +244,8 @@ struct ConsoleIslandSection: View {
             \.finish,
             on: IslandGrids.finish,
             id: "island.material.finish",
-            caption: "Blurs the reflection from a 0% mirror to a 100% satin sheen."
+            caption: "Blurs the reflection from a 0% mirror to a 100% satin sheen. On the notch "
+                + "collar, which is always hazy, Finish has no effect."
         )
     }
 

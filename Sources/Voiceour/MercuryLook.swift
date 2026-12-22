@@ -167,6 +167,7 @@ extension MercuryLook {
 ///   floor rises with the underglow: with the glow on, the darkest tones would otherwise
 ///   crush the body's unlit part past the bench's crushed-black gate.
 ///
+/// A collar lifts its median target by ``MercuryHaze/exposure``, from whatever these give.
 /// Increase Contrast is the rasterizer's existing remap onto (0.30, 0.90) from the same
 /// metered scene anchors, so it overrides all of this.
 enum MercuryToneAnchors {

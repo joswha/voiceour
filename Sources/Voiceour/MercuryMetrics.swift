@@ -181,7 +181,8 @@ enum MercuryMetrics {
 
     // MARK: Shading
 
-    /// Fixed raster scale, not `displayScale`.
+    /// Fixed raster scale of a body with an edge, not `displayScale`. A hazed collar has none
+    /// and takes one pixel per point; see `MercuryAppearance.rasterScale(on:)`.
     ///
     /// Two reasons, both load-bearing. A committed golden must not encode whether the
     /// rendering Mac has a Retina display, and a 2x raster supersampled down to a 1x
@@ -231,15 +232,8 @@ enum MercuryMetrics {
     /// speaking. Two anchors solve its two parameters exactly.
     static let targetDisplayLuminance: Double = 0.32
     static let targetHighlightLuminance: Double = 0.87
-    /// The pooled percentile the highlight anchor lands on: the island's 98th.
+    /// The pooled percentile the highlight anchor lands on.
     static let highlightPercentile = 98
-    /// The collar's highlight anchor lands on the 99th instead. Its crown is deeper than the
-    /// island's under its 24 pt ceiling and frames the notch on three sides, so each bright source
-    /// of the room reflects over more of its pixels, and the tail above the 98th percentile is
-    /// heavier: anchored there, the framed collar drew just over 2.0 % of its body at the ceiling
-    /// under Increase Contrast, past the 2 % bound. On the 99th it draws 1.2 %, and 0.03 % under
-    /// the standard response.
-    static let collarHighlightPercentile = 99
     /// Strict linear-light ceiling. Finite radiance approaches but never reaches it.
     static let displayCeiling: Double = 0.94
 

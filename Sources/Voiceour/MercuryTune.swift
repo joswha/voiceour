@@ -59,16 +59,16 @@ struct MercuryTune: Equatable, Sendable {
     /// two different in kind.
     static let sizeRange: ClosedRange<Double> = 0.85...1.0
     /// Not above 1, for the same proof. Not below 0.80: warming stays a compact bead,
-    /// `58 / (17 × build) ≤ 4.5` on the island, and on a collar, which keeps its lengths,
-    /// `58 / (24 × size × build) ≤ 4.5` at every size.
+    /// `58 / (17 × build) ≤ 4.5` on the island, and on a collar, which keeps its lengths and whose
+    /// bead is a longer bell, `96 / (24 × size × build) ≤ 6` at every size.
     static let buildRange: ClosedRange<Double> = 0.80...1.0
     /// Never above the gauged `gEnd`, so `G′ ≤ G` and the drawn envelope stays pointwise
     /// inside the proven one, and `G′ ≥ endTaper > 0` keeps both caps round.
     static let endTaperRange: ClosedRange<Double> = 0.30...MercuryMetrics.gEnd
     /// At most 1, a semicircular section: the crown rises no higher than the body is
-    /// half-thick, so it stays under the layout's ceiling, where `MercuryOptics.viewDirection`'s
-    /// binomial error bound holds (2.0e-8 on the widest collar canvas). Toward zero the flat
-    /// plateau of the rejected crown returns.
+    /// half-thick, so it stays under the layout's ceiling, or under the reach of a collar's
+    /// haze, where `MercuryOptics.viewDirection`'s binomial error bound holds (2.9e-9 on the
+    /// widest collar canvas). Toward zero the flat plateau of the rejected crown returns.
     static let crownAspectRange: ClosedRange<Double> = 0.60...1.00
     /// An exact time scale: every eigenvalue of every mode times `tempo`, its damping ratio
     /// unchanged (0.13–0.23 over both ladders), on a propagator exact at any stiffness. The
@@ -79,11 +79,11 @@ struct MercuryTune: Equatable, Sendable {
     /// moves the edge more than 0.44 pt rms. At 0.70 the island's crests are still driven
     /// below their glassy resonance, at no more than 0.81 of their glassy frequency. The
     /// following compensation restores every mode's stock following gain across the range,
-    /// from 0.27 to 4.8 times the voice force at its corners on the collar's long bodies and
+    /// from 0.30 to 4.0 times the voice force at its corners on the collar's long bodies and
     /// from 0.58 to 1.24 on the island's.
     static let tempoRange: ClosedRange<Double> = 0.70...1.50
     /// Damping alone, so every mode stays strictly dissipative and the propagator has no
-    /// critical-damping case to avoid. Over both ladders the damping ratios run 0.073–0.137
+    /// critical-damping case to avoid. Over both ladders the damping ratios run 0.073–0.130
     /// at 0.5, where the least damped crest still falls to 5 % within seven periods, and
     /// 0.24–0.46 at 2, where every mode is still underdamped and the stiffest dies within one.
     static let viscosityRange: ClosedRange<Double> = 0.50...2.00

@@ -70,6 +70,12 @@ struct MercuryArrival: Equatable, Sendable {
 /// ``MercuryBodyShape/Laws`` and Drama the gestures' kicks. Its body kit is a drawing transform
 /// applied where the geometry is emitted (see ``Geometry``), so the dynamics, the containment
 /// proof and calibration all stay on the stock law and the stock envelope.
+///
+/// A collar draws two shares of ``MercuryHaze`` more, both exactly 1 on the island: each station's
+/// depth times ``MercuryHaze/melt(at:length:)``, which runs both ends out to nothing, and each
+/// mode times ``MercuryHaze/swell(mode:length:)``, which smooths the waves. The gauge measures the
+/// edges with both in, so a collar is contained as it is drawn, and it also holds a collar's waves
+/// to ``MercuryHaze/waveLimit(depth:)``.
 @MainActor
 final class MercurySimulation {
     /// Everything the session tells the body.
@@ -255,6 +261,11 @@ final class MercurySimulation {
     private var drawnEnvelope: [Double]?
     private var envelopeSkew = 0.0
     private var envelopeNeck = 0.0
+    /// `MercuryHaze.melt(at:length:)` at every station and `MercuryHaze.swell(mode:length:)` of
+    /// every mode, for a collar of `hazedLength`; both exactly 1, and that nil, on the island.
+    private var melt: [Double]
+    private var swell: [Double]
+    private var hazedLength: Double?
 
     /// Both edges share one modal sum per station between the gauge and the drawing.
     private var exponents = [SIMD2<Double>](repeating: .zero, count: MercuryMetrics.columns + 1)
@@ -310,6 +321,8 @@ final class MercurySimulation {
         compensation = Array(repeating: 1, count: count)
         shapedEnvelope = Self.meanEnvelope
         drawnEnvelope = law.drawnMean
+        melt = Array(repeating: 1, count: MercuryMetrics.columns + 1)
+        swell = Array(repeating: 1, count: count)
         top = Array(repeating: 0, count: MercuryMetrics.columns + 1)
         bottom = Array(repeating: 0, count: MercuryMetrics.columns + 1)
         propagators.reserveCapacity(count)
@@ -343,6 +356,7 @@ final class MercurySimulation {
             body.reset(to: Self.bodyTarget(for: drive), limits: Self.bodyLimits(for: drive))
         }
         reshapeEnvelope()
+        reshapeHaze()
         settleToEquilibrium(drive: drive)
         rebuildGeometry()
     }
@@ -394,6 +408,7 @@ final class MercurySimulation {
             body.reset(to: Self.bodyTarget(for: from), limits: Self.bodyLimits(for: drive))
             reshapeEnvelope()
         }
+        reshapeHaze()
         refreshVoice(drive: drive)
         applyGestureImpulse(drive: drive)
         applyArrival(drive: drive)
@@ -421,6 +436,7 @@ final class MercurySimulation {
             reduceMotion: drive.reduceMotion
         )
         reshapeEnvelope()
+        reshapeHaze()
         advectVoice()
 
         let effectiveLength = Swift.max(body.length, 1)
@@ -520,11 +536,12 @@ final class MercurySimulation {
 
     /// Moreau's inelastic rule on the envelope the body is actually drawn against.
     ///
-    /// The drawn edge is `y_T[j] = H0 * G_s[j] * exp(theta_T[j])` at each of the stations the
-    /// field reads, so `theta_j <= ln(maxHalfHeight / (H0 * G_s[j]))` is an exact statement
-    /// about every pixel that can exist — there is no other geometry representation for it
-    /// to be approximate about. `theta` is linear in the amplitudes, so scaling them by
-    /// `1 / gauge` lands the binding station exactly on the envelope.
+    /// The drawn edge is `y_T[j] = H0 * G_s[j] * exp(theta_T[j])`, on a collar times the melt
+    /// there, at each of the stations the field reads, so
+    /// `theta_j <= ln(maxHalfHeight / (H0 * G_s[j]))` is an exact statement about every pixel
+    /// that can exist — there is no other geometry representation for it to be approximate
+    /// about. `theta` is linear in the amplitudes, so scaling them by `1 / gauge` lands the
+    /// binding station exactly on the envelope.
     ///
     /// The first version of this bounded `|theta|` by `sum(|V_m| + |N_m|)` instead, which
     /// is closed-form and needs no station loop. It is also the worst case over all phase
@@ -564,6 +581,10 @@ final class MercurySimulation {
     /// station to the body shape's limit and honours the rest, rather than answer it with an
     /// unbounded gauge, which is how a body pressed against the ceiling, before the headroom,
     /// lost every mode for a substep and grew them back.
+    ///
+    /// A collar's waves are also held to `MercuryHaze.waveLimit(depth:)`, crest and trough alike,
+    /// where the body stands at its full depth. The melt's ends take proportionally more, so the
+    /// film there never holds back the waves under the housing.
     private func envelopeGauge(depth: Double, drive: Drive) -> Double {
         let key = GaugeKey(
             depth: depth,
@@ -577,14 +598,19 @@ final class MercurySimulation {
         if key != gaugeKey {
             gaugeKey = key
             for station in caps.indices {
-                let envelope = depth * shapedEnvelope[station]
+                let envelope = depth * shapedEnvelope[station] * melt[station]
                 caps[station] = envelope > 1e-9 ? log(reach(at: station, drive: drive) / envelope) : 0
             }
         }
+        let waveLimit = collared ? MercuryHaze.waveLimit(depth: depth) : nil
         var worst = 0.0
         for station in caps.indices where caps[station] > 0 {
             let edge = exponents[station]
             worst = Swift.max(worst, Swift.max(edge.x, edge.y) / caps[station])
+            if let waveLimit {
+                let lift = Swift.max(abs(edge.x), abs(edge.y))
+                worst = Swift.max(worst, lift * melt[station] / waveLimit)
+            }
         }
         return worst
     }
@@ -670,6 +696,21 @@ final class MercurySimulation {
             drawnEnvelope?[station] =
                 mean[station] * (1 + envelopeSkew * Self.stationPosition[station])
                 * (1 - envelopeNeck * Self.waist[station])
+        }
+    }
+
+    /// The collar's melt and swell at the body's present length, rebuilt only when that has moved,
+    /// and both back at exactly 1 once a hand-off or a tear-off has made the body an island.
+    private func reshapeHaze() {
+        let length = collared ? body.length : nil
+        guard length != hazedLength else { return }
+        hazedLength = length
+        for station in melt.indices {
+            let fromEnd = Double(Swift.min(station, MercuryMetrics.columns - station)) / Double(MercuryMetrics.columns)
+            melt[station] = length.map { MercuryHaze.melt(at: fromEnd * $0, length: $0) } ?? 1
+        }
+        for index in swell.indices {
+            swell[index] = length.map { MercuryHaze.swell(mode: index + 1, length: $0) } ?? 1
         }
     }
 
@@ -824,28 +865,30 @@ final class MercurySimulation {
     // MARK: - Geometry
 
     /// The body as drawn: the stock law's `theta` on the kit's envelope, `H0 · size · build · G′_s`,
-    /// which is the stock edge times `size · build · G′ / G` at every station.
+    /// which is the stock edge times `size · build · G′ / G` at every station, on a collar run out
+    /// at both ends by the melt.
     private func rebuildGeometry() {
         if needsExponents { rebuildExponents() }
         let depth = self.depth * law.depthScale
         let envelope = drawnEnvelope ?? shapedEnvelope
         for station in 0...MercuryMetrics.columns {
             let edge = exponents[station]
-            let drawn = depth * envelope[station]
+            let drawn = depth * envelope[station] * melt[station]
             top[station] = Float(drawn * exp(edge.x))
             bottom[station] = Float(-drawn * exp(edge.y))
         }
     }
 
-    /// Form each mode's two complex amplitudes once, then accumulate across contiguous
-    /// stations. The two lanes keep the original upper and lower sums in mode order.
+    /// Form each mode's two complex amplitudes once, at the share a collar's swell leaves of them,
+    /// then accumulate across contiguous stations. The two lanes keep the original upper and lower
+    /// sums in mode order.
     private func rebuildExponents() {
         needsExponents = false
         exponents.withUnsafeMutableBufferPointer { edges in
             edges.update(repeating: .zero)
             for index in 0..<MercuryMetrics.modeCount {
-                let v = varicose[index].value
-                let s = snake[index].value
+                let v = swell[index] * varicose[index].value
+                let s = swell[index] * snake[index].value
                 let upper = v + s
                 let lag = Self.lagPhase[index]
                 let lagged = SIMD2(v.x * lag.x - v.y * lag.y, v.x * lag.y + v.y * lag.x)

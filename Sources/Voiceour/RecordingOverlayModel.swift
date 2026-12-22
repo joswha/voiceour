@@ -25,9 +25,9 @@ final class RecordingOverlayModel: ObservableObject {
     /// changes only when the placement does.
     @Published private(set) var isFree = false
 
-    /// What the controller knows about the pointer, the frontmost window and a hand-off between
-    /// displays that changes how far the collar reaches, or whether the body is asked for anything
-    /// at all. Read from the screen and the hand-off rather than from the session, so `reset()`
+    /// What the controller knows about the pointer and a hand-off between displays that changes
+    /// how far the collar reaches, or whether the body is asked for anything at all. Read from
+    /// the screen and the hand-off rather than from the session, so `reset()`
     /// leaves it to the controller.
     @Published private(set) var poseContext = MercuryPoseContext()
 

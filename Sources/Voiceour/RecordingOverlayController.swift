@@ -57,8 +57,6 @@ final class RecordingOverlayController {
     private var pointerGate = RecordingOverlayPointerGate()
     /// −1…1 toward the frontmost window, from the body's anchor. See ``lean(towardWindow:anchorX:displayFrame:)``.
     private var windowLean = 0.0
-    /// The frontmost window fills the panel's display.
-    private var frontmostIsFullScreen = false
     /// The pointer is in the menu-bar band beside the collar's housing.
     private var pointerInBand = false
 
@@ -569,9 +567,8 @@ final class RecordingOverlayController {
 
     // MARK: - Pose context
 
-    /// The lean toward the frontmost window and whether it fills the display. A window-list walk,
-    /// so it runs when a session starts, on focus events and when the body lands somewhere new,
-    /// never per frame.
+    /// The lean toward the frontmost window. A window-list walk, so it runs when a session starts,
+    /// on focus events and when the body lands somewhere new, never per frame.
     private func refreshWindowContext() {
         guard let display else { return }
         let window = focusTracker.frontmostWindowFrame()
@@ -582,7 +579,6 @@ final class RecordingOverlayController {
             anchor = panel?.frame.midX ?? display.frame.midX
         }
         windowLean = Self.lean(towardWindow: window, anchorX: anchor, displayFrame: display.frame)
-        frontmostIsFullScreen = Self.isFullScreen(window: window, displayFrame: display.frame)
         applyPoseContext()
     }
 
@@ -601,11 +597,7 @@ final class RecordingOverlayController {
     private func applyPoseContext() {
         let drainSign = conductor.drainSign
         model.update(
-            poseContext: MercuryPoseContext(
-                pointerInBand: pointerInBand,
-                fullScreen: frontmostIsFullScreen,
-                draining: drainSign != nil
-            )
+            poseContext: MercuryPoseContext(pointerInBand: pointerInBand, draining: drainSign != nil)
         )
         model.update(lean: drainSign ?? windowLean)
     }
@@ -618,14 +610,6 @@ final class RecordingOverlayController {
         let lean = Double((window.midX - anchorX) / (displayFrame.width / 2))
         guard lean.isFinite else { return 0 }
         return Swift.min(Swift.max(lean, -1), 1)
-    }
-
-    /// The window fills the display to within a point on every edge: a full-screen app, whose
-    /// menu bar is hidden, so the band beside the notch is empty black.
-    nonisolated static func isFullScreen(window: CGRect?, displayFrame: CGRect) -> Bool {
-        guard let window else { return false }
-        return abs(window.minX - displayFrame.minX) <= 1 && abs(window.maxX - displayFrame.maxX) <= 1
-            && abs(window.minY - displayFrame.minY) <= 1 && abs(window.maxY - displayFrame.maxY) <= 1
     }
 
     /// How far beside the housing the band counts as the pointer's reach for a menu, in points.

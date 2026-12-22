@@ -115,8 +115,8 @@ enum MercuryOptics {
     /// Binomial normalization around the finite eye axis, with `q = (x² + y²) / depth²`.
     /// The series alternates, so its first omitted term, `35q⁴/128`, bounds the direction
     /// error. Across the island's 196×34 pt canvas `q < 0.0052` and the error is about 2e-10;
-    /// across the widest collar canvas, 349×65 pt under the tallest crown its 24 pt ceiling
-    /// allows at the roundest aspect a look can choose, 1.0, `q < 0.0167` and it is 2.1e-8.
+    /// across the widest collar canvas, 265×72 pt under the tallest crown the haze of its 24 pt
+    /// ceiling lifts at the roundest aspect a look can choose, 1.0, `q < 0.0102` and it is 2.9e-9.
     /// Retaining the cubic term replaces one square root and three divides with one scalar
     /// divide.
     @inline(__always)

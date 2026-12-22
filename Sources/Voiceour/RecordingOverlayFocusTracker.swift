@@ -29,7 +29,7 @@ final class RecordingOverlayFocusTracker {
     }
 
     /// The frontmost app's frontmost on-screen window, in AppKit global coordinates: the window the
-    /// body leans toward, and the one whose filling its display makes that display full screen.
+    /// body leans toward.
     func frontmostWindowFrame() -> CGRect? {
         guard let bounds = frontmostWindow()?.bounds else { return nil }
         return Self.appKitFrame(quartz: bounds, primaryDisplayHeight: CGDisplayBounds(CGMainDisplayID()).height)

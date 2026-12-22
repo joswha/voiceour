@@ -153,19 +153,23 @@ struct MercuryFieldTests {
         ]
     }
 
-    /// The body after 600 substeps at rest on `pose`, on a drive that lets it grow as long as
-    /// the ribbon's own drive does on `layout`: the whole spine on a collar, 168 pt on the island.
+    /// The body after 600 substeps at rest on `pose`, on the rest of the drive the ribbon gives a
+    /// body on `layout`: as long as the whole spine and as deep as its ceiling on a collar, whose
+    /// ends melt, and 168×17 pt on the island.
     private static func geometry(
         pose: MercuryPose,
         samples: [Float],
         seed: UInt64,
         layout: RecordingOverlayLayout = island
     ) -> MercurySimulation.Geometry {
+        let isCollar = layout.kind == .collar
         let drive = MercurySimulation.Drive(
             pose: pose,
             samples: samples,
             reduceMotion: false,
-            maxLength: layout.kind == .collar ? layout.spine.length : Double(MercuryMetrics.maxLength)
+            maxLength: isCollar ? layout.spine.length : Double(MercuryMetrics.maxLength),
+            maxHalfHeight: layout.spine.maxHalfHeight,
+            spine: isCollar ? layout.spine : nil
         )
         let simulation = MercurySimulation(seed: seed, gains: gains)
         simulation.reset(to: drive)
@@ -195,7 +199,9 @@ struct MercuryFieldTests {
     /// inside the one-pixel band the coverage ramp occupies, which is the band both of
     /// them define as the boundary, and inside the one-pixel band along the housing's
     /// outline, where the chart itself ends: a pixel centred under the housing is never drawn,
-    /// and one centred just outside it keeps only its share outside the rim.
+    /// and one centred just outside it keeps only its share outside the rim. The offsets a bend
+    /// charts below the spine are left out as well: they lie against the housing, where the haze is
+    /// opaque from the rim however thin the film is.
     @Test func theDrawnBodyAndTheClickableRegionAgree() throws {
         let rasterizer = MercuryRasterizer()
         for seed in [UInt64(3), 29, 0x5155_4943_4B53_4C56] {
@@ -259,6 +265,9 @@ struct MercuryFieldTests {
                 continue
             }
 
+            if Self.outline(of: field.spine) != nil, let chart = field.spine.chart(at: center), chart.normalOffset < 0 {
+                continue
+            }
             let point = CGPoint(x: horizontal, y: vertical)
             let value = Double(field.value(at: point))
             let gradient = field.gradient(at: point)
@@ -424,7 +433,8 @@ struct MercuryFieldTests {
     /// A single connected component with a positive radius everywhere, so a detached
     /// speck is unrepresentable rather than merely disallowed. On a collar the inner half
     /// lies under the housing, so the visible band is followed halfway out from the
-    /// housing's edge to the outer edge instead of along the centre line.
+    /// housing's edge to the outer edge instead of along the centre line, and the radius
+    /// runs out to nothing at both ends, where the body melts into the housing's edge.
     @Test func theBodyIsOneConnectedComponent() throws {
         var bodies: [(name: String, field: MercuryField)] = []
         for entry in Self.poses() where entry.pose.length > 0 {
@@ -437,7 +447,11 @@ struct MercuryFieldTests {
             let field = body.field
             let spine = field.spine
             let straight = Self.outline(of: spine) == nil
-            for step in 0...200 {
+            if !straight {
+                #expect(field.stationSample(at: field.spanStart).radius == 0, "\(body.name)")
+                #expect(field.stationSample(at: field.spanStart + field.length).radius < 1e-6, "\(body.name)")
+            }
+            for step in (straight ? 0 : 1)...(straight ? 200 : 199) {
                 let arcLength = field.spanStart + field.length * Double(step) / 200
                 let station = field.stationSample(at: arcLength)
                 #expect(station.radius > 0, "\(body.name) pinched at s = \(arcLength)")
@@ -514,7 +528,8 @@ struct MercuryFieldTests {
     }
 
     /// The analytic gradient is the derivative of the drawn field, on every primitive a
-    /// collar has (runs, walls, convex corners, concave fillets) and around both caps.
+    /// collar has: runs, walls, convex corners and concave fillets. A collar has no caps, since
+    /// its ends melt to nothing; the island's are held to their oracle below.
     ///
     /// Along the body the analytic rate interpolates the stations' finite-difference slopes,
     /// so the normal stays continuous, while the value interpolates the stations themselves.
@@ -523,8 +538,7 @@ struct MercuryFieldTests {
     /// enclosing station interval. The taper is read at the point itself, so its own slope
     /// enters exactly, and everything else, the metric included, must agree with central
     /// differences to rounding. Across the corners, where the taper turns from the chin to
-    /// the film, nothing beyond that smoothing is left, so no facet is either. A cap is one
-    /// exact round and has no smoothing.
+    /// the film, nothing beyond that smoothing is left, so no facet is either.
     @Test func theGradientIsTheDerivativeOfTheDrawnField() throws {
         let step = 1e-5
         let stations = Double(MercuryMetrics.columns)
@@ -594,30 +608,8 @@ struct MercuryFieldTests {
                         }
                     }
                 }
-
-                for (end, direction) in [(field.spanStart, -1.0), (field.spanStart + length, 1.0)] {
-                    let station = field.stationSample(at: end)
-                    let frame = spine.frame(at: end)
-                    let center = spine.point(at: end) + station.center * frame.normal
-                    for degrees in stride(from: -75.0, through: 75.0, by: 15) {
-                        let angle = degrees * .pi / 180
-                        let outward = cos(angle) * direction * frame.tangent + sin(angle) * frame.normal
-                        for reach in [0.3, 0.7, 1.0, 1.2] {
-                            let point = center + reach * station.radius * outward
-                            guard
-                                let chart = spine.chart(at: point),
-                                (chart.arcLength - end) * direction > 1e-4,
-                                let numeric = derivative(at: point),
-                                let analytic = field.sample(at: point)?.gradient
-                            else { continue }
-                            let error = analytic - numeric
-                            #expect((error * error).sum().squareRoot() <= 1e-6, "\(body.name) cap at \(point)")
-                            counts["cap", default: 0] += 1
-                        }
-                    }
-                }
             }
-            for primitive in ["run", "wall", "corner", "fillet", "cap"] {
+            for primitive in ["run", "wall", "corner", "fillet"] {
                 #expect(counts[primitive, default: 0] > 20, "\(collar.name) checked too few \(primitive) points")
             }
             #expect(worstCornerExcess <= 1e-6, "\(collar.name): a corner strays \(worstCornerExcess) past smoothing")
@@ -714,12 +706,14 @@ struct MercuryFieldTests {
                     spine: layout.spine,
                     canvas: layout.canvasRect.size
                 )
+                // Every other body ends in an edge instead of haze, which only a collar shows.
+                let appearance = MercuryAppearance(increasedContrast: false, reducedTransparency: body % 2 == 1)
                 let image = try #require(
                     rasterizer.image(
                         field: field,
                         environment: Self.environment,
                         response: Self.response,
-                        appearance: .standard,
+                        appearance: appearance,
                         scale: Self.scale
                     )
                 )
@@ -733,20 +727,33 @@ struct MercuryFieldTests {
                     for column in 0..<image.width {
                         let point = SIMD2(Double(bounds.minX) + (Double(column) + 0.5) * pixelSize, vertical)
                         var expected = SIMD4<UInt8>(repeating: 0)
-                        if let chart = field.spine.chart(at: point), let sample = field.sample(at: point),
-                            sample.radius > 0
-                        {
-                            let coverage = MercuryRasterizer.coverage(of: sample, chart: chart, pixelSize: pixelSize)
+                        if let chart = field.spine.chart(at: point), let sample = field.sample(at: point) {
+                            let coverage: Double
+                            var light = 1.0
+                            var crown = sample
+                            if straight {
+                                coverage =
+                                    sample.radius > 0
+                                    ? MercuryRasterizer.coverage(of: sample, pixelSize: pixelSize) : 0
+                            } else {
+                                let section = field.section(
+                                    at: chart.arcLength, pixelSize: pixelSize, isCrisp: appearance.isCrisp)
+                                coverage =
+                                    chart.normalOffset < section.reach
+                                    ? MercuryRasterizer.coverage(of: section, chart: chart, pixelSize: pixelSize) : 0
+                                light = section.light(at: chart.normalOffset)
+                                crown = section.crown(at: chart.normalOffset, on: chart)
+                            }
                             if coverage > 0 {
                                 covered += 1
                                 if chart.bordersHousing, chart.normalOffset < 0 { sliver += 1 }
                                 let scene = MercuryRasterizer.sceneRadiance(
-                                    of: sample,
+                                    of: crown,
                                     at: point,
                                     epsilon: epsilon,
-                                    environment: Self.environment
+                                    room: straight ? Self.environment.mirrored : Self.environment.scattered
                                 )
-                                let display = lookup.map(scene)
+                                let display = lookup.map(scene) * light
                                 expected = SIMD4(
                                     MercuryOptics.encodedByte(display.x, coverage: coverage),
                                     MercuryOptics.encodedByte(display.y, coverage: coverage),
@@ -770,6 +777,38 @@ struct MercuryFieldTests {
             }
             if !straight {
                 #expect(sliver > 0, "\(name): no covered pixel lay in a corner's sliver")
+            }
+        }
+    }
+
+    /// The seam a collar must never show. Up to 2 pt below the spine, which is as far as the
+    /// housing macOS reports covers it, the body lets no light through, and wherever it is 6 pt
+    /// deep it is opaque too. The hardware stands up to 1.4 pt inside the edge macOS reports, so
+    /// whatever strip of the body a real display leaves uncovered there is part of the notch.
+    @Test func theBodyLeavesTheHousingInItsOwnBlack() throws {
+        let pixel = 1 / Double(Self.scale)
+        for collar in try Self.requireCollars() {
+            let spine = collar.layout.spine
+            let outline = try #require(Self.outline(of: spine))
+            for body in collar.bodies {
+                let pixels = try #require(Self.pixels(of: body.image))
+                let bounds = body.field.canvasBounds
+                var opaque = 0
+                var seam = 0
+                for x in stride(from: -40.25, through: 40, by: pixel) {
+                    let column = Int(((x - Double(bounds.minX)) / pixel).rounded(.down))
+                    let station = body.field.stationSample(at: spine.restCenter + x)
+                    let isDeep = station.center + station.radius >= 6
+                    for offset in stride(from: pixel / 2, to: 2, by: pixel) {
+                        let row = Int(((Double(bounds.maxY) - outline.bottom + offset) / pixel).rounded(.down))
+                        let drawn = pixels[row * body.image.width + column]
+                        let isLit = drawn.x > 0 || drawn.y > 0 || drawn.z > 0
+                        if isLit || (isDeep && drawn.w < 255) { seam += 1 }
+                        if isDeep { opaque += 1 }
+                    }
+                }
+                #expect(opaque > 400, "\(body.name) is too thin to mean anything")
+                #expect(seam == 0, "\(body.name): \(seam) pixels under the housing show the seam")
             }
         }
     }
@@ -818,9 +857,8 @@ struct MercuryFieldTests {
             let firstRow = Int(((top - outline.bottom - 2) / pixel).rounded(.down))
             let lastRow = Int(((top - outline.bottom + 1) / pixel).rounded(.down))
             let rows = Array(firstRow...lastRow)
-            // Across the bottom run, clear of both corners.
-            let clearance = outline.cornerRadius + 4
-            let chin = stride(from: outline.minX + clearance, to: outline.maxX - clearance, by: 6.5)
+            // Across the middle of the chin, clear of the body's melting ends.
+            let chin = stride(from: -40.0, through: 40, by: 5)
             var scanlines = 0
             var partial = 0
             for x in chin {
@@ -867,41 +905,6 @@ struct MercuryFieldTests {
         }
     }
 
-    /// Menus, menu titles and status items own the band beside the notch, and past the frame's
-    /// sides the collar lays only a film there. A pixel drawn in the band farther from the
-    /// housing than the ceiling charts onto a fillet or an ear, within the band film and a pixel
-    /// of the spine.
-    @Test func pastTheFramesSidesTheBandHoldsOnlyFilm() throws {
-        let pixel = 1 / Double(Self.scale)
-        for collar in try Self.requireCollars() {
-            let spine = collar.layout.spine
-            let outline = try #require(Self.outline(of: spine))
-            let reach = (outline.maxX - outline.minX) / 2 + spine.maxHalfHeight + pixel
-            let earAndFillet = spine.regions.ear + spine.regions.fillet
-            var past = 0
-            var thick = 0
-            for body in collar.bodies {
-                let bounds = body.field.canvasBounds
-                let bandBottom = Double(bounds.maxY) - Double(collar.layout.bandHeight)
-                for row in 0..<body.image.height {
-                    let vertical = Double(bounds.maxY) - (Double(row) + 0.5) * pixel
-                    guard vertical >= bandBottom else { continue }
-                    for column in 0..<body.image.width where body.alpha[row * body.image.width + column] > 0 {
-                        let horizontal = Double(bounds.minX) + (Double(column) + 0.5) * pixel
-                        guard abs(horizontal) > reach, let chart = spine.chart(at: SIMD2(horizontal, vertical)) else {
-                            continue
-                        }
-                        past += 1
-                        let local = Swift.min(chart.arcLength, spine.length - chart.arcLength)
-                        if local >= earAndFillet || chart.normalOffset > outline.bandFilm + pixel { thick += 1 }
-                    }
-                }
-            }
-            #expect(thick == 0, "\(collar.name): \(thick) pixels past the frame's sides were more than film")
-            #expect(past > 100, "\(collar.name): the band past the frame's sides was barely reached")
-        }
-    }
-
     /// The live frame's sides stay nearer their walls than the screen's top edge. A wall's offsets
     /// chart onto it only up to the bisector of the wall and the edge, `h/(1 − |N_y|)` for a foot
     /// `h` below the edge, so a side that reached it would be cut off there, and the containment
@@ -909,7 +912,11 @@ struct MercuryFieldTests {
     /// frames on both fixture housings keep there under the syllable, a meter pinned at full
     /// scale, one that alternates and a quiet room, at a deliberately strong drive, at every
     /// fifth of 600 substeps, measured every quarter point of arc rather than only at stations.
-    @Test func theLiveFrameStaysNearerItsWallsThanTheBezel() throws {
+    ///
+    /// Menus, menu titles and status items own the band beside the housing, and those same frames
+    /// leave it to them: nowhere in the band does an edge a point deep or more stand farther than
+    /// 10 pt past the housing.
+    @Test func theLiveFrameStaysNearItsHousing() throws {
         let meters: [[Float]] = [
             Self.speaking, [Float](repeating: 1, count: 11), [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
             MercurySpeechMeter.quietRoom,
@@ -918,9 +925,12 @@ struct MercuryFieldTests {
             let layout = RecordingOverlayLayout.forDisplay(display)
             let spine = layout.spine
             let outline = try #require(Self.outline(of: spine))
+            let housing = try #require(display.housing)
+            let bandBottom = outline.top - Double(display.bandHeight)
             let wallStart = spine.regions.ear + spine.regions.fillet
             let cornerEnd = wallStart + spine.regions.wall + spine.regions.corner
             var closest = Double.infinity
+            var widest = 0.0
             var measured = 0
             for levels in meters {
                 let model = RecordingOverlayModel()
@@ -941,10 +951,15 @@ struct MercuryFieldTests {
                     while s <= end {
                         let local = Swift.min(s, spine.length - s)
                         let normal = spine.frame(at: s).normal
+                        let sample = field.stationSample(at: s)
+                        let outer = sample.center + sample.radius
+                        let edge = spine.point(at: s) + outer * normal
+                        if outer >= 1, edge.y >= bandBottom {
+                            widest = Swift.max(widest, abs(edge.x) - Double(housing.width) / 2)
+                        }
                         if local >= wallStart, local < cornerEnd, abs(normal.y) < 1 {
-                            let sample = field.stationSample(at: s)
                             let bisector = (outline.top - spine.point(at: s).y) / (1 - abs(normal.y))
-                            closest = Swift.min(closest, bisector - (sample.center + sample.radius))
+                            closest = Swift.min(closest, bisector - outer)
                             measured += 1
                         }
                         s += 0.25
@@ -953,6 +968,7 @@ struct MercuryFieldTests {
             }
             #expect(measured > 1_000, "\(display.id): the frame's sides were barely measured")
             #expect(closest > 0, "\(display.id): a side reached \(-closest) pt past its bisector")
+            #expect(widest > 0 && widest <= 10, "\(display.id): the band is covered \(widest) pt past the housing")
         }
     }
 

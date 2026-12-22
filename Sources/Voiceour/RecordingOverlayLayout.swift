@@ -129,11 +129,13 @@ struct RecordingOverlayLayout: Sendable, Equatable {
     /// The collar around a camera housing of `housingSize`, on a display whose menu-bar band
     /// reaches `bandHeight` down from its top edge.
     ///
-    /// The canvas reaches the fillet and the ear beyond each wall, `ρe + E`, and `endMargin`
-    /// past each ear's end. Below the housing it holds the deepest chin the body can draw, the
-    /// collar's own ceiling `Collar.maxHalfHeight`, and `chinMargin` under that. The status
-    /// element spans the housing's width directly under it, down to the canvas bottom: the
-    /// chin's own strip.
+    /// The spine is laid on the housing's outline drawn in by `Collar.root` on both sides and
+    /// below, so the body starts under the hardware and no gap can open between the two. From
+    /// there the canvas reaches the fillet and the ear beyond each wall, `ρe + E`, and `endMargin`
+    /// past each ear's end. Below it holds the haze of the deepest chin the body can draw,
+    /// `MercuryHaze.reach(ofDepth:)` of the collar's own ceiling `Collar.maxHalfHeight`, and at
+    /// least `chinMargin` under that. The status element spans the housing's width directly under
+    /// it: the strip the chin's own ceiling reaches.
     ///
     /// Nil for a housing that cannot wear a collar. `MercurySpine.init(collar:)` accepts any
     /// housing taller than its fillet, rounding the corner down to fit. This refuses one no
@@ -152,19 +154,21 @@ struct RecordingOverlayLayout: Sendable, Equatable {
         )
         guard width > 2 * cornerRadius else { return nil }
 
-        let reach = CGFloat(Collar.filletRadius + Collar.earLength) + Collar.endMargin
+        let halfWidth = width / 2 - Collar.root
+        let chin = MercuryHaze.reach(ofDepth: Collar.maxHalfHeight) - Collar.root + Collar.chinMargin
         let canvas = CGSize(
-            width: housingSize.width + 2 * reach,
-            height: housingSize.height + CGFloat(Collar.maxHalfHeight) + Collar.chinMargin
+            width: 2 * (halfWidth + Collar.filletRadius + Collar.earLength + Collar.endMargin),
+            height: Double(housingSize.height) + chin.rounded(.up)
         )
         // Flush with the canvas top and centred on it, in the canvas-local space the spine uses.
         let top = Double(canvas.height) / 2
         let outline = MercurySpine.Outline(
-            minX: -width / 2,
-            maxX: width / 2,
-            bottom: top - height,
+            minX: -halfWidth,
+            maxX: halfWidth,
+            bottom: top - height + Collar.root,
             top: top,
-            cornerRadius: cornerRadius,
+            // Parallel to the housing's own corner, `root` inside it.
+            cornerRadius: cornerRadius - Collar.root,
             filletRadius: Collar.filletRadius,
             earLength: Collar.earLength,
             bandFilm: Collar.bandFilm,
@@ -178,7 +182,7 @@ struct RecordingOverlayLayout: Sendable, Equatable {
                 x: (canvas.width - housingSize.width) / 2,
                 y: housingSize.height,
                 width: housingSize.width,
-                height: canvas.height - housingSize.height
+                height: Collar.statusHeight
             ),
             spine: MercurySpine(collar: outline),
             bandHeight: bandHeight
@@ -240,29 +244,39 @@ struct RecordingOverlayLayout: Sendable, Equatable {
 
     /// The collar's measures, in points.
     private enum Collar {
+        /// How far inside the housing macOS reports the body is rooted, on both sides and below.
+        ///
+        /// The report runs wide. A 16-inch MacBook Pro's housing, reported 185 pt across, measured
+        /// 183.5 in a photograph of the panel, so a body laid on the reported walls left a strip
+        /// of menu bar up to 0.85 pt wide beside the hardware. The housing is also printed on the
+        /// cover glass, a little above the pixels, and a reader off to one side sees about a point
+        /// past its edge. Two points cover both, and whatever lies under the hardware is unseen.
+        static let root = 2.0
         /// ρe, the concave fillet that turns each wall into the screen's top edge.
         static let filletRadius = 4.5
-        /// E, how far the collar runs along the top edge beyond each fillet.
-        static let earLength = 56.0
+        /// E, how far the collar runs along the top edge beyond each fillet: past the widest sway,
+        /// `MercuryMetrics.maxSway`, so the end of a swayed frame still lies on the spine.
+        static let earLength = 16.0
         /// The outward thickness the taper leaves the body where it meets the screen's top edge:
         /// along the fillets and the ears, and at the top of each wall. Thinner than the fillet's
         /// plateau, so each fillet's offsets stay unique (see `MercurySpine`).
         static let bandFilm = 3.5
         /// H_c, the deepest half-height the body may draw below the housing and beside it. Only
         /// the body's outer half shows, the inner half lying under the hardware, so at the island's
-        /// 17 pt the speaking chin hung 11.5 pt below a 32 pt notch, a sliver under it. At 24 pt
-        /// every collar pose is 24/17 as deep: the speaking frame hangs about 16 pt below the notch
-        /// and stands about 9 pt beside it, and the raster budget still holds its sides.
+        /// 17 pt the speaking chin was a sliver under a 32 pt notch. At 24 pt every collar pose is
+        /// 24/17 as deep, and the raster budget still holds it.
         static let maxHalfHeight = 24.0
         /// ρ, the housing's convex bottom corners, as a fraction of its depth, held to
-        /// `cornerRadii`. Apple publishes no housing shape; 0.44 of the 32 pt housing is the
-        /// 14 pt bottom radius notch overlays draw, and 6…16 pt bounds it at other depths.
+        /// `cornerRadii`. Apple publishes no housing shape. The photographed 32 pt housing turns
+        /// through about 9 pt, and 0.44 of it is 14: rounder than the hardware, whose own corner
+        /// then covers the difference, so the liquid leaves it in a softer curve than the metal.
         static let cornerRatio = 0.44
         static let cornerRadii: ClosedRange<Double> = 6...16
-        /// Canvas past each ear's end: room for the round end of a body that reaches it, at
-        /// most the band film, and its coverage ramp.
-        static let endMargin: CGFloat = 4
-        /// Canvas below the deepest chin, which holds its `MercuryMetrics.bleed`.
-        static let chinMargin: CGFloat = 3
+        /// Canvas past each ear's end.
+        static let endMargin = 4.0
+        /// Canvas kept below the deepest chin's haze.
+        static let chinMargin = 1.0
+        /// The status element's depth: the chin's ceiling and 3 pt more, whatever the haze adds.
+        static let statusHeight: CGFloat = 27
     }
 }

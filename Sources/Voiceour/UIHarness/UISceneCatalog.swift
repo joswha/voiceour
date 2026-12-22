@@ -1458,16 +1458,14 @@
                     accessibilityAdaptations: [.reduceMotion],
                     model: { IslandShowroomPose.speaking.model() }
                 ),
-                // Over a full-screen app the band beside the housing is empty black, and the
-                // speaking collar turns both fillets and runs out along the ears into it.
+                // The haze is the one translucent thing the body draws, so a reader who reduces
+                // transparency gets the same body with a defined edge.
                 collar(
-                    "overlay.notch.fullscreen",
-                    "Recording overlay collar over a full-screen app, speaking",
-                    model: {
-                        let model = IslandShowroomPose.speaking.model()
-                        model.update(poseContext: MercuryPoseContext(fullScreen: true))
-                        return model
-                    }
+                    "overlay.notch.reduced-transparency",
+                    "Recording overlay collar with Reduce Transparency enabled, speaking",
+                    tags: ["a11y"],
+                    accessibilityAdaptations: [.reduceTransparency],
+                    model: { IslandShowroomPose.speaking.model() }
                 ),
                 collar(
                     "overlay.notch.wide",
