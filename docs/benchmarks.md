@@ -8325,3 +8325,33 @@ the development never used. On random networks, where rounding decides ties, it
 differed from the definition in 5 of 432 cases and the old kernel in 2. This
 measures the search alone. The encoder, an 8-bit file and the app are not part
 of it.
+
+## AgentBench W11: baselines on the corrected half — 2026-12-22
+
+**On corrected text the published transducer reads the nine corpora at 4.84%
+and stock Granite at 5.25%.** The open half of the
+[corrected sets](#agentbench-w11-corrected-references-for-general-speech--2026-12-22)
+replaces the 53 VoxPopuli recordings with 312 and adds three complete
+Earnings22 calls. The other seven corpora are as before. The
+[scores](../benchmarks/results/20261222-agentbench-w11-corrected-open-half.json)
+were computed twice.
+
+| Reading | VoxPopuli | Earnings22 | AMI | Nine corpora, corrected | Original | Against stock Granite (95%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Stock Granite, greedy | 4.20% | 8.67% | 6.29% | 5.249% | 5.537% |  |
+| Granite specialist V10, greedy | 4.01% | 7.58% | 6.54% | 5.269% | 5.784% | +0.02 (−0.12 to +0.16) |
+| Published transducer, greedy | 1.59% | 5.56% | 7.89% | 5.002% | 6.214% | −0.25 (−0.53 to +0.07) |
+| Published transducer, acoustic search | 1.64% | 5.49% | 7.52% | 4.836% | 6.018% | −0.41 (−0.69 to −0.11) |
+| Published transducer, four-gram setting | 1.97% | 5.83% | 8.45% | 5.053% | 6.198% | −0.20 (−0.49 to +0.14) |
+| 0.75 blend, acoustic search | 1.62% | 5.63% | 7.64% | 5.016% | 6.246% | −0.23 (−0.52 to +0.10) |
+| 0.75 blend, four-gram setting | 1.91% | 5.77% | 8.45% | 5.059% | 6.236% | −0.19 (−0.50 to +0.17) |
+
+Most of the lead comes from the Earnings22 calls. Without that corpus the
+transducer and Granite do not differ. Granite stays better on AMI. The
+technical 0.75 blend is at 5.02% to 5.06%, just above the target.
+
+Three calls give a weak interval, and the publisher does not say whether
+recognizers helped to write the corrected text. The transducer's training list
+names VoxPopuli, AMI, LibriSpeech and Common Voice, and overlap with these
+recordings is unknown. The closed half stays unread. The general gate is
+unchanged.

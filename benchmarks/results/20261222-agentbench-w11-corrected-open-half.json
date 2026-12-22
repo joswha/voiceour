@@ -1,0 +1,583 @@
+{
+  "study": "Open half of the corrected general sets, baselines",
+  "report_sha256": "96a21650f6c6d983bf0902b353cf9199b50fb287c3bb1c366e32de4f296e8214",
+  "scorer_sha256": "8322216b363098901e9a9065349f536b7785a97143e3206220b7e8295e35b2b5",
+  "manifest_sha256": "bad5e72fcc873361140e47ddf07f84490ace95c60b67eb24e7b680566de493ea",
+  "measure": "mean over nine corpora: VoxPopuli (312 clips) and Earnings22 (3 calls, 179 chunks) of the open half on corrected text, AMI on the 160 screen rows of at least one second, the other six corpora from the December screen",
+  "macros": {
+    "0.75 blend, acoustic": {
+      "full": 5.016316655587019,
+      "full_without_earnings22": 4.939152588620209,
+      "old": 6.2455466467426675,
+      "strict": 5.58674824300538
+    },
+    "0.75 blend, primary": {
+      "full": 5.059015029226891,
+      "full_without_earnings22": 4.9702380617264055,
+      "old": 6.235730795708865,
+      "strict": 5.5571296006992075
+    },
+    "Granite specialist V10, greedy": {
+      "full": 5.269393639335402,
+      "full_without_earnings22": 4.980397725909133,
+      "old": 5.783901702665447,
+      "strict": 5.54310600740684
+    },
+    "published TranscribePsy2, acoustic": {
+      "full": 4.8364075275718115,
+      "full_without_earnings22": 4.755245943863456,
+      "old": 6.018129206283493,
+      "strict": 5.3696249402491265
+    },
+    "published TranscribePsy2, greedy": {
+      "full": 5.002306473659556,
+      "full_without_earnings22": 4.93263669608199,
+      "old": 6.214353050194557,
+      "strict": 5.555304716798146
+    },
+    "published TranscribePsy2, primary": {
+      "full": 5.052625642133474,
+      "full_without_earnings22": 4.955345366137831,
+      "old": 6.197875114724749,
+      "strict": 5.551340740189121
+    },
+    "stock Granite, greedy": {
+      "full": 5.249061573121093,
+      "full_without_earnings22": 4.821922573508765,
+      "old": 5.537278457251071,
+      "strict": 5.359699195921738
+    }
+  },
+  "corpora_full": {
+    "0.75 blend, acoustic": {
+      "ami": {
+        "edits": 124,
+        "words": 1622,
+        "rate": 7.644882860665844
+      },
+      "common-voice": {
+        "edits": 147,
+        "words": 1879,
+        "rate": 7.823310271420969
+      },
+      "earnings22": {
+        "edits": 457,
+        "words": 8112,
+        "rate": 5.633629191321499
+      },
+      "fleurs": {
+        "edits": 200,
+        "words": 4524,
+        "rate": 4.420866489832007
+      },
+      "gigaspeech": {
+        "edits": 431,
+        "words": 4245,
+        "rate": 10.153121319199057
+      },
+      "ls-clean": {
+        "edits": 46,
+        "words": 3727,
+        "rate": 1.2342366514623022
+      },
+      "ls-other": {
+        "edits": 109,
+        "words": 3215,
+        "rate": 3.390357698289269
+      },
+      "spgispeech": {
+        "edits": 156,
+        "words": 4841,
+        "rate": 3.2224746953108863
+      },
+      "voxpopuli": {
+        "edits": 142,
+        "words": 8744,
+        "rate": 1.6239707227813358
+      }
+    },
+    "0.75 blend, primary": {
+      "ami": {
+        "edits": 137,
+        "words": 1622,
+        "rate": 8.446362515413071
+      },
+      "common-voice": {
+        "edits": 140,
+        "words": 1879,
+        "rate": 7.450771687067589
+      },
+      "earnings22": {
+        "edits": 468,
+        "words": 8112,
+        "rate": 5.769230769230769
+      },
+      "fleurs": {
+        "edits": 191,
+        "words": 4524,
+        "rate": 4.221927497789567
+      },
+      "gigaspeech": {
+        "edits": 424,
+        "words": 4245,
+        "rate": 9.988221436984688
+      },
+      "ls-clean": {
+        "edits": 53,
+        "words": 3727,
+        "rate": 1.4220552723370004
+      },
+      "ls-other": {
+        "edits": 101,
+        "words": 3215,
+        "rate": 3.141524105754277
+      },
+      "spgispeech": {
+        "edits": 154,
+        "words": 4841,
+        "rate": 3.181160917165875
+      },
+      "voxpopuli": {
+        "edits": 167,
+        "words": 8744,
+        "rate": 1.9098810612991766
+      }
+    },
+    "Granite specialist V10, greedy": {
+      "ami": {
+        "edits": 106,
+        "words": 1622,
+        "rate": 6.535141800246609
+      },
+      "common-voice": {
+        "edits": 138,
+        "words": 1879,
+        "rate": 7.344332091538052
+      },
+      "earnings22": {
+        "edits": 615,
+        "words": 8112,
+        "rate": 7.581360946745562
+      },
+      "fleurs": {
+        "edits": 211,
+        "words": 4524,
+        "rate": 4.664014146772767
+      },
+      "gigaspeech": {
+        "edits": 450,
+        "words": 4245,
+        "rate": 10.60070671378092
+      },
+      "ls-clean": {
+        "edits": 32,
+        "words": 3727,
+        "rate": 0.8585994097129058
+      },
+      "ls-other": {
+        "edits": 95,
+        "words": 3215,
+        "rate": 2.9548989113530326
+      },
+      "spgispeech": {
+        "edits": 139,
+        "words": 4841,
+        "rate": 2.8713075810782898
+      },
+      "voxpopuli": {
+        "edits": 351,
+        "words": 8744,
+        "rate": 4.014181152790485
+      }
+    },
+    "published TranscribePsy2, acoustic": {
+      "ami": {
+        "edits": 122,
+        "words": 1622,
+        "rate": 7.52157829839704
+      },
+      "common-voice": {
+        "edits": 149,
+        "words": 1879,
+        "rate": 7.929749866950505
+      },
+      "earnings22": {
+        "edits": 445,
+        "words": 8112,
+        "rate": 5.485700197238659
+      },
+      "fleurs": {
+        "edits": 178,
+        "words": 4524,
+        "rate": 3.934571175950486
+      },
+      "gigaspeech": {
+        "edits": 415,
+        "words": 4245,
+        "rate": 9.77620730270907
+      },
+      "ls-clean": {
+        "edits": 44,
+        "words": 3727,
+        "rate": 1.1805741883552454
+      },
+      "ls-other": {
+        "edits": 96,
+        "words": 3215,
+        "rate": 2.9860031104199067
+      },
+      "spgispeech": {
+        "edits": 149,
+        "words": 4841,
+        "rate": 3.0778764718033464
+      },
+      "voxpopuli": {
+        "edits": 143,
+        "words": 8744,
+        "rate": 1.6354071363220495
+      }
+    },
+    "published TranscribePsy2, greedy": {
+      "ami": {
+        "edits": 128,
+        "words": 1622,
+        "rate": 7.891491985203452
+      },
+      "common-voice": {
+        "edits": 160,
+        "words": 1879,
+        "rate": 8.51516764236296
+      },
+      "earnings22": {
+        "edits": 451,
+        "words": 8112,
+        "rate": 5.5596646942800785
+      },
+      "fleurs": {
+        "edits": 181,
+        "words": 4524,
+        "rate": 4.000884173297966
+      },
+      "gigaspeech": {
+        "edits": 423,
+        "words": 4245,
+        "rate": 9.964664310954063
+      },
+      "ls-clean": {
+        "edits": 45,
+        "words": 3727,
+        "rate": 1.2074054199087738
+      },
+      "ls-other": {
+        "edits": 102,
+        "words": 3215,
+        "rate": 3.172628304821151
+      },
+      "spgispeech": {
+        "edits": 151,
+        "words": 4841,
+        "rate": 3.1191902499483577
+      },
+      "voxpopuli": {
+        "edits": 139,
+        "words": 8744,
+        "rate": 1.5896614821591948
+      }
+    },
+    "published TranscribePsy2, primary": {
+      "ami": {
+        "edits": 137,
+        "words": 1622,
+        "rate": 8.446362515413071
+      },
+      "common-voice": {
+        "edits": 146,
+        "words": 1879,
+        "rate": 7.7700904736562
+      },
+      "earnings22": {
+        "edits": 473,
+        "words": 8112,
+        "rate": 5.8308678500986195
+      },
+      "fleurs": {
+        "edits": 177,
+        "words": 4524,
+        "rate": 3.9124668435013263
+      },
+      "gigaspeech": {
+        "edits": 414,
+        "words": 4245,
+        "rate": 9.752650176678445
+      },
+      "ls-clean": {
+        "edits": 56,
+        "words": 3727,
+        "rate": 1.5025489669975851
+      },
+      "ls-other": {
+        "edits": 100,
+        "words": 3215,
+        "rate": 3.1104199066874028
+      },
+      "spgispeech": {
+        "edits": 154,
+        "words": 4841,
+        "rate": 3.181160917165875
+      },
+      "voxpopuli": {
+        "edits": 172,
+        "words": 8744,
+        "rate": 1.9670631290027447
+      }
+    },
+    "stock Granite, greedy": {
+      "ami": {
+        "edits": 102,
+        "words": 1622,
+        "rate": 6.288532675709002
+      },
+      "common-voice": {
+        "edits": 130,
+        "words": 1879,
+        "rate": 6.9185737094199045
+      },
+      "earnings22": {
+        "edits": 703,
+        "words": 8112,
+        "rate": 8.666173570019724
+      },
+      "fleurs": {
+        "edits": 200,
+        "words": 4524,
+        "rate": 4.420866489832007
+      },
+      "gigaspeech": {
+        "edits": 439,
+        "words": 4245,
+        "rate": 10.341578327444052
+      },
+      "ls-clean": {
+        "edits": 31,
+        "words": 3727,
+        "rate": 0.8317681781593775
+      },
+      "ls-other": {
+        "edits": 83,
+        "words": 3215,
+        "rate": 2.581648522550544
+      },
+      "spgispeech": {
+        "edits": 145,
+        "words": 4841,
+        "rate": 2.9952489155133235
+      },
+      "voxpopuli": {
+        "edits": 367,
+        "words": 8744,
+        "rate": 4.197163769441903
+      }
+    }
+  },
+  "against_stock_granite": {
+    "0.75 blend, acoustic": {
+      "macros": {
+        "full": {
+          "ci95": [
+            -0.5196157670842196,
+            0.10386354233259977
+          ],
+          "delta": -0.2327449175340739
+        },
+        "full_without_earnings22": {
+          "ci95": [
+            -0.14035068734304612,
+            0.38400340945255845
+          ],
+          "delta": 0.11723001511144382
+        },
+        "old": {
+          "ci95": [
+            0.4548848423643484,
+            0.9747462689067026
+          ],
+          "delta": 0.7082681894915961
+        },
+        "strict": {
+          "ci95": [
+            -0.05716983579928001,
+            0.5325120409995576
+          ],
+          "delta": 0.22704904708364193
+        }
+      }
+    },
+    "0.75 blend, primary": {
+      "macros": {
+        "full": {
+          "ci95": [
+            -0.5034290384505864,
+            0.17261569102066918
+          ],
+          "delta": -0.19004654389420228
+        },
+        "full_without_earnings22": {
+          "ci95": [
+            -0.14142101010238253,
+            0.46228106320018814
+          ],
+          "delta": 0.14831548821764073
+        },
+        "old": {
+          "ci95": [
+            0.40939972072705505,
+            1.0185577485707453
+          ],
+          "delta": 0.6984523384577939
+        },
+        "strict": {
+          "ci95": [
+            -0.11388773450018295,
+            0.5454132627808665
+          ],
+          "delta": 0.1974304047774691
+        }
+      }
+    },
+    "Granite specialist V10, greedy": {
+      "macros": {
+        "full": {
+          "ci95": [
+            -0.12354998406083091,
+            0.15601881226613593
+          ],
+          "delta": 0.020332066214309386
+        },
+        "full_without_earnings22": {
+          "ci95": [
+            0.0027537872391465456,
+            0.2989300953895316
+          ],
+          "delta": 0.15847515240036802
+        },
+        "old": {
+          "ci95": [
+            0.09224056544115035,
+            0.4141892702912751
+          ],
+          "delta": 0.24662324541437552
+        },
+        "strict": {
+          "ci95": [
+            0.017184785654070063,
+            0.35181240908109856
+          ],
+          "delta": 0.18340681148510196
+        }
+      }
+    },
+    "published TranscribePsy2, acoustic": {
+      "macros": {
+        "full": {
+          "ci95": [
+            -0.6901992968432537,
+            -0.10811975982313364
+          ],
+          "delta": -0.41265404554928153
+        },
+        "full_without_earnings22": {
+          "ci95": [
+            -0.3144517325572232,
+            0.1796683181408953
+          ],
+          "delta": -0.06667662964530852
+        },
+        "old": {
+          "ci95": [
+            0.24982460586602273,
+            0.7301916165605404
+          ],
+          "delta": 0.4808507490324212
+        },
+        "strict": {
+          "ci95": [
+            -0.25925087470119956,
+            0.2933734945995443
+          ],
+          "delta": 0.00992574432738813
+        }
+      }
+    },
+    "published TranscribePsy2, greedy": {
+      "macros": {
+        "full": {
+          "ci95": [
+            -0.5294081088833826,
+            0.07142455164864404
+          ],
+          "delta": -0.24675509946153706
+        },
+        "full_without_earnings22": {
+          "ci95": [
+            -0.15997790072587895,
+            0.38687798863521927
+          ],
+          "delta": 0.1107141225732251
+        },
+        "old": {
+          "ci95": [
+            0.43053552273469403,
+            0.9501527130144929
+          ],
+          "delta": 0.6770745929434856
+        },
+        "strict": {
+          "ci95": [
+            -0.08816618751964779,
+            0.5067602359200343
+          ],
+          "delta": 0.19560552087640737
+        }
+      }
+    },
+    "published TranscribePsy2, primary": {
+      "macros": {
+        "full": {
+          "ci95": [
+            -0.48821153026685965,
+            0.13744465084761437
+          ],
+          "delta": -0.1964359309876187
+        },
+        "full_without_earnings22": {
+          "ci95": [
+            -0.12918699281639376,
+            0.4179125765398392
+          ],
+          "delta": 0.13342279262906587
+        },
+        "old": {
+          "ci95": [
+            0.4078246768142659,
+            0.9641149070809594
+          ],
+          "delta": 0.6605966574736772
+        },
+        "strict": {
+          "ci95": [
+            -0.09976951001107705,
+            0.5127682341173028
+          ],
+          "delta": 0.1916415442673829
+        }
+      }
+    }
+  },
+  "second_calculation": "a separate edit distance gives the same word errors on both corrected corpora for all seven readings",
+  "limits": [
+    "three Earnings22 calls make the interval too narrow",
+    "the publisher of the corrected text does not say whether recognizer output was used",
+    "the training data of the transducer names VoxPopuli, AMI, LibriSpeech and Common Voice; overlap with these recordings is unresolved"
+  ],
+  "closed_half_opened": false
+}
