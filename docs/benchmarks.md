@@ -8015,3 +8015,24 @@ Every system lost 3 values in the third speaker group, so both frozen
 gates failed. Averaging gave Granite about 10 more values; it gave this
 transducer fewer. The first run repeated its earlier CUDA result exactly
 on Metal frames.
+
+## AgentBench W11: three quarters of the way to the three-run mean — 2026-12-22
+
+**The fixed point failed again by one value in one speaker group.** The
+[blend](../benchmarks/results/20261222-agentbench-w11-transducer-blend.json)
+fixed three points between the published weights and the
+[three-run mean](#agentbench-w11-three-runs-of-the-transducer-recipe--2026-12-22)
+before any reading. The 0.75 point was the primary, because a
+[single run](#agentbench-w11-between-the-published-and-the-trained-transducer--2026-12-22)
+had done best there.
+
+| Point | Word edits | Values of 440 | Complete | Net by speaker group | General macro U-WER |
+|---|---:|---:|---:|---|---:|
+| 0.5 | 338 | 396 | 53 | +5, +1, −3 | 6.1519% |
+| 0.75, primary | 319 | 397 | 55 | +4, +1, −1 | 6.2357% |
+| 1, the mean | 331 | 389 | 52 | 0, −1, −3 | 6.3951% |
+
+The primary met the value, edit and complete thresholds, but the third
+speaker group lost one value against the Granite specialist. Every
+transducer system so far has lost values in that group, so the loss is
+systematic. The 1 point wrote the mean's frames exactly.

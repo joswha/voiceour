@@ -1,0 +1,142 @@
+{
+  "question": "Does the fixed three-quarter point between the published weights and the three-run mean pass the developer gates that the single-run point missed by one value in one speaker group?",
+  "pins": {
+    "plan": "71905a4a424643259a3bdf56b6e3ab8fd254dfbbd12b86eaad1c66a2969c0bc3",
+    "points": {
+      "0.75": "f611b857f77757bfa29a846b7beac09e1ef6328b8b871b14592f9bc6783b4e4d",
+      "0.5": "f71ab421567b7834d1a44f2816558695b8b1c217df45e125c05b4f33e5d93cf6",
+      "1.0": "e07fb42b3f0a183003fc249c685c88ceb623bd4959760697c3141515d6b40551"
+    },
+    "states": {
+      "0.75": "4322a8aa3a3a2307b0715fdbc5f7b72d271788b2b32b4817d8cad60a029c6e45",
+      "0.5": "fd8c467c8cab31d8a8237c35aba0b0759eae2d9449f6cec42b43471a5e2ad17d",
+      "1.0": "ce5a0933cb8c2b4369bc502af4a5ab5084921b4621dea9defdf0ea16ecfd2d73"
+    },
+    "lock": "42887f693146011b0bd835d033b2497b66a8289044425b6a8e21b736340ab723",
+    "report": "27d9bab64355685eabc84a57268aa86d59a586b45c1f61e59a410d72c0e0e299",
+    "reader": "c9b33a00c5d89aea0e2d2b8212672d917170b8b0eacd8adb8ed540d9c127ff4e"
+  },
+  "points": [
+    0.75,
+    0.5,
+    1.0
+  ],
+  "mean": "4e807d05de2177727709cb371d7b9fe0d8fb5292cbf0305207cb6572cff5286a",
+  "results": {
+    "0.75": {
+      "primary": {
+        "errors": 319,
+        "recovered": 397,
+        "complete": 55,
+        "net_by_fold": [
+          4,
+          1,
+          -1
+        ],
+        "passed": false,
+        "commands": 1743,
+        "strings": {
+          "digits": 61,
+          "spelling": 42
+        },
+        "general": 6.235730795708865
+      },
+      "acoustic": {
+        "errors": 355,
+        "recovered": 388,
+        "complete": 51,
+        "net_by_fold": [
+          0,
+          -1,
+          -4
+        ],
+        "passed": false,
+        "commands": 1763,
+        "strings": {
+          "digits": 61,
+          "spelling": 46
+        },
+        "general": 6.2455466467426675
+      }
+    },
+    "0.5": {
+      "primary": {
+        "errors": 338,
+        "recovered": 396,
+        "complete": 53,
+        "net_by_fold": [
+          5,
+          1,
+          -3
+        ],
+        "passed": false,
+        "commands": 1734,
+        "strings": {
+          "digits": 61,
+          "spelling": 42
+        },
+        "general": 6.151868566277158
+      },
+      "acoustic": {
+        "errors": 408,
+        "recovered": 390,
+        "complete": 53,
+        "net_by_fold": [
+          -1,
+          1,
+          -3
+        ],
+        "passed": false,
+        "commands": 1795,
+        "strings": {
+          "digits": 61,
+          "spelling": 44
+        },
+        "general": 6.18299949901897
+      }
+    },
+    "1.0": {
+      "primary": {
+        "errors": 331,
+        "recovered": 389,
+        "complete": 52,
+        "net_by_fold": [
+          0,
+          -1,
+          -3
+        ],
+        "passed": false,
+        "commands": 1739,
+        "strings": {
+          "digits": 61,
+          "spelling": 41
+        },
+        "general": 6.39513457234168
+      },
+      "acoustic": {
+        "errors": 348,
+        "recovered": 385,
+        "complete": 52,
+        "net_by_fold": [
+          0,
+          -4,
+          -4
+        ],
+        "passed": false,
+        "commands": 1741,
+        "strings": {
+          "digits": 61,
+          "spelling": 41
+        },
+        "general": 6.434128403264018
+      }
+    }
+  },
+  "gate": {
+    "passed": false,
+    "system": "0.75/primary"
+  },
+  "verification": "Scoring replayed every developer edit count with the independent joining distance and every general distance with the independent implementation. The 1.0 point wrote frames identical to the mean's frames, and its readings repeat the replication's mean at both settings.",
+  "scope": "Open developer, general, spelling and command recordings at the locked primary setting and the acoustic setting. No sealed row, no change to the shipping model.",
+  "decision": "Failed by one value in one speaker group. The 0.75 point recovered 397 values at 319 word edits with 55 complete requests, but the third speaker group lost one value against the Granite specialist, as at the single-run point (398 at 323). The loss in that group repeats in every transducer system so far, so it is systematic rather than noise."
+}
