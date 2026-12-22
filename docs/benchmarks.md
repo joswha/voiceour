@@ -7862,3 +7862,31 @@ of 0.3 without enough reward per piece, the four-gram deleted speech:
 one setting made 3,778 errors on the untrained model. Both files and
 the spelling list total 912 MB. The search has no native engine and
 no latency measurement.
+
+## AgentBench W11: between the published and the trained transducer — 2026-12-22
+
+**Three quarters of the way to the trained weights recovered 398
+developer values, seven more than the trained weights.** The
+[comparison](../benchmarks/results/20261222-agentbench-w11-transducer-path.json)
+tested fixed points on the straight line between published
+TranscribePsy2 and the [trained transducer](#agentbench-w11-training-transcribepsy2-on-the-specialist-speech--2026-12-22).
+No model was trained. The search used the
+[locked language setting](#agentbench-w11-a-language-model-for-the-transducer--2026-12-22).
+
+| Position | Developer edits of 11,072 | Values of 440 | Complete requests of 91 | General macro U-WER |
+|---|---:|---:|---:|---:|
+| 0, published | 437 | 387 | 51 | 6.1979% |
+| 0.25 | 378 | 393 | 53 | 6.1621% |
+| 0.5, fixed in advance | 337 | 395 | 52 | 6.1490% |
+| 0.75 | 323 | 398 | 55 | 6.2682% |
+| 1, trained | 333 | 391 | 54 | 6.4033% |
+| Chosen on other speakers | 323 | 398 | 55 | |
+
+Training changed which values were correct: each end recovered at
+least 16 values that the other missed. The five points together
+recovered 408. Both frozen gates failed. The fixed point missed the
+minimum of 397 values. The choice on other speakers took 0.75 every
+time, but one of the three speaker groups lost one value against the
+[Granite specialist](#agentbench-w10-spelling-and-decoder-alternatives--2026-12-20).
+Developer readings chose this point, so only a new candidate on
+separate recordings can confirm it.

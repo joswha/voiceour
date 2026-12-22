@@ -1,0 +1,692 @@
+{
+  "plan": {
+    "ends": [
+      "224fe2608e1afa134ad270eadbc1da3fe3e91c9e335aa6ea92d641f65765d289",
+      "b255d256fef3bad8fc55aec2c6b24456a692d28150721eb311db1ae6b65e554c"
+    ],
+    "fusion": "e4faabe308b8c4a8ff0857257b6edbd4388fad1c7f4896d38fe2bc1e68e29215",
+    "method": "W11 weights between the published and the trained transducer. With the same four-gram the published\nmodel recovers 387 developer values and the full specialist 391, but together they recover 407: 16 only\nthe published model, 20 only the specialist. Training on synthetic speech taught the written forms and\nalso lost correct sounds. A point on the straight line between the two sets of weights may keep both.\n\nSystems: published + s * (specialist - published) for every trained tensor, s = 0.25, 0.5 and 0.75, and\nthe two ends, read before. No training, no new data. The frozen half and the zero blank row are equal\nin all of them. Primary: s = 0.5. No other point may be added after a result.\n\nReading: projected encoder frames in single precision on the CPU. For the first ten developer\nrecordings the end s = 1 must give the recorded CUDA greedy text. Then the fixed CPU search with the\nfusion plan's locked primary setting, and the acoustic search without the four-gram. Lock all points\nbefore any reference is opened.\n\nDeveloper gates, each required, against the original Granite specialist with its language model (348\nedits, 393 values, 54 complete): the primary point, and the point chosen on other speakers in three\ngroups by edits + 3 * missing values, first on ties in the order 0, .25, .5, .75, 1, reach >= 397 of\n440 values at <= 352 of 11072 word edits with >= 54 complete requests, gains in at least two speaker\ngroups and no net loss in the third. General speech: report the raw nine-source macro and new deletion\nspans of every point. It selects nothing.\n\nIf the gates pass, the same point s = 0.5 is applied to the mean of the replicated runs before any\nwider test. No sealed row, no change to the shipping model and no native claim.\n",
+    "points": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "primary_setting": 11,
+    "scripts": {
+      "clone_states.py": "4d4d169fa53bd3f878361801b6c4f87d4fd47b22c2970a531fc3ab0a534ae86a",
+      "fuse_beam.cpp": "60f425c08a2d3f4130e730d58073f3d52dc9ffc7b09316ffdc77045160ab189f",
+      "fuse_beam.dylib": "b185890df19e4f6514d6a2c9cc85781fc89eec665fbd371ccff96fb167c854b9",
+      "fuse_kernel.py": "1d0c0564792752d020934298cba2de93db48945ef39d9281f32f4a4d78d92da0",
+      "fuse_score.py": "c1f365c9b4f8b5fb467877e5a00c6bc033b3096bed5a7087c6a81821c3aec88b",
+      "path_plan.py": "b1951ac3a90fa03fa231e9e57e70bf33d28c672a6c6d5c824c2812d4bd7f8ccc",
+      "path_read.py": "bd04c6788f9a9db01be1e5fb9e2b68fb693b1a7cf069482eb6ef0d56f4331464",
+      "path_score.py": "5e130fdd4c782f35d56d39f6e57cb30504b701358d4399338ed7430331f9c77b",
+      "path_states.py": "f7b188d8fa2b0d22816a75934d4c3324e540da928be891b3af5641923e0e2b7b"
+    },
+    "specialist": "549cf89a1286a68a24cfca4f20c85bae61239e6bd2ba063a4c091aacd0dd04ec",
+    "weights": "83751c01f5b0a1a52ce5cc6aef12a1218a7d88228e351a77596e5d03b6f81eed"
+  },
+  "frames": {
+    "0.25": {
+      "head": "147311dab6349052b6d34a82406caf9c58521eb9e856a00b0606a3b80dff97be",
+      "plan": "041ea03fd68895ae107730c901862fc22663417f36f97cf6ee7bda9069e918ef",
+      "point": 0.25,
+      "script": "f7b188d8fa2b0d22816a75934d4c3324e540da928be891b3af5641923e0e2b7b",
+      "sets": {
+        "dev": {
+          "file": "ae9248a7c6ef8e922abac872770e39122d973b798b8ba9a15c8adf5d0590aacd",
+          "frames": 74529
+        },
+        "general": {
+          "file": "c3d0688c559d16240a450bed2f24b20f8e51833dd5b3b6e4b419742afa75b17d",
+          "frames": 160308
+        }
+      }
+    },
+    "0.5": {
+      "head": "95a32775bd0b84cb44ba5996b9bba1043c0844c1cc9309124252409a5270c6f2",
+      "plan": "041ea03fd68895ae107730c901862fc22663417f36f97cf6ee7bda9069e918ef",
+      "point": 0.5,
+      "script": "f7b188d8fa2b0d22816a75934d4c3324e540da928be891b3af5641923e0e2b7b",
+      "sets": {
+        "dev": {
+          "file": "b6245294be0adc81850aa68b272be3cdfc85be8c11a28e7a287f4dde797073e4",
+          "frames": 74529
+        },
+        "general": {
+          "file": "99dae609543c557b56582406cb2ebc1daaa144556df549f67d6724f457a06516",
+          "frames": 160308
+        }
+      }
+    },
+    "0.75": {
+      "head": "81f437fcbaead4313082a65b7efcb250d4872915515bed7826b47fd0802d39a3",
+      "plan": "041ea03fd68895ae107730c901862fc22663417f36f97cf6ee7bda9069e918ef",
+      "point": 0.75,
+      "script": "f7b188d8fa2b0d22816a75934d4c3324e540da928be891b3af5641923e0e2b7b",
+      "sets": {
+        "dev": {
+          "file": "26cd21151cad3f7d9572e9b7d4ed7322d79a6cca6fadcccf9c8fe34856e22826",
+          "frames": 74529
+        },
+        "general": {
+          "file": "1d1d7c1ba8e2363f898064ef20e24bd5dc65b12acf437c8e27c3aa8b164f01e5",
+          "frames": 160308
+        }
+      }
+    }
+  },
+  "lock": {
+    "check": "f7291184208beb31f905c92d2446e4647d70d88f4575fed64d50057df5343cad",
+    "columns": [
+      "locked setting",
+      "acoustic"
+    ],
+    "names": [
+      "0",
+      "0.25",
+      "0.5",
+      "0.75",
+      "1"
+    ],
+    "plan": "041ea03fd68895ae107730c901862fc22663417f36f97cf6ee7bda9069e918ef",
+    "rows": 1971,
+    "script": "bd04c6788f9a9db01be1e5fb9e2b68fb693b1a7cf069482eb6ef0d56f4331464",
+    "texts": "72d9b4aa66f485146de207bd098781079b75101fa7ffe1bb26837244bd646993"
+  },
+  "report": {
+    "acoustic": {
+      "developer": {
+        "chosen": [
+          "0.75",
+          "1",
+          "0.75"
+        ],
+        "held": {
+          "complete": 51,
+          "errors": 359,
+          "gains": 14,
+          "losses": 23,
+          "net_by_fold": [
+            -1,
+            -4,
+            -4
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            37.0
+          ],
+          "paired_recovered_ci95": [
+            -21.0,
+            3.0
+          ],
+          "passed": false,
+          "percent": 3.24,
+          "recovered": 384
+        },
+        "primary": "0.5",
+        "scores": {
+          "0": {
+            "complete": 44,
+            "errors": 808,
+            "gains": 15,
+            "losses": 33,
+            "net_by_fold": [
+              -11,
+              -2,
+              -5
+            ],
+            "paired_errors_ci95": [
+              331.0,
+              592.0
+            ],
+            "paired_recovered_ci95": [
+              -30.0,
+              -6.0
+            ],
+            "passed": false,
+            "percent": 7.3,
+            "recovered": 375
+          },
+          "0.25": {
+            "complete": 48,
+            "errors": 568,
+            "gains": 16,
+            "losses": 27,
+            "net_by_fold": [
+              -4,
+              -3,
+              -4
+            ],
+            "paired_errors_ci95": [
+              139.0,
+              301.0
+            ],
+            "paired_recovered_ci95": [
+              -22.0,
+              0.0
+            ],
+            "passed": false,
+            "percent": 5.13,
+            "recovered": 382
+          },
+          "0.5": {
+            "complete": 53,
+            "errors": 411,
+            "gains": 17,
+            "losses": 20,
+            "net_by_fold": [
+              -1,
+              1,
+              -3
+            ],
+            "paired_errors_ci95": [
+              12.0,
+              118.0
+            ],
+            "paired_recovered_ci95": [
+              -13.0,
+              7.0
+            ],
+            "passed": false,
+            "percent": 3.71,
+            "recovered": 390
+          },
+          "0.75": {
+            "complete": 51,
+            "errors": 354,
+            "gains": 15,
+            "losses": 21,
+            "net_by_fold": [
+              -1,
+              -1,
+              -4
+            ],
+            "paired_errors_ci95": [
+              -22.0,
+              34.0
+            ],
+            "paired_recovered_ci95": [
+              -16.0,
+              4.0
+            ],
+            "passed": false,
+            "percent": 3.2,
+            "recovered": 387
+          },
+          "1": {
+            "complete": 51,
+            "errors": 353,
+            "gains": 11,
+            "losses": 20,
+            "net_by_fold": [
+              -1,
+              -4,
+              -4
+            ],
+            "paired_errors_ci95": [
+              -20.0,
+              31.0
+            ],
+            "paired_recovered_ci95": [
+              -20.0,
+              1.0
+            ],
+            "passed": false,
+            "percent": 3.19,
+            "recovered": 384
+          }
+        },
+        "union": 397,
+        "with_specialist": [
+          408,
+          409,
+          410,
+          408,
+          404
+        ]
+      },
+      "general": {
+        "chosen": [
+          0,
+          0,
+          0
+        ],
+        "held": {
+          "errors": 1848,
+          "macro": 6.073225337970024,
+          "new_spans": 23,
+          "sources": {
+            "ami": 139,
+            "common-voice": 150,
+            "earnings22": 333,
+            "fleurs": 186,
+            "gigaspeech": 420,
+            "jargon-tts": 33,
+            "ls-clean": 43,
+            "ls-other": 98,
+            "spgispeech": 148,
+            "voxpopuli": 331
+          }
+        },
+        "held_against_greedy": {
+          "ci95": [
+            -0.02,
+            0.14
+          ],
+          "delta": 0.055096131686532414
+        },
+        "scores": [
+          {
+            "errors": 1718,
+            "macro": 5.553774429245823,
+            "new_spans": 0,
+            "sources": {
+              "ami": 117,
+              "common-voice": 131,
+              "earnings22": 301,
+              "fleurs": 200,
+              "gigaspeech": 440,
+              "jargon-tts": 45,
+              "ls-clean": 34,
+              "ls-other": 83,
+              "spgispeech": 146,
+              "voxpopuli": 266
+            }
+          },
+          {
+            "errors": 1829,
+            "macro": 6.018129206283493,
+            "new_spans": 23,
+            "sources": {
+              "ami": 139,
+              "common-voice": 149,
+              "earnings22": 330,
+              "fleurs": 178,
+              "gigaspeech": 415,
+              "jargon-tts": 37,
+              "ls-clean": 44,
+              "ls-other": 96,
+              "spgispeech": 149,
+              "voxpopuli": 329
+            }
+          },
+          {
+            "errors": 1848,
+            "macro": 6.073225337970024,
+            "new_spans": 23,
+            "sources": {
+              "ami": 139,
+              "common-voice": 150,
+              "earnings22": 333,
+              "fleurs": 186,
+              "gigaspeech": 420,
+              "jargon-tts": 33,
+              "ls-clean": 43,
+              "ls-other": 98,
+              "spgispeech": 148,
+              "voxpopuli": 331
+            }
+          },
+          {
+            "errors": 1879,
+            "macro": 6.1703666540882915,
+            "new_spans": 24,
+            "sources": {
+              "ami": 142,
+              "common-voice": 150,
+              "earnings22": 339,
+              "fleurs": 193,
+              "gigaspeech": 425,
+              "jargon-tts": 29,
+              "ls-clean": 43,
+              "ls-other": 101,
+              "spgispeech": 149,
+              "voxpopuli": 337
+            }
+          },
+          {
+            "errors": 1903,
+            "macro": 6.2358796449008524,
+            "new_spans": 23,
+            "sources": {
+              "ami": 142,
+              "common-voice": 149,
+              "earnings22": 339,
+              "fleurs": 198,
+              "gigaspeech": 430,
+              "jargon-tts": 28,
+              "ls-clean": 47,
+              "ls-other": 109,
+              "spgispeech": 154,
+              "voxpopuli": 335
+            }
+          },
+          {
+            "errors": 1963,
+            "macro": 6.4459519269114915,
+            "new_spans": 24,
+            "sources": {
+              "ami": 143,
+              "common-voice": 160,
+              "earnings22": 348,
+              "fleurs": 203,
+              "gigaspeech": 437,
+              "jargon-tts": 25,
+              "ls-clean": 56,
+              "ls-other": 117,
+              "spgispeech": 159,
+              "voxpopuli": 340
+            }
+          }
+        ]
+      }
+    },
+    "advance": false,
+    "lock": "f9b65959ca94cbacc818584e81af8ce1fe8c9c04925d2af28e74c3185b3691a2",
+    "locked": {
+      "developer": {
+        "chosen": [
+          "0.75",
+          "0.75",
+          "0.75"
+        ],
+        "held": {
+          "complete": 55,
+          "errors": 323,
+          "gains": 18,
+          "losses": 13,
+          "net_by_fold": [
+            4,
+            2,
+            -1
+          ],
+          "paired_errors_ci95": [
+            -54.0,
+            5.0
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            15.0
+          ],
+          "passed": false,
+          "percent": 2.92,
+          "recovered": 398
+        },
+        "primary": "0.5",
+        "scores": {
+          "0": {
+            "complete": 51,
+            "errors": 437,
+            "gains": 17,
+            "losses": 23,
+            "net_by_fold": [
+              -2,
+              -2,
+              -2
+            ],
+            "paired_errors_ci95": [
+              36.0,
+              144.0
+            ],
+            "paired_recovered_ci95": [
+              -18.0,
+              6.0
+            ],
+            "passed": false,
+            "percent": 3.95,
+            "recovered": 387
+          },
+          "0.25": {
+            "complete": 53,
+            "errors": 378,
+            "gains": 18,
+            "losses": 18,
+            "net_by_fold": [
+              1,
+              1,
+              -2
+            ],
+            "paired_errors_ci95": [
+              -14.0,
+              74.0
+            ],
+            "paired_recovered_ci95": [
+              -12.0,
+              12.0
+            ],
+            "passed": false,
+            "percent": 3.41,
+            "recovered": 393
+          },
+          "0.5": {
+            "complete": 52,
+            "errors": 337,
+            "gains": 19,
+            "losses": 17,
+            "net_by_fold": [
+              4,
+              1,
+              -3
+            ],
+            "paired_errors_ci95": [
+              -42.0,
+              20.0
+            ],
+            "paired_recovered_ci95": [
+              -11.0,
+              14.0
+            ],
+            "passed": false,
+            "percent": 3.04,
+            "recovered": 395
+          },
+          "0.75": {
+            "complete": 55,
+            "errors": 323,
+            "gains": 18,
+            "losses": 13,
+            "net_by_fold": [
+              4,
+              2,
+              -1
+            ],
+            "paired_errors_ci95": [
+              -54.0,
+              5.0
+            ],
+            "paired_recovered_ci95": [
+              -5.0,
+              15.0
+            ],
+            "passed": false,
+            "percent": 2.92,
+            "recovered": 398
+          },
+          "1": {
+            "complete": 54,
+            "errors": 333,
+            "gains": 14,
+            "losses": 16,
+            "net_by_fold": [
+              1,
+              0,
+              -3
+            ],
+            "paired_errors_ci95": [
+              -41.0,
+              13.0
+            ],
+            "paired_recovered_ci95": [
+              -12.0,
+              8.0
+            ],
+            "passed": false,
+            "percent": 3.01,
+            "recovered": 391
+          }
+        },
+        "union": 408,
+        "with_specialist": [
+          410,
+          411,
+          412,
+          411,
+          407
+        ]
+      },
+      "general": {
+        "chosen": [
+          0,
+          1,
+          1
+        ],
+        "held": {
+          "errors": 1873,
+          "macro": 6.175955448223187,
+          "new_spans": 16,
+          "sources": {
+            "ami": 156,
+            "common-voice": 140,
+            "earnings22": 333,
+            "fleurs": 182,
+            "gigaspeech": 418,
+            "jargon-tts": 26,
+            "ls-clean": 52,
+            "ls-other": 101,
+            "spgispeech": 154,
+            "voxpopuli": 337
+          }
+        },
+        "held_against_greedy": {
+          "ci95": [
+            -0.13,
+            0.09
+          ],
+          "delta": -0.02191966650156147
+        },
+        "scores": [
+          {
+            "errors": 1718,
+            "macro": 5.553774429245823,
+            "new_spans": 0,
+            "sources": {
+              "ami": 117,
+              "common-voice": 131,
+              "earnings22": 301,
+              "fleurs": 200,
+              "gigaspeech": 440,
+              "jargon-tts": 45,
+              "ls-clean": 34,
+              "ls-other": 83,
+              "spgispeech": 146,
+              "voxpopuli": 266
+            }
+          },
+          {
+            "errors": 1870,
+            "macro": 6.197875114724749,
+            "new_spans": 21,
+            "sources": {
+              "ami": 159,
+              "common-voice": 146,
+              "earnings22": 328,
+              "fleurs": 177,
+              "gigaspeech": 414,
+              "jargon-tts": 29,
+              "ls-clean": 56,
+              "ls-other": 100,
+              "spgispeech": 154,
+              "voxpopuli": 336
+            }
+          },
+          {
+            "errors": 1863,
+            "macro": 6.162109053991557,
+            "new_spans": 18,
+            "sources": {
+              "ami": 155,
+              "common-voice": 145,
+              "earnings22": 332,
+              "fleurs": 176,
+              "gigaspeech": 412,
+              "jargon-tts": 28,
+              "ls-clean": 53,
+              "ls-other": 100,
+              "spgispeech": 155,
+              "voxpopuli": 335
+            }
+          },
+          {
+            "errors": 1868,
+            "macro": 6.149036392122812,
+            "new_spans": 16,
+            "sources": {
+              "ami": 155,
+              "common-voice": 137,
+              "earnings22": 335,
+              "fleurs": 181,
+              "gigaspeech": 420,
+              "jargon-tts": 26,
+              "ls-clean": 53,
+              "ls-other": 98,
+              "spgispeech": 152,
+              "voxpopuli": 337
+            }
+          },
+          {
+            "errors": 1902,
+            "macro": 6.2682159211235575,
+            "new_spans": 17,
+            "sources": {
+              "ami": 159,
+              "common-voice": 140,
+              "earnings22": 334,
+              "fleurs": 186,
+              "gigaspeech": 421,
+              "jargon-tts": 25,
+              "ls-clean": 53,
+              "ls-other": 108,
+              "spgispeech": 156,
+              "voxpopuli": 345
+            }
+          },
+          {
+            "errors": 1936,
+            "macro": 6.403309236191868,
+            "new_spans": 16,
+            "sources": {
+              "ami": 157,
+              "common-voice": 154,
+              "earnings22": 338,
+              "fleurs": 193,
+              "gigaspeech": 429,
+              "jargon-tts": 23,
+              "ls-clean": 54,
+              "ls-other": 114,
+              "spgispeech": 154,
+              "voxpopuli": 343
+            }
+          }
+        ]
+      }
+    },
+    "method": "Score the locked weight points. The first pass writes the report. A second pass repeats every edit\ndistance with the independent implementations and must give the same report.\n",
+    "script": "5e130fdd4c782f35d56d39f6e57cb30504b701358d4399338ed7430331f9c77b",
+    "tests": {
+      "fixed": false,
+      "held": false
+    }
+  },
+  "pins": {
+    "plan": "041ea03fd68895ae107730c901862fc22663417f36f97cf6ee7bda9069e918ef",
+    "lock": "f9b65959ca94cbacc818584e81af8ce1fe8c9c04925d2af28e74c3185b3691a2",
+    "report": "a049ddf7736e6f851f306581105802710dd69cd85c50628f4c9e5a87c38f72bc",
+    "0.25/states.json": "b441be35e426ddc8f07fde6ae2137d0a2a2146c8586130eafc1767aa7325ca90",
+    "0.5/states.json": "deedacae3312df2ec7fba5a1ae9877cb35a2cba166b46e1864bdc90d0205f702",
+    "0.75/states.json": "1f096911c76c1d2ec20d1500d5d8b7dbdf2cb47cc7ccd4891a49a21349931b7f"
+  },
+  "verification": "The CPU frames of the trained end gave the recorded CUDA greedy pieces on the first ten developer recordings. A second scoring pass repeated every developer cost with an independent joining distance and every general edit distance.",
+  "scope": "Single-precision frames on the CPU and the offline search. No training run was added. All developer recordings are open. The choice of a point uses developer readings, so a new candidate needs independent confirmation. No sealed row was read.",
+  "decision": "Both frozen gates failed. The primary point 0.5 recovered 395 values; the gate needs 397. The choice on other speakers took 0.75 in all three rotations and recovered 398 values at 323 word edits with 55 complete requests, but one speaker group had a net loss of one value. Test the same point on the mean of the replicated runs under a new plan."
+}
