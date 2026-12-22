@@ -8087,3 +8087,27 @@ groups. Their mean held cost was 504.3 against 511.7 for the control
 (95% interval −70.7 to 46.3; seed pairs +10, −44 and +12), and they lost
 2.3 spelled strings, more than the one-percent limit. Lecture training
 improved the acoustic reading but removed the language model's benefit.
+
+## AgentBench W11: training only the transducer's sound side — 2026-12-22
+
+**Freezing the label side did not keep the language setting valid.** The
+[study](../benchmarks/results/20261222-agentbench-w11-transducer-sound-side.json)
+started from the [0.75 blend point](#agentbench-w11-three-quarters-of-the-way-to-the-three-run-mean--2026-12-22),
+the best fused transducer so far. It trained only encoder blocks 12 to
+23 and the projection, for two epochs and three seeds per arm. The
+lecture arm used the [lecture study](#agentbench-w11-real-lecture-speech-for-the-transducer-specialist--2026-12-22)'s
+clips and the control the voice study's synthetic control clips. Every
+run kept the start's label predictor and joint head exactly.
+
+| System | Fused: edits | Fused: values of 440 | Acoustic: edits | Acoustic: values | Fused general macro U-WER |
+|---|---|---|---|---|---|
+| Start, 0.75 blend | 319 | 397 | 355 | 388 | 6.2357% |
+| Control | 345, 344, 345 | 391, 391, 392 | 355 to 358 | 384 to 386 | 6.2562% to 6.3285% |
+| Lecture clips | 373, 375, 378 | 387, 384, 383 | 347 to 352 | 389 to 390 | 6.4421% to 6.5007% |
+
+The lecture arm cost 50.7 more than the control (95% interval 11.0 to
+93.7) in word edits plus three per missing value; every seed pair agreed.
+Without the four-gram, the lecture runs had the most values, so the loss
+comes from the interplay with the language model, not from the sound
+itself. Both arms cost more than the start: more likelihood training
+moves the model away from the blend's advantage. No run passed the gate.

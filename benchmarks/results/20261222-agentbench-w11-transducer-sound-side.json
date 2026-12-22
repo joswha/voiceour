@@ -1,0 +1,392 @@
+{
+  "question": "From the best fused transducer point, does training only the sound side (encoder blocks 12-23 and projection) on real lecture speech keep the fixed language setting valid and improve the fused reading?",
+  "pins": {
+    "plan": "fdcdc59d149181ffcb399b912b340c3f10d9af4810a40c908c3679eace2cfbf9",
+    "lock": "696dd1b88e4897921c23abf03368ce7e7d5967ea7ac474397ea5c377a52c77ac",
+    "report": "2e778ab0234ec8cb40480393f918917bbe6464be802fd82af61c9ec68df855ce",
+    "trainer": "c2fce0382f4cde79278faffd22cfb5ed9e0fadcb91465281a86749192149a6ed",
+    "reader": "653a16ed91ff6f2393d0989ffb310ff59a54685a89ecf03ef2380fdf4b6480f6",
+    "blend_lock": "42887f693146011b0bd835d033b2497b66a8289044425b6a8e21b736340ab723",
+    "lecture_plan": "997a3f036ff56ae2b0aebf0cb241930c4b5c2d9caa7c9c1249addd447b9f331b",
+    "control_plan": "6255ced6814aa8d2e8cdfb9b05de73570c03b4d142b1eddf0d04c02c1183c0d3"
+  },
+  "start": {
+    "blend_lock": "42887f693146011b0bd835d033b2497b66a8289044425b6a8e21b736340ab723",
+    "blend_report": "27d9bab64355685eabc84a57268aa86d59a586b45c1f61e59a410d72c0e0e299",
+    "record": "f611b857f77757bfa29a846b7beac09e1ef6328b8b871b14592f9bc6783b4e4d",
+    "weights": "592047e03ff1414a8a03de807cd22a725b4b04509dc34a8e7a370570ecdb6cf7"
+  },
+  "trained_parts": [
+    "encoder_projector.",
+    "encoder.layers.12.",
+    "encoder.layers.13.",
+    "encoder.layers.14.",
+    "encoder.layers.15.",
+    "encoder.layers.16.",
+    "encoder.layers.17.",
+    "encoder.layers.18.",
+    "encoder.layers.19.",
+    "encoder.layers.20.",
+    "encoder.layers.21.",
+    "encoder.layers.22.",
+    "encoder.layers.23."
+  ],
+  "settings": {
+    "batch": 8,
+    "clip": 1.0,
+    "epochs": 2,
+    "frames": 1600,
+    "general": 600,
+    "lr": 1e-05,
+    "memory": 40000000000,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "warmup": 0.1
+  },
+  "arms": {
+    "control": {
+      "audio": "43a88a2113f7ad275594f9efa69759c4da6aeee17dabec0f7950b1a3beee7594",
+      "hours": 10.94,
+      "pieces": 170657,
+      "rows": 2769
+    },
+    "lecture": {
+      "audio": "4d09ae4eb8e772216a35cbabfd85610766de5726e3c773e8ccd8afcec53da1ba",
+      "hours": 10.95,
+      "pieces": 155061,
+      "rows": 2004
+    }
+  },
+  "training": {
+    "lecture-1": {
+      "record": "1383204750bcf88233ddac6cce7baaf3843e5f6e71fea2790210c5c1102b95cd",
+      "weights": "aa1eac3b00c6e11cff21bfb96ca42719021d344559055199a1ad04c78db8c8bd",
+      "per_piece_by_epoch": [
+        0.5023348086444271,
+        0.36500101196921436
+      ],
+      "moved": 0.0006455022875630468,
+      "steps": 742
+    },
+    "lecture-2": {
+      "record": "0a48d55bbc1d821af9e4a75c92102ce6c07d779f69576a03ae0a562dcfb7aa3e",
+      "weights": "1b4736a674ca22261f81ab54a714ab1e6bcbe0876f0647ea419b7f0dcdf06778",
+      "per_piece_by_epoch": [
+        0.4954634556317041,
+        0.3659254156965782
+      ],
+      "moved": 0.0006388723127026994,
+      "steps": 742
+    },
+    "lecture-3": {
+      "record": "aa2ba12f2a7eeae562ef19d299313783d2eef61298ec3d9e3be63c2853ef1f25",
+      "weights": "424a0f2a1e5d33af1fb7ff32f83778e5dd7aa69b1b476631e8db552c963a6eaa",
+      "per_piece_by_epoch": [
+        0.5099806549834994,
+        0.36583168697153196
+      ],
+      "moved": 0.0006416881562305962,
+      "steps": 742
+    },
+    "control-1": {
+      "record": "30bf1605525bb7a83fe34d3ce29e9cfe627501db376730452c3a360e7c751a2b",
+      "weights": "21615003ba0df7e8918f6b64ddd46561ec732c20d445f54e7e9984bf0d75fa06",
+      "per_piece_by_epoch": [
+        0.027200937080594092,
+        0.019890041084291668
+      ],
+      "moved": 0.0003317112219575851,
+      "steps": 820
+    },
+    "control-2": {
+      "record": "1d21570a98140ce844e9a2657b8036ff7d5c6c66cd8aff0d5b55c78f4c214d31",
+      "weights": "75ccfccc6b93a0b64bce4764a2175c7d59f0cf536b584ee02610c0868fb348b8",
+      "per_piece_by_epoch": [
+        0.027368649045258084,
+        0.019999277944488175
+      ],
+      "moved": 0.0003279120512680677,
+      "steps": 820
+    },
+    "control-3": {
+      "record": "e816fc8c05429496a3e9df5241ea3906d98ff232e227bf16aed9dced01f114e8",
+      "weights": "27422fa09888e90d90d59d98d304bce5ca9742360315ccf434363a6a61260c16",
+      "per_piece_by_epoch": [
+        0.027277881037896145,
+        0.019950945373486857
+      ],
+      "moved": 0.0003292450064834855,
+      "steps": 820
+    }
+  },
+  "results": {
+    "runs": {
+      "control-1": {
+        "acoustic": {
+          "commands": 1749,
+          "complete": 51,
+          "errors": 355,
+          "gate": false,
+          "net_by_fold": [
+            -2,
+            0,
+            -5
+          ],
+          "recovered": 386,
+          "strings": 104
+        },
+        "primary": {
+          "commands": 1739,
+          "complete": 53,
+          "errors": 345,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            0,
+            -3
+          ],
+          "recovered": 391,
+          "strings": 102
+        }
+      },
+      "control-2": {
+        "acoustic": {
+          "commands": 1749,
+          "complete": 50,
+          "errors": 358,
+          "gate": false,
+          "net_by_fold": [
+            -2,
+            -2,
+            -5
+          ],
+          "recovered": 384,
+          "strings": 104
+        },
+        "primary": {
+          "commands": 1744,
+          "complete": 53,
+          "errors": 344,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            0,
+            -3
+          ],
+          "recovered": 391,
+          "strings": 101
+        }
+      },
+      "control-3": {
+        "acoustic": {
+          "commands": 1750,
+          "complete": 51,
+          "errors": 356,
+          "gate": false,
+          "net_by_fold": [
+            -1,
+            -2,
+            -5
+          ],
+          "recovered": 385,
+          "strings": 105
+        },
+        "primary": {
+          "commands": 1743,
+          "complete": 54,
+          "errors": 345,
+          "gate": false,
+          "net_by_fold": [
+            2,
+            0,
+            -3
+          ],
+          "recovered": 392,
+          "strings": 101
+        }
+      },
+      "lecture-1": {
+        "acoustic": {
+          "commands": 1751,
+          "complete": 54,
+          "errors": 352,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            0,
+            -4
+          ],
+          "recovered": 390,
+          "strings": 104
+        },
+        "primary": {
+          "commands": 1720,
+          "complete": 52,
+          "errors": 373,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -2,
+            -5
+          ],
+          "recovered": 387,
+          "strings": 100
+        }
+      },
+      "lecture-2": {
+        "acoustic": {
+          "commands": 1750,
+          "complete": 53,
+          "errors": 347,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -1,
+            -4
+          ],
+          "recovered": 389,
+          "strings": 104
+        },
+        "primary": {
+          "commands": 1725,
+          "complete": 50,
+          "errors": 375,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -3,
+            -7
+          ],
+          "recovered": 384,
+          "strings": 100
+        }
+      },
+      "lecture-3": {
+        "acoustic": {
+          "commands": 1750,
+          "complete": 54,
+          "errors": 348,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            0,
+            -4
+          ],
+          "recovered": 390,
+          "strings": 102
+        },
+        "primary": {
+          "commands": 1718,
+          "complete": 49,
+          "errors": 378,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -3,
+            -7
+          ],
+          "recovered": 383,
+          "strings": 100
+        }
+      },
+      "start": {
+        "acoustic": {
+          "commands": 1763,
+          "complete": 51,
+          "errors": 355,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -1,
+            -4
+          ],
+          "recovered": 388,
+          "strings": 107
+        },
+        "primary": {
+          "commands": 1743,
+          "complete": 55,
+          "errors": 319,
+          "gate": false,
+          "net_by_fold": [
+            4,
+            1,
+            -1
+          ],
+          "recovered": 397,
+          "strings": 103
+        }
+      }
+    },
+    "general": {
+      "control-1": {
+        "acoustic": 6.312022616070102,
+        "primary": 6.328463841896952
+      },
+      "control-2": {
+        "acoustic": 6.316879066150895,
+        "primary": 6.256187885098717
+      },
+      "control-3": {
+        "acoustic": 6.304373428048687,
+        "primary": 6.305856736914481
+      },
+      "lecture-1": {
+        "acoustic": 6.270948236411619,
+        "primary": 6.500654537125311
+      },
+      "lecture-2": {
+        "acoustic": 6.27630820926885,
+        "primary": 6.442134050643441
+      },
+      "lecture-3": {
+        "acoustic": 6.3178435621392985,
+        "primary": 6.4612403304617025
+      },
+      "start": {
+        "acoustic": 6.2455466467426675,
+        "primary": 6.235730795708865
+      }
+    },
+    "mean_cost": {
+      "control": 490.6666666666667,
+      "lecture": 541.3333333333333
+    },
+    "start_cost": 448,
+    "second": {
+      "control": {
+        "commands": 1742.0,
+        "strings": 101.33333333333333
+      },
+      "lecture": {
+        "commands": 1721.0,
+        "strings": 100.0
+      }
+    },
+    "lecture": {
+      "advance": false,
+      "ci95": [
+        11.000000000000004,
+        93.66666666666669
+      ],
+      "cost": 50.66666666666667,
+      "seed_pairs": [
+        40,
+        52,
+        60
+      ],
+      "tests": {
+        "better_than_control": false,
+        "better_than_start": false,
+        "second_measures": true
+      }
+    }
+  },
+  "verification": "Every run asserted that the label predictor and joint head kept the start's exact values. The scorer replayed every developer edit count with the independent joining distance (path_score.developer) and required each run's cost to equal the summary's; general distances were replayed with the independent implementation.",
+  "scope": "Open developer, general, spelling and command recordings at the locked primary setting and the acoustic setting. No sealed row, no change to the shipping model.",
+  "observation": "At the acoustic setting without the four-gram, the lecture runs recovered 389 to 390 values at 347 to 352 edits against 384 to 386 at 355 to 358 for the control and 388 at 355 for the start. The loss appears only with the language model, even with the label side frozen.",
+  "decision": "Failed. The lecture arm cost 50.7 more than the control (95% interval 11.0 to 93.7; seed pairs +40, +52 and +60), and both arms cost more than the start (541.3 and 490.7 against 448). Freezing the label side does not keep the four-gram setting valid, and likelihood training on either data set moves the model away from the blend point's advantage. No run passed the developer gate."
+}
