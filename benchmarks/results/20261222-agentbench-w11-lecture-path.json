@@ -1,0 +1,328 @@
+{
+  "question": "Does moving a lecture-trained run a quarter of the way back to the published weights restore its fused reading and keep its acoustic gain?",
+  "pins": {
+    "plan": "e439815d2f548700fe94be76e3606f6d00f3bb5648513b83cda37f4ebfe73d15",
+    "lock": "f5ddd95d426a14579120e0cff0e6a39249a621f120b75df6aa4ae8f2b2f1b410",
+    "report": "c52754d9ee6b486683c1ee19c9850d7389a803b511727d3bcd7286d223267427",
+    "tools/lecpath.sh": "3c69422bb380a5515bf24c0f7b824e846e1935f5f8f91f390658824c46214038",
+    "tools/lecpath_build.py": "4db434e1a37e95293878a3a88e485e25da5e5261eec9e8b30ab2078c962aaa7f",
+    "tools/lecpath_measure.py": "a992ad8ebb6e3de17360312da873e02e5e03364d12cee28b72ed50359b75d447",
+    "tools/lecpath_plan.py": "db6f405ab8ff2b955266775c518c269251a293158e08229993139d85ec2f1038"
+  },
+  "systems": {
+    "blend": {
+      "primary": {
+        "errors": 319,
+        "recovered": 397,
+        "complete": 55,
+        "net_by_fold": [
+          4,
+          1,
+          -1
+        ],
+        "gate": false,
+        "strings": 103,
+        "commands": 1743,
+        "general_macro": 6.235730795708865
+      },
+      "acoustic": {
+        "errors": 355,
+        "recovered": 388,
+        "complete": 51,
+        "net_by_fold": [
+          0,
+          -1,
+          -4
+        ],
+        "gate": false,
+        "strings": 107,
+        "commands": 1763,
+        "general_macro": 6.2455466467426675
+      }
+    },
+    "control-1": {
+      "primary": {
+        "errors": 322,
+        "recovered": 397,
+        "complete": 55,
+        "net_by_fold": [
+          3,
+          2,
+          -1
+        ],
+        "gate": false,
+        "strings": 104,
+        "commands": 1748,
+        "general_macro": 6.269757415785465
+      },
+      "acoustic": {
+        "errors": 358,
+        "recovered": 388,
+        "complete": 52,
+        "net_by_fold": [
+          1,
+          -1,
+          -5
+        ],
+        "gate": false,
+        "strings": 106,
+        "commands": 1771,
+        "general_macro": 6.231553352846005
+      }
+    },
+    "control-2": {
+      "primary": {
+        "errors": 321,
+        "recovered": 399,
+        "complete": 56,
+        "net_by_fold": [
+          4,
+          3,
+          -1
+        ],
+        "gate": false,
+        "strings": 104,
+        "commands": 1745,
+        "general_macro": 6.261306977628205
+      },
+      "acoustic": {
+        "errors": 365,
+        "recovered": 387,
+        "complete": 51,
+        "net_by_fold": [
+          0,
+          -1,
+          -5
+        ],
+        "gate": false,
+        "strings": 107,
+        "commands": 1769,
+        "general_macro": 6.229914435565182
+      }
+    },
+    "control-3": {
+      "primary": {
+        "errors": 321,
+        "recovered": 399,
+        "complete": 56,
+        "net_by_fold": [
+          4,
+          3,
+          -1
+        ],
+        "gate": false,
+        "strings": 104,
+        "commands": 1744,
+        "general_macro": 6.225506841653916
+      },
+      "acoustic": {
+        "errors": 363,
+        "recovered": 388,
+        "complete": 52,
+        "net_by_fold": [
+          1,
+          -1,
+          -5
+        ],
+        "gate": false,
+        "strings": 107,
+        "commands": 1770,
+        "general_macro": 6.237766810908724
+      }
+    },
+    "control-mean": {
+      "primary": {
+        "errors": 321,
+        "recovered": 399,
+        "complete": 56,
+        "net_by_fold": [
+          4,
+          3,
+          -1
+        ],
+        "gate": false,
+        "strings": 104,
+        "commands": 1746,
+        "general_macro": 6.246979193681338
+      },
+      "acoustic": {
+        "errors": 365,
+        "recovered": 387,
+        "complete": 51,
+        "net_by_fold": [
+          0,
+          -1,
+          -5
+        ],
+        "gate": false,
+        "strings": 107,
+        "commands": 1770,
+        "general_macro": 6.232209645462127
+      }
+    },
+    "lecture-1": {
+      "primary": {
+        "errors": 360,
+        "recovered": 387,
+        "complete": 52,
+        "net_by_fold": [
+          3,
+          -1,
+          -8
+        ],
+        "gate": false,
+        "strings": 100,
+        "commands": 1721,
+        "general_macro": 6.344963019563945
+      },
+      "acoustic": {
+        "errors": 340,
+        "recovered": 389,
+        "complete": 53,
+        "net_by_fold": [
+          1,
+          -1,
+          -4
+        ],
+        "gate": false,
+        "strings": 103,
+        "commands": 1755,
+        "general_macro": 6.255596364057859
+      }
+    },
+    "lecture-2": {
+      "primary": {
+        "errors": 356,
+        "recovered": 388,
+        "complete": 52,
+        "net_by_fold": [
+          2,
+          -1,
+          -6
+        ],
+        "gate": false,
+        "strings": 99,
+        "commands": 1718,
+        "general_macro": 6.342416512216195
+      },
+      "acoustic": {
+        "errors": 338,
+        "recovered": 389,
+        "complete": 53,
+        "net_by_fold": [
+          1,
+          -1,
+          -4
+        ],
+        "gate": false,
+        "strings": 103,
+        "commands": 1750,
+        "general_macro": 6.245064504315838
+      }
+    },
+    "lecture-3": {
+      "primary": {
+        "errors": 360,
+        "recovered": 387,
+        "complete": 52,
+        "net_by_fold": [
+          2,
+          -2,
+          -6
+        ],
+        "gate": false,
+        "strings": 99,
+        "commands": 1720,
+        "general_macro": 6.332417010515905
+      },
+      "acoustic": {
+        "errors": 341,
+        "recovered": 389,
+        "complete": 53,
+        "net_by_fold": [
+          1,
+          -1,
+          -4
+        ],
+        "gate": false,
+        "strings": 103,
+        "commands": 1749,
+        "general_macro": 6.253929317691657
+      }
+    },
+    "lecture-mean": {
+      "primary": {
+        "errors": 355,
+        "recovered": 389,
+        "complete": 53,
+        "net_by_fold": [
+          3,
+          -1,
+          -6
+        ],
+        "gate": false,
+        "strings": 99,
+        "commands": 1720,
+        "general_macro": 6.329059541662895
+      },
+      "acoustic": {
+        "errors": 341,
+        "recovered": 389,
+        "complete": 53,
+        "net_by_fold": [
+          1,
+          -1,
+          -4
+        ],
+        "gate": false,
+        "strings": 103,
+        "commands": 1749,
+        "general_macro": 6.263776161264976
+      }
+    }
+  },
+  "mean_cost": {
+    "control": 446.3333333333333,
+    "lecture": 516.6666666666667
+  },
+  "blend_cost": 448,
+  "second_measures": {
+    "control": {
+      "commands": 1745.6666666666667,
+      "strings": 104.0
+    },
+    "lecture": {
+      "commands": 1719.6666666666667,
+      "strings": 99.33333333333333
+    }
+  },
+  "lecture_against_control": {
+    "advance": false,
+    "against_blend": {
+      "ci95": [
+        42.66666666666668,
+        96.66666666666666
+      ],
+      "cost": 68.66666666666667
+    },
+    "ci95": [
+      43.333333333333336,
+      99.33333333333334
+    ],
+    "cost": 70.33333333333334,
+    "seed_pairs": [
+      68,
+      68,
+      75
+    ],
+    "tests": {
+      "better_than_control": false,
+      "second_measures": false
+    }
+  },
+  "gates": [],
+  "method": "No training. Published weights plus 0.75 times the movement of each lecture run and each control run of the voice study, frames on CUDA, the fixed CPU search at the locked primary setting and the acoustic setting. Cost is word edits plus three per missing value on 91 developer recordings of 26 speakers.",
+  "verification": "All eight systems were locked before any reference was opened. Each pulled frame file matched the digest its CUDA record names. The scorer replayed every developer edit count with an independent joining distance.",
+  "scope": "Open recordings only. No sealed row, no change to the shipping model.",
+  "decision": "Failed. The lecture runs cost 70.3 more than the control at the same point (95% interval 43.3 to 99.3; all three seed pairs), and lost 4.7 spelled strings and 26 commands. The control runs reach 397 to 399 values at 321 or 322 edits and 55 or 56 complete requests, level with the blend, and lose one value in the third speaker group. Lecture speech leaves the recipe."
+}

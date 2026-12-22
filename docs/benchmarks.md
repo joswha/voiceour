@@ -8158,3 +8158,22 @@ The held choice failed the gate. The best setting only halves the word
 bonus and saves four edits; a stronger four-gram or more prior
 subtraction never won. At that setting general speech stayed at 6.2332%
 (6.2357% locked).
+
+## AgentBench W11: lecture runs at three quarters of the path — 2026-12-22
+
+**Moving back toward the published weights did not restore the lecture
+runs' fused readings.** The [study](../benchmarks/results/20261222-agentbench-w11-lecture-path.json)
+read each lecture run and each control run of the voice study at the
+0.75 point, without training. All eight systems were locked before
+scoring.
+
+| System at 0.75 | Fused: edits | Fused: values of 440 | Complete | Third speaker group | Acoustic: edits, values |
+|---|---|---|---|---:|---|
+| Lecture runs, three seeds | 360, 356, 360 | 387, 388, 387 | 52, 52, 52 | −8, −6, −6 | 338 to 341, 389 |
+| Control runs, three seeds | 322, 321, 321 | 397, 399, 399 | 55, 56, 56 | −1, −1, −1 | 358 to 365, 387 to 388 |
+| 0.75 blend | 319 | 397 | 55 | −1 | 355, 388 |
+
+The lecture arm cost 70.3 more than the control (95% interval 43.3 to
+99.3) and lost spelled strings and commands. Lecture speech leaves the
+recipe. The control runs match the blend, and every system still loses one
+value in the third speaker group, so none passed the gate.
