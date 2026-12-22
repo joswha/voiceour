@@ -8382,3 +8382,42 @@ than TranscribePsy2 (95% interval 0.01 to 0.14 worse). With the technical
 change the mixes kept 392 to 396 values against 397. The two models are not
 independent: their changes from the parent point the same way, with a cosine of
 0.69. Neither publisher excludes overlap with public test sets.
+
+## AgentBench W11: training scripts with real routes, commands and names — 2026-12-22
+
+**Scripts from public sources fixed the plural folders and lost as many other
+values.** The [study](../benchmarks/results/20261222-agentbench-w11-real-scripts.json)
+added 12,000 clips to the transducer's recipe. Their scripts take routes, file
+paths, commands, host names and people from the
+[public sources](#agentbench-w11-a-four-gram-with-real-routes-names-and-commands--2026-12-22)
+of the four-gram study. It took out 1,364 old clips whose scripts write a
+generator noun as a singular folder or route. A frozen rule stopped the arm if
+its first run cost more than all three control runs.
+
+| 0.75 of the way to | Word edits | Values of 440 | Complete | Net by speaker group | Cost |
+|---|---:|---:|---:|---|---:|
+| Control, three seeds | 323, 318, 315 | 398, 397, 396 | 55, 54, 55 | third group −1, −1, −2 | 449, 447, 447 |
+| With real scripts, seed 1 | 327 | 396 | 54 | +4, +1, −2 | 459 |
+
+The run now writes `claims slash` in two of the values, `cartdock` and
+`cash underscore receipt`, which no control did. It lost an address, an email
+address and two record numbers that every control had. General speech was within
+0.06 points of the controls. The other two seeds were not trained.
+
+## AgentBench W11: what a second opinion could return — 2026-12-22
+
+**The lost values are errors of hearing, not of language.** The
+[measurement](../benchmarks/results/20261222-agentbench-w11-second-opinion.json)
+scored 37 lost values of the best transducer in both forms, as it wrote them and
+corrected, with two published language models. Neither chose a setting.
+
+| Language model, beside the four-gram | Returned at weight 0.3 | At 0.5 | At 1.0 |
+|---|---:|---:|---:|
+| [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2) | 1 of 37 | 1 | 3 |
+| [SmolLM2-1.7B](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B/tree/effd688a12921b4cc83e3312b6feb579f70f9c71), too large to ship | 2 of 37 | 2 | 7 |
+
+These are upper limits, because the same weight would also change correct words.
+A second recognizer returns more. The Granite specialist recovers 392 values and
+the transducer 397, but not the same ones: 379 are common to both and 410 are in
+at least one. Two resident recognizers exceed the size and time budget, so this
+is a target for training, not a design.

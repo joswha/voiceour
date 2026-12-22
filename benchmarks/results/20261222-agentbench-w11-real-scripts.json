@@ -1,0 +1,172 @@
+{
+  "study": "scripts with real routes, commands and names in the transducer specialist recipe",
+  "plan_sha256": "fb599ca3c480143570d02210d5f89262fc08f644a1b62edf794b21c026d2a3b5",
+  "rows": {
+    "recipe": {
+      "general": 5992,
+      "real": 12000,
+      "script": 25478
+    },
+    "hours": 170.2,
+    "left_out": {
+      "shared words script": 4,
+      "singular focus": 2882,
+      "singular script": 1364,
+      "stopped focus": 9528
+    },
+    "screen": {
+      "fit": "dea02e615a07d0a80dfab6c1b226324992e762eca1e18bce28e60855b7d6b504",
+      "focus": [
+        0.0056,
+        0.0831,
+        0.3197,
+        0.6972,
+        0.8011
+      ],
+      "kept": 12000,
+      "left_out": 457,
+      "limit": 0.8011494145156198,
+      "new": [
+        0.0088,
+        0.105,
+        0.4514,
+        1.2182,
+        1.4378
+      ]
+    }
+  },
+  "run": {
+    "run": "real-1",
+    "seed": 20261221,
+    "rows": "98689e8fbad7a5c5f410636c201045ba3b3feb62a6f8c719ea2e90a9821984bd",
+    "weights": "0d0d632efbc8a53c91443d05957ad3862b50dc050457f9eeea281d9e55fcc511",
+    "steps": 12824,
+    "epochs": [
+      {
+        "clipped": 3201,
+        "clips": 43470,
+        "kept": 11037276,
+        "nll": 239218.04400152012,
+        "nodes": 570924598,
+        "per_piece": 0.0876042213852142,
+        "pieces": 2730668,
+        "seconds": 4827.9144716592855
+      },
+      {
+        "clipped": 1611,
+        "clips": 43470,
+        "kept": 9847662,
+        "nll": 103592.42090322779,
+        "nodes": 570924598,
+        "per_piece": 0.03793665905310634,
+        "pieces": 2730668,
+        "seconds": 4811.178488376318
+      }
+    ],
+    "moved": 0.005036790663501269,
+    "script": "eb2d934d60ab9ef7c340f1a187b7cda83c1beeb369a43331e6856eb92fe8f910"
+  },
+  "system": {
+    "plan": "fb599ca3c480143570d02210d5f89262fc08f644a1b62edf794b21c026d2a3b5",
+    "point": 0.75,
+    "runs": {
+      "real-1": "0d0d632efbc8a53c91443d05957ad3862b50dc050457f9eeea281d9e55fcc511"
+    },
+    "system": "real-1",
+    "torch": "2.11.0+cu130",
+    "weights": "6c5ea86d14d48f4f258a563ee02adb40e5c627e5fa6d0c11ac5e9f13d09d83e6"
+  },
+  "early": {
+    "cost": {
+      "control-1": 449,
+      "control-2": 447,
+      "control-3": 447,
+      "real-1": 459
+    },
+    "plan": "fb599ca3c480143570d02210d5f89262fc08f644a1b62edf794b21c026d2a3b5",
+    "run": "real-1",
+    "stop": true,
+    "text": "2942bb56b36f6eb22ded017d89d28efc579119fd1682587d89ae9b33116b2962"
+  },
+  "readings": {
+    "control-1": {
+      "edits": 323,
+      "values": 398,
+      "complete": 55,
+      "groups": [
+        4,
+        2,
+        -1
+      ],
+      "strings": 104,
+      "commands": 1738,
+      "general": {
+        "acoustic": 6.236,
+        "primary": 6.268
+      }
+    },
+    "control-2": {
+      "edits": 318,
+      "values": 397,
+      "complete": 54,
+      "groups": [
+        3,
+        2,
+        -1
+      ],
+      "strings": 102,
+      "commands": 1743,
+      "general": {
+        "acoustic": 6.251,
+        "primary": 6.226
+      }
+    },
+    "control-3": {
+      "edits": 315,
+      "values": 396,
+      "complete": 55,
+      "groups": [
+        4,
+        1,
+        -2
+      ],
+      "strings": 103,
+      "commands": 1742,
+      "general": {
+        "acoustic": 6.236,
+        "primary": 6.248
+      }
+    },
+    "real-1": {
+      "edits": 327,
+      "values": 396,
+      "complete": 54,
+      "groups": [
+        4,
+        1,
+        -2
+      ],
+      "strings": 104,
+      "commands": 1724,
+      "general": {
+        "acoustic": 6.281,
+        "primary": 6.285
+      }
+    }
+  },
+  "values_against_all_three_controls": {
+    "new": {
+      "command": 1,
+      "file_path": 1,
+      "url": 1,
+      "code_symbol": 1
+    },
+    "lost": {
+      "email_address": 1,
+      "postal_address": 1,
+      "reference_id": 1,
+      "account_or_record_number": 1
+    }
+  },
+  "decision": "futility rule: stop"
+}
