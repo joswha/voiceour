@@ -8036,3 +8036,29 @@ The primary met the value, edit and complete thresholds, but the third
 speaker group lost one value against the Granite specialist. Every
 transducer system so far has lost values in that group, so the loss is
 systematic. The 1 point wrote the mean's frames exactly.
+
+## AgentBench W11: real lecture speech for the transducer specialist — 2026-12-22
+
+**Real lecture speech made the fused specialist worse than new synthetic
+readings.** The [study](../benchmarks/results/20261222-agentbench-w11-lecture-study.json)
+continued the full specialist for two epochs on 1,404
+[Indian English lecture clips](#w11-indian-english-technical-lectures)
+(9.28 hours, 300 speakers) and the 600 general recordings of the
+[voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22),
+with three seeds. The control is that study's locked control arm, with
+the same start, budget, settings and reading. Captions with digits or
+other marks were left out, as were clips outside 1.2 to 4.5 caption
+words per second.
+
+| Arm | Word edits | Values of 440 | Complete | Cost | Against control (95% interval) | Acoustic setting: edits, values |
+|---|---|---|---|---:|---|---|
+| Start, the full specialist | 333 | 391 | 54 | 480 | | 353, 384 |
+| Control, synthetic scripts | 335, 335, 338 | 393, 392, 393 | 55, 54, 55 | 478.0 | | 351 to 353, 385 to 386 |
+| Lecture clips | 393, 391, 390 | 381, 376, 379 | 49, 46, 49 | 575.3 | +97.3 (60.0 to 136.0) | 333 to 337, 386 to 388 |
+
+Every seed pair favoured the control. The lecture arm also lost 7.3 of
+138 spelled strings and 35.7 of 2,151 commands, and general speech rose
+to 6.51% (start 6.40%). Without the four-gram, the lecture runs had
+fewer word edits than the control; the loss came with the language
+setting, which was fixed on the published transducer. The plan judged
+only that setting, so the acoustic result selects nothing.

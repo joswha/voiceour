@@ -1,0 +1,390 @@
+{
+  "question": "Does real Indian English technical lecture speech teach the transducer specialist more than new synthetic readings of technical scripts, where cloned and accented synthetic voices did not?",
+  "pins": {
+    "plan": "997a3f036ff56ae2b0aebf0cb241930c4b5c2d9caa7c9c1249addd447b9f331b",
+    "lock": "18b729d7ded39c847ec7c7bbd350eb60899df16136f1fe8f568f44b412126cdd",
+    "report": "93a2f6e4f4823f42349de3aa9bdc60dcd4fa383d557fad2d8a2267cbf2e9a6a9",
+    "control_lock": "443d2d1bfa4ddddec2418e883654a0a9f35b44a61266c56b7622b5bbefa17fc0",
+    "audio": "48d96492c87e6a51d2e107e3b1394c3e4062e2ddb01fd429022ba234e53ead85",
+    "verifier": "134df42f75cf0836428b5ea4b554447d1e0b89b1c94c46bbd732da10442858a8",
+    "trainer": "0c02dd25b3c4399a5b349b5e145bf124d0d5a879cb67768a7c021908428d42d6"
+  },
+  "source": {
+    "filters": {
+      "marks": 3682,
+      "rate": 309,
+      "usable": 3889
+    },
+    "identity": "c6653af7f6053d5c7bc26187d57f48301878c9cde5b0327034807737acd72691",
+    "index": "f71914557ade28df1201a4b6234880df31703a355bf7f8385a261ac795011eb1",
+    "manifest": "3a010f96f0a57481102a001dd3dc10f178a5c97993baa0bc8fdd921964af1537"
+  },
+  "arm": {
+    "audio": "4d09ae4eb8e772216a35cbabfd85610766de5726e3c773e8ccd8afcec53da1ba",
+    "general": 600,
+    "hours": 10.95,
+    "lecture_hours": 9.278,
+    "lectures": 1404,
+    "order": "69c4df9d3350472f66e0c1bf800d6d22e24f20c22f24ac1f1ab97e0f1168a26f",
+    "pieces": 155061,
+    "rows": 2004,
+    "speakers": 300
+  },
+  "control": {
+    "hours": 10.94,
+    "rows": 2769,
+    "scripts": 2169
+  },
+  "settings": {
+    "batch": 8,
+    "clip": 1.0,
+    "epochs": 2,
+    "frames": 1600,
+    "general": 600,
+    "lr": 1e-05,
+    "memory": 40000000000,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "warmup": 0.1
+  },
+  "training": {
+    "lecture-1": {
+      "record": "e2d20c432c14d3e1a3465c72117ee0bdfde5f61039a85a93e61188c8963eeb01",
+      "weights": "4d6c509c46006476e1ccf1c91d1deb06a06607bc32377f99af7c307055dbde9c",
+      "per_piece_by_epoch": [
+        0.5356547054977714,
+        0.36519248109670027
+      ],
+      "moved": 0.0006596221607711635,
+      "steps": 742
+    },
+    "lecture-2": {
+      "record": "b561155845d5001aa1f06ffaed6c9244afde05e8910398374e6e5ca0b1141b3a",
+      "weights": "1b6afbaa7cf3c4881c02567f771baf5b00a4238dbc9d4e67d0e207e9c541f82b",
+      "per_piece_by_epoch": [
+        0.5256768250640431,
+        0.3654307961938027
+      ],
+      "moved": 0.0006592725231277133,
+      "steps": 742
+    },
+    "lecture-3": {
+      "record": "f51430eda51487550014e89528b6074570b8c21ceeed200a132c9be9ab31fc22",
+      "weights": "694a09fa3ad7e3b6b772f0bf5fd82a4c17fccf02ddf6d0acf91630b44d95f077",
+      "per_piece_by_epoch": [
+        0.5468577213523984,
+        0.36595022394028165
+      ],
+      "moved": 0.0006560889340325854,
+      "steps": 742
+    }
+  },
+  "results": {
+    "runs": {
+      "control-1": {
+        "acoustic": {
+          "commands": 1741,
+          "complete": 52,
+          "edits": 351,
+          "missing_by_group": [
+            19,
+            19,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 386
+        },
+        "primary": {
+          "commands": 1737,
+          "complete": 55,
+          "edits": 335,
+          "missing_by_group": [
+            17,
+            15,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 393
+        }
+      },
+      "control-2": {
+        "acoustic": {
+          "commands": 1745,
+          "complete": 52,
+          "edits": 353,
+          "missing_by_group": [
+            19,
+            19,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 386
+        },
+        "primary": {
+          "commands": 1742,
+          "complete": 54,
+          "edits": 335,
+          "missing_by_group": [
+            18,
+            15,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 392
+        }
+      },
+      "control-3": {
+        "acoustic": {
+          "commands": 1741,
+          "complete": 52,
+          "edits": 350,
+          "missing_by_group": [
+            19,
+            19,
+            17
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 385
+        },
+        "primary": {
+          "commands": 1736,
+          "complete": 55,
+          "edits": 338,
+          "missing_by_group": [
+            17,
+            15,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 40
+          },
+          "values": 393
+        }
+      },
+      "lecture-1": {
+        "acoustic": {
+          "commands": 1739,
+          "complete": 53,
+          "edits": 333,
+          "missing_by_group": [
+            17,
+            18,
+            17
+          ],
+          "strings": {
+            "digits": 60,
+            "spelling": 40
+          },
+          "values": 388
+        },
+        "primary": {
+          "commands": 1705,
+          "complete": 49,
+          "edits": 393,
+          "missing_by_group": [
+            22,
+            19,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 34
+          },
+          "values": 381
+        }
+      },
+      "lecture-2": {
+        "acoustic": {
+          "commands": 1736,
+          "complete": 51,
+          "edits": 337,
+          "missing_by_group": [
+            19,
+            18,
+            17
+          ],
+          "strings": {
+            "digits": 60,
+            "spelling": 39
+          },
+          "values": 386
+        },
+        "primary": {
+          "commands": 1698,
+          "complete": 46,
+          "edits": 391,
+          "missing_by_group": [
+            27,
+            19,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 33
+          },
+          "values": 376
+        }
+      },
+      "lecture-3": {
+        "acoustic": {
+          "commands": 1736,
+          "complete": 51,
+          "edits": 336,
+          "missing_by_group": [
+            19,
+            18,
+            17
+          ],
+          "strings": {
+            "digits": 60,
+            "spelling": 40
+          },
+          "values": 386
+        },
+        "primary": {
+          "commands": 1705,
+          "complete": 49,
+          "edits": 390,
+          "missing_by_group": [
+            25,
+            17,
+            19
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 33
+          },
+          "values": 379
+        }
+      },
+      "start": {
+        "acoustic": {
+          "commands": 1739,
+          "complete": 51,
+          "edits": 353,
+          "missing_by_group": [
+            20,
+            20,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 384
+        },
+        "primary": {
+          "commands": 1735,
+          "complete": 54,
+          "edits": 333,
+          "missing_by_group": [
+            18,
+            16,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 391
+        }
+      }
+    },
+    "mean_cost": {
+      "control": 477.99999999999994,
+      "lecture": 575.3333333333335
+    },
+    "start_cost": 480,
+    "second": {
+      "control": {
+        "commands": 1738.3333333333333,
+        "strings": 101.66666666666667
+      },
+      "lecture": {
+        "commands": 1702.6666666666667,
+        "strings": 94.33333333333333
+      }
+    },
+    "lecture": {
+      "advance": false,
+      "ci95": [
+        59.99999999999999,
+        136.0
+      ],
+      "cost": 97.33333333333333,
+      "replaces_start": false,
+      "seed_pairs": [
+        94,
+        104,
+        94
+      ],
+      "tests": {
+        "better_than_control": false,
+        "better_than_start": false,
+        "second_measures": false
+      }
+    },
+    "general": {
+      "lecture-1": {
+        "primary": {
+          "macro": 6.521887255906877,
+          "errors": 1954,
+          "new_spans": 25
+        },
+        "acoustic": {
+          "macro": 6.4333012435329096,
+          "errors": 1941,
+          "new_spans": 30
+        }
+      },
+      "lecture-2": {
+        "primary": {
+          "macro": 6.505522780773301,
+          "errors": 1950,
+          "new_spans": 23
+        },
+        "acoustic": {
+          "macro": 6.471015164288589,
+          "errors": 1957,
+          "new_spans": 30
+        }
+      },
+      "lecture-3": {
+        "primary": {
+          "macro": 6.512408506344191,
+          "errors": 1951,
+          "new_spans": 25
+        },
+        "acoustic": {
+          "macro": 6.396017092004282,
+          "errors": 1931,
+          "new_spans": 30
+        }
+      }
+    },
+    "start_general_primary": 6.403309236191868
+  },
+  "verification": "lecture_verify.py replayed all 14 developer columns (three lecture runs, three control runs and the start, two settings) with the joining distance of fuse_score inside path_score.developer, recounted values and complete requests, and rebuilt both mean costs and the start cost: every number equals the report.",
+  "observation": "At the acoustic setting without the four-gram, the lecture runs had fewer developer word edits than the control (333, 337 and 336 against 351, 353 and 350) and kept their values (388, 386 and 386 against 386, 386 and 385). The loss appeared only with the fusion plan's locked setting, which was fixed on the published transducer. The plan judges only that setting, so this selects nothing; a later plan can fix its language setting on data outside the developer set before any reading.",
+  "scope": "Open developer, general, spelling and command recordings at the locked primary setting and the acoustic setting. No sealed row, no change to the shipping model.",
+  "decision": "Failed. The lecture arm cost 97.3 more than the control in word edits plus three per missing value (95% interval 60.0 to 136.0), every seed pair favoured the control, it lost 7.3 of 138 spelled strings and 35.7 of 2,151 commands, and general speech worsened to 6.51% at the primary setting (start 6.40%). The lecture clips are not used further in this form."
+}
