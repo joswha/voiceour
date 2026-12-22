@@ -7805,3 +7805,60 @@ are machine comparisons, not human accuracy.
 
 The general and developer requirements failed. The weights ran in
 floating point on CUDA, so this does not measure a native engine.
+
+## AgentBench W11: training TranscribePsy2 on the specialist speech — 2026-12-22
+
+**Training recovered 20 more developer values, but general speech
+became worse.** The [comparison](../benchmarks/results/20261222-agentbench-w11-transducer-specialist.json)
+trained the upper half, predictor and joint head of
+[TranscribePsy2](#agentbench-w11-transcribepsy2-against-its-parent--2026-12-21)
+on the 13 manifests of the [W8 replication `x1k8b`](#agentbench-w8-deeper-recognizer-fused-decoder--2026-12-19).
+It kept that run’s optimizer, schedule and batch limits. The loss
+was the exact likelihood over all token and duration alignments.
+The transducer readings are greedy and use no language model.
+
+| Reading | Developer edits of 11,072 | Values of 440 | Complete requests of 91 | General macro U-WER | New deletion spans |
+|---|---:|---:|---:|---:|---:|
+| Granite specialist, mean of runs, with language model | 348 | 393 | 54 | | |
+| Shipping Granite | | | | 5.5538% | 0 |
+| TranscribePsy2, no developer training | 742 | 364 | 39 | 6.2144% | 22 |
+| Trained on a quarter of the recordings | 372 | 383 | 49 | 6.5244% | 26 |
+| Trained on all 32,838 recordings | 355 | 384 | 52 | 6.6247% | 26 |
+
+Two single Granite runs of this recipe recovered 371 and 376 values
+with greedy decoding. The full transducer run needed 397 values and
+at most 352 edits. It failed both limits. On the open lectures it
+missed 90 terms against Qwen, where the untrained model missed 82.
+
+The published tokenizer file lists the ten digits as added tokens,
+so the library writes `5th` as `5 th`. Training used a corrected
+encoder that equals the publisher’s embedded SentencePiece model on
+all 32,873 texts.
+
+## AgentBench W11: a language model for the transducer — 2026-12-22
+
+**With a four-gram, the untrained transducer recovered 387 of 440
+developer values.** The [search study](../benchmarks/results/20261222-agentbench-w11-transducer-language.json)
+built the [routes four-gram](#w6-verbatim-recognizer) from the same text
+over TranscribePsy2’s own pieces. The search adds the probabilities
+of equal token histories at equal frames. It can also subtract the
+transducer’s own label prior. Its settings were fixed. The untrained
+model’s developer readings chose one of them before any trained model
+was searched.
+
+| Reading | Developer edits of 11,072 | Values of 440 | Complete requests of 91 | General macro U-WER |
+|---|---:|---:|---:|---:|
+| Granite specialist with its language model | 348 | 393 | 54 | |
+| Untrained transducer, greedy | 742 | 364 | 39 | 6.2144% |
+| Untrained, search without a language model | 808 | 375 | 44 | 6.0181% |
+| Untrained, chosen setting | 437 | 387 | 51 | 6.1979% |
+| Trained, greedy | 355 | 384 | 52 | 6.6247% |
+| Trained, same setting | 333 | 391 | 54 | 6.4033% |
+| Trained, setting chosen on other speakers | 336 | 391 | 54 | |
+
+The trained transducer needed 397 values and failed. It is one
+training run, and the Granite row is a mean of several. At a weight
+of 0.3 without enough reward per piece, the four-gram deleted speech:
+one setting made 3,778 errors on the untrained model. Both files and
+the spelling list total 912 MB. The search has no native engine and
+no latency measurement.
