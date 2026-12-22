@@ -1,0 +1,2783 @@
+{
+  "study": "Fluid Speech Pro and its average with the transducer",
+  "release": {
+    "source": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro/tree/46027a3bffc5817ce8f9b29add0a062610134a90",
+    "revision": "46027a3bffc5817ce8f9b29add0a062610134a90",
+    "licence": "CC BY 4.0",
+    "files": {
+      ".eval_results/open_asr_leaderboard.yaml": {
+        "sha256": "e0f8da575cbfc1fcdfb3f23a7506816c83feffcc0d58be54eb32c32644c6cd74",
+        "size": 1752
+      },
+      "LICENSE": {
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+        "size": 18657
+      },
+      "NOTICE": {
+        "sha256": "fb46bca8b337792a755ec6c77e0e33ebd27d181f46540e4b88382d179942625c",
+        "size": 451
+      },
+      "README.md": {
+        "sha256": "39104a379f96af66acfaa9ed1ec2eb4b538afb0d297fd8caebe64e92acb3ab1e",
+        "size": 12818
+      },
+      "config.json": {
+        "sha256": "0ef420b97383345b897746a9efb2529ebe09dbc4db35f5b51050ad1683eb6c00",
+        "size": 1154
+      },
+      "fluid-speech-pro.nemo": {
+        "sha256": "f3e377b792ae5a52a3c071adb7eba5504306f2f4bdcf933ae9da2cbcab6f0449",
+        "size": 2628075520
+      },
+      "fluid_speech.py": {
+        "sha256": "4a1873d8e84207c8ae19b57e0b4f85916309d33a18ad922ef204de6685b57e0e",
+        "size": 4675
+      },
+      "generation_config.json": {
+        "sha256": "fbfdd36a5d8549067d62c03f17733eb364cf92d394d341de9b653ea26b95f31b",
+        "size": 269
+      },
+      "model.safetensors": {
+        "sha256": "6be334c4679df6226ce0dc66b8029c816ea81645b0df2016729f618b99a42cba",
+        "size": 2508311120
+      },
+      "processor_config.json": {
+        "sha256": "7d1787398cffb800fa2cb58750781a78fe668dc02469750ee290840bd54cd8f1",
+        "size": 417
+      },
+      "tokenizer.json": {
+        "sha256": "45a7f44c5e012cfd09e72b333274370ba7785740d27fb1486364e0bb7bbf8b1a",
+        "size": 1159960
+      },
+      "tokenizer_config.json": {
+        "sha256": "5e04ae3487a5533224c295622cb206cc6e53914be527503978ce81f2cc75c559",
+        "size": 258
+      }
+    }
+  },
+  "reports": {
+    "fluid_sha256": "a51e4e82d4cc850dd83de5e2a5ecd856faa34d44e14de6718af0fc3bfffd2458",
+    "average_sha256": "b95e686e25e21d440ecb9953c6aa0bdf3b18ee565b0e016a1e53c977eef09375",
+    "plan_sha256": "f59f4b62b8633785a01c79cc467aadff4208ab926527ed5ab06528f0638534d6",
+    "first_plan_sha256": "33c1ce3acb6477eba0b1ef11d627b22d213faaad7a8d222d96e9069814bf6d24"
+  },
+  "general": {
+    "granite": {
+      "errors": 1718,
+      "macros": {
+        "mixed": 5.496384904081763,
+        "old": 5.553774429245823,
+        "strict": 5.368320532118395
+      },
+      "new_spans": 0,
+      "sources": {
+        "ami": {
+          "covered_corrected": 6.288532675709002,
+          "covered_old": 6.288532675709002,
+          "covered_rows": 160,
+          "errors": 117,
+          "uwer": 6.8742655699177435,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 131,
+          "uwer": 6.971793507184673,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 301,
+          "uwer": 8.868591632292281,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 200,
+          "uwer": 4.420866489832007,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 440,
+          "uwer": 10.365135453474677,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 45,
+          "uwer": 8.653846153846153,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 34,
+          "uwer": 0.9122618728199624,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 83,
+          "uwer": 2.581648522550544,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 146,
+          "uwer": 3.0159058045858296,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 4.890148830616584,
+          "covered_old": 6.520198440822112,
+          "covered_rows": 53,
+          "errors": 266,
+          "uwer": 5.973501010554682,
+          "words": 4453
+        }
+      }
+    },
+    "parakeet_v3/greedy": {
+      "errors": 1958,
+      "macros": {
+        "mixed": 6.396936653651759,
+        "old": 6.541658064935039,
+        "strict": 6.10442927324036
+      },
+      "new_spans": 34,
+      "sources": {
+        "ami": {
+          "covered_corrected": 9.3711467324291,
+          "covered_old": 9.3711467324291,
+          "covered_rows": 160,
+          "errors": 172,
+          "uwer": 10.105757931844888,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 158,
+          "uwer": 8.408728046833422,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 366,
+          "uwer": 10.783736004714202,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 224,
+          "uwer": 4.951370468611848,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 432,
+          "uwer": 10.176678445229681,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 39,
+          "uwer": 7.5,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 51,
+          "uwer": 1.3683928092299436,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 104,
+          "uwer": 3.234836702954899,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 157,
+          "uwer": 3.243131584383392,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 3.401842664776754,
+          "covered_old": 7.5124025513819985,
+          "covered_rows": 53,
+          "errors": 294,
+          "uwer": 6.6022905906130696,
+          "words": 4453
+        }
+      }
+    },
+    "transcribepsy2/acoustic": {
+      "errors": 1829,
+      "macros": {
+        "mixed": 5.806037482851099,
+        "old": 6.018129206283493,
+        "strict": 5.3696249402491265
+      },
+      "new_spans": 23,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.52157829839704,
+          "covered_old": 7.52157829839704,
+          "covered_rows": 160,
+          "errors": 139,
+          "uwer": 8.166862514688601,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 149,
+          "uwer": 7.929749866950505,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 330,
+          "uwer": 9.723040659988214,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 178,
+          "uwer": 3.934571175950486,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 415,
+          "uwer": 9.77620730270907,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 37,
+          "uwer": 7.115384615384615,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 44,
+          "uwer": 1.1805741883552454,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 96,
+          "uwer": 2.9860031104199067,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 149,
+          "uwer": 3.0778764718033464,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1970233876683203,
+          "covered_old": 8.22111977321049,
+          "covered_rows": 53,
+          "errors": 329,
+          "uwer": 7.388277565686054,
+          "words": 4453
+        }
+      }
+    },
+    "transcribepsy2/greedy": {
+      "errors": 1878,
+      "macros": {
+        "mixed": 5.997270933269638,
+        "old": 6.214353050194557,
+        "strict": 5.555304716798146
+      },
+      "new_spans": 22,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.891491985203452,
+          "covered_old": 7.891491985203452,
+          "covered_rows": 160,
+          "errors": 145,
+          "uwer": 8.519388954171562,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 160,
+          "uwer": 8.51516764236296,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 337,
+          "uwer": 9.929286977018268,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 181,
+          "uwer": 4.000884173297966,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 423,
+          "uwer": 9.964664310954063,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 39,
+          "uwer": 7.5,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 45,
+          "uwer": 1.2074054199087738,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 102,
+          "uwer": 3.172628304821151,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 151,
+          "uwer": 3.1191902499483577,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1970233876683203,
+          "covered_old": 8.362863217576187,
+          "covered_rows": 53,
+          "errors": 334,
+          "uwer": 7.5005614192679095,
+          "words": 4453
+        }
+      }
+    },
+    "transcribepsy2/primary": {
+      "errors": 1870,
+      "macros": {
+        "mixed": 6.000754571769935,
+        "old": 6.197875114724749,
+        "strict": 5.551340740189121
+      },
+      "new_spans": 21,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.446362515413071,
+          "covered_old": 8.446362515413071,
+          "covered_rows": 160,
+          "errors": 159,
+          "uwer": 9.341950646298473,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 146,
+          "uwer": 7.7700904736562,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 328,
+          "uwer": 9.66411314083677,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 177,
+          "uwer": 3.9124668435013263,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 414,
+          "uwer": 9.752650176678445,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 29,
+          "uwer": 5.576923076923077,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 56,
+          "uwer": 1.5025489669975851,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 100,
+          "uwer": 3.1104199066874028,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 154,
+          "uwer": 3.181160917165875,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.6222537207654146,
+          "covered_old": 8.22111977321049,
+          "covered_rows": 53,
+          "errors": 336,
+          "uwer": 7.545474960700651,
+          "words": 4453
+        }
+      }
+    },
+    "with_block/acoustic": {
+      "errors": 1857,
+      "macros": {
+        "mixed": 5.938800699771582,
+        "old": 6.145902029711447,
+        "strict": 5.482298498753199
+      },
+      "new_spans": 34,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.644882860665844,
+          "covered_old": 7.644882860665844,
+          "covered_rows": 160,
+          "errors": 145,
+          "uwer": 8.519388954171562,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 157,
+          "uwer": 8.355508249068654,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 328,
+          "uwer": 9.66411314083677,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 176,
+          "uwer": 3.890362511052166,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 421,
+          "uwer": 9.917550058892814,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 40,
+          "uwer": 7.6923076923076925,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 48,
+          "uwer": 1.2878991145693588,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 102,
+          "uwer": 3.172628304821151,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 152,
+          "uwer": 3.1398471390208633,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.2678951098511693,
+          "covered_old": 8.15024805102764,
+          "covered_rows": 53,
+          "errors": 328,
+          "uwer": 7.365820794969683,
+          "words": 4453
+        }
+      }
+    },
+    "with_block/greedy": {
+      "errors": 1910,
+      "macros": {
+        "mixed": 6.087260122469324,
+        "old": 6.309332632886771,
+        "strict": 5.624998072183486
+      },
+      "new_spans": 30,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.829839704069051,
+          "covered_old": 7.829839704069051,
+          "covered_rows": 160,
+          "errors": 147,
+          "uwer": 8.63689776733255,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 159,
+          "uwer": 8.46194784459819,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 341,
+          "uwer": 10.047142015321155,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 189,
+          "uwer": 4.177718832891247,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 427,
+          "uwer": 10.058892815076561,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 38,
+          "uwer": 7.3076923076923075,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 50,
+          "uwer": 1.3415615776764154,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 108,
+          "uwer": 3.3592534992223952,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 156,
+          "uwer": 3.2224746953108863,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1261516654854713,
+          "covered_old": 8.433734939759036,
+          "covered_rows": 53,
+          "errors": 333,
+          "uwer": 7.478104648551538,
+          "words": 4453
+        }
+      }
+    },
+    "with_block/primary": {
+      "errors": 1877,
+      "macros": {
+        "mixed": 6.0411779555872345,
+        "old": 6.23330810504952,
+        "strict": 5.580880799895473
+      },
+      "new_spans": 24,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.384710234278668,
+          "covered_old": 8.384710234278668,
+          "covered_rows": 160,
+          "errors": 160,
+          "uwer": 9.400705052878966,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 150,
+          "uwer": 7.982969664715274,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 337,
+          "uwer": 9.929286977018268,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 168,
+          "uwer": 3.713527851458886,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 418,
+          "uwer": 9.846878680800943,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 29,
+          "uwer": 5.576923076923077,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 52,
+          "uwer": 1.395224040783472,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 96,
+          "uwer": 2.9860031104199067,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 163,
+          "uwer": 3.367072918818426,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.6222537207654146,
+          "covered_old": 8.079376328844791,
+          "covered_rows": 53,
+          "errors": 333,
+          "uwer": 7.478104648551538,
+          "words": 4453
+        }
+      }
+    },
+    "without_block/acoustic": {
+      "errors": 1848,
+      "macros": {
+        "mixed": 5.911596701283148,
+        "old": 6.113707637730488,
+        "strict": 5.469497403460693
+      },
+      "new_spans": 33,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.644882860665844,
+          "covered_old": 7.644882860665844,
+          "covered_rows": 160,
+          "errors": 144,
+          "uwer": 8.46063454759107,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 157,
+          "uwer": 8.355508249068654,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 322,
+          "uwer": 9.48733058338244,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 178,
+          "uwer": 3.934571175950486,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 424,
+          "uwer": 9.988221436984688,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 40,
+          "uwer": 7.6923076923076925,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 48,
+          "uwer": 1.2878991145693588,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 100,
+          "uwer": 3.1104199066874028,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 149,
+          "uwer": 3.0778764718033464,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.3387668320340183,
+          "covered_old": 8.079376328844791,
+          "covered_rows": 53,
+          "errors": 326,
+          "uwer": 7.320907253536942,
+          "words": 4453
+        }
+      }
+    },
+    "without_block/greedy": {
+      "errors": 1900,
+      "macros": {
+        "mixed": 6.059784336015649,
+        "old": 6.276866452940569,
+        "strict": 5.618717018231035
+      },
+      "new_spans": 30,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.13810110974106,
+          "covered_old": 8.13810110974106,
+          "covered_rows": 160,
+          "errors": 149,
+          "uwer": 8.754406580493537,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 157,
+          "uwer": 8.355508249068654,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 333,
+          "uwer": 9.81143193871538,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 189,
+          "uwer": 4.177718832891247,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 430,
+          "uwer": 10.129564193168433,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 38,
+          "uwer": 7.3076923076923075,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 50,
+          "uwer": 1.3415615776764154,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 105,
+          "uwer": 3.265940902021773,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 156,
+          "uwer": 3.2224746953108863,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1261516654854713,
+          "covered_old": 8.291991495393338,
+          "covered_rows": 53,
+          "errors": 331,
+          "uwer": 7.433191107118796,
+          "words": 4453
+        }
+      }
+    },
+    "without_block/primary": {
+      "errors": 1878,
+      "macros": {
+        "mixed": 6.062172667216032,
+        "old": 6.254302816678317,
+        "strict": 5.600346272962643
+      },
+      "new_spans": 27,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.569667077681874,
+          "covered_old": 8.569667077681874,
+          "covered_rows": 160,
+          "errors": 163,
+          "uwer": 9.576968272620446,
+          "words": 1702
+        },
+        "common-voice": {
+          "covered_rows": 0,
+          "errors": 151,
+          "uwer": 8.036189462480042,
+          "words": 1879
+        },
+        "earnings22": {
+          "covered_rows": 0,
+          "errors": 336,
+          "uwer": 9.899823217442545,
+          "words": 3394
+        },
+        "fleurs": {
+          "covered_rows": 0,
+          "errors": 166,
+          "uwer": 3.669319186560566,
+          "words": 4524
+        },
+        "gigaspeech": {
+          "covered_rows": 0,
+          "errors": 418,
+          "uwer": 9.846878680800943,
+          "words": 4245
+        },
+        "jargon-tts": {
+          "errors": 29,
+          "uwer": 5.576923076923077,
+          "words": 520
+        },
+        "ls-clean": {
+          "covered_rows": 0,
+          "errors": 52,
+          "uwer": 1.395224040783472,
+          "words": 3727
+        },
+        "ls-other": {
+          "covered_rows": 0,
+          "errors": 99,
+          "uwer": 3.0793157076205286,
+          "words": 3215
+        },
+        "spgispeech": {
+          "covered_rows": 0,
+          "errors": 159,
+          "uwer": 3.284445362528403,
+          "words": 4841
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.6222537207654146,
+          "covered_old": 8.079376328844791,
+          "covered_rows": 53,
+          "errors": 334,
+          "uwer": 7.5005614192679095,
+          "words": 4453
+        }
+      }
+    }
+  },
+  "developer": {
+    "parakeet_v3/greedy": {
+      "complete": 34,
+      "errors": 1059,
+      "net_by_fold": [
+        -24,
+        -12,
+        -13
+      ],
+      "recovered": 344
+    },
+    "transcribepsy2/acoustic": {
+      "complete": 44,
+      "errors": 808,
+      "net_by_fold": [
+        -11,
+        -2,
+        -5
+      ],
+      "recovered": 375
+    },
+    "transcribepsy2/greedy": {
+      "complete": 39,
+      "errors": 742,
+      "net_by_fold": [
+        -18,
+        -6,
+        -5
+      ],
+      "recovered": 364
+    },
+    "transcribepsy2/primary": {
+      "complete": 51,
+      "errors": 437,
+      "net_by_fold": [
+        -2,
+        -2,
+        -2
+      ],
+      "recovered": 387
+    },
+    "with_block/acoustic": {
+      "commands": 1810,
+      "complete": 40,
+      "errors": 972,
+      "net_by_fold": [
+        -15,
+        -10,
+        -9
+      ],
+      "recovered": 359,
+      "strings": 103,
+      "strings_by_kind": {
+        "digits": 59,
+        "spelling": 44
+      }
+    },
+    "with_block/greedy": {
+      "commands": 1752,
+      "complete": 40,
+      "errors": 971,
+      "net_by_fold": [
+        -19,
+        -10,
+        -11
+      ],
+      "recovered": 353,
+      "strings": 101,
+      "strings_by_kind": {
+        "digits": 59,
+        "spelling": 42
+      }
+    },
+    "with_block/primary": {
+      "commands": 1720,
+      "complete": 52,
+      "errors": 508,
+      "net_by_fold": [
+        -4,
+        -1,
+        -5
+      ],
+      "recovered": 383,
+      "strings": 102,
+      "strings_by_kind": {
+        "digits": 61,
+        "spelling": 41
+      }
+    },
+    "without_block/acoustic": {
+      "commands": 1817,
+      "complete": 39,
+      "errors": 974,
+      "net_by_fold": [
+        -16,
+        -10,
+        -9
+      ],
+      "recovered": 358,
+      "strings": 104,
+      "strings_by_kind": {
+        "digits": 61,
+        "spelling": 43
+      }
+    },
+    "without_block/greedy": {
+      "commands": 1776,
+      "complete": 42,
+      "errors": 968,
+      "net_by_fold": [
+        -17,
+        -11,
+        -10
+      ],
+      "recovered": 355,
+      "strings": 101,
+      "strings_by_kind": {
+        "digits": 58,
+        "spelling": 43
+      }
+    },
+    "without_block/primary": {
+      "commands": 1726,
+      "complete": 51,
+      "errors": 516,
+      "net_by_fold": [
+        -5,
+        -2,
+        -5
+      ],
+      "recovered": 381,
+      "strings": 98,
+      "strings_by_kind": {
+        "digits": 61,
+        "spelling": 37
+      }
+    }
+  },
+  "port": {
+    "block": {
+      "float64_error": 3.832299034241009e-08,
+      "relative_size": 0.06773941773710809
+    },
+    "cpu_against_cuda": {
+      "reference": [
+        {
+          "frames": 493,
+          "largest_difference": 7.674770131416153e-06,
+          "pieces": 189,
+          "relative": 2.09661379813042e-06,
+          "same_pieces": true,
+          "seconds": 39.42
+        },
+        {
+          "frames": 248,
+          "largest_difference": 8.871058525983244e-06,
+          "pieces": 91,
+          "relative": 1.82678479632159e-06,
+          "same_pieces": true,
+          "seconds": 19.8050625
+        },
+        {
+          "frames": 248,
+          "largest_difference": 8.871058525983244e-06,
+          "pieces": 91,
+          "relative": 1.82678479632159e-06,
+          "same_pieces": true,
+          "seconds": 19.8050625
+        }
+      ],
+      "transformers": [
+        {
+          "frames": 493,
+          "largest_difference": 4.038221049995627e-06,
+          "pieces": 189,
+          "relative": 1.6446206245745998e-06,
+          "same_pieces": true,
+          "seconds": 39.42
+        },
+        {
+          "frames": 248,
+          "largest_difference": 1.251614412467461e-05,
+          "pieces": 91,
+          "relative": 1.9813990093098255e-06,
+          "same_pieces": true,
+          "seconds": 19.8050625
+        },
+        {
+          "frames": 248,
+          "largest_difference": 1.251614412467461e-05,
+          "pieces": 91,
+          "relative": 1.9813990093098255e-06,
+          "same_pieces": true,
+          "seconds": 19.8050625
+        }
+      ]
+    },
+    "port": "7c7165dd3bb59f26444b41f81e74347d254073641ce6801a9db9cf6515d23517",
+    "script": "fd56c0c870e6238635b4611052d5c2572f25ba7285ee22bf7a36eeb652e34c9a",
+    "torch": "2.11.0+cu130"
+  },
+  "average": {
+    "choice_macros": {
+      "without fold 0": {
+        "mix-0.25 acoustic": 5.68578844163193,
+        "mix-0.25 primary": 5.839077555159277,
+        "mix-0.5 acoustic": 5.736517653528072,
+        "mix-0.5 primary": 5.885045237961931,
+        "mix-0.75 acoustic": 5.741000684482142,
+        "mix-0.75 primary": 5.887820632814227,
+        "skill-0.25 acoustic": 5.831141933022234,
+        "skill-0.25 primary": 5.946609966241802,
+        "skill-0.5 acoustic": 5.839845129790499,
+        "skill-0.5 primary": 5.910625705498556,
+        "skill-0.75 acoustic": 5.84349408586745,
+        "skill-0.75 primary": 5.8138031051975805
+      },
+      "without fold 1": {
+        "mix-0.25 acoustic": 5.69315774266944,
+        "mix-0.25 primary": 5.7568474289280855,
+        "mix-0.5 acoustic": 5.732163190154079,
+        "mix-0.5 primary": 5.808833425606283,
+        "mix-0.75 acoustic": 5.8152826844059815,
+        "mix-0.75 primary": 5.80605512795787,
+        "skill-0.25 acoustic": 5.760270058573883,
+        "skill-0.25 primary": 5.736355081132445,
+        "skill-0.5 acoustic": 5.822317884969342,
+        "skill-0.5 primary": 5.693432573610258,
+        "skill-0.75 acoustic": 5.853475333912963,
+        "skill-0.75 primary": 5.7536200069627705
+      },
+      "without fold 2": {
+        "mix-0.25 acoustic": 6.567109204599052,
+        "mix-0.25 primary": 6.695744701521623,
+        "mix-0.5 acoustic": 6.583926132125992,
+        "mix-0.5 primary": 6.769407966756857,
+        "mix-0.75 acoustic": 6.633700138504832,
+        "mix-0.75 primary": 6.835068926990033,
+        "skill-0.25 acoustic": 6.679113778660964,
+        "skill-0.25 primary": 6.6750407566028285,
+        "skill-0.5 acoustic": 6.752536674700648,
+        "skill-0.5 primary": 6.675942249143919,
+        "skill-0.75 acoustic": 6.7821868300876815,
+        "skill-0.75 primary": 6.6602808828494915
+      }
+    },
+    "chosen": [
+      "mix-0.25 acoustic",
+      "mix-0.25 acoustic",
+      "mix-0.25 acoustic"
+    ],
+    "developer": {
+      "blend acoustic": {
+        "against_blend": {
+          "gains": 3,
+          "losses": 12,
+          "net_by_fold": [
+            -4,
+            -2,
+            -3
+          ],
+          "paired_errors_ci95": [
+            16.0,
+            56.0
+          ],
+          "paired_recovered_ci95": [
+            -16.0,
+            -2.0
+          ]
+        },
+        "complete": 51,
+        "errors": 355,
+        "gains": 14,
+        "losses": 19,
+        "net_by_fold": [
+          0,
+          -1,
+          -4
+        ],
+        "paired_errors_ci95": [
+          -20.0,
+          34.0
+        ],
+        "paired_recovered_ci95": [
+          -15.0,
+          5.0
+        ],
+        "recovered": 388
+      },
+      "blend primary": {
+        "against_blend": {
+          "gains": 0,
+          "losses": 0,
+          "net_by_fold": [
+            0,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_recovered_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "complete": 55,
+        "errors": 319,
+        "gains": 18,
+        "losses": 14,
+        "net_by_fold": [
+          4,
+          1,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -57.0,
+          -1.0
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          14.0
+        ],
+        "recovered": 397
+      },
+      "mix-0.25 acoustic": {
+        "against_blend": {
+          "gains": 7,
+          "losses": 28,
+          "net_by_fold": [
+            -13,
+            -4,
+            -4
+          ],
+          "paired_errors_ci95": [
+            392.0,
+            641.0
+          ],
+          "paired_recovered_ci95": [
+            -33.0,
+            -9.0
+          ]
+        },
+        "complete": 46,
+        "errors": 834,
+        "gains": 15,
+        "losses": 32,
+        "net_by_fold": [
+          -9,
+          -3,
+          -5
+        ],
+        "paired_errors_ci95": [
+          352.975,
+          622.0
+        ],
+        "paired_recovered_ci95": [
+          -31.0,
+          -3.0
+        ],
+        "recovered": 376
+      },
+      "mix-0.25 primary": {
+        "against_blend": {
+          "gains": 10,
+          "losses": 19,
+          "net_by_fold": [
+            -5,
+            -2,
+            -2
+          ],
+          "paired_errors_ci95": [
+            74.0,
+            167.0
+          ],
+          "paired_recovered_ci95": [
+            -20.0,
+            2.0
+          ]
+        },
+        "complete": 53,
+        "errors": 437,
+        "gains": 18,
+        "losses": 23,
+        "net_by_fold": [
+          -1,
+          -1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          32.0,
+          149.0
+        ],
+        "paired_recovered_ci95": [
+          -17.0,
+          7.0
+        ],
+        "recovered": 388
+      },
+      "mix-0.5 acoustic": {
+        "against_blend": {
+          "gains": 7,
+          "losses": 33,
+          "net_by_fold": [
+            -15,
+            -5,
+            -6
+          ],
+          "paired_errors_ci95": [
+            459.0,
+            710.0
+          ],
+          "paired_recovered_ci95": [
+            -38.0,
+            -14.0
+          ]
+        },
+        "complete": 43,
+        "errors": 903,
+        "gains": 15,
+        "losses": 37,
+        "net_by_fold": [
+          -11,
+          -4,
+          -7
+        ],
+        "paired_errors_ci95": [
+          422.0,
+          690.0
+        ],
+        "paired_recovered_ci95": [
+          -37.0,
+          -7.0
+        ],
+        "recovered": 371
+      },
+      "mix-0.5 primary": {
+        "against_blend": {
+          "gains": 9,
+          "losses": 22,
+          "net_by_fold": [
+            -5,
+            -2,
+            -6
+          ],
+          "paired_errors_ci95": [
+            72.0,
+            141.0
+          ],
+          "paired_recovered_ci95": [
+            -23.0,
+            -3.0
+          ]
+        },
+        "complete": 52,
+        "errors": 424,
+        "gains": 18,
+        "losses": 27,
+        "net_by_fold": [
+          -1,
+          -1,
+          -7
+        ],
+        "paired_errors_ci95": [
+          28.0,
+          126.0
+        ],
+        "paired_recovered_ci95": [
+          -22.0,
+          4.0
+        ],
+        "recovered": 384
+      },
+      "mix-0.75 acoustic": {
+        "against_blend": {
+          "gains": 7,
+          "losses": 41,
+          "net_by_fold": [
+            -20,
+            -7,
+            -7
+          ],
+          "paired_errors_ci95": [
+            489.0,
+            765.0249999999996
+          ],
+          "paired_recovered_ci95": [
+            -50.0,
+            -19.0
+          ]
+        },
+        "complete": 41,
+        "errors": 945,
+        "gains": 14,
+        "losses": 44,
+        "net_by_fold": [
+          -16,
+          -6,
+          -8
+        ],
+        "paired_errors_ci95": [
+          453.0,
+          745.0
+        ],
+        "paired_recovered_ci95": [
+          -46.0,
+          -14.0
+        ],
+        "recovered": 363
+      },
+      "mix-0.75 primary": {
+        "against_blend": {
+          "gains": 10,
+          "losses": 25,
+          "net_by_fold": [
+            -8,
+            -3,
+            -4
+          ],
+          "paired_errors_ci95": [
+            95.0,
+            191.0
+          ],
+          "paired_recovered_ci95": [
+            -29.0,
+            -2.0
+          ]
+        },
+        "complete": 52,
+        "errors": 461,
+        "gains": 18,
+        "losses": 29,
+        "net_by_fold": [
+          -4,
+          -2,
+          -5
+        ],
+        "paired_errors_ci95": [
+          55.0,
+          171.02499999999964
+        ],
+        "paired_recovered_ci95": [
+          -26.0,
+          4.0
+        ],
+        "recovered": 382
+      },
+      "skill-0.25 acoustic": {
+        "against_blend": {
+          "gains": 2,
+          "losses": 14,
+          "net_by_fold": [
+            -3,
+            -5,
+            -4
+          ],
+          "paired_errors_ci95": [
+            24.0,
+            69.0
+          ],
+          "paired_recovered_ci95": [
+            -21.0,
+            -4.0
+          ]
+        },
+        "complete": 50,
+        "errors": 365,
+        "gains": 14,
+        "losses": 22,
+        "net_by_fold": [
+          1,
+          -4,
+          -5
+        ],
+        "paired_errors_ci95": [
+          -14.0,
+          48.0
+        ],
+        "paired_recovered_ci95": [
+          -19.0,
+          3.0
+        ],
+        "recovered": 385
+      },
+      "skill-0.25 primary": {
+        "against_blend": {
+          "gains": 0,
+          "losses": 2,
+          "net_by_fold": [
+            -1,
+            -1,
+            0
+          ],
+          "paired_errors_ci95": [
+            -7.0,
+            7.0
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            0.0
+          ]
+        },
+        "complete": 54,
+        "errors": 319,
+        "gains": 16,
+        "losses": 14,
+        "net_by_fold": [
+          3,
+          0,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -58.0,
+          0.0
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          11.0
+        ],
+        "recovered": 395
+      },
+      "skill-0.5 acoustic": {
+        "against_blend": {
+          "gains": 2,
+          "losses": 18,
+          "net_by_fold": [
+            -8,
+            -5,
+            -3
+          ],
+          "paired_errors_ci95": [
+            46.0,
+            94.0
+          ],
+          "paired_recovered_ci95": [
+            -25.0,
+            -8.0
+          ]
+        },
+        "complete": 49,
+        "errors": 388,
+        "gains": 13,
+        "losses": 25,
+        "net_by_fold": [
+          -4,
+          -4,
+          -4
+        ],
+        "paired_errors_ci95": [
+          6.0,
+          74.0
+        ],
+        "paired_recovered_ci95": [
+          -22.0,
+          -2.0
+        ],
+        "recovered": 381
+      },
+      "skill-0.5 primary": {
+        "against_blend": {
+          "gains": 2,
+          "losses": 3,
+          "net_by_fold": [
+            -1,
+            0,
+            0
+          ],
+          "paired_errors_ci95": [
+            -12.0,
+            12.0
+          ],
+          "paired_recovered_ci95": [
+            -5.0,
+            3.0
+          ]
+        },
+        "complete": 55,
+        "errors": 319,
+        "gains": 17,
+        "losses": 14,
+        "net_by_fold": [
+          3,
+          1,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -60.0,
+          1.0
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          13.0
+        ],
+        "recovered": 396
+      },
+      "skill-0.75 acoustic": {
+        "against_blend": {
+          "gains": 2,
+          "losses": 16,
+          "net_by_fold": [
+            -5,
+            -6,
+            -3
+          ],
+          "paired_errors_ci95": [
+            52.0,
+            108.0
+          ],
+          "paired_recovered_ci95": [
+            -24.0,
+            -5.0
+          ]
+        },
+        "complete": 49,
+        "errors": 399,
+        "gains": 13,
+        "losses": 23,
+        "net_by_fold": [
+          -1,
+          -5,
+          -4
+        ],
+        "paired_errors_ci95": [
+          17.0,
+          84.0
+        ],
+        "paired_recovered_ci95": [
+          -21.0,
+          1.0
+        ],
+        "recovered": 383
+      },
+      "skill-0.75 primary": {
+        "against_blend": {
+          "gains": 2,
+          "losses": 7,
+          "net_by_fold": [
+            -2,
+            0,
+            -3
+          ],
+          "paired_errors_ci95": [
+            -13.0,
+            24.024999999999636
+          ],
+          "paired_recovered_ci95": [
+            -11.0,
+            1.0
+          ]
+        },
+        "complete": 55,
+        "errors": 324,
+        "gains": 15,
+        "losses": 16,
+        "net_by_fold": [
+          2,
+          1,
+          -4
+        ],
+        "paired_errors_ci95": [
+          -58.0,
+          10.0
+        ],
+        "paired_recovered_ci95": [
+          -12.0,
+          9.0
+        ],
+        "recovered": 392
+      }
+    },
+    "held": {
+      "eight": 5.898085976536912,
+      "errors": 1840,
+      "macros": {
+        "mixed": 5.861551883328366,
+        "old": 6.068653213268231,
+        "strict": 5.44109478772052
+      },
+      "new_spans": 24,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.706535141800247,
+          "covered_old": 7.706535141800247,
+          "errors": 143,
+          "old": 8.401880141010576
+        },
+        "common-voice": {
+          "errors": 152,
+          "old": 8.08940926024481
+        },
+        "earnings22": {
+          "errors": 323,
+          "old": 9.516794342958162
+        },
+        "fleurs": {
+          "errors": 183,
+          "old": 4.045092838196286
+        },
+        "gigaspeech": {
+          "errors": 419,
+          "old": 9.870435806831567
+        },
+        "jargon-tts": {
+          "errors": 38
+        },
+        "ls-clean": {
+          "errors": 45,
+          "old": 1.2074054199087738
+        },
+        "ls-other": {
+          "errors": 97,
+          "old": 3.017107309486781
+        },
+        "spgispeech": {
+          "errors": 147,
+          "old": 3.036562693658335
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.4805102763997167,
+          "covered_old": 8.362863217576187,
+          "errors": 331,
+          "old": 7.433191107118796
+        }
+      }
+    },
+    "held_against_published_acoustic": {
+      "mixed": {
+        "ci95": [
+          -0.00266034351532735,
+          0.11588285164587896
+        ],
+        "delta": 0.05551440047726697
+      },
+      "old": {
+        "ci95": [
+          -0.007595935048160586,
+          0.11210661800914704
+        ],
+        "delta": 0.05052400698473836
+      },
+      "strict": {
+        "ci95": [
+          0.006367027212268263,
+          0.14152076029194752
+        ],
+        "delta": 0.07146984747139307
+      }
+    },
+    "worth_further_work": false
+  },
+  "average_general": {
+    "Fluid without block acoustic": {
+      "eight": 5.96280768575468,
+      "errors": 1848,
+      "macros": {
+        "mixed": 5.911596701283148,
+        "old": 6.113707637730488,
+        "strict": 5.469497403460693
+      },
+      "new_spans": 33,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.644882860665844,
+          "covered_old": 7.644882860665844,
+          "errors": 144,
+          "old": 8.46063454759107
+        },
+        "common-voice": {
+          "errors": 157,
+          "old": 8.355508249068654
+        },
+        "earnings22": {
+          "errors": 322,
+          "old": 9.48733058338244
+        },
+        "fleurs": {
+          "errors": 178,
+          "old": 3.934571175950486
+        },
+        "gigaspeech": {
+          "errors": 424,
+          "old": 9.988221436984688
+        },
+        "jargon-tts": {
+          "errors": 40
+        },
+        "ls-clean": {
+          "errors": 48,
+          "old": 1.2878991145693588
+        },
+        "ls-other": {
+          "errors": 100,
+          "old": 3.1104199066874028
+        },
+        "spgispeech": {
+          "errors": 149,
+          "old": 3.0778764718033464
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.3387668320340183,
+          "covered_old": 8.079376328844791,
+          "errors": 326,
+          "old": 7.320907253536942
+        }
+      }
+    },
+    "Fluid without block primary": {
+      "eight": 6.098520491354618,
+      "errors": 1878,
+      "macros": {
+        "mixed": 6.062172667216032,
+        "old": 6.254302816678317,
+        "strict": 5.600346272962643
+      },
+      "new_spans": 27,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.569667077681874,
+          "covered_old": 8.569667077681874,
+          "errors": 163,
+          "old": 9.576968272620446
+        },
+        "common-voice": {
+          "errors": 151,
+          "old": 8.036189462480042
+        },
+        "earnings22": {
+          "errors": 336,
+          "old": 9.899823217442545
+        },
+        "fleurs": {
+          "errors": 166,
+          "old": 3.669319186560566
+        },
+        "gigaspeech": {
+          "errors": 418,
+          "old": 9.846878680800943
+        },
+        "jargon-tts": {
+          "errors": 29
+        },
+        "ls-clean": {
+          "errors": 52,
+          "old": 1.395224040783472
+        },
+        "ls-other": {
+          "errors": 99,
+          "old": 3.0793157076205286
+        },
+        "spgispeech": {
+          "errors": 159,
+          "old": 3.284445362528403
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.6222537207654146,
+          "covered_old": 8.079376328844791,
+          "errors": 334,
+          "old": 7.5005614192679095
+        }
+      }
+    },
+    "blend acoustic": {
+      "eight": 6.0830556074979185,
+      "errors": 1911,
+      "macros": {
+        "mixed": 6.033454923310275,
+        "old": 6.2455466467426675,
+        "strict": 5.58674824300538
+      },
+      "new_spans": 23,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.644882860665844,
+          "covered_old": 7.644882860665844,
+          "errors": 140,
+          "old": 8.225616921269095
+        },
+        "common-voice": {
+          "errors": 147,
+          "old": 7.823310271420969
+        },
+        "earnings22": {
+          "errors": 346,
+          "old": 10.194460813199765
+        },
+        "fleurs": {
+          "errors": 200,
+          "old": 4.420866489832007
+        },
+        "gigaspeech": {
+          "errors": 431,
+          "old": 10.153121319199057
+        },
+        "jargon-tts": {
+          "errors": 29
+        },
+        "ls-clean": {
+          "errors": 46,
+          "old": 1.2342366514623022
+        },
+        "ls-other": {
+          "errors": 109,
+          "old": 3.390357698289269
+        },
+        "spgispeech": {
+          "errors": 156,
+          "old": 3.2224746953108863
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1970233876683203,
+          "covered_old": 8.22111977321049,
+          "errors": 336,
+          "old": 7.545474960700651
+        }
+      }
+    },
+    "blend primary": {
+      "eight": 6.055170197047614,
+      "errors": 1894,
+      "macros": {
+        "mixed": 6.028629465768999,
+        "old": 6.235730795708865,
+        "strict": 5.5571296006992075
+      },
+      "new_spans": 17,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.446362515413071,
+          "covered_old": 8.446362515413071,
+          "errors": 158,
+          "old": 9.283196239717979
+        },
+        "common-voice": {
+          "errors": 140,
+          "old": 7.450771687067589
+        },
+        "earnings22": {
+          "errors": 331,
+          "old": 9.752504419563936
+        },
+        "fleurs": {
+          "errors": 191,
+          "old": 4.221927497789567
+        },
+        "gigaspeech": {
+          "errors": 424,
+          "old": 9.988221436984688
+        },
+        "jargon-tts": {
+          "errors": 25
+        },
+        "ls-clean": {
+          "errors": 53,
+          "old": 1.4220552723370004
+        },
+        "ls-other": {
+          "errors": 101,
+          "old": 3.141524105754277
+        },
+        "spgispeech": {
+          "errors": 154,
+          "old": 3.181160917165875
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.4096385542168677,
+          "covered_old": 8.291991495393338,
+          "errors": 342,
+          "old": 7.680215584998877
+        }
+      }
+    },
+    "mix-0.25 acoustic": {
+      "eight": 5.898085976536912,
+      "errors": 1840,
+      "macros": {
+        "mixed": 5.861551883328366,
+        "old": 6.068653213268231,
+        "strict": 5.44109478772052
+      },
+      "new_spans": 24,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.706535141800247,
+          "covered_old": 7.706535141800247,
+          "errors": 143,
+          "old": 8.401880141010576
+        },
+        "common-voice": {
+          "errors": 152,
+          "old": 8.08940926024481
+        },
+        "earnings22": {
+          "errors": 323,
+          "old": 9.516794342958162
+        },
+        "fleurs": {
+          "errors": 183,
+          "old": 4.045092838196286
+        },
+        "gigaspeech": {
+          "errors": 419,
+          "old": 9.870435806831567
+        },
+        "jargon-tts": {
+          "errors": 38
+        },
+        "ls-clean": {
+          "errors": 45,
+          "old": 1.2074054199087738
+        },
+        "ls-other": {
+          "errors": 97,
+          "old": 3.017107309486781
+        },
+        "spgispeech": {
+          "errors": 147,
+          "old": 3.036562693658335
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.4805102763997167,
+          "covered_old": 8.362863217576187,
+          "errors": 331,
+          "old": 7.433191107118796
+        }
+      }
+    },
+    "mix-0.25 primary": {
+      "eight": 6.003830134786966,
+      "errors": 1866,
+      "macros": {
+        "mixed": 5.990479445109436,
+        "old": 6.182609594571721,
+        "strict": 5.552915933468758
+      },
+      "new_spans": 21,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.323057953144266,
+          "covered_old": 8.323057953144266,
+          "errors": 158,
+          "old": 9.283196239717979
+        },
+        "common-voice": {
+          "errors": 147,
+          "old": 7.823310271420969
+        },
+        "earnings22": {
+          "errors": 325,
+          "old": 9.575721862109605
+        },
+        "fleurs": {
+          "errors": 171,
+          "old": 3.779840848806366
+        },
+        "gigaspeech": {
+          "errors": 413,
+          "old": 9.72909305064782
+        },
+        "jargon-tts": {
+          "errors": 29
+        },
+        "ls-clean": {
+          "errors": 55,
+          "old": 1.475717735444057
+        },
+        "ls-other": {
+          "errors": 99,
+          "old": 3.0793157076205286
+        },
+        "spgispeech": {
+          "errors": 159,
+          "old": 3.284445362528403
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.9057406094968106,
+          "covered_old": 8.362863217576187,
+          "errors": 339,
+          "old": 7.612845272849764
+        }
+      }
+    },
+    "mix-0.5 acoustic": {
+      "eight": 5.93216282805884,
+      "errors": 1839,
+      "macros": {
+        "mixed": 5.876871237536944,
+        "old": 6.08397256747681,
+        "strict": 5.432714539693379
+      },
+      "new_spans": 24,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.583230579531443,
+          "covered_old": 7.583230579531443,
+          "errors": 142,
+          "old": 8.343125734430082
+        },
+        "common-voice": {
+          "errors": 157,
+          "old": 8.355508249068654
+        },
+        "earnings22": {
+          "errors": 325,
+          "old": 9.575721862109605
+        },
+        "fleurs": {
+          "errors": 180,
+          "old": 3.9787798408488064
+        },
+        "gigaspeech": {
+          "errors": 419,
+          "old": 9.870435806831567
+        },
+        "jargon-tts": {
+          "errors": 40
+        },
+        "ls-clean": {
+          "errors": 45,
+          "old": 1.2074054199087738
+        },
+        "ls-other": {
+          "errors": 100,
+          "old": 3.1104199066874028
+        },
+        "spgispeech": {
+          "errors": 146,
+          "old": 3.0159058045858296
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1970233876683203,
+          "covered_old": 8.079376328844791,
+          "errors": 325,
+          "old": 7.29845048282057
+        }
+      }
+    },
+    "mix-0.5 primary": {
+      "eight": 6.062035167128728,
+      "errors": 1876,
+      "macros": {
+        "mixed": 6.034731661396656,
+        "old": 6.226861810858941,
+        "strict": 5.590514398706308
+      },
+      "new_spans": 18,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.631319358816276,
+          "covered_old": 8.631319358816276,
+          "errors": 163,
+          "old": 9.576968272620446
+        },
+        "common-voice": {
+          "errors": 147,
+          "old": 7.823310271420969
+        },
+        "earnings22": {
+          "errors": 324,
+          "old": 9.546258102533884
+        },
+        "fleurs": {
+          "errors": 172,
+          "old": 3.801945181255526
+        },
+        "gigaspeech": {
+          "errors": 417,
+          "old": 9.823321554770319
+        },
+        "jargon-tts": {
+          "errors": 29
+        },
+        "ls-clean": {
+          "errors": 52,
+          "old": 1.395224040783472
+        },
+        "ls-other": {
+          "errors": 101,
+          "old": 3.141524105754277
+        },
+        "spgispeech": {
+          "errors": 164,
+          "old": 3.3877298078909317
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.7639971651311126,
+          "covered_old": 8.22111977321049,
+          "errors": 336,
+          "old": 7.545474960700651
+        }
+      }
+    },
+    "mix-0.75 acoustic": {
+      "eight": 5.980904471198859,
+      "errors": 1847,
+      "macros": {
+        "mixed": 5.915206749057768,
+        "old": 6.122308078997634,
+        "strict": 5.4845590526279135
+      },
+      "new_spans": 28,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.706535141800247,
+          "covered_old": 7.706535141800247,
+          "errors": 144,
+          "old": 8.46063454759107
+        },
+        "common-voice": {
+          "errors": 159,
+          "old": 8.46194784459819
+        },
+        "earnings22": {
+          "errors": 328,
+          "old": 9.66411314083677
+        },
+        "fleurs": {
+          "errors": 180,
+          "old": 3.9787798408488064
+        },
+        "gigaspeech": {
+          "errors": 418,
+          "old": 9.846878680800943
+        },
+        "jargon-tts": {
+          "errors": 40
+        },
+        "ls-clean": {
+          "errors": 48,
+          "old": 1.2878991145693588
+        },
+        "ls-other": {
+          "errors": 100,
+          "old": 3.1104199066874028
+        },
+        "spgispeech": {
+          "errors": 147,
+          "old": 3.036562693658335
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.2678951098511693,
+          "covered_old": 8.15024805102764,
+          "errors": 323,
+          "old": 7.253536941387829
+        }
+      }
+    },
+    "mix-0.75 primary": {
+      "eight": 6.080637696866495,
+      "errors": 1876,
+      "macros": {
+        "mixed": 6.053762440132045,
+        "old": 6.250882983086857,
+        "strict": 5.600843699359145
+      },
+      "new_spans": 23,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.692971639950677,
+          "covered_old": 8.692971639950677,
+          "errors": 165,
+          "old": 9.694477085781434
+        },
+        "common-voice": {
+          "errors": 152,
+          "old": 8.08940926024481
+        },
+        "earnings22": {
+          "errors": 326,
+          "old": 9.605185621685328
+        },
+        "fleurs": {
+          "errors": 168,
+          "old": 3.713527851458886
+        },
+        "gigaspeech": {
+          "errors": 414,
+          "old": 9.752650176678445
+        },
+        "jargon-tts": {
+          "errors": 29
+        },
+        "ls-clean": {
+          "errors": 52,
+          "old": 1.395224040783472
+        },
+        "ls-other": {
+          "errors": 98,
+          "old": 3.0482115085536545
+        },
+        "spgispeech": {
+          "errors": 162,
+          "old": 3.3464160297459205
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.7639971651311126,
+          "covered_old": 8.362863217576187,
+          "errors": 339,
+          "old": 7.612845272849764
+        }
+      }
+    },
+    "published acoustic": {
+      "eight": 5.846860661358172,
+      "errors": 1829,
+      "macros": {
+        "mixed": 5.806037482851099,
+        "old": 6.018129206283493,
+        "strict": 5.3696249402491265
+      },
+      "new_spans": 23,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.52157829839704,
+          "covered_old": 7.52157829839704,
+          "errors": 139,
+          "old": 8.166862514688601
+        },
+        "common-voice": {
+          "errors": 149,
+          "old": 7.929749866950505
+        },
+        "earnings22": {
+          "errors": 330,
+          "old": 9.723040659988214
+        },
+        "fleurs": {
+          "errors": 178,
+          "old": 3.934571175950486
+        },
+        "gigaspeech": {
+          "errors": 415,
+          "old": 9.77620730270907
+        },
+        "jargon-tts": {
+          "errors": 37
+        },
+        "ls-clean": {
+          "errors": 44,
+          "old": 1.1805741883552454
+        },
+        "ls-other": {
+          "errors": 96,
+          "old": 2.9860031104199067
+        },
+        "spgispeech": {
+          "errors": 149,
+          "old": 3.0778764718033464
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1970233876683203,
+          "covered_old": 8.22111977321049,
+          "errors": 329,
+          "old": 7.388277565686054
+        }
+      }
+    },
+    "published primary": {
+      "eight": 6.029425133977759,
+      "errors": 1870,
+      "macros": {
+        "mixed": 6.000754571769935,
+        "old": 6.197875114724749,
+        "strict": 5.551340740189121
+      },
+      "new_spans": 21,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.446362515413071,
+          "covered_old": 8.446362515413071,
+          "errors": 159,
+          "old": 9.341950646298473
+        },
+        "common-voice": {
+          "errors": 146,
+          "old": 7.7700904736562
+        },
+        "earnings22": {
+          "errors": 328,
+          "old": 9.66411314083677
+        },
+        "fleurs": {
+          "errors": 177,
+          "old": 3.9124668435013263
+        },
+        "gigaspeech": {
+          "errors": 414,
+          "old": 9.752650176678445
+        },
+        "jargon-tts": {
+          "errors": 29
+        },
+        "ls-clean": {
+          "errors": 56,
+          "old": 1.5025489669975851
+        },
+        "ls-other": {
+          "errors": 100,
+          "old": 3.1104199066874028
+        },
+        "spgispeech": {
+          "errors": 154,
+          "old": 3.181160917165875
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.6222537207654146,
+          "covered_old": 8.22111977321049,
+          "errors": 336,
+          "old": 7.545474960700651
+        }
+      }
+    },
+    "shipping Granite": {
+      "eight": 5.5013086065822145,
+      "errors": 1718,
+      "macros": {
+        "mixed": 5.496384904081763,
+        "old": 5.553774429245823,
+        "strict": 5.368320532118395
+      },
+      "new_spans": 0,
+      "sources": {
+        "ami": {
+          "covered_corrected": 6.288532675709002,
+          "covered_old": 6.288532675709002,
+          "errors": 117,
+          "old": 6.8742655699177435
+        },
+        "common-voice": {
+          "errors": 131,
+          "old": 6.971793507184673
+        },
+        "earnings22": {
+          "errors": 301,
+          "old": 8.868591632292281
+        },
+        "fleurs": {
+          "errors": 200,
+          "old": 4.420866489832007
+        },
+        "gigaspeech": {
+          "errors": 440,
+          "old": 10.365135453474677
+        },
+        "jargon-tts": {
+          "errors": 45
+        },
+        "ls-clean": {
+          "errors": 34,
+          "old": 0.9122618728199624
+        },
+        "ls-other": {
+          "errors": 83,
+          "old": 2.581648522550544
+        },
+        "spgispeech": {
+          "errors": 146,
+          "old": 3.0159058045858296
+        },
+        "voxpopuli": {
+          "covered_corrected": 4.890148830616584,
+          "covered_old": 6.520198440822112,
+          "errors": 266,
+          "old": 5.973501010554682
+        }
+      }
+    },
+    "skill-0.25 acoustic": {
+      "eight": 6.006043053893039,
+      "errors": 1888,
+      "macros": {
+        "mixed": 5.9625041233596745,
+        "old": 6.174595846792067,
+        "strict": 5.5172682574623275
+      },
+      "new_spans": 23,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.706535141800247,
+          "covered_old": 7.706535141800247,
+          "errors": 140,
+          "old": 8.225616921269095
+        },
+        "common-voice": {
+          "errors": 146,
+          "old": 7.7700904736562
+        },
+        "earnings22": {
+          "errors": 332,
+          "old": 9.781968179139659
+        },
+        "fleurs": {
+          "errors": 196,
+          "old": 4.332449160035367
+        },
+        "gigaspeech": {
+          "errors": 431,
+          "old": 10.153121319199057
+        },
+        "jargon-tts": {
+          "errors": 27
+        },
+        "ls-clean": {
+          "errors": 46,
+          "old": 1.2342366514623022
+        },
+        "ls-other": {
+          "errors": 109,
+          "old": 3.390357698289269
+        },
+        "spgispeech": {
+          "errors": 153,
+          "old": 3.160504028093369
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1261516654854713,
+          "covered_old": 8.15024805102764,
+          "errors": 335,
+          "old": 7.52301818998428
+        }
+      }
+    },
+    "skill-0.25 primary": {
+      "eight": 6.033724602527472,
+      "errors": 1886,
+      "macros": {
+        "mixed": 6.019547502069482,
+        "old": 6.211677651531768,
+        "strict": 5.571233747668821
+      },
+      "new_spans": 18,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.508014796547473,
+          "covered_old": 8.508014796547473,
+          "errors": 160,
+          "old": 9.400705052878966
+        },
+        "common-voice": {
+          "errors": 139,
+          "old": 7.397551889302821
+        },
+        "earnings22": {
+          "errors": 326,
+          "old": 9.605185621685328
+        },
+        "fleurs": {
+          "errors": 193,
+          "old": 4.266136162687887
+        },
+        "gigaspeech": {
+          "errors": 419,
+          "old": 9.870435806831567
+        },
+        "jargon-tts": {
+          "errors": 25
+        },
+        "ls-clean": {
+          "errors": 54,
+          "old": 1.4488865038905285
+        },
+        "ls-other": {
+          "errors": 97,
+          "old": 3.017107309486781
+        },
+        "spgispeech": {
+          "errors": 158,
+          "old": 3.2637884734558975
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.7639971651311126,
+          "covered_old": 8.22111977321049,
+          "errors": 340,
+          "old": 7.635302043566135
+        }
+      }
+    },
+    "skill-0.5 acoustic": {
+      "eight": 6.052218350068118,
+      "errors": 1892,
+      "macros": {
+        "mixed": 5.991072847339538,
+        "old": 6.1981741772794035,
+        "strict": 5.565865614910057
+      },
+      "new_spans": 24,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.644882860665844,
+          "covered_old": 7.644882860665844,
+          "errors": 139,
+          "old": 8.166862514688601
+        },
+        "common-voice": {
+          "errors": 150,
+          "old": 7.982969664715274
+        },
+        "earnings22": {
+          "errors": 336,
+          "old": 9.899823217442545
+        },
+        "fleurs": {
+          "errors": 197,
+          "old": 4.354553492484527
+        },
+        "gigaspeech": {
+          "errors": 432,
+          "old": 10.176678445229681
+        },
+        "jargon-tts": {
+          "errors": 25
+        },
+        "ls-clean": {
+          "errors": 46,
+          "old": 1.2342366514623022
+        },
+        "ls-other": {
+          "errors": 110,
+          "old": 3.421461897356143
+        },
+        "spgispeech": {
+          "errors": 154,
+          "old": 3.181160917165875
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.1970233876683203,
+          "covered_old": 8.079376328844791,
+          "errors": 328,
+          "old": 7.365820794969683
+        }
+      }
+    },
+    "skill-0.5 primary": {
+      "eight": 6.006099990137824,
+      "errors": 1878,
+      "macros": {
+        "mixed": 5.987506700817672,
+        "old": 6.184627243772484,
+        "strict": 5.522410657138427
+      },
+      "new_spans": 17,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.384710234278668,
+          "covered_old": 8.384710234278668,
+          "errors": 158,
+          "old": 9.283196239717979
+        },
+        "common-voice": {
+          "errors": 140,
+          "old": 7.450771687067589
+        },
+        "earnings22": {
+          "errors": 324,
+          "old": 9.546258102533884
+        },
+        "fleurs": {
+          "errors": 186,
+          "old": 4.111405835543766
+        },
+        "gigaspeech": {
+          "errors": 423,
+          "old": 9.964664310954063
+        },
+        "jargon-tts": {
+          "errors": 24
+        },
+        "ls-clean": {
+          "errors": 53,
+          "old": 1.4220552723370004
+        },
+        "ls-other": {
+          "errors": 96,
+          "old": 2.9860031104199067
+        },
+        "spgispeech": {
+          "errors": 159,
+          "old": 3.284445362528403
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.5513819985825656,
+          "covered_old": 8.15024805102764,
+          "errors": 339,
+          "old": 7.612845272849764
+        }
+      }
+    },
+    "skill-0.75 acoustic": {
+      "eight": 6.074265455347435,
+      "errors": 1889,
+      "macros": {
+        "mixed": 6.0081750775082226,
+        "old": 6.210286013955561,
+        "strict": 5.582271483350786
+      },
+      "new_spans": 26,
+      "sources": {
+        "ami": {
+          "covered_corrected": 7.768187422934648,
+          "covered_old": 7.768187422934648,
+          "errors": 144,
+          "old": 8.46063454759107
+        },
+        "common-voice": {
+          "errors": 151,
+          "old": 8.036189462480042
+        },
+        "earnings22": {
+          "errors": 332,
+          "old": 9.781968179139659
+        },
+        "fleurs": {
+          "errors": 197,
+          "old": 4.354553492484527
+        },
+        "gigaspeech": {
+          "errors": 431,
+          "old": 10.153121319199057
+        },
+        "jargon-tts": {
+          "errors": 26
+        },
+        "ls-clean": {
+          "errors": 48,
+          "old": 1.2878991145693588
+        },
+        "ls-other": {
+          "errors": 108,
+          "old": 3.3592534992223952
+        },
+        "spgispeech": {
+          "errors": 153,
+          "old": 3.160504028093369
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.3387668320340183,
+          "covered_old": 8.079376328844791,
+          "errors": 325,
+          "old": 7.29845048282057
+        }
+      }
+    },
+    "skill-0.75 primary": {
+      "eight": 5.9847403220946855,
+      "errors": 1877,
+      "macros": {
+        "mixed": 5.966025132477508,
+        "old": 6.1606504786860565,
+        "strict": 5.516217258432728
+      },
+      "new_spans": 18,
+      "sources": {
+        "ami": {
+          "covered_corrected": 8.076448828606658,
+          "covered_old": 8.076448828606658,
+          "errors": 152,
+          "old": 8.930669800235018
+        },
+        "common-voice": {
+          "errors": 140,
+          "old": 7.450771687067589
+        },
+        "earnings22": {
+          "errors": 325,
+          "old": 9.575721862109605
+        },
+        "fleurs": {
+          "errors": 178,
+          "old": 3.934571175950486
+        },
+        "gigaspeech": {
+          "errors": 431,
+          "old": 10.153121319199057
+        },
+        "jargon-tts": {
+          "errors": 23
+        },
+        "ls-clean": {
+          "errors": 54,
+          "old": 1.4488865038905285
+        },
+        "ls-other": {
+          "errors": 97,
+          "old": 3.017107309486781
+        },
+        "spgispeech": {
+          "errors": 163,
+          "old": 3.367072918818426
+        },
+        "voxpopuli": {
+          "covered_corrected": 2.6222537207654146,
+          "covered_old": 8.15024805102764,
+          "errors": 337,
+          "old": 7.567931731417022
+        }
+      }
+    }
+  },
+  "weight_changes_from_parent": {
+    "cosine_all": 0.69,
+    "cosine_blocks_12_to_23": 0.79
+  },
+  "plan_change": "replaced once before any averaged system was searched or any reference opened, to lower the processor limit; systems, sets, settings and rule unchanged"
+}

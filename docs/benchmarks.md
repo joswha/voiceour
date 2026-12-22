@@ -8355,3 +8355,30 @@ recognizers helped to write the corrected text. The transducer's training list
 names VoxPopuli, AMI, LibriSpeech and Common Voice, and overlap with these
 recordings is unknown. The closed half stays unread. The general gate is
 unchanged.
+
+## AgentBench W11: Fluid Speech Pro and its average with the transducer — 2026-12-22
+
+**A newer relative of the transducer reads our nine corpora no better, and
+averaging the two makes them worse.** [Fluid Speech Pro](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro/tree/46027a3bffc5817ce8f9b29add0a062610134a90)
+has the same architecture and parent, Parakeet TDT v3, and is ahead of Granite
+on two public test sets of spontaneous speech. The
+[comparison](../benchmarks/results/20261222-agentbench-w11-fluid-speech-pro.json)
+rebuilt it from the published tensors, with and without the extra block of its
+full release, and read it like the other transducers.
+
+| Model, acoustic search | December references | Corrected (`strict`) | Developer edits | Values of 440 |
+|---|---:|---:|---:|---:|
+| Published TranscribePsy2 | 6.0181% | 5.3696% | 808 | 375 |
+| Fluid Speech Pro, full release | 6.1459% | 5.4823% | 972 | 359 |
+| Fluid Speech Pro, without the block | 6.1137% | 5.4695% | 974 | 358 |
+
+With the four-gram setting it recovers 381 to 383 developer values, and
+TranscribePsy2 387. The base of the technical work stays.
+
+The second test averaged the weights at one, two and three quarters of the way
+to Fluid, with and without the technical change. A frozen rule chose the system
+on other recordings. The chosen quarter mix read 5.4411%, 0.07 points worse
+than TranscribePsy2 (95% interval 0.01 to 0.14 worse). With the technical
+change the mixes kept 392 to 396 values against 397. The two models are not
+independent: their changes from the parent point the same way, with a cosine of
+0.69. Neither publisher excludes overlap with public test sets.
