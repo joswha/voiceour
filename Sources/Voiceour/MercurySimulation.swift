@@ -56,9 +56,8 @@ struct MercuryArrival: Equatable, Sendable {
 ///
 /// Because `y_T` and `y_B` are exponentials of a sum linear in the amplitudes, the drawn body
 /// is bounded *exactly* rather than clamped: the containment gauge holds every station the
-/// field reads inside the drive's ceiling, `maxHalfHeight`, and on a collar every station
-/// beside a wall short of that wall's bisector with the screen's top edge, which is a proof,
-/// not a hope, and it is the only limiter in the geometry path. The body shape holds `H` to
+/// field reads inside the drive's ceiling, `maxHalfHeight`, which is a proof, not a hope, and it
+/// is the only limiter in the geometry path. The body shape holds `H` to
 /// ``maxBodyHalfHeight(ceiling:)``, a crest headroom under that ceiling, so every station keeps
 /// room for a crest and the gauge never has to erase the body to honour one.
 ///
@@ -75,7 +74,9 @@ struct MercuryArrival: Equatable, Sendable {
 /// depth times ``MercuryHaze/melt(at:length:)``, which runs both ends out to nothing, and each
 /// mode times ``MercuryHaze/swell(mode:length:)``, which smooths the waves. The gauge measures the
 /// edges with both in, so a collar is contained as it is drawn, and it also holds a collar's waves
-/// to ``MercuryHaze/waveLimit(depth:)``.
+/// to ``MercuryHaze/waveLimit(depth:)``. A collar's geometry also carries the veil around the
+/// housing, ``MercuryHaze/veil(halfHeight:)`` of the body's own depth, so it comes and goes with
+/// the body.
 @MainActor
 final class MercurySimulation {
     /// Everything the session tells the body.
@@ -97,15 +98,14 @@ final class MercurySimulation {
         /// The panel's own acceleration: a pseudo-force on the body shape, so a moving panel
         /// sloshes the mercury it carries.
         var forcing: MercuryBodyShape.Forcing = .none
-        /// Points: the longest body the layout can draw. The island's 168, or the collar's
-        /// whole spine.
+        /// Points: the track the body rides, and so the longest it can be. The island's 168, or a
+        /// collar's whole spine and the widest sway past each of its ends, up in the bezel.
         var maxLength: Double = Double(MercuryMetrics.maxLength)
         /// Points: the ceiling every drawn edge stays inside, the layout spine's
         /// `maxHalfHeight`. The island's 17, or the collar's deeper chin ceiling.
         var maxHalfHeight: Double = Double(MercuryMetrics.maxHalfHeight)
-        /// The collar's spine, whose walls hold the stations beside them short of the screen's top
-        /// edge (`MercurySpine.reach(at:under:)`). Nil on the island, which only has its ceiling.
-        var spine: MercurySpine?
+        /// The body lies along a collar's spine, and is drawn through ``MercuryHaze``.
+        var isCollar = false
         /// The hand-off's arrival kick: applied once, and only for a token newer than every one
         /// applied since the last reset.
         var arrival: MercuryArrival?
@@ -115,13 +115,12 @@ final class MercurySimulation {
     /// drawn.
     ///
     /// The tune's body kit is applied here and nowhere else. The containment gauge proves the stock
-    /// body inside its ceiling, and on a collar inside every wall's reach, and the drawn body lies
-    /// pointwise inside the stock one: each edge is the stock edge times `size · build · G′(a) / G(a)`,
-    /// where `G′` is the mean envelope at the kit's end taper, never above the gauged `gEnd`, and
-    /// `size · build ≤ 1`. On the island, whose ceiling is the same at every station, the length is
-    /// drawn `size` times as long as well. A collar draws the stock length: its stations lie along the
-    /// housing's outline at the arc lengths the gauge proved, and moving them along a curved spine
-    /// would carry them to reaches it never measured. The sway is never scaled.
+    /// body inside its ceiling, and the drawn body lies pointwise inside the stock one: each edge is
+    /// the stock edge times `size · build · G′(a) / G(a)`, where `G′` is the mean envelope at the
+    /// kit's end taper, never above the gauged `gEnd`, and `size · build ≤ 1`. On the island the
+    /// length is drawn `size` times as long as well. A collar draws the stock length, which is the
+    /// housing's outline, and the whole veil, which covers the hardware whatever the kit. The sway is
+    /// never scaled.
     struct Geometry: Equatable {
         var length: CGFloat
         /// `H0 · size · build`, the depth the shaped mean envelope is drawn at.
@@ -130,13 +129,15 @@ final class MercurySimulation {
         /// shape's sway.
         var lateralOffset: CGFloat
         /// `columns + 1` samples of the top edge's offset along the spine's normal, never
-        /// negative. Untapered: the field applies the spine's taper.
+        /// negative.
         var top: [Float]
         /// `columns + 1` samples of the bottom edge's offset, never positive.
         var bottom: [Float]
         /// The half-elliptic crown's vertical aspect. It travels with the silhouette, so every
         /// reader of this body, metering included, lifts the same crown.
         var crownAspect: Double = MercuryMetrics.crownAspect
+        /// How far a collar's veil stands from the spine below its flare. Zero on the island.
+        var veil: CGFloat = 0
     }
 
     /// One complex mode: its two real components, advanced together.
@@ -275,11 +276,9 @@ final class MercurySimulation {
     private struct GaugeKey: Equatable {
         var depth: Double
         var length: Double
-        var sway: Double
         var skew: Double
         var neck: Double
         var ceiling: Double
-        var spine: MercurySpine?
     }
     private var gaugeKey: GaugeKey?
     private var caps = [Double](repeating: 0, count: MercuryMetrics.columns + 1)
@@ -294,7 +293,8 @@ final class MercurySimulation {
             lateralOffset: CGFloat(body.sway),
             top: top,
             bottom: bottom,
-            crownAspect: law.crownAspect
+            crownAspect: law.crownAspect,
+            veil: collared ? CGFloat(MercuryHaze.veil(halfHeight: depth)) : 0
         )
     }
 
@@ -347,7 +347,7 @@ final class MercurySimulation {
         lastGesture = drive.pose.gesture
         highestAppliedArrival = emerging ? nil : drive.arrival?.id
         replaySource = nil
-        collared = drive.spine != nil
+        collared = drive.isCollar
         lastSamples = drive.samples
         voice = Self.spectrum(of: drive.samples)
         if emerging {
@@ -400,7 +400,7 @@ final class MercurySimulation {
     /// moves between substeps, and a replay waits for an advance that moves it.
     func advance(steps: Int, drive: Drive) {
         guard steps > 0 else { return }
-        collared = drive.spine != nil
+        collared = drive.isCollar
         if let source = replaySource {
             replaySource = nil
             var from = drive
@@ -485,7 +485,7 @@ final class MercurySimulation {
     /// carried round at `W` with the gain ``MercuryZener/Parameters/followingGain(at:)``, which both
     /// knobs move. Uncompensated, the corners of their ranges would swing an island mode at 0.8 to
     /// 1.7 times its calibrated following, and the collar's long bodies, whose crests a slower
-    /// tempo carries past their glassy resonance, at a fifth of it to nearly four times it.
+    /// tempo carries past their glassy resonance, at under a third of it to over three times it.
     /// Multiplying the mode's voice force by `|H_stock(iW)| / |H_tuned(iW)|` at the mode's present
     /// extent restores the stock gain, and with it the meaning of the calibrated crest prominence.
     private func prepareModes(length: Double, depth: Double, kicked: Bool) {
@@ -573,14 +573,12 @@ final class MercurySimulation {
     ///
     /// Every station has a budget: the body shape holds `H` a crest headroom of 0.25 under the
     /// ceiling, and the widest skew lifts `G_s` at most 13 % above `G`'s peak of 1, spending
-    /// `ln 1.133 = 0.125` of it, so `cap_j ≥ 0.125` everywhere under the ceiling. A collar holds
-    /// the stations beside its walls to less, the reach their bisector with the screen's top edge
-    /// leaves (``reach(at:drive:)``), which stands above the frame's mean envelope there. A station
-    /// without a budget would be a mean envelope already at its reach, where no retraction makes
-    /// room: erasing every mode leaves the envelope where it stands. The gauge leaves such a
-    /// station to the body shape's limit and honours the rest, rather than answer it with an
-    /// unbounded gauge, which is how a body pressed against the ceiling, before the headroom,
-    /// lost every mode for a substep and grew them back.
+    /// `ln 1.133 = 0.125` of it, so `cap_j ≥ 0.125` everywhere the body has any depth. A station
+    /// without a budget is one the melt has run out to nothing, or a body whose mean envelope is
+    /// already at the ceiling, where no retraction makes room: erasing every mode leaves the
+    /// envelope where it stands. The gauge leaves such a station to the body shape's limit and
+    /// honours the rest, rather than answer it with an unbounded gauge, which is how a body pressed
+    /// against the ceiling, before the headroom, lost every mode for a substep and grew them back.
     ///
     /// A collar's waves are also held to `MercuryHaze.waveLimit(depth:)`, crest and trough alike,
     /// where the body stands at its full depth. The melt's ends take proportionally more, so the
@@ -589,17 +587,15 @@ final class MercurySimulation {
         let key = GaugeKey(
             depth: depth,
             length: body.length,
-            sway: body.sway,
             skew: envelopeSkew,
             neck: envelopeNeck,
-            ceiling: drive.maxHalfHeight,
-            spine: drive.spine
+            ceiling: drive.maxHalfHeight
         )
         if key != gaugeKey {
             gaugeKey = key
             for station in caps.indices {
                 let envelope = depth * shapedEnvelope[station] * melt[station]
-                caps[station] = envelope > 1e-9 ? log(reach(at: station, drive: drive) / envelope) : 0
+                caps[station] = envelope > 1e-9 ? log(drive.maxHalfHeight / envelope) : 0
             }
         }
         let waveLimit = collared ? MercuryHaze.waveLimit(depth: depth) : nil
@@ -613,16 +609,6 @@ final class MercurySimulation {
             }
         }
         return worst
-    }
-
-    /// The largest untapered edge `station` may draw: the drive's ceiling, or what a collar's
-    /// spine leaves it at the arc length the field lays the station at, `restCenter + sway +
-    /// (j/96 − ½)·L`.
-    private func reach(at station: Int, drive: Drive) -> Double {
-        guard let spine = drive.spine else { return drive.maxHalfHeight }
-        let position = Double(station) / Double(MercuryMetrics.columns) - 0.5
-        let arcLength = spine.restCenter + body.sway + position * body.length
-        return spine.reach(at: arcLength, under: drive.maxHalfHeight)
     }
 
     // MARK: - Body shape
@@ -945,28 +931,24 @@ final class MercurySimulation {
 }
 
 extension MercurySimulation.Drive {
-    /// The drive the session hands the body: the model's pose on the ladder its layout climbs, in
-    /// the pose context the controller keeps, its meter buffer, how long and how deep a body that
-    /// layout can draw, the lean and a hand-off's arrival kick.
+    /// The drive the session hands the body: the model's pose on the ladder its layout climbs, its
+    /// meter buffer, how long and how deep a body that layout can draw, the lean and a hand-off's
+    /// arrival kick.
     ///
     /// The one place a live drive is built from the model, so the ribbon, the harness sheets
     /// and the benchmark cannot disagree about a layout's ladder or its longest body.
     @MainActor
     static func target(for model: RecordingOverlayModel, reduceMotion: Bool) -> MercurySimulation.Drive {
         let layout = model.layout
-        let collar = layout.kind == .collar
+        let collar = layout.kind == .collar ? layout.spine : nil
         return MercurySimulation.Drive(
-            pose: MercuryPose.target(
-                for: model,
-                collar: collar ? layout.spine : nil,
-                context: model.poseContext
-            ),
+            pose: MercuryPose.target(for: model, collar: collar),
             samples: model.samples,
             reduceMotion: reduceMotion,
             lean: model.lean,
-            maxLength: collar ? layout.spine.length : Double(MercuryMetrics.maxLength),
+            maxLength: collar.map { $0.length + 2 * MercuryMetrics.maxSway } ?? Double(MercuryMetrics.maxLength),
             maxHalfHeight: layout.spine.maxHalfHeight,
-            spine: collar ? layout.spine : nil,
+            isCollar: collar != nil,
             arrival: model.arrival
         )
     }

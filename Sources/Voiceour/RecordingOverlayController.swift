@@ -57,8 +57,6 @@ final class RecordingOverlayController {
     private var pointerGate = RecordingOverlayPointerGate()
     /// −1…1 toward the frontmost window, from the body's anchor. See ``lean(towardWindow:anchorX:displayFrame:)``.
     private var windowLean = 0.0
-    /// The pointer is in the menu-bar band beside the collar's housing.
-    private var pointerInBand = false
 
     private lazy var focusTracker = RecordingOverlayFocusTracker { [weak self] screen, cause in
         self?.consider(screen, cause: cause)
@@ -386,7 +384,6 @@ final class RecordingOverlayController {
         presentedStep = nil
         userPlaced = false
         refreshWindowContext()
-        refreshPointerContext()
     }
 
     /// Lays the panel out on `display` as the placement has it there: docked, the collar around a
@@ -522,8 +519,7 @@ final class RecordingOverlayController {
 
     // MARK: - Presented frames
 
-    /// One live frame: the glide's next position, the conductor's clock, the pointer's place in the
-    /// band, and the gate.
+    /// One live frame: the glide's next position, the conductor's clock, and the gate.
     private func didPresent(_ report: MercuryFrameReport) {
         guard let panel, panel.isVisible else { return }
         presentedStep = report.step
@@ -540,20 +536,18 @@ final class RecordingOverlayController {
                 refreshWindowContext()
             }
         }
-        let pointer = NSEvent.mouseLocation
-        refreshPointerContext(at: pointer)
-        updatePointerGate(at: pointer)
+        updatePointerGate()
     }
 
     /// Re-asks the pointer gate where the pointer is now. The panel is forced click-through while
     /// it is hidden or fading, through an outcome dwell, through a hand-off and through a glide, and
     /// it keeps the mouse wherever the pointer goes while a press on the body is held.
-    private func updatePointerGate(at location: CGPoint = NSEvent.mouseLocation) {
+    private func updatePointerGate() {
         guard let panel else { return }
         let forced =
             !panel.isVisible || model.isDismissing || outcomeDismissal != nil || !conductor.isResting
             || glide != nil
-        let pointer = RecordingOverlayPointerGate.pointInPanel(location, panelFrame: panel.frame)
+        let pointer = RecordingOverlayPointerGate.pointInPanel(NSEvent.mouseLocation, panelFrame: panel.frame)
         pointerGate.set(
             ignoresMouse: RecordingOverlayPointerGate.ignoresMouse(
                 pointerInPanel: pointer,
@@ -582,23 +576,11 @@ final class RecordingOverlayController {
         applyPoseContext()
     }
 
-    /// Whether the pointer is in the collar's band, per frame: the speaking collar gives the walls
-    /// back as the pointer reaches for a menu, and takes them again as it leaves.
-    private func refreshPointerContext(at location: CGPoint = NSEvent.mouseLocation) {
-        guard let display else { return }
-        let inBand = model.layout.kind == .collar && Self.isPointerInBand(location, display: display)
-        guard inBand != pointerInBand else { return }
-        pointerInBand = inBand
-        applyPoseContext()
-    }
-
     /// The model hears each only when it changes. A draining body leans toward the display it is
     /// leaving for rather than the window.
     private func applyPoseContext() {
         let drainSign = conductor.drainSign
-        model.update(
-            poseContext: MercuryPoseContext(pointerInBand: pointerInBand, draining: drainSign != nil)
-        )
+        model.update(isDraining: drainSign != nil)
         model.update(lean: drainSign ?? windowLean)
     }
 
@@ -610,17 +592,6 @@ final class RecordingOverlayController {
         let lean = Double((window.midX - anchorX) / (displayFrame.width / 2))
         guard lean.isFinite else { return 0 }
         return Swift.min(Swift.max(lean, -1), 1)
-    }
-
-    /// How far beside the housing the band counts as the pointer's reach for a menu, in points.
-    nonisolated static let bandReach: CGFloat = 40
-
-    /// `pointer`, in AppKit global coordinates, lies in `display`'s menu-bar band within
-    /// `bandReach` of its housing. False on a display without one.
-    nonisolated static func isPointerInBand(_ pointer: CGPoint, display: OverlayDisplay) -> Bool {
-        guard let housing = display.housing else { return false }
-        return pointer.x >= housing.minX - bandReach && pointer.x <= housing.maxX + bandReach
-            && pointer.y >= display.frame.maxY - display.bandHeight && pointer.y <= display.frame.maxY
     }
 
     // MARK: - Accessibility

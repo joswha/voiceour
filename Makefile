@@ -238,7 +238,7 @@ fixture:
 	scripts/make_fixture.sh
 
 #> UI goldens
-.PHONY: ui-snap ui-update ui-list ui-flow ui-flow-update ui-flow-list ui-all ui-mercury ui-mercury-bench
+.PHONY: ui-snap ui-update ui-list ui-flow ui-flow-update ui-flow-list ui-all ui-mercury ui-notch ui-mercury-bench
 
 # Every scene renders the shipping path on the macOS 27 host the package requires.
 ## ui-snap: scene digests and AX dumps
@@ -260,6 +260,12 @@ ui-list:
 ## ui-mercury: render the mercury body's every state to contact sheets
 ui-mercury:
 	scripts/ui_harness.sh --mode mercury
+
+# A screenshot never shows the camera housing, so the collar is judged here: the notch as a
+# display shows it, hardware included, in two sheets and a few seconds.
+## ui-notch: render only the notch collar's close-ups, hardware included
+ui-notch:
+	scripts/ui_harness.sh --mode mercury --only collar-notch,collar-emergence
 
 # Release build so the 4,096-seed distribution corpus and 64-seed raster corpus measure
 # the material rather than debug-code overhead. Writes benchmark.json beside the sheets

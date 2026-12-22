@@ -20,8 +20,8 @@ struct OverlayDisplay: Sendable, Equatable {
     /// The camera housing, hanging from `frame.maxY`; nil on a display without one.
     var housing: CGRect?
     /// How far the menu-bar band reaches down from `frame.maxY`. Menus, menu titles and
-    /// status items own this strip, so the collar keeps only a film inside it and never takes
-    /// a click there. See `OverlayDisplayGeometry.bandHeight`.
+    /// status items own this strip, so the collar stands in it only beside the housing and never
+    /// takes a click there. See `OverlayDisplayGeometry.bandHeight`.
     var bandHeight: CGFloat
     /// `NSScreen.maximumFramesPerSecond`: the ceiling the display link may ask for.
     var maximumFramesPerSecond: Int

@@ -131,23 +131,21 @@ struct RecordingOverlayLayout: Sendable, Equatable {
     ///
     /// The spine is laid on the housing's outline drawn in by `Collar.root` on both sides and
     /// below, so the body starts under the hardware and no gap can open between the two. From
-    /// there the canvas reaches the fillet and the ear beyond each wall, `ρe + E`, and `endMargin`
-    /// past each ear's end. Below it holds the haze of the deepest chin the body can draw,
-    /// `MercuryHaze.reach(ofDepth:)` of the collar's own ceiling `Collar.maxHalfHeight`, and at
-    /// least `chinMargin` under that. The status element spans the housing's width directly under
-    /// it: the strip the chin's own ceiling reaches.
+    /// there the canvas holds the haze of whatever stands furthest out, and `margin` past it: beside
+    /// each wall the veil, where it flares into the screen's top edge, and below the housing the
+    /// deepest chin the body can draw, at the collar's own ceiling `Collar.maxHalfHeight` over the
+    /// veil. The status element spans the housing's width directly under it: the strip the chin's
+    /// own ceiling reaches.
     ///
     /// Nil for a housing that cannot wear a collar. `MercurySpine.init(collar:)` accepts any
-    /// housing taller than its fillet, rounding the corner down to fit. This refuses one no
-    /// taller than `ρe + 6` pt, whose corner would round below the smallest 6 pt, and one no
-    /// wider than its two corners, which leaves the chin no bottom run. Neither is a camera
-    /// housing, and the island serves that display instead.
+    /// housing with a width and a height, rounding the corner down to fit. This refuses one no
+    /// taller than the smallest 6 pt corner, which leaves it no wall, and one no wider than its two
+    /// corners, which leaves the chin no bottom run. Neither is a camera housing, and the island
+    /// serves that display instead.
     static func collar(housingSize: CGSize, bandHeight: CGFloat) -> RecordingOverlayLayout? {
         let width = Double(housingSize.width)
         let height = Double(housingSize.height)
-        guard width.isFinite, height.isFinite, height > Collar.filletRadius + Collar.cornerRadii.lowerBound else {
-            return nil
-        }
+        guard width.isFinite, height.isFinite, height > Collar.cornerRadii.lowerBound else { return nil }
         let cornerRadius = Swift.min(
             Swift.max(Collar.cornerRatio * height, Collar.cornerRadii.lowerBound),
             Collar.cornerRadii.upperBound
@@ -155,10 +153,14 @@ struct RecordingOverlayLayout: Sendable, Equatable {
         guard width > 2 * cornerRadius else { return nil }
 
         let halfWidth = width / 2 - Collar.root
-        let chin = MercuryHaze.reach(ofDepth: Collar.maxHalfHeight) - Collar.root + Collar.chinMargin
+        let veil = MercuryHaze.veilDepth
+        let side = MercuryHaze.reach(ofDepth: MercuryHaze.veil(veil, at: 0).depth) + Collar.margin
+        let chin = MercuryHaze.reach(veil: veil, body: Collar.maxHalfHeight) - Collar.root + Collar.margin
+        // A whole number of points either side of the housing's middle, so the panel's edges fall on
+        // pixels as that middle does.
         let canvas = CGSize(
-            width: 2 * (halfWidth + Collar.filletRadius + Collar.earLength + Collar.endMargin),
-            height: Double(housingSize.height) + chin.rounded(.up)
+            width: 2 * (halfWidth + side).rounded(.up),
+            height: height + chin.rounded(.up)
         )
         // Flush with the canvas top and centred on it, in the canvas-local space the spine uses.
         let top = Double(canvas.height) / 2
@@ -169,9 +171,6 @@ struct RecordingOverlayLayout: Sendable, Equatable {
             top: top,
             // Parallel to the housing's own corner, `root` inside it.
             cornerRadius: cornerRadius - Collar.root,
-            filletRadius: Collar.filletRadius,
-            earLength: Collar.earLength,
-            bandFilm: Collar.bandFilm,
             maxHalfHeight: Collar.maxHalfHeight
         )
         return RecordingOverlayLayout(
@@ -252,15 +251,6 @@ struct RecordingOverlayLayout: Sendable, Equatable {
         /// cover glass, a little above the pixels, and a reader off to one side sees about a point
         /// past its edge. Two points cover both, and whatever lies under the hardware is unseen.
         static let root = 2.0
-        /// ρe, the concave fillet that turns each wall into the screen's top edge.
-        static let filletRadius = 4.5
-        /// E, how far the collar runs along the top edge beyond each fillet: past the widest sway,
-        /// `MercuryMetrics.maxSway`, so the end of a swayed frame still lies on the spine.
-        static let earLength = 16.0
-        /// The outward thickness the taper leaves the body where it meets the screen's top edge:
-        /// along the fillets and the ears, and at the top of each wall. Thinner than the fillet's
-        /// plateau, so each fillet's offsets stay unique (see `MercurySpine`).
-        static let bandFilm = 3.5
         /// H_c, the deepest half-height the body may draw below the housing and beside it. Only
         /// the body's outer half shows, the inner half lying under the hardware, so at the island's
         /// 17 pt the speaking chin was a sliver under a 32 pt notch. At 24 pt every collar pose is
@@ -272,10 +262,8 @@ struct RecordingOverlayLayout: Sendable, Equatable {
         /// then covers the difference, so the liquid leaves it in a softer curve than the metal.
         static let cornerRatio = 0.44
         static let cornerRadii: ClosedRange<Double> = 6...16
-        /// Canvas past each ear's end.
-        static let endMargin = 4.0
-        /// Canvas kept below the deepest chin's haze.
-        static let chinMargin = 1.0
+        /// Canvas kept past the farthest haze, beside the housing and below it.
+        static let margin = 1.0
         /// The status element's depth: the chin's ceiling and 3 pt more, whatever the haze adds.
         static let statusHeight: CGFloat = 27
     }

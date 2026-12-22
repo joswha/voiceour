@@ -25,14 +25,13 @@ final class RecordingOverlayModel: ObservableObject {
     /// changes only when the placement does.
     @Published private(set) var isFree = false
 
-    /// What the controller knows about the pointer and a hand-off between displays that changes
-    /// how far the collar reaches, or whether the body is asked for anything at all. Read from
-    /// the screen and the hand-off rather than from the session, so `reset()`
-    /// leaves it to the controller.
-    @Published private(set) var poseContext = MercuryPoseContext()
+    /// The body is being handed to another display, and the panel moves only once it is empty. The
+    /// ladder asks for nothing, so the body swallows itself into the edge it is leaving. A property
+    /// of the hand-off rather than of the session, so `reset()` leaves it to the controller.
+    @Published private(set) var isDraining = false
 
     /// Toward the window the text will land in, −1…1, or, while a hand-off drains the body, toward
-    /// the display it is leaving for. The controller's to keep, like the pose context.
+    /// the display it is leaving for. The controller's to keep, like `isDraining`.
     @Published private(set) var lean: Double = 0
 
     /// The kick the body takes as it emerges on the display it was handed to. A session's tokens
@@ -113,10 +112,9 @@ final class RecordingOverlayModel: ObservableObject {
         self.isFree = isFree
     }
 
-    /// An unchanged context is not republished: the controller reads the pointer every frame.
-    func update(poseContext: MercuryPoseContext) {
-        guard poseContext != self.poseContext else { return }
-        self.poseContext = poseContext
+    func update(isDraining: Bool) {
+        guard isDraining != self.isDraining else { return }
+        self.isDraining = isDraining
     }
 
     func update(lean: Double) {

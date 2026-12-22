@@ -1,16 +1,5 @@
 import CoreGraphics
 
-/// What the controller knows about the pointer and a hand-off between displays that changes how far
-/// the collar reaches. The island's ladder reads only `draining`.
-struct MercuryPoseContext: Equatable, Sendable {
-    /// The pointer is in the menu-bar band beside the housing. The live body gives the walls back,
-    /// so nothing lies in the band the user is reaching into for a menu or a status item.
-    var pointerInBand = false
-    /// The body is being handed to another display, and the panel moves only once it is empty. Both
-    /// ladders ask for nothing, so the body swallows itself into the edge it is leaving.
-    var draining = false
-}
-
 /// Where the body is asked to be, as a function of the session alone.
 ///
 /// The pose is the *only* channel between session state and shape: there is no glyph,
@@ -52,10 +41,9 @@ struct MercuryPose: Equatable {
     /// Warming is a small calm bead rather than a flat capsule, because the state it
     /// reports — capture requested, no audio yet — held for 1422 ms on a cold AirPods
     /// Max link, and a body that looks like a listening body during it is how a user
-    /// speaks into the hole. Listening is a lip: long, thin and alive to the voice.
-    /// Speaking is the longest live body, deeper than the lip, and on the collar it climbs
-    /// the housing's walls. Processing is a held gathered pose: short and tall, with the
-    /// voice disconnected, which reads as gathered rather than open.
+    /// speaks into the hole. Listening is a lip: long, thin and alive to the voice. Speaking is the
+    /// longest live body, deeper than the lip. Processing is a held gathered pose: short and tall,
+    /// with the voice disconnected, which reads as gathered rather than open.
     ///
     /// The island's depths are measured against the chrome benchmark under live speech. The
     /// speaking body is 9.5 pt deep: raster cost follows the body's area, not its crests, and at
@@ -75,14 +63,13 @@ struct MercuryPose: Equatable {
     /// the speaking chin 17.5. Each rung keeps its containment budget `ln(ceiling / H0)` exactly, so
     /// its crests stand the same share of its depth.
     ///
-    /// The collar takes its lengths from the outline's bottom run `B` and, per side, its
-    /// corner `C`, wall `W` and fillet `F`:
+    /// The collar takes its lengths from the outline's bottom run `B` and, per side, its corner `C`
+    /// and wall `W`. Under every rung the veil stands around the whole housing
+    /// (`MercuryHaze.veil(halfHeight:)`), so a rung says only where the liquid is:
     ///
-    /// - Listening and speaking frame the notch: they take the bottom, both corners, both walls
-    ///   and both fillets, `B + 2 C + 2 W + 2 F`, so the body starts from nothing where each wall
-    ///   meets the screen's top edge and gathers under the housing (`MercuryHaze.melt(at:length:)`).
-    ///   With the pointer in the menu-bar band either gives the walls back, `B + 2 C`. On the
-    ///   185x32 notch these are 237 and 196 of the spine's 269 pt.
+    /// - Listening and speaking frame the notch: they take the whole outline, `B + 2 C + 2 W`, 232 pt
+    ///   on the 185x32 notch, so the liquid starts from nothing where each wall meets the screen's
+    ///   top edge and gathers under the housing (`MercuryHaze.melt(at:length:)`).
     /// - Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing, so
     ///   a collar's is asked for about 1.7 times as long as the island's to stand as wide. The
     ///   shortest outcome, the gather, is a tenth deeper, and the collapse, whose two drips the
@@ -96,37 +83,29 @@ struct MercuryPose: Equatable {
     /// body swallows itself into the notch or the top edge, so a panel that moves or vanishes never
     /// carries a whole body with it.
     @MainActor
-    static func target(
-        for model: RecordingOverlayModel,
-        collar: MercurySpine? = nil,
-        context: MercuryPoseContext = .init()
-    ) -> MercuryPose {
-        let pose = ladderPose(for: model, regions: collar?.regions, context: context)
+    static func target(for model: RecordingOverlayModel, collar: MercurySpine? = nil) -> MercuryPose {
+        let pose = ladderPose(for: model, collar: collar)
         guard let collar else { return pose }
         var deepened = pose
         deepened.halfHeight *= CGFloat(collar.maxHalfHeight) / MercuryMetrics.maxHalfHeight
         return deepened
     }
 
-    /// The ladder's rung at the island's 17 pt ceiling: lengths along `regions` on the collar.
+    /// The ladder's rung at the island's 17 pt ceiling: lengths along `collar` where there is one.
     @MainActor
-    private static func ladderPose(
-        for model: RecordingOverlayModel,
-        regions: MercurySpine.Regions?,
-        context: MercuryPoseContext
-    ) -> MercuryPose {
-        if context.draining || model.isDismissing {
+    private static func ladderPose(for model: RecordingOverlayModel, collar: MercurySpine?) -> MercuryPose {
+        if model.isDraining || model.isDismissing {
             return .idle
         }
         if let gesture = model.outcome?.gesture {
             switch gesture {
             case .gathered:
-                return regions == nil
+                return collar == nil
                     ? MercuryPose(length: 70, halfHeight: 11.0, lateralOffset: 0, driveScale: 0, gesture: gesture)
                     : MercuryPose(length: 108, halfHeight: 12.0, lateralOffset: 0, driveScale: 0, gesture: gesture)
             case .lurch:
                 return MercuryPose(
-                    length: regions == nil ? 78 : 132,
+                    length: collar == nil ? 78 : 132,
                     halfHeight: 11.0,
                     lateralOffset: 8,
                     skew: 0.4,
@@ -135,8 +114,8 @@ struct MercuryPose: Equatable {
                 )
             case .collapse:
                 return MercuryPose(
-                    length: regions.map { CGFloat(1.2 * $0.bottom) } ?? 92,
-                    halfHeight: regions == nil ? 6.6 : 9.6,
+                    length: collar.map { CGFloat(1.2 * $0.regions.bottom) } ?? 92,
+                    halfHeight: collar == nil ? 6.6 : 9.6,
                     lateralOffset: 0,
                     neck: 0.7,
                     driveScale: 0,
@@ -148,7 +127,7 @@ struct MercuryPose: Equatable {
             // A compact nucleating bead, not the long live-microphone lens. The warm-up
             // window can last 1.4 seconds on Bluetooth and must differ in kind at a glance.
             return MercuryPose(
-                length: regions == nil ? 58 : 96,
+                length: collar == nil ? 58 : 96,
                 halfHeight: 8.5,
                 lateralOffset: 0,
                 driveScale: 0,
@@ -163,9 +142,9 @@ struct MercuryPose: Equatable {
             // 0.32, and the body necks and swells the way a driven liquid ridge does; the
             // island's 9.5, which its raster cost sets, leaves 0.58.
             let speaking =
-                regions.map {
+                collar.map {
                     MercuryPose(
-                        length: frameLength(along: $0, context: context),
+                        length: CGFloat($0.length),
                         halfHeight: 12.4,
                         lateralOffset: 0,
                         driveScale: 1,
@@ -173,9 +152,9 @@ struct MercuryPose: Equatable {
                     )
                 } ?? MercuryPose(length: 160, halfHeight: 9.5, lateralOffset: 0, driveScale: 1, gesture: nil)
             let listening =
-                regions.map {
+                collar.map {
                     MercuryPose(
-                        length: frameLength(along: $0, context: context),
+                        length: CGFloat($0.length),
                         halfHeight: 9.6,
                         lateralOffset: 0,
                         driveScale: 1,
@@ -186,7 +165,7 @@ struct MercuryPose: Equatable {
         }
         if model.isProcessing {
             return MercuryPose(
-                length: regions == nil ? 84 : 144,
+                length: collar == nil ? 84 : 144,
                 halfHeight: 12.5,
                 lateralOffset: 0,
                 driveScale: 0,
@@ -194,13 +173,5 @@ struct MercuryPose: Equatable {
             )
         }
         return .idle
-    }
-
-    /// The live collar's length: the frame around the notch, or the chin and both corners alone
-    /// while the pointer is in the menu-bar band.
-    private static func frameLength(along regions: MercurySpine.Regions, context: MercuryPoseContext) -> CGFloat {
-        let chin = regions.bottom + 2 * regions.corner
-        guard !context.pointerInBand else { return CGFloat(chin) }
-        return CGFloat(chin + 2 * regions.wall + 2 * regions.fillet)
     }
 }

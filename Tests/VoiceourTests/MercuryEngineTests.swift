@@ -709,7 +709,7 @@ struct MercuryEngineTests {
 
     /// A collar frame covers exactly its canvas at the raster scale, and not one of its
     /// pixels inside the outline it is laid on is set. The body runs along nine tenths of the
-    /// spine, so the walls and the fillets carry mercury right beside that edge; the outline is
+    /// spine over the veil, so the collar stands right beside that edge everywhere; the outline is
     /// rebuilt from its measures here rather than read through the chart the rasterizer
     /// consults.
     @Test(arguments: [OverlayDisplay.fixtureNotch, .fixtureWideNotch])
@@ -1031,41 +1031,35 @@ struct RecordingOverlayLayoutTests {
     }
 
     /// The outline is the housing's drawn in 2 pt on both sides and below, its corner with it. The
-    /// canvas reaches the 4.5 pt fillet, the 16 pt ear and 4 pt more beyond each wall, and below
-    /// the housing it holds the haze of the 24 pt ceiling. The status element is the chin's strip
-    /// directly under the housing.
+    /// canvas holds the haze of the veil where it flares into the bezel, beside each wall, and of
+    /// the 24 pt ceiling over the veil below the housing, a point past each and to the whole point.
+    /// The status element is the chin's strip directly under the housing.
     @Test func notchedDisplaysWearACollarHungFromTheTopEdge() throws {
         let expectations: [(display: OverlayDisplay, canvas: CGSize, status: CGRect, outline: MercurySpine.Outline)] = [
             (
                 .fixtureNotch,
-                CGSize(width: 230, height: 66),
-                CGRect(x: 22.5, y: 32, width: 185, height: 27),
+                CGSize(width: 232, height: 68),
+                CGRect(x: 23.5, y: 32, width: 185, height: 27),
                 MercurySpine.Outline(
                     minX: -90.5,
                     maxX: 90.5,
-                    bottom: 3,
-                    top: 33,
+                    bottom: 4,
+                    top: 34,
                     cornerRadius: 0.44 * 32 - 2,
-                    filletRadius: 4.5,
-                    earLength: 16,
-                    bandFilm: 3.5,
                     maxHalfHeight: 24
                 )
             ),
             (
                 .fixtureWideNotch,
-                CGSize(width: 265, height: 72),
-                CGRect(x: 22.5, y: 38, width: 220, height: 27),
+                CGSize(width: 268, height: 74),
+                CGRect(x: 24, y: 38, width: 220, height: 27),
                 // 0.44 × 38 = 16.72 rounds to the largest corner, 16 pt.
                 MercurySpine.Outline(
                     minX: -108,
                     maxX: 108,
-                    bottom: 0,
-                    top: 36,
+                    bottom: 1,
+                    top: 37,
                     cornerRadius: 14,
-                    filletRadius: 4.5,
-                    earLength: 16,
-                    bandFilm: 3.5,
                     maxHalfHeight: 24
                 )
             ),
@@ -1093,13 +1087,12 @@ struct RecordingOverlayLayoutTests {
         mirrored.isMirrored = true
         #expect(RecordingOverlayLayout.forDisplay(mirrored) == .island)
         var shallow = OverlayDisplay.fixtureNotch
-        shallow.housing = CGRect(x: 771.5, y: 1_107, width: 185, height: 10)
+        shallow.housing = CGRect(x: 771.5, y: 1_111, width: 185, height: 6)
         #expect(RecordingOverlayLayout.forDisplay(shallow) == .island)
     }
 
-    /// The spine lays any housing taller than its fillet. The layout refuses one that would
-    /// round its corner below 6 pt, `4.5 + 6` pt deep or less, and one no wider than its two
-    /// corners, which leaves the chin no bottom run.
+    /// The layout refuses a housing no taller than its smallest corner, 6 pt, which leaves the
+    /// collar no wall, and one no wider than its two corners, which leaves the chin no bottom run.
     @Test func housingsTooShallowOrTooNarrowAreNotCollars() {
         func collar(width: CGFloat, height: CGFloat) -> RecordingOverlayLayout? {
             RecordingOverlayLayout.collar(
@@ -1107,8 +1100,8 @@ struct RecordingOverlayLayoutTests {
                 bandHeight: height + 1
             )
         }
-        #expect(collar(width: 185, height: 10.5) == nil)
-        #expect(collar(width: 185, height: 11)?.kind == .collar)
+        #expect(collar(width: 185, height: 6) == nil)
+        #expect(collar(width: 185, height: 6.5)?.kind == .collar)
         let corners = CGFloat(2 * 0.44 * 32)
         #expect(collar(width: corners, height: 32) == nil)
         #expect(collar(width: corners + 0.5, height: 32)?.kind == .collar)
@@ -1117,8 +1110,9 @@ struct RecordingOverlayLayoutTests {
         #expect(collar(width: 185, height: .infinity) == nil)
     }
 
-    /// The collar's film in the menu-bar band is drawn but never claimed. Below the band the
-    /// region is exactly the field with its drag slop, converted through the canvas.
+    /// The collar stands in the menu-bar band on both sides of the housing, drawn there but never
+    /// claimed. Below the band the region is exactly the field with its drag slop, converted
+    /// through the canvas.
     @Test func theCollarHitRegionRejectsTheMenuBarBandAndAcceptsTheChin() {
         let layout = RecordingOverlayLayout.forDisplay(.fixtureNotch)
         let drive = Drives.collar(spine: layout.spine)
@@ -1179,15 +1173,15 @@ private enum Drives {
         )
     }
 
-    /// The speaking drive on a body nine tenths of the spine long, which the collar's whole
-    /// spine lets it grow to: it covers the bottom and both corners, climbs the walls, turns
-    /// the fillets and melts away along both ears.
+    /// The speaking drive on a body nine tenths of the spine long, on the collar's own track and
+    /// ceiling: it covers the bottom and both corners, climbs the walls and melts into the veil
+    /// short of the screen's top edge.
     static func collar(spine: MercurySpine) -> MercurySimulation.Drive {
         var drive = speaking()
         drive.pose.length = CGFloat(0.9 * spine.length)
-        drive.maxLength = spine.length
+        drive.maxLength = spine.length + 2 * MercuryMetrics.maxSway
         drive.maxHalfHeight = spine.maxHalfHeight
-        drive.spine = spine
+        drive.isCollar = true
         return drive
     }
 

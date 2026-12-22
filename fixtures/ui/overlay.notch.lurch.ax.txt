@@ -1,2 +1,2 @@
-AXGroup subrole=AXHostingView [0,0 230x66]
-  AXStaticText "Dictation status" value="Delivery failed. Clipboard copy was not confirmed." id=overlay.status [23,32 185x27]
+AXGroup subrole=AXHostingView [0,0 232x68]
+  AXStaticText "Dictation status" value="Delivery failed. Clipboard copy was not confirmed." id=overlay.status [24,32 185x27]

@@ -16,7 +16,7 @@ enum MercuryMetrics {
     /// 180 pt envelope: the 6 pt each side is the margin the island's own rounded ends used
     /// to occupy. A round end reaches past its track by its own half-thickness, which is why
     /// the island's canvas runs 8 pt past the envelope (see `RecordingOverlayLayout.island`).
-    /// A collar's track is its whole spine.
+    /// A collar's track is its whole spine and the widest sway past each end.
     static let maxLength: CGFloat = 168
     /// Half the island's height: the island's ceiling. `MercurySimulation` proves the drawn body
     /// stays inside its layout's ceiling through an exact containment gauge rather than a per-frame
@@ -156,13 +156,12 @@ enum MercuryMetrics {
     /// black-card bands.
     static let roomBounceFraction: Double = 0.30
     /// Maximum luminance-free source tint. Six and a half percent is visible in reflections and
-    /// keeps every body below the benchmark's 12% local-saturation and 6% whole-body-cast bounds.
-    /// At seven percent the collar corpus's seed-20 room cast both of its collars past 6%,
-    /// whatever the collar's pose: its listening collar 0.0627–0.0649 over lip lengths of
-    /// `B + 1.2C`…`B + 2C` and depths of 7–9 pt, its speaking collar 0.0602–0.0604. At six and a
-    /// half the worst collar cast is 0.0590 and the worst of the 4,096-room island screen 0.0406.
-    /// The tint carries no luminance, so the screen's median, highlight, ground and crushed
-    /// verdicts are the same at either strength.
+    /// keeps every island body below the benchmark's 12% local-saturation and 6% whole-body-cast
+    /// bounds; the worst cast of its 4,096-room screen is 0.0406. At seven percent a room of the
+    /// collar's corpus cast both of its bodies past 6% while they were polished, whatever their pose.
+    /// Haze averages one broad patch of the room over the whole body, so the collar's own bound is
+    /// 7%, and its worst cast is 0.0599. The tint carries no luminance, so the screen's median,
+    /// highlight, ground and crushed verdicts are the same at either strength.
     static let roomChromaStrength: Double = 0.065
 
     // MARK: Spectral Weather

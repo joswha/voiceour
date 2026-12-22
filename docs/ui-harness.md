@@ -15,6 +15,7 @@ This file is the harness's operational reference and contract: commands, artifac
 | `make ui-list`, `make ui-flow-list` | Print the scene or flow catalog as JSON. |
 | `make ui-all` | All scenes and semantic flows. |
 | `make ui-mercury` | Render isolated shipping/prototype material contact sheets for the island and the collar, including the garage's looks, metals, coats, room lighting, and body kit. Not a gate. |
+| `make ui-notch` | Render only the collar's close-up and emergence sheets, with the camera housing no screenshot shows drawn over them, and print how far the collar stands past it in each state. Takes seconds. Not a gate. |
 | `make ui-mercury-bench` | Gate 4,096 seeds of each room, 64 production rasters, 64 collar sessions, 30 seconds of motion, every look over 64 rooms on the island and on the collar, 48 option corners over 64 rooms each, and 1,200 island and collar raster plus island engine-and-layer frames at represented 120 Hz, the island's for the stock look and for Street Racer. |
 
 Scene PNG digests and AX dumps are host-sensitive: the committed goldens come from the maintainer's Apple Silicon Mac, so hosted CI runs `make ui-snap` only as an advisory job, while flow journals are host-independent and required. Bless scene goldens from a local render, never from CI output.
@@ -24,7 +25,7 @@ Scene PNG digests and AX dumps are host-sensitive: the committed goldens come fr
 | flag | meaning |
 | --- | --- |
 | `--mode MODE` | `list`, `check`, `update`, `flow-list`, `flow-check`, `flow-update`, `mercury`, or `mercury-benchmark`; default `check`. |
-| `--only a,b`, `--except a,b` | Include, then exclude, ids containing or tagged `a` or `b`. |
+| `--only a,b`, `--except a,b` | Include, then exclude, ids containing or tagged `a` or `b`. With `--mode mercury`, the ids are the sheets' names. |
 | `--out DIR`, `--golden DIR` | Artifact and golden directories; default `.build/ui-harness` and `fixtures/ui`. |
 | `--repo-root DIR` | Root for both defaults, or set `VOICEOUR_REPO_ROOT`. |
 | `--scale 1\|2` | Raster scale; default 1. |
@@ -65,6 +66,8 @@ An unfiltered run includes the full catalog. Exit status is 0 when clean or upda
     collar-states.png             # every shipping state on the 185×32 collar, four grounds
     collar-motion.png             # consecutive shipping speaking collar frames
     collar-looks.png              # every look on the 185×32 collar
+    collar-notch.png              # the notch as a display shows it, magnified: live states, haze and edge
+    collar-emergence.png          # a listening collar growing out of the notch, 33 ms to 1 s
     benchmark.json                # hard-gate room/raster/collar/look/motion/120 Hz report
 
 fixtures/ui/
@@ -75,7 +78,7 @@ fixtures/ui/
 
 The full PNG is for inspection; the committed raster golden is its SHA-256 digest, keeping binary churn out of history.
 
-The collar sheets lay the body on the collar around `.fixtureNotch`'s 185×32 pt camera housing, with the island sheets' seed and room, so each collar row differs from its island row by the layout alone. They composite in black what a real display has there, the bezel above the screen's top edge and the housing as a photograph measured it, 0.75 pt narrower on each side than macOS reports and with 9 pt corners, so a body rooted too far out would show its gap; the body itself draws nothing inside the outline it is laid on.
+The collar sheets lay the body on the collar around `.fixtureNotch`'s 185×32 pt camera housing, with the island sheets' seed and room, so each collar row differs from its island row by the layout alone. A screenshot never shows the housing, because the panel draws every pixel under it, so the sheets lay it over the body in black, as the hardware lies over the display, with the bezel above the screen's top edge. It is the housing a photograph of a 16-inch MacBook Pro measured: 183.5×31.4 pt, 0.75 pt narrower on each side than macOS reports, with 9 pt bottom corners and a 5.5 pt flare into the bezel. A strip of ground beside it is a gap a real display would show, and a straight edge in sight is the hardware's own. Each column is a desk rather than a plain ground: a light and a dark menu bar with titles as close to the notch as macOS lays them, over a dark and a light window, a clear menu bar, and a full-screen app. A run that writes `collar-notch.png` also prints how far each live state stands past the hardware, beside it and below it: solid black, half transparent, and the last of the haze.
 
 Read the generated `.ax.diff` or `.flow.diff` before any update; update mode writes only changed payloads. A scene with an error-severity lint finding cannot be blessed, and neither can a failing flow.
 
@@ -127,7 +130,7 @@ Home's first-run card needs no seam of its own. Whether it is owed is computed f
 
 `menu.sidecar-error` drives the actual coordinator through a wrapped sidecar model failure before capturing the menu. It locks the specific cause and recovery controls, rather than assigning an error state directly.
 
-`overlay.notch.recording`, `.listening`, `.warmup`, `.processing`, `.copied`, `.lurch`, `.error`, `.reduced-motion` and `.reduced-transparency` render the collar around `.fixtureNotch`'s 185×32 pt camera housing on its 33 pt menu-bar band, and `overlay.notch.wide` the speaking collar around `.fixtureWideNotch`'s 220×38 pt housing on its 39 pt band. `.reduced-transparency` is the speaking collar ending in an edge instead of haze. Each is the canvas alone, as the island scenes are: 230×66 and 265×72 pt, the collar's whole panel. The showroom's own per-pose models, `IslandShowroomPose.model()`, supply the island and collar scenes' states, except `.lurch` and `.error`, which build their own outcomes, and the model carries the layout `UIFixtures.collarLayout(on:)` resolves through `RecordingOverlayLayout.forDisplay(_:)`, the resolution the panel makes; it traps on a display that would fall back to the island.
+`overlay.notch.recording`, `.listening`, `.warmup`, `.processing`, `.copied`, `.lurch`, `.error`, `.reduced-motion` and `.reduced-transparency` render the collar around `.fixtureNotch`'s 185×32 pt camera housing on its 33 pt menu-bar band, and `overlay.notch.wide` the speaking collar around `.fixtureWideNotch`'s 220×38 pt housing on its 39 pt band. `.reduced-transparency` is the speaking collar ending in an edge instead of haze. Each is the canvas alone, as the island scenes are: 232×68 and 268×74 pt, the collar's whole panel. The showroom's own per-pose models, `IslandShowroomPose.model()`, supply the island and collar scenes' states, except `.lurch` and `.error`, which build their own outcomes, and the model carries the layout `UIFixtures.collarLayout(on:)` resolves through `RecordingOverlayLayout.forDisplay(_:)`, the resolution the panel makes; it traps on a display that would fall back to the island.
 
 `UIFixtures.pinProcessSeams()` pins `RenderOverrides.overlayDisplay` to `.fixtureNotchless`, beside the mercury pins, so anything that resolves the overlay's display reads the island's notchless display instead of the rendering Mac's screen. The collar scenes set their layout on the model rather than through that seam.
 

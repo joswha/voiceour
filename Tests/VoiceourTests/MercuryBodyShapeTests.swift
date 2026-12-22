@@ -58,8 +58,8 @@ struct MercuryBodyShapeTests {
     ///
     /// The same holds when Reduce Motion is turned on partway through the gel's own transition, at any
     /// point of its swing: it takes over only the motion that heads for the pose. Taken over whole at
-    /// each substep from 0 to 120, the gel's rates carried the body past its pose in 3,906 of 6,776
-    /// island runs and 6,835 of 10,890 collar runs.
+    /// each substep from 0 to 120, the gel's rates carried an island body past its pose in 3,906 of
+    /// 6,776 runs.
     @MainActor
     @Test func reduceMotionTakesEveryRungStraightToItsPose() {
         let collar = RecordingOverlayLayout.forDisplay(.fixtureNotch)
@@ -238,8 +238,9 @@ struct MercuryBodyShapeTests {
 
     /// Every body on the island rides the same 168 pt track, and no sway slides one off it: a speaking
     /// body, 160 pt of it, leaning either way stops with its end on the track's, 84 pt from the middle,
-    /// through the gel's overshoot and through an emergence. On the collar the spine is the track, and
-    /// it is long enough that every speaking body keeps the whole ±12 pt wall.
+    /// through the gel's overshoot and through an emergence. The collar's track runs the widest sway
+    /// past its spine at both ends, so the frame, which takes the whole spine, keeps the whole ±12 pt
+    /// wall.
     @MainActor
     @Test func theSwayStopsAtTheTrackEnds() {
         let trackEnd = Self.island.maxLength / 2
@@ -264,21 +265,18 @@ struct MercuryBodyShapeTests {
 
         let collar = RecordingOverlayLayout.forDisplay(.fixtureNotch)
         let limits = Self.limits(along: collar.spine)
-        let speaking = Self.live(levels: [0.5, 0.5])
-        for context in [MercuryPoseContext(), MercuryPoseContext(pointerInBand: true)] {
-            let pose = MercuryPose.target(for: speaking, collar: collar.spine, context: context)
-            let still = Self.target(length: Double(pose.length), halfHeight: Double(pose.halfHeight))
-            for sway in [-MercuryMetrics.maxSway, MercuryMetrics.maxSway] {
-                var swayed = still
-                swayed.sway = sway
-                var shape = Shape()
-                shape.reset(to: still, limits: limits)
-                for _ in 0..<1_200 {
-                    shape.step(toward: swayed, limits: limits, forcing: .none, reduceMotion: false)
-                }
-
-                #expect(abs(shape.sway - sway) < 1e-6, "\(pose.length) pt")
+        let pose = MercuryPose.target(for: Self.live(levels: [0.5, 0.5]), collar: collar.spine)
+        let still = Self.target(length: Double(pose.length), halfHeight: Double(pose.halfHeight))
+        for sway in [-MercuryMetrics.maxSway, MercuryMetrics.maxSway] {
+            var swayed = still
+            swayed.sway = sway
+            var shape = Shape()
+            shape.reset(to: still, limits: limits)
+            for _ in 0..<1_200 {
+                shape.step(toward: swayed, limits: limits, forcing: .none, reduceMotion: false)
             }
+
+            #expect(abs(shape.sway - sway) < 1e-6)
         }
     }
 
@@ -604,11 +602,11 @@ struct MercuryBodyShapeTests {
         return copy
     }
 
-    /// A body on `spine` may grow as long as the spine and as deep as its ceiling, as the ribbon's
-    /// drive lets it, and drains into the reservoir that ceiling sizes.
+    /// A body on `spine` rides its whole length and the widest sway past each end, as deep as its
+    /// ceiling, as the ribbon's drive lets it, and drains into the reservoir that ceiling sizes.
     private static func limits(along spine: MercurySpine) -> Shape.Limits {
         Shape.Limits(
-            maxLength: spine.length,
+            maxLength: spine.length + 2 * MercuryMetrics.maxSway,
             maxHalfHeight: spine.maxHalfHeight,
             maxSway: MercuryMetrics.maxSway,
             reservoir: spine.maxHalfHeight
@@ -616,24 +614,18 @@ struct MercuryBodyShapeTests {
     }
 
     /// Every rung of the pose ladder as the simulation hands it to the body shape: idle, warming,
-    /// listening, speaking, processing and the three outcome gestures. On the `collar` spine,
-    /// speaking also comes with the pointer in the menu-bar band.
+    /// listening, speaking, processing and the three outcome gestures.
     @MainActor
     private static func ladder(collar: MercurySpine?) -> [Shape.Target] {
         let processing = RecordingOverlayModel()
         processing.update(.transcribing)
-        let speaking = live(levels: [0.5, 0.5])
-        var poses = [
-            RecordingOverlayModel(), live(levels: [], capturing: false), live(levels: []), speaking, processing,
-            outcome(.copiedOnly(reason: "target_terminal")), outcome(.insertFailed(reason: "no focused element")),
-            outcome(.error(.inferenceFailed)),
-        ].map { MercuryPose.target(for: $0, collar: collar) }
-        if let collar {
-            let retracted = MercuryPoseContext(pointerInBand: true)
-            poses.append(MercuryPose.target(for: speaking, collar: collar, context: retracted))
-        }
-        return poses.map { pose in
-            Shape.Target(
+        return [
+            RecordingOverlayModel(), live(levels: [], capturing: false), live(levels: []), live(levels: [0.5, 0.5]),
+            processing, outcome(.copiedOnly(reason: "target_terminal")),
+            outcome(.insertFailed(reason: "no focused element")), outcome(.error(.inferenceFailed)),
+        ].map { model in
+            let pose = MercuryPose.target(for: model, collar: collar)
+            return Shape.Target(
                 length: Double(pose.length),
                 halfHeight: Double(pose.halfHeight),
                 sway: Double(pose.lateralOffset),

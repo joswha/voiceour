@@ -28,8 +28,8 @@ final class MercuryHitRegion {
     /// `RecordingOverlayLayout.canvasRect` is written in.
     ///
     /// A point in the menu-bar band is never the body's, whatever the field says there. Menus,
-    /// menu titles and status items own that strip, and the collar keeps only a film in it
-    /// beside the housing, which is drawn but never claimed. The island's band is empty.
+    /// menu titles and status items own that strip. The collar stands in it beside the housing,
+    /// drawn there but never claimed. The island's band is empty.
     func contains(_ point: CGPoint, slop: CGFloat) -> Bool {
         guard let drawn, point.y >= drawn.layout.bandHeight else { return false }
         let canvas = drawn.layout.canvasRect

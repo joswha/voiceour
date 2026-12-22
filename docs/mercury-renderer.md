@@ -6,7 +6,7 @@ It is a technical appendix, not a second product specification. [README.md](../R
 
 The implementation is physically motivated rather than a general fluid solver. It uses exact solutions where they buy determinism or stability, measured calibration where the visual target is product-specific, and bounded approximations where dense oracle tests prove that the displayed result cannot move by more than one 8-bit code value.
 
-The island is also not Apple's system Liquid Glass. It is a private, CPU-rasterized liquid-metal organism rendered into one `CGImage`. It samples no desktop pixels, adds no screen-capture permission, and uses no authored highlight, rim, glyph, or moving light. The notch collar alone has an authored cross-section, the ink and haze that join it to the hardware ([The collar's haze](#the-collars-haze)); the island has no authored gradient at all.
+The island is also not Apple's system Liquid Glass. It is a private, CPU-rasterized liquid-metal organism rendered into one `CGImage`. It samples no desktop pixels, adds no screen-capture permission, and uses no authored highlight, rim, glyph, or moving light. The notch collar alone has an authored cross-section, the veil, ink, and haze that join it to the hardware ([The collar's haze](#the-collars-haze)); the island has no authored gradient at all.
 
 ## Renderer contract
 
@@ -17,7 +17,7 @@ The renderer holds these properties; the tests and hard gates under [Measured ga
 - The body moves; its generated room does not. Static geometry must produce byte-identical reflections indefinitely.
 - The body is a viscoelastic gel: struck, it rings; held, it creeps; squash and stretch trade length for thickness at constant volume.
 - The island's visible material is a polished conductor: structured dark and bright bands, room colour, and grazing reflectance—not a white pill. The stock look is liquid mercury. A look may choose another metal, a coat, a finish, the room and its light; every colour it shows is the metal's own complex-index reflectance, a coat's interference or absorption, or light in the room. Nothing is painted, rimmed, or highlighted.
-- The collar shows the same metal in the same room through haze: the housing's own black runs into the liquid, and its edge dissolves over points rather than pixels, half transparent exactly on the silhouette the hit test reads. It is never rimmed or highlighted either ([The collar's haze](#the-collars-haze)).
+- The collar shows the same metal in the same room through haze: while there is a body, the notch's own black stands past the housing on every side as a veil, runs into the liquid that gathers under it, and dissolves over points rather than pixels, half transparent exactly on the silhouette the hit test reads. It is never rimmed or highlighted either ([The collar's haze](#the-collars-haze)).
 - The stock look's pixels, geometry, responses, and timing paths are pinned bit for bit on the island and the collar, and no look adds per-pixel work ([Island garage](#island-garage-customization)).
 - A session latches its look with its seed when the island appears from hidden; a Settings change never reaches a body on screen.
 - Physics advances in exact `1/120 s` steps. Presentation follows the display containing the panel, capped at 120 fps.
@@ -32,33 +32,33 @@ The renderer holds these properties; the tests and hard gates under [Measured ga
 Coordinates are canvas-local points at 72 pt/in, with origin at the canvas centre and `+y` upward. `RecordingOverlayLayout` supplies the canvas, and the raster covers it at 2× (`MercuryMetrics.rasterScale`), which the Settings showroom's magnified stage raises ([Sessions, engine and showroom](#sessions-engine-and-showroom)) and a collar that ends in haze halves ([One pixel per point](#one-pixel-per-point)). The island's canvas is 196×34 pt, inset 32 pt from the left and 16 pt from the top of its 260×80 pt panel: 392×68 device pixels. It runs 8 pt past each end of the 180×34 pt envelope that placement and the `Dictation status` element measure, so the panel and the status frame stay where they are while a round end swayed to the end of its track is never cut ([Exact containment](#exact-containment-on-the-drawn-envelope)). The collar's canvas is the whole panel, hung flush from the screen's top edge and centred on the camera housing. Around a $w_h\times h_h$ housing it measures
 
 $$
- \bigl(w_h-2\delta_r+2(\rho_e+E)+8\bigr)\times\bigl(h_h+\lceil R(H_c)-\delta_r+1\rceil\bigr),
+ 2\left\lceil\tfrac12w_h-\delta_r+R(1.6\,v)+1\right\rceil\times\left(h_h+\left\lceil R\Bigl(\sqrt{v^2+H_c^2}\Bigr)-\delta_r+1\right\rceil\right),
 $$
 
-with the root $\delta_r=2$ pt the body starts under the hardware ([Rooted under the hardware](#rooted-under-the-hardware)), fillet radius $\rho_e=4.5$ pt, ear length $E=16$ pt, the collar's ceiling $H_c=24$ pt, and the haze's reach there, $R(H_c)=34.4$ pt ([Ink and haze](#ink-and-haze)): 230×66 pt around the 185×32 pt housing and 265×72 pt around the 220×38 pt one. The width reaches each fillet and ear plus 4 pt; the height holds the haze of the deepest chin and at least 1 pt more. The collar's ceiling is deeper than the island's $H_{max}=17$ pt because only the body's outer half shows beside and below the housing, the inner half lying under the hardware: under a 17 pt ceiling the speaking chin was a sliver under a 32 pt notch, and under 24 pt its silhouette hangs 15.5 pt below the housing macOS reports. `MercurySpine.maxHalfHeight` carries each layout's ceiling, 17 pt on the island and $H_c$ on the collar, and every ceiling below is the layout's own.
+with the root $\delta_r=2$ pt the body starts under the hardware ([Rooted under the hardware](#rooted-under-the-hardware)), the veil's depth $v=10$ pt and the 1.6 times its flare makes of it at the screen's top edge ([Veil](#veil)), the collar's ceiling $H_c=24$ pt, and the haze's reach $R$ ([Ink and haze](#ink-and-haze)), 24.4 pt beside the flare and 36.8 pt under the deepest chin: 232×68 pt around the 185×32 pt housing and 268×74 pt around the 220×38 pt one. It holds whatever haze stands furthest out beside the housing and below it, and at least 1 pt more; the width is a whole number of points either side of the housing's middle, so the panel's edges fall on pixels as that middle does. The collar's ceiling is deeper than the island's $H_{max}=17$ pt because only the body's outer half shows beside and below the housing, the inner half lying under the hardware: under a 17 pt ceiling the speaking chin was a sliver under a 32 pt notch, and under 24 pt its silhouette hangs 18 pt below the housing macOS reports. `MercurySpine.maxHalfHeight` carries each layout's ceiling, 17 pt on the island and $H_c$ on the collar, and every ceiling below is the layout's own.
 
-`RecordingOverlayLayout.forDisplay(_:)` lays the collar only around a constructible notch: a camera housing on a display outside any mirror set, deeper than $\rho_e+6$ pt and wider than its two corners. Every other display gets the island. `RecordingOverlayController` lays the panel out with it on whichever display the body is on, so a notched built-in display shows the collar and every other display the island.
+`RecordingOverlayLayout.forDisplay(_:)` lays the collar only around a constructible notch: a camera housing on a display outside any mirror set, deeper than the smallest corner, 6 pt, and wider than its two corners. Every other display gets the island. `RecordingOverlayController` lays the panel out with it on whichever display the body is on, so a notched built-in display shows the collar and every other display the island.
 
 ### Spine and chart
 
 The body's material coordinate lies along a `MercurySpine`: arc length $s\in[0,S]$, unit tangent $\mathbf T$, unit normal $\mathbf N$, and signed curvature $\kappa$, with $d\mathbf T/ds=-\kappa\mathbf N$ and $d\mathbf N/ds=\kappa\mathbf T$. A point's chart $(s,n)$ is the arc length of its nearest spine point and its signed offset along $\mathbf N$.
 
 - **Island**: one straight 196 pt run, so $s=x+98$, $n=y$, and $\mathbf N=+\hat y$.
-- **Collar**: the housing's own outline, drawn in by $\delta_r$ on both sides and below, as a G³ curve of nine primitives: an ear along the screen's top edge, a concave fillet, a wall, a convex corner, the bottom run, then the same four mirrored. Each bend keeps the footprint of a circular arc, radius $\rho_e$ for a fillet and $\rho$ for a corner, but eases its curvature in and out ([Eased bends](#eased-bends)): $\kappa$ runs from 0 to a plateau of $1/R_p$ across a corner and $-1/R_p$ across a fillet, and is 0 on the straight runs. The layout takes the housing's corner to be $\operatorname{clamp}(0.44\,h_h,6,16)$ pt and lays the spine's parallel to it, $\rho$ smaller by $\delta_r$; `MercurySpine` limits $\rho$ to half the outline's width and to its depth less $\rho_e$ so no run is negative. $\mathbf N$ is the right-hand normal of the left-to-right traversal and points out of the housing everywhere: down along the ears and the bottom, outward on the walls.
+- **Collar**: the housing's own outline, drawn in by $\delta_r$ on both sides and below, as a G³ curve of five primitives: a wall, a convex corner, the bottom run, then the corner and the wall mirrored. It starts and ends at the screen's top edge, and past either end the wall runs straight on up into the bezel, out of sight. Each corner keeps the footprint of a circular arc of radius $\rho$ but eases its curvature in and out ([Eased bends](#eased-bends)): $\kappa$ runs from 0 to a plateau of $1/R_p$ across it and is 0 on the straight runs. The layout takes the housing's corner to be $\operatorname{clamp}(0.44\,h_h,6,16)$ pt and lays the spine's parallel to it, $\rho$ smaller by $\delta_r$; `MercurySpine` limits $\rho$ to half the outline's width and to its depth so no run is negative. $\mathbf N$ is the right-hand normal of the left-to-right traversal and points out of the housing everywhere: outward on the walls and down along the bottom.
 
-`chart(at:)` finds the exact nearest spine point. Each primitive owns a normal domain: a slab for a straight run, and for a bend the quadrant between its two end normals, which meet at its circle's centre. The curve is G³ and the ears continue straight past their ends, so the nearest point always lies in the domain of the primitive that owns it. At most two primitives ever compete, an ear against the wall or corner beside it, and the right half folds onto the left. Inside a bend, the plateau's own end normals meet at the plateau's centre and split the quadrant: between them the foot is radial and the chart is closed-form, as it is on the straight runs; beyond either lies that ramp's region, where Newton's method finds the foot ([Eased bends](#eased-bends)). The chart returns $s$, $n$, $\mathbf T$, $\mathbf N$, the metric
+`chart(at:)` finds the exact nearest spine point. Each primitive owns a normal domain: a slab for a straight run, and for a corner the quadrant between its two end normals, which meet at its circle's centre. The outline is convex, so outside the housing the domains never overlap and one of them decides every point; the walls run on into the bezel, so each charts everything beside it up to the last row of pixels; and the right half folds onto the left. Inside a corner, the plateau's own end normals meet at the plateau's centre and split the quadrant: between them the foot is radial and the chart is closed-form, as it is on the straight runs; beyond either lies that ramp's region, where Newton's method finds the foot ([Eased bends](#eased-bends)). The chart returns $s$, $n$, $\mathbf T$, $\mathbf N$, the metric
 
 $$
  J=1+\kappa n,\qquad \nabla s=\frac{\mathbf T}{J},\qquad \nabla n=\mathbf N,
 $$
 
-whether the primitive is a horizontal run (the island, the bottom, an ear), where $s$ depends on $x$ alone, and the point's distance outside the housing's rim. The chart is nil strictly inside the housing, including its rounded corners and its continuation into the bezel, and above the screen's top edge.
+whether the primitive is a horizontal run (the island, the bottom), where $s$ depends on $x$ alone, and the point's distance outside the housing's rim. The chart is nil strictly inside the housing, including its rounded corners and its continuation into the bezel, and above the screen's top edge.
 
-The outline keeps circular corners, and it alone decides where the chart is nil. A corner's eased spine is squarer than that circle and stands outside its rim by up to $g=0.04873\,\rho$ at the corner's middle, `MercurySpine.rimGap`, so a corner's chart reaches offsets down to $n=-g$, into the sliver between the two. Everywhere else the collar's inner half, $n<0$, lies under the housing or above the screen, where nothing is drawn or hit. The haze covers the sliver from the rim out, so the body comes out from under the hardware with no gap: the notch's rim is the liquid's contact line, the way a drop meets a wall it wets, and no rim is drawn. `Chart.rimDistance` is the distance outside that edge. On the walls and the bottom it equals $n$; on a corner it is the distance outside the outline's circular corner; it is infinite exactly where the chart does not border the housing, on the ears and the fillets. Coverage reads it, so exclusion and the rim's antialiasing both follow the circular outline rather than the spine.
+The outline keeps circular corners, and it alone decides where the chart is nil. A corner's eased spine is squarer than that circle and stands outside its rim by up to $g=0.04873\,\rho$ at the corner's middle, `MercurySpine.rimGap`, so a corner's chart reaches offsets down to $n=-g$, into the sliver between the two. Everywhere else the collar's inner half, $n<0$, lies under the housing, where nothing is drawn or hit. The haze covers the sliver from the rim out, so the body comes out from under the hardware with no gap: the notch's rim is the liquid's contact line, the way a drop meets a wall it wets, and no rim is drawn. `Chart.rimDistance` is the distance outside that edge. On the walls and the bottom it equals $n$; on a corner it is the distance outside the outline's circular corner; it is infinite on the island, which borders nothing. Coverage reads it, so exclusion and the rim's antialiasing both follow the circular outline rather than the spine.
 
 ### Eased bends
 
-A circular arc's curvature jumps from $\pm1/r$ to 0 where it meets a straight run. The metric $J$ jumps with it, and so does the field's gradient wherever the body's edges slope along the spine, because the rate along the body divides by $J$ ([One scalar field](#one-scalar-field-for-pixels-and-interaction)). On a mirror that kink draws a seam down the reflection. Every bend, convex corner and concave fillet alike, therefore turns through a ramp–plateau curvature profile. With $u$ the arc length into a bend of length $S$ and $q=0.15$,
+A circular arc's curvature jumps from $1/\rho$ to 0 where it meets a straight run. The metric $J$ jumps with it, and so does the field's gradient wherever the body's edges slope along the spine, because the rate along the body divides by $J$ ([One scalar field](#one-scalar-field-for-pixels-and-interaction)). On a mirror that kink draws a seam down the reflection. Both corners therefore turn through a ramp–plateau curvature profile. With $u$ the arc length into a corner of length $S$ and $q=0.15$,
 
 $$
  |\kappa(u)|=\kappa_p\times
@@ -79,15 +79,15 @@ $$
 
 and the plateau, an exact circular arc of radius $R_p=1/\kappa_p$, turns the rest of the quarter turn, from $7.94^\circ$ to $82.06^\circ$.
 
-Each bend keeps its circle's footprint: it runs its radius $r$, $\rho$ or $\rho_e$, across and $r$ down, so it begins and ends at the circle's tangent points, and the walls, ears, and bottom run keep their lengths. That fixes
+Each corner keeps its circle's footprint: it runs $\rho$ across and $\rho$ down, so it begins and ends at the circle's tangent points, and the walls and the bottom run keep their lengths. That fixes
 
 $$
- S=1.62051\,r,\qquad \kappa_p\,r=1.14038,\qquad R_p=0.87690\,r,
+ S=1.62051\,\rho,\qquad \kappa_p\,\rho=1.14038,\qquad R_p=0.87690\,\rho,
 $$
 
-against a circle's $S=\tfrac\pi2r=1.57080\,r$. The plateau is centred $0.12150\,r$ from the circle's centre along each axis, toward the bend's corner, and the bend is squarer than the circle by $0.04873\,r$ at its middle: 0.589 pt around the 185×32 pt housing, $\rho=12.08$ pt, 0.682 pt at $\rho=14$ pt, and 0.219 pt on a fillet. The longer bends lengthen the collar's corner and fillet regions, and with them every collar length the [pose ladder](#pose-ladder) measures along the spine.
+against a circle's $S=\tfrac\pi2\rho=1.57080\,\rho$. The plateau is centred $0.12150\,\rho$ from the circle's centre along each axis, toward the bend's corner, and the bend is squarer than the circle by $0.04873\,\rho$ at its middle: 0.589 pt around the 185×32 pt housing, $\rho=12.08$ pt, and 0.682 pt at $\rho=14$ pt. The longer bends lengthen the collar's corner regions, and with them every collar length the [pose ladder](#pose-ladder) measures along the spine.
 
-A ramp's points have no closed form. `MercurySpine` integrates one ramp once, by eight-point Gauss–Legendre on each of 256 intervals, and interpolates between the 257 nodes by cubic Hermite on their exact tangents, to $3\times10^{-12}$ pt on the largest corner, $\rho=16$ pt. Every ramp of every bend is that one curve reflected and scaled, and its turn and curvature stay closed-form.
+A ramp's points have no closed form. `MercurySpine` integrates one ramp once, by eight-point Gauss–Legendre on each of 256 intervals, and interpolates between the 257 nodes by cubic Hermite on their exact tangents, to $3\times10^{-12}$ pt on the largest corner, $\rho=16$ pt. Every ramp of both corners is that one curve reflected and scaled, and its turn and curvature stay closed-form.
 
 On a ramp the chart's foot solves the tangent-orthogonality condition
 
@@ -97,7 +97,7 @@ $$
  \frac{df}{du}=-(1+\kappa n),
 $$
 
-so each Newton step is $f/(1+\kappa n)$. Newton starts from the true foot, tabulated on a 41×17 grid over the ramp's region, built once at first use by continuation from the straight run's end normal and read bilinearly; every ramp is the same curve at another scale, so one grid serves them all. It stops at the first step under $10^{-10}$ pt, which the tests require within four steps; measured on their dense grids, a corner's foot takes at most three (mean 2.94) and a fillet's at most four (mean 2.77). Should four not converge, or a step reach past the ramp's centre of curvature, a safeguarded Newton–bisection on $[0,1]$ finishes the solve. It is always bracketed: $f(0)$ is the point's distance along the straight run past its end, never negative, and $f(1)$ is the point's side of the plateau's end normal, negative on the ramp's own side. A point in a fillet's deepest core, behind the plateau's centre, lies beyond both end normals, where $f$ is no longer monotone; it takes the nearer of the two ramps' feet, which matches a brute-force search over the whole fillet square.
+so each Newton step is $f/(1+\kappa n)$. Newton starts from the true foot, tabulated on a 41×17 grid over the ramp's region, built once at first use by continuation from the straight run's end normal and read bilinearly; every ramp is the same curve at another scale, so one grid serves them all. It stops at the first step under $10^{-10}$ pt, which the tests require within four steps; on their dense grids a foot takes at most three (mean 2.94). Should four not converge, or a step reach past the ramp's centre of curvature, a safeguarded Newton–bisection on $[0,1]$ finishes the solve. It is always bracketed: $f(0)$ is the point's distance along the straight run past its end, never negative, and $f(1)$ is the point's side of the plateau's end normal, negative on the ramp's own side.
 
 The eased bends remove the seam. Over 24 speaking bodies on the two fixture housings, drawn polished as the collar first was, the largest jump of the encoded reflection across each join, in 8-bit codes, joins named in traversal order:
 
@@ -105,25 +105,8 @@ The eased bends remove the seam. Over 24 speaking bodies on the two fixture hous
 | --- | ---: | ---: | ---: |
 | corner → bottom | 10.22 | 9.50 | ≤0.0002 |
 | bottom → corner | 8.59 | 5.80 | ≤0.0002 |
-| ear → fillet | 4.50 | 4.39 | ≤0.0002 |
-| fillet → wall | 2.39 | 2.00 | ≤0.0002 |
 
 Across the same joins the field's gradient jumps by at most $8\times10^{-9}$, where circular arcs made it jump by $2\times10^{-3}$ to $4\times10^{-2}$.
-
-### Taper
-
-The taper $\Lambda(s)\in(0,1]$, `taper(at:)`, is the fraction of the spine's ceiling a station at $s$ may draw. It is 1 along the whole island and along the collar's bottom run, around both corners, and down both walls, where how deep a side really stands is its melt's to say ([Melt and swell](#melt-and-swell)). It is $\Lambda_{film}=3.5/H_c$, a 3.5 pt film, on the fillets and the ears, which turn into the screen's top edge. Across the top $\ell=12$ pt of each wall, measured down from the fillet's end, it is a smoothstep in arc length:
-
-$$
- \Lambda=\Lambda_{film}+(1-\Lambda_{film})\,u^2(3-2u),
- \qquad u=\operatorname{clamp}\left(\frac{s_{wall}}{\ell},0,1\right).
-$$
-
-The smoothstep is flat at both ends, so $\Lambda$ is C¹ and the edge has no kink. A wall shorter than $\ell$ hands the rest of the blend to its corner. `taperSlope(at:)` is the analytic $\Lambda'(s)$: across each blend $(1-\Lambda_{film})\,6u(1-u)/\ell$, signed by the traversal; zero everywhere else. So `taperBounds(from:to:)`, the taper's least and greatest values and its steepest slope over a range of arc length, is exact as well, and the field bounds each piece of the body by it without sampling the taper.
-
-The containment gauge therefore holds each station beside a wall or a corner to less than the ceiling, because a wall's offsets chart onto it only so far. The screen's top edge, which the ears lie along, competes for every point beside a wall: a point $d$ out from a wall foot $h$ below the edge is nearer the foot only while $d<h$, and beside a corner whose normal has a downward component $|N_y|$ while $d(1-|N_y|)<h$. Past that bisector the point charts onto the bezel, where the body is film, so a side that reached it would be cut off. `MercurySpine.reach(at:under:)` gives the largest untapered edge there, the bisector less a 1 pt margin divided by the taper, and the gauge holds each station to it at the arc length the field lays it. The margin covers the edge's rise between two stations across the steepest blend, and the 12 pt blend keeps that reach above the frames' mean envelopes, so their crests keep a budget beside the walls.
-
-The film must stay thinner than the fillet's plateau. A concave arc's offsets converge on its centre and collapse at $n=R_p$, where $J$ vanishes and every point of the plateau is equally near. `MercurySpine.init(collar:)` requires the band film to stay under $0.87690\,\rho_e$: the 3.5 pt film under the 4.5 pt fillet's 3.946 pt plateau keeps $J\ge1-3.5/3.946\approx0.113$ and a unique nearest point. The fillet's ramps curve less than its plateau, so $J$ is larger there.
 
 ### Stations and mean envelope
 
@@ -201,7 +184,7 @@ The exponential has three useful consequences:
 
 The lower-edge phase lag prevents both edges from receiving each varicose crest simultaneously. The contact-line family enters the two edges with opposite sign. A capsule scores a Pearson mirror correlation of `+1`; calibration solves the shipped response near zero.
 
-A collar draws two factors more, both exactly 1 on the island: each station's depth takes the melt $M(a)$, which runs both ends out to nothing, and mode $m$ the swell $w_m$, which smooths the waves ([Melt and swell](#melt-and-swell)).
+A collar draws two factors more, both exactly 1 on the island: each station's depth takes the melt $M(a)$, which runs both ends out to nothing, and mode $m$ the swell $w_m$, which smooths the waves ([Melt and swell](#melt-and-swell)). It also carries the depth of the veil around the housing, which its field joins to the outer edge ([Veil](#veil)).
 
 ## Gel dynamics
 
@@ -422,7 +405,7 @@ $$
  0\le\mathrm{neck}\le0.85,
 $$
 
-with $L_{max}$ the longest body the layout can draw, the island's 168 pt or the collar's whole spine, and $H_w=13.24$ pt the [height wall](#stations-and-mean-envelope). At volume $V>0$ the aspect walls are exactly $L\le L_{max}$ and $H\le H_w$. The 12 pt sway wall holds the lurch's 8 pt and a full lean's 6 pt to 12 together, so a lurch stays the lean of a body that is still where it was. The second sway bound is the ends of the body's track. Every body rides the same $L_{max}$ of spine, centred on its rest centre, so $|\delta|+L/2\le L_{max}/2$ keeps each end within the longest body's, and the margin kept for that body's round end holds every body's. A pose's sway target is held to the pose's length and the body's sway to the length it has: the 160 pt speaking body on the island can sway 4 pt either way, while the 185×32 pt collar's 269 pt spine leaves every speaking body the whole 12.
+with $L_{max}$ the track the body rides, the island's 168 pt or a collar's whole spine and the 12 pt of widest sway past each end, and $H_w=13.24$ pt the [height wall](#stations-and-mean-envelope). At volume $V>0$ the aspect walls are exactly $L\le L_{max}$ and $H\le H_w$. The 12 pt sway wall holds the lurch's 8 pt and a full lean's 6 pt to 12 together, so a lurch stays the lean of a body that is still where it was. The second sway bound is the ends of the body's track. Every body rides the same $L_{max}$ of spine, centred on its rest centre, so $|\delta|+L/2\le L_{max}/2$ keeps each end within the longest body's, and the margin kept for that body's round end holds every body's. A pose's sway target is held to the pose's length and the body's sway to the length it has: the 160 pt speaking body on the island can sway 4 pt either way, while a collar's track leaves every body the whole 12, and an end that sways past the spine runs up into the bezel.
 
 Every target is first projected into these bounds, by `reset(to:limits:)` exactly as by `step`, so no spring is ever anchored past a wall and a reset lands where a step holds the pose: a speaking island body asked for a full 6 pt lean starts at its track's end, 4 pt out. A pose anchored beyond a wall would wind the arm up while the body waited at the wall, then fling the body back by the whole anchor displacement when the pose returned: a 30 pt sway target held against the 12 pt wall would send the body into the opposite wall. Each bound is then Moreau's inelastic wall for whatever momentum still reaches it. The coordinate is projected onto the wall and its outward velocity removed, so it slides along the wall instead of being re-clamped every substep, which would read as a stutter. A gel coordinate also gives up the outward part of its arm's push $-\sigma$, so its own stored stress never holds the body against a wall.
 
@@ -434,9 +417,9 @@ $$
  (1+\omega_Vt)\,e^{-\omega_Vt}\le\frac{R^2}{V+R^2}.
 $$
 
-The island's 160 × 9.5 pt speaking body empties on the 40th substep, 0.333 s into the swallow; the largest island body, 168 × 13.24 pt, on the 45th, 0.375 s; the 185×32 pt collar's speaking frame, 237 × 17.5 pt, on the 44th, 0.367 s; and the largest collar body, the 220×38 pt housing's whole 315 pt spine at the 18.69 pt its ceiling allows, on the 49th, 0.408 s. With no target shape, the aspect holds, so the body keeps its proportions while it drains.
+The island's 160 × 9.5 pt speaking body empties on the 40th substep, 0.333 s into the swallow; the largest island body, 168 × 13.24 pt, on the 45th, 0.375 s; the 185×32 pt collar's speaking frame, 232 × 17.5 pt, on the 44th, 0.367 s; and the largest collar body, the 220×38 pt housing's whole 301 pt track at the 18.69 pt its ceiling allows, on the 48th, 0.400 s. With no target shape, the aspect holds, so the body keeps its proportions while it drains.
 
-The reservoir is the containment ceiling, not the height wall. How deep a body may be is the crests' business; how fast it swallows is not. A reservoir that shrank with the wall would slow every swallow: the island's speaking body would empty on the 47th substep, 0.392 s, and on the 33rd, 0.275 s, under Reduce Motion. One that kept the island's 17 pt under the collar's deeper ceiling would slow the collar's the same way: its speaking frame would empty on the 54th substep instead of the 44th, past the hand-off's 48-substep drain.
+The reservoir is the containment ceiling, not the height wall. How deep a body may be is the crests' business; how fast it swallows is not. A reservoir that shrank with the wall would slow every swallow: the island's speaking body would empty on the 47th substep, 0.392 s, and on the 33rd, 0.275 s, under Reduce Motion. One that kept the island's 17 pt under the collar's deeper ceiling would slow the collar's the same way: its speaking frame would empty on the 53rd substep instead of the 44th, past the hand-off's 48-substep drain.
 
 An empty body has no shape to remember. While $V=0$, its aspect, sway, skew, and neck sit on their targets with no stress, so the body grows out of the notch already in its pose. Velocities are kept, so an arrival kick handed to an empty body becomes the first motion of the mercury that emerges.
 
@@ -460,11 +443,11 @@ $$
  \dot x(t)\,s(t)=e^{-2\omega t}\bigl(\dot x\,s-\omega t\,s^2\bigr)\le0.
 $$
 
-So on taking over, Reduce Motion projects each rate once into its law's monotone set: $\dot L=\dot V/2H+L\dot\alpha/2$ and $\dot H=\dot V/2L-H\dot\alpha/2$, read off the volume and the aspect, and the sway's rate, each against its own target. Against a fixed target that one projection serves every later substep, so wherever Reduce Motion finds the body, it goes straight to its pose: from rest by construction, mid-swing by the projection. Across every ordered pair of poses on the island's ladder and on the one the polished collar climbed, with Reduce Motion turned on at each substep from 0 to 120 of the gel's transition, the unprojected rates carried 3,906 of 6,776 island runs and 6,835 of 10,890 collar runs past the pose, by up to 26 pt and 57 pt; projected, none passes it.
+So on taking over, Reduce Motion projects each rate once into its law's monotone set: $\dot L=\dot V/2H+L\dot\alpha/2$ and $\dot H=\dot V/2L-H\dot\alpha/2$, read off the volume and the aspect, and the sway's rate, each against its own target. Against a fixed target that one projection serves every later substep, so wherever Reduce Motion finds the body, it goes straight to its pose: from rest by construction, mid-swing by the projection. Across every ordered pair of poses on the island's ladder, with Reduce Motion turned on at each substep from 0 to 120 of the gel's transition, the unprojected rates carried 3,906 of 6,776 runs past the pose, by up to 26 pt; projected, none passes it on either ladder.
 
-The projection is made once, on taking over. A pose that changes while Reduce Motion is already moving the body can still carry it past the new pose, by up to 48 pt on a sequence of that collar ladder the app never makes. The app's own sequences do not: a toggle between listening and speaking only reverses smoothly, and speaking → processing → outcome never overshoots.
+The projection is made once, on taking over. A pose that changes while Reduce Motion is already moving the body can still carry it past the new pose, by up to 48 pt on a sequence of the polished collar's ladder the app never makes. The app's own sequences do not: a toggle between listening and speaking only reverses smoothly, and speaking → processing → outcome never overshoots.
 
-A swallow under Reduce Motion drains the extent into the same reservoir at the held aspect: $L$ aims at $-Re^{\alpha/2}$ and $H$ at $-Re^{-\alpha/2}$, so the body keeps its proportions, and both reach zero on the same substep, the first at which $(1+\omega_Vt)e^{-\omega_Vt}\le R/(\sqrt V+R)$: the 30th, 0.250 s, for the island's speaking body and the 34th, 0.283 s, for the largest collar body. A body that reaches the floor along either extent is empty, and an empty body starts from rest: its extent, sway, skew, and neck. The sway is critically damped at its rubbery frequency with its stress zeroed; the panel's acceleration still leans it but never squashes the extent. Gesture and arrival kicks to the body shape are spent without being applied, so they cannot land later either.
+A swallow under Reduce Motion drains the extent into the same reservoir at the held aspect: $L$ aims at $-Re^{\alpha/2}$ and $H$ at $-Re^{-\alpha/2}$, so the body keeps its proportions, and both reach zero on the same substep, the first at which $(1+\omega_Vt)e^{-\omega_Vt}\le R/(\sqrt V+R)$: the 30th, 0.250 s, for the island's speaking body and the 33rd, 0.275 s, for the largest collar body. A body that reaches the floor along either extent is empty, and an empty body starts from rest: its extent, sway, skew, and neck. The sway is critically damped at its rubbery frequency with its stress zeroed; the panel's acceleration still leans it but never squashes the extent. Gesture and arrival kicks to the body shape are spent without being applied, so they cannot land later either.
 
 ### Pose ladder
 
@@ -473,8 +456,8 @@ A swallow under Reduce Motion drains the extent into the same reservoir at the h
 | state | island $L\times H$ (pt) | collar $L\times H$ (pt), at $H_c=24$ | voice | reads as |
 | --- | --- | --- | --- | --- |
 | warming | 58 × 8.5 | 96 × 12.0 | off | a small calm bead |
-| listening | 140 × 9.3 | $(B+2C+2W+2F)$ × 13.6 | on | a lip: long, thin, and alive to the voice; on the collar a frame around the notch, gathered under it |
-| speaking | 160 × 9.5 | $(B+2C+2W+2F)$ × 17.5 | on | the longest live body, deeper than the lip; on the collar a deeper frame |
+| listening | 140 × 9.3 | $(B+2C+2W)$ × 13.6 | on | a lip: long, thin, and alive to the voice; on the collar a frame around the notch, gathered under it |
+| speaking | 160 × 9.5 | $(B+2C+2W)$ × 17.5 | on | the longest live body, deeper than the lip; on the collar a deeper frame |
 | processing | 84 × 12.5 | 144 × 17.6 | off | a held gathered pose, not a working mark |
 | copy-only, `gathered` | 70 × 11 | 108 × 16.9 | off | a squashed bead |
 | paste failure, `lurch` | 78 × 11; offset 8 pt; skew 0.4 | 132 × 15.5; offset 8 pt; skew 0.4 | off | a lopsided 70/30 lean |
@@ -496,7 +479,7 @@ The island's listening lip is 140 × 9.3. In rooms that are one uniform wall but
 
 A tail of these uniform-room failures remains, about 1.2 per instant across the crest cycle. The benchmark's screen at 600 substeps is the designed single draw from it, and it draws none. The collar has no such tail: it reads the room at its roughest level, where no source is small enough to miss, and none of its 64 sessions crushes any of its body. On the island speaking stays longer and deeper than listening; on the collar it is deeper around the same frame. On both ladders warming stays a bead.
 
-The collar measures its ladder along its outline: the bottom run $B$ and, per side, the corner $C$, wall $W$, and fillet $F$. Listening and speaking both frame the notch, $B+2C+2W+2F$: the chin, both corners, both walls, and both fillets, so each end lies where a wall meets the screen's top edge, and the melt runs out to nothing there. At rest around the 185×32 pt housing the speaking frame is 2.5 pt deep at the foot of each wall, half a point past the housing macOS reports, 10.7 pt where each corner meets the chin, and 17.5 pt in the middle: beside the notch it only softens the hardware's edge, and its weight hangs below. The two differ in depth and in the voice. With the pointer in the menu-bar band `MercuryPoseContext` gives the walls back, $B+2C$, so nothing but the chin lies where the user is reaching for a menu or a status item. Around that housing the frame is 237 pt long, or 196 pt with the pointer in the band, of the spine's 269 pt. Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing too, so it is asked for about 1.7 times as long as the island's to stand as wide; the shortest outcome, the gather, is a tenth deeper besides, and the collapse, whose two drips the pinch and the melt would both thin, half as deep again.
+The collar measures its ladder along its outline: the bottom run $B$ and, per side, the corner $C$ and wall $W$. Listening and speaking both frame the notch: they take the whole outline, $B+2C+2W$, 232 pt around the 185×32 pt housing, so each end lies where a wall meets the screen's top edge, and the melt runs the liquid out to nothing there. At rest the speaking frame's liquid is 0.8 pt deep at the foot of each wall, 5.8 pt where each corner meets the chin, and 17.5 pt in the middle: it gathers under the notch, and beside it the veil alone stands. The two differ in depth and in the voice. Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing too, so it is asked for about 1.7 times as long as the island's to stand as wide; the shortest outcome, the gather, is a tenth deeper besides, and the collapse, whose two drips the pinch and the melt would both thin, half as deep again. Under every rung the veil stands around the whole housing, so a rung says only where the liquid is.
 
 `MercurySimulation.Drive.target(for:reduceMotion:)` is the one place a live drive is built: the pose on the ladder its layout climbs, the meter buffer, $L_{max}$, and the layout's ceiling.
 
@@ -514,7 +497,7 @@ An arrival is the kick a body takes as it emerges on the display it was handed t
 
 ### Hand-off and dismissal
 
-The panel is one window, and moving it while it shows mercury would teleport a visible body. `RecordingOverlayConductor` therefore hands the body between displays as a siphon, on the presented substep clock. A move first drains it: `MercuryPoseContext.draining` makes both ladders ask for the idle pose, so the outflow of [Swallow and emergence](#swallow-and-emergence) empties the body into the notch or the top edge it is leaving, while the lean, set to $\pm1$ toward the destination's side, lets it slosh that way as it goes. The panel re-frames the moment the presented volume $L\cdot H$ falls below 1 pt², or 48 substeps (0.4 s) after the drain began, whichever is first: the island's speaking body is empty on its 40th substep, and a larger one moves with the sliver it has left rather than hold the hand-off. On the destination the session's pose returns and the body grows out of the new notch or top edge with an arrival, swayRate $\pm60$ pt/s and aspectRate $-1.2$ s⁻¹: it travels on in the direction it left, out of the side that faces the display it came from, and lands with a squash. Displays stacked one above the other give no sway, only the squash. The emergence counts as settled after 60 substeps, 0.5 s, by which the critically damped volume at $\omega_V=10$ rad/s has covered $1-(1+5)e^{-5}=96\%$ of its way to the pose.
+The panel is one window, and moving it while it shows mercury would teleport a visible body. `RecordingOverlayConductor` therefore hands the body between displays as a siphon, on the presented substep clock. A move first drains it: `RecordingOverlayModel.isDraining` makes both ladders ask for the idle pose, so the outflow of [Swallow and emergence](#swallow-and-emergence) empties the body into the notch or the top edge it is leaving, while the lean, set to $\pm1$ toward the destination's side, lets it slosh that way as it goes. The panel re-frames the moment the presented volume $L\cdot H$ falls below 1 pt², or 48 substeps (0.4 s) after the drain began, whichever is first: the island's speaking body is empty on its 40th substep and the largest collar body on its 48th, and a body still ringing past its pose moves with the sliver it has left rather than hold the hand-off. On the destination the session's pose returns and the body grows out of the new notch or top edge with an arrival, swayRate $\pm60$ pt/s and aspectRate $-1.2$ s⁻¹: it travels on in the direction it left, out of the side that faces the display it came from, and lands with a squash. Displays stacked one above the other give no sway, only the squash. The emergence counts as settled after 60 substeps, 0.5 s, by which the critically damped volume at $\omega_V=10$ rad/s has covered $1-(1+5)e^{-5}=96\%$ of its way to the pose.
 
 A retarget back to the source during a drain grows the body again where it is, a retarget to a third display re-aims the drain without restarting its clock, and a retarget while the body emerges drains it again from there. Under Reduce Motion, and for the move policy's storm of moves, the panel re-frames at once with no drain and no arrival: the live body is re-anchored on the destination's layout and flows to its pose there through the gel.
 
@@ -546,7 +529,7 @@ is exact for any constant acceleration at any cadence and zero for a constant ve
 
 ## Exact containment on the drawn envelope
 
-The body must never escape its canvas, and on the collar it must stay a film inside the menu-bar band. A componentwise amplitude clamp was rejected because it protects against a worst-case phase alignment the eight-mode field does not realise and visibly suppresses the liquid.
+The body must never escape its canvas. A componentwise amplitude clamp was rejected because it protects against a worst-case phase alignment the eight-mode field does not realise and visibly suppresses the liquid.
 
 At each sampled station $j$, the upper edge is
 
@@ -565,23 +548,23 @@ and likewise for the lower edge. The containment gauge is the worst normalized v
 
 Outward radial velocity is removed while tangential velocity survives, and the arm's push $-\sigma$ gives up its outward part too, so stress a mode stored on its way into the boundary cannot press it straight back out through it. This is Moreau-style inelastic contact: the state slides along the constraint instead of striking it on every frame. One scalar rescales both mode families, so containment cannot silently turn an independent two-edge body back into a pill.
 
-The gauge bounds the untapered edges, $y_T\le H_{ceil}$ and $y_B\ge-H_{ceil}$ with $H_{ceil}$ the drive's ceiling, 17 pt on the island and $H_c=24$ pt on the collar, and the field scales both by $\Lambda(s)\le1$. The drawn body therefore reaches at most $\Lambda(s)H_{ceil}$ from the spine: 17 pt on the island, 24 pt below and beside the notch, 3.5 pt along the fillets and ears. Each canvas holds that reach. The island's canvas is ±17 pt about its spine and ±98 pt along it. Its bodies ride a 168 pt track that ends 84 pt from the centre, and a round end reaches past the track by its own half-thickness: at rest every pose stays inside the envelope's ±90 pt, but the speaking body at full lean or under the hardest drag rounds off up to 93.5 pt out, and 94 pt on an adversarial meter. The collar's canvas holds the haze of the 24 pt chin, which ends 34.4 pt from the spine, and runs 4 pt past each ear's end, where a collar's own ends have melted to nothing. The field's bounding box is intersected with the canvas, which is the absolute envelope: the bleed keeps the coverage ramp whole and never carries the body past the canvas.
+The gauge bounds both edges, $y_T\le H_{ceil}$ and $y_B\ge-H_{ceil}$, with $H_{ceil}$ the drive's ceiling, 17 pt on the island and $H_c=24$ pt on the collar, so the liquid never stands further from the spine than that. Each canvas holds that reach. The island's canvas is ±17 pt about its spine and ±98 pt along it. Its bodies ride a 168 pt track that ends 84 pt from the centre, and a round end reaches past the track by its own half-thickness: at rest every pose stays inside the envelope's ±90 pt, but the speaking body at full lean or under the hardest drag rounds off up to 93.5 pt out, and 94 pt on an adversarial meter. The collar's canvas holds the haze of the 24 pt chin over the veil, which ends 36.8 pt from the spine, and beside the housing the haze of the veil's flare, 24.4 pt from it, where a collar's own ends have melted to nothing. The field's bounding box is intersected with the canvas, which is the absolute envelope: the bleed keeps the coverage ramp whole and never carries the body past the canvas.
 
-On a collar the gauge measures the edges with the melt and the swell in, so it contains them as they are drawn, and it holds the waves to a second bound, a share of the body's own depth ([Wave limit](#wave-limit)).
+On a collar the gauge measures the edges with the melt and the swell in, so it contains them as they are drawn, and it holds the waves to a second bound, a share of the body's own depth ([Wave limit](#wave-limit)). The veil needs no gauge: it never stands past its own full depth ([Veil](#veil)).
 
-A look's body kit draws inside what the gauge contains: it scales every emitted edge by at most 1, keeps the collar's stations at the arc lengths the gauge held them at, and only shortens the island's span, so every bound above holds for every look ([Body kit](#body-kit)).
+A look's body kit draws inside what the gauge contains: it scales every emitted edge by at most 1 and only shortens the island's span, so every bound above holds for every look ([Body kit](#body-kit)).
 
-The gauge and drawing share the two station sums. Each mode forms its upper and lower amplitudes once and adds them across all stations in parallel lanes, in the same mode order at every station. A retraction invalidates the sums: drawing then sums the retracted modes afresh, never scaling the old sums. The logarithmic caps are reusable only at identical depth, length, sway, skew, neck, ceiling and spine.
+The gauge and drawing share the two station sums. Each mode forms its upper and lower amplitudes once and adds them across all stations in parallel lanes, in the same mode order at every station. A retraction invalidates the sums: drawing then sums the retracted modes afresh, never scaling the old sums. The logarithmic caps are reusable only at identical depth, length, skew, neck and ceiling.
 
 ## One scalar field for pixels and interaction
 
-`MercuryField` lays the simulated edges on the spine once, and every reader interpolates that one table. Each station keeps its untapered radius and centre
+`MercuryField` lays the simulated edges on the spine once, and every reader interpolates that one table. Each station keeps its radius and centre
 
 $$
- r_0=\frac{y_T-y_B}{2},\qquad c_0=\frac{y_T+y_B}{2},
+ r=\frac{y_T-y_B}{2},\qquad c=\frac{y_T+y_B}{2},
 $$
 
-and their finite differences per station, central inside and one-sided at the ends. All four interpolate linearly between stations; the interpolated differences, scaled by 96, are $\partial_a r_0$ and $\partial_a c_0$, so the normal stays continuous across station boundaries.
+and their finite differences per station, central inside and one-sided at the ends. All four interpolate linearly between stations; the interpolated differences, scaled by 96, are $\partial_a r$ and $\partial_a c$, so the normal stays continuous across station boundaries.
 
 A point $\mathbf x$ is read through its chart. Its material coordinate is
 
@@ -589,20 +572,9 @@ $$
  a=\operatorname{clamp}\left(\frac{s-\bar s}{L}+\frac12,\,0,\,1\right),
 $$
 
-and the taper is evaluated at the point's own arc length rather than at the stations:
+and per point of arc the table changes at $r_s=\partial_a r/L$ and $c_s=\partial_a c/L$.
 
-$$
- r=\Lambda(s)\,r_0(a),\qquad c=\Lambda(s)\,c_0(a),
-$$
-
-$$
- r_s=\Lambda'(s)\,r_0+\Lambda(s)\frac{\partial_a r_0}{L},\qquad
- c_s=\Lambda'(s)\,c_0+\Lambda(s)\frac{\partial_a c_0}{L}.
-$$
-
-A wall's taper turns from the film to the whole ceiling over 12 pt of arc, while a collar body's stations sit up to 3 pt apart. Tapering the stations instead would facet the outline across every blend and tilt every normal between them.
-
-Inside the span, $|s-\bar s|\le L/2$, the signed field is
+**The island** is the ribbon alone. Inside the span, $|s-\bar s|\le L/2$, its signed field is
 
 $$
  \phi=r-|n-c|.
@@ -618,8 +590,6 @@ $$
  \pm=\operatorname{sgn}(n-c).
 $$
 
-The metric belongs in the normal. Offset curves around a convex corner are longer than the corner by $1+\kappa n$, so a crest wrapped around it is stretched and its slope along the body falls by exactly that factor; around a concave fillet they are shorter by $1-|\kappa|n$, and the slope steepens. Using $\mathbf T$ alone would tilt every normal on the curved primitives by the wrong amount. With $J$, the normal is the true surface normal, and it is continuous wherever $\kappa$ is: everywhere on the G³ spine, across every join included ([Eased bends](#eased-bends)).
-
 Beyond either end of the span the field is the exact Euclidean round cap
 
 $$
@@ -628,9 +598,21 @@ $$
  P_e=\Gamma(s_e)+c_e\,\mathbf N(s_e),
 $$
 
-where $\Gamma(s_e)$ is the spine point at the end's arc length, and $r_e$ and $c_e$ are the end station's values tapered by $\Lambda(s_e)$. Its gradient is $-(\mathbf x-P_e)/\lVert\mathbf x-P_e\rVert$, and $\nabla r=0$. Both ends are full rounds with no cut, needle, or separately generated cap to seam. A collar's ends have melted to nothing, so its caps have no radius and draw nothing.
+where $\Gamma(s_e)$ is the spine point at the end's arc length, and $r_e$ and $c_e$ are the end station's values. Its gradient is $-(\mathbf x-P_e)/\lVert\mathbf x-P_e\rVert$, and $\nabla r=0$. Both ends are full rounds with no cut, needle, or separately generated cap to seam.
 
-On the island every chart quantity is exact: $s=x+98$, $n=y$, $\mathbf T=\hat x$, $\mathbf N=\hat y$, $J=1$, $\Lambda\equiv1$, and $\Lambda'\equiv0$, and the cap offset is taken in the chart itself. The field there is, bit for bit, the straight ribbon
+**A collar** is the ribbon's outer half over the veil, and its field is
+
+$$
+ \phi=e(s)-n,
+ \qquad
+ \nabla\phi=\frac{e'(s)}{J}\,\mathbf T-\mathbf N,
+$$
+
+with $e$ the one depth the liquid's outer edge $c+r$ and the veil join to ([Veil](#veil)). The liquid has run out at both ends of the span, so past them $e$ is the veil's depth alone, and there are no caps. The veil is evaluated at the point's own arc length rather than at the stations, which sit up to 3 pt apart: its flare turns within 5 pt, and stations would facet it and tilt every normal between them. A collar with neither liquid nor veil has no field at all, because an outline nothing stands on would still be near every point beside it.
+
+The metric belongs in the normal. Offset curves around a convex corner are longer than the corner by $1+\kappa n$, so a crest wrapped around it is stretched and its slope along the body falls by exactly that factor. Using $\mathbf T$ alone would tilt every normal on a corner by the wrong amount. With $J$, the normal is the true surface normal, and it is continuous wherever $\kappa$ is: everywhere on the G³ spine, across every join included ([Eased bends](#eased-bends)).
+
+On the island every chart quantity is exact: $s=x+98$, $n=y$, $\mathbf T=\hat x$, $\mathbf N=\hat y$, and $J=1$, and the cap offset is taken in the chart itself. The field there is, bit for bit, the straight ribbon
 
 $$
  \phi(x,y)=r(x)-|y-c(x)|,
@@ -644,7 +626,7 @@ Positive values are inside. The same `MercuryField` evaluation decides:
 - panel drag eligibility;
 - open-hand cursor routing.
 
-This is a structural safety property, not a visual approximation. Drag eligibility and cursor routing accept a point at most 3 pt outside the body, $\phi\ge-3$ pt (`MercuryMetrics.dragSlop`), so transparent corners of the panel cannot swallow a click, and where the spine has no chart there is no body: nothing is drawn and nothing is hit. `MercuryHitRegion` converts panel points into the canvas of the layout last drawn and never claims a point in that layout's menu-bar band, `OverlayDisplay.bandHeight` deep. Menus, menu titles, and status items own that strip, so the collar's film there is drawn but never hit. The island's band is empty.
+This is a structural safety property, not a visual approximation. Drag eligibility and cursor routing accept a point at most 3 pt outside the body, $\phi\ge-3$ pt (`MercuryMetrics.dragSlop`), so transparent corners of the panel cannot swallow a click, and where the spine has no chart there is no body: nothing is drawn and nothing is hit. `MercuryHitRegion` converts panel points into the canvas of the layout last drawn and never claims a point in that layout's menu-bar band, `OverlayDisplay.bandHeight` deep. Menus, menu titles, and status items own that strip, so the collar beside the housing is drawn but never hit. The island's band is empty.
 
 Coverage is analytic first-order antialiasing:
 
@@ -653,11 +635,11 @@ $$
  \left(\frac12+\frac{\phi}{\|\nabla\phi\|p},0,1\right),
 $$
 
-where $p$ is one device pixel in points. That is the island's edge; a collar's is its haze ([Ink and haze](#ink-and-haze)). On the collar, the walls, corners, and bottom run also border the housing. There coverage is multiplied by $\operatorname{clamp}(\tfrac12+d/p,0,1)$, the same ramp on the chart's `rimDistance` $d$, the distance outside the outline's circular corners, so the hardware edge is antialiased instead of drawn by pixel centre. On the walls and the bottom $d=n$. On a corner it is not: the eased spine stands up to $g$ outside the circular rim, and a pixel centred in that sliver lies inside the body and outside the hardware. The ears and fillets meet the screen's top edge, which is already the canvas edge.
+where $p$ is one device pixel in points. That is the island's edge; a collar's is its haze ([Ink and haze](#ink-and-haze)). The collar borders the housing all along its spine, and there coverage is multiplied by $\operatorname{clamp}(\tfrac12+d/p,0,1)$, the same ramp on the chart's `rimDistance` $d$, the distance outside the outline's circular corners, so the hardware edge is antialiased instead of drawn by pixel centre. On the walls and the bottom $d=n$. On a corner it is not: the eased spine stands up to $g$ outside the circular rim, and a pixel centred in that sliver lies inside the body and outside the hardware.
 
-The rasterizer charts every pixel centre. On a horizontal run $s$ depends on $x$ alone, so each pixel column memoizes the station sample at its arc length, or a collar's cross-section there, and the rest of the column reuses it; the memo caches `stationSample(at:)` and `section(at:pixelSize:isCrisp:)` and is never a second evaluator. A conservative mask skips pixels the body cannot cover. Each frame it marks, row by row, the 8-pixel column blocks touched by a box around every piece of the body: each station interval, split at the spine's primitive joins, and both caps, each grown by its own provable coverage reach, half a pixel times the bound on $\|\nabla\phi\|$ over the piece, plus one pixel. A collar's piece runs from the rim out to $R$ of its deepest edge, where the haze ends. A piece that reaches a concave fillet contributes the whole $\rho_e$ square instead, because $\|\nabla\phi\|$ has no bound near the fillet's centre. A piece on a convex corner starts its normal range at $-g$, to hold the sliver its chart reaches below the spine, and divides its climb along the body by the least metric that sliver reaches against the plateau's curvature, $1-g/R_p=0.94443$ (`leastCornerMetric`), before it bounds $\|\nabla\phi\|$. The marked blocks are visited in the same row-major order as a loop over every canvas pixel, so the image, and even the calibration's radiance sample sequence, is bit-identical to that loop.
+The rasterizer charts every pixel centre. On a horizontal run $s$ depends on $x$ alone, so each pixel column memoizes the station sample at its arc length, or a collar's cross-section there, and the rest of the column reuses it; beside a collar's wall $s$ depends on $y$ alone, so a row's run of pixels there shares one section the same way. The memos cache `stationSample(at:)` and `section(at:pixelSize:isCrisp:)` and are never a second evaluator. A conservative mask skips pixels the body cannot cover. Each frame it marks, row by row, the 8-pixel column blocks touched by a box around every piece of the body, plus one pixel. An island piece is a station interval or a cap, grown by its own provable coverage reach, half a pixel times the bound on $\|\nabla\phi\|$ over it. A collar's pieces cover its whole outline, cut at the spine's joins and at the body's stations. Each runs from the rim out to $R$ of the deepest liquid and veil at its ends, where the haze ends, so it needs no ramp past it, and a piece on a corner starts at $-g$, to hold the sliver its chart reaches below the spine. The marked blocks are visited in the same row-major order as a loop over every canvas pixel, so the image, and even the calibration's radiance sample sequence, is bit-identical to that loop.
 
-A chart depends on the spine and the pixel alone, never on the body, so the rasterizer keeps the charts of the pixels around the collar's four bends from frame to frame: each convex corner's quadrant, out to 1 pt past the haze of a body at the spine's ceiling, 35.4 pt, and each fillet's square. Only those charts are dear, a plateau's arctangent or a ramp's Newton steps; every other pixel is charted afresh in a few multiplies. The kept charts are forgotten whenever the spine, the canvas, or the scale changes, and each is bit-identical to a fresh one. Without them the polished speaking collar's raster cost 0.059 ms more.
+A chart depends on the spine and the pixel alone, never on the body, so the rasterizer keeps the charts of the pixels around the collar's two corners from frame to frame: each corner's quadrant, out to 1 pt past the haze of a body at the spine's ceiling over the veil, 37.9 pt. Only those charts are dear, a plateau's arctangent or a ramp's Newton steps; every other pixel is charted afresh in a few multiplies. The kept charts are forgotten whenever the spine, the canvas, or the scale changes, and each is bit-identical to a fresh one. Without them the speaking collar's raster cost 0.07 ms more in haze and 0.25 ms more with the crisp edge, over four interleaved pairs.
 
 ## Half-elliptic crown
 
@@ -725,14 +707,14 @@ $$
  q=x'^2+y'^2,\quad d=1400-z.
 $$
 
-Across the island's 196×34 pt canvas $q<0.0052$; across the widest collar canvas, 265×72 pt, $q<0.0102$. Both hold under the tallest crown any look draws, $\beta=1$: 17 pt on the island, its ceiling, and 34.4 pt on the collar, whose crown stands on the haze's reach ([The crown](#the-crown-on-the-haze)). Voiceour uses
+Across the island's 196×34 pt canvas $q<0.0052$; across the widest collar canvas, 268×74 pt, $q<0.0105$. Both hold under the tallest crown any look draws, $\beta=1$: 17 pt on the island, its ceiling, and 36.8 pt on the collar, whose crown stands on the haze's reach ([The crown](#the-crown-on-the-haze)). Voiceour uses
 
 $$
  (1+q)^{-1/2}\approx
  1-\frac12q+\frac38q^2-\frac5{16}q^3.
 $$
 
-The series alternates, so its first omitted term, $\tfrac{35}{128}q^4$, bounds the direction error: about $2\times10^{-10}$ on the island and $2.9\times10^{-9}$ on the widest collar canvas, far below one 8-bit code value. Dense tests check both canvases against the exact normalization.
+The series alternates, so its first omitted term, $\tfrac{35}{128}q^4$, bounds the direction error: about $2\times10^{-10}$ on the island and $3.2\times10^{-9}$ on the widest collar canvas, far below one 8-bit code value. Dense tests check both canvases against the exact normalization.
 
 With incidence $\mu=N\cdot V$, the mirror direction is
 
@@ -778,7 +760,7 @@ $$
 
 The source coefficients are power-centred before tinting. Individual reflections can therefore carry colour while the whole room remains neutral.
 
-At 6.5% the tint is visible in reflections and keeps every island body under the benchmark's 0.12 local-saturation and 0.06 whole-body-cast bounds; the worst cast over the 4,096-room island screen is 0.0406. At 7%, seed 20's room cast the polished collars the corpus first drew past 0.06 whatever their pose: the listening collar 0.0627–0.0649 over lip lengths from $B+1.2C$ to $B+2C$ and depths of 7–9 pt, the speaking collar 0.0602–0.0604. The hazed collar averages one broad patch of the room over its whole body, so that patch's tint is the body's: its worst cast is 0.0604, under a bound of its own, 0.07. The tint carries no luminance, so the screen's median, highlight, ground, and crushed verdicts are the same at either strength.
+At 6.5% the tint is visible in reflections and keeps every island body under the benchmark's 0.12 local-saturation and 0.06 whole-body-cast bounds; the worst cast over the 4,096-room island screen is 0.0406. At 7% a room of the collar's corpus cast both of its bodies past 0.06 while they were polished, whatever their pose. Haze averages one broad patch of the room over the whole body, so that patch's tint is the body's: the collar's worst cast is 0.0599, under a bound of its own, 0.07. The tint carries no luminance, so the screen's median, highlight, ground, and crushed verdicts are the same at either strength.
 
 ### Analytic roughness prefilter
 
@@ -989,10 +971,10 @@ A 4,096-entry interpolation table handles antialiased pixels. A 16,384-entry byt
 
 ## The collar's haze
 
-The island floats on a ground it does not touch, and a polished mirror suits it. Laid against black hardware the same mirror reads as trim: its brightest band and its hardest edge both fall on the seam, and the first collar looked like a chrome pipe clipped around the notch. `MercuryHaze` therefore gives the collar a cross-section the island does not have. The housing's own black runs into the liquid, and the liquid thins into haze, so the notch itself seems to go liquid. All of it is a function of one number, the depth the body draws at a station, how far its outer edge stands from the spine:
+The island floats on a ground it does not touch, and a polished mirror suits it. Laid against black hardware the same mirror reads as trim: its brightest band and its hardest edge both fall on the seam, and the first collar looked like a chrome pipe clipped around the notch. `MercuryHaze` therefore gives the collar a cross-section the island does not have. The housing's own black swells past its edge, runs into the liquid, and thins into haze, so the notch itself seems to have grown and gone liquid. All of it is a function of two depths at a station, measured from the spine: the veil's, $v(s)$, and the liquid's, its outer edge
 
 $$
- e=\Lambda(s)\,\bigl(c_0+r_0\bigr).
+ b=c+r.
 $$
 
 The haze authors how the body leaves the hardware and nothing else: no highlight, rim, or hue. Every colour on a collar is still the generated room in the look's metal, and the island takes none of the steps below.
@@ -1009,17 +991,41 @@ It is flat to second order at both ends. A ramp whose slope jumps draws a Mach b
 
 The spine is laid on the housing macOS reports, drawn in by $\delta_r=2$ pt on both sides and below. The report runs wide: a 16-inch MacBook Pro's housing, reported 185 pt across, measured 183.5 pt in a photograph of its panel, so a body laid on the reported walls left a strip of menu bar up to 0.85 pt wide beside the hardware. The housing is also printed on the cover glass, a little above the pixels, and a reader off to one side sees about a point past its edge. Two points cover both, and whatever lies under the hardware is unseen.
 
-### Melt and swell
+### Veil
 
-Along the body, each end swells from nothing over 60 pt of arc, or over half of a shorter body, which is then one bell. With $s_0$ and $s_1$ the body's ends,
+The hardware's walls are straight, and nothing a display draws moves them. A collar that only softened them left them in plain sight with a smudge beside them, and the notch read smaller than the collar around it. So while there is a body, the notch's own black stands past the spine around the whole housing, up to the screen's top edge, wherever the liquid is. How far depends on the body's half-height alone,
 
 $$
- M=\mathcal E\left(\frac{\min(s-s_0,\;s_1-s)}{\min(60,\;L/2)}\right),
+ v=10\ \mathrm{pt}\cdot\mathcal E\!\left(\frac{H_0}{10\ \mathrm{pt}}\right),
+ \qquad
+ v(s)=v\left(1+0.6\,e^{-h/5\,\mathrm{pt}}\right),
+$$
+
+with $h$ the arc length from the station up to the screen's top edge. The veil therefore comes and goes with the body and needs no state of its own: an emergence swells it out of the notch, and a swallow, a hand-off's drain, and Reduce Motion take it back in. Every pose stands deeper than 10 pt, so a live body wears all of it. Toward the top edge it flares to 1.6 times its depth, as the hardware's own walls flare into the bezel through a 5.5 pt radius: a veil that met the bezel square looked laid over the notch rather than grown from it.
+
+The liquid rides on the veil. The two depths join in quadrature,
+
+$$
+ e=\sqrt{v(s)^2+b^2},
+ \qquad
+ e'=\frac{v(s)\,v'(s)+b\,b'}{e},
+$$
+
+so the deeper of the two carries the silhouette, and where they are alike it turns from one to the other with no crease. Beside a 185 pt housing the notch seems about 9 pt wider on each side in every state: solid black for 5 pt past the photographed hardware, half gone at 9 pt, and clear by 13 pt. Under the speaking chin the silhouette stands 20.2 pt from the spine, 18.2 pt below the housing macOS reports.
+
+The veil covers the hardware, so it is the same under every look: the [body kit](#body-kit) shapes the liquid and leaves the veil alone.
+
+### Melt and swell
+
+Along the body, each end swells from nothing over 80 pt of arc, or over half of a shorter body, which is then one bell. With $s_0$ and $s_1$ the body's ends,
+
+$$
+ M=\mathcal E\left(\frac{\min(s-s_0,\;s_1-s)}{\min(80,\;L/2)}\right),
  \qquad
  y_T=H_0\,G_s\,M\,e^{\theta_T}.
 $$
 
-The outline leaves the hardware tangentially, as a drop hangs from an edge it wets, and there is no round end to cut off beside the notch. From a fillet's end, 60 pt spans the wall, the corner, and the start of the chin: the frame is a film where it leaves the screen's top edge and carries its weight under the housing.
+The liquid runs out into the veil as a drop hangs from an edge it wets, and there is no round end to cut off beside the notch. On a frame, 80 pt spans the wall, the corner, and a quarter of the bottom run: the liquid starts from nothing where the wall meets the screen's top edge and carries its weight under the housing.
 
 The drawn waves are smoothed along the arc by a Gaussian of $\sigma=16$ pt, which scales each mode by the Gaussian's own transform:
 
@@ -1027,7 +1033,7 @@ $$
  w_m=e^{-\frac12(k_m\sigma)^2},\qquad k_m=\frac{m\pi}{L}.
 $$
 
-Of the 237 pt frame's eight modes it keeps 98% of the first and 24% of the last. What a blurred edge cannot show it should not draw: ripples shorter than the haze is wide read as a polygon under it, not as liquid.
+Of the 232 pt frame's eight modes it keeps 98% of the first and 22% of the last. What a blurred edge cannot show it should not draw: ripples shorter than the haze is wide read as a polygon under it, not as liquid.
 
 ### Wave limit
 
@@ -1037,7 +1043,7 @@ $$
  M\,|\theta|\le0.03\ \mathrm{pt^{-1}}\,H_0.
 $$
 
-A newborn body wells up smoothly and waves once there is something to wave: `MercurySimulationTests` holds the drawn depth within a factor of 1.6 of the body's own, and its change under 4 pt a frame, through the first second at every seed it tries. The melt is on the left because the thin ends take proportionally more, so the film there never holds back the waves under the housing. Over 20 s of every pose on four seeds a settled body used at most 98% of the limit, so it shapes no pose, only an emergence.
+A newborn body wells up smoothly and waves once there is something to wave: `MercurySimulationTests` holds the drawn depth within a factor of 1.6 of the body's own, and its change under 4 pt a frame, through the first second at every seed it tries. The melt is on the left because the thin ends take proportionally more, so the film there never holds back the waves under the housing. Over 20 s of every pose on four seeds a settled body used at most 84% of the limit, so it shapes no pose, only an emergence.
 
 ### Ink and haze
 
@@ -1052,7 +1058,7 @@ $$
 $$
 
 $$
- \ell(n)=\mathcal E\left(\frac{n/\iota-0.2}{0.6}\right),
+ \ell(n)=\mathcal E\left(\frac be\right)\,\mathcal E\left(\frac{n/\iota-0.2}{0.6}\right),
  \qquad
  \iota=\sqrt{e^2+(10\ \mathrm{pt})^2}.
 $$
@@ -1063,9 +1069,9 @@ $$
  R(e)=e+w(e),
 $$
 
-26.3 pt from the spine under the speaking chin and 34.4 pt under the deepest one the ceiling allows. $R$ only grows with the depth, so the deepest edge of a piece bounds its haze, which is all the raster's sparse mask needs.
+16.2 pt from the spine beside the notch, 29.7 pt under the speaking chin, and 36.8 pt under the deepest one the ceiling allows. $R$ only grows with the depth, so the deepest liquid and veil of a piece bound its haze, which is all the raster's sparse mask needs.
 
-**Ink**, $\ell$, is the share of the liquid's light that gets through. It multiplies the displayed light, after the response, so the rim is the hardware's own black in every room and look, for at least the 2 pt of the root. The 10 pt joined to the depth keep a film a few points deep black out to its edge, so the notch's sides only soften and the light gathers where the liquid does, under the housing: lit, a thin side was a bright line between two dark ones. A speaking chin is clear of ink by its silhouette, and because the light keeps rising almost to there, no lit band has an inner edge of its own.
+**Ink**, $\ell$, is the share of the liquid's light that gets through. It multiplies the displayed light, after the response, so the rim is the hardware's own black in every room and look, for at least the 2 pt of the root. The 10 pt joined to the depth keep a body just leaving the notch black until it gathers. And light shows only where there is liquid, by $b/e$, its share of the depth: the veil alone is black to its edge, and so are the thin ends of a frame beside the notch, which lit were a bright line between two dark ones, trim around the hardware. A speaking chin is clear of ink by its silhouette, and because the light keeps rising almost to there, no lit band has an inner edge of its own.
 
 ### The crown on the haze
 
@@ -1083,7 +1089,7 @@ The quarter stands for the scattering: haze averages each reflection over a lobe
 
 Haze scatters what it reflects, so a collar reads the room at its roughest prefiltered level, 0.25 (`MercuryEnvironment.scattered`): one table read a pixel, as on the island, from a level that is baked when a collar first asks for it. Every finish leaves that level alone ([Finish](#finish)), so Finish is the one option of a look that a collar does not show.
 
-At that level the benchmark's 64 stock rooms meter a contrast $s_h/s_m$ of 1.47 at their median and 3.05 at most. The response stretches whatever contrast it is given onto the same two targets, so the smoother the haze made a room, the harder the response drew it: a typical room came out as a bright line beside a dark one. A collar's solve therefore takes
+At that level the benchmark's 64 stock rooms meter a contrast $s_h/s_m$ of 1.30 at their median and 1.82 at most. The response stretches whatever contrast it is given onto the same two targets, so the smoother the haze made a room, the harder the response drew it: a typical room came out as a bright line beside a dark one. A collar's solve therefore takes
 
 $$
  s_h\leftarrow\max(s_h,\,4\,s_m),
@@ -1091,11 +1097,11 @@ $$
  y_m\leftarrow1.55\,y_m.
 $$
 
-The floor leaves every stock room its own contrast, and only a coat that splits the light offers more, Oil Slick up to 12. The lift, from the stock 0.32 to 0.50, gives back what the ink and the edge both take from the light. Increase Contrast re-solves the same floored anchors, and a look's Brightness and Contrast move the collar's targets as they move the island's.
+The floor leaves every stock room its own contrast. Of the looks, only Oil Slick, Arctic Platinum, and Midnight Cruise offer more in some of those rooms, 6.9 at most. The lift, from the stock 0.32 to 0.50, gives back what the ink and the edge both take from the light. Increase Contrast re-solves the same floored anchors, and a look's Brightness and Contrast move the collar's targets as they move the island's.
 
 ### One pixel per point
 
-Haze dissolves over points rather than pixels, so a hazed collar is drawn at one pixel per point (`MercuryAppearance.rasterScale(on:)`), and the layer's linear filter gives back what a second would have shown. Against the 2× raster, 99.9% of its pixels lie within 15 code values and the worst, beside the rim, within 33. It takes a quarter of the pixels and under half the time ([Measured gates](#measured-gates)).
+Haze dissolves over points rather than pixels, so a hazed collar is drawn at one pixel per point (`MercuryAppearance.rasterScale(on:)`), and the layer's linear filter gives back what a second would have shown. Against the 2× raster, over every pose in four rooms on both fixture housings, 99.9% of its pixels past the hardware's edge lie within 7 code values and the worst within 9. It takes a quarter of the pixels and under half the time ([Measured gates](#measured-gates)).
 
 ### The crisp edge
 
@@ -1106,10 +1112,13 @@ The haze is the one translucent thing the body draws. For a reader who asked for
 | alternative | decision |
 | --- | --- |
 | The island's polished cross-section | Rejected. Against black hardware it reads as trim clipped around the notch. |
+| Walls that only soften the hardware's edge | Rejected. The straight walls stayed in plain sight, and the notch read smaller than the collar around it. |
 | Walls as deep as the chin | Rejected. The first collar's read as a tube around the housing. |
+| Light on the veil | Rejected. Beside black hardware a lit side reads as an outline around the notch. |
+| Ears along the screen's top edge | Rejected. The veil's flare already joins the bezel as the hardware does, and anything longer covers menu titles, or an empty band over a full-screen app. |
+| Giving the walls back while the pointer is in the menu bar | Rejected. The notch would shrink as the pointer neared it, and clicks there pass through the collar either way. |
 | A crown 1.3 times as wide as the haze | Rejected. It evened the reflection in two rooms and broke it up in a third. |
 | A rougher room level than 0.25 | Rejected. The metering stretched it back onto the same two targets, and it would bake a fourth table. |
-| A film along the ears over a full-screen app | Rejected. A frame that only softens the notch's sides has nothing to add in the empty band beside them. |
 
 ## Display-synchronized 120 Hz presentation
 
@@ -1385,14 +1394,14 @@ $$
  H'_0=\sigma b_kH_0,
 $$
 
-so the shaped envelope keeps its skew and neck on the retapered family. On the island the span also shortens with Size, $L'=\sigma L$. On a collar the length is left alone: it is the housing outline the collar's ladder measures, and moving its stations along the curved spine would carry them to arc lengths whose wall reach the gauge never checked. There Size and Build set the thickness and Taper the ends. Four properties follow from ratios rather than from new measurement:
+so the shaped envelope keeps its skew and neck on the retapered family. On the island the span also shortens with Size, $L'=\sigma L$. On a collar the length is left alone, because it is the housing outline the collar's ladder measures, and so is the veil, because it covers the hardware: there Size and Build set the liquid's thickness and Taper its ends. Four properties follow from ratios rather than from new measurement:
 
-1. **Containment.** $\sigma b_k\le1$, and $G_t\le G$ pointwise when $g_t\le0.46$, so every drawn edge lies inside the edge the gauge contained at the same station: within 17 pt on the island, and on a collar within its ceiling and the reach `MercurySpine.reach(at:under:)` gives at that station's own arc length, which the unscaled length keeps.
+1. **Containment.** $\sigma b_k\le1$, and $G_t\le G$ pointwise when $g_t\le0.46$, so every drawn edge lies inside the edge the gauge contained at the same station: within 17 pt on the island, and within its ceiling on a collar.
 2. **Horizontal reach.** On the island the drawn span and its round ends, scaled by $\sigma b_kg_t/g_{end}\le1$, never reach past the stock body on the same trajectory, so the 196 pt canvas holds every look's body as it holds the stock one ([Exact containment](#exact-containment-on-the-drawn-envelope)).
 3. **Pose distinctness.** On the island, listening stays $82\sigma\ge69.7$ pt longer than warming and speaking $20\sigma\ge17$ pt longer than listening; Build divides every drawn aspect $L/2H$ by $b_k$, so warming stays a compact bead, $58/(17b_k)\le4.5$, for $b_k\ge0.758$, while listening only grows longer against its depth. On a collar every length is the stock one and every depth shrinks by the same $\sigma b_k$, so the ladder keeps its order and warming stays a bead, $96/(24\sigma b_k)\le5.9$, whose melting ends take half its length. The grids stop at $\sigma=0.85$ and $b_k=0.80$.
 4. **Stock dynamics.** The kit never touches the dynamics, so at the stock law the body's trajectory is the stock body's, whatever the kit draws.
 
-The crown aspect $\beta\in[0.60,1.00]$ applies on both layouts and reaches pixels and metering as `MercuryField.crownAspect`. At $\beta=1$ the crown stands 17 pt tall on the island, its ceiling, and 34.4 pt on the collar, its haze's reach there, and the finite-eye series stays inside its bound on both canvases ([Finite eye and reflection](#finite-eye-and-reflection)). Toward $\beta=0$ the flat plateau of the rejected crown returns, so the grid stops at 0.60.
+The crown aspect $\beta\in[0.60,1.00]$ applies on both layouts and reaches pixels and metering as `MercuryField.crownAspect`. At $\beta=1$ the crown stands 17 pt tall on the island, its ceiling, and 36.8 pt on the collar, its haze's reach there, and the finite-eye series stays inside its bound on both canvases ([Finite eye and reflection](#finite-eye-and-reflection)). Toward $\beta=0$ the flat plateau of the rejected crown returns, so the grid stops at 0.60.
 
 ### Motion law
 
@@ -1414,13 +1423,13 @@ $$
  H(iW)=\frac{\Omega_\infty^2}{\Omega_\infty^2-W^2+icW+\Omega_1^2\dfrac{iW\tau}{1+iW\tau}}.
 $$
 
-Tempo and viscosity move every term but $W$, and with them that gain. The island's speaking fundamental follows the voice with $|H|=0.909$ at stock, 1.374 at tempo 0.7, and 0.795 at 1.5; on the 185×32 pt collar's 237 pt speaking frame, nearer its glassy resonance, the stock gain is 1.47. Uncompensated, a slow tempo would swell the calibrated crests and a fast one shrink them. Each mode's voice force, in both families, is therefore multiplied at the mode's current extent by
+Tempo and viscosity move every term but $W$, and with them that gain. The island's speaking fundamental follows the voice with $|H|=0.909$ at stock, 1.374 at tempo 0.7, and 0.795 at 1.5; on the 185×32 pt collar's 232 pt speaking frame, nearer its glassy resonance, the stock gain is 1.41. Uncompensated, a slow tempo would swell the calibrated crests and a fast one shrink them. Each mode's voice force, in both families, is therefore multiplied at the mode's current extent by
 
 $$
  c_m=\frac{|H_{stock}(iW_m)|}{|H_{tuned}(iW_m)|},
 $$
 
-which restores the stock following gain: 0.662 and 1.143 for that fundamental. Across the range the factor runs from 0.58 to 1.24 on the island's poses and from 0.30 to 4.0 on the collar's long bodies, which sit nearer their resonance. It is part of the equilibrium the modes are held to, so a reset or a Reduce Motion entry places them on the compensated equilibrium too. At stock tempo and viscosity the factor is exactly 1 and is not evaluated.
+which restores the stock following gain: 0.662 and 1.143 for that fundamental. Across the range the factor runs from 0.58 to 1.24 on the island's poses and from 0.31 to 3.6 on the fixture collars' long bodies, which sit nearer their resonance. It is part of the equilibrium the modes are held to, so a reset or a Reduce Motion entry places them on the compensated equilibrium too. At stock tempo and viscosity the factor is exactly 1 and is not evaluated.
 
 Each look multiplies the stock body's calibrated gains. The multipliers are safe because the gauge contains any finite amplitude and, below containment, the mode law is linear: prominence scales with reactivity and the compensation, and the mirror correlation depends only on the ratio of the two gains, which only Slither moves. Reduce Motion stays structural: autonomous kicks, slither's share included, are applied only while it is off, whatever the tune; its entry still settles the modes to equilibrium; and the body shape's gesture and arrival kicks are spent unapplied. Voice, pose, and the outcome gestures' mode kicks remain.
 
@@ -1475,7 +1484,7 @@ Measured on 2026-11-10 on an Apple Silicon (M-series) development Mac, in one pr
 | Coloured key-light gel | Rejected. Only Room of Ten has discrete lamps to tint; temperature and underglow cover the need. |
 | Calibration re-solved per look | Rejected. Multipliers on the stock solve are provably safe. |
 | Lower-edge lag and dispersion options | Rejected. A lag of zero reintroduces the breathing pill, and dispersion changes only high-mode texture. |
-| Body-kit length on the collar | Rejected. The collar's length is the housing outline; stations moved along the curved spine would leave the wall-reach proof. |
+| Body-kit length on the collar | Rejected. The collar's length is the housing outline; a shorter frame would leave its walls. |
 | Morph on the volume law | Rejected. The volume is the flow through the notch that paces emergence, the swallow, and the 48-substep hand-off drain. |
 | Preview on the real island panel | Rejected. A visible island means a live microphone. |
 
@@ -1504,7 +1513,7 @@ Each raster row is shaded in stages. A pixel's shading is one chain of dependent
 
 | alternative | decision |
 | --- | --- |
-| Authored rim/highlight/gradient | Rejected. It decouples light from deformation and makes the surface read as illustrated chrome. The collar's ink and haze are the one exception, and only say how the body leaves the hardware ([The collar's haze](#the-collars-haze)). |
+| Authored rim/highlight/gradient | Rejected. It decouples light from deformation and makes the surface read as illustrated chrome. The collar's veil, ink, and haze are the one exception, and only say how the body leaves the hardware ([The collar's haze](#the-collars-haze)). |
 | Moving environment | Rejected. It produces a mechanical rotating-light sweep. |
 | Schlick Fresnel | Rejected. It never falls below normal-incidence reflectance, so it misses the principal-angle dip; maximum absolute error is `0.167` against the spectral mercury reflectance. |
 | Metal shader | Rejected. The optimized CPU path fits the budget without shader resources, extra packaging, or a second rendering oracle. |
@@ -1518,7 +1527,7 @@ Each raster row is shaded in stages. A pixel's shading is one chain of dependent
 
 ## Measured gates
 
-`make ui-mercury-bench` is permanent and production-backed, and `make check` runs it. The hard-gate column is the contract `MercuryChromeBenchmark` enforces. The result column of the first table is the stock look's measurement on the development M4 Pro: the island's of 2026-10-30, four runs on an idle machine, and the collar's of 2026-12-22, two runs, each with the range where the runs differ. Rerun the target for current values, which it writes to `.build/ui-harness/mercury/benchmark.json`.
+`make ui-mercury-bench` is permanent and production-backed, and `make check` runs it. The hard-gate column is the contract `MercuryChromeBenchmark` enforces. The result column of the first table is the stock look's measurement on the development M4 Pro: the island's of 2026-10-30, four runs on an idle machine, and the collar's of 2026-12-22, three runs beside other work, in which the island's raster p50 read 0.387–0.399 ms, each with the range where the runs differ. Rerun the target for current values, which it writes to `.build/ui-harness/mercury/benchmark.json`.
 
 | measurement | result | hard gate |
 | --- | ---: | ---: |
@@ -1533,13 +1542,13 @@ Each raster row is shaded in stages. A pixel's shading is one chain of dependent
 | engine + layer p50 / p99 | 0.345–0.352 / 0.386–0.420 ms | ≤0.65 / 0.85 ms |
 | engine + layer CPU at 120 Hz | 0.0411–0.0421 core | ≤0.08 core |
 | collar sessions | 64/64 pass | zero failures |
-| collar displayed median, listening / speaking | 0.489–0.504 / 0.467–0.521 | 0.35–0.65 |
-| collar 95th percentile | 0.514–0.797 | 0.40–0.92 |
+| collar displayed median, listening / speaking | 0.490–0.504 / 0.474–0.522 | 0.35–0.65 |
+| collar 95th percentile | 0.517–0.746 | 0.40–0.92 |
 | collar near-white area, standard / Increase Contrast | 0 / 0 | ≤0.02 |
-| hazed collar raster p50 / p99 | 0.192–0.195 / 0.205–0.207 ms | ≤0.55 / 0.70 ms |
-| hazed collar raster CPU at 120 Hz | 0.0231–0.0234 core | ≤0.066 core |
-| crisp collar raster p50 / p99 | 0.451–0.459 / 0.479–0.504 ms | ≤0.55 / 0.70 ms |
-| crisp collar raster CPU at 120 Hz | 0.054–0.055 core | ≤0.066 core |
+| hazed collar raster p50 / p99 | 0.219–0.226 / 0.229–0.262 ms | ≤0.55 / 0.70 ms |
+| hazed collar raster CPU at 120 Hz | 0.0264–0.0270 core | ≤0.066 core |
+| crisp collar raster p50 / p99 | 0.519–0.540 / 0.545–0.658 ms | ≤0.55 / 0.70 ms |
+| crisp collar raster CPU at 120 Hz | 0.063–0.065 core | ≤0.066 core |
 
 The look gates run in the same target. They report under `overcastDistribution`, `looks` (the collar's corpus under `looks.collarLooks`), and `lookPerformance`, and on the run's second `mercury-benchmark:` line:
 
@@ -1559,24 +1568,24 @@ The look corpus renders each of the twelve looks in its own room over 64 seeds, 
 
 Every body the bench measures is placed at rest on its pose and settled 600 substeps on a `MercurySpeechMeter`, as calibration's are: a speaking body hears live-like speech, a new level every 40 ms, and a listening body hears the quiet room held still. The measurements are taken at those 600 substeps and, for the motion series, over 30 s more at a sample every 75 ms. A speaking buffer held still would measure its own phase rather than what a speaking user sees: it keeps advecting through a thick half and a thin one, and at 600 substeps a frozen speaking body sat at the 5th percentile of its own series, so the bench would time a thin body.
 
-The bench also screens a 64-seed collar corpus around the 185×32 pt housing, on its 230×66 pt canvas. Each seed is a session: its own listening and speaking collar bodies, the speaking one hearing that seed's own speech, settled 600 substeps in its own room and lit through the response `MercuryCalibration` meters on that seed's collar bodies, as the engine lights them. The collar shows only its outer half, below and beside the housing, so it reflects a different part of the room than the island's whole crown, and a response metered on the island's body is not the collar's.
+The bench also screens a 64-seed collar corpus around the 185×32 pt housing, on its 232×68 pt canvas. Each seed is a session: its own listening and speaking collar bodies, the speaking one hearing that seed's own speech, settled 600 substeps in its own room and lit through the response `MercuryCalibration` meters on that seed's collar bodies, as the engine lights them. The collar shows only its outer half, below and beside the housing, so it reflects a different part of the room than the island's whole crown, and a response metered on the island's body is not the collar's.
 
 Its bounds are the haze's rather than the mirror's: chrome must show contrast, and haze must not. A seed fails when, for either body, mapped luminance has a median outside `[0.35, 0.65]`, a p95 outside `[0.40, 0.92]` or more than 6 times the p05, or less than `1.5` contrast ratio against any of the three grounds, the housing's black counting as the body's dark end; or when crushed-black area exceeds `0.02`, p95 local saturation `0.12`, or whole-body colour cast `0.07`. Near-white area is read off the drawn pixels, ink and edge included, and must stay at or below `0.02` under both contrast settings. The speaking collar, timed on the performance screen's seed and room, both hazed at 1× and crisp at 2×, must meet the island's raster p50, p99, and 120 Hz CPU gates.
 
 The engine-and-layer timing first plays the emergence out untimed, 90 frames of one substep each, 0.75 s, after which the body holds 99.5% of its pose's volume and 99.8% of its length, so it times the speaking body in its pose rather than its growth from nothing. The meter ticks between frames, as a level reaches the model between two display-link callbacks, so the engine meets each new buffer inside the next frame as one voice refresh. The raster timings, island and collar, draw a body placed at rest on its pose, which never emerges.
 
-The visual companion is `make ui-mercury`, which writes the contact sheets listed in [ui-harness.md](ui-harness.md#artifacts-and-goldens) under `.build/ui-harness/mercury/`. It is an inspection tool, not a gate.
+The visual companion is `make ui-mercury`, which writes the contact sheets listed in [ui-harness.md](ui-harness.md#artifacts-and-goldens) under `.build/ui-harness/mercury/`; `make ui-notch` writes only the collar's close-ups, with the hardware drawn over them. Both are inspection tools, not gates.
 
 The relevant automated contracts include:
 
-- `MercurySimulationTests`: replay and batch independence through emergence, lean, frame forcing, and an arrival; distinct seeds; containment under adversarial meters and at the widest skew on the deepest body; a collar drawn under its own 24 pt ceiling whatever its meter, its speaking chin reaching past the island's 17; a body at its height wall that keeps its crests, reaching 13.24 pt and never passing it; time-averaged edge independence on live and still poses, with the contact line lowering the mirror correlation; Reduce Motion stillness; one-shot outcome impulses; distinct poses, speaking longer and deeper than listening; emergence from nothing; gesture wobble that Reduce Motion removes; the skew's area share and the neck's unbroken waist; a lean inside the sway wall, and the speaking island body stopped at its track's end; one kick per arrival token, and an older token that never kicks again; the collar ladder framing the notch or hanging under it, every rung deepened by its ceiling and none held by its height wall, and its drive limits; draining and dismissing asking both ladders for nothing; a drive carrying the controller's pose context, lean, and arrival; a collar welling up out of the notch without a jump in its drawn depth; a retune back to stock running the stock law bit for bit, and a retune that moves nothing; every tune extreme inside the island and the collar through adversarial meters, gestures, replay, Reduce Motion, shoves and arrivals, swallow, and emergence; following compensation handing every mode its stock following; no Shimmer holding a silent body still off the capsule, and Reduce Motion removing shimmer whatever the tune; Slither keeping the two edges apart; Drama scaling the blows and not the gathering; Morph pacing the shape and never the swallow; the body kit as a drawing transform of the stock law that keeps every pose distinct; a replay retracing the live transition from processing, and a rearmed gesture landing on the next advance only; a tune clamped before it enters the law; tuned advancing replayable and batch independent;
-- `MercuryStockBaselineTests`: the stock look against frozen FNV-1a digests, the island's printed on `96fa829` and the collar's when it was given its haze — 24 trajectories, 14 on the island (one handing off to the collar) and 10 on the collar, through emergence, live meters, every gesture, Reduce Motion turned on mid-swing, meters pressing containment, uneven batching, the sway wall, arrivals, panel forcing, the swallow, and the hand-off; the calibrated gains' bit patterns; Studio radiance at five roughness levels with every field of the island and collar responses for three seeds; and the raster bytes of two island and two collar frames under both contrast settings;
-- `MercuryHazeTests`: a collar's edge half transparent exactly on the silhouette and opaque at the rim, at every depth, at both raster scales, hazed and crisp; ink that keeps a film black to its edge and clears under the housing;
+- `MercurySimulationTests`: replay and batch independence through emergence, lean, frame forcing, and an arrival; distinct seeds; containment under adversarial meters and at the widest skew on the deepest body; a collar drawn under its own 24 pt ceiling whatever its meter, its speaking chin reaching past the island's 17; a body at its height wall that keeps its crests, reaching 13.24 pt and never passing it; time-averaged edge independence on live and still poses, with the contact line lowering the mirror correlation; Reduce Motion stillness; one-shot outcome impulses; distinct poses, speaking longer and deeper than listening; emergence from nothing; gesture wobble that Reduce Motion removes; the skew's area share and the neck's unbroken waist; a lean inside the sway wall, and the speaking island body stopped at its track's end; one kick per arrival token, and an older token that never kicks again; the collar ladder framing the notch or hanging under it, every rung deepened by its ceiling, none held by its height wall and each deep enough for the whole veil, and its drive limits; draining and dismissing asking both ladders for nothing; a drive carrying the controller's drain, lean, and arrival; a collar welling up out of the notch without a jump in its drawn depth; a retune back to stock running the stock law bit for bit, and a retune that moves nothing; every tune extreme inside the island and the collar through adversarial meters, gestures, replay, Reduce Motion, shoves and arrivals, swallow, and emergence; following compensation handing every mode its stock following; no Shimmer holding a silent body still off the capsule, and Reduce Motion removing shimmer whatever the tune; Slither keeping the two edges apart; Drama scaling the blows and not the gathering; Morph pacing the shape and never the swallow; the body kit as a drawing transform of the stock law that keeps every pose distinct; a replay retracing the live transition from processing, and a rearmed gesture landing on the next advance only; a tune clamped before it enters the law; tuned advancing replayable and batch independent;
+- `MercuryStockBaselineTests`: the stock look against frozen FNV-1a digests, the island's printed on `96fa829` and the collar's when it was given its veil — 24 trajectories, 14 on the island (one handing off to the collar) and 10 on the collar, through emergence, live meters, every gesture, Reduce Motion turned on mid-swing, meters pressing containment, uneven batching, the sway wall, arrivals, panel forcing, the swallow, and the hand-off; the calibrated gains' bit patterns; Studio radiance at five roughness levels with every field of the island and collar responses for three seeds; and the raster bytes of two island and two collar frames under both contrast settings;
+- `MercuryHazeTests`: a collar's edge half transparent exactly on the silhouette and opaque at the rim, at every depth, at both raster scales, hazed and crisp; ink that keeps a film black to its edge and clears under the housing; a veil that is black wherever no liquid lies over it, comes and goes with the body, and only thins away from the screen's top edge, at the rate it reports;
 - `MercuryGelTests`: the propagator as the identity at zero step and a semigroup under doubling; the arm-off block against the closed-form damped oscillator; the stationary covariance against the Lyapunov equation and an impulse-response sum; a struck fundamental that rings and a held one that remembers how long it was held; positive, finite modal parameters across the modal range; a zero state that stays zero; batch independence; Tempo running every mode faster while Viscosity only damps it; the following gain as the steady swing of a carried equilibrium;
 - `MercuryBodyShapeTests`: an aspect step that rings and settles at constant volume; Reduce Motion taking every rung of the island and collar ladders straight to every other, emergence and swallow included, whether it is on from the start or turned on up to 60 gel substeps into the transition, with length, half-height, sway, skew, and neck each monotone, at every Morph; volume without overshoot; `L·H = V` through wobble, kicks, forcing, and a swallow; adversarial drives that never leave the limits on the island or a collar spine; a pose past the sway wall or the track's end equal to the pose at it; the sway stopped at the island track's ends, with the whole wall left on the collar; a reset that lands where a step holds the pose; a swallow that empties monotonically with and without Reduce Motion; emergence in pose; a pose step that snaps where a force creeps; frame forcing as an exact equilibrium shift; batch independence; Morph pacing the shape laws and never the volume;
 - `MercuryCrownTests`: analytic derivatives, full crown, limb regularization, each across the Crown range at the island's depths and the collar's 24 pt ceiling;
-- `MercurySpineTests`: the island axis; collar regions, clamped corners, joins with the plateau's exact curvature and a frame that is the curve's own, and mirror symmetry; eased bends whose curvature is continuous across every join and ramp hand-over and which keep their circle's footprint, with $S=1.62051\,r$, $\kappa_pr=1.14038$, and a rim gap of $0.04873\,r$; `rimDistance` as the distance outside the circular housing; ramp feet within four Newton steps; chart round trips, the brute-force nearest point against a resampled outline whose eased bends are integrated by Simpson's rule from their curvature profile alone, the curvilinear metric, and no chart exactly inside the housing and above the screen; unique fillet offsets; ears continued past their ends; one station per column on horizontal runs; taper plateaus, bounds, C¹ continuity, and analytic slope; a film-only upper band;
-- `MercuryFieldTests`: pixel/hit identity on the island and both fixture collars; the island bit for bit as the closed-form straight ribbon; island containment; no island body reaching either end of its 196 pt canvas at full lean, under the hardest drag, or on adversarial meters; the wider island canvas adding only transparent margins, byte for byte and metered sample for sample; one connected body, a collar's running out to nothing at both ends; the hit region's panel-to-field conversion; one evaluation behind value, gradient, and sample; the analytic gradient against central differences on every collar primitive; a gradient continuous across every join; housing exclusion; a body that leaves the housing in its own black; a live frame short of its walls' bisectors and within 10 pt of the housing in the menu-bar band; housing-rim antialiasing; the sparse raster against the full loop, hazed and crisp, with covered pixels in the rim sliver on both collars;
+- `MercurySpineTests`: the island axis; collar regions, clamped corners, joins with the plateau's exact curvature and a frame that is the curve's own, and mirror symmetry; eased bends whose curvature is continuous across every join and ramp hand-over and which keep their circle's footprint, with $S=1.62051\,\rho$, $\kappa_p\rho=1.14038$, and a rim gap of $0.04873\,\rho$; `rimDistance` as the distance outside the circular housing; ramp feet within four Newton steps; chart round trips, the brute-force nearest point against a resampled outline whose eased bends are integrated by Simpson's rule from their curvature profile alone, the curvilinear metric, and no chart exactly inside the housing and above the screen; walls that chart everything beside them up to the screen's top edge and run on into the bezel past either end; one station per column on horizontal runs;
+- `MercuryFieldTests`: pixel/hit identity on the island and both fixture collars; the island bit for bit as the closed-form straight ribbon; island containment; no island body reaching either end of its 196 pt canvas at full lean, under the hardest drag, or on adversarial meters; the wider island canvas adding only transparent margins, byte for byte and metered sample for sample; one connected body, a collar's running out into its veil at both ends; the hit region's panel-to-field conversion; one evaluation behind value, gradient, and sample; the analytic gradient against central differences on every collar primitive; a gradient continuous across every join; housing exclusion; a body that leaves the housing in its own black; opaque black beside both walls in every state on both fixture housings, hazed and crisp, with the menu bar clear 16 pt out; housing-rim antialiasing; the sparse raster against the full loop, hazed and crisp, with covered pixels in the rim sliver on both collars;
 - `MercuryEnvironmentTests`: positivity, seed replay, power conservation, chroma neutrality, octahedral seam continuity; stock lighting baking the shipped rooms, the finish level layout, white balance without exposure, underglow from below, lit-room replay; a room rebuilt from cached levels equal to its cold bake, and a rough Overcast room keeping its own smooth level;
 - `MercurySpectralTests`: colour-matching and D65 tables against their published integrals and chromaticity, white mapping, sampled-constant provenance, neutral normal incidence, complex-amplitude Fresnel cross-check;
 - `MercuryPaintTests`: the stock table bit for bit against the spectral oracle, and its reads bit for bit through the shipped lerp; paints sharing the stock observer, mercury's substrate as the stock oracle's table, and bare spectral mercury as the stock oracle; dataset rows, film dispersion, the closed-form conductor, vanishing films, the gamut floor keeping luminance and hue, every metal under every coat against its spectral oracle, unit-luminance white balance, the stock albedo, Clear Coat as colourless Candy, one table per equivalent paint, user colours;
@@ -1588,7 +1597,7 @@ The relevant automated contracts include:
 - `MercurySurfaceViewTests`: a suspended surface keeping its last image through new looks and pinned steps, and resuming, pinned or live, with the current look's bytes at once;
 - `RecordingOverlayLayoutTests` (in `MercuryEngineTests.swift`): the island's established panel and status frames, with its 196×34 pt canvas 8 pt past the envelope at each end; both fixture collars rebuilt from their housings; the island for notchless, mirrored, and unwearable housings; a collar hit region that rejects the menu-bar band and accepts the chin;
 - `RecordingOverlayConductorTests`: hand-off timelines on the substep clock, a drain that re-frames on empty volume or at its 48-substep cap, a return during the drain that grows the body again without a re-frame, a drain re-aimed at a third display, instant moves, and an emergence settling after 60 substeps; a relayout that siphons the body on its own display; the destination and lean the conductor names; exit and arrival signs from the displays' centres; `RecordingOverlayHandOffGeometryTests` (same file): the collar frame on each fixture housing with its outline 2 pt inside, the window lean in half display widths held to ±1, Quartz window frames in AppKit coordinates;
-- `RecordingOverlayPointerGateTests`: a collar that ignores its band and takes its chin, an island that takes its body and ignores the rest of its panel, mouse locations in the panel's flipped space, a panel written only when the answer changes, the pointer in the band beside the housing only, a held press that keeps the mouse everywhere but through a forced click-through;
+- `RecordingOverlayPointerGateTests`: a collar that ignores its band and takes its chin, an island that takes its body and ignores the rest of its panel, mouse locations in the panel's flipped space, a panel written only when the answer changes, a held press that keeps the mouse everywhere but through a forced click-through;
 - `RecordingOverlayDragTests`: tether pulls under 24 pt that snap back, tear-offs under the hand on the island and the collar with the grab held to the island canvas and the centre to the padded frame, free islands that follow at once, a click that leaves a free island be, releases within and beyond 48 pt of each anchor kind, Reduce Motion's snapless tear-offs, jumps and re-frames; κ, the snap rates, docking by layout, distance and Reduce Motion, and the glide's monotone landing;
 - `MercuryPanelMotionTests`: zero forcing for a constant-velocity drag and exactly the acceleration, clamped, for a constant one at 120, 60, 75, and 48 Hz cadences; a body that lags its panel and swings forward at the stop; restarts that are not felt and moves that are; forcing resolved onto each layout's axes with the tether added; the 24 pt tether settling the sway at 6 pt within 0.05 pt in 3 s on the collar and the listening island, and at the speaking island's 4 pt track end, monotone under Reduce Motion;
 - `RecordingOverlayPlacementTests`: `(u, v)` round trips and the same relative spot on two displays, clamping into the padded range, docked and free arrangements and dock anchors on both fixtures, persistence against an injected suite with absent, malformed, and legacy keys; Settings' Dock Island persisting the docked placement through the seam and asking the island to follow once, and a hidden island starting its next session docked;
@@ -1622,9 +1631,9 @@ The room is generated from a seed. It does not read wallpaper, windows, desktop 
 | body shape: volume, aspect, sway, skew, neck, and their limits | `Sources/Voiceour/MercuryBodyShape.swift` |
 | calibrated gains and per-layout look metering | `Sources/Voiceour/MercuryCalibration.swift` |
 | live-like speech and quiet-room meters for calibration and the benchmark | `Sources/Voiceour/MercurySpeechMeter.swift` |
-| spine, eased bends, exact curvilinear chart, and taper | `Sources/Voiceour/MercurySpine.swift` |
+| spine, eased bends, and exact curvilinear chart | `Sources/Voiceour/MercurySpine.swift` |
 | signed silhouette on the spine | `Sources/Voiceour/MercuryField.swift` |
-| the collar's melt, swell, wave limit, ink, haze, and crown | `Sources/Voiceour/MercuryHaze.swift` |
+| the collar's veil, melt, swell, wave limit, ink, haze, and crown | `Sources/Voiceour/MercuryHaze.swift` |
 | crown and total derivative | `Sources/Voiceour/MercuryCrown.swift` |
 | static generated rooms, room lighting, and octahedral chart | `Sources/Voiceour/MercuryEnvironment.swift` |
 | the island's one observer (CIE 1931, D65, white-normalized linear-sRGB weights), liquid-mercury n and k, conductor reflectance | `Sources/Voiceour/MercurySpectral.swift` |
@@ -1644,7 +1653,7 @@ The room is generated from a seed. It does not read wallpaper, windows, desktop 
 | docked and free placement, normalization, persistence, and frame arithmetic | `Sources/Voiceour/RecordingOverlayPlacement.swift` |
 | tether, tear-off, carrying, docking rules, snap, and glide | `Sources/Voiceour/RecordingOverlayDrag.swift` |
 | panel acceleration by finite differences and the non-published forcing channel | `Sources/Voiceour/MercuryPanelMotion.swift` |
-| layout per display, placement, drag and dock wiring, session latch of seed and look, pose context, hand-off and dismissal | `Sources/Voiceour/RecordingOverlayController.swift` |
+| layout per display, placement, drag and dock wiring, session latch of seed and look, hand-off and dismissal | `Sources/Voiceour/RecordingOverlayController.swift` |
 | Settings ▸ Island, its showroom, and Dock Island | `Sources/Voiceour/ConsoleIslandSection.swift` |
 | the showroom stage's magnified geometry, its scaling frame (`IslandStageFrame`), the studio's constant ground (`IslandStudio`), and lit backdrop | `Sources/Voiceour/IslandStage.swift` |
 | the showroom's light from a look, its floor raster, and the floor's link and view (`ShowroomFloorLink`, `ShowroomFloor`) | `Sources/Voiceour/ShowroomStage.swift` |

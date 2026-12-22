@@ -40,10 +40,9 @@ struct MercuryFieldTests {
 
     /// The collar on both measured housings: the 185×32 pt notch of the default 14-inch
     /// panel and the 220×38 pt one the same panel shows at More Space. Each wears speaking
-    /// bodies at the speaking half-height and a deeper one: a chin that wraps the corners,
-    /// one that climbs the walls, and one that runs the whole spine to the far ends of both
-    /// ears, which is also swayed 8 pt so one end runs past its ear. The pose ladder's
-    /// longest collar body stops short of the ears' ends, so these poses are built here.
+    /// bodies at the speaking half-height and a deeper one: a chin that stays under the notch,
+    /// one that wraps the corners, and one that runs the whole spine, which is also swayed 8 pt so
+    /// one end runs up past the screen's top edge.
     private static let collars: [Collar] = {
         let rasterizer = MercuryRasterizer()
         let displays = [("notch", OverlayDisplay.fixtureNotch), ("wide notch", OverlayDisplay.fixtureWideNotch)]
@@ -106,7 +105,8 @@ struct MercuryFieldTests {
         return collars
     }
 
-    private static func poses() -> [(name: String, pose: MercuryPose, samples: [Float])] {
+    /// Every state of a session, with the levels its meter heard.
+    private static func sessions() -> [(name: String, model: RecordingOverlayModel, samples: [Float])] {
         let quiet: [Float] = [0.0, 0.02, 0.01, 0.03, 0.0, 0.04, 0.02, 0.0, 0.01, 0.05, 0.02]
 
         func model(_ levels: [Float], live: Bool, state: SessionState = .recording) -> RecordingOverlayModel {
@@ -138,24 +138,26 @@ struct MercuryFieldTests {
             errored.present(outcome)
         }
 
+        let silent = [Float](repeating: 0, count: 11)
         return [
-            ("speaking", MercuryPose.target(for: model(speaking, live: true)), speaking),
-            ("listening", MercuryPose.target(for: model(quiet, live: true)), quiet),
-            ("warming", MercuryPose.target(for: model(speaking, live: false)), speaking),
-            (
-                "processing",
-                MercuryPose.target(for: model([], live: false, state: .transcribing)),
-                [Float](repeating: 0, count: 11)
-            ),
-            ("lurch", MercuryPose.target(for: failed), [Float](repeating: 0, count: 11)),
-            ("gathered", MercuryPose.target(for: copied), [Float](repeating: 0, count: 11)),
-            ("collapse", MercuryPose.target(for: errored), [Float](repeating: 0, count: 11)),
+            ("speaking", model(speaking, live: true), speaking),
+            ("listening", model(quiet, live: true), quiet),
+            ("warming", model(speaking, live: false), speaking),
+            ("processing", model([], live: false, state: .transcribing), silent),
+            ("lurch", failed, silent),
+            ("gathered", copied, silent),
+            ("collapse", errored, silent),
         ]
     }
 
+    /// The island's rung for each of ``sessions()``.
+    private static func poses() -> [(name: String, pose: MercuryPose, samples: [Float])] {
+        sessions().map { ($0.name, MercuryPose.target(for: $0.model), $0.samples) }
+    }
+
     /// The body after 600 substeps at rest on `pose`, on the rest of the drive the ribbon gives a
-    /// body on `layout`: as long as the whole spine and as deep as its ceiling on a collar, whose
-    /// ends melt, and 168×17 pt on the island.
+    /// body on `layout`: on a collar's own track and ceiling, drawn through its haze, and on the
+    /// island's 168×17 pt.
     private static func geometry(
         pose: MercuryPose,
         samples: [Float],
@@ -167,9 +169,10 @@ struct MercuryFieldTests {
             pose: pose,
             samples: samples,
             reduceMotion: false,
-            maxLength: isCollar ? layout.spine.length : Double(MercuryMetrics.maxLength),
+            maxLength: isCollar
+                ? layout.spine.length + 2 * MercuryMetrics.maxSway : Double(MercuryMetrics.maxLength),
             maxHalfHeight: layout.spine.maxHalfHeight,
-            spine: isCollar ? layout.spine : nil
+            isCollar: isCollar
         )
         let simulation = MercurySimulation(seed: seed, gains: gains)
         simulation.reset(to: drive)
@@ -431,36 +434,35 @@ struct MercuryFieldTests {
     }
 
     /// A single connected component with a positive radius everywhere, so a detached
-    /// speck is unrepresentable rather than merely disallowed. On a collar the inner half
-    /// lies under the housing, so the visible band is followed halfway out from the
-    /// housing's edge to the outer edge instead of along the centre line, and the radius
-    /// runs out to nothing at both ends, where the body melts into the housing's edge.
+    /// speck is unrepresentable rather than merely disallowed. On a collar the liquid runs out to
+    /// nothing at both ends, and the veil holds the body together around the whole housing: half
+    /// the veil's depth out from the spine there is body at every arc length.
     @Test func theBodyIsOneConnectedComponent() throws {
-        var bodies: [(name: String, field: MercuryField)] = []
         for entry in Self.poses() where entry.pose.length > 0 {
-            bodies.append((entry.name, Self.field(pose: entry.pose, samples: entry.samples, seed: 41)))
-        }
-        for collar in try Self.requireCollars() {
-            bodies += collar.bodies.map { ($0.name, $0.field) }
-        }
-        for body in bodies {
-            let field = body.field
+            let field = Self.field(pose: entry.pose, samples: entry.samples, seed: 41)
             let spine = field.spine
-            let straight = Self.outline(of: spine) == nil
-            if !straight {
-                #expect(field.stationSample(at: field.spanStart).radius == 0, "\(body.name)")
-                #expect(field.stationSample(at: field.spanStart + field.length).radius < 1e-6, "\(body.name)")
-            }
-            for step in (straight ? 0 : 1)...(straight ? 200 : 199) {
+            for step in 0...200 {
                 let arcLength = field.spanStart + field.length * Double(step) / 200
                 let station = field.stationSample(at: arcLength)
-                #expect(station.radius > 0, "\(body.name) pinched at s = \(arcLength)")
-                let offset = straight ? station.center : (station.center + station.radius) / 2
-                let point = spine.point(at: arcLength) + offset * spine.frame(at: arcLength).normal
+                #expect(station.radius > 0, "\(entry.name) pinched at s = \(arcLength)")
+                let point = spine.point(at: arcLength) + station.center * spine.frame(at: arcLength).normal
                 #expect(
-                    field.value(at: CGPoint(x: point.x, y: point.y)) > 0,
-                    "\(body.name) broke at s = \(arcLength)"
-                )
+                    field.value(at: CGPoint(x: point.x, y: point.y)) > 0, "\(entry.name) broke at s = \(arcLength)")
+            }
+        }
+        for collar in try Self.requireCollars() {
+            let spine = collar.layout.spine
+            for body in collar.bodies {
+                let field = body.field
+                #expect(field.stationSample(at: field.spanStart).radius == 0, "\(body.name)")
+                #expect(field.stationSample(at: field.spanStart + field.length).radius < 1e-6, "\(body.name)")
+                for step in 0...200 {
+                    let arcLength = spine.length * Double(step) / 200
+                    let point =
+                        spine.point(at: arcLength) + MercuryHaze.veilDepth / 2 * spine.frame(at: arcLength).normal
+                    #expect(
+                        field.value(at: CGPoint(x: point.x, y: point.y)) > 0, "\(body.name) broke at s = \(arcLength)")
+                }
             }
         }
     }
@@ -527,42 +529,37 @@ struct MercuryFieldTests {
         }
     }
 
-    /// The analytic gradient is the derivative of the drawn field, on every primitive a
-    /// collar has: runs, walls, convex corners and concave fillets. A collar has no caps, since
-    /// its ends melt to nothing; the island's are held to their oracle below.
+    /// The analytic gradient is the derivative of the drawn field, on every primitive a collar has:
+    /// the run, the walls and the corners. A collar has no caps, since its ends melt into the veil;
+    /// the island's are held to their oracle below.
     ///
     /// Along the body the analytic rate interpolates the stations' finite-difference slopes,
     /// so the normal stays continuous, while the value interpolates the stations themselves.
-    /// The two part by exactly that smoothing of the untapered stations, scaled by the taper
-    /// at the point: `T·(|r₀_a − Δr₀| + |c₀_a − Δc₀|)/(L·metric)`, with `Δ` the chord of the
-    /// enclosing station interval. The taper is read at the point itself, so its own slope
-    /// enters exactly, and everything else, the metric included, must agree with central
-    /// differences to rounding. Across the corners, where the taper turns from the chin to
-    /// the film, nothing beyond that smoothing is left, so no facet is either.
+    /// The two part by at most that smoothing of the liquid's outer edge, `|b_a − Δb|/(L·metric)`,
+    /// with `Δ` the chord of the enclosing station interval: the edge enters the depth `√(v² + b²)`
+    /// at a rate of `b/e ≤ 1`. The veil is read in closed form at the point itself, so its flare
+    /// enters exactly, and everything else, the metric included, must agree with central differences
+    /// to rounding.
     @Test func theGradientIsTheDerivativeOfTheDrawnField() throws {
         let step = 1e-5
         let stations = Double(MercuryMetrics.columns)
         for collar in try Self.requireCollars() {
             let spine = collar.layout.spine
             var counts: [String: Int] = [:]
-            var worstCornerExcess = -Double.infinity
             for body in collar.bodies where body.halfHeight == 11.5 {
                 let field = body.field
                 let length = field.length
-                let top = body.geometry.top.map(Double.init)
-                let bottom = body.geometry.bottom.map(Double.init)
-                let radii = zip(top, bottom).map { ($0 - $1) / 2 }
-                let centres = zip(top, bottom).map { ($0 + $1) / 2 }
-                // How far the interpolated finite-difference slope of an untapered quantity
-                // strays from its interval's chord, per unit of the material coordinate.
-                func stray(_ quantity: [Double], interval: Int, fraction: Double) -> Double {
+                let edge = body.geometry.top.map(Double.init)
+                // How far the interpolated finite-difference slope of the liquid's edge strays
+                // from its interval's chord, per unit of the material coordinate.
+                func stray(interval: Int, fraction: Double) -> Double {
                     func slope(_ station: Int) -> Double {
                         let low = Swift.max(station - 1, 0)
-                        let high = Swift.min(station + 1, quantity.count - 1)
-                        return (quantity[high] - quantity[low]) / Double(high - low)
+                        let high = Swift.min(station + 1, edge.count - 1)
+                        return (edge[high] - edge[low]) / Double(high - low)
                     }
                     let interpolated = slope(interval) + (slope(interval + 1) - slope(interval)) * fraction
-                    return abs(interpolated - (quantity[interval + 1] - quantity[interval])) * stations
+                    return abs(interpolated - (edge[interval + 1] - edge[interval])) * stations
                 }
                 func derivative(at point: SIMD2<Double>) -> SIMD2<Double>? {
                     guard
@@ -577,76 +574,59 @@ struct MercuryFieldTests {
                 for interval in 0..<MercuryMetrics.columns {
                     for fraction in [0.25, 0.5, 0.75] {
                         let arcLength = field.spanStart + length * (Double(interval) + fraction) / stations
-                        let station = field.stationSample(at: arcLength)
+                        guard arcLength > step, arcLength < spine.length - step else { continue }
                         let frame = spine.frame(at: arcLength)
-                        let untapered =
-                            stray(radii, interval: interval, fraction: fraction)
-                            + stray(centres, interval: interval, fraction: fraction)
-                        for spread in [-0.6, -0.2, 0.2, 0.6, 1.15] {
-                            let offset = station.center + spread * station.radius
-                            let point = spine.point(at: arcLength) + offset * frame.normal
-                            // Only points whose own foot is this station, which also leaves out
-                            // the hidden half under the housing.
+                        let foot = spine.point(at: arcLength)
+                        let depth = try #require(field.sample(at: foot + frame.normal)).value + 1
+                        for spread in [0.2, 0.6, 0.95, 1.15] {
+                            let point = foot + spread * depth * frame.normal
                             guard
                                 let chart = spine.chart(at: point),
-                                abs(chart.arcLength - arcLength) < 1e-7,
-                                abs(chart.normalOffset - offset) < 1e-7,
                                 let numeric = derivative(at: point),
                                 let analytic = field.sample(at: point)?.gradient
                             else { continue }
-                            let smoothing = spine.taper(at: arcLength) * untapered / (length * chart.metric)
+                            let smoothing = stray(interval: interval, fraction: fraction) / (length * chart.metric)
                             let error = analytic - numeric
                             let size = (error * error).sum().squareRoot()
-                            #expect(size <= smoothing + 1e-6, "\(body.name) at s = \(arcLength), n = \(offset)")
-                            let primitive =
-                                frame.curvature > 0
-                                ? "corner" : frame.curvature < 0 ? "fillet" : frame.tangent.y != 0 ? "wall" : "run"
-                            if primitive == "corner" {
-                                worstCornerExcess = Swift.max(worstCornerExcess, size - smoothing)
-                            }
+                            #expect(size <= smoothing + 1e-6, "\(body.name) at s = \(arcLength), \(spread) deep")
+                            let primitive = frame.curvature > 0 ? "corner" : frame.tangent.y != 0 ? "wall" : "run"
                             counts[primitive, default: 0] += 1
                         }
                     }
                 }
             }
-            for primitive in ["run", "wall", "corner", "fillet"] {
+            for primitive in ["run", "wall", "corner"] {
                 #expect(counts[primitive, default: 0] > 20, "\(collar.name) checked too few \(primitive) points")
             }
-            #expect(worstCornerExcess <= 1e-6, "\(collar.name): a corner strays \(worstCornerExcess) past smoothing")
         }
     }
 
     /// The surface normal does not kink where the spine hands over from one primitive to the
-    /// next. Every bend eases its curvature in from 0, so the metric `1 + κn`, and with it the
-    /// gradient, is continuous across each join, convex and concave. Wherever the body's edges
-    /// slope along the spine, points 1e-6 pt apart on either side of a join's normal have
-    /// gradients within 1e-4; circular bends jumped there by up to 0.04.
+    /// next. Every corner eases its curvature in from 0, so the metric `1 + κn`, and with it the
+    /// gradient, is continuous across each join. Wherever the collar's depth slopes along the spine,
+    /// points 1e-6 pt apart on either side of a join's normal have gradients within 1e-4; circular
+    /// corners jumped there by up to 0.04.
     @Test func theGradientIsContinuousAcrossEveryJoin() throws {
         for collar in try Self.requireCollars() {
             let spine = collar.layout.spine
-            let regions = spine.regions
-            let filletStart = regions.ear
-            let wallStart = filletStart + regions.fillet
-            let cornerStart = wallStart + regions.wall
-            let bottomStart = cornerStart + regions.corner
-            let joins = [filletStart, wallStart, cornerStart, bottomStart].flatMap { [$0, spine.length - $0] }
+            let cornerStart = spine.regions.wall
+            let bottomStart = cornerStart + spine.regions.corner
+            let joins = [cornerStart, bottomStart].flatMap { [$0, spine.length - $0] }
             var checked: Set<Double> = []
             var worst = 0.0
             for body in collar.bodies {
                 let field = body.field
                 for join in joins {
-                    let station = field.stationSample(at: join)
-                    let outer = station.center + station.radius
-                    // Only where the edges slope along the spine does the metric reach the normal.
-                    guard abs(station.radiusSlope) + abs(station.centerSlope) > 0.1, outer > 0 else { continue }
                     let frame = spine.frame(at: join)
                     let base = spine.point(at: join)
-                    for k in 1..<16 {
-                        let point = base + outer * Double(k) / 16 * frame.normal
+                    for offset in stride(from: 0.5, to: MercuryHaze.veilDepth, by: 0.5) {
+                        let point = base + offset * frame.normal
                         guard
                             let before = field.sample(at: point - 5e-7 * frame.tangent),
                             let after = field.sample(at: point + 5e-7 * frame.tangent),
-                            before.value > 0, after.value > 0
+                            // Only where the depth slopes along the spine does the metric reach the
+                            // normal.
+                            abs((before.gradient * frame.tangent).sum()) > 5e-3
                         else { continue }
                         let jump = after.gradient - before.gradient
                         worst = Swift.max(worst, (jump * jump).sum().squareRoot())
@@ -746,7 +726,7 @@ struct MercuryFieldTests {
                             }
                             if coverage > 0 {
                                 covered += 1
-                                if chart.bordersHousing, chart.normalOffset < 0 { sliver += 1 }
+                                if !straight, chart.normalOffset < 0 { sliver += 1 }
                                 let scene = MercuryRasterizer.sceneRadiance(
                                     of: crown,
                                     at: point,
@@ -782,33 +762,87 @@ struct MercuryFieldTests {
     }
 
     /// The seam a collar must never show. Up to 2 pt below the spine, which is as far as the
-    /// housing macOS reports covers it, the body lets no light through, and wherever it is 6 pt
-    /// deep it is opaque too. The hardware stands up to 1.4 pt inside the edge macOS reports, so
-    /// whatever strip of the body a real display leaves uncovered there is part of the notch.
+    /// housing macOS reports covers it, the body is opaque and lets no light through. The hardware
+    /// stands up to 1.4 pt inside the edge macOS reports, so whatever strip of the body a real
+    /// display leaves uncovered there is part of the notch.
     @Test func theBodyLeavesTheHousingInItsOwnBlack() throws {
         let pixel = 1 / Double(Self.scale)
         for collar in try Self.requireCollars() {
-            let spine = collar.layout.spine
-            let outline = try #require(Self.outline(of: spine))
+            let outline = try #require(Self.outline(of: collar.layout.spine))
             for body in collar.bodies {
                 let pixels = try #require(Self.pixels(of: body.image))
                 let bounds = body.field.canvasBounds
-                var opaque = 0
                 var seam = 0
                 for x in stride(from: -40.25, through: 40, by: pixel) {
                     let column = Int(((x - Double(bounds.minX)) / pixel).rounded(.down))
-                    let station = body.field.stationSample(at: spine.restCenter + x)
-                    let isDeep = station.center + station.radius >= 6
                     for offset in stride(from: pixel / 2, to: 2, by: pixel) {
                         let row = Int(((Double(bounds.maxY) - outline.bottom + offset) / pixel).rounded(.down))
-                        let drawn = pixels[row * body.image.width + column]
-                        let isLit = drawn.x > 0 || drawn.y > 0 || drawn.z > 0
-                        if isLit || (isDeep && drawn.w < 255) { seam += 1 }
-                        if isDeep { opaque += 1 }
+                        if pixels[row * body.image.width + column] != SIMD4(0, 0, 0, 255) { seam += 1 }
                     }
                 }
-                #expect(opaque > 400, "\(body.name) is too thin to mean anything")
                 #expect(seam == 0, "\(body.name): \(seam) pixels under the housing show the seam")
+            }
+        }
+    }
+
+    /// The veil hides the hardware's straight walls. In every state of a session, on both fixture
+    /// housings, each row beside the housing is the notch's own opaque black from the screen's top
+    /// edge down to the corner: from a point inside the wall macOS reports, where the hardware may
+    /// really end, to 2 pt past it. The silhouette stands 8 pt past it, whether the liquid under it
+    /// frames the notch or has gathered to a drop.
+    ///
+    /// The menu bar keeps its titles: from 8 pt below the edge, above which nothing is written,
+    /// the haze is gone 16 pt past the wall.
+    @Test func theVeilHidesTheHousingsStraightWalls() throws {
+        let rasterizer = MercuryRasterizer()
+        for display in [OverlayDisplay.fixtureNotch, .fixtureWideNotch] {
+            let layout = RecordingOverlayLayout.forDisplay(display)
+            let spine = layout.spine
+            let outline = try #require(Self.outline(of: spine))
+            let wall = Double(try #require(display.housing).width) / 2
+            for session in Self.sessions() {
+                session.model.update(layout: layout)
+                let drive = MercurySimulation.Drive.target(for: session.model, reduceMotion: false)
+                let simulation = MercurySimulation(seed: 29, gains: Self.gains)
+                simulation.reset(to: drive)
+                simulation.advance(steps: 240, drive: drive)
+                let field = MercuryField(
+                    geometry: simulation.geometry, spine: spine, canvas: layout.canvasRect.size)
+                for appearance in [
+                    MercuryAppearance.standard, MercuryAppearance(increasedContrast: false, reducedTransparency: true),
+                ] {
+                    let scale = appearance.rasterScale(on: layout)
+                    let image = try #require(
+                        rasterizer.image(
+                            field: field, environment: Self.environment, response: Self.response,
+                            appearance: appearance, scale: scale))
+                    let pixels = try #require(Self.pixels(of: image))
+                    let pixel = 1 / Double(scale)
+                    let label = "\(session.name) around \(display.id), \(appearance.isCrisp ? "crisp" : "hazed")"
+                    var checked = 0
+                    var bare = 0
+                    var spill = 0
+                    for row in 0..<Int(spine.regions.wall / pixel) {
+                        let depth = (Double(row) + 0.5) * pixel
+                        for column in 0..<image.width {
+                            let x = Double(field.canvasBounds.minX) + (Double(column) + 0.5) * pixel
+                            let past = abs(x) - wall
+                            let drawn = pixels[row * image.width + column]
+                            if past > -1, past < 2 {
+                                checked += 1
+                                if drawn != SIMD4(0, 0, 0, 255) { bare += 1 }
+                            }
+                            if depth > 8, past > 16, drawn.w > 0 { spill += 1 }
+                        }
+                        let y = outline.top - depth
+                        for x in [-wall - 7.9, wall + 7.9] where field.value(at: CGPoint(x: x, y: y)) <= 0 {
+                            bare += 1
+                        }
+                    }
+                    #expect(checked > 60)
+                    #expect(bare == 0, "\(label): the wall shows at \(bare) points")
+                    #expect(spill == 0, "\(label): \(spill) pixels stand over the menu bar's titles")
+                }
             }
         }
     }
@@ -902,73 +936,6 @@ struct MercuryFieldTests {
                 #expect(uncharted == 0, "\(body.name) drew \(uncharted) pixels with no chart")
                 #expect(drawn > 1_000, "\(body.name)")
             }
-        }
-    }
-
-    /// The live frame's sides stay nearer their walls than the screen's top edge. A wall's offsets
-    /// chart onto it only up to the bisector of the wall and the edge, `h/(1 − |N_y|)` for a foot
-    /// `h` below the edge, so a side that reached it would be cut off there, and the containment
-    /// gauge holds every station beside a wall short of it. The ladder's listening and speaking
-    /// frames on both fixture housings keep there under the syllable, a meter pinned at full
-    /// scale, one that alternates and a quiet room, at a deliberately strong drive, at every
-    /// fifth of 600 substeps, measured every quarter point of arc rather than only at stations.
-    ///
-    /// Menus, menu titles and status items own the band beside the housing, and those same frames
-    /// leave it to them: nowhere in the band does an edge a point deep or more stand farther than
-    /// 10 pt past the housing.
-    @Test func theLiveFrameStaysNearItsHousing() throws {
-        let meters: [[Float]] = [
-            Self.speaking, [Float](repeating: 1, count: 11), [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
-            MercurySpeechMeter.quietRoom,
-        ]
-        for display in [OverlayDisplay.fixtureNotch, .fixtureWideNotch] {
-            let layout = RecordingOverlayLayout.forDisplay(display)
-            let spine = layout.spine
-            let outline = try #require(Self.outline(of: spine))
-            let housing = try #require(display.housing)
-            let bandBottom = outline.top - Double(display.bandHeight)
-            let wallStart = spine.regions.ear + spine.regions.fillet
-            let cornerEnd = wallStart + spine.regions.wall + spine.regions.corner
-            var closest = Double.infinity
-            var widest = 0.0
-            var measured = 0
-            for levels in meters {
-                let model = RecordingOverlayModel()
-                model.update(.recording)
-                model.updateCaptureLive(true)
-                for level in levels { model.record(level) }
-                model.update(layout: layout)
-                let drive = MercurySimulation.Drive.target(for: model, reduceMotion: false)
-                let simulation = MercurySimulation(seed: 29, gains: Self.gains)
-                simulation.reset(to: drive)
-                for step in 1...600 {
-                    simulation.advance(steps: 1, drive: drive)
-                    guard step % 5 == 0 else { continue }
-                    let field = MercuryField(
-                        geometry: simulation.geometry, spine: spine, canvas: layout.canvasRect.size)
-                    var s = Swift.max(field.spanStart, 0)
-                    let end = Swift.min(field.spanStart + field.length, spine.length)
-                    while s <= end {
-                        let local = Swift.min(s, spine.length - s)
-                        let normal = spine.frame(at: s).normal
-                        let sample = field.stationSample(at: s)
-                        let outer = sample.center + sample.radius
-                        let edge = spine.point(at: s) + outer * normal
-                        if outer >= 1, edge.y >= bandBottom {
-                            widest = Swift.max(widest, abs(edge.x) - Double(housing.width) / 2)
-                        }
-                        if local >= wallStart, local < cornerEnd, abs(normal.y) < 1 {
-                            let bisector = (outline.top - spine.point(at: s).y) / (1 - abs(normal.y))
-                            closest = Swift.min(closest, bisector - outer)
-                            measured += 1
-                        }
-                        s += 0.25
-                    }
-                }
-            }
-            #expect(measured > 1_000, "\(display.id): the frame's sides were barely measured")
-            #expect(closest > 0, "\(display.id): a side reached \(-closest) pt past its bisector")
-            #expect(widest > 0 && widest <= 10, "\(display.id): the band is covered \(widest) pt past the housing")
         }
     }
 

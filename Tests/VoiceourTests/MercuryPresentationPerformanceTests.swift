@@ -79,17 +79,18 @@ struct MercuryPresentationPerformanceTests {
 
     /// The binomial view direction against the exact one, over every point the island's canvas
     /// or the largest collar canvas, around the wide notch, can shade, and every crown height a
-    /// body under that layout's ceiling, on a collar over its haze's own reach, can lift at the
-    /// roundest crown a look can choose. The error stays inside the alternating series' first
+    /// body under that layout's ceiling, on a collar over the reach of its haze and veil, can lift
+    /// at the roundest crown a look can choose. The error stays inside the alternating series' first
     /// omitted term, `35q⁴/128` with `q` at the canvas's far corner under the tallest crown: about
-    /// 2e-10 on the island, where `q < 0.0052`, and 2.9e-9 at the collar's far corners, where
-    /// `q < 0.0102`.
+    /// 2e-10 on the island, where `q < 0.0052`, and 3.2e-9 at the collar's far corners, where
+    /// `q < 0.0105`.
     @Test func finiteEyeApproximationIsSubpixelExactAcrossEveryCanvas() {
         for layout in [RecordingOverlayLayout.island, .forDisplay(.fixtureWideNotch)] {
             let halfWidth = Double(layout.canvasRect.width) / 2
             let halfHeight = Double(layout.canvasRect.height) / 2
             let ceiling = layout.spine.maxHalfHeight
-            let lifted = layout.kind == .collar ? MercuryHaze.reach(ofDepth: ceiling) : ceiling
+            let lifted =
+                layout.kind == .collar ? MercuryHaze.reach(veil: MercuryHaze.veilDepth, body: ceiling) : ceiling
             let crown = (MercuryTune.crownAspectRange.upperBound * lifted).rounded(.up)
             let depth = MercuryMetrics.eyeDistance - crown
             let q = (halfWidth * halfWidth + halfHeight * halfHeight) / (depth * depth)

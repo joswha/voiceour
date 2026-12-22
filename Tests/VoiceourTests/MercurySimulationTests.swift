@@ -663,30 +663,21 @@ struct MercurySimulationTests {
         #expect(renewed.geometry != body(handedOver: [nil]).geometry)
     }
 
-    /// The collar's ladder frames the housing. Listening and speaking both take the bottom, the
-    /// corners, the walls and the fillets unless the pointer is in the menu-bar band, where they
-    /// keep the chin; every other pose is a drop under the housing, longer than the island's by
-    /// what its melting ends take and at least as deep a share of its ceiling; and no pose is
-    /// longer than the spine, or held by the height wall at rest. The drive the ribbon builds lets
-    /// a collar body grow as long as its spine and as deep as its ceiling, and keeps the island's
-    /// at 168 × 17 pt.
-    @Test func theCollarLadderClimbsTheHousing() throws {
+    /// The collar's ladder frames the housing. Listening and speaking both take the whole outline;
+    /// every other pose is a drop under the housing, longer than the island's by what its melting
+    /// ends take and at least as deep a share of its ceiling; and every pose is deep enough to wear
+    /// the whole veil, no longer than the spine, and never held by the height wall at rest. The
+    /// drive the ribbon builds gives a collar body its spine and the widest sway past each end as
+    /// its track, and its own ceiling, and keeps the island's at 168 × 17 pt.
+    @Test func theCollarLadderFramesTheHousing() throws {
         let layout = try #require(
             RecordingOverlayLayout.collar(housingSize: CGSize(width: 185, height: 32), bandHeight: 33)
         )
-        let regions = layout.spine.regions
+        let spine = layout.spine
         let speaking = Self.model(Self.speaking)
         let listening = Self.model(Self.quiet)
-        func length(_ context: MercuryPoseContext, of model: RecordingOverlayModel) -> Double {
-            Double(MercuryPose.target(for: model, collar: layout.spine, context: context).length)
-        }
-        let chin = regions.bottom + 2 * regions.corner
-        let frame = chin + 2 * regions.wall + 2 * regions.fillet
-        let open = MercuryPoseContext()
-        let retracted = MercuryPoseContext(pointerInBand: true)
         for model in [speaking, listening] {
-            #expect(abs(length(open, of: model) - frame) < 1e-9)
-            #expect(abs(length(retracted, of: model) - chin) < 1e-9)
+            #expect(Double(MercuryPose.target(for: model, collar: spine).length) == spine.length)
         }
 
         let processing = RecordingOverlayModel()
@@ -696,29 +687,28 @@ struct MercurySimulationTests {
             Self.outcome(.copiedOnly(reason: "target_terminal")),
             Self.outcome(.insertFailed(reason: "no focused element")),
         ]
-        let wall = MercurySimulation.maxBodyHalfHeight(ceiling: layout.spine.maxHalfHeight)
+        let wall = MercurySimulation.maxBodyHalfHeight(ceiling: spine.maxHalfHeight)
         for model in drops + [speaking, listening, Self.outcome(.error(.inferenceFailed))] {
-            for context in [open, retracted] {
-                let pose = MercuryPose.target(for: model, collar: layout.spine, context: context)
-                #expect(pose.length > 0)
-                #expect(Double(pose.length) <= layout.spine.length)
-                #expect(Double(pose.halfHeight) <= wall)
-            }
+            let pose = MercuryPose.target(for: model, collar: spine)
+            #expect(pose.length > 0 && Double(pose.length) <= spine.length)
+            #expect(Double(pose.halfHeight) >= MercuryHaze.veilFullDepth && Double(pose.halfHeight) <= wall)
         }
-        let deepening = CGFloat(layout.spine.maxHalfHeight) / MercuryMetrics.maxHalfHeight
+        let deepening = CGFloat(spine.maxHalfHeight) / MercuryMetrics.maxHalfHeight
         for model in drops {
             let island = MercuryPose.target(for: model)
-            let collared = MercuryPose.target(for: model, collar: layout.spine)
-            #expect(collared.length > island.length && Double(collared.length) < regions.bottom)
+            let collared = MercuryPose.target(for: model, collar: spine)
+            #expect(collared.length > island.length && Double(collared.length) < spine.regions.bottom)
             #expect(collared.halfHeight >= island.halfHeight * deepening - 1e-9)
         }
 
         speaking.update(layout: layout)
         let collared = MercurySimulation.Drive.target(for: speaking, reduceMotion: false)
-        #expect(abs(Double(collared.pose.length) - frame) < 1e-9)
-        #expect(collared.maxLength == layout.spine.length)
-        #expect(collared.maxHalfHeight == layout.spine.maxHalfHeight)
+        #expect(collared.isCollar)
+        #expect(Double(collared.pose.length) == spine.length)
+        #expect(collared.maxLength == spine.length + 2 * MercuryMetrics.maxSway)
+        #expect(collared.maxHalfHeight == spine.maxHalfHeight)
         let island = MercurySimulation.Drive.target(for: Self.model(Self.speaking), reduceMotion: false)
+        #expect(!island.isCollar)
         #expect(island.pose == MercuryPose.target(for: Self.model(Self.speaking)))
         #expect(island.maxLength == Double(MercuryMetrics.maxLength))
         #expect(island.maxHalfHeight == Double(MercuryMetrics.maxHalfHeight))
@@ -741,15 +731,12 @@ struct MercurySimulationTests {
             Self.outcome(.error(.inferenceFailed)),
         ]
         let ladders: [MercurySpine?] = [nil, layout.spine]
-        let drains = [
-            MercuryPoseContext(draining: true), MercuryPoseContext(pointerInBand: true, draining: true),
-        ]
         for model in models {
             for collar in ladders {
                 #expect(MercuryPose.target(for: model, collar: collar) != .idle)
-                for context in drains {
-                    #expect(MercuryPose.target(for: model, collar: collar, context: context) == .idle)
-                }
+                model.update(isDraining: true)
+                #expect(MercuryPose.target(for: model, collar: collar) == .idle)
+                model.update(isDraining: false)
                 model.beginDismissal()
                 #expect(MercuryPose.target(for: model, collar: collar) == .idle)
                 model.endDismissal()
@@ -759,7 +746,7 @@ struct MercurySimulationTests {
 
         let island = Self.model(Self.speaking)
         let resting = MercurySimulation.Drive.target(for: island, reduceMotion: false)
-        island.update(poseContext: MercuryPoseContext(draining: true))
+        island.update(isDraining: true)
         island.update(lean: -1)
         let draining = MercurySimulation.Drive.target(for: island, reduceMotion: false)
         #expect(draining.pose == .idle)
@@ -778,24 +765,22 @@ struct MercurySimulationTests {
         #expect(volume == 0)
     }
 
-    /// The drive the ribbon builds carries everything the controller tells the model: the pose
-    /// context its ladder reads, the lean and the arrival kick. A reset ends the session's arrival
-    /// and dismissal and keeps what describes the screen.
-    @Test func theDriveCarriesTheControllersContextLeanAndArrival() throws {
+    /// The drive the ribbon builds carries everything the controller tells the model: the drain its
+    /// ladder reads, the lean and the arrival kick. A reset ends the session's arrival and
+    /// dismissal and keeps what describes the screen and the hand-off.
+    @Test func theDriveCarriesTheControllersDrainLeanAndArrival() throws {
         let layout = try #require(
             RecordingOverlayLayout.collar(housingSize: CGSize(width: 185, height: 32), bandHeight: 33)
         )
         let model = Self.model(Self.speaking)
         model.update(layout: layout)
-        let retracted = MercuryPoseContext(pointerInBand: true)
-        model.update(poseContext: retracted)
+        model.update(isDraining: true)
         model.update(lean: -0.5)
         let arrival = MercuryArrival(id: 3, swayRate: -60, aspectRate: -1.2)
         model.present(arrival: arrival)
 
         let drive = MercurySimulation.Drive.target(for: model, reduceMotion: false)
-        #expect(drive.pose == MercuryPose.target(for: model, collar: layout.spine, context: retracted))
-        #expect(drive.pose.length < MercuryPose.target(for: model, collar: layout.spine).length)
+        #expect(drive.pose == .idle)
         #expect(drive.lean == -0.5)
         #expect(drive.arrival == arrival)
 
@@ -804,7 +789,7 @@ struct MercurySimulationTests {
         #expect(model.arrival == nil)
         #expect(!model.isDismissing)
         #expect(model.layout == layout)
-        #expect(model.poseContext == retracted)
+        #expect(model.isDraining)
         #expect(model.lean == -0.5)
         #expect(MercurySimulation.Drive.target(for: model, reduceMotion: false).arrival == nil)
     }
@@ -1131,7 +1116,7 @@ struct MercurySimulationTests {
                 let model = Self.model(Self.speaking)
                 model.update(layout: layout)
                 let speaking = MercurySimulation.Drive.target(for: model, reduceMotion: reduceMotion)
-                model.update(poseContext: MercuryPoseContext(draining: true))
+                model.update(isDraining: true)
                 let draining = MercurySimulation.Drive.target(for: model, reduceMotion: reduceMotion)
                 let drains = [1.0, 0.6, 1.6].map { morph in
                     let simulation = MercurySimulation(seed: 7, gains: Self.gains, tune: MercuryTune(morph: morph))
@@ -1545,7 +1530,7 @@ struct MercurySimulationTests {
         let lurch = settled(Self.outcome(.insertFailed(reason: "no focused element")))
         let swallowing = Self.model(Self.speaking)
         swallowing.update(layout: layout)
-        swallowing.update(poseContext: MercuryPoseContext(draining: true))
+        swallowing.update(isDraining: true)
         var emerging = live(Self.speaking)
         emerging.arrival = MercuryArrival(id: 2, swayRate: 60, aspectRate: -1.2)
         return [
@@ -1592,20 +1577,15 @@ struct MercurySimulationTests {
     }
 
     /// How far the drawn body reaches past what `drive`'s layout allows, in points, positive for a
-    /// breach: each station against its ceiling and, on a collar, against the reach its wall
-    /// leaves it at the arc length the field lays it, and each end against the track every body
-    /// rides.
+    /// breach: each station against its ceiling, and each end against the track every body rides.
     private static func breach(_ geometry: MercurySimulation.Geometry, drive: MercurySimulation.Drive) -> Double {
-        let length = Double(geometry.length)
-        let sway = Double(geometry.lateralOffset)
-        var worst = abs(sway) + length / 2 - drive.maxLength / 2
+        var worst = abs(Double(geometry.lateralOffset)) + Double(geometry.length) / 2 - drive.maxLength / 2
         for station in 0...MercuryMetrics.columns {
-            var reach = drive.maxHalfHeight
-            if let spine = drive.spine {
-                let position = Double(station) / Double(MercuryMetrics.columns) - 0.5
-                reach = spine.reach(at: spine.restCenter + sway + position * length, under: drive.maxHalfHeight)
-            }
-            worst = Swift.max(worst, Double(geometry.top[station]) - reach, -Double(geometry.bottom[station]) - reach)
+            worst = Swift.max(
+                worst,
+                Double(geometry.top[station]) - drive.maxHalfHeight,
+                -Double(geometry.bottom[station]) - drive.maxHalfHeight
+            )
         }
         return worst
     }

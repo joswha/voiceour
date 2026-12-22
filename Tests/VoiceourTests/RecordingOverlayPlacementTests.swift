@@ -54,7 +54,7 @@ struct RecordingOverlayPlacementTests {
     @Test func dockedAndFreeArrangeEachFixtureDisplay() throws {
         let collar = RecordingOverlayPlacement.docked.arrangement(on: .fixtureNotch)
         #expect(collar.layout.kind == .collar)
-        #expect(collar.panelFrame == CGRect(x: 749, y: 1_051, width: 230, height: 66))
+        #expect(collar.panelFrame == CGRect(x: 748, y: 1_049, width: 232, height: 68))
         #expect(collar.centre == CGPoint(x: 864, y: 1_085))
         #expect(RecordingOverlayPlacement.dockAnchor(on: .fixtureNotch) == .collar(CGPoint(x: 864, y: 1_085)))
 

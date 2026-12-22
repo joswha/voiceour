@@ -100,17 +100,17 @@ struct RecordingOverlayPointerGateTests {
             housing: housing,
             displayFrame: display.frame
         )
-        #expect(panel == CGRect(x: 749, y: 1_051, width: 230, height: 66))
+        #expect(panel == CGRect(x: 748, y: 1_049, width: 232, height: 68))
 
         #expect(
             RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 864, y: 1_077), panelFrame: panel)
-                == CGPoint(x: 115, y: 40)
+                == CGPoint(x: 116, y: 40)
         )
         #expect(
-            RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 749, y: 1_051), panelFrame: panel)
-                == CGPoint(x: 0, y: 66)
+            RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 748, y: 1_049), panelFrame: panel)
+                == CGPoint(x: 0, y: 68)
         )
-        #expect(RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 979, y: 1_100), panelFrame: panel) == nil)
+        #expect(RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 980, y: 1_100), panelFrame: panel) == nil)
         #expect(RecordingOverlayPointerGate.pointInPanel(CGPoint(x: 600, y: 1_100), panelFrame: panel) == nil)
 
         // 2 pt under the housing, in global coordinates, is the chin the collar takes.
@@ -142,29 +142,6 @@ struct RecordingOverlayPointerGateTests {
         #expect(panel.writes == [false, true, false, true])
         #expect(panel.ignoresMouseEvents)
         #expect(gate.ignoresMouse == true)
-    }
-
-    /// The band beside the housing, `bandReach` either side of it, is where the pointer reaches for
-    /// a menu. A display without a housing has none.
-    @Test func thePointerIsInTheBandBesideTheHousingOnly() throws {
-        let display = OverlayDisplay.fixtureNotch
-        let housing = try #require(display.housing)
-        let top = display.frame.maxY
-        let bandFloor = top - display.bandHeight
-        let reach = RecordingOverlayController.bandReach
-        func inBand(_ x: CGFloat, _ y: CGFloat, on display: OverlayDisplay = .fixtureNotch) -> Bool {
-            RecordingOverlayController.isPointerInBand(CGPoint(x: x, y: y), display: display)
-        }
-
-        #expect(inBand(housing.midX, top - 10))
-        #expect(inBand(housing.midX, top))
-        #expect(inBand(housing.midX, bandFloor))
-        #expect(!inBand(housing.midX, bandFloor - 0.5))
-        #expect(inBand(housing.minX - reach, top - 10))
-        #expect(!inBand(housing.minX - reach - 0.5, top - 10))
-        #expect(inBand(housing.maxX + reach, top - 10))
-        #expect(!inBand(housing.maxX + reach + 0.5, top - 10))
-        #expect(!inBand(housing.midX, top - 10, on: .fixtureNotchless))
     }
 
     /// A press held on the body keeps the mouse wherever the pointer goes, off the body and out of

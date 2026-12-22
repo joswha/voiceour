@@ -296,9 +296,10 @@
         }
 
         var mode: Mode = .check
-        /// Substring filter over scene or flow ids and tags. Empty means every entry.
+        /// Substring filter over scene or flow ids and tags, or over mercury sheet names. Empty
+        /// means every entry.
         var only: [String] = []
-        /// Substring filter over scene or flow ids and tags, applied after `only`.
+        /// The same filter's exclusions, applied before `only`.
         var except: [String] = []
         var outputDirectory: URL
         var goldenDirectory: URL
@@ -404,8 +405,8 @@
               --flow-list        print the flow catalog as JSON and exit
               --flow-check       run flows and compare semantic journals against goldens
               --mode MODE        list|check|update|flow-list|flow-check|flow-update|mercury|mercury-benchmark (default check)
-              --only a,b         only scenes or flows whose id contains, or whose tags include, a or b
-              --except a,b       exclude scenes or flows whose id contains, or whose tags include, a or b; applied after --only
+              --only a,b         only scenes, flows or mercury sheets whose id contains, or whose tags include, a or b
+              --except a,b       exclude those whose id contains, or whose tags include, a or b; applied before --only
               --out DIR          artifact directory (default <repo>/.build/ui-harness)
               --golden DIR       golden directory (default <repo>/fixtures/ui)
               --repo-root DIR    resolves default --out/--golden (also VOICEOUR_REPO_ROOT)

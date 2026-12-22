@@ -1,2 +1,2 @@
-AXGroup subrole=AXHostingView [0,0 265x72]
-  AXStaticText "Dictation status" value="Speaking" id=overlay.status help="Use the named actions to finish recording or cancel this dictation." [23,38 220x27]
+AXGroup subrole=AXHostingView [0,0 268x74]
+  AXStaticText "Dictation status" value="Speaking" id=overlay.status help="Use the named actions to finish recording or cancel this dictation." [24,38 220x27]

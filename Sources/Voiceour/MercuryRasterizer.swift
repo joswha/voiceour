@@ -37,21 +37,21 @@ struct MercuryAppearance: Equatable {
 ///
 /// Every pixel is charted onto the spine. Pixels with no chart, under the camera housing or
 /// above the screen's top edge, stay clear. On a horizontal straight run, which is the whole
-/// island and the collar's bottom and ears, the arc length depends on `x` alone, so each pixel
-/// column interpolates its station once and the rest of the column reuses it.
+/// island and the collar's bottom, the arc length depends on `x` alone, so each pixel column
+/// interpolates its station once and the rest of the column reuses it. Beside a collar's wall it
+/// depends on `y` alone, so a row's run of pixels there shares one the same way.
 ///
-/// **Only pixels the body can reach are visited.** A collar's canvas is mostly housing, menu
-/// bar and empty band, and a full-length body still covers only a fifth of it. Each frame
+/// **Only pixels the body can reach are visited.** A collar's canvas is mostly housing. Each frame
 /// marks, row by row, the blocks of columns that some ``MercuryField/Extent`` reaches, grown by
 /// its coverage ramp and one more pixel, and visits only those, in the same row-major order a
 /// scan of every pixel takes. The extents hold every pixel the field can cover, so the image,
 /// and the order calibration collects its samples in, are exactly what that scan produces.
 ///
-/// **A bend's pixels are charted once.** A chart depends on the spine and the pixel alone,
+/// **A corner's pixels are charted once.** A chart depends on the spine and the pixel alone,
 /// never on the body, so it holds for as long as the spine, the canvas and its scale do. Only
-/// the bends' charts are dear: a convex corner's plateau takes an arctangent, and a ramp's foot
-/// a few Newton steps. So every pixel around the collar's four bends keeps the chart the first
-/// frame to visit it computed, and every other pixel, a few multiplies, is charted afresh.
+/// the corners' charts are dear: a plateau takes an arctangent, and a ramp's foot a few Newton
+/// steps. So every pixel around the collar's two corners keeps the chart the first frame to visit
+/// it computed, and every other pixel, a few multiplies, is charted afresh.
 ///
 /// **A row is shaded in stages.** A pixel's shading is one chain of dependent square roots,
 /// divides and table reads, and the processor overlaps successive pixels' chains only as far
@@ -91,7 +91,7 @@ final class MercuryRasterizer {
     private var maskCapacity = 0
     private var responseKey: MercuryDisplayResponse?
     private var responseLookup: MercuryDisplayLookup?
-    /// The charts kept for the pixels around a collar's bends, and per pixel whether it is
+    /// The charts kept for the pixels around a collar's corners, and per pixel whether it is
     /// charted yet: 0 not yet, 1 charted, 2 no chart. Laid out box by box, see ``BendBox``.
     private var bendCharts: UnsafeMutablePointer<MercurySpine.Chart>?
     private var bendChartStates: UnsafeMutablePointer<UInt8>?
@@ -106,7 +106,7 @@ final class MercuryRasterizer {
         var pixelSize: Double
     }
 
-    /// The pixel rows and columns around one bend, and where its kept charts start.
+    /// The pixel rows and columns around one corner, and where its kept charts start.
     private struct BendBox {
         var rows: ClosedRange<Int>
         var columns: ClosedRange<Int>
@@ -221,12 +221,10 @@ final class MercuryRasterizer {
     /// outside, and the rim is antialiased rather than drawn by centre. That `d` is the chart's
     /// ``MercurySpine/Chart/rimDistance``, the housing's own distance: on a convex corner the
     /// eased spine stands up to ``MercurySpine/rimGap`` outside the circular rim, so its
-    /// offset is not. The ears and fillets meet the screen's top edge, which is the canvas edge.
+    /// offset is not.
     @inline(__always)
     static func coverage(of section: MercuryHaze.Section, chart: MercurySpine.Chart, pixelSize: Double) -> Double {
-        let body = section.coverage(at: chart.normalOffset)
-        guard chart.bordersHousing else { return body }
-        return body * ramp(chart.rimDistance, width: pixelSize)
+        section.coverage(at: chart.normalOffset) * ramp(chart.rimDistance, width: pixelSize)
     }
 
     /// `min(max(½ + d/w, 0), 1)`, the share of a pixel whose centre lies `d` inside an edge
@@ -467,6 +465,9 @@ final class MercuryRasterizer {
             }
             // Cover: chart, sample and cover each marked pixel, and queue those the body covers.
             var queued = 0
+            // The last section read beside a wall or a corner, by its arc length.
+            var sideKey = Self.unsetStationKey
+            var side = MercuryHaze.Section.none
             for word in 0..<wordsPerRow {
                 var blocks = words[word]
                 while blocks != 0 {
@@ -512,7 +513,12 @@ final class MercuryRasterizer {
                                 }
                                 section = sections[columnIndex]
                             } else {
-                                section = field.section(at: chart.arcLength, pixelSize: pixelSize, isCrisp: isCrisp)
+                                let key = chart.arcLength.bitPattern
+                                if sideKey != key {
+                                    sideKey = key
+                                    side = field.section(at: chart.arcLength, pixelSize: pixelSize, isCrisp: isCrisp)
+                                }
+                                section = side
                             }
                             let offset = chart.normalOffset
                             guard offset < section.reach else { continue }
@@ -529,19 +535,15 @@ final class MercuryRasterizer {
                                 sample: section.crown(at: offset, on: chart), horizontal: horizontal,
                                 coverage: coverage, light: light, column: columnIndex)
                         } else {
-                            let station: MercuryField.StationSample
-                            if chart.isHorizontal {
-                                let key = chart.arcLength.bitPattern
-                                if stationKeys[columnIndex] != key {
-                                    stationKeys[columnIndex] = key
-                                    stationSamples[columnIndex] = field.stationSample(at: chart.arcLength)
-                                }
-                                station = stationSamples[columnIndex]
-                            } else {
-                                station = field.stationSample(at: chart.arcLength)
+                            // The island's one run is horizontal, so its columns share their stations.
+                            let key = chart.arcLength.bitPattern
+                            if stationKeys[columnIndex] != key {
+                                stationKeys[columnIndex] = key
+                                stationSamples[columnIndex] = field.stationSample(at: chart.arcLength)
                             }
+                            let station = stationSamples[columnIndex]
                             guard station.radius > 0 else { continue }
-                            let sample = field.sample(at: point, chart: chart, station: station)
+                            let sample = field.sample(chart: chart, station: station)
                             let coverage = Self.coverage(of: sample, pixelSize: pixelSize)
                             guard coverage > 0 else { continue }
                             if collecting, coverage <= 0.5 { continue }
@@ -606,9 +608,9 @@ final class MercuryRasterizer {
     /// Lays out the kept charts for `spine` on this canvas, forgetting the old ones, unless
     /// they were charted on exactly these.
     ///
-    /// Each bend gets the box of pixels around it: a convex corner's quadrant, out to the
-    /// farthest the haze of a body at the spine's ceiling reaches past it; a fillet's square.
-    /// A pixel outside every box is simply charted afresh, so the boxes decide only what is kept.
+    /// Each corner gets the box of pixels around it: its quadrant, out to the farthest the haze of a
+    /// body at the spine's ceiling reaches past it. A pixel outside every box is simply charted
+    /// afresh, so the boxes decide only what is kept.
     private func prepareBendCharts(spine: MercurySpine, canvas: CGRect, pixelSize: Double, width: Int, height: Int) {
         let key = BendChartKey(spine: spine, canvas: canvas, pixelSize: pixelSize)
         guard key != bendChartKey else { return }
@@ -617,14 +619,15 @@ final class MercuryRasterizer {
         guard case .collar(let outline) = spine.kind else { return }
         let canvasMinX = Double(canvas.minX)
         let canvasMaxY = Double(canvas.maxY)
-        let reach = MercuryHaze.reach(ofDepth: spine.maxHalfHeight) + 1
+        let reach =
+            MercuryHaze.reach(
+                veil: MercuryHaze.veil(MercuryHaze.veilDepth, at: spine.regions.wall).depth,
+                body: spine.maxHalfHeight
+            ) + 1
         let corner = outline.cornerRadius
-        let fillet = outline.filletRadius
         let regions = [
             (outline.minX - reach, outline.minX + corner, outline.bottom - reach, outline.bottom + corner),
             (outline.maxX - corner, outline.maxX + reach, outline.bottom - reach, outline.bottom + corner),
-            (outline.minX - fillet, outline.minX, outline.top - fillet, outline.top),
-            (outline.maxX, outline.maxX + fillet, outline.top - fillet, outline.top),
         ]
         var total = 0
         for (minX, maxX, minY, maxY) in regions {

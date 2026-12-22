@@ -33,16 +33,30 @@
 
             let calibration = MercuryCalibration.shared
             let collar = UIFixtures.collarLayout(on: .fixtureNotch)
+            // Built only when asked for, so `--only collar-notch` answers in seconds.
+            let catalog: [(name: String, make: () -> Sheet)] = [
+                ("states", { states(named: "states", on: .island) }),
+                ("motion", { motion(named: "motion", on: .island) }),
+                ("outcome-motion", outcomeMotion), ("worlds", worlds),
+                ("looks", { looks(named: "looks", on: .island) }), ("metals", metals), ("coats", coats),
+                ("lighting", lighting), ("body", bodyKit), ("adaptations", adaptations),
+                ("comparison", comparison), ("candidate-motion", candidateMotion),
+                ("candidate-worlds", candidateWorlds), ("room-sweep", roomSweep),
+                ("selected-room-worlds", selectedRoomWorlds), ("chroma-sweep", chromaSweep),
+                ("collar-states", { states(named: "collar-states", on: collar) }),
+                ("collar-motion", { motion(named: "collar-motion", on: collar) }),
+                ("collar-looks", { looks(named: "collar-looks", on: collar) }),
+                ("collar-notch", { closeUp(on: collar) }),
+                ("collar-emergence", { emergence(on: collar) }),
+            ]
+            let selected = catalog.filter { request.matches(id: $0.name, tags: []) }
+            guard !selected.isEmpty else {
+                fputs("mercury-sheet: no sheet matched --only \(request.only.joined(separator: ","))\n", stderr)
+                return false
+            }
             var written: [String] = []
-            for sheet in [
-                states(named: "states", on: .island), motion(named: "motion", on: .island),
-                outcomeMotion(), worlds(), looks(named: "looks", on: .island), metals(), coats(),
-                lighting(), bodyKit(), adaptations(),
-                comparison(), candidateMotion(), candidateWorlds(),
-                roomSweep(), selectedRoomWorlds(), chromaSweep(),
-                states(named: "collar-states", on: collar), motion(named: "collar-motion", on: collar),
-                looks(named: "collar-looks", on: collar),
-            ] {
+            for entry in selected {
+                let sheet = entry.make()
                 guard let image = compose(sheet) else {
                     fputs("mercury-sheet: \(sheet.name) produced no image\n", stderr)
                     return false
@@ -53,6 +67,13 @@
                     return false
                 }
                 written.append(url.lastPathComponent)
+            }
+            if written.contains("collar-notch.png") {
+                reportOverhang(on: collar)
+            }
+            guard selected.count == catalog.count else {
+                print("mercury-sheet: wrote \(written.joined(separator: ", ")) in \(directory.path)")
+                return true
             }
 
             print(
@@ -77,7 +98,7 @@
         private static func states(named name: String, on layout: RecordingOverlayLayout) -> Sheet {
             Sheet(
                 name: name,
-                columns: Ground.allCases.map(\.title),
+                columns: Ground.allCases.map { $0.title(on: layout) },
                 rows: Pose.allCases.map { pose in
                     // One body, four grounds: the ground is a composite, not a re-render.
                     let image = body(pose: pose, layout: layout)
@@ -114,7 +135,54 @@
                     )
                 )
             }
-            return Sheet(name: name, columns: ["dark", "light"], rows: rows, layout: layout)
+            return Sheet(
+                name: name, columns: [Ground.dark, .light].map { $0.title(on: layout) }, rows: rows, layout: layout)
+        }
+
+        /// The poses a session spends its time in, twice as large as the other sheets, on the two
+        /// desks that ask the most of the collar's sides and of its chin, and the speaking one once
+        /// more in the crisp edge a reader who reduces transparency gets.
+        private static func closeUp(on layout: RecordingOverlayLayout) -> Sheet {
+            let grounds: [Ground] = [.dark, .light]
+            let crisp = MercuryAppearance(increasedContrast: false, reducedTransparency: true)
+            let bodies: [(title: String, pose: Pose, appearance: MercuryAppearance)] =
+                [Pose.warming, .listening, .speaking, .processing].map { ($0.title, $0, .standard) }
+                + [("crisp speaking", .speaking, crisp)]
+            return Sheet(
+                name: "collar-notch",
+                columns: grounds.map { $0.title(on: layout) },
+                rows: bodies.map { entry in
+                    let image = body(pose: entry.pose, appearance: entry.appearance, layout: layout)
+                    return Row(title: entry.title, cells: grounds.map { Cell(ground: $0, body: image) })
+                },
+                layout: layout,
+                zoom: 2
+            )
+        }
+
+        /// A listening body from its first frames, so how it leaves the notch can be judged as
+        /// motion: the settled sheets only ever show it grown.
+        private static func emergence(on layout: RecordingOverlayLayout) -> Sheet {
+            let grounds: [Ground] = [.dark, .light]
+            let session = Session(
+                state: State(pose: .listening, look: .stock, seed: MercuryMetrics.defaultSeed, layout: layout),
+                emerging: true
+            )
+            var elapsed = 0
+            return Sheet(
+                name: "collar-emergence",
+                columns: grounds.map { $0.title(on: layout) },
+                rows: [4, 8, 14, 22, 34, 60, 120].map { step in
+                    session.advance(steps: step - elapsed)
+                    elapsed = step
+                    let image = session.render(appearance: .standard)
+                    return Row(
+                        title: "\(step * 1_000 / 120) ms",
+                        cells: grounds.map { Cell(ground: $0, body: image) }
+                    )
+                },
+                layout: layout
+            )
         }
 
         /// Transition frames for the two outcome poses with one-shot impulses. The settled
@@ -206,7 +274,7 @@
         private static func looks(named name: String, on layout: RecordingOverlayLayout) -> Sheet {
             Sheet(
                 name: name,
-                columns: Ground.allCases.map(\.title),
+                columns: Ground.allCases.map { $0.title(on: layout) },
                 rows: IslandLook.allCases.map { look in
                     let image = body(
                         pose: .speaking,
@@ -725,9 +793,11 @@
             private let seed: UInt64
             private let drive: MercurySimulation.Drive
             private let layout: RecordingOverlayLayout
+            private let emerging: Bool
             private var started = false
 
-            init(state: State) {
+            init(state: State, emerging: Bool = false) {
+                self.emerging = emerging
                 let calibration = MercuryCalibration.shared
                 let look = state.look
                 simulation = MercurySimulation(
@@ -755,7 +825,7 @@
 
             func advance(steps: Int) {
                 if !started {
-                    simulation.reset(to: drive)
+                    simulation.reset(to: drive, emerging: emerging)
                     started = true
                 }
                 simulation.advance(steps: steps, drive: drive)
@@ -923,6 +993,50 @@
                 }
             }
 
+            /// The column over bodies laid out on `layout`. A collar's cell makes a desk of the ground,
+            /// the window under a menu bar.
+            func title(on layout: RecordingOverlayLayout) -> String {
+                guard layout.kind == .collar else { return title }
+                switch self {
+                case .dark: return "light bar, dark window"
+                case .light: return "dark bar, light window"
+                case .mid: return "clear bar"
+                case .text: return "full screen"
+                }
+            }
+
+            /// The menu bar over this ground, `nil` where the ground shows through it. A full-screen
+            /// app leaves the strip beside the notch black.
+            private var menuBar: (fill: CGFloat, titles: CGFloat?)? {
+                switch self {
+                case .dark: return (0.93, 0.12)
+                case .light: return (0.13, 0.92)
+                case .mid: return nil
+                case .text: return (0, nil)
+                }
+            }
+
+            /// The menu bar's strip across the top of a collar's cell, with menu titles on one side
+            /// of the notch and status items on the other, where macOS lays them out closest to it.
+            func drawMenuBar(_ context: CGContext, band: CGRect, housing: CGRect) {
+                guard let menuBar else { return }
+                context.setFillColor(gray: menuBar.fill, alpha: 1)
+                context.fill(band)
+                guard let white = menuBar.titles else { return }
+                let graphics = NSGraphicsContext(cgContext: context, flipped: false)
+                NSGraphicsContext.saveGraphicsState()
+                NSGraphicsContext.current = graphics
+                let attributes: [NSAttributedString.Key: Any] = [
+                    .font: NSFont.systemFont(ofSize: 13),
+                    .foregroundColor: NSColor(white: white, alpha: 1),
+                ]
+                let menu = NSAttributedString(string: "Help", attributes: attributes)
+                menu.draw(at: CGPoint(x: housing.minX - 14 - menu.size().width, y: band.midY - 8))
+                NSAttributedString(string: "98%", attributes: attributes)
+                    .draw(at: CGPoint(x: housing.maxX + 14, y: band.midY - 8))
+                NSGraphicsContext.restoreGraphicsState()
+            }
+
             func fill(_ context: CGContext, rect: CGRect) {
                 switch self {
                 case .dark:
@@ -983,20 +1097,24 @@
             /// What every cell's body is laid out on. Its canvas sets the cell, and a collar's
             /// cells also carry the hardware the collar is worn on.
             var layout: RecordingOverlayLayout = .island
+            /// Pixels per ``MercurySheet/scale`` pixel: 2 draws a cell twice as large.
+            var zoom: CGFloat = 1
         }
 
         private static let labelWidth: CGFloat = 110
         private static let headerHeight: CGFloat = 18
-        /// Ground around the canvas in each cell: the island's 196×34 canvas in a 216×56 cell.
-        private static let cellMargin = CGSize(width: 20, height: 22)
+        /// Ground around the canvas in each cell: the island's 196×34 canvas in a 216×56 cell. A
+        /// collar's cell also shows the menu bar beside the notch.
+        private static func cellMargin(for layout: RecordingOverlayLayout) -> CGSize {
+            layout.kind == .collar ? CGSize(width: 60, height: 22) : CGSize(width: 20, height: 22)
+        }
         private static let scale: CGFloat = 2
 
         private static func compose(_ sheet: Sheet) -> CGImage? {
             let canvasSize = sheet.layout.canvasRect.size
-            let cellSize = CGSize(
-                width: canvasSize.width + cellMargin.width,
-                height: canvasSize.height + cellMargin.height
-            )
+            let margin = cellMargin(for: sheet.layout)
+            let cellSize = CGSize(width: canvasSize.width + margin.width, height: canvasSize.height + margin.height)
+            let scale = Self.scale * sheet.zoom
             let width = labelWidth + cellSize.width * CGFloat(sheet.columns.count)
             let height = headerHeight + cellSize.height * CGFloat(sheet.rows.count)
             guard
@@ -1011,6 +1129,8 @@
                 )
             else { return nil }
             context.scaleBy(x: scale, y: scale)
+            // The panel's layer magnifies a hazed collar's one pixel per point linearly.
+            context.interpolationQuality = .low
             context.setFillColor(gray: 0.02, alpha: 1)
             context.fill(CGRect(x: 0, y: 0, width: width, height: height))
 
@@ -1047,49 +1167,123 @@
                     context.saveGState()
                     context.clip(to: frame.insetBy(dx: 1, dy: 1))
                     cell.ground.fill(context, rect: frame)
-                    drawHardware(of: sheet.layout, canvas: canvas, cell: frame, in: context)
+                    let hardware = Hardware(under: sheet.layout, canvas: canvas)
+                    if let hardware {
+                        let band = CGRect(
+                            x: frame.minX,
+                            y: canvas.maxY - sheet.layout.bandHeight,
+                            width: frame.width,
+                            height: sheet.layout.bandHeight
+                        )
+                        cell.ground.drawMenuBar(context, band: band, housing: hardware.housing)
+                    }
                     if let body = cell.body {
                         context.draw(body, in: canvas)
                     }
+                    hardware?.draw(in: context, cell: frame)
                     context.restoreGState()
                 }
             }
             return context.makeImage()
         }
 
-        /// The hardware a collar is worn on, in its own black: the camera housing, which hangs
-        /// from the screen's top edge with its two rounded bottom corners, and the bezel above
-        /// that edge.
+        /// The hardware a collar is worn on, in its own black: the camera housing, which hangs from
+        /// the screen's top edge, and the bezel above that edge.
         ///
-        /// The housing is the one a photograph of a 16-inch MacBook Pro's panel measured, 0.75 pt
-        /// narrower on each side than macOS reports and turned through 9 pt corners. Drawn as
-        /// reported, or on the body's own spine, it would hide the strip of ground a body rooted
-        /// too far out leaves beside the real edge.
+        /// A screenshot never shows it, because the panel draws every pixel under it. This is the
+        /// one a photograph of a 16-inch MacBook Pro's panel measured: 0.75 pt narrower on each side
+        /// than macOS reports and 0.6 pt shallower, turned through 9 pt corners, and flared into the
+        /// bezel through 5.5 pt ones.
         ///
-        /// A composite like the ground, never part of the render. The body is drawn exactly as
-        /// the panel draws it, with nothing inside the housing; this only puts back what a real
-        /// display has there, so a cell shows the liquid against the edge it actually meets.
-        private static func drawHardware(
-            of layout: RecordingOverlayLayout,
-            canvas: CGRect,
-            cell: CGRect,
-            in context: CGContext
-        ) {
-            guard layout.kind == .collar else { return }
-            let corner: CGFloat = 9
-            // The status element hangs directly under the reported housing, exactly as wide. The
-            // housing runs on up into the bezel, which hides its top corners.
-            let reported = layout.statusRect
-            let housing = CGRect(
-                x: canvas.midX - reported.width / 2,
-                y: canvas.maxY - reported.minY,
-                width: reported.width,
-                height: reported.minY + 2 * corner
-            ).insetBy(dx: 0.75, dy: 0)
-            context.setFillColor(gray: 0, alpha: 1)
-            context.addPath(CGPath(roundedRect: housing, cornerWidth: corner, cornerHeight: corner, transform: nil))
-            context.fillPath()
-            context.fill(CGRect(x: cell.minX, y: canvas.maxY, width: cell.width, height: cell.maxY - canvas.maxY))
+        /// A composite like the ground, never part of the render, and laid over the body, as the
+        /// hardware is: it hides whatever the body draws under it, and it leaves in sight whatever a
+        /// body too small for it fails to cover.
+        private struct Hardware {
+            private static let sideInset: CGFloat = 0.75
+            private static let bottomInset: CGFloat = 0.6
+            private static let corner: CGFloat = 9
+            private static let flare: CGFloat = 5.5
+
+            /// Up to the screen's top edge.
+            let housing: CGRect
+
+            /// Nil on the island, which is worn on nothing.
+            init?(under layout: RecordingOverlayLayout, canvas: CGRect) {
+                guard layout.kind == .collar else { return nil }
+                // The status element hangs directly under the reported housing, exactly as wide.
+                let reported = layout.statusRect
+                let depth = reported.minY - Self.bottomInset
+                housing = CGRect(
+                    x: canvas.midX - reported.width / 2 + Self.sideInset,
+                    y: canvas.maxY - depth,
+                    width: reported.width - 2 * Self.sideInset,
+                    height: depth
+                )
+            }
+
+            func draw(in context: CGContext, cell: CGRect) {
+                let (left, right, bottom, top) = (housing.minX, housing.maxX, housing.minY, housing.maxY)
+                let path = CGMutablePath()
+                path.move(to: CGPoint(x: left - Self.flare, y: top))
+                path.addArc(
+                    tangent1End: CGPoint(x: left, y: top), tangent2End: CGPoint(x: left, y: bottom),
+                    radius: Self.flare)
+                path.addArc(
+                    tangent1End: CGPoint(x: left, y: bottom), tangent2End: CGPoint(x: right, y: bottom),
+                    radius: Self.corner)
+                path.addArc(
+                    tangent1End: CGPoint(x: right, y: bottom), tangent2End: CGPoint(x: right, y: top),
+                    radius: Self.corner)
+                path.addArc(
+                    tangent1End: CGPoint(x: right, y: top), tangent2End: CGPoint(x: right + Self.flare, y: top),
+                    radius: Self.flare)
+                path.closeSubpath()
+                context.setFillColor(gray: 0, alpha: 1)
+                context.addPath(path)
+                context.fillPath()
+                context.fill(CGRect(x: cell.minX, y: top, width: cell.width, height: cell.maxY - top))
+            }
+        }
+
+        /// Prints how far past the hardware each pose shows, beside the notch halfway down its wall
+        /// and under its middle, in points: how much larger the notch looks. Black is the solid
+        /// extension of the hardware itself, half is the silhouette, and haze is the last trace.
+        private static func reportOverhang(on layout: RecordingOverlayLayout) {
+            let canvas = layout.canvasRect
+            guard let housing = Hardware(under: layout, canvas: canvas)?.housing else { return }
+            for pose in [Pose.warming, .listening, .speaking, .processing] {
+                guard let image = body(pose: pose, layout: layout), let data = image.dataProvider?.data as Data? else {
+                    continue
+                }
+                let density = CGFloat(image.width) / canvas.width
+                /// The farthest `distance` along a ray from the hardware whose pixel passes `test`.
+                func reach(_ point: (CGFloat) -> CGPoint, _ test: (_ alpha: Int, _ brightest: Int) -> Bool) -> String {
+                    var farthest: CGFloat = 0
+                    for step in 1...160 {
+                        let distance = CGFloat(step) / 4
+                        let at = point(distance)
+                        let column = Int(at.x * density)
+                        let row = Int(at.y * density)
+                        guard column >= 0, column < image.width, row >= 0, row < image.height else { break }
+                        let index = row * image.bytesPerRow + column * 4
+                        let brightest = Int(data[index..<index + 3].max() ?? 0)
+                        guard test(Int(data[index + 3]), brightest) else { break }
+                        farthest = distance
+                    }
+                    return String(format: "%.1f", farthest)
+                }
+                let depth = canvas.maxY - housing.minY
+                let rays: [(String, (CGFloat) -> CGPoint)] = [
+                    ("beside", { CGPoint(x: housing.minX - $0, y: depth / 2) }),
+                    ("below", { CGPoint(x: canvas.midX, y: depth + $0) }),
+                ]
+                let readings = rays.map { name, ray in
+                    "\(name) black=\(reach(ray) { $0 > 242 && $1 < 32 })"
+                        + " half=\(reach(ray) { alpha, _ in alpha >= 128 })"
+                        + " haze=\(reach(ray) { alpha, _ in alpha > 5 })"
+                }
+                print("mercury-sheet: \(pose.title) \(readings.joined(separator: " | ")) pt")
+            }
         }
 
         private static func label(_ text: String, in context: CGContext, at point: CGPoint, white: CGFloat) {

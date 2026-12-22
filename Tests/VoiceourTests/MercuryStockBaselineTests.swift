@@ -9,7 +9,7 @@ import VoiceCore
 ///
 /// Every island digest below was printed by these cases running on `main` at `96fa829`, whose body
 /// is the gel laid on its spine, lit by the Studio room and metered per layout; the collar's were
-/// printed when it was given its haze. Comparing the patched code with itself cannot catch a stock
+/// printed when it was given its veil. Comparing the patched code with itself cannot catch a stock
 /// constant that drifted or an expression that was reassociated, because both sides move together;
 /// frozen bits from the shipped implementation can. The overlay goldens pin the same property
 /// through whole frames, but only at a few poses' pinned substep. These cases also reach emergence,
@@ -79,7 +79,7 @@ struct MercuryStockBaselineTests {
         let reduceMotion: Bool
         /// Overrides the case's place: the display a hand-off delivers the body to.
         let place: Place?
-        let context: MercuryPoseContext
+        let isDraining: Bool
         let lean: Double
         let forcing: MercuryBodyShape.Forcing
         let arrival: MercuryArrival?
@@ -89,7 +89,7 @@ struct MercuryStockBaselineTests {
             _ steps: [Int] = [],
             reduceMotion: Bool = false,
             on place: Place? = nil,
-            context: MercuryPoseContext = MercuryPoseContext(),
+            isDraining: Bool = false,
             lean: Double = 0,
             forcing: MercuryBodyShape.Forcing = .none,
             arrival: MercuryArrival? = nil
@@ -98,7 +98,7 @@ struct MercuryStockBaselineTests {
             self.steps = steps
             self.reduceMotion = reduceMotion
             self.place = place
-            self.context = context
+            self.isDraining = isDraining
             self.lean = lean
             self.forcing = forcing
             self.arrival = arrival
@@ -241,13 +241,13 @@ struct MercuryStockBaselineTests {
             seed: 37,
             stages: [
                 Stage(.speaking),
-                Stage(.speaking, frames(48), context: MercuryPoseContext(draining: true), lean: -1),
+                Stage(.speaking, frames(48), isDraining: true, lean: -1),
                 Stage(
                     .speaking, frames(60), on: .collar,
                     arrival: MercuryArrival(id: 1, swayRate: -60, aspectRate: -1.2)
                 ),
             ],
-            digest: 0x9586_d661_f329_9ef7
+            digest: 0x3491_dcc8_1ae0_804e
         ),
         Trajectory(
             name: "emerges as the bead, hears the room, speaks and trails off",
@@ -260,39 +260,38 @@ struct MercuryStockBaselineTests {
                 Stage(.speaking, frames(30)),
                 Stage(.utterance, ticks(40)),
             ],
-            digest: 0x618e_f740_a56f_8ab1
+            digest: 0xdba7_e2c0_ea81_d291
         ),
         Trajectory(
-            name: "frames the housing, gives the walls back to the pointer, then listens",
+            name: "frames the housing, then listens",
             place: .collar,
             seed: 11,
             stages: [
                 Stage(.speaking, frames(100, of: 3)),
-                Stage(.speaking, frames(60), context: MercuryPoseContext(pointerInBand: true)),
                 Stage(.listening, frames(60, of: 2)),
             ],
-            digest: 0xf95d_0cad_5f21_5ec0
+            digest: 0xe24b_d111_96da_fc7c
         ),
         Trajectory(
             name: "processing into the copy-only gather",
             place: .collar,
             seed: 5,
             stages: [Stage(.processing), Stage(.gathered, frames(90))],
-            digest: 0x8127_eaeb_25f7_b22a
+            digest: 0x917d_0425_0ab6_cccb
         ),
         Trajectory(
             name: "processing into the lurch",
             place: .collar,
             seed: 23,
             stages: [Stage(.processing), Stage(.lurch, frames(60) + frames(15, of: 4))],
-            digest: 0xaa67_effa_9cc8_edad
+            digest: 0xa772_3e25_9925_2676
         ),
         Trajectory(
             name: "processing into the collapse",
             place: .collar,
             seed: 19,
             stages: [Stage(.processing), Stage(.collapse, frames(60) + frames(15, of: 4))],
-            digest: 0x5e08_84d7_1262_d91e
+            digest: 0x14c4_e4ba_a461_fd76
         ),
         Trajectory(
             name: "emerges, with Reduce Motion turned on mid-growth",
@@ -300,14 +299,14 @@ struct MercuryStockBaselineTests {
             seed: 29,
             emerging: true,
             stages: [Stage(.speaking, frames(20)), Stage(.speaking, frames(60), reduceMotion: true)],
-            digest: 0x0dbb_a08f_38c9_2977
+            digest: 0x23c3_c283_64fe_c94f
         ),
         Trajectory(
             name: "a saturated meter presses the frame against its walls and ceiling",
             place: .collar,
             seed: 1,
             stages: [Stage(.saturated, frames(240))],
-            digest: 0xce04_807f_a3c3_23ea
+            digest: 0x5e35_1c9c_5f37_3cfa
         ),
         Trajectory(
             name: "kicked, carried and leaned as it emerges, then drained",
@@ -320,9 +319,9 @@ struct MercuryStockBaselineTests {
                     arrival: MercuryArrival(id: 1, swayRate: -60, aspectRate: -1.2)
                 ),
                 Stage(.listening, frames(60, of: 2), lean: 0.5),
-                Stage(.listening, frames(60), context: MercuryPoseContext(draining: true), lean: -1),
+                Stage(.listening, frames(60), isDraining: true, lean: -1),
             ],
-            digest: 0xc0d1_b318_ab58_0314
+            digest: 0x3ba1_23a5_dc3e_2fdf
         ),
         Trajectory(
             name: "speaks on the calibrated gains",
@@ -337,7 +336,7 @@ struct MercuryStockBaselineTests {
             seed: MercuryMetrics.defaultSeed,
             calibrated: true,
             stages: [Stage(.speaking, [600])],
-            digest: 0x39ef_1674_68f2_d033
+            digest: 0x0933_420a_1731_6b01
         ),
     ]
 
@@ -378,13 +377,13 @@ struct MercuryStockBaselineTests {
     }
 
     nonisolated static let lightings: [Lighting] = [
-        Lighting(seed: 2, room: 0xf5fd_be23_27f7_2b48, island: 0x87af_d1cc_1f13_01d3, collar: 0xcf45_720c_7fbd_eee5),
-        Lighting(seed: 19, room: 0xaa03_4047_7281_09a4, island: 0x9ecd_ed6c_44a3_2905, collar: 0x9dbb_6492_fcf5_c8be),
+        Lighting(seed: 2, room: 0xf5fd_be23_27f7_2b48, island: 0x87af_d1cc_1f13_01d3, collar: 0xcc83_6ece_0e74_1f4a),
+        Lighting(seed: 19, room: 0xaa03_4047_7281_09a4, island: 0x9ecd_ed6c_44a3_2905, collar: 0xec37_07a6_653c_7f6d),
         Lighting(
             seed: MercuryMetrics.defaultSeed,
             room: 0x9c76_41ea_b5b8_a953,
             island: 0xd1f9_f0c5_e112_2d84,
-            collar: 0x8d1a_3806_2bc5_4d78
+            collar: 0xda09_143d_1089_11b8
         ),
     ]
 
@@ -444,7 +443,7 @@ struct MercuryStockBaselineTests {
             place: .collar,
             seed: MercuryMetrics.defaultSeed,
             stages: [Stage(.speaking, [360])],
-            digest: 0xe714_73ef_93bf_8241
+            digest: 0xd414_8956_ced1_4cac
         ),
         Raster(
             name: "the collapse, in increased contrast",
@@ -452,7 +451,7 @@ struct MercuryStockBaselineTests {
             seed: 11,
             increasedContrast: true,
             stages: [Stage(.processing), Stage(.collapse, [90])],
-            digest: 0x09fa_3817_5de6_d63c
+            digest: 0x49f4_19f3_6417_cf6b
         ),
     ]
 
@@ -554,7 +553,7 @@ struct MercuryStockBaselineTests {
     private static func model(_ stage: Stage, on place: Place) throws -> RecordingOverlayModel {
         let model = RecordingOverlayModel()
         model.update(layout: (stage.place ?? place).layout)
-        model.update(poseContext: stage.context)
+        model.update(isDraining: stage.isDraining)
         switch stage.session {
         case .warming:
             model.update(.recording)

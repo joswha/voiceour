@@ -49,13 +49,12 @@ import Foundation
 /// panel's acceleration still leans the sway but no longer squashes the extent.
 ///
 /// Critical damping is monotone from rest, not from every motion, and Reduce Motion can be turned on
-/// while the gel is still swinging. Taken over whole, the gel's rates carried the body past its pose
-/// in 3,906 of 6,776 island runs and 6,835 of 10,890 collar runs, by up to 26 and 57 pt, over every
-/// ordered pair of ladder poses with Reduce Motion turned on at each substep from 0 to 120. So Reduce
-/// Motion takes over only the motion that heads for the pose: `L̇`, `Ḣ` and the sway's rate are each
-/// projected into the set from which their law neither turns back nor crosses its target, a set the
-/// law never leaves while the target holds still. Wherever Reduce Motion finds the body, it goes
-/// straight to its pose.
+/// while the gel is still swinging. Taken over whole, the gel's rates carried an island body past its
+/// pose in 3,906 of 6,776 runs, by up to 26 pt, over every ordered pair of ladder poses with Reduce
+/// Motion turned on at each substep from 0 to 120. So Reduce Motion takes over only the motion that
+/// heads for the pose: `L̇`, `Ḣ` and the sway's rate are each projected into the set from which their
+/// law neither turns back nor crosses its target, a set the law never leaves while the target holds
+/// still. Wherever Reduce Motion finds the body, it goes straight to its pose.
 ///
 /// A pose is a new reference configuration, and both springs of a gel are referenced to it: moving
 /// the target by `Δ` shifts the offset by `−Δ` and loads the arm by `−Ω₁² Δ` at once, because the
@@ -82,9 +81,9 @@ import Foundation
 /// - `|sway| ≤ min(maxSway, (Lmax − L)/2)`: the sway's own wall, and the ends of the body's track.
 ///   Every body rides the same `Lmax` of spine, centred on its rest centre, and a body `L` long reaches
 ///   `|sway| + L/2` from the middle, so no sway carries an end past where the longest body's end lies.
-///   A speaking island body, 160 of the track's 168 pt, has 4 pt to sway either way; the 185×32 pt
-///   collar's 269 pt spine leaves every speaking body the whole 12. A pose's sway is held to the
-///   pose's length, the body's to the length it has.
+///   A speaking island body, 160 of the track's 168 pt, has 4 pt to sway either way. A collar's track
+///   runs the widest sway past its spine at both ends, which leaves every body the whole 12. A pose's
+///   sway is held to the pose's length, the body's to the length it has.
 /// - `skew ∈ skewRange`, `neck ∈ neckRange`.
 ///
 /// A zero target volume is an outflow through the notch into a reservoir `R²` below empty. Aimed at
@@ -93,13 +92,13 @@ import Foundation
 /// time, so the outflow aims past empty and the floor stops it exactly at `V = 0`: from rest at `V`,
 /// on the first substep at which `(1 + ω_V t) e^(−ω_V t) ≤ R² / (V + R²)`. The speaking body empties
 /// on the 40th substep, 0.333 s; the largest island body, 168 × 13.24 pt, on the 45th, 0.375 s; and
-/// the largest collar body, the 220×38 pt housing's whole 315 pt spine at the 18.69 pt its 24 pt
-/// ceiling allows, on the 49th, 0.408 s. With no target shape, an idle aspect holds where it is.
+/// the largest collar body, the 220×38 pt housing's whole 301 pt track at the 18.69 pt its 24 pt
+/// ceiling allows, on the 48th, 0.400 s. With no target shape, an idle aspect holds where it is.
 /// Reduce Motion drains its extent into the same reservoir at the held aspect: `L` aims at
 /// `−R e^(α/2)` and `H` at `−R e^(−α/2)`, both below empty and in proportion, so the body keeps its
 /// proportions and both reach zero on the same substep, the first at which
 /// `(1 + ω_V t) e^(−ω_V t) ≤ R / (√V + R)`: the speaking body's 30th, 0.250 s, and the largest
-/// collar body's 34th, 0.283 s.
+/// collar body's 33rd, 0.275 s.
 ///
 /// `R` is the containment ceiling the body is drawn under, `Limits.reservoir`: the island's 17 pt,
 /// or the collar's deeper chin ceiling. It is not the height limit a body is handed. The

@@ -10,19 +10,17 @@ import CoreGraphics
 ///
 /// The body is a ribbon in the spine's chart `(s, n)`. Its span runs `L` along the spine,
 /// centred on `restCenter + lateralOffset`, and station `j` sits at material coordinate
-/// `a = j/96`. Inside the span the field is `φ = r − |n − c|`. Beyond it, it is the exact
-/// Euclidean distance to the cap centre, so both ends are full rounds with no cut, no
-/// needle, and no separately generated cap to seam. Where the spine has no chart (under the
-/// camera housing, or above the screen's top edge) there is no body at all: nothing there is
-/// drawn and nothing is hit.
+/// `a = j/96`.
 ///
-/// **The taper is applied where the field is read.** The stations keep the simulation's own
-/// half-thickness `r₀` and centre `c₀`. A point at arc length `s` reads `r = T(s)·r₀(a)` and
-/// `c = T(s)·c₀(a)`, with `T` the spine's taper at `s` itself, so along the body
-/// `r_s = T′·r₀ + T·r₀_a/L`, and likewise for `c`. Each collar wall blends from the band film to
-/// the full body over its top 12 pt of arc, which is only a few stations. A taper sampled at
-/// the stations would draw that blend as straight facets and tilt every normal between them.
-/// Read continuously, the outline and its normals follow the true taper.
+/// **The island is the ribbon alone.** Inside the span the field is `φ = r − |n − c|`. Beyond it,
+/// it is the exact Euclidean distance to the cap centre, so both ends are full rounds with no cut,
+/// no needle, and no separately generated cap to seam.
+///
+/// **A collar is the ribbon's outer half over the veil.** Its field is `φ = e(s) − n`, with `e` the
+/// depth ``MercuryHaze/Depth`` joins the liquid's outer edge and the veil around the housing to.
+/// The liquid has run out at either end of the span, and past it only the veil is left. Where the
+/// spine has no chart (under the camera housing, or above the screen's top edge) there is no body
+/// at all: nothing there is drawn and nothing is hit.
 ///
 /// Coordinates are canvas-local: origin at the canvas centre, +y up, points.
 struct MercuryField {
@@ -32,11 +30,9 @@ struct MercuryField {
         var radius: Double
         /// The centre line's normal offset from the spine, `c = (n₊ + n₋)/2`.
         var center: Double
-        /// `dr/da`, per unit of the material coordinate. The taper's share, `T′·r₀` per point
-        /// of arc, rides at the `max(L, 1)` points per unit of `a` that
-        /// ``sample(at:chart:station:)`` divides back out, so it reaches the gradient whole.
+        /// `dr/da`, per unit of the material coordinate.
         var radiusSlope: Double
-        /// `dc/da`, per unit of the material coordinate, carried the same way.
+        /// `dc/da`, per unit of the material coordinate.
         var centerSlope: Double
     }
 
@@ -71,9 +67,9 @@ struct MercuryField {
         var rampReach: Double
     }
 
-    /// One station, untapered. The steps are the finite differences the island always took,
-    /// per station index. ``stationSample(at:)`` scales them to `d/da` only after interpolating,
-    /// in that order, so the island's pixels keep their exact bits.
+    /// One station. The steps are the finite differences the island always took, per station index.
+    /// ``stationSample(at:)`` scales them to `d/da` only after interpolating, in that order, so the
+    /// island's pixels keep their exact bits.
     private struct Station {
         var radius: Double
         var center: Double
@@ -88,9 +84,8 @@ struct MercuryField {
     /// The union of ``extents``, inflated by `MercuryMetrics.bleed` and intersected with the
     /// canvas. Empty when no station has any thickness, because then nothing can ever be drawn.
     let boundingBox: CGRect
-    /// The body, piece by piece, as boxes that hold all of it: each station interval split
-    /// where the spine changes primitive, the square of every fillet the span reaches, and
-    /// both caps. See ``Extent``. Empty, like ``boundingBox``, when nothing can be drawn.
+    /// The body, piece by piece, as boxes that hold all of it. See ``Extent``. Empty, like
+    /// ``boundingBox``, when nothing can be drawn.
     let extents: [Extent]
     /// The body length `L`, in points of arc length.
     let length: Double
@@ -111,16 +106,10 @@ struct MercuryField {
     /// `L` as the slopes divide by it. A body drained below one point would divide its rates
     /// by almost nothing, so they are taken per point there, as the rasterizer always took them.
     private let slopeLength: Double
-    /// `P_e = point(s_e) + c_e N(s_e)`, the centres of the leading and trailing caps.
-    private let leadCapCenter: SIMD2<Double>
-    private let trailCapCenter: SIMD2<Double>
-    /// True on the straight spine, the island.
-    ///
-    /// Its taper is 1 everywhere, so it reads its stations untouched, in the arithmetic it
-    /// always has. Every point and both ends lie on one straight run, so a cap's offset
-    /// `(s − s_e, n − c_e)` is exact in the chart itself, which is the island's historical
-    /// arithmetic bit for bit. A collar's end can sit on an arc while a point beyond it charts
-    /// onto the neighbouring primitive, so there the offset is taken in canvas axes.
+    /// How far the veil stands from a collar's spine below its flare. Zero on the island.
+    private let veil: Double
+    /// True on the straight spine, the island. Every point and both ends lie on one straight run,
+    /// so a cap's offset `(s − s_e, n − c_e)` is exact in the chart itself.
     private let isStraight: Bool
 
     /// - Parameters:
@@ -142,6 +131,7 @@ struct MercuryField {
         middle = spine.restCenter + Double(geometry.lateralOffset)
         spanStart = middle - length / 2
         spanEnd = spanStart + length
+        veil = Double(geometry.veil)
         if case .straight = spine.kind {
             isStraight = true
         } else {
@@ -153,7 +143,7 @@ struct MercuryField {
             repeating: Station(radius: 0, center: 0, radiusStep: 0, centerStep: 0),
             count: last + 1
         )
-        var drawable = false
+        var drawable = veil > 0
         for index in 0...last {
             let upper = Double(geometry.top[index])
             let lower = Double(geometry.bottom[index])
@@ -169,32 +159,21 @@ struct MercuryField {
         }
         stations = laid
 
-        // Each cap keeps its own end's taper, so it rounds off exactly the ribbon it closes.
-        let leadTaper = spine.taper(at: spanStart)
-        let trailTaper = spine.taper(at: spanEnd)
-        leadCapCenter = Self.capCenter(at: spanStart, center: leadTaper * laid[0].center, spine: spine)
-        trailCapCenter = Self.capCenter(at: spanEnd, center: trailTaper * laid[last].center, spine: spine)
-
         // A body with no thickness anywhere can never be drawn, so it has no extent at all.
         guard drawable else {
             extents = []
             boundingBox = .null
             return
         }
-        var pieces = Self.pieces(
-            of: laid,
-            spine: spine,
-            spanStart: spanStart,
-            length: length,
-            slopeLength: slopeLength
-        )
-        Self.appendCap(at: leadCapCenter, radius: leadTaper * laid[0].radius, to: &pieces)
-        Self.appendCap(at: trailCapCenter, radius: trailTaper * laid[last].radius, to: &pieces)
-        extents = pieces
+        extents =
+            isStraight
+            ? Self.islandExtents(
+                of: laid, start: spine.point(at: spanStart).x, length: length, slopeLength: slopeLength)
+            : Self.collarExtents(of: laid, veil: veil, spine: spine, spanStart: spanStart, length: length)
 
         var lowest = SIMD2<Double>(repeating: .greatestFiniteMagnitude)
         var highest = SIMD2<Double>(repeating: -.greatestFiniteMagnitude)
-        for extent in pieces {
+        for extent in extents {
             lowest = pointwiseMin(lowest, extent.lower)
             highest = pointwiseMax(highest, extent.upper)
         }
@@ -210,7 +189,8 @@ struct MercuryField {
         boundingBox = extent.intersection(canvasBounds)
     }
 
-    /// Signed, positive inside, and `−greatestFiniteMagnitude` where the spine has no chart.
+    /// Signed, positive inside, and `−greatestFiniteMagnitude` where there is no body to be near:
+    /// where the spine has no chart, and everywhere around an empty collar.
     func value(at point: CGPoint) -> CGFloat {
         guard let sample = sample(at: SIMD2(Double(point.x), Double(point.y))) else {
             return -.greatestFiniteMagnitude
@@ -219,7 +199,7 @@ struct MercuryField {
     }
 
     /// Analytic gradient of ``value(at:)``, used for antialiasing and for the surface normal.
-    /// Zero where the spine has no chart.
+    /// Zero where ``value(at:)`` has no body to be near.
     func gradient(at point: CGPoint) -> CGVector {
         guard let sample = sample(at: SIMD2(Double(point.x), Double(point.y))) else {
             return CGVector(dx: 0, dy: 0)
@@ -228,23 +208,33 @@ struct MercuryField {
     }
 
     /// The field at `point`, or nil where the spine has no chart: under the housing, or above
-    /// the screen's top edge.
+    /// the screen's top edge. A collar with neither liquid nor veil has no field either: an outline
+    /// nothing stands on would otherwise still be near every point beside it.
     func sample(at point: SIMD2<Double>) -> Sample? {
         guard let chart = spine.chart(at: point) else { return nil }
-        return sample(at: point, chart: chart, station: stationSample(at: chart.arcLength))
+        guard isStraight else {
+            let depth = self.depth(at: chart.arcLength)
+            guard depth.value > 0 else { return nil }
+            // `∇φ = φ_s ∇s + φ_n ∇n`, with `∇s = T / metric` and `∇n = N`: the metric scales only the
+            // rate along the body, so a crest wrapped around a corner leans less.
+            let climb = depth.slope / chart.metric * chart.tangent
+            return Sample(
+                value: depth.value - chart.normalOffset,
+                gradient: climb - chart.normal,
+                radius: depth.value,
+                radiusGradient: climb
+            )
+        }
+        return sample(chart: chart, station: stationSample(at: chart.arcLength))
     }
 
-    /// The field at `point`, from its chart and the station sample at the chart's arc length.
+    /// The island's field, from a point's chart and the station sample at the chart's arc length.
     ///
     /// ``sample(at:)`` and the rasterizer both end here. The rasterizer hands in the sample it
     /// memoized for a pixel column, which is the value ``stationSample(at:)`` returns for that
     /// arc length, so the drawn pixel and the hit test still evaluate one function.
-    ///
-    /// In the span the gradient is `φ_s ∇s + φ_n ∇n` with `∇s = T / metric` and `∇n = N`: the
-    /// metric scales only the rate along the body, so a crest wrapped around a convex corner
-    /// leans less and one pressed into a concave fillet leans more.
     @inline(__always)
-    func sample(at point: SIMD2<Double>, chart: MercurySpine.Chart, station: StationSample) -> Sample {
+    func sample(chart: MercurySpine.Chart, station: StationSample) -> Sample {
         let half = length / 2
         let along = chart.arcLength - middle
         let offset = chart.normalOffset - station.center
@@ -261,12 +251,7 @@ struct MercuryField {
             )
         }
         let leading = along < -half
-        let delta: SIMD2<Double>
-        if isStraight {
-            delta = (along - (leading ? -half : half)) * chart.tangent + offset * chart.normal
-        } else {
-            delta = point - (leading ? leadCapCenter : trailCapCenter)
-        }
+        let delta = (along - (leading ? -half : half)) * chart.tangent + offset * chart.normal
         let distance = (delta.x * delta.x + delta.y * delta.y).squareRoot()
         return Sample(
             value: station.radius - distance,
@@ -277,9 +262,8 @@ struct MercuryField {
     }
 
     /// The one station interpolation: the laid ribbon at arc length `s`, with `a` clamped to
-    /// `[0, 1]`, so beyond either end it is that end's station, at that end's taper. Linear
-    /// between stations; the slopes are the stations' finite differences, interpolated the
-    /// same way, and then the taper at `s` scales the whole of it.
+    /// `[0, 1]`, so beyond either end it is that end's station. Linear between stations; the slopes
+    /// are the stations' finite differences, interpolated the same way.
     @inline(__always)
     func stationSample(at arcLength: Double) -> StationSample {
         let half = length / 2
@@ -294,220 +278,159 @@ struct MercuryField {
         let low = stations[index]
         let high = stations[next]
         let scale = Double(last)
-        let radius = Self.mix(low.radius, high.radius, fraction)
-        let center = Self.mix(low.center, high.center, fraction)
-        let radiusSlope = Self.mix(low.radiusStep, high.radiusStep, fraction) * scale
-        let centerSlope = Self.mix(low.centerStep, high.centerStep, fraction) * scale
-        guard !isStraight else {
-            return StationSample(radius: radius, center: center, radiusSlope: radiusSlope, centerSlope: centerSlope)
-        }
-        let laidAt = along < -half ? spanStart : along > half ? spanEnd : arcLength
-        let taper = spine.taper(at: laidAt)
-        // `dT/da`, at the same points per unit of `a` the slopes are divided by.
-        let taperRate = spine.taperSlope(at: laidAt) * slopeLength
         return StationSample(
-            radius: taper * radius,
-            center: taper * center,
-            radiusSlope: taper * radiusSlope + taperRate * radius,
-            centerSlope: taper * centerSlope + taperRate * center
+            radius: Self.mix(low.radius, high.radius, fraction),
+            center: Self.mix(low.center, high.center, fraction),
+            radiusSlope: Self.mix(low.radiusStep, high.radiusStep, fraction) * scale,
+            centerSlope: Self.mix(low.centerStep, high.centerStep, fraction) * scale
         )
     }
 
-    /// The collar's cross-section at arc length `s`: ``MercuryHaze/Section`` on the depth this
-    /// field lays there, and none past either end of the body, where a collar's depth has run
-    /// out. What the rasterizer covers and shades the collar by, read off the one station table
-    /// the hit test reads, so its half-transparent line is the silhouette itself.
-    func section(at arcLength: Double, pixelSize: Double, isCrisp: Bool) -> MercuryHaze.Section {
-        guard arcLength > spanStart, arcLength < spanEnd else { return .none }
+    /// How deep the collar stands at arc length `s`: the liquid's outer edge there, and none of it
+    /// past either end of the span, over the veil around the whole housing.
+    private func depth(at arcLength: Double) -> MercuryHaze.Depth {
+        // The veil thins away from the screen's top edge, along the traversal on the left half and
+        // against it on the right.
+        let mirrored = arcLength > spine.restCenter
+        let veil = MercuryHaze.veil(self.veil, at: mirrored ? spine.length - arcLength : arcLength)
+        let veilSlope = mirrored ? -veil.slope : veil.slope
+        guard arcLength > spanStart, arcLength < spanEnd else {
+            return MercuryHaze.Depth(veil: veil.depth, veilSlope: veilSlope, body: 0, bodySlope: 0)
+        }
         let station = stationSample(at: arcLength)
-        let depth = station.center + station.radius
-        guard depth > 0 else { return .none }
-        return MercuryHaze.Section(
-            depth: depth,
-            slope: (station.centerSlope + station.radiusSlope) / slopeLength,
-            pixelSize: pixelSize,
-            isCrisp: isCrisp
+        return MercuryHaze.Depth(
+            veil: veil.depth,
+            veilSlope: veilSlope,
+            body: station.center + station.radius,
+            bodySlope: (station.centerSlope + station.radiusSlope) / slopeLength
         )
+    }
+
+    /// The collar's cross-section at arc length `s`: ``MercuryHaze/Section`` on the depth it stands
+    /// at there. What the rasterizer covers and shades the collar by, read off the one depth the hit
+    /// test reads, so its half-transparent line is the silhouette itself.
+    func section(at arcLength: Double, pixelSize: Double, isCrisp: Bool) -> MercuryHaze.Section {
+        let depth = self.depth(at: arcLength)
+        guard depth.value > 0 else { return .none }
+        return MercuryHaze.Section(depth: depth, pixelSize: pixelSize, isCrisp: isCrisp)
     }
 
     // MARK: - Extents
 
-    /// The span's extents: each station interval, split wherever the spine hands over from one
-    /// primitive to the next.
+    /// The island's extents: each station interval, and both caps. `start` is the leading end's `x`.
     ///
-    /// Over a piece the edges are `T·e₊` and `T·e₋`. The untapered edges `e±` are linear
-    /// between the piece's two stations, and the taper is bounded by its own exact extremes
-    /// there, so one normal range `n₋…n₊` holds both edges. A piece lies on one primitive. On
-    /// a straight run the region `P(s) + n·N(s)` over its arc lengths and that range is a
-    /// rectangle. On a corner it is swept by a normal that never leaves one quadrant, moving
-    /// at the positive speed `1 + κn` along the spine. Either way the region runs one way in
-    /// `x` and one way in `y` along both `s` and `n`, so its extremes lie at its four corners,
-    /// and their box holds all of it, with no sampling and no margin.
-    ///
-    /// On a collar the inner half lies under the housing or above the screen. Only the bends
-    /// chart offsets below zero:
-    /// - A fillet charts them into the crescent against the hardware's concave corner. A piece
-    ///   on a fillet gives way to the fillet's whole square, which holds every point the
-    ///   fillet charts. That includes the points near its plateau's centre, where the metric
-    ///   vanishes and no bound on `|∇φ|` exists.
-    /// - A convex corner charts them into the sliver between the housing's circular rim and
-    ///   its own squarer spine, at most `spine.rimGap` deep, so a corner piece's range starts
-    ///   there.
-    ///
-    /// Everywhere else a piece's range starts at the spine. It ends where the haze does, at
-    /// `MercuryHaze.reach(ofDepth:)` of the deepest edge on the piece: the reach only grows with
-    /// the depth, so no covered point of the piece lies past it.
-    ///
-    /// The ramp's reach comes from the steepest climb the edges can make along the piece,
-    /// `|φ_s| ≤ T·|e_a|/max(L, 1) + |T′|·|e|`, and `|∇φ| = √(1 + (φ_s/metric)²)`. Off the
-    /// bends the metric is 1. On a corner it is never below `spine.leastCornerMetric`, which
-    /// the sliver's deepest offsets reach against the plateau's curvature.
-    private static func pieces(
+    /// The edges are linear between two stations, so one box holds the interval. The ramp's reach
+    /// comes from the steepest climb the edges can make along it, `|φ_s| ≤ |e_a|/max(L, 1)`, and
+    /// `|∇φ| = √(1 + φ_s²)`.
+    private static func islandExtents(
         of stations: [Station],
-        spine: MercurySpine,
-        spanStart: Double,
+        start: Double,
         length: Double,
         slopeLength: Double
     ) -> [Extent] {
         let last = stations.count - 1
-        let joins = Self.joins(of: spine)
-        let outline: MercurySpine.Outline?
-        if case .collar(let laid) = spine.kind {
-            outline = laid
-        } else {
-            outline = nil
-        }
         var extents: [Extent] = []
-        extents.reserveCapacity(last + joins.count + 4)
-        var reachesLeftFillet = false
-        var reachesRightFillet = false
-        var join = 0
-        var end = spanStart
-        var endFoot = Self.foot(at: end, on: spine)
+        extents.reserveCapacity(last + 2)
         for index in 0..<last {
             let low = stations[index]
             let high = stations[index + 1]
-            // The untapered edges, their sizes and their rates are linear between the two
-            // stations, so the stations' own values bound them over the whole interval.
-            let outerEdge = Swift.max(low.center + low.radius, high.center + high.radius)
-            let innerEdge = Swift.min(low.center - low.radius, high.center - high.radius)
-            let size = Swift.max(abs(low.center) + abs(low.radius), abs(high.center) + abs(high.radius))
             let rate =
                 Swift.max(abs(low.centerStep) + abs(low.radiusStep), abs(high.centerStep) + abs(high.radiusStep))
                 * Double(last) / slopeLength
+            extents.append(
+                Extent(
+                    lower: SIMD2(
+                        start + length * Double(index) / Double(last),
+                        Swift.min(low.center - low.radius, high.center - high.radius)
+                    ),
+                    upper: SIMD2(
+                        start + length * Double(index + 1) / Double(last),
+                        Swift.max(low.center + low.radius, high.center + high.radius)
+                    ),
+                    rampReach: 0.5 * (1 + rate * rate).squareRoot()
+                )
+            )
+        }
+        // A cap is one exact round: its box is its disc's, and `|∇φ| = 1`. One with no radius draws
+        // nothing.
+        for (end, station) in [(start, stations[0]), (start + length, stations[last])] where station.radius > 0 {
+            let center = SIMD2(end, station.center)
+            let reach = SIMD2<Double>(repeating: station.radius)
+            extents.append(Extent(lower: center - reach, upper: center + reach, rampReach: 0.5))
+        }
+        return extents
+    }
 
-            /// Lays the piece from `start` to `finish`, which lie on one primitive.
-            func lay(from start: Double, _ startFoot: Foot, to finish: Double, _ finishFoot: Foot) {
-                let halfway = (start + finish) / 2
-                let curvature = spine.frame(at: halfway).curvature
-                if outline != nil, curvature < 0 {
-                    if halfway < spine.restCenter {
-                        reachesLeftFillet = true
-                    } else {
-                        reachesRightFillet = true
-                    }
-                    return
-                }
-                let taper = spine.taperBounds(from: start, to: finish)
-                var outer = outerEdge >= 0 ? taper.greatest * outerEdge : taper.least * outerEdge
-                var inner = innerEdge >= 0 ? taper.least * innerEdge : taper.greatest * innerEdge
-                if outline != nil {
-                    outer = MercuryHaze.reach(ofDepth: Swift.max(outer, 0))
-                    inner = curvature > 0 ? -spine.rimGap : 0
-                }
+    /// A collar's extents: the whole outline, cut where the spine hands over from one primitive to
+    /// the next and at the body's stations, each piece as deep as its haze can reach.
+    ///
+    /// Over a piece the liquid's edge is linear, so the deeper of its ends bounds it. The veil only
+    /// thins away from the screen's top edge, so it is deepest at one of them too, and the haze's
+    /// reach grows with both. A piece lies on one primitive. On a straight run the region
+    /// `P(s) + n·N(s)` over its arc lengths and depths is a rectangle. On a corner it is swept by a
+    /// normal that never leaves one quadrant, moving at the positive speed `1 + κn` along the spine.
+    /// Either way the region runs one way in `x` and one way in `y` along both `s` and `n`, so its
+    /// extremes lie at its four corners, and their box holds all of it, with no sampling, no margin
+    /// and no ramp past it.
+    ///
+    /// Only a corner charts offsets below zero, into the sliver between the housing's circular rim
+    /// and its own squarer spine, at most `spine.rimGap` deep, so a corner piece starts there.
+    private static func collarExtents(
+        of stations: [Station],
+        veil: Double,
+        spine: MercurySpine,
+        spanStart: Double,
+        length: Double
+    ) -> [Extent] {
+        let last = stations.count - 1
+        let corner = spine.regions.wall
+        let bottom = corner + spine.regions.corner
+        let joins = [corner, bottom, spine.length - bottom, spine.length - corner]
+        var extents: [Extent] = []
+        extents.reserveCapacity(last + joins.count + 2)
+        var start = 0.0
+        var startFoot = (point: spine.point(at: start), normal: spine.frame(at: start).normal)
+        var startVeil = MercuryHaze.veil(veil, at: 0).depth
+
+        /// Lays the outline on to `end`, over which the liquid stands at most `edge` deep.
+        func lay(to end: Double, edge: Double) {
+            while start < end {
+                let finish = joins.first { $0 > start && $0 < end } ?? end
+                let finishFoot = (point: spine.point(at: finish), normal: spine.frame(at: finish).normal)
+                let finishVeil = MercuryHaze.veil(veil, at: Swift.min(finish, spine.length - finish)).depth
+                let outer = MercuryHaze.reach(veil: Swift.max(startVeil, finishVeil), body: edge)
+                let inner = spine.frame(at: (start + finish) / 2).curvature > 0 ? -spine.rimGap : 0
                 let corners = (
                     startFoot.point + inner * startFoot.normal,
                     startFoot.point + outer * startFoot.normal,
                     finishFoot.point + inner * finishFoot.normal,
                     finishFoot.point + outer * finishFoot.normal
                 )
-                let climb = taper.greatest * rate + taper.steepest * size
-                let steepest = curvature > 0 ? climb / spine.leastCornerMetric : climb
                 extents.append(
                     Extent(
                         lower: pointwiseMin(pointwiseMin(corners.0, corners.1), pointwiseMin(corners.2, corners.3)),
                         upper: pointwiseMax(pointwiseMax(corners.0, corners.1), pointwiseMax(corners.2, corners.3)),
-                        rampReach: 0.5 * (1 + steepest * steepest).squareRoot()
-                    )
-                )
-            }
-
-            var start = end
-            var startFoot = endFoot
-            end = spanStart + length * Double(index + 1) / Double(last)
-            endFoot = Self.foot(at: end, on: spine)
-            while join < joins.count, joins[join] < end {
-                if joins[join] > start {
-                    let joinFoot = Self.foot(at: joins[join], on: spine)
-                    lay(from: start, startFoot, to: joins[join], joinFoot)
-                    start = joins[join]
-                    startFoot = joinFoot
-                }
-                join += 1
-            }
-            lay(from: start, startFoot, to: end, endFoot)
-        }
-
-        if let outline {
-            let fillet = outline.filletRadius
-            if reachesLeftFillet {
-                extents.append(
-                    Extent(
-                        lower: SIMD2(outline.minX - fillet, outline.top - fillet),
-                        upper: SIMD2(outline.minX, outline.top),
                         rampReach: 0
                     )
                 )
-            }
-            if reachesRightFillet {
-                extents.append(
-                    Extent(
-                        lower: SIMD2(outline.maxX, outline.top - fillet),
-                        upper: SIMD2(outline.maxX + fillet, outline.top),
-                        rampReach: 0
-                    )
-                )
+                (start, startFoot, startVeil) = (finish, finishFoot, finishVeil)
             }
         }
+
+        // A swayed body's ends run up into the bezel, past the outline at either end.
+        lay(to: Swift.min(spanStart, spine.length), edge: 0)
+        for index in 0..<last {
+            let edge = Swift.max(
+                stations[index].center + stations[index].radius,
+                stations[index + 1].center + stations[index + 1].radius
+            )
+            lay(to: Swift.min(spanStart + length * Double(index + 1) / Double(last), spine.length), edge: edge)
+        }
+        lay(to: spine.length, edge: 0)
         return extents
     }
 
-    /// A cap's extent: it is one exact round, so its box is its disc's and `|∇φ| = 1`. A cap
-    /// with no radius draws nothing.
-    private static func appendCap(at center: SIMD2<Double>, radius: Double, to extents: inout [Extent]) {
-        guard radius > 0 else { return }
-        let reach = SIMD2<Double>(repeating: radius)
-        extents.append(Extent(lower: center - reach, upper: center + reach, rampReach: 0.5))
-    }
-
-    /// A spine point and its unit normal.
-    private typealias Foot = (point: SIMD2<Double>, normal: SIMD2<Double>)
-
-    private static func foot(at arcLength: Double, on spine: MercurySpine) -> Foot {
-        (spine.point(at: arcLength), spine.frame(at: arcLength).normal)
-    }
-
-    /// The arc lengths at which a collar hands over from one primitive to the next, ascending:
-    /// ear, fillet, wall, corner and bottom, then back up the other side. The ears run on
-    /// straight past both ends, so the ends are not joins. The straight spine has none.
-    private static func joins(of spine: MercurySpine) -> [Double] {
-        guard case .collar = spine.kind else { return [] }
-        let regions = spine.regions
-        let fillet = regions.ear
-        let wall = fillet + regions.fillet
-        let corner = wall + regions.wall
-        let bottom = corner + regions.corner
-        return [
-            fillet, wall, corner, bottom,
-            spine.length - bottom, spine.length - corner, spine.length - wall, spine.length - fillet,
-        ]
-    }
-
     // MARK: - Helpers
-
-    private static func capCenter(at arcLength: Double, center: Double, spine: MercurySpine) -> SIMD2<Double> {
-        spine.point(at: arcLength) + center * spine.frame(at: arcLength).normal
-    }
 
     @inline(__always)
     private static func mix(_ start: Double, _ end: Double, _ fraction: Double) -> Double {

@@ -67,7 +67,7 @@ struct MercuryTune: Equatable, Sendable {
     static let endTaperRange: ClosedRange<Double> = 0.30...MercuryMetrics.gEnd
     /// At most 1, a semicircular section: the crown rises no higher than the body is
     /// half-thick, so it stays under the layout's ceiling, or under the reach of a collar's
-    /// haze, where `MercuryOptics.viewDirection`'s binomial error bound holds (2.9e-9 on the
+    /// haze, where `MercuryOptics.viewDirection`'s binomial error bound holds (3.2e-9 on the
     /// widest collar canvas). Toward zero the flat plateau of the rejected crown returns.
     static let crownAspectRange: ClosedRange<Double> = 0.60...1.00
     /// An exact time scale: every eigenvalue of every mode times `tempo`, its damping ratio
@@ -79,7 +79,7 @@ struct MercuryTune: Equatable, Sendable {
     /// moves the edge more than 0.44 pt rms. At 0.70 the island's crests are still driven
     /// below their glassy resonance, at no more than 0.81 of their glassy frequency. The
     /// following compensation restores every mode's stock following gain across the range,
-    /// from 0.30 to 4.0 times the voice force at its corners on the collar's long bodies and
+    /// from 0.31 to 3.6 times the voice force at its corners on the collar's long bodies and
     /// from 0.58 to 1.24 on the island's.
     static let tempoRange: ClosedRange<Double> = 0.70...1.50
     /// Damping alone, so every mode stays strictly dissipative and the propagator has no
