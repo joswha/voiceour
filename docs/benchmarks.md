@@ -1245,6 +1245,31 @@ match. Intervals resample tasks, not speakers or individual
 recordings. The [results](#agentbench-w11-retaining-computer-task-details--2026-12-21)
 include both raw and W5-rendered readings.
 
+### W11: Indian English technical lectures
+
+The [source record](../benchmarks/results/20261222-agentbench-w11-indian-lectures.json)
+pins the train split of `raianand/TIE_shorts` at revision
+`28c53e285feae86f4ba25d8aaeca4fd0c709784c`: NPTEL course lectures in
+Indian English. The card metadata names Apache 2.0 and the card text
+CC BY-SA 2.0; NPTEL has published its lectures under CC BY-SA since 2014.
+Use the clips only for local training. Publish no audio, transcript or
+weights trained on them.
+
+Acquisition requested only the audio, clip ID, transcript, duration and
+speaker ID columns, never the gender, caste, region, career, speech
+class, discipline or topic columns, and never the validation or test
+splits. Speaker IDs are stored as hashes. The 7,880 clips last 54.78
+hours and come from 331 speakers. The transcripts are edited captions
+with casing and punctuation, not verbatim speech: 4,744 clips (31.8
+hours, 328 speakers) use only letters and plain marks, and 2,940
+contain digits.
+
+No clip ID, audio digest or whole-utterance prompt matched a held
+record. No audio digest matched prior training; one prompt did. Each
+clip has its own lecture key, so a held-out split must group by
+speaker. The [general confirmation inventory](#w11-general-confirmation-inventory)
+excludes all 7,880 clips.
+
 ### W11: acoustic word counts
 
 `word_tail.py` replays the ordinary routes beam on the original Granite
@@ -1387,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 81,116 original or synthesized recordings from the
+The W11 index now excludes 96,196 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1398,14 +1423,18 @@ the 2,151 [numerical commands](#w11-numerical-commands),
 24,480 [short words](#w11-short-words-from-real-speakers),
 2,229 [lecture excerpts](#w11-computing-lectures-with-edited-captions),
 2,747 [mixed readings](#w11-mixed-letters-and-digits),
-601 [technical interview recordings](#w11-english-terms-in-nepali-prompts)
-and all 1,450 [computer task files](#w11-five-recordings-per-computer-task).
+601 [technical interview recordings](#w11-english-terms-in-nepali-prompts),
+all 1,450 [computer task files](#w11-five-recordings-per-computer-task),
+7,880 [Indian English lecture clips](#w11-indian-english-technical-lectures)
+and the 7,200 synthesized clips of the
+[matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json)
+The [current audit](../benchmarks/results/20261222-agentbench-w11-eligibility-lectures.json)
 leaves 16,926 possible takes before canonical PCM checks, unchanged
-from the [interview audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json),
+from the [computer-task audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json),
+the [interview audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json),
 the [mixed-symbol audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json),
 the [lecture audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
 and [short-word audit](../benchmarks/results/20261221-agentbench-w11-eligibility-keywords.json).
@@ -7938,4 +7967,5 @@ is word edits plus three per missing value, averaged over the seeds.
 Every seed pair favoured the control. The accents also lost 18.7 of 2,151
 real commands and 3.0 of 138 spelled strings on average. Neither arm
 advances, so the accent reading of the remaining scripts was stopped. The
-synthetic clips are not yet in the qualification inventory.
+[general confirmation inventory](#w11-general-confirmation-inventory)
+excludes all 7,200 synthesized clips.

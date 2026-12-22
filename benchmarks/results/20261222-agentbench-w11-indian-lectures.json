@@ -1,0 +1,101 @@
+{
+  "source": {
+    "repo": "raianand/TIE_shorts",
+    "revision": "28c53e285feae86f4ba25d8aaeca4fd0c709784c",
+    "columns": [
+      "audio",
+      "ID",
+      "Transcript",
+      "Speech_Duration_seconds",
+      "Speaker_ID"
+    ],
+    "never_requested": "gender, caste, region, career period, speech class, discipline and topic columns; validation and test splits",
+    "clips": 7880,
+    "unusable": 4,
+    "hours": 54.77725116319444,
+    "speakers": 331,
+    "lectures": 7880,
+    "listing": "3a010f96f0a57481102a001dd3dc10f178a5c97993baa0bc8fdd921964af1537",
+    "script": "1578ca40b0c59c2cf7ee0a04d7974361c422a2f8195e4f7e6e982b4e01164347",
+    "split": "train"
+  },
+  "rights": {
+    "card_yaml": "apache-2.0",
+    "card_text": "CC BY-SA 2.0",
+    "upstream": "NPTEL course lectures, published under CC BY-SA since 2014",
+    "use": "Local research training only. No audio, transcript or trained weights from these clips are published."
+  },
+  "privacy": "Only the audio, clip ID, transcript, duration and speaker ID columns were requested. Speaker and lecture IDs are stored as hashes. The sensitive columns and the validation and test splits were never requested.",
+  "text": {
+    "form": "edited captions with casing and punctuation, not verbatim speech",
+    "plain_marks": "space . , ? ! ' ’ - : ;",
+    "all": {
+      "clips": 7880,
+      "hours": 54.78,
+      "speakers": 331
+    },
+    "letters_and_plain_marks": {
+      "clips": 4744,
+      "hours": 31.8,
+      "speakers": 328
+    },
+    "with_digits": {
+      "clips": 2940,
+      "hours": 21.62,
+      "speakers": 306
+    },
+    "other_marks": {
+      "clips": 196,
+      "hours": 1.35,
+      "speakers": 111
+    }
+  },
+  "identity": {
+    "duplicate_audio": 0,
+    "duplicate_ids": 0,
+    "duplicate_prompts": 0,
+    "id_overlap": 0,
+    "index": "fdad71694102232b08d937f0a84768ea39b539917e4d595046e9a5a3da292413",
+    "inventory": "3575ce513c9f270857c55678aa5eb586232c52b843d2b63650781e8c709460e1",
+    "inventory_ids": 309412,
+    "manifest": "3a010f96f0a57481102a001dd3dc10f178a5c97993baa0bc8fdd921964af1537",
+    "roles": {
+      "check": {
+        "audio": 0,
+        "prompt_rows": 0
+      },
+      "screen": {
+        "audio": 0,
+        "prompt_rows": 0
+      },
+      "training": {
+        "audio": 0,
+        "prompt_rows": 1
+      },
+      "w11": {
+        "audio": 0,
+        "prompt_rows": 0
+      }
+    },
+    "rows": 7880,
+    "script": "5e176b332a9da8470b15eed2aa60b81791afd96b93414464cbcc0931c3e8a71f"
+  },
+  "inventory": {
+    "manifest": "agentbench/w11/indian-lectures/train.jsonl",
+    "manifest_sha256": "7141ffc70b22c52817827099e2071ab97337f37e322b70d4967eccdb8b4ca599",
+    "rows": 7880,
+    "voice_manifests": {
+      "cloned": "1ff7ef66655bc38ee93ed729e5eb93ba14e8c8ddb99d7a1b588bcb65e202fed4",
+      "accent": "1b09ec4d510910e4424266dfa0c7ee2cb97e5a59b32badcae0f4d6ceae3754a5",
+      "control": "67b4d978b40e3ab332af440d05d82b34491d878e5a3c5e31fe08c3a9ce41413e"
+    },
+    "inventory_sha256": "fde49f55f837ebfa80fc59360262af6dc0b9a35fb604f2f17af332d59237495a",
+    "exclusions_sha256": "f71914557ade28df1201a4b6234880df31703a355bf7f8385a261ac795011eb1",
+    "audit_sha256": "942dafefc719462c5c6d83acc4b651c1302edc38273f39ca1bba0685afdd5e6e",
+    "excluded_w11_rows": 96196,
+    "eligible_before_pcm": 16926,
+    "cloned_references_already_excluded": 2400
+  },
+  "limits": "The source gives one lecture key per clip, so lectures cannot be grouped. A held-out split must group by speaker.",
+  "scope": "Acquisition, identity checks and inventory only. No recognition, training or evaluation reading of these clips."
+}
