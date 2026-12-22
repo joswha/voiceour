@@ -8111,3 +8111,29 @@ Without the four-gram, the lecture runs had the most values, so the loss
 comes from the interplay with the language model, not from the sound
 itself. Both arms cost more than the start: more likelihood training
 moves the model away from the blend's advantage. No run passed the gate.
+
+## AgentBench W11: training on the fused search's own errors — 2026-12-22
+
+**The gain did not transfer from synthetic to real speech.** The
+[study](../benchmarks/results/20261222-agentbench-w11-expected-risk.json)
+trained the [0.75 blend point](#agentbench-w11-three-quarters-of-the-way-to-the-three-run-mean--2026-12-22)
+to lower the expected cost of its own fused readings, with the four-gram
+and all bonuses in the loop. The cost was word edits plus three per
+missing value on 2,487 noisy readings of fresh generated scripts, and
+word distance to human references on 1,500 general training clips. The
+likelihood control used the same clips. Up to nine readings per clip came
+from the start's own search. The loss matched double-precision autograd
+within 0.04%. A frozen rule on held-out training checks chose a weight of
+1.0 for the likelihood term.
+
+| System | Check cost, scripts | Fused: edits | Fused: values of 440 | Fused general macro U-WER |
+|---|---:|---|---|---|
+| Start, 0.75 blend | 200 | 319 | 397 | 6.2357% |
+| Likelihood control, three seeds | | 345, 346, 343 | 388, 388, 389 | 6.3074% to 6.3134% |
+| Expected risk, three seeds | 166 | 353, 345, 348 | 388, 388, 389 | 6.2933% to 6.3070% |
+
+On developer recordings the risk arm matched the control (difference 4.0,
+95% interval −2.0 to 10.0), and both cost about 50 more than the start.
+Continued training on generated and pool speech undoes the blend's
+advantage, whatever the objective. The next experiments change the
+fusion or the training from the published weights instead.

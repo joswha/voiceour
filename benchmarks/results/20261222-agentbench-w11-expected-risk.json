@@ -1,0 +1,480 @@
+{
+  "question": "Does training the transducer to lower the expected developer cost of its own fused readings, with the language model in the loop, improve real developer recognition over likelihood training on the same clips?",
+  "pins": {
+    "plan": "3bd9140803ed7a6c3dcb5a86b6ef155c06ad3711a909f3ef0686076625c11246",
+    "readings": "b40ab93013ac600b308838ee27e4a8fd7036f2261adf069a5af608a32a2e624a",
+    "sample": "93c75fdae238e10e504daa6469da38f8a1998fb5d191d50b0f4c7e0e88e116bd",
+    "selection": "f1eaa25b0213025584cc053708aa8c522d726604c2105086970a767874368204",
+    "lock": "28c1b0eb0522171f0566767707f59f1e46e2a04f96fcd4e77c4b5d941149d72a",
+    "report": "a26d42f6c5c58853b9da3dc55f028af966ba4b0f34a7da2133466ddec43c8e01",
+    "loss": "30739045d96af82b24bedb68645457b1502ccb5b2e89f7b0cda123663e24b0f2",
+    "trainer": "00e687cacf8c532b86f7ee51d2deb34d484bd42e4a111ada369eb45ff0112589",
+    "inventory": "agentbench/w11/risk-voices/recordings.jsonl"
+  },
+  "data": {
+    "counts": {
+      "check-general": 300,
+      "check-script": 414,
+      "hours": 15.03,
+      "order": "24ba69c1a38a378e7ab7cfe1e892f33c2d469b1273f2f8cd487632bd48a2a7fa",
+      "readings": 8537,
+      "train-general": 1500,
+      "train-script": 2487
+    },
+    "candidate_stats": {
+      "general": {
+        "anchor_risk": 2409.0,
+        "clips": 1500,
+        "distinct": 3026,
+        "least_risk": 2151.0,
+        "primary_risk": 2481.0
+      },
+      "script": {
+        "anchor_risk": 0.0,
+        "clips": 2487,
+        "distinct": 5511,
+        "least_risk": 0.0,
+        "primary_risk": 2536.0
+      }
+    },
+    "script_seeds": [
+      8101,
+      8201
+    ],
+    "noise_seed": 8301,
+    "general_references": "human references of the general training pool, compared after the general score's normalization"
+  },
+  "settings": {
+    "batch": 8,
+    "clip": 1.0,
+    "drop": 0.001,
+    "epochs": 2,
+    "frames": 1600,
+    "lambdas": [
+      0.1,
+      1.0
+    ],
+    "lr": 1e-05,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "warmup": 0.1
+  },
+  "risk_scale": 1.0,
+  "selection": {
+    "costs": {
+      "risk-0.1": {
+        "general": 482.0,
+        "script": 173.0
+      },
+      "risk-1.0": {
+        "general": 486.0,
+        "script": 166.0
+      }
+    },
+    "plan": "3bd9140803ed7a6c3dcb5a86b6ef155c06ad3711a909f3ef0686076625c11246",
+    "primary": "risk-1.0",
+    "score": {
+      "risk-0.1": 0.9183870967741936,
+      "risk-1.0": 0.9049193548387097
+    },
+    "start": {
+      "general": 496.0,
+      "script": 200.0
+    },
+    "held_out_costs": {
+      "start": {
+        "general": 496.0,
+        "script": 200.0
+      },
+      "risk-0.1-1": {
+        "general": 482.0,
+        "script": 173.0
+      },
+      "risk-1.0-1": {
+        "general": 486.0,
+        "script": 166.0
+      }
+    }
+  },
+  "training": {
+    "risk-0.1-1": {
+      "record": "d3338d6fc83c15a23ce8dad6b1049407498d747d654f949bb62a3e80a42077ee",
+      "weights": "5c426e9f1e204541ed2b4ad806bfb6515fdd13463e0f43f11437e12c0f5883a3",
+      "risk_per_clip": [
+        1.1845608219165704,
+        1.0173243826482905
+      ],
+      "per_piece": [
+        0.05075210205396343,
+        0.04519289273764369
+      ],
+      "moved": 0.000388190400271927,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    },
+    "risk-1.0-1": {
+      "record": "4d1e1077872ee921bbd9f6414296158b748a23f23c4bf537e4998c0edaffa1ed",
+      "weights": "04b0e42d88d31183e5e83b091c90b71bfea4f668afa062606f070a326b862df7",
+      "risk_per_clip": [
+        1.206778980829977,
+        1.0742854683858405
+      ],
+      "per_piece": [
+        0.048633999677471465,
+        0.038225602577192215
+      ],
+      "moved": 0.00041760270244159945,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    },
+    "risk-1.0-2": {
+      "record": "7ad235eac03e3e34678b65e8de70935da422f88a9c74a9f1af7bfcc6fdb814ab",
+      "weights": "2abbdeb2950c07d84af7f75b831c4a0ab249a3ddffd4d6d244cf5478e0d2d654",
+      "risk_per_clip": [
+        1.2047998220490415,
+        1.073954456489832
+      ],
+      "per_piece": [
+        0.04869883267671649,
+        0.03861437688779941
+      ],
+      "moved": 0.00041600177360034865,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    },
+    "risk-1.0-3": {
+      "record": "edabde713f11f50cae620b3a5c56516ed9cbdf434e5242f514394e81148f2941",
+      "weights": "2826a206d17915258b8880acb6af85721819492693f5ba45c8c4bfca996350e6",
+      "risk_per_clip": [
+        1.2027926178916004,
+        1.0773125245596455
+      ],
+      "per_piece": [
+        0.04867780341541796,
+        0.03847701265997
+      ],
+      "moved": 0.00041137366556258067,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    },
+    "control-1": {
+      "record": "37415c3a207158e8652e48eb875f3980af53b09ed0209ce6ed6fc33ad23f5f9c",
+      "weights": "5b38a3641be8bb9acacf80c0471af67aec59080688eab8ab3e4ef414345abc9d",
+      "risk_per_clip": [
+        0.0,
+        0.0
+      ],
+      "per_piece": [
+        0.04865191832519449,
+        0.038015008813531107
+      ],
+      "moved": 0.0004113289825390255,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    },
+    "control-2": {
+      "record": "b800ea82189d112c17c8c4dedb436ed8e3e5e3f7bfc64657ac96de18b8e48aaf",
+      "weights": "3b3190ced11ad56e8cd1474332d3a94375fb0cf2c16e97738be61c201e86edcb",
+      "risk_per_clip": [
+        0.0,
+        0.0
+      ],
+      "per_piece": [
+        0.04854678998441347,
+        0.03812915676705465
+      ],
+      "moved": 0.0004135974142435919,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    },
+    "control-3": {
+      "record": "c27791af0dc15c787cc8e602011fc3babe4b907930c391b93ded28c00af13e42",
+      "weights": "55a4ac586851cac07334920f55bfe4f8a1f2538d46f4ccc3f1f8b8ede2c41475",
+      "risk_per_clip": [
+        0.0,
+        0.0
+      ],
+      "per_piece": [
+        0.04863206639614351,
+        0.038063483369514726
+      ],
+      "moved": 0.0004090671033539942,
+      "steps": 1144,
+      "peak_cuda": 6426369024
+    }
+  },
+  "results": {
+    "runs": {
+      "control-1": {
+        "acoustic": {
+          "commands": 1754,
+          "complete": 51,
+          "errors": 359,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -2,
+            -5
+          ],
+          "recovered": 386,
+          "strings": 103
+        },
+        "primary": {
+          "commands": 1739,
+          "complete": 53,
+          "errors": 345,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -3,
+            -3
+          ],
+          "recovered": 388,
+          "strings": 100
+        }
+      },
+      "control-2": {
+        "acoustic": {
+          "commands": 1754,
+          "complete": 52,
+          "errors": 352,
+          "gate": false,
+          "net_by_fold": [
+            -2,
+            -3,
+            -4
+          ],
+          "recovered": 384,
+          "strings": 104
+        },
+        "primary": {
+          "commands": 1739,
+          "complete": 53,
+          "errors": 346,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -3,
+            -3
+          ],
+          "recovered": 388,
+          "strings": 102
+        }
+      },
+      "control-3": {
+        "acoustic": {
+          "commands": 1754,
+          "complete": 52,
+          "errors": 356,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -3,
+            -4
+          ],
+          "recovered": 386,
+          "strings": 103
+        },
+        "primary": {
+          "commands": 1740,
+          "complete": 53,
+          "errors": 343,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -2,
+            -3
+          ],
+          "recovered": 389,
+          "strings": 101
+        }
+      },
+      "risk-1.0-1": {
+        "acoustic": {
+          "commands": 1749,
+          "complete": 51,
+          "errors": 357,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -3,
+            -5
+          ],
+          "recovered": 385,
+          "strings": 103
+        },
+        "primary": {
+          "commands": 1741,
+          "complete": 53,
+          "errors": 353,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -3,
+            -3
+          ],
+          "recovered": 388,
+          "strings": 101
+        }
+      },
+      "risk-1.0-2": {
+        "acoustic": {
+          "commands": 1755,
+          "complete": 52,
+          "errors": 359,
+          "gate": false,
+          "net_by_fold": [
+            -1,
+            -3,
+            -4
+          ],
+          "recovered": 385,
+          "strings": 103
+        },
+        "primary": {
+          "commands": 1743,
+          "complete": 53,
+          "errors": 345,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -3,
+            -3
+          ],
+          "recovered": 388,
+          "strings": 101
+        }
+      },
+      "risk-1.0-3": {
+        "acoustic": {
+          "commands": 1750,
+          "complete": 52,
+          "errors": 361,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -3,
+            -4
+          ],
+          "recovered": 386,
+          "strings": 103
+        },
+        "primary": {
+          "commands": 1741,
+          "complete": 53,
+          "errors": 348,
+          "gate": false,
+          "net_by_fold": [
+            1,
+            -2,
+            -3
+          ],
+          "recovered": 389,
+          "strings": 100
+        }
+      },
+      "start": {
+        "acoustic": {
+          "commands": 1763,
+          "complete": 51,
+          "errors": 355,
+          "gate": false,
+          "net_by_fold": [
+            0,
+            -1,
+            -4
+          ],
+          "recovered": 388,
+          "strings": 107
+        },
+        "primary": {
+          "commands": 1743,
+          "complete": 55,
+          "errors": 319,
+          "gate": false,
+          "net_by_fold": [
+            4,
+            1,
+            -1
+          ],
+          "recovered": 397,
+          "strings": 103
+        }
+      }
+    },
+    "general": {
+      "control-1": {
+        "acoustic": 6.315543568935786,
+        "primary": 6.31338446834266
+      },
+      "control-2": {
+        "acoustic": 6.314614364431473,
+        "primary": 6.308721251176056
+      },
+      "control-3": {
+        "acoustic": 6.312622272057956,
+        "primary": 6.307406010568037
+      },
+      "risk-1.0-1": {
+        "acoustic": 6.285529481894487,
+        "primary": 6.30702855637105
+      },
+      "risk-1.0-2": {
+        "acoustic": 6.291859857914091,
+        "primary": 6.293335984037583
+      },
+      "risk-1.0-3": {
+        "acoustic": 6.252229978074141,
+        "primary": 6.306847537121893
+      },
+      "start": {
+        "acoustic": 6.2455466467426675,
+        "primary": 6.235730795708865
+      }
+    },
+    "general_mean": {
+      "control": 6.30983724336225,
+      "risk-1.0": 6.302404025843509
+    },
+    "mean_cost": {
+      "control": 499.6666666666667,
+      "risk-1.0": 503.66666666666663
+    },
+    "start_cost": 448,
+    "second": {
+      "control": {
+        "commands": 1739.3333333333333,
+        "strings": 101.0
+      },
+      "risk-1.0": {
+        "commands": 1741.6666666666667,
+        "strings": 100.66666666666667
+      }
+    },
+    "risk": {
+      "advance": false,
+      "ci95": [
+        -1.9999999999999973,
+        9.999999999999996
+      ],
+      "cost": 3.9999999999999982,
+      "passing_runs": [],
+      "seed_pairs": [
+        8,
+        -1,
+        5
+      ],
+      "tests": {
+        "better_than_control": false,
+        "better_than_start": false,
+        "second_measures": true
+      }
+    }
+  },
+  "verification": "The loss proof compared the sparse weighted gradient, the exact log likelihoods and the expected risk with double-precision autograd through the transformers reference loss. Stored fused scores matched the search kernel to 1.5e-5 on every clip. On CUDA, the cached lower half matched the specialist's own path, the recomputing step matched the plain step, and both matched a CPU copy. The scorer replayed every developer edit count with the independent joining distance and every general distance with the independent implementation.",
+  "scope": "Open developer, general, spelling and command recordings at the locked primary setting and the acoustic setting; the label-side study's held-out training checks for the choice of L. No sealed row, no change to the shipping model.",
+  "decision": "Failed. On held-out synthetic checks the chosen runs cut the fused cost on scripts from 200 to 166 and on general clips from 496 to 486, but on real developer recordings they matched the likelihood control (503.7 against 499.7; interval −2.0 to 10.0; seed pairs +8, −1 and +5). Both arms fell far below the start (448): every run recovered 388 or 389 values against 397. The objective works, but its gain on synthetic and pool speech does not transfer, and continued training undoes the blend point's advantage."
+}
