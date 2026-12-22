@@ -1412,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 96,196 original or synthesized recordings from the
+The W11 index now excludes 101,170 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1425,15 +1425,18 @@ the 2,151 [numerical commands](#w11-numerical-commands),
 2,747 [mixed readings](#w11-mixed-letters-and-digits),
 601 [technical interview recordings](#w11-english-terms-in-nepali-prompts),
 all 1,450 [computer task files](#w11-five-recordings-per-computer-task),
-7,880 [Indian English lecture clips](#w11-indian-english-technical-lectures)
-and the 7,200 synthesized clips of the
-[matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22).
+7,880 [Indian English lecture clips](#w11-indian-english-technical-lectures),
+the 7,200 synthesized clips of the
+[matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22)
+and 4,974 synthesized readings of 2,487 fresh generated scripts, clean and
+with one noisy copy each (`entities.py`, seeds 8101 and 8201).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261222-agentbench-w11-eligibility-lectures.json)
+The [current audit](../benchmarks/results/20261222-agentbench-w11-eligibility-risk.json)
 leaves 16,926 possible takes before canonical PCM checks, unchanged
-from the [computer-task audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json),
+from the [Indian lecture audit](../benchmarks/results/20261222-agentbench-w11-eligibility-lectures.json),
+the [computer-task audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json),
 the [interview audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json),
 the [mixed-symbol audit](../benchmarks/results/20261221-agentbench-w11-eligibility-symbols.json),
 the [lecture audit](../benchmarks/results/20261221-agentbench-w11-eligibility-congress.json)
