@@ -8299,3 +8299,29 @@ evaluation-only. They were split by session or call before any recognizer read
 them: 491 clips (1.97 h) for development measurements, 476 (1.91 h) for one
 confirmation. The general gate still uses the original references. Whether
 corrected ones may decide it is open.
+
+## AgentBench W11: a search that fits the latency budget — 2026-12-22
+
+**The transducer's beam search now needs about 2.5 ms of one core per second
+of audio, and no text changed.** The research kernel took 14 to 25 ms, too much
+for a budget of 50 ms per short dictation. Nearly all of it went to matrix
+products: for commands 65% to the joint network and 29% to the label predictor.
+The [new kernel](../benchmarks/results/20261222-agentbench-w11-fast-search.json)
+scores all labels once in 8-bit numbers with a certified error bound and only
+the labels that can matter again in full precision. It runs the predictor on
+16-bit numbers and scores every waiting history in one pass.
+
+| Set, four-gram setting | ms per audio second, before | After | p95 per recording, before | After | Faster |
+|---|---:|---:|---:|---:|---:|
+| Short commands | 20.7 | 2.7 | 154 ms | 20 ms | 7.7× |
+| Developer instructions | 14.5 | 2.1 | 1577 ms | 226 ms | 6.8× |
+| General speech | 16.6 | 2.4 | 293 ms | 39 ms | 6.9× |
+| Spelled strings | 24.9 | 2.8 | 436 ms | 44 ms | 8.8× |
+
+Times are thread CPU time on a busy M5 Ultra, both kernels in turn. Without
+Apple's matrix unit the gain is about five times. All 17,040 stored readings of
+two systems came out the same, and so did 4,760 readings of a third system that
+the development never used. On random networks, where rounding decides ties, it
+differed from the definition in 5 of 432 cases and the old kernel in 2. This
+measures the search alone. The encoder, an 8-bit file and the app are not part
+of it.

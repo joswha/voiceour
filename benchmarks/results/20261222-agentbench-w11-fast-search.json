@@ -1,0 +1,438 @@
+{
+  "study": "A faster transducer search with the same output",
+  "report_sha256": "2bdff0632c551aa824bd384034c036b5c60acf538ed4c51fc6ed328f81188646",
+  "digests": {
+    "fast": {
+      "fast_beam.cpp": "a4bdf173b84c195c69bb4f29a92875346d193087f71c7e7869cc6aa29ad8c82c",
+      "fast_beam.dylib": "2f16664b18e348d743523cb3bc32055c8c3d010db7170391866286eaf5eeb538",
+      "fast_kernel.py": "f8403801a68a9f02b6dcdba9c4cbd982e3c7dff66939f36f5394d3ec58beba81"
+    },
+    "four_gram": "0720c3ef94388547dcd587ac7dfb23aa185b4c5d7f533a4b549d4be789efabbc",
+    "inputs": {
+      "tdt-blend/states-0.75": {
+        "head.npz": "fb8d56d48d25382b002dbf3e00613555152fe70ebafc30f18cb6f3e61f56cdff",
+        "states.json": "4322a8aa3a3a2307b0715fdbc5f7b72d271788b2b32b4817d8cad60a029c6e45",
+        "text.json": "af0b3fabdcdbced0de7c07bb5d92b1acafb7ae1aa2fc9f9cbfef55e3c2edd446"
+      },
+      "weak-types/control-1": {
+        "head.npz": "81f437fcbaead4313082a65b7efcb250d4872915515bed7826b47fd0802d39a3",
+        "states.json": "bf6316d8bd0cf7d6855a76260a21cba6cb43e213982eb1d21bde0d5617b36e46",
+        "text.json": "319cfa3041af031304ec529abaf717e63d29fc983ddf941023f4a9e3684b39b1"
+      }
+    },
+    "original": {
+      "fuse_beam.cpp": "60f425c08a2d3f4130e730d58073f3d52dc9ffc7b09316ffdc77045160ab189f",
+      "fuse_beam.dylib": "b185890df19e4f6514d6a2c9cc85781fc89eec665fbd371ccff96fb167c854b9",
+      "fuse_kernel.py": "1d0c0564792752d020934298cba2de93db48945ef39d9281f32f4a4d78d92da0",
+      "fuse_search.py": "cf834e3d9ba45dce0e23ab17a021811fee644ddc8163e23e20930b0989640ca7"
+    },
+    "scripts": {
+      "check.py": "8f8f22468b11b0ac9dafbec0b17bf17a509a58ac6025f046782a279c0df1a5fd",
+      "profile.py": "93fcdff26a058a2d2f0903e728e97f36a27396ffc66b6aea2dc3dede2d54d76a",
+      "report.py": "78d660d73268be6cef89927c8390873050dd006cb60dac408ce3b53790c05d4d"
+    },
+    "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d",
+    "stages": {
+      "cold-matrix.json": "f5362804e54e91c89b73fcec8750bd85a212a192707a101a27f1d03e0be6ccea",
+      "full-weak-types-control-1-matrix-dev.json": "5c8a193cdee4e41ce80164856d0eeed0dbe7f06f27f15fa394515800338508df",
+      "full-weak-types-control-1-matrix-general.json": "3327376d20b70803c6d0b139efd2f52b55e8c3438182a50ad696cc8b3e227e30",
+      "full-weak-types-control-1-matrix-spelling.json": "327bbfe44dc344a5155a17afc8e9833d6a267c4e91baf28208949a99c4229ca7",
+      "full-weak-types-control-1-matrix-timers.json": "1af97f634b5f79dd9ef6c28c01232b67001f4404dc2eb0941e635db11aff30cf",
+      "full-weak-types-control-1-neon-dev.json": "7d40eca8f2969111458ad3023c66d404bb3aeff7efca6183e38c9406049026d0",
+      "full-weak-types-control-1-neon-timers.json": "a6222fe9b328775ea3a63117e6762bfd1aab56de87e31e1f73ccb0bac4aa5b66",
+      "profile.json": "7ab99b8f09a282919a21d3f9268a56c15d905833b104319deb899871d477e7fe",
+      "settings-matrix.json": "39bbe081925005b407dd874cdea7eeb8d130e6de5b5d43b4b7a8517e2008cf63",
+      "small-matrix.json": "f037416d68c65a2217246af1ec3bb270b126114460cc7885ffa3636dc8857418",
+      "small-neon.json": "f037416d68c65a2217246af1ec3bb270b126114460cc7885ffa3636dc8857418",
+      "texts-tdt-blend-states-0.75-matrix.json": "fe02ebd2e029f486d67e2dd2a57d319369baefbac9731dc21b7f6149efd37806",
+      "texts-weak-types-control-1-matrix.json": "a51a30ccad22e617acb66aaf17da7660103b3f59a78d0e8f402f8bc3f302cd68",
+      "texts-weak-types-control-1-neon.json": "136dbd0d898394ffb3d1677a51cfa64cfab549d9f0fac476bf0b10e66e6e84b9"
+    }
+  },
+  "machine": {
+    "build": "clang++ -std=c++20 -Wall -Wextra -Werror -O3 -ffp-contract=off -DACCELERATE_NEW_LAPACK -dynamiclib fast_beam.cpp -framework Accelerate -o fast_beam.dylib",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+    "load": "Shared and busy during every run (load average 19 to 58 on 30 cores), one process at nice 10. The clock of the core in use varied, so cycles and instructions stand beside thread CPU time.",
+    "processor": "Apple M5 Ultra",
+    "timing": "Both kernels read each recording in the same process, in alternating order. A search includes opening and closing the recording. Preparing the weights and the spelling list, once per process, is not included."
+  },
+  "profile": {
+    "dev": {
+      "after": {
+        "cpu_ms_per_audio_second": 1.8077096808211388,
+        "joint network and prior results per frame": 3.461004874390701,
+        "labels scored exactly per frame": 89.29752530933634,
+        "percent": {
+          "bookkeeping": 3.0676689536076367,
+          "joint network and prior, int8 pass": 31.78271821479344,
+          "language model": 0.8329753250855608,
+          "normalizers, with exact scores of the shortlist": 17.59426992359014,
+          "predictor": 45.691080485509445,
+          "spelling rule": 1.0312870974137722
+        },
+        "predictor results per frame": 0.8014623172103487
+      },
+      "before": {
+        "cpu_ms_per_audio_second": 10.965735822084731,
+        "joint network results per frame": 2.656917885264342,
+        "percent": {
+          "bookkeeping": 0.7629922474007316,
+          "joint network": 50.23042454615137,
+          "joint network for the predictor prior": 15.468801448347264,
+          "label shortlist": 0.8380219079663883,
+          "language model": 0.1390837236955526,
+          "of which the Python callback": 0.48520579725287405,
+          "predictor": 27.0726370521023,
+          "softmax": 4.89522877850368,
+          "spelling rule, with the Python callback": 0.5928102958327142
+        },
+        "predictor results per frame": 0.802212223472066,
+        "prior results per frame": 0.802212223472066
+      }
+    },
+    "general": {
+      "after": {
+        "cpu_ms_per_audio_second": 2.5293415357712776,
+        "joint network and prior results per frame": 3.285801938888207,
+        "labels scored exactly per frame": 100.6698981470119,
+        "percent": {
+          "bookkeeping": 3.1367377183562297,
+          "joint network and prior, int8 pass": 29.744987692125456,
+          "language model": 0.7778404151826376,
+          "normalizers, with exact scores of the shortlist": 16.162708439436656,
+          "predictor": 49.19822331101603,
+          "spelling rule": 0.9795024238829877
+        },
+        "predictor results per frame": 0.9436740704380906
+      },
+      "before": {
+        "cpu_ms_per_audio_second": 13.99493527733467,
+        "joint network results per frame": 2.327033991900847,
+        "percent": {
+          "bookkeeping": 0.9827010409241836,
+          "joint network": 44.123733935358175,
+          "joint network for the predictor prior": 17.61772336145932,
+          "label shortlist": 0.8242001800403309,
+          "language model": 0.15047928225323212,
+          "of which the Python callback": 0.7270095076989128,
+          "predictor": 31.301282890541792,
+          "softmax": 4.160290583697823,
+          "spelling rule, with the Python callback": 0.8395887257251382
+        },
+        "predictor results per frame": 0.9539820836912505,
+        "prior results per frame": 0.9539820836912505
+      }
+    },
+    "spelling": {
+      "after": {
+        "cpu_ms_per_audio_second": 2.030555221072396,
+        "joint network and prior results per frame": 4.863123236124177,
+        "labels scored exactly per frame": 144.68438381937912,
+        "percent": {
+          "bookkeeping": 4.47775042127698,
+          "joint network and prior, int8 pass": 35.99198466129212,
+          "language model": 1.0874404823916233,
+          "normalizers, with exact scores of the shortlist": 23.837586337463446,
+          "predictor": 33.30178075062314,
+          "spelling rule": 1.303457346952698
+        },
+        "predictor results per frame": 0.7177798682972719
+      },
+      "before": {
+        "cpu_ms_per_audio_second": 16.97692114887112,
+        "joint network results per frame": 4.134524929444967,
+        "percent": {
+          "bookkeeping": 1.0909926540037702,
+          "joint network": 58.28011772673308,
+          "joint network for the predictor prior": 11.928775191170221,
+          "label shortlist": 1.1159746903687704,
+          "language model": 0.1739023194095134,
+          "of which the Python callback": 0.413891223138358,
+          "predictor": 21.504595219511657,
+          "softmax": 5.354910861733054,
+          "spelling rule, with the Python callback": 0.55073133706993
+        },
+        "predictor results per frame": 0.7267168391345249,
+        "prior results per frame": 0.7267168391345249
+      }
+    },
+    "timers": {
+      "after": {
+        "cpu_ms_per_audio_second": 1.7984912864108002,
+        "joint network and prior results per frame": 4.2694086760845105,
+        "labels scored exactly per frame": 118.16214526815853,
+        "percent": {
+          "bookkeeping": 3.259835628647906,
+          "joint network and prior, int8 pass": 30.220583079188728,
+          "language model": 0.9947108402073603,
+          "normalizers, with exact scores of the shortlist": 18.793216881270727,
+          "predictor": 45.86448735301729,
+          "spelling rule": 0.8671662176679835
+        },
+        "predictor results per frame": 1.0657582197774722
+      },
+      "before": {
+        "cpu_ms_per_audio_second": 14.283958408863622,
+        "joint network results per frame": 3.1796474559319914,
+        "percent": {
+          "bookkeeping": 0.7263254906947907,
+          "joint network": 48.64592495128483,
+          "joint network for the predictor prior": 16.325906964787983,
+          "label shortlist": 0.7694069407278413,
+          "language model": 0.14978686281622713,
+          "of which the Python callback": 0.2911642472066631,
+          "predictor": 28.531301155251683,
+          "softmax": 4.468731780803841,
+          "spelling rule, with the Python callback": 0.38261585363279915
+        },
+        "predictor results per frame": 1.0816352044005502,
+        "prior results per frame": 1.0816352044005502
+      }
+    }
+  },
+  "times_primary": {
+    "dev": {
+      "cpu_ms_per_audio_second": {
+        "after": 2.1380322875993696,
+        "before": 14.528849605690459
+      },
+      "cpu_ms_per_recording": {
+        "after": {
+          "max": 409.741583999903,
+          "mean": 140.0838754835107,
+          "p50": 126.67070800000602,
+          "p95": 226.08883350000042
+        },
+        "before": {
+          "max": 2812.9250409999713,
+          "mean": 951.9302261648388,
+          "p50": 828.6862909999968,
+          "p95": 1577.2739165000758
+        }
+      },
+      "times_faster": 6.795430401102022,
+      "times_fewer_cycles": 6.863927506374638
+    },
+    "general": {
+      "cpu_ms_per_audio_second": {
+        "after": 2.400710280678195,
+        "before": 16.632426154418447
+      },
+      "cpu_ms_per_recording": {
+        "after": {
+          "max": 97.54099999997834,
+          "mean": 16.376726113828088,
+          "p50": 13.354499999991276,
+          "p95": 38.548063149994505
+        },
+        "before": {
+          "max": 831.3104170000543,
+          "mean": 113.46004136010691,
+          "p50": 88.37662499996668,
+          "p95": 293.06497464996255
+        }
+      },
+      "times_faster": 6.928127183143411,
+      "times_fewer_cycles": 6.991022149263304
+    },
+    "spelling": {
+      "cpu_ms_per_audio_second": {
+        "after": 2.8403104205705527,
+        "before": 24.853119257061497
+      },
+      "cpu_ms_per_recording": {
+        "after": {
+          "max": 60.274124999978085,
+          "mean": 23.72523643478324,
+          "p50": 21.476750000033462,
+          "p95": 44.291845549992104
+        },
+        "before": {
+          "max": 689.1145839999808,
+          "mean": 207.59918572463715,
+          "p50": 177.74824999997918,
+          "p95": 435.8666401499761
+        }
+      },
+      "times_faster": 8.750141913033955,
+      "times_fewer_cycles": 8.832574814020221
+    },
+    "timers": {
+      "cpu_ms_per_audio_second": {
+        "after": 2.698677644011546,
+        "before": 20.693853684820706
+      },
+      "cpu_ms_per_recording": {
+        "after": {
+          "max": 37.06425000000024,
+          "mean": 11.339414381682655,
+          "p50": 10.754625000004125,
+          "p95": 19.760686999987342
+        },
+        "before": {
+          "max": 324.0074590000006,
+          "mean": 86.95228294746589,
+          "p50": 81.78637499997876,
+          "p95": 154.04295800001933
+        }
+      },
+      "times_faster": 7.668145816059598,
+      "times_fewer_cycles": 7.647981446453393
+    }
+  },
+  "times_without_matrix_unit": {
+    "dev": {
+      "cpu_ms_per_audio_second": {
+        "after": 4.275886337197535,
+        "before": 21.008265561727544
+      },
+      "cpu_ms_per_recording": {
+        "after": {
+          "max": 588.783583999998,
+          "mean": 280.1560728131825,
+          "p50": 255.0702909999245,
+          "p95": 459.8364795000407
+        },
+        "before": {
+          "max": 3203.22012500003,
+          "mean": 1376.4615596043886,
+          "p50": 1207.2569169999952,
+          "p95": 2418.938375000039
+        }
+      },
+      "times_faster": 4.913195511996842
+    },
+    "timers": {
+      "cpu_ms_per_audio_second": {
+        "after": 4.877603462983619,
+        "before": 25.660131956283188
+      },
+      "cpu_ms_per_recording": {
+        "after": {
+          "max": 80.3880419999814,
+          "mean": 20.494914232914937,
+          "p50": 18.686000000002423,
+          "p95": 38.09595799998533
+        },
+        "before": {
+          "max": 606.7661669999893,
+          "mean": 107.81979462668546,
+          "p50": 91.85166700001446,
+          "p95": 227.9831460000139
+        }
+      },
+      "times_faster": 5.260807310602273
+    }
+  },
+  "cold_commands": {
+    "cpu_ms_per_recording": {
+      "every_token_met": {
+        "max": 15.812041999999416,
+        "mean": 7.4949640366667,
+        "p50": 7.274541499999954,
+        "p95": 11.898170200000038
+      },
+      "no_token_met": {
+        "max": 15.913541999999836,
+        "mean": 8.42013530333334,
+        "p50": 8.077396000000014,
+        "p95": 13.318158000000047
+      }
+    },
+    "recordings": 300
+  },
+  "text_comparison": {
+    "changed_texts": 0,
+    "readings": 17040
+  },
+  "random_transducers": [
+    {
+      "recurrent_scale": 0.3,
+      "same_tokens_as_definition": {
+        "fast": 431,
+        "fast_with_float_products": 431,
+        "original": 431
+      },
+      "searches": 432,
+      "total_gap_p50_p95_max": {
+        "fast": [
+          8.102768541995431e-05,
+          0.001097875951155913,
+          0.01862282440083618
+        ],
+        "fast_with_float_products": [
+          2.091301810835944e-06,
+          0.00011829329300834238,
+          0.0010674506189900512
+        ],
+        "original": [
+          1.1078566766187237e-06,
+          8.61491571662043e-06,
+          5.056793682456373e-05
+        ]
+      },
+      "with_labels": 383
+    },
+    {
+      "recurrent_scale": 1.0,
+      "same_tokens_as_definition": {
+        "fast": 427,
+        "fast_with_float_products": 431,
+        "original": 430
+      },
+      "searches": 432,
+      "total_gap_p50_p95_max": {
+        "fast": [
+          0.0003830736227428133,
+          0.012312738159180011,
+          0.2774488034341971
+        ],
+        "fast_with_float_products": [
+          3.4071908316946065e-06,
+          0.00018899636362874615,
+          0.011974013844337605
+        ],
+        "original": [
+          1.405722187541869e-06,
+          2.619071577072418e-05,
+          0.00022673044827570266
+        ]
+      },
+      "with_labels": 404
+    }
+  ],
+  "memory_bytes": {
+    "16-bit predictor products": 13107200,
+    "float32 weights no longer read after preparation": 27852800,
+    "int8 label scores": 5283840,
+    "projection by column": 1638400,
+    "token products kept between recordings, at most": 10485760
+  },
+  "second_check": {
+    "run": "focus-1, whose frames were not used in development",
+    "recordings": {
+      "dev": 91,
+      "spelling": 138,
+      "timers": 2151
+    },
+    "settings": [
+      "primary",
+      "acoustic"
+    ],
+    "different_texts": 0,
+    "primary_cpu_ms": {
+      "dev": {
+        "p50": 96.8,
+        "p95": 163.8
+      },
+      "spelling": {
+        "p50": 14.2,
+        "p95": 27.8
+      },
+      "timers": {
+        "p50": 13.3,
+        "p95": 28.1
+      }
+    }
+  }
+}
