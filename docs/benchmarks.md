@@ -7890,3 +7890,25 @@ time, but one of the three speaker groups lost one value against the
 [Granite specialist](#agentbench-w10-spelling-and-decoder-alternatives--2026-12-20).
 Developer readings chose this point, so only a new candidate on
 separate recordings can confirm it.
+
+## AgentBench W11: which half of the transducer learned — 2026-12-22
+
+**The encoder carried the gain. The trained label predictor and joint
+head added almost nothing.** The [grid](../benchmarks/results/20261222-agentbench-w11-transducer-sides.json)
+combined the encoder of each [weight position](#agentbench-w11-between-the-published-and-the-trained-transducer--2026-12-22)
+with the label side of every position, on stored encoder frames.
+Each cell shows values of 440 and word edits of 11,072.
+
+| Encoder position | Published label side | Label side at 0.5 | Trained label side |
+|---|---:|---:|---:|
+| 0, published | 387 / 437 | 387 / 428 | 389 / 425 |
+| 0.25 | 393 / 382 | 392 / 374 | 394 / 367 |
+| 0.5 | 397 / 337 | 395 / 337 | 397 / 327 |
+| 0.75 | 397 / 322 | 398 / 321 | 398 / 325 |
+| 1, trained | 392 / 328 | 392 / 329 | 391 / 333 |
+
+The combination fixed in advance, encoder 0.5 with the trained label
+side, recovered 397 values but lost one value in one of three speaker
+groups. The choice on other speakers also gave 397 and the same loss.
+Both frozen gates failed. The [four-gram](#agentbench-w11-a-language-model-for-the-transducer--2026-12-22)
+was the same in every cell.

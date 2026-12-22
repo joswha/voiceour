@@ -1,0 +1,653 @@
+{
+  "plan": {
+    "inputs": {
+      "0": {
+        "dev": "322b6e2664f4ca4de719b91dd63a20ff0c155dda58c3be03dd895981f1934530",
+        "head": "990e722b8e2499873e443184a35155045a4b54351b8c9e83494834be8ebcd6e5",
+        "states": "2c3f0b1bbf85ef6a8a2d0f3c9b8749322ee43d129322832d4f11f62e2c22460a"
+      },
+      "0.25": {
+        "dev": "ae9248a7c6ef8e922abac872770e39122d973b798b8ba9a15c8adf5d0590aacd",
+        "head": "147311dab6349052b6d34a82406caf9c58521eb9e856a00b0606a3b80dff97be",
+        "states": "b441be35e426ddc8f07fde6ae2137d0a2a2146c8586130eafc1767aa7325ca90"
+      },
+      "0.5": {
+        "dev": "b6245294be0adc81850aa68b272be3cdfc85be8c11a28e7a287f4dde797073e4",
+        "head": "95a32775bd0b84cb44ba5996b9bba1043c0844c1cc9309124252409a5270c6f2",
+        "states": "deedacae3312df2ec7fba5a1ae9877cb35a2cba166b46e1864bdc90d0205f702"
+      },
+      "0.75": {
+        "dev": "26cd21151cad3f7d9572e9b7d4ed7322d79a6cca6fadcccf9c8fe34856e22826",
+        "head": "81f437fcbaead4313082a65b7efcb250d4872915515bed7826b47fd0802d39a3",
+        "states": "1f096911c76c1d2ec20d1500d5d8b7dbdf2cb47cc7ccd4891a49a21349931b7f"
+      },
+      "1": {
+        "dev": "b0e9cdd2794d2870930246db31b8821d37b0ae3d3fbf250a269923314a13d7a1",
+        "head": "c4f4d25cca5c468711cca8fa2d72a75c8a28cf4b0654894993af3611eb127682",
+        "states": "4bd88d7e1cc27e99488e04c508b974c1253ab1d7d7e207893a683c628507ec8c"
+      }
+    },
+    "method": "W11 separate positions for the sound side and the label side. On the straight line between the published\nand the trained transducer, s = 0.75 recovered 398 developer values and the trained end 391. The sound side\n(encoder and its projection) may need to stay nearer to the published model, which knows more voices, and\nthe label side (predictor and joint head) nearer to the trained model, which knows the written forms.\n\nSystems: all 25 combinations of the sound side at s = 0, .25, .5, .75, 1 and the label side at the same\nfive points. No training and no new frames: the sound side is the stored projected frames of each point.\nPrimary: sound 0.5 with label 1.0. Search: the fusion plan's locked setting. Developer recordings only.\n\nReport every combination, the primary, and the combination chosen on other speakers in three groups by\nedits + 3 * missing values, first on ties with the smallest sound and then label position. Gates, each\nrequired for both: >= 397 of 440 values at <= 352 word edits with >= 54 complete requests, gains in at\nleast two speaker groups and no net loss in the third, against the original Granite specialist with its\nlanguage model. A choice made here must be confirmed on the mean of the replicated runs before any wider\ntest. No sealed row and no change to the shipping model.\n",
+    "path": "a049ddf7736e6f851f306581105802710dd69cd85c50628f4c9e5a87c38f72bc",
+    "points": [
+      "0",
+      "0.25",
+      "0.5",
+      "0.75",
+      "1"
+    ],
+    "primary": [
+      "0.5",
+      "1"
+    ],
+    "scripts": {
+      "clone_measure.py": "277deab577f7fc573ab04485ccaeb89fa6ba994669632da32da8e081e9345e59",
+      "fuse_beam.dylib": "b185890df19e4f6514d6a2c9cc85781fc89eec665fbd371ccff96fb167c854b9",
+      "fuse_kernel.py": "1d0c0564792752d020934298cba2de93db48945ef39d9281f32f4a4d78d92da0",
+      "fuse_score.py": "c1f365c9b4f8b5fb467877e5a00c6bc033b3096bed5a7087c6a81821c3aec88b",
+      "sides.py": "efa99ac9836a61693c33969fe610577b11a1b82ecb9dd695f422ea48b4198dd7"
+    },
+    "setting": 11
+  },
+  "lock": {
+    "plan": "5d50b62b651e53859d4c8c677b5c3e90a30ee199511231f6b112cf7256027e1d",
+    "systems": 25,
+    "texts": "1d9ba37c99efa4cd94331f7f0ea84f3cf25318b415f15b621412aa411a21278a"
+  },
+  "report": {
+    "advance": false,
+    "chosen": [
+      "0.75/0",
+      "0.75/0.25",
+      "0.75/1"
+    ],
+    "held": {
+      "complete": 55,
+      "errors": 329,
+      "gains": 17,
+      "losses": 13,
+      "net_by_fold": [
+        3,
+        2,
+        -1
+      ],
+      "paired_errors_ci95": [
+        -48.0,
+        12.0
+      ],
+      "paired_recovered_ci95": [
+        -6.0,
+        14.0
+      ],
+      "passed": false,
+      "percent": 2.97,
+      "recovered": 397
+    },
+    "lock": "1abe4586bdb6e5d5303942365399e9e9814796a7adfc581c19fa817943c0459e",
+    "primary": "0.5/1",
+    "scores": {
+      "0.25/0": {
+        "complete": 53,
+        "errors": 382,
+        "gains": 17,
+        "losses": 17,
+        "net_by_fold": [
+          1,
+          1,
+          -2
+        ],
+        "paired_errors_ci95": [
+          -12.0,
+          82.0
+        ],
+        "paired_recovered_ci95": [
+          -11.0,
+          11.0
+        ],
+        "passed": false,
+        "percent": 3.45,
+        "recovered": 393
+      },
+      "0.25/0.25": {
+        "complete": 53,
+        "errors": 378,
+        "gains": 18,
+        "losses": 18,
+        "net_by_fold": [
+          1,
+          1,
+          -2
+        ],
+        "paired_errors_ci95": [
+          -14.0,
+          74.0
+        ],
+        "paired_recovered_ci95": [
+          -12.0,
+          12.0
+        ],
+        "passed": false,
+        "percent": 3.41,
+        "recovered": 393
+      },
+      "0.25/0.5": {
+        "complete": 52,
+        "errors": 374,
+        "gains": 19,
+        "losses": 20,
+        "net_by_fold": [
+          1,
+          1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -17.0,
+          69.0
+        ],
+        "paired_recovered_ci95": [
+          -13.0,
+          11.0
+        ],
+        "passed": false,
+        "percent": 3.38,
+        "recovered": 392
+      },
+      "0.25/0.75": {
+        "complete": 51,
+        "errors": 371,
+        "gains": 19,
+        "losses": 20,
+        "net_by_fold": [
+          0,
+          2,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -19.0,
+          65.0
+        ],
+        "paired_recovered_ci95": [
+          -13.0,
+          10.0
+        ],
+        "passed": false,
+        "percent": 3.35,
+        "recovered": 392
+      },
+      "0.25/1": {
+        "complete": 52,
+        "errors": 367,
+        "gains": 20,
+        "losses": 19,
+        "net_by_fold": [
+          1,
+          2,
+          -2
+        ],
+        "paired_errors_ci95": [
+          -23.0,
+          62.0
+        ],
+        "paired_recovered_ci95": [
+          -11.0,
+          13.0
+        ],
+        "passed": false,
+        "percent": 3.31,
+        "recovered": 394
+      },
+      "0.5/0": {
+        "complete": 56,
+        "errors": 337,
+        "gains": 18,
+        "losses": 14,
+        "net_by_fold": [
+          6,
+          1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -45.02499999999998,
+          24.0
+        ],
+        "paired_recovered_ci95": [
+          -7.0,
+          16.0
+        ],
+        "passed": false,
+        "percent": 3.04,
+        "recovered": 397
+      },
+      "0.5/0.25": {
+        "complete": 54,
+        "errors": 335,
+        "gains": 18,
+        "losses": 15,
+        "net_by_fold": [
+          5,
+          0,
+          -2
+        ],
+        "paired_errors_ci95": [
+          -45.0,
+          20.0
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          14.0
+        ],
+        "passed": false,
+        "percent": 3.03,
+        "recovered": 396
+      },
+      "0.5/0.5": {
+        "complete": 52,
+        "errors": 337,
+        "gains": 19,
+        "losses": 17,
+        "net_by_fold": [
+          4,
+          1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -42.0,
+          20.0
+        ],
+        "paired_recovered_ci95": [
+          -11.0,
+          14.0
+        ],
+        "passed": false,
+        "percent": 3.04,
+        "recovered": 395
+      },
+      "0.5/0.75": {
+        "complete": 53,
+        "errors": 333,
+        "gains": 19,
+        "losses": 15,
+        "net_by_fold": [
+          4,
+          1,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -47.0,
+          17.0
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          16.0
+        ],
+        "passed": false,
+        "percent": 3.01,
+        "recovered": 397
+      },
+      "0.5/1": {
+        "complete": 53,
+        "errors": 327,
+        "gains": 19,
+        "losses": 15,
+        "net_by_fold": [
+          4,
+          1,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -51.0,
+          9.0
+        ],
+        "paired_recovered_ci95": [
+          -8.0,
+          16.0
+        ],
+        "passed": false,
+        "percent": 2.95,
+        "recovered": 397
+      },
+      "0.75/0": {
+        "complete": 55,
+        "errors": 322,
+        "gains": 17,
+        "losses": 13,
+        "net_by_fold": [
+          3,
+          2,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -58.0,
+          8.0
+        ],
+        "paired_recovered_ci95": [
+          -6.0,
+          14.0
+        ],
+        "passed": false,
+        "percent": 2.91,
+        "recovered": 397
+      },
+      "0.75/0.25": {
+        "complete": 56,
+        "errors": 323,
+        "gains": 18,
+        "losses": 13,
+        "net_by_fold": [
+          4,
+          2,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -57.0,
+          9.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          15.0
+        ],
+        "passed": false,
+        "percent": 2.92,
+        "recovered": 398
+      },
+      "0.75/0.5": {
+        "complete": 55,
+        "errors": 321,
+        "gains": 18,
+        "losses": 13,
+        "net_by_fold": [
+          4,
+          2,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -57.0,
+          4.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          15.0
+        ],
+        "passed": false,
+        "percent": 2.9,
+        "recovered": 398
+      },
+      "0.75/0.75": {
+        "complete": 55,
+        "errors": 323,
+        "gains": 18,
+        "losses": 13,
+        "net_by_fold": [
+          4,
+          2,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -54.0,
+          5.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          15.0
+        ],
+        "passed": false,
+        "percent": 2.92,
+        "recovered": 398
+      },
+      "0.75/1": {
+        "complete": 55,
+        "errors": 325,
+        "gains": 18,
+        "losses": 13,
+        "net_by_fold": [
+          4,
+          2,
+          -1
+        ],
+        "paired_errors_ci95": [
+          -50.0,
+          5.0
+        ],
+        "paired_recovered_ci95": [
+          -5.0,
+          15.0
+        ],
+        "passed": false,
+        "percent": 2.94,
+        "recovered": 398
+      },
+      "0/0": {
+        "complete": 51,
+        "errors": 437,
+        "gains": 17,
+        "losses": 23,
+        "net_by_fold": [
+          -2,
+          -2,
+          -2
+        ],
+        "paired_errors_ci95": [
+          36.0,
+          144.0
+        ],
+        "paired_recovered_ci95": [
+          -18.0,
+          6.0
+        ],
+        "passed": false,
+        "percent": 3.95,
+        "recovered": 387
+      },
+      "0/0.25": {
+        "complete": 51,
+        "errors": 424,
+        "gains": 19,
+        "losses": 24,
+        "net_by_fold": [
+          -3,
+          0,
+          -2
+        ],
+        "paired_errors_ci95": [
+          25.0,
+          129.0
+        ],
+        "paired_recovered_ci95": [
+          -17.0,
+          6.0
+        ],
+        "passed": false,
+        "percent": 3.83,
+        "recovered": 388
+      },
+      "0/0.5": {
+        "complete": 52,
+        "errors": 428,
+        "gains": 19,
+        "losses": 25,
+        "net_by_fold": [
+          -2,
+          -1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          26.0,
+          135.0
+        ],
+        "paired_recovered_ci95": [
+          -19.0,
+          7.0
+        ],
+        "passed": false,
+        "percent": 3.87,
+        "recovered": 387
+      },
+      "0/0.75": {
+        "complete": 51,
+        "errors": 430,
+        "gains": 19,
+        "losses": 26,
+        "net_by_fold": [
+          -2,
+          -2,
+          -3
+        ],
+        "paired_errors_ci95": [
+          31.0,
+          134.02499999999964
+        ],
+        "paired_recovered_ci95": [
+          -19.0,
+          5.0
+        ],
+        "passed": false,
+        "percent": 3.88,
+        "recovered": 386
+      },
+      "0/1": {
+        "complete": 53,
+        "errors": 425,
+        "gains": 19,
+        "losses": 23,
+        "net_by_fold": [
+          -1,
+          -1,
+          -2
+        ],
+        "paired_errors_ci95": [
+          26.0,
+          131.0
+        ],
+        "paired_recovered_ci95": [
+          -18.0,
+          9.0
+        ],
+        "passed": false,
+        "percent": 3.84,
+        "recovered": 389
+      },
+      "1/0": {
+        "complete": 54,
+        "errors": 328,
+        "gains": 15,
+        "losses": 16,
+        "net_by_fold": [
+          1,
+          0,
+          -2
+        ],
+        "paired_errors_ci95": [
+          -47.0,
+          9.0
+        ],
+        "paired_recovered_ci95": [
+          -10.0,
+          8.0
+        ],
+        "passed": false,
+        "percent": 2.96,
+        "recovered": 392
+      },
+      "1/0.25": {
+        "complete": 55,
+        "errors": 328,
+        "gains": 14,
+        "losses": 15,
+        "net_by_fold": [
+          1,
+          1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -48.0,
+          11.0
+        ],
+        "paired_recovered_ci95": [
+          -11.0,
+          9.0
+        ],
+        "passed": false,
+        "percent": 2.96,
+        "recovered": 392
+      },
+      "1/0.5": {
+        "complete": 54,
+        "errors": 329,
+        "gains": 14,
+        "losses": 15,
+        "net_by_fold": [
+          1,
+          1,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -49.0,
+          13.0
+        ],
+        "paired_recovered_ci95": [
+          -11.0,
+          9.0
+        ],
+        "passed": false,
+        "percent": 2.97,
+        "recovered": 392
+      },
+      "1/0.75": {
+        "complete": 54,
+        "errors": 332,
+        "gains": 14,
+        "losses": 16,
+        "net_by_fold": [
+          1,
+          0,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -43.0,
+          14.0
+        ],
+        "paired_recovered_ci95": [
+          -12.0,
+          8.0
+        ],
+        "passed": false,
+        "percent": 3.0,
+        "recovered": 391
+      },
+      "1/1": {
+        "complete": 54,
+        "errors": 333,
+        "gains": 14,
+        "losses": 16,
+        "net_by_fold": [
+          1,
+          0,
+          -3
+        ],
+        "paired_errors_ci95": [
+          -41.0,
+          13.0
+        ],
+        "paired_recovered_ci95": [
+          -12.0,
+          8.0
+        ],
+        "passed": false,
+        "percent": 3.01,
+        "recovered": 391
+      }
+    },
+    "tests": {
+      "fixed": false,
+      "held": false
+    }
+  },
+  "pins": {
+    "plan": "5d50b62b651e53859d4c8c677b5c3e90a30ee199511231f6b112cf7256027e1d",
+    "lock": "1abe4586bdb6e5d5303942365399e9e9814796a7adfc581c19fa817943c0459e",
+    "report": "4d37afa9d2fe7a27206f0f644c0a96b09e340335a09e9020e69a973196ea2b3f"
+  },
+  "verification": "The combination of the two trained ends repeated its earlier reading on all 91 recordings. Every developer cost was checked with an independent joining distance.",
+  "scope": "Open developer recordings and one locked search setting only. The stored frames of each point include its encoder projection, so the projection belongs to the sound side. No training, no general reading, no sealed row.",
+  "decision": "Both frozen gates failed. The primary combination reached 397 values at 327 word edits, but one speaker group had a net loss of one value. Moving the label side changed at most two values at any sound position from 0.25 to 1. The encoder carries the gain, so later data experiments should train the encoder."
+}
