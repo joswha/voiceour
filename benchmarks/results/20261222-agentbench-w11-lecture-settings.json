@@ -1,0 +1,368 @@
+{
+  "question": "Does the lecture arm beat the control when each trained run gets its own language setting, chosen on the other speaker groups?",
+  "pins": {
+    "plan": "ff406af55b4933fac544e4672badedaca63c44f8fc726514b2ba32b1ddcd4ab2",
+    "lock": "87361f35fec8473521b45bb880a04502a8d84084f555593aaf059aece21392be",
+    "report": "1a91fa5e1942811258b407a8e4d49a7f6e178312cdcd4fd040299bd132235d7c",
+    "lecture_lock": "18b729d7ded39c847ec7c7bbd350eb60899df16136f1fe8f568f44b412126cdd",
+    "control_lock": "443d2d1bfa4ddddec2418e883654a0a9f35b44a61266c56b7622b5bbefa17fc0",
+    "restored_control_frames": "323764b0b91e413074f563f4c1c5fc586b1ba245983ecca0be3e0853180bf8cb"
+  },
+  "rule": "Developer: each speaker group uses the setting with the lowest developer cost on the other two groups, among the fusion plan's 12 settings. Spelling, commands and general speech: each run's setting with the lowest cost on all developer recordings. Decision as in the lecture plan.",
+  "origin": "The hypothesis came from the lecture study's result on the same recordings, so any pass would have been exploratory and would have needed three new seeds.",
+  "results": {
+    "runs": {
+      "lecture-1": {
+        "held": {
+          "errors": 342,
+          "recovered": 387,
+          "complete": 52,
+          "net_by_fold": [
+            1,
+            -2,
+            -5
+          ],
+          "passed": false
+        },
+        "chosen": [
+          8,
+          0,
+          0
+        ],
+        "best": 0,
+        "best_summary": {
+          "errors": 333,
+          "recovered": 388,
+          "complete": 53,
+          "net_by_fold": [
+            2,
+            -2,
+            -5
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 355,
+          "recovered": 382,
+          "complete": 50,
+          "net_by_fold": [
+            -1,
+            -4,
+            -6
+          ],
+          "passed": false
+        },
+        "strings": 100,
+        "commands": 1739
+      },
+      "lecture-2": {
+        "held": {
+          "errors": 349,
+          "recovered": 385,
+          "complete": 51,
+          "net_by_fold": [
+            -1,
+            -2,
+            -5
+          ],
+          "passed": false
+        },
+        "chosen": [
+          8,
+          0,
+          0
+        ],
+        "best": 0,
+        "best_summary": {
+          "errors": 337,
+          "recovered": 386,
+          "complete": 51,
+          "net_by_fold": [
+            0,
+            -2,
+            -5
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 359,
+          "recovered": 381,
+          "complete": 50,
+          "net_by_fold": [
+            -2,
+            -4,
+            -6
+          ],
+          "passed": false
+        },
+        "strings": 99,
+        "commands": 1736
+      },
+      "lecture-3": {
+        "held": {
+          "errors": 336,
+          "recovered": 386,
+          "complete": 51,
+          "net_by_fold": [
+            0,
+            -2,
+            -5
+          ],
+          "passed": false
+        },
+        "chosen": [
+          0,
+          0,
+          0
+        ],
+        "best": 0,
+        "best_summary": {
+          "errors": 336,
+          "recovered": 386,
+          "complete": 51,
+          "net_by_fold": [
+            0,
+            -2,
+            -5
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 354,
+          "recovered": 381,
+          "complete": 50,
+          "net_by_fold": [
+            -2,
+            -4,
+            -6
+          ],
+          "passed": false
+        },
+        "strings": 100,
+        "commands": 1736
+      },
+      "control-1": {
+        "held": {
+          "errors": 344,
+          "recovered": 391,
+          "complete": 55,
+          "net_by_fold": [
+            2,
+            -1,
+            -3
+          ],
+          "passed": false
+        },
+        "chosen": [
+          11,
+          8,
+          10
+        ],
+        "best": 10,
+        "best_summary": {
+          "errors": 331,
+          "recovered": 392,
+          "complete": 54,
+          "net_by_fold": [
+            1,
+            1,
+            -3
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 356,
+          "recovered": 382,
+          "complete": 51,
+          "net_by_fold": [
+            -2,
+            -4,
+            -5
+          ],
+          "passed": false
+        },
+        "strings": 102,
+        "commands": 1752
+      },
+      "control-2": {
+        "held": {
+          "errors": 405,
+          "recovered": 389,
+          "complete": 53,
+          "net_by_fold": [
+            1,
+            1,
+            -6
+          ],
+          "passed": false
+        },
+        "chosen": [
+          11,
+          10,
+          2
+        ],
+        "best": 10,
+        "best_summary": {
+          "errors": 331,
+          "recovered": 391,
+          "complete": 53,
+          "net_by_fold": [
+            0,
+            1,
+            -3
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 356,
+          "recovered": 384,
+          "complete": 52,
+          "net_by_fold": [
+            0,
+            -4,
+            -5
+          ],
+          "passed": false
+        },
+        "strings": 102,
+        "commands": 1753
+      },
+      "control-3": {
+        "held": {
+          "errors": 336,
+          "recovered": 390,
+          "complete": 54,
+          "net_by_fold": [
+            1,
+            -1,
+            -3
+          ],
+          "passed": false
+        },
+        "chosen": [
+          10,
+          8,
+          8
+        ],
+        "best": 10,
+        "best_summary": {
+          "errors": 330,
+          "recovered": 392,
+          "complete": 54,
+          "net_by_fold": [
+            1,
+            1,
+            -3
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 349,
+          "recovered": 384,
+          "complete": 52,
+          "net_by_fold": [
+            0,
+            -4,
+            -5
+          ],
+          "passed": false
+        },
+        "strings": 102,
+        "commands": 1748
+      },
+      "start": {
+        "held": {
+          "errors": 336,
+          "recovered": 391,
+          "complete": 54,
+          "net_by_fold": [
+            1,
+            0,
+            -3
+          ],
+          "passed": false
+        },
+        "chosen": [
+          11,
+          10,
+          10
+        ],
+        "best": 10,
+        "best_summary": {
+          "errors": 329,
+          "recovered": 391,
+          "complete": 54,
+          "net_by_fold": [
+            1,
+            0,
+            -3
+          ],
+          "passed": false
+        },
+        "greedy": {
+          "errors": 355,
+          "recovered": 384,
+          "complete": 52,
+          "net_by_fold": [
+            0,
+            -5,
+            -4
+          ],
+          "passed": false
+        },
+        "strings": 102,
+        "commands": 1747
+      }
+    },
+    "held_cost": {
+      "control": 511.66666666666663,
+      "lecture": 504.3333333333333
+    },
+    "start_held_cost": 483,
+    "second": {
+      "control": {
+        "commands": 1751.0,
+        "strings": 102.0
+      },
+      "lecture": {
+        "commands": 1737.0,
+        "strings": 99.66666666666667
+      }
+    },
+    "general": {
+      "lecture-1": {
+        "best": 6.4333012435329096,
+        "greedy": 6.559556399665012
+      },
+      "lecture-2": {
+        "best": 6.471015164288589,
+        "greedy": 6.508194689075832
+      },
+      "lecture-3": {
+        "best": 6.396017092004282,
+        "greedy": 6.538767988069593
+      }
+    },
+    "lecture": {
+      "advance": false,
+      "ci95": [
+        -70.675,
+        46.333333333333336
+      ],
+      "cost": -7.33333333333333,
+      "seed_pairs": [
+        10,
+        -44,
+        12
+      ],
+      "tests": {
+        "better_than_control": false,
+        "better_than_start": false,
+        "second_measures": false
+      }
+    }
+  },
+  "verification": "fuse_score.developer replayed every developer edit count with the independent joining distance, and its held choices equal this module's own choices for all seven runs. The control frames came back from the devbox and matched their recorded digests.",
+  "scope": "Open developer, spelling and command recordings for all seven runs and general speech for the lecture runs; greedy and the 12 fixed settings. No sealed row, no change to the shipping model.",
+  "decision": "Failed. With their own settings the lecture runs chose the acoustic setting without the four-gram in eight of nine speaker groups. Their held cost was close to the control's (504.3 against 511.7; interval −70.7 to 46.3; seed pairs +10, −44 and +12), and they lost 2.3 of 138 spelled strings, more than the one-percent limit. Lecture training improved the acoustic reading but removed the benefit of the language model, so it gives no net gain."
+}

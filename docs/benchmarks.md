@@ -8062,3 +8062,25 @@ to 6.51% (start 6.40%). Without the four-gram, the lecture runs had
 fewer word edits than the control; the loss came with the language
 setting, which was fixed on the published transducer. The plan judged
 only that setting, so the acoustic result selects nothing.
+
+## AgentBench W11: a language setting for each lecture run — 2026-12-22
+
+**With its own language setting, the lecture arm only matched the
+control.** The [analysis](../benchmarks/results/20261222-agentbench-w11-lecture-settings.json)
+read every run of the [lecture study](#agentbench-w11-real-lecture-speech-for-the-transducer-specialist--2026-12-22)
+with greedy decoding and the fusion plan's 12 settings. Each speaker
+group used the setting with the lowest developer cost on the other two
+groups. The lecture result suggested this test, so a pass would only
+have been exploratory.
+
+| Arm | Held word edits | Held values of 440 | Lowest-cost setting on all speakers | Edits and values there | Spelled strings of 138 |
+|---|---|---|---|---|---|
+| Start | 336 | 391 | 10 | 329, 391 | 102 |
+| Control | 344, 405, 336 | 391, 389, 390 | 10 | 330 to 331, 391 to 392 | 102 |
+| Lecture clips | 342, 349, 336 | 387, 385, 386 | acoustic, no four-gram | 333 to 337, 386 to 388 | 99 to 100 |
+
+The lecture runs chose the acoustic setting in eight of nine speaker
+groups. Their mean held cost was 504.3 against 511.7 for the control
+(95% interval −70.7 to 46.3; seed pairs +10, −44 and +12), and they lost
+2.3 spelled strings, more than the one-percent limit. Lecture training
+improved the acoustic reading but removed the language model's benefit.
