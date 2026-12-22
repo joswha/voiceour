@@ -252,6 +252,8 @@
       "agentbench/w11/risk-voices/recordings.jsonl": "e1613f3e02a4a6d1e29c7269e8c55a031689c6fd6ff7621149388c0c35b513f8",
       "agentbench/w11/risk-voices-2/recordings.jsonl": "53129c3ceb35ae95cae3bcf9a2b76fe5ce2b147c31845942616d59c2597aa854",
       "agentbench/w11/real-voices/recordings.jsonl": "ca459cde7e5a49e3bb63810cf8aa1e6af59cdc2ae850c9ae4fb5762b110867e7",
+      "agentbench/w11/corrected/open.jsonl": "67ca0d36fa962ddebb4814b2c49f5ffc8197610da830e925b9279bbc5a56e81a",
+      "agentbench/w11/corrected/closed.jsonl": "6e5837da838fea9fbbbf43bbea78384b5dc3dfb388f2ba63cd3f1834aabb7176",
       "agentbench/w11/conference/synthetic.jsonl": "97afa1e0fa98bd793f74585f7bb4474201064334d7fec8fd64fd3e21ed111d95"
     }
   }

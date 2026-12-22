@@ -1,0 +1,940 @@
+{
+  "study": "Human-corrected references for general speech",
+  "references": {
+    "voxpopuli": {
+      "text": "https://huggingface.co/datasets/ArtificialAnalysis/VoxPopuli-Cleaned-AA",
+      "revision": "07adf4a242e2e5dd955a230909c177573c978ee3",
+      "copy": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard voxpopuli_cleaned_aa/test",
+      "copy_revision": "de79e57adf9983993bcc72586d7313460825f5eb",
+      "licence": {
+        "corrected_set": "Apache-2.0 (publisher card)",
+        "recordings_and_original_text": "CC0-1.0 (facebook/voxpopuli); see also the European Parliament legal notice",
+        "hf_audio_copy": "no licence tag on the repository"
+      },
+      "about": "https://artificialanalysis.ai/articles/aa-wer-v2"
+    },
+    "earnings22": {
+      "text": "https://huggingface.co/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA-chunked",
+      "revision": "27f7d0056d593231974a752ce03c1e965da69b3f",
+      "licence": {
+        "corrected_set": "Apache-2.0 (publisher cards), which point to the upstream terms",
+        "upstream": "CC BY-SA 4.0 (Earnings-22)",
+        "open_question": "The publisher relicensed a CC BY-SA 4.0 source as Apache-2.0. Treat both as applying; do not redistribute."
+      }
+    },
+    "ami": {
+      "copy": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard ami_cleaned/test",
+      "revision": "de79e57adf9983993bcc72586d7313460825f5eb",
+      "finding": "drops every segment under 1.00 s and changes no reference"
+    }
+  },
+  "screen_rows": {
+    "ami: removed by the corrected set": 40,
+    "ami: unchanged": 160,
+    "common-voice: not covered": 200,
+    "earnings22: not covered": 200,
+    "fleurs: not covered": 200,
+    "gigaspeech: not covered": 200,
+    "jargon-tts: not covered": 80,
+    "ls-clean: not covered": 200,
+    "ls-other: not covered": 200,
+    "spgispeech: not covered": 200,
+    "voxpopuli: corrected": 41,
+    "voxpopuli: not covered": 147,
+    "voxpopuli: unchanged": 12
+  },
+  "macros": {
+    "old": "December references, all rows",
+    "strict": "VoxPopuli on its 53 corrected rows, AMI on the 160 rows that the corrected set keeps, the other seven corpora as before",
+    "mixed": "every row, corrected where there is a corrected text"
+  },
+  "original_text_against_corrected": {
+    "rows": 53,
+    "word_error_percent": 8.22,
+    "all_628_clips_percent": 6.61
+  },
+  "readings": {
+    "shipping Granite": {
+      "macros": {
+        "old": 5.553774429245823,
+        "strict": 5.368320532118395,
+        "mixed": 5.496384904081763
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "strict": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mixed": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 5.973501010554682,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          92,
+          69
+        ],
+        "covered_old": 6.520198440822112,
+        "covered_corrected": 4.890148830616584
+      },
+      "ami": {
+        "old": 6.8742655699177435,
+        "covered_rows": 160,
+        "covered_corrected": 6.288532675709002
+      },
+      "source_sha256": "e41c2ba42d4c98ee54664a92aa2a068e8a2dfa5ad8ae0f48abcb4e3b9dd039e1"
+    },
+    "stock Granite, float greedy": {
+      "macros": {
+        "old": 5.537278457251071,
+        "strict": 5.359699195921738,
+        "mixed": 5.479888932087012
+      },
+      "against_shipping": {
+        "old": {
+          "delta": -0.01649597199475128,
+          "ci95": [
+            -0.05115991659874524,
+            0.022994835874966514
+          ]
+        },
+        "strict": {
+          "delta": -0.008621336196656948,
+          "ci95": [
+            -0.04510975256067074,
+            0.034005839000421076
+          ]
+        },
+        "mixed": {
+          "delta": -0.01649597199475128,
+          "ci95": [
+            -0.051152943679487334,
+            0.023007984397551768
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 5.973501010554682,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          93,
+          70
+        ],
+        "covered_old": 6.591070163004961,
+        "covered_corrected": 4.961020552799433
+      },
+      "ami": {
+        "old": 6.8742655699177435,
+        "covered_rows": 160,
+        "covered_corrected": 6.288532675709002
+      },
+      "source_sha256": "b6282ba865ba44f8cccba5338d3c50be8abe878ffbfff47671646322675cc5ec"
+    },
+    "stock Granite, four-gram": {
+      "macros": {
+        "old": 5.364266044124863,
+        "strict": 5.2106814274172075,
+        "mixed": 5.306876518960804
+      },
+      "against_shipping": {
+        "old": {
+          "delta": -0.18950838512096002,
+          "ci95": [
+            -0.30770450501797114,
+            -0.04990252430474431
+          ]
+        },
+        "strict": {
+          "delta": -0.1576391047011878,
+          "ci95": [
+            -0.2876423285129723,
+            -0.00915726138314689
+          ]
+        },
+        "mixed": {
+          "delta": -0.18950838512095913,
+          "ci95": [
+            -0.30767232793560706,
+            -0.04897629649403874
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 5.816303615540085,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          93,
+          70
+        ],
+        "covered_old": 6.591070163004961,
+        "covered_corrected": 4.961020552799433
+      },
+      "ami": {
+        "old": 6.81551116333725,
+        "covered_rows": 160,
+        "covered_corrected": 6.288532675709002
+      },
+      "source_sha256": "190312413a6ac5ae14b58f6dc36fb23e519dddc5821c5491ad4701a58c3519ba"
+    },
+    "Granite specialist V10, greedy": {
+      "macros": {
+        "old": 5.783901702665447,
+        "strict": 5.54310600740684,
+        "mixed": 5.724016980755125
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.23012727341962425,
+          "ci95": [
+            0.07451927342321236,
+            0.4011236589635811
+          ]
+        },
+        "strict": {
+          "delta": 0.174785475288445,
+          "ci95": [
+            0.00905436121637355,
+            0.3487710966677144
+          ]
+        },
+        "mixed": {
+          "delta": 0.22763207667336172,
+          "ci95": [
+            0.07331646565575116,
+            0.39764838063992514
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 6.400179654165731,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          91,
+          67
+        ],
+        "covered_old": 6.449326718639263,
+        "covered_corrected": 4.7484053862508855
+      },
+      "ami": {
+        "old": 7.050528789659224,
+        "covered_rows": 160,
+        "covered_corrected": 6.535141800246609
+      },
+      "source_sha256": "1c7a0e75f52905684a6e0c29124fecb80fca4450ad22857b8a84de0bd5ec63cf"
+    },
+    "Granite specialist V10, four-gram": {
+      "macros": {
+        "old": 5.60336545538706,
+        "strict": 5.413640831731635,
+        "mixed": 5.5359951432379475
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.049591026141237116,
+          "ci95": [
+            -0.0945900619221812,
+            0.2048963228916565
+          ]
+        },
+        "strict": {
+          "delta": 0.045320299613239357,
+          "ci95": [
+            -0.10761031596250047,
+            0.2143777914360805
+          ]
+        },
+        "mixed": {
+          "delta": 0.039610239156184335,
+          "ci95": [
+            -0.10269375355716637,
+            0.1929568347172888
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 6.15315517628565,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          97,
+          70
+        ],
+        "covered_old": 6.874557051736357,
+        "covered_corrected": 4.961020552799433
+      },
+      "ami": {
+        "old": 7.050528789659224,
+        "covered_rows": 160,
+        "covered_corrected": 6.535141800246609
+      },
+      "source_sha256": "11e44fd64c0edd3686dab81d5d5b06aef29d00908f9cedc66714595e27070c32"
+    },
+    "Parakeet v3, greedy": {
+      "macros": {
+        "old": 6.541658064935039,
+        "strict": 6.10442927324036,
+        "mixed": 6.396936653651759
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.987883635689216,
+          "ci95": [
+            0.5977402307980708,
+            1.3931460512268659
+          ]
+        },
+        "strict": {
+          "delta": 0.7361087411219644,
+          "ci95": [
+            0.33029719081451214,
+            1.1702309166927738
+          ]
+        },
+        "mixed": {
+          "delta": 0.9005517495699955,
+          "ci95": [
+            0.5146198515557844,
+            1.30831738282759
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 6.6022905906130696,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          106,
+          48
+        ],
+        "covered_old": 7.5124025513819985,
+        "covered_corrected": 3.401842664776754
+      },
+      "ami": {
+        "old": 10.105757931844888,
+        "covered_rows": 160,
+        "covered_corrected": 9.3711467324291
+      },
+      "source_sha256": "48a8801f96f661d69041971571edfff8e638a853027d872c5372cbd655be2e1f"
+    },
+    "published transducer, greedy": {
+      "macros": {
+        "old": 6.214353050194557,
+        "strict": 5.555304716798146,
+        "mixed": 5.997270933269638
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.6605786209487343,
+          "ci95": [
+            0.40242316527543226,
+            0.9279865655832996
+          ]
+        },
+        "strict": {
+          "delta": 0.18698418467975042,
+          "ci95": [
+            -0.10820659724958771,
+            0.4993013808183161
+          ]
+        },
+        "mixed": {
+          "delta": 0.5008860291878747,
+          "ci95": [
+            0.23742236288956328,
+            0.781322973809749
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.5005614192679095,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          118,
+          31
+        ],
+        "covered_old": 8.362863217576187,
+        "covered_corrected": 2.1970233876683203
+      },
+      "ami": {
+        "old": 8.519388954171562,
+        "covered_rows": 160,
+        "covered_corrected": 7.891491985203452
+      },
+      "source_sha256": "21d4adee2977261e0e446e49d783aac3715d81ddf44d65daea0e82ee81cc54dc"
+    },
+    "published transducer, acoustic": {
+      "macros": {
+        "old": 6.018129206283493,
+        "strict": 5.3696249402491265,
+        "mixed": 5.806037482851099
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.4643547770376699,
+          "ci95": [
+            0.22491601270903466,
+            0.7118110371286595
+          ]
+        },
+        "strict": {
+          "delta": 0.0013044081307311828,
+          "ci95": [
+            -0.27164159752833666,
+            0.28969272870070156
+          ]
+        },
+        "mixed": {
+          "delta": 0.3096525787693363,
+          "ci95": [
+            0.06682731086141494,
+            0.565408170545257
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.388277565686054,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          116,
+          31
+        ],
+        "covered_old": 8.22111977321049,
+        "covered_corrected": 2.1970233876683203
+      },
+      "ami": {
+        "old": 8.166862514688601,
+        "covered_rows": 160,
+        "covered_corrected": 7.52157829839704
+      },
+      "source_sha256": "02e8096262fc57004037731e2d088ae32d40d81ffd50aa959ac564b47bf192f2"
+    },
+    "published transducer, primary": {
+      "macros": {
+        "old": 6.197875114724749,
+        "strict": 5.551340740189121,
+        "mixed": 6.000754571769935
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.644100685478926,
+          "ci95": [
+            0.3792043695958993,
+            0.9492643063084956
+          ]
+        },
+        "strict": {
+          "delta": 0.18302020807072594,
+          "ci95": [
+            -0.10303853171530665,
+            0.5081961862320926
+          ]
+        },
+        "mixed": {
+          "delta": 0.5043696676881719,
+          "ci95": [
+            0.2357709491282518,
+            0.818788831834072
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.545474960700651,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          116,
+          37
+        ],
+        "covered_old": 8.22111977321049,
+        "covered_corrected": 2.6222537207654146
+      },
+      "ami": {
+        "old": 9.341950646298473,
+        "covered_rows": 160,
+        "covered_corrected": 8.446362515413071
+      },
+      "source_sha256": "02e8096262fc57004037731e2d088ae32d40d81ffd50aa959ac564b47bf192f2"
+    },
+    "0.75 blend, acoustic": {
+      "macros": {
+        "old": 6.2455466467426675,
+        "strict": 5.58674824300538,
+        "mixed": 6.033454923310275
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.6917722174968448,
+          "ci95": [
+            0.429095903885889,
+            0.9606472315948793
+          ]
+        },
+        "strict": {
+          "delta": 0.21842771088698498,
+          "ci95": [
+            -0.07302503376076365,
+            0.5212036155740738
+          ]
+        },
+        "mixed": {
+          "delta": 0.537070019228512,
+          "ci95": [
+            0.271632324278561,
+            0.8192164799936987
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.545474960700651,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          116,
+          31
+        ],
+        "covered_old": 8.22111977321049,
+        "covered_corrected": 2.1970233876683203
+      },
+      "ami": {
+        "old": 8.225616921269095,
+        "covered_rows": 160,
+        "covered_corrected": 7.644882860665844
+      },
+      "source_sha256": "c950a944158728870bbe2f75eae21b7d7b9123b63085463a5f6c01b574804229"
+    },
+    "0.75 blend, primary": {
+      "macros": {
+        "old": 6.235730795708865,
+        "strict": 5.5571296006992075,
+        "mixed": 6.028629465768999
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.6819563664630426,
+          "ci95": [
+            0.3925886444123166,
+            1.017691334223836
+          ]
+        },
+        "strict": {
+          "delta": 0.18880906858081214,
+          "ci95": [
+            -0.11900632508187518,
+            0.5441462029354256
+          ]
+        },
+        "mixed": {
+          "delta": 0.5322445616872358,
+          "ci95": [
+            0.2369923731082001,
+            0.8739990092680128
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.680215584998877,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          117,
+          34
+        ],
+        "covered_old": 8.291991495393338,
+        "covered_corrected": 2.4096385542168677
+      },
+      "ami": {
+        "old": 9.283196239717979,
+        "covered_rows": 160,
+        "covered_corrected": 8.446362515413071
+      },
+      "source_sha256": "c950a944158728870bbe2f75eae21b7d7b9123b63085463a5f6c01b574804229"
+    },
+    "weak-type control 1, acoustic": {
+      "macros": {
+        "old": 6.2358796449008524,
+        "strict": 5.574394538912258,
+        "mixed": 6.023787921468459
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.6821052156550298,
+          "ci95": [
+            0.41713430965074816,
+            0.9527129114832795
+          ]
+        },
+        "strict": {
+          "delta": 0.20607400679386245,
+          "ci95": [
+            -0.09009013431232883,
+            0.5129309318379903
+          ]
+        },
+        "mixed": {
+          "delta": 0.5274030173866961,
+          "ci95": [
+            0.265854803518925,
+            0.799949754864049
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.52301818998428,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          117,
+          32
+        ],
+        "covered_old": 8.291991495393338,
+        "covered_corrected": 2.2678951098511693
+      },
+      "ami": {
+        "old": 8.343125734430082,
+        "covered_rows": 160,
+        "covered_corrected": 7.644882860665844
+      },
+      "source_sha256": "a895acbe99217763d5b2c1db1dc36c33b0cf4754ffa69399072d59b4a5a92a07"
+    },
+    "weak-type control 1, primary": {
+      "macros": {
+        "old": 6.2682159211235575,
+        "strict": 5.606075029330937,
+        "mixed": 6.061114591183691
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.7144414918777349,
+          "ci95": [
+            0.42012982365799356,
+            1.0486815606427402
+          ]
+        },
+        "strict": {
+          "delta": 0.23775449721254205,
+          "ci95": [
+            -0.08290634674608038,
+            0.6001501491953621
+          ]
+        },
+        "mixed": {
+          "delta": 0.5647296871019281,
+          "ci95": [
+            0.26819086143568727,
+            0.9069690331152773
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.7475858971479905,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          120,
+          37
+        ],
+        "covered_old": 8.504606661941885,
+        "covered_corrected": 2.6222537207654146
+      },
+      "ami": {
+        "old": 9.341950646298473,
+        "covered_rows": 160,
+        "covered_corrected": 8.508014796547473
+      },
+      "source_sha256": "a895acbe99217763d5b2c1db1dc36c33b0cf4754ffa69399072d59b4a5a92a07"
+    },
+    "weak-type control 2, acoustic": {
+      "macros": {
+        "old": 6.25098004081915,
+        "strict": 5.5983965537618285,
+        "mixed": 6.03389792389423
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.6972056115733274,
+          "ci95": [
+            0.4273049573208242,
+            0.972568616451502
+          ]
+        },
+        "strict": {
+          "delta": 0.23007602164343322,
+          "ci95": [
+            -0.06945235846336041,
+            0.5347626988655632
+          ]
+        },
+        "mixed": {
+          "delta": 0.5375130198124669,
+          "ci95": [
+            0.2667035397646291,
+            0.8256201453180536
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.612845272849764,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          118,
+          31
+        ],
+        "covered_old": 8.362863217576187,
+        "covered_corrected": 2.1970233876683203
+      },
+      "ami": {
+        "old": 8.225616921269095,
+        "covered_rows": 160,
+        "covered_corrected": 7.768187422934648
+      },
+      "source_sha256": "15c96ef6b274e18cdc604e2bf98f0fa68920c6ea7c1e8154bab22c1be3294973"
+    },
+    "weak-type control 2, primary": {
+      "macros": {
+        "old": 6.226046215930125,
+        "strict": 5.538671486435495,
+        "mixed": 6.018944885990259
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.672271786684302,
+          "ci95": [
+            0.37791408565736223,
+            1.0012374452063164
+          ]
+        },
+        "strict": {
+          "delta": 0.1703509543171,
+          "ci95": [
+            -0.1413721061757034,
+            0.5228810573893528
+          ]
+        },
+        "mixed": {
+          "delta": 0.5225599819084961,
+          "ci95": [
+            0.2290167471617165,
+            0.853025286458025
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.7475858971479905,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          117,
+          34
+        ],
+        "covered_old": 8.291991495393338,
+        "covered_corrected": 2.4096385542168677
+      },
+      "ami": {
+        "old": 9.048178613396004,
+        "covered_rows": 160,
+        "covered_corrected": 8.199753390875463
+      },
+      "source_sha256": "15c96ef6b274e18cdc604e2bf98f0fa68920c6ea7c1e8154bab22c1be3294973"
+    },
+    "weak-type control 3, acoustic": {
+      "macros": {
+        "old": 6.236423897321178,
+        "strict": 5.5659092926392715,
+        "mixed": 6.019341780396258
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.682649468075355,
+          "ci95": [
+            0.41664892740562487,
+            0.9544784741710782
+          ]
+        },
+        "strict": {
+          "delta": 0.19758876052087615,
+          "ci95": [
+            -0.09622888311272565,
+            0.4951653112072787
+          ]
+        },
+        "mixed": {
+          "delta": 0.5229568763144945,
+          "ci95": [
+            0.2575833469531118,
+            0.8005361012128285
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.567931731417022,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          116,
+          29
+        ],
+        "covered_old": 8.22111977321049,
+        "covered_corrected": 2.0552799433026223
+      },
+      "ami": {
+        "old": 8.166862514688601,
+        "covered_rows": 160,
+        "covered_corrected": 7.644882860665844
+      },
+      "source_sha256": "691d2da1363484705b7e06a44c183ced2a53f48d6b9495e713dfb1882d71b49b"
+    },
+    "weak-type control 3, primary": {
+      "macros": {
+        "old": 6.248321937697481,
+        "strict": 5.5697207426878235,
+        "mixed": 6.041220607757615
+      },
+      "against_shipping": {
+        "old": {
+          "delta": 0.6945475084516586,
+          "ci95": [
+            0.40263806915447936,
+            1.0316594473548606
+          ]
+        },
+        "strict": {
+          "delta": 0.20140021056942814,
+          "ci95": [
+            -0.10772033221579343,
+            0.5606790914572041
+          ]
+        },
+        "mixed": {
+          "delta": 0.5448357036758518,
+          "ci95": [
+            0.25420716506740254,
+            0.8858912862394825
+          ]
+        }
+      },
+      "voxpopuli": {
+        "old": 7.680215584998877,
+        "covered_rows": 53,
+        "covered_words": [
+          1411,
+          1411
+        ],
+        "covered_edits": [
+          117,
+          34
+        ],
+        "covered_old": 8.291991495393338,
+        "covered_corrected": 2.4096385542168677
+      },
+      "ami": {
+        "old": 9.283196239717979,
+        "covered_rows": 160,
+        "covered_corrected": 8.446362515413071
+      },
+      "source_sha256": "691d2da1363484705b7e06a44c183ced2a53f48d6b9495e713dfb1882d71b49b"
+    }
+  },
+  "files": {
+    "references": "eed4bd7731fc29a8f4160e23a7c75e033c0972fa5837fc26e955048b9f3a4fba",
+    "scorer": "a450ad6506397cacb75f57a5130615a9840299b64ad3c6f5db8681100f769c84",
+    "stored": "506b488ecc15315346647f532d7a664de1af737a0dba0bebab3e8826111c8f5e",
+    "sources": "50ed59a1f83483aa6274e237d9f0019f1c2e5cf8300e00b2026c622c6c15c7ba",
+    "split": "82d5c55f909b0132e3d9d9c3e7f522cc02e96add2f7ef7cb58af7ca88997b28e",
+    "split_scorer": "8322216b363098901e9a9065349f536b7785a97143e3206220b7e8295e35b2b5"
+  },
+  "split": {
+    "rule": "by recording session (VoxPopuli) or call (Earnings22); sessions of the December screen are open, the others by SHA-256; two clips over 35 s are in neither half",
+    "open": {
+      "clips": 491,
+      "hours": 1.97,
+      "words": 16856
+    },
+    "closed": {
+      "clips": 476,
+      "hours": 1.91,
+      "words": 16142
+    },
+    "read_by_a_recognizer": false
+  },
+  "registration": {
+    "open": "67ca0d36fa962ddebb4814b2c49f5ffc8197610da830e925b9279bbc5a56e81a",
+    "closed": "6e5837da838fea9fbbbf43bbea78384b5dc3dfb388f2ba63cd3f1834aabb7176",
+    "possible_takes": {
+      "before": 16926,
+      "after": 16383
+    },
+    "scope": "the clips themselves; a later draw may hold other segments of the same speeches"
+  },
+  "open_question": "whether corrected references may decide the general gate; the gate is unchanged"
+}

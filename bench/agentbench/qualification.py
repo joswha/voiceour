@@ -25,7 +25,7 @@ import pyarrow.json as pj
 import pyarrow.parquet as pq
 
 PINS = Path(__file__).with_name("qualification_sources.json")
-PINS_SHA256 = "1948b4797e9e2c4e4b333e32a354e7fffdc2cca5f17c7bfc0e623ccb3168bab3"
+PINS_SHA256 = "cd1a610bd404410831a4683ac72fd4eb5bb024850b1662e06337ce5875dbf4d7"
 _pins = PINS.read_bytes()
 if hashlib.sha256(_pins).hexdigest() != PINS_SHA256:
     raise ValueError("unrecognized test or exclusion inventory")
@@ -34,7 +34,7 @@ CORPORA = INVENTORY["corpora"]
 REPOS = INVENTORY["repositories"]
 ROWS = 200
 (SCREEN_SHA256,) = INVENTORY["manifests"]["screen"].values()
-EXCLUSIONS_SHA256 = "cc9c31a45e64068a4fcbfc306ef9c736627e35c74dffa3c45811c4229f858bd7"
+EXCLUSIONS_SHA256 = "df41f435f7fa293f40459bb1f8e09cfc639d01dbe4d86c7f9895f1cef57e6c7d"
 CV_PROXY_SHA256 = "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b"
 FIELDS = ("position", "source", "speaker", "recording", "audio", "prompt")
 EMPTY_PROMPT = hashlib.sha256(b"").hexdigest()
@@ -168,6 +168,7 @@ def exclusions(root: Path, *, before: str | None = None) -> dict:
                 "agentbench/w11/clone-voices/cloned.jsonl", "agentbench/w11/clone-voices/accent.jsonl",
                 "agentbench/w11/clone-voices/control.jsonl", "agentbench/w11/risk-voices/recordings.jsonl",
                 "agentbench/w11/risk-voices-2/recordings.jsonl", "agentbench/w11/real-voices/recordings.jsonl",
+                "agentbench/w11/corrected/open.jsonl", "agentbench/w11/corrected/closed.jsonl",
             }:
                 continue
             fields = ["audio_sha256", "reference"]

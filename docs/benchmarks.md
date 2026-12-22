@@ -1412,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 136,044 original or synthesized recordings from the
+The W11 index now excludes 137,011 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1428,6 +1428,8 @@ all 1,450 [computer task files](#w11-five-recordings-per-computer-task),
 7,880 [Indian English lecture clips](#w11-indian-english-technical-lectures),
 the 7,200 synthesized clips of the
 [matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22),
+967 VoxPopuli and Earnings22 recordings with
+[corrected references](#agentbench-w11-corrected-references-for-general-speech--2026-12-22),
 and three sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), and 24,914 of 12,457 scripts
@@ -1436,9 +1438,10 @@ sources (seed 8401).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261222-agentbench-w11-eligibility-real.json)
-leaves 16,926 possible takes before canonical PCM checks, unchanged
-from the [fresh-script audit](../benchmarks/results/20261222-agentbench-w11-eligibility-risk.json),
+The [current audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json)
+leaves 16,383 possible takes before canonical PCM checks. The corrected
+VoxPopuli clips took 543. The [audit before it](../benchmarks/results/20261222-agentbench-w11-eligibility-real.json)
+left 16,926, unchanged from the [fresh-script audit](../benchmarks/results/20261222-agentbench-w11-eligibility-risk.json),
 the [Indian lecture audit](../benchmarks/results/20261222-agentbench-w11-eligibility-lectures.json),
 the [computer-task audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json),
 the [interview audit](../benchmarks/results/20261221-agentbench-w11-eligibility-embedded.json),
@@ -8263,3 +8266,36 @@ row with a developer recording: `before you run rails db migrate version
 equals` and `as point millimoles per liter and keep the`. They are in the
 recipe that the W7 and later specialists share, so every specialist result on
 developer speech above includes them. Later recipes leave them out.
+
+## AgentBench W11: corrected references for general speech — 2026-12-22
+
+**Part of the general error is in the references, and correcting it removes
+Granite's lead over the transducer.** The December screen uses the original
+VoxPopuli text, an edited record of parliamentary speeches. Artificial Analysis
+has published a [manually corrected text](https://artificialanalysis.ai/articles/aa-wer-v2)
+for 628 of those test recordings, and the public leaderboard now uses it. The
+[measurement](../benchmarks/results/20261222-agentbench-w11-corrected-references.json)
+rescored stored readings on the 53 screen recordings that the set covers. Their
+original text is 8.22% wrong against the corrected one.
+
+| Reading | 53 recordings, original text | Corrected text | Nine-corpus macro, original | Corrected |
+|---|---:|---:|---:|---:|
+| Shipping Granite | 6.52% | 4.89% | 5.5538% | 5.3683% |
+| Stock Granite with a four-gram | 6.59% | 4.96% | 5.3643% | 5.2107% |
+| Published transducer, greedy | 8.36% | 2.20% | 6.2144% | 5.5553% |
+| Published transducer, acoustic search | 8.22% | 2.20% | 6.0181% | 5.3696% |
+| 0.75 blend, primary setting | 8.29% | 2.41% | 6.2357% | 5.5571% |
+| Parakeet TDT v3, greedy | 7.51% | 3.40% | 6.5417% | 6.1044% |
+
+The corrected macro reads VoxPopuli on these 53 recordings and AMI on the 160
+that the corrected AMI set keeps. That set only drops segments shorter than one
+second. The transducer's acoustic search is now level with Granite: 0.00 points
+apart (95% interval −0.27 to +0.29), against 0.46 worse (0.22 to 0.71) on the
+original references. No reading is below 5.00% on either. This rests on 53
+recordings of one corpus and one company's review.
+
+The complete corrected VoxPopuli and Earnings22 sets are now registered as
+evaluation-only. They were split by session or call before any recognizer read
+them: 491 clips (1.97 h) for development measurements, 476 (1.91 h) for one
+confirmation. The general gate still uses the original references. Whether
+corrected ones may decide it is open.
