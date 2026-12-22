@@ -1,0 +1,182 @@
+{
+  "study": "Clips dense in the weak value types for the transducer specialist",
+  "plan_sha256": "547c851fb2ba929ecf11278d5f5a26080a8a8f248f613227481034bc9012b1c2",
+  "futility_sha256": "aaad61d04d12a8ae2415e8c158033b7d6320bbbe7402116e0e91028287b8e25e",
+  "outcome": "stopped by the frozen futility rule after the first focused run; seeds 2 and 3 were not trained",
+  "data": {
+    "recipe_clips": 32838,
+    "focused_clips": 12410,
+    "hours": 181.77,
+    "focused_source": "w7/v1set focus1, focus2, focus3a, focus3b and their changed copies",
+    "focused_clips_with_a_singular_folder_or_route": 2882,
+    "recipe_clips_with_a_singular_folder_or_route": 1364
+  },
+  "run": {
+    "weights": "6d17200d546833377a0adf4eb3dfbf22d819411d1c4e8c60690c6412bd9edede",
+    "steps": 13520,
+    "epochs": [
+      {
+        "clipped": 3111,
+        "clips": 45248,
+        "kept": 11588495,
+        "nll": 230015.89549777407,
+        "nodes": 623635963,
+        "per_piece": 0.07875363371469396,
+        "pieces": 2920702,
+        "seconds": 5267.246649481007
+      },
+      {
+        "clipped": 1365,
+        "clips": 45248,
+        "kept": 10034742,
+        "nll": 77552.13862116492,
+        "nodes": 623635963,
+        "per_piece": 0.026552568054243438,
+        "pieces": 2920702,
+        "seconds": 5263.108508975012
+      }
+    ],
+    "seed": 20261221,
+    "device": "NVIDIA GeForce RTX 2070 SUPER",
+    "moved": 0.005259166593004418
+  },
+  "point": 0.75,
+  "rule": "stop if the first focused run costs more (word edits plus three per missing value, primary setting) than all three controls",
+  "systems": {
+    "control-1": {
+      "errors": 323,
+      "recovered": 398,
+      "complete": 55,
+      "net_by_fold": [
+        4,
+        2,
+        -1
+      ],
+      "cost": 449,
+      "lost_by_type": {
+        "account_or_record_number": 1,
+        "code_symbol": 2,
+        "command": 6,
+        "email_address": 4,
+        "file_path": 4,
+        "phone_extension": 1,
+        "port_number": 1,
+        "postal_address": 4,
+        "product_code": 4,
+        "reference_id": 3,
+        "time": 1,
+        "url": 11
+      },
+      "strings": 104,
+      "commands": 1738,
+      "general_primary": 6.2682159211235575,
+      "general_acoustic": 6.2358796449008524,
+      "text": "319cfa3041af031304ec529abaf717e63d29fc983ddf941023f4a9e3684b39b1"
+    },
+    "control-2": {
+      "errors": 318,
+      "recovered": 397,
+      "complete": 54,
+      "net_by_fold": [
+        3,
+        2,
+        -1
+      ],
+      "cost": 447,
+      "lost_by_type": {
+        "account_or_record_number": 2,
+        "code_symbol": 2,
+        "command": 6,
+        "email_address": 4,
+        "file_path": 4,
+        "phone_extension": 1,
+        "port_number": 1,
+        "postal_address": 4,
+        "product_code": 4,
+        "reference_id": 3,
+        "time": 1,
+        "url": 11
+      },
+      "strings": 102,
+      "commands": 1743,
+      "general_primary": 6.226046215930125,
+      "general_acoustic": 6.25098004081915,
+      "text": "939f129e6fed7819da5b61cf4acf5607b2abad389bd7d2d301b27b4f457b0d7a"
+    },
+    "control-3": {
+      "errors": 315,
+      "recovered": 396,
+      "complete": 55,
+      "net_by_fold": [
+        4,
+        1,
+        -2
+      ],
+      "cost": 447,
+      "lost_by_type": {
+        "account_or_record_number": 2,
+        "code_symbol": 2,
+        "command": 6,
+        "email_address": 5,
+        "file_path": 4,
+        "phone_extension": 1,
+        "port_number": 1,
+        "postal_address": 4,
+        "product_code": 4,
+        "reference_id": 3,
+        "spelled_sequence": 1,
+        "time": 1,
+        "url": 10
+      },
+      "strings": 103,
+      "commands": 1742,
+      "general_primary": 6.248321937697481,
+      "general_acoustic": 6.236423897321178,
+      "text": "f6aaf493637ccacc169d6ca8c394407113719c502a990c9bd1a2a67b3d953b5b"
+    },
+    "focus-1": {
+      "errors": 314,
+      "recovered": 394,
+      "complete": 54,
+      "net_by_fold": [
+        2,
+        1,
+        -2
+      ],
+      "cost": 452,
+      "lost_by_type": {
+        "account_or_record_number": 2,
+        "code_symbol": 2,
+        "command": 6,
+        "email_address": 5,
+        "file_path": 4,
+        "phone_extension": 1,
+        "port_number": 1,
+        "postal_address": 5,
+        "product_code": 4,
+        "reference_id": 3,
+        "time": 1,
+        "url": 12
+      },
+      "strings": 106,
+      "commands": 1740,
+      "general_primary": 6.263515449413835,
+      "general_acoustic": 6.300914052394017,
+      "text": "685fbdf459392cd7c29b1d9e68d9733ad940b72cc2e2015fa876a051fcd08faa"
+    }
+  },
+  "developer_overlap_found_later": {
+    "rule": "eight words in a row shared with an open developer recording (beam.leaks)",
+    "clips": [
+      "short-s6101-v30-000699",
+      "short-s6101-v30-000699.x7101-0",
+      "short-s6103-v30-001519",
+      "short-s6103-v30-001519.x7101-0"
+    ],
+    "shared": [
+      "before you run rails db migrate version equals",
+      "as point millimoles per liter and keep the"
+    ],
+    "effect": "in the shared recipe of the W7 and later specialists, controls included; left out of later recipes"
+  }
+}

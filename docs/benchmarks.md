@@ -8233,3 +8233,33 @@ Five near misses are URLs: `cartdock`, `supplydock`, `spareshelf`,
 scripts write the generator's nouns 1,626 times as a singular folder or
 route and 38 times as a plural. Six lost values had no correction that the
 scorer accepted. The next studies change the training scripts.
+
+## AgentBench W11: more clips of the weak value types — 2026-12-22
+
+**Twelve thousand more clips of the old kind recovered no further URL.** Of the
+43 developer values that the
+[0.75 blend](#agentbench-w11-three-quarters-of-the-way-to-the-three-run-mean--2026-12-22)
+loses, 30 are URLs, commands, addresses, file paths and code symbols. The
+[study](../benchmarks/results/20261222-agentbench-w11-weak-types.json) added
+12,410 existing clips that `entities.py` had made for those types to the
+transducer's recipe and trained the first of three seeds. A frozen rule
+stopped the arm if that run cost more than all three control runs. Cost is
+word edits plus three per missing value.
+
+| 0.75 of the way to | Word edits | Values of 440 | Complete | Net by speaker group | Cost |
+|---|---:|---:|---:|---|---:|
+| Control, seed 1 | 323 | 398 | 55 | +4, +2, −1 | 449 |
+| Control, seed 2 | 318 | 397 | 54 | +3, +2, −1 | 447 |
+| Control, seed 3 | 315 | 396 | 55 | +4, +1, −2 | 447 |
+| With the added clips, seed 1 | 314 | 394 | 54 | +2, +1, −2 | 452 |
+
+The run lost 12 of 21 URLs, the controls 10 or 11. A later count explains part
+of this: 2,882 of the added clips also write a generator noun as a singular
+folder or route. The other two seeds were not trained, and the clips stay out
+of later recipes.
+
+The same check found two scripts, in four clips, that share eight words in a
+row with a developer recording: `before you run rails db migrate version
+equals` and `as point millimoles per liter and keep the`. They are in the
+recipe that the W7 and later specialists share, so every specialist result on
+developer speech above includes them. Later recipes leave them out.
