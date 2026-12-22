@@ -8177,3 +8177,31 @@ The lecture arm cost 70.3 more than the control (95% interval 43.3 to
 99.3) and lost spelled strings and commands. Lecture speech leaves the
 recipe. The control runs match the blend, and every system still loses one
 value in the third speaker group, so none passed the gate.
+
+## AgentBench W11: a four-gram with real routes, names and commands — 2026-12-22
+
+**Better text alone did not help the fused search.** URLs are the largest
+loss of the best transducer: it recovers 10 of 21, as the Granite
+specialist does. It writes `claim slash` for `claims slash` and `cartdoc`
+for `cartdock`. The recipe explains part of this. Of its 26,881 specialist
+scripts about 750 hold a full URL, and nearly every folder is a singular
+noun. In [real REST routes](https://github.com/APIs-guru/openapi-directory/tree/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49)
+those nouns are plural in 77% of the uses before a record ID.
+
+A new script generator takes routes from that directory, file names from
+64 public repositories, commands from
+[tldr-pages](https://github.com/tldr-pages/tldr/tree/8f429a0d92bde95296de63c566b5fdcd326f6f59),
+the word pairs of real domain names, and U.S. Census names and cities. The
+[study](../benchmarks/results/20261222-agentbench-w11-real-four-gram.json)
+first used its text in the four-gram alone, in place of the half with
+singular folders.
+
+| Four-gram, 0.75 blend | Word edits | Values of 440 | Complete | Net by speaker group | General macro U-WER |
+|---|---:|---:|---:|---|---:|
+| Current | 319 | 397 | 55 | +4, +1, −1 | 6.2357% |
+| Real sources | 323 | 396 | 54 | +2, +3, −2 | 6.2345% |
+
+The cost rose by 7 (95% interval −14 to 26), so the frozen rule kept the
+current model. Exact scores show why: in the five wrong singulars the
+acoustic model alone leads by 2.0 to 9.7 nats, more than a four-gram at
+weight 0.3 can return. The recognizer has to learn these forms.

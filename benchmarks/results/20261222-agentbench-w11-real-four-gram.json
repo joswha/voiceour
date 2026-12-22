@@ -1,0 +1,193 @@
+{
+  "question": "Does a four-gram whose routes, paths, commands, hosts, people and places follow public sources help the fused search of the best transducer?",
+  "pins": {
+    "plan": "1a136beaa40306b1086e74ceef34d9fe79f6fb928674ce81c1a044dfd3f579d5",
+    "model": "eafd809cdc8d267786bf3a0215e1ae1d419f5ad48f60be24f76d842f122bd35d",
+    "read": "5ba1a80403f263dcb50028130d492cddb7402cb3ae46100ac1221e9f24726111",
+    "report": "e961020452e5fdc59d053e123d74434933e2f01ee072d3a0a03c224deb383d09",
+    "tables": "c60cb74a441d67f13174891fd601f070dd9a8ca1e2ef2da3ae4f0548c7790794",
+    "tools/real_lm.py": "94cfd26ab1c5847e4b1626135658b2f87dfe171020da26713bb8ba631566a272",
+    "tools/real_scripts.py": "4693a057ac761c6e5d141fc98b716089a2c4704db0ac6eaf32829ffec79808dd",
+    "tools/real_tables.py": "7a7617300ffad48cda8c9d6614ff40e3dc20cd211bf7225528899a725a399c6a"
+  },
+  "sources": {
+    "routes": "path templates of APIs-guru/openapi-directory at f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49, CC0 1.0",
+    "files": "file names of 64 public repositories, tree objects only",
+    "commands": "command examples of tldr-pages at 8f429a0d92bde95296de63c566b5fdcd326f6f59, CC BY 4.0",
+    "labels": "word pairs of the Majestic Million, CC BY 3.0",
+    "names": "1990 U.S. Census names and 2023 Census city estimates, public domain",
+    "digests": {
+      "openapi": "7f14ccd3598da79ba0b2ebed418071dfd6d7c2e1d778c31d1cd084dda1e27b2c",
+      "trees": "9e94cd7b9eced6195b139f41b461ce633d0f274da6fcc9a25d63a7984109446b",
+      "tree_paths": "bb0d0f4632c6e12aeb7555df0d9be29094c02a5a6d6d9d9a62837e1640ffb97c",
+      "tldr": "a8ee302ba1ff55e1b26b6be0465f709c122bb8d8e71d409dec24951b3934dbba",
+      "majestic": "d9bf5bf1bd92e628c3747b71c431c49edca4cc6ea14c5dd1621ae82b23a8635f",
+      "counts": "d4218527a7a1b01427f1188e021ce321653c980ed877da7723708ee6b3993c47",
+      "surnames": "b0e2b3743ccbad641ca48b344c24cdebcd1d9a1f76dc6dbf05986f2919f0b4e1",
+      "female": "bd2f310fc4e5d5e5ea122c9d4342c9821145823118eb20db1647f305ec77b358",
+      "male": "0a5078ef6effe3b483d15b0f7f95047662126c9bfb624ecd5e5b978fc0f2470b",
+      "cities": "493161c5f342e587b10fcbfbfca6768f8b828c80ff9ac2283ef16225ccd653e9",
+      "spelling": "9b82cbca6bc4b997e3192018b967955c306e365a854de4e2312a59dac719734d"
+    },
+    "sizes": {
+      "routes": 11693,
+      "files": 21880,
+      "commands": 2514,
+      "host_words": 3887,
+      "given_names": 1346,
+      "surnames": 2885,
+      "cities": 900
+    }
+  },
+  "model": {
+    "bytes": 158395480,
+    "sizes": {
+      "entities-long-routes": {
+        "left_out": 16,
+        "lines": 25281,
+        "tokens": 6919592,
+        "unspelled": 0
+      },
+      "entities-short-routes": {
+        "left_out": 13,
+        "lines": 63705,
+        "tokens": 4732723,
+        "unspelled": 0
+      },
+      "real-long": {
+        "left_out": 18,
+        "lines": 25279,
+        "tokens": 6881826,
+        "unspelled": 0
+      },
+      "real-short": {
+        "left_out": 13,
+        "lines": 63705,
+        "tokens": 4744805,
+        "unspelled": 0
+      },
+      "wikipedia-20231101.en-00000.parquet": {
+        "left_out": 1145,
+        "lines": 1202435,
+        "tokens": 180980928,
+        "unspelled": 39981
+      }
+    },
+    "mass_error": 0.00034403465628884966,
+    "digest": "e0765bb53b8ced7e7093e6888e1abec9ef73cf56d5fa615ad00a7e732d53accb"
+  },
+  "results": {
+    "current": {
+      "errors": 319,
+      "recovered": 397,
+      "complete": 55,
+      "net_by_fold": [
+        4,
+        1,
+        -1
+      ],
+      "cost": 448,
+      "commands": 1743,
+      "strings": 103,
+      "general_macro": 6.235730795708865
+    },
+    "real": {
+      "errors": 323,
+      "recovered": 396,
+      "complete": 54,
+      "net_by_fold": [
+        2,
+        3,
+        -2
+      ],
+      "cost": 455,
+      "commands": 1745,
+      "strings": 105,
+      "general_macro": 6.234502963032223
+    }
+  },
+  "difference": {
+    "cost": 7,
+    "by_speaker_group": [
+      10,
+      -6,
+      3
+    ],
+    "ci95": [
+      -14.0,
+      26.0
+    ]
+  },
+  "by_type": {
+    "current": {
+      "account_or_record_number": 13,
+      "acronym_or_initialism": 25,
+      "cli_flag": 10,
+      "code_symbol": 9,
+      "command": 8,
+      "currency_amount": 28,
+      "date": 23,
+      "domain_term": 6,
+      "email_address": 12,
+      "environment_variable": 9,
+      "file_path": 11,
+      "ip_address": 10,
+      "measurement": 15,
+      "percentage": 20,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "phone_number": 17,
+      "plain_number": 21,
+      "port_number": 11,
+      "postal_address": 10,
+      "product_code": 24,
+      "reference_id": 40,
+      "spelled_sequence": 28,
+      "time": 15,
+      "url": 10,
+      "version": 8
+    },
+    "real": {
+      "account_or_record_number": 12,
+      "acronym_or_initialism": 25,
+      "cli_flag": 10,
+      "code_symbol": 10,
+      "command": 8,
+      "currency_amount": 28,
+      "date": 23,
+      "domain_term": 6,
+      "email_address": 12,
+      "environment_variable": 9,
+      "file_path": 11,
+      "ip_address": 10,
+      "measurement": 15,
+      "percentage": 20,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "phone_number": 17,
+      "plain_number": 21,
+      "port_number": 11,
+      "postal_address": 10,
+      "product_code": 24,
+      "reference_id": 39,
+      "spelled_sequence": 29,
+      "time": 15,
+      "url": 9,
+      "version": 8
+    }
+  },
+  "tests": {
+    "groups": false,
+    "lower": false,
+    "second_measures": true
+  },
+  "exploration": {
+    "exact_scores": "On the 0.75 blend's developer readings, five of 85 path words with a known number form were written in the singular for a plural script. The singular led by 1.8 to 10.9 nats in total, of which the acoustic model gave 2.0 to 9.7; correct singular words led by at least 4.4.",
+    "training_text": "Of the recipe's 26,881 specialist scripts about 750 hold a full URL.",
+    "real_routes": "In real REST routes the generator's nouns are plural in 77% of the uses before a parameter and 57% elsewhere, counting each provider once per word."
+  },
+  "method": "Same order, smoothing, cutoffs, pieces, guard, Wikipedia text and search as the current four-gram. The two dictation sources with singular folders were replaced by equal numbers of real-source items. The stored frames of the 0.75 blend were searched at the locked primary setting.",
+  "verification": "The plan and the model were frozen before any reading. Every script passed the scorer's own reader for all of its values, and lines that share a run of words with the developer scripts or the general screen were left out. The scorer replayed every developer edit count with an independent joining distance.",
+  "scope": "Open recordings only. No sealed row, no change to the shipping model.",
+  "decision": "Not adopted: the cost rose by 7 (95% interval -14 to 26) and one of three speaker groups improved. The four-gram at weight 0.3 cannot overrule the acoustic lead of a wrong form, so the recognizer itself has to learn these forms."
+}
