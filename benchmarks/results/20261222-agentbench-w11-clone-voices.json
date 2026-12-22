@@ -1,0 +1,592 @@
+{
+  "question": "Do cloned licensed human voices or rule-based accents teach the transducer specialist more than new readings of the same scripts by the three existing synthesizers?",
+  "pins": {
+    "voices": "4a824104a130dacc8f9d2b52813ec1de45c82f1caa54e6d75b994485a924686c",
+    "model": "288654b8e07f5412b805a0aeb6d4c664ea89abc0352376a26141aebe3ab521ba",
+    "screen": "0e5157be46768deccecb19798f1dc1eb6ef182c911b475dd2442d1d7a2747862",
+    "control_made": "793277b72646a0f459150bc860775d9c1168b33ac88bb5ea25aa1dd2327967f7",
+    "accent_made": "54f96529101f88c18cc961356d6cbab51dedb2fe1e29e8691ace29d86b44adab",
+    "accent_rules": "49d5ccf04cd5b30936dc880987bd3460629a04a6ef00fbe380c5532397e93398",
+    "training": "6255ced6814aa8d2e8cdfb9b05de73570c03b4d142b1eddf0d04c02c1183c0d3",
+    "lock": "443d2d1bfa4ddddec2418e883654a0a9f35b44a61266c56b7622b5bbefa17fc0",
+    "report": "7eb4c6f41d68a5a730a5d5c1803b9209b154c21bc775607983faff16fea4f9cd",
+    "verifier": "998dc6012d314fe87d62043dc1c3c7d540ce7444d0316d24d673d39707a00020"
+  },
+  "voice_model": {
+    "name": "Qwen3-TTS-12Hz-0.6B-Base",
+    "revision": "5d83992436eae1d760afd27aff78a71d676296fc",
+    "license": "Apache-2.0",
+    "mode": "whole reference clip, one item at a time, FP32"
+  },
+  "screen": {
+    "scripts": 2400,
+    "kept_by_all_arms": 2169,
+    "arms": {
+      "accent": {
+        "edits": 7900,
+        "hours": 10.21,
+        "kept_edits": 6817,
+        "kept_hours": 9.3,
+        "percent": 11.61,
+        "reasons": {
+          "kept": 2373,
+          "pace": 12,
+          "words": 15
+        },
+        "words": 68063
+      },
+      "cloned": {
+        "edits": 1944,
+        "hours": 8.37,
+        "kept_edits": 825,
+        "kept_hours": 7.32,
+        "percent": 2.86,
+        "reasons": {
+          "kept": 2271,
+          "limit": 38,
+          "pace": 42,
+          "run": 76,
+          "words": 80
+        },
+        "words": 68063
+      },
+      "control": {
+        "edits": 2064,
+        "hours": 10.18,
+        "kept_edits": 1449,
+        "kept_hours": 9.27,
+        "percent": 3.03,
+        "reasons": {
+          "kept": 2300,
+          "pace": 11,
+          "run": 18,
+          "same voice": 5,
+          "words": 83
+        },
+        "words": 68063
+      }
+    },
+    "general_rows_by_corpus": {
+      "ami-ihm": 249,
+      "edacc": 161,
+      "ls-clean": 258,
+      "ls-other": 421,
+      "slr70": 65,
+      "slr83": 229,
+      "speechocean762": 149,
+      "vctk": 208,
+      "voxpopuli": 429
+    }
+  },
+  "training": {
+    "settings": {
+      "batch": 8,
+      "clip": 1.0,
+      "epochs": 2,
+      "frames": 1600,
+      "general": 600,
+      "lr": 1e-05,
+      "memory": 40000000000,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "warmup": 0.1
+    },
+    "arms": {
+      "accent": {
+        "audio": "54e04035eeeb7430f27ceb1b86f14822963aeb24958d6f30220d85ca4be32b2c",
+        "hours": 10.97,
+        "pieces": 170657,
+        "rows": 2769,
+        "scripts": 2169
+      },
+      "cloned": {
+        "audio": "7121703c2a8bd0fbc9fa0e425f4fbf6bae3279addd428f5ea800066ae7e87160",
+        "hours": 8.99,
+        "pieces": 170657,
+        "rows": 2769,
+        "scripts": 2169
+      },
+      "control": {
+        "audio": "43a88a2113f7ad275594f9efa69759c4da6aeee17dabec0f7950b1a3beee7594",
+        "hours": 10.94,
+        "pieces": 170657,
+        "rows": 2769,
+        "scripts": 2169
+      }
+    },
+    "start": "549cf89a1286a68a24cfca4f20c85bae61239e6bd2ba063a4c091aacd0dd04ec",
+    "runs": {
+      "cloned-1": {
+        "record": "482db3bcf51c3bc65a87d2f3be08ca2c6f60220ab69a16efaec15af73fc6930e",
+        "weights": "cc5365b07348b56ec88bee5985a655d7d108e00337dc9aa524e0c3c5b01eb554",
+        "per_piece_by_epoch": [
+          0.031006291388202933,
+          0.021411062704641375
+        ],
+        "moved": 0.00037307113702092823
+      },
+      "cloned-2": {
+        "record": "621a783cd9cfbc9529d0af344e63dea0467e97c5ec3141652ed3d360552f9878",
+        "weights": "9d2897dbb02c7b019e9fe5844edcb80abc11e5ea59b10b67ae241c672f61b19b",
+        "per_piece_by_epoch": [
+          0.03098063889229147,
+          0.021240135447066537
+        ],
+        "moved": 0.0003741111072145061
+      },
+      "cloned-3": {
+        "record": "f426830d1848b2a2ca8106f3845f015073257a55858ca60114ba33c61531b318",
+        "weights": "6429908371d56ca6bfe8fdfb751e845da487e5cfe0eab97b3ef04a96f9f15df2",
+        "per_piece_by_epoch": [
+          0.030915420474244983,
+          0.02100070074209041
+        ],
+        "moved": 0.00037558282653862206
+      },
+      "accent-1": {
+        "record": "d31e7e8970a5b2def3308cc070ecf809538c56d6b64e2d0b25b0cc914a0f15a0",
+        "weights": "d7d31e17cb162272c33e86bbfb479d14fa3d6cf08319c25302c71813e1c42280",
+        "per_piece_by_epoch": [
+          0.0764786769910488,
+          0.053378686708765596
+        ],
+        "moved": 0.0004385794248708659
+      },
+      "accent-2": {
+        "record": "33ae8301b7735321df3dda9a51f258f4129eb85058fbd2a159752b10ea7acf18",
+        "weights": "e7c664b58d4a24dfa21c8772553a9d4ad9dfee63c0ee32b590bc60879cc305bf",
+        "per_piece_by_epoch": [
+          0.0772758788986599,
+          0.053454798477169455
+        ],
+        "moved": 0.0004406931308555633
+      },
+      "accent-3": {
+        "record": "bcae5b165aee40c6af196dd4e8491bbcec6d5f27c7ca39cf88471173c54d8a05",
+        "weights": "378dd5431105bb482fc2d0cc7a2a00237eec80c773944c63c905d1dac2398a33",
+        "per_piece_by_epoch": [
+          0.07638919300574785,
+          0.05323003986668125
+        ],
+        "moved": 0.00043864390253294373
+      },
+      "control-1": {
+        "record": "eef09d850a4c11ca7a9cc5d3f45083743957a662882fcd698cf26a50c56fbca9",
+        "weights": "2cd6e3c34bbb1b05c061dda8e67b9f0d95bab19e6b5124b03d68bd8565544e1a",
+        "per_piece_by_epoch": [
+          0.02022929249762589,
+          0.014077086254509315
+        ],
+        "moved": 0.00030067977225344103
+      },
+      "control-2": {
+        "record": "bdf605f21c7a3e265c722a62a585418dd8bed05dad474f81947bf3d7e66ef48c",
+        "weights": "4dfebbb3e872d59656f75c3a511902220df008a198676a6c5b92734f414f6e28",
+        "per_piece_by_epoch": [
+          0.020237707249296154,
+          0.014155347844014543
+        ],
+        "moved": 0.00030081853988457883
+      },
+      "control-3": {
+        "record": "b112c21e3b696b65d2d4bdcf6187846ea1f6e31e5de4c71d79f22beaccd3cce9",
+        "weights": "d08195ecb1467e344e9b0e2b52bd445c38ee7d84e7fd75865c44c9cecdc13f53",
+        "per_piece_by_epoch": [
+          0.020266193086751524,
+          0.014052201484100628
+        ],
+        "moved": 0.000300038152287474
+      }
+    }
+  },
+  "results": {
+    "runs": {
+      "accent-1": {
+        "primary": {
+          "commands": 1719,
+          "complete": 48,
+          "edits": 403,
+          "missing_by_group": [
+            20,
+            20,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 38
+          },
+          "values": 384
+        },
+        "acoustic": {
+          "commands": 1741,
+          "complete": 49,
+          "edits": 375,
+          "missing_by_group": [
+            21,
+            21,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 44
+          },
+          "values": 382
+        }
+      },
+      "accent-2": {
+        "primary": {
+          "commands": 1721,
+          "complete": 46,
+          "edits": 407,
+          "missing_by_group": [
+            21,
+            22,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 37
+          },
+          "values": 381
+        },
+        "acoustic": {
+          "commands": 1740,
+          "complete": 49,
+          "edits": 381,
+          "missing_by_group": [
+            21,
+            21,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 44
+          },
+          "values": 382
+        }
+      },
+      "accent-3": {
+        "primary": {
+          "commands": 1719,
+          "complete": 49,
+          "edits": 391,
+          "missing_by_group": [
+            18,
+            21,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 38
+          },
+          "values": 386
+        },
+        "acoustic": {
+          "commands": 1741,
+          "complete": 50,
+          "edits": 377,
+          "missing_by_group": [
+            20,
+            22,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 44
+          },
+          "values": 382
+        }
+      },
+      "cloned-1": {
+        "primary": {
+          "commands": 1737,
+          "complete": 49,
+          "edits": 394,
+          "missing_by_group": [
+            19,
+            19,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 384
+        },
+        "acoustic": {
+          "commands": 1744,
+          "complete": 50,
+          "edits": 369,
+          "missing_by_group": [
+            20,
+            18,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 384
+        }
+      },
+      "cloned-2": {
+        "primary": {
+          "commands": 1739,
+          "complete": 50,
+          "edits": 393,
+          "missing_by_group": [
+            19,
+            19,
+            17
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 39
+          },
+          "values": 385
+        },
+        "acoustic": {
+          "commands": 1753,
+          "complete": 48,
+          "edits": 372,
+          "missing_by_group": [
+            21,
+            19,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 40
+          },
+          "values": 382
+        }
+      },
+      "cloned-3": {
+        "primary": {
+          "commands": 1736,
+          "complete": 50,
+          "edits": 389,
+          "missing_by_group": [
+            19,
+            19,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 40
+          },
+          "values": 384
+        },
+        "acoustic": {
+          "commands": 1747,
+          "complete": 49,
+          "edits": 378,
+          "missing_by_group": [
+            22,
+            18,
+            18
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 382
+        }
+      },
+      "control-1": {
+        "primary": {
+          "commands": 1737,
+          "complete": 55,
+          "edits": 335,
+          "missing_by_group": [
+            17,
+            15,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 393
+        },
+        "acoustic": {
+          "commands": 1741,
+          "complete": 52,
+          "edits": 351,
+          "missing_by_group": [
+            19,
+            19,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 386
+        }
+      },
+      "control-2": {
+        "primary": {
+          "commands": 1742,
+          "complete": 54,
+          "edits": 335,
+          "missing_by_group": [
+            18,
+            15,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 392
+        },
+        "acoustic": {
+          "commands": 1745,
+          "complete": 52,
+          "edits": 353,
+          "missing_by_group": [
+            19,
+            19,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 386
+        }
+      },
+      "control-3": {
+        "primary": {
+          "commands": 1736,
+          "complete": 55,
+          "edits": 338,
+          "missing_by_group": [
+            17,
+            15,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 40
+          },
+          "values": 393
+        },
+        "acoustic": {
+          "commands": 1741,
+          "complete": 52,
+          "edits": 350,
+          "missing_by_group": [
+            19,
+            19,
+            17
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 385
+        }
+      },
+      "start": {
+        "primary": {
+          "commands": 1735,
+          "complete": 54,
+          "edits": 333,
+          "missing_by_group": [
+            18,
+            16,
+            15
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 391
+        },
+        "acoustic": {
+          "commands": 1739,
+          "complete": 51,
+          "edits": 353,
+          "missing_by_group": [
+            20,
+            20,
+            16
+          ],
+          "strings": {
+            "digits": 61,
+            "spelling": 41
+          },
+          "values": 384
+        }
+      }
+    },
+    "mean_cost": {
+      "accent": 569.3333333333334,
+      "cloned": 559.0,
+      "control": 477.99999999999994
+    },
+    "start_cost": 480,
+    "second": {
+      "accent": {
+        "commands": 1719.6666666666667,
+        "strings": 98.66666666666667
+      },
+      "cloned": {
+        "commands": 1737.3333333333333,
+        "strings": 101.0
+      },
+      "control": {
+        "commands": 1738.3333333333333,
+        "strings": 101.66666666666667
+      }
+    },
+    "candidates": {
+      "accent": {
+        "advance": false,
+        "ci95": [
+          56.33333333333333,
+          129.66666666666669
+        ],
+        "cost": 91.33333333333334,
+        "seed_pairs": [
+          95,
+          105,
+          74
+        ],
+        "tests": {
+          "better_than_control": false,
+          "better_than_start": false,
+          "second_measures": false
+        }
+      },
+      "cloned": {
+        "advance": false,
+        "ci95": [
+          45.33333333333333,
+          119.00833333333321
+        ],
+        "cost": 81.0,
+        "seed_pairs": [
+          86,
+          79,
+          78
+        ],
+        "tests": {
+          "better_than_control": false,
+          "better_than_start": false,
+          "second_measures": true
+        }
+      }
+    }
+  },
+  "verification": "clone_verify.py replayed all 20 developer columns (start and nine runs, two settings) with the joining distance of fuse_score inside path_score.developer, recounted values and complete requests with focus_score, and rebuilt the three mean costs and the start cost: every number equals the report.",
+  "deviation": "The voice plan checked every synthetic training clip (cloned, accent and control) against the held identity sets, but did not add the clips to the qualification inventory. They must be added before any candidate trained on them is qualified.",
+  "stopped": "The accent reading of the remaining 9,225 scripts was planned for use only if the accent arm advanced. It was stopped after 4,203 clips; the partial audio stays on the devbox and is unused.",
+  "scope": "Open developer recordings, the 138 spelled and digit strings and the 2,151 real commands, at the fusion plan's locked primary setting and the acoustic setting. No general reading, no sealed row, no change to the shipping model.",
+  "decision": "Neither arm advances. Every seed pair favoured the control: cloned voices cost 81.0 more (95% interval 45.3 to 119.0) and rule-based accents 91.3 more (56.3 to 129.7), in word edits plus three per missing value. The control matched the start (478.0 against 480). New voice variety from these two sources hurts the specialist, so the next data study uses real human speech."
+}

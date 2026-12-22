@@ -7912,3 +7912,30 @@ side, recovered 397 values but lost one value in one of three speaker
 groups. The choice on other speakers also gave 397 and the same loss.
 Both frozen gates failed. The [four-gram](#agentbench-w11-a-language-model-for-the-transducer--2026-12-22)
 was the same in every cell.
+
+## AgentBench W11: cloned and accented voices for the transducer specialist — 2026-12-22
+
+**Both new voice sources made the specialist worse than new readings of the
+same scripts by the existing synthesizers.** The [study](../benchmarks/results/20261222-agentbench-w11-clone-voices.json)
+continued the [full specialist](#agentbench-w11-training-transcribepsy2-on-the-specialist-speech--2026-12-22)
+for two epochs on 2,169 technical scripts and 600 self-labelled general
+recordings, with three seeds per arm. The scripts were those that the
+screen kept in all three arms. Cloned speech came from Qwen3-TTS 0.6B with
+whole reference clips of 1,044 licensed speakers. Accented speech used the
+control's voices and rates with rule-based phoneme changes for five
+second-language groups.
+
+Each cell lists the three seeds at the fusion plan's locked setting. Cost
+is word edits plus three per missing value, averaged over the seeds.
+
+| Arm | Speech | Word edits | Values of 440 | Complete | Cost | Against control (95% interval) |
+|---|---:|---|---|---|---:|---|
+| Start, the full specialist | | 333 | 391 | 54 | 480 | |
+| Control, three existing synthesizers | 10.94 h | 335, 335, 338 | 393, 392, 393 | 55, 54, 55 | 478.0 | |
+| Cloned licensed voices | 8.99 h | 394, 393, 389 | 384, 385, 384 | 49, 50, 50 | 559.0 | +81.0 (45.3 to 119.0) |
+| Rule-based accents | 10.97 h | 403, 407, 391 | 384, 381, 386 | 48, 46, 49 | 569.3 | +91.3 (56.3 to 129.7) |
+
+Every seed pair favoured the control. The accents also lost 18.7 of 2,151
+real commands and 3.0 of 138 spelled strings on average. Neither arm
+advances, so the accent reading of the remaining scripts was stopped. The
+synthetic clips are not yet in the qualification inventory.
