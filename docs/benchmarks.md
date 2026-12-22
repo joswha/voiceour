@@ -7993,3 +7993,25 @@ The mean lost values in all three speaker groups and failed the frozen
 gate. Lower rates did less harm, but no rate helped. With the
 [two-sided grid](#agentbench-w11-which-half-of-the-transducer-learned--2026-12-22),
 this shows that the specialist's gain needs the encoder.
+
+## AgentBench W11: three runs of the transducer recipe — 2026-12-22
+
+**The three runs agreed closely, and their weight mean was weaker than
+each run.** The [replication](../benchmarks/results/20261222-agentbench-w11-transducer-replication.json)
+trained the [full specialist recipe](#agentbench-w11-training-transcribepsy2-on-the-specialist-speech--2026-12-22)
+twice more. The seed changed only the order of the batches. The mean
+takes each trained tensor's average. The table uses Metal frames and the
+fusion plan's locked setting. Held values use the setting chosen on the
+other speaker groups.
+
+| System | Greedy values | Word edits | Values of 440 | Complete | Net by speaker group | Held values | General macro U-WER |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Seed 20261221 | 384 | 333 | 391 | 54 | +1, 0, −3 | 391 | 6.4033% |
+| Seed 20261222 | 384 | 341 | 392 | 54 | +1, +1, −3 | 390 | 6.3662% |
+| Seed 20261223 | 382 | 333 | 392 | 55 | +2, 0, −3 | 392 | 6.3309% |
+| Mean of the three | 383 | 331 | 389 | 52 | 0, −1, −3 | 385 | 6.3951% |
+
+Every system lost 3 values in the third speaker group, so both frozen
+gates failed. Averaging gave Granite about 10 more values; it gave this
+transducer fewer. The first run repeated its earlier CUDA result exactly
+on Metal frames.
