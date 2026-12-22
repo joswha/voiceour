@@ -7969,3 +7969,27 @@ real commands and 3.0 of 138 spelled strings on average. Neither arm
 advances, so the accent reading of the remaining scripts was stopped. The
 [general confirmation inventory](#w11-general-confirmation-inventory)
 excludes all 7,200 synthesized clips.
+
+## AgentBench W11: training only the transducer's label side — 2026-12-22
+
+**Training the label side alone made the transducer worse.** The
+[study](../benchmarks/results/20261222-agentbench-w11-transducer-label-side.json)
+kept the published encoder frozen. It trained the projection, label
+predictor and joint head (17 million values) on the 32,838 specialist
+recordings, from encoder outputs cached once on CUDA. A frozen rule
+chose the peak rate from three seed-1 runs by their held-out training
+checks: 3e-4. Two more seeds of that rate and the mean of all three
+followed. The table uses the fusion plan's locked setting.
+
+| System | Word edits | Values of 440 | Complete | General macro U-WER |
+|---|---:|---:|---:|---:|
+| Published transducer | 437 | 387 | 51 | 6.1979% |
+| Rate 3e-5 | 410 | 383 | 47 | 6.3808% |
+| Rate 1e-4 | 416 | 377 | 45 | 6.4065% |
+| Rate 3e-4, seeds 1, 2 and 3 | 441, 441, 443 | 371, 369, 370 | 44, 40, 42 | 6.5175%, 6.4498%, 6.4591% |
+| Mean of the three 3e-4 runs | 437 | 369 | 43 | 6.4194% |
+
+The mean lost values in all three speaker groups and failed the frozen
+gate. Lower rates did less harm, but no rate helped. With the
+[two-sided grid](#agentbench-w11-which-half-of-the-transducer-learned--2026-12-22),
+this shows that the specialist's gain needs the encoder.

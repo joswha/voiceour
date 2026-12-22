@@ -1,0 +1,518 @@
+{
+  "question": "Can the written forms be learned without changing the encoder? Train only the projection, label predictor and joint head of the published transducer on the specialist speech.",
+  "pins": {
+    "plan": "6b8973d51a4e391de864b45f23b115b8c63b6827fc1ecd6161f485e3ec24994c",
+    "seeds": "ecf920a14ec2d92298aab17aee8f6cdebece46c6665cb96ba6e6cee73b937c5d",
+    "mean": "aaafe075d60ea7b04e9cc1670650b5c221f45b4e12d58945688fbaabebaf9ed6",
+    "outputs": "529b152988c6d0f102b64840e84d462e96227d4fd168ffb3826492e5afcf7a29",
+    "lock": "f08859cba08515299ae7e9ccc941989b84d399cf70b3291c4a1e098d36eb341a",
+    "report": "35abe7dd44f20bcdc186fa952bd31ea0238c14b12ca2b256a350ff0d314aea75",
+    "cache": "7769c55126c7db7c5a1aa6ec8c0c9c4b9f7829cae6e4ea7a57324e91666c3a2f"
+  },
+  "cache": {
+    "bytes": 21114380416,
+    "frames": 5154878,
+    "padding": 1.3950536413176451e-05,
+    "seconds": 1097.781920843001
+  },
+  "selection": {
+    "rule": "lowest mean of the two final check losses per piece, each divided by its value before training",
+    "scores": {
+      "rate-1e-4": 0.748152937135541,
+      "rate-3e-4": 0.7100072729875434,
+      "rate-3e-5": 0.8170090498087599
+    },
+    "primary": "rate-3e-4"
+  },
+  "runs": {
+    "rate-3e-5": {
+      "record": "1cb27b6ed778dce2fd7a200fe569e720dfb8125ec55196bb3ab06684b96ed369",
+      "weights": "6e411fc71952e609363d626a20ba0835fd2dae205bb05ff95c7a2ccee40f350d",
+      "seed": 1,
+      "lr": 3e-05,
+      "before": {
+        "general": 0.028678370042318636,
+        "script": 0.2997869072558441
+      },
+      "after": {
+        "general": 0.03539471792677668,
+        "script": 0.11986155264613087
+      },
+      "moved": 0.003641081519226176
+    },
+    "rate-1e-4": {
+      "record": "1ba7958851affb671349cff1f96a6d4b74873891e4f17c9ee6d73766e3094c0f",
+      "weights": "1843497e04123ac49b2e45d0dfb534b0443d6b2eaca79633c44ddc7599da9ed9",
+      "seed": 1,
+      "lr": 0.0001,
+      "before": {
+        "general": 0.028678370042318636,
+        "script": 0.2997869072558441
+      },
+      "after": {
+        "general": 0.034375882707311435,
+        "script": 0.08922753801462255
+      },
+      "moved": 0.008551019100938775
+    },
+    "rate-3e-4": {
+      "record": "b6d5fd26919fb57c183adc637e490fff190f1adff183ce642e15ce34cd77f81f",
+      "weights": "c67635022c68f62bd4394002bf97c1e3edb9be2a1f93ccaf7e327a1f870b26a9",
+      "seed": 1,
+      "lr": 0.0003,
+      "before": {
+        "general": 0.028678370042318636,
+        "script": 0.2997869072558441
+      },
+      "after": {
+        "general": 0.0336530825193914,
+        "script": 0.07391212707347951
+      },
+      "moved": 0.018771102326161852
+    },
+    "rate-3e-4-seed-2": {
+      "record": "e299cde5f8eca347ddc5dc7dc1cc3130f41753081a60c12e05f16701e63df097",
+      "weights": "801146479c8075b182ab616355de0fc6d6abf96e3f3874c807081821018e5c76",
+      "seed": 2,
+      "lr": 0.0003,
+      "before": {
+        "general": 0.028678370042318636,
+        "script": 0.2997869072558441
+      },
+      "after": {
+        "general": 0.03432203001141565,
+        "script": 0.07238575028236184
+      },
+      "moved": 0.018768862655552228
+    },
+    "rate-3e-4-seed-3": {
+      "record": "3c9f93f19c9c234b359e147d57f26f5112679b00cdf48de0164eae3a295be351",
+      "weights": "a8020bbd372c92f71a063a35776d5a6d1a131a4345414f103fc03dbbf82dd80e",
+      "seed": 3,
+      "lr": 0.0003,
+      "before": {
+        "general": 0.028678370042318636,
+        "script": 0.2997869072558441
+      },
+      "after": {
+        "general": 0.034751659034051564,
+        "script": 0.07329053398387642
+      },
+      "moved": 0.01893150627169633
+    }
+  },
+  "mean": {
+    "runs": [
+      "b6d5fd26919fb57c183adc637e490fff190f1adff183ce642e15ce34cd77f81f",
+      "e299cde5f8eca347ddc5dc7dc1cc3130f41753081a60c12e05f16701e63df097",
+      "3c9f93f19c9c234b359e147d57f26f5112679b00cdf48de0164eae3a295be351"
+    ],
+    "spread": {
+      "max": 0.06347211467593547,
+      "mean": 0.022268485648750183
+    },
+    "tensors": 15,
+    "weights": "e1307f57b729472889a84156cac22ba33ce088c6bde3192096334a545974a328"
+  },
+  "results": {
+    "rate-3e-5": {
+      "primary": {
+        "errors": 410,
+        "recovered": 383,
+        "complete": 47,
+        "net_by_fold": [
+          0,
+          -4,
+          -6
+        ],
+        "passed": false,
+        "gains": 15,
+        "losses": 25,
+        "paired_recovered_ci95": [
+          -24.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          17.0,
+          106.02499999999964
+        ],
+        "commands": 1680,
+        "strings": {
+          "digits": 61,
+          "spelling": 42
+        },
+        "general": {
+          "macro": 6.380814287897461,
+          "errors": 1925,
+          "new_spans": 21
+        }
+      },
+      "acoustic": {
+        "errors": 373,
+        "recovered": 386,
+        "complete": 51,
+        "net_by_fold": [
+          0,
+          -3,
+          -4
+        ],
+        "passed": false,
+        "gains": 14,
+        "losses": 21,
+        "paired_recovered_ci95": [
+          -17.0,
+          4.0
+        ],
+        "paired_errors_ci95": [
+          -12.0,
+          62.0
+        ],
+        "commands": 1725,
+        "strings": {
+          "digits": 61,
+          "spelling": 45
+        },
+        "general": {
+          "macro": 6.252613278709578,
+          "errors": 1895,
+          "new_spans": 29
+        }
+      }
+    },
+    "rate-1e-4": {
+      "primary": {
+        "errors": 416,
+        "recovered": 377,
+        "complete": 45,
+        "net_by_fold": [
+          -3,
+          -8,
+          -5
+        ],
+        "passed": false,
+        "gains": 15,
+        "losses": 31,
+        "paired_recovered_ci95": [
+          -28.0,
+          -3.0
+        ],
+        "paired_errors_ci95": [
+          24.0,
+          114.0
+        ],
+        "commands": 1670,
+        "strings": {
+          "digits": 60,
+          "spelling": 42
+        },
+        "general": {
+          "macro": 6.406455270262666,
+          "errors": 1934,
+          "new_spans": 21
+        }
+      },
+      "acoustic": {
+        "errors": 374,
+        "recovered": 380,
+        "complete": 46,
+        "net_by_fold": [
+          -4,
+          -5,
+          -4
+        ],
+        "passed": false,
+        "gains": 14,
+        "losses": 27,
+        "paired_recovered_ci95": [
+          -24.0,
+          -2.0
+        ],
+        "paired_errors_ci95": [
+          -8.0,
+          62.0
+        ],
+        "commands": 1723,
+        "strings": {
+          "digits": 61,
+          "spelling": 47
+        },
+        "general": {
+          "macro": 6.386260055654801,
+          "errors": 1933,
+          "new_spans": 32
+        }
+      }
+    },
+    "rate-3e-4": {
+      "primary": {
+        "errors": 441,
+        "recovered": 371,
+        "complete": 44,
+        "net_by_fold": [
+          -5,
+          -10,
+          -7
+        ],
+        "passed": false,
+        "gains": 12,
+        "losses": 34,
+        "paired_recovered_ci95": [
+          -37.0,
+          -8.0
+        ],
+        "paired_errors_ci95": [
+          48.0,
+          142.0
+        ],
+        "commands": 1659,
+        "strings": {
+          "digits": 60,
+          "spelling": 43
+        },
+        "general": {
+          "macro": 6.517540503313773,
+          "errors": 1972,
+          "new_spans": 16
+        }
+      },
+      "acoustic": {
+        "errors": 412,
+        "recovered": 377,
+        "complete": 46,
+        "net_by_fold": [
+          -4,
+          -9,
+          -3
+        ],
+        "passed": false,
+        "gains": 11,
+        "losses": 27,
+        "paired_recovered_ci95": [
+          -30.0,
+          -3.0
+        ],
+        "paired_errors_ci95": [
+          22.0,
+          110.0
+        ],
+        "commands": 1714,
+        "strings": {
+          "digits": 61,
+          "spelling": 43
+        },
+        "general": {
+          "macro": 6.497358624271801,
+          "errors": 1966,
+          "new_spans": 31
+        }
+      }
+    },
+    "rate-3e-4-seed-2": {
+      "primary": {
+        "errors": 441,
+        "recovered": 369,
+        "complete": 40,
+        "net_by_fold": [
+          -8,
+          -7,
+          -9
+        ],
+        "passed": false,
+        "gains": 13,
+        "losses": 37,
+        "paired_recovered_ci95": [
+          -40.0,
+          -10.0
+        ],
+        "paired_errors_ci95": [
+          46.0,
+          143.0
+        ],
+        "commands": 1671,
+        "strings": {
+          "digits": 60,
+          "spelling": 40
+        },
+        "general": {
+          "macro": 6.449802650584925,
+          "errors": 1958,
+          "new_spans": 17
+        }
+      },
+      "acoustic": {
+        "errors": 395,
+        "recovered": 371,
+        "complete": 41,
+        "net_by_fold": [
+          -7,
+          -8,
+          -7
+        ],
+        "passed": false,
+        "gains": 12,
+        "losses": 34,
+        "paired_recovered_ci95": [
+          -34.0,
+          -11.0
+        ],
+        "paired_errors_ci95": [
+          15.0,
+          82.0
+        ],
+        "commands": 1719,
+        "strings": {
+          "digits": 61,
+          "spelling": 43
+        },
+        "general": {
+          "macro": 6.540247064665609,
+          "errors": 1981,
+          "new_spans": 32
+        }
+      }
+    },
+    "rate-3e-4-seed-3": {
+      "primary": {
+        "errors": 443,
+        "recovered": 370,
+        "complete": 42,
+        "net_by_fold": [
+          -5,
+          -12,
+          -6
+        ],
+        "passed": false,
+        "gains": 13,
+        "losses": 36,
+        "paired_recovered_ci95": [
+          -35.0,
+          -11.0
+        ],
+        "paired_errors_ci95": [
+          50.0,
+          147.0
+        ],
+        "commands": 1674,
+        "strings": {
+          "digits": 60,
+          "spelling": 42
+        },
+        "general": {
+          "macro": 6.459075858445514,
+          "errors": 1959,
+          "new_spans": 16
+        }
+      },
+      "acoustic": {
+        "errors": 406,
+        "recovered": 373,
+        "complete": 44,
+        "net_by_fold": [
+          -6,
+          -8,
+          -6
+        ],
+        "passed": false,
+        "gains": 12,
+        "losses": 32,
+        "paired_recovered_ci95": [
+          -33.0,
+          -7.0
+        ],
+        "paired_errors_ci95": [
+          15.0,
+          105.0
+        ],
+        "commands": 1708,
+        "strings": {
+          "digits": 61,
+          "spelling": 46
+        },
+        "general": {
+          "macro": 6.4304668564002805,
+          "errors": 1951,
+          "new_spans": 32
+        }
+      }
+    },
+    "mean": {
+      "primary": {
+        "errors": 437,
+        "recovered": 369,
+        "complete": 43,
+        "net_by_fold": [
+          -6,
+          -11,
+          -7
+        ],
+        "passed": false,
+        "gains": 10,
+        "losses": 34,
+        "paired_recovered_ci95": [
+          -38.0,
+          -10.0
+        ],
+        "paired_errors_ci95": [
+          43.0,
+          139.0
+        ],
+        "commands": 1669,
+        "strings": {
+          "digits": 60,
+          "spelling": 42
+        },
+        "general": {
+          "macro": 6.419363623081441,
+          "errors": 1946,
+          "new_spans": 15
+        }
+      },
+      "acoustic": {
+        "errors": 413,
+        "recovered": 375,
+        "complete": 45,
+        "net_by_fold": [
+          -5,
+          -9,
+          -4
+        ],
+        "passed": false,
+        "gains": 11,
+        "losses": 29,
+        "paired_recovered_ci95": [
+          -31.0,
+          -5.0
+        ],
+        "paired_errors_ci95": [
+          21.0,
+          111.0
+        ],
+        "commands": 1720,
+        "strings": {
+          "digits": 61,
+          "spelling": 46
+        },
+        "general": {
+          "macro": 6.429009186483303,
+          "errors": 1949,
+          "new_spans": 31
+        }
+      }
+    }
+  },
+  "gate": {
+    "passed": false,
+    "system": "mean/primary"
+  },
+  "reference": {
+    "system": "published transducer, same four-gram and setting (fusion study, CUDA frames)",
+    "setting": 11,
+    "errors": 437,
+    "recovered": 387,
+    "complete": 51,
+    "general": 6.197875114724749
+  },
+  "verification": "Scoring replayed every developer edit count with the independent joining distance (path_score.developer with replay) and every general distance with the independent implementation (fuse_score.general with replay). The reader applied each system's own projection on the CPU to one set of stored published encoder outputs; all six readings were locked before scoring.",
+  "scope": "Open developer, general, spelling and command recordings; one locked search setting and the acoustic setting. No sealed row, no change to the shipping model.",
+  "decision": "Failed. Every label-only system recovered fewer developer values than the published transducer at the same setting (369 to 383 against 387), the mean of the primary's three seeds lost values in all three speaker groups, and general speech worsened (6.42% against 6.20%). Lower rates did less harm, but none helped. Training the label side alone does not teach the written forms; the gain of the full specialist needs the encoder."
+}
