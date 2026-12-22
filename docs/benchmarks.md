@@ -8137,3 +8137,24 @@ On developer recordings the risk arm matched the control (difference 4.0,
 Continued training on generated and pool speech undoes the blend's
 advantage, whatever the objective. The next experiments change the
 fusion or the training from the published weights instead.
+
+## AgentBench W11: fusion weights for the best transducer — 2026-12-22
+
+**The language weights were not what limited the blend.** The fusion
+plan had chosen its setting on the unadapted transducer, which needs the
+four-gram far more than the trained one. The [study](../benchmarks/results/20261222-agentbench-w11-fusion-weights.json)
+searched 180 fixed settings on the unchanged
+[0.75 blend point](#agentbench-w11-three-quarters-of-the-way-to-the-three-run-mean--2026-12-22):
+four-gram weight 0.2 to 0.6, subtraction of the predictor's own prior 0
+to 0.45, and three word and piece bonuses each.
+
+| Setting | Word edits | Values of 440 | Complete | Net by speaker group |
+|---|---:|---:|---:|---|
+| Locked, from the unadapted model | 319 | 397 | 55 | +4, +1, −1 |
+| Best on all speakers | 315 | 397 | 55 | +4, +1, −1 |
+| Chosen on the other two groups | 342 | 395 | 53 | +3, 0, −1 |
+
+The held choice failed the gate. The best setting only halves the word
+bonus and saves four edits; a stronger four-gram or more prior
+subtraction never won. At that setting general speech stayed at 6.2332%
+(6.2357% locked).

@@ -1,0 +1,207 @@
+{
+  "question": "Does a finer choice of fusion weights, with more subtraction of the predictor's own prior, improve the best transducer point, whose training already taught it much of the four-gram's text?",
+  "pins": {
+    "plan": "baff7882a0a976bc16873e1d218ae0ba31bcde0ec73efc0b208453c03a98bb47",
+    "read": "6706b6446210f45d75367d9bdead372942df404b3375a81534b260501321f735",
+    "choice": "b89c9b30f7a3a4432be0190a6e0c9f23c2fbf607f844e2aa2f15fd9dfc4580bf",
+    "second": "cf8d5863589d9af26699f391243555eed55c68b4e3db2037e8774df89d9f004d",
+    "report": "7e5952320c30902d6dac431a6d8d002062c216492d26ba1e31e516ce9a1ab4c2",
+    "tool": "c40e6db2597b0d88d4c3361caa2c43da3a03e9c4f8212d729ea84efead96a830"
+  },
+  "system": "the averaged blend at 0.75 of the path (tdt-blend), stored frames unchanged",
+  "grid": {
+    "a": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+    ],
+    "m": [
+      0,
+      0.15,
+      0.3,
+      0.45
+    ],
+    "b": [
+      0.5,
+      1,
+      1.5
+    ],
+    "g": [
+      0,
+      0.5,
+      1
+    ],
+    "locked": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+    ]
+  },
+  "results": {
+    "settings": {
+      "best": [
+        0.3,
+        0.5,
+        0.5,
+        0.15
+      ],
+      "held": [
+        [
+          0.2,
+          0.5,
+          0.5,
+          0.15
+        ],
+        [
+          0.3,
+          0.5,
+          0.0,
+          0.15
+        ],
+        [
+          0.2,
+          0.5,
+          0.5,
+          0.15
+        ]
+      ],
+      "locked": [
+        0.3,
+        1.0,
+        0.5,
+        0.15
+      ]
+    },
+    "held": {
+      "errors": 342,
+      "recovered": 395,
+      "complete": 53,
+      "net_by_fold": [
+        3,
+        0,
+        -1
+      ],
+      "passed": false
+    },
+    "best": {
+      "errors": 315,
+      "recovered": 397,
+      "complete": 55,
+      "net_by_fold": [
+        4,
+        1,
+        -1
+      ],
+      "passed": false
+    },
+    "locked": {
+      "errors": 319,
+      "recovered": 397,
+      "complete": 55,
+      "net_by_fold": [
+        4,
+        1,
+        -1
+      ],
+      "passed": false
+    },
+    "lowest_costs": [
+      {
+        "setting": [
+          0.3,
+          0.5,
+          0.5,
+          0.15
+        ],
+        "cost": 444
+      },
+      {
+        "setting": [
+          0.3,
+          1.0,
+          0.0,
+          0.15
+        ],
+        "cost": 446
+      },
+      {
+        "setting": [
+          0.2,
+          0.5,
+          0.0,
+          0.15
+        ],
+        "cost": 448
+      },
+      {
+        "setting": [
+          0.2,
+          0.5,
+          0.5,
+          0.15
+        ],
+        "cost": 448
+      },
+      {
+        "setting": [
+          0.2,
+          1.0,
+          0.0,
+          0.15
+        ],
+        "cost": 448
+      },
+      {
+        "setting": [
+          0.3,
+          1.0,
+          0.5,
+          0.15
+        ],
+        "cost": 448
+      },
+      {
+        "setting": [
+          0.2,
+          1.0,
+          0.5,
+          0.15
+        ],
+        "cost": 450
+      },
+      {
+        "setting": [
+          0.3,
+          1.5,
+          0.0,
+          0.15
+        ],
+        "cost": 451
+      }
+    ],
+    "measures": {
+      "best": {
+        "commands": 1754,
+        "strings": 104
+      },
+      "locked": {
+        "commands": 1743,
+        "strings": 103
+      }
+    },
+    "general_macro": {
+      "best": 6.2332093608928005,
+      "locked": 6.235730795708865
+    },
+    "gate": {
+      "held": false,
+      "second_measures": true
+    }
+  },
+  "verification": "Before the freeze, the locked setting reproduced the blend study's stored readings on three recordings. The scorer replayed every developer edit count with the independent joining distance and required the held cost to equal the per-recording sum.",
+  "scope": "Open developer recordings for the choice; spelling, command and general recordings only at the chosen and locked settings. No sealed row, no change to the shipping model.",
+  "decision": "Failed. Settings chosen on the other two speaker groups recovered 395 values at 342 edits and 53 complete requests. The best setting on all speakers (word bonus 0.5 instead of 1) saves 4 edits but keeps 397 values and the one-value loss in the third group; more prior subtraction and a stronger four-gram never won. The fusion weights are not what limits the blend."
+}
