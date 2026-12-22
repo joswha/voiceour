@@ -8205,3 +8205,27 @@ The cost rose by 7 (95% interval −14 to 26), so the frozen rule kept the
 current model. Exact scores show why: in the five wrong singulars the
 acoustic model alone leads by 2.0 to 9.7 nats, more than a four-gram at
 weight 0.3 can return. The recognizer has to learn these forms.
+
+## AgentBench W11: how far the lost values are from winning — 2026-12-22
+
+**The search misses none of them: the recognizer prefers its own wrong
+reading every time, and 11 of 37 are within 5 nats.** The
+[measurement](../benchmarks/results/20261222-agentbench-w11-value-gaps.json)
+replaced the misheard words of each developer value that the
+[0.75 blend](#agentbench-w11-three-quarters-of-the-way-to-the-three-run-mean--2026-12-22)
+loses and scored both readings exactly, over all alignments and with the
+four-gram and bonuses.
+
+| Lead of the wrong reading | Values |
+|---|---:|
+| Below 0, a search error | 0 |
+| 0 to 5 nats | 11 |
+| 5 to 10 nats | 10 |
+| 10 to 20 nats | 14 |
+| 20 nats and more | 2 |
+
+Five near misses are URLs: `cartdock`, `supplydock`, `spareshelf`,
+`lakeroute` and a plural `claims`. The recipe taught part of this. Its
+scripts write the generator's nouns 1,626 times as a singular folder or
+route and 38 times as a plural. Six lost values had no correction that the
+scorer accepted. The next studies change the training scripts.

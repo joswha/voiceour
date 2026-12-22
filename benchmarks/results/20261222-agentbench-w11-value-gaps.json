@@ -1,0 +1,115 @@
+{
+  "question": "When the best transducer loses a developer value, does the search miss the correct reading, or does the model prefer its own?",
+  "pins": {
+    "readings": "598c06e4c27abf209449267de26fc56d0706682f82391b9df8ab42e492171012",
+    "totals": "4c38208aba105a882fb7196112a1af18d55460dc9f99548bb415d3c721d6f2fd",
+    "blend_lock": "42887f693146011b0bd835d033b2497b66a8289044425b6a8e21b736340ab723",
+    "tools/value_gap.py": "3a02d1c1b62c80b0e02dba3239cb1afa568b089e238aba5d86a79d0f97352492",
+    "tools/exact_cpu.py": "56c5baa12304261cf9e3df8736b7c4116da0f1f6d3d0941111645abb346ee713"
+  },
+  "system": "the averaged blend at 0.75 of the path, stored frames, current four-gram, locked primary setting",
+  "lost_values": 43,
+  "measured": 37,
+  "method": "For every lost value, replace its misheard words in the system's own reading by the script's words, in up to four written forms, and keep the forms that the scorer reads as the value. Score both readings exactly: log P(reading | audio) over all alignments plus the four-gram, bonuses, spelling cost and prior subtraction. The gap is the lead of the system's own reading over the best corrected one.",
+  "gaps": {
+    "below_0": 0,
+    "0_to_2": 5,
+    "2_to_5": 6,
+    "5_to_10": 10,
+    "10_to_20": 14,
+    "20_and_more": 2
+  },
+  "by_type": {
+    "postal_address": [
+      1.94,
+      12.4,
+      17.76
+    ],
+    "email_address": [
+      1.23,
+      14.92,
+      88.51
+    ],
+    "phone_extension": [
+      19.14
+    ],
+    "time": [
+      6.4
+    ],
+    "url": [
+      2.18,
+      3.03,
+      3.4,
+      4.13,
+      5.03,
+      8.09,
+      9.1,
+      9.3,
+      10.69,
+      10.93,
+      19.35
+    ],
+    "file_path": [
+      1.78,
+      2.42,
+      7.51,
+      10.32
+    ],
+    "command": [
+      3.26,
+      10.39,
+      12.55,
+      18.26
+    ],
+    "code_symbol": [
+      0.5,
+      5.4
+    ],
+    "product_code": [
+      0.47,
+      5.32,
+      7.38,
+      16.77
+    ],
+    "spelled_sequence": [
+      6.06
+    ],
+    "reference_id": [
+      28.37
+    ],
+    "account_or_record_number": [
+      16.17
+    ],
+    "port_number": [
+      10.18
+    ]
+  },
+  "path_words": {
+    "known_form": 85,
+    "wrong_singular": 5,
+    "wrong_plural": 0,
+    "lead_of_wrong_singular": [
+      1.78,
+      2.63,
+      4.13,
+      8.17,
+      10.93
+    ],
+    "least_lead_of_correct_singular": 4.43
+  },
+  "recipe_text": {
+    "scripts": 26846,
+    "singular_folders": 1626,
+    "plural_folders": 38,
+    "scripts_with_url": 816
+  },
+  "focused_text": {
+    "clips": 12410,
+    "singular_folders": 3176,
+    "plural_folders": 2938,
+    "clips_with_url": 3010
+  },
+  "limits": "Six values had no measured gap: no correction that the scorer accepted could be formed. A gap is measured inside the system's own reading, so an error elsewhere in the recording stays.",
+  "scope": "Exploration on open developer recordings. It selects nothing. No sealed row.",
+  "decision": "The search is not the limit. The next studies change what the recognizer learns: clips dense in the weak value types, and scripts from public sources of routes, file names, commands, host words, names and cities."
+}
