@@ -1,0 +1,828 @@
+{
+ "method": "Exploration on the open developer and December general recordings. The width-8 search of the transducer (mean of the three broad runs, 0.75 of the way) leaves wordings open; a second recognizer, the Granite specialist (mean of three runs), scores each of them by its exact CTC sum over the recording, in its own writing, without a language model inside. Its score joins the sound, the four-gram, the spelling cost and a 135M language model that reads the rendered text. One set of weights for both sets, chosen on other speaker groups (developer) and cluster groups (general) than it is read on.",
+ "judges": {
+  "four-gram, weights chosen": {
+   "edits": 318,
+   "values": 398,
+   "complete": 54,
+   "cost": 444,
+   "net_by_speaker_group": [
+    6,
+    1,
+    -2
+   ],
+   "gate_passed": false,
+   "against_the_fixed_four_gram": {
+    "cost": [
+     9,
+     -7.0,
+     27.0
+    ],
+    "edits": [
+     6,
+     -2.0,
+     15.0
+    ],
+    "values": [
+     -1,
+     -4.0,
+     2.0
+    ]
+   },
+   "lost_values_back_of_21": 1,
+   "december": 6.039,
+   "strict": 5.43,
+   "december_against_fixed": [
+    -0.017,
+    -0.109,
+    0.057
+   ],
+   "strict_against_fixed": [
+    0.037,
+    -0.077,
+    0.139
+   ]
+  },
+  "with SmolLM2-135M": {
+   "edits": 280,
+   "values": 400,
+   "complete": 56,
+   "cost": 400,
+   "net_by_speaker_group": [
+    7,
+    2,
+    -2
+   ],
+   "gate_passed": false,
+   "against_the_fixed_four_gram": {
+    "cost": [
+     -35,
+     -67.0,
+     -7.0
+    ],
+    "edits": [
+     -32,
+     -53.0,
+     -12.0
+    ],
+    "values": [
+     1,
+     -4.0,
+     7.0
+    ]
+   },
+   "lost_values_back_of_21": 3,
+   "december": 5.936,
+   "strict": 5.43,
+   "december_against_fixed": [
+    -0.119,
+    -0.248,
+    0.015
+   ],
+   "strict_against_fixed": [
+    0.037,
+    -0.113,
+    0.193
+   ]
+  },
+  "with Granite": {
+   "edits": 293,
+   "values": 402,
+   "complete": 58,
+   "cost": 407,
+   "net_by_speaker_group": [
+    5,
+    5,
+    -1
+   ],
+   "gate_passed": false,
+   "against_the_fixed_four_gram": {
+    "cost": [
+     -28,
+     -70.0,
+     8.0
+    ],
+    "edits": [
+     -19,
+     -52.0,
+     8.0
+    ],
+    "values": [
+     3,
+     -3.0,
+     10.0
+    ]
+   },
+   "lost_values_back_of_21": 8,
+   "december": 5.651,
+   "strict": 5.212,
+   "december_against_fixed": [
+    -0.405,
+    -0.557,
+    -0.268
+   ],
+   "strict_against_fixed": [
+    -0.18,
+    -0.353,
+    -0.026
+   ]
+  },
+  "with both": {
+   "edits": 258,
+   "values": 404,
+   "complete": 58,
+   "cost": 366,
+   "net_by_speaker_group": [
+    7,
+    4,
+    0
+   ],
+   "gate_passed": true,
+   "against_the_fixed_four_gram": {
+    "cost": [
+     -69,
+     -113.0,
+     -29.0
+    ],
+    "edits": [
+     -54,
+     -90.0,
+     -24.0
+    ],
+    "values": [
+     5,
+     -1.0,
+     11.0
+    ]
+   },
+   "lost_values_back_of_21": 7,
+   "december": 5.484,
+   "strict": 5.118,
+   "december_against_fixed": [
+    -0.572,
+    -0.747,
+    -0.401
+   ],
+   "strict_against_fixed": [
+    -0.275,
+    -0.469,
+    -0.083
+   ]
+  },
+  "with both, no four-gram": {
+   "edits": 261,
+   "values": 400,
+   "complete": 56,
+   "cost": 381,
+   "net_by_speaker_group": [
+    4,
+    3,
+    0
+   ],
+   "gate_passed": true,
+   "against_the_fixed_four_gram": {
+    "cost": [
+     -54,
+     -99.0,
+     -12.0
+    ],
+    "edits": [
+     -51,
+     -89.0,
+     -20.0
+    ],
+    "values": [
+     1,
+     -5.0,
+     7.0
+    ]
+   },
+   "lost_values_back_of_21": 7,
+   "december": 5.466,
+   "strict": 5.134,
+   "december_against_fixed": [
+    -0.59,
+    -0.759,
+    -0.421
+   ],
+   "strict_against_fixed": [
+    -0.258,
+    -0.445,
+    -0.069
+   ]
+  }
+ },
+ "frozen_weights_on_the_first_run_of_the_second_round": {
+  "dev": {
+   "fixed": {
+    "edits": 313,
+    "values": 398,
+    "complete": 54,
+    "cost": 439,
+    "against": {}
+   },
+   "language": {
+    "edits": 284,
+    "values": 397,
+    "complete": 55,
+    "cost": 413,
+    "against": {
+     "fixed": {
+      "cost": [
+       -26,
+       -53.0,
+       -1.0
+      ],
+      "edits": [
+       -29,
+       -49.0,
+       -10.0
+      ],
+      "values": [
+       -1,
+       -6.0,
+       4.0
+      ]
+     }
+    }
+   },
+   "granite": {
+    "edits": 290,
+    "values": 402,
+    "complete": 56,
+    "cost": 404,
+    "against": {
+     "fixed": {
+      "cost": [
+       -35,
+       -79.0,
+       11.0
+      ],
+      "edits": [
+       -23,
+       -51.0,
+       2.0
+      ],
+      "values": [
+       4,
+       -6.0,
+       12.0
+      ]
+     },
+     "language": {
+      "cost": [
+       -9,
+       -43.0,
+       25.0
+      ],
+      "edits": [
+       6,
+       -20.0,
+       28.0
+      ],
+      "values": [
+       5,
+       -2.0,
+       12.0
+      ]
+     }
+    }
+   },
+   "both": {
+    "edits": 261,
+    "values": 405,
+    "complete": 58,
+    "cost": 366,
+    "against": {
+     "fixed": {
+      "cost": [
+       -73,
+       -118.0,
+       -25.0
+      ],
+      "edits": [
+       -52,
+       -85.0,
+       -21.0
+      ],
+      "values": [
+       7,
+       -3.0,
+       16.0
+      ]
+     },
+     "language": {
+      "cost": [
+       -47,
+       -82.0,
+       -12.0
+      ],
+      "edits": [
+       -23,
+       -52.0,
+       -1.0
+      ],
+      "values": [
+       8,
+       0.0,
+       16.0
+      ]
+     },
+     "granite": {
+      "cost": [
+       -38,
+       -59.0,
+       -18.0
+      ],
+      "edits": [
+       -29,
+       -44.0,
+       -15.0
+      ],
+      "values": [
+       3,
+       -1.0,
+       7.0
+      ]
+     }
+    }
+   },
+   "both, no four-gram": {
+    "edits": 266,
+    "values": 400,
+    "complete": 56,
+    "cost": 386,
+    "against": {
+     "fixed": {
+      "cost": [
+       -53,
+       -94.0,
+       -9.0
+      ],
+      "edits": [
+       -47,
+       -80.0,
+       -17.0
+      ],
+      "values": [
+       2,
+       -7.0,
+       10.0
+      ]
+     },
+     "language": {
+      "cost": [
+       -27,
+       -58.0,
+       3.0
+      ],
+      "edits": [
+       -18,
+       -47.0,
+       3.0
+      ],
+      "values": [
+       3,
+       -4.0,
+       9.0
+      ]
+     },
+     "granite": {
+      "cost": [
+       -18,
+       -38.0,
+       1.0
+      ],
+      "edits": [
+       -24,
+       -39.0,
+       -10.0
+      ],
+      "values": [
+       -2,
+       -6.0,
+       2.0
+      ]
+     },
+     "both": {
+      "cost": [
+       20,
+       5.0,
+       37.0
+      ],
+      "edits": [
+       5,
+       0.0,
+       10.0
+      ],
+      "values": [
+       -5,
+       -9.0,
+       -1.0
+      ]
+     }
+    }
+   }
+  },
+  "general": {
+   "fixed": {
+    "december": 6.109,
+    "strict": 5.425,
+    "against": {}
+   },
+   "language": {
+    "december": 6.001,
+    "strict": 5.483,
+    "against": {
+     "fixed": {
+      "december": [
+       -0.108,
+       -0.254,
+       0.045
+      ],
+      "strict": [
+       0.058,
+       -0.098,
+       0.222
+      ]
+     }
+    }
+   },
+   "granite": {
+    "december": 5.607,
+    "strict": 5.154,
+    "against": {
+     "fixed": {
+      "december": [
+       -0.502,
+       -0.664,
+       -0.351
+      ],
+      "strict": [
+       -0.272,
+       -0.446,
+       -0.106
+      ]
+     },
+     "language": {
+      "december": [
+       -0.394,
+       -0.593,
+       -0.226
+      ],
+      "strict": [
+       -0.329,
+       -0.525,
+       -0.156
+      ]
+     }
+    }
+   },
+   "both": {
+    "december": 5.439,
+    "strict": 5.091,
+    "against": {
+     "fixed": {
+      "december": [
+       -0.67,
+       -0.849,
+       -0.49
+      ],
+      "strict": [
+       -0.335,
+       -0.527,
+       -0.14
+      ]
+     },
+     "language": {
+      "december": [
+       -0.562,
+       -0.74,
+       -0.402
+      ],
+      "strict": [
+       -0.393,
+       -0.564,
+       -0.229
+      ]
+     },
+     "granite": {
+      "december": [
+       -0.168,
+       -0.288,
+       -0.037
+      ],
+      "strict": [
+       -0.063,
+       -0.183,
+       0.068
+      ]
+     }
+    }
+   },
+   "both, no four-gram": {
+    "december": 5.464,
+    "strict": 5.127,
+    "against": {
+     "fixed": {
+      "december": [
+       -0.645,
+       -0.821,
+       -0.466
+      ],
+      "strict": [
+       -0.298,
+       -0.492,
+       -0.102
+      ]
+     },
+     "language": {
+      "december": [
+       -0.538,
+       -0.704,
+       -0.38
+      ],
+      "strict": [
+       -0.356,
+       -0.513,
+       -0.199
+      ]
+     },
+     "granite": {
+      "december": [
+       -0.143,
+       -0.269,
+       -0.008
+      ],
+      "strict": [
+       -0.027,
+       -0.156,
+       0.114
+      ]
+     },
+     "both": {
+      "december": [
+       0.025,
+       -0.031,
+       0.082
+      ],
+      "strict": [
+       0.037,
+       -0.02,
+       0.101
+      ]
+     }
+    }
+   }
+  }
+ },
+ "rounding": {
+  "names": "transducer bits, Granite bits, language model bits; f16 is unrounded, q4x has 3-bit position matrices",
+  "rows": {
+   "f16-f16-lm-q8": {
+    "edits": 259,
+    "values": 405,
+    "complete": 58,
+    "cost": 364,
+    "net_by_speaker_group": [
+     7,
+     4,
+     1
+    ],
+    "december": 5.489,
+    "strict": 5.123
+   },
+   "q4-q4-lm-q8": {
+    "edits": 258,
+    "values": 401,
+    "complete": 57,
+    "cost": 375,
+    "net_by_speaker_group": [
+     6,
+     2,
+     0
+    ],
+    "december": 5.559,
+    "strict": 5.18
+   },
+   "q4-q4-lm-q6": {
+    "edits": 258,
+    "values": 402,
+    "complete": 57,
+    "cost": 372,
+    "net_by_speaker_group": [
+     6,
+     2,
+     1
+    ],
+    "december": 5.587,
+    "strict": 5.186
+   },
+   "q5-q4-lm-q6": {
+    "edits": 259,
+    "values": 402,
+    "complete": 57,
+    "cost": 373,
+    "net_by_speaker_group": [
+     6,
+     3,
+     0
+    ],
+    "december": 5.519,
+    "strict": 5.133
+   },
+   "q5-q4-lm-q8": {
+    "edits": 257,
+    "values": 400,
+    "complete": 55,
+    "cost": 377,
+    "net_by_speaker_group": [
+     5,
+     2,
+     0
+    ],
+    "december": 5.457,
+    "strict": 5.09
+   },
+   "q4-q5-lm-q8": {
+    "edits": 255,
+    "values": 403,
+    "complete": 57,
+    "cost": 366,
+    "net_by_speaker_group": [
+     6,
+     3,
+     1
+    ],
+    "december": 5.516,
+    "strict": 5.158
+   },
+   "f16--lm-q8": {
+    "edits": 282,
+    "values": 400,
+    "complete": 56,
+    "cost": 402,
+    "net_by_speaker_group": [
+     7,
+     2,
+     -2
+    ],
+    "december": 5.952,
+    "strict": 5.428
+   },
+   "q4x-q5-lm-q8": {
+    "edits": 256,
+    "values": 402,
+    "complete": 57,
+    "cost": 370,
+    "net_by_speaker_group": [
+     6,
+     3,
+     0
+    ],
+    "december": 5.531,
+    "strict": 5.171
+   },
+   "q4x-q5-lm-q6": {
+    "edits": 259,
+    "values": 402,
+    "complete": 57,
+    "cost": 373,
+    "net_by_speaker_group": [
+     6,
+     3,
+     0
+    ],
+    "december": 5.586,
+    "strict": 5.186
+   },
+   "q4-q5-lm-q6": {
+    "edits": 254,
+    "values": 403,
+    "complete": 57,
+    "cost": 365,
+    "net_by_speaker_group": [
+     6,
+     3,
+     1
+    ],
+    "december": 5.576,
+    "strict": 5.181
+   },
+   "q5-q5-lm-q8": {
+    "edits": 257,
+    "values": 402,
+    "complete": 56,
+    "cost": 371,
+    "net_by_speaker_group": [
+     6,
+     3,
+     0
+    ],
+    "december": 5.448,
+    "strict": 5.085
+   },
+   "f16-q4-lm-q8": {
+    "edits": 265,
+    "values": 401,
+    "complete": 56,
+    "cost": 382,
+    "net_by_speaker_group": [
+     5,
+     3,
+     0
+    ],
+    "december": 5.483,
+    "strict": 5.096
+   },
+   "q4-f16-lm-q8": {
+    "edits": 256,
+    "values": 402,
+    "complete": 57,
+    "cost": 370,
+    "net_by_speaker_group": [
+     6,
+     2,
+     1
+    ],
+    "december": 5.563,
+    "strict": 5.202
+   }
+  },
+  "bytes_of_all_files": {
+   "transducer 4 (positions 3), Granite 5, language model 8, four-gram, spelling list": 998384224,
+   "transducer 4, Granite 5, language model 6": 964764288,
+   "transducer 8, language model 8, no Granite": 976638912
+  }
+ },
+ "reports_sha256": {
+  "cmp-mean-b8.json": "c328443edb402544dee283cb5c850158d23cd9d872564bb10319b70ceadda75c",
+  "cmp-pair-b8.json": "b9aaf3dd687aa90029583335d7566a18de916a3f6483643f1c83e6e378d964f3",
+  "frozen-u8.json": "0d90d924eab05560c19f349231096d90c4e9e3af0321d38633b3b10958509d12",
+  "paired-joint-b8.json": "7e94385f379609d8abaac5784882a7d91023125a47d9769899054d5d53a00ffc",
+  "round/pairs-a.json": "9bdf00a0046120931881e277af9cdb31c55acc8c4c4307b89a3485da873ba27d",
+  "round/pairs-b.json": "19008f1fa19a8d8a5d20e231975b4542fcd7731a32c36d04256999b47cb6db70",
+  "round/pairs-c.json": "8744463d6d4bbe7012aad725f07b19b1cbd5fc6e2719ac2f6092ca91008739df",
+  "round/pairs-d.json": "aeaaf54bc44f22ed47348a9ff8fefe75c6e977238477053c660141faf288c457"
+ },
+ "corrected_nine_corpora_open_half": {
+  "method": "The native programs of both arms read the December general recordings and the open half of the corrected set (491 clips). `full` is the macro over the nine corpora on corrected references where they exist (corrected/score_full.py); it only measures, no weight was chosen with it.",
+  "single: transducer 8 bits, language model 8 bits": {
+   "full": 5.014,
+   "without_earnings22": 4.843,
+   "strict": 5.409,
+   "december": 5.938
+  },
+  "pair: transducer 4, Granite 5, language model 8 bits": {
+   "full": 4.725,
+   "without_earnings22": 4.626,
+   "strict": 5.133,
+   "december": 5.489
+  },
+  "pair_minus_single": {
+   "full": [
+    -0.289,
+    -0.447,
+    -0.138
+   ],
+   "without_earnings22": [
+    -0.217,
+    -0.391,
+    -0.052
+   ]
+  },
+  "corrected_voxpopuli_word_edits": {
+   "words": 8744,
+   "first run of the second round, four-gram": {
+    "edits": 175,
+    "deleted": 38
+   },
+   "pair": {
+    "edits": 240,
+    "deleted": 107
+   },
+   "single": {
+    "edits": 213,
+    "deleted": 77
+   }
+  },
+  "developer_word_edits_inserted_deleted_replaced": {
+   "fixed four-gram": [
+    51,
+    24,
+    241
+   ],
+   "pair": [
+    41,
+    16,
+    195
+   ]
+  },
+  "texts_sha256": {
+   "out-general.jsonl": "4df14fdaf7830c004090db0adcfc513e0cb572d2adc20ff6b4ccc1737f43c0da",
+   "out-open-P.jsonl": "3e4b84bf9468d25c0c6d244ce4e152dc1159056bb733ab8fec3f9cf3e8158aef",
+   "out-general-S.jsonl": "a9bdddf6c6205f5495eabffa4a844e5d516667c8d13be28e6ef3635d28a06f2f",
+   "out-open-S.jsonl": "abee6d1c577d5b8d102c9e8e584f044e4dbb2e2bd06db25a8494a44348d606f2"
+  }
+ }
+}

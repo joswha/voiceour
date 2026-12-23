@@ -8769,3 +8769,49 @@ The teacher recovers eight developer values that the broad mean loses, and it
 loses none. All eight stand among the wordings of the transducer's own search,
 at most 4.7 nats behind. So the transducer hears them and judges wrongly. The
 next step is a small model that listens to the encoder and judges those wordings.
+
+## AgentBench W11: Granite as a judge of the transducer's wordings — 2026-12-23
+
+**With the Granite specialist and a small language model as judges, the
+transducer passes the developer gate in an exploration, and all files fit in
+998 MB.** The transducer's search leaves a few wordings per place. In this
+[exploration](../benchmarks/results/20261223-agentbench-w11-granite-judge.json)
+our Granite specialist scored each one by its exact CTC sum over the recording,
+in Granite's own writing. That score joined the sound, the four-gram and
+[SmolLM2-135M](#agentbench-w11-a-small-neural-language-model-beside-the-four-gram--2026-12-23).
+One setting served both sets, chosen on other groups of speakers than it was
+read on.
+
+| Reading of the broad mean | Edits | Values of 440 | Complete | Cost | December general | Corrected (`strict`) |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed four-gram setting | 312 | 399 | 54 | 435 | 6.06% | 5.39% |
+| With the language model | 280 | 400 | 56 | 400 | 5.94% | 5.43% |
+| With Granite | 293 | 402 | 58 | 407 | 5.65% | 5.21% |
+| With both | 258 | 404 | 58 | 366 | 5.48% | 5.12% |
+| With both, no four-gram | 261 | 400 | 56 | 381 | 5.47% | 5.13% |
+| With both, rounded | 256 | 402 | 57 | 370 | 5.53% | 5.17% |
+
+Both judges together cost 69 less than the four-gram alone (95% interval 29 to
+113). Against the Granite specialist the three speaker groups gain 7, 4 and 0
+values. With the weights frozen on the broad mean, the first run of the second
+round read 261 edits, 405 values and 5.09%. The last row has the transducer in 4
+bits, Granite in 5 and the language model in 8: 998,384,224 bytes with the
+four-gram and the spelling list. Its cost is not reliably higher than unrounded
+(6, interval −12 to 25).
+
+Native programs then read the nine corpora with
+[corrected references](#agentbench-w11-baselines-on-the-corrected-half--2026-12-22),
+the open half in the two corpora that have one. No weight was chosen with it.
+
+| Native program | Corrected nine corpora (`full`) | Without Earnings22 | December general |
+|---|---:|---:|---:|
+| Transducer and language model, 977 MB | 5.01% | 4.84% | 5.94% |
+| The same with Granite, 998 MB | 4.73% | 4.63% | 5.49% |
+
+Granite lowers `full` by 0.29 points (0.14 to 0.45). It also drops small words of
+free speech: on corrected VoxPopuli the pair loses 107 of 8,744 words, the
+transducer alone 38. On developer requests it loses fewer, 16 against 24.
+
+This is an exploration on open recordings that also gave the idea. A file with
+two recognizers needs the owner's decision, and the pair's time on a quiet Mac is
+not measured yet.
