@@ -1,0 +1,248 @@
+{
+ "method": "Exploration. The mean of the three broad runs at 0.75 of the way reads changed copies of the 91 open developer recordings: resampled to another speed, which moves the pitch too, or with 40 ms of silence before the start. Texts vote word by word, ties keep the unchanged copy. Cost is word edits plus three per missing value, averaged over the five fixed language settings.",
+ "weights_sha256": "cf32993f1e2ec3ae4fbf5776c12bdfc681749ce3ce24ab447adabb189f6873c7",
+ "settings": [
+  [
+   0.3,
+   0,
+   0.5,
+   0.15
+  ],
+  [
+   0.2,
+   0,
+   0.5,
+   0.15
+  ],
+  [
+   0.3,
+   1,
+   0.5,
+   0.15
+  ],
+  [
+   0.2,
+   1,
+   0.5,
+   0.15
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "edits_and_values_of_440": {
+  "plain": [
+   [
+    312,
+    399
+   ],
+   [
+    315,
+    400
+   ],
+   [
+    316,
+    400
+   ],
+   [
+    325,
+    400
+   ],
+   [
+    343,
+    390
+   ]
+  ],
+  "speed 0.95": [
+   [
+    315,
+    398
+   ],
+   [
+    324,
+    399
+   ],
+   [
+    321,
+    399
+   ],
+   [
+    328,
+    397
+   ],
+   [
+    343,
+    390
+   ]
+  ],
+  "speed 1.05": [
+   [
+    323,
+    398
+   ],
+   [
+    320,
+    398
+   ],
+   [
+    324,
+    398
+   ],
+   [
+    321,
+    398
+   ],
+   [
+    356,
+    387
+   ]
+  ],
+  "speed 0.9": [
+   [
+    305,
+    401
+   ],
+   [
+    310,
+    399
+   ],
+   [
+    321,
+    399
+   ],
+   [
+    321,
+    398
+   ],
+   [
+    334,
+    390
+   ]
+  ],
+  "speed 1.1": [
+   [
+    321,
+    400
+   ],
+   [
+    321,
+    396
+   ],
+   [
+    324,
+    400
+   ],
+   [
+    324,
+    397
+   ],
+   [
+    341,
+    390
+   ]
+  ],
+  "start 40 ms later": [
+   [
+    316,
+    399
+   ],
+   [
+    311,
+    400
+   ],
+   [
+    322,
+    399
+   ],
+   [
+    319,
+    400
+   ],
+   [
+    334,
+    389
+   ]
+  ]
+ },
+ "mean_cost": {
+  "plain": 448.8,
+  "speed 0.95": 456.4,
+  "speed 1.05": 461.4,
+  "speed 0.9": 446.0,
+  "speed 1.1": 456.4,
+  "start 40 ms later": 448.2
+ },
+ "votes": [
+  {
+   "looks": [
+    "plain",
+    "speed 0.95",
+    "speed 1.05"
+   ],
+   "mean_cost": 451.4,
+   "values_with_any_look": [
+    401,
+    401,
+    402,
+    401,
+    395
+   ]
+  },
+  {
+   "looks": [
+    "plain",
+    "speed 0.9",
+    "speed 1.1"
+   ],
+   "mean_cost": 448.4,
+   "values_with_any_look": [
+    402,
+    401,
+    402,
+    402,
+    397
+   ]
+  },
+  {
+   "looks": [
+    "plain",
+    "speed 0.9",
+    "speed 0.95"
+   ],
+   "mean_cost": 450.0,
+   "values_with_any_look": [
+    403,
+    402,
+    403,
+    403,
+    396
+   ]
+  },
+  {
+   "looks": [
+    "plain",
+    "speed 0.9",
+    "start 40 ms later"
+   ],
+   "mean_cost": 447.6,
+   "values_with_any_look": [
+    403,
+    401,
+    401,
+    402,
+    396
+   ]
+  }
+ ],
+ "texts_sha256": {
+  "plain": "86dd203689899edb5c8af33f03c41e70bb3fd29598423a5086ef03368d8b3932",
+  "speed-0.95": "491ad9a7eeeab9c6669ba3523cb6d463ba53820a29fd3f793b074d1494bbce6f",
+  "speed-1.05": "ce6bca81cc3b7c010ccf414912c935522dc6804b73d6f17187922611a50c6e72",
+  "speed-0.9": "67ab1ba6fe764739d9539663934e217a4dfea36eb2876084abd8179e614cdd56",
+  "speed-1.1": "bf9af9bd9d01069a4760552a25a102e6f7510c74d6cccdf741c2d37d58b08feb",
+  "start-40": "2eb28744790ec155b804d10f190b44fb87ffb410ec6bd7e48f318782c00f2cc2"
+ }
+}

@@ -1,0 +1,1017 @@
+{
+ "method": "A research engine in C++ and Metal reads WAV files with the 0.75 blend of the transducer specialist: the published front end, the 24-block FastConformer with our own fused Metal kernels, and the beam search with four-gram, spelling list and label prior. Equality is measured against the stored PyTorch readings of 4,260 open recordings at five settings. Latency is a warm pass on a quiet M5 Ultra over 200 open clips whose durations match the four short cohorts of the latency gate, alternating with shipping Granite in one process; times in milliseconds. No technical cohort was decoded.",
+ "sources_sha256": {
+  "encoder.h": "e48e5cd91c04665945aa6db7d826078afc55f836e0f33610404bab1ee883254d",
+  "encoder.metal": "c9bbb543257320e43253b03075db10bbe88a0cfe6e382d70abd5f53c65ee6471",
+  "encoder.mm": "7e45a886d9e5b048bfab11a7eb6242bd37711e902de76586d63ce02c358a821a",
+  "engine.cpp": "a1da9f4837cecd3da29606c081306c344235d3bacd58d79f6845cdbcf8b51fe2",
+  "main.cpp": "687b6e5f16a72ecf76e6b0844ef06fd70dbceeefc5e3d24546622af39e3dabab",
+  "search.cpp": "cce93f8149ac717c2689d162bbada8635b7ab6ba4b4dfdab12c4f01fb02d4039",
+  "tdt.h": "3deb71bf84d72dbfc6324cecf1420884b4bd59d58b3ad0baa6ecc9bace2152e6"
+ },
+ "files": {
+  "blend-0.75-f16.gguf": {
+   "bytes": 1407570464,
+   "sha256": "58221e2e8fab68e781d3103d07a86cf70e29363cb64f0f80afff2c42a38f90e3"
+  },
+  "blend-0.75-q8_0.gguf": {
+   "bytes": 749639392,
+   "sha256": "a2bf10942f83f6edffa500fc80cf3cf396524784c17f5f8b906305b4caf86f99"
+  },
+  "language.gguf": {
+   "bytes": 163070880,
+   "sha256": "2e56ed8f6498bf61a555d882c2c4bc042be220361d65a84a464ef81c05e2551a"
+  }
+ },
+ "deployed_bytes": 912710272,
+ "limit_bytes": 1000000000,
+ "writer": {
+  "published_f16_reproduced_byte_for_byte": true,
+  "published_q8_0_size_reproduced": true,
+  "published_q8_0_same_values": false,
+  "f16_check": {
+   "identical": 513,
+   "rounded": 164,
+   "elements": 357970816,
+   "inexact": 351188304,
+   "largest_relative_rounding": 0.0002103454025927931
+  }
+ },
+ "equality": {
+  "f16": {
+   "frames": {
+    "dev": {
+     "recordings": 91,
+     "relative_norm": {
+      "median": 0.0017543528814024207,
+      "p95": 0.007761593451907665,
+      "largest": 0.025642843985260313
+     },
+     "largest_value_difference": 1.8461918830871582,
+     "median_rms_difference": 0.0005105085010221286,
+     "largest_value": 5.152369022369385,
+     "worst_single_frame": 0.6359700809817991
+    },
+    "general": {
+     "recordings": 1880,
+     "relative_norm": {
+      "median": 0.0010616618232122577,
+      "p95": 0.005464992822804055,
+      "largest": 0.11107334691407168
+     },
+     "largest_value_difference": 1.9947778284549713,
+     "median_rms_difference": 0.0003144106070040477,
+     "largest_value": 5.8038859367370605,
+     "worst_single_frame": 0.6309019059898694
+    },
+    "spelling": {
+     "recordings": 138,
+     "relative_norm": {
+      "median": 0.001077609561339898,
+      "p95": 0.0020101447241484644,
+      "largest": 0.0058574023851452085
+     },
+     "largest_value_difference": 0.19010864198207855,
+     "median_rms_difference": 0.0002956780262344668,
+     "largest_value": 4.7962164878845215,
+     "worst_single_frame": 0.05847177649662268
+    },
+    "timers": {
+     "recordings": 2151,
+     "relative_norm": {
+      "median": 0.0010367110308614667,
+      "p95": 0.0036285199299349855,
+      "largest": 0.06981565778892562
+     },
+     "largest_value_difference": 1.5342743545770645,
+     "median_rms_difference": 0.0002913792543874917,
+     "largest_value": 4.786933422088623,
+     "worst_single_frame": 0.49417726472266493
+    }
+   },
+   "texts": {
+    "dev": {
+     "recordings": 91,
+     "different_by_setting": [
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "recordings_with_any": 2
+    },
+    "spelling": {
+     "recordings": 138,
+     "different_by_setting": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "recordings_with_any": 0
+    },
+    "general": {
+     "recordings": 1880,
+     "different_by_setting": [
+      4,
+      5,
+      2,
+      3,
+      2
+     ],
+     "recordings_with_any": 11
+    },
+    "timers": {
+     "recordings": 2151,
+     "different_by_setting": [
+      0,
+      0,
+      0,
+      1,
+      2
+     ],
+     "recordings_with_any": 3
+    }
+   },
+   "quality": {
+    "scores": [
+     {
+      "setting": [
+       0.3,
+       0.0,
+       0.5,
+       0.15
+      ],
+      "edits": 315,
+      "values": 396,
+      "complete": 55,
+      "december": 6.209686606147741,
+      "strict": 5.537479559540399,
+      "strings": 103,
+      "commands": 1764
+     },
+     {
+      "setting": [
+       0.2,
+       0.0,
+       0.5,
+       0.15
+      ],
+      "edits": 321,
+      "values": 397,
+      "complete": 55,
+      "december": 6.209610057286908,
+      "strict": 5.507554192795992,
+      "strings": 106,
+      "commands": 1754
+     },
+     {
+      "setting": [
+       0.3,
+       1.0,
+       0.5,
+       0.15
+      ],
+      "edits": 319,
+      "values": 397,
+      "complete": 55,
+      "december": 6.2439137260871505,
+      "strict": 5.565312531077493,
+      "strings": 103,
+      "commands": 1743
+     },
+     {
+      "setting": [
+       0.2,
+       1.0,
+       0.5,
+       0.15
+      ],
+      "edits": 324,
+      "values": 398,
+      "complete": 55,
+      "december": 6.314878710079027,
+      "strict": 5.640940925595689,
+      "strings": 106,
+      "commands": 1743
+     },
+     {
+      "setting": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "edits": 355,
+      "values": 388,
+      "complete": 51,
+      "december": 6.249002668861209,
+      "strict": 5.590204265123922,
+      "strings": 107,
+      "commands": 1763
+     }
+    ],
+    "general_change_from_reference": [
+     {
+      "old": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "strict": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "mixed": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "old": {
+       "delta": 0.0034560221185415685,
+       "ci95": [
+        0.0,
+        0.011273068017892613
+       ]
+      },
+      "strict": {
+       "delta": 0.0034560221185415685,
+       "ci95": [
+        0.0,
+        0.011273068017892613
+       ]
+      },
+      "mixed": {
+       "delta": 0.0034560221185415685,
+       "ci95": [
+        0.0,
+        0.011273068017892613
+       ]
+      }
+     }
+    ]
+   },
+   "texts_changed_by_the_new_search": {
+    "dev": 0,
+    "general": 0,
+    "spelling": 0,
+    "timers": 0
+   }
+  },
+  "q8_0": {
+   "frames": {
+    "dev": {
+     "recordings": 91,
+     "relative_norm": {
+      "median": 0.021025703422268727,
+      "p95": 0.05109930826139168,
+      "largest": 0.0691516851944779
+     },
+     "largest_value_difference": 4.563268065452576,
+     "median_rms_difference": 0.0059653975937395505,
+     "largest_value": 5.152369022369385,
+     "worst_single_frame": 1.1782569067389266
+    },
+    "general": {
+     "recordings": 1880,
+     "relative_norm": {
+      "median": 0.013237657386898211,
+      "p95": 0.06087089749861567,
+      "largest": 0.31545241130249946
+     },
+     "largest_value_difference": 3.8339632749557495,
+     "median_rms_difference": 0.0038668660045434785,
+     "largest_value": 5.8038859367370605,
+     "worst_single_frame": 1.4931489800618882
+    },
+    "spelling": {
+     "recordings": 138,
+     "relative_norm": {
+      "median": 0.01462484119347308,
+      "p95": 0.0399185694827277,
+      "largest": 0.11041833809979619
+     },
+     "largest_value_difference": 2.514699697494507,
+     "median_rms_difference": 0.004111592476469953,
+     "largest_value": 4.7962164878845215,
+     "worst_single_frame": 0.8543766984766396
+    },
+    "timers": {
+     "recordings": 2151,
+     "relative_norm": {
+      "median": 0.01339520957154191,
+      "p95": 0.04955569757130471,
+      "largest": 0.2663118130799322
+     },
+     "largest_value_difference": 3.180613875389099,
+     "median_rms_difference": 0.0037707391021972268,
+     "largest_value": 4.786933422088623,
+     "worst_single_frame": 1.4752406831142657
+    }
+   },
+   "texts": {
+    "dev": {
+     "recordings": 91,
+     "different_by_setting": [
+      11,
+      9,
+      13,
+      14,
+      10
+     ],
+     "recordings_with_any": 35
+    },
+    "spelling": {
+     "recordings": 138,
+     "different_by_setting": [
+      3,
+      0,
+      2,
+      0,
+      1
+     ],
+     "recordings_with_any": 5
+    },
+    "general": {
+     "recordings": 1880,
+     "different_by_setting": [
+      37,
+      46,
+      42,
+      51,
+      30
+     ],
+     "recordings_with_any": 127
+    },
+    "timers": {
+     "recordings": 2151,
+     "different_by_setting": [
+      19,
+      26,
+      11,
+      15,
+      26
+     ],
+     "recordings_with_any": 77
+    }
+   },
+   "quality": {
+    "scores": [
+     {
+      "setting": [
+       0.3,
+       0.0,
+       0.5,
+       0.15
+      ],
+      "edits": 311,
+      "values": 397,
+      "complete": 55,
+      "december": 6.195945489974646,
+      "strict": 5.539165728901946,
+      "strings": 103,
+      "commands": 1764
+     },
+     {
+      "setting": [
+       0.2,
+       0.0,
+       0.5,
+       0.15
+      ],
+      "edits": 319,
+      "values": 396,
+      "complete": 55,
+      "december": 6.191628334581368,
+      "strict": 5.493346975739218,
+      "strings": 106,
+      "commands": 1753
+     },
+     {
+      "setting": [
+       0.3,
+       1.0,
+       0.5,
+       0.15
+      ],
+      "edits": 319,
+      "values": 398,
+      "complete": 55,
+      "december": 6.230051723840386,
+      "strict": 5.56220940693439,
+      "strings": 104,
+      "commands": 1745
+     },
+     {
+      "setting": [
+       0.2,
+       1.0,
+       0.5,
+       0.15
+      ],
+      "edits": 326,
+      "values": 395,
+      "complete": 53,
+      "december": 6.310108219246351,
+      "strict": 5.632459350172989,
+      "strings": 106,
+      "commands": 1743
+     },
+     {
+      "setting": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "edits": 356,
+      "values": 388,
+      "complete": 51,
+      "december": 6.223685298657341,
+      "strict": 5.571415162317887,
+      "strings": 107,
+      "commands": 1761
+     }
+    ],
+    "general_change_from_reference": [
+     {
+      "old": {
+       "delta": -0.013741116173095591,
+       "ci95": [
+        -0.043676584098756105,
+        0.015000579636880666
+       ]
+      },
+      "strict": {
+       "delta": 0.001686169361546419,
+       "ci95": [
+        -0.035758101062486364,
+        0.04420899343361642
+       ]
+      },
+      "mixed": {
+       "delta": -0.013741116173094703,
+       "ci95": [
+        -0.043676584098756105,
+        0.014984353316887035
+       ]
+      }
+     },
+     {
+      "old": {
+       "delta": -0.02186134808532625,
+       "ci95": [
+        -0.050499794864280446,
+        0.0035635472446937755
+       ]
+      },
+      "strict": {
+       "delta": -0.015333080687493172,
+       "ci95": [
+        -0.041171048687834146,
+        0.0068526265354031625
+       ]
+      },
+      "mixed": {
+       "delta": -0.02186134808532625,
+       "ci95": [
+        -0.050499794864280446,
+        0.0035635472446937755
+       ]
+      }
+     }
+    ]
+   },
+   "texts_changed_by_the_new_search": {
+    "dev": 0,
+    "general": 2,
+    "spelling": 0,
+    "timers": 0
+   }
+  }
+ },
+ "differences_f16": {
+  "texts": 21,
+  "reproduced_by_pytorch_on_the_cpu": 21,
+  "fp16_weights_alone_give": {
+   "stored text": 18,
+   "native text": 3
+  },
+  "fp16_weights_and_inputs_give": {
+   "stored text": 7,
+   "native text": 14
+  }
+ },
+ "reference": [
+  {
+   "setting": [
+    0.3,
+    0.0,
+    0.5,
+    0.15
+   ],
+   "edits": 315,
+   "values": 396,
+   "complete": 55,
+   "december": 6.209686606147741,
+   "strict": 5.537479559540399,
+   "strings": 103,
+   "commands": 1764
+  },
+  {
+   "setting": [
+    0.2,
+    0.0,
+    0.5,
+    0.15
+   ],
+   "edits": 321,
+   "values": 397,
+   "complete": 55,
+   "december": 6.218755783132589,
+   "strict": 5.517021904703218,
+   "strings": 106,
+   "commands": 1754
+  },
+  {
+   "setting": [
+    0.3,
+    1.0,
+    0.5,
+    0.15
+   ],
+   "edits": 319,
+   "values": 397,
+   "complete": 55,
+   "december": 6.235730795708865,
+   "strict": 5.5571296006992075,
+   "strings": 103,
+   "commands": 1743
+  },
+  {
+   "setting": [
+    0.2,
+    1.0,
+    0.5,
+    0.15
+   ],
+   "edits": 324,
+   "values": 398,
+   "complete": 55,
+   "december": 6.314878710079027,
+   "strict": 5.640940925595689,
+   "strings": 106,
+   "commands": 1743
+  },
+  {
+   "setting": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "edits": 355,
+   "values": 388,
+   "complete": 51,
+   "december": 6.2455466467426675,
+   "strict": 5.58674824300538,
+   "strings": 107,
+   "commands": 1763
+  }
+ ],
+ "timing": {
+  "f16-1": {
+   "recordings": 200,
+   "rounds": 1,
+   "front": {
+    "p50": 0.19,
+    "p95": 0.3
+   },
+   "encoder": {
+    "p50": 4.41,
+    "p95": 5.74
+   },
+   "gpu": {
+    "p50": 4.14,
+    "p95": 4.58
+   },
+   "search": {
+    "p50": 6.06,
+    "p95": 10.74
+   },
+   "total": {
+    "p50": 10.92,
+    "p95": 15.97
+   },
+   "granite": {
+    "p50": 19.12,
+    "p95": 20.52
+   },
+   "p95_over_granite": 0.778,
+   "fits": true
+  },
+  "f16-4": {
+   "recordings": 200,
+   "rounds": 1,
+   "front": {
+    "p50": 0.19,
+    "p95": 0.28
+   },
+   "encoder": {
+    "p50": 4.43,
+    "p95": 5.55
+   },
+   "gpu": {
+    "p50": 4.14,
+    "p95": 4.71
+   },
+   "search": {
+    "p50": 5.26,
+    "p95": 9.37
+   },
+   "total": {
+    "p50": 10.19,
+    "p95": 14.64
+   },
+   "granite": {
+    "p50": 19.17,
+    "p95": 20.59
+   },
+   "p95_over_granite": 0.711,
+   "fits": true
+  },
+  "looks2": {
+   "recordings": 200,
+   "rounds": 2,
+   "front": {
+    "p50": 0.86,
+    "p95": 1.35
+   },
+   "encoder": {
+    "p50": 6.48,
+    "p95": 8.01
+   },
+   "gpu": {
+    "p50": 5.57,
+    "p95": 7.54
+   },
+   "search": {
+    "p50": 6.97,
+    "p95": 11.75
+   },
+   "total": {
+    "p50": 14.3,
+    "p95": 20.6
+   },
+   "granite": {
+    "p50": 19.25,
+    "p95": 20.76
+   },
+   "p95_over_granite": 0.992,
+   "fits": true
+  },
+  "looks3-2": {
+   "recordings": 200,
+   "rounds": 1,
+   "front": {
+    "p50": 0.88,
+    "p95": 1.38
+   },
+   "encoder": {
+    "p50": 7.82,
+    "p95": 11.12
+   },
+   "gpu": {
+    "p50": 6.86,
+    "p95": 10.32
+   },
+   "search": {
+    "p50": 8.34,
+    "p95": 13.61
+   },
+   "total": {
+    "p50": 17.02,
+    "p95": 24.96
+   },
+   "granite": {
+    "p50": 19.08,
+    "p95": 20.28
+   },
+   "p95_over_granite": 1.231,
+   "fits": false
+  },
+  "looks3": {
+   "recordings": 200,
+   "rounds": 2,
+   "front": {
+    "p50": 0.89,
+    "p95": 1.42
+   },
+   "encoder": {
+    "p50": 7.84,
+    "p95": 11.06
+   },
+   "gpu": {
+    "p50": 6.87,
+    "p95": 10.54
+   },
+   "search": {
+    "p50": 9.77,
+    "p95": 16.37
+   },
+   "total": {
+    "p50": 18.44,
+    "p95": 27.94
+   },
+   "granite": {
+    "p50": 19.14,
+    "p95": 20.61
+   },
+   "p95_over_granite": 1.356,
+   "fits": false
+  },
+  "patched": {
+   "recordings": 200,
+   "rounds": 1,
+   "front": {
+    "p50": 0.19,
+    "p95": 0.28
+   },
+   "encoder": {
+    "p50": 4.86,
+    "p95": 6.2
+   },
+   "gpu": {
+    "p50": 4.58,
+    "p95": 5.52
+   },
+   "search": {
+    "p50": 3.71,
+    "p95": 6.46
+   },
+   "total": {
+    "p50": 9.04,
+    "p95": 12.65
+   },
+   "granite": {
+    "p50": 17.18,
+    "p95": 19.33
+   },
+   "p95_over_granite": 0.654,
+   "fits": true
+  },
+  "q8-1": {
+   "recordings": 200,
+   "rounds": 2,
+   "front": {
+    "p50": 0.19,
+    "p95": 0.28
+   },
+   "encoder": {
+    "p50": 5.16,
+    "p95": 6.18
+   },
+   "gpu": {
+    "p50": 4.6,
+    "p95": 5.41
+   },
+   "search": {
+    "p50": 5.31,
+    "p95": 10.61
+   },
+   "total": {
+    "p50": 10.78,
+    "p95": 16.61
+   },
+   "granite": {
+    "p50": 19.13,
+    "p95": 20.68
+   },
+   "p95_over_granite": 0.803,
+   "fits": true
+  },
+  "q8-2": {
+   "recordings": 200,
+   "rounds": 2,
+   "front": {
+    "p50": 0.19,
+    "p95": 0.29
+   },
+   "encoder": {
+    "p50": 5.12,
+    "p95": 6.27
+   },
+   "gpu": {
+    "p50": 4.6,
+    "p95": 5.52
+   },
+   "search": {
+    "p50": 4.21,
+    "p95": 7.43
+   },
+   "total": {
+    "p50": 9.55,
+    "p95": 13.17
+   },
+   "granite": {
+    "p50": 19.09,
+    "p95": 20.57
+   },
+   "p95_over_granite": 0.64,
+   "fits": true
+  },
+  "q8-4": {
+   "recordings": 200,
+   "rounds": 2,
+   "front": {
+    "p50": 0.19,
+    "p95": 0.29
+   },
+   "encoder": {
+    "p50": 4.87,
+    "p95": 6.21
+   },
+   "gpu": {
+    "p50": 4.58,
+    "p95": 5.51
+   },
+   "search": {
+    "p50": 3.67,
+    "p95": 6.57
+   },
+   "total": {
+    "p50": 9.02,
+    "p95": 12.18
+   },
+   "granite": {
+    "p50": 19.13,
+    "p95": 20.61
+   },
+   "p95_over_granite": 0.591,
+   "fits": true
+  },
+  "rest": {
+   "recordings": 78,
+   "rounds": 1,
+   "front": {
+    "p50": 0.86,
+    "p95": 1.68
+   },
+   "encoder": {
+    "p50": 14.43,
+    "p95": 35.43
+   },
+   "gpu": {
+    "p50": 10.45,
+    "p95": 12.48
+   },
+   "search": {
+    "p50": 15.41,
+    "p95": 30.28
+   },
+   "total": {
+    "p50": 34.45,
+    "p95": 55.69
+   },
+   "granite": {
+    "p50": 43.4,
+    "p95": 55.21
+   },
+   "p95_over_granite": 1.009,
+   "fits": false
+  },
+  "granite_with_our_matrix_kernel_other_tokens": 4,
+  "texts_that_depend_on_threads": 0,
+  "granite_from_the_shipped_binary": {
+   "p50": 19.0,
+   "p95": 20.0
+  },
+  "looks_encoder_only": {
+   "1": {
+    "front": {
+     "p50": 0.19,
+     "p95": 0.29
+    },
+    "encoder": {
+     "p50": 4.75,
+     "p95": 5.51
+    },
+    "gpu": {
+     "p50": 4.5,
+     "p95": 5.25
+    }
+   },
+   "2": {
+    "front": {
+     "p50": 0.5,
+     "p95": 0.77
+    },
+    "encoder": {
+     "p50": 5.72,
+     "p95": 6.95
+    },
+    "gpu": {
+     "p50": 5.47,
+     "p95": 6.7
+    }
+   },
+   "3": {
+    "front": {
+     "p50": 0.51,
+     "p95": 0.8
+    },
+    "encoder": {
+     "p50": 7.02,
+     "p95": 10.61
+    },
+    "gpu": {
+     "p50": 6.78,
+     "p95": 10.36
+    }
+   },
+   "4": {
+    "front": {
+     "p50": 0.56,
+     "p95": 0.88
+    },
+    "encoder": {
+     "p50": 8.41,
+     "p95": 12.38
+    },
+    "gpu": {
+     "p50": 8.15,
+     "p95": 12.11
+    }
+   }
+  },
+  "encoder_with_20_blocks": {
+   "encoder": {
+    "p50": 4.05,
+    "p95": 4.8
+   },
+   "gpu": {
+    "p50": 3.78,
+    "p95": 4.5
+   }
+  },
+  "encoder_with_18_blocks": {
+   "encoder": {
+    "p50": 3.61,
+    "p95": 4.32
+   },
+   "gpu": {
+    "p50": 3.4,
+    "p95": 4.07
+   }
+  }
+ },
+ "memory": {
+  "f16": {
+   "process_footprint_mb": 366.0,
+   "of_it_malloc_mb": 136.0,
+   "of_it_metal_buffers_mb": 50.0,
+   "of_it_other_graphics_mb": 176.0,
+   "metal_buffers_made_mb": 47.8,
+   "mapped_model_bytes": 1407570464,
+   "mapped_language_bytes": 163070880
+  },
+  "q8_0": {
+   "process_footprint_mb": 356.0,
+   "of_it_malloc_mb": 125.0,
+   "of_it_metal_buffers_mb": 50.0,
+   "of_it_other_graphics_mb": 176.0,
+   "metal_buffers_made_mb": 47.8,
+   "mapped_model_bytes": 749639392,
+   "mapped_language_bytes": 163070880
+  }
+ },
+ "notes": [
+  "Latency: warm passes on a quiet M5 Ultra, 200 open clips with the durations of the 513 timed clips of the four short cohorts; the first two clips of every round are left out. Other Macs were not measured.",
+  "In `rest` each decode follows a pause of 300 ms, as in real use. Both engines then take about twice as long, and both miss 50 ms at p95.",
+  "The 1.1x limit is read in the same process and session; `fits` also asks for at most 50 ms.",
+  "deployed_bytes counts files. The publisher's layout holds every attention matrix twice; the engine reads one copy, so about 76 MB could go.",
+  "Process footprint excludes the mapped files. The GPU reads nearly all of the model file, so its pages stay in memory while it is used.",
+  "The published Q8_0 file cannot be made again from the F16 file: same size and types, other values. The publisher probably started from FP32.",
+  "Not read: the eight technical cohorts and anything sealed."
+ ],
+ "new_search_against_the_definition": {
+  "texts": 2,
+  "definition_agrees_with": {
+   "new": 1,
+   "pinned": 1,
+   "neither": 0
+  }
+ },
+ "report_sha256": "e48bb8e414875a8264825127192cfd6cf050be5c1b7398ceae0ce214c9692f78"
+}

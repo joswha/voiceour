@@ -8625,3 +8625,64 @@ a plural before `slash`, a joined name such as `cartdock`, or `b simple` for `be
 simple`. A second round with more real speech and scripts for such words is in
 training. The study does not separate real speech, variety, one pass and more
 steps.
+
+## AgentBench W11: a native engine for the transducer — 2026-12-23
+
+**The transducer specialist now runs natively, fits the size limit and reads
+short dictations faster than the app's recognizer.** A research engine in C++ and
+Metal reads a WAV file, runs the encoder and searches with the four-gram. The
+[measurement](../benchmarks/results/20261223-agentbench-w11-native-transducer.json)
+used the [0.75 blend](#agentbench-w11-three-quarters-of-the-way-to-the-three-run-mean--2026-12-22)
+as an 8-bit file. Model, four-gram and spelling list take 912,710,272 bytes.
+
+| Warm decode of 200 short clips, quiet M5 Ultra | p50 | p95 | Against Granite's p95 |
+|---|---:|---:|---:|
+| Shipping Granite, alternating | 19.1 ms | 20.6 to 20.7 ms | |
+| Transducer, one search thread | 10.8 ms | 16.6 ms | 0.80 |
+| Two search threads | 9.6 ms | 13.2 ms | 0.64 |
+| Four search threads | 9.0 ms | 12.2 ms | 0.59 |
+
+The latency gate asks for at most 50 ms and at most 1.1 times Granite. The clips
+have the durations of the gate's four short cohorts, but none of those
+recordings was decoded. At p95 the encoder takes 6.2 ms and the search 6.6 to
+10.6 ms. The first version ran the encoder through ggml and took about five times
+as long. For short clips ggml's matrix kernel waits more than it computes on this
+GPU, so the engine has its own kernels.
+
+| Reading at the main setting | Edits | Values of 440 | December general | Corrected (`strict`) | Strings | Commands |
+|---|---:|---:|---:|---:|---:|---:|
+| PyTorch, stored | 315 | 396 | 6.210% | 5.537% | 103 | 1,764 |
+| Engine, 16-bit file | 315 | 396 | 6.210% | 5.537% | 103 | 1,764 |
+| Engine, 8-bit file | 311 | 397 | 6.196% | 5.539% | 103 | 1,764 |
+
+With the 16-bit file, 21 of 21,300 texts at five settings differ from the stored
+ones. PyTorch gives the stored text for all 21 on another processor, and 16-bit
+rounding explains 14.
+
+The kernels need the matrix units of an M5, and no other Mac was measured. After
+a pause of 300 ms before every clip both engines are slower: p95 is 55.7 ms, and
+55.2 ms for Granite. On a busy processor the search was often slower than
+Granite. The engine is not part of the app.
+
+## AgentBench W11: several looks with the same weights — 2026-12-23
+
+**Reading changed copies of a recording does not help, because the same weights
+repeat their errors.** The engine leaves time for a second pass, so the
+[exploration](../benchmarks/results/20261223-agentbench-w11-several-looks.json)
+gave the [broad mean](#agentbench-w11-one-pass-over-a-broad-set-with-real-speech-transducer--2026-12-23)
+the developer recordings at four other speeds and with a later start. Cost is
+word edits plus three per missing value, averaged over the five settings.
+
+| Copy, or vote of three | Cost | Values with any of the copies |
+|---|---:|---:|
+| Unchanged | 448.8 | 399 to 400 |
+| Speed 0.9, 0.95, 1.05, 1.1 | 446.0, 456.4, 461.4, 456.4 | |
+| Start 40 ms later | 448.2 | |
+| Unchanged, 0.95 and 1.05 | 451.4 | 401 to 402 |
+| Unchanged, 0.9 and 1.1 | 448.4 | 401 to 402 |
+| Unchanged, 0.9 and the later start | 447.6 | 401 to 403 |
+
+Every copy reads about as well as the original, and a vote moves the cost by at
+most 2.6. Together three copies recover at most four more values, while the
+transducer and the Granite specialist together recover 410. New evidence has to
+come from other training or from language.
