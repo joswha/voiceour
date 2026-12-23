@@ -1412,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 250,191 original or synthesized recordings from the
+The W11 index now excludes 256,191 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1433,11 +1433,14 @@ the 7,200 synthesized clips of the
 113,180 recordings of real speech for later training, registered in three
 parts (12,535 telephone turns of EVI, 27,058 clips of People's Speech, 38,841
 clips of Hacker Public Radio and 34,746 clips of YODAS tutorial videos),
-and three sets of fresh scripts, each synthesized clean and with one noisy
+and four sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
-8201), 9,960 of 4,980 more (seeds 8102 and 8202), and 24,914 of 12,457 scripts
+8201), 9,960 of 4,980 more (seeds 8102 and 8202), 24,914 of 12,457 scripts
 whose routes, paths, commands, host names, people and places come from public
-sources (seed 8401).
+sources (seed 8401), and 6,000 of 3,000 scripts that join a letter, a digit or
+a word that sounds like one (`be`, `see`, `why`) to a name (seeds 990000,
+990001 and 990004). No script of the last set shares eight words in a row with
+an open evaluation text, in its written or its spoken form.
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
@@ -1448,11 +1451,12 @@ a row with an open evaluation text. 38 clips that did were left out. The
 second part continues 584 recordings and 881 groups (a host, a set of videos
 or an archive item) of the first, and the third 2,555 recordings and 2,708
 groups of the first two, always in the same split.
-The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json)
+The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-letter-words.json)
 leaves 16,361 possible takes before canonical PCM checks, as many as the
-audits of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json)
-and [second part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json).
-Before the first part there were 16,383, in the
+audits of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json),
+[second](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json)
+and [third part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json) of the real speech.
+Before that speech there were 16,383, in the
 [corrected-set audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json).
 Short telephone captions such as `okay` exclude 22 AMI recordings.
 The corrected VoxPopuli clips had taken 543 before. The [audit before it](../benchmarks/results/20261222-agentbench-w11-eligibility-real.json)
