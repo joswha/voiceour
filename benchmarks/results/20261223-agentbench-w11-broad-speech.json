@@ -1,0 +1,1111 @@
+{
+ "method": "One pass over a broad set for the transducer specialist: the recipe's clips without singular folder nouns, the focused clips of weak value types, the scripts with public routes, paths, commands, hosts and people, and 81 hours of real speech (YODAS 3.1, Hacker Public Radio, People's Speech, EVI) with labels of the joint decision of three recognizers. Three seeds, frozen plan. A system's developer cost is word edits plus three per missing value, averaged over five language settings that were fixed before any run was read.",
+ "plan_sha256": "eaef9b0e27e6db6315779618418c5e9fe9e63957b15a016ed774d88d22055e1f",
+ "early_sha256": "ca83838df472c4d8d54386a85ac0abd9daf335dbd580d9ce353154a36cf5fb0d",
+ "lock_sha256": "5a437edf28994c148a70230f241ddab142c84ed62b233173294b08cc1655f339",
+ "report_sha256": "20df7381452b28da7648878ae1c2cf3ea70b94cda94dc65321878ddea1aec352",
+ "data": {
+  "clips": {
+   "evi": 4000,
+   "focus": 9528,
+   "general": 5992,
+   "peoples": 5974,
+   "radio": 4812,
+   "real": 12000,
+   "script": 25478,
+   "yodas": 10020
+  },
+  "hours": {
+   "evi": 7.84,
+   "focus": 51.35,
+   "general": 16.53,
+   "peoples": 23.9,
+   "radio": 15.46,
+   "real": 62.06,
+   "script": 91.61,
+   "yodas": 33.58
+  },
+  "steps": 11182,
+  "rows_sha256": "c130f1a37443b91eb9dd8a51b79ea4ba38007149d3226148bb50f8caa2ef07a9",
+  "steps_of_a_control_run": 9188
+ },
+ "futility": {
+  "controls": {
+   "control-1": 460.6,
+   "control-2": 463.8,
+   "control-3": 469.6
+  },
+  "mean": 464.6666666666667,
+  "plan": "eaef9b0e27e6db6315779618418c5e9fe9e63957b15a016ed774d88d22055e1f",
+  "run": {
+   "broad-1-0.75": 451.2,
+   "broad-1-1.0": 464.6
+  },
+  "stop": false
+ },
+ "systems": {
+  "broad-1-0.75": {
+   "mean_cost": 451.2,
+   "strings_of_138": 109.6,
+   "commands_of_2151": 1744.8,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 315,
+     "values": 399,
+     "december_general": 6.064
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 320,
+     "values": 400,
+     "december_general": 6.123
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 318,
+     "values": 400,
+     "december_general": 6.167
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 322,
+     "values": 400,
+     "december_general": 6.22
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 345,
+     "values": 389,
+     "december_general": 6.121
+    }
+   ]
+  },
+  "broad-1-1.0": {
+   "mean_cost": 464.6,
+   "strings_of_138": 108.6,
+   "commands_of_2151": 1724.8,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 316,
+     "values": 395,
+     "december_general": 6.23
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 395,
+     "december_general": 6.323
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 318,
+     "values": 396,
+     "december_general": 6.352
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 338,
+     "values": 391,
+     "december_general": 6.427
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 328,
+     "values": 390,
+     "december_general": 6.285
+    }
+   ]
+  },
+  "broad-2-0.75": {
+   "mean_cost": 453.2,
+   "strings_of_138": 108.8,
+   "commands_of_2151": 1744.4,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 315,
+     "values": 398,
+     "december_general": 6.09
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 319,
+     "values": 400,
+     "december_general": 6.16
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 320,
+     "values": 399,
+     "december_general": 6.163
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 322,
+     "values": 400,
+     "december_general": 6.202
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 345,
+     "values": 388,
+     "december_general": 6.079
+    }
+   ]
+  },
+  "broad-2-1.0": {
+   "mean_cost": 472.2,
+   "strings_of_138": 107.8,
+   "commands_of_2151": 1726.0,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 322,
+     "values": 392,
+     "december_general": 6.285
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 321,
+     "values": 395,
+     "december_general": 6.352
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 331,
+     "values": 392,
+     "december_general": 6.38
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 333,
+     "values": 393,
+     "december_general": 6.429
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 328,
+     "values": 386,
+     "december_general": 6.297
+    }
+   ]
+  },
+  "broad-3-0.75": {
+   "mean_cost": 452.2,
+   "strings_of_138": 109.8,
+   "commands_of_2151": 1742.2,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 318,
+     "values": 400,
+     "december_general": 6.114
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 316,
+     "values": 399,
+     "december_general": 6.156
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 321,
+     "values": 400,
+     "december_general": 6.154
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 326,
+     "values": 399,
+     "december_general": 6.198
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 341,
+     "values": 389,
+     "december_general": 6.075
+    }
+   ]
+  },
+  "broad-3-1.0": {
+   "mean_cost": 469.0,
+   "strings_of_138": 109.0,
+   "commands_of_2151": 1720.6,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 320,
+     "values": 395,
+     "december_general": 6.272
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 395,
+     "december_general": 6.348
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 328,
+     "values": 396,
+     "december_general": 6.328
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 330,
+     "values": 392,
+     "december_general": 6.405
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 338,
+     "values": 387,
+     "december_general": 6.369
+    }
+   ]
+  },
+  "broad-mean-0.75": {
+   "mean_cost": 448.8,
+   "strings_of_138": 109.4,
+   "commands_of_2151": 1744.8,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 312,
+     "values": 399,
+     "december_general": 6.056
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 315,
+     "values": 400,
+     "december_general": 6.15
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 316,
+     "values": 400,
+     "december_general": 6.153
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 325,
+     "values": 400,
+     "december_general": 6.197
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 343,
+     "values": 390,
+     "december_general": 6.099
+    }
+   ]
+  },
+  "broad-mean-1.0": {
+   "mean_cost": 470.2,
+   "strings_of_138": 108.6,
+   "commands_of_2151": 1727.6,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 318,
+     "values": 395,
+     "december_general": 6.255
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 326,
+     "values": 393,
+     "december_general": 6.305
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 396,
+     "december_general": 6.354
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 336,
+     "values": 391,
+     "december_general": 6.422
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 327,
+     "values": 385,
+     "december_general": 6.3
+    }
+   ]
+  },
+  "control-1": {
+   "mean_cost": 460.6,
+   "strings_of_138": 105.6,
+   "commands_of_2151": 1749.8,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 314,
+     "values": 397,
+     "december_general": 6.219
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 322,
+     "values": 399,
+     "december_general": 6.219
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 323,
+     "values": 398,
+     "december_general": 6.268
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 327,
+     "values": 398,
+     "december_general": 6.285
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 354,
+     "values": 387,
+     "december_general": 6.236
+    }
+   ]
+  },
+  "control-2": {
+   "mean_cost": 463.8,
+   "strings_of_138": 104.2,
+   "commands_of_2151": 1753.6,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 319,
+     "values": 396,
+     "december_general": 6.193
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 321,
+     "values": 397,
+     "december_general": 6.222
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 318,
+     "values": 397,
+     "december_general": 6.226
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 325,
+     "values": 397,
+     "december_general": 6.311
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 358,
+     "values": 387,
+     "december_general": 6.251
+    }
+   ]
+  },
+  "control-3": {
+   "mean_cost": 469.6,
+   "strings_of_138": 104.6,
+   "commands_of_2151": 1752.0,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 316,
+     "values": 395,
+     "december_general": 6.22
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 326,
+     "values": 394,
+     "december_general": 6.209
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 315,
+     "values": 396,
+     "december_general": 6.253
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 327,
+     "values": 393,
+     "december_general": 6.294
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 353,
+     "values": 385,
+     "december_general": 6.239
+    }
+   ]
+  },
+  "control-mean": {
+   "mean_cost": 461.2,
+   "strings_of_138": 105.0,
+   "commands_of_2151": 1753.4,
+   "at_settings": [
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 315,
+     "values": 396,
+     "december_general": 6.21
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 321,
+     "values": 397,
+     "december_general": 6.219
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 319,
+     "values": 397,
+     "december_general": 6.236
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 398,
+     "december_general": 6.315
+    },
+    {
+     "four_gram_word_piece_prior": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 355,
+     "values": 388,
+     "december_general": 6.246
+    }
+   ]
+  }
+ },
+ "decision": {
+  "difference_in_mean_cost": {
+   "0.75": {
+    "better": true,
+    "ci95": [
+     -31.53333333333333,
+     3.7349999999999803
+    ],
+    "cost": -12.466666666666663,
+    "safe": true,
+    "second": {
+     "commands": -7.9999999999999245,
+     "strings": 4.599999999999999
+    },
+    "seed_pairs": [
+     -9.399999999999993,
+     -10.600000000000001,
+     -17.4
+    ]
+   },
+   "1.0": {
+    "better": false,
+    "ci95": [
+     -25.333333333333332,
+     32.73499999999998
+    ],
+    "cost": 3.933333333333337,
+    "safe": false,
+    "second": {
+     "commands": -28.0,
+     "strings": 3.6666666666666665
+    },
+    "seed_pairs": [
+     4.000000000000009,
+     8.40000000000001,
+     -0.6000000000000018
+    ]
+   }
+  },
+  "advance": true,
+  "held_reading": {
+   "broad": {
+    "choice": [
+     [
+      "broad-mean-0.75",
+      [
+       0.3,
+       1.0,
+       0.5,
+       0.15
+      ]
+     ],
+     [
+      "broad-mean-0.75",
+      [
+       0.2,
+       0.0,
+       0.5,
+       0.15
+      ]
+     ],
+     [
+      "broad-mean-0.75",
+      [
+       0.3,
+       0.0,
+       0.5,
+       0.15
+      ]
+     ]
+    ],
+    "complete": 55,
+    "errors": 317,
+    "net_by_fold": [
+     6,
+     2,
+     -2
+    ],
+    "passed": false,
+    "recovered": 399
+   },
+   "control": {
+    "choice": [
+     [
+      "control-mean",
+      [
+       0.2,
+       1.0,
+       0.5,
+       0.15
+      ]
+     ],
+     [
+      "control-mean",
+      [
+       0.3,
+       0.0,
+       0.5,
+       0.15
+      ]
+     ],
+     [
+      "control-mean",
+      [
+       0.2,
+       1.0,
+       0.5,
+       0.15
+      ]
+     ]
+    ],
+    "complete": 54,
+    "errors": 326,
+    "net_by_fold": [
+     3,
+     1,
+     -1
+    ],
+    "passed": false,
+    "recovered": 396
+   }
+  },
+  "candidate": null,
+  "gate": "at least 397 of 440 values, at most 352 of 11,072 word edits, at least 54 complete requests, no net loss of values in any of three speaker groups against the Granite specialist, gains in at least two"
+ },
+ "values_by_type_mean_of_settings": {
+  "reference_id": {
+   "values": 43,
+   "recipe": 39.6,
+   "broad": 39.5,
+   "recipe mean": 39.8,
+   "broad mean": 39.4
+  },
+  "spelled_sequence": {
+   "values": 29,
+   "recipe": 28.3,
+   "broad": 28.8,
+   "recipe mean": 28.2,
+   "broad mean": 28.8
+  },
+  "product_code": {
+   "values": 28,
+   "recipe": 23.8,
+   "broad": 24.1,
+   "recipe mean": 23.8,
+   "broad mean": 24.0
+  },
+  "currency_amount": {
+   "values": 28,
+   "recipe": 28.0,
+   "broad": 28.0,
+   "recipe mean": 28.0,
+   "broad mean": 28.0
+  },
+  "acronym_or_initialism": {
+   "values": 25,
+   "recipe": 25.0,
+   "broad": 25.0,
+   "recipe mean": 25.0,
+   "broad mean": 25.0
+  },
+  "date": {
+   "values": 23,
+   "recipe": 23.0,
+   "broad": 23.0,
+   "recipe mean": 23.0,
+   "broad mean": 23.0
+  },
+  "url": {
+   "values": 21,
+   "recipe": 9.3,
+   "broad": 9.6,
+   "recipe mean": 9.2,
+   "broad mean": 9.8
+  },
+  "plain_number": {
+   "values": 21,
+   "recipe": 21.0,
+   "broad": 21.0,
+   "recipe mean": 21.0,
+   "broad mean": 21.0
+  },
+  "percentage": {
+   "values": 20,
+   "recipe": 20.0,
+   "broad": 20.0,
+   "recipe mean": 20.0,
+   "broad mean": 20.0
+  },
+  "phone_number": {
+   "values": 17,
+   "recipe": 16.7,
+   "broad": 16.8,
+   "recipe mean": 16.8,
+   "broad mean": 16.8
+  },
+  "email_address": {
+   "values": 16,
+   "recipe": 11.7,
+   "broad": 11.5,
+   "recipe mean": 11.6,
+   "broad mean": 11.4
+  },
+  "time": {
+   "values": 16,
+   "recipe": 15.0,
+   "broad": 15.0,
+   "recipe mean": 15.0,
+   "broad mean": 15.0
+  },
+  "file_path": {
+   "values": 15,
+   "recipe": 11.1,
+   "broad": 12.0,
+   "recipe mean": 11.0,
+   "broad mean": 12.0
+  },
+  "measurement": {
+   "values": 15,
+   "recipe": 15.0,
+   "broad": 15.0,
+   "recipe mean": 15.0,
+   "broad mean": 15.0
+  },
+  "postal_address": {
+   "values": 14,
+   "recipe": 9.9,
+   "broad": 9.7,
+   "recipe mean": 10.0,
+   "broad mean": 9.8
+  },
+  "command": {
+   "values": 14,
+   "recipe": 7.5,
+   "broad": 7.7,
+   "recipe mean": 7.8,
+   "broad mean": 8.0
+  },
+  "account_or_record_number": {
+   "values": 14,
+   "recipe": 12.3,
+   "broad": 12.5,
+   "recipe mean": 12.4,
+   "broad mean": 12.8
+  },
+  "port_number": {
+   "values": 12,
+   "recipe": 11.0,
+   "broad": 11.0,
+   "recipe mean": 11.0,
+   "broad mean": 11.0
+  },
+  "code_symbol": {
+   "values": 11,
+   "recipe": 9.5,
+   "broad": 10.0,
+   "recipe mean": 9.6,
+   "broad mean": 10.0
+  },
+  "phone_extension": {
+   "values": 10,
+   "recipe": 9.1,
+   "broad": 9.3,
+   "recipe mean": 9.2,
+   "broad mean": 9.2
+  },
+  "cli_flag": {
+   "values": 10,
+   "recipe": 10.0,
+   "broad": 10.0,
+   "recipe mean": 10.0,
+   "broad mean": 10.0
+  },
+  "ip_address": {
+   "values": 10,
+   "recipe": 10.0,
+   "broad": 10.0,
+   "recipe mean": 10.0,
+   "broad mean": 10.0
+  },
+  "environment_variable": {
+   "values": 9,
+   "recipe": 9.0,
+   "broad": 9.0,
+   "recipe mean": 9.0,
+   "broad mean": 9.0
+  },
+  "version": {
+   "values": 8,
+   "recipe": 8.0,
+   "broad": 8.0,
+   "recipe mean": 8.0,
+   "broad mean": 8.0
+  },
+  "domain_term": {
+   "values": 6,
+   "recipe": 6.0,
+   "broad": 6.0,
+   "recipe mean": 6.0,
+   "broad mean": 6.0
+  },
+  "person_or_team_name": {
+   "values": 5,
+   "recipe": 4.7,
+   "broad": 4.8,
+   "recipe mean": 4.8,
+   "broad mean": 4.8
+  }
+ },
+ "given_up": {
+  "general-labels plan 068ba948": "one label policy for the general clips; superseded by the study of teacher labels for general speech, which was rejected",
+  "granite-source plan 4cd71da3": "scripts from public sources for Granite; superseded by the same scripts in the transducer, which returned no more values, and by this study"
+ },
+ "limits": [
+  "The three seeds share one set; the study does not separate real speech, variety, one pass and more steps.",
+  "The 91 developer recordings have judged many systems, so these numbers are optimistic.",
+  "The labels come from recognizers; no person listened to the clips.",
+  "Whether weights trained on YODAS and Hacker Public Radio may be released is open."
+ ]
+}

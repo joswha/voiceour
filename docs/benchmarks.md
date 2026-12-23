@@ -8579,3 +8579,40 @@ moved toward meeting speech, a quarter of its clips, and paid for it elsewhere.
 It had no developer speech, yet from half of the way on the four-gram reading
 recovers five or six more developer values than the published model. One seed
 was trained.
+
+## AgentBench W11: one pass over a broad set with real speech, transducer — 2026-12-23
+
+**One pass over 302 hours, 81 of them real speech, beat the earlier recipe with
+every seed, but one group of speakers still loses values.** The frozen
+[study](../benchmarks/results/20261223-agentbench-w11-broad-speech.json) joined
+the recipe's clips, the clips of weak value types, the scripts with public
+routes and 24,806 clips of the
+[four real collections](#agentbench-w11-real-speech-with-commands-addresses-and-codes--2026-12-23).
+Their labels come from the
+[joint decision of three recognizers](#agentbench-w11-a-joint-decision-of-three-recognizers-as-teacher--2026-12-23).
+Every system is read at five fixed language settings. Cost is word edits plus
+three per missing value, averaged over the settings.
+
+| 0.75 of the way to | Cost | Edits, four-gram settings | Values of 440 | Without language model | December general | Spelled strings of 138 | Commands of 2,151 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Recipe, three seeds | 460.6, 463.8, 469.6 | 314 to 327 | 393 to 399 | 385 to 387 | 6.19% to 6.31% | 104.8 | 1,752 |
+| Broad set, three seeds | 451.2, 453.2, 452.2 | 315 to 326 | 398 to 400 | 388 to 389 | 6.06% to 6.22% | 109.4 | 1,744 |
+| Recipe, mean of three | 461.2 | 315 to 324 | 396 to 398 | 388 | 6.21% to 6.32% | 105.0 | 1,753 |
+| Broad set, mean of three | 448.8 | 312 to 325 | 399 to 400 | 390 | 6.06% to 6.20% | 109.4 | 1,745 |
+
+The three seeds cost 12.5 less on average (95% interval −31.5 to +3.7), and all
+three pairs favor the broad set, so the frozen rule accepts it. The whole way to
+the run costs more, 464.6 to 472.2. The published model stays ahead on general
+speech with 6.02%.
+
+No system goes on to a confirmation. With the setting chosen on the other
+speaker groups, the broad mean reads 399 values with 317 edits and gains 6 and 2
+values against the Granite specialist in two groups. In the third it loses 2,
+and the gate allows no loss.
+
+The mean loses 40 values at most settings, and every run of the recipe loses
+nearly the same ones. Web addresses lead with 11 of 21. Most fail on one word:
+a plural before `slash`, a joined name such as `cartdock`, or `b simple` for `be
+simple`. A second round with more real speech and scripts for such words is in
+training. The study does not separate real speech, variety, one pass and more
+steps.
