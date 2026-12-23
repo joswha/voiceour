@@ -1412,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 137,011 original or synthesized recordings from the
+The W11 index now excludes 190,841 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1430,6 +1430,9 @@ the 7,200 synthesized clips of the
 [matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22),
 967 VoxPopuli and Earnings22 recordings with
 [corrected references](#agentbench-w11-corrected-references-for-general-speech--2026-12-22),
+53,830 recordings of real speech for later training (12,535 telephone turns of
+EVI, 7,792 clips of People's Speech, 21,834 clips of Hacker Public Radio and
+11,669 clips of YODAS tutorial videos),
 and three sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), and 24,914 of 12,457 scripts
@@ -1438,9 +1441,17 @@ sources (seed 8401).
 Keep the original `w11/conference/synthetic.jsonl` and `w11/twins/takes.jsonl`
 under the AgentBench data directory. Resynthesis does not reproduce their
 audio hashes. No historical training index can authorize a draw.
-The [current audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json)
-leaves 16,383 possible takes before canonical PCM checks. The corrected
-VoxPopuli clips took 543. The [audit before it](../benchmarks/results/20261222-agentbench-w11-eligibility-real.json)
+A recording without a published text adds no prompt to the index. The first
+1,156 radio and video clips and all EVI turns were read by recognizers before
+they were registered, but no training had used them. No registered clip has
+the audio, recording or speaker of anything held before, and no caption shares
+eight words in a row with an open evaluation text. 18 clips that did were left
+out.
+The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json)
+leaves 16,361 possible takes before canonical PCM checks, after 16,383 in the
+[corrected-set audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json).
+Short telephone captions such as `okay` exclude 22 AMI recordings.
+The corrected VoxPopuli clips had taken 543 before. The [audit before it](../benchmarks/results/20261222-agentbench-w11-eligibility-real.json)
 left 16,926, unchanged from the [fresh-script audit](../benchmarks/results/20261222-agentbench-w11-eligibility-risk.json),
 the [Indian lecture audit](../benchmarks/results/20261222-agentbench-w11-eligibility-lectures.json),
 the [computer-task audit](../benchmarks/results/20261221-agentbench-w11-eligibility-desktop.json),
