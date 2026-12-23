@@ -8550,3 +8550,28 @@ these two sources may be released is open, so every selection keeps them
 separable. A People's Speech group is one archive item, so a voice can occur on
 both sides of its split. The cuts of four radio episodes are not proven, and
 training leaves these episodes out from the second round on.
+
+## AgentBench W11: teacher labels for general speech, transducer — 2026-12-23
+
+**93 hours of a better recognizer's transcripts improved meetings and made
+other readings worse, so general speech stayed at 5.38%.** The frozen
+[study](../benchmarks/results/20261223-agentbench-w11-general-teacher.json)
+trained the upper half of the published transducer for one pass on 42,168 clips
+with transcripts of Cohere Transcribe 2, which reads the nine corpora at 4.68%.
+
+| Share of the way, acoustic search | Corrected (`strict`) | December | AMI, corrected | Common Voice | LibriSpeech `other` | Developer values, four-gram |
+|---|---:|---:|---:|---:|---:|---:|
+| 0, published | 5.370% | 6.018% | 7.52% | 7.93% | 2.99% | 387 |
+| 0.25 | 5.379% | 6.024% | 7.34% | 7.93% | 3.23% | 388 |
+| 0.5 | 5.375% | 6.024% | 7.03% | 8.09% | 3.14% | 393 |
+| 0.75 | 5.426% | 6.082% | 6.97% | 8.25% | 3.23% | 392 |
+| 1 | 5.412% | 6.080% | 6.60% | 8.46% | 3.52% | 392 |
+| Chosen on other groups | 5.384% | 6.035% | 7.09% | 7.98% | 3.23% |  |
+
+The chosen reading is 0.014 points worse than the published transducer (95%
+interval −0.053 to +0.082). The rule needed at least 0.1 points better, so the
+teacher's labels are rejected for the general clips of later recipes. The run
+moved toward meeting speech, a quarter of its clips, and paid for it elsewhere.
+It had no developer speech, yet from half of the way on the four-gram reading
+recovers five or six more developer values than the published model. One seed
+was trained.

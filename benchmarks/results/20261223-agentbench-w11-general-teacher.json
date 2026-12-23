@@ -1,0 +1,474 @@
+{
+ "data": {
+  "clips": 42168,
+  "distance_from_reference_percent": {
+   "ami-ihm": 7.74,
+   "ami-sdm": 18.51,
+   "edacc": 11.2,
+   "fleurs": 4.91,
+   "ls-clean": 1.31,
+   "ls-other": 1.64,
+   "nchlt": 6.06,
+   "peoples": 9.24,
+   "slr70": 6.92,
+   "slr83": 3.75,
+   "speechocean762": 11.37,
+   "vctk": 0.67,
+   "voxpopuli": 5.54
+  },
+  "hours": 93.07,
+  "left_out": {
+   "empty": 49,
+   "error": 2,
+   "far from its reference": 4425,
+   "fast": 69,
+   "loop": 3,
+   "unspelled": 7
+  },
+  "left_out_by_corpus": {
+   "ami-ihm": 536,
+   "ami-sdm": 1805,
+   "edacc": 1498,
+   "fleurs": 42,
+   "ls-clean": 5,
+   "ls-other": 9,
+   "nchlt": 185,
+   "peoples": 15,
+   "slr70": 62,
+   "slr83": 90,
+   "speechocean762": 281,
+   "vctk": 9,
+   "voxpopuli": 18
+  }
+ },
+ "method": "W11 teacher labels of general speech for the transducer. With the corrected VoxPopuli text and the AMI recordings\nthat the corrected set keeps (`strict` macro of `corrected/score.py`), the published transducer and shipping Granite\nread the nine natural December corpora at 5.37%. Of the ten recognizers of the December screen one is below 5%:\nCohere Transcribe 2 (2.1B, Apache-2.0) at 4.67%, or 4.68% with the English hint. It is too large for the app. It leads the transducer most on\nCommon Voice (5.91% against 7.93%), AMI (6.76% against 8.17%) and Earnings22 (8.57% against 9.72%). Earlier teacher\nstudies used three weaker recognizers and Granite as the student. Does training on this teacher's transcripts bring\nthe transducer below 5%?\n\nData: speech that the exclusion index holds as training material, at most 30 s a clip, in this order of selection:\nall of the general pool and its expansion (LibriSpeech, AMI, VoxPopuli, People's Speech, FLEURS train portions)\nexcept VoxPopuli clips from a sitting that also has a recording in the December screen or in the corrected sets; and\nall EdAcc and speechocean762 clips, 4,000 of SLR83, 1,000 of SLR70, 1,500 of NCHLT and 2,500 of VCTK, at most two\nreadings of one prompt over these six. Subsets follow the SHA-256 order of `general-teacher:<id>`. The FOSDEM talks\nstay out until their licence is settled. Labels: the teacher's verbatim transcript, greedy, with the English hint and\nno other. It is first brought to the transducer's writing: double quotes and brackets go; a semicolon, a long dash or\ndots in a row become a comma; a curly apostrophe becomes a straight one, an ampersand `and`, and dotted letters\n(`G. S. M.`) one word; and a comma or dots at the end, which the teacher writes where a clip is cut, become a full\nstop. A clip joins if the teacher returned text without an error; if it has at most six words a second or exactly its\nreference's words; no run of four words three times in a row; only pieces that the transducer writes; and at most a\nquarter of its words different from the clip's human or provider reference, or half for VoxPopuli and People's Speech,\nwhose references are edited or made by a machine.\n\nTraining: published weights, trained tensors, loss, batches, optimizer, schedule and limits of the frozen specialist\nrecipe, but one epoch, one run, seed 20261221, on CUDA or Metal, whichever is free. No developer speech.\n\nSystems: published + s * (run - published) for s = 0.25, 0.5, 0.75 and 1. Reading: frames on CUDA, the CPU search at\nthe acoustic setting and at the fusion plan's locked primary setting. Control: the published transducer at the same\ntwo settings, read in the fusion study.\n\nDecision on the 1,880 general recordings, as in the general-label study: each of three cluster groups is read with\nthe point and setting that have the lowest macro U-WER on the other two over the eight corpora without VoxPopuli, on\nthe December references. The corrected texts choose nothing; they measure that held reading, by the `strict` macro.\n(1) If it is below 5.00%, repeat with two more seeds before any claim. (2) Otherwise, if it is at least 0.1 points\nbelow the published transducer's acoustic search and the cluster interval of that difference excludes zero, teacher\nlabels replace the transducer's own on the general clips of later recipes. (3) Otherwise they are rejected. The macro\non the December references, new multiword deletions against Granite, results by corpus, developer readings, strings\nand commands are reported and select nothing. No sealed row, no change to the shipping model.\n\n  select             write general-teacher/clips.jsonl (Mac), before any label exists\n  rows               filter the labels and write general-teacher/rows-teacher.jsonl (Mac)\n  freeze | verify    write or check general-teacher/plan.json (Mac)\n",
+ "plan_sha256": "3c3c4cc17c26b7a05504fa79f78f8710ede2417efb78ad3336f96f21ccafa850",
+ "report_sha256": "7f421b5f84f7ed4984872f764d9e5805eee54d1623cb04d9b03d1d27f712133e",
+ "results": {
+  "against": {
+   "published acoustic": {
+    "mixed": {
+     "ci95": [
+      -0.05578783470679016,
+      0.09332138894947824
+     ],
+     "delta": 0.016556594006782888
+    },
+    "old": {
+     "ci95": [
+      -0.05575910915305904,
+      0.09331001659283956
+     ],
+     "delta": 0.016556594006782
+    },
+    "strict": {
+     "ci95": [
+      -0.05320941160211732,
+      0.08174357055957789
+     ],
+     "delta": 0.0141111860709211
+    }
+   },
+   "shipping Granite": {
+    "mixed": {
+     "ci95": [
+      0.06761300562131893,
+      0.6020189884841358
+     ],
+     "delta": 0.32620917277611916
+    },
+    "old": {
+     "ci95": [
+      0.23022344471310122,
+      0.7494740936628478
+     ],
+     "delta": 0.4809113710444519
+    },
+    "strict": {
+     "ci95": [
+      -0.2616546998634333,
+      0.31029074833634734
+     ],
+     "delta": 0.015415594201652283
+    }
+   }
+  },
+  "arm": "teacher",
+  "chosen": [
+   "teacher-0.25 acoustic",
+   "teacher-0.5 acoustic",
+   "teacher-0.5 acoustic"
+  ],
+  "developer": {
+   "teacher-0.25 acoustic": {
+    "commands": 1887,
+    "complete": 48,
+    "errors": 805,
+    "recovered": 379,
+    "strings": 103
+   },
+   "teacher-0.25 primary": {
+    "commands": 1717,
+    "complete": 52,
+    "errors": 421,
+    "recovered": 388,
+    "strings": 102
+   },
+   "teacher-0.5 acoustic": {
+    "commands": 1912,
+    "complete": 49,
+    "errors": 809,
+    "recovered": 379,
+    "strings": 105
+   },
+   "teacher-0.5 primary": {
+    "commands": 1738,
+    "complete": 55,
+    "errors": 407,
+    "recovered": 393,
+    "strings": 105
+   },
+   "teacher-0.75 acoustic": {
+    "commands": 1926,
+    "complete": 49,
+    "errors": 777,
+    "recovered": 380,
+    "strings": 107
+   },
+   "teacher-0.75 primary": {
+    "commands": 1743,
+    "complete": 55,
+    "errors": 407,
+    "recovered": 392,
+    "strings": 104
+   },
+   "teacher-1.0 acoustic": {
+    "commands": 1926,
+    "complete": 49,
+    "errors": 722,
+    "recovered": 380,
+    "strings": 109
+   },
+   "teacher-1.0 primary": {
+    "commands": 1746,
+    "complete": 53,
+    "errors": 403,
+    "recovered": 392,
+    "strings": 104
+   }
+  },
+  "general": {
+   "published acoustic": {
+    "corrected": {
+     "ami": 7.522,
+     "voxpopuli": 2.197
+    },
+    "errors": 1829,
+    "macros": {
+     "mixed": 5.806037482851099,
+     "old": 6.018129206283493,
+     "strict": 5.3696249402491265
+    },
+    "new_spans": 23,
+    "sources": {
+     "ami": 8.167,
+     "common-voice": 7.93,
+     "earnings22": 9.723,
+     "fleurs": 3.935,
+     "gigaspeech": 9.776,
+     "jargon-tts": 7.115,
+     "ls-clean": 1.181,
+     "ls-other": 2.986,
+     "spgispeech": 3.078,
+     "voxpopuli": 7.388
+    }
+   },
+   "published primary": {
+    "corrected": {
+     "ami": 8.446,
+     "voxpopuli": 2.622
+    },
+    "errors": 1870,
+    "macros": {
+     "mixed": 6.000754571769935,
+     "old": 6.197875114724749,
+     "strict": 5.551340740189121
+    },
+    "new_spans": 21,
+    "sources": {
+     "ami": 9.342,
+     "common-voice": 7.77,
+     "earnings22": 9.664,
+     "fleurs": 3.912,
+     "gigaspeech": 9.753,
+     "jargon-tts": 5.577,
+     "ls-clean": 1.503,
+     "ls-other": 3.11,
+     "spgispeech": 3.181,
+     "voxpopuli": 7.545
+    }
+   },
+   "shipping Granite": {
+    "corrected": {
+     "ami": 6.289,
+     "voxpopuli": 4.89
+    },
+    "errors": 1718,
+    "macros": {
+     "mixed": 5.496384904081763,
+     "old": 5.553774429245823,
+     "strict": 5.368320532118395
+    },
+    "new_spans": 0,
+    "sources": {
+     "ami": 6.874,
+     "common-voice": 6.972,
+     "earnings22": 8.869,
+     "fleurs": 4.421,
+     "gigaspeech": 10.365,
+     "jargon-tts": 8.654,
+     "ls-clean": 0.912,
+     "ls-other": 2.582,
+     "spgispeech": 3.016,
+     "voxpopuli": 5.974
+    }
+   },
+   "teacher-0.25 acoustic": {
+    "corrected": {
+     "ami": 7.337,
+     "voxpopuli": 2.197
+    },
+    "errors": 1833,
+    "macros": {
+     "mixed": 5.811714343645333,
+     "old": 6.023806067077725,
+     "strict": 5.37932623635125
+    },
+    "new_spans": 24,
+    "sources": {
+     "ami": 7.991,
+     "common-voice": 7.93,
+     "earnings22": 9.694,
+     "fleurs": 4.067,
+     "gigaspeech": 9.8,
+     "jargon-tts": 7.5,
+     "ls-clean": 1.181,
+     "ls-other": 3.235,
+     "spgispeech": 2.975,
+     "voxpopuli": 7.343
+    }
+   },
+   "teacher-0.25 primary": {
+    "corrected": {
+     "ami": 8.323,
+     "voxpopuli": 2.693
+    },
+    "errors": 1871,
+    "macros": {
+     "mixed": 6.00288246852336,
+     "old": 6.195012617985645,
+     "strict": 5.562237174522854
+    },
+    "new_spans": 19,
+    "sources": {
+     "ami": 9.166,
+     "common-voice": 7.823,
+     "earnings22": 9.9,
+     "fleurs": 3.912,
+     "gigaspeech": 9.753,
+     "jargon-tts": 5.577,
+     "ls-clean": 1.395,
+     "ls-other": 3.079,
+     "spgispeech": 3.181,
+     "voxpopuli": 7.545
+    }
+   },
+   "teacher-0.5 acoustic": {
+    "corrected": {
+     "ami": 7.028,
+     "voxpopuli": 2.268
+    },
+    "errors": 1835,
+    "macros": {
+     "mixed": 5.811522709121678,
+     "old": 6.02361443255407,
+     "strict": 5.374837969268559
+    },
+    "new_spans": 22,
+    "sources": {
+     "ami": 7.814,
+     "common-voice": 8.089,
+     "earnings22": 9.753,
+     "fleurs": 4.134,
+     "gigaspeech": 9.776,
+     "jargon-tts": 7.885,
+     "ls-clean": 1.127,
+     "ls-other": 3.142,
+     "spgispeech": 3.057,
+     "voxpopuli": 7.321
+    }
+   },
+   "teacher-0.5 primary": {
+    "corrected": {
+     "ami": 8.755,
+     "voxpopuli": 2.764
+    },
+    "errors": 1891,
+    "macros": {
+     "mixed": 6.07650584372931,
+     "old": 6.2686359931915945,
+     "strict": 5.636008300972662
+    },
+    "new_spans": 16,
+    "sources": {
+     "ami": 9.577,
+     "common-voice": 7.664,
+     "earnings22": 9.959,
+     "fleurs": 3.912,
+     "gigaspeech": 9.8,
+     "jargon-tts": 5.769,
+     "ls-clean": 1.476,
+     "ls-other": 3.173,
+     "spgispeech": 3.222,
+     "voxpopuli": 7.635
+    }
+   },
+   "teacher-0.75 acoustic": {
+    "corrected": {
+     "ami": 6.967,
+     "voxpopuli": 2.339
+    },
+    "errors": 1854,
+    "macros": {
+     "mixed": 5.867358498327521,
+     "old": 6.0819454185061765,
+     "strict": 5.425750424479635
+    },
+    "new_spans": 21,
+    "sources": {
+     "ami": 7.756,
+     "common-voice": 8.249,
+     "earnings22": 9.723,
+     "fleurs": 4.134,
+     "gigaspeech": 9.847,
+     "jargon-tts": 8.077,
+     "ls-clean": 1.261,
+     "ls-other": 3.235,
+     "spgispeech": 3.078,
+     "voxpopuli": 7.456
+    }
+   },
+   "teacher-0.75 primary": {
+    "corrected": {
+     "ami": 8.631,
+     "voxpopuli": 2.622
+    },
+    "errors": 1889,
+    "macros": {
+     "mixed": 6.068549169496365,
+     "old": 6.263174515704915,
+     "strict": 5.615110902607661
+    },
+    "new_spans": 13,
+    "sources": {
+     "ami": 9.518,
+     "common-voice": 7.61,
+     "earnings22": 10.047,
+     "fleurs": 3.824,
+     "gigaspeech": 9.847,
+     "jargon-tts": 6.346,
+     "ls-clean": 1.476,
+     "ls-other": 3.297,
+     "spgispeech": 3.181,
+     "voxpopuli": 7.568
+    }
+   },
+   "teacher-1.0 acoustic": {
+    "corrected": {
+     "ami": 6.597,
+     "voxpopuli": 2.197
+    },
+    "errors": 1856,
+    "macros": {
+     "mixed": 5.865801427955861,
+     "old": 6.080388348134517,
+     "strict": 5.411502559635043
+    },
+    "new_spans": 21,
+    "sources": {
+     "ami": 7.403,
+     "common-voice": 8.462,
+     "earnings22": 9.546,
+     "fleurs": 4.178,
+     "gigaspeech": 9.918,
+     "jargon-tts": 8.269,
+     "ls-clean": 1.234,
+     "ls-other": 3.515,
+     "spgispeech": 3.057,
+     "voxpopuli": 7.411
+    }
+   },
+   "teacher-1.0 primary": {
+    "corrected": {
+     "ami": 8.261,
+     "voxpopuli": 2.622
+    },
+    "errors": 1887,
+    "macros": {
+     "mixed": 6.049453004236301,
+     "old": 6.244078350444848,
+     "strict": 5.594082820978323
+    },
+    "new_spans": 13,
+    "sources": {
+     "ami": 9.166,
+     "common-voice": 7.823,
+     "earnings22": 9.841,
+     "fleurs": 3.912,
+     "gigaspeech": 9.8,
+     "jargon-tts": 6.346,
+     "ls-clean": 1.422,
+     "ls-other": 3.421,
+     "spgispeech": 3.243,
+     "voxpopuli": 7.568
+    }
+   }
+  },
+  "held": {
+   "corrected": {
+    "ami": 7.09,
+    "voxpopuli": 2.268
+   },
+   "errors": 1839,
+   "macros": {
+    "mixed": 5.822594076857882,
+    "old": 6.034685800290275,
+    "strict": 5.383736126320048
+   },
+   "new_spans": 23,
+   "sources": {
+    "ami": 7.873,
+    "common-voice": 7.983,
+    "earnings22": 9.753,
+    "fleurs": 4.111,
+    "gigaspeech": 9.776,
+    "jargon-tts": 7.692,
+    "ls-clean": 1.181,
+    "ls-other": 3.235,
+    "spgispeech": 3.057,
+    "voxpopuli": 7.343
+   }
+  },
+  "lock": "b53e169fab99c400580fe16462015f3b4523468af98a2f9e29ee2440f6200c90",
+  "outcome": "reject"
+ },
+ "training": {
+  "device": "cuda",
+  "nats_per_piece": [
+   0.08638111766552783
+  ],
+  "seed": 20261221,
+  "steps": 5341,
+  "weights_sha256": "5b7931a5345d9effd8bf4c9ae5719a598a9aa467c187faa6b7b35aa2bf455f86"
+ }
+}
