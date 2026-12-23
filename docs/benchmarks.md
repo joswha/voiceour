@@ -8520,3 +8520,33 @@ weights of captions and show notes were not fitted. One agent judged 50 random
 changes from text evidence, not from sound: 39 right, 4 wrong, 7 unclear. Three
 resident recognizers cannot ship. Whether a model learns from the labels is not
 measured here.
+
+## AgentBench W11: real speech with commands, addresses and codes — 2026-12-23
+
+**Four public collections give 113,180 clips, 372 hours, of real voices that
+say commands, addresses, codes and numbers.** The technical part of every
+earlier specialist was synthetic. The
+[record](../benchmarks/results/20261223-agentbench-w11-real-speech-sources.json)
+has the counts, refusals and checks of each source.
+
+| Collection | Licence as published | Clips | Hours | Speakers or groups |
+|---|---|---:|---:|---|
+| [YODAS 3.1](https://huggingface.co/datasets/espnet/yodas3.1/tree/0f84863482334602de47c4bfe2ff8f0b1dd25a46), tutorials and other talks | CC BY 4.0 on the card, CC BY 3.0 in the announcement | 34,746 | 116.9 | 3,713 voice groups |
+| [Hacker Public Radio](https://hackerpublicradio.org/), technical episodes | CC BY-SA 4.0 | 38,841 | 122.4 | 123 hosts |
+| [People's Speech](https://huggingface.co/datasets/MLCommons/peoples_speech/tree/f10597c5d3d3a63f8b6827701297c3afdf178272), `clean` and `dirty` | CC BY, no version named per clip | 27,058 | 108.5 | 13,429 archive items |
+| [EVI](https://github.com/PolyAI-LDN/evi-paper), telephone turns | CC BY 4.0 | 12,535 | 23.8 | 1,080 caller groups |
+
+Published captions chose the clips, and show notes chose the radio episodes.
+Most captions are themselves the output of recognizers, so the labels come from
+the [joint decision of three recognizers](#agentbench-w11-a-joint-decision-of-three-recognizers-as-teacher--2026-12-23).
+About one clip in eight, with whole groups of speakers, is held out for checks.
+The [confirmation inventory](#w11-general-confirmation-inventory)
+excludes all clips from every later evaluation.
+
+No person listened to the clips. YODAS names no channel, so only the dataset can
+be credited, and the licence of a single video cannot be checked. Hacker Public
+Radio asks for the same licence for adapted works. Whether weights trained on
+these two sources may be released is open, so every selection keeps them
+separable. A People's Speech group is one archive item, so a voice can occur on
+both sides of its split. The cuts of four radio episodes are not proven, and
+training leaves these episodes out from the second round on.
