@@ -8689,3 +8689,83 @@ Every copy reads about as well as the original, and a vote moves the cost by at
 most 2.6. Together three copies recover at most four more values, while the
 transducer and the Granite specialist together recover 410. New evidence has to
 come from other training or from language.
+
+## AgentBench W11: a small neural language model beside the four-gram — 2026-12-23
+
+**A 135M language model that reads the open wordings of the transducer's search
+removes a tenth of the word edits, but returns almost no values.** The search
+leaves a few wordings per place. The
+[exploration](../benchmarks/results/20261223-agentbench-w11-neural-language.json)
+wrote each one in its rendered form, scored it with
+[SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) and added that
+to the scores of the sound and the four-gram. Weights were chosen on other groups
+of speakers than they are read on.
+
+| Reading, search of width 8 | Edits | Values of 440 | Complete | Cost | December general | Corrected (`strict`) |
+|---|---:|---:|---:|---:|---:|---:|
+| Broad mean, fixed four-gram setting | 312 | 399 | 54 | 435 | 6.06% | 5.39% |
+| Weights chosen anew, no neural model | 318 | 398 | 54 | 444 | 6.04% | 5.43% |
+| With SmolLM2-135M, one setting for both sets | 280 | 400 | 56 | 400 | 5.94% | 5.43% |
+| With SmolLM2-135M, a setting for each set | 283 | 400 | 56 | 403 | 5.89% | 5.33% |
+| With the model trained on our text, a setting for each | 320 | 401 | 55 | 437 | 5.90% | 5.30% |
+
+One setting costs 35 less than the fixed four-gram (95% interval −67 to −7).
+Training the model on 8.2 million tokens of our own text moved the gain: the
+developer edits came back, while values and general speech improved. On the first
+run of the second round, with weights frozen on the broad mean, the trained model
+gave 306 edits, 402 values and 5.33%.
+
+Larger models up to 0.6B gained about as much, the spoken form gained less, and a
+wider search added nothing. For 21 of the 41 values that this search loses the
+right words are among its wordings, at most 6.5 nats behind. The model returns 3
+of them and loses 2 others. In 4 bits it takes 76 MB, and all files stay below
+1 GB, but plain rounding loses a third to a half of the gain. No native time was
+measured.
+
+## AgentBench W11: asking several transducers at once — 2026-12-23
+
+**Several of our transducers together read no better than the average of their
+weights.** The [exploration](../benchmarks/results/20261223-agentbench-w11-transducer-ensembles.json)
+tried two ways: one search that averages their answers at every frame, and
+exact scores of whole wordings by each member.
+
+| Developer cost, mean of five settings | One system or weight average | Frame by frame, mean of logarithms | Mean of probabilities |
+|---|---:|---:|---:|
+| Three broad runs, 0.75 of the way | 448.8 | 465.4 | 504.0 |
+| Three broad runs, the whole way | 470.2 | 517.2 | 552.8 |
+| Published model and the whole way, 0.3 and 0.7 | 448.8 | 448.8 | 503.4 |
+
+The members write the same labels at different times. Two seeds share nearly all
+labels of 40 recordings, but one in five falls on another frame, so a mix repeats
+or drops words. Whole wordings avoid this, yet the other runs repeat the same
+errors, and the published model damages more than it repairs. A second upper half
+in the file is not worth its size.
+
+## AgentBench W11: what the transducer learns from its teacher — 2026-12-23
+
+**On voices that no training used, the second round writes the teacher's words in
+one of five places that the teacher corrects.** The 91 developer recordings are
+too few to compare training recipes. This
+[measure](../benchmarks/results/20261223-agentbench-w11-held-real-speech.json)
+uses 8,325 held-out clips of real speech, 29 hours of 1,502 voice groups, with
+the [teacher's](#agentbench-w11-a-joint-decision-of-three-recognizers-as-teacher--2026-12-23)
+labels. The teacher corrects the earlier specialist in 4,147 places and keeps
+its words against Granite in 11,395.
+
+| One run | Corrected places learned | Kept places kept | Word edits per 1,000, no language model | In web addresses |
+|---|---:|---:|---:|---:|
+| Recipe without real speech | 3.8% | 98.2% | 30.3 | 130.6 |
+| First round, 81 hours of real speech | 17.9% | 92.5% | 27.2 | 104.5 |
+| Second round, 213 hours | 19.3% | 92.1% | 26.4 | 93.1 |
+| Second round, the whole way | 23.8% | 89.9% | 25.7 | 75.8 |
+
+The second round learns 1.4 points more than the first (95% interval 0.6 to
+2.2). More speech of the same kind helps, but slowly. The first row cannot be
+compared fairly, because the labels start from the mean of that recipe's runs.
+The labels are a recognizer's decision, some are wrong, and Cohere had not read
+these clips.
+
+The teacher recovers eight developer values that the broad mean loses, and it
+loses none. All eight stand among the wordings of the transducer's own search,
+at most 4.7 nats behind. So the transducer hears them and judges wrongly. The
+next step is a small model that listens to the encoder and judges those wordings.

@@ -1,0 +1,1712 @@
+{
+ "method": "Exploration. (1) One beam search asks several transducers at every frame and averages their answers, as logarithms or as probabilities, on the developer and December general recordings at the five fixed settings. (2) The exact probability of whole wordings under other members, over all alignments, judges the alternatives of the broad mean's own beam; weights chosen on other groups than they are read on.",
+ "frame_by_frame": {
+  "broad/broad-mean-0.75": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 312,
+     "values": 399,
+     "complete": 54,
+     "cost": 435,
+     "december": 6.0558,
+     "strict": 5.3926
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 315,
+     "values": 400,
+     "complete": 56,
+     "cost": 435,
+     "december": 6.1499,
+     "strict": 5.4716
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 316,
+     "values": 400,
+     "complete": 55,
+     "cost": 436,
+     "december": 6.1532,
+     "strict": 5.5098
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 325,
+     "values": 400,
+     "complete": 56,
+     "cost": 445,
+     "december": 6.1971,
+     "strict": 5.6134
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 343,
+     "values": 390,
+     "complete": 52,
+     "cost": 493,
+     "december": 6.0989,
+     "strict": 5.4658
+    }
+   ],
+   "mean": {
+    "edits": 322.2,
+    "values": 397.8,
+    "complete": 54.6,
+    "cost": 448.8,
+    "december": 6.131,
+    "strict": 5.4906
+   },
+   "change": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "values_gained_lost": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "broad/broad-mean-1.0": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 318,
+     "values": 395,
+     "complete": 54,
+     "cost": 453,
+     "december": 6.2548,
+     "strict": 5.5759
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 326,
+     "values": 393,
+     "complete": 52,
+     "cost": 467,
+     "december": 6.305,
+     "strict": 5.6207
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 396,
+     "complete": 54,
+     "cost": 456,
+     "december": 6.3535,
+     "strict": 5.7016
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 336,
+     "values": 391,
+     "complete": 52,
+     "cost": 483,
+     "december": 6.4216,
+     "strict": 5.7866
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 327,
+     "values": 385,
+     "complete": 50,
+     "cost": 492,
+     "december": 6.3005,
+     "strict": 5.6628
+    }
+   ],
+   "mean": {
+    "edits": 326.2,
+    "values": 392.0,
+    "complete": 52.4,
+    "cost": 470.2,
+    "december": 6.3271,
+    "strict": 5.6695
+   },
+   "change": 21.4,
+   "ci95": [
+    1.8,
+    42.2
+   ],
+   "values_gained_lost": [
+    [
+     2,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     5,
+     10
+    ]
+   ]
+  },
+  "ensemble/base.linear": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 456,
+     "values": 382,
+     "complete": 51,
+     "cost": 630,
+     "december": 6.0951,
+     "strict": 5.4551
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 435,
+     "values": 388,
+     "complete": 53,
+     "cost": 591,
+     "december": 6.1318,
+     "strict": 5.4703
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 437,
+     "values": 387,
+     "complete": 51,
+     "cost": 596,
+     "december": 6.1979,
+     "strict": 5.5513
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 444,
+     "values": 389,
+     "complete": 52,
+     "cost": 597,
+     "december": 6.2819,
+     "strict": 5.6277
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 808,
+     "values": 375,
+     "complete": 44,
+     "cost": 1003,
+     "december": 6.0181,
+     "strict": 5.3696
+    }
+   ],
+   "mean": {
+    "edits": 516.0,
+    "values": 384.2,
+    "complete": 50.2,
+    "cost": 683.4,
+    "december": 6.1449,
+    "strict": 5.4948
+   },
+   "change": 234.6,
+   "ci95": [
+    167.8,
+    305.205
+   ],
+   "values_gained_lost": [
+    [
+     8,
+     25
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     20
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     4,
+     19
+    ]
+   ]
+  },
+  "ensemble/three-1.0.linear": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 407,
+     "values": 386,
+     "complete": 49,
+     "cost": 569,
+     "december": 6.7423,
+     "strict": 6.094
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 332,
+     "values": 390,
+     "complete": 51,
+     "cost": 482,
+     "december": 6.3657,
+     "strict": 5.688
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 364,
+     "values": 371,
+     "complete": 42,
+     "cost": 571,
+     "december": 6.3471,
+     "strict": 5.7008
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 363,
+     "values": 363,
+     "complete": 38,
+     "cost": 594,
+     "december": 6.4517,
+     "strict": 5.8183
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 356,
+     "values": 376,
+     "complete": 46,
+     "cost": 548,
+     "december": 6.3262,
+     "strict": 5.6839
+    }
+   ],
+   "mean": {
+    "edits": 364.4,
+    "values": 377.2,
+    "complete": 45.2,
+    "cost": 552.8,
+    "december": 6.4466,
+    "strict": 5.797
+   },
+   "change": 104.0,
+   "ci95": [
+    70.4,
+    140.4
+   ],
+   "values_gained_lost": [
+    [
+     2,
+     15
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     5,
+     19
+    ]
+   ]
+  },
+  "ensemble/three-1.0.logs": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 330,
+     "values": 387,
+     "complete": 46,
+     "cost": 489,
+     "december": 6.2772,
+     "strict": 5.6155
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 335,
+     "values": 382,
+     "complete": 43,
+     "cost": 509,
+     "december": 6.3229,
+     "strict": 5.6442
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 341,
+     "values": 382,
+     "complete": 42,
+     "cost": 515,
+     "december": 6.3162,
+     "strict": 5.6793
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 351,
+     "values": 370,
+     "complete": 38,
+     "cost": 561,
+     "december": 6.4252,
+     "strict": 5.7852
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 332,
+     "values": 380,
+     "complete": 46,
+     "cost": 512,
+     "december": 6.2963,
+     "strict": 5.6594
+    }
+   ],
+   "mean": {
+    "edits": 337.8,
+    "values": 380.2,
+    "complete": 43.0,
+    "cost": 517.2,
+    "december": 6.3275,
+    "strict": 5.6767
+   },
+   "change": 68.4,
+   "ci95": [
+    34.4,
+    108.405
+   ],
+   "values_gained_lost": [
+    [
+     2,
+     14
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     31
+    ],
+    [
+     6,
+     16
+    ]
+   ]
+  },
+  "ensemble/three-1.0.plain": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4799,
+     "values": 232,
+     "complete": 29,
+     "cost": 5423,
+     "december": 26.2742,
+     "strict": 25.6601
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4105,
+     "values": 256,
+     "complete": 32,
+     "cost": 4657,
+     "december": 23.8947,
+     "strict": 23.3446
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4084,
+     "values": 255,
+     "complete": 31,
+     "cost": 4639,
+     "december": 22.4799,
+     "strict": 21.7419
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4092,
+     "values": 250,
+     "complete": 32,
+     "cost": 4662,
+     "december": 20.5944,
+     "strict": 19.872
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 5352,
+     "values": 197,
+     "complete": 19,
+     "cost": 6081,
+     "december": 26.6191,
+     "strict": 26.2541
+    }
+   ],
+   "mean": {
+    "edits": 4486.4,
+    "values": 238.0,
+    "complete": 28.6,
+    "cost": 5092.4,
+    "december": 23.9725,
+    "strict": 23.3745
+   },
+   "change": 4643.6,
+   "ci95": [
+    3219.365,
+    6173.21
+   ],
+   "values_gained_lost": [
+    [
+     1,
+     168
+    ],
+    [
+     1,
+     145
+    ],
+    [
+     0,
+     145
+    ],
+    [
+     1,
+     151
+    ],
+    [
+     2,
+     195
+    ]
+   ]
+  },
+  "ensemble/three-0.75.linear": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 407,
+     "values": 391,
+     "complete": 50,
+     "cost": 554,
+     "december": 6.4551,
+     "strict": 5.8009
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 397,
+     "complete": 55,
+     "cost": 453,
+     "december": 6.1779,
+     "strict": 5.5114
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 334,
+     "values": 387,
+     "complete": 50,
+     "cost": 493,
+     "december": 6.1484,
+     "strict": 5.5128
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 338,
+     "values": 385,
+     "complete": 50,
+     "cost": 503,
+     "december": 6.2223,
+     "strict": 5.6325
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 349,
+     "values": 384,
+     "complete": 48,
+     "cost": 517,
+     "december": 6.1147,
+     "strict": 5.4813
+    }
+   ],
+   "mean": {
+    "edits": 350.4,
+    "values": 388.8,
+    "complete": 50.6,
+    "cost": 504.0,
+    "december": 6.2237,
+    "strict": 5.5878
+   },
+   "change": 55.2,
+   "ci95": [
+    30.2,
+    83.2
+   ],
+   "values_gained_lost": [
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     1,
+     7
+    ]
+   ]
+  },
+  "ensemble/three-0.75.logs": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 320,
+     "values": 396,
+     "complete": 52,
+     "cost": 452,
+     "december": 6.0737,
+     "strict": 5.4067
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 320,
+     "values": 397,
+     "complete": 53,
+     "cost": 449,
+     "december": 6.1221,
+     "strict": 5.4644
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 324,
+     "values": 395,
+     "complete": 52,
+     "cost": 459,
+     "december": 6.1213,
+     "strict": 5.4904
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 332,
+     "values": 392,
+     "complete": 52,
+     "cost": 476,
+     "december": 6.1814,
+     "strict": 5.5979
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 344,
+     "values": 391,
+     "complete": 53,
+     "cost": 491,
+     "december": 6.0781,
+     "strict": 5.4557
+    }
+   ],
+   "mean": {
+    "edits": 328.0,
+    "values": 394.2,
+    "complete": 52.4,
+    "cost": 465.4,
+    "december": 6.1153,
+    "strict": 5.483
+   },
+   "change": 16.6,
+   "ci95": [
+    5.8,
+    30.2
+   ],
+   "values_gained_lost": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "ensemble/three-0.75.plain": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4491,
+     "values": 246,
+     "complete": 31,
+     "cost": 5073,
+     "december": 20.4202,
+     "strict": 20.1359
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4334,
+     "values": 246,
+     "complete": 32,
+     "cost": 4916,
+     "december": 19.249,
+     "strict": 19.2018
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4277,
+     "values": 253,
+     "complete": 34,
+     "cost": 4838,
+     "december": 18.3196,
+     "strict": 17.844
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 4059,
+     "values": 255,
+     "complete": 33,
+     "cost": 4614,
+     "december": 17.1338,
+     "strict": 16.8586
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 4495,
+     "values": 240,
+     "complete": 28,
+     "cost": 5095,
+     "december": 20.5332,
+     "strict": 20.4447
+    }
+   ],
+   "mean": {
+    "edits": 4331.2,
+    "values": 248.0,
+    "complete": 31.6,
+    "cost": 4907.2,
+    "december": 19.1312,
+    "strict": 18.897
+   },
+   "change": 4458.4,
+   "ci95": [
+    2738.8,
+    6320.295
+   ],
+   "values_gained_lost": [
+    [
+     0,
+     153
+    ],
+    [
+     0,
+     154
+    ],
+    [
+     0,
+     147
+    ],
+    [
+     0,
+     145
+    ],
+    [
+     2,
+     152
+    ]
+   ]
+  },
+  "ensemble/half.linear": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 535,
+     "values": 394,
+     "complete": 53,
+     "cost": 673,
+     "december": 6.7645,
+     "strict": 6.1588
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 363,
+     "values": 400,
+     "complete": 56,
+     "cost": 483,
+     "december": 6.2032,
+     "strict": 5.5513
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 342,
+     "values": 395,
+     "complete": 55,
+     "cost": 477,
+     "december": 6.1993,
+     "strict": 5.5994
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 343,
+     "values": 397,
+     "complete": 55,
+     "cost": 472,
+     "december": 6.2667,
+     "strict": 5.6557
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 543,
+     "values": 376,
+     "complete": 45,
+     "cost": 735,
+     "december": 6.2539,
+     "strict": 5.6189
+    }
+   ],
+   "mean": {
+    "edits": 425.2,
+    "values": 392.4,
+    "complete": 52.8,
+    "cost": 568.0,
+    "december": 6.3375,
+    "strict": 5.7168
+   },
+   "change": 119.2,
+   "ci95": [
+    77.195,
+    165.405
+   ],
+   "values_gained_lost": [
+    [
+     6,
+     11
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     17
+    ]
+   ]
+  },
+  "ensemble/half.logs": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 321,
+     "values": 400,
+     "complete": 55,
+     "cost": 441,
+     "december": 6.1864,
+     "strict": 5.5378
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 312,
+     "values": 401,
+     "complete": 57,
+     "cost": 429,
+     "december": 6.1216,
+     "strict": 5.444
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 322,
+     "values": 400,
+     "complete": 58,
+     "cost": 442,
+     "december": 6.1114,
+     "strict": 5.4829
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 328,
+     "values": 400,
+     "complete": 57,
+     "cost": 448,
+     "december": 6.2234,
+     "strict": 5.6156
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 370,
+     "values": 388,
+     "complete": 52,
+     "cost": 526,
+     "december": 6.1241,
+     "strict": 5.4917
+    }
+   ],
+   "mean": {
+    "edits": 330.6,
+    "values": 397.8,
+    "complete": 55.8,
+    "cost": 457.2,
+    "december": 6.1534,
+    "strict": 5.5144
+   },
+   "change": 8.4,
+   "ci95": [
+    -11.6,
+    29.2
+   ],
+   "values_gained_lost": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  "ensemble/half.plain": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 7316,
+     "values": 151,
+     "complete": 19,
+     "cost": 8183,
+     "december": 29.7107,
+     "strict": 29.4446
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 7092,
+     "values": 154,
+     "complete": 21,
+     "cost": 7950,
+     "december": 28.0537,
+     "strict": 28.1168
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 6612,
+     "values": 168,
+     "complete": 24,
+     "cost": 7428,
+     "december": 26.9353,
+     "strict": 27.0749
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 6054,
+     "values": 191,
+     "complete": 28,
+     "cost": 6801,
+     "december": 24.9787,
+     "strict": 25.0599
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 7514,
+     "values": 132,
+     "complete": 15,
+     "cost": 8438,
+     "december": 30.2004,
+     "strict": 29.9703
+    }
+   ],
+   "mean": {
+    "edits": 6917.6,
+    "values": 159.2,
+    "complete": 21.4,
+    "cost": 7760.0,
+    "december": 27.9758,
+    "strict": 27.9333
+   },
+   "change": 7311.2,
+   "ci95": [
+    5257.7,
+    9451.2
+   ],
+   "values_gained_lost": [
+    [
+     2,
+     250
+    ],
+    [
+     2,
+     248
+    ],
+    [
+     4,
+     236
+    ],
+    [
+     3,
+     212
+    ],
+    [
+     0,
+     258
+    ]
+   ]
+  },
+  "ensemble/most.linear": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 415,
+     "values": 392,
+     "complete": 52,
+     "cost": 559,
+     "december": 6.5712,
+     "strict": 5.942
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 326,
+     "values": 396,
+     "complete": 54,
+     "cost": 458,
+     "december": 6.2065,
+     "strict": 5.5535
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 334,
+     "values": 394,
+     "complete": 54,
+     "cost": 472,
+     "december": 6.2367,
+     "strict": 5.5931
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 335,
+     "values": 394,
+     "complete": 52,
+     "cost": 473,
+     "december": 6.2637,
+     "strict": 5.6654
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 393,
+     "values": 386,
+     "complete": 50,
+     "cost": 555,
+     "december": 6.1966,
+     "strict": 5.5628
+    }
+   ],
+   "mean": {
+    "edits": 360.6,
+    "values": 392.4,
+    "complete": 52.4,
+    "cost": 503.4,
+    "december": 6.2949,
+    "strict": 5.6634
+   },
+   "change": 54.6,
+   "ci95": [
+    33.0,
+    77.6
+   ],
+   "values_gained_lost": [
+    [
+     3,
+     10
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     5,
+     9
+    ]
+   ]
+  },
+  "ensemble/most.logs": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 313,
+     "values": 400,
+     "complete": 56,
+     "cost": 433,
+     "december": 6.1698,
+     "strict": 5.4981
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 314,
+     "values": 399,
+     "complete": 55,
+     "cost": 437,
+     "december": 6.1369,
+     "strict": 5.4624
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 317,
+     "values": 399,
+     "complete": 55,
+     "cost": 440,
+     "december": 6.1818,
+     "strict": 5.5409
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 322,
+     "values": 396,
+     "complete": 53,
+     "cost": 454,
+     "december": 6.2631,
+     "strict": 5.6235
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 330,
+     "values": 390,
+     "complete": 52,
+     "cost": 480,
+     "december": 6.1122,
+     "strict": 5.4839
+    }
+   ],
+   "mean": {
+    "edits": 319.2,
+    "values": 396.8,
+    "complete": 54.2,
+    "cost": 448.8,
+    "december": 6.1728,
+    "strict": 5.5218
+   },
+   "change": -0.0,
+   "ci95": [
+    -15.2,
+    15.6
+   ],
+   "values_gained_lost": [
+    [
+     3,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "ensemble/most.plain": {
+   "settings": [
+    {
+     "setting": [
+      0.3,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 3479,
+     "values": 278,
+     "complete": 39,
+     "cost": 3965,
+     "december": 10.4792,
+     "strict": 9.7792
+    },
+    {
+     "setting": [
+      0.2,
+      0.0,
+      0.5,
+      0.15
+     ],
+     "edits": 2725,
+     "values": 309,
+     "complete": 45,
+     "cost": 3118,
+     "december": 9.3875,
+     "strict": 8.5892
+    },
+    {
+     "setting": [
+      0.3,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 3043,
+     "values": 291,
+     "complete": 41,
+     "cost": 3490,
+     "december": 9.3822,
+     "strict": 8.6375
+    },
+    {
+     "setting": [
+      0.2,
+      1.0,
+      0.5,
+      0.15
+     ],
+     "edits": 2044,
+     "values": 334,
+     "complete": 47,
+     "cost": 2362,
+     "december": 8.9085,
+     "strict": 8.279
+    },
+    {
+     "setting": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "edits": 2947,
+     "values": 289,
+     "complete": 36,
+     "cost": 3400,
+     "december": 10.3904,
+     "strict": 9.664
+    }
+   ],
+   "mean": {
+    "edits": 2847.6,
+    "values": 300.2,
+    "complete": 41.6,
+    "cost": 3267.0,
+    "december": 9.7096,
+    "strict": 8.9898
+   },
+   "change": 2818.2,
+   "ci95": [
+    1737.565,
+    4010.0
+   ],
+   "values_gained_lost": [
+    [
+     3,
+     124
+    ],
+    [
+     1,
+     92
+    ],
+    [
+     1,
+     110
+    ],
+    [
+     2,
+     68
+    ],
+    [
+     3,
+     104
+    ]
+   ]
+  }
+ },
+ "emissions": {
+  "runs 1 and 2 at 1.0": "10,761 of 10,927 labels shared, 20.1% of them at another frame",
+  "broad mean at 1.0 and the published model": "36.7% of shared labels at another frame",
+  "from": "greedy readings of 40 developer recordings"
+ },
+ "whole_texts_sha256": "403643854999209f971baecf6616e7b57087fef24fadcc55ac7120b0be130e07",
+ "whole_texts": {
+  "columns": [
+   "edits",
+   "values",
+   "complete",
+   "cost",
+   "december",
+   "strict"
+  ],
+  "the beam score, fixed setting": [
+   313,
+   400,
+   55,
+   433,
+   6.075,
+   5.403
+  ],
+  "the beam score, weights chosen": [
+   316,
+   396,
+   53,
+   448,
+   6.089,
+   5.477
+  ],
+  "exact sum of the broad mean": [
+   314,
+   397,
+   54,
+   443,
+   6.032,
+   5.415
+  ],
+  "with the published model": [
+   323,
+   394,
+   52,
+   461,
+   5.987,
+   5.327
+  ],
+  "with the three runs": [
+   317,
+   397,
+   54,
+   446,
+   6.039,
+   5.421
+  ],
+  "with the recipe blend": [
+   317,
+   397,
+   54,
+   446,
+   6.017,
+   5.388
+  ],
+  "with the first union run": [
+   315,
+   400,
+   56,
+   435,
+   6.046,
+   5.403
+  ]
+ }
+}

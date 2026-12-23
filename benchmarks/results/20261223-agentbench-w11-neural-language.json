@@ -1,0 +1,208 @@
+{
+ "method": "Exploration on the open developer and December general recordings. A small published language model scores every wording that the transducer's beam search leaves open, as rendered text (the deterministic written form), beside the four-gram. Weights are chosen on other speaker groups (developer) and cluster groups (general, December references only) than they are read on. The trained version learned from 8.2 million tokens of our training labels and fresh scripts. No evaluation text is in the training text.",
+ "models": {
+  "SmolLM2-135M": "Apache-2.0, HuggingFaceTB/SmolLM2-135M"
+ },
+ "summary": {
+  "answer": "Yes for word edits; values improve only a little. SmolLM2-135M (Apache-2.0, untrained), reading the rendered text beside the four-gram over the alternatives of the shipping width-8 search, lowers the developer cost from 435 to 400 (-35 [-67, -7]). Edits fall 312 -> 280 and values go 399 -> 400 (one setting for both sets, chosen on the other speaker groups). On general speech it is neutral with that one setting (strict +0.04 [-0.11, +0.19]) and better with its own setting (December -0.17 [-0.28, -0.06], strict -0.065 [-0.19, +0.06]). Fine-tuning it on 8.2M tokens of our text in the recognizer's writing moves the gain from developer edits to values and general speech: on union-1-0.75 at width 8 with frozen weights, values +4 [0, +9], cost -19 [-40, +1], December -0.18 [-0.27, -0.10], strict -0.095 [-0.20, -0.00], and the gate's third speaker group at -1 (held setting 0). Neither model brings the values near 407. Wider beams add nothing. At 4 bits (round to nearest) about a third to a half of the gain is lost.",
+  "headline numbers (developer: edits, values, complete, cost; general: December, strict)": {
+   "stored width-8 reading, broad-mean-0.75": [
+    312,
+    399,
+    54,
+    435,
+    6.056,
+    5.393
+   ],
+   "SmolLM2-135M beside, width 8, one setting (held)": [
+    280,
+    400,
+    56,
+    400,
+    5.936,
+    5.43
+   ],
+   "SmolLM2-135M beside, width 8, own settings (held)": [
+    283,
+    400,
+    56,
+    403,
+    5.886,
+    5.328
+   ],
+   "SmolLM2-135M beside, width 8, exact acoustic scores, one setting (held)": [
+    281,
+    401,
+    57,
+    398,
+    5.919,
+    5.397
+   ],
+   "t135 beside, width 8, one setting (held)": [
+    322,
+    401,
+    55,
+    439,
+    5.972,
+    5.355
+   ],
+   "t135 beside, width 8, own settings (held)": [
+    320,
+    401,
+    55,
+    437,
+    5.897,
+    5.3
+   ],
+   "four-gram alone with the same freedom, width 8, one setting (control)": [
+    318,
+    398,
+    54,
+    444,
+    6.039,
+    5.43
+   ],
+   "union-1-0.75 stored width 8": [
+    313,
+    398,
+    54,
+    439,
+    6.109,
+    5.425
+   ],
+   "union-1-0.75, SmolLM2-135M, frozen width-8 setting": [
+    284,
+    397,
+    55,
+    413,
+    6.001,
+    5.483
+   ],
+   "union-1-0.75, t135, frozen width-8 setting": [
+    306,
+    402,
+    57,
+    420,
+    5.932,
+    5.331
+   ],
+   "t135 beside, width 8, exact acoustic scores, one setting (held)": [
+    321,
+    400,
+    54,
+    441,
+    5.933,
+    5.314
+   ],
+   "t135 beside, width 8, exact acoustic scores, own settings (held)": [
+    324,
+    401,
+    55,
+    441,
+    5.919,
+    5.348
+   ],
+   "union-1-0.75, t135, exact acoustic scores, frozen width-8 setting": [
+    307,
+    402,
+    57,
+    421,
+    5.932,
+    5.304
+   ]
+  },
+  "net values by speaker group against the Granite specialist (gate: >=397 values, <=352 edits, >=54 complete, gains in two groups, no net loss in the third)": {
+   "stored width-8 (fixed four-gram), broad": [
+    6,
+    2,
+    -2
+   ],
+   "SmolLM2-135M, width 8, one setting": [
+    7,
+    2,
+    -2
+   ],
+   "SmolLM2-135M, width 8, exact scores, one setting": [
+    7,
+    3,
+    -2
+   ],
+   "t135, width 8, own setting (passes)": [
+    6,
+    2,
+    0
+   ],
+   "t135, width 8, one setting": [
+    6,
+    3,
+    -1
+   ],
+   "union-1 stored": [
+    7,
+    1,
+    -3
+   ],
+   "union-1, SmolLM2-135M frozen": [
+    6,
+    1,
+    -3
+   ],
+   "union-1, t135 frozen": [
+    8,
+    2,
+    -1
+   ],
+   "union-1, t135 held (passes)": [
+    7,
+    2,
+    0
+   ],
+   "union-1, t135, exact scores, frozen": [
+    8,
+    2,
+    -1
+   ],
+   "union-1, t135, exact scores, held (passes)": [
+    7,
+    2,
+    0
+   ]
+  },
+  "lost values": "Width 8 loses 41 values. For 21 of them the right words stand in one region of the alternatives (29 of 40 at width 48), led by 0 to 6.5 nats. SmolLM2-135M brings back 3 of the 21 and loses 2 correct ones; t135 brings back 2 to 3 and loses 0 to 1. 11 values are not in any alternative (e-mail addresses with the publisher's domain, two invented street names, spelled codes, a long iptables command).",
+  "beam width": "The gain is the same for alternatives from width 8, 12, 16, 24 and 48 (frozen setting: developer cost 401, 399, 400, 400, 400). Of the changes that help at width 48 but are missing at width 8, all but one lie where width 8 already has an alternative within 2 nats, and width 8 makes equivalent changes there. A second, wider pass is not needed.",
+  "published models (set a, width 48, one setting, developer cost against the fixed four-gram 433, strict against 5.403)": {
+   "SmolLM2-135M written": [
+    410,
+    5.496
+   ],
+   "SmolLM2-360M written": [
+    391,
+    5.432
+   ],
+   "Qwen2.5-Coder-0.5B written": [
+    399,
+    5.535
+   ],
+   "Qwen3-0.6B-Base written": [
+    394,
+    5.44
+   ],
+   "Granite-4.0-350M written": [
+    437,
+    5.501
+   ],
+   "note": "Spoken form is weaker for every model; instead of the four-gram costs general speech (strict +0.13 to +0.35 for the larger models). Larger models gain more developer edits, but only a ~135M model fits 87 MB at 4 bits."
+  },
+  "tried and not kept": [
+   "separate weights for structured and plain regions (a rule from the rendered alternatives, no reference): no better than one setting on either set, at width 48 or 8",
+   "the model instead of the four-gram: developer gain similar or smaller, general speech worse",
+   "spoken form of the texts: smaller gains than the rendered form for every model",
+   "both SmolLM2-135M and t135 together: no better than SmolLM2-135M alone (cost 406 vs 400)",
+   "Granite-4.0-350M: no gain (its scores also depend on text far after a change)",
+   "fine-tuning (t135): validation loss 4.53 -> 2.11 (one third) -> 2.03 (end); one third and end read alike; the developer edit gain of the untrained model disappears"
+  ],
+  "cost": "Size: SmolLM2-135M has 134.5M parameters, about 76 MB at 4 bits with a scale and offset per 64 weights. Beside the four-gram the total is 988,073,349 bytes, under 1,000,000,000. 8 bits (143 MB) fits only in place of the four-gram. Tokens per dictation of at most 10 s, width 8: p95 246 (all alternatives, 64-token window), 212 (16-token window), 97 (at most 3 alternatives per region within 4 nats, 16-token window; developer -24 [-50, -1], December -0.13). Compute is 0.27 GFLOP per token, so 26 to 66 GFLOP per dictation at p95. Measured on this M5 Ultra with PyTorch on Metal, shared with another training: 50 to 80 ms median, overhead-bound. Not measured: a native engine with 4-bit weights should need a few ms on the GPU and 15 to 60 ms on the CPU. So the 10 ms budget needs the GPU, the trimmed list of alternatives, and the best text scored while it is spoken.",
+  "exact acoustic scores (NativeTdt)": "With SmolLM2-135M at width 8 and one setting, exact scores in place of the beam's change developer cost 400 -> 398 and strict 5.430 -> 5.397, within noise. With t135 the developer cost does not move (441), but general speech gains: strict 5.314 with one setting. On union-1-0.75 with frozen weights, t135 with exact scores gives December -0.18 [-0.28, -0.09], strict -0.12 [-0.23, -0.03], values +4 [0, +9] and cost -18 [-39, +2] against the stored reading."
+ },
+ "report_sha256": "a927c340b85a331f84255bca5a6b134699bc0b4bb654076678a7b12c0c7388f3"
+}
