@@ -77,6 +77,7 @@ def test_speech_without_a_text_blocks_its_recording_and_no_prompt(tmp_path, monk
     "symbols/recordings.jsonl", "latin-context/evaluation.jsonl", "spoken-tasks/inventory.jsonl",
     "real-speech/evi.jsonl", "real-speech/radio.jsonl", "real-speech/yodas.jsonl", "real-speech/peoples.jsonl",
     "real-speech-2/radio.jsonl", "real-speech-2/yodas.jsonl", "real-speech-2/peoples.jsonl",
+    "real-speech-3/yodas.jsonl", "real-speech-3/peoples.jsonl",
 ])
 def test_contrast_history_omits_later_speech_and_cannot_authorize_a_draw(tmp_path, monkeypatch, later):
     source = tmp_path / "agentbench/w11" / later

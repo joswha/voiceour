@@ -261,6 +261,8 @@
       "agentbench/w11/real-speech-2/radio.jsonl": "0b2b256b261a8950db395a20c3c7b45a580964ab3eeea66d5c1ac7c212e4a382",
       "agentbench/w11/real-speech-2/yodas.jsonl": "5a18c3cd1246691e7117a5f6e308fb51b55c12d1bbb6684d352b840772c93558",
       "agentbench/w11/real-speech-2/peoples.jsonl": "728a327cf064b78b618e787c3599093f882020425ebf518c0dfa7f065a4f2d95",
+      "agentbench/w11/real-speech-3/yodas.jsonl": "1d144069e9ed20cab5ec2fe38aafaa0ebc7bc885033c7984a77731d14b0811c4",
+      "agentbench/w11/real-speech-3/peoples.jsonl": "eeca55c81bbadc2e9260285946883c574a3b548474b482cf0c60e672bf2e2e97",
       "agentbench/w11/conference/synthetic.jsonl": "97afa1e0fa98bd793f74585f7bb4474201064334d7fec8fd64fd3e21ed111d95"
     }
   }

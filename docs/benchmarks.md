@@ -1412,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 234,731 original or synthesized recordings from the
+The W11 index now excludes 250,191 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1430,9 +1430,9 @@ the 7,200 synthesized clips of the
 [matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22),
 967 VoxPopuli and Earnings22 recordings with
 [corrected references](#agentbench-w11-corrected-references-for-general-speech--2026-12-22),
-97,720 recordings of real speech for later training, registered in two parts
-(12,535 telephone turns of EVI, 16,035 clips of People's Speech, 38,841 clips
-of Hacker Public Radio and 30,309 clips of YODAS tutorial videos),
+113,180 recordings of real speech for later training, registered in three
+parts (12,535 telephone turns of EVI, 27,058 clips of People's Speech, 38,841
+clips of Hacker Public Radio and 34,746 clips of YODAS tutorial videos),
 and three sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), and 24,914 of 12,457 scripts
@@ -1446,10 +1446,12 @@ registered clip has the audio of anything held before, or the recording or
 speaker of anything outside this speech, and no caption shares eight words in
 a row with an open evaluation text. 38 clips that did were left out. The
 second part continues 584 recordings and 881 groups (a host, a set of videos
-or an archive item) of the first, always in the same split.
-The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json)
+or an archive item) of the first, and the third 2,555 recordings and 2,708
+groups of the first two, always in the same split.
+The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json)
 leaves 16,361 possible takes before canonical PCM checks, as many as the
-[audit of the first part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json).
+audits of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json)
+and [second part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json).
 Before the first part there were 16,383, in the
 [corrected-set audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json).
 Short telephone captions such as `okay` exclude 22 AMI recordings.
@@ -1475,19 +1477,20 @@ No sample was drawn and no new test audio was decoded.
 this section named only the first 1,156 radio and video clips and all EVI
 turns. That was incomplete, and this paragraph corrects it. The two
 recognizers under study had read those clips and turns, and Cohere Transcribe
-2 the 1,156 clips. Whisper base had also read speech of both parts for quality
-checks. Of the radio it read the first 29.5 s of all 474 episodes, the borders
-of 58, 12 s around 120 cuts and stretches of ten episodes, and it guessed the
-language from 25 s of each. In the first part its texts contributed to the
-exclusion of six whole episodes and moved the cuts of six others. In the
-second part they removed one clip, `hpr3472-000034`. Six doubtful episodes,
-three in each part, were kept after their text was read, and a rule that
-compares voices was added, which removed 17 clips. Of the videos it read 40
-random clips and three or four clips from each of 60 trial videos, which set
-one constant of the word timing. It guessed the language of 684 of 4,974
-videos from up to 30 s each, and 47 were refused as not English. It read no
-People's Speech. No training had used any of this speech, and no recognizer
-under study had read the second part.
+2 the 1,156 clips. Whisper base had also read speech of the first two parts
+for quality checks. Of the radio it read the first 29.5 s of all 474 episodes,
+the borders of 58, 12 s around 120 cuts and stretches of ten episodes, and it
+guessed the language from 25 s of each. In the first part its texts
+contributed to the exclusion of six whole episodes and moved the cuts of six
+others. In the second part they removed one clip, `hpr3472-000034`. Six
+doubtful episodes, three in each of these two parts, were kept after their
+text was read, and a rule that compares voices was added, which removed 17
+clips. Of the videos it read 40 random clips and three or four clips from each
+of 60 trial videos, which set one constant of the word timing. It guessed the
+language of 684 of the 4,974 videos considered for these two parts from up to
+30 s each, and 47 were refused as not English. It read no People's Speech and
+nothing of the third part. No training had used any of this speech, and no
+recognizer under study had read the second or third part.
 
 The [initial unseeded audit](../benchmarks/results/20261220-agentbench-w11-eligibility.json) checked
 27 shards across six unrestricted splits. It left 16,941 possible takes before canonical
