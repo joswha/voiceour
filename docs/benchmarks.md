@@ -1412,7 +1412,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 256,191 original or synthesized recordings from the
+The W11 index now excludes 271,877 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1430,9 +1430,10 @@ the 7,200 synthesized clips of the
 [matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22),
 967 VoxPopuli and Earnings22 recordings with
 [corrected references](#agentbench-w11-corrected-references-for-general-speech--2026-12-22),
-113,180 recordings of real speech for later training, registered in three
-parts (12,535 telephone turns of EVI, 27,058 clips of People's Speech, 38,841
-clips of Hacker Public Radio and 34,746 clips of YODAS tutorial videos),
+128,866 recordings of real speech for later training, registered in four parts
+(12,535 telephone turns of EVI, 27,058 clips of People's Speech, 38,841 clips
+of Hacker Public Radio and 50,432 clips of YODAS tutorial videos, 169.8 hours
+in 9,169 voice groups),
 and four sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), 24,914 of 12,457 scripts
@@ -1449,13 +1450,15 @@ registered clip has the audio of anything held before, or the recording or
 speaker of anything outside this speech, and no caption shares eight words in
 a row with an open evaluation text. 38 clips that did were left out. The
 second part continues 584 recordings and 881 groups (a host, a set of videos
-or an archive item) of the first, and the third 2,555 recordings and 2,708
-groups of the first two, always in the same split.
-The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-letter-words.json)
+or an archive item) of the first, the third 2,555 recordings and 2,708 groups
+of the first two and the fourth 568 groups of the first three, always in the
+same split.
+The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-4.json)
 leaves 16,361 possible takes before canonical PCM checks, as many as the
 audits of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json),
 [second](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json)
-and [third part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json) of the real speech.
+and [third part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json) of the real speech
+and of the [letter-word scripts](../benchmarks/results/20261223-agentbench-w11-eligibility-letter-words.json).
 Before that speech there were 16,383, in the
 [corrected-set audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json).
 Short telephone captions such as `okay` exclude 22 AMI recordings.
@@ -1493,8 +1496,8 @@ clips. Of the videos it read 40 random clips and three or four clips from each
 of 60 trial videos, which set one constant of the word timing. It guessed the
 language of 684 of the 4,974 videos considered for these two parts from up to
 30 s each, and 47 were refused as not English. It read no People's Speech and
-nothing of the third part. No training had used any of this speech, and no
-recognizer under study had read the second or third part.
+nothing of any part after the second. No training had used any of this speech,
+and no recognizer under study had read any part after the first.
 
 The [initial unseeded audit](../benchmarks/results/20261220-agentbench-w11-eligibility.json) checked
 27 shards across six unrestricted splits. It left 16,941 possible takes before canonical
@@ -8527,15 +8530,17 @@ measured here.
 
 ## AgentBench W11: real speech with commands, addresses and codes — 2026-12-23
 
-**Four public collections give 113,180 clips, 372 hours, of real voices that
+**Four public collections give 128,866 clips, 425 hours, of real voices that
 say commands, addresses, codes and numbers.** The technical part of every
 earlier specialist was synthetic. The
 [record](../benchmarks/results/20261223-agentbench-w11-real-speech-sources.json)
-has the counts, refusals and checks of each source.
+has the counts, refusals and checks of each source for the first three parts,
+and the [fourth part's audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-4.json)
+those of 15,686 more YODAS clips.
 
 | Collection | Licence as published | Clips | Hours | Speakers or groups |
 |---|---|---:|---:|---|
-| [YODAS 3.1](https://huggingface.co/datasets/espnet/yodas3.1/tree/0f84863482334602de47c4bfe2ff8f0b1dd25a46), tutorials and other talks | CC BY 4.0 on the card, CC BY 3.0 in the announcement | 34,746 | 116.9 | 3,713 voice groups |
+| [YODAS 3.1](https://huggingface.co/datasets/espnet/yodas3.1/tree/0f84863482334602de47c4bfe2ff8f0b1dd25a46), tutorials and other talks | CC BY 4.0 on the card, CC BY 3.0 in the announcement | 50,432 | 169.8 | 9,169 voice groups |
 | [Hacker Public Radio](https://hackerpublicradio.org/), technical episodes | CC BY-SA 4.0 | 38,841 | 122.4 | 123 hosts |
 | [People's Speech](https://huggingface.co/datasets/MLCommons/peoples_speech/tree/f10597c5d3d3a63f8b6827701297c3afdf178272), `clean` and `dirty` | CC BY, no version named per clip | 27,058 | 108.5 | 13,429 archive items |
 | [EVI](https://github.com/PolyAI-LDN/evi-paper), telephone turns | CC BY 4.0 | 12,535 | 23.8 | 1,080 caller groups |
@@ -8552,8 +8557,12 @@ be credited, and the licence of a single video cannot be checked. Hacker Public
 Radio asks for the same licence for adapted works. Whether weights trained on
 these two sources may be released is open, so every selection keeps them
 separable. A People's Speech group is one archive item, so a voice can occur on
-both sides of its split. The cuts of four radio episodes are not proven, and
-training leaves these episodes out from the second round on.
+both sides of its split. The YODAS voice groups come from a voice comparison.
+The fourth part uses a stricter rule, because the earlier one chained 547 of
+its videos by different speakers. Its captions often split a joined name in a
+web address into ordinary words, so they are no reliable written form of such
+names. The cuts of four radio episodes are not proven, and training leaves
+these episodes out from the second round on.
 
 ## AgentBench W11: teacher labels for general speech, transducer — 2026-12-23
 

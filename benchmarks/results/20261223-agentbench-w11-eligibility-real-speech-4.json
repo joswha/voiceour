@@ -1,0 +1,743 @@
+{
+  "approvals_sha256": {},
+  "builder_sha256": "a1fa22441c0eb83b96f08c0abf3fe56ec3c516d9a28f856ace4af07f80b87195",
+  "canonical_audio_checked": false,
+  "corpora": {
+    "ami": {
+      "capacity_upper_bound": 7637,
+      "distinct_sources": 7887,
+      "duration_groups": 105,
+      "duration_rows": 9873,
+      "eligibility_sha256": "685c817fc29c910e9ba83f9cbdcb1c5b6518c3ae3b2bd567aea879ae5628ac5f",
+      "eligible_before_pcm": 7887,
+      "prior_recordings": 16,
+      "prior_speakers": 16,
+      "recordings": 16,
+      "rejected_by_reason": {
+        "check_prompt": 520,
+        "duration": 2770,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 3527,
+        "screen_source": 200,
+        "training_prompt": 4150,
+        "w11_prompt": 2468
+      },
+      "rows": 12643,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": 0,
+      "speakers": 16,
+      "unique_encoded_audio": 7887,
+      "unique_primary_prompts": 7637
+    },
+    "earnings22": {
+      "capacity_upper_bound": 2177,
+      "distinct_sources": 2218,
+      "duration_groups": 27,
+      "duration_rows": 2493,
+      "eligibility_sha256": "7d9d8e9cdeaf16abb980568ef46d3cac0295187ae0e3b12e6fceaa302722b5a3",
+      "eligible_before_pcm": 2218,
+      "prior_recordings": 6,
+      "prior_speakers": null,
+      "recordings": 6,
+      "rejected_by_reason": {
+        "check_prompt": 1,
+        "duration": 248,
+        "empty_fold": 1,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 261,
+        "screen_source": 200,
+        "training_prompt": 146,
+        "w11_prompt": 50
+      },
+      "rows": 2741,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 2218,
+      "unique_primary_prompts": 2177
+    },
+    "fleurs": {
+      "capacity_upper_bound": 307,
+      "distinct_sources": 173,
+      "duration_groups": null,
+      "duration_rows": 647,
+      "eligibility_sha256": "c801e6564b3d7a8dac2e2f5041638f68c8557bff58672f78194c2aa543775d3d",
+      "eligible_before_pcm": 307,
+      "eligible_sentences_by_take_count": {
+        "1": 39,
+        "2": 134
+      },
+      "prior_recordings": null,
+      "prior_sentences_by_take_count": {
+        "1": 154,
+        "2": 23
+      },
+      "prior_speakers": null,
+      "recordings": null,
+      "rejected_by_reason": {
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 340,
+        "screen_source": 340
+      },
+      "rows": 647,
+      "rows_outside_prior_recordings": null,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 307,
+      "unique_primary_prompts": 173
+    },
+    "ls-clean": {
+      "capacity_upper_bound": 2319,
+      "distinct_sources": 2320,
+      "duration_groups": 26,
+      "duration_rows": 2520,
+      "eligibility_sha256": "7f0eaacd10cc5912020cf34f001c538a029591728465b224c2b2c9d430ea0907",
+      "eligible_before_pcm": 2320,
+      "prior_recordings": 70,
+      "prior_speakers": 39,
+      "recordings": 87,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200
+      },
+      "rows": 2620,
+      "rows_outside_prior_recordings": 278,
+      "rows_outside_prior_speakers": 41,
+      "speakers": 40,
+      "unique_encoded_audio": 2320,
+      "unique_primary_prompts": 2319
+    },
+    "ls-other": {
+      "capacity_upper_bound": 2636,
+      "distinct_sources": 2637,
+      "duration_groups": 29,
+      "duration_rows": 2839,
+      "eligibility_sha256": "659e47fece3cb33f33d556881a284ed149bfc94a13344030f98b48e79f836c30",
+      "eligible_before_pcm": 2637,
+      "prior_recordings": 75,
+      "prior_speakers": 32,
+      "recordings": 90,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "training_prompt": 2,
+        "w11_prompt": 1
+      },
+      "rows": 2939,
+      "rows_outside_prior_recordings": 221,
+      "rows_outside_prior_speakers": 42,
+      "speakers": 33,
+      "unique_encoded_audio": 2637,
+      "unique_primary_prompts": 2636
+    },
+    "voxpopuli": {
+      "capacity_upper_bound": 975,
+      "distinct_sources": 992,
+      "duration_groups": 19,
+      "duration_rows": 1742,
+      "eligibility_sha256": "7c5c3dd733c0164315d40ebeb63370a4c4cd7efbf791b542b11cd5ac1f6932f4",
+      "eligible_before_pcm": 992,
+      "prior_recordings": 164,
+      "prior_speakers": null,
+      "recordings": 619,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 207,
+        "screen_source": 200,
+        "w11_prompt": 168,
+        "w11_source": 626
+      },
+      "rows": 1842,
+      "rows_outside_prior_recordings": 640,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 992,
+      "unique_primary_prompts": 975
+    }
+  },
+  "drawn": 0,
+  "excluded_manifest_rows": {
+    "check": 544,
+    "screen": 1800,
+    "training": 227494,
+    "w11": 271877
+  },
+  "exclusions_sha256": "2eebf3a0abd57f7c55697992fd116bfe381793bdb03b8f3daeb768f3f9e67e79",
+  "inventory_sha256": "74a7d5f5a1be5ecadec8732812831426d51a124174d74f4127b128450f717140",
+  "screen_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+  "speech": {
+    "yodas": {
+      "addition_to": "20261223-agentbench-w11-real-speech-sources.json",
+      "dataset": "YODAS 3.1, espnet/yodas3.1 at 0f84863482334602de47c4bfe2ff8f0b1dd25a46",
+      "facts": {
+        "captions": "Machine captions often split a joined name in a web address into ordinary words. A caption is therefore not a reliable written form of such a name.",
+        "read_before_registration": "Nothing. No recognizer read a clip, not even to guess the language. Videos with uploaded captions were left out, because their language would need such a guess.",
+        "voice_groups": "The rule that joins the videos of one voice is new in this part. The rule of the earlier parts compared mean voices, and a shared rare phrase joined two videos without a look at the rest of their sets; on this part it chained 547 videos of different speakers. Two sets are now joined only while the mean likeness of all their pairs is at least 0.55, or 0.45 if two videos also share a rare phrase. Groups of the earlier parts keep their name and split."
+      },
+      "list": "clips-d.jsonl",
+      "over_all_parts": {
+        "clips": 50432,
+        "groups": 9169,
+        "hours": 169.841,
+        "recordings": 13580,
+        "splits": {
+          "check": 4940,
+          "train": 45492
+        }
+      },
+      "part": 4,
+      "registration": {
+        "clips": 15686,
+        "clips_with_a_prompt_held_already": {
+          "w11": 4,
+          "w11, five words or more": 4
+        },
+        "drop": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "drop_reasons": {},
+        "dropped": 0,
+        "groups": 6024,
+        "hours": 53.027,
+        "index": [
+          "letter-words.json",
+          "6def63b379e2be3aaba139c8dbf7f397752e32e6c0bc04f926c8c9336960985b"
+        ],
+        "list": "b9bcb1db6b74bc72281e7f5a2ad164ed00687fb266a8df4b4eb369cebe510384",
+        "manifest": "b2635f4dfdbfe50a5ca518131d0e99608d7d1ef551e78033f88ef21c65db4f61",
+        "recordings": 8830,
+        "registered": 15686,
+        "registered_hours": 53.027,
+        "splits": {
+          "check": 1508,
+          "train": 14178
+        },
+        "texts_compared": 15686,
+        "with_the_first_part": {
+          "clips_in_them": 2479,
+          "clips_of_them": 0,
+          "clips_that_overlap_in_time": 0,
+          "groups": 568,
+          "longest_overlap_s": 0,
+          "recordings": 0,
+          "recordings_with_another_group": 0
+        },
+        "without_text": 0
+      },
+      "source_report": {
+        "caption_kind": {
+          "machine": 15686
+        },
+        "choice": {
+          "clips_expected": 19001,
+          "hosts": 11980,
+          "left_out": {
+            "host_full": 2194,
+            "in_a_part_or_pool_before": 6524,
+            "language_unknown": 3163,
+            "many_speakers": 3507,
+            "music": 4690,
+            "no_disfluency": 29181,
+            "no_target": 32395,
+            "not_needed_yet": 40837,
+            "second_group_with_one_passage": 13501,
+            "speech_rate": 2642
+          },
+          "ranks": {
+            "0": "a rare pattern or a mail address",
+            "1": "web address with a name that is no ordinary word",
+            "2": "other web address",
+            "3": "second group alone"
+          },
+          "supply_by_rank": {
+            "0": 9285,
+            "1": 22181,
+            "2": 17635,
+            "3": 5265
+          },
+          "videos": 11335,
+          "videos_with_pattern": [
+            [
+              "web_written",
+              7017
+            ],
+            [
+              "street",
+              3188
+            ],
+            [
+              "letters",
+              2041
+            ],
+            [
+              "slash_named",
+              1495
+            ],
+            [
+              "file_written",
+              988
+            ],
+            [
+              "web_said",
+              706
+            ],
+            [
+              "mail_written",
+              639
+            ],
+            [
+              "mail_said",
+              544
+            ],
+            [
+              "command",
+              397
+            ],
+            [
+              "sudo",
+              315
+            ],
+            [
+              "underscore",
+              275
+            ],
+            [
+              "script_name",
+              227
+            ],
+            [
+              "version",
+              196
+            ],
+            [
+              "spelled",
+              192
+            ],
+            [
+              "localhost",
+              168
+            ],
+            [
+              "file_said",
+              161
+            ],
+            [
+              "identifier",
+              44
+            ],
+            [
+              "port",
+              35
+            ],
+            [
+              "dash_dash",
+              31
+            ],
+            [
+              "option",
+              16
+            ],
+            [
+              "path_written",
+              16
+            ],
+            [
+              "ip",
+              11
+            ]
+          ]
+        },
+        "clips": 15686,
+        "clips_per_group": {
+          "1": 2790,
+          "10": 29,
+          "11": 29,
+          "12": 206,
+          "2": 1303,
+          "3": 720,
+          "4": 384,
+          "5": 218,
+          "6": 161,
+          "7": 69,
+          "8": 61,
+          "9": 54
+        },
+        "clips_per_video": {
+          "1": 4898,
+          "2": 2153,
+          "3": 1039,
+          "4": 446,
+          "5": 183,
+          "6": 111
+        },
+        "clips_with_a_web_or_mail_address": 9653,
+        "clips_with_pattern": {
+          "bracket": 3,
+          "camel": 3,
+          "capital": 13,
+          "code": 79,
+          "colon": 25,
+          "command": 385,
+          "dash": 22,
+          "dash_dash": 18,
+          "digits_said": 25,
+          "dot": 84,
+          "equals": 20,
+          "file_said": 141,
+          "file_written": 982,
+          "hash": 1,
+          "hyphen": 31,
+          "identifier": 28,
+          "ip": 9,
+          "letters": 878,
+          "localhost": 150,
+          "mail_said": 345,
+          "mail_written": 464,
+          "numbered": 11,
+          "option": 9,
+          "path_written": 11,
+          "phone": 67,
+          "port": 25,
+          "script_name": 245,
+          "semicolon": 2,
+          "short_code": 107,
+          "slash": 70,
+          "slash_named": 1092,
+          "spelled": 94,
+          "street": 2542,
+          "street_loose": 5,
+          "sudo": 276,
+          "symbol": 41,
+          "underscore": 136,
+          "version": 156,
+          "version_short": 2,
+          "web_said": 398,
+          "web_written": 8938
+        },
+        "cut": {
+          "clip_hours": 81.11,
+          "clips": 23848,
+          "left_out": {
+            "little_speech": 49,
+            "loud_edge": 484,
+            "noisy": 118,
+            "targets_without_a_clip": 3992
+          },
+          "matches": 33282,
+          "speech_read_hours": 196.24,
+          "videos": 8830
+        },
+        "digests": {
+          "NOTICE-d.jsonl": "dd741b01bda6f53c84526485aefdfe8c01903f0d26e0642f41d6108b3e3c6980",
+          "clip-notes-d.jsonl": "6b25d837ea925230805c417c5fc6bebe97310450a490c7219552ec096d099cd1",
+          "clips-d.jsonl": "b9bcb1db6b74bc72281e7f5a2ad164ed00687fb266a8df4b4eb369cebe510384",
+          "d/choice-d.json": "f1ce7207c9e2e41e275444d41eb23f44756f65cce1c9c8e7b427e47045c421b8",
+          "d/leaks-d.json": "20cff8567a1b1b0be8e44d5018c0993ffa4339f12624ef0ca3beaef924a4a2e4",
+          "d/pool-d.jsonl": "1b2ac54dd3089b1cf55660ab74ce5f90d0badab90005290af890b2c9274214c7",
+          "part-d.json": "5068f05ef5d08b8897e9297d4f0ad0253e77aa1e3e5684576fbd2075af5a95dc"
+        },
+        "fetch": {
+          "bytes": 30350320016,
+          "failed": {
+            "RuntimeError: member not found": 100
+          },
+          "receipts": 2036,
+          "requests": 37770,
+          "shards": 2036,
+          "text_sizes_that_differ": 0,
+          "videos": 11235
+        },
+        "groups": 6024,
+        "groups_step": {
+          "clips_per_group": {
+            "1": 2790,
+            "10": 29,
+            "11": 29,
+            "12": 206,
+            "2": 1303,
+            "3": 720,
+            "4": 384,
+            "5": 218,
+            "6": 161,
+            "7": 69,
+            "8": 61,
+            "9": 54
+          },
+          "clips_with_a_web_or_mail_address": 9653,
+          "hosts": 6503,
+          "left_out": {
+            "clips_above_12_per_group": 3629,
+            "clips_above_15_minutes": 96,
+            "clips_above_6_per_video": 44,
+            "clips_evaluation_text": 27,
+            "clips_host_above_60": 220,
+            "clips_letters_that_spell_no_word": 543,
+            "clips_music": 841,
+            "clips_not_speech": 19,
+            "clips_other_voice": 6210,
+            "clips_same_digest": 16,
+            "videos_synthetic_voice": 73,
+            "videos_voice_in_both_splits": 39,
+            "videos_without_a_main_voice": 535
+          },
+          "patterns": [
+            [
+              "web_written",
+              8938
+            ],
+            [
+              "street",
+              2542
+            ],
+            [
+              "slash_named",
+              1092
+            ],
+            [
+              "file_written",
+              982
+            ],
+            [
+              "letters",
+              878
+            ],
+            [
+              "mail_written",
+              464
+            ],
+            [
+              "web_said",
+              398
+            ],
+            [
+              "command",
+              385
+            ],
+            [
+              "mail_said",
+              345
+            ],
+            [
+              "sudo",
+              276
+            ],
+            [
+              "script_name",
+              245
+            ],
+            [
+              "version",
+              156
+            ],
+            [
+              "localhost",
+              150
+            ],
+            [
+              "file_said",
+              141
+            ],
+            [
+              "underscore",
+              136
+            ],
+            [
+              "short_code",
+              107
+            ],
+            [
+              "spelled",
+              94
+            ],
+            [
+              "dot",
+              84
+            ],
+            [
+              "code",
+              79
+            ],
+            [
+              "slash",
+              70
+            ],
+            [
+              "phone",
+              67
+            ],
+            [
+              "symbol",
+              41
+            ],
+            [
+              "hyphen",
+              31
+            ],
+            [
+              "identifier",
+              28
+            ],
+            [
+              "colon",
+              25
+            ],
+            [
+              "port",
+              25
+            ],
+            [
+              "digits_said",
+              25
+            ],
+            [
+              "dash",
+              22
+            ],
+            [
+              "equals",
+              20
+            ],
+            [
+              "dash_dash",
+              18
+            ],
+            [
+              "capital",
+              13
+            ],
+            [
+              "numbered",
+              11
+            ],
+            [
+              "path_written",
+              11
+            ],
+            [
+              "option",
+              9
+            ],
+            [
+              "ip",
+              9
+            ],
+            [
+              "street_loose",
+              5
+            ],
+            [
+              "camel",
+              3
+            ],
+            [
+              "bracket",
+              3
+            ],
+            [
+              "semicolon",
+              2
+            ],
+            [
+              "version_short",
+              2
+            ],
+            [
+              "hash",
+              1
+            ]
+          ],
+          "sets": 9473,
+          "sizes_of_sets": {
+            "1": 7568,
+            "10": 14,
+            "11": 10,
+            "12": 11,
+            "13": 2,
+            "14": 6,
+            "15": 7,
+            "16": 7,
+            "17": 4,
+            "18": 5,
+            "19": 3,
+            "2": 945,
+            "20": 1,
+            "21": 2,
+            "24": 3,
+            "25": 4,
+            "26": 1,
+            "3": 447,
+            "30": 1,
+            "31": 3,
+            "32": 1,
+            "33": 1,
+            "34": 1,
+            "4": 182,
+            "47": 1,
+            "48": 1,
+            "49": 1,
+            "5": 93,
+            "53": 1,
+            "59": 1,
+            "6": 66,
+            "7": 49,
+            "8": 18,
+            "9": 13
+          },
+          "synthetic_sets": 59,
+          "videos_read": 10439
+        },
+        "hours": 53.027,
+        "recognizers": "none; videos with uploaded captions were left out because their language would need one",
+        "splits": {
+          "check": {
+            "clips": 1508,
+            "groups": 591,
+            "hours": 5.079
+          },
+          "train": {
+            "clips": 14178,
+            "groups": 5433,
+            "hours": 47.949
+          }
+        },
+        "verify": {
+          "clips_shared_with_earlier_parts": 0,
+          "digests_unique": true,
+          "empty_captions": 0,
+          "ends": 31372,
+          "ends_within_10_db_of_speech": 0,
+          "failed": 0,
+          "groups_above_limits": 0,
+          "groups_shared_with_earlier_parts": 568,
+          "hosts_above_limit": 0,
+          "ids_unique": true,
+          "notice_covers_all": true,
+          "overlaps": 0,
+          "shared_groups_with_another_split": 0,
+          "videos_shared_with_earlier_parts": 0,
+          "wrong_split": 0
+        },
+        "videos": 8830,
+        "voices": "clips of a video with two unlike voices are kept only when both ends are like its main voice; two vectors per clip",
+        "web_hosts": 6503
+      }
+    }
+  },
+  "stage": "unseeded eligibility only",
+  "verified_bytes": 4433227474,
+  "verified_shards": 27,
+  "withheld_for_terms": {
+    "common-voice": "https://huggingface.co/datasets/mozilla-foundation/common_voice_9_0",
+    "gigaspeech": "https://huggingface.co/datasets/speechcolab/gigaspeech",
+    "spgispeech": "https://huggingface.co/datasets/kensho/spgispeech"
+  }
+}
