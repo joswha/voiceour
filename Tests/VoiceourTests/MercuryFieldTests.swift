@@ -172,7 +172,7 @@ struct MercuryFieldTests {
             maxLength: isCollar
                 ? layout.spine.length + 2 * MercuryMetrics.maxSway : Double(MercuryMetrics.maxLength),
             maxHalfHeight: layout.spine.maxHalfHeight,
-            isCollar: isCollar
+            outline: isCollar ? layout.spine.length : nil
         )
         let simulation = MercurySimulation(seed: seed, gains: gains)
         simulation.reset(to: drive)
@@ -699,6 +699,7 @@ struct MercuryFieldTests {
                 )
                 let drawn = try #require(Self.pixels(of: image))
                 let bounds = field.canvasBounds
+                let extents = field.extents(isCrisp: appearance.isCrisp)
                 var covered = 0
                 var mismatched = 0
                 var unbounded = 0
@@ -722,7 +723,7 @@ struct MercuryFieldTests {
                                     chart.normalOffset < section.reach
                                     ? MercuryRasterizer.coverage(of: section, chart: chart, pixelSize: pixelSize) : 0
                                 light = section.light(at: chart.normalOffset)
-                                crown = section.crown(at: chart.normalOffset, on: chart)
+                                crown = section.crown(at: chart.normalOffset)
                             }
                             if coverage > 0 {
                                 covered += 1
@@ -740,7 +741,7 @@ struct MercuryFieldTests {
                                     MercuryOptics.encodedByte(display.z, coverage: coverage),
                                     MercuryRasterizer.alphaByte(coverage)
                                 )
-                                let bounded = field.extents.contains { extent in
+                                let bounded = extents.contains { extent in
                                     let reach = SIMD2<Double>(repeating: extent.rampReach * pixelSize)
                                     return all(point .>= extent.lower - reach) && all(point .<= extent.upper + reach)
                                 }
@@ -788,11 +789,12 @@ struct MercuryFieldTests {
     /// The veil hides the hardware's straight walls. In every state of a session, on both fixture
     /// housings, each row beside the housing is the notch's own opaque black from the screen's top
     /// edge down to the corner: from a point inside the wall macOS reports, where the hardware may
-    /// really end, to 2 pt past it. The silhouette stands 8 pt past it, whether the liquid under it
-    /// frames the notch or has gathered to a drop.
+    /// really end, to 1.5 pt past it, short of the light that dies away over a frame's wall. The
+    /// silhouette stands 8 pt past it, whether the liquid under it frames the notch or has gathered
+    /// to a drop.
     ///
     /// The menu bar keeps its titles: from 8 pt below the edge, above which nothing is written,
-    /// the haze is gone 16 pt past the wall.
+    /// the haze is gone 18 pt past the wall.
     @Test func theVeilHidesTheHousingsStraightWalls() throws {
         let rasterizer = MercuryRasterizer()
         for display in [OverlayDisplay.fixtureNotch, .fixtureWideNotch] {
@@ -828,11 +830,11 @@ struct MercuryFieldTests {
                             let x = Double(field.canvasBounds.minX) + (Double(column) + 0.5) * pixel
                             let past = abs(x) - wall
                             let drawn = pixels[row * image.width + column]
-                            if past > -1, past < 2 {
+                            if past > -1, past < 1.5 {
                                 checked += 1
                                 if drawn != SIMD4(0, 0, 0, 255) { bare += 1 }
                             }
-                            if depth > 8, past > 16, drawn.w > 0 { spill += 1 }
+                            if depth > 8, past > 18, drawn.w > 0 { spill += 1 }
                         }
                         let y = outline.top - depth
                         for x in [-wall - 7.9, wall + 7.9] where field.value(at: CGPoint(x: x, y: y)) <= 0 {
@@ -843,6 +845,53 @@ struct MercuryFieldTests {
                     #expect(bare == 0, "\(label): the wall shows at \(bare) points")
                     #expect(spill == 0, "\(label): \(spill) pixels stand over the menu bar's titles")
                 }
+            }
+        }
+    }
+
+    /// The light goes around the corners and dies away over the walls. On both live poses at rest,
+    /// the brightest point across the body shows at least 0.7 of the chin's brightness where a corner
+    /// meets the bottom run and half of it halfway around, falls from there all the way up the wall, and
+    /// is gone at the screen's top edge. So it does in rooms with a dark side, which a body that turned
+    /// its reflection with the outline showed at the corner.
+    @Test(arguments: [0x66e6_3494_2f45_e678, 0x4fc2_ac53_2851_8867, 0x0ae0_e96f_a996_4aef] as [UInt64])
+    func theLightGoesAroundTheCorners(room seed: UInt64) throws {
+        let layout = RecordingOverlayLayout.forDisplay(.fixtureNotch)
+        let spine = layout.spine
+        let room = MercuryEnvironment(world: .roomOfTen, seed: seed)
+        let response = MercuryCalibration.shared.displayResponse(for: room, bodySeed: seed, layout: layout)
+        let (wall, corner) = (spine.regions.wall, spine.regions.corner)
+        for session in Self.sessions() where session.model.isListening {
+            session.model.update(layout: layout)
+            var drive = MercurySimulation.Drive.target(for: session.model, reduceMotion: true)
+            drive.samples = [Float](repeating: 0, count: drive.samples.count)
+            let simulation = MercurySimulation(seed: seed, gains: Self.gains)
+            simulation.reset(to: drive)
+            let field = MercuryField(geometry: simulation.geometry, spine: spine, canvas: layout.canvasRect.size)
+            let image = try #require(
+                MercuryRasterizer().image(
+                    field: field, environment: room, response: response, appearance: .standard, scale: 1))
+            let pixels = try #require(Self.pixels(of: image))
+            func shown(_ arcLength: Double) -> Double {
+                let (foot, normal) = (spine.point(at: arcLength), spine.frame(at: arcLength).normal)
+                return stride(from: 0, to: 30, by: 0.5).map { offset in
+                    let point = foot + offset * normal
+                    let column = Int(point.x - Double(field.canvasBounds.minX))
+                    let row = Int(Double(field.canvasBounds.maxY) - point.y)
+                    guard column >= 0, column < image.width, row >= 0, row < image.height else { return 0 }
+                    let pixel = pixels[row * image.width + column]
+                    return Double(Swift.max(pixel.x, pixel.y, pixel.z))
+                }.max() ?? 0
+            }
+            let chin = shown(spine.restCenter)
+            for mirrored in [false, true] {
+                let light = [wall + corner, wall + corner / 2, wall, wall / 2, 0.5].map {
+                    shown(mirrored ? spine.length - $0 : $0) / chin
+                }
+                let label = "\(session.name), \(mirrored ? "right" : "left"): \(light)"
+                #expect(light[0] >= 0.7 && light[1] >= 0.5, "\(label)")
+                #expect(zip(light, light.dropFirst()).allSatisfy { $0 > $1 }, "\(label)")
+                #expect(light[4] < 0.02, "\(label)")
             }
         }
     }

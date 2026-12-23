@@ -9,13 +9,13 @@ import VoiceCore
 ///
 /// Every island digest below was printed by these cases running on `main` at `96fa829`, whose body
 /// is the gel laid on its spine, lit by the Studio room and metered per layout; the collar's were
-/// printed when it was given its veil. Comparing the patched code with itself cannot catch a stock
-/// constant that drifted or an expression that was reassociated, because both sides move together;
-/// frozen bits from the shipped implementation can. The overlay goldens pin the same property
-/// through whole frames, but only at a few poses' pinned substep. These cases also reach emergence,
-/// a live meter, every outcome gesture, Reduce Motion turned on mid-swing, containment under
-/// adversarial meters, uneven step batching, a lean, arrival kicks, a moving panel, a swallow and a
-/// hand-off, on the island and on the collar; the gains the calibration solves; the rooms and
+/// printed when its light went around the corners. Comparing the patched code with itself cannot
+/// catch a stock constant that drifted or an expression that was reassociated, because both sides
+/// move together; frozen bits from the shipped implementation can. The overlay goldens pin the same
+/// property through whole frames, but only at a few poses' pinned substep. These cases also reach
+/// emergence, a live meter, every outcome gesture, Reduce Motion turned on mid-swing, containment
+/// under adversarial meters, uneven step batching, a lean, arrival kicks, a moving panel, a swallow
+/// and a hand-off, on the island and on the collar; the gains the calibration solves; the rooms and
 /// metered responses of three seeds on both layouts; and four rastered frames in both contrasts.
 @MainActor
 struct MercuryStockBaselineTests {
@@ -247,7 +247,7 @@ struct MercuryStockBaselineTests {
                     arrival: MercuryArrival(id: 1, swayRate: -60, aspectRate: -1.2)
                 ),
             ],
-            digest: 0x3491_dcc8_1ae0_804e
+            digest: 0xa001_bcd5_b757_c58a
         ),
         Trajectory(
             name: "emerges as the bead, hears the room, speaks and trails off",
@@ -260,7 +260,7 @@ struct MercuryStockBaselineTests {
                 Stage(.speaking, frames(30)),
                 Stage(.utterance, ticks(40)),
             ],
-            digest: 0xdba7_e2c0_ea81_d291
+            digest: 0x4e73_afe6_907d_7677
         ),
         Trajectory(
             name: "frames the housing, then listens",
@@ -270,7 +270,7 @@ struct MercuryStockBaselineTests {
                 Stage(.speaking, frames(100, of: 3)),
                 Stage(.listening, frames(60, of: 2)),
             ],
-            digest: 0xe24b_d111_96da_fc7c
+            digest: 0xd39d_891d_90cf_e12d
         ),
         Trajectory(
             name: "processing into the copy-only gather",
@@ -291,7 +291,7 @@ struct MercuryStockBaselineTests {
             place: .collar,
             seed: 19,
             stages: [Stage(.processing), Stage(.collapse, frames(60) + frames(15, of: 4))],
-            digest: 0x14c4_e4ba_a461_fd76
+            digest: 0x7e8f_337a_af27_fa47
         ),
         Trajectory(
             name: "emerges, with Reduce Motion turned on mid-growth",
@@ -299,14 +299,14 @@ struct MercuryStockBaselineTests {
             seed: 29,
             emerging: true,
             stages: [Stage(.speaking, frames(20)), Stage(.speaking, frames(60), reduceMotion: true)],
-            digest: 0x23c3_c283_64fe_c94f
+            digest: 0x7fb8_342b_acc8_6c94
         ),
         Trajectory(
             name: "a saturated meter presses the frame against its walls and ceiling",
             place: .collar,
             seed: 1,
             stages: [Stage(.saturated, frames(240))],
-            digest: 0x5e35_1c9c_5f37_3cfa
+            digest: 0x00bf_caf7_ba5d_805d
         ),
         Trajectory(
             name: "kicked, carried and leaned as it emerges, then drained",
@@ -321,7 +321,7 @@ struct MercuryStockBaselineTests {
                 Stage(.listening, frames(60, of: 2), lean: 0.5),
                 Stage(.listening, frames(60), isDraining: true, lean: -1),
             ],
-            digest: 0x3ba1_23a5_dc3e_2fdf
+            digest: 0xc833_8390_f12c_635a
         ),
         Trajectory(
             name: "speaks on the calibrated gains",
@@ -336,7 +336,7 @@ struct MercuryStockBaselineTests {
             seed: MercuryMetrics.defaultSeed,
             calibrated: true,
             stages: [Stage(.speaking, [600])],
-            digest: 0x0933_420a_1731_6b01
+            digest: 0xbd92_86c8_6b29_e496
         ),
     ]
 
@@ -377,13 +377,13 @@ struct MercuryStockBaselineTests {
     }
 
     nonisolated static let lightings: [Lighting] = [
-        Lighting(seed: 2, room: 0xf5fd_be23_27f7_2b48, island: 0x87af_d1cc_1f13_01d3, collar: 0xcc83_6ece_0e74_1f4a),
-        Lighting(seed: 19, room: 0xaa03_4047_7281_09a4, island: 0x9ecd_ed6c_44a3_2905, collar: 0xec37_07a6_653c_7f6d),
+        Lighting(seed: 2, room: 0xf5fd_be23_27f7_2b48, island: 0x87af_d1cc_1f13_01d3, collar: 0x1e22_a81d_58d4_75a5),
+        Lighting(seed: 19, room: 0xaa03_4047_7281_09a4, island: 0x9ecd_ed6c_44a3_2905, collar: 0x0f90_498f_9be6_c3e9),
         Lighting(
             seed: MercuryMetrics.defaultSeed,
             room: 0x9c76_41ea_b5b8_a953,
             island: 0xd1f9_f0c5_e112_2d84,
-            collar: 0xda09_143d_1089_11b8
+            collar: 0xb7cf_5d7c_174c_365c
         ),
     ]
 
@@ -443,7 +443,7 @@ struct MercuryStockBaselineTests {
             place: .collar,
             seed: MercuryMetrics.defaultSeed,
             stages: [Stage(.speaking, [360])],
-            digest: 0xd414_8956_ced1_4cac
+            digest: 0x6e2d_d88b_319a_12a9
         ),
         Raster(
             name: "the collapse, in increased contrast",
@@ -451,7 +451,7 @@ struct MercuryStockBaselineTests {
             seed: 11,
             increasedContrast: true,
             stages: [Stage(.processing), Stage(.collapse, [90])],
-            digest: 0x49f4_19f3_6417_cf6b
+            digest: 0x6d6c_9c0f_12eb_c8f9
         ),
     ]
 

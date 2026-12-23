@@ -54,9 +54,10 @@ struct MercuryField {
     /// The rasterizer covers an island pixel of size `h` only where `φ > −½·h·|∇φ|`. Inside the
     /// span `φ` falls by exactly one per point of normal offset past an edge, so a covered centre
     /// lies at most `½·h·|∇φ|` past its piece, along the normal; beyond the span the cap is a
-    /// true distance, with `|∇φ| = 1`. A collar's haze ends inside its piece's own box. Every pixel
-    /// centre the rasterizer can cover therefore lies in some extent's box grown by
-    /// `rampReach · h`, which is what lets it skip every pixel outside them.
+    /// true distance, with `|∇φ| = 1`. A collar's haze ends inside its piece's own box, and its crisp
+    /// edge half a pixel past the silhouette. Every pixel centre the rasterizer can cover therefore
+    /// lies in some extent's box grown by `rampReach · h`, which is what lets it skip every pixel
+    /// outside them.
     struct Extent: Equatable {
         /// The box's least corner, canvas-local.
         var lower: SIMD2<Double>
@@ -84,8 +85,8 @@ struct MercuryField {
     /// The union of ``extents``, inflated by `MercuryMetrics.bleed` and intersected with the
     /// canvas. Empty when no station has any thickness, because then nothing can ever be drawn.
     let boundingBox: CGRect
-    /// The body, piece by piece, as boxes that hold all of it. See ``Extent``. Empty, like
-    /// ``boundingBox``, when nothing can be drawn.
+    /// The body, piece by piece, as boxes that hold all of it, a collar's haze included. See
+    /// ``Extent`` and ``extents(isCrisp:)``. Empty, like ``boundingBox``, when nothing can be drawn.
     let extents: [Extent]
     /// The body length `L`, in points of arc length.
     let length: Double
@@ -169,7 +170,8 @@ struct MercuryField {
             isStraight
             ? Self.islandExtents(
                 of: laid, start: spine.point(at: spanStart).x, length: length, slopeLength: slopeLength)
-            : Self.collarExtents(of: laid, veil: veil, spine: spine, spanStart: spanStart, length: length)
+            : Self.collarExtents(
+                of: laid, veil: veil, spine: spine, spanStart: spanStart, length: length, isCrisp: false)
 
         var lowest = SIMD2<Double>(repeating: .greatestFiniteMagnitude)
         var highest = SIMD2<Double>(repeating: -.greatestFiniteMagnitude)
@@ -317,6 +319,14 @@ struct MercuryField {
 
     // MARK: - Extents
 
+    /// The boxes a frame visits. A collar that ends in a crisp edge covers nothing past its silhouette,
+    /// where a hazed one goes on for half as far again, so it has tighter boxes of its own.
+    func extents(isCrisp: Bool) -> [Extent] {
+        guard isCrisp, !isStraight, !extents.isEmpty else { return extents }
+        return Self.collarExtents(
+            of: stations, veil: veil, spine: spine, spanStart: spanStart, length: length, isCrisp: true)
+    }
+
     /// The island's extents: each station interval, and both caps. `start` is the leading end's `x`.
     ///
     /// The edges are linear between two stations, so one box holds the interval. The ramp's reach
@@ -362,16 +372,16 @@ struct MercuryField {
     }
 
     /// A collar's extents: the whole outline, cut where the spine hands over from one primitive to
-    /// the next and at the body's stations, each piece as deep as its haze can reach.
+    /// the next and at the body's stations, each piece as deep as its haze can reach, or as its
+    /// silhouette stands where it ends in a crisp edge.
     ///
     /// Over a piece the liquid's edge is linear, so the deeper of its ends bounds it. The veil only
-    /// thins away from the screen's top edge, so it is deepest at one of them too, and the haze's
-    /// reach grows with both. A piece lies on one primitive. On a straight run the region
+    /// thins away from the screen's top edge, so it is deepest at one of them too, and the silhouette
+    /// and the haze's reach both grow with both. A piece lies on one primitive. On a straight run the region
     /// `P(s) + n·N(s)` over its arc lengths and depths is a rectangle. On a corner it is swept by a
     /// normal that never leaves one quadrant, moving at the positive speed `1 + κn` along the spine.
     /// Either way the region runs one way in `x` and one way in `y` along both `s` and `n`, so its
-    /// extremes lie at its four corners, and their box holds all of it, with no sampling, no margin
-    /// and no ramp past it.
+    /// extremes lie at its four corners, and their box holds all of it, with no sampling and no margin.
     ///
     /// Only a corner charts offsets below zero, into the sliver between the housing's circular rim
     /// and its own squarer spine, at most `spine.rimGap` deep, so a corner piece starts there.
@@ -380,7 +390,8 @@ struct MercuryField {
         veil: Double,
         spine: MercurySpine,
         spanStart: Double,
-        length: Double
+        length: Double,
+        isCrisp: Bool
     ) -> [Extent] {
         let last = stations.count - 1
         let corner = spine.regions.wall
@@ -398,7 +409,11 @@ struct MercuryField {
                 let finish = joins.first { $0 > start && $0 < end } ?? end
                 let finishFoot = (point: spine.point(at: finish), normal: spine.frame(at: finish).normal)
                 let finishVeil = MercuryHaze.veil(veil, at: Swift.min(finish, spine.length - finish)).depth
-                let outer = MercuryHaze.reach(veil: Swift.max(startVeil, finishVeil), body: edge)
+                let deepestVeil = Swift.max(startVeil, finishVeil)
+                let outer =
+                    isCrisp
+                    ? MercuryHaze.depth(veil: deepestVeil, body: edge)
+                    : MercuryHaze.reach(veil: deepestVeil, body: edge)
                 let inner = spine.frame(at: (start + finish) / 2).curvature > 0 ? -spine.rimGap : 0
                 let corners = (
                     startFoot.point + inner * startFoot.normal,
@@ -410,7 +425,7 @@ struct MercuryField {
                     Extent(
                         lower: pointwiseMin(pointwiseMin(corners.0, corners.1), pointwiseMin(corners.2, corners.3)),
                         upper: pointwiseMax(pointwiseMax(corners.0, corners.1), pointwiseMax(corners.2, corners.3)),
-                        rampReach: 0
+                        rampReach: isCrisp ? 0.5 : 0
                     )
                 )
                 (start, startFoot, startVeil) = (finish, finishFoot, finishVeil)

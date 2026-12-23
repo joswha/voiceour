@@ -1181,7 +1181,7 @@ private enum Drives {
         drive.pose.length = CGFloat(0.9 * spine.length)
         drive.maxLength = spine.length + 2 * MercuryMetrics.maxSway
         drive.maxHalfHeight = spine.maxHalfHeight
-        drive.isCollar = true
+        drive.outline = spine.length
         return drive
     }
 

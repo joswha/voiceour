@@ -17,7 +17,9 @@ import Foundation
 ///
 /// Along the body:
 /// - **Melt.** Each end swells from nothing over ``meltLength``, so the liquid runs out into the
-///   veil and hangs deepest under the middle of the notch. See ``melt(at:length:)``.
+///   veil and hangs deepest under the middle of the notch. An end at the screen's top edge leaves
+///   it already rising, so a frame is lit around the corners and dies away up the walls. See
+///   ``melt(at:length:outline:)``.
 /// - **Swell.** The drawn waves are smoothed over ``swellLength``, and no wave outgrows the body
 ///   it rides on. What a blurred edge cannot show it should not draw: ripples shorter than the
 ///   haze is wide read as a polygon. See ``swell(mode:length:)`` and ``waveLimit(depth:)``.
@@ -28,8 +30,9 @@ import Foundation
 /// - **Haze.** The edge is a diffuse interface, half transparent exactly on the silhouette the
 ///   hit test reads, so what a click finds is still what the eye sees.
 ///
-/// In its light, the room is read at its roughest level, and the metered response is opened and
-/// kept from drawing more contrast than the haze left. See ``exposure`` and ``sceneContrast``.
+/// In its light, the room is read at its roughest level, as the bottom run sees it all the way around,
+/// and the metered response is opened and kept from drawing more contrast than the haze left. See
+/// ``Section/crown(at:)``, ``exposure`` and ``sceneContrast``.
 ///
 /// Every profile is one quintic ``ease(_:)``, flat to second order at both ends. A ramp whose
 /// slope jumps draws a Mach band where it starts and where it stops, which would put an edge
@@ -53,9 +56,15 @@ enum MercuryHaze {
     static let flareLength = 5.0
 
     /// Points of arc over which each end swells from nothing to the body's full depth, or half
-    /// the body where that is shorter, so a short body is one bell. On a frame it spans the wall,
-    /// the corner and a quarter of the bottom.
+    /// the body where that is shorter, so a short body is one bell.
     static let meltLength = 80.0
+    /// Points of that swell an end at the screen's top edge has behind it already, up in the bezel.
+    ///
+    /// Swelling from the edge itself, a frame stood a third of its depth where each corner meets the
+    /// bottom, so its light broke off there. With this head start nine tenths of the light is left at
+    /// that point, a quarter where the wall begins, and none at the edge: it goes around the corner and
+    /// dies away over the wall.
+    static let headStart = 20.0
     /// The standard deviation, in points of arc, of the Gaussian the drawn waves are smoothed by.
     /// Of the 232 pt frame's eight modes it keeps 98 % of the first and 22 % of the last.
     static let swellLength = 16.0
@@ -73,6 +82,9 @@ enum MercuryHaze {
     /// Points of depth the black needs before it clears at all, joined to the collar's own in
     /// quadrature, so a body just leaving the notch is black first and lights as it gathers.
     static let inkDepth = 10.0
+    /// The most light no byte shows: on sRGB's linear foot the brightest colour times this still rounds
+    /// to black, `12.92 · 255 · ℓ < ½`.
+    static let leastLight = 1.5e-4
 
     /// `w(e) = a·e/(1 + a·e/w∞)`, half the width the edge dissolves over: `a` of a thin body's
     /// depth, never more than `w∞` points of a deep one's. Below 1, `a` keeps the haze clear of
@@ -117,11 +129,19 @@ enum MercuryHaze {
         return (depth + climb, -climb / flareLength)
     }
 
-    /// The share of its depth a body of `length` draws `distance` points of arc in from its
-    /// nearer end: nothing at the end, all of it from ``meltLength`` or the body's middle on.
-    static func melt(at distance: Double, length: Double) -> Double {
+    /// The share of its depth a body of `length`, laid along the middle of an `outline`, draws
+    /// `distance` points of arc in from its nearer end: nothing at the end, all of it from
+    /// ``meltLength``, less any head start, or the body's middle on.
+    ///
+    /// The ``headStart`` is an end's at the screen's top edge, where the outline ends too. It comes in
+    /// over the last points an end climbs to get there, so a body that is growing into a frame lights
+    /// the corners as it reaches them, and a drop under the notch has none.
+    static func melt(at distance: Double, length: Double, outline: Double) -> Double {
         let span = Swift.min(meltLength, length / 2)
-        return span > 0 ? ease(distance / span) : 0
+        guard span > 0 else { return 0 }
+        let start = Swift.max(headStart - abs(outline - length) / 2, 0)
+        let risen = ease(start / span)
+        return (ease((distance + start) / span) - risen) / (1 - risen)
     }
 
     /// The share of mode `mode` that smoothing leaves on a body of `length`:
@@ -142,10 +162,15 @@ enum MercuryHaze {
         depth + softness * depth / (1 + depth * (softness / softnessLimit))
     }
 
-    /// How far from the spine the haze ends where the veil stands `veil` and the liquid `body` from
-    /// it. It grows with both, so the deepest of each bounds a whole piece of the collar.
+    /// How far from the spine the silhouette stands where the veil stands `veil` and the liquid `body`
+    /// from it. It grows with both, so the deepest of each bounds a whole piece of the collar.
+    static func depth(veil: Double, body: Double) -> Double {
+        (veil * veil + body * body).squareRoot()
+    }
+
+    /// How far from the spine the haze ends there.
     static func reach(veil: Double, body: Double) -> Double {
-        reach(ofDepth: (veil * veil + body * body).squareRoot())
+        reach(ofDepth: depth(veil: veil, body: body))
     }
 
     /// How deep a collar stands at one station, and how much of that is liquid.
@@ -165,7 +190,7 @@ enum MercuryHaze {
         ///   - veil: `v`, and `veilSlope` its rate per point of arc.
         ///   - body: `b`, and `bodySlope` its rate per point of arc. Neither depth is negative.
         init(veil: Double, veilSlope: Double, body: Double, bodySlope: Double) {
-            let joined = (veil * veil + body * body).squareRoot()
+            let joined = MercuryHaze.depth(veil: veil, body: body)
             value = joined
             slope = joined > 0 ? (veil * veilSlope + body * bodySlope) / joined : 0
             liquid = joined > 0 ? body / joined : 0
@@ -245,22 +270,22 @@ enum MercuryHaze {
             glow * ease((offset - inkOffset) * inkRate)
         }
 
-        /// The field the crown is lifted from at `offset` on `chart`: the half ellipse over the
-        /// haze's footprint, `z = β·√(R² − n²)`, whose top lies along the rim, so the surface
-        /// leaves the housing's face flat and falls away from it.
+        /// The field the crown is lifted from at `offset`: the half ellipse over the haze's
+        /// footprint, `z = β·√(R² − n²)`, whose top lies along the rim, so the surface leaves the
+        /// housing's face flat and falls away from it.
         ///
-        /// Its lean along the body is taken per point of the spine's arc, without the chart's
-        /// metric. Around a corner the metric nearly doubles within the 3 pt its bend eases in
-        /// over, before the outward normal has turned. A lean that fell with it swung the
-        /// reflection back and forth there, and drew a dark cut across the lip.
+        /// It faces the room as the bottom run does, whichever way the outline has turned, and its
+        /// lean along the body is taken per point of the spine's arc. The collar is one glow, not a
+        /// tube bent around the housing. A normal that turned with a corner read the side of the room
+        /// there, and one corner in three then kept less than half the chin's light, so the light broke
+        /// off at it.
         @inline(__always)
-        func crown(at offset: Double, on chart: MercurySpine.Chart) -> MercuryField.Sample {
-            let lean = reachRate * chart.tangent
-            return MercuryField.Sample(
+        func crown(at offset: Double) -> MercuryField.Sample {
+            MercuryField.Sample(
                 value: reach - offset,
-                gradient: lean - chart.normal,
+                gradient: SIMD2(reachRate, 1),
                 radius: reach,
-                radiusGradient: lean
+                radiusGradient: SIMD2(reachRate, 0)
             )
         }
     }

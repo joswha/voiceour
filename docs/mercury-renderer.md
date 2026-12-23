@@ -479,7 +479,7 @@ The island's listening lip is 140 × 9.3. In rooms that are one uniform wall but
 
 A tail of these uniform-room failures remains, about 1.2 per instant across the crest cycle. The benchmark's screen at 600 substeps is the designed single draw from it, and it draws none. The collar has no such tail: it reads the room at its roughest level, where no source is small enough to miss, and none of its 64 sessions crushes any of its body. On the island speaking stays longer and deeper than listening; on the collar it is deeper around the same frame. On both ladders warming stays a bead.
 
-The collar measures its ladder along its outline: the bottom run $B$ and, per side, the corner $C$ and wall $W$. Listening and speaking both frame the notch: they take the whole outline, $B+2C+2W$, 232 pt around the 185×32 pt housing, so each end lies where a wall meets the screen's top edge, and the melt runs the liquid out to nothing there. At rest the speaking frame's liquid is 0.8 pt deep at the foot of each wall, 5.8 pt where each corner meets the chin, and 17.5 pt in the middle: it gathers under the notch, and beside it the veil alone stands. The two differ in depth and in the voice. Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing too, so it is asked for about 1.7 times as long as the island's to stand as wide; the shortest outcome, the gather, is a tenth deeper besides, and the collapse, whose two drips the pinch and the melt would both thin, half as deep again. Under every rung the veil stands around the whole housing, so a rung says only where the liquid is.
+The collar measures its ladder along its outline: the bottom run $B$ and, per side, the corner $C$ and wall $W$. Listening and speaking both frame the notch: they take the whole outline, $B+2C+2W$, 232 pt around the 185×32 pt housing, so each end lies where a wall meets the screen's top edge, and the melt runs the liquid out to nothing there. At rest the speaking frame's liquid is 4.2 pt deep at the foot of each wall, 11.1 pt where each corner meets the chin, and 17.5 pt in the middle: it gathers under the notch, goes around the corners, and dies away over the walls. The two differ in depth and in the voice. Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing too, so it is asked for about 1.7 times as long as the island's to stand as wide; the shortest outcome, the gather, is a tenth deeper besides, and the collapse, whose two drips the pinch and the melt would both thin, half as deep again. Under every rung the veil stands around the whole housing, so a rung says only where the liquid is.
 
 `MercurySimulation.Drive.target(for:reduceMotion:)` is the one place a live drive is built: the pose on the ladder its layout climbs, the meter buffer, $L_{max}$, and the layout's ceiling.
 
@@ -637,9 +637,9 @@ $$
 
 where $p$ is one device pixel in points. That is the island's edge; a collar's is its haze ([Ink and haze](#ink-and-haze)). The collar borders the housing all along its spine, and there coverage is multiplied by $\operatorname{clamp}(\tfrac12+d/p,0,1)$, the same ramp on the chart's `rimDistance` $d$, the distance outside the outline's circular corners, so the hardware edge is antialiased instead of drawn by pixel centre. On the walls and the bottom $d=n$. On a corner it is not: the eased spine stands up to $g$ outside the circular rim, and a pixel centred in that sliver lies inside the body and outside the hardware.
 
-The rasterizer charts every pixel centre. On a horizontal run $s$ depends on $x$ alone, so each pixel column memoizes the station sample at its arc length, or a collar's cross-section there, and the rest of the column reuses it; beside a collar's wall $s$ depends on $y$ alone, so a row's run of pixels there shares one section the same way. The memos cache `stationSample(at:)` and `section(at:pixelSize:isCrisp:)` and are never a second evaluator. A conservative mask skips pixels the body cannot cover. Each frame it marks, row by row, the 8-pixel column blocks touched by a box around every piece of the body, plus one pixel. An island piece is a station interval or a cap, grown by its own provable coverage reach, half a pixel times the bound on $\|\nabla\phi\|$ over it. A collar's pieces cover its whole outline, cut at the spine's joins and at the body's stations. Each runs from the rim out to $R$ of the deepest liquid and veil at its ends, where the haze ends, so it needs no ramp past it, and a piece on a corner starts at $-g$, to hold the sliver its chart reaches below the spine. The marked blocks are visited in the same row-major order as a loop over every canvas pixel, so the image, and even the calibration's radiance sample sequence, is bit-identical to that loop.
+The rasterizer charts every pixel centre. On a horizontal run $s$ depends on $x$ alone, so each pixel column memoizes the station sample at its arc length, or a collar's cross-section there, and the rest of the column reuses it; beside a collar's wall $s$ depends on $y$ alone, so a row's run of pixels there shares one section the same way. The memos cache `stationSample(at:)` and `section(at:pixelSize:isCrisp:)` and are never a second evaluator. A conservative mask skips pixels the body cannot cover. Each frame it marks, row by row, the 8-pixel column blocks touched by a box around every piece of the body, plus one pixel. An island piece is a station interval or a cap, grown by its own provable coverage reach, half a pixel times the bound on $\|\nabla\phi\|$ over it. A collar's pieces cover its whole outline, cut at the spine's joins and at the body's stations. Each runs from the rim out to $R$ of the deepest liquid and veil at its ends, where the haze ends, so it needs no ramp past it; with the crisp edge it runs to their $e$ and half a pixel past it, a third less to visit. A piece on a corner starts at $-g$, to hold the sliver its chart reaches below the spine. The marked blocks are visited in the same row-major order as a loop over every canvas pixel, so the image, and even the calibration's radiance sample sequence, is bit-identical to that loop.
 
-A chart depends on the spine and the pixel alone, never on the body, so the rasterizer keeps the charts of the pixels around the collar's two corners from frame to frame: each corner's quadrant, out to 1 pt past the haze of a body at the spine's ceiling over the veil, 37.9 pt. Only those charts are dear, a plateau's arctangent or a ramp's Newton steps; every other pixel is charted afresh in a few multiplies. The kept charts are forgotten whenever the spine, the canvas, or the scale changes, and each is bit-identical to a fresh one. Without them the speaking collar's raster cost 0.07 ms more in haze and 0.25 ms more with the crisp edge, over four interleaved pairs.
+A chart depends on the spine and the pixel alone, never on the body, so the rasterizer keeps the charts of the pixels around the collar's two corners from frame to frame: each corner's quadrant, out to 1 pt past the haze of a body at the spine's ceiling over the veil, 37.9 pt. Only those charts are dear, a plateau's arctangent or a ramp's Newton steps; every other pixel is charted afresh in a few multiplies. The kept charts are forgotten whenever the spine, the canvas, or the scale changes, and each is bit-identical to a fresh one. Without them the speaking collar's raster cost 0.09 ms more in haze and 0.19 ms more with the crisp edge, over four interleaved pairs.
 
 ## Half-elliptic crown
 
@@ -760,7 +760,7 @@ $$
 
 The source coefficients are power-centred before tinting. Individual reflections can therefore carry colour while the whole room remains neutral.
 
-At 6.5% the tint is visible in reflections and keeps every island body under the benchmark's 0.12 local-saturation and 0.06 whole-body-cast bounds; the worst cast over the 4,096-room island screen is 0.0406. At 7% a room of the collar's corpus cast both of its bodies past 0.06 while they were polished, whatever their pose. Haze averages one broad patch of the room over the whole body, so that patch's tint is the body's: the collar's worst cast is 0.0599, under a bound of its own, 0.07. The tint carries no luminance, so the screen's median, highlight, ground, and crushed verdicts are the same at either strength.
+At 6.5% the tint is visible in reflections and keeps every island body under the benchmark's 0.12 local-saturation and 0.06 whole-body-cast bounds; the worst cast over the 4,096-room island screen is 0.0406. At 7% a room of the collar's corpus cast both of its bodies past 0.06 while they were polished, whatever their pose. Haze averages one broad patch of the room over the whole body, so that patch's tint is the body's: the collar's worst cast is 0.0595, under a bound of its own, 0.07. The tint carries no luminance, so the screen's median, highlight, ground, and crushed verdicts are the same at either strength.
 
 ### Analytic roughness prefilter
 
@@ -913,7 +913,7 @@ $$
  Y=0.2126R+0.7152G+0.0722B
 $$
 
-across both listening and speaking bodies for the session's actual room, look, and body seed, laid out as the layout it lights draws them: the look's tuned law and body kit shape them, its crown lifts them, and its paint table shades them. Each body is placed at rest on its pose and advanced 180 substeps on its meter buffer held still, the syllable for speaking and the quiet room for listening, and every fourth pixel more than half covered, and on a collar at least half lit through its ink, enters the pool. The layout matters as much as the pose: a collar shows only the outer half of a chin and walls, which sweeps a different part of the room than the island's whole crown, so a collar is lit by its own response. `MercuryEngine` meters the first layout a session draws and, in the same room and look, each other layout a frame arrives on whose scene anchors its process-wide cache does not already hold, so the metering is paid at most once per layout and never per frame. The response takes scene anchors $s_m=p50$ and $s_h=p98$ and maps them to
+across both listening and speaking bodies for the session's actual room, look, and body seed, laid out as the layout it lights draws them: the look's tuned law and body kit shape them, its crown lifts them, and its paint table shades them. Each body is placed at rest on its pose and advanced 180 substeps on its meter buffer held still, the syllable for speaking and the quiet room for listening, and every fourth pixel more than half covered, and on a collar at least half lit through its ink, enters the pool. The layout matters as much as the pose: a collar shows only the outer half of a crown, which sweeps a different part of the room than the island's whole one, so a collar is lit by its own response. `MercuryEngine` meters the first layout a session draws and, in the same room and look, each other layout a frame arrives on whose scene anchors its process-wide cache does not already hold, so the metering is paid at most once per layout and never per frame. The response takes scene anchors $s_m=p50$ and $s_h=p98$ and maps them to
 
 $$
  y_m=0.32,\qquad y_h=0.87.
@@ -1011,21 +1011,29 @@ $$
  e'=\frac{v(s)\,v'(s)+b\,b'}{e},
 $$
 
-so the deeper of the two carries the silhouette, and where they are alike it turns from one to the other with no crease. Beside a 185 pt housing the notch seems about 9 pt wider on each side in every state: solid black for 5 pt past the photographed hardware, half gone at 9 pt, and clear by 13 pt. Under the speaking chin the silhouette stands 20.2 pt from the spine, 18.2 pt below the housing macOS reports.
+so the deeper of the two carries the silhouette, and where they are alike it turns from one to the other with no crease. Beside a 185 pt housing the notch seems about 9 pt wider on each side in every state. Halfway down the wall it is solid black for 4 to 5 pt past the photographed hardware, half gone at 9 pt, and clear by 14 pt. Under the speaking chin the silhouette stands 20.2 pt from the spine, 18.2 pt below the housing macOS reports.
 
 The veil covers the hardware, so it is the same under every look: the [body kit](#body-kit) shapes the liquid and leaves the veil alone.
 
 ### Melt and swell
 
-Along the body, each end swells from nothing over 80 pt of arc, or over half of a shorter body, which is then one bell. With $s_0$ and $s_1$ the body's ends,
+Along the body, each end swells from nothing over $\ell=\min(80,\,L/2)$ points of arc, so a short body is one bell. With $d$ the distance in from the nearer of the body's ends $s_0$ and $s_1$, and $L_o$ the length of the outline the body lies along,
 
 $$
- M=\mathcal E\left(\frac{\min(s-s_0,\;s_1-s)}{\min(80,\;L/2)}\right),
+ d=\min(s-s_0,\;s_1-s),
+ \qquad
+ d_0=\max\left(20-\frac{|L_o-L|}2,\;0\right),
+$$
+
+$$
+ M=\frac{\mathcal E\left(\dfrac{d+d_0}{\ell}\right)-\mathcal E\left(\dfrac{d_0}{\ell}\right)}{1-\mathcal E\left(\dfrac{d_0}{\ell}\right)},
  \qquad
  y_T=H_0\,G_s\,M\,e^{\theta_T}.
 $$
 
-The liquid runs out into the veil as a drop hangs from an edge it wets, and there is no round end to cut off beside the notch. On a frame, 80 pt spans the wall, the corner, and a quarter of the bottom run: the liquid starts from nothing where the wall meets the screen's top edge and carries its weight under the housing.
+The liquid runs out into the veil as a drop hangs from an edge it wets, and there is no round end to cut off beside the notch.
+
+**Head start.** An end at the screen's top edge has $d_0=20$ pt of its swell behind it already, up in the bezel, so it leaves the edge rising. Light shows only where there is liquid ([Ink and haze](#ink-and-haze)), and a frame that swelled from the edge itself stood a third of its depth where each corner meets the chin: its light broke off there. With the head start 0.89 of the light is left at that point, 0.70 halfway around the corner, 0.28 at the foot of the wall, and none at the edge, so it goes around the corner and dies away over the wall. The head start comes in over the last 20 pt an end climbs to the edge: a body growing into a frame lights the corners as it reaches them, and a drop under the notch has none.
 
 The drawn waves are smoothed along the arc by a Gaussian of $\sigma=16$ pt, which scales each mode by the Gaussian's own transform:
 
@@ -1043,7 +1051,7 @@ $$
  M\,|\theta|\le0.03\ \mathrm{pt^{-1}}\,H_0.
 $$
 
-A newborn body wells up smoothly and waves once there is something to wave: `MercurySimulationTests` holds the drawn depth within a factor of 1.6 of the body's own, and its change under 4 pt a frame, through the first second at every seed it tries. The melt is on the left because the thin ends take proportionally more, so the film there never holds back the waves under the housing. Over 20 s of every pose on four seeds a settled body used at most 84% of the limit, so it shapes no pose, only an emergence.
+A newborn body wells up smoothly and waves once there is something to wave: `MercurySimulationTests` holds the drawn depth within a factor of 1.6 of the body's own, and its change under 4 pt a frame, through the first second at every seed it tries. The melt is on the left because the thin ends take proportionally more, so the film there never holds back the waves under the housing. Over 20 s on six seeds a settled listening frame never reaches the limit, and a speaking one would pass it on 0.03% of its substeps around the 185×32 pt housing, by at most 1.5%, and on 1.4% around the 220×38 pt one, by at most 10%, so it shapes an emergence and hardly ever a pose.
 
 ### Ink and haze
 
@@ -1069,27 +1077,29 @@ $$
  R(e)=e+w(e),
 $$
 
-16.2 pt from the spine beside the notch, 29.7 pt under the speaking chin, and 36.8 pt under the deepest one the ceiling allows. $R$ only grows with the depth, so the deepest liquid and veil of a piece bound its haze, which is all the raster's sparse mask needs.
+16.2 pt from the spine where the veil stands alone beside the notch, 29.7 pt under the speaking chin, and 36.8 pt under the deepest one the ceiling allows. $R$ only grows with the depth, so the deepest liquid and veil of a piece bound its haze, which is all the raster's sparse mask needs.
 
-**Ink**, $\ell$, is the share of the liquid's light that gets through. It multiplies the displayed light, after the response, so the rim is the hardware's own black in every room and look, for at least the 2 pt of the root. The 10 pt joined to the depth keep a body just leaving the notch black until it gathers. And light shows only where there is liquid, by $b/e$, its share of the depth: the veil alone is black to its edge, and so are the thin ends of a frame beside the notch, which lit were a bright line between two dark ones, trim around the hardware. A speaking chin is clear of ink by its silhouette, and because the light keeps rising almost to there, no lit band has an inner edge of its own.
+**Ink**, $\ell$, is the share of the liquid's light that gets through. It multiplies the displayed light, after the response, so the rim is the hardware's own black in every room and look, for at least the 2 pt of the root. The 10 pt joined to the depth keep a body just leaving the notch black until it gathers. And light shows only where there is liquid, by $b/e$, its share of the depth: the veil alone is black to its edge, beside a drop and at the top of a frame's walls, which lit from end to end were a bright line between two dark ones, trim around the hardware. A speaking chin is clear of ink by its silhouette, and because the light keeps rising almost to there, no lit band has an inner edge of its own.
 
 ### The crown on the haze
 
-The crown stands on the haze's footprint rather than on the silhouette: the half ellipse of [Half-elliptic crown](#half-elliptic-crown) with $r=R$ and $\phi=R-n$, so $z=\beta\sqrt{R^2-n^2}$. A crown's limb is where a mirror turns edge-on and gathers the whole room into a hard line. At $R$ the body has already vanished, so that line is never seen, and at the rim the surface leaves the housing's face flat. Its gradients are
+The crown stands on the haze's footprint rather than on the silhouette: the half ellipse of [Half-elliptic crown](#half-elliptic-crown) with $r=R$ and $\phi=R-n$, so $z=\beta\sqrt{R^2-n^2}$. A crown's limb is where a mirror turns edge-on and gathers the whole room into a hard line. At $R$ the body has already vanished, so that line is never seen, and at the rim the surface leaves the housing's face flat. All the way around the housing its gradients are the bottom run's,
 
 $$
- \nabla\phi=\tfrac14\frac{dR}{ds}\,\mathbf T-\mathbf N,
+ \nabla\phi=\tfrac14\frac{dR}{ds}\,\hat x+\hat y,
  \qquad
- \nabla r=\tfrac14\frac{dR}{ds}\,\mathbf T.
+ \nabla r=\tfrac14\frac{dR}{ds}\,\hat x.
 $$
 
-The quarter stands for the scattering: haze averages each reflection over a lobe wider than the waves are steep, which takes most of their lean away. It still moves a sheen along each crest; from about a half, the lean broke the reflection up beside each corner. The metric $J$ of [One scalar field](#one-scalar-field-for-pixels-and-interaction) is left out for the same reason. Around a corner $J$ nearly doubles within the 3 pt the bend eases in over, before the normal has turned, and a lean that fell with it swung the reflection back and forth there and drew a dark cut across the lip.
+The quarter stands for the scattering: haze averages each reflection over a lobe wider than the waves are steep, which takes most of their lean away. It still moves a sheen along each crest; from about a half, the lean broke the reflection up beside each corner.
+
+The outline's own turn is left out. The collar is one glow, not a tube bent around the housing. A normal that turned with a corner read the side of the room there, and rooms differ most in their sides: around both corners of a listening body in 40 rooms, one corner in three kept less than half the chin's light and one in six less than a third, so the light broke off at it. Facing the room as the bottom run does, the darkest of the 80 keeps 0.64 of it.
 
 ### The collar's light
 
 Haze scatters what it reflects, so a collar reads the room at its roughest prefiltered level, 0.25 (`MercuryEnvironment.scattered`): one table read a pixel, as on the island, from a level that is baked when a collar first asks for it. Every finish leaves that level alone ([Finish](#finish)), so Finish is the one option of a look that a collar does not show.
 
-At that level the benchmark's 64 stock rooms meter a contrast $s_h/s_m$ of 1.30 at their median and 1.82 at most. The response stretches whatever contrast it is given onto the same two targets, so the smoother the haze made a room, the harder the response drew it: a typical room came out as a bright line beside a dark one. A collar's solve therefore takes
+At that level the benchmark's 64 stock rooms meter a contrast $s_h/s_m$ of 1.31 at their median and 1.83 at most. The response stretches whatever contrast it is given onto the same two targets, so the smoother the haze made a room, the harder the response drew it: a typical room came out as a bright line beside a dark one. A collar's solve therefore takes
 
 $$
  s_h\leftarrow\max(s_h,\,4\,s_m),
@@ -1097,7 +1107,7 @@ $$
  y_m\leftarrow1.55\,y_m.
 $$
 
-The floor leaves every stock room its own contrast. Of the looks, only Oil Slick, Arctic Platinum, and Midnight Cruise offer more in some of those rooms, 6.9 at most. The lift, from the stock 0.32 to 0.50, gives back what the ink and the edge both take from the light. Increase Contrast re-solves the same floored anchors, and a look's Brightness and Contrast move the collar's targets as they move the island's.
+The floor leaves every stock room its own contrast. Of the looks, only Oil Slick, Arctic Platinum, and Midnight Cruise offer more in some of those rooms, 7.2 at most. The lift, from the stock 0.32 to 0.50, gives back what the ink and the edge both take from the light. Increase Contrast re-solves the same floored anchors, and a look's Brightness and Contrast move the collar's targets as they move the island's.
 
 ### One pixel per point
 
@@ -1105,7 +1115,7 @@ Haze dissolves over points rather than pixels, so a hazed collar is drawn at one
 
 ### The crisp edge
 
-The haze is the one translucent thing the body draws. For a reader who asked for less transparency or more contrast, $\tilde w$ is half a pixel: the same body, ink, crown, and light end in one pixel's ramp on the same silhouette, drawn at 2×.
+The haze is the one translucent thing the body draws. For a reader who asked for less transparency or more contrast, $\tilde w$ is half a pixel: the same body, ink, crown, and light end in one pixel's ramp on the same silhouette, drawn at 2×. It covers nothing past that ramp, so its frame visits boxes that stop there ([One scalar field](#one-scalar-field-for-pixels-and-interaction)).
 
 ### Rejected for the collar
 
@@ -1114,7 +1124,8 @@ The haze is the one translucent thing the body draws. For a reader who asked for
 | The island's polished cross-section | Rejected. Against black hardware it reads as trim clipped around the notch. |
 | Walls that only soften the hardware's edge | Rejected. The straight walls stayed in plain sight, and the notch read smaller than the collar around it. |
 | Walls as deep as the chin | Rejected. The first collar's read as a tube around the housing. |
-| Light on the veil | Rejected. Beside black hardware a lit side reads as an outline around the notch. |
+| Walls lit up to the screen's top edge | Rejected. Beside black hardware a side lit from end to end reads as an outline around the notch. |
+| A frame longer than the outline, its ends up in the bezel | Rejected. It lit the corners as well as the head start does, but 32 pt more of body follows the voice 27 to 39% more strongly in every mode, and the waves ran up against their limit. |
 | Ears along the screen's top edge | Rejected. The veil's flare already joins the bezel as the hardware does, and anything longer covers menu titles, or an empty band over a full-screen app. |
 | Giving the walls back while the pointer is in the menu bar | Rejected. The notch would shrink as the pointer neared it, and clicks there pass through the collar either way. |
 | A crown 1.3 times as wide as the haze | Rejected. It evened the reflection in two rooms and broke it up in a third. |
@@ -1527,7 +1538,7 @@ Each raster row is shaded in stages. A pixel's shading is one chain of dependent
 
 ## Measured gates
 
-`make ui-mercury-bench` is permanent and production-backed, and `make check` runs it. The hard-gate column is the contract `MercuryChromeBenchmark` enforces. The result column of the first table is the stock look's measurement on the development M4 Pro: the island's of 2026-10-30, four runs on an idle machine, and the collar's of 2026-12-22, three runs beside other work, in which the island's raster p50 read 0.387–0.399 ms, each with the range where the runs differ. Rerun the target for current values, which it writes to `.build/ui-harness/mercury/benchmark.json`.
+`make ui-mercury-bench` is permanent and production-backed, and `make check` runs it. The hard-gate column is the contract `MercuryChromeBenchmark` enforces. The result column of the first table is the stock look's measurement on the development M4 Pro: the island's of 2026-10-30, four runs on an idle machine, and the collar's of 2026-12-23, three runs beside other work, in which the island's raster p50 read 0.384–0.385 ms, each with the range where the runs differ. Rerun the target for current values, which it writes to `.build/ui-harness/mercury/benchmark.json`.
 
 | measurement | result | hard gate |
 | --- | ---: | ---: |
@@ -1542,13 +1553,13 @@ Each raster row is shaded in stages. A pixel's shading is one chain of dependent
 | engine + layer p50 / p99 | 0.345–0.352 / 0.386–0.420 ms | ≤0.65 / 0.85 ms |
 | engine + layer CPU at 120 Hz | 0.0411–0.0421 core | ≤0.08 core |
 | collar sessions | 64/64 pass | zero failures |
-| collar displayed median, listening / speaking | 0.490–0.504 / 0.474–0.522 | 0.35–0.65 |
-| collar 95th percentile | 0.517–0.746 | 0.40–0.92 |
+| collar displayed median, listening / speaking | 0.488–0.503 / 0.474–0.520 | 0.35–0.65 |
+| collar 95th percentile | 0.517–0.755 | 0.40–0.92 |
 | collar near-white area, standard / Increase Contrast | 0 / 0 | ≤0.02 |
-| hazed collar raster p50 / p99 | 0.219–0.226 / 0.229–0.262 ms | ≤0.55 / 0.70 ms |
-| hazed collar raster CPU at 120 Hz | 0.0264–0.0270 core | ≤0.066 core |
-| crisp collar raster p50 / p99 | 0.519–0.540 / 0.545–0.658 ms | ≤0.55 / 0.70 ms |
-| crisp collar raster CPU at 120 Hz | 0.063–0.065 core | ≤0.066 core |
+| hazed collar raster p50 / p99 | 0.242–0.244 / 0.261–0.276 ms | ≤0.55 / 0.70 ms |
+| hazed collar raster CPU at 120 Hz | 0.0290–0.0292 core | ≤0.066 core |
+| crisp collar raster p50 / p99 | 0.492–0.495 / 0.526–0.544 ms | ≤0.55 / 0.70 ms |
+| crisp collar raster CPU at 120 Hz | 0.0595–0.0596 core | ≤0.066 core |
 
 The look gates run in the same target. They report under `overcastDistribution`, `looks` (the collar's corpus under `looks.collarLooks`), and `lookPerformance`, and on the run's second `mercury-benchmark:` line:
 
@@ -1579,13 +1590,13 @@ The visual companion is `make ui-mercury`, which writes the contact sheets liste
 The relevant automated contracts include:
 
 - `MercurySimulationTests`: replay and batch independence through emergence, lean, frame forcing, and an arrival; distinct seeds; containment under adversarial meters and at the widest skew on the deepest body; a collar drawn under its own 24 pt ceiling whatever its meter, its speaking chin reaching past the island's 17; a body at its height wall that keeps its crests, reaching 13.24 pt and never passing it; time-averaged edge independence on live and still poses, with the contact line lowering the mirror correlation; Reduce Motion stillness; one-shot outcome impulses; distinct poses, speaking longer and deeper than listening; emergence from nothing; gesture wobble that Reduce Motion removes; the skew's area share and the neck's unbroken waist; a lean inside the sway wall, and the speaking island body stopped at its track's end; one kick per arrival token, and an older token that never kicks again; the collar ladder framing the notch or hanging under it, every rung deepened by its ceiling, none held by its height wall and each deep enough for the whole veil, and its drive limits; draining and dismissing asking both ladders for nothing; a drive carrying the controller's drain, lean, and arrival; a collar welling up out of the notch without a jump in its drawn depth; a retune back to stock running the stock law bit for bit, and a retune that moves nothing; every tune extreme inside the island and the collar through adversarial meters, gestures, replay, Reduce Motion, shoves and arrivals, swallow, and emergence; following compensation handing every mode its stock following; no Shimmer holding a silent body still off the capsule, and Reduce Motion removing shimmer whatever the tune; Slither keeping the two edges apart; Drama scaling the blows and not the gathering; Morph pacing the shape and never the swallow; the body kit as a drawing transform of the stock law that keeps every pose distinct; a replay retracing the live transition from processing, and a rearmed gesture landing on the next advance only; a tune clamped before it enters the law; tuned advancing replayable and batch independent;
-- `MercuryStockBaselineTests`: the stock look against frozen FNV-1a digests, the island's printed on `96fa829` and the collar's when it was given its veil — 24 trajectories, 14 on the island (one handing off to the collar) and 10 on the collar, through emergence, live meters, every gesture, Reduce Motion turned on mid-swing, meters pressing containment, uneven batching, the sway wall, arrivals, panel forcing, the swallow, and the hand-off; the calibrated gains' bit patterns; Studio radiance at five roughness levels with every field of the island and collar responses for three seeds; and the raster bytes of two island and two collar frames under both contrast settings;
+- `MercuryStockBaselineTests`: the stock look against frozen FNV-1a digests, the island's printed on `96fa829` and the collar's when its light went around the corners — 24 trajectories, 14 on the island (one handing off to the collar) and 10 on the collar, through emergence, live meters, every gesture, Reduce Motion turned on mid-swing, meters pressing containment, uneven batching, the sway wall, arrivals, panel forcing, the swallow, and the hand-off; the calibrated gains' bit patterns; Studio radiance at five roughness levels with every field of the island and collar responses for three seeds; and the raster bytes of two island and two collar frames under both contrast settings;
 - `MercuryHazeTests`: a collar's edge half transparent exactly on the silhouette and opaque at the rim, at every depth, at both raster scales, hazed and crisp; ink that keeps a film black to its edge and clears under the housing; a veil that is black wherever no liquid lies over it, comes and goes with the body, and only thins away from the screen's top edge, at the rate it reports;
 - `MercuryGelTests`: the propagator as the identity at zero step and a semigroup under doubling; the arm-off block against the closed-form damped oscillator; the stationary covariance against the Lyapunov equation and an impulse-response sum; a struck fundamental that rings and a held one that remembers how long it was held; positive, finite modal parameters across the modal range; a zero state that stays zero; batch independence; Tempo running every mode faster while Viscosity only damps it; the following gain as the steady swing of a carried equilibrium;
 - `MercuryBodyShapeTests`: an aspect step that rings and settles at constant volume; Reduce Motion taking every rung of the island and collar ladders straight to every other, emergence and swallow included, whether it is on from the start or turned on up to 60 gel substeps into the transition, with length, half-height, sway, skew, and neck each monotone, at every Morph; volume without overshoot; `L·H = V` through wobble, kicks, forcing, and a swallow; adversarial drives that never leave the limits on the island or a collar spine; a pose past the sway wall or the track's end equal to the pose at it; the sway stopped at the island track's ends, with the whole wall left on the collar; a reset that lands where a step holds the pose; a swallow that empties monotonically with and without Reduce Motion; emergence in pose; a pose step that snaps where a force creeps; frame forcing as an exact equilibrium shift; batch independence; Morph pacing the shape laws and never the volume;
 - `MercuryCrownTests`: analytic derivatives, full crown, limb regularization, each across the Crown range at the island's depths and the collar's 24 pt ceiling;
 - `MercurySpineTests`: the island axis; collar regions, clamped corners, joins with the plateau's exact curvature and a frame that is the curve's own, and mirror symmetry; eased bends whose curvature is continuous across every join and ramp hand-over and which keep their circle's footprint, with $S=1.62051\,\rho$, $\kappa_p\rho=1.14038$, and a rim gap of $0.04873\,\rho$; `rimDistance` as the distance outside the circular housing; ramp feet within four Newton steps; chart round trips, the brute-force nearest point against a resampled outline whose eased bends are integrated by Simpson's rule from their curvature profile alone, the curvilinear metric, and no chart exactly inside the housing and above the screen; walls that chart everything beside them up to the screen's top edge and run on into the bezel past either end; one station per column on horizontal runs;
-- `MercuryFieldTests`: pixel/hit identity on the island and both fixture collars; the island bit for bit as the closed-form straight ribbon; island containment; no island body reaching either end of its 196 pt canvas at full lean, under the hardest drag, or on adversarial meters; the wider island canvas adding only transparent margins, byte for byte and metered sample for sample; one connected body, a collar's running out into its veil at both ends; the hit region's panel-to-field conversion; one evaluation behind value, gradient, and sample; the analytic gradient against central differences on every collar primitive; a gradient continuous across every join; housing exclusion; a body that leaves the housing in its own black; opaque black beside both walls in every state on both fixture housings, hazed and crisp, with the menu bar clear 16 pt out; housing-rim antialiasing; the sparse raster against the full loop, hazed and crisp, with covered pixels in the rim sliver on both collars;
+- `MercuryFieldTests`: pixel/hit identity on the island and both fixture collars; the island bit for bit as the closed-form straight ribbon; island containment; no island body reaching either end of its 196 pt canvas at full lean, under the hardest drag, or on adversarial meters; the wider island canvas adding only transparent margins, byte for byte and metered sample for sample; one connected body, a collar's running out into its veil at both ends; the hit region's panel-to-field conversion; one evaluation behind value, gradient, and sample; the analytic gradient against central differences on every collar primitive; a gradient continuous across every join; housing exclusion; a body that leaves the housing in its own black; opaque black beside both walls in every state on both fixture housings, hazed and crisp, with the menu bar clear 18 pt out; light that goes around both corners and dies away over the walls in rooms with a dark side; housing-rim antialiasing; the sparse raster against the full loop, hazed and crisp, with covered pixels in the rim sliver on both collars;
 - `MercuryEnvironmentTests`: positivity, seed replay, power conservation, chroma neutrality, octahedral seam continuity; stock lighting baking the shipped rooms, the finish level layout, white balance without exposure, underglow from below, lit-room replay; a room rebuilt from cached levels equal to its cold bake, and a rough Overcast room keeping its own smooth level;
 - `MercurySpectralTests`: colour-matching and D65 tables against their published integrals and chromaticity, white mapping, sampled-constant provenance, neutral normal incidence, complex-amplitude Fresnel cross-check;
 - `MercuryPaintTests`: the stock table bit for bit against the spectral oracle, and its reads bit for bit through the shipped lerp; paints sharing the stock observer, mercury's substrate as the stock oracle's table, and bare spectral mercury as the stock oracle; dataset rows, film dispersion, the closed-form conductor, vanishing films, the gamut floor keeping luminance and hue, every metal under every coat against its spectral oracle, unit-luminance white balance, the stock albedo, Clear Coat as colourless Candy, one table per equivalent paint, user colours;

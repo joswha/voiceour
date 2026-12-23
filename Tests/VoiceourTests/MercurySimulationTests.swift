@@ -703,12 +703,12 @@ struct MercurySimulationTests {
 
         speaking.update(layout: layout)
         let collared = MercurySimulation.Drive.target(for: speaking, reduceMotion: false)
-        #expect(collared.isCollar)
+        #expect(collared.outline == spine.length)
         #expect(Double(collared.pose.length) == spine.length)
         #expect(collared.maxLength == spine.length + 2 * MercuryMetrics.maxSway)
         #expect(collared.maxHalfHeight == spine.maxHalfHeight)
         let island = MercurySimulation.Drive.target(for: Self.model(Self.speaking), reduceMotion: false)
-        #expect(!island.isCollar)
+        #expect(island.outline == nil)
         #expect(island.pose == MercuryPose.target(for: Self.model(Self.speaking)))
         #expect(island.maxLength == Double(MercuryMetrics.maxLength))
         #expect(island.maxHalfHeight == Double(MercuryMetrics.maxHalfHeight))
@@ -1598,7 +1598,8 @@ struct MercurySimulationTests {
         let isCollar = layout.kind == .collar
         return (isCollar ? 1...last - 1 : 0...last).map { station in
             let fromEnd = length * Double(Swift.min(station, last - station)) / Double(last)
-            let melt = isCollar ? MercuryHaze.melt(at: fromEnd, length: length) : 1
+            let melt =
+                isCollar ? MercuryHaze.melt(at: fromEnd, length: length, outline: layout.spine.length) : 1
             return (Double(geometry.top[station]) - Double(geometry.bottom[station])) / 2 / melt
         }.min() ?? 0
     }

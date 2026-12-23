@@ -69,7 +69,8 @@ struct MercuryPose: Equatable {
     ///
     /// - Listening and speaking frame the notch: they take the whole outline, `B + 2 C + 2 W`, 232 pt
     ///   on the 185x32 notch, so the liquid starts from nothing where each wall meets the screen's
-    ///   top edge and gathers under the housing (`MercuryHaze.melt(at:length:)`).
+    ///   top edge, is lit around the corners and gathers under the housing
+    ///   (`MercuryHaze.melt(at:length:outline:)`).
     /// - Every other rung is a drop under the notch. The melt runs a drop's ends out to nothing, so
     ///   a collar's is asked for about 1.7 times as long as the island's to stand as wide. The
     ///   shortest outcome, the gather, is a tenth deeper, and the collapse, whose two drips the

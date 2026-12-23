@@ -71,7 +71,7 @@ struct MercuryArrival: Equatable, Sendable {
 /// proof and calibration all stay on the stock law and the stock envelope.
 ///
 /// A collar draws two shares of ``MercuryHaze`` more, both exactly 1 on the island: each station's
-/// depth times ``MercuryHaze/melt(at:length:)``, which runs both ends out to nothing, and each
+/// depth times ``MercuryHaze/melt(at:length:outline:)``, which runs both ends out to nothing, and each
 /// mode times ``MercuryHaze/swell(mode:length:)``, which smooths the waves. The gauge measures the
 /// edges with both in, so a collar is contained as it is drawn, and it also holds a collar's waves
 /// to ``MercuryHaze/waveLimit(depth:)``. A collar's geometry also carries the veil around the
@@ -104,8 +104,9 @@ final class MercurySimulation {
         /// Points: the ceiling every drawn edge stays inside, the layout spine's
         /// `maxHalfHeight`. The island's 17, or the collar's deeper chin ceiling.
         var maxHalfHeight: Double = Double(MercuryMetrics.maxHalfHeight)
-        /// The body lies along a collar's spine, and is drawn through ``MercuryHaze``.
-        var isCollar = false
+        /// Points: the whole outline of the collar the body lies along, drawn through ``MercuryHaze``.
+        /// Nil on the island.
+        var outline: Double?
         /// The hand-off's arrival kick: applied once, and only for a token newer than every one
         /// applied since the last reset.
         var arrival: MercuryArrival?
@@ -240,8 +241,9 @@ final class MercurySimulation {
     /// The pose a replay starts from. ``rearmGesture(from:)`` hands it over, and the next advance
     /// that moves the body places the body shape on it.
     private var replaySource: MercuryPose?
-    /// Whether the last drive laid the body on a collar, which draws the stock length.
-    private var collared = false
+    /// The outline of the collar the last drive laid the body along, which draws the stock length. Nil
+    /// on the island.
+    private var outline: Double?
 
     /// `(L, H0)`, floored, that `propagators`, `kickScales` and `compensation` were built for. A
     /// held pose stops moving them, so a pinned frame, calibration and a still body build them once.
@@ -262,11 +264,16 @@ final class MercurySimulation {
     private var drawnEnvelope: [Double]?
     private var envelopeSkew = 0.0
     private var envelopeNeck = 0.0
-    /// `MercuryHaze.melt(at:length:)` at every station and `MercuryHaze.swell(mode:length:)` of
-    /// every mode, for a collar of `hazedLength`; both exactly 1, and that nil, on the island.
+    /// A body's length on a collar, and that collar's outline.
+    private struct HazeKey: Equatable {
+        var length: Double
+        var outline: Double
+    }
+    /// `MercuryHaze.melt(at:length:outline:)` at every station and `MercuryHaze.swell(mode:length:)`
+    /// of every mode, for `hazed`; both exactly 1, and that nil, on the island.
     private var melt: [Double]
     private var swell: [Double]
-    private var hazedLength: Double?
+    private var hazed: HazeKey?
 
     /// Both edges share one modal sum per station between the gauge and the drawing.
     private var exponents = [SIMD2<Double>](repeating: .zero, count: MercuryMetrics.columns + 1)
@@ -275,7 +282,7 @@ final class MercurySimulation {
     /// A held pose changes its waves but not the logarithmic headroom at each station.
     private struct GaugeKey: Equatable {
         var depth: Double
-        var length: Double
+        var haze: HazeKey?
         var skew: Double
         var neck: Double
         var ceiling: Double
@@ -288,13 +295,13 @@ final class MercurySimulation {
 
     var geometry: Geometry {
         Geometry(
-            length: CGFloat(collared ? body.length : body.length * law.lengthScale),
+            length: CGFloat(outline == nil ? body.length * law.lengthScale : body.length),
             halfHeight: CGFloat(depth * law.depthScale),
             lateralOffset: CGFloat(body.sway),
             top: top,
             bottom: bottom,
             crownAspect: law.crownAspect,
-            veil: collared ? CGFloat(MercuryHaze.veil(halfHeight: depth)) : 0
+            veil: outline == nil ? 0 : CGFloat(MercuryHaze.veil(halfHeight: depth))
         )
     }
 
@@ -347,7 +354,7 @@ final class MercurySimulation {
         lastGesture = drive.pose.gesture
         highestAppliedArrival = emerging ? nil : drive.arrival?.id
         replaySource = nil
-        collared = drive.isCollar
+        outline = drive.outline
         lastSamples = drive.samples
         voice = Self.spectrum(of: drive.samples)
         if emerging {
@@ -400,7 +407,7 @@ final class MercurySimulation {
     /// moves between substeps, and a replay waits for an advance that moves it.
     func advance(steps: Int, drive: Drive) {
         guard steps > 0 else { return }
-        collared = drive.isCollar
+        outline = drive.outline
         if let source = replaySource {
             replaySource = nil
             var from = drive
@@ -586,7 +593,7 @@ final class MercurySimulation {
     private func envelopeGauge(depth: Double, drive: Drive) -> Double {
         let key = GaugeKey(
             depth: depth,
-            length: body.length,
+            haze: hazed,
             skew: envelopeSkew,
             neck: envelopeNeck,
             ceiling: drive.maxHalfHeight
@@ -598,7 +605,7 @@ final class MercurySimulation {
                 caps[station] = envelope > 1e-9 ? log(drive.maxHalfHeight / envelope) : 0
             }
         }
-        let waveLimit = collared ? MercuryHaze.waveLimit(depth: depth) : nil
+        let waveLimit = outline == nil ? nil : MercuryHaze.waveLimit(depth: depth)
         var worst = 0.0
         for station in caps.indices where caps[station] > 0 {
             let edge = exponents[station]
@@ -688,15 +695,16 @@ final class MercurySimulation {
     /// The collar's melt and swell at the body's present length, rebuilt only when that has moved,
     /// and both back at exactly 1 once a hand-off or a tear-off has made the body an island.
     private func reshapeHaze() {
-        let length = collared ? body.length : nil
-        guard length != hazedLength else { return }
-        hazedLength = length
+        let haze = outline.map { HazeKey(length: body.length, outline: $0) }
+        guard haze != hazed else { return }
+        hazed = haze
         for station in melt.indices {
             let fromEnd = Double(Swift.min(station, MercuryMetrics.columns - station)) / Double(MercuryMetrics.columns)
-            melt[station] = length.map { MercuryHaze.melt(at: fromEnd * $0, length: $0) } ?? 1
+            melt[station] =
+                haze.map { MercuryHaze.melt(at: fromEnd * $0.length, length: $0.length, outline: $0.outline) } ?? 1
         }
         for index in swell.indices {
-            swell[index] = length.map { MercuryHaze.swell(mode: index + 1, length: $0) } ?? 1
+            swell[index] = haze.map { MercuryHaze.swell(mode: index + 1, length: $0.length) } ?? 1
         }
     }
 
@@ -948,7 +956,7 @@ extension MercurySimulation.Drive {
             lean: model.lean,
             maxLength: collar.map { $0.length + 2 * MercuryMetrics.maxSway } ?? Double(MercuryMetrics.maxLength),
             maxHalfHeight: layout.spine.maxHalfHeight,
-            isCollar: collar != nil,
+            outline: collar?.length,
             arrival: model.arrival
         )
     }

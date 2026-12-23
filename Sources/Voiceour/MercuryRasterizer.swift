@@ -32,8 +32,9 @@ struct MercuryAppearance: Equatable {
 /// **The collar is shaded through its haze.** Its cover stage reads ``MercuryHaze/Section``
 /// instead of the field's edge ramp: opacity, the light the ink lets through, and a crown lifted
 /// over the haze's own footprint. Its light stage reads the room's roughest level, because haze
-/// scatters what it reflects. Pixels the ink keeps black are written where they are covered and
-/// never shaded. The island takes none of these steps, and its bytes are the ones it always had.
+/// scatters what it reflects. Pixels the ink keeps too dark to raise a byte are written black where
+/// they are covered and never shaded. The island takes none of these steps, and its bytes are the
+/// ones it always had.
 ///
 /// Every pixel is charted onto the spine. Pixels with no chart, under the camera housing or
 /// above the screen's top edge, stay clear. On a horizontal straight run, which is the whole
@@ -44,8 +45,9 @@ struct MercuryAppearance: Equatable {
 /// **Only pixels the body can reach are visited.** A collar's canvas is mostly housing. Each frame
 /// marks, row by row, the blocks of columns that some ``MercuryField/Extent`` reaches, grown by
 /// its coverage ramp and one more pixel, and visits only those, in the same row-major order a
-/// scan of every pixel takes. The extents hold every pixel the field can cover, so the image,
-/// and the order calibration collects its samples in, are exactly what that scan produces.
+/// scan of every pixel takes. The extents hold every pixel the field can cover, a crisp collar's
+/// stopping at its edge instead of the haze's, so the image, and the order calibration collects its
+/// samples in, are exactly what that scan produces.
 ///
 /// **A corner's pixels are charted once.** A chart depends on the spine and the pixel alone,
 /// never on the body, so it holds for as long as the spine, the canvas and its scale do. Only
@@ -407,7 +409,8 @@ final class MercuryRasterizer {
                 width: width,
                 height: height,
                 wordsPerRow: wordsPerRow,
-                pixelSize: pixelSize
+                pixelSize: pixelSize,
+                isCrisp: appearance.isCrisp
             )
         else { return }
 
@@ -527,12 +530,12 @@ final class MercuryRasterizer {
                             let light = section.light(at: offset)
                             // Calibration meters the liquid a reader sees, not the ink over it.
                             if collecting, coverage <= 0.5 || light < 0.5 { continue }
-                            guard light > 0 else {
+                            guard light > MercuryHaze.leastLight else {
                                 bytes[(row * width + columnIndex) * 4 + 3] = Self.alphaByte(coverage)
                                 continue
                             }
                             entry = QueuedPixel(
-                                sample: section.crown(at: offset, on: chart), horizontal: horizontal,
+                                sample: section.crown(at: offset), horizontal: horizontal,
                                 coverage: coverage, light: light, column: columnIndex)
                         } else {
                             // The island's one run is horizontal, so its columns share their stations.
@@ -667,7 +670,8 @@ final class MercuryRasterizer {
         width: Int,
         height: Int,
         wordsPerRow: Int,
-        pixelSize: Double
+        pixelSize: Double,
+        isCrisp: Bool
     ) -> ClosedRange<Int>? {
         mask.update(repeating: 0, count: height * wordsPerRow)
         let canvas = field.canvasBounds
@@ -675,7 +679,7 @@ final class MercuryRasterizer {
         let canvasMaxY = Double(canvas.maxY)
         var firstRow = height
         var lastRow = -1
-        for extent in field.extents {
+        for extent in field.extents(isCrisp: isCrisp) {
             let reach = (extent.rampReach + 1) * pixelSize
             guard
                 let columns = centres(
