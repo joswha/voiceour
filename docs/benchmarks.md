@@ -8432,3 +8432,31 @@ A second recognizer returns more. The Granite specialist recovers 392 values and
 the transducer 397, but not the same ones: 379 are common to both and 410 are in
 at least one. Two resident recognizers exceed the size and time budget, so this
 is a target for training, not a design.
+
+## AgentBench W11: one language setting does not fit every arm — 2026-12-23
+
+**The locked language setting hid what more varied data added to the sound side,
+and a free choice of the setting is too unstable to replace it.** The
+[exploration](../benchmarks/results/20261223-agentbench-w11-language-settings.json)
+read 15 finished transducer systems at 74 settings of the four-gram, the two
+length rewards and the model's own prior. Cost is word edits plus three per
+missing value on the 91 developer recordings, so lower is better.
+
+| System, 0.75 of the way | Locked setting | No language model | Mean of five settings | Chosen by the other speaker groups |
+|---|---:|---:|---:|---:|
+| Recipe, seed 1 | 449 (398 values) | 513 | 460.6 | 468 (395) |
+| With focused clips, seed 1 | 452 (394) | 484 | 455.2 | 558 (390) |
+| With real scripts, seed 1 | 459 (396) | 494 | 459.0 | 477 (394) |
+| Control of the lecture study, mean of three | 444 (399) | 524 | 464.6 | 437 (399) |
+| With real lectures, mean of three | 508 (389) | 494 | 485.4 | 461 (400) |
+
+Each of the three arms with other data reads better than its control without a
+language model, and each lost that lead at the setting that was fixed for the
+recipe. The lecture arm recovers 400 values at one setting that all three group
+choices agree on. For a single run the choice made on two speaker groups cost
+up to 106 more on the third. Later studies therefore read every system at five
+fixed settings and compare the means.
+
+Averages of finished runs did not help. The recipe's three runs averaged with
+the run on real scripts cost 454 to 457 at the locked setting, against 448 for
+the recipe's mean. The average of the lecture and control means cost 453.
