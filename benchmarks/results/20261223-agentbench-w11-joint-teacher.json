@@ -1,0 +1,1372 @@
+{
+  "curve_with_cohere_words": {
+    "0": {
+      "cost": 407,
+      "strict": 5.0489
+    },
+    "1": {
+      "cost": 388,
+      "strict": 4.9695
+    },
+    "10": {
+      "cost": 365,
+      "strict": 4.8115
+    },
+    "13": {
+      "cost": 365,
+      "strict": 4.8396
+    },
+    "16": {
+      "cost": 365,
+      "strict": 4.8553
+    },
+    "2": {
+      "cost": 390,
+      "strict": 4.9113
+    },
+    "20": {
+      "cost": 367,
+      "strict": 4.8506
+    },
+    "3": {
+      "cost": 387,
+      "strict": 4.8764
+    },
+    "4": {
+      "cost": 387,
+      "strict": 4.9057
+    },
+    "5": {
+      "cost": 386,
+      "strict": 4.8783
+    },
+    "6": {
+      "cost": 386,
+      "strict": 4.8699
+    },
+    "8": {
+      "cost": 371,
+      "strict": 4.8311
+    }
+  },
+  "developer": {
+    "cost": "word edits plus three per missing value",
+    "held_weights": {
+      "third": [
+        "third-10",
+        "third-13",
+        "third-10"
+      ],
+      "vote": [
+        "vote-8",
+        "vote-8",
+        "vote-8"
+      ]
+    },
+    "interval": "95%, 10,000 draws of speakers",
+    "recordings": 91,
+    "systems": {
+      "cohere_alone": {
+        "against_written_reference": {
+          "exact_values": 200,
+          "percent": 8.02
+        },
+        "complete": 51,
+        "cost": 1016,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              427.0,
+              710.0
+            ],
+            "cost": 568
+          },
+          "transducer_and_granite": {
+            "ci95": [
+              445.0,
+              767.0
+            ],
+            "cost": 605
+          }
+        },
+        "net_values_by_speaker_group": [
+          -4,
+          -5,
+          -7
+        ],
+        "values": 381,
+        "word_edits": 839
+      },
+      "granite": {
+        "complete": 52,
+        "cost": 522,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              24.0,
+              123.025
+            ],
+            "cost": 74
+          },
+          "transducer_and_granite": {
+            "ci95": [
+              63.975,
+              159.0
+            ],
+            "cost": 111
+          }
+        },
+        "net_values_by_speaker_group": [
+          -4,
+          -2,
+          -2
+        ],
+        "values": 389,
+        "word_edits": 369
+      },
+      "transducer": {
+        "complete": 55,
+        "cost": 448,
+        "cost_against": {
+          "transducer_and_granite": {
+            "ci95": [
+              -2.0,
+              82.0
+            ],
+            "cost": 37
+          }
+        },
+        "net_values_by_speaker_group": [
+          0,
+          0,
+          0
+        ],
+        "values": 397,
+        "word_edits": 319
+      },
+      "transducer_and_granite": {
+        "complete": 55,
+        "cost": 411,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              -82.0,
+              2.0
+            ],
+            "cost": -37
+          }
+        },
+        "net_values_by_speaker_group": [
+          -1,
+          2,
+          0
+        ],
+        "values": 398,
+        "word_edits": 285
+      },
+      "with_cohere_vote": {
+        "complete": 58,
+        "cost": 382,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              -107.0,
+              -30.0
+            ],
+            "cost": -66
+          },
+          "transducer_and_granite": {
+            "ci95": [
+              -54.0,
+              -6.0
+            ],
+            "cost": -29
+          }
+        },
+        "net_values_by_speaker_group": [
+          3,
+          3,
+          1
+        ],
+        "values": 404,
+        "word_edits": 274
+      },
+      "with_cohere_vote_and_words": {
+        "complete": 62,
+        "cost": 365,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              -130.0,
+              -43.0
+            ],
+            "cost": -83
+          },
+          "transducer_and_granite": {
+            "ci95": [
+              -81.0,
+              -14.0
+            ],
+            "cost": -46
+          }
+        },
+        "net_values_by_speaker_group": [
+          6,
+          4,
+          1
+        ],
+        "values": 408,
+        "word_edits": 269
+      },
+      "with_cohere_vote_and_words_held_weight": {
+        "complete": 62,
+        "cost": 367,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              -127.0,
+              -42.0
+            ],
+            "cost": -81
+          },
+          "transducer_and_granite": {
+            "ci95": [
+              -80.0,
+              -11.0
+            ],
+            "cost": -44
+          }
+        },
+        "net_values_by_speaker_group": [
+          6,
+          4,
+          1
+        ],
+        "values": 408,
+        "word_edits": 271
+      },
+      "with_cohere_vote_held_weight": {
+        "complete": 58,
+        "cost": 381,
+        "cost_against": {
+          "transducer": {
+            "ci95": [
+              -108.0,
+              -31.0
+            ],
+            "cost": -67
+          },
+          "transducer_and_granite": {
+            "ci95": [
+              -54.0,
+              -8.0
+            ],
+            "cost": -30
+          }
+        },
+        "net_values_by_speaker_group": [
+          3,
+          3,
+          1
+        ],
+        "values": 404,
+        "word_edits": 273
+      }
+    },
+    "values": 440,
+    "words": 11072
+  },
+  "evi": {
+    "bias": "the caption recognizer decided whether a value was said, so its own counts are favoured",
+    "clips": {
+      "all": 7449,
+      "date": 2865,
+      "name": 1933,
+      "name_spelled": 528,
+      "postcode": 2123
+    },
+    "clips_from": "EVI, training split, the caller says the value",
+    "exact": {
+      "caption": {
+        "all": 5499,
+        "date": 2649,
+        "name": 1306,
+        "name_spelled": 170,
+        "postcode": 1374
+      },
+      "granite": {
+        "all": 6368,
+        "date": 2658,
+        "name": 1385,
+        "name_spelled": 425,
+        "postcode": 1900
+      },
+      "joint": {
+        "all": 6642,
+        "date": 2829,
+        "name": 1437,
+        "name_spelled": 435,
+        "postcode": 1941
+      },
+      "transducer": {
+        "all": 6495,
+        "date": 2792,
+        "name": 1407,
+        "name_spelled": 407,
+        "postcode": 1889
+      },
+      "transducer_or_granite": {
+        "all": 6808,
+        "date": 2848,
+        "name": 1528,
+        "name_spelled": 446,
+        "postcode": 1986
+      }
+    },
+    "third_reader": "the caption only, no Cohere"
+  },
+  "general": {
+    "held_weights": {
+      "third": [
+        "third-3",
+        "third-10",
+        "third-3"
+      ],
+      "vote": [
+        "vote-3",
+        "vote-10",
+        "vote-8"
+      ]
+    },
+    "interval": "95%, 4,000 draws of clusters",
+    "measure": "mean word error of nine sources in percent",
+    "new_deletion_spans": "longer deletions that the reading of the shipped app does not have",
+    "recordings": 1880,
+    "systems": {
+      "cohere_alone": {
+        "against": {
+          "granite": {
+            "mixed": {
+              "ci95": [
+                -0.8701,
+                -0.2826
+              ],
+              "delta": -0.5659
+            },
+            "old": {
+              "ci95": [
+                -0.7115,
+                -0.1289
+              ],
+              "delta": -0.4062
+            },
+            "strict": {
+              "ci95": [
+                -1.2547,
+                -0.6492
+              ],
+              "delta": -0.9512
+            }
+          },
+          "transducer": {
+            "mixed": {
+              "ci95": [
+                -1.1711,
+                -0.6148
+              ],
+              "delta": -0.8762
+            },
+            "old": {
+              "ci95": [
+                -1.1508,
+                -0.5946
+              ],
+              "delta": -0.8538
+            },
+            "strict": {
+              "ci95": [
+                -1.1836,
+                -0.6021
+              ],
+              "delta": -0.8738
+            }
+          },
+          "transducer_and_granite": {
+            "mixed": {
+              "ci95": [
+                -0.4723,
+                -0.0656
+              ],
+              "delta": -0.2598
+            },
+            "old": {
+              "ci95": [
+                -0.3754,
+                0.0259
+              ],
+              "delta": -0.1675
+            },
+            "strict": {
+              "ci95": [
+                -0.6624,
+                -0.2284
+              ],
+              "delta": -0.4355
+            }
+          }
+        },
+        "december_references": 5.382,
+        "mixed": 5.1524,
+        "new_deletion_spans": 16,
+        "strict": 4.6834
+      },
+      "granite": {
+        "december_references": 5.7882,
+        "mixed": 5.7183,
+        "new_deletion_spans": 11,
+        "strict": 5.6345
+      },
+      "transducer": {
+        "december_references": 6.2357,
+        "mixed": 6.0286,
+        "new_deletion_spans": 17,
+        "strict": 5.5571
+      },
+      "transducer_and_granite": {
+        "against": {
+          "cohere_alone": {
+            "mixed": {
+              "ci95": [
+                0.0656,
+                0.4723
+              ],
+              "delta": 0.2598
+            },
+            "old": {
+              "ci95": [
+                -0.0259,
+                0.3754
+              ],
+              "delta": 0.1675
+            },
+            "strict": {
+              "ci95": [
+                0.2284,
+                0.6624
+              ],
+              "delta": 0.4355
+            }
+          },
+          "granite": {
+            "mixed": {
+              "ci95": [
+                -0.5389,
+                -0.076
+              ],
+              "delta": -0.3061
+            },
+            "old": {
+              "ci95": [
+                -0.4714,
+                -0.0115
+              ],
+              "delta": -0.2387
+            },
+            "strict": {
+              "ci95": [
+                -0.7549,
+                -0.264
+              ],
+              "delta": -0.5156
+            }
+          },
+          "transducer": {
+            "mixed": {
+              "ci95": [
+                -0.8013,
+                -0.4443
+              ],
+              "delta": -0.6164
+            },
+            "old": {
+              "ci95": [
+                -0.8741,
+                -0.5139
+              ],
+              "delta": -0.6863
+            },
+            "strict": {
+              "ci95": [
+                -0.6502,
+                -0.2524
+              ],
+              "delta": -0.4382
+            }
+          }
+        },
+        "december_references": 5.5494,
+        "mixed": 5.4122,
+        "new_deletion_spans": 15,
+        "strict": 5.1189
+      },
+      "with_cohere_vote": {
+        "against": {
+          "cohere_alone": {
+            "mixed": {
+              "ci95": [
+                -0.0059,
+                0.3352
+              ],
+              "delta": 0.1548
+            },
+            "old": {
+              "ci95": [
+                -0.0274,
+                0.3114
+              ],
+              "delta": 0.1324
+            },
+            "strict": {
+              "ci95": [
+                0.0652,
+                0.4282
+              ],
+              "delta": 0.2363
+            }
+          },
+          "granite": {
+            "mixed": {
+              "ci95": [
+                -0.6529,
+                -0.167
+              ],
+              "delta": -0.4111
+            },
+            "old": {
+              "ci95": [
+                -0.5162,
+                -0.0282
+              ],
+              "delta": -0.2738
+            },
+            "strict": {
+              "ci95": [
+                -0.9702,
+                -0.4451
+              ],
+              "delta": -0.7148
+            }
+          },
+          "transducer": {
+            "mixed": {
+              "ci95": [
+                -0.9203,
+                -0.5372
+              ],
+              "delta": -0.7214
+            },
+            "old": {
+              "ci95": [
+                -0.9201,
+                -0.5372
+              ],
+              "delta": -0.7214
+            },
+            "strict": {
+              "ci95": [
+                -0.8547,
+                -0.4451
+              ],
+              "delta": -0.6374
+            }
+          },
+          "transducer_and_granite": {
+            "mixed": {
+              "ci95": [
+                -0.2106,
+                -0.0052
+              ],
+              "delta": -0.105
+            },
+            "old": {
+              "ci95": [
+                -0.1373,
+                0.0642
+              ],
+              "delta": -0.0351
+            },
+            "strict": {
+              "ci95": [
+                -0.3209,
+                -0.0821
+              ],
+              "delta": -0.1992
+            }
+          }
+        },
+        "december_references": 5.5143,
+        "mixed": 5.3072,
+        "new_deletion_spans": 15,
+        "strict": 4.9197
+      },
+      "with_cohere_vote_and_words": {
+        "against": {
+          "cohere_alone": {
+            "mixed": {
+              "ci95": [
+                -0.0634,
+                0.2409
+              ],
+              "delta": 0.0788
+            },
+            "old": {
+              "ci95": [
+                -0.0856,
+                0.2173
+              ],
+              "delta": 0.0563
+            },
+            "strict": {
+              "ci95": [
+                -0.0212,
+                0.288
+              ],
+              "delta": 0.1281
+            }
+          },
+          "granite": {
+            "mixed": {
+              "ci95": [
+                -0.7346,
+                -0.2363
+              ],
+              "delta": -0.4871
+            },
+            "old": {
+              "ci95": [
+                -0.5995,
+                -0.1035
+              ],
+              "delta": -0.3499
+            },
+            "strict": {
+              "ci95": [
+                -1.0833,
+                -0.561
+              ],
+              "delta": -0.8231
+            }
+          },
+          "transducer": {
+            "mixed": {
+              "ci95": [
+                -1.0128,
+                -0.6115
+              ],
+              "delta": -0.7974
+            },
+            "old": {
+              "ci95": [
+                -1.0128,
+                -0.6116
+              ],
+              "delta": -0.7974
+            },
+            "strict": {
+              "ci95": [
+                -0.9851,
+                -0.5498
+              ],
+              "delta": -0.7457
+            }
+          },
+          "transducer_and_granite": {
+            "mixed": {
+              "ci95": [
+                -0.3174,
+                -0.0564
+              ],
+              "delta": -0.181
+            },
+            "old": {
+              "ci95": [
+                -0.2448,
+                0.0137
+              ],
+              "delta": -0.1111
+            },
+            "strict": {
+              "ci95": [
+                -0.4648,
+                -0.1626
+              ],
+              "delta": -0.3075
+            }
+          }
+        },
+        "december_references": 5.4383,
+        "mixed": 5.2312,
+        "new_deletion_spans": 11,
+        "strict": 4.8115
+      },
+      "with_cohere_vote_and_words_held_weight": {
+        "against": {
+          "cohere_alone": {
+            "mixed": {
+              "ci95": [
+                -0.0627,
+                0.281
+              ],
+              "delta": 0.1027
+            },
+            "old": {
+              "ci95": [
+                -0.1208,
+                0.2234
+              ],
+              "delta": 0.0454
+            },
+            "strict": {
+              "ci95": [
+                0.0414,
+                0.4182
+              ],
+              "delta": 0.2251
+            }
+          },
+          "granite": {
+            "mixed": {
+              "ci95": [
+                -0.6988,
+                -0.2259
+              ],
+              "delta": -0.4632
+            },
+            "old": {
+              "ci95": [
+                -0.5957,
+                -0.1258
+              ],
+              "delta": -0.3608
+            },
+            "strict": {
+              "ci95": [
+                -0.9778,
+                -0.4701
+              ],
+              "delta": -0.7261
+            }
+          },
+          "transducer": {
+            "mixed": {
+              "ci95": [
+                -0.9604,
+                -0.5965
+              ],
+              "delta": -0.7735
+            },
+            "old": {
+              "ci95": [
+                -0.9997,
+                -0.6324
+              ],
+              "delta": -0.8084
+            },
+            "strict": {
+              "ci95": [
+                -0.8674,
+                -0.4627
+              ],
+              "delta": -0.6487
+            }
+          },
+          "transducer_and_granite": {
+            "mixed": {
+              "ci95": [
+                -0.2458,
+                -0.0682
+              ],
+              "delta": -0.157
+            },
+            "old": {
+              "ci95": [
+                -0.2122,
+                -0.0303
+              ],
+              "delta": -0.1221
+            },
+            "strict": {
+              "ci95": [
+                -0.316,
+                -0.1149
+              ],
+              "delta": -0.2104
+            }
+          }
+        },
+        "december_references": 5.4273,
+        "mixed": 5.2552,
+        "new_deletion_spans": 10,
+        "strict": 4.9085
+      },
+      "with_cohere_vote_held_weight": {
+        "against": {
+          "cohere_alone": {
+            "mixed": {
+              "ci95": [
+                0.0123,
+                0.3664
+              ],
+              "delta": 0.1783
+            },
+            "old": {
+              "ci95": [
+                -0.0396,
+                0.3121
+              ],
+              "delta": 0.1259
+            },
+            "strict": {
+              "ci95": [
+                0.1127,
+                0.4956
+              ],
+              "delta": 0.2973
+            }
+          },
+          "granite": {
+            "mixed": {
+              "ci95": [
+                -0.6184,
+                -0.1452
+              ],
+              "delta": -0.3876
+            },
+            "old": {
+              "ci95": [
+                -0.5162,
+                -0.0453
+              ],
+              "delta": -0.2803
+            },
+            "strict": {
+              "ci95": [
+                -0.9012,
+                -0.3962
+              ],
+              "delta": -0.6539
+            }
+          },
+          "transducer": {
+            "mixed": {
+              "ci95": [
+                -0.8828,
+                -0.5252
+              ],
+              "delta": -0.6979
+            },
+            "old": {
+              "ci95": [
+                -0.9107,
+                -0.5559
+              ],
+              "delta": -0.7279
+            },
+            "strict": {
+              "ci95": [
+                -0.7884,
+                -0.3926
+              ],
+              "delta": -0.5765
+            }
+          },
+          "transducer_and_granite": {
+            "mixed": {
+              "ci95": [
+                -0.1654,
+                0.0023
+              ],
+              "delta": -0.0815
+            },
+            "old": {
+              "ci95": [
+                -0.1233,
+                0.0434
+              ],
+              "delta": -0.0416
+            },
+            "strict": {
+              "ci95": [
+                -0.2353,
+                -0.049
+              ],
+              "delta": -0.1382
+            }
+          }
+        },
+        "december_references": 5.5078,
+        "mixed": 5.3307,
+        "new_deletion_spans": 14,
+        "strict": 4.9807
+      }
+    }
+  },
+  "inputs": {
+    "agentbench/w11/duo/three/dev-fused.jsonl": "dfe3e08f1afea67888ca27896c28fb3635e781a1668b787f261f3b0b428878ca",
+    "agentbench/w11/duo/three/general-fused.jsonl": "509d3498ff5b8430d03eaf875949d267de2fcf50d960fc872e9cacd2c1d8dfe3",
+    "agentbench/w11/third-first/cohere.jsonl": "2c37ef792207abfc58d318b34a7367a58756a0f268a5fff0c623329aa75febd8",
+    "asr-screen-20261212/results/cohere-2b-en.speech.jsonl": "e1be785493581ae2c9b28e3d583c5705f7004e69eb219fc749dccc1ee800337e",
+    "measurement": "f1e377a33271ee6bba0f7330a0923a2a1bcad110b655576814135d5aef0dfa00",
+    "transducer_weights": "592047e03ff1414a8a03de807cd22a725b4b04509dc34a8e7a370570ecdb6cf7"
+  },
+  "judged_regions": {
+    "basis": "text evidence only: the readers' texts and scores, not the sound",
+    "by": "one agent, the author of the rule",
+    "choice": "25 random changed regions of each first list, with the version before the last small correction",
+    "radio-speech/clips-first": {
+      "right": 21,
+      "unclear": 2,
+      "wrong": 2
+    },
+    "yodas-speech/clips-first": {
+      "right": 18,
+      "unclear": 5,
+      "wrong": 2
+    }
+  },
+  "limits": [
+    "The weights of Granite and Cohere were fitted on the same open sets that measure the rule. The held rows choose the weight on other groups of those sets, but the rule itself was corrected after its errors there had been read.",
+    "The weights of captions and show notes were not fitted.",
+    "The labels lose more words than they gain. Fillers, repeats and false starts among them were probably spoken, so the labels are not verbatim there. Of the other dropped words a part was probably spoken too: 6 of 43 on the open sets stand in the reference, and Cohere keeps 324 of 3529. Training clips where one region loses more than three words are left out.",
+    "Three resident recognizers cannot ship: they exceed the size and time budget. The rule only makes training labels.",
+    "Whether a model trained on these labels is better is not measured here.",
+    "The closed cohorts stay unread."
+  ],
+  "lists": {
+    "call-speech/evi": {
+      "agreement": {
+        "clips": 8372,
+        "share": 0.6679
+      },
+      "clips": 12535,
+      "clips_with_regions": 2904,
+      "digests": {
+        "granite": "9296b873e4967c8e326579a2c5973b2dbd35c616e3aeb6be10aa5414da16b006",
+        "labels": "8501702266760bdae4d8acd29098c02ce80fe5fd7af693fdbdd5090fdb154b49",
+        "list": "4de793c9db33b7d3a8c63549d5e5ea2c6ff9df486b8b59efba6ca866f3e3710f",
+        "transducer": "42f289def937dab75cc2dae187f479f284d42037c732a5e593f67d630e093b73"
+      },
+      "exact_value": 9495,
+      "flags": {
+        "apart": 594,
+        "empty": 39,
+        "no speech": 151
+      },
+      "hours": 23.84,
+      "regions": 3054,
+      "splits": {
+        "check": 2147,
+        "train": 10388
+      },
+      "taken_from": {
+        "granite": 1527,
+        "transducer": 1527
+      },
+      "third_reader_file": [],
+      "with_cohere": 0,
+      "without_flags": {
+        "clips": 11790,
+        "hours": 22.64
+      },
+      "words": {
+        "clips_longer": 333,
+        "clips_shorter": 144,
+        "gained": 546,
+        "lost": {
+          "exchanged": 82,
+          "false_start": 5,
+          "filler": 1,
+          "joined": 2,
+          "other": 142,
+          "repeat": 15
+        },
+        "lost_words": 247,
+        "other_beside_cohere": {
+          "no_text": 142
+        },
+        "words": 61314
+      }
+    },
+    "call-speech/peoples-a": {
+      "agreement": {
+        "clips": 2308,
+        "share": 0.2961
+      },
+      "clips": 7794,
+      "clips_with_regions": 5338,
+      "digests": {
+        "granite": "0754e751cc69dcb701cf44ce8cf8092e6a858cfb6a493ca04e06b587f7688877",
+        "labels": "595b20e7c243b0d9039fb334ee23c9d1dabd6415d689f68f16dbe6e492361f0a",
+        "list": "be0e5fe1dd2c0a694a5ab8d2275d1d1051e7a30a2dcd1a3ab3d8b571dc6c71aa",
+        "transducer": "22ffdf7281a41dd682ec717faee9967b36862e1d770808d2d09f79c49635a650"
+      },
+      "flags": {
+        "loop": 10
+      },
+      "hours": 31.23,
+      "regions": 9322,
+      "splits": {
+        "check": 775,
+        "train": 7019
+      },
+      "taken_from": {
+        "cohere_words": 530,
+        "granite": 2138,
+        "transducer": 6654
+      },
+      "third_reader_file": [
+        "203f12eae948e14070a9655f7f6ce86863f5e624b17d5f3a5522f9507e86ffa6",
+        "5f5432006d4f7df6bd18be51f3b874bd84218e8ea4a10417542ae71fce3a2157"
+      ],
+      "with_cohere": 4820,
+      "without_flags": {
+        "clips": 7784,
+        "hours": 31.19
+      },
+      "words": {
+        "clips_longer": 337,
+        "clips_shorter": 1124,
+        "gained": 432,
+        "lost": {
+          "exchanged": 295,
+          "false_start": 25,
+          "filler": 5,
+          "joined": 12,
+          "other": 1189,
+          "repeat": 246
+        },
+        "lost_words": 1772,
+        "other_beside_cohere": {
+          "cohere_drops_it": 905,
+          "cohere_keeps_it": 71,
+          "no_text": 108,
+          "undecided": 105
+        },
+        "words": 301383
+      }
+    },
+    "radio-speech/clips-a": {
+      "agreement": {
+        "clips": 7634,
+        "share": 0.3496
+      },
+      "clips": 21834,
+      "clips_with_regions": 13868,
+      "digests": {
+        "granite": "4e381ab74141180d3b8eb02a538b0a813116135e3d9a9a2d9b29778a0fbaf1e6",
+        "labels": "2b47485941f2ca809df7efc63fefbe590b70bdb0097e677388293c6f15d8b8bd",
+        "list": "85946eb32ba03adb9014835f8c00847d704cd3d550582ccbfcdd21db46706991",
+        "transducer": "80e53d94a3056384c1594ee6dc92ed18eb607f951d123de5e150918f40075dee"
+      },
+      "flags": {
+        "apart": 2,
+        "foreign": 1,
+        "loop": 57
+      },
+      "hours": 68.44,
+      "regions": 25950,
+      "splits": {
+        "check": 4350,
+        "train": 17484
+      },
+      "taken_from": {
+        "cohere_words": 1618,
+        "granite": 4965,
+        "transducer": 19367
+      },
+      "third_reader_file": [
+        "e5f39c3919f9a135f2aa19fd316925f76c678fb7fe4efdc766029c69c6fb795b"
+      ],
+      "with_cohere": 9000,
+      "without_flags": {
+        "clips": 21774,
+        "hours": 68.25
+      },
+      "words": {
+        "clips_longer": 463,
+        "clips_shorter": 2786,
+        "gained": 647,
+        "lost": {
+          "exchanged": 784,
+          "false_start": 169,
+          "filler": 44,
+          "joined": 10,
+          "other": 2103,
+          "repeat": 1197
+        },
+        "lost_words": 4307,
+        "other_beside_cohere": {
+          "cohere_drops_it": 989,
+          "cohere_keeps_it": 207,
+          "no_text": 527,
+          "undecided": 380
+        },
+        "words": 673421
+      }
+    },
+    "radio-speech/clips-first": {
+      "agreement": {
+        "clips": 328,
+        "share": 0.3585
+      },
+      "clips": 915,
+      "clips_with_regions": 547,
+      "digests": {
+        "granite": "b3d8f5f0d0af97e3fd0d8102223522976e4dc13809fc2aee572190d73db56de1",
+        "labels": "f6c9f23cd39280c639130a8fa66c7d2f96c06f66a06da9e63a9a00f9e139ca16",
+        "list": "b0fcbf17cb41d0e2586bab229276aa00e8f527786c0aa5ba6f3524e9d92a60ab",
+        "transducer": "8ee4a9231637c8d0bab429496302053780cc3a1db673531bab6bd6fc88c895a2"
+      },
+      "flags": {
+        "apart": 1,
+        "loop": 2
+      },
+      "hours": 2.82,
+      "regions": 964,
+      "splits": {
+        "check": 120,
+        "train": 795
+      },
+      "taken_from": {
+        "cohere_words": 92,
+        "granite": 186,
+        "transducer": 686
+      },
+      "third_reader_file": [
+        "2c37ef792207abfc58d318b34a7367a58756a0f268a5fff0c623329aa75febd8"
+      ],
+      "with_cohere": 915,
+      "without_flags": {
+        "clips": 912,
+        "hours": 2.81
+      },
+      "words": {
+        "clips_longer": 17,
+        "clips_shorter": 109,
+        "gained": 20,
+        "lost": {
+          "exchanged": 34,
+          "false_start": 5,
+          "filler": 2,
+          "other": 76,
+          "repeat": 25
+        },
+        "lost_words": 142,
+        "other_beside_cohere": {
+          "cohere_drops_it": 48,
+          "cohere_keeps_it": 8,
+          "undecided": 20
+        },
+        "words": 26603
+      }
+    },
+    "yodas-speech/clips-a": {
+      "agreement": {
+        "clips": 3618,
+        "share": 0.3096
+      },
+      "clips": 11685,
+      "clips_with_regions": 7941,
+      "digests": {
+        "granite": "d1de871125d518a6bedf2a2363698ffd49b8113f7a0f63854b1060cb144187f5",
+        "labels": "f1b4f324be70c2335cbcd75dcf410354b6a90e7af4a112403eab38dd72cdcff6",
+        "list": "77016b0f3875d230af31aa1d057ba512c047f7aaea734da6137519b27e54a7af",
+        "transducer": "dff8d7dd2d721ae5c848fe2711cdfb236762133c2a34a2cbcd99acd82b20ab05"
+      },
+      "flags": {
+        "apart": 20,
+        "foreign": 2,
+        "loop": 33
+      },
+      "hours": 39.34,
+      "regions": 15107,
+      "splits": {
+        "check": 1154,
+        "train": 10531
+      },
+      "taken_from": {
+        "cohere_words": 1317,
+        "granite": 3214,
+        "transducer": 10576
+      },
+      "third_reader_file": [
+        "b00dd1931a48fa3d8aac09f6af4c0030e8b3ddfb4298ed4190be045e2ebdf117",
+        "b0588809e3eaecede16ceff1fa93c29a744232f38e1df2d88d969b9a63405324"
+      ],
+      "with_cohere": 7073,
+      "without_flags": {
+        "clips": 11631,
+        "hours": 39.17
+      },
+      "words": {
+        "clips_longer": 475,
+        "clips_shorter": 1285,
+        "gained": 737,
+        "lost": {
+          "exchanged": 730,
+          "false_start": 43,
+          "filler": 18,
+          "joined": 5,
+          "other": 1011,
+          "repeat": 310
+        },
+        "lost_words": 2117,
+        "other_beside_cohere": {
+          "cohere_drops_it": 599,
+          "cohere_keeps_it": 46,
+          "no_text": 139,
+          "undecided": 227
+        },
+        "words": 389578
+      }
+    },
+    "yodas-speech/clips-first": {
+      "agreement": {
+        "clips": 59,
+        "share": 0.2448
+      },
+      "clips": 241,
+      "clips_with_regions": 162,
+      "digests": {
+        "granite": "bf74380b55782deebf744f516bd744c9fc53c737b9c50d1abe216d11887c1556",
+        "labels": "c4b0ff3638e49fe0ae9bc10178c05786f2c2bc357e26c3be08ad1c8fa7b25ff8",
+        "list": "b311aed10e034d4faf1654361218066875a6f868a184c4b5a5e228a2a78fb634",
+        "transducer": "39359ca6d91b5331c397d76af8fed6ccb3695e4c5a7bcc42b92707cb4d7c659d"
+      },
+      "flags": {},
+      "hours": 0.8,
+      "regions": 297,
+      "splits": {
+        "check": 5,
+        "train": 236
+      },
+      "taken_from": {
+        "cohere_words": 31,
+        "granite": 43,
+        "transducer": 223
+      },
+      "third_reader_file": [
+        "2c37ef792207abfc58d318b34a7367a58756a0f268a5fff0c623329aa75febd8"
+      ],
+      "with_cohere": 241,
+      "without_flags": {
+        "clips": 241,
+        "hours": 0.8
+      },
+      "words": {
+        "clips_longer": 5,
+        "clips_shorter": 23,
+        "gained": 6,
+        "lost": {
+          "exchanged": 9,
+          "other": 17,
+          "repeat": 6
+        },
+        "lost_words": 32,
+        "other_beside_cohere": {
+          "cohere_drops_it": 10,
+          "cohere_keeps_it": 1,
+          "undecided": 6
+        },
+        "words": 7938
+      }
+    }
+  },
+  "lists_code": "all labels come from the sources above, with the same kernel source built on Linux: 08850433cac5eee5e52b4f5a9fbc6befb9a71478d015fb9e750b25a09e2f8b51",
+  "lost_words": {
+    "kinds": {
+      "exchanged": "other words, fewer than before, stand in its place",
+      "false_start": "the beginning of the next word",
+      "filler": "uh, um",
+      "joined": "the same letters in fewer words",
+      "other": "nothing stands in its place",
+      "repeat": "part of a word or phrase that the transducer has twice in a row, fillers aside"
+    },
+    "open_sets": {
+      "dev": {
+        "gained": 6,
+        "lost": {
+          "exchanged": 11,
+          "other": 6
+        },
+        "of_them_in_reference": {
+          "exchanged": 0,
+          "other": 3
+        }
+      },
+      "general": {
+        "gained": 46,
+        "lost": {
+          "exchanged": 43,
+          "false_start": 1,
+          "other": 37,
+          "repeat": 5
+        },
+        "of_them_in_reference": {
+          "exchanged": 5,
+          "false_start": 0,
+          "other": 3,
+          "repeat": 1
+        }
+      }
+    },
+    "reading": "Words are counted against the transducer's text; the counts per list are under lists. Of the 3529 lost words of the kind `other` in the clips of the three `-a` lists with a Cohere text, that text also drops 2493, keeps 324 and is undecided on 712. On the open sets 6 of 43 such words stand in the reference."
+  },
+  "method": "A joint decision of three recognizers, as a teacher for training labels. Where the texts of the transducer and of Granite differ, exact scores of both for both wordings choose the words. Cohere Transcribe adds a vote and may add its own words. No language model writes text, and no reference reaches the decision. References measure, and on the open sets they also chose the first two weights.",
+  "recognizers": {
+    "cohere": "Cohere Transcribe 2B, greedy; verbatim style on the developer set, default style of the December screen on general speech",
+    "granite": "Granite speech specialist (470M CTC), mean of three control runs, beam search with four-gram and spelling rule",
+    "transducer": "0.6B token-and-duration transducer, 0.75 blend, beam search with four-gram and spelling rule"
+  },
+  "rule": {
+    "granite_in_labels": "the clip lists search Granite's lattice again only where its greedy text differs from the transducer's; the open sets below use its searched text everywhere",
+    "kept": "fillers of the transducer, and its writing where two texts differ in writing alone",
+    "margin": "1 * dT + 0.5 * dG + dOther + 10 * cohere + 5 * caption + 20 * notes, in nats; the best alternative above zero replaces the transducer's words",
+    "terms": {
+      "caption": "the same for a published caption; never against a clear vote of Cohere, and not on the first or last word",
+      "cohere": "vote between -1 and 1: how much nearer the changed text is to Cohere's text",
+      "dG": "Granite: the same as a CTC forward sum, without fillers",
+      "dOther": "four-gram, token bonus, spelling cost and prior of the transducer's search",
+      "dT": "transducer: log probability of the other wording less that of its own, all alignments in the window",
+      "notes": "only one side has a rare word of the episode's show notes"
+    },
+    "weights": {
+      "caption": {
+        "from": "not fitted",
+        "value": 5
+      },
+      "cohere": {
+        "from": "fit on the open sets, speaker and cluster groups held out; the curve is flat from 8 to 20",
+        "value": 10
+      },
+      "granite": {
+        "from": "fit on the open sets, speaker and cluster groups held out",
+        "value": 0.5
+      },
+      "notes": {
+        "from": "not fitted",
+        "value": 20
+      }
+    }
+  },
+  "sources": {
+    "cs_value.py": "6fd37d838dca946937b8ef455a19adbf8582a21534f14ca9f9c983b7b884aa73",
+    "duo_engine.py": "0a1e7969f3474cc9de88accdb2fbfa673eaea78c5c708490a11ee46b0a39a2a1",
+    "duo_fit.py": "43b559540e4ae94c9b754565fa0207f6990333bb220e0c34925a4fc5762eddc1",
+    "duo_kernel.dylib": "6ff9dbd8dfe42069dded6a4ae9d645b03d4d9d53f9e708f684175381e8a6f809",
+    "duo_kernel.py": "1c8cee24b2cbc8e1b8ad21515aa6904b9fcfe9f62c2d02a3877ee69e9a9f7cf3",
+    "duo_label.py": "c120ef73c103665c85e8e5bea1cebc9bcd47ee76df7e9f380b70df220575517d",
+    "duo_third.py": "39594f935514ad4970ffb4ccf9d117859eb8ec06efa69c9ff84e30004a66a38d",
+    "record.py": "1002002504bf98b1c539edbbf51226903d428da11383b080bd27b30def097bcf"
+  }
+}

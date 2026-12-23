@@ -8460,3 +8460,40 @@ fixed settings and compare the means.
 Averages of finished runs did not help. The recipe's three runs averaged with
 the run on real scripts cost 454 to 457 at the locked setting, against 448 for
 the recipe's mean. The average of the lecture and control means cost 453.
+
+## AgentBench W11: a joint decision of three recognizers as teacher — 2026-12-23
+
+**Exact scores of two recognizers and the vote of a third give better words than
+either specialist alone.** Where the texts of the transducer and of Granite
+differ, both score both wordings. Cohere Transcribe votes and can add its own
+words. No language model writes text. The rule makes training labels; the
+[record](../benchmarks/results/20261223-agentbench-w11-joint-teacher.json) has
+its weights and all counts.
+
+| System | Developer edits | Values of 440 | Complete | Cost | December references | Corrected (`strict`) |
+|---|---:|---:|---:|---:|---:|---:|
+| Transducer, 0.75 blend | 319 | 397 | 55 | 448 | 6.2357% | 5.5571% |
+| Granite specialist | 369 | 389 | 52 | 522 | 5.7882% | 5.6345% |
+| Cohere alone | 839 | 381 | 51 | 1,016 | 5.3820% | 4.6834% |
+| Transducer and Granite | 285 | 398 | 55 | 411 | 5.5494% | 5.1189% |
+| With Cohere's vote | 274 | 404 | 58 | 382 | 5.5143% | 4.9197% |
+| With its vote and words | 269 | 408 | 62 | 365 | 5.4383% | 4.8115% |
+| The same, weight chosen on other groups | 271 | 408 | 62 | 367 | 5.4273% | 4.9085% |
+
+In the last row Cohere lowers the developer cost of the pair by 44 (95% interval
+11 to 80) and `strict` by 0.21 points (0.11 to 0.32). Cohere alone stays better
+on general speech, by 0.23 points (0.04 to 0.42). In 7,449 EVI clips that say a
+date, postcode or name, the label of the two specialists has the exact value in
+6,642, the transducer in 6,495 and Granite in 6,368.
+
+The rule labelled 41,313 clips of real speech, 139 hours. The labels lose 8,196
+of the transducer's 1.36 million words and gain 1,816. Of the lost words 2,057
+are fillers, repeats or false starts, and 1,836 make way for fewer words or a
+joined form. Nothing replaces the other 4,303. A part of them was probably
+spoken: on the open sets 6 of 43 such words stand in the reference.
+
+The rule was fitted, corrected and measured on the same open sets, and the
+weights of captions and show notes were not fitted. One agent judged 50 random
+changes from text evidence, not from sound: 39 right, 4 wrong, 7 unclear. Three
+resident recognizers cannot ship. Whether a model learns from the labels is not
+measured here.
