@@ -25,7 +25,7 @@ import pyarrow.json as pj
 import pyarrow.parquet as pq
 
 PINS = Path(__file__).with_name("qualification_sources.json")
-PINS_SHA256 = "cd1a610bd404410831a4683ac72fd4eb5bb024850b1662e06337ce5875dbf4d7"
+PINS_SHA256 = "a5abddd87898b0a429b2b423d4ab17f4b426430cadaaa31eb086781aed1b394d"
 _pins = PINS.read_bytes()
 if hashlib.sha256(_pins).hexdigest() != PINS_SHA256:
     raise ValueError("unrecognized test or exclusion inventory")
@@ -34,7 +34,7 @@ CORPORA = INVENTORY["corpora"]
 REPOS = INVENTORY["repositories"]
 ROWS = 200
 (SCREEN_SHA256,) = INVENTORY["manifests"]["screen"].values()
-EXCLUSIONS_SHA256 = "df41f435f7fa293f40459bb1f8e09cfc639d01dbe4d86c7f9895f1cef57e6c7d"
+EXCLUSIONS_SHA256 = "c247ecd28cda1e39ffe5259f01bfcac5a1861f7f787abcc598f2cbbea1c736de"
 CV_PROXY_SHA256 = "fa0885d8bc6601b6fd4dc9b06853bdaa61ac416055f978d09804df2db070a04b"
 FIELDS = ("position", "source", "speaker", "recording", "audio", "prompt")
 EMPTY_PROMPT = hashlib.sha256(b"").hexdigest()
@@ -169,13 +169,15 @@ def exclusions(root: Path, *, before: str | None = None) -> dict:
                 "agentbench/w11/clone-voices/control.jsonl", "agentbench/w11/risk-voices/recordings.jsonl",
                 "agentbench/w11/risk-voices-2/recordings.jsonl", "agentbench/w11/real-voices/recordings.jsonl",
                 "agentbench/w11/corrected/open.jsonl", "agentbench/w11/corrected/closed.jsonl",
+                "agentbench/w11/real-speech/evi.jsonl", "agentbench/w11/real-speech/radio.jsonl",
+                "agentbench/w11/real-speech/yodas.jsonl", "agentbench/w11/real-speech/peoples.jsonl",
             }:
                 continue
             fields = ["audio_sha256", "reference"]
             if role == "screen":
                 fields += ["id", "split", "source_id", "formatted_reference", "gate_cluster"]
             elif role == "w11":
-                fields += ["corpus", "recording_id", "speaker_id", "source_id", "session_id"]
+                fields += ["corpus", "recording_id", "speaker_id", "source_id", "session_id", "formatted_reference"]
             elif name == "agentbench/pool/pool.jsonl":
                 fields += ["corpus", "recording_id", "speaker_id", "source_id"]
             elif name == "agentbench/w1/replay/train.jsonl":
@@ -208,7 +210,8 @@ def exclusions(root: Path, *, before: str | None = None) -> dict:
                         family = row["corpus"].partition(b"-")[0]
                         keys["source"].add(digest(family + b":" + row["source_id"]))
                 keys["audio"].add(row["audio_sha256"].decode("ascii"))
-                keys["prompt"].add(prompt(row["reference"]))
+                if row["reference"] is not None:  # speech without a published text
+                    keys["prompt"].add(prompt(row["reference"]))
                 if row.get("formatted_reference"):
                     keys["prompt"].add(prompt(row["formatted_reference"]))
         complete = counts == dict.fromkeys(CORPORA, ROWS) and len(keys["position"]) == sum(counts.values())

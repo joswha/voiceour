@@ -59,9 +59,23 @@ def test_additional_training_blocks_both_ami_microphones_and_talk_groups(tmp_pat
         q.exclusions(tmp_path)
 
 
+def test_speech_without_a_text_blocks_its_recording_and_no_prompt(tmp_path, monkeypatch):
+    path = tmp_path / "speech.jsonl"
+    path.write_bytes(
+        b'{"audio_sha256":"a","reference":null,"recording_id":"hpr:episode","speaker_id":"hpr:host"}\n'
+        b'{"audio_sha256":"b","reference":"fourth of may","formatted_reference":"1987-05-04"}\n'
+    )
+    monkeypatch.setitem(q.INVENTORY, "manifests", {"w11": {path.name: q.sha(path)}})
+    held = q.exclusions(tmp_path)["w11"]
+    assert held["audio"] == ["a", "b"] and held["rows"] == 2
+    assert held["recording"] == [q.digest(b"hpr:episode")] and held["speaker"] == [q.digest(b"hpr:host")]
+    assert set(held["prompt"]) == {q.prompt(b"fourth of may"), q.prompt(b"1987-05-04")}
+
+
 @pytest.mark.parametrize("later", [
     "twins/takes.jsonl", "timers/evaluation.jsonl", "keyword/recordings.jsonl", "congress/evaluation.jsonl",
     "symbols/recordings.jsonl", "latin-context/evaluation.jsonl", "spoken-tasks/inventory.jsonl",
+    "real-speech/evi.jsonl", "real-speech/radio.jsonl", "real-speech/yodas.jsonl", "real-speech/peoples.jsonl",
 ])
 def test_contrast_history_omits_later_speech_and_cannot_authorize_a_draw(tmp_path, monkeypatch, later):
     source = tmp_path / "agentbench/w11" / later
