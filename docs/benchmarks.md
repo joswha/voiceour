@@ -1001,7 +1001,8 @@ These are **evaluation only**, one speaker per source. Never feed their
 references, categories or file names to recognition. Use `ab public_probe acquire`
 on the storage host and `ab public_probe verify` offline. Keep the two source
 cards with the original audio. Verification binds the metadata, PCM and ordering
-to the pinned releases. No third-party clips or system transcripts are inputs.
+to the pinned releases. No third-party clips are inputs. System transcripts
+enter only through the publisher's own references, described below.
 
 - [Impact1337](https://huggingface.co/datasets/Impact1337/moroccan-accent-coding-english-speech/tree/57fec85c107b74080b2db492fa3fd160b0e47fea)
   (Apache-2.0): all 160 developer requests from the publisher's `train` partition.
@@ -1009,13 +1010,41 @@ to the pinned releases. No third-party clips or system transcripts are inputs.
   not the Qwen target.
 - [Mansoor, Wisal, Bhatti and Shakir](https://huggingface.co/datasets/hey-lemon/streaming-dictation-asr/tree/1aa347ee84acd5f8c83e8d0e23532c2e170062b6)
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): the 116 in-house
-  recordings in `data/metadata.csv`. The reference is the script, not a
-  verified verbatim transcript. Simulated accents do not add speakers.
+  recordings in `data/metadata.csv`. Simulated accents do not add speakers.
+
+**What was said is the reference of these recordings**, not the script. The
+publisher's program proposed an edit to the script where several of eleven
+recognizers had written the same departure. One member of the publisher's team
+listened to every recording, accepted or rejected each proposal and corrected
+six texts by hand ([paper](https://arxiv.org/abs/2611.16919), Appendix B).
+Fillers and cut-off words are left out by the publisher's rule.
+`public_probe.py` composes the texts from `data/verbatim/` of the pinned
+release into `stream-spoken.jsonl` and checks its digest. `stream.jsonl` keeps
+the script that the reader was given, as a second reading.
+
+| Condition | Recordings | Words said | Word edits from script to speech |
+|---|---:|---:|---:|
+| Quiet | 73 | 8,594 | 356 |
+| Fan noise | 17 | 1,072 | 29 |
+| Whispered | 16 | 1,292 | 21 |
+
+**Long restarts are often missing.** Repeated words belong in these references,
+and many short repeats are there. But an added passage was proposed only if at
+least three recognizers wrote exactly the same words, so a longer repeat with
+small differences was lost. In `008-x-twitter` the reader starts the first
+sentence twice, and repeats a part of one in `022-linkedin` and `080-whatsapp`.
+No edit was proposed for any of the three, although 11, 11 and 10 of the
+publisher's eleven saved transcripts hold the repeat. A few others were
+proposed and rejected, such as `which is a common` in `052-google-docs`.
+Nobody here has listened to these places. A recognizer that writes such a
+restart gets insertions for words that were probably said.
 
 Run `ab public_probe score "$PREDICTIONS" "$REPORT"` on complete JSONL in
 `coding.jsonl`, then `stream.jsonl` order. Each row needs `id` and the strings
 `stock`, `specialist`, `stock-lm` and `specialist-lm`. Empty transcripts count.
-The scorer uses the W5 decision on `stock` for both switches. It counts exact
+The stream is scored against what was said. `--reference script` gives the
+second reading, which the [results of 21 December](#agentbench-w11-transfer-to-public-developer-requests--2026-12-21)
+used. The scorer uses the W5 decision on `stock` for both switches. It counts exact
 normalized utterances, word edits, new deletion spans and polarity marker
 differences. None establishes that an agent could complete the instruction.
 

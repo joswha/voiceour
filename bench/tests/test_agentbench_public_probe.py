@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -23,6 +24,32 @@ def heard(key, original, alternate, lm, alternate_lm):
 def test_other_splits_and_non_recording_material_are_out_of_scope(source, name):
     with pytest.raises(ValueError):
         probe.location(source, {"file_name": name, "category": "build"})
+
+
+def test_only_accepted_edits_reach_the_spoken_reference_and_a_correction_by_hand_replaces_them():
+    clip = {"script": ["Ship", "the", "old", "build", "today."], "proposals": [
+        {"type": "ins", "at": 1, "words": "it, ship"}, {"type": "del", "at": 2, "words": ""},
+        {"type": "sub", "at": 3, "words": "builds"}, {"type": "sub", "at": 0, "words": "Skip"},
+        {"type": "ins", "at": 5, "words": "Please."},
+    ]}
+    decision = {"override": None, "accepted": {"0": True, "1": True, "2": True, "3": False, "4": True}}
+    assert probe.compose(clip, decision) == "Ship it, ship the builds today. Please."
+    assert probe.compose(clip, {**decision, "override": "Ship nothing."}) == "Ship nothing."
+
+
+@pytest.mark.parametrize("option,edits", [([], 0), (["--reference", "script"], 2)])
+def test_the_stream_is_scored_against_speech_unless_the_script_is_asked_for(tmp_path, monkeypatch, option, edits):
+    text = "ship it ship the build"
+    monkeypatch.setattr(probe, "prepare", lambda key, _: [line("a", text)] if key == "coding"
+                        else [line("b", "ship the build", "quiet")])
+    monkeypatch.setattr(probe, "spoken", lambda rows, _: [{**row, "reference": text} for row in rows])
+    monkeypatch.setattr(probe.conference, "vocabulary", set)
+    source, output = tmp_path / "predictions.jsonl", tmp_path / "report.json"
+    source.write_text("".join(json.dumps(heard(key, text, text, text, text)) + "\n" for key in "ab"))
+    monkeypatch.setattr(sys, "argv", ["public_probe", "score", str(source), str(output), *option])
+    probe.main()
+    counts = json.loads(output.read_bytes())["counts"]
+    assert counts["quiet"]["stock"]["edits"] == edits and counts["coding"]["stock"]["edits"] == 0
 
 
 def test_stock_text_alone_selects_the_branch_for_both_decoders():

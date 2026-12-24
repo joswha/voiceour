@@ -4,6 +4,7 @@ From the repository root run `ab public_probe acquire` on the storage host and `
 offline. Keep both cards and the original recordings. No provider outputs or additional splits are needed.
 `ab public_probe score PREDICTIONS NEW_REPORT` accepts the two greedy and two fused hypotheses in manifest
 order, coding then stream. It computes the fixed W5 selection itself. No scoring input reaches recognition.
+The stream is scored against what was said, or with `--reference script` against the text the reader was given.
 """
 
 import argparse
@@ -42,6 +43,11 @@ SOURCES = {
         "card": "2d86193c19831dcb21237dd326b770353cd9ac17c280ca7c896032cf845df88a",
         "metadata": "0412d8c57f46e834c3ab83895a9c26c101e1fb2ec51cb9ce426b7cc1d2672488",
         "manifest": "697174f3295677570c9f3010f19ba562636ee669e41691c3b83fdf23e417df5c",
+        "spoken": {
+            "draft": "c8bd8822b42b448e6de9bff9689a83da8195d4bded3d96737609c4923f623c08",
+            "decisions": "419da42dabe0be4639b514e50c333dddf32e5e40bcaeb5a4c2b7f6af2d8fb11b",
+            "manifest": "93fe91425c063ffc3c9bfd662f3eeb4cee28f0619ce4dc057a2a4548fc91863e",
+        },
     },
 }
 CONDITIONS = {
@@ -61,20 +67,33 @@ def location(key: str, item: dict) -> tuple[str, str]:
     raise ValueError("outside the selected recording directories")
 
 
+def source(key: str, name: str, download: bool) -> Path:
+    dest = ROOT / key / name
+    if download and not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tech.fetch(pool.resolve(SOURCES[key]["repo"], SOURCES[key]["revision"], name), dest)
+    return dest
+
+
+def keep(name: str, rows: list[dict], expected: str, download: bool) -> None:
+    data = "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows).encode()
+    if q.digest(data) != expected:
+        raise ValueError(f"{name}: different recording, reference or split")
+    dest = ROOT / f"{name}.jsonl"
+    if download and not dest.exists():
+        with dest.open("xb") as stream:
+            stream.write(data)
+    else:
+        q.checked(dest, expected)
+
+
 def prepare(key: str, download: bool) -> list[dict]:
     spec = SOURCES[key]
-
-    def get(name: str) -> Path:
-        dest = ROOT / key / name
-        if download and not dest.exists():
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            tech.fetch(pool.resolve(spec["repo"], spec["revision"], name), dest)
-        return dest
 
     def recording(pair: tuple[int, dict]) -> dict:
         i, item = pair
         name, condition = location(key, item)
-        path = get(name)
+        path = source(key, name, download)
         with wave.open(str(path)) as clip:
             if (clip.getframerate(), clip.getnchannels(), clip.getsampwidth()) != (16_000, 1, 2):
                 raise ValueError(f"unexpected recording format at {key} {i}")
@@ -90,20 +109,49 @@ def prepare(key: str, download: bool) -> list[dict]:
             "samples_sha256": q.digest(pcm),
         }
 
-    q.checked(get("README.md"), spec["card"])
-    metadata = q.checked(get(spec["csv"]), spec["metadata"])
+    q.checked(source(key, "README.md", download), spec["card"])
+    metadata = q.checked(source(key, spec["csv"], download), spec["metadata"])
     with metadata.open(encoding="utf-8-sig", newline="") as stream, ThreadPoolExecutor(4) as executor:
         rows = list(executor.map(recording, enumerate(csv.DictReader(stream))))
-    data = "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows).encode()
-    if q.digest(data) != spec["manifest"]:
-        raise ValueError(f"{key}: different recording, reference or split")
-    dest = ROOT / f"{key}.jsonl"
-    if download and not dest.exists():
-        with dest.open("xb") as stream:
-            stream.write(data)
-    else:
-        q.checked(dest, spec["manifest"])
+    keep(key, rows, spec["manifest"], download)
     return rows
+
+
+def compose(clip: dict, decision: dict) -> str:
+    """The script with the edits a listener accepted, by the rule of the publisher's paper/analysis/verbatim.ts."""
+    if decision["override"] is not None:
+        return decision["override"]
+    added, changed = defaultdict(list), {}
+    for i, edit in enumerate(clip["proposals"]):
+        if not decision["accepted"].get(str(i)):
+            continue
+        if edit["type"] == "ins":
+            added[edit["at"]].append(edit["words"])
+        else:  # a dropped word has no new words
+            changed[edit["at"]] = edit["words"]
+    said = []
+    for i, word in enumerate([*clip["script"], ""]):
+        said += [*added[i], changed.get(i, word)]
+    return " ".join(filter(None, said))
+
+
+def spoken(rows: list[dict], download: bool) -> list[dict]:
+    """The stream's rows with what was said as the reference."""
+    spec = SOURCES["stream"]["spoken"]
+    draft, decisions = (
+        json.loads(q.checked(source("stream", f"data/verbatim/{name}.json", download), spec[name]).read_bytes())
+        for name in ("draft", "decisions")
+    )
+    clips = {clip["id"]: clip for clip in draft["clips"]}
+    said = []
+    for row in rows:
+        if row["condition"] != "nonspeech":
+            key = Path(row["audio_path"]).relative_to(ROOT / "stream/data").with_suffix("").as_posix()
+            row = {**row, "reference": compose(clips[key], decisions[key])}
+        said.append(row)
+    kept = [{k: row[k] for k in ("id", "audio_sha256", "reference")} for row in said]
+    keep("stream-spoken", kept, spec["manifest"], download)
+    return said
 
 
 def polarity(tokens: list[str]) -> list[str]:
@@ -182,11 +230,16 @@ def main():
     command = commands.add_parser("score")
     command.add_argument("predictions", type=Path)
     command.add_argument("output", type=Path)
+    command.add_argument("--reference", choices=("spoken", "script"), default="spoken", help="the stream's reference")
     args = parser.parse_args()
-    rows = [r for key in SOURCES for r in prepare(key, args.action == "acquire")]
+    acquire = args.action == "acquire"
+    coding, script = (prepare(key, acquire) for key in ("coding", "stream"))
+    said = spoken(script, acquire)
+    rows = coding + said
     if args.action == "score":
-        report = score(rows, read_jsonl(args.predictions), conference.vocabulary())
-        report.update(sources=SOURCES, predictions_sha256=q.sha(args.predictions))
+        scored = coding + (said if args.reference == "spoken" else script)
+        report = score(scored, read_jsonl(args.predictions), conference.vocabulary())
+        report.update(sources=SOURCES, reference=args.reference, predictions_sha256=q.sha(args.predictions))
         with args.output.open("xb") as stream:
             stream.write(q.canonical(report))
     print(dict(Counter(r["condition"] for r in rows)))
