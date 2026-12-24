@@ -8947,3 +8947,146 @@ is level with the transducer and SmolLM2 on developer requests (cost 419 against
 points (0.08 to 0.57). Its weak side is technical names: it misses 67 of 96 exact
 terms, the transducer 40. The study does not separate real speech, new scripts
 and more steps.
+
+## AgentBench W11: two recognizers in one native program — 2026-12-24
+
+**One native program now reads with the transducer, Granite and a small language
+model, fits in 995.8 MB and is about as fast as the app's recognizer. The new
+networks miss one frozen condition by one string, so the earlier pair stays the
+candidate.** The research engine runs the transducer and its four-gram search.
+[Granite and SmolLM2-135M](#agentbench-w11-granite-as-a-judge-of-the-transducers-wordings--2026-12-23)
+then choose among the wordings that the search leaves open. All numbers are in
+the [evidence file](../benchmarks/results/20261224-agentbench-w11-native-pair.json).
+
+| Native reading | Edits | Values of 440 | Net by speaker group | December general | Nine corrected corpora (`full`) | Strings of 138 | Commands of 2,151 | Technical terms missed of 96 |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| Earlier pair | 258 | 403 | +6, +4, 0 | 5.47% | 4.68% | 114 | 1,848 | 44 |
+| Pair with the new networks | 262 | 408 | +9, +5, +1 | 5.46% | 4.64% | **112** | 1,842 | 43 |
+| New transducer and SmolLM2, no Granite | 283 | 401 | +8, +3, **−3** | 5.96% | 4.95% | **110** | **1,811** | 40 |
+
+The new networks are the mean of two transducer runs, 0.75 of the way from the
+published weights, and the
+[mean of three Granite runs](#agentbench-w11-one-pass-over-real-speech-for-the-granite-specialist--2026-12-24).
+The plan was written before they were read. It allows each second measure to lose
+one percent of its recordings, one string here. Bold numbers miss it or the
+developer gate, so neither new system goes on to the technical cohorts. The
+strings differ little: the pair with only one of the two transducer runs read
+113. On developer requests the new pair has 5 more values than the earlier one
+(95% interval 1 to 9). On `full` the two are level (−0.05 points, −0.20 to 0.09).
+
+Without Granite, `full` is 0.31 points worse (0.17 to 0.48).
+
+December, the technical terms and seven of the nine corpora of the earlier pair are
+the study's texts, not native ones. For the new systems the two agree up to
+near-ties.
+
+### Speed
+
+| Warm decode of 200 short clips, 24 December | p50 | p95 | Against Granite's p95 |
+|---|---:|---:|---:|
+| Earlier pair | 14.4 ms | 19.6 ms | 0.95 |
+| Pair with the new file types | 15.4 ms | 21.0 ms | 1.01 |
+| Transducer and SmolLM2, no Granite | 12.9 ms | 17.5 ms | 0.85 |
+| Granite's network alone, without a search | 4.2 ms | 5.2 ms | 0.26 |
+| Earlier pair, 300 ms of rest before each clip | 35.0 ms | 54.4 ms | 0.96 |
+
+Shipping Granite read every clip in turn in the same process, with a p95 of 20.4
+to 20.8 ms, and 56.9 ms with the rests. The gate asks for 50 ms and 1.1 times
+Granite, and is read without rests. The second row has one transducer run where
+the candidate has the mean of two, in files of the same types and sizes. Other
+programs used 12% of the GPU before the pass. On a busy GPU the pair's p95 was 1.12 to
+1.3 times Granite's. Everything ran on one M5 Ultra; the kernels need an M5.
+
+### Rounding with error feedback
+
+**A matrix is rounded column by column, and each error is passed on to the
+columns still open. At 5 bits the networks then read almost as if unrounded.**
+The method is [GPTQ](https://arxiv.org/abs/2210.17323), here inside ggml's K
+formats, so file types and kernels stay the same. Where a matrix has a bias, the
+bias takes up the mean error. The statistics come from 160 to 480 training clips.
+On other training clips the damage to a matrix's output falls to 0.43 of ggml's
+weighted rounding for the transducer and to 0.34 for Granite, averaged over the
+types of matrix.
+
+| Transducer, one run, with the same judges | MB | Developer recordings of 91 that read differently | Edits | Values | Cost | December general | Terms missed of 96 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unrounded | | 0 | 250 | 407 | 349 | 5.50% | |
+| 8 bits | 669 | 9 | 252 | 407 | 351 | 5.51% | 45 |
+| 5 bits, feedback | 441 | 17 | 250 | 406 | 352 | 5.54% | 44 |
+| 5 bits | 441 | 34 | 254 | 408 | 350 | 5.53% | 46 |
+| 4 bits, feedback | 365 | 34 | 259 | 404 | 367 | | 44 |
+| 4 bits, position matrices 3 | 362 | 52 | 257 | 401 | 374 | 5.52% | 41 |
+
+With feedback the first search changes in fewer recordings, but the scores do not
+follow in step. The old 4 bits cost 25 more on developer requests (4 to 48), yet
+miss 4 terms fewer than 8 bits (1 to 8). Shifts of this size may come with any
+small change to a network. So 5 bits were chosen for the distance to the unrounded
+network, not for a score.
+
+The room for it came from the four-gram file. The back-off targets of its leaves
+can be looked up instead of stored, and its child offsets fit in two bytes, which
+saves 49 of 163 MB. All 619,402 scores compared are bit-equal.
+
+| Files of the new pair | MB |
+|---|---:|
+| Transducer, 5 bits | 441.1 |
+| Granite, 5 bits | 329.5 |
+| Four-gram and spelling list | 114.3 |
+| SmolLM2-135M, 6 bits | 110.5 |
+| Catalogue names | 0.4 |
+
+### Rules of the choice
+
+Each row takes one part out of the new pair and leaves all weights as they are.
+
+| Without | Developer cost | December general | Terms missed of 96 |
+|---|---|---|---|
+| Granite as judge | +63 (31 to 99) | +0.52 (0.37 to 0.69) | −3 (−8 to 1) |
+| SmolLM2 | +41 (16 to 67) | +0.17 (0.05 to 0.30) | +2 (−3 to 7) |
+| Charge for lost words | +9 (−1 to 22) | +0.05 (0.00 to 0.11) | 0 |
+| Word families | 0 | 0 | +5 (1 to 10) |
+| Reward for names | −2 (−5 to 0) | 0 | +1 (0 to 3) |
+
+- **Charge for lost words:** a wording pays for every word less than the search's
+  best reading has there. The judges had dropped small words of free speech.
+- **Word families:** wordings that differ only in case or outer punctuation count
+  as one for the judges. Inside a family the search and SmolLM2 decide, because
+  the measures that set the judges' weights do not see case.
+- **Silence:** a text appears only if the transducer hears a word without the
+  four-gram's help and Granite hears one too. Of 567 made sounds the pair writes
+  words on 3 and the transducer with SmolLM2 on 7. The limits were 6 for 432
+  sounds like those in training and 11 for the other 135; both hold. In 13,963
+  stored readings of real recordings, and in 1,378 callers' recordings read
+  natively, the rule removed no text.
+- **Names:** a wording gains 2 for each word that is exactly one of 36,007 names
+  of public software catalogues.
+
+The reward passed a test fixed beforehand on two other voices, with unrounded
+networks. The rounded program then read the same clips.
+
+| Two public voices | Words | Edits, study | Names right | Names wrong | Edits, native | Names right | Names wrong |
+|---|---:|---|---|---|---|---|---|
+| 160 requests to a coding agent | 2,315 | 112 → 111 | 59 → 62 | 12 → 12 | 108 → 107 | 60 → 63 | 11 → 11 |
+| 106 dictations | 10,958 | 444 → 438 | 153 → 156 | 16 → 17 | 438 → 438 | 152 → 155 | 16 → 20 |
+
+In the system without Granite the reward cost 4 developer edits (1 to 8) and
+returned no term, so it is not used there. With an earlier Granite run as judge
+it returned 3 to 4 of the 96 terms, with the mean of three only 1.
+
+On the same public voices the new pair makes 4.3% word errors in the requests. In
+the dictations it makes 4.2% in quiet, 2.2% with fan noise and 4.4% whispered.
+All ten clips without speech stay empty.
+
+### Checks and limits
+
+- The engine writes the study's text for all 2,067 developer, general and
+  technical recordings without Granite. With Granite 8 differ, at near-ties
+  between two implementations of the same network.
+- **Chosen after looking at open recordings:** all weights, the charge for lost
+  words, the families, the size of the reward and its absence without Granite, 5
+  bits instead of 4, and the silence rule. The 96 technical sentences helped to
+  choose the reward and no longer test it.
+- **Fixed before reading:** the rule that names the candidate, its conditions and
+  the test of the reward.
+- A file with two recognizers needs the owner's decision. Nothing here is part of
+  the app.

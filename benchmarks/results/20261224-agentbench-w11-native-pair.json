@@ -1,0 +1,4056 @@
+{
+ "title": "AgentBench W11: two recognizers in one native program",
+ "date": "2026-12-24",
+ "research_only": true,
+ "method": "The evidence for the native pair as one file: aggregates and digests, no text of any recording. Usage: evidence.py OUTPUT\nParts: evidence/rounding.json (evidence_rounding.py), evidence/rules.json (evidence_rules.py), evidence/arms.json (evidence_arms.py),\ntiming/quiet (timing.sh), the checks of native texts against the study, the test of the name reward.",
+ "engine": {
+  "pinned-6": {
+   "pair-read": "a9f97159f670d6c14f1648a1102d0cf9a84fef3f9ed7359dfaa7aafcfb57a65f",
+   "sources": "47152da248eccfef278618b9864febbb1c4210fdc8385cac102839cade12e0cb",
+   "files": 75
+  },
+  "pinned-8": {
+   "pair-read": "53d49dcb232d755bc16ce002f3ad0d717b0bb067f5b05390f4085f8b64b450c6",
+   "sources": "bcd548443c67ba9ce0cbcbf1004b59ee0a4f24473cd51ac1e800d49773d22976",
+   "files": 75
+  }
+ },
+ "candidates": {
+  "P": {
+   "arm file": {
+    "name": "P-third-mean.txt",
+    "sha256": "974038496320cc62582053b45c1c9f6be351718eb526d6fe56ccdecfbf0eb64b"
+   },
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "beta": 0.0,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7,
+    "reward": 2.0
+   },
+   "files": {
+    "recognizer": {
+     "name": "tdt-third-mean-g5.gguf",
+     "bytes": 441107424,
+     "sha256": "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377"
+    },
+    "language": {
+     "name": "language-16.gguf",
+     "bytes": 114270848,
+     "sha256": "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90"
+    },
+    "decoder": {
+     "name": "smol-135-q6.gguf",
+     "bytes": 110529632,
+     "sha256": "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b"
+    },
+    "granite": {
+     "name": "granite-union-mean-g5.gguf",
+     "bytes": 329502368,
+     "sha256": "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995"
+    },
+    "names": {
+     "name": "listed-names.txt",
+     "bytes": 355087,
+     "sha256": "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+    }
+   },
+   "bytes in all": 995765359,
+   "measures": {
+    "developer": {
+     "edits": 262,
+     "values": 408,
+     "complete": 62,
+     "cost": 358,
+     "net values by speaker group": [
+      9,
+      5,
+      1
+     ],
+     "of": 440,
+     "edits of the Granite specialist": 348,
+     "values of the Granite specialist": 393
+    },
+    "general speech": {
+     "december": 5.464,
+     "strict": 5.0747
+    },
+    "corrected corpora": {
+     "half": "open",
+     "macros": {
+      "full": 4.638801567320121,
+      "full_without_earnings22": 4.531398311558608,
+      "old": 5.463989438340361,
+      "strict": 5.074671064014547
+     },
+     "corpora": {
+      "full": {
+       "ls-clean": {
+        "rate": 1.1269117252481888,
+        "edits": 42,
+        "words": 3727,
+        "units": 200,
+        "groups": 39
+       },
+       "ls-other": {
+        "rate": 2.488335925349922,
+        "edits": 80,
+        "words": 3215,
+        "units": 200,
+        "groups": 32
+       },
+       "ami": {
+        "rate": 7.151664611590629,
+        "edits": 116,
+        "words": 1622,
+        "units": 160,
+        "groups": 16
+       },
+       "earnings22": {
+        "rate": 5.498027613412229,
+        "edits": 446,
+        "words": 8112,
+        "units": 3,
+        "groups": 3
+       },
+       "gigaspeech": {
+        "rate": 9.6113074204947,
+        "edits": 408,
+        "words": 4245,
+        "units": 200,
+        "groups": 87
+       },
+       "spgispeech": {
+        "rate": 2.72670935757075,
+        "edits": 132,
+        "words": 4841,
+        "units": 200,
+        "groups": 178
+       },
+       "voxpopuli": {
+        "rate": 2.607502287282708,
+        "edits": 228,
+        "words": 8744,
+        "units": 312,
+        "groups": 161
+       },
+       "common-voice": {
+        "rate": 6.7589143161255985,
+        "edits": 127,
+        "words": 1879,
+        "units": 200,
+        "groups": 200
+       },
+       "fleurs": {
+        "rate": 3.779840848806366,
+        "edits": 171,
+        "words": 4524,
+        "units": 200,
+        "groups": 177
+       }
+      },
+      "old": {
+       "ls-clean": {
+        "rate": 1.1269117252481888,
+        "edits": 42,
+        "words": 3727,
+        "units": 200,
+        "groups": 39
+       },
+       "ls-other": {
+        "rate": 2.488335925349922,
+        "edits": 80,
+        "words": 3215,
+        "units": 200,
+        "groups": 32
+       },
+       "ami": {
+        "rate": 7.579318448883666,
+        "edits": 129,
+        "words": 1702,
+        "units": 200,
+        "groups": 16
+       },
+       "earnings22": {
+        "rate": 8.839127872716558,
+        "edits": 300,
+        "words": 3394,
+        "units": 200,
+        "groups": 6
+       },
+       "gigaspeech": {
+        "rate": 9.6113074204947,
+        "edits": 408,
+        "words": 4245,
+        "units": 200,
+        "groups": 87
+       },
+       "spgispeech": {
+        "rate": 2.72670935757075,
+        "edits": 132,
+        "words": 4841,
+        "units": 200,
+        "groups": 178
+       },
+       "voxpopuli": {
+        "rate": 6.265439029867505,
+        "edits": 279,
+        "words": 4453,
+        "units": 200,
+        "groups": 160
+       },
+       "common-voice": {
+        "rate": 6.7589143161255985,
+        "edits": 127,
+        "words": 1879,
+        "units": 200,
+        "groups": 200
+       },
+       "fleurs": {
+        "rate": 3.779840848806366,
+        "edits": 171,
+        "words": 4524,
+        "units": 200,
+        "groups": 177
+       }
+      },
+      "strict": {
+       "ls-clean": {
+        "rate": 1.1269117252481888,
+        "edits": 42,
+        "words": 3727,
+        "units": 200,
+        "groups": 39
+       },
+       "ls-other": {
+        "rate": 2.488335925349922,
+        "edits": 80,
+        "words": 3215,
+        "units": 200,
+        "groups": 32
+       },
+       "ami": {
+        "rate": 7.151664611590629,
+        "edits": 116,
+        "words": 1622,
+        "units": 200,
+        "groups": 16
+       },
+       "earnings22": {
+        "rate": 8.839127872716558,
+        "edits": 300,
+        "words": 3394,
+        "units": 200,
+        "groups": 6
+       },
+       "gigaspeech": {
+        "rate": 9.6113074204947,
+        "edits": 408,
+        "words": 4245,
+        "units": 200,
+        "groups": 87
+       },
+       "spgispeech": {
+        "rate": 2.72670935757075,
+        "edits": 132,
+        "words": 4841,
+        "units": 200,
+        "groups": 178
+       },
+       "voxpopuli": {
+        "rate": 3.189227498228207,
+        "edits": 45,
+        "words": 1411,
+        "units": 200,
+        "groups": 160
+       },
+       "common-voice": {
+        "rate": 6.7589143161255985,
+        "edits": 127,
+        "words": 1879,
+        "units": 200,
+        "groups": 200
+       },
+       "fleurs": {
+        "rate": 3.779840848806366,
+        "edits": 171,
+        "words": 4524,
+        "units": 200,
+        "groups": 177
+       }
+      }
+     },
+     "voxpopuli_open_old": {
+      "rate": 5.490466345049391,
+      "edits": 478,
+      "words": 8706,
+      "units": 312,
+      "groups": 161
+     }
+    },
+    "technical sentences": {
+     "edits": 65.0,
+     "missed": 43.0,
+     "uwer": 4.5775,
+     "cost": 194.0,
+     "of": 96
+    },
+    "spelled strings": {
+     "exact": 112,
+     "of": 138,
+     "by kind": {
+      "digits": 63,
+      "spelling": 49
+     }
+    },
+    "short commands": {
+     "right": 1842,
+     "of": 2151
+    },
+    "callers": {
+     "values": 1333,
+     "of": 1378,
+     "silenced": 0
+    },
+    "public dictation": {
+     "coding": {
+      "clips": 160,
+      "words": 2315,
+      "edits": 99,
+      "exact": 101,
+      "word error rate": 4.276
+     },
+     "stream quiet": {
+      "clips": 73,
+      "words": 8594,
+      "edits": 363,
+      "exact": 14,
+      "word error rate": 4.224
+     },
+     "stream fan": {
+      "clips": 17,
+      "words": 1072,
+      "edits": 24,
+      "exact": 5,
+      "word error rate": 2.239
+     },
+     "stream whisper": {
+      "clips": 16,
+      "words": 1292,
+      "edits": 57,
+      "exact": 1,
+      "word error rate": 4.412
+     },
+     "stream without speech": {
+      "clips": 10,
+      "words": 0,
+      "edits": 0,
+      "exact": 10,
+      "word error rate": null
+     }
+    },
+    "made sounds with words": {
+     "unlike the training": 3,
+     "of": {
+      "agreed": 432,
+      "unlike the training": 135
+     }
+    },
+    "readings": {
+     "dev": "2c4cb2d70f22baf30a93b800f7d203f42f6a0d79a98891b005ce7e602a466a74",
+     "general": "d3f66c55d8ca6e235bd74f24c884b8b5a695278f7222e335a6a4f39908963517",
+     "tech": "625f38f5ef17b6e2300eae4db44cc35f3f55c677f4daed539031f4e32ccfe6c1",
+     "spelling": "f9699f863c5e37dc55d775a6de5c6ad5c3c6d072512d4a1b6e46aaa7317907a6",
+     "timers": "fdca2a1458075bfb117a68e7d2ef8a976c27031d444c867c065fe9fe1f810d59",
+     "callers": "9c7eb0e817df760e538c2cbaf2f52493bd0f4720a94168ed22c0f78aa3e212f0",
+     "public": "9e3fe336bbd9a87e9d846ec1aebdb52c36dcc3f37f66ba6f44fa39b2a5c68562",
+     "open-half": "6c1a453911c844be39490c54204c1e8661dd3a34c27e78ad3369dbaf082fda42",
+     "made": "04ea25033d98c70ea4669453e295ed1aae9f7cf23927c24343080fa17f6054f4"
+    }
+   }
+  },
+  "S": {
+   "arm file": {
+    "name": "S-third-mean.txt",
+    "sha256": "8fa02f24a5f6f72d228da8ebfbf5c383a0a44339f789162f218c19805c168433"
+   },
+   "weights": {
+    "alpha": 0.15,
+    "own": 0.25,
+    "gamma": 0.5,
+    "beta": 0.0,
+    "fewer": 3.0,
+    "model": 0.45
+   },
+   "files": {
+    "recognizer": {
+     "name": "tdt-third-mean-q8.gguf",
+     "bytes": 669418464,
+     "sha256": "e8dbcb127a5b51089ea51c0d496dbc843e8af03d0ba9dd51e7e9c481512eb300"
+    },
+    "language": {
+     "name": "language-16.gguf",
+     "bytes": 114270848,
+     "sha256": "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90"
+    },
+    "decoder": {
+     "name": "smol-135-q8_0.gguf",
+     "bytes": 144149568,
+     "sha256": "a129aab2bf15953ff981b862f7057c40966f1a90ccb739bb8c26c7d850776715"
+    }
+   },
+   "bytes in all": 927838880,
+   "measures": {
+    "developer": {
+     "edits": 283,
+     "values": 401,
+     "complete": 57,
+     "cost": 400,
+     "net values by speaker group": [
+      8,
+      3,
+      -3
+     ],
+     "of": 440,
+     "edits of the Granite specialist": 348,
+     "values of the Granite specialist": 393
+    },
+    "general speech": {
+     "december": 5.9635,
+     "strict": 5.3655
+    },
+    "corrected corpora": {
+     "half": "open",
+     "macros": {
+      "full": 4.95277800222357,
+      "full_without_earnings22": 4.799870814631694,
+      "old": 5.963526762937392,
+      "strict": 5.3654865338680295
+     },
+     "corpora": {
+      "full": {
+       "ls-clean": {
+        "rate": 1.4488865038905285,
+        "edits": 54,
+        "words": 3727,
+        "units": 200,
+        "groups": 39
+       },
+       "ls-other": {
+        "rate": 2.9860031104199067,
+        "edits": 96,
+        "words": 3215,
+        "units": 200,
+        "groups": 32
+       },
+       "ami": {
+        "rate": 8.323057953144266,
+        "edits": 135,
+        "words": 1622,
+        "units": 160,
+        "groups": 16
+       },
+       "earnings22": {
+        "rate": 6.17603550295858,
+        "edits": 501,
+        "words": 8112,
+        "units": 3,
+        "groups": 3
+       },
+       "gigaspeech": {
+        "rate": 9.681978798586572,
+        "edits": 411,
+        "words": 4245,
+        "units": 200,
+        "groups": 87
+       },
+       "spgispeech": {
+        "rate": 2.9952489155133235,
+        "edits": 145,
+        "words": 4841,
+        "units": 200,
+        "groups": 178
+       },
+       "voxpopuli": {
+        "rate": 2.207227813357731,
+        "edits": 193,
+        "words": 8744,
+        "units": 312,
+        "groups": 161
+       },
+       "common-voice": {
+        "rate": 7.131452900478978,
+        "edits": 134,
+        "words": 1879,
+        "units": 200,
+        "groups": 200
+       },
+       "fleurs": {
+        "rate": 3.6251105216622457,
+        "edits": 164,
+        "words": 4524,
+        "units": 200,
+        "groups": 177
+       }
+      },
+      "old": {
+       "ls-clean": {
+        "rate": 1.4488865038905285,
+        "edits": 54,
+        "words": 3727,
+        "units": 200,
+        "groups": 39
+       },
+       "ls-other": {
+        "rate": 2.9860031104199067,
+        "edits": 96,
+        "words": 3215,
+        "units": 200,
+        "groups": 32
+       },
+       "ami": {
+        "rate": 9.048178613396004,
+        "edits": 154,
+        "words": 1702,
+        "units": 200,
+        "groups": 16
+       },
+       "earnings22": {
+        "rate": 9.546258102533884,
+        "edits": 324,
+        "words": 3394,
+        "units": 200,
+        "groups": 6
+       },
+       "gigaspeech": {
+        "rate": 9.681978798586572,
+        "edits": 411,
+        "words": 4245,
+        "units": 200,
+        "groups": 87
+       },
+       "spgispeech": {
+        "rate": 2.9952489155133235,
+        "edits": 145,
+        "words": 4841,
+        "units": 200,
+        "groups": 178
+       },
+       "voxpopuli": {
+        "rate": 7.208623399955086,
+        "edits": 321,
+        "words": 4453,
+        "units": 200,
+        "groups": 160
+       },
+       "common-voice": {
+        "rate": 7.131452900478978,
+        "edits": 134,
+        "words": 1879,
+        "units": 200,
+        "groups": 200
+       },
+       "fleurs": {
+        "rate": 3.6251105216622457,
+        "edits": 164,
+        "words": 4524,
+        "units": 200,
+        "groups": 177
+       }
+      },
+      "strict": {
+       "ls-clean": {
+        "rate": 1.4488865038905285,
+        "edits": 54,
+        "words": 3727,
+        "units": 200,
+        "groups": 39
+       },
+       "ls-other": {
+        "rate": 2.9860031104199067,
+        "edits": 96,
+        "words": 3215,
+        "units": 200,
+        "groups": 32
+       },
+       "ami": {
+        "rate": 8.323057953144266,
+        "edits": 135,
+        "words": 1622,
+        "units": 200,
+        "groups": 16
+       },
+       "earnings22": {
+        "rate": 9.546258102533884,
+        "edits": 324,
+        "words": 3394,
+        "units": 200,
+        "groups": 6
+       },
+       "gigaspeech": {
+        "rate": 9.681978798586572,
+        "edits": 411,
+        "words": 4245,
+        "units": 200,
+        "groups": 87
+       },
+       "spgispeech": {
+        "rate": 2.9952489155133235,
+        "edits": 145,
+        "words": 4841,
+        "units": 200,
+        "groups": 178
+       },
+       "voxpopuli": {
+        "rate": 2.5513819985825656,
+        "edits": 36,
+        "words": 1411,
+        "units": 200,
+        "groups": 160
+       },
+       "common-voice": {
+        "rate": 7.131452900478978,
+        "edits": 134,
+        "words": 1879,
+        "units": 200,
+        "groups": 200
+       },
+       "fleurs": {
+        "rate": 3.6251105216622457,
+        "edits": 164,
+        "words": 4524,
+        "units": 200,
+        "groups": 177
+       }
+      }
+     },
+     "voxpopuli_open_old": {
+      "rate": 6.317482196186538,
+      "edits": 550,
+      "words": 8706,
+      "units": 312,
+      "groups": 161
+     }
+    },
+    "technical sentences": {
+     "edits": 63.0,
+     "missed": 40.0,
+     "uwer": 4.4366,
+     "cost": 183.0,
+     "of": 96
+    },
+    "spelled strings": {
+     "exact": 110,
+     "of": 138,
+     "by kind": {
+      "digits": 62,
+      "spelling": 48
+     }
+    },
+    "short commands": {
+     "right": 1811,
+     "of": 2151
+    },
+    "callers": {
+     "values": 1326,
+     "of": 1378,
+     "silenced": 0
+    },
+    "public dictation": {
+     "coding": {
+      "clips": 160,
+      "words": 2315,
+      "edits": 113,
+      "exact": 97,
+      "word error rate": 4.881
+     },
+     "stream quiet": {
+      "clips": 73,
+      "words": 8594,
+      "edits": 374,
+      "exact": 12,
+      "word error rate": 4.352
+     },
+     "stream fan": {
+      "clips": 17,
+      "words": 1072,
+      "edits": 28,
+      "exact": 3,
+      "word error rate": 2.612
+     },
+     "stream whisper": {
+      "clips": 16,
+      "words": 1292,
+      "edits": 65,
+      "exact": 3,
+      "word error rate": 5.031
+     },
+     "stream without speech": {
+      "clips": 10,
+      "words": 0,
+      "edits": 0,
+      "exact": 10,
+      "word error rate": null
+     }
+    },
+    "made sounds with words": {
+     "agreed": 2,
+     "unlike the training": 5,
+     "of": {
+      "agreed": 432,
+      "unlike the training": 135
+     }
+    },
+    "readings": {
+     "dev": "32114a297a9b7fbda4bc09657a46589964642d12f1e2fe92325057067760ed9d",
+     "general": "7b41738d985cea13c0ee21810c6244edba8600a560c147cbc04d2ea08c4280a6",
+     "tech": "49d77c17dbfab8af1f1e003e8d73033381341440be86bfa3adc0fdccc7ffb5b1",
+     "spelling": "34631d07ce4e869cc2b614df592057d3cb02a344c4906af21aacdebaefc2b87b",
+     "timers": "48e579bd9f99125fd4e367cfe5467c3da9319147c64c344b927933a56c09af2b",
+     "callers": "db1c55f6accc97ec87c009e6e39d6527d60d630e449140946bc4dd32d70debe6",
+     "public": "42fb219dc48e70afdad6315a22ce04f815fd32fb671cbb44a713f3b70ab28390",
+     "open-half": "afa7d8aa47414f575d1da7869b20775e5396c6082838d9182f823df4404b81c1",
+     "made": "34d5b582c655e5e50eb99d61792a79de4edb82dfa52a06f701650c97cd25dddd"
+    }
+   }
+  }
+ },
+ "corrected corpora, S minus P": {
+  "S-third-mean minus P-third-mean": {
+   "macros": {
+    "full": {
+     "delta": 0.3139764349034495,
+     "ci95": [
+      0.16585149361538387,
+      0.4788624946021407
+     ]
+    },
+    "full_without_earnings22": {
+     "delta": 0.26847250307308634,
+     "ci95": [
+      0.10264120934891269,
+      0.44234033741931456
+     ]
+    },
+    "old": {
+     "delta": 0.49953732459703115,
+     "ci95": [
+      0.32338785919875357,
+      0.6883053362642128
+     ]
+    },
+    "strict": {
+     "delta": 0.2908154698534826,
+     "ci95": [
+      0.11535842558727488,
+      0.47787208401547904
+     ]
+    }
+   },
+   "corpora": {
+    "ls-clean": {
+     "delta": 0.3219747786423397,
+     "ci95": [
+      0.08206817610765237,
+      0.6179983869173434
+     ],
+     "groups": 39
+    },
+    "ls-other": {
+     "delta": 0.49766718506998453,
+     "ci95": [
+      0.22235987575885924,
+      0.7383232663468738
+     ],
+     "groups": 32
+    },
+    "ami": {
+     "delta": 1.171393341553637,
+     "ci95": [
+      0.16473449308871166,
+      2.291931052626072
+     ],
+     "groups": 16
+    },
+    "earnings22": {
+     "delta": 0.6780078895463513,
+     "ci95": [
+      0.3599280143971206,
+      0.9060022650056625
+     ],
+     "groups": 3
+    },
+    "gigaspeech": {
+     "delta": 0.07067137809187152,
+     "ci95": [
+      -0.25331857380947226,
+      0.40755714370170837
+     ],
+     "groups": 87
+    },
+    "spgispeech": {
+     "delta": 0.26853955794257356,
+     "ci95": [
+      0.08247252770592008,
+      0.49720827213274815
+     ],
+     "groups": 178
+    },
+    "voxpopuli": {
+     "delta": -0.40027447392497706,
+     "ci95": [
+      -0.6367152996631615,
+      -0.15060421795760717
+     ],
+     "groups": 161
+    },
+    "common-voice": {
+     "delta": 0.3725385843533795,
+     "ci95": [
+      -0.15923989928047813,
+      0.9508716323296355
+     ],
+     "groups": 200
+    },
+    "fleurs": {
+     "delta": -0.1547303271441205,
+     "ci95": [
+      -0.44176351124818714,
+      0.11791913097146628
+     ],
+     "groups": 177
+    }
+   }
+  }
+ },
+ "conditions of the plan": {
+  "source": "final/plan.md, written before the runs of the third round and of the new Granite were read; reference: P of the morning with 114 strings, 1,848 commands and 1,328 caller values; each measure counts alone",
+  "P-third-mean": {
+   "developer gate (397 values, 352 edits, 54 complete, speaker groups)": "met: 408, 262, 62, net +9, +5, +1",
+   "strings, at most one percent of the recordings fewer": "NOT MET: 112 of 138, two fewer, one allowed",
+   "commands, the same": "met: 1,842 of 2,151, six fewer, 21 allowed",
+   "caller values, the same": "met: 1,333 of 1,378",
+   "technical sentences": "met: 43 terms missed, the transducer's own search 44; U-WER 4.58%",
+   "made sounds, at most 6 and 11": "met: 0 and 3",
+   "size below 1,000,000,000 bytes": "met: 995,765,359",
+   "latency": "met in the noon pass with third-1 in the same types and sizes"
+  },
+  "S-third-mean": {
+   "developer gate": "NOT MET: 401, 283, 57, but net +8, +3, -3 by speaker group",
+   "strings": "NOT MET: 110, four fewer",
+   "commands": "NOT MET: 1,811, 37 fewer",
+   "caller values": "met: 1,326",
+   "technical sentences": "met: 40 terms missed, the transducer's own search 42; U-WER 4.44%",
+   "made sounds": "met: 2 and 5",
+   "size": "met: 927,838,880",
+   "latency": "met in the noon pass with the 8-bit file of the morning"
+  },
+  "result": "Neither goes on to the technical cohorts. P of the morning stays the standing candidate."
+ },
+ "spelled strings of every arm read": {
+  "of": 138,
+  "P of the morning, broad mean in 4 bits, single Granite": 114,
+  "P with third-1": 113,
+  "P with third-mean (candidate)": 112,
+  "S with third-mean (candidate)": 110
+ },
+ "corrected corpora, against P of the morning": {
+  "P of 23 December, present weights": {
+   "full": 4.684935448342176,
+   "full_without_earnings22": 4.587921708773509,
+   "old": 5.466877181808104,
+   "strict": 5.118729783846515
+  },
+  "P-third-mean": {
+   "full": 4.638801567320121,
+   "full_without_earnings22": 4.531398311558608,
+   "old": 5.463989438340361,
+   "strict": 5.074671064014547
+  },
+  "P-third-mean minus P of 23 December": {
+   "full": {
+    "delta": -0.04613388102205551,
+    "ci95": [
+     -0.19597458474158883,
+     0.08843059370589204
+    ]
+   },
+   "full_without_earnings22": {
+    "delta": -0.056523397214901294,
+    "ci95": [
+     -0.21057873604340888,
+     0.07957571874971056
+    ]
+   },
+   "old": {
+    "delta": -0.002887743467742787,
+    "ci95": [
+     -0.16280990322662361,
+     0.1359379836087226
+    ]
+   },
+   "strict": {
+    "delta": -0.04405871983196796,
+    "ci95": [
+     -0.19570427121641237,
+     0.08869511592466159
+    ]
+   }
+  },
+  "with the earlier weights of P, full": 4.73,
+  "developer requests, P of 23 December, native": {
+   "edits": 258,
+   "values": 403,
+   "complete": 58,
+   "cost": 369,
+   "net values by speaker group": [
+    6,
+    4,
+    0
+   ]
+  },
+  "developer requests, P-third-mean minus P of 23 December": {
+   "cost": [
+    -11,
+    -29.0,
+    6.0
+   ],
+   "edits": [
+    4,
+    -9.0,
+    17.0
+   ],
+   "values": [
+    5,
+    1.0,
+    9.0
+   ]
+  }
+ },
+ "native texts against the study": {
+  "P": {
+   "dev": {
+    "recordings": 91,
+    "other text than the study": 2,
+    "study": {
+     "edits": 260.0,
+     "values": 408.0,
+     "complete": 62.0,
+     "cost": 356.0
+    },
+    "native": {
+     "edits": 262.0,
+     "values": 408.0,
+     "complete": 62.0,
+     "cost": 358.0
+    }
+   },
+   "general": {
+    "recordings": 1880,
+    "other text than the study": 6,
+    "study": {
+     "december": 5.4624,
+     "strict": 5.0727
+    },
+    "native": {
+     "december": 5.464,
+     "strict": 5.0747
+    }
+   },
+   "tech": {
+    "recordings": 96,
+    "other text than the study": 0,
+    "study": {
+     "edits": 65.0,
+     "missed": 43.0,
+     "uwer": 4.5775,
+     "cost": 194.0
+    },
+    "native": {
+     "edits": 65.0,
+     "missed": 43.0,
+     "uwer": 4.5775,
+     "cost": 194.0
+    }
+   }
+  },
+  "S": {
+   "dev": {
+    "recordings": 91,
+    "other text than the study": 0,
+    "study": {
+     "edits": 283.0,
+     "values": 401.0,
+     "complete": 57.0,
+     "cost": 400.0
+    },
+    "native": {
+     "edits": 283.0,
+     "values": 401.0,
+     "complete": 57.0,
+     "cost": 400.0
+    }
+   },
+   "general": {
+    "recordings": 1880,
+    "other text than the study": 0,
+    "study": {
+     "december": 5.9635,
+     "strict": 5.3655
+    },
+    "native": {
+     "december": 5.9635,
+     "strict": 5.3655
+    }
+   },
+   "tech": {
+    "recordings": 96,
+    "other text than the study": 0,
+    "study": {
+     "edits": 63.0,
+     "missed": 40.0,
+     "uwer": 4.4366,
+     "cost": 183.0
+    },
+    "native": {
+     "edits": 63.0,
+     "missed": 40.0,
+     "uwer": 4.4366,
+     "cost": 183.0
+    }
+   }
+  }
+ },
+ "smaller four-gram file": {
+  "bytes": 114270848,
+  "bytes before": 163070880,
+  "scores compared": 619402,
+  "different scores or states": 0,
+  "recordings read with both files": 1344,
+  "different texts": 0
+ },
+ "rounding": {
+  "method": "Readings of the pair with differently rounded files, all with the weights of P.txt and no reward for names. Usage: evidence_rounding.py OUTPUT",
+  "transducer": {
+   "dev": {
+    "unrounded": {
+     "edits": 250.0,
+     "values": 407.0,
+     "complete": 61.0,
+     "cost": 349.0
+    },
+    "8 bits": {
+     "edits": 252.0,
+     "values": 407.0,
+     "complete": 61.0,
+     "cost": 351.0,
+     "minus the first row": {
+      "cost": [
+       2,
+       -2.0,
+       7.0
+      ],
+      "edits": [
+       2,
+       -2.0,
+       7.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "5 bits, feedback": {
+     "edits": 250.0,
+     "values": 406.0,
+     "complete": 61.0,
+     "cost": 352.0,
+     "minus the first row": {
+      "cost": [
+       3,
+       -4.0,
+       13.0
+      ],
+      "edits": [
+       0,
+       -4.0,
+       4.0
+      ],
+      "values": [
+       -1,
+       -3.0,
+       0.0
+      ]
+     }
+    },
+    "5 bits": {
+     "edits": 254.0,
+     "values": 408.0,
+     "complete": 62.0,
+     "cost": 350.0,
+     "minus the first row": {
+      "cost": [
+       1,
+       -10.0,
+       14.0
+      ],
+      "edits": [
+       4,
+       -6.0,
+       16.0
+      ],
+      "values": [
+       1,
+       0.0,
+       3.0
+      ]
+     }
+    },
+    "4 bits, feedback": {
+     "edits": 259.0,
+     "values": 404.0,
+     "complete": 58.0,
+     "cost": 367.0,
+     "minus the first row": {
+      "cost": [
+       18,
+       4.0,
+       34.0
+      ],
+      "edits": [
+       9,
+       1.0,
+       18.0
+      ],
+      "values": [
+       -3,
+       -6.0,
+       0.0
+      ]
+     }
+    },
+    "4 bits, positions 3": {
+     "edits": 257.0,
+     "values": 401.0,
+     "complete": 57.0,
+     "cost": 374.0,
+     "minus the first row": {
+      "cost": [
+       25,
+       4.0,
+       48.0
+      ],
+      "edits": [
+       7,
+       -5.0,
+       20.0
+      ],
+      "values": [
+       -6,
+       -10.0,
+       -2.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "unrounded": {
+     "december": 5.4989,
+     "strict": 5.1055
+    },
+    "8 bits": {
+     "december": 5.5102,
+     "strict": 5.1146,
+     "minus the first row": {
+      "december": [
+       0.011,
+       -0.028,
+       0.052
+      ],
+      "strict": [
+       0.009,
+       -0.031,
+       0.05
+      ]
+     }
+    },
+    "5 bits, feedback": {
+     "december": 5.5354,
+     "strict": 5.1493,
+     "minus the first row": {
+      "december": [
+       0.037,
+       -0.022,
+       0.097
+      ],
+      "strict": [
+       0.044,
+       -0.024,
+       0.111
+      ]
+     }
+    },
+    "5 bits": {
+     "december": 5.5262,
+     "strict": 5.1292,
+     "minus the first row": {
+      "december": [
+       0.027,
+       -0.025,
+       0.087
+      ],
+      "strict": [
+       0.024,
+       -0.038,
+       0.091
+      ]
+     }
+    },
+    "4 bits, feedback": null,
+    "4 bits, positions 3": {
+     "december": 5.5173,
+     "strict": 5.1275,
+     "minus the first row": {
+      "december": [
+       0.018,
+       -0.071,
+       0.123
+      ],
+      "strict": [
+       0.022,
+       -0.067,
+       0.127
+      ]
+     }
+    }
+   },
+   "tech": {
+    "unrounded": null,
+    "8 bits": {
+     "edits": 75.0,
+     "missed": 45.0,
+     "uwer": 5.2817,
+     "cost": 210.0
+    },
+    "5 bits, feedback": {
+     "edits": 66.0,
+     "missed": 44.0,
+     "uwer": 4.6479,
+     "cost": 198.0,
+     "minus the first row": {
+      "cost": [
+       -12,
+       -27.0,
+       -1.0
+      ],
+      "edits": [
+       -9,
+       -20.0,
+       -1.0
+      ],
+      "missed": [
+       -1,
+       -3.0,
+       0.0
+      ]
+     }
+    },
+    "5 bits": {
+     "edits": 74.0,
+     "missed": 46.0,
+     "uwer": 5.2113,
+     "cost": 212.0,
+     "minus the first row": {
+      "cost": [
+       2,
+       -10.0,
+       16.0
+      ],
+      "edits": [
+       -1,
+       -11.0,
+       7.0
+      ],
+      "missed": [
+       1,
+       0.0,
+       3.0
+      ]
+     }
+    },
+    "4 bits, feedback": {
+     "edits": 74.0,
+     "missed": 44.0,
+     "uwer": 5.2113,
+     "cost": 206.0,
+     "minus the first row": {
+      "cost": [
+       -4,
+       -12.0,
+       0.0
+      ],
+      "edits": [
+       -1,
+       -3.0,
+       0.0
+      ],
+      "missed": [
+       -1,
+       -3.0,
+       0.0
+      ]
+     }
+    },
+    "4 bits, positions 3": {
+     "edits": 67.0,
+     "missed": 41.0,
+     "uwer": 4.7183,
+     "cost": 190.0,
+     "minus the first row": {
+      "cost": [
+       -20,
+       -35.0,
+       -7.0
+      ],
+      "edits": [
+       -8,
+       -16.0,
+       -2.0
+      ],
+      "missed": [
+       -4,
+       -8.0,
+       -1.0
+      ]
+     }
+    }
+   }
+  },
+  "granite": {
+   "dev": {
+    "union-1": {
+     "5 bits": {
+      "edits": 250.0,
+      "values": 406.0,
+      "complete": 60.0,
+      "cost": 352.0
+     },
+     "5 bits, feedback": {
+      "edits": 252.0,
+      "values": 407.0,
+      "complete": 61.0,
+      "cost": 351.0,
+      "minus the first row": {
+       "cost": [
+        -1,
+        -11.0,
+        6.0
+       ],
+       "edits": [
+        2,
+        -2.0,
+        6.0
+       ],
+       "values": [
+        1,
+        0.0,
+        3.0
+       ]
+      }
+     },
+     "4 bits, feedback": {
+      "edits": 257.0,
+      "values": 405.0,
+      "complete": 59.0,
+      "cost": 362.0,
+      "minus the first row": {
+       "cost": [
+        10,
+        3.0,
+        19.0
+       ],
+       "edits": [
+        7,
+        3.0,
+        12.0
+       ],
+       "values": [
+        -1,
+        -3.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "union-mean": {
+     "unrounded": {
+      "edits": 256.0,
+      "values": 408.0,
+      "complete": 62.0,
+      "cost": 352.0
+     },
+     "5 bits, feedback": {
+      "edits": 249.0,
+      "values": 408.0,
+      "complete": 62.0,
+      "cost": 345.0,
+      "minus the first row": {
+       "cost": [
+        -7,
+        -14.0,
+        -2.0
+       ],
+       "edits": [
+        -7,
+        -14.0,
+        -2.0
+       ],
+       "values": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "general": {
+    "union-1": {
+     "5 bits": {
+      "december": 5.5484,
+      "strict": 5.1426
+     },
+     "5 bits, feedback": {
+      "december": 5.5137,
+      "strict": 5.1079,
+      "minus the first row": {
+       "december": [
+        -0.035,
+        -0.082,
+        0.008
+       ],
+       "strict": [
+        -0.035,
+        -0.078,
+        0.003
+       ]
+      }
+     },
+     "4 bits, feedback": {
+      "december": 5.5004,
+      "strict": 5.1061,
+      "minus the first row": {
+       "december": [
+        -0.048,
+        -0.1,
+        -0.002
+       ],
+       "strict": [
+        -0.037,
+        -0.086,
+        0.009
+       ]
+      }
+     }
+    },
+    "union-mean": {
+     "unrounded": {
+      "december": 5.4875,
+      "strict": 5.0997
+     },
+     "5 bits, feedback": {
+      "december": 5.5381,
+      "strict": 5.1513,
+      "minus the first row": {
+       "december": [
+        0.051,
+        0.017,
+        0.087
+       ],
+       "strict": [
+        0.052,
+        0.017,
+        0.089
+       ]
+      }
+     }
+    }
+   },
+   "tech": {
+    "union-1": {
+     "5 bits": {
+      "edits": 64.0,
+      "missed": 45.0,
+      "uwer": 4.507,
+      "cost": 199.0
+     },
+     "5 bits, feedback": null,
+     "4 bits, feedback": null
+    },
+    "union-mean": {
+     "unrounded": {
+      "edits": 61.0,
+      "missed": 44.0,
+      "uwer": 4.2958,
+      "cost": 193.0
+     },
+     "5 bits, feedback": {
+      "edits": 61.0,
+      "missed": 44.0,
+      "uwer": 4.2958,
+      "cost": 193.0,
+      "minus the first row": {
+       "cost": [
+        0,
+        0.0,
+        0.0
+       ],
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "language model": {
+   "dev": {
+    "8 bits": {
+     "edits": 250.0,
+     "values": 407.0,
+     "complete": 61.0,
+     "cost": 349.0
+    },
+    "6 bits": {
+     "edits": 252.0,
+     "values": 407.0,
+     "complete": 61.0,
+     "cost": 351.0,
+     "minus the first row": {
+      "cost": [
+       2,
+       -2.0,
+       6.0
+      ],
+      "edits": [
+       2,
+       -2.0,
+       6.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "8 bits": {
+     "december": 5.5074,
+     "strict": 5.1263
+    },
+    "6 bits": {
+     "december": 5.5137,
+     "strict": 5.1079,
+     "minus the first row": {
+      "december": [
+       0.006,
+       -0.039,
+       0.06
+      ],
+      "strict": [
+       -0.018,
+       -0.065,
+       0.038
+      ]
+     }
+    }
+   },
+   "tech": {
+    "8 bits": null,
+    "6 bits": null
+   }
+  },
+  "developer recordings whose first search changes": {
+   "unrounded": 0,
+   "8 bits": 9,
+   "5 bits, feedback": 17,
+   "5 bits": 34,
+   "4 bits, feedback": 34,
+   "4 bits, positions 3": 52,
+   "of": 91
+  },
+  "damage on training clips that the rounding did not see, medians by type of matrix": {
+   "third-1": {
+    "Q4_K": {
+     "encoder.blk.attn.out.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.003453425069916428,
+      "feedback": 0.0019734567527262973,
+      "median ratio": 0.543,
+      "worst ratio": 0.742
+     },
+     "encoder.blk.attn.pos.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 1.1297027644849589e-05,
+      "feedback": 6.0859789819524264e-06,
+      "median ratio": 0.47,
+      "worst ratio": 0.564
+     },
+     "encoder.blk.attn.qkv.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0023153348595064223,
+      "feedback": 0.001186450685521732,
+      "median ratio": 0.499,
+      "worst ratio": 0.623
+     },
+     "encoder.blk.conv.pw1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0014190280309245905,
+      "feedback": 0.0006202869710845155,
+      "median ratio": 0.455,
+      "worst ratio": 0.593
+     },
+     "encoder.blk.conv.pw2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.004292481302860435,
+      "feedback": 0.0026079199852412946,
+      "median ratio": 0.54,
+      "worst ratio": 0.701
+     },
+     "encoder.blk.ff1.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0005038267721398553,
+      "feedback": 8.417752251143313e-05,
+      "median ratio": 0.204,
+      "worst ratio": 0.412
+     },
+     "encoder.blk.ff1.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0037091103301824437,
+      "feedback": 0.0026868985390355316,
+      "median ratio": 0.64,
+      "worst ratio": 1.226
+     },
+     "encoder.blk.ff2.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0004894366773721488,
+      "feedback": 0.00010000217176304207,
+      "median ratio": 0.214,
+      "worst ratio": 0.432
+     },
+     "encoder.blk.ff2.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.003944121313530993,
+      "feedback": 0.002791085497608039,
+      "median ratio": 0.63,
+      "worst ratio": 0.887
+     },
+     "encoder.subsampling.out.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.001083887036553499,
+      "feedback": 0.00023381565021074105,
+      "median ratio": 0.216,
+      "worst ratio": 0.216
+     },
+     "tdt.joint.enc.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.00236470687833649,
+      "feedback": 0.001002300519746856,
+      "median ratio": 0.424,
+      "worst ratio": 0.424
+     }
+    },
+    "Q5_K": {
+     "encoder.blk.attn.out.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0008675462611576083,
+      "feedback": 0.0004780566981807588,
+      "median ratio": 0.527,
+      "worst ratio": 0.717
+     },
+     "encoder.blk.attn.pos.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 2.170777030087723e-06,
+      "feedback": 7.595291546085702e-07,
+      "median ratio": 0.325,
+      "worst ratio": 0.403
+     },
+     "encoder.blk.attn.qkv.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0005920449038984939,
+      "feedback": 0.00029347271316857283,
+      "median ratio": 0.486,
+      "worst ratio": 0.615
+     },
+     "encoder.blk.conv.pw1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0003620666401992652,
+      "feedback": 0.00015356773145643962,
+      "median ratio": 0.438,
+      "worst ratio": 0.582
+     },
+     "encoder.blk.conv.pw2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0011269241169814773,
+      "feedback": 0.0006725059093828179,
+      "median ratio": 0.523,
+      "worst ratio": 0.679
+     },
+     "encoder.blk.ff1.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0001320166698119346,
+      "feedback": 2.074316052744654e-05,
+      "median ratio": 0.181,
+      "worst ratio": 0.392
+     },
+     "encoder.blk.ff1.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0010318330448247496,
+      "feedback": 0.0007104744241485219,
+      "median ratio": 0.615,
+      "worst ratio": 1.209
+     },
+     "encoder.blk.ff2.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.00013005511890073915,
+      "feedback": 2.4429459299346216e-05,
+      "median ratio": 0.194,
+      "worst ratio": 0.418
+     },
+     "encoder.blk.ff2.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0010706682029450216,
+      "feedback": 0.000738596036603797,
+      "median ratio": 0.62,
+      "worst ratio": 0.86
+     },
+     "encoder.subsampling.out.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.00033556297791950234,
+      "feedback": 5.9399920062637526e-05,
+      "median ratio": 0.177,
+      "worst ratio": 0.177
+     },
+     "tdt.joint.enc.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.0005857415327171446,
+      "feedback": 0.00024691739861891813,
+      "median ratio": 0.422,
+      "worst ratio": 0.422
+     }
+    }
+   },
+   "third-1b": {
+    "Q5_K": {
+     "encoder.blk.attn.out.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0008686765350153932,
+      "feedback": 0.0004026133644087431,
+      "median ratio": 0.435,
+      "worst ratio": 0.631
+     },
+     "encoder.blk.attn.pos.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 2.089045055835215e-06,
+      "feedback": 8.324542488398236e-07,
+      "median ratio": 0.373,
+      "worst ratio": 0.435
+     },
+     "encoder.blk.attn.qkv.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0005964995114118319,
+      "feedback": 0.0002874013853052183,
+      "median ratio": 0.475,
+      "worst ratio": 0.582
+     },
+     "encoder.blk.conv.pw1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0003658739589439932,
+      "feedback": 0.00015165567274650596,
+      "median ratio": 0.423,
+      "worst ratio": 0.551
+     },
+     "encoder.blk.conv.pw2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.001253222930562944,
+      "feedback": 0.0006798939347031517,
+      "median ratio": 0.511,
+      "worst ratio": 0.671
+     },
+     "encoder.blk.ff1.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.00013303098276757998,
+      "feedback": 2.2926938386658383e-05,
+      "median ratio": 0.199,
+      "worst ratio": 0.396
+     },
+     "encoder.blk.ff1.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0011006093254830036,
+      "feedback": 0.0006180241663850865,
+      "median ratio": 0.582,
+      "worst ratio": 0.874
+     },
+     "encoder.blk.ff2.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.00012842938294078772,
+      "feedback": 2.520054687584031e-05,
+      "median ratio": 0.206,
+      "worst ratio": 0.419
+     },
+     "encoder.blk.ff2.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0010571696641614027,
+      "feedback": 0.0006567665649863676,
+      "median ratio": 0.593,
+      "worst ratio": 0.736
+     },
+     "encoder.subsampling.out.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.00033383601503836477,
+      "feedback": 5.860284592483471e-05,
+      "median ratio": 0.176,
+      "worst ratio": 0.176
+     },
+     "tdt.joint.enc.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.000597497457564783,
+      "feedback": 0.00025195279913549286,
+      "median ratio": 0.422,
+      "worst ratio": 0.422
+     }
+    }
+   },
+   "third-mean": {
+    "Q4_K": {
+     "encoder.blk.attn.out.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0034659012871896475,
+      "feedback": 0.0016453942954474314,
+      "median ratio": 0.45,
+      "worst ratio": 0.654
+     },
+     "encoder.blk.attn.pos.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 1.0775580025405785e-05,
+      "feedback": 5.518316924909075e-06,
+      "median ratio": 0.468,
+      "worst ratio": 0.554
+     },
+     "encoder.blk.attn.qkv.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0023409368834678523,
+      "feedback": 0.0011354204094605512,
+      "median ratio": 0.479,
+      "worst ratio": 0.591
+     },
+     "encoder.blk.conv.pw1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0014335625171074031,
+      "feedback": 0.0005895048795839289,
+      "median ratio": 0.428,
+      "worst ratio": 0.558
+     },
+     "encoder.blk.conv.pw2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.004939824956077308,
+      "feedback": 0.002685915042151798,
+      "median ratio": 0.516,
+      "worst ratio": 0.688
+     },
+     "encoder.blk.ff1.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0004960670509460388,
+      "feedback": 8.048089650911232e-05,
+      "median ratio": 0.2,
+      "worst ratio": 0.402
+     },
+     "encoder.blk.ff1.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0039976355496502605,
+      "feedback": 0.002365150725691239,
+      "median ratio": 0.585,
+      "worst ratio": 0.941
+     },
+     "encoder.blk.ff2.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.00048578177459341666,
+      "feedback": 9.451290731833619e-05,
+      "median ratio": 0.206,
+      "worst ratio": 0.422
+     },
+     "encoder.blk.ff2.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0038509462616098796,
+      "feedback": 0.002463482451751954,
+      "median ratio": 0.59,
+      "worst ratio": 0.766
+     },
+     "encoder.subsampling.out.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.0010846611311446876,
+      "feedback": 0.00022271508694407738,
+      "median ratio": 0.205,
+      "worst ratio": 0.205
+     },
+     "tdt.joint.enc.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.002394904585478755,
+      "feedback": 0.001012987046495707,
+      "median ratio": 0.423,
+      "worst ratio": 0.423
+     }
+    },
+    "Q5_K": {
+     "encoder.blk.attn.out.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0008674753338468454,
+      "feedback": 0.0003990462776912514,
+      "median ratio": 0.429,
+      "worst ratio": 0.635
+     },
+     "encoder.blk.attn.pos.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 2.092805660386671e-06,
+      "feedback": 7.455148620056999e-07,
+      "median ratio": 0.327,
+      "worst ratio": 0.404
+     },
+     "encoder.blk.attn.qkv.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0005943204078919138,
+      "feedback": 0.0002812299611921754,
+      "median ratio": 0.465,
+      "worst ratio": 0.578
+     },
+     "encoder.blk.conv.pw1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0003649041254153979,
+      "feedback": 0.00014684447500982106,
+      "median ratio": 0.411,
+      "worst ratio": 0.548
+     },
+     "encoder.blk.conv.pw2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.00125374337587957,
+      "feedback": 0.0006705279185112077,
+      "median ratio": 0.502,
+      "worst ratio": 0.665
+     },
+     "encoder.blk.ff1.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0001327245181622648,
+      "feedback": 1.9813482569781496e-05,
+      "median ratio": 0.175,
+      "worst ratio": 0.379
+     },
+     "encoder.blk.ff1.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.0010967694882078071,
+      "feedback": 0.0006342768082319956,
+      "median ratio": 0.568,
+      "worst ratio": 0.914
+     },
+     "encoder.blk.ff2.linear1.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.00012799358431408179,
+      "feedback": 2.307039106174309e-05,
+      "median ratio": 0.187,
+      "worst ratio": 0.408
+     },
+     "encoder.blk.ff2.linear2.weight": {
+      "matrices": 24,
+      "ggml with importance weights": 0.001052577612762823,
+      "feedback": 0.0006540078592912483,
+      "median ratio": 0.576,
+      "worst ratio": 0.744
+     },
+     "encoder.subsampling.out.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.0003345946925679755,
+      "feedback": 5.630765896059322e-05,
+      "median ratio": 0.168,
+      "worst ratio": 0.168
+     },
+     "tdt.joint.enc.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 0.0006010116439908763,
+      "feedback": 0.0002488816545385118,
+      "median ratio": 0.414,
+      "worst ratio": 0.414
+     }
+    }
+   },
+   "union-1": {
+    "Q4_K": {
+     "enc.blocks.attn.kv.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0042166434911267755,
+      "feedback": 0.0014699240728749396,
+      "median ratio": 0.358,
+      "worst ratio": 0.408
+     },
+     "enc.blocks.attn.out.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.003949341374883385,
+      "feedback": 0.0016650919794450256,
+      "median ratio": 0.409,
+      "worst ratio": 0.535
+     },
+     "enc.blocks.attn.q.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002156487478674983,
+      "feedback": 0.0007187520450265203,
+      "median ratio": 0.357,
+      "worst ratio": 0.409
+     },
+     "enc.blocks.conv.pointwise1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002679042572921647,
+      "feedback": 0.0007940106683304086,
+      "median ratio": 0.292,
+      "worst ratio": 0.388
+     },
+     "enc.blocks.conv.pointwise2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002228695440168332,
+      "feedback": 0.000717128551716,
+      "median ratio": 0.341,
+      "worst ratio": 0.426
+     },
+     "enc.blocks.ff1.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002792739448885324,
+      "feedback": 0.00039499364437265675,
+      "median ratio": 0.141,
+      "worst ratio": 0.329
+     },
+     "enc.blocks.ff1.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.00226885484524433,
+      "feedback": 0.0012932319236290597,
+      "median ratio": 0.532,
+      "worst ratio": 0.607
+     },
+     "enc.blocks.ff2.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002944426912457993,
+      "feedback": 0.0004965397966179752,
+      "median ratio": 0.177,
+      "worst ratio": 0.306
+     },
+     "enc.blocks.ff2.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0020499135049108002,
+      "feedback": 0.0011274711242694564,
+      "median ratio": 0.555,
+      "worst ratio": 0.614
+     },
+     "enc.ctc_proj.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 6.415980244743977e-05,
+      "feedback": 2.250958701680236e-05,
+      "median ratio": 0.351,
+      "worst ratio": 0.351
+     }
+    },
+    "Q5_K": {
+     "enc.blocks.attn.kv.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0010763733800561387,
+      "feedback": 0.0003639683558678714,
+      "median ratio": 0.344,
+      "worst ratio": 0.406
+     },
+     "enc.blocks.attn.out.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0009992891360812042,
+      "feedback": 0.0004029447735929654,
+      "median ratio": 0.396,
+      "worst ratio": 0.535
+     },
+     "enc.blocks.attn.q.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0005428809083819746,
+      "feedback": 0.00017576385978549248,
+      "median ratio": 0.344,
+      "worst ratio": 0.402
+     },
+     "enc.blocks.conv.pointwise1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.000689215791209765,
+      "feedback": 0.00019427995641158242,
+      "median ratio": 0.286,
+      "worst ratio": 0.369
+     },
+     "enc.blocks.conv.pointwise2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0006774378175415452,
+      "feedback": 0.00017782288093328905,
+      "median ratio": 0.3,
+      "worst ratio": 0.379
+     },
+     "enc.blocks.ff1.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.000697926419915053,
+      "feedback": 9.751386877580565e-05,
+      "median ratio": 0.134,
+      "worst ratio": 0.323
+     },
+     "enc.blocks.ff1.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0005955804975488655,
+      "feedback": 0.00033484370913615185,
+      "median ratio": 0.518,
+      "worst ratio": 0.592
+     },
+     "enc.blocks.ff2.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0007300967588522906,
+      "feedback": 0.0001250943475528143,
+      "median ratio": 0.174,
+      "worst ratio": 0.295
+     },
+     "enc.blocks.ff2.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0005425282847095617,
+      "feedback": 0.0002879809764649602,
+      "median ratio": 0.543,
+      "worst ratio": 0.598
+     },
+     "enc.ctc_proj.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 1.5187446484553025e-05,
+      "feedback": 5.53664866197834e-06,
+      "median ratio": 0.365,
+      "worst ratio": 0.365
+     }
+    }
+   },
+   "union-mean": {
+    "Q4_K": {
+     "enc.blocks.attn.kv.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.004199337553232166,
+      "feedback": 0.0014214766834501117,
+      "median ratio": 0.352,
+      "worst ratio": 0.406
+     },
+     "enc.blocks.attn.out.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.003960952775007418,
+      "feedback": 0.00166007808178991,
+      "median ratio": 0.405,
+      "worst ratio": 0.54
+     },
+     "enc.blocks.attn.q.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002143274133584858,
+      "feedback": 0.0007092480666393397,
+      "median ratio": 0.345,
+      "worst ratio": 0.407
+     },
+     "enc.blocks.conv.pointwise1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002681410247295963,
+      "feedback": 0.0007888735665279602,
+      "median ratio": 0.29,
+      "worst ratio": 0.388
+     },
+     "enc.blocks.conv.pointwise2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0022634174162499934,
+      "feedback": 0.0007269345532523357,
+      "median ratio": 0.339,
+      "worst ratio": 0.419
+     },
+     "enc.blocks.ff1.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0028526708877779847,
+      "feedback": 0.0003903167431269715,
+      "median ratio": 0.138,
+      "worst ratio": 0.324
+     },
+     "enc.blocks.ff1.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002258947007738895,
+      "feedback": 0.0013246265760202337,
+      "median ratio": 0.535,
+      "worst ratio": 0.64
+     },
+     "enc.blocks.ff2.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0030066961170236318,
+      "feedback": 0.00047683076444990163,
+      "median ratio": 0.172,
+      "worst ratio": 0.307
+     },
+     "enc.blocks.ff2.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.002005231480410182,
+      "feedback": 0.0010982910550192298,
+      "median ratio": 0.561,
+      "worst ratio": 0.631
+     },
+     "enc.ctc_proj.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 6.225067752864374e-05,
+      "feedback": 2.146949689340062e-05,
+      "median ratio": 0.345,
+      "worst ratio": 0.345
+     }
+    },
+    "Q5_K": {
+     "enc.blocks.attn.kv.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0010667332178156436,
+      "feedback": 0.0003505871965934895,
+      "median ratio": 0.335,
+      "worst ratio": 0.403
+     },
+     "enc.blocks.attn.out.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0009851777067916554,
+      "feedback": 0.0004009598121543839,
+      "median ratio": 0.388,
+      "worst ratio": 0.537
+     },
+     "enc.blocks.attn.q.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.000546257470982569,
+      "feedback": 0.00017342765087074817,
+      "median ratio": 0.337,
+      "worst ratio": 0.399
+     },
+     "enc.blocks.conv.pointwise1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0006891477079951932,
+      "feedback": 0.00019313672700044986,
+      "median ratio": 0.279,
+      "worst ratio": 0.369
+     },
+     "enc.blocks.conv.pointwise2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0006880288208951256,
+      "feedback": 0.00018034893357317362,
+      "median ratio": 0.298,
+      "worst ratio": 0.375
+     },
+     "enc.blocks.ff1.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0007043496687877625,
+      "feedback": 9.59225837433762e-05,
+      "median ratio": 0.133,
+      "worst ratio": 0.316
+     },
+     "enc.blocks.ff1.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0005959450846985474,
+      "feedback": 0.00034172830051925414,
+      "median ratio": 0.524,
+      "worst ratio": 0.622
+     },
+     "enc.blocks.ff2.linear1.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0007373237121082864,
+      "feedback": 0.0001198312190272285,
+      "median ratio": 0.17,
+      "worst ratio": 0.295
+     },
+     "enc.blocks.ff2.linear2.weight": {
+      "matrices": 16,
+      "ggml with importance weights": 0.0005389914645993558,
+      "feedback": 0.00028390868547573155,
+      "median ratio": 0.544,
+      "worst ratio": 0.613
+     },
+     "enc.ctc_proj.weight": {
+      "matrices": 1,
+      "ggml with importance weights": 1.4718562519297487e-05,
+      "feedback": 5.276261959291744e-06,
+      "median ratio": 0.358,
+      "worst ratio": 0.358
+     }
+    }
+   }
+  }
+ },
+ "rules, one taken away at a time": {
+  "method": "What each rule of the pair is worth on the candidate's rounded files: every row takes one part away and leaves all weights as they\nare, so it says what the part does there, not what a system tuned without it would read. Usage: evidence_rules.py OUTPUT",
+  "P": {
+   "dev": {
+    "complete system": {
+     "edits": 260.0,
+     "values": 408.0,
+     "complete": 62.0,
+     "cost": 356.0
+    },
+    "without everything but the first search": {
+     "edits": 316.0,
+     "values": 402.0,
+     "complete": 56.0,
+     "cost": 430.0,
+     "minus the complete system": {
+      "cost": [
+       74,
+       34.0,
+       117.0
+      ],
+      "edits": [
+       56,
+       28.0,
+       89.0
+      ],
+      "values": [
+       -6,
+       -13.0,
+       1.0
+      ]
+     }
+    },
+    "without families": {
+     "edits": 260.0,
+     "values": 408.0,
+     "complete": 62.0,
+     "cost": 356.0,
+     "minus the complete system": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without the charge for lost words": {
+     "edits": 263.0,
+     "values": 406.0,
+     "complete": 61.0,
+     "cost": 365.0,
+     "minus the complete system": {
+      "cost": [
+       9,
+       -1.0,
+       22.0
+      ],
+      "edits": [
+       3,
+       -1.0,
+       8.0
+      ],
+      "values": [
+       -2,
+       -5.0,
+       0.0
+      ]
+     }
+    },
+    "without the reward for names": {
+     "edits": 258.0,
+     "values": 408.0,
+     "complete": 62.0,
+     "cost": 354.0,
+     "minus the complete system": {
+      "cost": [
+       -2,
+       -5.0,
+       0.0
+      ],
+      "edits": [
+       -2,
+       -5.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without Granite as judge": {
+     "edits": 293.0,
+     "values": 398.0,
+     "complete": 56.0,
+     "cost": 419.0,
+     "minus the complete system": {
+      "cost": [
+       63,
+       31.0,
+       99.0
+      ],
+      "edits": [
+       33,
+       12.0,
+       62.0
+      ],
+      "values": [
+       -10,
+       -17.0,
+       -3.0
+      ]
+     }
+    },
+    "without the language model": {
+     "edits": 289.0,
+     "values": 404.0,
+     "complete": 59.0,
+     "cost": 397.0,
+     "minus the complete system": {
+      "cost": [
+       41,
+       16.0,
+       67.0
+      ],
+      "edits": [
+       29,
+       11.0,
+       48.0
+      ],
+      "values": [
+       -4,
+       -9.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "complete system": {
+     "december": 5.462373244820119,
+     "strict": 5.07273288443276
+    },
+    "without everything but the first search": {
+     "december": 6.128828503162086,
+     "strict": 5.440425752889724,
+     "minus the complete system": {
+      "december": [
+       0.666,
+       0.474,
+       0.876
+      ],
+      "strict": [
+       0.368,
+       0.175,
+       0.57
+      ]
+     }
+    },
+    "without families": {
+     "december": 5.462373244820119,
+     "strict": 5.07273288443276,
+     "minus the complete system": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without the charge for lost words": {
+     "december": 5.5152143630825,
+     "strict": 5.115920198676295,
+     "minus the complete system": {
+      "december": [
+       0.053,
+       0.0,
+       0.106
+      ],
+      "strict": [
+       0.043,
+       -0.009,
+       0.095
+      ]
+     }
+    },
+    "without the reward for names": {
+     "december": 5.462373244820119,
+     "strict": 5.07273288443276,
+     "minus the complete system": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without Granite as judge": {
+     "december": 5.9850709626001075,
+     "strict": 5.471152892124504,
+     "minus the complete system": {
+      "december": [
+       0.523,
+       0.369,
+       0.694
+      ],
+      "strict": [
+       0.398,
+       0.244,
+       0.562
+      ]
+     }
+    },
+    "without the language model": {
+     "december": 5.635067785908558,
+     "strict": 5.132328864156914,
+     "minus the complete system": {
+      "december": [
+       0.173,
+       0.048,
+       0.298
+      ],
+      "strict": [
+       0.06,
+       -0.074,
+       0.195
+      ]
+     }
+    }
+   },
+   "tech": {
+    "complete system": {
+     "edits": 65.0,
+     "missed": 43.0,
+     "uwer": 4.577464788732394,
+     "cost": 194.0
+    },
+    "without everything but the first search": {
+     "edits": 70.0,
+     "missed": 44.0,
+     "uwer": 4.929577464788732,
+     "cost": 202.0,
+     "minus the complete system": {
+      "cost": [
+       8,
+       -15.0,
+       31.0
+      ],
+      "edits": [
+       5,
+       -5.0,
+       16.0
+      ],
+      "missed": [
+       1,
+       -5.0,
+       7.0
+      ]
+     }
+    },
+    "without families": {
+     "edits": 65.0,
+     "missed": 48.0,
+     "uwer": 4.577464788732394,
+     "cost": 209.0,
+     "minus the complete system": {
+      "cost": [
+       15,
+       3.0,
+       30.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "missed": [
+       5,
+       1.0,
+       10.0
+      ]
+     }
+    },
+    "without the charge for lost words": {
+     "edits": 65.0,
+     "missed": 43.0,
+     "uwer": 4.577464788732394,
+     "cost": 194.0,
+     "minus the complete system": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "missed": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without the reward for names": {
+     "edits": 65.0,
+     "missed": 44.0,
+     "uwer": 4.577464788732394,
+     "cost": 197.0,
+     "minus the complete system": {
+      "cost": [
+       3,
+       0.0,
+       9.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "missed": [
+       1,
+       0.0,
+       3.0
+      ]
+     }
+    },
+    "without Granite as judge": {
+     "edits": 64.0,
+     "missed": 40.0,
+     "uwer": 4.507042253521127,
+     "cost": 184.0,
+     "minus the complete system": {
+      "cost": [
+       -10,
+       -30.0,
+       8.0
+      ],
+      "edits": [
+       -1,
+       -8.0,
+       6.0
+      ],
+      "missed": [
+       -3,
+       -8.0,
+       1.0
+      ]
+     }
+    },
+    "without the language model": {
+     "edits": 69.0,
+     "missed": 45.0,
+     "uwer": 4.859154929577465,
+     "cost": 204.0,
+     "minus the complete system": {
+      "cost": [
+       10,
+       -7.0,
+       27.0
+      ],
+      "edits": [
+       4,
+       -4.0,
+       12.0
+      ],
+      "missed": [
+       2,
+       -3.0,
+       7.0
+      ]
+     }
+    }
+   }
+  },
+  "S": {
+   "dev": {
+    "complete system": {
+     "edits": 283.0,
+     "values": 401.0,
+     "complete": 57.0,
+     "cost": 400.0
+    },
+    "without everything but the first search": {
+     "edits": 316.0,
+     "values": 400.0,
+     "complete": 55.0,
+     "cost": 436.0,
+     "minus the complete system": {
+      "cost": [
+       36,
+       6.0,
+       71.0
+      ],
+      "edits": [
+       33,
+       14.0,
+       54.0
+      ],
+      "values": [
+       -1,
+       -7.0,
+       5.0
+      ]
+     }
+    },
+    "without families": {
+     "edits": 283.0,
+     "values": 401.0,
+     "complete": 57.0,
+     "cost": 400.0,
+     "minus the complete system": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without the charge for lost words": {
+     "edits": 285.0,
+     "values": 399.0,
+     "complete": 57.0,
+     "cost": 408.0,
+     "minus the complete system": {
+      "cost": [
+       8,
+       -8.0,
+       26.0
+      ],
+      "edits": [
+       2,
+       -5.0,
+       9.0
+      ],
+      "values": [
+       -2,
+       -6.0,
+       2.0
+      ]
+     }
+    },
+    "without the language model": {
+     "edits": 335.0,
+     "values": 396.0,
+     "complete": 52.0,
+     "cost": 467.0,
+     "minus the complete system": {
+      "cost": [
+       67,
+       30.0,
+       111.0
+      ],
+      "edits": [
+       52,
+       28.0,
+       78.0
+      ],
+      "values": [
+       -5,
+       -12.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "complete system": {
+     "december": 5.963526762937392,
+     "strict": 5.3654865338680295
+    },
+    "without everything but the first search": {
+     "december": 6.124018323452078,
+     "strict": 5.428510393156552,
+     "minus the complete system": {
+      "december": [
+       0.16,
+       0.028,
+       0.295
+      ],
+      "strict": [
+       0.063,
+       -0.069,
+       0.194
+      ]
+     }
+    },
+    "without families": {
+     "december": 5.963526762937392,
+     "strict": 5.3654865338680295,
+     "minus the complete system": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "without the charge for lost words": {
+     "december": 5.9316913159608875,
+     "strict": 5.432157840349301,
+     "minus the complete system": {
+      "december": [
+       -0.032,
+       -0.093,
+       0.035
+      ],
+      "strict": [
+       0.067,
+       -0.03,
+       0.171
+      ]
+     }
+    },
+    "without the language model": {
+     "december": 6.545238565762956,
+     "strict": 5.8725536066082915,
+     "minus the complete system": {
+      "december": [
+       0.582,
+       0.415,
+       0.777
+      ],
+      "strict": [
+       0.507,
+       0.329,
+       0.714
+      ]
+     }
+    }
+   },
+   "tech": {
+    "complete system": {
+     "edits": 63.0,
+     "missed": 40.0,
+     "uwer": 4.436619718309859,
+     "cost": 183.0
+    },
+    "without everything but the first search": {
+     "edits": 68.0,
+     "missed": 42.0,
+     "uwer": 4.788732394366197,
+     "cost": 194.0,
+     "minus the complete system": {
+      "cost": [
+       11,
+       -10.0,
+       32.0
+      ],
+      "edits": [
+       5,
+       -4.0,
+       14.0
+      ],
+      "missed": [
+       2,
+       -3.0,
+       8.0
+      ]
+     }
+    },
+    "without families": {
+     "edits": 63.0,
+     "missed": 40.0,
+     "uwer": 4.436619718309859,
+     "cost": 183.0,
+     "minus the complete system": {
+      "cost": [
+       0,
+       -12.0,
+       12.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "missed": [
+       0,
+       -4.0,
+       4.0
+      ]
+     }
+    },
+    "without the charge for lost words": {
+     "edits": 62.0,
+     "missed": 41.0,
+     "uwer": 4.366197183098592,
+     "cost": 185.0,
+     "minus the complete system": {
+      "cost": [
+       2,
+       -9.0,
+       15.0
+      ],
+      "edits": [
+       -1,
+       -9.0,
+       7.0
+      ],
+      "missed": [
+       1,
+       0.0,
+       3.0
+      ]
+     }
+    },
+    "without the language model": {
+     "edits": 70.0,
+     "missed": 42.0,
+     "uwer": 4.929577464788732,
+     "cost": 196.0,
+     "minus the complete system": {
+      "cost": [
+       13,
+       -10.0,
+       37.0
+      ],
+      "edits": [
+       7,
+       -4.0,
+       19.0
+      ],
+      "missed": [
+       2,
+       -3.0,
+       8.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "name reward": {
+  "the test, unrounded, by the study (rule fixed before)": {
+   "sets": {
+    "requests": {
+     "recordings": 160,
+     "words": 2315,
+     "names": 78
+    },
+    "dictations": {
+     "recordings": 106,
+     "words": 10958,
+     "names": 175
+    },
+    "no speech": {
+     "recordings": 10,
+     "words": 0,
+     "names": 0
+    }
+   },
+   "without": {
+    "requests": {
+     "edits": 112,
+     "whole": 99,
+     "hits": 59,
+     "false": 12
+    },
+    "dictations": {
+     "edits": 444,
+     "whole": 20,
+     "hits": 153,
+     "false": 16
+    },
+    "no speech": {
+     "edits": 0,
+     "whole": 10,
+     "hits": 0,
+     "false": 0
+    },
+    "texts not empty without speech": 0
+   },
+   "with": {
+    "requests": {
+     "edits": 111,
+     "whole": 100,
+     "hits": 62,
+     "false": 12
+    },
+    "dictations": {
+     "edits": 438,
+     "whole": 20,
+     "hits": 156,
+     "false": 17
+    },
+    "no speech": {
+     "edits": 0,
+     "whole": 10,
+     "hits": 0,
+     "false": 0
+    },
+    "texts not empty without speech": 0
+   },
+   "difference": {
+    "requests": {
+     "edits": [
+      -1,
+      -3.0,
+      0.0
+     ],
+     "whole": [
+      1,
+      0.0,
+      3.0
+     ],
+     "hits": [
+      3,
+      0.0,
+      7.0
+     ],
+     "false": [
+      0,
+      0.0,
+      0.0
+     ],
+     "names right minus wrong": 3,
+     "other texts": 3
+    },
+    "dictations": {
+     "edits": [
+      -6,
+      -13.0,
+      -1.0
+     ],
+     "whole": [
+      0,
+      0.0,
+      0.0
+     ],
+     "hits": [
+      3,
+      0.0,
+      7.0
+     ],
+     "false": [
+      1,
+      0.0,
+      3.0
+     ],
+     "names right minus wrong": 2,
+     "other texts": 4
+    },
+    "no speech": {
+     "edits": [
+      0,
+      0.0,
+      0.0
+     ],
+     "whole": [
+      0,
+      0.0,
+      0.0
+     ],
+     "hits": [
+      0,
+      0.0,
+      0.0
+     ],
+     "false": [
+      0,
+      0.0,
+      0.0
+     ],
+     "names right minus wrong": 0,
+     "other texts": 0
+    }
+   },
+   "accepted": true
+  },
+  "the same clips natively, rounded P with third-1": {
+   "requests": {
+    "without": {
+     "edits": 108,
+     "whole": 100,
+     "hits": 60,
+     "false": 11
+    },
+    "with": {
+     "edits": 107,
+     "whole": 101,
+     "hits": 63,
+     "false": 11
+    },
+    "difference": {
+     "edits": [
+      -1,
+      -3.0,
+      0.0
+     ],
+     "whole": [
+      1,
+      0.0,
+      3.0
+     ],
+     "hits": [
+      3,
+      0.0,
+      7.0
+     ],
+     "false": [
+      0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "dictations": {
+    "without": {
+     "edits": 438,
+     "whole": 22,
+     "hits": 152,
+     "false": 16
+    },
+    "with": {
+     "edits": 438,
+     "whole": 22,
+     "hits": 155,
+     "false": 20
+    },
+    "difference": {
+     "edits": [
+      0,
+      -10.0,
+      12.0
+     ],
+     "whole": [
+      0,
+      0.0,
+      0.0
+     ],
+     "hits": [
+      3,
+      0.0,
+      7.0
+     ],
+     "false": [
+      4,
+      0.0,
+      9.0
+     ]
+    }
+   },
+   "no speech": {
+    "without": {
+     "edits": 0,
+     "whole": 10,
+     "hits": 0,
+     "false": 0
+    },
+    "with": {
+     "edits": 0,
+     "whole": 10,
+     "hits": 0,
+     "false": 0
+    },
+    "difference": {
+     "edits": [
+      0,
+      0.0,
+      0.0
+     ],
+     "whole": [
+      0,
+      0.0,
+      0.0
+     ],
+     "hits": [
+      0,
+      0.0,
+      0.0
+     ],
+     "false": [
+      0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "S, open sets, transducer third-1": {
+   "dev": {
+    "without": {
+     "edits": 287.0,
+     "values": 401.0,
+     "complete": 56.0,
+     "cost": 404.0
+    },
+    "with": {
+     "edits": 291.0,
+     "values": 401.0,
+     "complete": 56.0,
+     "cost": 408.0
+    },
+    "difference": {
+     "cost": [
+      4,
+      1.0,
+      8.0
+     ],
+     "edits": [
+      4,
+      1.0,
+      8.0
+     ],
+     "values": [
+      0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "general": {
+    "without": {
+     "december": 5.8951,
+     "strict": 5.2998
+    },
+    "with": {
+     "december": 5.9062,
+     "strict": 5.3115
+    },
+    "difference": {
+     "december": [
+      0.011,
+      -0.009,
+      0.044
+     ],
+     "strict": [
+      0.012,
+      -0.009,
+      0.046
+     ]
+    }
+   },
+   "tech": {
+    "without": {
+     "edits": 64.0,
+     "missed": 38.0,
+     "uwer": 4.507,
+     "cost": 178.0
+    },
+    "with": {
+     "edits": 63.0,
+     "missed": 38.0,
+     "uwer": 4.4366,
+     "cost": 177.0
+    },
+    "difference": {
+     "cost": [
+      -1,
+      -12.0,
+      9.0
+     ],
+     "edits": [
+      -1,
+      -3.0,
+      0.0
+     ],
+     "missed": [
+      0,
+      -3.0,
+      3.0
+     ]
+    }
+   }
+  }
+ },
+ "silence rule": {
+  "stored readings of real recordings checked": 13963,
+  "silenced": 0,
+  "callers' recordings read natively with the arms of the morning": 1378,
+  "silenced there": 0,
+  "made sounds": "candidates/*/measures; limits, from shipping Granite: 6 of 432 agreed and 11 of 135 others"
+ },
+ "latency, 24 December 12:00": {
+  "Granite's encoder and greedy reading alone, on our kernels": {
+   "readings": 600,
+   "rounds": 3,
+   "parts, ms": {
+    "front": {
+     "p50": 0.257,
+     "p90": 0.357,
+     "p95": 0.409,
+     "p99": 0.503
+    },
+    "submit": {
+     "p50": 0.163,
+     "p90": 0.188,
+     "p95": 0.196,
+     "p99": 0.213
+    },
+    "wait": {
+     "p50": 3.677,
+     "p90": 4.145,
+     "p95": 4.66,
+     "p99": 4.921
+    },
+    "gpu": {
+     "p50": 3.581,
+     "p90": 4.06,
+     "p95": 4.582,
+     "p99": 4.789
+    },
+    "total": {
+     "p50": 4.162,
+     "p90": 4.783,
+     "p95": 5.22,
+     "p99": 5.562
+    },
+    "shipped": {
+     "p50": 18.907,
+     "p90": 20.097,
+     "p95": 20.405,
+     "p99": 21.238
+    }
+   },
+   "p95 against shipping Granite": 0.2558,
+   "readings above 1.1 times its p95": 0,
+   "recordings": "1685557bc208716c6325a2b46bacbcaca884a20052cb405b5675e737a2a23160"
+  },
+  "P of the morning, one search thread": {
+   "readings": 200,
+   "rounds": 1,
+   "parts, ms": {
+    "front": {
+     "p50": 0.195,
+     "p90": 0.265,
+     "p95": 0.287,
+     "p99": 0.363
+    },
+    "first": {
+     "p50": 6.446,
+     "p90": 8.055,
+     "p95": 8.841,
+     "p99": 9.152
+    },
+    "search": {
+     "p50": 5.446,
+     "p90": 8.607,
+     "p95": 9.685,
+     "p99": 12.011
+    },
+    "busy": {
+     "p50": 5.46,
+     "p90": 8.758,
+     "p95": 9.719,
+     "p99": 12.067
+    },
+    "places": {
+     "p50": 0.029,
+     "p90": 0.06,
+     "p95": 0.071,
+     "p99": 0.13
+    },
+    "tokens": {
+     "p50": 0.071,
+     "p90": 0.117,
+     "p95": 0.144,
+     "p99": 0.202
+    },
+    "model": {
+     "p50": 3.049,
+     "p90": 3.885,
+     "p95": 4.189,
+     "p99": 4.528
+    },
+    "granite": {
+     "p50": 5.496,
+     "p90": 8.816,
+     "p95": 9.759,
+     "p99": 12.118
+    },
+    "sums": {
+     "p50": 0.098,
+     "p90": 0.156,
+     "p95": 0.192,
+     "p99": 0.254
+    },
+    "choice": {
+     "p50": 0.012,
+     "p90": 0.027,
+     "p95": 0.034,
+     "p99": 0.04
+    },
+    "gpu1": {
+     "p50": 5.973,
+     "p90": 7.511,
+     "p95": 8.305,
+     "p99": 8.484
+    },
+    "gpu2": {
+     "p50": 5.059,
+     "p90": 6.186,
+     "p95": 6.843,
+     "p99": 7.846
+    },
+    "gpu3": {
+     "p50": 2.253,
+     "p90": 2.698,
+     "p95": 3.148,
+     "p99": 3.483
+    },
+    "total": {
+     "p50": 15.369,
+     "p90": 19.882,
+     "p95": 21.979,
+     "p99": 25.405
+    },
+    "shipped": {
+     "p50": 18.954,
+     "p90": 20.145,
+     "p95": 20.377,
+     "p99": 21.419
+    }
+   },
+   "p95 against shipping Granite": 1.0786,
+   "readings above 1.1 times its p95": 7,
+   "recordings": "afa91d109a0d21efbc08271eab7ff8bf64133fed6b15df8598da71ea3288d19f"
+  },
+  "P of the morning, four search threads": {
+   "readings": 200,
+   "rounds": 1,
+   "parts, ms": {
+    "front": {
+     "p50": 0.198,
+     "p90": 0.265,
+     "p95": 0.295,
+     "p99": 0.367
+    },
+    "first": {
+     "p50": 6.431,
+     "p90": 7.995,
+     "p95": 8.767,
+     "p99": 9.193
+    },
+    "search": {
+     "p50": 4.208,
+     "p90": 6.255,
+     "p95": 7.546,
+     "p99": 8.714
+    },
+    "busy": {
+     "p50": 4.233,
+     "p90": 6.308,
+     "p95": 7.635,
+     "p99": 8.8
+    },
+    "places": {
+     "p50": 0.029,
+     "p90": 0.064,
+     "p95": 0.078,
+     "p99": 0.105
+    },
+    "tokens": {
+     "p50": 0.07,
+     "p90": 0.12,
+     "p95": 0.152,
+     "p99": 0.204
+    },
+    "model": {
+     "p50": 2.72,
+     "p90": 3.655,
+     "p95": 3.917,
+     "p99": 5.064
+    },
+    "granite": {
+     "p50": 4.253,
+     "p90": 6.356,
+     "p95": 7.681,
+     "p99": 8.842
+    },
+    "sums": {
+     "p50": 0.095,
+     "p90": 0.165,
+     "p95": 0.203,
+     "p99": 0.276
+    },
+    "choice": {
+     "p50": 0.013,
+     "p90": 0.029,
+     "p95": 0.034,
+     "p99": 0.039
+    },
+    "gpu1": {
+     "p50": 5.965,
+     "p90": 7.46,
+     "p95": 8.225,
+     "p99": 8.574
+    },
+    "gpu2": {
+     "p50": 5.098,
+     "p90": 6.071,
+     "p95": 6.509,
+     "p99": 7.061
+    },
+    "gpu3": {
+     "p50": 2.231,
+     "p90": 2.61,
+     "p95": 2.839,
+     "p99": 3.6
+    },
+    "total": {
+     "p50": 14.138,
+     "p90": 17.739,
+     "p95": 19.237,
+     "p99": 21.931
+    },
+    "shipped": {
+     "p50": 19.195,
+     "p90": 20.285,
+     "p95": 20.752,
+     "p99": 21.253
+    }
+   },
+   "p95 against shipping Granite": 0.927,
+   "readings above 1.1 times its p95": 1,
+   "recordings": "02a616c51398dfad4047476132694bdde66ccaf81f658c34f4ce321373cc719b"
+  },
+  "P with 5-bit networks, 6-bit language model, smaller four-gram and names; transducer third-1, Granite union-mean": {
+   "readings": 600,
+   "rounds": 3,
+   "parts, ms": {
+    "front": {
+     "p50": 0.2,
+     "p90": 0.269,
+     "p95": 0.299,
+     "p99": 0.364
+    },
+    "first": {
+     "p50": 7.541,
+     "p90": 9.187,
+     "p95": 9.866,
+     "p99": 10.319
+    },
+    "search": {
+     "p50": 4.355,
+     "p90": 7.031,
+     "p95": 7.931,
+     "p99": 9.22
+    },
+    "busy": {
+     "p50": 4.38,
+     "p90": 7.085,
+     "p95": 7.917,
+     "p99": 9.314
+    },
+    "places": {
+     "p50": 0.027,
+     "p90": 0.055,
+     "p95": 0.067,
+     "p99": 0.146
+    },
+    "tokens": {
+     "p50": 0.062,
+     "p90": 0.1,
+     "p95": 0.122,
+     "p99": 0.178
+    },
+    "model": {
+     "p50": 2.915,
+     "p90": 3.863,
+     "p95": 4.074,
+     "p99": 4.721
+    },
+    "granite": {
+     "p50": 4.429,
+     "p90": 7.14,
+     "p95": 8.026,
+     "p99": 9.364
+    },
+    "sums": {
+     "p50": 0.094,
+     "p90": 0.142,
+     "p95": 0.168,
+     "p99": 0.227
+    },
+    "choice": {
+     "p50": 0.017,
+     "p90": 0.037,
+     "p95": 0.04,
+     "p99": 0.045
+    },
+    "gpu1": {
+     "p50": 7.085,
+     "p90": 8.608,
+     "p95": 9.345,
+     "p99": 9.681
+    },
+    "gpu2": {
+     "p50": 5.326,
+     "p90": 6.847,
+     "p95": 7.677,
+     "p99": 8.695
+    },
+    "gpu3": {
+     "p50": 2.304,
+     "p90": 2.674,
+     "p95": 2.91,
+     "p99": 3.619
+    },
+    "total": {
+     "p50": 15.433,
+     "p90": 19.495,
+     "p95": 21.049,
+     "p99": 23.04
+    },
+    "shipped": {
+     "p50": 19.047,
+     "p90": 20.243,
+     "p95": 20.74,
+     "p99": 21.643
+    }
+   },
+   "p95 against shipping Granite": 1.0149,
+   "readings above 1.1 times its p95": 9,
+   "recordings": "6159f2e9ad94bf0a90bfb5f4cf86af3f52cd18d72a7e84b82e289543a792da0d"
+  },
+  "P of the morning with the 6-bit language model": {
+   "readings": 200,
+   "rounds": 1,
+   "parts, ms": {
+    "front": {
+     "p50": 0.191,
+     "p90": 0.266,
+     "p95": 0.285,
+     "p99": 0.332
+    },
+    "first": {
+     "p50": 6.451,
+     "p90": 7.972,
+     "p95": 8.911,
+     "p99": 9.181
+    },
+    "search": {
+     "p50": 4.6,
+     "p90": 7.068,
+     "p95": 8.067,
+     "p99": 9.937
+    },
+    "busy": {
+     "p50": 4.631,
+     "p90": 7.098,
+     "p95": 8.124,
+     "p99": 10.01
+    },
+    "places": {
+     "p50": 0.029,
+     "p90": 0.06,
+     "p95": 0.074,
+     "p99": 0.11
+    },
+    "tokens": {
+     "p50": 0.069,
+     "p90": 0.122,
+     "p95": 0.146,
+     "p99": 0.196
+    },
+    "model": {
+     "p50": 3.189,
+     "p90": 3.869,
+     "p95": 4.309,
+     "p99": 5.269
+    },
+    "granite": {
+     "p50": 4.64,
+     "p90": 7.15,
+     "p95": 8.174,
+     "p99": 10.057
+    },
+    "sums": {
+     "p50": 0.098,
+     "p90": 0.159,
+     "p95": 0.199,
+     "p99": 0.248
+    },
+    "choice": {
+     "p50": 0.014,
+     "p90": 0.029,
+     "p95": 0.033,
+     "p99": 0.036
+    },
+    "gpu1": {
+     "p50": 5.994,
+     "p90": 7.433,
+     "p95": 8.377,
+     "p99": 8.633
+    },
+    "gpu2": {
+     "p50": 5.082,
+     "p90": 6.15,
+     "p95": 6.922,
+     "p99": 7.74
+    },
+    "gpu3": {
+     "p50": 2.373,
+     "p90": 2.78,
+     "p95": 3.295,
+     "p99": 3.716
+    },
+    "total": {
+     "p50": 14.684,
+     "p90": 18.494,
+     "p95": 20.116,
+     "p99": 23.104
+    },
+    "shipped": {
+     "p50": 19.151,
+     "p90": 20.242,
+     "p95": 20.688,
+     "p99": 21.163
+    }
+   },
+   "p95 against shipping Granite": 0.9724,
+   "readings above 1.1 times its p95": 3,
+   "recordings": "ebbcd4c318989e7927f4b5bc3eb15790af9178a15ea7028b6ab9a9cc938406ef"
+  },
+  "P of the morning, 300 ms of rest before every clip": {
+   "readings": 200,
+   "rounds": 1,
+   "parts, ms": {
+    "front": {
+     "p50": 0.602,
+     "p90": 1.115,
+     "p95": 1.303,
+     "p99": 1.516
+    },
+    "first": {
+     "p50": 19.221,
+     "p90": 27.467,
+     "p95": 28.837,
+     "p99": 31.04
+    },
+    "search": {
+     "p50": 8.518,
+     "p90": 21.627,
+     "p95": 23.913,
+     "p99": 30.889
+    },
+    "busy": {
+     "p50": 8.53,
+     "p90": 21.329,
+     "p95": 23.504,
+     "p99": 29.111
+    },
+    "places": {
+     "p50": 0.053,
+     "p90": 0.126,
+     "p95": 0.149,
+     "p99": 0.216
+    },
+    "tokens": {
+     "p50": 0.13,
+     "p90": 0.274,
+     "p95": 0.306,
+     "p99": 0.373
+    },
+    "model": {
+     "p50": 6.236,
+     "p90": 8.079,
+     "p95": 8.516,
+     "p99": 9.936
+    },
+    "granite": {
+     "p50": 8.632,
+     "p90": 21.887,
+     "p95": 24.192,
+     "p99": 31.103
+    },
+    "sums": {
+     "p50": 0.178,
+     "p90": 0.363,
+     "p95": 0.422,
+     "p99": 0.549
+    },
+    "choice": {
+     "p50": 0.016,
+     "p90": 0.029,
+     "p95": 0.032,
+     "p99": 0.037
+    },
+    "gpu1": {
+     "p50": 14.113,
+     "p90": 17.933,
+     "p95": 18.853,
+     "p99": 20.192
+    },
+    "gpu2": {
+     "p50": 12.059,
+     "p90": 14.971,
+     "p95": 15.992,
+     "p99": 17.566
+    },
+    "gpu3": {
+     "p50": 4.058,
+     "p90": 5.392,
+     "p95": 5.639,
+     "p99": 6.412
+    },
+    "total": {
+     "p50": 34.998,
+     "p90": 49.875,
+     "p95": 54.439,
+     "p99": 58.62
+    },
+    "shipped": {
+     "p50": 40.627,
+     "p90": 54.997,
+     "p95": 56.856,
+     "p99": 59.448
+    }
+   },
+   "p95 against shipping Granite": 0.9575,
+   "readings above 1.1 times its p95": 2,
+   "recordings": "5bdb111b880fe9f067342d1e06bbb592a668030b20ff8e58a3b5aeb984a604c3"
+  },
+  "P of the morning (P.txt)": {
+   "readings": 600,
+   "rounds": 3,
+   "parts, ms": {
+    "front": {
+     "p50": 0.201,
+     "p90": 0.278,
+     "p95": 0.307,
+     "p99": 0.37
+    },
+    "first": {
+     "p50": 6.474,
+     "p90": 8.071,
+     "p95": 8.84,
+     "p99": 9.356
+    },
+    "search": {
+     "p50": 4.476,
+     "p90": 7.022,
+     "p95": 8.03,
+     "p99": 9.364
+    },
+    "busy": {
+     "p50": 4.501,
+     "p90": 7.151,
+     "p95": 8.097,
+     "p99": 9.413
+    },
+    "places": {
+     "p50": 0.031,
+     "p90": 0.063,
+     "p95": 0.074,
+     "p99": 0.119
+    },
+    "tokens": {
+     "p50": 0.07,
+     "p90": 0.109,
+     "p95": 0.137,
+     "p99": 0.184
+    },
+    "model": {
+     "p50": 2.946,
+     "p90": 3.566,
+     "p95": 3.839,
+     "p99": 4.223
+    },
+    "granite": {
+     "p50": 4.527,
+     "p90": 7.208,
+     "p95": 8.141,
+     "p99": 9.462
+    },
+    "sums": {
+     "p50": 0.094,
+     "p90": 0.148,
+     "p95": 0.18,
+     "p99": 0.226
+    },
+    "choice": {
+     "p50": 0.009,
+     "p90": 0.017,
+     "p95": 0.022,
+     "p99": 0.035
+    },
+    "gpu1": {
+     "p50": 5.999,
+     "p90": 7.506,
+     "p95": 8.29,
+     "p99": 8.608
+    },
+    "gpu2": {
+     "p50": 5.074,
+     "p90": 6.266,
+     "p95": 6.999,
+     "p99": 7.772
+    },
+    "gpu3": {
+     "p50": 2.207,
+     "p90": 2.624,
+     "p95": 2.814,
+     "p99": 3.318
+    },
+    "total": {
+     "p50": 14.407,
+     "p90": 18.235,
+     "p95": 19.611,
+     "p99": 22.119
+    },
+    "shipped": {
+     "p50": 18.978,
+     "p90": 20.331,
+     "p95": 20.733,
+     "p99": 21.438
+    }
+   },
+   "p95 against shipping Granite": 0.9459,
+   "readings above 1.1 times its p95": 2,
+   "recordings": "d828dc5f53dbf1051ef9598645e93d9606168c22fe32a02af722bddeb78f4129"
+  },
+  "S of the morning (S.txt)": {
+   "readings": 600,
+   "rounds": 3,
+   "parts, ms": {
+    "front": {
+     "p50": 0.198,
+     "p90": 0.274,
+     "p95": 0.297,
+     "p99": 0.346
+    },
+    "first": {
+     "p50": 5.28,
+     "p90": 5.742,
+     "p95": 6.271,
+     "p99": 7.062
+    },
+    "search": {
+     "p50": 4.47,
+     "p90": 7.012,
+     "p95": 7.71,
+     "p99": 9.248
+    },
+    "busy": {
+     "p50": 4.495,
+     "p90": 7.05,
+     "p95": 7.751,
+     "p99": 9.333
+    },
+    "places": {
+     "p50": 0.027,
+     "p90": 0.062,
+     "p95": 0.081,
+     "p99": 0.106
+    },
+    "tokens": {
+     "p50": 0.04,
+     "p90": 0.079,
+     "p95": 0.094,
+     "p99": 0.141
+    },
+    "model": {
+     "p50": 2.929,
+     "p90": 3.716,
+     "p95": 3.999,
+     "p99": 4.436
+    },
+    "granite": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p95": 0.0,
+     "p99": 0.0
+    },
+    "sums": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p95": 0.0,
+     "p99": 0.0
+    },
+    "choice": {
+     "p50": 0.011,
+     "p90": 0.028,
+     "p95": 0.033,
+     "p99": 0.041
+    },
+    "gpu1": {
+     "p50": 4.812,
+     "p90": 5.138,
+     "p95": 5.762,
+     "p99": 6.15
+    },
+    "gpu2": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "p95": 0.0,
+     "p99": 0.0
+    },
+    "gpu3": {
+     "p50": 2.238,
+     "p90": 2.575,
+     "p95": 2.824,
+     "p99": 3.422
+    },
+    "total": {
+     "p50": 12.916,
+     "p90": 16.171,
+     "p95": 17.466,
+     "p99": 19.165
+    },
+    "shipped": {
+     "p50": 18.919,
+     "p90": 20.103,
+     "p95": 20.503,
+     "p99": 21.471
+    }
+   },
+   "p95 against shipping Granite": 0.8519,
+   "readings above 1.1 times its p95": 2,
+   "recordings": "e78cdc75a0451f5b4582e19cb7a3ac0de0a5c1e15262d0c2b47e50494f14971a"
+  }
+ },
+ "chosen after looking at the open sets": [
+  "the weights of both arms, the charge for lost words and the word families (developer and December general speech, held-out folds)",
+  "5 bits with error feedback instead of 4 bits (developer set)",
+  "the reward of 2 (developer, general and technical sets, with one Granite run), before its test on two public voices",
+  "no reward in S (developer set)",
+  "the silence rule (made sounds)",
+  "the number of clips and the damping of the rounding (training clips only)"
+ ],
+ "fixed before reading": [
+  "the rule that names the candidate: the newest pair unless another scores more than 0.02 lower",
+  "the acceptance of the name reward on the public clips"
+ ]
+}
