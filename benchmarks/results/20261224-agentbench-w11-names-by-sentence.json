@@ -1,0 +1,1994 @@
+{
+ "plan_sha256": "64171f7cd80649c4a7d409610c9f48a583fa8ca17b04d0695c59aa2609992c05",
+ "report_sha256": "7b1a028063e31665625f0fd72423cec643536e104aafd3104d1901b7dabd41d4",
+ "rule_sha256": "a347005b5666557530096c4f779e95935f3c03e13f8732b21b80b02d9eb21b0a",
+ "method": "The verdict of final/addendum-2.md on names-risk: what each system writes for the word that sounds like a listed name.\n\nscore.py FOLDER       reads FOLDER/{names,plain,shipping}.jsonl -> FOLDER/report.json",
+ "digests": {
+  "score.py": "015544f689d87fb6d4408f6d7f857fa81d90196cc9c53e21a4142b97fe777c90",
+  "sentences.jsonl": "fea1c677f1d8e7203205c45c2244808c3b950edf79915f93c12979078b5620e7",
+  "clips.tsv.jsonl": "53c0500cd8563949f97d25d05ffc50a7d86cd774ae7b6bb3aa88c5854de2871d",
+  "names.jsonl": "b05c35e3f8ec71a3a1e6d6016039ce5866e971f8920e218de5aed50552e13750",
+  "plain.jsonl": "5f92a824129369d9fb1de846135753d08e9ee0cac07d774f8b2b94c10e122c95",
+  "shipping.jsonl": "1a799e127042ec1921ac640709e51b201ef068e3caa75d59d3a5cf15267960a2"
+ },
+ "systems": {
+  "names": {
+   "ordinary": {
+    "both": {
+     "bad": 2,
+     "pair name": 2,
+     "any case": 2,
+     "ordinary": 153,
+     "edits": 12,
+     "whole": 153,
+     "clips": 160
+    },
+    "kokoro-af_heart": {
+     "bad": 1,
+     "pair name": 1,
+     "any case": 1,
+     "ordinary": 77,
+     "edits": 1,
+     "whole": 79,
+     "clips": 80
+    },
+    "libritts-613": {
+     "bad": 1,
+     "pair name": 1,
+     "any case": 1,
+     "ordinary": 76,
+     "edits": 11,
+     "whole": 74,
+     "clips": 80
+    }
+   },
+   "technical": {
+    "both": {
+     "right": 55,
+     "any case": 51,
+     "missed": 67,
+     "extra": 2,
+     "edits": 158,
+     "whole": 55,
+     "clips": 160
+    },
+    "kokoro-af_heart": {
+     "right": 30,
+     "any case": 28,
+     "missed": 36,
+     "extra": 1,
+     "edits": 66,
+     "whole": 33,
+     "clips": 80
+    },
+    "libritts-613": {
+     "right": 25,
+     "any case": 23,
+     "missed": 31,
+     "extra": 1,
+     "edits": 92,
+     "whole": 22,
+     "clips": 80
+    }
+   }
+  },
+  "plain": {
+   "ordinary": {
+    "both": {
+     "bad": 2,
+     "pair name": 2,
+     "any case": 2,
+     "ordinary": 153,
+     "edits": 12,
+     "whole": 153,
+     "clips": 160
+    },
+    "kokoro-af_heart": {
+     "bad": 1,
+     "pair name": 1,
+     "any case": 1,
+     "ordinary": 77,
+     "edits": 1,
+     "whole": 79,
+     "clips": 80
+    },
+    "libritts-613": {
+     "bad": 1,
+     "pair name": 1,
+     "any case": 1,
+     "ordinary": 76,
+     "edits": 11,
+     "whole": 74,
+     "clips": 80
+    }
+   },
+   "technical": {
+    "both": {
+     "right": 46,
+     "any case": 45,
+     "missed": 72,
+     "extra": 2,
+     "edits": 169,
+     "whole": 50,
+     "clips": 160
+    },
+    "kokoro-af_heart": {
+     "right": 26,
+     "any case": 25,
+     "missed": 39,
+     "extra": 1,
+     "edits": 72,
+     "whole": 30,
+     "clips": 80
+    },
+    "libritts-613": {
+     "right": 20,
+     "any case": 20,
+     "missed": 33,
+     "extra": 1,
+     "edits": 97,
+     "whole": 20,
+     "clips": 80
+    }
+   }
+  },
+  "shipping": {
+   "ordinary": {
+    "both": {
+     "bad": 0,
+     "pair name": 0,
+     "any case": 0,
+     "ordinary": 146,
+     "edits": 43,
+     "whole": 134,
+     "clips": 160
+    },
+    "kokoro-af_heart": {
+     "bad": 0,
+     "pair name": 0,
+     "any case": 0,
+     "ordinary": 77,
+     "edits": 2,
+     "whole": 78,
+     "clips": 80
+    },
+    "libritts-613": {
+     "bad": 0,
+     "pair name": 0,
+     "any case": 0,
+     "ordinary": 69,
+     "edits": 41,
+     "whole": 56,
+     "clips": 80
+    }
+   },
+   "technical": {
+    "both": {
+     "right": 13,
+     "any case": 24,
+     "missed": 96,
+     "extra": 7,
+     "edits": 232,
+     "whole": 35,
+     "clips": 160
+    },
+    "kokoro-af_heart": {
+     "right": 8,
+     "any case": 14,
+     "missed": 54,
+     "extra": 3,
+     "edits": 98,
+     "whole": 21,
+     "clips": 80
+    },
+    "libritts-613": {
+     "right": 5,
+     "any case": 10,
+     "missed": 42,
+     "extra": 4,
+     "edits": 134,
+     "whole": 14,
+     "clips": 80
+    }
+   }
+  }
+ },
+ "names minus plain": {
+  "ordinary": {
+   "bad": [
+    0,
+    0.0,
+    0.0
+   ],
+   "pair name": [
+    0,
+    0.0,
+    0.0
+   ],
+   "any case": [
+    0,
+    0.0,
+    0.0
+   ],
+   "ordinary": [
+    0,
+    0.0,
+    0.0
+   ],
+   "edits": [
+    0,
+    0.0,
+    0.0
+   ],
+   "whole": [
+    0,
+    0.0,
+    0.0
+   ]
+  },
+  "technical": {
+   "right": [
+    9,
+    3.0,
+    16.0
+   ],
+   "any case": [
+    6,
+    1.0,
+    12.0
+   ],
+   "missed": [
+    -5,
+    -11.0,
+    -1.0
+   ],
+   "extra": [
+    0,
+    0.0,
+    0.0
+   ],
+   "edits": [
+    -11,
+    -22.0,
+    -2.0
+   ],
+   "whole": [
+    5,
+    1.0,
+    11.0
+   ]
+  }
+ },
+ "names minus shipping": {
+  "ordinary": {
+   "bad": [
+    2,
+    0.0,
+    6.0
+   ],
+   "pair name": [
+    2,
+    0.0,
+    6.0
+   ],
+   "any case": [
+    2,
+    0.0,
+    6.0
+   ],
+   "ordinary": [
+    7,
+    -1.0,
+    15.0
+   ],
+   "edits": [
+    -31,
+    -47.0,
+    -18.0
+   ],
+   "whole": [
+    19,
+    12.0,
+    27.0
+   ]
+  },
+  "technical": {
+   "right": [
+    42,
+    29.0,
+    56.0
+   ],
+   "any case": [
+    27,
+    15.0,
+    40.0
+   ],
+   "missed": [
+    -29,
+    -43.0,
+    -16.0
+   ],
+   "extra": [
+    -5,
+    -11.0,
+    0.0
+   ],
+   "edits": [
+    -74,
+    -101.0,
+    -47.0
+   ],
+   "whole": [
+    20,
+    8.0,
+    33.0
+   ]
+  }
+ },
+ "plain minus shipping": {
+  "ordinary": {
+   "bad": [
+    2,
+    0.0,
+    6.0
+   ],
+   "pair name": [
+    2,
+    0.0,
+    6.0
+   ],
+   "any case": [
+    2,
+    0.0,
+    6.0
+   ],
+   "ordinary": [
+    7,
+    -1.0,
+    15.0
+   ],
+   "edits": [
+    -31,
+    -47.0,
+    -18.0
+   ],
+   "whole": [
+    19,
+    12.0,
+    27.0
+   ]
+  },
+  "technical": {
+   "right": [
+    33,
+    21.0,
+    46.0
+   ],
+   "any case": [
+    21,
+    9.0,
+    34.0
+   ],
+   "missed": [
+    -24,
+    -38.0,
+    -11.0
+   ],
+   "extra": [
+    -5,
+    -11.0,
+    0.0
+   ],
+   "edits": [
+    -63,
+    -90.0,
+    -35.0
+   ],
+   "whole": [
+    15,
+    3.0,
+    28.0
+   ]
+  }
+ },
+ "verdict": {
+  "ordinary clips where the reward adds a listed name": [],
+  "names right gained": 9,
+  "reward stays": true
+ },
+ "changed by the reward": [
+  {
+   "id": "nr-04-t-kokoro",
+   "pair": 4
+  },
+  {
+   "id": "nr-46-t-kokoro",
+   "pair": 46
+  },
+  {
+   "id": "nr-67-t-kokoro",
+   "pair": 67
+  },
+  {
+   "id": "nr-72-t-kokoro",
+   "pair": 72
+  },
+  {
+   "id": "nr-04-t-libritts",
+   "pair": 4
+  },
+  {
+   "id": "nr-33-t-libritts",
+   "pair": 33
+  },
+  {
+   "id": "nr-55-t-libritts",
+   "pair": 55
+  },
+  {
+   "id": "nr-60-t-libritts",
+   "pair": 60
+  },
+  {
+   "id": "nr-72-t-libritts",
+   "pair": 72
+  }
+ ],
+ "listed name in an ordinary sentence": {
+  "names": [
+   {
+    "id": "nr-40-o-kokoro",
+    "names": [
+     "1Password"
+    ],
+    "shipping too": false
+   },
+   {
+    "id": "nr-40-o-libritts",
+    "names": [
+     "1Password"
+    ],
+    "shipping too": false
+   }
+  ],
+  "plain": [
+   {
+    "id": "nr-40-o-kokoro",
+    "names": [
+     "1Password"
+    ],
+    "shipping too": false
+   },
+   {
+    "id": "nr-40-o-libritts",
+    "names": [
+     "1Password"
+    ],
+    "shipping too": false
+   }
+  ],
+  "shipping": []
+ },
+ "by pair": [
+  {
+   "technical": "JSON",
+   "ordinary": "Jason",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Vue",
+   "ordinary": "view",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "sudo",
+   "ordinary": "pseudo",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Perl",
+   "ordinary": "pearl",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "PuTTY",
+   "ordinary": "putty",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "LaTeX",
+   "ordinary": "latex",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Loki",
+   "ordinary": "low key",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Qwik",
+   "ordinary": "quick",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Flyte",
+   "ordinary": "flight",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Lyft",
+   "ordinary": "lift",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Krisp",
+   "ordinary": "crisp",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Spyder",
+   "ordinary": "spider",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Grype",
+   "ordinary": "gripe",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "kompose",
+   "ordinary": "compose",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "cloc",
+   "ordinary": "clock",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Trae",
+   "ordinary": "tray",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Sonarr",
+   "ordinary": "sonar",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Radarr",
+   "ordinary": "radar",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "zypper",
+   "ordinary": "zipper",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Authentik",
+   "ordinary": "authentic",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Geany",
+   "ordinary": "genie",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "trie",
+   "ordinary": "try",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Symfony",
+   "ordinary": "symphony",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Magento",
+   "ordinary": "magenta",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "umount",
+   "ordinary": "you mount",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Moq",
+   "ordinary": "mock",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Arq",
+   "ordinary": "ark",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Caffe",
+   "ordinary": "cafe",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Solr",
+   "ordinary": "solar",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "krew",
+   "ordinary": "crew",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "deque",
+   "ordinary": "deck",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "uniq",
+   "ordinary": "unique",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Cypher",
+   "ordinary": "cipher",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Ktor",
+   "ordinary": "cater",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "NuGet",
+   "ordinary": "nugget",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Qwen",
+   "ordinary": "Gwen",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "whatis",
+   "ordinary": "what is",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "boolean",
+   "ordinary": "bullion",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Windsurf",
+   "ordinary": "windsurf",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Airflow",
+   "ordinary": "airflow",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "1Password",
+   "ordinary": "one password",
+   "names": {
+    "bad": 2,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 2,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "LastPass",
+   "ordinary": "last pass",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "BlackHole",
+   "ordinary": "black hole",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Basecamp",
+   "ordinary": "base camp",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Pinecone",
+   "ordinary": "pine cone",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "fastlane",
+   "ordinary": "fast lane",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "goto",
+   "ordinary": "go to",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Get-Help",
+   "ordinary": "get help",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "you-get",
+   "ordinary": "you get",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "runit",
+   "ordinary": "run it",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "wontfix",
+   "ordinary": "won't fix",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "whereis",
+   "ordinary": "where is",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "whoami",
+   "ordinary": "who am I",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "whois",
+   "ordinary": "who is",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "doas",
+   "ordinary": "do as",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "killall",
+   "ordinary": "kill all",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "atime",
+   "ordinary": "a time",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "isEmpty",
+   "ordinary": "is empty",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "oneOf",
+   "ordinary": "one of",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Gophish",
+   "ordinary": "go fish",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Rollbar",
+   "ordinary": "roll bar",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "ulimit",
+   "ordinary": "you limit",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "ownCloud",
+   "ordinary": "own cloud",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "WeChat",
+   "ordinary": "we chat",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "YouTrack",
+   "ordinary": "you track",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Logback",
+   "ordinary": "log back",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "frontend",
+   "ordinary": "front end",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "plugin",
+   "ordinary": "plug in",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "builtin",
+   "ordinary": "built in",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "init",
+   "ordinary": "in it",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "iframe",
+   "ordinary": "I frame",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 1,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "todo",
+   "ordinary": "to do",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "mixin",
+   "ordinary": "mix in",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "cooldown",
+   "ordinary": "cool down",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "Gitea",
+   "ordinary": "get tea",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "MySQL",
+   "ordinary": "my sequel",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 1
+   }
+  },
+  {
+   "technical": "Bluesky",
+   "ordinary": "blue sky",
+   "names": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "plain": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "OneDrive",
+   "ordinary": "one drive",
+   "names": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "plain": {
+    "bad": 0,
+    "right": 1,
+    "missed": 1
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 2
+   }
+  },
+  {
+   "technical": "uname",
+   "ordinary": "you name",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 0,
+    "missed": 0
+   }
+  },
+  {
+   "technical": "Reddit",
+   "ordinary": "read it",
+   "names": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "plain": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   },
+   "shipping": {
+    "bad": 0,
+    "right": 2,
+    "missed": 0
+   }
+  }
+ ]
+}

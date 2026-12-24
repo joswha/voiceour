@@ -9216,3 +9216,34 @@ CPU (cosine 0.992). The plan was frozen again in single precision, with nothing
 else changed. The developer set can hardly tell the arms apart: 8 to 13 of the 91
 recordings read differently. A next attempt needs labels from other recognizers
 or people, so the same step for the transducer is not taken.
+
+## AgentBench W11: names that sound like ordinary words — 2026-12-24
+
+**A reward for catalogue names returned nine more names and wrote none into an
+ordinary sentence.** In the
+[native pair](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24) a
+wording gains 2 for each word that is exactly a name of public software
+catalogues. The open sets showed little gain and could not show the risk. So a
+[test](../benchmarks/results/20261224-agentbench-w11-names-by-sentence.json) with a
+rule fixed beforehand used 80 pairs that sound alike, such as `go to` and `goto`.
+Each pair stands in one ordinary and one technical sentence, read by two synthetic
+voices. The sentences were written for this test and hold no word of the open
+sets' references but `JSON`.
+
+| 160 clips each | Pair with the reward | Pair without it | Shipping Granite |
+|---|---:|---:|---:|
+| Ordinary sentences: a technical name written | 2 | 2 | 0 |
+| Ordinary sentences: word edits | 12 | 12 | 43 |
+| Technical sentences: exact name | 55 | 46 | 13 |
+| Technical sentences: ordinary words instead | 67 | 72 | 96 |
+| Technical sentences: word edits | 158 | 169 | 232 |
+
+The reward changes nine texts, and all nine become right (+9 names, 95% interval 3
+to 16). It therefore stays. The two wrong names are the same sentence in both
+voices: the pair writes `1Password` for "one password", with or without the
+reward.
+
+No system gets 44 of the 80 names right in any voice. Most pairs sound the same,
+so only the sentence can tell them apart, and a small language model rarely does.
+None wrong in 80 pairs still allows a true rate of up to about 4%. The speech is
+clean and synthetic, and the ordinary sentences hold no other listed word.
