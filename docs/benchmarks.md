@@ -1452,6 +1452,40 @@ rows are independent of the cohorts.
   gain on his voice and microphones. Only other speakers can show that it
   carries over.
 
+### W11: recordings for an independent general test
+
+3,093 recordings (4.79 hours) are set aside for one reading by a frozen
+candidate: 600 of LibriSpeech clean and 600 of other, 1,500 of AMI (headset
+microphones, one second and longer) and all 393 eligible of FLEURS. They come
+from the publishers' validation partitions
+([LibriSpeech](https://huggingface.co/datasets/openslr/librispeech_asr),
+[AMI](https://huggingface.co/datasets/edinburghcstr/ami),
+[FLEURS](https://huggingface.co/datasets/google/fleurs), all CC BY 4.0). The
+closed half of the [corrected
+sets](#agentbench-w11-corrected-references-for-general-speech--2026-12-22)
+joins them.
+
+**Why not the test partitions.** This project has read all of them:
+LibriSpeech, AMI and FLEURS in September with the recognizer of that time,
+VoxPopuli and Earnings22 in November with shipping Granite, to count false
+terms. As far as the index and the records show, no study of waves 6 to 11
+read a test recording outside the December screen and the open corrected half,
+and none of its choices rests on the older readings. But the December screen
+already holds nearly every speaker of the LibriSpeech and AMI tests. The
+validation partitions have other speakers.
+
+**The draw.** Sizes, order and exclusions were fixed before the files were
+opened. No recording shares its audio, its whole text, its speaker or its
+meeting with a registered row; two AMI speakers of the training inputs are
+left out. The draw holds 40 and 33 LibriSpeech speakers, 19 AMI speakers in 18
+meetings and 149 FLEURS sentences. The publishers' texts give the same words
+as the leaderboard's on the 600 December recordings of LibriSpeech and AMI.
+
+**Limits.** Publishers of speech models may have used validation data to steer
+their training, so these recordings may not be new to the makers of either
+recognizer. Their difficulty can differ from the test partitions; shipping
+Granite will be read on the same rows to show that. Do not train on them.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -1471,7 +1505,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 293,472 original or synthesized recordings from the
+The W11 index now excludes 296,565 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1494,6 +1528,8 @@ the 7,200 synthesized clips of the
 of Hacker Public Radio and 71,250 clips of YODAS tutorial videos, 240.3 hours
 in 17,822 voice groups),
 777 more [technical takes](#w11-more-takes-of-tech-sentences),
+the 3,093 recordings of the [independent general
+test](#w11-recordings-for-an-independent-general-test),
 and four sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), 24,914 of 12,457 scripts
@@ -1513,9 +1549,12 @@ second part continues 584 recordings and 881 groups (a host, a set of videos
 or an archive item) of the first, the third 2,555 recordings and 2,708 groups
 of the first two, the fourth 568 groups of the first three and the fifth 1,668
 groups of the first four, always in the same split.
-The [current audit](../benchmarks/results/20261224-agentbench-w11-eligibility-tech-speech.json)
-leaves 16,361 possible takes before canonical PCM checks, as many as the
-audits of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json),
+The [current audit](../benchmarks/results/20261224-agentbench-w11-eligibility-independent.json)
+leaves 16,312 possible takes before canonical PCM checks. The texts of the
+independent test exclude 43 AMI, 1 Earnings22 and 5 LibriSpeech clean.
+There were 16,361 in the
+audits of the [technical takes](../benchmarks/results/20261224-agentbench-w11-eligibility-tech-speech.json),
+of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json),
 [second](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json),
 [third](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json),
 [fourth](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-4.json)
@@ -8398,10 +8437,14 @@ original references. No reading is below 5.00% on either. This rests on 53
 recordings of one corpus and one company's review.
 
 The complete corrected VoxPopuli and Earnings22 sets are now registered as
-evaluation-only. They were split by session or call before any recognizer read
-them: 491 clips (1.97 h) for development measurements, 476 (1.91 h) for one
-confirmation. The general gate still uses the original references. Whether
-corrected ones may decide it is open.
+evaluation-only: 491 clips (1.97 h) for development measurements, 476 (1.91 h)
+for one confirmation. They were split by session or call before any reading
+against the corrected text. The recordings were not new: in November shipping
+Granite had read both complete test partitions to [count false
+terms](../research/granite-ctc-word-spotting-wave2-2026-11-06.md). An earlier
+version of this page said that no recognizer had read them. The general gate
+still uses the original references. Whether corrected ones may decide it is
+open.
 
 ## AgentBench W11: a search that fits the latency budget — 2026-12-22
 

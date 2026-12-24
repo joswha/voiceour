@@ -1,0 +1,365 @@
+{
+  "approvals_sha256": {},
+  "builder_sha256": "720dfac11df069d61e4ef27eaba743f7aab94f9cbcb15821c811ac9ef5d971ff",
+  "canonical_audio_checked": false,
+  "corpora": {
+    "ami": {
+      "capacity_upper_bound": 7620,
+      "distinct_sources": 7844,
+      "duration_groups": 105,
+      "duration_rows": 9873,
+      "eligibility_sha256": "68c09e2dc073774a4dc077db23b7f7e0752280782a1680f64de2139bbfbc7538",
+      "eligible_before_pcm": 7844,
+      "prior_recordings": 16,
+      "prior_speakers": 16,
+      "recordings": 16,
+      "rejected_by_reason": {
+        "check_prompt": 520,
+        "duration": 2770,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 3527,
+        "screen_source": 200,
+        "training_prompt": 4150,
+        "w11_prompt": 2527
+      },
+      "rows": 12643,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": 0,
+      "speakers": 16,
+      "unique_encoded_audio": 7844,
+      "unique_primary_prompts": 7620
+    },
+    "earnings22": {
+      "capacity_upper_bound": 2176,
+      "distinct_sources": 2217,
+      "duration_groups": 27,
+      "duration_rows": 2493,
+      "eligibility_sha256": "750ff7cfae942644bbc52809f842e11eaae046982abea1d61839761d6a90b8a3",
+      "eligible_before_pcm": 2217,
+      "prior_recordings": 6,
+      "prior_speakers": null,
+      "recordings": 6,
+      "rejected_by_reason": {
+        "check_prompt": 1,
+        "duration": 248,
+        "empty_fold": 1,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 261,
+        "screen_source": 200,
+        "training_prompt": 146,
+        "w11_prompt": 53
+      },
+      "rows": 2741,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 2217,
+      "unique_primary_prompts": 2176
+    },
+    "fleurs": {
+      "capacity_upper_bound": 307,
+      "distinct_sources": 173,
+      "duration_groups": null,
+      "duration_rows": 647,
+      "eligibility_sha256": "c801e6564b3d7a8dac2e2f5041638f68c8557bff58672f78194c2aa543775d3d",
+      "eligible_before_pcm": 307,
+      "eligible_sentences_by_take_count": {
+        "1": 39,
+        "2": 134
+      },
+      "prior_recordings": null,
+      "prior_sentences_by_take_count": {
+        "1": 154,
+        "2": 23
+      },
+      "prior_speakers": null,
+      "recordings": null,
+      "rejected_by_reason": {
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 340,
+        "screen_source": 340
+      },
+      "rows": 647,
+      "rows_outside_prior_recordings": null,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 307,
+      "unique_primary_prompts": 173
+    },
+    "ls-clean": {
+      "capacity_upper_bound": 2314,
+      "distinct_sources": 2315,
+      "duration_groups": 26,
+      "duration_rows": 2520,
+      "eligibility_sha256": "30a80b878f03a882b4b11cbeaeaea3ed08294dfd08c9ae426f549fafd9ee2e67",
+      "eligible_before_pcm": 2315,
+      "prior_recordings": 70,
+      "prior_speakers": 39,
+      "recordings": 87,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "w11_prompt": 5
+      },
+      "rows": 2620,
+      "rows_outside_prior_recordings": 278,
+      "rows_outside_prior_speakers": 41,
+      "speakers": 40,
+      "unique_encoded_audio": 2315,
+      "unique_primary_prompts": 2314
+    },
+    "ls-other": {
+      "capacity_upper_bound": 2636,
+      "distinct_sources": 2637,
+      "duration_groups": 29,
+      "duration_rows": 2839,
+      "eligibility_sha256": "659e47fece3cb33f33d556881a284ed149bfc94a13344030f98b48e79f836c30",
+      "eligible_before_pcm": 2637,
+      "prior_recordings": 75,
+      "prior_speakers": 32,
+      "recordings": 90,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "training_prompt": 2,
+        "w11_prompt": 1
+      },
+      "rows": 2939,
+      "rows_outside_prior_recordings": 221,
+      "rows_outside_prior_speakers": 42,
+      "speakers": 33,
+      "unique_encoded_audio": 2637,
+      "unique_primary_prompts": 2636
+    },
+    "voxpopuli": {
+      "capacity_upper_bound": 975,
+      "distinct_sources": 992,
+      "duration_groups": 19,
+      "duration_rows": 1742,
+      "eligibility_sha256": "7c5c3dd733c0164315d40ebeb63370a4c4cd7efbf791b542b11cd5ac1f6932f4",
+      "eligible_before_pcm": 992,
+      "prior_recordings": 164,
+      "prior_speakers": null,
+      "recordings": 619,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 207,
+        "screen_source": 200,
+        "w11_prompt": 168,
+        "w11_source": 626
+      },
+      "rows": 1842,
+      "rows_outside_prior_recordings": 640,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 992,
+      "unique_primary_prompts": 975
+    }
+  },
+  "drawn": 0,
+  "excluded_manifest_rows": {
+    "check": 544,
+    "screen": 1800,
+    "training": 227494,
+    "w11": 296565
+  },
+  "exclusions_sha256": "c6786563cb5f91070063fe90ec9cd362d86f97506aa5451bbefbd57dd5264ae4",
+  "independent_test": {
+    "also_in_the_test": "The closed half of the corrected VoxPopuli and Earnings22 sets, registered on 22 December.",
+    "licences": {
+      "edinburghcstr/ami": "CC BY 4.0",
+      "google/fleurs": "CC BY 4.0",
+      "openslr/librispeech_asr": "CC BY 4.0"
+    },
+    "read_before_registration": "Nothing, as far as the index and the records show.",
+    "registration": {
+      "draw": {
+        "corpora": {
+          "ami": {
+            "clusters": 19,
+            "drawn": 1500,
+            "eligible": 6218,
+            "hours": 1.473,
+            "recordings": [
+              18,
+              18
+            ],
+            "recordings_drawn": 18,
+            "rejected_by_reason": {
+              "check_prompt": 554,
+              "duration": 4589,
+              "screen_prompt": 2852,
+              "training_prompt": 3672,
+              "training_speaker": 2818,
+              "w11_prompt": 2149,
+              "w11_speaker": 2818
+            },
+            "rows": 13098,
+            "sources": [
+              13098,
+              6218
+            ],
+            "speakers": [
+              21,
+              19
+            ]
+          },
+          "fleurs": {
+            "clusters": 149,
+            "drawn": 393,
+            "eligible": 393,
+            "hours": 1.037,
+            "recordings": [
+              0,
+              0
+            ],
+            "recordings_drawn": 149,
+            "rejected_by_reason": {
+              "duration": 1
+            },
+            "rows": 394,
+            "sources": [
+              150,
+              149
+            ],
+            "speakers": [
+              0,
+              0
+            ]
+          },
+          "ls-clean": {
+            "clusters": 40,
+            "drawn": 600,
+            "eligible": 2688,
+            "hours": 1.196,
+            "recordings": [
+              97,
+              97
+            ],
+            "recordings_drawn": 97,
+            "rejected_by_reason": {
+              "duration": 9,
+              "screen_prompt": 4,
+              "training_prompt": 2,
+              "w11_prompt": 2
+            },
+            "rows": 2703,
+            "sources": [
+              2703,
+              2688
+            ],
+            "speakers": [
+              40,
+              40
+            ]
+          },
+          "ls-other": {
+            "clusters": 33,
+            "drawn": 600,
+            "eligible": 2851,
+            "hours": 1.089,
+            "recordings": [
+              91,
+              91
+            ],
+            "recordings_drawn": 87,
+            "rejected_by_reason": {
+              "duration": 7,
+              "screen_prompt": 2,
+              "training_prompt": 5,
+              "w11_prompt": 4
+            },
+            "rows": 2864,
+            "sources": [
+              2864,
+              2851
+            ],
+            "speakers": [
+              33,
+              33
+            ]
+          }
+        },
+        "files": {
+          "edinburghcstr/ami/ihm/validation-00000-of-00005.parquet": "30a90f2fc82658c2f749864236813d1ca106060fc3870676a7e9afb423d45f47",
+          "edinburghcstr/ami/ihm/validation-00001-of-00005.parquet": "a9414394253a17fcdad4f03455b84c6b4b965a46df9f7c7f1d45ba22bedcaec1",
+          "edinburghcstr/ami/ihm/validation-00002-of-00005.parquet": "95f38f49576d75388de4f57033852e64601ad3eefca4210406619edb93882821",
+          "edinburghcstr/ami/ihm/validation-00003-of-00005.parquet": "3422d00c865db1233defe58658b29cd7eef5dd535fa5c4e2c74f1ff80046f989",
+          "edinburghcstr/ami/ihm/validation-00004-of-00005.parquet": "299346934fce77a8c5da10f1727f8b0842dff33f13234fc23445d0c7cac97cfb",
+          "google/fleurs/parquet-data/en_us/validation-00000-of-00001.parquet": "7c3eeb11a9597bd52cdc1b0d637e85389fe094cfd8763913e7bf4fdf7a853959",
+          "openslr/librispeech_asr/clean/validation/0000.parquet": "c816e936fed8b83d5e3de28795bff1bcd3b46b3f1a5815bad4395d20186a9770",
+          "openslr/librispeech_asr/other/validation/0000.parquet": "bcc1554c0d29e7e7f6902886ccdc089cc2cd3ce21b8396e62722bc7652cfcd06"
+        },
+        "index_sha256": "4c8f7231ea712403d475f0dd2c869acbde7424f2738c8f627754992ca2971c1b",
+        "manifest_sha256": "ba8ef6021562b42a51b7dc92a1cedd6bd8ce91ed049e88156510b15b5d0f94b2",
+        "qualification_sha256": "1ccdcd0e6f1e0132cbaf0cab1480eed543c6bc021f2ce0b210687d015ae31bdc",
+        "read_by_a_recognizer": false,
+        "registered_rows": {
+          "check": 544,
+          "screen": 1800,
+          "training": 227494,
+          "w11": 293472
+        },
+        "rows": 3093,
+        "script_sha256": "5388b38108eb1df3d3f6922b974256aebaf2152f1909b5d88a5d8cea381bfdca",
+        "seed": "voiceour-independent-general-v1"
+      },
+      "hours": 4.795,
+      "identities_held_already": {
+        "prompt": 0,
+        "recording": 0,
+        "speaker": 0
+      },
+      "index": [
+        "tech-speech.json",
+        "4c8f7231ea712403d475f0dd2c869acbde7424f2738c8f627754992ca2971c1b"
+      ],
+      "manifest": "a5ba0486e5140627b1415e023ae8ff97135529185b6d085d108fc7c39d48abd5",
+      "overlap": {
+        "check": 0,
+        "open accents": 0,
+        "open common": 0,
+        "open controls": 0,
+        "open dev": 0,
+        "open fresh": 0,
+        "open general": 0,
+        "open news": 0,
+        "open noise": 0,
+        "open rescore": 0,
+        "open reserve": 0,
+        "open search": 0,
+        "open speakers": 0,
+        "open syntax": 0,
+        "open transfer": 0,
+        "screen": 0,
+        "training": 0,
+        "w11": 0
+      },
+      "rows": 3093
+    },
+    "rules": "Ascending SHA-256 of the seed text, the corpus and the publisher's recording name; the first rows with a new text. Left out: under 0.5 s (AMI 1 s) or over 30 s, an empty text, and any audio, source, whole text, speaker or recording that a registered row has. The sizes and the seed were fixed before the partitions were opened.",
+    "same_words_as_december": "For the 600 December recordings of LibriSpeech and AMI the publishers' texts give the leaderboard's words.",
+    "what": "The new part of the independent general test: recordings of the publishers' validation partitions, drawn before any recognizer read them. The audit above is about the test partitions and is not a draw."
+  },
+  "inventory_sha256": "f4d6e6dc8d23de5b6e3855f27e7b2835fb72e4c9f48eea53057e1b649e75efa3",
+  "screen_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+  "stage": "unseeded eligibility only",
+  "verified_bytes": 4433227474,
+  "verified_shards": 27,
+  "withheld_for_terms": {
+    "common-voice": "https://huggingface.co/datasets/mozilla-foundation/common_voice_9_0",
+    "gigaspeech": "https://huggingface.co/datasets/speechcolab/gigaspeech",
+    "spgispeech": "https://huggingface.co/datasets/kensho/spgispeech"
+  }
+}
