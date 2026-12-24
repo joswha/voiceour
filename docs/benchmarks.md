@@ -9090,3 +9090,46 @@ All ten clips without speech stay empty.
   the test of the reward.
 - A file with two recognizers needs the owner's decision. Nothing here is part of
   the app.
+
+## AgentBench W11: two more rounds of real speech for the transducer — 2026-12-24
+
+**Real speech beyond the first 81 hours brought almost nothing on developer
+requests, and less with every round on unseen voices.** The second round held 442
+hours, 214 of them real, and trained one run. The third held 524 hours, 296 of
+them real, and trained two. Recipe, labels and reading are those of the
+[first round](#agentbench-w11-one-pass-over-a-broad-set-with-real-speech-transducer--2026-12-23);
+the third also has 800 made clips without speech. All numbers are in the
+[evidence file](../benchmarks/results/20261224-agentbench-w11-more-real-speech.json).
+Word edits on held voices are the measure of
+[what the transducer learns](#agentbench-w11-what-the-transducer-learns-from-its-teacher--2026-12-23),
+here with revised labels.
+
+| 0.75 of the way to | Developer cost | Values of 440, four-gram settings | December general | Commands of 2,151 | Held voices, word edits per 1,000 |
+|---|---:|---:|---:|---:|---:|
+| First round, two of three runs | 451.2, 453.2 | 398 to 400 | 6.06% to 6.22% | 1,744 | 23.7 |
+| Second round, one run | 443.8 | 398 to 401 | 6.11% to 6.24% | 1,749 | 22.6 |
+| Third round, two runs | 451.8, 447.4 | 399 to 401 | 6.06% to 6.29% | 1,746 | 22.4, 22.4 |
+| Third round, mean of the two | 448.6 | 400 to 402 | 6.12% to 6.24% | 1,746 | 22.4 |
+
+The two runs of the third round cost 2.6 less than the same seeds of the first
+(95% interval −15.0 to +9.2). On held voices the second round makes 1.05 edits
+fewer per 1,000 words than the first (0.66 to 1.45), and the mean of the third
+0.27 fewer than the second (−0.04 to 0.60). The frozen rule of the third round
+needs three runs. The third run gave way to a study that trains all 24 blocks of
+the encoder, so the rule decides nothing.
+
+As the reader in the
+[native pair](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24),
+unrounded and with the new Granite specialist, the choice between the rounds
+matters as little.
+
+| Transducer in the pair | Edits | Values of 440 | Cost | December general |
+|---|---:|---:|---:|---:|
+| First round, mean of three | 257 | 406 | 359 | 5.43% |
+| Second round, one run | 256 | 404 | 364 | 5.45% |
+| Third round, first run | 255 | 408 | 351 | 5.46% |
+| Third round, mean of two | 260 | 408 | 356 | 5.43% |
+
+The upper half of the encoder seems to have taken what this speech can teach it.
+Whether the frozen lower half is the limit is the question of the study in
+training.
