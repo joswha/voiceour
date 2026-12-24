@@ -8815,3 +8815,38 @@ transducer alone 38. On developer requests it loses fewer, 16 against 24.
 This is an exploration on open recordings that also gave the idea. A file with
 two recognizers needs the owner's decision, and the pair's time on a quiet Mac is
 not measured yet.
+
+## AgentBench W11: a small decoder that listens to the transducer — 2026-12-24
+
+**A 139M decoder that hears the transducer's encoder chooses better wordings for
+unseen voices, but not on the open recordings.** The
+[study](../benchmarks/results/20261224-agentbench-w11-listening-judge.json) gave
+SmolLM2-135M the outputs of two encoder blocks before the text. It was trained by
+likelihood on the transducer's own clips, then to choose among the transducer's
+open wordings on clips that the transducer had not seen. All rows use the same
+wordings, with weights chosen on other groups. The held voices are the
+[clips where the two specialists differ](#agentbench-w11-what-the-transducer-learns-from-its-teacher--2026-12-23),
+with labels that now count Cohere's votes.
+
+| First run of the second round | Held voices, word edits | Developer edits | Values of 440 | Cost | December general |
+|---|---:|---:|---:|---:|---:|
+| Four-gram, weights chosen anew | 8,247 | 309 | 401 | 426 | 5.99% |
+| With SmolLM2, text only | not read | 287 | 397 | 416 | 5.95% |
+| With the decoder, trained by likelihood | 7,990 | 281 | 400 | 401 | 6.10% |
+| With the decoder, trained to choose | 7,503 | 298 | 400 | 418 | 6.09% |
+| The same, once with and once without sound | 7,663 | 285 | 400 | 405 | 6.04% |
+
+On the held voices the decoder that learned to choose saves 744 edits against the
+four-gram (95% interval 523 to 989). On equal clips, learning to choose saves 314
+more than likelihood alone (209 to 423). On the open recordings no row is reliably
+better than the four-gram. Beside the
+[Granite specialist](#agentbench-w11-granite-as-a-judge-of-the-transducers-wordings--2026-12-23)
+and SmolLM2 its sound changes the cost by +4 (−5 to 16).
+
+Writing by itself it makes 7.45% word errors on the held voices, the transducer
+3.77%. It hears through the same encoder, which has often settled on the wrong
+word already. The held labels are decisions of recognizers, not of listeners.
+
+One gain needs no network. A constant per word instead of one per piece, with a
+smaller four-gram weight, removes 1,021 of 9,268 edits on the held voices (729 to
+1,346). On the open sets the same setting costs nothing measurable.

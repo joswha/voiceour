@@ -1,0 +1,1768 @@
+{
+ "question": "Does a small decoder that listens to the encoder, as a judge of the transducer's own alternatives, reduce developer edits, return values and improve general speech, beyond a text-only language model?",
+ "method": "SmolLM2-135M (139.3M parameters with the projection) reads the transducer encoder's blocks 12 and 24, one position per 160 ms, then the text. `ears`: trained by likelihood on the transducer's own training clips (6,036 steps, or 2,714 without the newest speech). `choice`: trained on to choose among the transducer's alternatives on clips that the transducer has not seen, with likelihood as second term (b3: 38,575 clips; n1: then 31,659 clips of YODAS parts d and e). `both`: score with sound; `no sound`: the same decoder as a plain language model, with a weight of its own. All rows use the same alternatives; the control is a four-gram with weights chosen the same way, a constant per word included. Weights come from other groups than they are read on. Held voices: 8,325 clips of real speech where the transducer and Granite differ, 1,502 voice groups that no training row has, labels of the joint teacher with Cohere's votes.",
+ "held_voices": {
+  "union-1-0.75": {
+   "four-gram": {
+    "edits": 8247,
+    "per 100 words": 2.828,
+    "against fixed": {
+     "edits": [
+      -1021,
+      -1346.0,
+      -729.0
+     ],
+     "per 100 words": [
+      -0.35,
+      -0.495,
+      -0.237
+     ]
+    },
+    "against control": {
+     "edits": [
+      0,
+      0.0,
+      0.0
+     ],
+     "per 100 words": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "four-gram + ears-a-end both": {
+    "edits": 7990,
+    "per 100 words": 2.739,
+    "against fixed": {
+     "edits": [
+      -1278,
+      -1598.0,
+      -983.0
+     ],
+     "per 100 words": [
+      -0.438,
+      -0.587,
+      -0.327
+     ]
+    },
+    "against control": {
+     "edits": [
+      -257,
+      -419.0,
+      -99.0
+     ],
+     "per 100 words": [
+      -0.088,
+      -0.143,
+      -0.035
+     ]
+    }
+   },
+   "four-gram + ears-a-end both - ears-a-end no sound": {
+    "edits": 8051,
+    "per 100 words": 2.76,
+    "against fixed": {
+     "edits": [
+      -1217,
+      -1543.0,
+      -922.0
+     ],
+     "per 100 words": [
+      -0.417,
+      -0.571,
+      -0.301
+     ]
+    },
+    "against control": {
+     "edits": [
+      -196,
+      -339.0,
+      -57.0
+     ],
+     "per 100 words": [
+      -0.067,
+      -0.121,
+      -0.02
+     ]
+    }
+   },
+   "four-gram + choice-b3-end both": {
+    "edits": 7644,
+    "per 100 words": 2.621,
+    "against fixed": {
+     "edits": [
+      -1624,
+      -1985.0,
+      -1306.0
+     ],
+     "per 100 words": [
+      -0.557,
+      -0.715,
+      -0.44
+     ]
+    },
+    "against control": {
+     "edits": [
+      -603,
+      -832.0,
+      -394.0
+     ],
+     "per 100 words": [
+      -0.207,
+      -0.282,
+      -0.141
+     ]
+    }
+   },
+   "four-gram + choice-b3-end both - choice-b3-end no sound": {
+    "edits": 7826,
+    "per 100 words": 2.683,
+    "against fixed": {
+     "edits": [
+      -1442,
+      -1784.0,
+      -1141.0
+     ],
+     "per 100 words": [
+      -0.494,
+      -0.648,
+      -0.379
+     ]
+    },
+    "against control": {
+     "edits": [
+      -421,
+      -629.0,
+      -225.0
+     ],
+     "per 100 words": [
+      -0.144,
+      -0.217,
+      -0.08
+     ]
+    }
+   },
+   "four-gram + choice-n1-end both": {
+    "edits": 7503,
+    "per 100 words": 2.573,
+    "against fixed": {
+     "edits": [
+      -1765,
+      -2151.0,
+      -1423.0
+     ],
+     "per 100 words": [
+      -0.605,
+      -0.776,
+      -0.479
+     ]
+    },
+    "against control": {
+     "edits": [
+      -744,
+      -989.0,
+      -523.0
+     ],
+     "per 100 words": [
+      -0.255,
+      -0.336,
+      -0.185
+     ]
+    }
+   },
+   "four-gram + choice-n1-end both - choice-n1-end no sound": {
+    "edits": 7663,
+    "per 100 words": 2.627,
+    "against fixed": {
+     "edits": [
+      -1605,
+      -1989.0,
+      -1267.0
+     ],
+     "per 100 words": [
+      -0.55,
+      -0.715,
+      -0.429
+     ]
+    },
+    "against control": {
+     "edits": [
+      -584,
+      -796.0,
+      -390.0
+     ],
+     "per 100 words": [
+      -0.2,
+      -0.267,
+      -0.141
+     ]
+    }
+   }
+  },
+  "broad-mean-0.75": {
+   "four-gram": {
+    "edits": 8385,
+    "per 100 words": 2.875,
+    "against fixed": {
+     "edits": [
+      -950,
+      -1260.0,
+      -682.0
+     ],
+     "per 100 words": [
+      -0.326,
+      -0.449,
+      -0.233
+     ]
+    },
+    "against control": {
+     "edits": [
+      0,
+      0.0,
+      0.0
+     ],
+     "per 100 words": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "four-gram + smol-135-x-written": {
+    "edits": 8236,
+    "per 100 words": 2.824,
+    "against fixed": {
+     "edits": [
+      -1099,
+      -1444.0,
+      -799.0
+     ],
+     "per 100 words": [
+      -0.377,
+      -0.494,
+      -0.287
+     ]
+    },
+    "against control": {
+     "edits": [
+      -149,
+      -291.0,
+      -13.0
+     ],
+     "per 100 words": [
+      -0.051,
+      -0.093,
+      -0.005
+     ]
+    }
+   },
+   "four-gram + ears-b-end both": {
+    "edits": 8046,
+    "per 100 words": 2.759,
+    "against fixed": {
+     "edits": [
+      -1289,
+      -1642.0,
+      -978.0
+     ],
+     "per 100 words": [
+      -0.442,
+      -0.579,
+      -0.337
+     ]
+    },
+    "against control": {
+     "edits": [
+      -339,
+      -528.0,
+      -167.0
+     ],
+     "per 100 words": [
+      -0.116,
+      -0.181,
+      -0.057
+     ]
+    }
+   },
+   "four-gram + ears-b-end both - ears-b-end no sound": {
+    "edits": 8162,
+    "per 100 words": 2.798,
+    "against fixed": {
+     "edits": [
+      -1173,
+      -1516.0,
+      -869.0
+     ],
+     "per 100 words": [
+      -0.402,
+      -0.537,
+      -0.298
+     ]
+    },
+    "against control": {
+     "edits": [
+      -223,
+      -393.0,
+      -64.0
+     ],
+     "per 100 words": [
+      -0.076,
+      -0.136,
+      -0.022
+     ]
+    }
+   },
+   "four-gram + smol-135-x-written + ears-b-end both": {
+    "edits": 8046,
+    "per 100 words": 2.759,
+    "against fixed": {
+     "edits": [
+      -1289,
+      -1635.0,
+      -985.0
+     ],
+     "per 100 words": [
+      -0.442,
+      -0.585,
+      -0.335
+     ]
+    },
+    "against control": {
+     "edits": [
+      -190,
+      -343.0,
+      -38.0
+     ],
+     "per 100 words": [
+      -0.065,
+      -0.132,
+      -0.011
+     ]
+    }
+   },
+   "four-gram + choice-b4-end both": {
+    "edits": 7960,
+    "per 100 words": 2.729,
+    "against fixed": {
+     "edits": [
+      -1375,
+      -1711.0,
+      -1078.0
+     ],
+     "per 100 words": [
+      -0.471,
+      -0.611,
+      -0.368
+     ]
+    },
+    "against control": {
+     "edits": [
+      -425,
+      -598.0,
+      -267.0
+     ],
+     "per 100 words": [
+      -0.146,
+      -0.212,
+      -0.092
+     ]
+    }
+   },
+   "four-gram + choice-b4-end both - choice-b4-end no sound": {
+    "edits": 8079,
+    "per 100 words": 2.77,
+    "against fixed": {
+     "edits": [
+      -1256,
+      -1590.0,
+      -963.0
+     ],
+     "per 100 words": [
+      -0.431,
+      -0.567,
+      -0.327
+     ]
+    },
+    "against control": {
+     "edits": [
+      -306,
+      -474.0,
+      -149.0
+     ],
+     "per 100 words": [
+      -0.105,
+      -0.169,
+      -0.05
+     ]
+    }
+   },
+   "four-gram + smol-135-x-written + choice-b4-end both": {
+    "edits": 8064,
+    "per 100 words": 2.765,
+    "against fixed": {
+     "edits": [
+      -1271,
+      -1602.0,
+      -981.0
+     ],
+     "per 100 words": [
+      -0.436,
+      -0.574,
+      -0.334
+     ]
+    },
+    "against control": {
+     "edits": [
+      -172,
+      -319.0,
+      -23.0
+     ],
+     "per 100 words": [
+      -0.059,
+      -0.122,
+      -0.007
+     ]
+    }
+   },
+   "four-gram + choice-b3-end both": {
+    "edits": 7646,
+    "per 100 words": 2.622,
+    "against fixed": {
+     "edits": [
+      -1689,
+      -2071.0,
+      -1346.0
+     ],
+     "per 100 words": [
+      -0.579,
+      -0.734,
+      -0.465
+     ]
+    },
+    "against control": {
+     "edits": [
+      -739,
+      -960.0,
+      -536.0
+     ],
+     "per 100 words": [
+      -0.253,
+      -0.336,
+      -0.187
+     ]
+    }
+   },
+   "four-gram + choice-b3-end both - choice-b3-end no sound": {
+    "edits": 7781,
+    "per 100 words": 2.668,
+    "against fixed": {
+     "edits": [
+      -1554,
+      -1919.0,
+      -1231.0
+     ],
+     "per 100 words": [
+      -0.533,
+      -0.693,
+      -0.412
+     ]
+    },
+    "against control": {
+     "edits": [
+      -604,
+      -810.0,
+      -415.0
+     ],
+     "per 100 words": [
+      -0.207,
+      -0.293,
+      -0.138
+     ]
+    }
+   },
+   "four-gram + smol-135-x-written + choice-b3-end both": {
+    "edits": 7759,
+    "per 100 words": 2.66,
+    "against fixed": {
+     "edits": [
+      -1576,
+      -1943.0,
+      -1249.0
+     ],
+     "per 100 words": [
+      -0.54,
+      -0.687,
+      -0.433
+     ]
+    },
+    "against control": {
+     "edits": [
+      -477,
+      -648.0,
+      -314.0
+     ],
+     "per 100 words": [
+      -0.164,
+      -0.24,
+      -0.103
+     ]
+    }
+   },
+   "four-gram + choice-b5-end both": {
+    "edits": 7527,
+    "per 100 words": 2.581,
+    "against fixed": {
+     "edits": [
+      -1808,
+      -2209.0,
+      -1456.0
+     ],
+     "per 100 words": [
+      -0.62,
+      -0.787,
+      -0.498
+     ]
+    },
+    "against control": {
+     "edits": [
+      -858,
+      -1103.0,
+      -633.0
+     ],
+     "per 100 words": [
+      -0.294,
+      -0.391,
+      -0.217
+     ]
+    }
+   },
+   "four-gram + choice-b5-end both - choice-b5-end no sound": {
+    "edits": 7663,
+    "per 100 words": 2.627,
+    "against fixed": {
+     "edits": [
+      -1672,
+      -2063.0,
+      -1328.0
+     ],
+     "per 100 words": [
+      -0.573,
+      -0.729,
+      -0.453
+     ]
+    },
+    "against control": {
+     "edits": [
+      -722,
+      -955.0,
+      -514.0
+     ],
+     "per 100 words": [
+      -0.248,
+      -0.334,
+      -0.177
+     ]
+    }
+   },
+   "four-gram + smol-135-x-written + choice-b5-end both": {
+    "edits": 7617,
+    "per 100 words": 2.612,
+    "against fixed": {
+     "edits": [
+      -1718,
+      -2133.0,
+      -1360.0
+     ],
+     "per 100 words": [
+      -0.589,
+      -0.744,
+      -0.473
+     ]
+    },
+    "against control": {
+     "edits": [
+      -619,
+      -832.0,
+      -425.0
+     ],
+     "per 100 words": [
+      -0.212,
+      -0.3,
+      -0.142
+     ]
+    }
+   }
+  }
+ },
+ "open_sets_one_setting": {
+  "union-1-0.75": {
+   "dev": {
+    "four-gram": {
+     "edits": 309,
+     "values": 401,
+     "complete": 58,
+     "cost": 426,
+     "net values by speaker group": [
+      7,
+      2,
+      -1
+     ],
+     "against fixed": {
+      "cost": [
+       -13,
+       -34.0,
+       7.0
+      ],
+      "edits": [
+       -4,
+       -11.0,
+       2.0
+      ],
+      "values": [
+       3,
+       -2.0,
+       8.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four-gram + smol-135-x-written": {
+     "edits": 287,
+     "values": 397,
+     "complete": 55,
+     "cost": 416,
+     "net values by speaker group": [
+      7,
+      0,
+      -3
+     ],
+     "against fixed": {
+      "cost": [
+       -23,
+       -56.0,
+       5.0
+      ],
+      "edits": [
+       -26,
+       -46.0,
+       -7.0
+      ],
+      "values": [
+       -1,
+       -7.0,
+       6.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -10,
+       -42.0,
+       19.0
+      ],
+      "edits": [
+       -22,
+       -41.0,
+       -4.0
+      ],
+      "values": [
+       -4,
+       -11.0,
+       2.0
+      ]
+     }
+    },
+    "four-gram + ears-a-end both": {
+     "edits": 281,
+     "values": 400,
+     "complete": 56,
+     "cost": 401,
+     "net values by speaker group": [
+      6,
+      3,
+      -2
+     ],
+     "against fixed": {
+      "cost": [
+       -38,
+       -65.0,
+       -13.0
+      ],
+      "edits": [
+       -32,
+       -50.0,
+       -16.0
+      ],
+      "values": [
+       2,
+       -3.0,
+       7.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -25,
+       -55.0,
+       0.0
+      ],
+      "edits": [
+       -28,
+       -45.0,
+       -14.0
+      ],
+      "values": [
+       -1,
+       -6.0,
+       5.0
+      ]
+     }
+    },
+    "four-gram + choice-n1-end both": {
+     "edits": 298,
+     "values": 400,
+     "complete": 55,
+     "cost": 418,
+     "net values by speaker group": [
+      4,
+      4,
+      -1
+     ],
+     "against fixed": {
+      "cost": [
+       -21,
+       -54.0,
+       12.0
+      ],
+      "edits": [
+       -15,
+       -32.0,
+       0.0
+      ],
+      "values": [
+       2,
+       -5.0,
+       8.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -8,
+       -35.0,
+       18.0
+      ],
+      "edits": [
+       -11,
+       -24.0,
+       1.0
+      ],
+      "values": [
+       -1,
+       -7.0,
+       5.0
+      ]
+     }
+    },
+    "four-gram + choice-n1-end both - choice-n1-end no sound": {
+     "edits": 285,
+     "values": 400,
+     "complete": 55,
+     "cost": 405,
+     "net values by speaker group": [
+      5,
+      3,
+      -1
+     ],
+     "against fixed": {
+      "cost": [
+       -34,
+       -69.0,
+       2.0
+      ],
+      "edits": [
+       -28,
+       -48.0,
+       -8.0
+      ],
+      "values": [
+       2,
+       -4.0,
+       8.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -21,
+       -49.0,
+       7.0
+      ],
+      "edits": [
+       -24,
+       -40.0,
+       -9.0
+      ],
+      "values": [
+       -1,
+       -7.0,
+       5.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "four-gram": {
+     "december": 5.99,
+     "strict": 5.379,
+     "against fixed": {
+      "december": [
+       -0.118,
+       -0.207,
+       -0.036
+      ],
+      "strict": [
+       -0.046,
+       -0.143,
+       0.053
+      ]
+     },
+     "against control": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four-gram + smol-135-x-written": {
+     "december": 5.951,
+     "strict": 5.441,
+     "against fixed": {
+      "december": [
+       -0.158,
+       -0.311,
+       -0.007
+      ],
+      "strict": [
+       0.015,
+       -0.146,
+       0.175
+      ]
+     },
+     "against control": {
+      "december": [
+       -0.039,
+       -0.181,
+       0.106
+      ],
+      "strict": [
+       0.061,
+       -0.091,
+       0.224
+      ]
+     }
+    },
+    "four-gram + ears-a-end both": {
+     "december": 6.104,
+     "strict": 5.445,
+     "against fixed": {
+      "december": [
+       -0.005,
+       -0.125,
+       0.12
+      ],
+      "strict": [
+       0.02,
+       -0.106,
+       0.156
+      ]
+     },
+     "against control": {
+      "december": [
+       0.113,
+       -0.0,
+       0.241
+      ],
+      "strict": [
+       0.066,
+       -0.045,
+       0.19
+      ]
+     }
+    },
+    "four-gram + choice-n1-end both": {
+     "december": 6.093,
+     "strict": 5.439,
+     "against fixed": {
+      "december": [
+       -0.016,
+       -0.135,
+       0.113
+      ],
+      "strict": [
+       0.014,
+       -0.11,
+       0.148
+      ]
+     },
+     "against control": {
+      "december": [
+       0.103,
+       -0.0,
+       0.219
+      ],
+      "strict": [
+       0.06,
+       -0.045,
+       0.179
+      ]
+     }
+    },
+    "four-gram + choice-n1-end both - choice-n1-end no sound": {
+     "december": 6.035,
+     "strict": 5.383,
+     "against fixed": {
+      "december": [
+       -0.074,
+       -0.213,
+       0.069
+      ],
+      "strict": [
+       -0.043,
+       -0.199,
+       0.123
+      ]
+     },
+     "against control": {
+      "december": [
+       0.044,
+       -0.084,
+       0.186
+      ],
+      "strict": [
+       0.003,
+       -0.133,
+       0.149
+      ]
+     }
+    }
+   }
+  },
+  "broad-mean-0.75": {
+   "dev": {
+    "four-gram": {
+     "edits": 325,
+     "values": 398,
+     "complete": 54,
+     "cost": 451,
+     "net values by speaker group": [
+      6,
+      1,
+      -2
+     ],
+     "against fixed": {
+      "cost": [
+       16,
+       -1.0,
+       35.0
+      ],
+      "edits": [
+       13,
+       2.0,
+       25.0
+      ],
+      "values": [
+       -1,
+       -4.0,
+       2.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four-gram + smol-135-x-written": {
+     "edits": 289,
+     "values": 399,
+     "complete": 55,
+     "cost": 412,
+     "net values by speaker group": [
+      7,
+      2,
+      -3
+     ],
+     "against fixed": {
+      "cost": [
+       -23,
+       -51.0,
+       2.0
+      ],
+      "edits": [
+       -23,
+       -42.0,
+       -3.0
+      ],
+      "values": [
+       0,
+       -4.0,
+       5.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -39,
+       -64.0,
+       -14.0
+      ],
+      "edits": [
+       -36,
+       -56.0,
+       -17.0
+      ],
+      "values": [
+       1,
+       -3.0,
+       5.0
+      ]
+     }
+    },
+    "four-gram + ears-b-end both": {
+     "edits": 297,
+     "values": 401,
+     "complete": 57,
+     "cost": 414,
+     "net values by speaker group": [
+      6,
+      3,
+      -1
+     ],
+     "against fixed": {
+      "cost": [
+       -21,
+       -42.0,
+       -1.0
+      ],
+      "edits": [
+       -15,
+       -29.0,
+       -1.0
+      ],
+      "values": [
+       2,
+       -2.0,
+       6.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -37,
+       -63.0,
+       -11.0
+      ],
+      "edits": [
+       -28,
+       -48.0,
+       -10.0
+      ],
+      "values": [
+       3,
+       -2.0,
+       8.0
+      ]
+     }
+    },
+    "four-gram + choice-b3-end both": {
+     "edits": 292,
+     "values": 402,
+     "complete": 57,
+     "cost": 406,
+     "net values by speaker group": [
+      7,
+      3,
+      -1
+     ],
+     "against fixed": {
+      "cost": [
+       -29,
+       -52.0,
+       -9.0
+      ],
+      "edits": [
+       -20,
+       -34.0,
+       -8.0
+      ],
+      "values": [
+       3,
+       -1.0,
+       7.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -45,
+       -66.0,
+       -24.0
+      ],
+      "edits": [
+       -33,
+       -48.0,
+       -19.0
+      ],
+      "values": [
+       4,
+       0.0,
+       9.0
+      ]
+     }
+    },
+    "four-gram + choice-b3-end both - choice-b3-end no sound": {
+     "edits": 289,
+     "values": 400,
+     "complete": 56,
+     "cost": 409,
+     "net values by speaker group": [
+      6,
+      3,
+      -2
+     ],
+     "against fixed": {
+      "cost": [
+       -26,
+       -53.0,
+       -1.0
+      ],
+      "edits": [
+       -23,
+       -43.0,
+       -5.0
+      ],
+      "values": [
+       1,
+       -3.0,
+       5.0
+      ]
+     },
+     "against control": {
+      "cost": [
+       -42,
+       -71.0,
+       -14.0
+      ],
+      "edits": [
+       -36,
+       -61.0,
+       -15.0
+      ],
+      "values": [
+       2,
+       -3.0,
+       7.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "four-gram": {
+     "december": 6.004,
+     "strict": 5.403,
+     "against fixed": {
+      "december": [
+       -0.051,
+       -0.137,
+       0.032
+      ],
+      "strict": [
+       0.01,
+       -0.097,
+       0.12
+      ]
+     },
+     "against control": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four-gram + smol-135-x-written": {
+     "december": 5.965,
+     "strict": 5.479,
+     "against fixed": {
+      "december": [
+       -0.091,
+       -0.221,
+       0.04
+      ],
+      "strict": [
+       0.087,
+       -0.063,
+       0.24
+      ]
+     },
+     "against control": {
+      "december": [
+       -0.04,
+       -0.188,
+       0.111
+      ],
+      "strict": [
+       0.076,
+       -0.096,
+       0.246
+      ]
+     }
+    },
+    "four-gram + ears-b-end both": {
+     "december": 6.109,
+     "strict": 5.424,
+     "against fixed": {
+      "december": [
+       0.053,
+       -0.05,
+       0.162
+      ],
+      "strict": [
+       0.032,
+       -0.085,
+       0.147
+      ]
+     },
+     "against control": {
+      "december": [
+       0.105,
+       -0.023,
+       0.239
+      ],
+      "strict": [
+       0.022,
+       -0.118,
+       0.164
+      ]
+     }
+    },
+    "four-gram + choice-b3-end both": {
+     "december": 6.078,
+     "strict": 5.467,
+     "against fixed": {
+      "december": [
+       0.022,
+       -0.087,
+       0.133
+      ],
+      "strict": [
+       0.075,
+       -0.053,
+       0.202
+      ]
+     },
+     "against control": {
+      "december": [
+       0.074,
+       -0.054,
+       0.199
+      ],
+      "strict": [
+       0.065,
+       -0.079,
+       0.21
+      ]
+     }
+    },
+    "four-gram + choice-b3-end both - choice-b3-end no sound": {
+     "december": 5.965,
+     "strict": 5.357,
+     "against fixed": {
+      "december": [
+       -0.09,
+       -0.205,
+       0.027
+      ],
+      "strict": [
+       -0.036,
+       -0.168,
+       0.097
+      ]
+     },
+     "against control": {
+      "december": [
+       -0.039,
+       -0.184,
+       0.112
+      ],
+      "strict": [
+       -0.046,
+       -0.216,
+       0.123
+      ]
+     }
+    }
+   }
+  }
+ },
+ "beside_the_granite_specialist": {
+  "union-1-0.75": {
+   "dev": {
+    "4+G": {
+     "edits": 296,
+     "values": 401,
+     "complete": 56,
+     "cost": 413
+    },
+    "4+G+S": {
+     "edits": 262,
+     "values": 401,
+     "complete": 56,
+     "cost": 379,
+     "against 4+G+S": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "4+G+B choice-n1-end": {
+     "edits": 282,
+     "values": 402,
+     "complete": 56,
+     "cost": 396,
+     "against 4+G+S": {
+      "cost": [
+       17,
+       -7.0,
+       42.0
+      ],
+      "edits": [
+       20,
+       3.0,
+       39.0
+      ],
+      "values": [
+       1,
+       -3.0,
+       5.0
+      ]
+     }
+    },
+    "4+G+B+N choice-n1-end": {
+     "edits": 263,
+     "values": 403,
+     "complete": 57,
+     "cost": 374,
+     "against 4+G+S": {
+      "cost": [
+       -5,
+       -31.0,
+       24.0
+      ],
+      "edits": [
+       1,
+       -12.0,
+       15.0
+      ],
+      "values": [
+       2,
+       -5.0,
+       9.0
+      ]
+     }
+    },
+    "4+G+S+B choice-n1-end": {
+     "edits": 260,
+     "values": 399,
+     "complete": 55,
+     "cost": 383,
+     "against 4+G+S": {
+      "cost": [
+       4,
+       -5.0,
+       16.0
+      ],
+      "edits": [
+       -2,
+       -7.0,
+       4.0
+      ],
+      "values": [
+       -2,
+       -5.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "4+G": {
+     "december": 5.6,
+     "strict": 5.127
+    },
+    "4+G+S": {
+     "december": 5.489,
+     "strict": 5.106,
+     "against 4+G+S": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "4+G+B choice-n1-end": {
+     "december": 5.652,
+     "strict": 5.169,
+     "against 4+G+S": {
+      "december": [
+       0.163,
+       0.044,
+       0.278
+      ],
+      "strict": [
+       0.062,
+       -0.06,
+       0.177
+      ]
+     }
+    },
+    "4+G+B+N choice-n1-end": {
+     "december": 5.49,
+     "strict": 5.092,
+     "against 4+G+S": {
+      "december": [
+       0.001,
+       -0.088,
+       0.085
+      ],
+      "strict": [
+       -0.015,
+       -0.113,
+       0.075
+      ]
+     }
+    },
+    "4+G+S+B choice-n1-end": {
+     "december": 5.566,
+     "strict": 5.157,
+     "against 4+G+S": {
+      "december": [
+       0.077,
+       0.012,
+       0.144
+      ],
+      "strict": [
+       0.051,
+       -0.013,
+       0.115
+      ]
+     }
+    }
+   }
+  },
+  "broad-mean-0.75": {
+   "dev": {
+    "4+G": {
+     "edits": 292,
+     "values": 402,
+     "complete": 58,
+     "cost": 406
+    },
+    "4+G+S": {
+     "edits": 258,
+     "values": 404,
+     "complete": 58,
+     "cost": 366,
+     "against 4+G+S": {
+      "cost": [
+       0,
+       0.0,
+       0.0
+      ],
+      "edits": [
+       0,
+       0.0,
+       0.0
+      ],
+      "values": [
+       0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "4+G+B choice-b3-end": {
+     "edits": 295,
+     "values": 400,
+     "complete": 57,
+     "cost": 415,
+     "against 4+G+S": {
+      "cost": [
+       49,
+       24.0,
+       78.0
+      ],
+      "edits": [
+       37,
+       21.0,
+       54.0
+      ],
+      "values": [
+       -4,
+       -11.0,
+       1.0
+      ]
+     }
+    },
+    "4+G+B+N choice-b3-end": {
+     "edits": 277,
+     "values": 401,
+     "complete": 55,
+     "cost": 394,
+     "against 4+G+S": {
+      "cost": [
+       28,
+       8.0,
+       53.0
+      ],
+      "edits": [
+       19,
+       6.0,
+       34.0
+      ],
+      "values": [
+       -3,
+       -8.0,
+       2.0
+      ]
+     }
+    },
+    "4+G+S+B choice-b3-end": {
+     "edits": 263,
+     "values": 400,
+     "complete": 56,
+     "cost": 383,
+     "against 4+G+S": {
+      "cost": [
+       17,
+       0.0,
+       39.0
+      ],
+      "edits": [
+       5,
+       -1.0,
+       13.0
+      ],
+      "values": [
+       -4,
+       -9.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "general": {
+    "4+G": {
+     "december": 5.624,
+     "strict": 5.182
+    },
+    "4+G+S": {
+     "december": 5.465,
+     "strict": 5.112,
+     "against 4+G+S": {
+      "december": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "strict": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "4+G+B choice-b3-end": {
+     "december": 5.654,
+     "strict": 5.188,
+     "against 4+G+S": {
+      "december": [
+       0.189,
+       0.074,
+       0.303
+      ],
+      "strict": [
+       0.077,
+       -0.048,
+       0.197
+      ]
+     }
+    },
+    "4+G+B+N choice-b3-end": {
+     "december": 5.51,
+     "strict": 5.112,
+     "against 4+G+S": {
+      "december": [
+       0.045,
+       -0.043,
+       0.133
+      ],
+      "strict": [
+       0.0,
+       -0.101,
+       0.098
+      ]
+     }
+    },
+    "4+G+S+B choice-b3-end": {
+     "december": 5.47,
+     "strict": 5.109,
+     "against 4+G+S": {
+      "december": [
+       0.005,
+       -0.035,
+       0.048
+      ],
+      "strict": [
+       -0.003,
+       -0.041,
+       0.038
+      ]
+     }
+    }
+   }
+  }
+ },
+ "spelled_strings_and_commands": {
+  "choice-b3": {
+   "spelling": {
+    "of": 138,
+    "shipping": 109,
+    "four-gram, same weights": 110,
+    "judge": 110,
+    "judge in both roles": 110
+   },
+   "timers": {
+    "of": 2151,
+    "shipping": 1758,
+    "four-gram, same weights": 1754,
+    "judge": 1755,
+    "judge in both roles": 1777
+   }
+  },
+  "choice-n1": {
+   "spelling": {
+    "of": 138,
+    "shipping": 109,
+    "four-gram, same weights": 110,
+    "judge": 110,
+    "judge in both roles": 110
+   },
+   "timers": {
+    "of": 2151,
+    "shipping": 1758,
+    "four-gram, same weights": 1754,
+    "judge": 1755,
+    "judge in both roles": 1774
+   }
+  }
+ },
+ "writing_by_itself_word_errors_percent": {
+  "judge": {
+   "yodas-speech": 8.76,
+   "all": 7.45,
+   "radio-speech": 5.97,
+   "call-speech": 8.37
+  },
+  "primary": {
+   "yodas-speech": 4.64,
+   "all": 3.77,
+   "radio-speech": 2.71,
+   "call-speech": 4.53
+  },
+  "acoustic": {
+   "yodas-speech": 6.04,
+   "all": 4.42,
+   "radio-speech": 3.01,
+   "call-speech": 4.89
+  }
+ },
+ "seen_or_fresh_nats_per_token": {
+  "seen": 0.358,
+  "fresh": 0.371
+ },
+ "bytes": {
+  "8 bits": 148008256,
+  "4 bits": 78357312
+ },
+ "constant_per_word": {
+  "setting": "four-gram 0.2, prior 0.1, piece 0, word 0.9 in place of 0.3, 0.15, 0.5, 0",
+  "held_voices_edits": [
+   9268,
+   8247
+  ],
+  "difference": [
+   -1021,
+   -1346,
+   -729
+  ]
+ },
+ "limits": [
+  "The held clips are those on which the transducer and Granite disagree, and their labels are decided by recognizers, not listeners. So -19% against shipping holds for such clips, not for speech in general; and the judge was trained on labels of the same rule. December, with human references, shows no gain.",
+  "Without Cohere's votes the same list gave -244 for ears-a and -616 for choice-b3 against a control without the word constant. The numbers here replace them.",
+  "The evening's readings on the developer set chose no setting of the training, but three of the runs were compared on it."
+ ],
+ "report_sha256": "90801894b919f01292d15c477adbdc9fdf38210c49bb1ec82e93f737ffe32f1a"
+}
