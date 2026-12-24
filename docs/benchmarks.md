@@ -8911,3 +8911,39 @@ word already. The held labels are decisions of recognizers, not of listeners.
 One gain needs no network. A constant per word instead of one per piece, with a
 smaller four-gram weight, removes 1,021 of 9,268 edits on the held voices (729 to
 1,346). On the open sets the same setting costs nothing measurable.
+
+## AgentBench W11: one pass over real speech for the Granite specialist — 2026-12-24
+
+**Granite gained more from this speech than the transducer did, and it now passes
+the developer gate alone.** The frozen
+[study](../benchmarks/results/20261224-agentbench-w11-granite-union.json) gave
+the Granite specialist the clips of the transducer's second round, 117,027 clips
+or 441 hours, in one pass with three seeds. For real speech the target is
+Granite's own reading with the
+[teacher's](#agentbench-w11-a-joint-decision-of-three-recognizers-as-teacher--2026-12-23)
+words where the two really differ. All rows use the four-gram search.
+
+| Granite alone | Edits | Values of 440 | Complete | Cost | December general | Corrected (`full`) | Commands of 2,151 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Published weights | 1,097 | 304 | 19 | 1,505 | 5.49% | 5.18% | |
+| Earlier specialist, mean of three | 369 | 389 | 52 | 522 | 5.79% | 5.34% | 1,735 |
+| New specialist, mean of three | 336 | 398 | 56 | 462 | 5.82% | 5.25% | 1,755 |
+| New, 0.75 of the way | 329 | 399 | 58 | 452 | 5.65% | 5.13% | 1,758 |
+| The same with SmolLM2 as judge | 302 | 401 | 59 | 419 | 5.61% | 5.09% | 1,799 |
+
+The new mean costs 60 less than the earlier one (95% interval 34 to 87) and has 9
+more values (3 to 15). Web addresses rise from 9 to 14 of 21. General speech did
+not change measurably. The 0.75 point and the last row were chosen or built after
+the reading, so they need new recordings.
+
+As a [judge of the transducer's wordings](#agentbench-w11-granite-as-a-judge-of-the-transducers-wordings--2026-12-23)
+the new mean costs 10 less than the earlier one on the broad mean (−29 to +9) and
+17 less on the second round's run (−40 to +4). The frozen rule prefers it, but a
+better judge is not proven.
+
+If a file may hold only one recognizer, Granite is now an option. With SmolLM2 it
+is level with the transducer and SmolLM2 on developer requests (cost 419 against
+402, interval of the difference −35 to +68). It reads December better by 0.31
+points (0.08 to 0.57). Its weak side is technical names: it misses 67 of 96 exact
+terms, the transducer 40. The study does not separate real speech, new scripts
+and more steps.
