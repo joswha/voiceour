@@ -9251,3 +9251,115 @@ No system gets 44 of the 80 names right in any voice. Most pairs sound the same,
 so only the sentence can tell them apart, and a small language model rarely does.
 None wrong in 80 pairs still allows a true rate of up to about 4%. The speech is
 clean and synthetic, and the ordinary sentences hold no other listed word.
+
+## AgentBench W11: long dictations with two recognizers — 2026-12-24
+
+**The transducer cannot read a long dictation in one piece, because its memory
+grows with the square of the length. The engine now cuts recordings over 90
+seconds at sentence ends or pauses. In recordings of up to 32 minutes no cut lost
+a sentence or split a word.** All numbers are in the
+[evidence file](../benchmarks/results/20261224-agentbench-w11-long-dictations.json).
+
+| Length | Pair, whole | Pair, cut at 90 s | Shipping Granite |
+|---|---:|---:|---:|
+| 25 seconds | 0.53 GB | 0.53 GB | 0.29 GB |
+| 3 minutes | 2.01 GB | — | 0.49 GB |
+| 5.5 minutes | 3.83 GB | — | 0.67 GB |
+| 32 minutes | not possible | 1.54 GB | 2.70 GB |
+
+These are the largest memory footprints of the process, one run each.
+
+A recording of up to 90 seconds is read as before: 1,071 recordings gave the same
+result in every field. A longer one is read in pieces of 45 to 90 seconds, and the
+last piece has at least 22.5. The cut goes into the quietest 0.3 seconds at a
+place where the transducer hears a sentence end. If no sentence end has a real
+pause, the quietest 0.3 seconds of the range decides.
+
+### Joined recordings
+
+No open set has dictations this long. So 73 public dictations (62 minutes) and 160
+coding prompts (17 minutes) were joined, whole clip after whole clip, with 0.7
+seconds of their own background between them.
+
+| Length | Speech, word errors | The same clips one by one | Coding, word errors | One by one | Passages left out | One by one |
+|---|---:|---:|---:|---:|---:|---:|
+| Pair, 2 to 4 minutes | 4.17% | 4.22% | 3.76% | 4.28% | 2 | 2 |
+| Pair, 8 to 12 minutes | 4.13% | 4.22% | 3.89% | 4.28% | 2 | 2 |
+| Pair, 19 to 32 minutes | 4.04% | 4.22% | 3.93% | 4.28% | 2 | 2 |
+| Shipping Granite, 2 to 4 minutes | 5.63% | 5.54% | 5.31% | 5.18% | 13 | 14 |
+| Shipping Granite, 8 to 12 minutes | 5.46% | 5.54% | 5.66% | 5.18% | 11 | 14 |
+| Shipping Granite, 19 to 32 minutes | 5.59% | 5.54% | 5.57% | 5.18% | 10 | 14 |
+
+A passage is a run of three or more words that is missing. The pair's two are also
+missing when their clip is read alone.
+
+The three sets of lengths hold 189 cuts. In the four words on each side of them the
+pair makes 72 errors, against 68 in the same words read clip by clip. About half of
+these cuts fall between two joined clips, where a cut is easy.
+
+Made recordings of 200 seconds of silence or noise, and half a second of loud
+speech repeated for 120 seconds, gave no text. Two requests with 150 seconds of
+silence or noise between them were both read in full. The transducer without Granite
+behaves the same on the longest recordings: 4.21% against 4.31% for speech.
+
+### Cuts inside one dictation
+
+87 public dictations last 20 seconds to 3 minutes and have no joins. They were read
+whole and with several length limits.
+
+| Longest piece | Recordings cut | Cuts | Errors whole | Errors cut | Difference |
+|---|---:|---:|---:|---:|---:|
+| 20 s | 87 | 241 | 431 | 474 | +0.42 points |
+| 30 s | 62 | 129 | 367 | 380 | +0.15 points |
+| 60 s | 27 | 35 | 240 | 247 | +0.13 points |
+| **90 s** | 11 | 12 | 147 | 145 | −0.07 points |
+| 120 s | 3 | 3 | 60 | 64 | +0.42 points |
+
+At 60 seconds one amount got a wrong digit. The last two rows have too few cuts to
+rank them; 90 seconds needs less memory than 120.
+
+Two other rules were worse. Cutting at the quietest place without looking for a
+sentence end gave +0.20 points at 60 seconds and split one number in two. Letting a
+piece hear 10 seconds of its neighbours gave up to +1.78 points, because words at
+the cuts were lost.
+
+On the developer set the cut changes the seven requests over 90 seconds. The pair
+with the new networks goes from 262 to 257 edits and from 408 to 410 values, the
+earlier pair from 258 to 260 edits and from 403 to 405 values.
+
+### Limits
+
+- The recordings over 3 minutes are joined clips, and the coding material ends at
+  19 minutes. No real dictation of that length was read.
+- A cut inside a sentence leaves a full stop and a capital letter there. This was
+  so at 5 of the 12 cuts inside one dictation. In one developer request it also
+  joined a word to an address.
+- The cut costs time. The pair took 0.2 to 0.4 seconds for a minute of speech on a
+  shared GPU, shipping Granite about 0.1.
+
+## AgentBench W11: the two recognizers on Macs before M5 — 2026-12-24
+
+**The pair now also runs without the matrix unit that came with the M5's GPU, and
+reads almost the same texts. But it does 2.25 times the arithmetic of the shipping
+recognizer, so it cannot be as fast where the GPU sets the pace.**
+
+Eight kernels used the matrix unit through Metal's tensor operations. Each now has
+a second form with ordinary 8 by 8 matrices. The engine chooses once, by the name of
+the GPU. With the matrix unit nothing changes. Without it, 1,085 of 1,089 recordings
+give the same final text, and the developer set has the same 257 edits and 410
+values. This includes the search with the instructions of older processors.
+
+| Matrix products for one second of speech | Thousand million multiply-adds | Against shipping Granite |
+|---|---:|---:|
+| Transducer | 7.45 | 1.04 |
+| Granite | 7.16 | 1.00 |
+| Small language model, at most | 1.48 | 0.21 |
+| **Pair** | 16.09 | **2.25** |
+
+The count is for 202 short clips and leaves out norms, activations and the search.
+On an M5 Ultra the pair keeps up, because its kernels start faster than the shipping
+engine's and short clips do not fill the GPU. On a small GPU the arithmetic decides.
+The transducer alone already needs 1.04 times shipping Granite's, so only a very
+small language model would still fit under the gate of 1.1.
+
+No Mac before the M5 was measured.

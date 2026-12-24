@@ -1,0 +1,717 @@
+{
+ "method": "Long dictations with the pair and with shipping Granite, and the kernels for Macs without the GPU's matrix unit: aggregates and digests,\nno text of any recording. Usage: evidence_long.py OUTPUT\nThe long recordings are whole public dictations and coding prompts joined by 0.7 s of their own background (long_build.py); every clip is in one\nrecording of each length. The reference is what was said. `one by one`: the same clips read alone by the same system.",
+ "script": "ee2d57a9c6cfd967f5b71d24ba63d27739f95b9011f76d42bffeb78cb5eb3d2a",
+ "scorer": "df6deec3634df1dde7897e2e80dbf9423a3b6332eec50161fd8946c7db3a50f9",
+ "engine": {
+  "pinned-9": "f6d026c5b3ad72f7e6bf6195b54e044dfa30e340b5dd5700c523231f61cf39c0",
+  "shipping": "134712a2daa5d0903e7acea7439a3fb87d65c1529ab940bc41fb7cba0405673e"
+ },
+ "arm": "974038496320cc62582053b45c1c9f6be351718eb526d6fe56ccdecfbf0eb64b",
+ "rule": {
+  "longest piece, seconds": 90,
+  "range of a cut, seconds": [
+   45,
+   90
+  ],
+  "shortest last piece, seconds": 22.5,
+  "pause, seconds": 0.3
+ },
+ "recordings": {
+  "3": {
+   "recordings": 23,
+   "minutes in all": 81.4,
+   "sha256 of the sounds": "8912436b5ceb655d79ba3711e3bfc3d4512bfbea2844cd0fe2ba89d26834cbdc"
+  },
+  "10": {
+   "recordings": 8,
+   "minutes in all": 81.6,
+   "sha256 of the sounds": "00c8b3f7213fa45451b069c5f0855c949dc7a125391f2915436608199470e8c6"
+  },
+  "30": {
+   "recordings": 3,
+   "minutes in all": 81.7,
+   "sha256 of the sounds": "10eef6a11111cfb36f38c97b2b4a54f52b3162c602a72760467b3632ce651ea9"
+  }
+ },
+ "long recordings, cut at 90 s": {
+  "P-m3.jsonl": {
+   "stream": {
+    "recordings": 17,
+    "minutes": [
+     1.9,
+     4.4
+    ],
+    "words": 8594,
+    "errors": 358,
+    "errors of the same clips one by one": 363,
+    "word error rate": 4.17,
+    "one by one": 4.22,
+    "difference and 95% interval over recordings": [
+     -0.06,
+     -0.33,
+     0.21
+    ],
+    "passages of three words or more left out": 2,
+    "one by one, passages": 2,
+    "seconds for a minute of speech": 0.278,
+    "cuts": 40
+   },
+   "coding": {
+    "recordings": 6,
+    "minutes": [
+     3.0,
+     4.0
+    ],
+    "words": 2315,
+    "errors": 87,
+    "errors of the same clips one by one": 99,
+    "word error rate": 3.76,
+    "one by one": 4.28,
+    "difference and 95% interval over recordings": [
+     -0.52,
+     -0.77,
+     -0.32
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.242,
+    "cuts": 13
+   }
+  },
+  "P-m10.jsonl": {
+   "stream": {
+    "recordings": 6,
+    "minutes": [
+     7.9,
+     11.8
+    ],
+    "words": 8594,
+    "errors": 355,
+    "errors of the same clips one by one": 363,
+    "word error rate": 4.13,
+    "one by one": 4.22,
+    "difference and 95% interval over recordings": [
+     -0.09,
+     -0.19,
+     0.0
+    ],
+    "passages of three words or more left out": 2,
+    "one by one, passages": 2,
+    "seconds for a minute of speech": 0.359,
+    "cuts": 50
+   },
+   "coding": {
+    "recordings": 2,
+    "minutes": [
+     9.2,
+     10.0
+    ],
+    "words": 2315,
+    "errors": 90,
+    "errors of the same clips one by one": 99,
+    "word error rate": 3.89,
+    "one by one": 4.28,
+    "difference and 95% interval over recordings": [
+     -0.39,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.335,
+    "cuts": 16
+   }
+  },
+  "P-m30.jsonl": {
+   "coding": {
+    "recordings": 1,
+    "minutes": [
+     19.3,
+     19.3
+    ],
+    "words": 2315,
+    "errors": 91,
+    "errors of the same clips one by one": 99,
+    "word error rate": 3.93,
+    "one by one": 4.28,
+    "difference and 95% interval over recordings": [
+     -0.35,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.356,
+    "cuts": 17
+   },
+   "stream": {
+    "recordings": 2,
+    "minutes": [
+     30.2,
+     32.2
+    ],
+    "words": 8594,
+    "errors": 347,
+    "errors of the same clips one by one": 363,
+    "word error rate": 4.04,
+    "one by one": 4.22,
+    "difference and 95% interval over recordings": [
+     -0.19,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 2,
+    "one by one, passages": 2,
+    "seconds for a minute of speech": 0.413,
+    "cuts": 53
+   }
+  }
+ },
+ "long recordings, whole": {
+  "P-three.jsonl": {
+   "stream": {
+    "recordings": 13,
+    "minutes": [
+     1.9,
+     4.1
+    ],
+    "words": 6226,
+    "errors": 251,
+    "errors of the same clips one by one": 249,
+    "word error rate": 4.03,
+    "one by one": 4.0,
+    "difference and 95% interval over recordings": [
+     0.03,
+     -0.17,
+     0.25
+    ],
+    "passages of three words or more left out": 2,
+    "one by one, passages": 2,
+    "seconds for a minute of speech": 0.309,
+    "cuts": 0
+   },
+   "coding": {
+    "recordings": 6,
+    "minutes": [
+     3.0,
+     4.0
+    ],
+    "words": 2315,
+    "errors": 91,
+    "errors of the same clips one by one": 99,
+    "word error rate": 3.93,
+    "one by one": 4.28,
+    "difference and 95% interval over recordings": [
+     -0.35,
+     -0.75,
+     -0.09
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.252,
+    "cuts": 0
+   }
+  }
+ },
+ "long recordings, shipping Granite": {
+  "shipping-m3.jsonl": {
+   "stream": {
+    "recordings": 17,
+    "minutes": [
+     1.9,
+     4.4
+    ],
+    "words": 8594,
+    "errors": 484,
+    "errors of the same clips one by one": 476,
+    "word error rate": 5.63,
+    "one by one": 5.54,
+    "difference and 95% interval over recordings": [
+     0.09,
+     -0.22,
+     0.42
+    ],
+    "passages of three words or more left out": 13,
+    "one by one, passages": 14,
+    "seconds for a minute of speech": 0.093,
+    "cuts": 0
+   },
+   "coding": {
+    "recordings": 6,
+    "minutes": [
+     3.0,
+     4.0
+    ],
+    "words": 2315,
+    "errors": 123,
+    "errors of the same clips one by one": 120,
+    "word error rate": 5.31,
+    "one by one": 5.18,
+    "difference and 95% interval over recordings": [
+     0.13,
+     -0.21,
+     0.42
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.087,
+    "cuts": 0
+   }
+  },
+  "shipping-m10.jsonl": {
+   "stream": {
+    "recordings": 6,
+    "minutes": [
+     7.9,
+     11.8
+    ],
+    "words": 8594,
+    "errors": 469,
+    "errors of the same clips one by one": 476,
+    "word error rate": 5.46,
+    "one by one": 5.54,
+    "difference and 95% interval over recordings": [
+     -0.08,
+     -0.54,
+     0.32
+    ],
+    "passages of three words or more left out": 11,
+    "one by one, passages": 14,
+    "seconds for a minute of speech": 0.094,
+    "cuts": 0
+   },
+   "coding": {
+    "recordings": 2,
+    "minutes": [
+     9.2,
+     10.0
+    ],
+    "words": 2315,
+    "errors": 131,
+    "errors of the same clips one by one": 120,
+    "word error rate": 5.66,
+    "one by one": 5.18,
+    "difference and 95% interval over recordings": [
+     0.48,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.102,
+    "cuts": 0
+   }
+  },
+  "shipping-m30.jsonl": {
+   "coding": {
+    "recordings": 1,
+    "minutes": [
+     19.3,
+     19.3
+    ],
+    "words": 2315,
+    "errors": 129,
+    "errors of the same clips one by one": 120,
+    "word error rate": 5.57,
+    "one by one": 5.18,
+    "difference and 95% interval over recordings": [
+     0.39,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.122,
+    "cuts": 0
+   },
+   "stream": {
+    "recordings": 2,
+    "minutes": [
+     30.2,
+     32.2
+    ],
+    "words": 8594,
+    "errors": 480,
+    "errors of the same clips one by one": 476,
+    "word error rate": 5.59,
+    "one by one": 5.54,
+    "difference and 95% interval over recordings": [
+     0.05,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 10,
+    "one by one, passages": 14,
+    "seconds for a minute of speech": 0.107,
+    "cuts": 0
+   }
+  }
+ },
+ "beside the cuts": {
+  "P-m3.jsonl": {
+   "cuts": 53,
+   "between two clips": 26,
+   "words beside the cuts, four on each side": 424,
+   "errors": 22,
+   "errors one by one": 21,
+   "cuts with more errors": 2
+  },
+  "P-m10.jsonl": {
+   "cuts": 66,
+   "between two clips": 34,
+   "words beside the cuts, four on each side": 528,
+   "errors": 27,
+   "errors one by one": 25,
+   "cuts with more errors": 5
+  },
+  "P-m30.jsonl": {
+   "cuts": 70,
+   "between two clips": 38,
+   "words beside the cuts, four on each side": 560,
+   "errors": 23,
+   "errors one by one": 22,
+   "cuts with more errors": 4
+  }
+ },
+ "long recordings, transducer and language model without Granite (S-third-mean), cut at 90 s": {
+  "S-m30.jsonl": {
+   "coding": {
+    "recordings": 1,
+    "minutes": [
+     19.3,
+     19.3
+    ],
+    "words": 2315,
+    "errors": 97,
+    "errors of the same clips one by one": 113,
+    "word error rate": 4.19,
+    "one by one": 4.88,
+    "difference and 95% interval over recordings": [
+     -0.69,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 0,
+    "one by one, passages": 0,
+    "seconds for a minute of speech": 0.222,
+    "cuts": 17
+   },
+   "stream": {
+    "recordings": 2,
+    "minutes": [
+     30.2,
+     32.2
+    ],
+    "words": 8594,
+    "errors": 362,
+    "errors of the same clips one by one": 370,
+    "word error rate": 4.21,
+    "one by one": 4.31,
+    "difference and 95% interval over recordings": [
+     -0.09,
+     null,
+     null
+    ],
+    "passages of three words or more left out": 2,
+    "one by one, passages": 2,
+    "seconds for a minute of speech": 0.269,
+    "cuts": 53
+   }
+  }
+ },
+ "made recordings, characters in the final text": {
+  "zeros-200": 0,
+  "noise-200": 0,
+  "speech-pause-speech": 133,
+  "speech-zeros-speech": 134,
+  "loop-no-pause": 0
+ },
+ "dictations over 20 s, by length limit": {
+  "P-sentence-20.jsonl": {
+   "recordings cut": 87,
+   "cuts": 241,
+   "words": 10312,
+   "errors whole": 431,
+   "errors cut": 474,
+   "difference in points": 0.42,
+   "passages left out whole": 2,
+   "passages left out cut": 3,
+   "cuts at the end of a sentence": null,
+   "recordings without a cut that read otherwise": 0
+  },
+  "P-sentence-30.jsonl": {
+   "recordings cut": 62,
+   "cuts": 129,
+   "words": 8952,
+   "errors whole": 367,
+   "errors cut": 380,
+   "difference in points": 0.15,
+   "passages left out whole": 2,
+   "passages left out cut": 2,
+   "cuts at the end of a sentence": null,
+   "recordings without a cut that read otherwise": 0
+  },
+  "P-sentence-60.jsonl": {
+   "recordings cut": 27,
+   "cuts": 35,
+   "words": 5496,
+   "errors whole": 240,
+   "errors cut": 247,
+   "difference in points": 0.13,
+   "passages left out whole": 2,
+   "passages left out cut": 2,
+   "cuts at the end of a sentence": null,
+   "recordings without a cut that read otherwise": 0
+  },
+  "P-final-90.jsonl": {
+   "recordings cut": 11,
+   "cuts": 12,
+   "words": 2840,
+   "errors whole": 147,
+   "errors cut": 145,
+   "difference in points": -0.07,
+   "passages left out whole": 2,
+   "passages left out cut": 2,
+   "cuts at the end of a sentence": 7,
+   "recordings without a cut that read otherwise": 0
+  },
+  "P-final-120.jsonl": {
+   "recordings cut": 3,
+   "cuts": 3,
+   "words": 945,
+   "errors whole": 60,
+   "errors cut": 64,
+   "difference in points": 0.42,
+   "passages left out whole": 0,
+   "passages left out cut": 0,
+   "cuts at the end of a sentence": 1,
+   "recordings without a cut that read otherwise": 0
+  }
+ },
+ "rules that were not taken": {
+  "quietest 0.3 s without a look at the sentence": {
+   "P-inside-30-0.3.jsonl": {
+    "recordings cut": 62,
+    "cuts": 128,
+    "words": 8952,
+    "errors whole": 367,
+    "errors cut": 394,
+    "difference in points": 0.3,
+    "passages left out whole": 2,
+    "passages left out cut": 2,
+    "cuts at the end of a sentence": null,
+    "recordings without a cut that read otherwise": 0
+   },
+   "P-inside-60-0.3.jsonl": {
+    "recordings cut": 27,
+    "cuts": 35,
+    "words": 5496,
+    "errors whole": 240,
+    "errors cut": 251,
+    "difference in points": 0.2,
+    "passages left out whole": 2,
+    "passages left out cut": 2,
+    "cuts at the end of a sentence": null,
+    "recordings without a cut that read otherwise": 0
+   }
+  },
+  "pieces that hear 10 s of their neighbours": {
+   "P-around-20.jsonl": {
+    "recordings cut": 87,
+    "cuts": 240,
+    "words": 10312,
+    "errors whole": 431,
+    "errors cut": 615,
+    "difference in points": 1.78,
+    "passages left out whole": 2,
+    "passages left out cut": 18,
+    "cuts at the end of a sentence": null,
+    "recordings without a cut that read otherwise": 0
+   },
+   "P-around-30.jsonl": {
+    "recordings cut": 62,
+    "cuts": 128,
+    "words": 8952,
+    "errors whole": 367,
+    "errors cut": 431,
+    "difference in points": 0.71,
+    "passages left out whole": 2,
+    "passages left out cut": 10,
+    "cuts at the end of a sentence": null,
+    "recordings without a cut that read otherwise": 0
+   },
+   "P-around-60.jsonl": {
+    "recordings cut": 27,
+    "cuts": 35,
+    "words": 5496,
+    "errors whole": 240,
+    "errors cut": 243,
+    "difference in points": 0.05,
+    "passages left out whole": 2,
+    "passages left out cut": 2,
+    "cuts at the end of a sentence": null,
+    "recordings without a cut that read otherwise": 0
+   },
+   "P-around-90.jsonl": {
+    "recordings cut": 11,
+    "cuts": 12,
+    "words": 2840,
+    "errors whole": 147,
+    "errors cut": 157,
+    "difference in points": 0.35,
+    "passages left out whole": 2,
+    "passages left out cut": 3,
+    "cuts at the end of a sentence": null,
+    "recordings without a cut that read otherwise": 0
+   }
+  }
+ },
+ "memory": {
+  "what": "Largest memory footprint of a process that reads one recording, `peak memory footprint` of /usr/bin/time -l, one run each, GB",
+  "P without a cut, by minutes": {
+   "0.42": 0.53,
+   "3.03": 2.01,
+   "4.39": 3.17,
+   "5.46": 3.83
+  },
+  "shipping Granite, by minutes": {
+   "0.42": 0.29,
+   "3.03": 0.49,
+   "4.39": 0.59,
+   "5.46": 0.67,
+   "32.2": 2.7
+  },
+  "P on 32.2 minutes, by the length limit in seconds": {
+   "60": 1.2,
+   "90": 1.54,
+   "120": 2.13
+  }
+ },
+ "developer set": {
+  "P-third-mean, whole": {
+   "edits": 262,
+   "values": 408,
+   "complete": 62,
+   "recordings cut": 0
+  },
+  "P-third-mean, cut": {
+   "edits": 257,
+   "values": 410,
+   "complete": 63,
+   "recordings cut": 7
+  },
+  "P, whole": {
+   "edits": 258,
+   "values": 403,
+   "complete": 58,
+   "recordings cut": 0
+  },
+  "P, cut": {
+   "edits": 260,
+   "values": 405,
+   "complete": 59,
+   "recordings cut": 7
+  }
+ },
+ "pinned-9 against pinned-8": {
+  "dev": {
+   "recordings": 91,
+   "up to 90 s": 84,
+   "up to 90 s and equal in every field but the time": 84,
+   "all lengths, equal final text": 84
+  },
+  "tech": {
+   "recordings": 96,
+   "up to 90 s": 96,
+   "up to 90 s and equal in every field but the time": 96,
+   "all lengths, equal final text": 96
+  },
+  "public": {
+   "recordings": 276,
+   "up to 90 s": 265,
+   "up to 90 s and equal in every field but the time": 265,
+   "all lengths, equal final text": 265
+  },
+  "general": {
+   "recordings": 626,
+   "up to 90 s": 626,
+   "up to 90 s and equal in every field but the time": 626,
+   "all lengths, equal final text": 626
+  }
+ },
+ "without the matrix units against with them": {
+  "dev": {
+   "recordings": 91,
+   "up to 90 s": 84,
+   "up to 90 s and equal in every field but the time": 83,
+   "all lengths, equal final text": 90
+  },
+  "tech": {
+   "recordings": 96,
+   "up to 90 s": 96,
+   "up to 90 s and equal in every field but the time": 96,
+   "all lengths, equal final text": 96
+  },
+  "public": {
+   "recordings": 276,
+   "up to 90 s": 265,
+   "up to 90 s and equal in every field but the time": 264,
+   "all lengths, equal final text": 274
+  },
+  "general": {
+   "recordings": 626,
+   "up to 90 s": 626,
+   "up to 90 s and equal in every field but the time": 624,
+   "all lengths, equal final text": 625
+  },
+  "developer set": {
+   "edits": 257,
+   "values": 410,
+   "complete": 63,
+   "recordings cut": 7
+  }
+ },
+ "multiply-adds of the matrix products for a second of speech, thousand millions": {
+  "clips": 606,
+  "median seconds": 4.7,
+  "rows of the language model for a second of speech": 11.0,
+  "transducer": 7.45,
+  "Granite": 7.16,
+  "language model at most": 1.48,
+  "pair": 16.09,
+  "pair against Granite": 2.25,
+  "transducer and language model against Granite": 1.25,
+  "transducer against Granite": 1.04,
+  "script": "b8c9e5ed39e3987d60dd64524251e9af15cac3dd820d5ea01791a4f938fb5897"
+ },
+ "readings": {
+  "P-around-20.jsonl": "d0e1546e991df1c2ef5d5e88d7b0ebb844a9060a87de8ec3e6417b979504f279",
+  "P-around-30.jsonl": "cdf6886625750ec46ed37d76ed84aff160bdbb35d2c1cf9960e8eadc21b69f2c",
+  "P-around-60.jsonl": "b418caa93f738f64c8dc294fda7266251935df1e083aec6845564a510abd9ff4",
+  "P-around-90.jsonl": "df5f433aa8e005a00b71e2115ee49a0c98b5ad0aaa05744bd255cce5f07c5039",
+  "P-edge-parts.jsonl": "59b3a0732b0c397d2b3e5bf0e7b13aaffca9a9e22b7d7646cefb4c358fd6ff43",
+  "P-edge.jsonl": "8399f34e121c1a41536f5fbe21c8b1976e189a658da91437010490f6cacaa8ef",
+  "P-final-120.jsonl": "eef9974bcaf1786fcf1b2e5e908349db7a61f13b9e2e3371de49881b5c1b11d9",
+  "P-final-90.jsonl": "11a8bc95012420d50b05fface47da7a12bfab5ef4d60ce9c2feb267001c65006",
+  "P-inside-30-0.3.jsonl": "468abbe28273607f7645c055e186ce710b4b696369be75ac444aeb59dc5062f1",
+  "P-inside-30-0.6.jsonl": "a532aed3dc5a16395a502eae262ae6000660aad2d7f6da6ce70caf326bd642e2",
+  "P-inside-60-0.3.jsonl": "65980b10b9f8e7c8aab6af5db698ffe1cf6204f26297645564a199a0acb1c8c8",
+  "P-inside-60-0.6.jsonl": "e8517addb8b060109a2e5a1e569d94ff83d08e2382df89edf2c0931a98176d65",
+  "P-inside-whole.jsonl": "14fb96c511acb9144c78d932ca33f43eea7af9d7ab90f0f1dc03d685672fe216",
+  "P-m10.jsonl": "858a9ef39e7cf2cd263e3b43610f2c49ea0f8c2479f1c80e3391eae0c3203ceb",
+  "P-m3.jsonl": "28aee2e8e301a6e8b02d437407857d86dfaf7a5778f0ba51e4b9a03ee235a6c5",
+  "P-m30.jsonl": "4b4a9bce5e6a856e92d8c0b819a6e0582f0452b62fba9c2ceab9b0a107dd69b0",
+  "P-sentence-20.jsonl": "0c30e04ff0eaf18cdb69a1e741fadab1181a1b154fc8c7f50ddb522940b14076",
+  "P-sentence-30.jsonl": "9a266de644802658774c3f6433871b13c5d968e3d1827c719c962c2924b0f6f8",
+  "P-sentence-60.jsonl": "16032c2b73cf10708a57ea2c1a3143ca1e4e2aab834bd26d0ece73a3cc86fde1",
+  "P-sentence-90.jsonl": "07bc6b7c99bb5189d1f2e9cfc0b01e91679ad4b6db571c8c5691c22d7f7f1d52",
+  "P-single.jsonl": "5817c22ffe93b04d0285f109981e64c816ef74b6507507bad8db45d93d9df78b",
+  "P-three.jsonl": "29ada8c2c92416176d4d3b25649ee987ac4b3ac11ecb1693a04b5296cf991fdc",
+  "S-m30.jsonl": "caa27f99d0a6a68adec25c5b779fdc44981a0a761e99b66d81fdd487bc466778",
+  "S-single.jsonl": "789ca432853441064ff9f6ff42f70e87fafde21c22dcc0520feb00f66ae5c460",
+  "shipping-m10.jsonl": "bbee85e1292a36868a8aee69e548b89e143f1365b8c1079414f6992d29315339",
+  "shipping-m3.jsonl": "2c3f11b205b6f561f0ca636cc02a95789afeb5575949d365aaa78fddcab8a698",
+  "shipping-m30.jsonl": "5298a48faca40b861d325f37c1e785f14d5909bb35947dff894edccc3c6653c0",
+  "shipping-single.jsonl": "c743f1b688e2255802dc122ff4ecda8bfd73e2fd5758effb57223015aa7f11a8"
+ }
+}
