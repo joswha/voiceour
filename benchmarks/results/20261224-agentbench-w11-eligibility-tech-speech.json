@@ -1,0 +1,704 @@
+{
+  "approvals_sha256": {},
+  "builder_sha256": "1ccdcd0e6f1e0132cbaf0cab1480eed543c6bc021f2ce0b210687d015ae31bdc",
+  "canonical_audio_checked": false,
+  "corpora": {
+    "ami": {
+      "capacity_upper_bound": 7637,
+      "distinct_sources": 7887,
+      "duration_groups": 105,
+      "duration_rows": 9873,
+      "eligibility_sha256": "685c817fc29c910e9ba83f9cbdcb1c5b6518c3ae3b2bd567aea879ae5628ac5f",
+      "eligible_before_pcm": 7887,
+      "prior_recordings": 16,
+      "prior_speakers": 16,
+      "recordings": 16,
+      "rejected_by_reason": {
+        "check_prompt": 520,
+        "duration": 2770,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 3527,
+        "screen_source": 200,
+        "training_prompt": 4150,
+        "w11_prompt": 2468
+      },
+      "rows": 12643,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": 0,
+      "speakers": 16,
+      "unique_encoded_audio": 7887,
+      "unique_primary_prompts": 7637
+    },
+    "earnings22": {
+      "capacity_upper_bound": 2177,
+      "distinct_sources": 2218,
+      "duration_groups": 27,
+      "duration_rows": 2493,
+      "eligibility_sha256": "7d9d8e9cdeaf16abb980568ef46d3cac0295187ae0e3b12e6fceaa302722b5a3",
+      "eligible_before_pcm": 2218,
+      "prior_recordings": 6,
+      "prior_speakers": null,
+      "recordings": 6,
+      "rejected_by_reason": {
+        "check_prompt": 1,
+        "duration": 248,
+        "empty_fold": 1,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 261,
+        "screen_source": 200,
+        "training_prompt": 146,
+        "w11_prompt": 50
+      },
+      "rows": 2741,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 2218,
+      "unique_primary_prompts": 2177
+    },
+    "fleurs": {
+      "capacity_upper_bound": 307,
+      "distinct_sources": 173,
+      "duration_groups": null,
+      "duration_rows": 647,
+      "eligibility_sha256": "c801e6564b3d7a8dac2e2f5041638f68c8557bff58672f78194c2aa543775d3d",
+      "eligible_before_pcm": 307,
+      "eligible_sentences_by_take_count": {
+        "1": 39,
+        "2": 134
+      },
+      "prior_recordings": null,
+      "prior_sentences_by_take_count": {
+        "1": 154,
+        "2": 23
+      },
+      "prior_speakers": null,
+      "recordings": null,
+      "rejected_by_reason": {
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 340,
+        "screen_source": 340
+      },
+      "rows": 647,
+      "rows_outside_prior_recordings": null,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 307,
+      "unique_primary_prompts": 173
+    },
+    "ls-clean": {
+      "capacity_upper_bound": 2319,
+      "distinct_sources": 2320,
+      "duration_groups": 26,
+      "duration_rows": 2520,
+      "eligibility_sha256": "7f0eaacd10cc5912020cf34f001c538a029591728465b224c2b2c9d430ea0907",
+      "eligible_before_pcm": 2320,
+      "prior_recordings": 70,
+      "prior_speakers": 39,
+      "recordings": 87,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200
+      },
+      "rows": 2620,
+      "rows_outside_prior_recordings": 278,
+      "rows_outside_prior_speakers": 41,
+      "speakers": 40,
+      "unique_encoded_audio": 2320,
+      "unique_primary_prompts": 2319
+    },
+    "ls-other": {
+      "capacity_upper_bound": 2636,
+      "distinct_sources": 2637,
+      "duration_groups": 29,
+      "duration_rows": 2839,
+      "eligibility_sha256": "659e47fece3cb33f33d556881a284ed149bfc94a13344030f98b48e79f836c30",
+      "eligible_before_pcm": 2637,
+      "prior_recordings": 75,
+      "prior_speakers": 32,
+      "recordings": 90,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "training_prompt": 2,
+        "w11_prompt": 1
+      },
+      "rows": 2939,
+      "rows_outside_prior_recordings": 221,
+      "rows_outside_prior_speakers": 42,
+      "speakers": 33,
+      "unique_encoded_audio": 2637,
+      "unique_primary_prompts": 2636
+    },
+    "voxpopuli": {
+      "capacity_upper_bound": 975,
+      "distinct_sources": 992,
+      "duration_groups": 19,
+      "duration_rows": 1742,
+      "eligibility_sha256": "7c5c3dd733c0164315d40ebeb63370a4c4cd7efbf791b542b11cd5ac1f6932f4",
+      "eligible_before_pcm": 992,
+      "prior_recordings": 164,
+      "prior_speakers": null,
+      "recordings": 619,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 207,
+        "screen_source": 200,
+        "w11_prompt": 168,
+        "w11_source": 626
+      },
+      "rows": 1842,
+      "rows_outside_prior_recordings": 640,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 992,
+      "unique_primary_prompts": 975
+    }
+  },
+  "drawn": 0,
+  "excluded_manifest_rows": {
+    "check": 544,
+    "screen": 1800,
+    "training": 227494,
+    "w11": 293472
+  },
+  "exclusions_sha256": "4c8f7231ea712403d475f0dd2c869acbde7424f2738c8f627754992ca2971c1b",
+  "inventory_sha256": "2e00164d4b40ff52b2a53e15e3e636f6891f91d5ac4d09efc8223c779a955cdc",
+  "screen_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+  "stage": "unseeded eligibility only",
+  "technical_speech": {
+    "chosen": {
+      "device": {
+        "OnePlus Nord 3 5G": 589,
+        "ThinkPad E15 Gen 3": 188
+      },
+      "environment": {
+        "outdoor": 123,
+        "quiet-indoor": 654
+      },
+      "hours": 1.05,
+      "microphone": {
+        "ATH-M20xSTS": 2,
+        "EKSA H27": 7,
+        "Jabra EVOLVE 30 II": 13,
+        "Monster Sleep Ear100": 2,
+        "OHW325": 39,
+        "Q2U handheld mic with XLR": 54,
+        "SC230": 32,
+        "Samson Q2U Microphone": 26,
+        "Yealink BH70 Headset": 32,
+        "Yealink BH71": 123,
+        "internal": 447
+      },
+      "sentences": 777,
+      "sessions": 132,
+      "sources": {
+        "generated": 111,
+        "handwritten": 135,
+        "on-demand": 531
+      },
+      "takes": 777,
+      "terms": 642
+    },
+    "inventory": {
+      "each_reason": {
+        "evaluation sentence": 387,
+        "evaluation session": 11182,
+        "in training": 1272,
+        "shared words": 401,
+        "term rule": 7731,
+        "the other way": 3139
+      },
+      "eligible": {
+        "hours": 16.0,
+        "sentences": 11395,
+        "sessions": 343,
+        "takes": 11448,
+        "terms": 4626
+      },
+      "first_reason": {
+        "evaluation sentence": 1,
+        "evaluation session": 9964,
+        "in training": 1272,
+        "shared words": 1,
+        "term rule": 167,
+        "the other way": 0
+      },
+      "held": {
+        "common": 192,
+        "dev": 96,
+        "fresh": 128,
+        "requests": 52,
+        "rescore": 69,
+        "reserve": 15,
+        "search": 128,
+        "transfer": 38
+      },
+      "held_sessions": 303,
+      "not_eligible": {
+        "capture protocol": 522,
+        "category": 182,
+        "clipped or unmeasured": 179,
+        "duration": 2,
+        "invalid provider term": 31,
+        "no recording session": 82,
+        "no usable term": 1642,
+        "text licence": 763,
+        "transcript flags": 168
+      },
+      "provider": {
+        "test": 3230,
+        "train": 15019
+      },
+      "rows_in_training_today": {
+        "reasons": {
+          "evaluation session": 1218,
+          "shared words": 2,
+          "term rule": 675,
+          "the other way": 191
+        },
+        "rows": 1280,
+        "would_pass_these_rules": 22
+      }
+    },
+    "left_out_by_the_limits": {},
+    "most": {
+      "takes of a sentence": 2,
+      "takes of a term": 8
+    },
+    "options": {
+      "all but dev": {
+        "any key, all cohorts": [
+          1990,
+          2.7,
+          1568,
+          62
+        ],
+        "any key, the five": [
+          3970,
+          5.6,
+          2768,
+          75
+        ],
+        "any key, this data set": [
+          2441,
+          3.34,
+          1861,
+          64
+        ],
+        "none": [
+          5426,
+          7.72,
+          3551,
+          87
+        ],
+        "whole term or rare key, all": [
+          3127,
+          4.38,
+          2262,
+          69
+        ],
+        "whole term or rare key, the five": [
+          4620,
+          6.57,
+          3112,
+          78
+        ],
+        "whole term or rare key, this data set": [
+          3554,
+          5.02,
+          2492,
+          72
+        ],
+        "whole term, all": [
+          3886,
+          5.48,
+          2696,
+          72
+        ],
+        "whole term, not common and transfer": [
+          4413,
+          6.24,
+          2965,
+          78
+        ],
+        "whole term, this data set": [
+          4208,
+          5.98,
+          2862,
+          74
+        ]
+      },
+      "all cohorts": {
+        "any key, all cohorts": [
+          43,
+          0.06,
+          25,
+          15
+        ],
+        "any key, the five": [
+          97,
+          0.14,
+          61,
+          26
+        ],
+        "any key, this data set": [
+          54,
+          0.07,
+          31,
+          17
+        ],
+        "none": [
+          210,
+          0.29,
+          115,
+          38
+        ],
+        "whole term or rare key, all": [
+          85,
+          0.12,
+          42,
+          21
+        ],
+        "whole term or rare key, the five": [
+          130,
+          0.19,
+          81,
+          29
+        ],
+        "whole term or rare key, this data set": [
+          98,
+          0.14,
+          52,
+          24
+        ],
+        "whole term, all": [
+          109,
+          0.15,
+          55,
+          24
+        ],
+        "whole term, not common and transfer": [
+          132,
+          0.18,
+          75,
+          29
+        ],
+        "whole term, this data set": [
+          116,
+          0.16,
+          60,
+          26
+        ]
+      },
+      "dev and requests only": {
+        "any key, all cohorts": [
+          1028,
+          1.37,
+          814,
+          181
+        ],
+        "any key, the five": [
+          2451,
+          3.35,
+          1583,
+          221
+        ],
+        "any key, this data set": [
+          1232,
+          1.65,
+          954,
+          188
+        ],
+        "none": [
+          4107,
+          5.64,
+          2247,
+          246
+        ],
+        "whole term or rare key, all": [
+          1763,
+          2.42,
+          1269,
+          202
+        ],
+        "whole term or rare key, the five": [
+          3037,
+          4.19,
+          1880,
+          230
+        ],
+        "whole term or rare key, this data set": [
+          1988,
+          2.74,
+          1408,
+          209
+        ],
+        "whole term, all": [
+          2172,
+          3.01,
+          1510,
+          208
+        ],
+        "whole term, not common and transfer": [
+          2957,
+          4.06,
+          1789,
+          232
+        ],
+        "whole term, this data set": [
+          2368,
+          3.3,
+          1613,
+          211
+        ]
+      },
+      "none": {
+        "any key, all cohorts": [
+          3049,
+          4.1,
+          2082,
+          243
+        ],
+        "any key, the five": [
+          6603,
+          9.16,
+          3514,
+          291
+        ],
+        "any key, this data set": [
+          3710,
+          5.02,
+          2432,
+          250
+        ],
+        "none": [
+          9777,
+          13.63,
+          4458,
+          316
+        ],
+        "whole term or rare key, all": [
+          4905,
+          6.81,
+          2904,
+          265
+        ],
+        "whole term or rare key, the five": [
+          7830,
+          10.95,
+          3925,
+          300
+        ],
+        "whole term or rare key, this data set": [
+          5563,
+          7.77,
+          3171,
+          272
+        ],
+        "whole term, all": [
+          6084,
+          8.51,
+          3370,
+          271
+        ],
+        "whole term, not common and transfer": [
+          7546,
+          10.49,
+          3724,
+          302
+        ],
+        "whole term, this data set": [
+          6614,
+          9.31,
+          3552,
+          276
+        ]
+      },
+      "the five that the 1,280 rows also keep": {
+        "any key, all cohorts": [
+          777,
+          1.05,
+          642,
+          132
+        ],
+        "any key, the five": [
+          1925,
+          2.67,
+          1308,
+          152
+        ],
+        "any key, this data set": [
+          942,
+          1.29,
+          754,
+          137
+        ],
+        "none": [
+          3277,
+          4.56,
+          1923,
+          166
+        ],
+        "whole term or rare key, all": [
+          1390,
+          1.94,
+          1048,
+          143
+        ],
+        "whole term or rare key, the five": [
+          2436,
+          3.42,
+          1592,
+          157
+        ],
+        "whole term or rare key, this data set": [
+          1575,
+          2.21,
+          1165,
+          148
+        ],
+        "whole term, all": [
+          1722,
+          2.43,
+          1256,
+          148
+        ],
+        "whole term, not common and transfer": [
+          2361,
+          3.3,
+          1514,
+          156
+        ],
+        "whole term, this data set": [
+          1890,
+          2.69,
+          1349,
+          150
+        ]
+      }
+    },
+    "read_before_registration": "Nothing. No recognizer read a take.",
+    "registration": {
+      "hours": 1.054,
+      "identities_held_already": {
+        "recording": 0,
+        "speaker": 0
+      },
+      "index": [
+        "real-speech-5.json",
+        "26f86a2e49b803a16fa79322bee740deb8d078650a912942b78fff4fb39e88f6"
+      ],
+      "list": "27deafba47fab1ec626348428e4993b420abaf1e9ac03a9df3ed00db3c3379a5",
+      "manifest": "5a99610abbe4b60aebf257684e0c2d7410d07d1ad47a5de25e096c89acd21e6c",
+      "overlap": {
+        "check": 0,
+        "open accents": 0,
+        "open common": 0,
+        "open controls": 0,
+        "open dev": 0,
+        "open fresh": 0,
+        "open general": 0,
+        "open manifest common": 0,
+        "open manifest controls": 0,
+        "open manifest dev": 0,
+        "open manifest fresh": 0,
+        "open manifest news": 0,
+        "open manifest requests": 0,
+        "open manifest rescore": 0,
+        "open manifest reserve": 0,
+        "open manifest search": 0,
+        "open manifest speakers": 0,
+        "open manifest syntax": 0,
+        "open manifest transfer": 0,
+        "open news": 0,
+        "open noise": 0,
+        "open rescore": 0,
+        "open reserve": 0,
+        "open search": 0,
+        "open speakers": 0,
+        "open syntax": 0,
+        "open transfer": 0,
+        "screen": 0,
+        "training": 0,
+        "w11": 0
+      },
+      "prompts": 777,
+      "prompts_held_already": {
+        "check": 0,
+        "screen": 0,
+        "training": 3,
+        "w11": 0
+      },
+      "rows": 777,
+      "sessions": 132
+    },
+    "rules": "Eligible by tech.py with a known recording session; no row in training; no sentence id, sentence, run of eight words or whole short text of an evaluation take; no usable term or family key of any cohort in the text or labels, and no usable label in an evaluation reference (fresh.py); no recording session of dev, requests, fresh, transfer, reserve. The sessions of common, search and rescore are allowed: those cohorts were drawn after the first training rows, from sessions that training held.",
+    "sessions_shared_with": {
+      "common": 60,
+      "dev": 0,
+      "fresh": 0,
+      "requests": 0,
+      "rescore": 16,
+      "reserve": 0,
+      "search": 41,
+      "transfer": 0
+    },
+    "source": {
+      "attribution": "Tech Sentences (https://huggingface.co/datasets/danielrosehill/Tech-Sentences, DOI 10.57967/hf/11380) by Daniel Rosehill, CC BY 4.0, a split-out of danielrosehill/Read-Aloud-Voice-Sentences. Every take is Daniel Rosehill's voice; the sentence text was written for the dataset (prompt sources on-demand, generated:, handwritten:). Changes: selected takes decoded, low-passed and decimated to 16 kHz mono PCM16; target terms filtered.",
+      "converter": "1ad326fa2d87e6ac57a8c337e3109dce8be68fcf645762fc8f2258bca56b644e",
+      "dataset": "danielrosehill/Tech-Sentences",
+      "doi": "10.57967/hf/11380",
+      "licence": "CC-BY-4.0",
+      "revision": "b18245e5b815294c168264a52b89f430fdc38e4c",
+      "source_sha256": {
+        "README.md": "3ea57325b8b633cb886c52339fcf9d6afcf75eba65626945bebd80f0415e7a11",
+        "meta/test.jsonl": "d2128205f33d1777367bac1bafd6ed4a24f2fd2a329fcc19e5963fbf8e9c29da",
+        "meta/train.jsonl": "fcfa217349af6046df5e4793a70abf99dfda59061cfcaa0d6c5d797cb7ad8c5a"
+      },
+      "speaker": "Daniel Rosehill, the dataset author: one Irish-accented male speaker, read speech",
+      "text_sources": [
+        "on-demand",
+        "generated:",
+        "handwritten:"
+      ]
+    },
+    "takes_in_sessions_of_training": 775,
+    "training_rows_that_share_a_session": {
+      "any": 1218,
+      "common": 612,
+      "dev": 0,
+      "fresh": 0,
+      "requests": 0,
+      "rescore": 123,
+      "reserve": 0,
+      "rows": 1280,
+      "search": 483,
+      "transfer": 0
+    },
+    "under_every_rule": {
+      "hours": 0.06,
+      "sessions": 15,
+      "takes": 43,
+      "terms": 25
+    }
+  },
+  "verified_bytes": 4433227474,
+  "verified_shards": 27,
+  "withheld_for_terms": {
+    "common-voice": "https://huggingface.co/datasets/mozilla-foundation/common_voice_9_0",
+    "gigaspeech": "https://huggingface.co/datasets/speechcolab/gigaspeech",
+    "spgispeech": "https://huggingface.co/datasets/kensho/spgispeech"
+  }
+}

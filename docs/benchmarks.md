@@ -1393,6 +1393,36 @@ The verifier checks every child range, suffix and probability
 against the original. File size does not measure process memory
 or recognition latency.
 
+### W11: more takes of Tech Sentences
+
+The W1 inputs hold 1,280 real technical sentences for training. The same [data
+set](https://huggingface.co/datasets/danielrosehill/Tech-Sentences) (Daniel
+Rosehill, CC BY 4.0) has 11,448 eligible takes with a known recording session
+in the provider's train split. Only 43 of them pass every separation from the
+evaluation sets: 1,272 are in training already and 9,964 more come from a
+session that also holds an evaluation take.
+
+777 further takes (1.05 hours, 642 terms, 132 sessions) are registered for
+later training. The full term rule of `fresh.py` holds against every cohort:
+no term or family key of an evaluation row occurs in a text or label, and no
+label in an evaluation reference. No sentence is shared, nor any run of eight
+words. The takes come from no session of the developer set, the requests,
+`fresh`, `transfer` or `reserve`. They do share 60 sessions with `common`, 41
+with `search` and 16 with `rescore`. Those three were drawn later, from
+sessions that training already held. No recognizer had read a take before its
+registration.
+
+**How to read a gain from these takes.** Neither the old nor the new technical
+rows are independent of the cohorts.
+
+- **Sessions.** 1,218 of the 1,280 earlier rows share a recording session with
+  an evaluation set that was drawn later: 612 with `common`, 483 with `search`
+  and 123 with `rescore`.
+- **Speaker.** One man reads all takes, and he is also the voice of every
+  technical cohort but `speakers` and `news`. A gain on the other six can be a
+  gain on his voice and microphones. Only other speakers can show that it
+  carries over.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -1412,7 +1442,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 292,695 original or synthesized recordings from the
+The W11 index now excludes 293,472 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1434,6 +1464,7 @@ the 7,200 synthesized clips of the
 (12,535 telephone turns of EVI, 27,058 clips of People's Speech, 38,841 clips
 of Hacker Public Radio and 71,250 clips of YODAS tutorial videos, 240.3 hours
 in 17,822 voice groups),
+777 more [technical takes](#w11-more-takes-of-tech-sentences),
 and four sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), 24,914 of 12,457 scripts
@@ -1453,12 +1484,13 @@ second part continues 584 recordings and 881 groups (a host, a set of videos
 or an archive item) of the first, the third 2,555 recordings and 2,708 groups
 of the first two, the fourth 568 groups of the first three and the fifth 1,668
 groups of the first four, always in the same split.
-The [current audit](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-5.json)
+The [current audit](../benchmarks/results/20261224-agentbench-w11-eligibility-tech-speech.json)
 leaves 16,361 possible takes before canonical PCM checks, as many as the
 audits of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json),
 [second](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-2.json),
-[third](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json)
-and [fourth part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-4.json) of the real speech
+[third](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-3.json),
+[fourth](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-4.json)
+and [fifth part](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech-5.json) of the real speech
 and of the [letter-word scripts](../benchmarks/results/20261223-agentbench-w11-eligibility-letter-words.json).
 Before that speech there were 16,383, in the
 [corrected-set audit](../benchmarks/results/20261222-agentbench-w11-eligibility-corrected.json).
