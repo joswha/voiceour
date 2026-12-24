@@ -1,0 +1,553 @@
+{
+  "approvals_sha256": {},
+  "builder_sha256": "c4b34530dfde26a8dce2c67e8c7bf066cf977f4a89563a794c15cef38a8e9a89",
+  "canonical_audio_checked": false,
+  "corpora": {
+    "ami": {
+      "capacity_upper_bound": 7620,
+      "distinct_sources": 7844,
+      "duration_groups": 105,
+      "duration_rows": 9873,
+      "eligibility_sha256": "68c09e2dc073774a4dc077db23b7f7e0752280782a1680f64de2139bbfbc7538",
+      "eligible_before_pcm": 7844,
+      "prior_recordings": 16,
+      "prior_speakers": 16,
+      "recordings": 16,
+      "rejected_by_reason": {
+        "check_prompt": 520,
+        "duration": 2770,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 3527,
+        "screen_source": 200,
+        "training_prompt": 4150,
+        "w11_prompt": 2527
+      },
+      "rows": 12643,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": 0,
+      "speakers": 16,
+      "unique_encoded_audio": 7844,
+      "unique_primary_prompts": 7620
+    },
+    "earnings22": {
+      "capacity_upper_bound": 2176,
+      "distinct_sources": 2217,
+      "duration_groups": 27,
+      "duration_rows": 2493,
+      "eligibility_sha256": "750ff7cfae942644bbc52809f842e11eaae046982abea1d61839761d6a90b8a3",
+      "eligible_before_pcm": 2217,
+      "prior_recordings": 6,
+      "prior_speakers": null,
+      "recordings": 6,
+      "rejected_by_reason": {
+        "check_prompt": 1,
+        "duration": 248,
+        "empty_fold": 1,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 261,
+        "screen_source": 200,
+        "training_prompt": 146,
+        "w11_prompt": 53
+      },
+      "rows": 2741,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 2217,
+      "unique_primary_prompts": 2176
+    },
+    "fleurs": {
+      "capacity_upper_bound": 307,
+      "distinct_sources": 173,
+      "duration_groups": null,
+      "duration_rows": 647,
+      "eligibility_sha256": "c801e6564b3d7a8dac2e2f5041638f68c8557bff58672f78194c2aa543775d3d",
+      "eligible_before_pcm": 307,
+      "eligible_sentences_by_take_count": {
+        "1": 39,
+        "2": 134
+      },
+      "prior_recordings": null,
+      "prior_sentences_by_take_count": {
+        "1": 154,
+        "2": 23
+      },
+      "prior_speakers": null,
+      "recordings": null,
+      "rejected_by_reason": {
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 340,
+        "screen_source": 340
+      },
+      "rows": 647,
+      "rows_outside_prior_recordings": null,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 307,
+      "unique_primary_prompts": 173
+    },
+    "ls-clean": {
+      "capacity_upper_bound": 2314,
+      "distinct_sources": 2315,
+      "duration_groups": 26,
+      "duration_rows": 2520,
+      "eligibility_sha256": "30a80b878f03a882b4b11cbeaeaea3ed08294dfd08c9ae426f549fafd9ee2e67",
+      "eligible_before_pcm": 2315,
+      "prior_recordings": 70,
+      "prior_speakers": 39,
+      "recordings": 87,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "w11_prompt": 5
+      },
+      "rows": 2620,
+      "rows_outside_prior_recordings": 278,
+      "rows_outside_prior_speakers": 41,
+      "speakers": 40,
+      "unique_encoded_audio": 2315,
+      "unique_primary_prompts": 2314
+    },
+    "ls-other": {
+      "capacity_upper_bound": 2636,
+      "distinct_sources": 2637,
+      "duration_groups": 29,
+      "duration_rows": 2839,
+      "eligibility_sha256": "659e47fece3cb33f33d556881a284ed149bfc94a13344030f98b48e79f836c30",
+      "eligible_before_pcm": 2637,
+      "prior_recordings": 75,
+      "prior_speakers": 32,
+      "recordings": 90,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "training_prompt": 2,
+        "w11_prompt": 1
+      },
+      "rows": 2939,
+      "rows_outside_prior_recordings": 221,
+      "rows_outside_prior_speakers": 42,
+      "speakers": 33,
+      "unique_encoded_audio": 2637,
+      "unique_primary_prompts": 2636
+    },
+    "voxpopuli": {
+      "capacity_upper_bound": 975,
+      "distinct_sources": 992,
+      "duration_groups": 19,
+      "duration_rows": 1742,
+      "eligibility_sha256": "7c5c3dd733c0164315d40ebeb63370a4c4cd7efbf791b542b11cd5ac1f6932f4",
+      "eligible_before_pcm": 992,
+      "prior_recordings": 164,
+      "prior_speakers": null,
+      "recordings": 619,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 207,
+        "screen_source": 200,
+        "w11_prompt": 168,
+        "w11_source": 626
+      },
+      "rows": 1842,
+      "rows_outside_prior_recordings": 640,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 992,
+      "unique_primary_prompts": 975
+    }
+  },
+  "drawn": 0,
+  "excluded_manifest_rows": {
+    "check": 544,
+    "screen": 1800,
+    "training": 227494,
+    "w11": 325925
+  },
+  "exclusions_sha256": "fdb992bb4df5b9412423d965f86d10efcc27166bce75d949e6507d410d053059",
+  "inventory_sha256": "9f79c9f769e5b5615465ab686702500eabaf8896a5152937111ab2a5faf49657",
+  "screen_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+  "speech": {
+    "yodas": {
+      "addition_to": "20261223-agentbench-w11-real-speech-sources.json",
+      "dataset": "YODAS 3.1, espnet/yodas3.1 at 0f84863482334602de47c4bfe2ff8f0b1dd25a46",
+      "facts": {
+        "captions": "Uploaded captions written as sentences. They have no word times, so a clip is cut only at pauses on the edge of a caption segment, and the caption is the whole text of the clip. Their accuracy was not measured.",
+        "purpose": "Clips whose uploaded caption holds an initialism (15,539), an exact name of public software catalogues (4,034) or only another rare name (9,787), from videos that the earlier parts did not use.",
+        "read_before_registration": "Nothing by a speech recognizer. A language classifier (VoxLingua107, Apache 2.0), which writes no words, decided whether a video is in English.",
+        "voice_groups": "The rule of the fourth and fifth part. Groups of the earlier parts keep their name and split; voices of their check groups were left out. 2% of the new groups carry the split check."
+      },
+      "list": "clips-f.jsonl",
+      "over_all_parts": {
+        "clips": 100610,
+        "groups": 22588,
+        "hours": 340.386,
+        "recordings": 34468,
+        "splits": {
+          "check": 7430,
+          "train": 93180
+        }
+      },
+      "part": 6,
+      "registration": {
+        "clips": 29360,
+        "clips_with_a_prompt_held_already": {},
+        "drop": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "drop_reasons": {},
+        "dropped": 0,
+        "groups": 5536,
+        "hours": 100.087,
+        "index": [
+          "independent.json",
+          "c6786563cb5f91070063fe90ec9cd362d86f97506aa5451bbefbd57dd5264ae4"
+        ],
+        "list": "03ca53479115cb2a41e8f1c9023410cb425ee93244aaa7d9f336159bc17af0ad",
+        "manifest": "ec25d9d45d8afefbaade5cc6462ad8f38fb007451bd50db4e3829bd60c59b863",
+        "recordings": 6463,
+        "registered": 29360,
+        "registered_hours": 100.087,
+        "splits": {
+          "check": 460,
+          "train": 28900
+        },
+        "texts_compared": 29360,
+        "with_the_first_part": {
+          "clips_in_them": 6860,
+          "clips_of_them": 0,
+          "clips_that_overlap_in_time": 0,
+          "groups": 770,
+          "longest_overlap_s": 0,
+          "recordings": 0,
+          "recordings_with_another_group": 0
+        },
+        "without_text": 0
+      },
+      "source_report": {
+        "caption_kind": {
+          "human": 29360
+        },
+        "choice": {
+          "pick": {
+            "hours_of_video": 4279,
+            "places": {
+              "catalogue": 12816,
+              "initialism": 48618,
+              "name": 47557
+            },
+            "terms": 52625,
+            "videos": 13877,
+            "videos_with_a_first_target": 10308
+          },
+          "survey": {
+            "all_capitals": 357,
+            "no_sentences": 9766,
+            "other_script": 310,
+            "seconds": 17749900,
+            "short": 87788,
+            "usable": 20022,
+            "used_before": 608
+          }
+        },
+        "clips": 29360,
+        "clips_per_group": {
+          "1": 1759,
+          "10": 80,
+          "11": 142,
+          "12": 76,
+          "13": 57,
+          "14": 61,
+          "15": 43,
+          "16": 49,
+          "17": 35,
+          "18": 28,
+          "19": 24,
+          "2": 884,
+          "20": 23,
+          "21": 22,
+          "22": 19,
+          "23": 26,
+          "24": 11,
+          "25": 16,
+          "26": 13,
+          "27": 10,
+          "28": 8,
+          "29": 10,
+          "3": 606,
+          "30": 5,
+          "31": 10,
+          "32": 4,
+          "33": 9,
+          "34": 7,
+          "35": 7,
+          "36": 2,
+          "37": 2,
+          "38": 4,
+          "39": 2,
+          "4": 411,
+          "40": 3,
+          "41": 3,
+          "42": 1,
+          "44": 3,
+          "45": 4,
+          "46": 2,
+          "47": 1,
+          "48": 4,
+          "5": 315,
+          "51": 1,
+          "55": 2,
+          "56": 2,
+          "59": 1,
+          "6": 245,
+          "60": 18,
+          "7": 196,
+          "8": 137,
+          "9": 133
+        },
+        "clips_per_video": {
+          "1": 2020,
+          "10": 113,
+          "11": 101,
+          "12": 86,
+          "13": 77,
+          "14": 42,
+          "15": 43,
+          "16": 48,
+          "17": 41,
+          "18": 29,
+          "19": 22,
+          "2": 1137,
+          "20": 19,
+          "21": 24,
+          "22": 18,
+          "23": 17,
+          "24": 12,
+          "25": 10,
+          "26": 8,
+          "27": 18,
+          "28": 6,
+          "29": 8,
+          "3": 744,
+          "30": 6,
+          "31": 5,
+          "32": 12,
+          "33": 6,
+          "34": 1,
+          "35": 3,
+          "36": 1,
+          "37": 1,
+          "38": 4,
+          "4": 549,
+          "42": 1,
+          "5": 339,
+          "6": 319,
+          "7": 235,
+          "8": 196,
+          "9": 142
+        },
+        "clips_with_pattern": {
+          "catalogue": 4034,
+          "initialism": 15539,
+          "name": 9787
+        },
+        "cut": {
+          "clip_hours": 215.9,
+          "clips": 63689,
+          "left_out": {
+            "length": 185,
+            "little_speech": 8197,
+            "loud_edge": 10351,
+            "noisy": 12753,
+            "pace": 3442,
+            "too_quiet": 3
+          },
+          "places": 107880,
+          "speech_read_hours": 830.27,
+          "videos": 13765
+        },
+        "digests": {
+          "NOTICE-f.jsonl": "5f6acf9f42ad1ebb0c59f3f54c91834e63cd39fba1dc66722cce4bc178b8c6d3",
+          "clip-notes-f.jsonl": "1acd79197ae0b74505c4fee8e3c78b270f7dcff7e62126ee7056d3ac98f203e3",
+          "clips-f.jsonl": "03ca53479115cb2a41e8f1c9023410cb425ee93244aaa7d9f336159bc17af0ad",
+          "listed-names.txt": "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887",
+          "ordinary-words.txt": "77d73723bd06ae5b848d8c7fc66347fb4347719a74fa35e531a0ff1c8e3e7ea9",
+          "part-f.json": "7b2a36b3e859175d89392359d0b33622d3aef60d1040d9caa151b35e39dd9827",
+          "pool.jsonl": "eced3d8502d906b7f4843203eefc618443513937d8d4ba202b3efbddfa7ee209",
+          "usage.json": "cf3e7424c07a1b6693205a2e62f7e40ab7275ab4454ca31ed8a89c52162de2bc",
+          "words-seen.json": "6afddc8db0c3ef944854802d38ec98bc00c67e92624ed311683f352c60d762c9"
+        },
+        "fetch": {
+          "bytes": 73972178731,
+          "failed": {
+            "RuntimeError: member not found": 112,
+            "RuntimeError: no valid address": 1
+          },
+          "requests": 51043,
+          "shards": 2008,
+          "videos": 13765
+        },
+        "groups": 5536,
+        "groups_step": {
+          "clips": 29360,
+          "clips_per_group": [
+            [
+              1,
+              1759
+            ],
+            [
+              2,
+              884
+            ],
+            [
+              3,
+              606
+            ],
+            [
+              4,
+              411
+            ],
+            [
+              5,
+              315
+            ],
+            [
+              6,
+              245
+            ],
+            [
+              7,
+              196
+            ],
+            [
+              11,
+              142
+            ]
+          ],
+          "clips_ready": 38073,
+          "clips_with_a_name_only": 9787,
+          "clips_with_an_initialism_or_catalogue_name": 19573,
+          "clips_with_class": {
+            "catalogue": 5479,
+            "initialism": 15539,
+            "name": 11775
+          },
+          "groups": 5536,
+          "groups_of_earlier_parts": 770,
+          "hours": 100.087,
+          "left_out": {
+            "clips_above_15_minutes": 2011,
+            "clips_above_60_per_group": 759,
+            "clips_evaluation_text": 51,
+            "clips_markup_in_the_caption": 146,
+            "clips_music": 3520,
+            "clips_names_above_a_third": 3550,
+            "clips_no_running_sentence": 16,
+            "clips_no_target_in_the_text": 313,
+            "clips_not_speech": 41,
+            "clips_other_voice": 3154,
+            "clips_same_digest": 8,
+            "clips_synthesizer": 1,
+            "clips_term_full": 2393,
+            "videos_captions_out_of_step": 525,
+            "videos_not_heard_as_english": 1884,
+            "videos_synthetic_voice": 662,
+            "videos_voice_of_a_check_group": 239
+          },
+          "splits": {
+            "check": {
+              "clips": 460,
+              "groups": 94,
+              "hours": 1.573
+            },
+            "train": {
+              "clips": 28900,
+              "groups": 5442,
+              "hours": 98.514
+            }
+          },
+          "terms": {
+            "catalogue": 1360,
+            "initialism": 5289,
+            "name": 13301
+          },
+          "terms_by_number_of_voices_5_is_5_or_more": {
+            "catalogue": {
+              "1": 726,
+              "2": 223,
+              "3": 107,
+              "4": 76,
+              "5": 228
+            },
+            "initialism": {
+              "1": 3383,
+              "2": 769,
+              "3": 356,
+              "4": 171,
+              "5": 610
+            },
+            "name": {
+              "1": 12580,
+              "2": 675,
+              "3": 38,
+              "4": 5,
+              "5": 3
+            }
+          },
+          "videos": 6463,
+          "videos_read": 10753
+        },
+        "hours": 100.087,
+        "recognizers": "none; the language of the sound comes from a classifier of languages (VoxLingua107 ECAPA), which writes no words",
+        "splits": {
+          "check": {
+            "clips": 460,
+            "groups": 94,
+            "hours": 1.573
+          },
+          "train": {
+            "clips": 28900,
+            "groups": 5442,
+            "hours": 98.514
+          }
+        },
+        "verify": {
+          "clips_or_videos_of_earlier_parts": 0,
+          "digests_unique": true,
+          "empty_captions": 0,
+          "ends": 58720,
+          "ends_within_10_db_of_speech": 0,
+          "failed": 0,
+          "groups_above_limits": 0,
+          "groups_in_both_splits": 0,
+          "groups_of_an_earlier_check": 0,
+          "groups_of_earlier_parts": 770,
+          "ids_unique": true,
+          "names_only_share": 0.3333,
+          "notice_covers_all": true,
+          "overlaps": 0,
+          "videos_in_both_splits": 0,
+          "watched_groups_by_hash": true
+        },
+        "videos": 6463,
+        "voices": "both ends of a clip are like one voice; further voices of a video are groups of their own"
+      }
+    }
+  },
+  "stage": "unseeded eligibility only",
+  "verified_bytes": 4433227474,
+  "verified_shards": 27,
+  "withheld_for_terms": {
+    "common-voice": "https://huggingface.co/datasets/mozilla-foundation/common_voice_9_0",
+    "gigaspeech": "https://huggingface.co/datasets/speechcolab/gigaspeech",
+    "spgispeech": "https://huggingface.co/datasets/kensho/spgispeech"
+  }
+}

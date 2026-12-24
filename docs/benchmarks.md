@@ -1505,7 +1505,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 296,565 original or synthesized recordings from the
+The W11 index now excludes 325,925 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1523,10 +1523,10 @@ the 7,200 synthesized clips of the
 [matched voice study](#agentbench-w11-cloned-and-accented-voices-for-the-transducer-specialist--2026-12-22),
 967 VoxPopuli and Earnings22 recordings with
 [corrected references](#agentbench-w11-corrected-references-for-general-speech--2026-12-22),
-149,684 recordings of real speech for later training, registered in five parts
+179,044 recordings of real speech for later training, registered in six parts
 (12,535 telephone turns of EVI, 27,058 clips of People's Speech, 38,841 clips
-of Hacker Public Radio and 71,250 clips of YODAS tutorial videos, 240.3 hours
-in 17,822 voice groups),
+of Hacker Public Radio and 100,610 clips of YODAS videos, 340.4 hours in
+22,588 voice groups),
 777 more [technical takes](#w11-more-takes-of-tech-sentences),
 the 3,093 recordings of the [independent general
 test](#w11-recordings-for-an-independent-general-test),
@@ -1548,10 +1548,14 @@ a row with an open evaluation text. 38 clips that did were left out. The
 second part continues 584 recordings and 881 groups (a host, a set of videos
 or an archive item) of the first, the third 2,555 recordings and 2,708 groups
 of the first two, the fourth 568 groups of the first three and the fifth 1,668
-groups of the first four, always in the same split.
-The [current audit](../benchmarks/results/20261224-agentbench-w11-eligibility-independent.json)
-leaves 16,312 possible takes before canonical PCM checks. The texts of the
-independent test exclude 43 AMI, 1 Earnings22 and 5 LibriSpeech clean.
+groups of the first four, always in the same split. The sixth part holds 29,360
+clips (100.1 hours) whose uploaded caption has an initialism, a name of public
+software catalogues or another rare name. It continues 770 groups and no
+recording of the others.
+The [current audit](../benchmarks/results/20261224-agentbench-w11-eligibility-real-speech-6.json)
+leaves 16,312 possible takes before canonical PCM checks, as many as the
+[audit of the independent test](../benchmarks/results/20261224-agentbench-w11-eligibility-independent.json),
+whose texts exclude 43 AMI, 1 Earnings22 and 5 LibriSpeech clean.
 There were 16,361 in the
 audits of the [technical takes](../benchmarks/results/20261224-agentbench-w11-eligibility-tech-speech.json),
 of the [first](../benchmarks/results/20261223-agentbench-w11-eligibility-real-speech.json),
