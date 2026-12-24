@@ -9133,3 +9133,43 @@ matters as little.
 The upper half of the encoder seems to have taken what this speech can teach it.
 Whether the frozen lower half is the limit is the question of the study in
 training.
+
+## AgentBench W11: training Granite on the pair's own choices — 2026-12-24
+
+**Granite learned to choose among the transducer's wordings on unseen voices, but
+the pair reads developer requests and December no better.** In the pair,
+[Granite judges the wordings](#agentbench-w11-granite-as-a-judge-of-the-transducers-wordings--2026-12-23)
+that the transducer's search leaves open, yet both networks were trained on whole
+texts. This frozen
+[study](../benchmarks/results/20261224-agentbench-w11-pair-choice.json) trained
+Granite on the choice itself, on 30,055 fresh clips of real speech with 48,496
+open places. The control sees the same clips with the likelihood of the text
+alone. Three arms had two seeds each and started from the
+[mean of three Granite runs](#agentbench-w11-one-pass-over-real-speech-for-the-granite-specialist--2026-12-24).
+`learned` also fits the weights of the decision. `choice` keeps the weights of the
+native pair.
+
+| Against the control, mean of two seeds | `learned` | `choice` |
+|---|---|---|
+| Developer cost, first round's transducer | 359.0 → 358.5 (−11.5 to 10) | 359.0 → 360.5 (−4 to 6.5) |
+| December general, the same | 5.489% → 5.496% | 5.489% → 5.496% |
+| Developer cost, second round's transducer | 365.0 → 366.0 | 365.0 → 363.5 |
+| Held voices, word edits | 8,792 → 8,625 (−243 to −98) | 8,792 → 8,520 (−376 to −179) |
+
+By the frozen rule neither arm passes, and the start stays the judge. On the held
+voices both arms make 1.4% to 3.1% fewer edits against the labels. When the
+weights of the decision are chosen on those voices too, most of the gain of
+`choice` disappears (−16, −79 to 51) and part of the gain of `learned` stays (−71,
+−123 to −19). The labels lean on an earlier transducer and an earlier Granite, so
+even this part is not proven.
+
+400 made clips without speech had an empty target. With them all three arms write
+words on 4 or 5 of the 567 made sounds, the start on 13. The pair needs no such
+training, because its silence rule already leaves 3.
+
+A first form of the plan computed the speech batches in half precision. Its first
+run stopped before any step, because one gradient missed the check against the
+CPU (cosine 0.992). The plan was frozen again in single precision, with nothing
+else changed. The developer set can hardly tell the arms apart: 8 to 13 of the 91
+recordings read differently. A next attempt needs labels from other recognizers
+or people, so the same step for the transducer is not taken.
