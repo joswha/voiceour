@@ -1,0 +1,240 @@
+{
+  "approvals_sha256": {},
+  "builder_sha256": "e9d622beabb27c882c2fd31903694cc5ca06f8ff538b5ab53146820aebf5830f",
+  "canonical_audio_checked": false,
+  "corpora": {
+    "ami": {
+      "capacity_upper_bound": 7620,
+      "distinct_sources": 7844,
+      "duration_groups": 105,
+      "duration_rows": 9873,
+      "eligibility_sha256": "68c09e2dc073774a4dc077db23b7f7e0752280782a1680f64de2139bbfbc7538",
+      "eligible_before_pcm": 7844,
+      "prior_recordings": 16,
+      "prior_speakers": 16,
+      "recordings": 16,
+      "rejected_by_reason": {
+        "check_prompt": 520,
+        "duration": 2770,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 3527,
+        "screen_source": 200,
+        "training_prompt": 4150,
+        "w11_prompt": 2527
+      },
+      "rows": 12643,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": 0,
+      "speakers": 16,
+      "unique_encoded_audio": 7844,
+      "unique_primary_prompts": 7620
+    },
+    "earnings22": {
+      "capacity_upper_bound": 2176,
+      "distinct_sources": 2217,
+      "duration_groups": 27,
+      "duration_rows": 2493,
+      "eligibility_sha256": "750ff7cfae942644bbc52809f842e11eaae046982abea1d61839761d6a90b8a3",
+      "eligible_before_pcm": 2217,
+      "prior_recordings": 6,
+      "prior_speakers": null,
+      "recordings": 6,
+      "rejected_by_reason": {
+        "check_prompt": 1,
+        "duration": 248,
+        "empty_fold": 1,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 261,
+        "screen_source": 200,
+        "training_prompt": 146,
+        "w11_prompt": 53
+      },
+      "rows": 2741,
+      "rows_outside_prior_recordings": 0,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 2217,
+      "unique_primary_prompts": 2176
+    },
+    "fleurs": {
+      "capacity_upper_bound": 307,
+      "distinct_sources": 173,
+      "duration_groups": null,
+      "duration_rows": 647,
+      "eligibility_sha256": "c801e6564b3d7a8dac2e2f5041638f68c8557bff58672f78194c2aa543775d3d",
+      "eligible_before_pcm": 307,
+      "eligible_sentences_by_take_count": {
+        "1": 39,
+        "2": 134
+      },
+      "prior_recordings": null,
+      "prior_sentences_by_take_count": {
+        "1": 154,
+        "2": 23
+      },
+      "prior_speakers": null,
+      "recordings": null,
+      "rejected_by_reason": {
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 340,
+        "screen_source": 340
+      },
+      "rows": 647,
+      "rows_outside_prior_recordings": null,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 307,
+      "unique_primary_prompts": 173
+    },
+    "ls-clean": {
+      "capacity_upper_bound": 2314,
+      "distinct_sources": 2315,
+      "duration_groups": 26,
+      "duration_rows": 2520,
+      "eligibility_sha256": "30a80b878f03a882b4b11cbeaeaea3ed08294dfd08c9ae426f549fafd9ee2e67",
+      "eligible_before_pcm": 2315,
+      "prior_recordings": 70,
+      "prior_speakers": 39,
+      "recordings": 87,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "w11_prompt": 5
+      },
+      "rows": 2620,
+      "rows_outside_prior_recordings": 278,
+      "rows_outside_prior_speakers": 41,
+      "speakers": 40,
+      "unique_encoded_audio": 2315,
+      "unique_primary_prompts": 2314
+    },
+    "ls-other": {
+      "capacity_upper_bound": 2636,
+      "distinct_sources": 2637,
+      "duration_groups": 29,
+      "duration_rows": 2839,
+      "eligibility_sha256": "659e47fece3cb33f33d556881a284ed149bfc94a13344030f98b48e79f836c30",
+      "eligible_before_pcm": 2637,
+      "prior_recordings": 75,
+      "prior_speakers": 32,
+      "recordings": 90,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 200,
+        "screen_source": 200,
+        "training_prompt": 2,
+        "w11_prompt": 1
+      },
+      "rows": 2939,
+      "rows_outside_prior_recordings": 221,
+      "rows_outside_prior_speakers": 42,
+      "speakers": 33,
+      "unique_encoded_audio": 2637,
+      "unique_primary_prompts": 2636
+    },
+    "voxpopuli": {
+      "capacity_upper_bound": 975,
+      "distinct_sources": 992,
+      "duration_groups": 19,
+      "duration_rows": 1742,
+      "eligibility_sha256": "7c5c3dd733c0164315d40ebeb63370a4c4cd7efbf791b542b11cd5ac1f6932f4",
+      "eligible_before_pcm": 992,
+      "prior_recordings": 164,
+      "prior_speakers": null,
+      "recordings": 619,
+      "rejected_by_reason": {
+        "duration": 100,
+        "prior_encoded_audio": 200,
+        "screen_position": 200,
+        "screen_prompt": 207,
+        "screen_source": 200,
+        "w11_prompt": 168,
+        "w11_source": 626
+      },
+      "rows": 1842,
+      "rows_outside_prior_recordings": 640,
+      "rows_outside_prior_speakers": null,
+      "speakers": null,
+      "unique_encoded_audio": 992,
+      "unique_primary_prompts": 975
+    }
+  },
+  "drawn": 0,
+  "excluded_manifest_rows": {
+    "check": 544,
+    "screen": 1800,
+    "training": 227494,
+    "w11": 327173
+  },
+  "exclusions_sha256": "9f60f152a2bfec6c183f8af75ade79cfa71a6962e5ef59a64ccceefa0c0e4425",
+  "inventory_sha256": "8474739d5b7f088bda41d36978f1d47f1c64e89f5625a5c577f45462eb7b6d02",
+  "jargon_test": {
+    "licences": {
+      "acl6060": "CC BY 4.0",
+      "mcif": "CC BY 4.0",
+      "spoken-tutorial": "CC BY-SA 4.0 (work up to 31 January 2025)"
+    },
+    "registration": {
+      "amendment_sha256": "bea48b4ac8760c117a71f32aedfc07ed2e3c49dd00643a1fccfc497ae9ff495d",
+      "chosen_sha256": "4bde6ce6f506ce59f4083df8db495d8c37f464f941e0104307a2d8c371388f32",
+      "clips": 881,
+      "cohorts": {
+        "talks": {
+          "clips": 255,
+          "minutes": 62.5,
+          "spares": 188,
+          "voices": 29
+        },
+        "tutorials": {
+          "clips": 330,
+          "minutes": 76.0,
+          "spares": 108,
+          "voices": 36
+        }
+      },
+      "identities_held_already": {
+        "prompt": 0,
+        "recording": 0,
+        "speaker": 0
+      },
+      "index": [
+        "real-speech-6.json",
+        "fdb992bb4df5b9412423d965f86d10efcc27166bce75d949e6507d410d053059"
+      ],
+      "overlap": {
+        "check": 0,
+        "screen": 0,
+        "training": 0,
+        "w11": 0
+      },
+      "plan_sha256": "cc267727c05e44f350313f983c2fdb8d008d84d3020356f6bde1c1b41f829246",
+      "recordings": 367,
+      "sources": {
+        "acl6060": 10,
+        "mcif": 21,
+        "spoken-tutorial": 336
+      },
+      "voices_sha256": "f5f404c49deac9b7e0571da6ee5a353d0be578bc2fb49b67c525e5c19eeb5219",
+      "widening_sha256": "707892418280e808cab834380bfc224cf94d3d63d142a67881ec4ea01c8d6a5b"
+    },
+    "rules": "Frozen before any sound was fetched: plan_sha256. After the first fetch gave too few voices, amendment_sha256 changed how a voice is defined, widened the pool of tutorials and lowered the smallest number of tutorial voices from 35 to 25, before any list was locked. Clips are chosen by program from published captions.",
+    "what": "Clips of a new jargon test, spares included, and every recording fetched for it. No recognizer has read any of them. The audit above is about the general test partitions and is not a draw."
+  },
+  "screen_sha256": "2cb3f48a0440ac73f7f76dc5f487d0034e9e11a9fcf843c804a26ca6990c7cfd",
+  "stage": "unseeded eligibility only",
+  "verified_bytes": 4433227474,
+  "verified_shards": 27,
+  "withheld_for_terms": {
+    "common-voice": "https://huggingface.co/datasets/mozilla-foundation/common_voice_9_0",
+    "gigaspeech": "https://huggingface.co/datasets/speechcolab/gigaspeech",
+    "spgispeech": "https://huggingface.co/datasets/kensho/spgispeech"
+  }
+}

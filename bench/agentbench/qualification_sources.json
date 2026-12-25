@@ -269,6 +269,8 @@
       "agentbench/w11/tech-speech/recordings.jsonl": "5a99610abbe4b60aebf257684e0c2d7410d07d1ad47a5de25e096c89acd21e6c",
       "agentbench/w11/independent/recordings.jsonl": "a5ba0486e5140627b1415e023ae8ff97135529185b6d085d108fc7c39d48abd5",
       "agentbench/w11/real-speech-6/yodas.jsonl": "ec25d9d45d8afefbaade5cc6462ad8f38fb007451bd50db4e3829bd60c59b863",
+      "agentbench/w11/jargon-2/clips.jsonl": "1d412b4dd57b936e3ac1d3a0e4607cb55b2724bbd10ce6c179b8829db5b66384",
+      "agentbench/w11/jargon-2/recordings.jsonl": "bb1fcc31a6b599725995b7e530209339b10a35b23d462650305f79462c19d576",
       "agentbench/w11/conference/synthetic.jsonl": "97afa1e0fa98bd793f74585f7bb4474201064334d7fec8fd64fd3e21ed111d95"
     }
   }

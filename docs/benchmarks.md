@@ -1486,6 +1486,36 @@ their training, so these recordings may not be new to the makers of either
 recognizer. Their difficulty can differ from the test partitions; shipping
 Granite will be read on the same rows to show that. Do not train on them.
 
+### W11: recordings for a new jargon test
+
+65 voices who do not occur in the registered training speech, as far as a
+comparison by machine can tell, are set aside for one reading by a frozen
+candidate. `tutorials` has 330 clips (76.0 minutes) of 36 narrators of [Spoken
+Tutorial](https://spoken-tutorial.org/) software courses (IIT Bombay, CC BY-SA
+4.0). `talks` has 255 clips (62.5 minutes) of 29 speakers of ACL conference
+talks, from [ACL 60/60](https://aclanthology.org/2023.iwslt-1.2/) and
+[MCIF](https://huggingface.co/datasets/FBK-MT/MCIF) (both CC BY 4.0). 296
+spare clips replace those that a listener drops.
+
+**Why.** The eight technical cohorts are spent, and one man reads six of them.
+The goal for jargon stays below 5.00%, now as the mean of these two cohorts,
+beside the 300 VoiceCodeBench recordings.
+
+**The choice.** The plan was frozen before any sound was fetched. The first
+pool gave 25 tutorial voices instead of 35, so an amendment widened the pool,
+let a comparison of voices define a speaker instead of the name, and accepted
+25 as the minimum. No list was locked and no recognizer had read a clip by
+then. A program chose three of four clips for documented software terms in the
+published captions and every fourth by digest alone; an MCIF talk gives one
+stretch of two minutes. No recognizer has read a clip. No clip shares eight
+words in a row with a training text or an open evaluation text.
+
+**Limits.** The references are published captions until a person has checked
+them by ear. The speech explains; it gives no orders to an agent. Both base
+recognizers trained on YODAS and may have heard some tutorials. Five tutorial
+voices resemble narrators of YODAS videos that we looked at but never
+registered or trained on. Do not train on any recording of these sources.
+
 ### W11: general confirmation inventory
 
 [W7](../research/prereg/agentbench-w7.md) allows a fresh draw only after raw macro U-WER
@@ -1505,7 +1535,7 @@ counts, complete coverage and no failures. It derives the sampling phase from th
 aggregate. Verify the exclusions cover the candidate's actual training sources before use.
 A reduced draw cannot qualify.
 
-The W11 index now excludes 325,925 original or synthesized recordings from the
+The W11 index now excludes 327,173 original or synthesized recordings from the
 [training expansion](#w11-additional-conversational-training-speech), both eligible
 [FOSDEM](#w11-fosdem-developer-speech) partitions, the corresponding synthetic
 pilot, the [public checks](#w11-two-public-dictation-checks), the 5,000 additional
@@ -1530,6 +1560,8 @@ of Hacker Public Radio and 100,610 clips of YODAS videos, 340.4 hours in
 777 more [technical takes](#w11-more-takes-of-tech-sentences),
 the 3,093 recordings of the [independent general
 test](#w11-recordings-for-an-independent-general-test),
+the 881 clips and 367 source recordings of the [new jargon
+test](#w11-recordings-for-a-new-jargon-test),
 and four sets of fresh scripts, each synthesized clean and with one noisy
 copy: 4,974 readings of 2,487 generated scripts (`entities.py`, seeds 8101 and
 8201), 9,960 of 4,980 more (seeds 8102 and 8202), 24,914 of 12,457 scripts
@@ -1552,8 +1584,9 @@ groups of the first four, always in the same split. The sixth part holds 29,360
 clips (100.1 hours) whose uploaded caption has an initialism, a name of public
 software catalogues or another rare name. It continues 770 groups and no
 recording of the others.
-The [current audit](../benchmarks/results/20261224-agentbench-w11-eligibility-real-speech-6.json)
+The [current audit](../benchmarks/results/20261225-agentbench-w11-eligibility-jargon-2.json)
 leaves 16,312 possible takes before canonical PCM checks, as many as the
+[audit of the sixth part](../benchmarks/results/20261224-agentbench-w11-eligibility-real-speech-6.json) and the
 [audit of the independent test](../benchmarks/results/20261224-agentbench-w11-eligibility-independent.json),
 whose texts exclude 43 AMI, 1 Earnings22 and 5 LibriSpeech clean.
 There were 16,361 in the
