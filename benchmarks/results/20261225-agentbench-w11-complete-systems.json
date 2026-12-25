@@ -1,0 +1,1815 @@
+{
+ "method": "Complete systems on new voices, on recorded requests, on public dictations by length, and after the app's own text stages.\nAggregates for docs/benchmarks.md: no caption, task, dictation or recording text enters the file. Usage: OUT\n\n  captions      caption-test/plan.md: 9,229 clips whose uploaded captions no network of ours has learned from; native readings before\n                and after the app's text stages (tools/cap_score.py, caption-test/delivered)\n  requests      1,365 recorded computer tasks after the research renderer (native-pair/desktop.sh)\n  dictations    the two public voices by length of the recording, without the whispered takes, against what was really said\n  app stages    the developer recordings: values and edits of the raw text, after the app's stages, after the renderer and the stages,\n                and after stages that never collapse equal spoken digits or single letters, that leave command words such as \"dash\" and \"dot\"\n                as words, or both (emulated: every such word gets its own private mark before the stages, which is removed afterwards;\n                the app is not changed)",
+ "script": "664b053a69e16e87a5c0881523c6cde43965c726de6cfebc5476e4000fb866cd",
+ "systems": {
+  "shipping": "the app's pinned Granite",
+  "P": "standing native pair, native-pair/arms/P.txt",
+  "P-third-mean": "pair with the third round's transducer",
+  "P-names2": "pair with the second arm of the names stage",
+  "S-third-mean": "the third round's transducer with SmolLM2, without Granite"
+ },
+ "captions": {
+  "plan": "c32488b49ac22fd23c0c17786c4a2f2e3b2600c6863157ffd16dfe27b640bb41",
+  "list": "6686072f32f3360db24f6735d4ff27ef1549790296e0eb77a1c24ec7f7e7a5fe",
+  "clips": 9229,
+  "groups": 3502,
+  "words": 305652,
+  "systems": {
+   "P": {
+    "delivered": {
+     "ci95": [
+      11.695,
+      12.928
+     ],
+     "edits": 37571,
+     "file": "533503b1ac5ae700d98a85b4a660dc527446868134916a91775f6f6f4532f189",
+     "replaced, left out, added": [
+      18530,
+      8187,
+      10854
+     ],
+     "uwer": 12.292
+    },
+    "spoken": {
+     "ci95": [
+      11.796,
+      13.041
+     ],
+     "edits": 37897,
+     "file": "533503b1ac5ae700d98a85b4a660dc527446868134916a91775f6f6f4532f189",
+     "replaced, left out, added": [
+      18604,
+      7280,
+      12013
+     ],
+     "uwer": 12.399
+    }
+   },
+   "P-third-mean": {
+    "delivered": {
+     "ci95": [
+      11.671,
+      12.915
+     ],
+     "edits": 37517,
+     "file": "ffc2458d41541fb940c882fae80b2f9c2be677999c2afdf9a3aa2ecd2d492c7d",
+     "replaced, left out, added": [
+      18467,
+      7882,
+      11168
+     ],
+     "uwer": 12.274
+    },
+    "spoken": {
+     "ci95": [
+      11.935,
+      13.189
+     ],
+     "edits": 38339,
+     "file": "ffc2458d41541fb940c882fae80b2f9c2be677999c2afdf9a3aa2ecd2d492c7d",
+     "replaced, left out, added": [
+      18584,
+      6874,
+      12881
+     ],
+     "uwer": 12.543
+    }
+   },
+   "S-third-mean": {
+    "delivered": {
+     "ci95": [
+      11.773,
+      13.026
+     ],
+     "edits": 37850,
+     "file": "2db0d92b6288a7dcc0bb2db0d9d471d214e04eb993466dab1c32019533c20322",
+     "replaced, left out, added": [
+      18576,
+      7869,
+      11405
+     ],
+     "uwer": 12.383
+    },
+    "spoken": {
+     "ci95": [
+      12.083,
+      13.354
+     ],
+     "edits": 38822,
+     "file": "2db0d92b6288a7dcc0bb2db0d9d471d214e04eb993466dab1c32019533c20322",
+     "replaced, left out, added": [
+      18684,
+      6855,
+      13283
+     ],
+     "uwer": 12.701
+    }
+   },
+   "shipping": {
+    "delivered": {
+     "ci95": [
+      11.872,
+      13.097
+     ],
+     "edits": 38107,
+     "file": "829f5cefdffb0d8b15f4859dbad51ebd9b22c05bfde7b0bd9612df16244ac43f",
+     "replaced, left out, added": [
+      19795,
+      9049,
+      9263
+     ],
+     "uwer": 12.467
+    },
+    "spoken": {
+     "ci95": [
+      11.771,
+      13.0
+     ],
+     "edits": 37813,
+     "file": "829f5cefdffb0d8b15f4859dbad51ebd9b22c05bfde7b0bd9612df16244ac43f",
+     "replaced, left out, added": [
+      19820,
+      8564,
+      9429
+     ],
+     "uwer": 12.371
+    }
+   }
+  },
+  "against": {
+   "P minus shipping": {
+    "delivered": {
+     "ci95": [
+      -0.266,
+      -0.084
+     ],
+     "clips better, worse": [
+      2260,
+      1768
+     ],
+     "points": -0.175
+    },
+    "spoken": {
+     "ci95": [
+      -0.075,
+      0.133
+     ],
+     "clips better, worse": [
+      2282,
+      2026
+     ],
+     "points": 0.027
+    }
+   },
+   "P-third-mean minus shipping": {
+    "delivered": {
+     "ci95": [
+      -0.284,
+      -0.099
+     ],
+     "clips better, worse": [
+      2324,
+      1806
+     ],
+     "points": -0.193
+    },
+    "spoken": {
+     "ci95": [
+      0.064,
+      0.286
+     ],
+     "clips better, worse": [
+      2304,
+      2234
+     ],
+     "points": 0.172
+    }
+   },
+   "S-third-mean minus shipping": {
+    "delivered": {
+     "ci95": [
+      -0.181,
+      0.015
+     ],
+     "clips better, worse": [
+      2392,
+      2062
+     ],
+     "points": -0.084
+    },
+    "spoken": {
+     "ci95": [
+      0.212,
+      0.45
+     ],
+     "clips better, worse": [
+      2355,
+      2482
+     ],
+     "points": 0.33
+    }
+   }
+  },
+  "what the stages change": {
+   "P": {
+    "changes": {
+     "capital": {
+      "adds_errors": [
+       25,
+       25
+      ],
+      "no_effect": 1,
+      "number": 26,
+      "removes_errors": [
+       0,
+       0
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 26
+     },
+     "number": {
+      "adds_errors": [
+       20,
+       23
+      ],
+      "no_effect": 16,
+      "number": 52,
+      "removes_errors": [
+       16,
+       18
+      ],
+      "words_put_in": 44,
+      "words_taken_out": 62
+     },
+     "other": {
+      "adds_errors": [
+       7,
+       13
+      ],
+      "no_effect": 4,
+      "number": 22,
+      "removes_errors": [
+       11,
+       23
+      ],
+      "words_put_in": 6,
+      "words_taken_out": 50
+     },
+     "other command": {
+      "adds_errors": [
+       10,
+       10
+      ],
+      "no_effect": 6,
+      "number": 76,
+      "removes_errors": [
+       60,
+       60
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 76
+     },
+     "repeat": {
+      "adds_errors": [
+       510,
+       717
+      ],
+      "no_effect": 99,
+      "number": 1421,
+      "removes_errors": [
+       812,
+       1017
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 1902
+     }
+    },
+    "clips_better_and_worse": [
+     707,
+     482
+    ],
+    "clips_with_another_text": 2323,
+    "clips_with_other_words": 1301,
+    "errors_added_by_changes_per_10000_words": {
+     "ci95": [
+      23.11,
+      28.48
+     ],
+     "minus_shipping": 11.52,
+     "minus_shipping_ci95": [
+      9.54,
+      13.56
+     ],
+     "rate": 25.78
+    },
+    "repeats_that_the_caption_has": {
+     "delivered": 88,
+     "in the captions": 823,
+     "spoken": 577
+    },
+    "word_errors_before_and_after": [
+     37897,
+     37571
+    ]
+   },
+   "P-third-mean": {
+    "changes": {
+     "capital": {
+      "adds_errors": [
+       25,
+       25
+      ],
+      "no_effect": 1,
+      "number": 26,
+      "removes_errors": [
+       0,
+       0
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 26
+     },
+     "number": {
+      "adds_errors": [
+       19,
+       22
+      ],
+      "no_effect": 19,
+      "number": 57,
+      "removes_errors": [
+       19,
+       22
+      ],
+      "words_put_in": 46,
+      "words_taken_out": 70
+     },
+     "other": {
+      "adds_errors": [
+       8,
+       15
+      ],
+      "no_effect": 6,
+      "number": 32,
+      "removes_errors": [
+       18,
+       35
+      ],
+      "words_put_in": 5,
+      "words_taken_out": 71
+     },
+     "other command": {
+      "adds_errors": [
+       11,
+       11
+      ],
+      "no_effect": 7,
+      "number": 78,
+      "removes_errors": [
+       60,
+       60
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 78
+     },
+     "repeat": {
+      "adds_errors": [
+       547,
+       765
+      ],
+      "no_effect": 126,
+      "number": 1911,
+      "removes_errors": [
+       1238,
+       1548
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 2527
+     }
+    },
+    "clips_better_and_worse": [
+     1013,
+     495
+    ],
+    "clips_with_another_text": 2551,
+    "clips_with_other_words": 1636,
+    "errors_added_by_changes_per_10000_words": {
+     "ci95": [
+      24.58,
+      30.33
+     ],
+     "minus_shipping": 13.15,
+     "minus_shipping_ci95": [
+      10.94,
+      15.46
+     ],
+     "rate": 27.42
+    },
+    "repeats_that_the_caption_has": {
+     "delivered": 109,
+     "in the captions": 823,
+     "spoken": 639
+    },
+    "word_errors_before_and_after": [
+     38339,
+     37517
+    ]
+   },
+   "S-third-mean": {
+    "changes": {
+     "capital": {
+      "adds_errors": [
+       25,
+       25
+      ],
+      "no_effect": 1,
+      "number": 26,
+      "removes_errors": [
+       0,
+       0
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 26
+     },
+     "number": {
+      "adds_errors": [
+       19,
+       23
+      ],
+      "no_effect": 21,
+      "number": 62,
+      "removes_errors": [
+       22,
+       25
+      ],
+      "words_put_in": 50,
+      "words_taken_out": 77
+     },
+     "other": {
+      "adds_errors": [
+       11,
+       20
+      ],
+      "no_effect": 6,
+      "number": 40,
+      "removes_errors": [
+       23,
+       46
+      ],
+      "words_put_in": 5,
+      "words_taken_out": 89
+     },
+     "other command": {
+      "adds_errors": [
+       10,
+       10
+      ],
+      "no_effect": 5,
+      "number": 75,
+      "removes_errors": [
+       60,
+       60
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 75
+     },
+     "repeat": {
+      "adds_errors": [
+       555,
+       771
+      ],
+      "no_effect": 134,
+      "number": 2027,
+      "removes_errors": [
+       1338,
+       1693
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 2680
+     }
+    },
+    "clips_better_and_worse": [
+     1071,
+     498
+    ],
+    "clips_with_another_text": 3128,
+    "clips_with_other_words": 1715,
+    "errors_added_by_changes_per_10000_words": {
+     "ci95": [
+      24.9,
+      30.7
+     ],
+     "minus_shipping": 13.51,
+     "minus_shipping_ci95": [
+      11.24,
+      15.84
+     ],
+     "rate": 27.78
+    },
+    "repeats_that_the_caption_has": {
+     "delivered": 112,
+     "in the captions": 823,
+     "spoken": 652
+    },
+    "word_errors_before_and_after": [
+     38822,
+     37850
+    ]
+   },
+   "shipping": {
+    "changes": {
+     "capital": {
+      "adds_errors": [
+       25,
+       25
+      ],
+      "no_effect": 1,
+      "number": 26,
+      "removes_errors": [
+       0,
+       0
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 26
+     },
+     "number": {
+      "adds_errors": [
+       4,
+       6
+      ],
+      "no_effect": 0,
+      "number": 7,
+      "removes_errors": [
+       3,
+       3
+      ],
+      "words_put_in": 3,
+      "words_taken_out": 12
+     },
+     "other": {
+      "adds_errors": [
+       3,
+       8
+      ],
+      "no_effect": 1,
+      "number": 6,
+      "removes_errors": [
+       2,
+       3
+      ],
+      "words_put_in": 1,
+      "words_taken_out": 17
+     },
+     "other command": {
+      "adds_errors": [
+       8,
+       8
+      ],
+      "no_effect": 1,
+      "number": 9,
+      "removes_errors": [
+       0,
+       0
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 9
+     },
+     "repeat": {
+      "adds_errors": [
+       268,
+       389
+      ],
+      "no_effect": 33,
+      "number": 403,
+      "removes_errors": [
+       102,
+       137
+      ],
+      "words_put_in": 0,
+      "words_taken_out": 591
+     }
+    },
+    "clips_better_and_worse": [
+     101,
+     296
+    ],
+    "clips_with_another_text": 489,
+    "clips_with_other_words": 428,
+    "errors_added_by_changes_per_10000_words": {
+     "ci95": [
+      12.44,
+      16.16
+     ],
+     "minus_shipping": 0.0,
+     "minus_shipping_ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 14.26
+    },
+    "repeats_that_the_caption_has": {
+     "delivered": 65,
+     "in the captions": 823,
+     "spoken": 315
+    },
+    "word_errors_before_and_after": [
+     37813,
+     38107
+    ]
+   }
+  }
+ },
+ "recorded requests": {
+  "method": "The 1,365 recorded computer tasks (273 tasks, five people each): native arms beside shipping Granite, with the counts of\nbench/agentbench/desktop_score.py. Evaluation only; nothing is chosen on it. Usage: desktop_compare.py OUTPUT.json ARM...\n\n  1. The published row `Stock greedy` again, from the stored texts of 21 December, and our shipping Granite against those texts.\n  2. Every arm against the written task, raw and after the app's renderer (render.py), and against shipping: details lost and won,\n     deletion spans of several words, changed numbers. Paired 95% intervals redraw whole tasks, 10,000 times.\n  3. Which differences from the written task all arms share and which only one has. A difference is one edit of the alignment: the\n     place in the written task and the word written there. Counts by kind; the words themselves only in desktop/differences.jsonl.",
+  "script": "443d504dbc7720b58999391c19db3e196d44a72b3a5a91813b8cfb7542b4c83c",
+  "scorer": "8ee92876256f92d457a3c9494d3419a724410b5db871b11718eccfae5a7ebaa2",
+  "renderer": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+  "references": "666fb30b5ac006f6e662fe9b71151e22972c69680506a005f76fc0562be97327",
+  "tasks": 273,
+  "tasks with details": 162,
+  "arm files": {
+   "shipping": "1f8be6b3659a01bf1b930ac3d8de6d4c3e06e8c193cb1242b1809b51c5071f47",
+   "P": "b7b002d5e0f6eb5dd1b151a7157c916f9b7ade0dafaa82bbf16854e721635427",
+   "P-third-mean": "974038496320cc62582053b45c1c9f6be351718eb526d6fe56ccdecfbf0eb64b",
+   "S-third-mean": "8fa02f24a5f6f72d228da8ebfbf5c383a0a44339f789162f218c19805c168433"
+  },
+  "raw": {
+   "arms": {
+    "shipping": {
+     "edits": 7039,
+     "exact": 452,
+     "all_five_exact": 18,
+     "complete": 470,
+     "all_five_complete": 52,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 0,
+     "complete_up": 0,
+     "complete_down": 0,
+     "exact_up": 0,
+     "exact_down": 0,
+     "numbers": 136,
+     "numbers_up": 0,
+     "numbers_down": 0,
+     "polarity_up": 0,
+     "polarity_down": 0,
+     "new_spans": 0,
+     "edits per 100 words": 18.475
+    },
+    "P": {
+     "edits": 7717,
+     "exact": 429,
+     "all_five_exact": 25,
+     "complete": 365,
+     "all_five_complete": 45,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 1087,
+     "complete_up": 27,
+     "complete_down": 132,
+     "exact_up": 60,
+     "exact_down": 83,
+     "numbers": 140,
+     "numbers_up": 20,
+     "numbers_down": 16,
+     "polarity_up": 1,
+     "polarity_down": 4,
+     "new_spans": 11,
+     "edits per 100 words": 20.255
+    },
+    "P-third-mean": {
+     "edits": 7799,
+     "exact": 426,
+     "all_five_exact": 26,
+     "complete": 353,
+     "all_five_complete": 45,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 1077,
+     "complete_up": 26,
+     "complete_down": 143,
+     "exact_up": 58,
+     "exact_down": 84,
+     "numbers": 137,
+     "numbers_up": 19,
+     "numbers_down": 18,
+     "polarity_up": 1,
+     "polarity_down": 3,
+     "new_spans": 8,
+     "edits per 100 words": 20.47
+    },
+    "S-third-mean": {
+     "edits": 7730,
+     "exact": 434,
+     "all_five_exact": 26,
+     "complete": 368,
+     "all_five_complete": 49,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 1080,
+     "complete_up": 32,
+     "complete_down": 134,
+     "exact_up": 69,
+     "exact_down": 87,
+     "numbers": 139,
+     "numbers_up": 20,
+     "numbers_down": 17,
+     "polarity_up": 1,
+     "polarity_down": 2,
+     "new_spans": 18,
+     "edits per 100 words": 20.289
+    }
+   },
+   "minus shipping": {
+    "P": {
+     "edits": [
+      678,
+      308.0,
+      1159.0
+     ],
+     "exact": [
+      -23,
+      -56.0,
+      9.0
+     ],
+     "all_five_exact": [
+      7,
+      -1.0,
+      15.0
+     ],
+     "complete": [
+      -105,
+      -146.0,
+      -68.0
+     ],
+     "all_five_complete": [
+      -7,
+      -16.0,
+      2.0
+     ]
+    },
+    "P-third-mean": {
+     "edits": [
+      760,
+      374.0,
+      1262.0
+     ],
+     "exact": [
+      -26,
+      -59.0,
+      5.0
+     ],
+     "all_five_exact": [
+      8,
+      0.0,
+      17.0
+     ],
+     "complete": [
+      -117,
+      -159.0,
+      -78.0
+     ],
+     "all_five_complete": [
+      -7,
+      -16.0,
+      2.0
+     ]
+    },
+    "S-third-mean": {
+     "edits": [
+      691,
+      306.0,
+      1191.0
+     ],
+     "exact": [
+      -18,
+      -51.0,
+      14.0
+     ],
+     "all_five_exact": [
+      8,
+      0.0,
+      16.0
+     ],
+     "complete": [
+      -102,
+      -144.0,
+      -63.0
+     ],
+     "all_five_complete": [
+      -3,
+      -13.0,
+      7.0
+     ]
+    }
+   },
+   "P-third-mean minus P": {
+    "edits": [
+     82,
+     -16.0,
+     217.0
+    ],
+    "exact": [
+     -3,
+     -17.0,
+     10.0
+    ],
+    "all_five_exact": [
+     1,
+     -3.0,
+     5.0
+    ],
+    "complete": [
+     -12,
+     -27.0,
+     1.0
+    ],
+    "all_five_complete": [
+     0,
+     -5.0,
+     6.0
+    ]
+   },
+   "S-third-mean minus P": {
+    "edits": [
+     13,
+     -60.0,
+     89.0
+    ],
+    "exact": [
+     5,
+     -10.0,
+     21.0
+    ],
+    "all_five_exact": [
+     1,
+     -5.0,
+     7.0
+    ],
+    "complete": [
+     3,
+     -9.0,
+     16.0
+    ],
+    "all_five_complete": [
+     4,
+     -2.0,
+     11.0
+    ]
+   },
+   "differences": {
+    "edits by who makes them": {
+     "all arms": 5157,
+     "all but shipping": 1616,
+     "only shipping": 1357,
+     "two arms": 631,
+     "only S-third-mean": 204,
+     "only P": 183,
+     "only P-third-mean": 182,
+     "all but S-third-mean": 72,
+     "all but P": 51,
+     "all but P-third-mean": 43
+    },
+    "kinds": {
+     "all arms": {
+      "spoken symbol added": 1150,
+      "other word changed": 994,
+      "other word left out": 978,
+      "other word added": 522,
+      "small word left out": 407,
+      "small word added": 293,
+      "numbers": 198,
+      "small word changed": 187,
+      "spoken symbol changed": 167,
+      "other form of the same word": 128,
+      "single letter added": 112,
+      "spoken symbol left out": 21
+     },
+     "all but shipping": {
+      "spoken symbol added": 537,
+      "single letter added": 265,
+      "other word changed": 226,
+      "other word added": 151,
+      "spoken symbol changed": 116,
+      "numbers": 91,
+      "small word added": 83,
+      "other word left out": 62,
+      "other form of the same word": 42,
+      "small word left out": 27,
+      "small word changed": 13,
+      "spoken symbol left out": 3
+     },
+     "only shipping": {
+      "other word changed": 444,
+      "other word added": 277,
+      "spoken symbol added": 121,
+      "other word left out": 91,
+      "numbers": 90,
+      "other form of the same word": 88,
+      "spoken symbol changed": 73,
+      "small word added": 52,
+      "small word changed": 46,
+      "small word left out": 39,
+      "single letter added": 35,
+      "spoken symbol left out": 1
+     },
+     "only S-third-mean": {
+      "other word changed": 76,
+      "other word added": 35,
+      "other form of the same word": 18,
+      "small word added": 13,
+      "other word left out": 12,
+      "spoken symbol changed": 12,
+      "spoken symbol added": 11,
+      "numbers": 11,
+      "small word changed": 6,
+      "small word left out": 6,
+      "single letter added": 4
+     },
+     "two arms": {
+      "other word changed": 187,
+      "other word added": 103,
+      "spoken symbol added": 80,
+      "single letter added": 53,
+      "small word added": 45,
+      "numbers": 42,
+      "spoken symbol changed": 38,
+      "other word left out": 30,
+      "other form of the same word": 22,
+      "small word changed": 16,
+      "small word left out": 15
+     },
+     "only P": {
+      "other word changed": 64,
+      "other word added": 26,
+      "single letter added": 17,
+      "numbers": 13,
+      "spoken symbol added": 12,
+      "spoken symbol changed": 11,
+      "small word added": 10,
+      "other word left out": 9,
+      "small word left out": 9,
+      "other form of the same word": 7,
+      "small word changed": 5
+     },
+     "all but P": {
+      "other word changed": 14,
+      "spoken symbol added": 9,
+      "other word left out": 9,
+      "other word added": 5,
+      "small word left out": 4,
+      "spoken symbol changed": 3,
+      "small word added": 3,
+      "other form of the same word": 2,
+      "small word changed": 2
+     },
+     "only P-third-mean": {
+      "other word changed": 72,
+      "other word left out": 23,
+      "other word added": 20,
+      "single letter added": 17,
+      "spoken symbol changed": 15,
+      "small word added": 10,
+      "spoken symbol added": 9,
+      "numbers": 6,
+      "other form of the same word": 5,
+      "small word left out": 3,
+      "spoken symbol left out": 1,
+      "small word changed": 1
+     },
+     "all but P-third-mean": {
+      "spoken symbol changed": 11,
+      "spoken symbol added": 9,
+      "other word changed": 7,
+      "other word added": 6,
+      "single letter added": 3,
+      "small word added": 2,
+      "other word left out": 2,
+      "small word left out": 2,
+      "small word changed": 1
+     },
+     "all but S-third-mean": {
+      "other word changed": 32,
+      "spoken symbol added": 10,
+      "other word added": 6,
+      "other form of the same word": 6,
+      "small word left out": 4,
+      "small word added": 4,
+      "spoken symbol changed": 4,
+      "other word left out": 3,
+      "numbers": 2,
+      "small word changed": 1
+     }
+    },
+    "written words that all five readings miss": {
+     "shipping": 529,
+     "P": 532,
+     "P-third-mean": 529,
+     "S-third-mean": 533,
+     "all arms": 495
+    }
+   }
+  },
+  "rendered": {
+   "arms": {
+    "shipping": {
+     "edits": 6038,
+     "exact": 465,
+     "all_five_exact": 18,
+     "complete": 499,
+     "all_five_complete": 54,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 0,
+     "complete_up": 0,
+     "complete_down": 0,
+     "exact_up": 0,
+     "exact_down": 0,
+     "numbers": 134,
+     "numbers_up": 0,
+     "numbers_down": 0,
+     "polarity_up": 0,
+     "polarity_down": 0,
+     "new_spans": 0,
+     "edits per 100 words": 15.848
+    },
+    "P": {
+     "edits": 5685,
+     "exact": 490,
+     "all_five_exact": 25,
+     "complete": 533,
+     "all_five_complete": 64,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 1058,
+     "complete_up": 84,
+     "complete_down": 50,
+     "exact_up": 81,
+     "exact_down": 56,
+     "numbers": 133,
+     "numbers_up": 18,
+     "numbers_down": 19,
+     "polarity_up": 1,
+     "polarity_down": 4,
+     "new_spans": 24,
+     "edits per 100 words": 14.921
+    },
+    "P-third-mean": {
+     "edits": 5774,
+     "exact": 487,
+     "all_five_exact": 27,
+     "complete": 521,
+     "all_five_complete": 67,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 1051,
+     "complete_up": 82,
+     "complete_down": 60,
+     "exact_up": 80,
+     "exact_down": 58,
+     "numbers": 129,
+     "numbers_up": 17,
+     "numbers_down": 22,
+     "polarity_up": 1,
+     "polarity_down": 3,
+     "new_spans": 17,
+     "edits per 100 words": 15.155
+    },
+    "S-third-mean": {
+     "edits": 5709,
+     "exact": 494,
+     "all_five_exact": 28,
+     "complete": 538,
+     "all_five_complete": 73,
+     "readings": 1365,
+     "words": 38100,
+     "detail_readings": 810,
+     "changed": 1056,
+     "complete_up": 89,
+     "complete_down": 50,
+     "exact_up": 91,
+     "exact_down": 62,
+     "numbers": 132,
+     "numbers_up": 18,
+     "numbers_down": 20,
+     "polarity_up": 1,
+     "polarity_down": 2,
+     "new_spans": 27,
+     "edits per 100 words": 14.984
+    }
+   },
+   "minus shipping": {
+    "P": {
+     "edits": [
+      -353,
+      -602.0,
+      -155.0
+     ],
+     "exact": [
+      25,
+      -4.0,
+      54.0
+     ],
+     "all_five_exact": [
+      7,
+      -1.0,
+      15.0
+     ],
+     "complete": [
+      34,
+      4.0,
+      63.0
+     ],
+     "all_five_complete": [
+      10,
+      -1.0,
+      21.0
+     ]
+    },
+    "P-third-mean": {
+     "edits": [
+      -264,
+      -526.0,
+      -41.0
+     ],
+     "exact": [
+      22,
+      -7.0,
+      51.0
+     ],
+     "all_five_exact": [
+      9,
+      1.0,
+      17.0
+     ],
+     "complete": [
+      22,
+      -13.0,
+      56.0
+     ],
+     "all_five_complete": [
+      13,
+      1.0,
+      25.0
+     ]
+    },
+    "S-third-mean": {
+     "edits": [
+      -329,
+      -572.0,
+      -134.0
+     ],
+     "exact": [
+      29,
+      -1.0,
+      59.0
+     ],
+     "all_five_exact": [
+      10,
+      2.0,
+      18.0
+     ],
+     "complete": [
+      39,
+      7.0,
+      72.0
+     ],
+     "all_five_complete": [
+      19,
+      8.0,
+      31.0
+     ]
+    }
+   },
+   "P-third-mean minus P": {
+    "edits": [
+     89,
+     -7.0,
+     221.0
+    ],
+    "exact": [
+     -3,
+     -19.0,
+     12.0
+    ],
+    "all_five_exact": [
+     2,
+     -4.0,
+     8.0
+    ],
+    "complete": [
+     -12,
+     -29.0,
+     3.0
+    ],
+    "all_five_complete": [
+     3,
+     -4.0,
+     11.0
+    ]
+   },
+   "S-third-mean minus P": {
+    "edits": [
+     24,
+     -39.0,
+     93.0
+    ],
+    "exact": [
+     4,
+     -13.0,
+     21.0
+    ],
+    "all_five_exact": [
+     3,
+     -4.0,
+     9.0
+    ],
+    "complete": [
+     5,
+     -9.0,
+     20.0
+    ],
+    "all_five_complete": [
+     9,
+     2.0,
+     17.0
+    ]
+   },
+   "differences": {
+    "edits by who makes them": {
+     "all arms": 4213,
+     "only shipping": 1372,
+     "all but shipping": 757,
+     "two arms": 549,
+     "only P": 263,
+     "only S-third-mean": 229,
+     "only P-third-mean": 162,
+     "all but P": 81,
+     "all but S-third-mean": 81,
+     "all but P-third-mean": 29
+    },
+    "kinds": {
+     "all arms": {
+      "other word left out": 1012,
+      "other word changed": 965,
+      "other word added": 493,
+      "small word left out": 420,
+      "spoken symbol added": 411,
+      "small word added": 265,
+      "numbers": 199,
+      "small word changed": 189,
+      "other form of the same word": 136,
+      "spoken symbol changed": 76,
+      "single letter added": 26,
+      "spoken symbol left out": 21
+     },
+     "all but shipping": {
+      "other word changed": 187,
+      "spoken symbol added": 172,
+      "other word added": 128,
+      "other word left out": 59,
+      "numbers": 57,
+      "other form of the same word": 43,
+      "small word added": 38,
+      "spoken symbol changed": 26,
+      "small word left out": 25,
+      "small word changed": 12,
+      "single letter added": 7,
+      "spoken symbol left out": 3
+     },
+     "only shipping": {
+      "other word changed": 488,
+      "other word added": 254,
+      "spoken symbol added": 96,
+      "other form of the same word": 91,
+      "numbers": 82,
+      "single letter added": 75,
+      "other word left out": 72,
+      "spoken symbol changed": 70,
+      "small word added": 62,
+      "small word changed": 46,
+      "small word left out": 35,
+      "spoken symbol left out": 1
+     },
+     "only S-third-mean": {
+      "other word changed": 93,
+      "other word added": 28,
+      "spoken symbol changed": 23,
+      "other form of the same word": 20,
+      "other word left out": 16,
+      "small word added": 13,
+      "numbers": 11,
+      "spoken symbol added": 8,
+      "small word changed": 7,
+      "small word left out": 7,
+      "single letter added": 3
+     },
+     "two arms": {
+      "other word changed": 201,
+      "other word added": 94,
+      "spoken symbol added": 46,
+      "numbers": 44,
+      "small word added": 40,
+      "other word left out": 30,
+      "spoken symbol changed": 30,
+      "other form of the same word": 26,
+      "small word changed": 18,
+      "small word left out": 17,
+      "single letter added": 3
+     },
+     "only P": {
+      "other word changed": 111,
+      "spoken symbol changed": 38,
+      "other word added": 25,
+      "spoken symbol added": 22,
+      "small word changed": 17,
+      "numbers": 13,
+      "other word left out": 10,
+      "small word added": 9,
+      "small word left out": 9,
+      "other form of the same word": 8,
+      "single letter added": 1
+     },
+     "all but P": {
+      "other word changed": 23,
+      "spoken symbol changed": 16,
+      "other word left out": 10,
+      "other word added": 7,
+      "spoken symbol added": 7,
+      "small word added": 7,
+      "small word changed": 5,
+      "small word left out": 4,
+      "other form of the same word": 2
+     },
+     "only P-third-mean": {
+      "other word changed": 71,
+      "spoken symbol changed": 27,
+      "other word left out": 24,
+      "other word added": 19,
+      "other form of the same word": 5,
+      "spoken symbol added": 4,
+      "small word added": 4,
+      "small word left out": 3,
+      "numbers": 3,
+      "spoken symbol left out": 1,
+      "small word changed": 1
+     },
+     "all but P-third-mean": {
+      "other word changed": 8,
+      "other word added": 7,
+      "spoken symbol added": 6,
+      "spoken symbol changed": 3,
+      "other word left out": 2,
+      "small word left out": 2,
+      "small word changed": 1
+     },
+     "all but S-third-mean": {
+      "other word changed": 39,
+      "spoken symbol added": 9,
+      "spoken symbol changed": 7,
+      "other word added": 6,
+      "other form of the same word": 6,
+      "small word left out": 4,
+      "small word added": 4,
+      "other word left out": 3,
+      "numbers": 2,
+      "small word changed": 1
+     }
+    },
+    "written words that all five readings miss": {
+     "shipping": 528,
+     "P": 520,
+     "P-third-mean": 519,
+     "S-third-mean": 524,
+     "all arms": 484
+    }
+   }
+  }
+ },
+ "public dictations": {
+  "0 to 8 s": {
+   "recordings": 144,
+   "minutes": 15.0,
+   "words": 2048,
+   "systems": {
+    "shipping": {
+     "edits": 108,
+     "percent": 5.27,
+     "left out": 9,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P": {
+     "edits": 90,
+     "percent": 4.39,
+     "left out": 11,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-third-mean": {
+     "edits": 85,
+     "percent": 4.15,
+     "left out": 10,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-names2": {
+     "edits": 86,
+     "percent": 4.2,
+     "left out": 10,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "S-third-mean": {
+     "edits": 98,
+     "percent": 4.79,
+     "left out": 13,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    }
+   }
+  },
+  "8 to 20 s": {
+   "recordings": 32,
+   "minutes": 6.1,
+   "words": 818,
+   "systems": {
+    "shipping": {
+     "edits": 39,
+     "percent": 4.77,
+     "left out": 9,
+     "passages of at least n words left out": {
+      "2": 2,
+      "3": 1,
+      "5": 0
+     }
+    },
+    "P": {
+     "edits": 33,
+     "percent": 4.03,
+     "left out": 3,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-third-mean": {
+     "edits": 33,
+     "percent": 4.03,
+     "left out": 3,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-names2": {
+     "edits": 33,
+     "percent": 4.03,
+     "left out": 3,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "S-third-mean": {
+     "edits": 34,
+     "percent": 4.16,
+     "left out": 3,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    }
+   }
+  },
+  "20 to 40 s": {
+   "recordings": 31,
+   "minutes": 15.4,
+   "words": 2073,
+   "systems": {
+    "shipping": {
+     "edits": 111,
+     "percent": 5.35,
+     "left out": 31,
+     "passages of at least n words left out": {
+      "2": 6,
+      "3": 3,
+      "5": 1
+     }
+    },
+    "P": {
+     "edits": 75,
+     "percent": 3.62,
+     "left out": 11,
+     "passages of at least n words left out": {
+      "2": 3,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-third-mean": {
+     "edits": 69,
+     "percent": 3.33,
+     "left out": 9,
+     "passages of at least n words left out": {
+      "2": 2,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-names2": {
+     "edits": 72,
+     "percent": 3.47,
+     "left out": 10,
+     "passages of at least n words left out": {
+      "2": 2,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "S-third-mean": {
+     "edits": 73,
+     "percent": 3.52,
+     "left out": 8,
+     "passages of at least n words left out": {
+      "2": 1,
+      "3": 0,
+      "5": 0
+     }
+    }
+   }
+  },
+  "40 to 80 s": {
+   "recordings": 28,
+   "minutes": 25.9,
+   "words": 3487,
+   "systems": {
+    "shipping": {
+     "edits": 166,
+     "percent": 4.76,
+     "left out": 52,
+     "passages of at least n words left out": {
+      "2": 12,
+      "3": 3,
+      "5": 0
+     }
+    },
+    "P": {
+     "edits": 129,
+     "percent": 3.7,
+     "left out": 27,
+     "passages of at least n words left out": {
+      "2": 5,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-third-mean": {
+     "edits": 129,
+     "percent": 3.7,
+     "left out": 15,
+     "passages of at least n words left out": {
+      "2": 1,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "P-names2": {
+     "edits": 129,
+     "percent": 3.7,
+     "left out": 13,
+     "passages of at least n words left out": {
+      "2": 1,
+      "3": 0,
+      "5": 0
+     }
+    },
+    "S-third-mean": {
+     "edits": 137,
+     "percent": 3.93,
+     "left out": 9,
+     "passages of at least n words left out": {
+      "2": 0,
+      "3": 0,
+      "5": 0
+     }
+    }
+   }
+  },
+  "80 to 200 s": {
+   "recordings": 15,
+   "minutes": 25.3,
+   "words": 3555,
+   "systems": {
+    "shipping": {
+     "edits": 216,
+     "percent": 6.08,
+     "left out": 71,
+     "passages of at least n words left out": {
+      "2": 16,
+      "3": 7,
+      "5": 1
+     }
+    },
+    "P": {
+     "edits": 159,
+     "percent": 4.47,
+     "left out": 49,
+     "passages of at least n words left out": {
+      "2": 11,
+      "3": 2,
+      "5": 1
+     }
+    },
+    "P-third-mean": {
+     "edits": 174,
+     "percent": 4.89,
+     "left out": 39,
+     "passages of at least n words left out": {
+      "2": 5,
+      "3": 2,
+      "5": 1
+     }
+    },
+    "P-names2": {
+     "edits": 162,
+     "percent": 4.56,
+     "left out": 34,
+     "passages of at least n words left out": {
+      "2": 5,
+      "3": 2,
+      "5": 1
+     }
+    },
+    "S-third-mean": {
+     "edits": 176,
+     "percent": 4.95,
+     "left out": 36,
+     "passages of at least n words left out": {
+      "2": 5,
+      "3": 2,
+      "5": 1
+     }
+    }
+   }
+  }
+ },
+ "app text stages on the developer recordings": {
+  "shipping": {
+   "raw": {
+    "values": 291,
+    "edits": 1169,
+    "complete": 16
+   },
+   "after the stages": {
+    "values": 276,
+    "edits": 1279,
+    "complete": 13
+   },
+   "digits and letters exempt from the repeat rule": {
+    "values": 276,
+    "edits": 1279,
+    "complete": 13
+   },
+   "command words left as words": {
+    "values": 290,
+    "edits": 1173,
+    "complete": 16
+   },
+   "both": {
+    "values": 290,
+    "edits": 1173,
+    "complete": 16
+   },
+   "renderer, then the stages": {
+    "values": 297,
+    "edits": 1509,
+    "complete": 17
+   },
+   "requests with other words after the stages": 39
+  },
+  "P": {
+   "raw": {
+    "values": 405,
+    "edits": 260,
+    "complete": 59
+   },
+   "after the stages": {
+    "values": 300,
+    "edits": 1203,
+    "complete": 23
+   },
+   "digits and letters exempt from the repeat rule": {
+    "values": 341,
+    "edits": 1123,
+    "complete": 32
+   },
+   "command words left as words": {
+    "values": 299,
+    "edits": 423,
+    "complete": 19
+   },
+   "both": {
+    "values": 391,
+    "edits": 286,
+    "complete": 52
+   },
+   "renderer, then the stages": {
+    "values": 402,
+    "edits": 1255,
+    "complete": 58
+   },
+   "requests with other words after the stages": 89
+  },
+  "P-third-mean": {
+   "raw": {
+    "values": 408,
+    "edits": 262,
+    "complete": 62
+   },
+   "after the stages": {
+    "values": 300,
+    "edits": 1201,
+    "complete": 22
+   },
+   "digits and letters exempt from the repeat rule": {
+    "values": 343,
+    "edits": 1121,
+    "complete": 33
+   },
+   "command words left as words": {
+    "values": 299,
+    "edits": 426,
+    "complete": 19
+   },
+   "both": {
+    "values": 392,
+    "edits": 288,
+    "complete": 53
+   },
+   "renderer, then the stages": {
+    "values": 405,
+    "edits": 1252,
+    "complete": 60
+   },
+   "requests with other words after the stages": 89
+  },
+  "P-names2": {
+   "raw": {
+    "values": 410,
+    "edits": 257,
+    "complete": 64
+   },
+   "after the stages": {
+    "values": 301,
+    "edits": 1199,
+    "complete": 22
+   },
+   "digits and letters exempt from the repeat rule": {
+    "values": 344,
+    "edits": 1119,
+    "complete": 33
+   },
+   "command words left as words": {
+    "values": 301,
+    "edits": 421,
+    "complete": 20
+   },
+   "both": {
+    "values": 394,
+    "edits": 283,
+    "complete": 55
+   },
+   "renderer, then the stages": {
+    "values": 408,
+    "edits": 1250,
+    "complete": 63
+   },
+   "requests with other words after the stages": 89
+  }
+ }
+}

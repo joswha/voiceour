@@ -9611,3 +9611,94 @@ is one run with the same seed. The arms were chosen on `held-f`, whose clips
 come from the same source and the same choice of words as the training, so the
 gain on other technical speech is not known. The references are captions that
 nobody has checked against the sound.
+
+## AgentBench W11: complete systems on new voices, recorded requests and long dictations — 2026-12-25
+
+**On 9,229 clips of 3,502 new voice groups the [native
+pair](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24) makes 0.2
+points fewer word errors than shipping Granite, but only after the app's text
+stages.** Three checks compare complete systems on speech that chose nothing. All
+counts are in the [evidence
+file](../benchmarks/results/20261225-agentbench-w11-complete-systems.json).
+
+The clips are those of the [caption
+test](#agentbench-w11-training-the-whole-encoder-of-the-transducer--2026-12-25).
+Their references are captions that people edited, and none of these four systems
+learned from them.
+
+| Against captions, 305,652 words | Raw text | Minus shipping (95%) | After the app's stages | Minus shipping (95%) |
+|---|---:|---|---:|---|
+| Shipping Granite | 12.37% |  | 12.47% |  |
+| Standing pair | 12.40% | +0.03 (−0.08 to 0.13) | 12.29% | −0.18 (−0.27 to −0.08) |
+| Pair, third round | 12.54% | +0.17 (0.06 to 0.29) | 12.27% | −0.19 (−0.28 to −0.10) |
+| Third round without Granite | 12.70% | +0.33 (0.21 to 0.45) | 12.38% | −0.08 (−0.18 to 0.02) |
+
+The pair writes more of what was said. It leaves out 7,280 words where shipping
+Granite leaves out 8,564, and writes 12,013 that the captions lack against 9,429.
+Many are repeated words, which a caption drops and the app's stages remove. So
+the raw comparison charges the pair for keeping them.
+
+The [recorded computer tasks](#agentbench-w11-spoken-computer-tasks--2026-12-21)
+are read aloud by five people each. The research renderer writes numbers and
+symbols before the count.
+
+| 1,365 readings of 273 tasks, rendered | Edits of 38,100 words | Exact | All details of 810 | All details on five takes of 162 |
+|---|---:|---:|---:|---:|
+| Shipping Granite | 6,038 | 465 | 499 | 54 |
+| Standing pair | 5,685 | 490 | 533 | 64 |
+| Pair, third round | 5,774 | 487 | 521 | 67 |
+| Third round without Granite | 5,709 | 494 | 538 | 73 |
+
+Against shipping Granite the standing pair saves 353 edits (155 to 602) and keeps
+all details in 34 more readings (4 to 63). It is no safer with numbers: 18
+readings gain theirs and 19 lose one. Without the renderer it keeps all details
+in only 365 readings, shipping Granite in 470, because it writes numbers and
+symbols as spoken words. The app has no such renderer.
+
+| Public dictations, two voices | Recordings | Words | Shipping | Standing pair | Pair, third round |
+|---|---:|---:|---:|---:|---:|
+| Up to 8 s | 144 | 2,048 | 5.3% | 4.4% | 4.2% |
+| 8 to 20 s | 32 | 818 | 4.8% | 4.0% | 4.0% |
+| 20 to 40 s | 31 | 2,073 | 5.4% | 3.6% | 3.3% |
+| 40 to 80 s | 28 | 3,487 | 4.8% | 3.7% | 3.7% |
+| 80 to 177 s | 15 | 3,555 | 6.1% | 4.5% | 4.9% |
+
+Word errors do not grow with the length. Passages of two or more words are left
+out 36 times by shipping Granite, 19 times by the standing pair and 8 times by the
+pair of the third round. Whispered takes are not counted here.
+
+### What the app's text stages do to spoken forms
+
+**On the developer recordings the app's present stages lose 108 of the 408 values
+that the pair of the third round writes, and 15 of shipping Granite's 291.** Two
+rules explain most of it. Each was switched off by giving the words concerned a
+private mark before the stages and removing it afterwards.
+
+| Values of 440 | Shipping | Standing pair | Pair, third round |
+|---|---:|---:|---:|
+| Raw text | 291 | 405 | 408 |
+| After the app's stages | 276 | 300 | 300 |
+| Equal digits and letters in a row are kept | 276 | 341 | 343 |
+| Command words stay words | 290 | 299 | 299 |
+| Both | 290 | 391 | 392 |
+| Research renderer first, then the stages | 297 | 402 | 405 |
+
+- **Repeats:** equal words in a row become one, so "five five six" becomes "five
+  six". Shipping Granite mostly writes digits as figures, so this hardly touches
+  it.
+- **Commands:** "dash", "dot" and "underscore" become marks inside a spoken code,
+  and "capital" is deleted and puts the next word in capitals. In the caption
+  clips "capital" was an ordinary word in all 26 cases, and 25 of the deletions
+  add an error, for shipping Granite as well.
+
+A recognizer that writes spoken forms therefore needs its rendering before these
+stages. Nothing in the app was changed.
+
+### Limits
+
+Captions are edited text, and nobody checked them against the sound. The clips
+were chosen for initialisms and rare names, so they are not everyday speech. The
+tasks are read from a script. The two public voices are the ones that tested the
+reward for names. The pairs that learned from the [names
+speech](#agentbench-w11-real-speech-with-initialisms-and-rare-names--2026-12-25)
+are not in the first table, because 4,433 of its clips were in their training.
