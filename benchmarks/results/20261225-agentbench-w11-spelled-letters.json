@@ -1,0 +1,276 @@
+{
+ "method": "Spelled strings with and without a vote of the language models: the registered test letters/plan.md, 720 synthetic clips of 360 strings. Aggregates\nand digests, no string and no text. `alone right`: the transducer's first search and the second judge's own reading, by the same scorer.\nUsage: evidence_letters.py OUTPUT",
+ "script": "9cd84b787af99fd4f574f2a15f1269f800a979eea6619492745077b83d85bffa",
+ "plan": "6bafb93fc0e30476076c2bf13cc2d3d23e73ab755af748f51701400a840928a2",
+ "set": {
+  "clips": 720,
+  "strings": 360,
+  "made by": "SearchSpeed, letters/README.md",
+  "digests": {
+   "README.md": "7a0de5a1eb4542a0e039c2d4ffd99f12f6a8fdffb25add9e3d1db7699d592911",
+   "strings.jsonl": "361774565ff46e40e7eb833e4f84ae8d6d1c705b167e96a3b6ae41ab41c83b2a",
+   "sounds.jsonl": "55cc5121d63e826bf32f582a12cc86521ed2564b1a4b80201a46f87994cb375a",
+   "list.tsv": "73af40b71ecc093cd53c412d4b7f4de15b5f69c2406c4337c341df41c81709e3",
+   "score.py": "a827b45788ed958ad4cb142b03cc3886d1a4865f8475ea256864d7213816fb5c",
+   "frozen.sha256": "d8993d026a0147b2268187a517ed175ba83c303c79622f5795a37ebe74e5d48a"
+  }
+ },
+ "engine": {
+  "pair": "705cb532f1d7ad8fcf4779d120f665fad1c6dcde7861677e09a975d2fed70bda",
+  "shipping": "134712a2daa5d0903e7acea7439a3fb87d65c1529ab940bc41fb7cba0405673e"
+ },
+ "arms": {
+  "without": "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+  "with": "43d5f5bb5bda42d80ba995d202931a4483d0069373b14b8eeb1e2a7e137d36c9"
+ },
+ "registered score": {
+  "all": {
+   "clips": 720,
+   "without": 595,
+   "with": 597,
+   "won": 7,
+   "lost": 5,
+   "difference": [
+    2,
+    -5.0,
+    9.0
+   ]
+  },
+  "codes and numbers": {
+   "clips": 400,
+   "without": 366,
+   "with": 369,
+   "won": 3,
+   "lost": 0,
+   "difference": [
+    3,
+    0.0,
+    7.0
+   ]
+  },
+  "name": {
+   "clips": 320,
+   "without": 229,
+   "with": 228,
+   "won": 4,
+   "lost": 5,
+   "difference": [
+    -1,
+    -7.0,
+    5.0
+   ]
+  },
+  "code": {
+   "clips": 200,
+   "without": 168,
+   "with": 171,
+   "won": 3,
+   "lost": 0,
+   "difference": [
+    3,
+    0.0,
+    7.0
+   ]
+  },
+  "number": {
+   "clips": 200,
+   "without": 198,
+   "with": 198,
+   "won": 0,
+   "lost": 0,
+   "difference": [
+    0,
+    0.0,
+    0.0
+   ]
+  },
+  "alone": {
+   "clips": 244,
+   "without": 185,
+   "with": 185,
+   "won": 3,
+   "lost": 3,
+   "difference": [
+    0,
+    -5.0,
+    5.0
+   ]
+  },
+  "lead": {
+   "clips": 238,
+   "without": 202,
+   "with": 201,
+   "won": 1,
+   "lost": 2,
+   "difference": [
+    -1,
+    -4.0,
+    2.0
+   ]
+  },
+  "inside": {
+   "clips": 238,
+   "without": 208,
+   "with": 211,
+   "won": 3,
+   "lost": 0,
+   "difference": [
+    3,
+    0.0,
+    7.0
+   ]
+  },
+  "kokoro-af_river": {
+   "clips": 180,
+   "without": 164,
+   "with": 164,
+   "won": 0,
+   "lost": 0,
+   "difference": [
+    0,
+    0.0,
+    0.0
+   ]
+  },
+  "kokoro-am_onyx": {
+   "clips": 180,
+   "without": 171,
+   "with": 170,
+   "won": 0,
+   "lost": 1,
+   "difference": [
+    -1,
+    -3.0,
+    0.0
+   ]
+  },
+  "libritts-133": {
+   "clips": 180,
+   "without": 129,
+   "with": 130,
+   "won": 2,
+   "lost": 1,
+   "difference": [
+    1,
+    -2.0,
+    5.0
+   ]
+  },
+  "libritts-677": {
+   "clips": 180,
+   "without": 131,
+   "with": 133,
+   "won": 5,
+   "lost": 3,
+   "difference": [
+    2,
+    -3.0,
+    8.0
+   ]
+  }
+ },
+ "registered conditions": {
+  "1 more clips right, interval not below zero": false,
+  "2 codes and numbers lose at most 2 net": true
+ },
+ "right by group": {
+  "all": {
+   "clips": 720,
+   "pair, language models vote": 595,
+   "pair, no vote on spelled signs": 597,
+   "transducer alone, its first search": 571,
+   "Granite judge alone": 576,
+   "shipping Granite": 475
+  },
+  "kind: code": {
+   "clips": 200,
+   "pair, language models vote": 168,
+   "pair, no vote on spelled signs": 171,
+   "transducer alone, its first search": 163,
+   "Granite judge alone": 156,
+   "shipping Granite": 133
+  },
+  "kind: name": {
+   "clips": 320,
+   "pair, language models vote": 229,
+   "pair, no vote on spelled signs": 228,
+   "transducer alone, its first search": 211,
+   "Granite judge alone": 222,
+   "shipping Granite": 159
+  },
+  "kind: number": {
+   "clips": 200,
+   "pair, language models vote": 198,
+   "pair, no vote on spelled signs": 198,
+   "transducer alone, its first search": 197,
+   "Granite judge alone": 198,
+   "shipping Granite": 183
+  },
+  "frame: alone": {
+   "clips": 244,
+   "pair, language models vote": 185,
+   "pair, no vote on spelled signs": 185,
+   "transducer alone, its first search": 171,
+   "Granite judge alone": 168,
+   "shipping Granite": 148
+  },
+  "frame: inside": {
+   "clips": 238,
+   "pair, language models vote": 208,
+   "pair, no vote on spelled signs": 211,
+   "transducer alone, its first search": 202,
+   "Granite judge alone": 209,
+   "shipping Granite": 163
+  },
+  "frame: lead": {
+   "clips": 238,
+   "pair, language models vote": 202,
+   "pair, no vote on spelled signs": 201,
+   "transducer alone, its first search": 198,
+   "Granite judge alone": 199,
+   "shipping Granite": 164
+  },
+  "voice: kokoro-af_river": {
+   "clips": 180,
+   "pair, language models vote": 164,
+   "pair, no vote on spelled signs": 164,
+   "transducer alone, its first search": 162,
+   "Granite judge alone": 161,
+   "shipping Granite": 143
+  },
+  "voice: kokoro-am_onyx": {
+   "clips": 180,
+   "pair, language models vote": 171,
+   "pair, no vote on spelled signs": 170,
+   "transducer alone, its first search": 165,
+   "Granite judge alone": 166,
+   "shipping Granite": 152
+  },
+  "voice: libritts-133": {
+   "clips": 180,
+   "pair, language models vote": 129,
+   "pair, no vote on spelled signs": 130,
+   "transducer alone, its first search": 122,
+   "Granite judge alone": 124,
+   "shipping Granite": 89
+  },
+  "voice: libritts-677": {
+   "clips": 180,
+   "pair, language models vote": 131,
+   "pair, no vote on spelled signs": 133,
+   "transducer alone, its first search": 122,
+   "Granite judge alone": 125,
+   "shipping Granite": 91
+  }
+ },
+ "readings": {
+  "without": "94b389bffb24af7dd4f6be6a3d40a3fa391f4c2ab04820130bcec82993414cc1",
+  "with": "383d3473780d262c7458cc8fdfd470705dba56d891cba204924a267f93b49a1f",
+  "shipping": "08d04fedc82a37892f484eb76713834eb263d509cf56d9bada4272d1d067cca6"
+ },
+ "wrong clips of the pair": {
+  "all": 125,
+  "neither network alone is right": 97,
+  "one of them or both are right": 28
+ }
+}

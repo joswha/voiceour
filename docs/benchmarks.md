@@ -9747,3 +9747,47 @@ tasks are read from a script. The two public voices are the ones that tested the
 reward for names. The pairs that learned from the [names
 speech](#agentbench-w11-real-speech-with-initialisms-and-rare-names--2026-12-25)
 are not in the first table, because 4,433 of its clips were in their training.
+
+## AgentBench W11: spelled strings without a vote of the language models — 2026-12-25
+
+**Taking the vote on spelled letters away from the language models does not help:
+597 of 720 clips are right instead of 595. The rule stays out.** All numbers are in
+the [evidence file](../benchmarks/results/20261225-agentbench-w11-spelled-letters.json).
+
+The [pair of the third round](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24)
+reads 112 of the 138 open spelled strings, one fewer than its conditions ask for. In
+one string that it loses, both recognizers alone hear `B E A T R I Z`, but the choice
+among wordings takes `B E A T R I C K`. People spell a name because it is not the
+usual one, so a model of written text might be a bad judge of its letters.
+
+The rule: three or more single letters or digits in a row are a spelled run. Two
+wordings that differ only in signs of such runs get the same score from the
+four-gram and SmolLM2, the higher of the two. The transducer's own score and Granite
+decide between them.
+
+The idea came from the 138 strings, so they could not test it. The
+[test](../benchmarks/results/20261225-agentbench-w11-spelled-letters.json) was
+registered before the program had the rule and before any clip existed: 360 strings
+drawn by program, each read by two of four synthetic voices, alone, after a short lead
+or inside a sentence. The rule had to win clips, with a 95% interval that does not reach
+below zero.
+
+| Clips with the exact string | Clips | Pair | Pair with the rule | Transducer alone | Granite judge alone | Shipping Granite |
+|---|---:|---:|---:|---:|---:|---:|
+| Names, spelled letter by letter | 320 | 229 | 228 | 211 | 222 | 159 |
+| Codes of letters and digits | 200 | 168 | 171 | 163 | 156 | 133 |
+| Numbers, digit by digit | 200 | 198 | 198 | 197 | 198 | 183 |
+| **All** | 720 | **595** | **597** | 571 | 576 | 475 |
+
+The rule wins seven clips and loses five (+2, 95% interval −5 to 9), so it misses the
+first condition. The developer requests, commands, callers and the 138 strings were
+not read with it.
+
+The language models are rarely the cause. In 97 of the pair's 125 wrong clips
+neither recognizer alone has the string right. Better letters must therefore come
+from the recognizers. The choice among wordings helps as it is: the pair has 24 clips
+more than the transducer alone.
+
+The speech is clean and synthetic, and both networks have trained on other clips of
+these synthesizers. Two voices are much harder than the others (260 of 360 clips
+right against 335 of 360).
