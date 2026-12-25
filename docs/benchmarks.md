@@ -9938,3 +9938,129 @@ A last stage trained Granite on the names speech with names in its own small
 letters. Neither arm passed its rule: both cost more than 5 on the developer
 requests. So no tenth pair was read, and whether one of these pairs goes on is for
 the owner to decide.
+
+## AgentBench W11: the final pair on the open sets — 2026-12-25
+
+**`sealed` stays closed: the final pair fails two open gates, `controls` and
+`latency`. On the eight technical cohorts it makes 5.42% word errors on average,
+where the goal is below 5.00% and shipping Granite makes 6.88%. On general
+speech with corrected references it makes 4.64% against 5.27%, below the goal of
+5.00%, but only on open data.** All numbers are in the [evidence
+file](../benchmarks/results/20261225-agentbench-w11-final-confirmation.json).
+
+The arm is two networks in one file: the transducer of the third round and the
+mean of three Granite runs, with SmolLM2-135M, a four-gram, a spelling list and
+catalogue names. Granite scores names [in its own
+writing](#agentbench-w11-granite-as-a-judge-in-its-own-writing--2026-12-25).
+Both systems ran natively on one M5 Ultra.
+
+**How it was chosen.** [Nine
+pairs](#agentbench-w11-the-pairs-held-against-the-conditions--2026-12-25) were
+held against conditions on open data, and none could go on by the rules. The
+only pair that held every condition missed a stricter limit for the score, which
+was added that morning before it was read. At 09:49 the owner let this arm go
+on, although it spells 112 of 138 strings right where 113 are asked. He also
+ruled that it may not lose clearly more passages than shipping Granite, where
+the earlier wording was "no more". No other limit was changed.
+
+### Gates
+
+| Gate | Pair | Limit | Holds |
+|---|---:|---:|---|
+| Words on made sounds, agreed / other kinds | 0 / 3 | 6 / 11 | yes |
+| New text on the noise set | 0 | 0 | yes |
+| Cohorts with more exact misses than shipping Granite | 0 of 8 | 0 | yes |
+| New forbidden forms, `controls` / `syntax` | 0 / **1** | 0 / 0 | **no** |
+| Warm latency, p95 | **25.18 ms** | 24.07 ms | **no** |
+| Size | 995,765,359 bytes | 1,000,000,000 | yes |
+| December, original references, above shipping | −0.10 points | +0.10 | yes |
+| December, corrected references, above shipping | −0.63 points | +0.10 | yes |
+| Passages of real lost words | not counted | not clearly more | open |
+
+The last three rows form the general gate for the opening. It is formally open:
+the files for the judges exist, but nobody judged them, because the count could
+no longer open anything. The older general gate for product work fails: the gain
+is below 0.5 points, and 20 passages of two or more words are newly left out.
+
+**`controls`.** The recognizer wrote the sentence right. The app's present text
+stage then turned a spoken "dot" between two ordinary words into a full stop.
+This is a [fault already
+reported](#agentbench-w11-complete-systems-on-new-voices-recorded-requests-and-long-dictations--2026-12-25).
+The gate reads the delivered text, so it counts.
+
+**`latency`.** The three rounds agree, so this is not chance. The quiet pass of
+24 December gave 1.01 times shipping Granite for the decode alone, where this
+one gives 1.16, but it read 200 other clips. The cohorts leave 102 wordings open
+for each clip where those left 55, at the same length. The transducer's own
+search takes 2.7 ms longer on them and SmolLM2 0.5 ms. The expectation from the
+other clips was too optimistic.
+
+| Warm, 515 clips, three rounds | p50 | p95 | p95 by round |
+|---|---:|---:|---:|
+| Pair | 19.05 ms | 25.18 ms | 25.27, 25.18, 24.99 |
+| Shipping Granite | 19.91 ms | 21.88 ms | 21.82, 21.83, 22.07 |
+| Pair, 300 ms of rest before each clip | 47.09 ms | 65.56 ms | |
+| Shipping Granite, the same | 42.42 ms | 60.64 ms | |
+
+Decode and text stages count. The pair takes 1.15 times as long, and 1.1 is
+allowed; it stays below the other limit of 50 ms. The passes with rests are
+reported only. Both passes counted as quiet, with a load of 3 to 6 and other
+programs on 13 to 20% of the GPU.
+
+### The technical cohorts
+
+| Cohort | Recordings | Word errors, pair | Shipping | Difference (95%) | Exact misses, pair | Shipping |
+|---|---:|---:|---:|---|---:|---:|
+| `fresh` | 128 | 3.99% | 6.84% | −4.07 to −1.64 | 62 | 102 |
+| `common` | 192 | 5.29% | 7.66% | −3.27 to −1.47 | 77 | 141 |
+| `reserve` | 15 | 4.31% | 7.66% | −7.74 to +0.49 | 10 | 11 |
+| `search` | 128 | 4.11% | 5.33% | −2.40 to −0.06 | 51 | 92 |
+| `rescore` | 69 | 3.21% | 4.90% | −2.89 to −0.54 | 31 | 44 |
+| `transfer` | 38 | 4.96% | 6.11% | −2.58 to +0.18 | 18 | 30 |
+| `speakers` | 82 | 11.11% | 10.53% | −1.72 to +3.07 | 33 | 85 |
+| `news` | 12 | 6.39% | 5.97% | −0.59 to +1.61 | 25 | 29 |
+| **Mean, goal below 5.00%** | | **5.42%** (4.70 to 6.22) | 6.88% (6.10 to 7.80) | −2.16 to −0.78 | | |
+
+Word errors are read after the research renderer. The range expected for the
+pair at 08:17, before any cohort was read, was 4.4 to 5.3% for the mean and 8 to
+10% for `speakers`; for the earlier pair it had been 4.6 to 5.4% at 06:20.
+**Both results lie outside the range for this arm, on the wrong side.** The
+other seven were expected between 4 and 6.5%; `fresh` and `rescore` are lower.
+
+**The gain is large on one voice.** One man reads the first six cohorts and also
+the real technical sentences in the training data, partly in the same sessions.
+There the pair makes 4.31% against 6.42% (difference −2.10, −2.97 to −1.33). On
+`speakers` and `news`, which other people read, it makes 8.75% against 8.25%
+(+0.50, −0.76 to +1.90), though it misses fewer exact terms on both. The two
+sets have only 94 recordings, and they differ in more than the voice. On 544
+recordings of accented speech the pair is better: 10.85% against 13.86% (−3.93
+to −2.12). So on other voices the pair writes more exact terms, but fewer word
+errors on technical speech are not shown there.
+
+### Developer and general speech
+
+| | Pair | Shipping Granite |
+|---|---:|---:|
+| Values recovered on the 91 developer recordings, of 440 | 410 | 291 |
+| Word edits of 11,072 words | 257 | 1,169 |
+| Complete requests | 63 | 16 |
+| December, original references | 5.46% | 5.55% |
+| December, nine corrected corpora (`full`) | 4.64% | 5.27% |
+
+The developer recordings helped to choose every part, so these numbers are
+optimistic. The difference on `full` is −0.63 points (−0.93 to −0.31). Most of
+it comes from Earnings22, which has three calls; without that corpus it is
+−0.32.
+
+### What follows
+
+- **`sealed` and the independent recordings were not read.** No protocol was
+  frozen.
+- **The cohorts are spent as a test.** A transducer has now read them. They no
+  longer test any arm that is changed because of these numbers.
+- **The jargon goal is out of reach for this arm.** It asks for the mean of the
+  eight cohorts and for all 300 VoiceCodeBench recordings, both below 5.00%. The
+  first part is read.
+
+The intervals redraw single recordings. Many share a session, so the true ranges
+are wider.

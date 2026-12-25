@@ -1,0 +1,701 @@
+{
+  "accented_speech": {
+    "difference_ci95": [
+      -3.93,
+      -2.12
+    ],
+    "pair": 10.85,
+    "recordings": 544,
+    "shipping": 13.86
+  },
+  "controls": {
+    "controls": {
+      "pair": {
+        "exact_misses": 14,
+        "forbidden": 0,
+        "new_forbidden": 0
+      },
+      "shipping": {
+        "exact_misses": 22,
+        "forbidden": 0,
+        "new_forbidden": 0
+      }
+    },
+    "syntax": {
+      "pair": {
+        "exact_misses": 29,
+        "forbidden": 23,
+        "new_forbidden": 1
+      },
+      "shipping": {
+        "exact_misses": 30,
+        "forbidden": 23,
+        "new_forbidden": 0
+      }
+    }
+  },
+  "developer": {
+    "pair": {
+      "complete": 63,
+      "of": 440,
+      "percent": 2.32,
+      "reference_words": 11072,
+      "values": 410,
+      "word_edits": 257
+    },
+    "shipping": {
+      "complete": 16,
+      "values": 291,
+      "word_edits": 1169
+    }
+  },
+  "expected": {
+    "for a pair under addendum 4, 25 December 08:17": {
+      "mean_of_the_eight": [
+        4.8,
+        4.4,
+        5.3
+      ],
+      "speakers": [
+        9,
+        8,
+        10
+      ],
+      "the other cohorts between": [
+        4,
+        6.5
+      ]
+    },
+    "for the standing pair, 25 December 06:20": {
+      "mean_of_the_eight": [
+        5.0,
+        4.6,
+        5.4
+      ],
+      "speakers": [
+        9,
+        8,
+        10
+      ]
+    }
+  },
+  "gates": {
+    "controls": {
+      "holds": false
+    },
+    "first_use": {
+      "holds": true
+    },
+    "general, for product work": {
+      "holds": false,
+      "new_multiword_deletions": 20,
+      "reasons": [
+        "DELETION_HAZARD",
+        "BENEFIT_POINT_MISS"
+      ]
+    },
+    "general, for the opening": {
+      "allowed_above_shipping": 0.1,
+      "both_within": true,
+      "full": {
+        "B": 5.27,
+        "arm": 4.64,
+        "difference": -0.63
+      },
+      "holds": null,
+      "original": {
+        "B": 5.55,
+        "arm": 5.46,
+        "difference": -0.1
+      },
+      "why": "its third part, the count of lost passages, was not made"
+    },
+    "latency": {
+      "holds": false
+    },
+    "made sounds with words": {
+      "holds": true,
+      "of": {
+        "agreed": 432,
+        "unlike the training": 135
+      },
+      "pair": {
+        "agreed": 0,
+        "unlike the training": 3
+      },
+      "shipping": {
+        "agreed": 6,
+        "unlike the training": 11
+      }
+    },
+    "noise": {
+      "holds": true
+    },
+    "size": {
+      "holds": true
+    }
+  },
+  "general_speech": {
+    "corrected": {
+      "mixed": {
+        "B": 5.496384904081763,
+        "arm": 5.331243762934947,
+        "below_five": false,
+        "ci95": [
+          -0.39311102841086276,
+          0.0828264351938903
+        ],
+        "difference": -0.16514114114681622,
+        "within_tolerance": true
+      },
+      "strict": {
+        "B": 5.368320532118395,
+        "arm": 5.07993930077223,
+        "below_five": false,
+        "ci95": [
+          -0.5393166041486706,
+          -0.021418180071328927
+        ],
+        "difference": -0.28838123134616556,
+        "within_tolerance": true
+      }
+    },
+    "full": {
+      "B": 5.266091870363464,
+      "arm": 4.636875134593204,
+      "below_five": true,
+      "by_corpus": {
+        "B": {
+          "ami": {
+            "edits": 102,
+            "rate": 6.288532675709002,
+            "words": 1622
+          },
+          "common-voice": {
+            "edits": 131,
+            "rate": 6.971793507184673,
+            "words": 1879
+          },
+          "earnings22": {
+            "edits": 701,
+            "rate": 8.641518737672584,
+            "words": 8112
+          },
+          "fleurs": {
+            "edits": 200,
+            "rate": 4.420866489832007,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "edits": 440,
+            "rate": 10.365135453474677,
+            "words": 4245
+          },
+          "ls-clean": {
+            "edits": 34,
+            "rate": 0.9122618728199624,
+            "words": 3727
+          },
+          "ls-other": {
+            "edits": 83,
+            "rate": 2.581648522550544,
+            "words": 3215
+          },
+          "spgispeech": {
+            "edits": 146,
+            "rate": 3.0159058045858296,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "edits": 367,
+            "rate": 4.197163769441903,
+            "words": 8744
+          }
+        },
+        "arm": {
+          "ami": {
+            "edits": 116,
+            "rate": 7.151664611590629,
+            "words": 1622
+          },
+          "common-voice": {
+            "edits": 127,
+            "rate": 6.7589143161255985,
+            "words": 1879
+          },
+          "earnings22": {
+            "edits": 448,
+            "rate": 5.522682445759369,
+            "words": 8112
+          },
+          "fleurs": {
+            "edits": 169,
+            "rate": 3.735632183908046,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "edits": 408,
+            "rate": 9.6113074204947,
+            "words": 4245
+          },
+          "ls-clean": {
+            "edits": 42,
+            "rate": 1.1269117252481888,
+            "words": 3727
+          },
+          "ls-other": {
+            "edits": 80,
+            "rate": 2.488335925349922,
+            "words": 3215
+          },
+          "spgispeech": {
+            "edits": 131,
+            "rate": 2.7060524684982443,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "edits": 230,
+            "rate": 2.6303751143641354,
+            "words": 8744
+          }
+        }
+      },
+      "ci95": [
+        -0.9271671373866867,
+        -0.31144988684376373
+      ],
+      "difference": -0.6292167357702603,
+      "script": "8322216b363098901e9a9065349f536b7785a97143e3206220b7e8295e35b2b5",
+      "within_tolerance": true,
+      "without_earnings22": {
+        "B": 4.844163511949825,
+        "arm": 4.526149220697433
+      }
+    },
+    "original": {
+      "B": 5.553774429245823,
+      "arm": 5.458498796994384,
+      "below_five": false,
+      "difference": -0.09527563225143876,
+      "new_multiword_deletions": 20,
+      "paired_gate": "reject",
+      "reasons": [
+        "DELETION_HAZARD",
+        "BENEFIT_POINT_MISS"
+      ],
+      "within_tolerance": true
+    }
+  },
+  "inputs": {
+    "arm_file": "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+    "engine": "705cb532f1d7ad8fcf4779d120f665fad1c6dcde7861677e09a975d2fed70bda",
+    "engine_sources": {
+      "files": 79,
+      "list_sha256": "ae42e657b1b2ffe4a4b951d7f53b527363e4df22045745affc34a250947e3c33"
+    },
+    "files": {
+      "decoder": {
+        "bytes": 110529632,
+        "sha256": "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b"
+      },
+      "granite": {
+        "bytes": 329502368,
+        "sha256": "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995"
+      },
+      "language": {
+        "bytes": 114270848,
+        "sha256": "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90"
+      },
+      "names": {
+        "bytes": 355087,
+        "sha256": "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+      },
+      "recognizer": {
+        "bytes": 441107424,
+        "sha256": "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377"
+      }
+    },
+    "open_record": "b1ec43ad7b9801b28765f712555e98f496fc3d0869064c0cfae7d01d0c49cc61",
+    "plan": {
+      "addendum-1.md": "f408ac93323ea230b9111beedd93eb646ae8f9f8982e3eb0605cb5cccff1b902",
+      "addendum-2.md": "a347005b5666557530096c4f779e95935f3c03e13f8732b21b80b02d9eb21b0a",
+      "addendum-3.md": "46242da2a07450ed8f2bf77ef546cf87b9d04088b4fd07aacdbdff2e04e5ec4b",
+      "addendum-4.md": "899494792dafc59185b4a615609b64e0d4913600fff2a97ce0294f6993fb700c",
+      "expected-2.md": "332863ce57df921d0ab720890714cd93cd037e28bd173e7c7e9f74fe51d160db",
+      "owner-rulings.md": "c41b73de0bb7d68c09402085691b4d5f530fb8397c777c727fe99d5b47125f74",
+      "plan.md": "79231351a94e426bb6690c2e6ecc64ad4670e5e3797294bd0134752f30d99f0b"
+    },
+    "protocol_draft": "18b2896f9deb9ae1aa032963c8069ad5f6c815f72cdff4f964eca808401faaa7",
+    "script": "3dc4d0d7f4ce93454882eac6f909fcd336324f2d93a97b755751fd055f8eec2d"
+  },
+  "latency_ms": {
+    "after_300_ms_of_rest_reported_only": {
+      "pair": {
+        "p50": 47.09,
+        "p95": 65.56
+      },
+      "shipping": {
+        "p50": 42.42,
+        "p95": 60.64
+      }
+    },
+    "clips": 517,
+    "decode alone, p95 of pair and shipping, ratio": {
+      "200 other clips on 24 December": [
+        21.06,
+        20.74,
+        1.015
+      ],
+      "these cohorts": [
+        24.21,
+        20.87,
+        1.16
+      ]
+    },
+    "gpu_percent_of_others": [
+      16.0,
+      12.8
+    ],
+    "limit": 24.07,
+    "one_minute_load": [
+      5.37,
+      5.49
+    ],
+    "p95_by_round": [
+      {
+        "pair": 25.27,
+        "shipping": 21.82
+      },
+      {
+        "pair": 25.18,
+        "shipping": 21.83
+      },
+      {
+        "pair": 24.99,
+        "shipping": 22.07
+      }
+    ],
+    "pair": {
+      "p50": 19.05,
+      "p95": 25.18
+    },
+    "quiet": true,
+    "ratio_of_p95": 1.151,
+    "readings_over_the_limit": 145,
+    "rounds": 3,
+    "shipping": {
+      "p50": 19.91,
+      "p95": 21.88
+    },
+    "the pair of 24 December": "one transducer run in place of the mean of two, otherwise files of the same types and sizes; engine pinned-8",
+    "warm_clips": 515,
+    "why, mean p50 p95 for each clip": {
+      "SmolLM2 on the wordings, ms": {
+        "200 other clips on 24 December": [
+          2.88,
+          2.92,
+          4.08
+        ],
+        "these cohorts": [
+          3.38,
+          3.37,
+          4.4
+        ]
+      },
+      "open wordings": {
+        "200 other clips on 24 December": [
+          54.65,
+          40.0,
+          157.0
+        ],
+        "these cohorts": [
+          101.59,
+          91.0,
+          206.2
+        ]
+      },
+      "seconds of sound": {
+        "200 other clips on 24 December": [
+          4.97,
+          4.7,
+          7.47
+        ],
+        "these cohorts": [
+          4.96,
+          4.69,
+          7.44
+        ]
+      },
+      "the first encoder, ms": {
+        "200 other clips on 24 December": [
+          8.29,
+          7.54,
+          9.9
+        ],
+        "these cohorts": [
+          8.09,
+          7.57,
+          9.97
+        ]
+      },
+      "the transducer's search on the CPU, ms": {
+        "200 other clips on 24 December": [
+          4.59,
+          4.36,
+          7.92
+        ],
+        "these cohorts": [
+          7.33,
+          7.04,
+          11.04
+        ]
+      },
+      "whole decode, ms": {
+        "200 other clips on 24 December": [
+          15.91,
+          15.45,
+          21.06
+        ],
+        "these cohorts": [
+          18.9,
+          18.34,
+          24.21
+        ]
+      }
+    }
+  },
+  "mean_of_the_eight": {
+    "difference": -1.45,
+    "difference_ci95": [
+      -2.16,
+      -0.78
+    ],
+    "goal_below": 5.0,
+    "pair": 5.42,
+    "pair_ci95": [
+      4.7,
+      6.22
+    ],
+    "shipping": 6.88,
+    "shipping_ci95": [
+      6.1,
+      7.8
+    ]
+  },
+  "method": "The confirmation of the final pair on the open sets: gates, technical cohorts, latency, size, developer and general numbers, and what was expected.\nAggregates only: no text, term or name of a recording enters the file. Usage: evidence.py OUT, from the repository, through w11/scratch/run.sh\n\n  intervals    95%, 10,000 redraws of the recordings of each cohort; both systems share a redraw. Recordings of one session are not independent, so\n               the true intervals are wider\n",
+  "six_cohorts_of_the_known_speaker": {
+    "difference": -2.1,
+    "difference_ci95": [
+      -2.97,
+      -1.33
+    ],
+    "pair": 4.31,
+    "pair_ci95": [
+      3.57,
+      5.12
+    ],
+    "shipping": 6.42,
+    "shipping_ci95": [
+      5.51,
+      7.47
+    ]
+  },
+  "size": {
+    "candidate_bytes": 770609792,
+    "language_model_bytes": 225155567,
+    "no_size_change": false,
+    "pin_bytes": 505663136,
+    "total_bytes": 995765359,
+    "under_one_gigabyte": true
+  },
+  "state": {
+    "cases": 57,
+    "independent_recordings_read": false,
+    "judges_files": {
+      "first": "ec7110fb0812d61251f1a9cd7bcc3d780835b8d01c3686bad30f3dd4d0e2389f",
+      "sharp": "81fa52317e219e06a9038c912070d57d23ba78d5f1224f2f41f280f2f0d367b2"
+    },
+    "lost_passages": "The files for the judges exist and were not judged, because their count could no longer open anything.",
+    "protocol_frozen": false,
+    "sealed_opened": false
+  },
+  "technical_cohorts": {
+    "common": {
+      "edits": {
+        "pair": 132,
+        "shipping": 191
+      },
+      "exact_misses": {
+        "pair": 77,
+        "shipping": 141
+      },
+      "recordings": 192,
+      "reference_words": 2493,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -3.27,
+          -1.47
+        ],
+        "pair": 5.29,
+        "shipping": 7.66
+      }
+    },
+    "fresh": {
+      "edits": {
+        "pair": 63,
+        "shipping": 108
+      },
+      "exact_misses": {
+        "pair": 62,
+        "shipping": 102
+      },
+      "recordings": 128,
+      "reference_words": 1578,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -4.07,
+          -1.64
+        ],
+        "pair": 3.99,
+        "shipping": 6.84
+      }
+    },
+    "news": {
+      "edits": {
+        "pair": 45,
+        "shipping": 42
+      },
+      "exact_misses": {
+        "pair": 25,
+        "shipping": 29
+      },
+      "recordings": 12,
+      "reference_words": 704,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -0.59,
+          1.61
+        ],
+        "pair": 6.39,
+        "shipping": 5.97
+      }
+    },
+    "rescore": {
+      "edits": {
+        "pair": 36,
+        "shipping": 55
+      },
+      "exact_misses": {
+        "pair": 31,
+        "shipping": 44
+      },
+      "recordings": 69,
+      "reference_words": 1122,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -2.89,
+          -0.54
+        ],
+        "pair": 3.21,
+        "shipping": 4.9
+      }
+    },
+    "reserve": {
+      "edits": {
+        "pair": 9,
+        "shipping": 16
+      },
+      "exact_misses": {
+        "pair": 10,
+        "shipping": 11
+      },
+      "recordings": 15,
+      "reference_words": 209,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -7.74,
+          0.49
+        ],
+        "pair": 4.31,
+        "shipping": 7.66
+      }
+    },
+    "search": {
+      "edits": {
+        "pair": 74,
+        "shipping": 96
+      },
+      "exact_misses": {
+        "pair": 51,
+        "shipping": 92
+      },
+      "recordings": 128,
+      "reference_words": 1800,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -2.4,
+          -0.06
+        ],
+        "pair": 4.11,
+        "shipping": 5.33
+      }
+    },
+    "speakers": {
+      "edits": {
+        "pair": 96,
+        "shipping": 91
+      },
+      "exact_misses": {
+        "pair": 33,
+        "shipping": 85
+      },
+      "recordings": 82,
+      "reference_words": 864,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -1.72,
+          3.07
+        ],
+        "pair": 11.11,
+        "shipping": 10.53
+      }
+    },
+    "transfer": {
+      "edits": {
+        "pair": 26,
+        "shipping": 32
+      },
+      "exact_misses": {
+        "pair": 18,
+        "shipping": 30
+      },
+      "recordings": 38,
+      "reference_words": 524,
+      "rendered_word_error": {
+        "difference_ci95": [
+          -2.58,
+          0.18
+        ],
+        "pair": 4.96,
+        "shipping": 6.11
+      }
+    }
+  },
+  "two_cohorts_of_other_voices": {
+    "difference": 0.5,
+    "difference_ci95": [
+      -0.76,
+      1.9
+    ],
+    "pair": 8.75,
+    "pair_ci95": [
+      6.93,
+      10.9
+    ],
+    "shipping": 8.25,
+    "shipping_ci95": [
+      6.71,
+      9.95
+    ]
+  }
+}
