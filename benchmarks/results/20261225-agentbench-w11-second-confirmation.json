@@ -1,0 +1,862 @@
+{
+  "december": {
+    "full": {
+      "B": 5.27,
+      "arm": 4.64,
+      "ci95": [
+        -0.93,
+        -0.31
+      ],
+      "difference": -0.63
+    },
+    "original": {
+      "B": 5.55,
+      "arm": 5.46,
+      "difference": -0.1
+    }
+  },
+  "do_the_judges_earn_their_place": {
+    "exact_misses": {
+      "common": {
+        "shipping": 141,
+        "with_judges": 77,
+        "without": 84
+      },
+      "fresh": {
+        "shipping": 102,
+        "with_judges": 62,
+        "without": 65
+      },
+      "news": {
+        "shipping": 29,
+        "with_judges": 25,
+        "without": 27
+      },
+      "rescore": {
+        "shipping": 44,
+        "with_judges": 31,
+        "without": 36
+      },
+      "reserve": {
+        "shipping": 11,
+        "with_judges": 10,
+        "without": 8
+      },
+      "search": {
+        "shipping": 92,
+        "with_judges": 51,
+        "without": 52
+      },
+      "speakers": {
+        "shipping": 85,
+        "with_judges": 33,
+        "without": 36
+      },
+      "transfer": {
+        "shipping": 30,
+        "with_judges": 18,
+        "without": 18
+      }
+    },
+    "gates": {
+      "general": true,
+      "sealed": true,
+      "size": true,
+      "technical": false
+    }
+  },
+  "expected, 25 December 16:50": {
+    "all_300": [
+      2.3,
+      1362
+    ],
+    "independent_difference_on_the_six": [
+      -0.3,
+      -0.7,
+      0.1
+    ],
+    "independent_primary": [
+      4.8,
+      4.5,
+      5.1
+    ],
+    "latency_ratio": [
+      1.03,
+      0.98,
+      1.08
+    ],
+    "mean_of_the_eight": 5.42,
+    "new_forbidden": [
+      0,
+      0
+    ],
+    "sealed_values": [
+      952,
+      935,
+      968
+    ],
+    "sealed_word_error": [
+      2.3,
+      2.0,
+      2.7
+    ]
+  },
+  "independent_general_test": {
+    "by_corpus": {
+      "ami": {
+        "ci95": [
+          0.09,
+          1.55
+        ],
+        "difference": 0.88,
+        "groups": 19,
+        "on the earlier rows": {
+          "pair": 7.15,
+          "shipping": 6.29
+        },
+        "pair": {
+          "edits": 1574,
+          "percent": 9.94,
+          "words": 15834
+        },
+        "shipping": {
+          "edits": 1434,
+          "percent": 9.06,
+          "words": 15834
+        }
+      },
+      "earnings22": {
+        "ci95": [
+          -7.25,
+          2.26
+        ],
+        "difference": -2.3,
+        "groups": 3,
+        "on the earlier rows": {
+          "pair": 5.52,
+          "shipping": 8.64
+        },
+        "pair": {
+          "edits": 450,
+          "percent": 6.16,
+          "words": 7306
+        },
+        "shipping": {
+          "edits": 618,
+          "percent": 8.46,
+          "words": 7306
+        }
+      },
+      "fleurs": {
+        "ci95": [
+          -1.13,
+          -0.14
+        ],
+        "difference": -0.63,
+        "groups": 149,
+        "on the earlier rows": {
+          "pair": 3.74,
+          "shipping": 4.42
+        },
+        "pair": {
+          "edits": 339,
+          "percent": 4.11,
+          "words": 8250
+        },
+        "shipping": {
+          "edits": 391,
+          "percent": 4.74,
+          "words": 8250
+        }
+      },
+      "ls-clean": {
+        "ci95": [
+          0.13,
+          0.62
+        ],
+        "difference": 0.37,
+        "groups": 40,
+        "on the earlier rows": {
+          "pair": 1.13,
+          "shipping": 0.91
+        },
+        "pair": {
+          "edits": 202,
+          "percent": 1.65,
+          "words": 12233
+        },
+        "shipping": {
+          "edits": 157,
+          "percent": 1.28,
+          "words": 12233
+        }
+      },
+      "ls-other": {
+        "ci95": [
+          -0.04,
+          0.54
+        ],
+        "difference": 0.28,
+        "groups": 33,
+        "on the earlier rows": {
+          "pair": 2.49,
+          "shipping": 2.58
+        },
+        "pair": {
+          "edits": 306,
+          "percent": 2.82,
+          "words": 10853
+        },
+        "shipping": {
+          "edits": 276,
+          "percent": 2.54,
+          "words": 10853
+        }
+      },
+      "voxpopuli": {
+        "ci95": [
+          -2.33,
+          -1.49
+        ],
+        "difference": -1.9,
+        "groups": 185,
+        "on the earlier rows": {
+          "pair": 2.63,
+          "shipping": 4.2
+        },
+        "pair": {
+          "edits": 230,
+          "percent": 2.6,
+          "words": 8836
+        },
+        "shipping": {
+          "edits": 398,
+          "percent": 4.5,
+          "words": 8836
+        }
+      }
+    },
+    "december_corpora_in_the_mean": {
+      "pair": {
+        "common-voice": {
+          "edits": 127,
+          "percent": 6.76,
+          "words": 1879
+        },
+        "gigaspeech": {
+          "edits": 408,
+          "percent": 9.61,
+          "words": 4245
+        },
+        "spgispeech": {
+          "edits": 131,
+          "percent": 2.71,
+          "words": 4841
+        }
+      },
+      "shipping": {
+        "common-voice": {
+          "edits": 131,
+          "percent": 6.97,
+          "words": 1879
+        },
+        "gigaspeech": {
+          "edits": 440,
+          "percent": 10.37,
+          "words": 4245
+        },
+        "spgispeech": {
+          "edits": 146,
+          "percent": 3.02,
+          "words": 4841
+        }
+      }
+    },
+    "holds": false,
+    "limit_below": 5.0,
+    "nine, decides": {
+      "B": 5.66,
+      "B_ci95": [
+        4.8,
+        6.66
+      ],
+      "arm": 5.15,
+      "arm_ci95": [
+        4.55,
+        5.78
+      ],
+      "difference": -0.51,
+      "difference_ci95": [
+        -1.04,
+        0.01
+      ]
+    },
+    "the six new corpora": {
+      "B": 5.1,
+      "B_ci95": [
+        3.99,
+        6.5
+      ],
+      "arm": 4.55,
+      "arm_ci95": [
+        3.85,
+        5.3
+      ],
+      "difference": -0.55,
+      "difference_ci95": [
+        -1.35,
+        0.2
+      ]
+    },
+    "voxpopuli_old_text": {
+      "pair": 5.69,
+      "shipping": 5.31
+    }
+  },
+  "inputs": {
+    "arm_file": "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+    "commit_of_both": "dccff4e44d0c91993109dbbab9f804148d5b0730",
+    "engine": "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+    "expected": "9145b7a30dd64c9b03d6d5e8c3b3557127e74d6495ae2fbdcc06797297bb547d",
+    "files": {
+      "decoder": {
+        "bytes": 110529632,
+        "sha256": "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b"
+      },
+      "granite": {
+        "bytes": 329502368,
+        "sha256": "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995"
+      },
+      "language": {
+        "bytes": 114270848,
+        "sha256": "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90"
+      },
+      "names": {
+        "bytes": 355087,
+        "sha256": "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+      },
+      "recognizer": {
+        "bytes": 441107424,
+        "sha256": "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377"
+      }
+    },
+    "frozen_record": "f0341f4895630be77a418638e763c24f6a488858b5aeabf55a6f9fdc776eac15",
+    "full_record": "5f1d0e5c624de12c2b06a4251ae206c91af19fc2a1f0d26a4c70190ef1e64cfc",
+    "independent_record": "5a9f14939d2f9061de6166371c5181107193b7a95dfa7ecf6a0a9a540b09c90a",
+    "open_record": "e51f420cb0960719470c3d11ab646f421ffb24b0b24d41872b029a9fa8d80722",
+    "protocol": "5768a606e0d03cf81b282cf2e5353080690f945b59af889c8ba1b296037cded3",
+    "rulings": "1cfc533ff34935929790212e77cee0cde2e922de00c2cf4acaa532ae70ede4fe",
+    "script": "42a7aa759751550ca23d6f788cdc116e5c3b30ff2fef565f9b88f97e121af3da"
+  },
+  "jargon_goal": {
+    "all_300_below_5": true,
+    "mean_below_5": false,
+    "mean_of_the_eight_cohorts": 5.42,
+    "met": false
+  },
+  "latency_ms": {
+    "after_300_ms_of_rest_reported_only": {
+      "pair": {
+        "p50": 37.86,
+        "p95": 58.57
+      },
+      "shipping": {
+        "p50": 41.44,
+        "p95": 58.94
+      }
+    },
+    "clips": 517,
+    "first attempt": {
+      "pair": {
+        "p50": 19.05,
+        "p95": 25.18
+      },
+      "shipping": {
+        "p50": 19.91,
+        "p95": 21.88
+      }
+    },
+    "gpu_percent_of_others": [
+      11.2,
+      11.2
+    ],
+    "limit": 24.18,
+    "one_minute_load": [
+      3.55,
+      2.98
+    ],
+    "p95_by_round": [
+      {
+        "pair": 22.58,
+        "shipping": 22.26
+      },
+      {
+        "pair": 22.25,
+        "shipping": 21.87
+      },
+      {
+        "pair": 21.98,
+        "shipping": 21.84
+      }
+    ],
+    "pair": {
+      "p50": 16.74,
+      "p95": 22.27
+    },
+    "quiet": true,
+    "ratio_of_p95": 1.013,
+    "rounds": 3,
+    "shipping": {
+      "p50": 19.87,
+      "p95": 21.98
+    }
+  },
+  "lost_passages": {
+    "cases": 57,
+    "chance_of_this_many_or_more": 0.875,
+    "condition": "not clearly more",
+    "first": {
+      "cases_file": "ec7110fb0812d61251f1a9cd7bcc3d780835b8d01c3686bad30f3dd4d0e2389f",
+      "cases_with_one_class_for_all_three": 56,
+      "each_judge_alone": [
+        {
+          "pair": 2,
+          "shipping": 4
+        },
+        {
+          "pair": 2,
+          "shipping": 4
+        },
+        {
+          "pair": 3,
+          "shipping": 4
+        }
+      ],
+      "instructions": "a3dae8f067388074b307a3132128f4696f61cea8f07f14b617d888a6c0e7fd06",
+      "pair": 2,
+      "shipping": 4
+    },
+    "holds": true,
+    "no_more_would_have_held": true,
+    "sharper, decides": {
+      "cases_file": "81fa52317e219e06a9038c912070d57d23ba78d5f1224f2f41f280f2f0d367b2",
+      "cases_with_one_class_for_all_three": 56,
+      "each_judge_alone": [
+        {
+          "pair": 1,
+          "shipping": 2
+        },
+        {
+          "pair": 0,
+          "shipping": 2
+        },
+        {
+          "pair": 0,
+          "shipping": 2
+        }
+      ],
+      "instructions": "0abbb82073f0e73b860bfde4e64169e38be757e491845e1af75b78cc33f0bd1f",
+      "pair": 1,
+      "shipping": 2
+    }
+  },
+  "made_sounds_with_words": {
+    "of": {
+      "agreed": 432,
+      "unlike the training": 135
+    },
+    "pair": {
+      "agreed": 0,
+      "unlike the training": 3
+    },
+    "shipping": {
+      "agreed": 6,
+      "unlike the training": 11
+    }
+  },
+  "method": "The second confirmation of the final pair: what changed since the first, the open gates, the judges' count, `sealed`, the independent general\ntest, and what was expected. Aggregates only: no text, term or name of a recording enters the file.\nUsage: evidence.py OUT, from the repository, through w11/scratch/run.sh. Nothing is decoded; the finished records and stored texts are read.\n\n  intervals    95%, 10,000 redraws of whole recordings for `sealed` and all 300, where both systems share a redraw; of speakers, sentences, speeches\n               and calls for the independent test, as its record says\n",
+  "open_gates": {
+    "controls": true,
+    "first_use": true,
+    "general, for product work": {
+      "holds": false,
+      "new_multiword_deletions": 20,
+      "reasons": [
+        "DELETION_HAZARD",
+        "BENEFIT_POINT_MISS"
+      ]
+    },
+    "general, for the opening": true,
+    "latency": true,
+    "noise": true,
+    "size": true
+  },
+  "published_best": {
+    "recovered": 1337,
+    "wer_percent": 3.1
+  },
+  "read": {
+    "independent began": "2026-12-25T19:09:18+0200",
+    "open sets": "25 December, 18:15 to 18:31",
+    "readings_continued_after_a_stop": [],
+    "sealed began": "2026-12-25T19:05:05+0200"
+  },
+  "sealed_gates": {
+    "sealed_entities": true,
+    "sealed_wer": true
+  },
+  "since_the_first_attempt": {
+    "build": {
+      "binary_sha256": "f8627df9235b79291363104383fd98158cf7bb83275f92830b3574b6175dba2d",
+      "commit": "56be207255e65d459a6436293f5c01105c0d5d71",
+      "record_sha256": "433eadf9e387fd90538d7d585896d9c0ebdd2b49505d22c0f4bd56331d9f3d93",
+      "text_stages_sha256": "775fe57964caaba1a9e1cc84e51fc3fb004d9ce1a63bf52a9bebdc5100ad5d85"
+    },
+    "engine_before": "705cb532f1d7ad8fcf4779d120f665fad1c6dcde7861677e09a975d2fed70bda",
+    "engine_now": "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+    "first_gates": {
+      "controls": false,
+      "first_use": true,
+      "general": false,
+      "latency": false,
+      "noise": true,
+      "size": true
+    },
+    "forbidden forms on controls and syntax, first attempt and now": {
+      "pair": [
+        [
+          0,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "shipping": [
+        [
+          0,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "recordings_that_show_equal_texts": 11987,
+    "shipping Granite": {
+      "accents": {
+        "raw_texts_that_differ": 0,
+        "recordings": 544
+      },
+      "common": {
+        "delivered_texts_that_differ": 1,
+        "raw_texts_that_differ": 0,
+        "recordings": 192
+      },
+      "controls": {
+        "delivered_texts_that_differ": 1,
+        "raw_texts_that_differ": 0,
+        "recordings": 62
+      },
+      "dev": {
+        "delivered_texts_that_differ": 18,
+        "raw_texts_that_differ": 0,
+        "recordings": 91
+      },
+      "fresh": {
+        "delivered_texts_that_differ": 1,
+        "raw_texts_that_differ": 0,
+        "recordings": 128
+      },
+      "general": {
+        "delivered_texts_that_differ": 15,
+        "raw_texts_that_differ": 0,
+        "recordings": 1880
+      },
+      "news": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 12
+      },
+      "noise": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 24
+      },
+      "rescore": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 69
+      },
+      "reserve": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 15
+      },
+      "search": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 128
+      },
+      "speakers": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 82
+      },
+      "syntax": {
+        "delivered_texts_that_differ": 41,
+        "raw_texts_that_differ": 0,
+        "recordings": 72
+      },
+      "transfer": {
+        "delivered_texts_that_differ": 0,
+        "raw_texts_that_differ": 0,
+        "recordings": 38
+      }
+    },
+    "shipping Granite on sealed": {
+      "delivered_texts_that_differ": 45,
+      "raw_texts_that_differ": 0,
+      "recordings": 209
+    },
+    "the pair's delivered texts that differ": {
+      "common": 2,
+      "controls": 3,
+      "dev": 86,
+      "fresh": 1,
+      "general": 21,
+      "news": 0,
+      "noise": 0,
+      "rescore": 0,
+      "reserve": 0,
+      "search": 0,
+      "speakers": 0,
+      "syntax": 44,
+      "transfer": 0
+    },
+    "the pair's raw texts": {
+      "compared": 4395,
+      "differ": 0
+    }
+  },
+  "size": {
+    "candidate_bytes": 770609792,
+    "language_model_bytes": 225155567,
+    "no_size_change": false,
+    "pin_bytes": 505663136,
+    "total_bytes": 995765359,
+    "under_one_gigabyte": true
+  },
+  "state_of_the_art_estimate": {
+    "met": true,
+    "note": "our copy of the scoring gives the published word error of all 65 runs exactly; its count of values is an estimate and reads low",
+    "sealed_minus_developer": {
+      "ci95": [
+        -1.24,
+        1.08
+      ],
+      "difference": -0.25
+    }
+  },
+  "voicecodebench": {
+    "all 300": {
+      "ci95": {
+        "values_percent": {
+          "difference": [
+            25.03,
+            29.81
+          ],
+          "pair": [
+            91.91,
+            94.58
+          ],
+          "shipping": [
+            63.29,
+            68.37
+          ]
+        },
+        "word_error": {
+          "difference": [
+            -8.27,
+            -7.13
+          ],
+          "pair": [
+            1.62,
+            2.98
+          ],
+          "shipping": [
+            9.31,
+            10.49
+          ]
+        }
+      },
+      "pair": {
+        "complete_recordings": 216,
+        "of": 1482,
+        "reference_words": 36828,
+        "replaced, left out, added": [
+          515,
+          61,
+          215
+        ],
+        "values": 1382,
+        "values_percent": 93.25,
+        "word_edits": 791,
+        "word_error_percent": 2.15
+      },
+      "recordings": 300,
+      "shipping": {
+        "complete_recordings": 38,
+        "of": 1482,
+        "reference_words": 36828,
+        "replaced, left out, added": [
+          1673,
+          1701,
+          265
+        ],
+        "values": 976,
+        "values_percent": 65.86,
+        "word_edits": 3639,
+        "word_error_percent": 9.88
+      }
+    },
+    "developer part, chosen on": {
+      "pair": {
+        "complete_recordings": 63,
+        "of": 440,
+        "reference_words": 11072,
+        "replaced, left out, added": [
+          192,
+          22,
+          43
+        ],
+        "values": 410,
+        "values_percent": 93.18,
+        "word_edits": 257,
+        "word_error_percent": 2.32
+      },
+      "recordings": 91,
+      "shipping": {
+        "complete_recordings": 16,
+        "of": 440,
+        "reference_words": 11072,
+        "replaced, left out, added": [
+          561,
+          543,
+          65
+        ],
+        "values": 291,
+        "values_percent": 66.14,
+        "word_edits": 1169,
+        "word_error_percent": 10.56
+      }
+    },
+    "sealed": {
+      "ci95": {
+        "values_percent": {
+          "difference": [
+            24.79,
+            30.33
+          ],
+          "pair": [
+            91.53,
+            94.91
+          ],
+          "shipping": [
+            62.9,
+            68.5
+          ]
+        },
+        "word_error": {
+          "difference": [
+            -8.17,
+            -6.73
+          ],
+          "pair": [
+            1.39,
+            3.24
+          ],
+          "shipping": [
+            8.92,
+            10.36
+          ]
+        }
+      },
+      "pair": {
+        "complete_recordings": 153,
+        "of": 1042,
+        "reference_words": 25756,
+        "replaced, left out, added": [
+          323,
+          39,
+          172
+        ],
+        "values": 972,
+        "values_percent": 93.28,
+        "word_edits": 534,
+        "word_error_percent": 2.07
+      },
+      "recordings": 209,
+      "shipping": {
+        "complete_recordings": 22,
+        "of": 1042,
+        "reference_words": 25756,
+        "replaced, left out, added": [
+          1112,
+          1158,
+          200
+        ],
+        "values": 685,
+        "values_percent": 65.74,
+        "word_edits": 2470,
+        "word_error_percent": 9.59
+      }
+    },
+    "sealed, after the app's repaired text stages": {
+      "pair": {
+        "complete_recordings": 151,
+        "of": 1042,
+        "reference_words": 25756,
+        "replaced, left out, added": [
+          367,
+          623,
+          95
+        ],
+        "values": 968,
+        "values_percent": 92.9,
+        "word_edits": 1085,
+        "word_error_percent": 4.21
+      },
+      "shipping": {
+        "complete_recordings": 22,
+        "of": 1042,
+        "reference_words": 25756,
+        "replaced, left out, added": [
+          1115,
+          1386,
+          161
+        ],
+        "values": 683,
+        "values_percent": 65.55,
+        "word_edits": 2662,
+        "word_error_percent": 10.34
+      }
+    },
+    "the pair without its judges, sealed": {
+      "complete_recordings": 147,
+      "of": 1042,
+      "reference_words": 25756,
+      "replaced, left out, added": [
+        387,
+        45,
+        172
+      ],
+      "values": 964,
+      "values_percent": 92.51,
+      "word_edits": 604,
+      "word_error_percent": 2.35
+    }
+  }
+}

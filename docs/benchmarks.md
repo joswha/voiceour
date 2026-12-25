@@ -10159,3 +10159,167 @@ What this does not show:
 
 With four search threads instead of two, one pass over the technical clips gave
 21.4 ms, 0.99 times Granite. This is for information; the engine keeps two.
+
+## AgentBench W11: the second confirmation of the final pair — 2026-12-25
+
+**On VoiceCodeBench the final pair passes both closed gates: 2.07% word errors
+on the 209 `sealed` recordings, and 2.15% with 1,382 of 1,482 values on all 300,
+where the best published values are 3.10% and 1,337. The independent test of
+general speech misses: 5.15%, where the goal is below 5.00%.** All numbers are
+in the [evidence
+file](../benchmarks/results/20261225-agentbench-w11-second-confirmation.json).
+The [protocol](../research/prereg/agentbench-w11.md) was frozen and pushed
+before `sealed` was read.
+
+The arm is the one of the [first
+attempt](#agentbench-w11-the-final-pair-on-the-open-sets--2026-12-25): two
+networks in one file, a transducer and a Granite specialist, with SmolLM2-135M,
+a four-gram, a spelling list and catalogue names. Its files have 995,765,359
+bytes together. Both systems ran natively on one M5 Ultra.
+
+### Why there was a second attempt
+
+The first attempt failed two open gates, `controls` and `latency`, so `sealed`
+stayed closed. Both faults were then repaired. At 16:49 the owner ruled that the
+repair of the text stages lands on `main` and that the confirmation is repeated.
+
+- **The app's text stages.** They had turned a spoken "dot" in prose into a full
+  stop. Now the words for symbols stay words in prose, and repeated digits and
+  letters are kept. Both systems go through the repaired stages. On `syntax` the
+  forbidden forms fall from 23 to 0 for each of them.
+- **The engine.** The new one is [faster and writes the same
+  texts](#agentbench-w11-a-faster-native-engine-with-the-same-texts--2026-12-25).
+
+The networks, the weights, the gate code and all limits stayed as they were.
+Before the text stages, none of the pair's 4,395 open texts differs from the
+first attempt. **So the open gates below only show that the two repairs work.**
+They were made because of these failures, and the same recordings then tested
+them.
+
+### The open gates
+
+| Gate | Pair | Limit | Holds |
+|---|---:|---:|---|
+| Words on made sounds, agreed / other kinds | 0 / 3 | 6 / 11 | yes |
+| New text on the noise set | 0 | 0 | yes |
+| Cohorts with more exact misses than shipping Granite | 0 of 8 | 0 | yes |
+| New forbidden forms, `controls` / `syntax` | 0 / 0 | 0 / 0 | yes, before **0 / 1** |
+| Warm latency, p95 | 22.27 ms | 24.18 ms | yes, before **25.18 ms** |
+| Size | 995,765,359 bytes | 1,000,000,000 | yes |
+| December, original references, above shipping | −0.10 points | +0.10 | yes |
+| December, corrected references, above shipping | −0.63 points | +0.10 | yes |
+| Passages of real lost words | 1 | not clearly more than 2 | yes |
+
+| Latency, 517 clips | p50 | p95 | p95 by round |
+|---|---:|---:|---:|
+| Pair | 16.74 ms | 22.27 ms | 22.58, 22.25, 21.98 |
+| Shipping Granite | 19.87 ms | 21.98 ms | 22.26, 21.87, 21.84 |
+| Pair, 300 ms of rest before each clip | 37.86 ms | 58.57 ms | |
+| Shipping Granite, the same | 41.44 ms | 58.94 ms | |
+
+At p95 the pair takes 1.01 times as long, and 1.1 is allowed; before it was
+1.15. Decode and text stages count. The passes with rests are reported only.
+
+**The judges' count.** Six fresh judges read 57 cases without knowing the
+systems, three with each version of the instructions. With the sharper version,
+which decides, the pair loses 1 passage and shipping Granite 2. With the first
+version it is 2 against 4. In each group of three, all agreed on 56 cases. The
+pair had to lose "not clearly more"; "no more" would have held as well. These
+cases were known from 24 December, so the count is no new test.
+
+### VoiceCodeBench
+
+| `sealed`, 209 recordings | Pair | Shipping Granite | Limit | Holds |
+|---|---:|---:|---|---|
+| Word errors | **2.07%** (1.39 to 3.24) | 9.59% (8.92 to 10.36) | at most 5.00% | yes |
+| Word edits | 534 | 2,470 | at most 60% of shipping | yes, 22% |
+| Values of 1,042 | **972**, 93.3% | 685, 65.7% | 10 points above shipping | yes, +27.5 |
+| Complete recordings | 153 | 22 | | |
+
+| All 300 recordings | Pair | Shipping Granite | Best published |
+|---|---:|---:|---:|
+| Word errors | **2.15%** (1.62 to 2.98) | 9.88% | 3.10% |
+| Values of 1,482 | **1,382** | 976 | 1,337 |
+| Complete recordings | 216 | 38 | |
+
+- **The earlier arms** did not reach both values. The best one, the fused mean
+  of [W10](#agentbench-w10-mean-of-five-runs--2026-12-20), made 3.04% with 1,292
+  values.
+- **This is our own count, not an official score.** Our copy of the scoring
+  gives the word errors of the published runs exactly. Its count of values is an
+  estimate and reads slightly low.
+- **91 of the 300 recordings helped to choose the pair.** On them it makes
+  2.32%, so `sealed` is not worse. On `sealed` alone the interval reaches 3.24%,
+  which is above the published 3.10% for all 300.
+- **After the app's text stages** the pair keeps 968 values on `sealed` and
+  shipping Granite 683. The pair's word errors rise to 4.21%, because the
+  leaderboard expects every spoken word, and the stages write marks for some
+  words and remove repeats.
+- **`sealed` was opened in W6, W8, W9 and W10 for other weights.** None of those
+  is in this pair, but its Granite network follows the recipe of W8.
+
+### The independent test of general speech
+
+Six of the nine corpora are replaced by 3,569 other recordings and chunks that
+no research arm of W6 to W11 had read. The mean of the nine decides. Shipping
+Granite had read the VoxPopuli and Earnings22 part once, in November.
+
+| Word errors | Pair | Shipping Granite | Difference (95%) | Earlier rows, pair / shipping |
+|---|---:|---:|---|---:|
+| **Mean of nine, goal below 5.00%** | **5.15%** (4.55 to 5.78) | 5.66% (4.80 to 6.66) | −0.51 (−1.04 to +0.01) | 4.64% / 5.27% |
+| Mean of the six new ones | 4.55% | 5.10% | −0.55 (−1.35 to +0.20) | |
+| LibriSpeech clean | 1.65% | 1.28% | **+0.37** (+0.13 to +0.62) | 1.13% / 0.91% |
+| LibriSpeech other | 2.82% | 2.54% | +0.28 (−0.04 to +0.54) | 2.49% / 2.58% |
+| AMI | 9.94% | 9.06% | **+0.88** (+0.09 to +1.55) | 7.15% / 6.29% |
+| FLEURS | 4.11% | 4.74% | −0.63 (−1.13 to −0.14) | 3.74% / 4.42% |
+| VoxPopuli | 2.60% | 4.50% | −1.90 (−2.33 to −1.49) | 2.63% / 4.20% |
+| Earnings22, three calls | 6.16% | 8.46% | −2.30 (−7.25 to +2.26) | 5.52% / 8.64% |
+
+**The test is missed, and the general goal is not confirmed.** The 4.64% of the
+first attempt came from recordings that had been read many times. The new ones
+are harder for both systems: the mean rises by 0.51 points for the pair and by
+0.39 for shipping Granite. AMI alone accounts for 0.31 of each. That explains
+part of the miss and does not change it.
+
+### Expected and found
+
+The numbers were written at 16:50, before the second attempt was read.
+
+| Measure | Expected | Range | Found | In the range |
+|---|---:|---|---:|---|
+| Latency, p95 against shipping Granite | 1.03 | 0.98 to 1.08 | 1.01 | yes |
+| New forbidden forms | 0 | | 0 | yes |
+| `sealed`, word errors | 2.3% | 2.0 to 2.7 | 2.07% | yes |
+| `sealed`, values | 952 | 935 to 968 | 972 | no, better |
+| All 300, word errors and values | 2.3%, 1,362 | | 2.15%, 1,382 | |
+| Independent test, mean of nine | 4.8% | 4.5 to 5.1 | 5.15% | **no, worse** |
+| Pair minus shipping on the six new corpora | −0.3 | −0.7 to +0.1 | −0.55 | yes |
+
+### What can be claimed
+
+- **Shown:** on VoiceCodeBench one download of 996 MB with two networks makes
+  about a fifth of shipping Granite's word errors and recovers 27.5 points more
+  of the values on `sealed`, at almost the same warm speed. By our own count it
+  is better than the best published run on both measures.
+- **Not shown: below 5% on general speech.** The independent test missed it.
+- **Not shown: below 5% on jargon.** That goal also asks for the mean of the
+  eight technical cohorts, which is 5.42% as before. Read a second time, it is
+  no independent result.
+- **Not shown: a lead over shipping Granite on general speech.** Both intervals
+  on the new recordings include zero. On AMI and clean LibriSpeech the pair is
+  worse.
+- **The gate for product work fails**, as in the first attempt: on December the
+  gain is below 0.5 points, and 20 passages of two or more words are newly left
+  out. The shipping model stays.
+- **One reported check fails as well.** Granite and the language models choose
+  among the transducer's wordings. That should cost no exact term on any cohort
+  against the transducer alone. On `reserve`, with 15 recordings, the pair
+  misses 10 terms and the transducer alone 8. On the other seven cohorts it
+  misses the same number or fewer. The check is no gate.
+
+**`sealed`, the independent recordings and the eight cohorts are now spent** for
+this arm and for any arm that is changed because of these numbers. A new jargon
+test from other voices is being prepared.
+
+The intervals for VoiceCodeBench redraw single recordings. Those of the
+independent test redraw speakers, sentences, speeches and calls.
