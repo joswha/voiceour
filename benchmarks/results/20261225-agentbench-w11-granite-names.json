@@ -1,0 +1,5893 @@
+{
+ "rule of the writing": {
+  "sha256": "3df75e90cde37a242e073fd19889076ffc56432269908920cc7c3ffaa6796176",
+  "text": "# The judge's writing of names: definition and rule\n\nWritten on 25 December, about 07:25, before any number on the names clips (`held-f`, `watch-f`) with a changed judge was looked at. The test of\n`start-1.0` in the writings `cased` and `both` is running. Known before: on the open sets (yesterday, `third-1-0.75` and `third-mean2-0.75`)\nthe writing `cased` costs +0 and +1, December -0.013 and -0.014, one technical term more missed; and from the running test the strings (113\nagainst 113) and commands (1,836 against 1,846) of `cased` beside `third-mean2-0.75`.\n\n## Why\nGranite scores each wording of the transducer by the exact CTC sum of a complete text. That text is Granite's greedy text; where the\nwording says something else, the transducer's words go in as the transducer writes them (`granite_judge.own_writing`). The transducer\nwrites `JSON`, Granite was taught `json`. So a right name is charged for its capitals, and a wrong ordinary word is not.\n\n## Definition\nA second writing exists for a word that comes from the transducer, stands where the two texts differ, and has a capital letter behind its first\ncharacter. Nothing else changes: words that Granite's greedy text has already stand in the greedy text's form, and a word whose only\ncapital is its first letter (`Kubernetes`, the first word of a sentence) stays as it is.\nGranite's case of such a word (`gg_plan.cased`, the rule of its training targets since `granite-union`):\n  - The stem is the word without the marks at its end and without a final `s` or `'s`. If the stem has no small letter, the whole word becomes small: `JSON`\n    `json`, `APIs` `apis`, `W3C` `w3c`. (`H264` has no capital behind its first character and stays.)\n  - Otherwise the first character stays and the rest becomes small: `GitHub` `Github`, `iPhone` `iphone`, `PostgreSQL` `Postgresql`.\n  - Words are the parts between blanks. Single letters stay.\nTwo forms of the judge:\n  cased   The wording is scored in Granite's case alone. All such words of the complete text change at once, also those that the other places\n          of the best text hold. One sum for each wording, as today; the change is a step on the text before the tokenizer.\n  both    log(exp(sum of the text as today) + exp(sum of the text in Granite's case)): two complete texts, no combinations in which some words\n          have one writing and some the other. A second sum only where the two texts differ.\nThe same function gives the best text's own sum, from which each wording's difference is taken.\n\n## Rule\nGranite is `union-mean`. The transducers are `third-mean2-0.75` and `names-2-0.75`. For each the weights are chosen anew by the averaged grid, as for every\npair. N is the pair with the changed judge, P the pair with today's, F the transducer's first search. Recall is the exact recall of\n`ns_recall.py` on `held-f`; intervals are paired, 95%, by groups of voices. A form is accepted if with both transducers:\n  1. initialisms: the recall of N is not below F's; or N has lost at most half of what P loses against F, and the interval of N - P lies above zero;\n  2. rare names (class `name`): N is at most 0.5 points below P;\n  3. developer cost of N at most 5 above P's; December at most 0.03 above; strings and commands at least 99% of P's.\n`cased` is taken if it is accepted, because it costs the program nothing. Otherwise `both` is taken if it is accepted. If the rule is met beside one\ntransducer alone, the form is not accepted. Reported only: catalogue names, case-free recall, word errors, `watch-f`, the 96 technical sentences, `strict`.\n"
+ },
+ "first test, open sets only, 24 December": {
+  "third1/union-mean.both": {
+   "edits": 256,
+   "values": 407,
+   "cost": 355,
+   "december": 5.442460844917993,
+   "strict": 5.0649831175440845
+  },
+  "third1/union-mean.cased": {
+   "edits": 256,
+   "values": 407,
+   "cost": 355,
+   "december": 5.442460844917993,
+   "strict": 5.0649831175440845
+  },
+  "third1/union-mean.plain": {
+   "edits": 256,
+   "values": 407,
+   "cost": 355,
+   "december": 5.454881246295801,
+   "strict": 5.064149444071965
+  },
+  "thirdm/union-mean.both": {
+   "edits": 263,
+   "values": 406,
+   "cost": 365,
+   "december": 5.4312301726036445,
+   "strict": 5.064511323333397
+  },
+  "thirdm/union-mean.cased": {
+   "edits": 263,
+   "values": 406,
+   "cost": 365,
+   "december": 5.4312301726036445,
+   "strict": 5.064511323333397
+  },
+  "thirdm/union-mean.plain": {
+   "edits": 262,
+   "values": 406,
+   "cost": 364,
+   "december": 5.445372593156391,
+   "strict": 5.054640790932556
+  },
+  "technical sentences beside third-1-0.75": {
+   "plain": {
+    "word edits": 66,
+    "exact terms missed of 96": 43
+   },
+   "cased": {
+    "word edits": 68,
+    "exact terms missed of 96": 44
+   },
+   "both": {
+    "word edits": 68,
+    "exact terms missed of 96": 44
+   }
+  }
+ },
+ "writing": {
+  "third-mean2-0.75": {
+   "today": {
+    "edits": 262,
+    "values": 406,
+    "complete": 62,
+    "cost": 364,
+    "december": 5.4454,
+    "strict": 5.0546,
+    "strings": 113,
+    "commands": 1846,
+    "weights from everything": {
+     "alpha": 0.179,
+     "own": 0.273,
+     "gamma": 0.707,
+     "beta": 0.0,
+     "fewer": 1.623,
+     "judge": 0.728,
+     "model": 0.665
+    },
+    "held-out names, against the first search": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        60.982,
+        58.266,
+        63.621
+       ],
+       "case-free": [
+        67.839,
+        65.039,
+        70.457
+       ],
+       "minus": {
+        "exact": [
+         -0.327,
+         -1.073,
+         0.424
+        ],
+        "case-free": [
+         0.416,
+         -0.292,
+         1.105
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        72.838,
+        70.006,
+        75.555
+       ],
+       "case-free": [
+        80.079,
+        77.403,
+        82.695
+       ],
+       "minus": {
+        "exact": [
+         -2.964,
+         -4.08,
+         -1.867
+        ],
+        "case-free": [
+         -1.344,
+         -2.321,
+         -0.395
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        81.399,
+        78.216,
+        84.538
+       ],
+       "case-free": [
+        87.511,
+        84.733,
+        90.228
+       ],
+       "minus": {
+        "exact": [
+         -1.506,
+         -2.502,
+         -0.453
+        ],
+        "case-free": [
+         -1.594,
+         -2.505,
+         -0.683
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.503,
+        31.48,
+        37.535
+       ],
+       "case-free": [
+        41.182,
+        38.022,
+        44.424
+       ],
+       "minus": {
+        "exact": [
+         3.938,
+         2.696,
+         5.197
+        ],
+        "case-free": [
+         3.853,
+         2.524,
+         5.191
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        81.135,
+        78.86,
+        83.276
+       ],
+       "case-free": [
+        86.124,
+        84.03,
+        88.086
+       ],
+       "minus": {
+        "exact": [
+         -2.12,
+         -3.088,
+         -1.195
+        ],
+        "case-free": [
+         -0.873,
+         -1.618,
+         -0.168
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        42.679,
+        39.557,
+        45.977
+       ],
+       "case-free": [
+        51.232,
+        47.832,
+        54.613
+       ],
+       "minus": {
+        "exact": [
+         1.303,
+         0.174,
+         2.408
+        ],
+        "case-free": [
+         1.586,
+         0.417,
+         2.744
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.987,
+       8.966,
+       11.167
+      ],
+      "minus": [
+       -0.152,
+       -0.25,
+       -0.056
+      ]
+     }
+    }
+   },
+   "cased": {
+    "edits": 263,
+    "values": 406,
+    "complete": 62,
+    "cost": 365,
+    "december": 5.4312,
+    "strict": 5.0645,
+    "strings": 113,
+    "commands": 1836,
+    "weights from everything": {
+     "alpha": 0.195,
+     "own": 0.271,
+     "gamma": 0.703,
+     "beta": 0.0,
+     "fewer": 2.004,
+     "judge": 0.74,
+     "model": 0.644
+    },
+    "held-out names, against today": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        62.14,
+        59.321,
+        64.814
+       ],
+       "case-free": [
+        68.744,
+        65.868,
+        71.41
+       ],
+       "minus": {
+        "exact": [
+         1.158,
+         0.802,
+         1.517
+        ],
+        "case-free": [
+         0.905,
+         0.583,
+         1.247
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        75.374,
+        72.537,
+        78.068
+       ],
+       "case-free": [
+        82.035,
+        79.357,
+        84.547
+       ],
+       "minus": {
+        "exact": [
+         2.536,
+         1.887,
+         3.245
+        ],
+        "case-free": [
+         1.955,
+         1.328,
+         2.61
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        81.488,
+        78.272,
+        84.602
+       ],
+       "case-free": [
+        87.777,
+        84.98,
+        90.476
+       ],
+       "minus": {
+        "exact": [
+         0.089,
+         -0.393,
+         0.601
+        ],
+        "case-free": [
+         0.266,
+         -0.1,
+         0.725
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.247,
+        31.231,
+        37.316
+       ],
+       "case-free": [
+        40.925,
+        37.789,
+        44.159
+       ],
+       "minus": {
+        "exact": [
+         -0.257,
+         -0.482,
+         -0.08
+        ],
+        "case-free": [
+         -0.257,
+         -0.511,
+         -0.041
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        82.632,
+        80.366,
+        84.761
+       ],
+       "case-free": [
+        87.247,
+        85.197,
+        89.185
+       ],
+       "minus": {
+        "exact": [
+         1.497,
+         0.976,
+         2.06
+        ],
+        "case-free": [
+         1.123,
+         0.655,
+         1.654
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        43.529,
+        40.309,
+        46.9
+       ],
+       "case-free": [
+        51.94,
+        48.503,
+        55.375
+       ],
+       "minus": {
+        "exact": [
+         0.85,
+         0.409,
+         1.344
+        ],
+        "case-free": [
+         0.708,
+         0.279,
+         1.158
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.908,
+       8.884,
+       11.086
+      ],
+      "minus": [
+       -0.08,
+       -0.116,
+       -0.046
+      ]
+     }
+    }
+   },
+   "both": {
+    "edits": 263,
+    "values": 406,
+    "complete": 62,
+    "cost": 365,
+    "december": 5.4312,
+    "strict": 5.0645,
+    "strings": 113,
+    "commands": 1836,
+    "weights from everything": {
+     "alpha": 0.195,
+     "own": 0.271,
+     "gamma": 0.703,
+     "beta": 0.0,
+     "fewer": 2.004,
+     "judge": 0.74,
+     "model": 0.644
+    },
+    "held-out names, against today": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        62.14,
+        59.321,
+        64.814
+       ],
+       "case-free": [
+        68.744,
+        65.868,
+        71.41
+       ],
+       "minus": {
+        "exact": [
+         1.158,
+         0.802,
+         1.517
+        ],
+        "case-free": [
+         0.905,
+         0.583,
+         1.247
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        75.374,
+        72.537,
+        78.068
+       ],
+       "case-free": [
+        82.035,
+        79.357,
+        84.547
+       ],
+       "minus": {
+        "exact": [
+         2.536,
+         1.887,
+         3.245
+        ],
+        "case-free": [
+         1.955,
+         1.328,
+         2.61
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        81.488,
+        78.272,
+        84.602
+       ],
+       "case-free": [
+        87.777,
+        84.98,
+        90.476
+       ],
+       "minus": {
+        "exact": [
+         0.089,
+         -0.393,
+         0.601
+        ],
+        "case-free": [
+         0.266,
+         -0.1,
+         0.725
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.247,
+        31.231,
+        37.316
+       ],
+       "case-free": [
+        40.925,
+        37.789,
+        44.159
+       ],
+       "minus": {
+        "exact": [
+         -0.257,
+         -0.482,
+         -0.08
+        ],
+        "case-free": [
+         -0.257,
+         -0.511,
+         -0.041
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        82.632,
+        80.366,
+        84.761
+       ],
+       "case-free": [
+        87.247,
+        85.197,
+        89.185
+       ],
+       "minus": {
+        "exact": [
+         1.497,
+         0.976,
+         2.06
+        ],
+        "case-free": [
+         1.123,
+         0.655,
+         1.654
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        43.529,
+        40.309,
+        46.9
+       ],
+       "case-free": [
+        51.94,
+        48.503,
+        55.375
+       ],
+       "minus": {
+        "exact": [
+         0.85,
+         0.409,
+         1.344
+        ],
+        "case-free": [
+         0.708,
+         0.279,
+         1.158
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.906,
+       8.884,
+       11.086
+      ],
+      "minus": [
+       -0.081,
+       -0.117,
+       -0.048
+      ]
+     }
+    }
+   },
+   "first search": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       61.309,
+       58.428,
+       64.088
+      ],
+      "case-free": [
+       67.424,
+       64.524,
+       70.151
+      ]
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       75.802,
+       72.971,
+       78.524
+      ],
+      "case-free": [
+       81.424,
+       78.768,
+       83.941
+      ]
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       82.905,
+       79.512,
+       86.099
+      ],
+      "case-free": [
+       89.105,
+       86.372,
+       91.643
+      ]
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       30.565,
+       27.746,
+       33.456
+      ],
+      "case-free": [
+       37.329,
+       34.295,
+       40.332
+      ]
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       83.255,
+       81.152,
+       85.309
+      ],
+      "case-free": [
+       86.997,
+       84.998,
+       88.945
+      ]
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       41.376,
+       38.07,
+       44.902
+      ],
+      "case-free": [
+       49.646,
+       46.169,
+       53.181
+      ]
+     }
+    },
+    "word errors": {
+     "percent": [
+      10.14,
+      9.125,
+      11.306
+     ]
+    }
+   }
+  },
+  "names-2-0.75": {
+   "today": {
+    "edits": 259,
+    "values": 408,
+    "complete": 63,
+    "cost": 355,
+    "december": 5.4546,
+    "strict": 5.0762,
+    "strings": 112,
+    "commands": 1846,
+    "weights from everything": {
+     "alpha": 0.165,
+     "own": 0.266,
+     "gamma": 0.727,
+     "beta": 0.0,
+     "fewer": 1.979,
+     "judge": 0.724,
+     "model": 0.722
+    },
+    "held-out names, against the first search": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        62.259,
+        59.552,
+        64.866
+       ],
+       "case-free": [
+        67.898,
+        65.068,
+        70.518
+       ],
+       "minus": {
+        "exact": [
+         -0.282,
+         -0.967,
+         0.412
+        ],
+        "case-free": [
+         0.193,
+         -0.513,
+         0.879
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        75.069,
+        72.284,
+        77.713
+       ],
+       "case-free": [
+        80.049,
+        77.301,
+        82.627
+       ],
+       "minus": {
+        "exact": [
+         -2.444,
+         -3.39,
+         -1.465
+        ],
+        "case-free": [
+         -1.619,
+         -2.605,
+         -0.657
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        82.285,
+        79.155,
+        85.375
+       ],
+       "case-free": [
+        88.397,
+        85.621,
+        91.048
+       ],
+       "minus": {
+        "exact": [
+         -1.506,
+         -2.586,
+         -0.388
+        ],
+        "case-free": [
+         -1.151,
+         -2.238,
+         -0.092
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.632,
+        31.547,
+        37.749
+       ],
+       "case-free": [
+        40.967,
+        37.717,
+        44.286
+       ],
+       "minus": {
+        "exact": [
+         3.339,
+         2.051,
+         4.706
+        ],
+        "case-free": [
+         3.382,
+         2.071,
+         4.692
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        82.944,
+        80.759,
+        84.994
+       ],
+       "case-free": [
+        86.374,
+        84.247,
+        88.359
+       ],
+       "minus": {
+        "exact": [
+         -1.777,
+         -2.66,
+         -0.919
+        ],
+        "case-free": [
+         -0.811,
+         -1.63,
+         -0.063
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        43.472,
+        40.248,
+        46.864
+       ],
+       "case-free": [
+        51.119,
+        47.696,
+        54.493
+       ],
+       "minus": {
+        "exact": [
+         1.076,
+         0.0,
+         2.107
+        ],
+        "case-free": [
+         1.105,
+         -0.026,
+         2.232
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.847,
+       8.839,
+       11.026
+      ],
+      "minus": [
+       -0.204,
+       -0.277,
+       -0.13
+      ]
+     }
+    }
+   },
+   "cased": {
+    "edits": 259,
+    "values": 408,
+    "complete": 63,
+    "cost": 355,
+    "december": 5.4474,
+    "strict": 5.0823,
+    "strings": 112,
+    "commands": 1844,
+    "weights from everything": {
+     "alpha": 0.167,
+     "own": 0.266,
+     "gamma": 0.726,
+     "beta": 0.0,
+     "fewer": 1.986,
+     "judge": 0.728,
+     "model": 0.716
+    },
+    "held-out names, against today": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        63.387,
+        60.597,
+        66.059
+       ],
+       "case-free": [
+        68.819,
+        65.917,
+        71.482
+       ],
+       "minus": {
+        "exact": [
+         1.128,
+         0.794,
+         1.482
+        ],
+        "case-free": [
+         0.92,
+         0.605,
+         1.258
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        77.36,
+        74.614,
+        79.97
+       ],
+       "case-free": [
+        81.852,
+        79.153,
+        84.367
+       ],
+       "minus": {
+        "exact": [
+         2.291,
+         1.693,
+         2.94
+        ],
+        "case-free": [
+         1.803,
+         1.214,
+         2.429
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        82.817,
+        79.726,
+        85.741
+       ],
+       "case-free": [
+        88.84,
+        86.065,
+        91.494
+       ],
+       "minus": {
+        "exact": [
+         0.531,
+         0.087,
+         1.075
+        ],
+        "case-free": [
+         0.443,
+         0.0,
+         0.977
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.418,
+        31.339,
+        37.517
+       ],
+       "case-free": [
+        40.882,
+        37.604,
+        44.213
+       ],
+       "minus": {
+        "exact": [
+         -0.214,
+         -0.47,
+         0.04
+        ],
+        "case-free": [
+         -0.086,
+         -0.356,
+         0.177
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        84.253,
+        82.084,
+        86.328
+       ],
+       "case-free": [
+        87.278,
+        85.136,
+        89.317
+       ],
+       "minus": {
+        "exact": [
+         1.31,
+         0.84,
+         1.832
+        ],
+        "case-free": [
+         0.904,
+         0.452,
+         1.418
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        44.435,
+        41.162,
+        47.887
+       ],
+       "case-free": [
+        52.053,
+        48.588,
+        55.527
+       ],
+       "minus": {
+        "exact": [
+         0.963,
+         0.515,
+         1.448
+        ],
+        "case-free": [
+         0.935,
+         0.49,
+         1.42
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.753,
+       8.742,
+       10.928
+      ],
+      "minus": [
+       -0.093,
+       -0.126,
+       -0.062
+      ]
+     }
+    }
+   },
+   "both": {
+    "edits": 259,
+    "values": 408,
+    "complete": 63,
+    "cost": 355,
+    "december": 5.4474,
+    "strict": 5.0823,
+    "strings": 112,
+    "commands": 1844,
+    "weights from everything": {
+     "alpha": 0.167,
+     "own": 0.266,
+     "gamma": 0.726,
+     "beta": 0.0,
+     "fewer": 1.986,
+     "judge": 0.728,
+     "model": 0.716
+    },
+    "held-out names, against today": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        63.387,
+        60.597,
+        66.059
+       ],
+       "case-free": [
+        68.819,
+        65.917,
+        71.482
+       ],
+       "minus": {
+        "exact": [
+         1.128,
+         0.794,
+         1.482
+        ],
+        "case-free": [
+         0.92,
+         0.605,
+         1.258
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        77.36,
+        74.614,
+        79.97
+       ],
+       "case-free": [
+        81.852,
+        79.153,
+        84.367
+       ],
+       "minus": {
+        "exact": [
+         2.291,
+         1.693,
+         2.94
+        ],
+        "case-free": [
+         1.803,
+         1.214,
+         2.429
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        82.817,
+        79.726,
+        85.741
+       ],
+       "case-free": [
+        88.84,
+        86.065,
+        91.494
+       ],
+       "minus": {
+        "exact": [
+         0.531,
+         0.087,
+         1.075
+        ],
+        "case-free": [
+         0.443,
+         0.0,
+         0.977
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.418,
+        31.339,
+        37.517
+       ],
+       "case-free": [
+        40.882,
+        37.604,
+        44.213
+       ],
+       "minus": {
+        "exact": [
+         -0.214,
+         -0.47,
+         0.04
+        ],
+        "case-free": [
+         -0.086,
+         -0.356,
+         0.177
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        84.253,
+        82.084,
+        86.328
+       ],
+       "case-free": [
+        87.278,
+        85.136,
+        89.317
+       ],
+       "minus": {
+        "exact": [
+         1.31,
+         0.84,
+         1.832
+        ],
+        "case-free": [
+         0.904,
+         0.452,
+         1.418
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        44.435,
+        41.162,
+        47.887
+       ],
+       "case-free": [
+        52.053,
+        48.588,
+        55.527
+       ],
+       "minus": {
+        "exact": [
+         0.963,
+         0.515,
+         1.448
+        ],
+        "case-free": [
+         0.935,
+         0.49,
+         1.42
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.753,
+       8.742,
+       10.928
+      ],
+      "minus": [
+       -0.093,
+       -0.126,
+       -0.062
+      ]
+     }
+    }
+   },
+   "first search": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       62.541,
+       59.715,
+       65.29
+      ],
+      "case-free": [
+       67.706,
+       64.763,
+       70.416
+      ]
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       77.513,
+       74.753,
+       80.162
+      ],
+      "case-free": [
+       81.668,
+       79.046,
+       84.129
+      ]
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       83.791,
+       80.636,
+       86.811
+      ],
+      "case-free": [
+       89.548,
+       86.856,
+       92.049
+      ]
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       31.293,
+       28.51,
+       34.248
+      ],
+      "case-free": [
+       37.586,
+       34.612,
+       40.663
+      ]
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       84.721,
+       82.554,
+       86.718
+      ],
+      "case-free": [
+       87.184,
+       85.216,
+       89.1
+      ]
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       42.396,
+       39.148,
+       45.875
+      ],
+      "case-free": [
+       50.014,
+       46.569,
+       53.498
+      ]
+     }
+    },
+    "word errors": {
+     "percent": [
+      10.05,
+      9.045,
+      11.219
+     ]
+    }
+   }
+  }
+ },
+ "accepted form": "cased",
+ "places that the writing touches": {
+  "dev": {
+   "places": 1222,
+   "with another sum": 27
+  },
+  "general": {
+   "places": 3792,
+   "with another sum": 87
+  },
+  "spelling": {
+   "places": 226,
+   "with another sum": 3
+  },
+  "timers": {
+   "places": 3161,
+   "with another sum": 9
+  },
+  "names clips": {
+   "places": 30487,
+   "with another sum": 3073
+  }
+ },
+ "names stage, capitals": {
+  "plan_sha256": "5bf4fac61650f5de2f5ab7239a81a412a72474de4f813f3153bb949827e41076",
+  "method": "W11 names stage for the Granite specialist: real speech with initialisms and software names, learned on top of the judge that stands.\n\nWhat is known. The pair of recognizers misses 43 of 96 exact technical terms in open sentences; Granite as the judge decides many of its open\nplaces. More ordinary real speech no longer helps much (docs/benchmarks.md). The study of full depth for Granite (granite-depth) is trained but not yet read; by its plan a single run does not replace the present judge. The sixth part of the real speech holds clips whose uploaded\ncaption has an initialism, a name of public software catalogues or another rare name, from 5,442 groups of voices. The transducer gets the\nsame stage (`names-stage`, tools/nm_plan.py). Hypothesis: a short stage on these clips teaches Granite to tell such words from others, without cost\nelsewhere.\nWriting. The transducer's wordings hold names in capitals (`JSON`), and the judge reads them so, but Granite was taught `json`: the rows of the union study\nhave about 24,000 initialisms in small letters and 540 in capitals. Comparing in Granite's own case instead changed nothing on the open sets\n(gn_case.py: developer cost the same or 1 higher, one technical term more missed), so the judge stays as it is and the stage teaches the capitals.\n\nStart: `granite-union/union-mean` (c4b81621d0c133a2...), the whole way. Its lower half is the published one and stays as it is. Blocks 8 to 15 are trained, as always.\n\nData, one pass: 14,074 clips of the names set (48.0 h, 3,378 groups of voices) by the rules of `gn_rows.py`, and 12,770 rows of the union study\n(48.1 h), drawn by digest, so that nothing old is forgotten. Targets are the joint labels in Granite's own writing with the names in the label's\nspelling: 13,387 names in the new half, and the names of 1,877 old clips of real speech as well. Left out of the new half: 6,658 a target word in doubt, 3 cannot be written, 53 first or last word lost, 12 flag apart, 2 flag empty, 18 flag foreign, 48 flag loop, 7,175 held-out voices, 25 long loss, 827 small margin, 460 watched voices; the exact sums\nscreened 5 more. The labels are the second file of the names set (`label-names-2.jsonl`), as in the transducer's stage: in 838 more clips the caption\nand Cohere wrote the same name independently and only the joint label had missed it. A first form of this plan\n(first-labels/plan.json, cc182298...) had the first file; it was replaced before the first training step, and nothing had been read. No clip of a watched voice, none of a held-out one (a group whose SHA-256 of `names-held:<group>` begins with 0 to 3), no\neight words in a row with an open evaluation text.\n\nTraining: the recipe of the union study (`gu_train.py`: eight clips and eight replay clips a step, at most 1,600 frames a batch, KL weight 0.5 to\nthe published model on the 6,000 general clips, a tenth of warm-up, linear to zero, single precision), one pass, 3,559 steps, seed 20261224. Two arms\nthat differ in the peak rate alone: `names-1` 1e-5, a third of the recipe's, `names-2` 3e-5, the recipe's own. Every run must pass the\ngradient check against the CPU. None is read before both are trained.\n\nSystems: the start and each arm at the whole way and at 0.75 from the published weights. As a judge the whole way counts, alone 0.75.\n\nReading (gn_measure.py), on recordings that were open before:\n  as judge   beside the four-gram and SmolLM2-135M for the wordings of `third/third-mean2-0.75`, under the native program's rules, weights by the averaged grid\n             on the speakers or clusters of the other groups; strings, commands and names clips with the weights from everything\n  alone      the fixed search with the routes four-gram\n  names      clips of the names set whose voices no training has, with the uploaded caption as reference (ns_recall.py): 6,738 target words\n             of 4,459 held-out clips, and 642 of the 460 watched ones, exact, case-free and with numbers in words, and the word errors; for\n             the pair, the transducer's first search and Granite's greedy text; intervals by groups of voices, paired. The targets were\n             fixed by the readings of the three label readers before any arm was read\n\nDecision, fixed before the first reading, for the pair with each arm against the pair with the start.\n  safe      the developer cost is at most 5 higher, neither the 138 spelled strings nor the 2,151 commands lose more than one percent of their\n            recordings, December and the corrected `strict` are at most 0.1 points higher, and so are the word errors on the held-out names\n            clips by at most 0.05 points\n  chosen    of the safe arms the one with the higher exact recall of target words on the held-out clips\n  accepted  the chosen arm becomes the judge if that recall is above the start's and the paired 95% interval lies above zero\nThe limits compare the point estimates. Reported only: the watched clips, case-free recall, Granite alone, the held voices of earlier parts (8,325\nclips), the 96 technical sentences, made sounds, values by type. No sealed row, no technical cohort, no change to the shipping model.\n\n  freeze TRANSDUCER | verify TRANSDUCER    write or check granite-names/plan.json (Mac); TRANSDUCER is its name in granite-names/pair\n",
+  "clips": {
+   "names": 14074,
+   "peoples": 2208,
+   "script": 2765,
+   "general": 657,
+   "yodas": 3218,
+   "focus": 1027,
+   "real": 1313,
+   "radio": 845,
+   "letters": 312,
+   "evi": 425
+  },
+  "steps": 3559,
+  "rates": [
+   1e-05,
+   3e-05
+  ],
+  "training": {
+   "names-1": {
+    "weights": "9176700b9f737020be24fc4b0570d04083f91eb45baadbccd51683d1b595d9db",
+    "seconds": 1995,
+    "gradient cosines": [
+     0.9999999999127962,
+     0.9999999993704085,
+     0.9999999999834852
+    ],
+    "loss on fixed samples of its own training clips": {
+     "start": {
+      "ctc_per_token": {
+       "all": 0.6311889942471135,
+       "evi": 0.25704225629632327,
+       "focus": 0.10998369418348741,
+       "general": 0.051212797773107,
+       "letters": 0.16350871776089523,
+       "names": 0.8933511731184384,
+       "peoples": 0.5347978151899839,
+       "radio": 0.4261305126456968,
+       "real": 0.10696379630585479,
+       "script": 0.13294404952746766,
+       "yodas": 0.4565569350669082
+      },
+      "kl_per_frame": 0.005756685913417299
+     },
+     "final": {
+      "ctc_per_token": {
+       "all": 0.23360416118723634,
+       "evi": 0.12908496344462037,
+       "focus": 0.0952280343198369,
+       "general": 0.044873568468137386,
+       "letters": 0.13261793436426106,
+       "names": 0.2985151969838613,
+       "peoples": 0.2007340604654112,
+       "radio": 0.1809604583461087,
+       "real": 0.08854272239907231,
+       "script": 0.10628094449586362,
+       "yodas": 0.21628770973984623
+      },
+      "kl_per_frame": 0.006024551725935541
+     }
+    }
+   },
+   "names-2": {
+    "weights": "71438f5833dadc86f85646f2a8fe5bc7ba3e6ca83477ffe1fd68b06a296dd9cf",
+    "seconds": 1999,
+    "gradient cosines": [
+     0.9999999999127962,
+     0.9999999993704085,
+     0.9999999999834852
+    ],
+    "loss on fixed samples of its own training clips": {
+     "start": {
+      "ctc_per_token": {
+       "all": 0.6311889942471135,
+       "evi": 0.25704225629632327,
+       "focus": 0.10998369418348741,
+       "general": 0.051212797773107,
+       "letters": 0.16350871776089523,
+       "names": 0.8933511731184384,
+       "peoples": 0.5347978151899839,
+       "radio": 0.4261305126456968,
+       "real": 0.10696379630585479,
+       "script": 0.13294404952746766,
+       "yodas": 0.4565569350669082
+      },
+      "kl_per_frame": 0.005756685913417299
+     },
+     "final": {
+      "ctc_per_token": {
+       "all": 0.16049810757237729,
+       "evi": 0.15216744843035424,
+       "focus": 0.08942428587560995,
+       "general": 0.04377546380566519,
+       "letters": 0.1309107092293826,
+       "names": 0.19291381923875844,
+       "peoples": 0.14198288423964758,
+       "radio": 0.12691614163959056,
+       "real": 0.07606070148447565,
+       "script": 0.08944506923282998,
+       "yodas": 0.16776196711835728
+      },
+      "kl_per_frame": 0.007501065659294337
+     }
+    }
+   }
+  },
+  "systems": {
+   "start-1.0": {
+    "alone fused": {
+     "edits": 336,
+     "values": 398,
+     "complete": 56,
+     "cost": 462,
+     "december": 5.823600642860808,
+     "strict": 5.633249317769649,
+     "full": 5.25159292177686,
+     "strings": 112,
+     "commands": 1755,
+     "by type": {
+      "spelled_sequence": 29,
+      "phone_number": 17,
+      "email_address": 12,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 10,
+      "cli_flag": 10,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 12,
+      "domain_term": 6,
+      "code_symbol": 8,
+      "url": 14,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 38,
+      "account_or_record_number": 11
+     }
+    },
+    "alone greedy": {
+     "edits": 370,
+     "values": 387,
+     "complete": 52,
+     "cost": 529,
+     "december": 5.905559519729249,
+     "strict": 5.675311851092797,
+     "full": 5.384826662428742,
+     "strings": 111,
+     "commands": 1590,
+     "by type": {
+      "spelled_sequence": 28,
+      "email_address": 11,
+      "person_or_team_name": 5,
+      "phone_number": 16,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 8,
+      "cli_flag": 9,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 8,
+      "file_path": 8,
+      "domain_term": 6,
+      "url": 13,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 11
+     }
+    },
+    "judge thirdm": {
+     "edits": 262,
+     "values": 406,
+     "complete": 62,
+     "cost": 364,
+     "december": 5.445372593156391,
+     "strict": 5.054640790932556,
+     "strings": 113,
+     "commands": 1846
+    },
+    "judge mean": {
+     "edits": 262.0,
+     "values": 406.0,
+     "complete": 62.0,
+     "cost": 364.0,
+     "december": 5.445372593156391,
+     "strict": 5.054640790932556,
+     "strings": 113.0,
+     "commands": 1846.0
+    },
+    "made sounds, alone": 13,
+    "made sounds, pair": 3,
+    "held voices, greedy": 4.793
+   },
+   "names-1-1.0": {
+    "alone fused": {
+     "edits": 351,
+     "values": 393,
+     "complete": 53,
+     "cost": 492,
+     "december": 5.900968175480352,
+     "strict": 5.711735235901255,
+     "full": 5.2791775190270345,
+     "strings": 112,
+     "commands": 1742,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 10,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 24,
+      "command": 9,
+      "cli_flag": 10,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 11,
+      "domain_term": 6,
+      "code_symbol": 8,
+      "url": 12,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 11
+     }
+    },
+    "alone greedy": {
+     "edits": 389,
+     "values": 385,
+     "complete": 49,
+     "cost": 554,
+     "december": 6.0045638656858,
+     "strict": 5.769022125827185,
+     "full": 5.472774061419079,
+     "strings": 112,
+     "commands": 1603,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 10,
+      "phone_extension": 9,
+      "person_or_team_name": 4,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 7,
+      "cli_flag": 9,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 10,
+      "domain_term": 6,
+      "url": 11,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 22,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 11
+     }
+    },
+    "judge thirdm": {
+     "edits": 269,
+     "values": 404,
+     "complete": 61,
+     "cost": 377,
+     "december": 5.482259932900485,
+     "strict": 5.099099088745109,
+     "strings": 113,
+     "commands": 1843
+    },
+    "judge mean": {
+     "edits": 269.0,
+     "values": 404.0,
+     "complete": 61.0,
+     "cost": 377.0,
+     "december": 5.482259932900485,
+     "strict": 5.099099088745109,
+     "strings": 113.0,
+     "commands": 1843.0
+    },
+    "made sounds, alone": 13,
+    "made sounds, pair": 3,
+    "held voices, greedy": 5.242
+   },
+   "names-2-1.0": {
+    "alone fused": {
+     "edits": 369,
+     "values": 390,
+     "complete": 52,
+     "cost": 519,
+     "december": 5.952889336670949,
+     "strict": 5.742787609912281,
+     "full": 5.373334364414176,
+     "strings": 112,
+     "commands": 1749,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 11,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 9,
+      "cli_flag": 10,
+      "version": 7,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 11,
+      "domain_term": 6,
+      "url": 13,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 24,
+      "currency_amount": 28,
+      "date": 22,
+      "percentage": 20,
+      "reference_id": 38,
+      "account_or_record_number": 11
+     }
+    },
+    "alone greedy": {
+     "edits": 393,
+     "values": 389,
+     "complete": 54,
+     "cost": 546,
+     "december": 6.108116249714097,
+     "strict": 5.8808518234612235,
+     "full": 5.542787362963596,
+     "strings": 111,
+     "commands": 1591,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 10,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 8,
+      "cli_flag": 9,
+      "version": 7,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 8,
+      "file_path": 10,
+      "domain_term": 6,
+      "url": 15,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 24,
+      "currency_amount": 28,
+      "date": 22,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 12
+     }
+    },
+    "judge thirdm": {
+     "edits": 267,
+     "values": 406,
+     "complete": 62,
+     "cost": 369,
+     "december": 5.452699941341349,
+     "strict": 5.070424363624508,
+     "strings": 114,
+     "commands": 1828
+    },
+    "judge mean": {
+     "edits": 267.0,
+     "values": 406.0,
+     "complete": 62.0,
+     "cost": 369.0,
+     "december": 5.452699941341349,
+     "strict": 5.070424363624508,
+     "strings": 114.0,
+     "commands": 1828.0
+    },
+    "made sounds, alone": 14,
+    "made sounds, pair": 2,
+    "held voices, greedy": 5.148
+   }
+  },
+  "differences": {
+   "names-1-1.0 against start-1.0": {
+    "alone fused": {
+     "cost": [
+      30.0,
+      6.0,
+      57.0
+     ],
+     "edits": [
+      15.0,
+      3.0,
+      30.0
+     ],
+     "values": [
+      -5.0,
+      -11.0,
+      0.0
+     ],
+     "december": [
+      0.077,
+      -0.015,
+      0.176
+     ],
+     "strict": [
+      0.078,
+      -0.034,
+      0.198
+     ],
+     "full": [
+      0.028,
+      -0.064,
+      0.131
+     ],
+     "strings": [
+      0.0
+     ],
+     "commands": [
+      -13.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "alone greedy": {
+     "cost": [
+      25.0,
+      -12.0,
+      61.0
+     ],
+     "edits": [
+      19.0,
+      -4.0,
+      42.0
+     ],
+     "values": [
+      -2.0,
+      -8.0,
+      4.0
+     ],
+     "december": [
+      0.099,
+      -0.007,
+      0.197
+     ],
+     "strict": [
+      0.094,
+      -0.042,
+      0.223
+     ],
+     "full": [
+      0.088,
+      -0.025,
+      0.205
+     ]
+    },
+    "judge": {
+     "cost": [
+      13.0,
+      -2.0,
+      30.0
+     ],
+     "edits": [
+      7.0,
+      -4.0,
+      18.0
+     ],
+     "values": [
+      -2.0,
+      -5.0,
+      0.0
+     ],
+     "december": [
+      0.037
+     ],
+     "strict": [
+      0.044
+     ],
+     "strings": [
+      0.0
+     ],
+     "commands": [
+      -3.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "made sounds": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "judge thirdm": {
+     "cost": [
+      13.0,
+      -2.0,
+      30.0
+     ],
+     "edits": [
+      7.0,
+      -4.0,
+      18.0
+     ],
+     "values": [
+      -2.0,
+      -5.0,
+      0.0
+     ],
+     "december": [
+      0.037,
+      -0.005,
+      0.082
+     ],
+     "strict": [
+      0.044,
+      -0.014,
+      0.118
+     ]
+    },
+    "held voices, greedy": [
+     0.449,
+     0.37,
+     0.536
+    ]
+   },
+   "names-2-1.0 against start-1.0": {
+    "alone fused": {
+     "cost": [
+      57.0,
+      18.0,
+      100.0
+     ],
+     "edits": [
+      33.0,
+      13.0,
+      54.0
+     ],
+     "values": [
+      -8.0,
+      -16.0,
+      -1.0
+     ],
+     "december": [
+      0.129,
+      0.003,
+      0.273
+     ],
+     "strict": [
+      0.11,
+      -0.03,
+      0.262
+     ],
+     "full": [
+      0.122,
+      0.002,
+      0.263
+     ],
+     "strings": [
+      0.0
+     ],
+     "commands": [
+      -6.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": false,
+      "strict": false
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "alone greedy": {
+     "cost": [
+      17.0,
+      -31.0,
+      68.0
+     ],
+     "edits": [
+      23.0,
+      -5.0,
+      52.0
+     ],
+     "values": [
+      2.0,
+      -7.0,
+      11.0
+     ],
+     "december": [
+      0.203,
+      0.06,
+      0.327
+     ],
+     "strict": [
+      0.206,
+      0.059,
+      0.347
+     ],
+     "full": [
+      0.158,
+      0.018,
+      0.302
+     ]
+    },
+    "judge": {
+     "cost": [
+      5.0,
+      -14.0,
+      25.0
+     ],
+     "edits": [
+      5.0,
+      -5.0,
+      15.0
+     ],
+     "values": [
+      0.0,
+      -4.0,
+      4.0
+     ],
+     "december": [
+      0.007
+     ],
+     "strict": [
+      0.016
+     ],
+     "strings": [
+      1.0
+     ],
+     "commands": [
+      -18.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "made sounds": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "judge thirdm": {
+     "cost": [
+      5.0,
+      -14.0,
+      25.0
+     ],
+     "edits": [
+      5.0,
+      -5.0,
+      15.0
+     ],
+     "values": [
+      0.0,
+      -4.0,
+      4.0
+     ],
+     "december": [
+      0.007,
+      -0.066,
+      0.079
+     ],
+     "strict": [
+      0.016,
+      -0.064,
+      0.097
+     ]
+    },
+    "held voices, greedy": [
+     0.356,
+     0.281,
+     0.426
+    ]
+   }
+  },
+  "decision": {
+   "chosen": "names-2-1.0",
+   "accepted": true,
+   "arms": {
+    "names-1-1.0": {
+     "safe": false,
+     "limits": {
+      "cost": false,
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "word errors on the names clips": true
+     },
+     "exact recall, difference": [
+      0.371,
+      -0.083,
+      0.81
+     ],
+     "word errors, difference": [
+      0.01,
+      -0.033,
+      0.055
+     ],
+     "pair": {
+      "edits": 269.0,
+      "values": 404.0,
+      "complete": 61.0,
+      "cost": 377.0,
+      "december": 5.482259932900485,
+      "strict": 5.099099088745109,
+      "strings": 113.0,
+      "commands": 1843.0
+     }
+    },
+    "names-2-1.0": {
+     "safe": true,
+     "limits": {
+      "cost": true,
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "word errors on the names clips": true
+     },
+     "exact recall, difference": [
+      0.772,
+      0.376,
+      1.183
+     ],
+     "word errors, difference": [
+      -0.003,
+      -0.052,
+      0.045
+     ],
+     "pair": {
+      "edits": 267.0,
+      "values": 406.0,
+      "complete": 62.0,
+      "cost": 369.0,
+      "december": 5.452699941341349,
+      "strict": 5.070424363624508,
+      "strings": 114.0,
+      "commands": 1828.0
+     }
+    }
+   }
+  },
+  "held-out names, the pair against its start": {
+   "names-1-1.0": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       61.354,
+       58.654,
+       63.959
+      ],
+      "case-free": [
+       68.255,
+       65.444,
+       70.845
+      ],
+      "minus": {
+       "exact": [
+        0.371,
+        -0.083,
+        0.81
+       ],
+       "case-free": [
+        0.416,
+        0.028,
+        0.814
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       73.266,
+       70.276,
+       76.043
+      ],
+      "case-free": [
+       80.538,
+       77.765,
+       83.139
+      ],
+      "minus": {
+       "exact": [
+        0.428,
+        -0.362,
+        1.229
+       ],
+       "case-free": [
+        0.458,
+        -0.23,
+        1.156
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       81.754,
+       78.559,
+       84.843
+      ],
+      "case-free": [
+       88.043,
+       85.307,
+       90.684
+      ],
+      "minus": {
+       "exact": [
+        0.354,
+        -0.391,
+        1.06
+       ],
+       "case-free": [
+        0.531,
+        -0.167,
+        1.193
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       34.803,
+       31.892,
+       37.821
+      ],
+      "case-free": [
+       41.481,
+       38.371,
+       44.679
+      ],
+      "minus": {
+       "exact": [
+        0.3,
+        -0.19,
+        0.792
+       ],
+       "case-free": [
+        0.3,
+        -0.183,
+        0.809
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       81.634,
+       79.393,
+       83.835
+      ],
+      "case-free": [
+       86.498,
+       84.482,
+       88.425
+      ],
+      "minus": {
+       "exact": [
+        0.499,
+        -0.066,
+        1.105
+       ],
+       "case-free": [
+        0.374,
+        -0.162,
+        0.949
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       42.934,
+       39.774,
+       46.19
+      ],
+      "case-free": [
+       51.685,
+       48.208,
+       55.14
+      ],
+      "minus": {
+       "exact": [
+        0.255,
+        -0.393,
+        0.898
+       ],
+       "case-free": [
+        0.453,
+        -0.085,
+        1.017
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      9.998,
+      8.973,
+      11.178
+     ],
+     "minus": [
+      0.01,
+      -0.033,
+      0.055
+     ]
+    }
+   },
+   "names-2-1.0": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       61.754,
+       58.995,
+       64.417
+      ],
+      "case-free": [
+       68.507,
+       65.639,
+       71.126
+      ],
+      "minus": {
+       "exact": [
+        0.772,
+        0.376,
+        1.183
+       ],
+       "case-free": [
+        0.668,
+        0.292,
+        1.067
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       74.366,
+       71.457,
+       77.069
+      ],
+      "case-free": [
+       81.332,
+       78.673,
+       83.871
+      ],
+      "minus": {
+       "exact": [
+        1.528,
+        0.883,
+        2.182
+       ],
+       "case-free": [
+        1.253,
+        0.624,
+        1.893
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       81.222,
+       78.026,
+       84.352
+      ],
+      "case-free": [
+       87.422,
+       84.637,
+       90.18
+      ],
+      "minus": {
+       "exact": [
+        -0.177,
+        -0.901,
+        0.513
+       ],
+       "case-free": [
+        -0.089,
+        -0.794,
+        0.572
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       34.675,
+       31.653,
+       37.788
+      ],
+      "case-free": [
+       41.396,
+       38.148,
+       44.729
+      ],
+      "minus": {
+       "exact": [
+        0.171,
+        -0.432,
+        0.826
+       ],
+       "case-free": [
+        0.214,
+        -0.392,
+        0.876
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       81.977,
+       79.749,
+       84.145
+      ],
+      "case-free": [
+       86.654,
+       84.613,
+       88.581
+      ],
+      "minus": {
+       "exact": [
+        0.842,
+        0.286,
+        1.41
+       ],
+       "case-free": [
+        0.53,
+        0.0,
+        1.095
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       43.387,
+       40.138,
+       46.78
+      ],
+      "case-free": [
+       52.025,
+       48.53,
+       55.436
+      ],
+      "minus": {
+       "exact": [
+        0.708,
+        0.125,
+        1.322
+       ],
+       "case-free": [
+        0.793,
+        0.232,
+        1.388
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      9.984,
+      8.96,
+      11.159
+     ],
+     "minus": [
+      -0.003,
+      -0.052,
+      0.045
+     ]
+    }
+   }
+  },
+  "watched names, the pair against its start": {
+   "names-1-1.0": {
+    "targets": {
+     "all": {
+      "uses": 642,
+      "exact": [
+       64.486,
+       58.307,
+       70.091
+      ],
+      "case-free": [
+       69.782,
+       63.747,
+       75.415
+      ],
+      "minus": {
+       "exact": [
+        0.623,
+        -1.022,
+        2.077
+       ],
+       "case-free": [
+        0.312,
+        -1.168,
+        1.702
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 293,
+      "exact": [
+       78.498,
+       71.795,
+       84.489
+      ],
+      "case-free": [
+       84.642,
+       79.245,
+       89.231
+      ],
+      "minus": {
+       "exact": [
+        0.683,
+        -2.51,
+        3.549
+       ],
+       "case-free": [
+        0.683,
+        -2.016,
+        3.406
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 101,
+      "exact": [
+       84.158,
+       74.666,
+       91.736
+      ],
+      "case-free": [
+       86.139,
+       78.261,
+       92.594
+      ],
+      "minus": {
+       "exact": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "case-free": [
+        -0.99,
+        -3.571,
+        0.0
+       ]
+      }
+     },
+     "name": {
+      "uses": 248,
+      "exact": [
+       39.919,
+       31.944,
+       46.667
+      ],
+      "case-free": [
+       45.565,
+       38.257,
+       52.896
+      ],
+      "minus": {
+       "exact": [
+        0.806,
+        -1.45,
+        2.556
+       ],
+       "case-free": [
+        0.403,
+        -1.786,
+        2.041
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 333,
+      "exact": [
+       82.583,
+       76.973,
+       87.273
+      ],
+      "case-free": [
+       85.586,
+       80.667,
+       89.518
+      ],
+      "minus": {
+       "exact": [
+        -0.3,
+        -2.231,
+        1.384
+       ],
+       "case-free": [
+        -0.601,
+        -2.66,
+        1.14
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 309,
+      "exact": [
+       44.984,
+       38.333,
+       51.689
+      ],
+      "case-free": [
+       52.751,
+       45.846,
+       60.615
+      ],
+      "minus": {
+       "exact": [
+        1.618,
+        -0.344,
+        3.597
+       ],
+       "case-free": [
+        1.294,
+        -0.575,
+        3.113
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      14.242,
+      10.633,
+      18.791
+     ],
+     "minus": [
+      0.04,
+      -0.108,
+      0.2
+     ]
+    }
+   },
+   "names-2-1.0": {
+    "targets": {
+     "all": {
+      "uses": 642,
+      "exact": [
+       64.642,
+       58.438,
+       70.56
+      ],
+      "case-free": [
+       69.938,
+       63.524,
+       75.772
+      ],
+      "minus": {
+       "exact": [
+        0.779,
+        -0.642,
+        2.051
+       ],
+       "case-free": [
+        0.467,
+        -0.917,
+        1.684
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 293,
+      "exact": [
+       79.522,
+       72.463,
+       85.985
+      ],
+      "case-free": [
+       85.324,
+       79.762,
+       90.136
+      ],
+      "minus": {
+       "exact": [
+        1.706,
+        -0.348,
+        3.896
+       ],
+       "case-free": [
+        1.365,
+        -0.629,
+        3.521
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 101,
+      "exact": [
+       82.178,
+       71.25,
+       90.323
+      ],
+      "case-free": [
+       85.149,
+       76.712,
+       91.753
+      ],
+      "minus": {
+       "exact": [
+        -1.98,
+        -5.618,
+        0.0
+       ],
+       "case-free": [
+        -1.98,
+        -5.618,
+        0.0
+       ]
+      }
+     },
+     "name": {
+      "uses": 248,
+      "exact": [
+       39.919,
+       32.258,
+       46.52
+      ],
+      "case-free": [
+       45.565,
+       38.158,
+       52.925
+      ],
+      "minus": {
+       "exact": [
+        0.806,
+        -1.951,
+        2.817
+       ],
+       "case-free": [
+        0.403,
+        -2.212,
+        2.381
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 333,
+      "exact": [
+       82.282,
+       76.418,
+       87.255
+      ],
+      "case-free": [
+       85.586,
+       80.616,
+       89.81
+      ],
+      "minus": {
+       "exact": [
+        -0.601,
+        -2.138,
+        0.752
+       ],
+       "case-free": [
+        -0.601,
+        -2.138,
+        0.752
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 309,
+      "exact": [
+       45.631,
+       38.846,
+       52.29
+      ],
+      "case-free": [
+       53.074,
+       45.8,
+       60.943
+      ],
+      "minus": {
+       "exact": [
+        2.265,
+        0.0,
+        4.29
+       ],
+       "case-free": [
+        1.618,
+        -0.353,
+        3.516
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      14.209,
+      10.603,
+      18.74
+     ],
+     "minus": [
+      0.007,
+      -0.153,
+      0.167
+     ]
+    }
+   }
+  },
+  "held-out names, Granite alone": {
+   "start-1.0": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       22.41,
+       20.569,
+       24.352
+      ],
+      "case-free": [
+       63.179,
+       60.249,
+       66.097
+      ]
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       7.883,
+       5.508,
+       10.711
+      ],
+      "case-free": [
+       80.752,
+       78.201,
+       83.116
+      ]
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       61.027,
+       56.775,
+       65.133
+      ],
+      "case-free": [
+       81.311,
+       78.087,
+       84.541
+      ]
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       24.101,
+       21.187,
+       26.918
+      ],
+      "case-free": [
+       29.795,
+       26.575,
+       32.954
+      ]
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       25.6,
+       22.724,
+       28.69
+      ],
+      "case-free": [
+       84.16,
+       82.139,
+       86.086
+      ]
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       19.513,
+       17.146,
+       21.844
+      ],
+      "case-free": [
+       44.123,
+       40.426,
+       47.743
+      ]
+     }
+    },
+    "word errors": {
+     "percent": [
+      11.146,
+      10.098,
+      12.325
+     ]
+    }
+   },
+   "names-1-1.0": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       30.929,
+       28.976,
+       32.942
+      ],
+      "case-free": [
+       50.074,
+       47.544,
+       52.482
+      ],
+      "minus": {
+       "exact": [
+        8.519,
+        7.327,
+        9.739
+       ],
+       "case-free": [
+        -13.105,
+        -15.006,
+        -11.29
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       24.534,
+       21.506,
+       27.977
+      ],
+      "case-free": [
+       55.668,
+       52.546,
+       58.948
+      ],
+      "minus": {
+       "exact": [
+        16.651,
+        14.409,
+        19.204
+       ],
+       "case-free": [
+        -25.084,
+        -28.041,
+        -22.175
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       63.508,
+       59.419,
+       67.365
+      ],
+      "case-free": [
+       76.794,
+       73.315,
+       80.119
+      ],
+      "minus": {
+       "exact": [
+        2.48,
+        0.702,
+        4.265
+       ],
+       "case-free": [
+        -4.517,
+        -7.109,
+        -2.083
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       24.144,
+       21.398,
+       26.942
+      ],
+      "case-free": [
+       29.324,
+       26.4,
+       32.354
+      ],
+      "minus": {
+       "exact": [
+        0.043,
+        -1.197,
+        1.264
+       ],
+       "case-free": [
+        -0.471,
+        -1.622,
+        0.723
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       41.129,
+       37.917,
+       44.369
+      ],
+      "case-free": [
+       64.827,
+       62.223,
+       67.344
+      ],
+      "minus": {
+       "exact": [
+        15.529,
+        13.454,
+        17.655
+       ],
+       "case-free": [
+        -19.333,
+        -21.889,
+        -16.913
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       21.665,
+       19.373,
+       23.954
+      ],
+      "case-free": [
+       36.675,
+       33.664,
+       39.521
+      ],
+      "minus": {
+       "exact": [
+        2.152,
+        0.977,
+        3.328
+       ],
+       "case-free": [
+        -7.448,
+        -9.826,
+        -5.38
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      11.914,
+      10.892,
+      13.073
+     ],
+     "minus": [
+      0.769,
+      0.644,
+      0.893
+     ]
+    }
+   },
+   "names-2-1.0": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       49.896,
+       47.336,
+       52.405
+      ],
+      "case-free": [
+       59.009,
+       56.298,
+       61.532
+      ],
+      "minus": {
+       "exact": [
+        27.486,
+        25.033,
+        29.991
+       ],
+       "case-free": [
+        -4.17,
+        -5.294,
+        -3.104
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       63.092,
+       60.144,
+       66.187
+      ],
+      "case-free": [
+       74.244,
+       71.771,
+       76.679
+      ],
+      "minus": {
+       "exact": [
+        55.209,
+        52.06,
+        58.366
+       ],
+       "case-free": [
+        -6.508,
+        -8.244,
+        -4.74
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       66.076,
+       62.045,
+       70.059
+      ],
+      "case-free": [
+       76.794,
+       73.374,
+       80.219
+      ],
+      "minus": {
+       "exact": [
+        5.049,
+        2.642,
+        7.573
+       ],
+       "case-free": [
+        -4.517,
+        -7.0,
+        -2.187
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       23.587,
+       20.83,
+       26.318
+      ],
+      "case-free": [
+       29.067,
+       26.113,
+       32.028
+      ],
+      "minus": {
+       "exact": [
+        -0.514,
+        -1.784,
+        0.758
+       ],
+       "case-free": [
+        -0.728,
+        -2.002,
+        0.494
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       69.348,
+       66.558,
+       72.062
+      ],
+      "case-free": [
+       77.362,
+       75.115,
+       79.504
+      ],
+      "minus": {
+       "exact": [
+        43.748,
+        40.805,
+        46.586
+       ],
+       "case-free": [
+        -6.798,
+        -8.541,
+        -5.187
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       32.229,
+       29.276,
+       35.177
+      ],
+      "case-free": [
+       42.339,
+       38.868,
+       45.727
+      ],
+      "minus": {
+       "exact": [
+        12.716,
+        10.047,
+        15.551
+       ],
+       "case-free": [
+        -1.784,
+        -3.026,
+        -0.556
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      11.461,
+      10.432,
+      12.635
+     ],
+     "minus": [
+      0.316,
+      0.198,
+      0.428
+     ]
+    }
+   }
+  },
+  "earlier form, replaced before a step": "cc182298c4b52e20c29ec650dae336eda1df70533a2ac713922cc54c301163a3",
+  "with both writings, against the untrained start as judged before": {
+   "names-1": {
+    "edits": 271,
+    "values": 403,
+    "complete": 60,
+    "cost": 382,
+    "december": 5.4584,
+    "strict": 5.0724,
+    "strings": 113,
+    "commands": 1841,
+    "weights from everything": {
+     "alpha": 0.175,
+     "own": 0.257,
+     "gamma": 0.703,
+     "beta": 0.0,
+     "fewer": 1.825,
+     "judge": 0.762,
+     "model": 0.65
+    },
+    "held-out names": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        62.081,
+        59.32,
+        64.727
+       ],
+       "case-free": [
+        68.804,
+        65.964,
+        71.435
+       ],
+       "minus": {
+        "exact": [
+         1.098,
+         0.702,
+         1.511
+        ],
+        "case-free": [
+         0.965,
+         0.581,
+         1.375
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        74.672,
+        71.814,
+        77.403
+       ],
+       "case-free": [
+        81.546,
+        78.83,
+        84.076
+       ],
+       "minus": {
+        "exact": [
+         1.833,
+         1.109,
+         2.581
+        ],
+        "case-free": [
+         1.467,
+         0.761,
+         2.188
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        82.108,
+        78.882,
+        85.215
+       ],
+       "case-free": [
+        88.397,
+        85.669,
+        90.994
+       ],
+       "minus": {
+        "exact": [
+         0.709,
+         0.0,
+         1.432
+        ],
+        "case-free": [
+         0.886,
+         0.289,
+         1.487
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.76,
+        31.838,
+        37.771
+       ],
+       "case-free": [
+        41.481,
+        38.382,
+        44.673
+       ],
+       "minus": {
+        "exact": [
+         0.257,
+         -0.254,
+         0.752
+        ],
+        "case-free": [
+         0.3,
+         -0.194,
+         0.801
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        82.413,
+        80.231,
+        84.52
+       ],
+       "case-free": [
+        87.184,
+        85.19,
+        89.058
+       ],
+       "minus": {
+        "exact": [
+         1.278,
+         0.711,
+         1.848
+        ],
+        "case-free": [
+         1.06,
+         0.562,
+         1.599
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        43.614,
+        40.461,
+        46.888
+       ],
+       "case-free": [
+        52.11,
+        48.725,
+        55.538
+       ],
+       "minus": {
+        "exact": [
+         0.935,
+         0.32,
+         1.556
+        ],
+        "case-free": [
+         0.878,
+         0.289,
+         1.481
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.958,
+       8.93,
+       11.138
+      ],
+      "minus": [
+       -0.03,
+       -0.072,
+       0.013
+      ]
+     }
+    }
+   },
+   "names-2": {
+    "edits": 266,
+    "values": 406,
+    "complete": 62,
+    "cost": 368,
+    "december": 5.4424,
+    "strict": 5.0683,
+    "strings": 114,
+    "commands": 1828,
+    "weights from everything": {
+     "alpha": 0.155,
+     "own": 0.254,
+     "gamma": 0.687,
+     "beta": 0.0,
+     "fewer": 2.454,
+     "judge": 0.738,
+     "model": 0.616
+    },
+    "held-out names": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        61.977,
+        59.24,
+        64.637
+       ],
+       "case-free": [
+        68.655,
+        65.813,
+        71.314
+       ],
+       "minus": {
+        "exact": [
+         0.994,
+         0.592,
+         1.415
+        ],
+        "case-free": [
+         0.816,
+         0.436,
+         1.227
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        74.702,
+        71.847,
+        77.419
+       ],
+       "case-free": [
+        81.485,
+        78.816,
+        84.01
+       ],
+       "minus": {
+        "exact": [
+         1.864,
+         1.199,
+         2.56
+        ],
+        "case-free": [
+         1.405,
+         0.756,
+         2.085
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        81.665,
+        78.435,
+        84.755
+       ],
+       "case-free": [
+        87.865,
+        85.11,
+        90.552
+       ],
+       "minus": {
+        "exact": [
+         0.266,
+         -0.288,
+         0.847
+        ],
+        "case-free": [
+         0.354,
+         -0.18,
+         0.895
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.632,
+        31.614,
+        37.743
+       ],
+       "case-free": [
+        41.396,
+        38.139,
+        44.71
+       ],
+       "minus": {
+        "exact": [
+         0.128,
+         -0.477,
+         0.784
+        ],
+        "case-free": [
+         0.214,
+         -0.409,
+         0.883
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        82.289,
+        80.081,
+        84.417
+       ],
+       "case-free": [
+        86.841,
+        84.803,
+        88.811
+       ],
+       "minus": {
+        "exact": [
+         1.154,
+         0.604,
+         1.745
+        ],
+        "case-free": [
+         0.717,
+         0.207,
+         1.256
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        43.529,
+        40.252,
+        46.932
+       ],
+       "case-free": [
+        52.138,
+        48.664,
+        55.608
+       ],
+       "minus": {
+        "exact": [
+         0.85,
+         0.254,
+         1.497
+        ],
+        "case-free": [
+         0.906,
+         0.324,
+         1.521
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.972,
+       8.947,
+       11.151
+      ],
+      "minus": [
+       -0.016,
+       -0.063,
+       0.031
+      ]
+     }
+    }
+   }
+  }
+ },
+ "names stage, small letters": {
+  "plan_sha256": "c8ce4fcb574b83f5e049fcbb371060647c10a29bf75334d91f8509b264c4a664",
+  "method": "W11 names stage for the Granite specialist, second form: the names in Granite's own case, and a judge that asks for them so.\n\nWhat is known. The first form of this stage (granite-names/plan.json, 5bf4fac6...) taught Granite the names as the label writes them (`JSON`), in place of the\n`json` of all its training before. Its arm at 3e-5 raised the pair's exact recall of target words on held-out voices by 0.77 points (0.38 to 1.18)\nand passed the limits narrowly. But Granite alone found fewer initialisms even without regard to case: 80.8% of 3,273 before,\n74.2% after (55.7% with the arm at 1e-5). Two writings share the evidence, and letters get lost on the way.\nAnd without any training, the present judge gains more when the transducer's names are put into Granite's own case before they are scored (`cased`, defined\nin granite-names/judge-writing.md, 3df75e90...): +1.16 points (0.80 to 1.52), initialisms +2.54. Beside `names-2-0.75`, the other candidate for the transducer: +1.13 points (0.79 to 1.48), initialisms +2.29. The rule of that file is met beside both.\nHypothesis: with names in the case that Granite has always written, the same clips teach the sound of the words alone, and the judge gains on top.\n\nStart: `granite-union/union-mean` (c4b81621d0c133a2...), the whole way. Its lower half is the published one and stays as it is. Blocks 8 to 15 are trained.\n\nData: the clips of the first form, none added or left out: 14,074 of the names set and 12,770 old rows. Names half: the same targets, but each of the\n13,233 names with a capital behind its first character stands in Granite's case (`gg_plan.cased`), the writing in which the judge asks. 2,323 of them had another\nform in Granite's own reading (`Dns`, `u.s.`). Old half: the rows of the union study as they were.\n\nTraining: as in the first form (`gn_train.py`): one pass, 3,559 steps, seed 20261224, two arms that differ in the peak rate alone, `small-1` 1e-5 and `small-2` 3e-5\n(folders names-1 and names-2 in granite-small). Every run must pass the gradient check against the CPU. None is read before both are trained.\n\nReading: as in the first form, with the judge `cased` for the start and both arms: beside `third-mean2-0.75`, which decides; beside `names-2-0.75` reported.\n\nDecision, the rule of the first form, for the pair with each arm against the pair with the start, both with the new judge.\n  safe      the developer cost is at most 5 higher, neither the 138 spelled strings nor the 2,151 commands lose more than one percent of their\n            recordings, December and the corrected `strict` are at most 0.1 points higher, and so are the word errors on the held-out names\n            clips by at most 0.05 points\n  chosen    of the safe arms the one with the higher exact recall of target words on the held-out clips\n  accepted  the chosen arm becomes the judge if that recall is above the start's and the paired 95% interval lies above zero\nThe limits compare the point estimates. This is the second attempt on the same held-out clips; who reads the result must know that. Reported only: the watched\nclips, case-free recall, Granite alone, the held voices of earlier parts (8,325 clips), made sounds, values by type. No sealed row, no technical\ncohort, no change to the shipping model.\n\n  GN_HOME=granite-small gs_plan.py freeze SECOND | verify SECOND     granite-small/plan.json (Mac). SECOND: the result beside names-2-0.75\n",
+  "clips": {
+   "names": 14074,
+   "peoples": 2208,
+   "script": 2765,
+   "general": 657,
+   "yodas": 3218,
+   "focus": 1027,
+   "real": 1313,
+   "radio": 845,
+   "letters": 312,
+   "evi": 425
+  },
+  "steps": 3559,
+  "rates": [
+   1e-05,
+   3e-05
+  ],
+  "training": {
+   "names-1": {
+    "weights": "d7374c15029cd870aa16b38e31682f9c007d0d58b3ac627e1160b867bb9f8639",
+    "seconds": 2009,
+    "gradient cosines": [
+     0.9999999998450214,
+     0.9999999937737357,
+     0.9999999999557782
+    ],
+    "loss on fixed samples of its own training clips": {
+     "start": {
+      "ctc_per_token": {
+       "all": 0.13145588734774286,
+       "evi": 0.10214219503425832,
+       "focus": 0.10998369418348741,
+       "general": 0.051212797773107,
+       "letters": 0.16350871776089523,
+       "names": 0.14207396887681334,
+       "peoples": 0.11728612932183526,
+       "radio": 0.08417687429652004,
+       "real": 0.10696379630585479,
+       "script": 0.13294404952746766,
+       "yodas": 0.13403253733774081
+      },
+      "kl_per_frame": 0.005756685913417299
+     },
+     "final": {
+      "ctc_per_token": {
+       "all": 0.09287455973131149,
+       "evi": 0.09343539157818104,
+       "focus": 0.09622711542293866,
+       "general": 0.04311998557229803,
+       "letters": 0.12619854175683223,
+       "names": 0.08874447761931958,
+       "peoples": 0.09524569554545663,
+       "radio": 0.07142650006793316,
+       "real": 0.08326730029333317,
+       "script": 0.11273535720536457,
+       "yodas": 0.1092051917728216
+      },
+      "kl_per_frame": 0.005117708429969573
+     }
+    }
+   },
+   "names-2": {
+    "weights": "29ec6e7b90a153c72475fffd2ff96364c15aa7f7722b8791d441ef8bc8493d82",
+    "seconds": 2001,
+    "gradient cosines": [
+     0.9999999998450214,
+     0.9999999937737357,
+     0.9999999999557782
+    ],
+    "loss on fixed samples of its own training clips": {
+     "start": {
+      "ctc_per_token": {
+       "all": 0.13145588734774286,
+       "evi": 0.10214219503425832,
+       "focus": 0.10998369418348741,
+       "general": 0.051212797773107,
+       "letters": 0.16350871776089523,
+       "names": 0.14207396887681334,
+       "peoples": 0.11728612932183526,
+       "radio": 0.08417687429652004,
+       "real": 0.10696379630585479,
+       "script": 0.13294404952746766,
+       "yodas": 0.13403253733774081
+      },
+      "kl_per_frame": 0.005756685913417299
+     },
+     "final": {
+      "ctc_per_token": {
+       "all": 0.08332679781830207,
+       "evi": 0.07289519395101174,
+       "focus": 0.09273179698539787,
+       "general": 0.04123533186652968,
+       "letters": 0.1269701423067035,
+       "names": 0.0759215245981243,
+       "peoples": 0.09156290672042153,
+       "radio": 0.06917958250828325,
+       "real": 0.07537524888567058,
+       "script": 0.10635033467668015,
+       "yodas": 0.10125290960580026
+      },
+      "kl_per_frame": 0.006957139811987444
+     }
+    }
+   }
+  },
+  "systems": {
+   "start-1.0.cased": {
+    "alone fused": {
+     "edits": 336,
+     "values": 398,
+     "complete": 56,
+     "cost": 462,
+     "december": 5.823600642860808,
+     "strict": 5.633249317769649,
+     "full": 5.25159292177686,
+     "strings": 112,
+     "commands": 1755,
+     "by type": {
+      "spelled_sequence": 29,
+      "phone_number": 17,
+      "email_address": 12,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 10,
+      "cli_flag": 10,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 12,
+      "domain_term": 6,
+      "code_symbol": 8,
+      "url": 14,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 38,
+      "account_or_record_number": 11
+     }
+    },
+    "alone greedy": {
+     "edits": 370,
+     "values": 387,
+     "complete": 52,
+     "cost": 529,
+     "december": 5.905559519729249,
+     "strict": 5.675311851092797,
+     "full": 5.384826662428742,
+     "strings": 111,
+     "commands": 1590,
+     "by type": {
+      "spelled_sequence": 28,
+      "email_address": 11,
+      "person_or_team_name": 5,
+      "phone_number": 16,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 8,
+      "cli_flag": 9,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 8,
+      "file_path": 8,
+      "domain_term": 6,
+      "url": 13,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 11
+     }
+    },
+    "judge thirdm": {
+     "edits": 263,
+     "values": 406,
+     "complete": 62,
+     "cost": 365,
+     "december": 5.4312301726036445,
+     "strict": 5.064511323333397,
+     "strings": 113,
+     "commands": 1836
+    },
+    "judge mean": {
+     "edits": 263.0,
+     "values": 406.0,
+     "complete": 62.0,
+     "cost": 365.0,
+     "december": 5.4312301726036445,
+     "strict": 5.064511323333397,
+     "strings": 113.0,
+     "commands": 1836.0
+    },
+    "made sounds, alone": 13,
+    "made sounds, pair": 3,
+    "held voices, greedy": 4.793
+   },
+   "names-1-1.0.cased": {
+    "alone fused": {
+     "edits": 335,
+     "values": 394,
+     "complete": 54,
+     "cost": 473,
+     "december": 5.858854241439513,
+     "strict": 5.66813217912096,
+     "full": 5.246316320543254,
+     "strings": 111,
+     "commands": 1747,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 11,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 9,
+      "cli_flag": 10,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 12,
+      "domain_term": 6,
+      "code_symbol": 8,
+      "url": 12,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 11
+     }
+    },
+    "alone greedy": {
+     "edits": 383,
+     "values": 387,
+     "complete": 51,
+     "cost": 542,
+     "december": 5.888115044536886,
+     "strict": 5.651347743846278,
+     "full": 5.370042359763342,
+     "strings": 111,
+     "commands": 1600,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 11,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 22,
+      "command": 8,
+      "cli_flag": 9,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 8,
+      "domain_term": 6,
+      "url": 12,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 25,
+      "currency_amount": 28,
+      "date": 22,
+      "percentage": 20,
+      "reference_id": 40,
+      "account_or_record_number": 11
+     }
+    },
+    "judge thirdm": {
+     "edits": 270,
+     "values": 405,
+     "complete": 62,
+     "cost": 375,
+     "december": 5.453508841013174,
+     "strict": 5.063233143846401,
+     "strings": 114,
+     "commands": 1836
+    },
+    "judge mean": {
+     "edits": 270.0,
+     "values": 405.0,
+     "complete": 62.0,
+     "cost": 375.0,
+     "december": 5.453508841013174,
+     "strict": 5.063233143846401,
+     "strings": 114.0,
+     "commands": 1836.0
+    },
+    "made sounds, alone": 11,
+    "made sounds, pair": 3,
+    "held voices, greedy": 4.755
+   },
+   "names-2-1.0.cased": {
+    "alone fused": {
+     "edits": 358,
+     "values": 393,
+     "complete": 54,
+     "cost": 499,
+     "december": 5.881793413787644,
+     "strict": 5.682244389734702,
+     "full": 5.311825600615328,
+     "strings": 111,
+     "commands": 1741,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 17,
+      "email_address": 9,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 10,
+      "cli_flag": 10,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 13,
+      "domain_term": 6,
+      "url": 13,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 24,
+      "currency_amount": 28,
+      "date": 23,
+      "percentage": 20,
+      "reference_id": 38,
+      "account_or_record_number": 11
+     }
+    },
+    "alone greedy": {
+     "edits": 393,
+     "values": 387,
+     "complete": 49,
+     "cost": 552,
+     "december": 5.987224921121817,
+     "strict": 5.743159897258447,
+     "full": 5.503770715639791,
+     "strings": 109,
+     "commands": 1586,
+     "by type": {
+      "spelled_sequence": 28,
+      "phone_number": 16,
+      "email_address": 11,
+      "person_or_team_name": 5,
+      "phone_extension": 9,
+      "postal_address": 8,
+      "time": 15,
+      "acronym_or_initialism": 23,
+      "command": 8,
+      "cli_flag": 9,
+      "version": 8,
+      "ip_address": 10,
+      "port_number": 12,
+      "environment_variable": 9,
+      "file_path": 10,
+      "domain_term": 6,
+      "url": 12,
+      "code_symbol": 8,
+      "plain_number": 21,
+      "measurement": 15,
+      "product_code": 24,
+      "currency_amount": 28,
+      "date": 22,
+      "percentage": 20,
+      "reference_id": 39,
+      "account_or_record_number": 11
+     }
+    },
+    "judge thirdm": {
+     "edits": 269,
+     "values": 406,
+     "complete": 62,
+     "cost": 371,
+     "december": 5.422272399953726,
+     "strict": 5.050308230627163,
+     "strings": 113,
+     "commands": 1825
+    },
+    "judge mean": {
+     "edits": 269.0,
+     "values": 406.0,
+     "complete": 62.0,
+     "cost": 371.0,
+     "december": 5.422272399953726,
+     "strict": 5.050308230627163,
+     "strings": 113.0,
+     "commands": 1825.0
+    },
+    "made sounds, alone": 12,
+    "made sounds, pair": 3,
+    "held voices, greedy": 4.878
+   }
+  },
+  "differences": {
+   "names-1-1.0.cased against start-1.0.cased": {
+    "alone fused": {
+     "cost": [
+      11.0,
+      -6.0,
+      31.0
+     ],
+     "edits": [
+      -1.0,
+      -12.0,
+      11.0
+     ],
+     "values": [
+      -4.0,
+      -8.0,
+      -1.0
+     ],
+     "december": [
+      0.035,
+      -0.061,
+      0.139
+     ],
+     "strict": [
+      0.035,
+      -0.069,
+      0.146
+     ],
+     "full": [
+      -0.005,
+      -0.098,
+      0.1
+     ],
+     "strings": [
+      -1.0
+     ],
+     "commands": [
+      -8.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "alone greedy": {
+     "cost": [
+      13.0,
+      -20.0,
+      46.0
+     ],
+     "edits": [
+      13.0,
+      -9.0,
+      37.0
+     ],
+     "values": [
+      0.0,
+      -5.0,
+      5.0
+     ],
+     "december": [
+      -0.017,
+      -0.132,
+      0.085
+     ],
+     "strict": [
+      -0.024,
+      -0.153,
+      0.095
+     ],
+     "full": [
+      -0.015,
+      -0.13,
+      0.096
+     ]
+    },
+    "judge": {
+     "cost": [
+      10.0,
+      -6.0,
+      27.0
+     ],
+     "edits": [
+      7.0,
+      -2.0,
+      16.0
+     ],
+     "values": [
+      -1.0,
+      -4.0,
+      2.0
+     ],
+     "december": [
+      0.022
+     ],
+     "strict": [
+      -0.001
+     ],
+     "strings": [
+      1.0
+     ],
+     "commands": [
+      0.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "made sounds": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "judge thirdm": {
+     "cost": [
+      10.0,
+      -6.0,
+      27.0
+     ],
+     "edits": [
+      7.0,
+      -2.0,
+      16.0
+     ],
+     "values": [
+      -1.0,
+      -4.0,
+      2.0
+     ],
+     "december": [
+      0.022,
+      -0.02,
+      0.066
+     ],
+     "strict": [
+      -0.001,
+      -0.056,
+      0.047
+     ]
+    },
+    "held voices, greedy": [
+     -0.038,
+     -0.09,
+     0.018
+    ]
+   },
+   "names-2-1.0.cased against start-1.0.cased": {
+    "alone fused": {
+     "cost": [
+      37.0,
+      7.0,
+      66.0
+     ],
+     "edits": [
+      22.0,
+      6.0,
+      38.0
+     ],
+     "values": [
+      -5.0,
+      -11.0,
+      1.0
+     ],
+     "december": [
+      0.058,
+      -0.073,
+      0.189
+     ],
+     "strict": [
+      0.049,
+      -0.079,
+      0.185
+     ],
+     "full": [
+      0.06,
+      -0.054,
+      0.174
+     ],
+     "strings": [
+      -1.0
+     ],
+     "commands": [
+      -14.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "alone greedy": {
+     "cost": [
+      23.0,
+      -20.0,
+      67.0
+     ],
+     "edits": [
+      23.0,
+      -6.0,
+      54.0
+     ],
+     "values": [
+      0.0,
+      -7.0,
+      7.0
+     ],
+     "december": [
+      0.082,
+      -0.045,
+      0.209
+     ],
+     "strict": [
+      0.068,
+      -0.074,
+      0.21
+     ],
+     "full": [
+      0.119,
+      -0.005,
+      0.253
+     ]
+    },
+    "judge": {
+     "cost": [
+      6.0,
+      -12.0,
+      24.0
+     ],
+     "edits": [
+      6.0,
+      -4.0,
+      17.0
+     ],
+     "values": [
+      0.0,
+      -4.0,
+      4.0
+     ],
+     "december": [
+      -0.009
+     ],
+     "strict": [
+      -0.014
+     ],
+     "strings": [
+      0.0
+     ],
+     "commands": [
+      -11.0
+     ],
+     "limits": {
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "made sounds": true
+     },
+     "verdict": "not lower or a limit missed"
+    },
+    "judge thirdm": {
+     "cost": [
+      6.0,
+      -12.0,
+      24.0
+     ],
+     "edits": [
+      6.0,
+      -4.0,
+      17.0
+     ],
+     "values": [
+      0.0,
+      -4.0,
+      4.0
+     ],
+     "december": [
+      -0.009,
+      -0.056,
+      0.038
+     ],
+     "strict": [
+      -0.014,
+      -0.06,
+      0.032
+     ]
+    },
+    "held voices, greedy": [
+     0.085,
+     0.022,
+     0.154
+    ]
+   }
+  },
+  "decision": {
+   "chosen": null,
+   "accepted": false,
+   "arms": {
+    "names-1-1.0.cased": {
+     "safe": false,
+     "limits": {
+      "cost": false,
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "word errors on the names clips": true
+     },
+     "exact recall, difference": [
+      0.445,
+      0.204,
+      0.691
+     ],
+     "word errors, difference": [
+      -0.007,
+      -0.043,
+      0.03
+     ],
+     "pair": {
+      "edits": 270.0,
+      "values": 405.0,
+      "complete": 62.0,
+      "cost": 375.0,
+      "december": 5.453508841013174,
+      "strict": 5.063233143846401,
+      "strings": 114.0,
+      "commands": 1836.0
+     }
+    },
+    "names-2-1.0.cased": {
+     "safe": false,
+     "limits": {
+      "cost": false,
+      "strings": true,
+      "commands": true,
+      "december": true,
+      "strict": true,
+      "word errors on the names clips": true
+     },
+     "exact recall, difference": [
+      0.49,
+      0.224,
+      0.764
+     ],
+     "word errors, difference": [
+      -0.025,
+      -0.063,
+      0.011
+     ],
+     "pair": {
+      "edits": 269.0,
+      "values": 406.0,
+      "complete": 62.0,
+      "cost": 371.0,
+      "december": 5.422272399953726,
+      "strict": 5.050308230627163,
+      "strings": 113.0,
+      "commands": 1825.0
+     }
+    }
+   }
+  },
+  "held-out names, the pair against its start": {
+   "names-1-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       62.585,
+       59.838,
+       65.222
+      ],
+      "case-free": [
+       69.056,
+       66.244,
+       71.702
+      ],
+      "minus": {
+       "exact": [
+        0.445,
+        0.204,
+        0.691
+       ],
+       "case-free": [
+        0.312,
+        0.093,
+        0.546
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       75.619,
+       72.818,
+       78.298
+      ],
+      "case-free": [
+       82.004,
+       79.317,
+       84.539
+      ],
+      "minus": {
+       "exact": [
+        0.244,
+        -0.06,
+        0.55
+       ],
+       "case-free": [
+        -0.031,
+        -0.235,
+        0.176
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       82.285,
+       79.119,
+       85.379
+      ],
+      "case-free": [
+       88.485,
+       85.807,
+       91.062
+      ],
+      "minus": {
+       "exact": [
+        0.797,
+        0.273,
+        1.433
+       ],
+       "case-free": [
+        0.709,
+        0.244,
+        1.307
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       34.803,
+       31.921,
+       37.779
+      ],
+      "case-free": [
+       41.524,
+       38.433,
+       44.699
+      ],
+      "minus": {
+       "exact": [
+        0.557,
+        0.046,
+        1.038
+       ],
+       "case-free": [
+        0.599,
+        0.117,
+        1.102
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       83.255,
+       81.066,
+       85.337
+      ],
+      "case-free": [
+       87.621,
+       85.591,
+       89.515
+      ],
+      "minus": {
+       "exact": [
+        0.624,
+        0.29,
+        0.994
+       ],
+       "case-free": [
+        0.374,
+        0.101,
+        0.675
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       43.812,
+       40.657,
+       47.103
+      ],
+      "case-free": [
+       52.195,
+       48.813,
+       55.614
+      ],
+      "minus": {
+       "exact": [
+        0.283,
+        -0.062,
+        0.633
+       ],
+       "case-free": [
+        0.255,
+        -0.086,
+        0.58
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      9.901,
+      8.877,
+      11.081
+     ],
+     "minus": [
+      -0.007,
+      -0.043,
+      0.03
+     ]
+    }
+   },
+   "names-2-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       62.63,
+       59.822,
+       65.31
+      ],
+      "case-free": [
+       69.101,
+       66.27,
+       71.746
+      ],
+      "minus": {
+       "exact": [
+        0.49,
+        0.224,
+        0.764
+       ],
+       "case-free": [
+        0.356,
+        0.108,
+        0.618
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       75.833,
+       72.996,
+       78.514
+      ],
+      "case-free": [
+       82.188,
+       79.498,
+       84.683
+      ],
+      "minus": {
+       "exact": [
+        0.458,
+        0.119,
+        0.814
+       ],
+       "case-free": [
+        0.153,
+        -0.11,
+        0.439
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       82.64,
+       79.447,
+       85.689
+      ],
+      "case-free": [
+       88.751,
+       86.085,
+       91.293
+      ],
+      "minus": {
+       "exact": [
+        1.151,
+        0.542,
+        1.852
+       ],
+       "case-free": [
+        0.974,
+        0.418,
+        1.63
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       34.461,
+       31.549,
+       37.473
+      ],
+      "case-free": [
+       41.267,
+       38.12,
+       44.4
+      ],
+      "minus": {
+       "exact": [
+        0.214,
+        -0.327,
+        0.772
+       ],
+       "case-free": [
+        0.342,
+        -0.233,
+        0.933
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       83.411,
+       81.231,
+       85.485
+      ],
+      "case-free": [
+       87.714,
+       85.674,
+       89.606
+      ],
+      "minus": {
+       "exact": [
+        0.78,
+        0.453,
+        1.149
+       ],
+       "case-free": [
+        0.468,
+        0.187,
+        0.797
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       43.755,
+       40.529,
+       47.106
+      ],
+      "case-free": [
+       52.195,
+       48.825,
+       55.613
+      ],
+      "minus": {
+       "exact": [
+        0.227,
+        -0.182,
+        0.648
+       ],
+       "case-free": [
+        0.255,
+        -0.14,
+        0.661
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      9.883,
+      8.859,
+      11.065
+     ],
+     "minus": [
+      -0.025,
+      -0.063,
+      0.011
+     ]
+    }
+   }
+  },
+  "watched names, the pair against its start": {
+   "names-1-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 642,
+      "exact": [
+       64.953,
+       58.853,
+       70.844
+      ],
+      "case-free": [
+       70.093,
+       64.078,
+       75.981
+      ],
+      "minus": {
+       "exact": [
+        0.623,
+        -0.359,
+        1.634
+       ],
+       "case-free": [
+        0.467,
+        -0.474,
+        1.449
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 293,
+      "exact": [
+       79.522,
+       72.569,
+       85.862
+      ],
+      "case-free": [
+       85.324,
+       79.856,
+       90.0
+      ],
+      "minus": {
+       "exact": [
+        0.341,
+        0.0,
+        1.075
+       ],
+       "case-free": [
+        0.341,
+        0.0,
+        1.075
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 101,
+      "exact": [
+       85.149,
+       75.714,
+       92.553
+      ],
+      "case-free": [
+       87.129,
+       79.245,
+       93.396
+      ],
+      "minus": {
+       "exact": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "case-free": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "name": {
+      "uses": 248,
+      "exact": [
+       39.516,
+       31.758,
+       46.181
+      ],
+      "case-free": [
+       45.161,
+       37.963,
+       52.4
+      ],
+      "minus": {
+       "exact": [
+        1.21,
+        -1.322,
+        3.265
+       ],
+       "case-free": [
+        0.806,
+        -1.681,
+        2.756
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 333,
+      "exact": [
+       83.183,
+       77.673,
+       88.041
+      ],
+      "case-free": [
+       86.186,
+       81.403,
+       90.398
+      ],
+      "minus": {
+       "exact": [
+        0.0,
+        -0.84,
+        0.87
+       ],
+       "case-free": [
+        0.0,
+        -0.84,
+        0.87
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 309,
+      "exact": [
+       45.307,
+       38.719,
+       51.987
+      ],
+      "case-free": [
+       52.751,
+       45.798,
+       60.551
+      ],
+      "minus": {
+       "exact": [
+        1.294,
+        -0.361,
+        2.801
+       ],
+       "case-free": [
+        0.971,
+        -0.447,
+        2.347
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      14.182,
+      10.581,
+      18.697
+     ],
+     "minus": [
+      0.0,
+      -0.113,
+      0.119
+     ]
+    }
+   },
+   "names-2-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 642,
+      "exact": [
+       65.421,
+       59.476,
+       71.116
+      ],
+      "case-free": [
+       70.717,
+       64.786,
+       76.48
+      ],
+      "minus": {
+       "exact": [
+        1.09,
+        -0.157,
+        2.321
+       ],
+       "case-free": [
+        1.09,
+        0.0,
+        2.265
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 293,
+      "exact": [
+       80.205,
+       73.238,
+       86.602
+      ],
+      "case-free": [
+       86.007,
+       80.597,
+       90.688
+      ],
+      "minus": {
+       "exact": [
+        1.024,
+        0.0,
+        2.237
+       ],
+       "case-free": [
+        1.024,
+        0.0,
+        2.237
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 101,
+      "exact": [
+       84.158,
+       74.666,
+       91.736
+      ],
+      "case-free": [
+       87.129,
+       79.245,
+       93.396
+      ],
+      "minus": {
+       "exact": [
+        -0.99,
+        -3.571,
+        0.0
+       ],
+       "case-free": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "name": {
+      "uses": 248,
+      "exact": [
+       40.323,
+       32.432,
+       46.89
+      ],
+      "case-free": [
+       45.968,
+       38.784,
+       52.921
+      ],
+      "minus": {
+       "exact": [
+        2.016,
+        -0.544,
+        4.211
+       ],
+       "case-free": [
+        1.613,
+        -0.99,
+        3.767
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 333,
+      "exact": [
+       82.883,
+       77.257,
+       87.746
+      ],
+      "case-free": [
+       86.186,
+       81.403,
+       90.398
+      ],
+      "minus": {
+       "exact": [
+        -0.3,
+        -1.37,
+        0.714
+       ],
+       "case-free": [
+        0.0,
+        -0.84,
+        0.87
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 309,
+      "exact": [
+       46.602,
+       40.0,
+       53.333
+      ],
+      "case-free": [
+       54.045,
+       47.213,
+       61.794
+      ],
+      "minus": {
+       "exact": [
+        2.589,
+        0.769,
+        4.545
+       ],
+       "case-free": [
+        2.265,
+        0.505,
+        4.198
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      14.142,
+      10.53,
+      18.642
+     ],
+     "minus": [
+      -0.04,
+      -0.161,
+      0.089
+     ]
+    }
+   }
+  },
+  "held-out names, Granite alone": {
+   "start-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       22.41,
+       20.569,
+       24.352
+      ],
+      "case-free": [
+       63.179,
+       60.249,
+       66.097
+      ]
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       7.883,
+       5.508,
+       10.711
+      ],
+      "case-free": [
+       80.752,
+       78.201,
+       83.116
+      ]
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       61.027,
+       56.775,
+       65.133
+      ],
+      "case-free": [
+       81.311,
+       78.087,
+       84.541
+      ]
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       24.101,
+       21.187,
+       26.918
+      ],
+      "case-free": [
+       29.795,
+       26.575,
+       32.954
+      ]
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       25.6,
+       22.724,
+       28.69
+      ],
+      "case-free": [
+       84.16,
+       82.139,
+       86.086
+      ]
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       19.513,
+       17.146,
+       21.844
+      ],
+      "case-free": [
+       44.123,
+       40.426,
+       47.743
+      ]
+     }
+    },
+    "word errors": {
+     "percent": [
+      11.146,
+      10.098,
+      12.325
+     ]
+    }
+   },
+   "names-1-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       22.737,
+       20.874,
+       24.702
+      ],
+      "case-free": [
+       64.366,
+       61.508,
+       67.165
+      ],
+      "minus": {
+       "exact": [
+        0.327,
+        -0.16,
+        0.806
+       ],
+       "case-free": [
+        1.187,
+        0.579,
+        1.777
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       8.066,
+       5.58,
+       11.097
+      ],
+      "case-free": [
+       82.432,
+       79.972,
+       84.684
+      ],
+      "minus": {
+       "exact": [
+        0.183,
+        -0.09,
+        0.496
+       ],
+       "case-free": [
+        1.68,
+        0.909,
+        2.467
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       61.47,
+       56.915,
+       65.787
+      ],
+      "case-free": [
+       82.551,
+       79.33,
+       85.762
+      ],
+      "minus": {
+       "exact": [
+        0.443,
+        -0.82,
+        1.764
+       ],
+       "case-free": [
+        1.24,
+        0.101,
+        2.391
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       24.572,
+       21.751,
+       27.364
+      ],
+      "case-free": [
+       30.265,
+       27.297,
+       33.333
+      ],
+      "minus": {
+       "exact": [
+        0.471,
+        -0.655,
+        1.632
+       ],
+       "case-free": [
+        0.471,
+        -0.656,
+        1.616
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       26.13,
+       23.18,
+       29.348
+      ],
+      "case-free": [
+       86.529,
+       84.733,
+       88.197
+      ],
+      "minus": {
+       "exact": [
+        0.53,
+        0.033,
+        1.009
+       ],
+       "case-free": [
+        2.37,
+        1.553,
+        3.209
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       19.654,
+       17.386,
+       21.974
+      ],
+      "case-free": [
+       44.237,
+       40.557,
+       47.748
+      ],
+      "minus": {
+       "exact": [
+        0.142,
+        -0.652,
+        0.919
+       ],
+       "case-free": [
+        0.113,
+        -0.788,
+        1.026
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      10.961,
+      9.94,
+      12.142
+     ],
+     "minus": [
+      -0.185,
+      -0.287,
+      -0.098
+     ]
+    }
+   },
+   "names-2-1.0.cased": {
+    "targets": {
+     "all": {
+      "uses": 6738,
+      "exact": [
+       22.737,
+       20.84,
+       24.726
+      ],
+      "case-free": [
+       63.773,
+       60.875,
+       66.553
+      ],
+      "minus": {
+       "exact": [
+        0.327,
+        -0.233,
+        0.844
+       ],
+       "case-free": [
+        0.594,
+        -0.042,
+        1.231
+       ]
+      }
+     },
+     "initialism": {
+      "uses": 3273,
+      "exact": [
+       8.127,
+       5.605,
+       11.147
+      ],
+      "case-free": [
+       81.515,
+       78.944,
+       83.858
+      ],
+      "minus": {
+       "exact": [
+        0.244,
+        -0.082,
+        0.602
+       ],
+       "case-free": [
+        0.764,
+        -0.082,
+        1.642
+       ]
+      }
+     },
+     "catalogue": {
+      "uses": 1129,
+      "exact": [
+       62.179,
+       57.462,
+       66.503
+      ],
+      "case-free": [
+       82.462,
+       79.208,
+       85.702
+      ],
+      "minus": {
+       "exact": [
+        1.151,
+        -0.486,
+        2.77
+       ],
+       "case-free": [
+        1.151,
+        -0.174,
+        2.524
+       ]
+      }
+     },
+     "name": {
+      "uses": 2336,
+      "exact": [
+       24.144,
+       21.391,
+       26.789
+      ],
+      "case-free": [
+       29.88,
+       26.886,
+       32.881
+      ],
+      "minus": {
+       "exact": [
+        0.043,
+        -1.142,
+        1.263
+       ],
+       "case-free": [
+        0.086,
+        -1.114,
+        1.26
+       ]
+      }
+     },
+     "word in training": {
+      "uses": 3207,
+      "exact": [
+       26.598,
+       23.592,
+       29.852
+      ],
+      "case-free": [
+       86.311,
+       84.535,
+       88.009
+      ],
+      "minus": {
+       "exact": [
+        0.998,
+        0.416,
+        1.585
+       ],
+       "case-free": [
+        2.152,
+        1.323,
+        2.995
+       ]
+      }
+     },
+     "word not in training": {
+      "uses": 3531,
+      "exact": [
+       19.23,
+       16.968,
+       21.544
+      ],
+      "case-free": [
+       43.302,
+       39.702,
+       46.684
+      ],
+      "minus": {
+       "exact": [
+        -0.283,
+        -1.185,
+        0.597
+       ],
+       "case-free": [
+        -0.821,
+        -1.846,
+        0.169
+       ]
+      }
+     }
+    },
+    "word errors": {
+     "percent": [
+      11.036,
+      10.014,
+      12.222
+     ],
+     "minus": [
+      -0.11,
+      -0.214,
+      -0.018
+     ]
+    }
+   }
+  },
+  "beside names-2-0.75, reported only": {
+   "small-1": {
+    "edits": 265,
+    "values": 409,
+    "complete": 63,
+    "cost": 358,
+    "december": 5.4273,
+    "strict": 5.0605,
+    "strings": 113,
+    "commands": 1841,
+    "weights from everything": {
+     "alpha": 0.143,
+     "own": 0.246,
+     "gamma": 0.718,
+     "beta": 0.0,
+     "fewer": 1.983,
+     "judge": 0.739,
+     "model": 0.684
+    },
+    "held-out names": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        63.817,
+        61.057,
+        66.449
+       ],
+       "case-free": [
+        69.115,
+        66.248,
+        71.776
+       ],
+       "minus": {
+        "exact": [
+         0.43,
+         0.207,
+         0.664
+        ],
+        "case-free": [
+         0.297,
+         0.071,
+         0.527
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        77.574,
+        74.777,
+        80.202
+       ],
+       "case-free": [
+        81.943,
+        79.232,
+        84.451
+       ],
+       "minus": {
+        "exact": [
+         0.214,
+         -0.067,
+         0.519
+        ],
+        "case-free": [
+         0.092,
+         -0.205,
+         0.391
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        83.437,
+        80.352,
+        86.28
+       ],
+       "case-free": [
+        89.46,
+        86.817,
+        91.98
+       ],
+       "minus": {
+        "exact": [
+         0.62,
+         0.174,
+         1.182
+        ],
+        "case-free": [
+         0.62,
+         0.174,
+         1.182
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        35.06,
+        31.964,
+        38.167
+       ],
+       "case-free": [
+        41.31,
+        38.055,
+        44.613
+       ],
+       "minus": {
+        "exact": [
+         0.642,
+         0.167,
+         1.138
+        ],
+        "case-free": [
+         0.428,
+         -0.084,
+         0.954
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        84.752,
+        82.601,
+        86.761
+       ],
+       "case-free": [
+        87.652,
+        85.544,
+        89.621
+       ],
+       "minus": {
+        "exact": [
+         0.499,
+         0.181,
+         0.852
+        ],
+        "case-free": [
+         0.374,
+         0.07,
+         0.701
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        44.803,
+        41.504,
+        48.235
+       ],
+       "case-free": [
+        52.28,
+        48.78,
+        55.727
+       ],
+       "minus": {
+        "exact": [
+         0.368,
+         0.03,
+         0.699
+        ],
+        "case-free": [
+         0.227,
+         -0.137,
+         0.581
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.783,
+       8.766,
+       10.958
+      ],
+      "minus": [
+       0.029,
+       -0.003,
+       0.062
+      ]
+     }
+    }
+   },
+   "small-2": {
+    "edits": 265,
+    "values": 408,
+    "complete": 63,
+    "cost": 361,
+    "december": 5.4236,
+    "strict": 5.0431,
+    "strings": 112,
+    "commands": 1827,
+    "weights from everything": {
+     "alpha": 0.167,
+     "own": 0.238,
+     "gamma": 0.68,
+     "beta": 0.0,
+     "fewer": 2.598,
+     "judge": 0.767,
+     "model": 0.671
+    },
+    "held-out names": {
+     "targets": {
+      "all": {
+       "uses": 6738,
+       "exact": [
+        63.817,
+        61.039,
+        66.462
+       ],
+       "case-free": [
+        69.308,
+        66.435,
+        71.948
+       ],
+       "minus": {
+        "exact": [
+         0.43,
+         0.158,
+         0.709
+        ],
+        "case-free": [
+         0.49,
+         0.213,
+         0.759
+        ]
+       }
+      },
+      "initialism": {
+       "uses": 3273,
+       "exact": [
+        77.727,
+        75.0,
+        80.345
+       ],
+       "case-free": [
+        82.279,
+        79.617,
+        84.758
+       ],
+       "minus": {
+        "exact": [
+         0.367,
+         0.031,
+         0.718
+        ],
+        "case-free": [
+         0.428,
+         0.067,
+         0.777
+        ]
+       }
+      },
+      "catalogue": {
+       "uses": 1129,
+       "exact": [
+        83.525,
+        80.472,
+        86.372
+       ],
+       "case-free": [
+        89.725,
+        87.091,
+        92.225
+       ],
+       "minus": {
+        "exact": [
+         0.709,
+         0.094,
+         1.389
+        ],
+        "case-free": [
+         0.886,
+         0.359,
+         1.535
+        ]
+       }
+      },
+      "name": {
+       "uses": 2336,
+       "exact": [
+        34.803,
+        31.7,
+        37.923
+       ],
+       "case-free": [
+        41.267,
+        38.037,
+        44.564
+       ],
+       "minus": {
+        "exact": [
+         0.385,
+         -0.184,
+         0.971
+        ],
+        "case-free": [
+         0.385,
+         -0.22,
+         1.005
+        ]
+       }
+      },
+      "word in training": {
+       "uses": 3207,
+       "exact": [
+        84.814,
+        82.727,
+        86.794
+       ],
+       "case-free": [
+        87.839,
+        85.799,
+        89.755
+       ],
+       "minus": {
+        "exact": [
+         0.561,
+         0.202,
+         0.931
+        ],
+        "case-free": [
+         0.561,
+         0.255,
+         0.897
+        ]
+       }
+      },
+      "word not in training": {
+       "uses": 3531,
+       "exact": [
+        44.747,
+        41.478,
+        48.177
+       ],
+       "case-free": [
+        52.478,
+        49.024,
+        55.963
+       ],
+       "minus": {
+        "exact": [
+         0.312,
+         -0.136,
+         0.753
+        ],
+        "case-free": [
+         0.425,
+         -0.053,
+         0.89
+        ]
+       }
+      }
+     },
+     "word errors": {
+      "percent": [
+       9.782,
+       8.77,
+       10.949
+      ],
+      "minus": [
+       0.028,
+       -0.007,
+       0.066
+      ]
+     }
+    }
+   }
+  }
+ },
+ "scripts": {
+  "gn_case.py": "b0db4021fd6e0c6fd382196ce2b58e9dc446acb35dc890f656aaa599ea833e0c",
+  "gn_ways.py": "459dc4f8f1f054b13e0837ec89c5645d2b18a83747e45bd6c06c791ea0232a6b",
+  "gn_plan.py": "b0da6480b6cd644c23dd109382fdbbcb7149383dd31f94998145f62d964ef29b",
+  "gn_rows.py": "ed27637c830bee6a65f715ab56fc923f1446b7f81e199bbd06354fb340e8164f",
+  "gn_text.py": "23ef70622f9be2ea594807dcd539bd3fc0276cbe3df0703885a272541ecd8fe0",
+  "gn_train.py": "750246024dbf059723d718b9c10d8fc14afb334b0090d37a8d9b11f1c0bc49e8",
+  "gn_measure.py": "4697b181a9414b189d3b6755eb629f711669fd90b9355dff2b31f3be96ac4d14",
+  "gs_plan.py": "0f2c5032f367e52aedb20acd7905d4496d456f6c246d060b0356f9fcebde853b",
+  "gs_rows.py": "61f22aaa0267e202ffd093a67209b352324ceb38e3ac7eb88f7bba6c4dcced50",
+  "gs_measure.py": "c0a0b54861c08dac4045b9ddc9c83a721799889bfa509844b178e073bf3cf5f4",
+  "gs_evidence.py": "e4c932e796039549851944b5692d88ae880d92696430c55868be5c5e23461fc7"
+ }
+}

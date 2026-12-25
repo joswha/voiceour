@@ -9648,7 +9648,10 @@ higher there, because the rendering already writes many initialisms right.
 These readings also show a weakness of the pair itself. Its choice among
 wordings loses 2.2 to 2.5 points of exact recall on initialisms against the
 transducer's own search and wins 3.3 to 3.7 on rare names, with the start and
-with both arms.
+with both arms. With [names scored in Granite's own
+case](#agentbench-w11-granite-as-a-judge-in-its-own-writing--2026-12-25) the
+loss on initialisms is gone (+0.1, −0.7 to 0.9, with the second arm), and the
+gain on rare names stays (+3.4, 2.2 to 4.7).
 
 A first start with the first label file and 13,244 clips was stopped after 72 of
 3,362 steps, when the second label file was ready. It was never read. Each arm
@@ -9656,6 +9659,93 @@ is one run with the same seed. The arms were chosen on `held-f`, whose clips
 come from the same source and the same choice of words as the training, so the
 gain on other technical speech is not known. The references are captions that
 nobody has checked against the sound.
+
+## AgentBench W11: Granite as a judge in its own writing — 2026-12-25
+
+**The judge lost initialisms because it was asked in a writing it had never
+learned. Asked in its own, it finds 1.2 points more of all target words, at no
+cost and without training.** Two stages of training on names were tried beside
+it, and neither is used. All numbers are in the [evidence
+file](../benchmarks/results/20261225-agentbench-w11-granite-names.json).
+
+In the [native pair](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24)
+Granite scores each wording that the transducer leaves open. The transducer
+writes `JSON`. Granite's training rows hold about 24,000 initialisms in small
+letters and 540 in capitals, so it writes `json`. The [names
+speech](#agentbench-w11-real-speech-with-initialisms-and-rare-names--2026-12-25)
+has enough such words to show what this does: 6,738 target words of 833 held
+voices, with uploaded captions as reference.
+
+| `held-f`, exact recall, beside the third round's mean | Transducer's first search | Pair as it was | Pair, new writing | New against old (95%) |
+|---|---:|---:|---:|---|
+| All target words | 61.3% | 61.0% | 62.1% | +1.2 (0.8 to 1.5) |
+| Initialisms, 3,273 | 75.8% | 72.8% | 75.4% | +2.5 (1.9 to 3.2) |
+| Catalogue names, 1,129 | 82.9% | 81.4% | 81.5% | +0.1 (−0.4 to 0.6) |
+| Rare names, 2,336 | 30.6% | 34.5% | 34.2% | −0.3 (−0.5 to −0.1) |
+| Word errors | 10.14% | 9.99% | 9.91% | −0.08 (−0.12 to −0.05) |
+
+The pair gained rare names, but wrote 3.0 points fewer initialisms than the
+transducer alone (1.9 to 4.1). These numbers come from unrounded networks, so the
+program's own differ a little.
+
+**The writing.** A word that comes from the transducer, stands where the two texts
+differ and has a capital behind its first character is put into Granite's case
+before it is scored. Without a small letter it becomes small (`APIs` to `apis`),
+otherwise only its first character stays (`GitHub` to `Github`). The user still
+gets the transducer's writing. It is one step on the text, so each wording needs one sum as
+before. Adding up the probabilities of both writings gave the same results.
+
+**The rule** was written after the loss was seen and before any changed judge was
+read on these clips. It asked for at least half of the lost initialisms back
+beside two transducers, with small limits on everything else. Both passed. Beside
+the transducer of the [names
+stage](#agentbench-w11-a-training-stage-on-names-for-the-transducer--2026-12-25)
+the gain is +1.1 for all target words (0.8 to 1.5) and +2.3 for initialisms (1.7
+to 2.9).
+
+| Open sets | Beside the third round's mean, old and new | Beside the names stage, old and new |
+|---|---:|---:|
+| Developer cost | 364, 365 | 355, 355 |
+| December general | 5.45%, 5.43% | 5.45%, 5.45% |
+| Spelled strings of 138 | 113, 113 | 112, 112 |
+| Commands of 2,151 | 1,846, 1,836 | 1,846, 1,844 |
+
+A first test, the evening before, had only the open sets. It showed nothing, and
+the change was dropped. Those recordings hardly hold such words: the writing touches
+2% of their open places, against 10% on the names clips.
+
+**Training with capitals.** The first stage taught Granite the label's writing:
+14,074 names clips and as many hours of what it knew, 96 hours, one pass from the
+present specialist. Its frozen rule let the developer cost rise by 5 at most.
+
+| Pair against its start | Developer cost | All target words, exact (95%) | Rule |
+|---|---:|---|---|
+| Capitals, rate 1e-5 | +13 | +0.4 (−0.1 to 0.8) | not safe |
+| Capitals, rate 3e-5 | +5 | +0.8 (0.4 to 1.2) | accepted, at two limits |
+| Small letters, rate 1e-5 | +10 | +0.4 (0.2 to 0.7) | not safe |
+| Small letters, rate 3e-5 | +6 | +0.5 (0.2 to 0.8) | not safe |
+
+The accepted arm brings nothing beyond the new writing: with both writings it
+finds 62.0% of the target words, the untrained start 62.1%. And it harms Granite
+alone. Without regard to case Granite found 80.8% of the initialisms before, 74.2%
+after, and 55.7% in the arm with the lower rate. A likely reason is that the
+evidence for a word is split between two writings during the change, so letters
+get lost. The cost of Granite alone rises from 462 to 519.
+
+**Training with small letters.** The second stage used the same clips with names
+in Granite's own case, and the new writing for the start and both arms. Granite
+alone now hears more initialisms at the lower rate (+1.7 without regard to case,
+0.9 to 2.5). The pair gains about half a point, both intervals above zero. Both
+arms miss the limit on developer cost, by 5 and by 1. The intervals of the cost
+include zero (−6 to 27 and −12 to 24), but the rule counts the value itself, and
+this was the second attempt on the same held voices. Beside the transducer of the
+names stage, which did not decide, the lower rate costs 3 more and gains 0.4
+(0.2 to 0.7).
+
+What is left is the writing. The specialist from the
+[pass over real speech](#agentbench-w11-one-pass-over-real-speech-for-the-granite-specialist--2026-12-24)
+stays the judge. The held voices chose this writing, so they cannot confirm it;
+new recordings must.
 
 ## AgentBench W11: complete systems on new voices, recorded requests and long dictations — 2026-12-25
 
@@ -9791,3 +9881,60 @@ more than the transducer alone.
 The speech is clean and synthetic, and both networks have trained on other clips of
 these synthesizers. Two voices are much harder than the others (260 of 360 clips
 right against 335 of 360).
+
+## AgentBench W11: the pairs held against the conditions — 2026-12-25
+
+**Of nine pairs of a transducer and a Granite judge, one holds every condition on the
+open recordings, and it misses the limit for the score. So no pair goes on yet.** All
+numbers are in the [evidence file](../benchmarks/results/20261225-agentbench-w11-pairs.json).
+
+The plan was fixed before the networks were read. A pair must hold every condition
+before the technical cohorts are read. All pairs were read by the native program on
+rounded files. SmolLM2, the four-gram and the reward for catalogue names are the same
+in all but the standing pair, which has no reward.
+
+| Transducer | Granite judge | Values, ≥397 | Edits, ≤352 | Complete, ≥54 | Net by speaker group | Strings, ≥113 | Commands, ≥1,827 | Callers, ≥1,315 | Terms missed / first search | U-WER, <5.00% | Score, ≤0.9812 |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| Standing | Standing | 405 | 260 | 59 | +7, +4, +1 | 114 | 1,848 | 1,329 | **44 / 43** | 4.93% | 0.9958 |
+| Third round | Mean of three runs | 410 | 257 | 63 | +10, +5, +2 | **112** | 1,842 | 1,333 | 43 / 44 | 4.58% | 0.9712 |
+| Names, low rate | Mean of three runs | 409 | 256 | 64 | +10, +6, 0 | **111** | 1,834 | 1,332 | **46 / 42** | 4.65% | 0.9775 |
+| Names, high rate | Mean of three runs | 410 | 257 | 64 | +10, +6, +1 | **111** | 1,833 | 1,334 | 44 / 45 | **5.00%** | 0.9770 |
+| Names, high rate, new weights | Mean of three runs | 410 | 254 | 64 | +10, +6, +1 | **112** | **1,823** | 1,335 | 44 / 45 | **5.00%** | 0.9704 |
+| Names, high rate, new weights | Names, high rate | 409 | 264 | 65 | +11, +5, 0 | 113 | **1,817** | 1,337 | 43 / 45 | **5.28%** | **0.9901** |
+| Third round | Names, high rate | 408 | 260 | 62 | +11, +3, +1 | 114 | 1,842 | 1,334 | 43 / 44 | 4.86% | **0.9820** |
+| Names, high rate | Mean, Granite's case | 410 | 257 | 64 | +10, +6, +1 | **111** | 1,833 | 1,333 | 43 / 45 | **5.00%** | 0.9760 |
+| Third round | Mean, Granite's case | 410 | 257 | 63 | +10, +5, +2 | **112** | 1,842 | 1,332 | 42 / 44 | 4.58% | 0.9707 |
+
+Bold numbers miss a limit. Every pair also writes words on at most 4 of 567 made
+sounds, where up to 17 are allowed. The terms are the 96 technical sentences. A pair
+may not miss more of them than its own transducer's first search.
+
+The score is the mean of the developer cost and the December word error rate, each
+divided by the standing pair's value in the study. Lower is better. The first plan
+used it only to choose between pairs. The plan of the names stage added a limit: a
+pair with a new part may score at most 0.01 above the pair with the start of that
+stage, which is 0.9712. That limit was set for the later pairs at 06:17, before any
+pair with a new Granite was read. The standing pair is not bound by it.
+
+Two pairs have newly chosen weights, as the plan asks when these read at least as well
+on held-out recordings. The weights come from the same developer and December
+recordings as the score, so the scores of these two are too good.
+
+No limit was changed after a reading. The standing pair misses the condition on terms
+by one sentence. This was seen only now, because the native program had not read these
+sentences with it before.
+
+Scoring names in Granite's own case hardly touches these sets: no string and no
+command changes, one caller does, and so do 10 or 11 of 1,880 December texts and 5 of
+the 96 sentences. The native program matches the study's step on 40,792 pairs of
+texts and has the study's new text in all 14 cases where the study changes one.
+
+Most misses are by one or two recordings, so they do not show that a pair is worse
+than the standing one. But the more pairs are tried, the more likely one passes by
+chance. A pass here is therefore weak evidence. The evidence must come from
+recordings that no pair has read.
+
+A last stage trained Granite on the names speech with names in its own small
+letters. Neither arm passed its rule: both cost more than 5 on the developer
+requests. So no tenth pair was read, and whether one of these pairs goes on is for
+the owner to decide.

@@ -1,0 +1,817 @@
+{
+ "method": "All pairs that were held against the conditions of final/plan.md on 25 December 2026: values, what each misses, and the score. Aggregates and\ndigests, no text of any recording. Every reading is native, on rounded files. Usage: evidence_conditions.py OUTPUT ARM...",
+ "script": "c8ad0d96d7d74e5a31f1a891b9d55e188e863fe33441df5b9813c5ec0ffbf2c8",
+ "measures": "7a724a32599f2503e40d6c34fd21722584729dbf1104e39baf0138f37140aa90",
+ "plan": {
+  "addendum-1.md": "f408ac93323ea230b9111beedd93eb646ae8f9f8982e3eb0605cb5cccff1b902",
+  "addendum-2.md": "a347005b5666557530096c4f779e95935f3c03e13f8732b21b80b02d9eb21b0a",
+  "addendum-3.md": "46242da2a07450ed8f2bf77ef546cf87b9d04088b4fd07aacdbdff2e04e5ec4b",
+  "addendum-4.md": "db6a7582fab84938b65ebcc6b1375c020c411bbb3e0014abd66684c05fcbb615",
+  "owner-rulings.md": "372138aa05532dbd53cc26610e268b221bf295bc52b88fc395a2211672a7f112",
+  "plan.md": "79231351a94e426bb6690c2e6ecc64ad4670e5e3797294bd0134752f30d99f0b"
+ },
+ "engines": {
+  "pinned-9": "f6d026c5b3ad72f7e6bf6195b54e044dfa30e340b5dd5700c523231f61cf39c0",
+  "pinned-10": "705cb532f1d7ad8fcf4779d120f665fad1c6dcde7861677e09a975d2fed70bda"
+ },
+ "score": "the mean of developer cost / 368 and the December macro word error rate / 5.467; lower is better. From the native texts with the weights of the arm. A pair with weights chosen anew has them from the same recordings, so its score is too good; `study, held out` is the score of its held-out folds in the study",
+ "limit of the score": {
+  "value": 0.9812,
+  "origin": "names-stage/plan.json: at most 0.01 above the pair with the start of the stage, P-third-mean at 0.9712 with pinned-9; applied to all later pairs since 06:17"
+ },
+ "pairs": {
+  "P-now": {
+   "transducer": "broad-mean-0.75, 4 bits",
+   "Granite": "control-mean, 5 bits",
+   "engine": "pinned-9",
+   "note": "the standing pair, arm file P.txt",
+   "arm file": "b7b002d5e0f6eb5dd1b151a7157c916f9b7ade0dafaa82bbf16854e721635427",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 405
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 260
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 59
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      7,
+      4,
+      1
+     ]
+    },
+    "strings, at least 113": {
+     "holds": true,
+     "value": 114
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1848
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1329
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 3
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": false,
+     "value": [
+      44,
+      43
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": true,
+     "value": 4.93
+    }
+   },
+   "misses": [
+    "exact terms missed, no more than the first search"
+   ],
+   "study, held out": null,
+   "developer cost": 365,
+   "December": 5.466,
+   "score": 0.9958,
+   "score within the limit": false,
+   "readings": {
+    "dev": "b1c7afe501d5d82a964803649c172d693ae3ed482d7ec65056ddce4a9423f6d4",
+    "general": "1243196b30bb78e057241f200e89ded30048b5ced1b30e6d1d20ba556acaeac2",
+    "tech": "af7ad5125cf44b9ef5d866ba278fb3ad371d7a3f9fcbef51ce3b2d2f9f20715a",
+    "spelling": "8f593eca4820e4b0e46c13013cf45a4880e93ecf609091cc2c2e5e92a145de12",
+    "timers": "02d153c063c86a50950f5f9325099ec7f6eb1dad44646e879d2e9ddafe9f1aa6",
+    "callers": "972b983a1368c56284b78035dbf83d2115bec553f39b83d9237ae4da617e7f16",
+    "made": "09e144638f6ea8510871634970e6a3a6e55b96ca55383ddbf47825036da81b5d"
+   }
+  },
+  "P-third-mean": {
+   "transducer": "third-mean2-0.75",
+   "Granite": "union-mean",
+   "engine": "pinned-9",
+   "note": "",
+   "arm file": "974038496320cc62582053b45c1c9f6be351718eb526d6fe56ccdecfbf0eb64b",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 410
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 257
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 63
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      10,
+      5,
+      2
+     ]
+    },
+    "strings, at least 113": {
+     "holds": false,
+     "value": 112
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1842
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1333
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 3
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      43,
+      44
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": true,
+     "value": 4.58
+    }
+   },
+   "misses": [
+    "strings, at least 113"
+   ],
+   "study, held out": {
+    "present arm": 0.9833,
+    "chosen, held out": 1.0012
+   },
+   "developer cost": 347,
+   "December": 5.464,
+   "score": 0.9712,
+   "score within the limit": true,
+   "readings": {
+    "dev": "4757728a68a28a8fee69a61d5525943f2ad82330a95cf2f84be20dca1a1ad379",
+    "general": "d3f66c55d8ca6e235bd74f24c884b8b5a695278f7222e335a6a4f39908963517",
+    "tech": "625f38f5ef17b6e2300eae4db44cc35f3f55c677f4daed539031f4e32ccfe6c1",
+    "spelling": "f9699f863c5e37dc55d775a6de5c6ad5c3c6d072512d4a1b6e46aaa7317907a6",
+    "timers": "fdca2a1458075bfb117a68e7d2ef8a976c27031d444c867c065fe9fe1f810d59",
+    "callers": "9c7eb0e817df760e538c2cbaf2f52493bd0f4720a94168ed22c0f78aa3e212f0",
+    "made": "04ea25033d98c70ea4669453e295ed1aae9f7cf23927c24343080fa17f6054f4"
+   }
+  },
+  "P-names1": {
+   "transducer": "names-1-0.75",
+   "Granite": "union-mean",
+   "engine": "pinned-9",
+   "note": "",
+   "arm file": "373206ddb21f70952f2d2287dc2322ae13a5b6448e28e6d98548fed988b51f7d",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 409
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 256
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 64
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      10,
+      6,
+      0
+     ]
+    },
+    "strings, at least 113": {
+     "holds": false,
+     "value": 111
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1834
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1332
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 4
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": false,
+     "value": [
+      46,
+      42
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": true,
+     "value": 4.65
+    }
+   },
+   "misses": [
+    "strings, at least 113",
+    "exact terms missed, no more than the first search"
+   ],
+   "study, held out": {
+    "present arm": 0.9913,
+    "chosen, held out": 1.0067
+   },
+   "developer cost": 349,
+   "December": 5.503,
+   "score": 0.9775,
+   "score within the limit": true,
+   "readings": {
+    "dev": "adf59f8bad1d911451da91523b3c0695a928e9694b4435198a635461aa269518",
+    "general": "e9194b6875a21d42f4bcbb3f04150caf53b8cb9deac3f76ba50f10c6321466ac",
+    "tech": "a7369975695dea6acbee2dfe72f1752205749ae4a8f15ff2200a77029828d73a",
+    "spelling": "ee12c6238b1482a5323c6c99cb80dd13c47be049ea760b4a1a0fb470a29c5c87",
+    "timers": "a8c3b8e528517ffb8de7ec03c4a7b69b5ed60ace6ab7fbcfee4aea03a76f2c30",
+    "callers": "51751c4b9ef43ba0fb44c8d20b143e1c04ae7c60dca2fbf56e889826a509c845",
+    "made": "1d6311f63fb089c1cc1bdafd87a2ee0f0e95bb4ed05c404ecee085019422ffe0"
+   }
+  },
+  "P-names2": {
+   "transducer": "names-2-0.75",
+   "Granite": "union-mean",
+   "engine": "pinned-9",
+   "note": "",
+   "arm file": "8f4e216a2791538e6e338d0f3a96d31d908f01e490fb966aff0d3a3687312494",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 410
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 257
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 64
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      10,
+      6,
+      1
+     ]
+    },
+    "strings, at least 113": {
+     "holds": false,
+     "value": 111
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1833
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1334
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 3
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      44,
+      45
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": false,
+     "value": 5.0
+    }
+   },
+   "misses": [
+    "strings, at least 113",
+    "rendered U-WER on the technical sentences, below 5.00"
+   ],
+   "study, held out": {
+    "present arm": 0.9936,
+    "chosen, held out": 0.9933
+   },
+   "developer cost": 347,
+   "December": 5.528,
+   "score": 0.977,
+   "score within the limit": true,
+   "readings": {
+    "dev": "6636754ff29b407ad39fc34ff3e03b90521e3475b4c8b452586f2cf27a72a54f",
+    "general": "5b6e8d48327224c282aede960eae942bb73b7e6c9b8a211020ebfb7a5351c29d",
+    "tech": "e8e37de291e257d5c62052d6575fe5a96eb308bfbe89d4dc78b07f6ae42d9f85",
+    "spelling": "9cdc04034f04936b20434251d0706c8f32ecfd8aad784875b29c2f8e61ae0bf4",
+    "timers": "37b03cf5fd43e2dee644fa8fd058311ec6209a4ec1488d6d7ecfa6772e2367ee",
+    "callers": "333e7142985a87cad81c0a44c13e3da04ab8bdc8b9f552aac2511c92fedb2d6c",
+    "made": "8ce4d9618ca29cc33883dc6b09265ed644405002f5da296ab852de59a19b0c72"
+   }
+  },
+  "P-names2w": {
+   "transducer": "names-2-0.75",
+   "Granite": "union-mean",
+   "engine": "pinned-9",
+   "note": "weights chosen anew, by point 4 of the plan",
+   "arm file": "e8aee88be94ad041335e691e81368521c15e1bd6a96fb800f5af503bbd7c76c1",
+   "weights": {
+    "alpha": 0.163,
+    "own": 0.272,
+    "gamma": 0.694,
+    "fewer": 2.783,
+    "judge": 0.746,
+    "model": 0.705
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 410
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 254
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 64
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      10,
+      6,
+      1
+     ]
+    },
+    "strings, at least 113": {
+     "holds": false,
+     "value": 112
+    },
+    "commands, at least 1,827": {
+     "holds": false,
+     "value": 1823
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1335
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 3
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      44,
+      45
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": false,
+     "value": 5.0
+    }
+   },
+   "misses": [
+    "strings, at least 113",
+    "commands, at least 1,827",
+    "rendered U-WER on the technical sentences, below 5.00"
+   ],
+   "study, held out": {
+    "present arm": 0.9936,
+    "chosen, held out": 0.9933
+   },
+   "developer cost": 344,
+   "December": 5.5,
+   "score": 0.9704,
+   "score within the limit": true,
+   "readings": {
+    "dev": "71e03b78dbdea586fc2f14df9b9dcc3fd2a8874c5066b3dfe6993bd31dc9398e",
+    "general": "c9c9ba4895842d29349616601d9b4b27ce8ef8d080b7df9d2be76d46509a0706",
+    "tech": "89d93eae759280796945c8ce0eaf040379b3b9d7c56135d7863baa0f76bedf54",
+    "spelling": "b9353bb8c42fa48adf6d35668211aeb56e231c099e905594c5c1454f7beeff95",
+    "timers": "6c03f2679e4bdf425dd8011d808f5ff935255022aab3a20a809e86866fbc7688",
+    "callers": "a2dff515989977c0b174f3706226538b5d3e00de6063284ecdecb383d376f120",
+    "made": "811d648ac37dc946078eabd1a0ef6b3b13ec198d23247c226706f43f475f1fb0"
+   }
+  },
+  "P-names2-gnames2": {
+   "transducer": "names-2-0.75",
+   "Granite": "names-2-1.0",
+   "engine": "pinned-9",
+   "note": "weights chosen anew, by point 4 of the plan",
+   "arm file": "b7d52e1a7fcb65499c5afc8c92934b726ad31ded3a5a3962c94e6dc953a1519c",
+   "weights": {
+    "alpha": 0.165,
+    "own": 0.24,
+    "gamma": 0.669,
+    "fewer": 3.202,
+    "judge": 0.744,
+    "model": 0.68
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 409
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 264
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 65
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      11,
+      5,
+      0
+     ]
+    },
+    "strings, at least 113": {
+     "holds": true,
+     "value": 113
+    },
+    "commands, at least 1,827": {
+     "holds": false,
+     "value": 1817
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1337
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 2
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      43,
+      45
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": false,
+     "value": 5.28
+    }
+   },
+   "misses": [
+    "commands, at least 1,827",
+    "rendered U-WER on the technical sentences, below 5.00"
+   ],
+   "study, held out": {
+    "present arm": 1.0096,
+    "chosen, held out": 1.006
+   },
+   "developer cost": 357,
+   "December": 5.522,
+   "score": 0.9901,
+   "score within the limit": false,
+   "readings": {
+    "dev": "2d0f836795b154e67c6ac7f4627441dcc7c39f058adcfadbab61b2df16626f34",
+    "general": "7317dba7f774d95cbd107939ad1b338e37dd45d114f25a3012067d2e6ec8794b",
+    "tech": "57b52c1ecbe9d352da47085adc1cccf0dab223489c6278b9032bf1537b5e0c61",
+    "spelling": "bbcccf46ddc10e054cc7fc4544150be1e29db7d1af6208cb512747663879f0ef",
+    "timers": "998c916a9be66a058862d8cf9c02747c412ab77e798bdf86ab65fbc3751d9b67",
+    "callers": "9601293d5cd139058f4e1373a892479c8d42a1116ff1023b81dd05d89652d62c",
+    "made": "238c0544f0717a8a8a3459ad1aa1f817507924f234941d041d18346ae62c9d5b"
+   }
+  },
+  "P-third-mean-gnames2": {
+   "transducer": "third-mean2-0.75",
+   "Granite": "names-2-1.0",
+   "engine": "pinned-9",
+   "note": "",
+   "arm file": "cb9c4650b585b50e3e89d7afaa5847d26751951c5a2804fb16d8971c3f96e28a",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 408
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 260
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 62
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      11,
+      3,
+      1
+     ]
+    },
+    "strings, at least 113": {
+     "holds": true,
+     "value": 114
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1842
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1334
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 2
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      43,
+      44
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": true,
+     "value": 4.86
+    }
+   },
+   "misses": [],
+   "study, held out": {
+    "present arm": 0.9915,
+    "chosen, held out": 1.0003
+   },
+   "developer cost": 356,
+   "December": 5.449,
+   "score": 0.982,
+   "score within the limit": false,
+   "readings": {
+    "dev": "1837cc915d7dff0b3673fe242c2ad4a93dc69116c7f73dcdffc2e6e0c33e874e",
+    "general": "15fc0489837e10abeffeef179540771f823204f769d1dac90c57627ecea7ac01",
+    "tech": "960133ed7d706b9a682801c8a4c2986e28e734d52339bb2d30f17715a43f2335",
+    "spelling": "52a88ba9f51bca832cf3dc8e7faa366ecd8f5b62481f1bb7eb53dda618be22aa",
+    "timers": "83e98ccdae449258043f3bc559a0118baa2ee70c46ed8cd3ee4dd0876e45e126",
+    "callers": "907d4e62fb7fed3957d56f2074a3089d68a6ee0c076c844bd5015fb6601243fd",
+    "made": "07569a0efdfd114ea77282934e841c681bf26563f770d09e293e3d5547e13293"
+   }
+  },
+  "P-names2-um": {
+   "transducer": "names-2-0.75",
+   "Granite": "union-mean",
+   "engine": "pinned-10",
+   "note": "cased",
+   "arm file": "8f77a1b1717db5d46c9b3bb82a2b3a802fe525ba32f8b55fcff0d27a47a66946",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 410
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 257
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 64
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      10,
+      6,
+      1
+     ]
+    },
+    "strings, at least 113": {
+     "holds": false,
+     "value": 111
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1833
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1333
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 3
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      43,
+      45
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": false,
+     "value": 5.0
+    }
+   },
+   "misses": [
+    "strings, at least 113",
+    "rendered U-WER on the technical sentences, below 5.00"
+   ],
+   "study, held out": {
+    "present arm": 0.9926,
+    "chosen, held out": 0.9936
+   },
+   "developer cost": 347,
+   "December": 5.517,
+   "score": 0.976,
+   "score within the limit": true,
+   "readings": {
+    "dev": "35672d5bc978c10d4f2e14c95e137b9ba61da868fc8ee52ac027bedaf98c95ff",
+    "general": "b021d1a9e92e9704cb12f49584f8f155eef04070a719a7f7cd29759cd6bea2b8",
+    "tech": "1dbf8afc3aa17dcc13d8a75e06302350f48c921f160b8b33e902f0c46162145a",
+    "spelling": "adfc673a763482ab9984374d0350a2f3a09f5de97c835cdc0e072e9c8daa9e8b",
+    "timers": "1369e47d1f8878c34833bdd894d5829f50fb14324e73f90165fb9da3f69003df",
+    "callers": "1df72ecabec42ac187baf1f1cf2e18347e4579f02f27db9f2a513fae5b4e07dc",
+    "made": "7d148364083acbf8a93f4dbc9cf7c3b62b698d00d27988860ab6a0d51ed5fb77"
+   }
+  },
+  "P-third-mean-um": {
+   "transducer": "third-mean2-0.75",
+   "Granite": "union-mean",
+   "engine": "pinned-10",
+   "note": "cased",
+   "arm file": "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+   "weights": {
+    "alpha": 0.2,
+    "own": 0.3,
+    "gamma": 0.75,
+    "fewer": 2.0,
+    "judge": 0.6,
+    "model": 0.7
+   },
+   "conditions": {
+    "values, at least 397": {
+     "holds": true,
+     "value": 410
+    },
+    "edits, at most 352": {
+     "holds": true,
+     "value": 257
+    },
+    "complete requests, at least 54": {
+     "holds": true,
+     "value": 63
+    },
+    "net values by group: two above 0, the third not below": {
+     "holds": true,
+     "value": [
+      10,
+      5,
+      2
+     ]
+    },
+    "strings, at least 113": {
+     "holds": false,
+     "value": 112
+    },
+    "commands, at least 1,827": {
+     "holds": true,
+     "value": 1842
+    },
+    "callers, at least 1,315": {
+     "holds": true,
+     "value": 1332
+    },
+    "words on made sounds, agreed, at most 6": {
+     "holds": true,
+     "value": 0
+    },
+    "words on made sounds, unlike the training, at most 11": {
+     "holds": true,
+     "value": 3
+    },
+    "exact terms missed, no more than the first search": {
+     "holds": true,
+     "value": [
+      42,
+      44
+     ]
+    },
+    "rendered U-WER on the technical sentences, below 5.00": {
+     "holds": true,
+     "value": 4.58
+    }
+   },
+   "misses": [
+    "strings, at least 113"
+   ],
+   "study, held out": {
+    "present arm": 0.9828,
+    "chosen, held out": 1.0001
+   },
+   "developer cost": 347,
+   "December": 5.458,
+   "score": 0.9707,
+   "score within the limit": true,
+   "readings": {
+    "dev": "f393f14561f228b57dfb6bbdb5d812c9e095f770215cf2f0db9f4ac40072e83c",
+    "general": "112510d6de9b50efaf58bfd96ca5436b00d07cdf3a9facda6b43cef65b77b435",
+    "tech": "45dd3baad2899759cc1ff2645c36c431ff64195c0e4fcd31fe984c6108c73e70",
+    "spelling": "47db0cfe04e92476d680c70377d5596f039a9c5fdd3835a52c4d65de4136b300",
+    "timers": "63091bf693a19eac339370f4b2561618b82608c76f659f61d5c2f4e37931a85a",
+    "callers": "f19600e792ee995175c7a6eeef8c55300c7eb4a85635946171dfdfbc14aeffb6",
+    "made": "2725a3c935a61661693db0a64a390716fcfcf852aa10810cdee9cd4be083156f"
+   }
+  }
+ }
+}
