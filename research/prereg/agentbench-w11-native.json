@@ -1,0 +1,127 @@
+{
+  "arms": {
+    "P-third-mean-um": {
+      "arm": "P-third-mean-um",
+      "arm_file": {
+        "name": "P-third-mean-um.txt",
+        "sha256": "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa"
+      },
+      "combination": {
+        "alpha": 0.2,
+        "beta": 0.0,
+        "cased": 1.0,
+        "fewer": 2.0,
+        "gamma": 0.75,
+        "judge": 0.6,
+        "model": 0.7,
+        "own": 0.3,
+        "reward": 2.0
+      },
+      "engine": {
+        "binary": ".build/agentbench/w11/native-pair/pinned-11/pair-read",
+        "folder": "pinned-11",
+        "sha256": "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+        "sources": {
+          "files": 79,
+          "list_sha256": "ea50b7ebad3b774dbfc2dda4398a1fcb7484cac04c932031752325136d0c1968"
+        }
+      },
+      "files": {
+        "decoder": {
+          "bytes": 110529632,
+          "path": ".build/agentbench/w11/round/files/lm-q6p.gguf",
+          "sha256": "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b"
+        },
+        "granite": {
+          "bytes": 329502368,
+          "path": ".build/agentbench/w11/round/files/granite-union-mean-g5.gguf",
+          "sha256": "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995"
+        },
+        "language": {
+          "bytes": 114270848,
+          "path": ".build/agentbench/w11/native-lm/language-16.gguf",
+          "sha256": "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90"
+        },
+        "names": {
+          "bytes": 355087,
+          "path": ".build/agentbench/w11/granite-judge/names/listed-names.txt",
+          "sha256": "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+        },
+        "recognizer": {
+          "bytes": 441107424,
+          "path": ".build/agentbench/w11/round/files/tdt-third-mean-g5.gguf",
+          "sha256": "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377"
+        }
+      },
+      "networks_that_recognize": 2,
+      "size": {
+        "candidate_bytes": 770609792,
+        "language_model_bytes": 225155567,
+        "no_size_change": false,
+        "pin_bytes": 505663136,
+        "total_bytes": 995765359,
+        "under_one_gigabyte": true
+      }
+    }
+  },
+  "candidate": "native",
+  "conditions_for_the_opening": {
+    "P-third-mean-um": {
+      "controls": true,
+      "first_use": true,
+      "general_corrected": true,
+      "general_original": true,
+      "latency": true,
+      "noise": true,
+      "real_words_lost": true,
+      "size": true
+    }
+  },
+  "lost": {
+    "P-third-mean-um": {
+      "condition": "not clearly more",
+      "passages_lost_by": {
+        "B": 2,
+        "arm": 1
+      },
+      "record": "834ac48359e5369035a575ab8d72d5b7c8458a5a8bcb939f5c2e04a4badf350b"
+    }
+  },
+  "open_record_sha256": "e51f420cb0960719470c3d11ab646f421ffb24b0b24d41872b029a9fa8d80722",
+  "protocol": "research/prereg/agentbench-w11.md",
+  "protocol_sha256": "5768a606e0d03cf81b282cf2e5353080690f945b59af889c8ba1b296037cded3",
+  "run": ".build/agentbench/w11/confirm/final-2",
+  "sealed_manifest_sha256": "8920a5b78a2d1ab5f6f782f978a983f71b36ff46de18202226f8f4708a3e440d",
+  "tools": {
+    "bench/agentbench/analyze.py": "4c3733a9dc7267e0a63f7a00ac569024b6fa276258d9fe9dda3a0c1b1aaee8b6",
+    "bench/agentbench/factory.json": "304c083ce7826f7612893695d558571f8efd869dbe7f1330d365470139bff813",
+    "bench/agentbench/native.py": "768e47f4b722fc3bb98e37314ac21a7810778911ac55db40decdf0084628b91b",
+    "bench/agentbench/render.py": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+    "bench/agentbench/score.py": "cde4a66722984c38c9de323a44d3104752483403fee443e9fa6b072fa984876b",
+    "bench/agentbench/vcb_score.py": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7",
+    "bench/agentbench/wave1.py": "5db63edf48f4f7670688cca27e6c587fd24dcc8067cdbd511428589807bd6773",
+    "bench/agentbench/wave10.py": "8ca0020fde1ad799d91605f5c8730e570a3f321dd69ddb1f237793d944f4734c",
+    "bench/agentbench/wave1_score.py": "941e2f09d99d4e9850573a4e268ae26626b1becc9d95570bea9a9eaee41ebfb4",
+    "bench/agentbench/wave5.py": "f184ad03c88a929312e3db1ae17e87af91067ae0415e2e04c7a0e4579fe889c4",
+    "bench/agentbench/wave6.py": "cdc7209b889204101bc4c906f3649d54d4e6e512946583a80384916f419b556f",
+    "bench/agentbench/wave7.py": "43ff79dde7be1944357e589fe2c781e5fa4311e8d18edf40eef0178e0f6138fc",
+    "bench/agentbench/wave8.py": "fa878a63e933f7f0aa615b693ee06333b4a7d5bbfbb8f54c386d3cd51779629a",
+    "bench/agentbench/wave9.py": "a6cd240df18210980bce914b3efd325b25d9d4da1552857fb26e0431ee4c0b29",
+    "corrected/references.jsonl": "eed4bd7731fc29a8f4160e23a7c75e033c0972fa5837fc26e955048b9f3a4fba",
+    "corrected/score.py": "a450ad6506397cacb75f57a5130615a9840299b64ad3c6f5db8681100f769c84",
+    "corrected/score_full.py": "8322216b363098901e9a9065349f536b7785a97143e3206220b7e8295e35b2b5",
+    "independent/recordings.jsonl": "a5ba0486e5140627b1415e023ae8ff97135529185b6d085d108fc7c39d48abd5",
+    "made/sounds.jsonl": "2871d38ab0a702cb23416a2e3711bb52741b40c230f47b2bb2bd5e3244763c7c",
+    "stages/build.json": "433eadf9e387fd90538d7d585896d9c0ebdd2b49505d22c0f4bd56331d9f3d93",
+    "tools/cf-native.sh": "6a73cd1bce8f4049e0396fbeb81f39761b6e76ccfa02432a9387ae40d41bde63",
+    "tools/cf_common.py": "c694751d2e56772ff3431e547fbea3f68b3483f0c6bc84e8fa5bbcd39a72045e",
+    "tools/cf_independent.py": "7d50b0e4e4682dc137369d82b8e7ccb011c803e3c103272a6b1a37313e42cdd6",
+    "tools/cf_lost.py": "32ca0cdb7c94037695bad73439c2d879a71ce9f973f7b7017651c3db93f0ea02",
+    "tools/cf_native.py": "301b734914c63c5a25fa4db549d04236df9c0a808dfebf16dfaed63887db6b8c",
+    "tools/cf_score.py": "589c44a70dc9a3ead98140c4d68f9d968a58c7bbe914edb64cfa74c4d155f26e",
+    "tools/cf_sounds.py": "969634d31f4ca8b9bc2206e5ca83a963a15803db587ab935dcd79371ec94c32f",
+    "tools/cf_stage.py": "bee0ff2aaf8d741d46924085ae88a8b4e34b7f8d8b5c7abff30d0fbcfd72f609",
+    "tools/independent_draw.py": "5388b38108eb1df3d3f6922b974256aebaf2152f1909b5d88a5d8cea381bfdca",
+    "voiceour-bench": "f8627df9235b79291363104383fd98158cf7bb83275f92830b3574b6175dba2d"
+  }
+}
