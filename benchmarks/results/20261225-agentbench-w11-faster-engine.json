@@ -1,0 +1,543 @@
+{
+ "title": "A faster native engine with the same texts",
+ "date": "2026-12-25",
+ "research_only": true,
+ "engine": {
+  "pinned-10": "705cb532f1d7ad8fcf4779d120f665fad1c6dcde7861677e09a975d2fed70bda",
+  "pinned-11": "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+  "arm": "P-third-mean-um",
+  "arm_file": "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+  "changed_sources": {
+   ".build/agentbench/w11/native-lm/src/reader.h": {
+    "10": "cfb3ef9951617ffac76152770a82426d78f2567dbcfd8944cd74b55df7ba96f7",
+    "11": "0eabc7fd7806cdcdb43b40805ce74ecf7c912caee7300c78dd05077f4c395845"
+   },
+   ".build/agentbench/w11/native-lm/src/search.cpp": {
+    "10": "7e50956acbb351c261edd74f27b132b0a6b586e6ca8c1af3db5591abbc47e6b7",
+    "11": "abf3037f0d0076bbe14721ebbdb9acbffc1a89998c142b38c33922b41e8d05b3"
+   },
+   ".build/agentbench/w11/native-pair/src/granite_encoder.mm": {
+    "10": "197801f2f28b4e6aac2686d72895ad098528ae90373581886da38b636f810039",
+    "11": "4e45989ae7c94936e5bb6c7ceeb83ffd8f89ede58a947303ffae793e9c7f8a36"
+   },
+   ".build/agentbench/w11/native-pair/src/queue.h": {
+    "10": "dd31a384e43c9c73ad6239b5e49ca5e4b597fc35c2239464b66d68f6a2b1305f",
+    "11": "feda02c1a133bafc70c97bd60a5b3b2363149472cbeeff73f8f8f630f25fa6c8"
+   },
+   ".build/agentbench/w11/native-pair/src/tdt_encoder.mm": {
+    "10": "ddb4692b4ae6f6c9df9d9ff0bae403dc1a8b557dc7c2cb968f250e7ad186bfad",
+    "11": "a1d0e272566b680664d4c76156a41accc793fe1852ea94da0ca6d467017656f4"
+   }
+  },
+  "search_threads": 2
+ },
+ "changes": {
+  "fence": "Granite's first GPU step waits for a fence that the transducer's last step updates. Before, the queue kept only the order of their starts, so steps of both ran side by side.",
+  "search_ahead": "The helper thread computes the state products of new histories and the scores of inputs for later frames while the first thread goes on. Every result depends only on its own input; the order in which histories are made is unchanged.",
+  "label_rows": "The rows of the joint network's output matrix, from which the exact scores are made, are read in the format of the model file (Q8_0: 32 int8 behind one FP16 scale, 680 bytes a row) and no longer as float32 (2,560 bytes). An int8 times an FP16 scale has at most 19 significant bits, so float32 holds the product exactly: of 5,253,120 weights in the file none is rounded. These are the values that were stored as float32 before, and they enter the same fused additions in the same order into the same four running sums."
+ },
+ "texts_equal": {
+  "dev": {
+   "recordings": 91,
+   "hours": 1.66,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "cuts",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "f393f14561f228b57dfb6bbdb5d812c9e095f770215cf2f0db9f4ac40072e83c",
+   "reading_11": "e809baee81334e40f7510d04c350682da0a3b187b727e1466eb5e5a73d06662e"
+  },
+  "spelling": {
+   "recordings": 138,
+   "hours": 0.32,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "47db0cfe04e92476d680c70377d5596f039a9c5fdd3835a52c4d65de4136b300",
+   "reading_11": "02e2819bfad119aa85af62819dfcb44648050693459a69d24c039b0fa603c6ef"
+  },
+  "timers": {
+   "recordings": 2151,
+   "hours": 2.49,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "63091bf693a19eac339370f4b2561618b82608c76f659f61d5c2f4e37931a85a",
+   "reading_11": "52c1213bdbface74fb106cb7380437cef256f9bc3a178539bdd8091f13794982"
+  },
+  "callers": {
+   "recordings": 1378,
+   "hours": 2.45,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "f19600e792ee995175c7a6eeef8c55300c7eb4a85635946171dfdfbc14aeffb6",
+   "reading_11": "357a318651acd23e00f5386295add0cae37384115ec505e2f178d4b6fbfedebd"
+  },
+  "made": {
+   "recordings": 567,
+   "hours": 0.53,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "2725a3c935a61661693db0a64a390716fcfcf852aa10810cdee9cd4be083156f",
+   "reading_11": "b6d0949581a3f1dbc73eb8f6f3dd076d2500cb38f21b58fc610380ac5fdf65ee"
+  },
+  "tech": {
+   "recordings": 96,
+   "hours": 0.15,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "45dd3baad2899759cc1ff2645c36c431ff64195c0e4fcd31fe984c6108c73e70",
+   "reading_11": "302e5a92fa5eabea870c06c3bf4e8b8f4dca91f4c060269e5d795167a3e5b0e3"
+  },
+  "general": {
+   "recordings": 1880,
+   "hours": 3.55,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "112510d6de9b50efaf58bfd96ca5436b00d07cdf3a9facda6b43cef65b77b435",
+   "reading_11": "699aa04f1c1aed25c17eb03f846762a7bd0397378ab2de8fb942011420c3851e"
+  },
+  "public": {
+   "recordings": 276,
+   "hours": 1.68,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "cuts",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "1f0778e98bac57eee33412c3c9056c299e3734bbaaf047eb19d31faa16537c1f",
+   "reading_11": "3cb0b7aa4c05b19bc1bb8f45d4d2a35f40413149c5bba448443ab448be136794"
+  },
+  "open-half": {
+   "recordings": 491,
+   "hours": 1.97,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "c1624606b076102d3f1473067d1ced71ba5f5df7b90916eaa3b7f61038ac3682",
+   "reading_11": "e906654e85e86c13ff2082a9ba547c79f5afeea4c22ed70b132c1e194eec57ec"
+  },
+  "watch-f": {
+   "recordings": 460,
+   "hours": 1.57,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "f18370f77a17fae4b3f0a8f74a556948ae95d378f53accfca8bb25abb4ad1321",
+   "reading_11": "d9ec8cc8f14d3e3cab698ebafafc4738d99cc1832252e2b8a99169cfdf4c21c9"
+  },
+  "held-f": {
+   "recordings": 4459,
+   "hours": 15.18,
+   "fields_compared": [
+    "alone",
+    "arm",
+    "first",
+    "second",
+    "seconds",
+    "spoken",
+    "written"
+   ],
+   "recordings_with_any_difference": 0,
+   "reading_10": "ec8ce85ef5e08897d33404fd1f2e365c3019dd935a74650cdb5c48ef9812e923",
+   "reading_11": "af4d80a9bf47cedb06a96dd47239399232df712b39d5b31c3a7e54f109b9b0ef"
+  }
+ },
+ "texts_equal_sum": {
+  "recordings_of_the_nine_condition_sets": 7068,
+  "recordings": 11987,
+  "with_any_difference": 0
+ },
+ "search_equal": {
+  "clips": 654,
+  "what": "encoder frames of open December clips of 2 to 10 seconds; the digest covers the text, its pieces, all open places and every score, bit by bit",
+  "equal_to_pinned_10": {
+   "2 threads": true,
+   "1 thread": true,
+   "4 threads": true
+  }
+ },
+ "where_the_time_goes_ms": {
+  "method": "median of the readings of each clip, then the mean of the clips; from the timing below",
+  "parts": {
+   "length": {
+    "pinned-10": {
+     "all": {
+      "clips": 200,
+      "transducer until its frames are there": 7.92,
+      "of it on the GPU": 7.44,
+      "search": 4.54,
+      "SmolLM2 with its texts": 2.74,
+      "Granite on the GPU": 5.69,
+      "total": 15.35
+     },
+     "nine_or_more_open_wordings": {
+      "clips": 33,
+      "transducer until its frames are there": 8.2,
+      "of it on the GPU": 7.71,
+      "search": 6.61,
+      "SmolLM2 with its texts": 3.44,
+      "Granite on the GPU": 5.92,
+      "total": 18.44
+     }
+    },
+    "pinned-11": {
+     "all": {
+      "clips": 200,
+      "transducer until its frames are there": 6.65,
+      "of it on the GPU": 6.18,
+      "search": 4.22,
+      "SmolLM2 with its texts": 2.52,
+      "Granite on the GPU": 4.59,
+      "total": 13.7
+     },
+     "nine_or_more_open_wordings": {
+      "clips": 33,
+      "transducer until its frames are there": 6.72,
+      "of it on the GPU": 6.25,
+      "search": 6.12,
+      "SmolLM2 with its texts": 3.03,
+      "Granite on the GPU": 4.69,
+      "total": 16.04
+     }
+    }
+   },
+   "tech": {
+    "pinned-10": {
+     "all": {
+      "clips": 94,
+      "transducer until its frames are there": 8.21,
+      "of it on the GPU": 7.72,
+      "search": 7.96,
+      "SmolLM2 with its texts": 3.48,
+      "Granite on the GPU": 5.98,
+      "total": 19.83
+     },
+     "nine_or_more_open_wordings": {
+      "clips": 52,
+      "transducer until its frames are there": 8.34,
+      "of it on the GPU": 7.84,
+      "search": 9.24,
+      "SmolLM2 with its texts": 3.67,
+      "Granite on the GPU": 6.11,
+      "total": 21.43
+     }
+    },
+    "pinned-11": {
+     "all": {
+      "clips": 94,
+      "transducer until its frames are there": 6.75,
+      "of it on the GPU": 6.26,
+      "search": 7.16,
+      "SmolLM2 with its texts": 3.16,
+      "Granite on the GPU": 4.69,
+      "total": 17.23
+     },
+     "nine_or_more_open_wordings": {
+      "clips": 52,
+      "transducer until its frames are there": 6.8,
+      "of it on the GPU": 6.31,
+      "search": 8.3,
+      "SmolLM2 with its texts": 3.42,
+      "Granite on the GPU": 4.74,
+      "total": 18.7
+     }
+    },
+    "pinned-11four": {
+     "all": {
+      "clips": 94,
+      "transducer until its frames are there": 6.73,
+      "of it on the GPU": 6.26,
+      "search": 6.47,
+      "SmolLM2 with its texts": 3.08,
+      "Granite on the GPU": 4.7,
+      "total": 16.42
+     },
+     "nine_or_more_open_wordings": {
+      "clips": 52,
+      "transducer until its frames are there": 6.77,
+      "of it on the GPU": 6.29,
+      "search": 7.51,
+      "SmolLM2 with its texts": 3.26,
+      "Granite on the GPU": 4.76,
+      "total": 17.72
+     }
+    }
+   }
+  },
+  "waiting_for_granite": {
+   "length": {
+    "clips": 200,
+    "granite_still_at_work_0.1_ms_after_the_search": {
+     "pinned-10": 0,
+     "pinned-11": 113
+    },
+    "slower_with_pinned_11": 12,
+    "by_at_most_ms": 2.08,
+    "most_open_wordings_of_a_slower_clip": 3
+   },
+   "tech": {
+    "clips": 94,
+    "granite_still_at_work_0.1_ms_after_the_search": {
+     "pinned-10": 0,
+     "pinned-11": 3
+    },
+    "slower_with_pinned_11": 0,
+    "by_at_most_ms": 0,
+    "most_open_wordings_of_a_slower_clip": null
+   }
+  }
+ },
+ "timing": {
+  "method": "pair-read time: shipping Granite in the same process, clip by clip in turn, each first on every other clip; three rounds a pass, passes in the order 10 11 11 10, the first two clips of a round left out; without the app's text stages; no rests",
+  "limit": "1.1 times the p95 of shipping Granite",
+  "lists": {
+   "length": {
+    "clips": "202 open clips with the lengths of the timing cohorts",
+    "pinned-10": {
+     "passes": 2,
+     "all": {
+      "readings": 1200,
+      "p50": 15.33,
+      "p95": 20.85,
+      "above_1.1x_granite": 17
+     },
+     "nine_or_more_open_wordings": {
+      "readings": 198,
+      "p50": 17.92,
+      "p95": 22.94,
+      "above_1.1x_granite": 13
+     },
+     "shipping_granite_beside_it": {
+      "p50": 19.02,
+      "p95": 20.66
+     },
+     "p95_ratio": 1.009,
+     "p95_ratio_of_every_round": [
+      0.967,
+      1.011,
+      0.985,
+      1.015,
+      1.036,
+      1.003
+     ]
+    },
+    "pinned-11": {
+     "passes": 2,
+     "all": {
+      "readings": 1200,
+      "p50": 13.59,
+      "p95": 17.84,
+      "above_1.1x_granite": 1
+     },
+     "nine_or_more_open_wordings": {
+      "readings": 198,
+      "p50": 15.55,
+      "p95": 19.99,
+      "above_1.1x_granite": 1
+     },
+     "shipping_granite_beside_it": {
+      "p50": 19.14,
+      "p95": 20.99
+     },
+     "p95_ratio": 0.85,
+     "p95_ratio_of_every_round": [
+      0.852,
+      0.864,
+      0.85,
+      0.852,
+      0.832,
+      0.817
+     ]
+    }
+   },
+   "tech": {
+    "clips": "96 open technical clips",
+    "pinned-10": {
+     "passes": 2,
+     "all": {
+      "readings": 564,
+      "p50": 19.38,
+      "p95": 26.06,
+      "above_1.1x_granite": 85
+     },
+     "nine_or_more_open_wordings": {
+      "readings": 312,
+      "p50": 20.91,
+      "p95": 26.68,
+      "above_1.1x_granite": 77
+     },
+     "shipping_granite_beside_it": {
+      "p50": 19.39,
+      "p95": 21.62
+     },
+     "p95_ratio": 1.206,
+     "p95_ratio_of_every_round": [
+      1.2,
+      1.166,
+      1.19,
+      1.201,
+      1.218,
+      1.211
+     ]
+    },
+    "pinned-11": {
+     "passes": 2,
+     "all": {
+      "readings": 564,
+      "p50": 16.79,
+      "p95": 22.31,
+      "above_1.1x_granite": 5
+     },
+     "nine_or_more_open_wordings": {
+      "readings": 312,
+      "p50": 18.45,
+      "p95": 23.19,
+      "above_1.1x_granite": 5
+     },
+     "shipping_granite_beside_it": {
+      "p50": 19.51,
+      "p95": 21.79
+     },
+     "p95_ratio": 1.024,
+     "p95_ratio_of_every_round": [
+      1.053,
+      1.019,
+      1.017,
+      1.021,
+      1.023,
+      1.026
+     ]
+    },
+    "pinned-11four": {
+     "passes": 1,
+     "all": {
+      "readings": 282,
+      "p50": 16.21,
+      "p95": 21.44,
+      "above_1.1x_granite": 0
+     },
+     "nine_or_more_open_wordings": {
+      "readings": 156,
+      "p50": 17.3,
+      "p95": 21.89,
+      "above_1.1x_granite": 0
+     },
+     "shipping_granite_beside_it": {
+      "p50": 19.59,
+      "p95": 21.67
+     },
+     "p95_ratio": 0.99,
+     "p95_ratio_of_every_round": [
+      1.022,
+      0.96,
+      0.985
+     ]
+    }
+   }
+  },
+  "state": [
+   {
+    "time": "13:00:04",
+    "when": "begin",
+    "one_minute_load": 5.09,
+    "gpu_use_of_others_percent": 33
+   },
+   {
+    "time": "13:02:35",
+    "when": "end",
+    "one_minute_load": 3.22,
+    "gpu_use_of_others_percent": 24
+   }
+  ],
+  "quiet_by_the_rule_of_the_kit": false,
+  "decides": "nothing: open clips only; the timing cohorts were not read"
+ },
+ "tried_and_left_out": {
+  "fence between Granite and SmolLM2": "no gain",
+  "polling the GPU instead of sleeping": "no gain",
+  "choosing a helper on the other cluster of fast cores": "the search takes about 0.8 of the time while both threads are on different clusters, but on the busy Mac threads move during a search and the gain was 4 to 6%"
+ },
+ "scripts": {
+  "window.sh": "eeefe300ff3678a8679016770d432d2d52ef92947993c7f598a3043923d72cc4",
+  "window.py": "d8a7c3ee8a20ee1b4f2a846f34f2d9aa1c1965f0fdce6565e09a2fbf8e594a33",
+  "evidence_faster.py": "158ebcc6c76feff93fd8814ff4fce780bf7c5694994b2bcc3482420b2c857b3f",
+  "same.py": "a56a0d96be0e017c351a9027be3a21824318a849a76627edb9ddf0127a979180",
+  "slices.sh": "44d6000052d81b1a6345b305d0d4003dea95645a521ba867fa22bbab973c94c5",
+  "speed/bench.cpp": "b86db3d4e667c080699c343aecdce0b4ca0db3765cbd8bf93e1ad1876e898fc0",
+  "speed/equal.sh": "d8ac18619aebcbadde166fed8420614ec25d543d0b2c1cae6f960142d18d5947"
+ }
+}

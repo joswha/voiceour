@@ -10064,3 +10064,65 @@ it comes from Earnings22, which has three calls; without that corpus it is
 
 The intervals redraw single recordings. Many share a session, so the true ranges
 are wider.
+
+## AgentBench W11: a faster native engine with the same texts — 2026-12-25
+
+**The new engine writes the same texts as the one before, and on 96 open technical
+clips its p95 falls from 26.1 to 22.3 ms. That is 1.02 times shipping Granite, where
+1.1 times is allowed. The cohorts that decide have not been timed with it.** All
+numbers are in the [evidence file](../benchmarks/results/20261225-agentbench-w11-faster-engine.json).
+
+The pair of the third round had missed the limit for latency on the four timing
+cohorts: 25.2 ms against 21.9 ms for shipping Granite, 1.15 times. This stage looked
+for the time without touching the arithmetic.
+
+**Where the time was lost.** Granite's work goes to the GPU right behind the
+transducer's. The queue only kept the order in which the two began, so steps of both
+ran side by side for a while, and both took longer. Now Granite's first step waits for
+the transducer's last one.
+
+The price is that Granite finishes later in short searches. On the 202 clips with the
+lengths of the timing cohorts it is often still at work when the search ends. Of the
+200 that count, 12 got slower, by at most 2.1 ms. None of these has more than three
+open wordings, so they are not the clips that set the p95. No technical clip got
+slower.
+
+The beam search changed in two ways. Its second thread now prepares results that will
+probably be needed soon. And the search reads the label weights in the format of the
+model file, 680 instead of 2,560 bytes for each label. An 8-bit integer times a
+16-bit scale fits into a 32-bit float without rounding, so these are the same weights
+as before.
+
+| Mean over 52 technical clips with 9 or more open wordings, ms | Before | Now |
+|---|---:|---:|
+| Transducer, until its frames are there | 8.3 | 6.8 |
+| Beam search | 9.2 | 8.3 |
+| SmolLM2 | 3.7 | 3.4 |
+| Whole clip | 21.4 | 18.7 |
+
+**Same texts.** Both engines read 11,987 open recordings: the 7,068 behind the nine
+conditions and 4,919 held-out ones. Not one field differs, from each recognizer's own
+reading to the final text. On 654 December clips every score of the search is the same
+bit for bit, with one, two and four threads.
+
+**Timing.** Shipping Granite ran in the same process, clip by clip in turn. Each engine
+made two passes of three rounds, and the first two clips of each round do not count.
+
+| p95, ms | Before | Now | Shipping Granite | Now / Granite | Before / Granite |
+|---|---:|---:|---:|---:|---:|
+| 202 clips with the lengths of the timing cohorts | 20.9 | 17.8 | 21.0 | 0.85 | 1.01 |
+| 96 technical clips | 26.1 | 22.3 | 21.8 | 1.02 | 1.21 |
+| Of these, clips with 9 or more open wordings | 26.7 | 23.2 | 21.8 | 1.06 | 1.23 |
+
+What this does not show:
+
+- The failed confirmation stands. The timing cohorts were not read again, and only
+  they can answer the condition.
+- The Mac was not quiet by the rule of the confirmation. Other programs used 33% of
+  the GPU before the start, and 25% is allowed. The load was within its limit.
+- The times leave out the app's text stages, about 1.2 ms at p95 for either side.
+- No pass rested between clips, so the first dictation after a pause was not timed
+  with the new engine.
+
+With four search threads instead of two, one pass over the technical clips gave
+21.4 ms, 0.99 times Granite. This is for information; the engine keeps two.
