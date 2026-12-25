@@ -9403,3 +9403,184 @@ The second run was stopped after a quarter of its steps, because nothing was lef
 for it to decide. The transducer of the third round stays. Neither more speech of
 this kind nor more trained layers helps now. The next study uses real speech that
 was chosen for technical names.
+
+## AgentBench W11: real speech with initialisms and rare names — 2026-12-25
+
+**29,360 clips, 100 hours, of 5,536 voices say initialisms, names of public
+software catalogues or other rare names.** The [native
+pair](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24) misses
+43 of 96 exact terms in the open technical sentences, and ordinary real speech
+no longer helps. So the sixth part of the [real
+speech](#agentbench-w11-real-speech-with-commands-addresses-and-codes--2026-12-23)
+was chosen for such words. All counts are in the [evidence
+file](../benchmarks/results/20261225-agentbench-w11-names-speech.json).
+
+The source is again [YODAS
+3.1](https://huggingface.co/datasets/espnet/yodas3.1/tree/0f84863482334602de47c4bfe2ff8f0b1dd25a46),
+published under CC BY 4.0 on the card and CC BY 3.0 in the announcement. It
+names no channel, so only the dataset can be credited, and the licence of a
+single video cannot be checked. Whether weights trained on it may be released
+stays open, as for the earlier parts.
+
+| Step | Videos | Clips | Hours |
+|---|---:|---:|---:|
+| Unused videos with uploaded captions in sentences | 20,022 |  | 4,931 |
+| Chosen by their captions | 13,877 |  | 4,279 |
+| Fetched and cut | 13,765 | 63,689 | 215.9 |
+| Selected and registered | 6,463 | 29,360 | 100.1 |
+
+Unlike most captions of the earlier parts, these were uploaded with the video.
+They are edited text, and who or what wrote them is not known. They carry no
+word times, so clips are cut at pauses on the edges of the caption's own
+segments, and the caption is the whole text of its clip. No recognizer read a
+clip before the registration. A classifier refused 1,884 videos as not English,
+662 have a synthetic voice, and in 525 the captions are out of step with the
+sound. 51 clips share words with an open evaluation text, one of them with the
+independent general test.
+
+Words and voices with few clips came first. A word has at most 40 clips, three
+of them from one voice, and a third of the clips hold only a rare name. 19
+frequent words exceed 40, because they stand beside rarer ones. The clips hold
+5,289 initialisms, 1,360 catalogue names and 13,301 rare names. Most have a
+single voice: 3,383, 726 and 12,580.
+
+**Even the best of three recognizers writes only 78% of the initialisms and 39%
+of the rare names as the caption does.** The table counts each use of such a
+word.
+
+| Class, uses | Reader | Same form | Case or spacing | Number or mark in words | Sounds alike | Other words | Nothing |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Initialisms, 21,582 | Transducer, four-gram | 70.3% | 5.4% | 3.7% | 2.6% | 16.7% | 1.3% |
+|  | Granite specialist | 4.7% | 69.6% | 0.2% | 3.1% | 21.0% | 1.4% |
+|  | Cohere Transcribe 2 | 77.8% | 3.5% | 1.1% | 2.2% | 14.1% | 1.3% |
+| Catalogue names, 7,073 | Transducer, four-gram | 79.1% | 7.6% | 0.8% | 2.8% | 8.9% | 0.9% |
+|  | Granite specialist | 55.1% | 24.5% | 0.6% | 4.6% | 14.1% | 1.2% |
+|  | Cohere Transcribe 2 | 81.0% | 8.8% | 0.2% | 2.3% | 6.7% | 1.0% |
+| Rare names, 16,560 | Transducer, four-gram | 28.3% | 6.7% | 0.0% | 23.2% | 40.2% | 1.6% |
+|  | Granite specialist | 23.7% | 5.2% | 0.0% | 22.4% | 46.9% | 1.9% |
+|  | Cohere Transcribe 2 | 39.4% | 5.4% | 0.0% | 21.3% | 32.3% | 1.5% |
+
+The labels are the [joint
+decision](#agentbench-w11-a-joint-decision-of-three-recognizers-as-teacher--2026-12-23)
+of the three, with the caption as a further reader. It gives the caption's form
+of an initialism in 68.8% of the uses, less than Cohere alone. Two layers
+therefore take target words from the caption. The first changes how a word is
+written, the second which word it is.
+
+| Layer | The caption's words win where | Uses | Labels | Blind check |
+|---|---|---:|---:|---|
+| Spelling | they differ only in case or spacing | 2,229 | 3,164 with the next row | right in 19 of 20 |
+|  | they sound alike | 1,564 |  | right in 16 of 20 |
+| Second witness | Cohere wrote exactly the same words | 1,673 | 1,523 | right in 23 of 25, 5 undecided |
+
+The spelling layer also asks that the form is a catalogue name or stands twice
+in the captions of the video or voice. Initialisms that differ only in case or
+spacing need no second use. The misses are mostly typing errors in captions. Two
+exceptions were added after its check and changed 32 labels.
+
+Training takes 14,082 clips, 48.1 hours, of 3,378 voices: those whose label
+writes every such word as the caption does. In 6,623 others some word stays
+unconfirmed, and 1,020 fail the rules of the earlier rounds.
+
+Two lists measure what a network learns. `held-f` has 4,459 clips, 15.2 hours,
+of 833 voices, drawn by digest and never trained on in this study. It leaves out
+612 videos that also have a voice in the training. The earlier parts did train
+on 132 of these voices, so new voices are also scored apart. `watch-f` has the
+460 clips of 94 new voices that the registration holds out. A use does not count
+if the three recognizers agree on something else there that does not sound like
+it. That leaves 6,738 of 6,940 uses and 642 of 683. Both lists were fixed before
+any trained network read them.
+
+No person listened to the clips. Agreement with a caption is not accuracy,
+because captions are edited and contain errors. The blind checks were made by
+the agent that wrote the rules, from the text and without sound. Cohere took
+part in the choice of the uses that count, so its own recall on these lists is
+not independent. Voices come from a comparison by machine.
+
+## AgentBench W11: a training stage on names for the transducer — 2026-12-25
+
+**A short stage on this speech raised the exact recall of such words by 1.4
+points on held voices, almost only in how they are written.** The frozen plan
+(`670a8e1c…`) starts from the mean of the [third
+round's](#agentbench-w11-two-more-rounds-of-real-speech-for-the-transducer--2026-12-24)
+two runs and trains the upper half of the encoder for one more pass over 97
+hours. Half of them are the 14,082 clips of the [names
+speech](#agentbench-w11-real-speech-with-initialisms-and-rare-names--2026-12-25),
+the rest is drawn from what the start had learned. The two arms differ only in
+the peak learning rate, 1e-5 and 3e-5. All numbers are in the [evidence
+file](../benchmarks/results/20261225-agentbench-w11-names-speech.json).
+
+| `held-f`, 6,738 uses, 0.75 of the way | Start | 1e-5 | 3e-5 | 3e-5 against the start (95%) |
+|---|---:|---:|---:|---|
+| Exact, no language model | 60.5% | 61.9% | 62.1% | +1.5 (0.9 to 2.3) |
+| Exact, four-gram | 61.3% | 62.2% | 62.5% | +1.2 (0.7 to 1.7) |
+| Any case or spacing, no language model | 67.2% | 67.5% | 67.4% | +0.2 (−0.2 to 0.6) |
+| Any case or spacing, four-gram | 67.4% | 67.5% | 67.7% | +0.3 (−0.1 to 0.7) |
+| Initialisms, exact, no language model | 74.9% | 77.3% | 77.1% | +2.3 (1.2 to 3.7) |
+| Initialisms, any case or spacing, no language model | 81.3% | 81.5% | 81.1% | −0.2 (−0.9 to 0.4) |
+| Catalogue names, exact, no language model | 80.6% | 80.4% | 81.0% | +0.4 (−0.7 to 1.5) |
+| Rare names, exact, no language model | 30.7% | 31.4% | 31.8% | +1.1 (0.5 to 1.7) |
+| New voices, exact, no language model | 58.7% | 60.1% | 60.2% | +1.4 (0.7 to 2.4) |
+| Word errors, no language model | 10.27% | 10.14% | 10.14% | −0.13 (−0.21 to −0.07) |
+| Word errors, four-gram | 10.14% | 10.10% | 10.05% | −0.09 (−0.14 to −0.04) |
+
+By the frozen rule both arms are safe, and the second is taken. Its mean exact
+recall over both settings is 62.30%, against 62.08% for the first and 60.92% for
+the start (+1.38, 0.91 to 1.92). The arms are close (0.22 apart, 0.03 to 0.42).
+
+The gain is mostly the capitals of initialisms. Without regard to case and
+spacing only rare names improve, by 0.7 points without a language model (0.1 to
+1.4). Words that are not in the training gain as well (+1.2 exact, 0.6 to 1.7).
+The 460 clips of `watch-f` point the same way, +1.4 without a language model
+(0.0 to 3.0) and +1.1 with the four-gram (−0.2 to 2.4), but they are too few to
+decide.
+
+| Open sets, 0.75 of the way | Start | 1e-5 | 3e-5 |
+|---|---:|---:|---:|
+| Developer cost, mean of five settings | 448.6 | 444.8 | 444.6 |
+| Values of 440, four-gram settings | 400 to 402 | 400 to 402 | 399 to 401 |
+| December general, four-gram settings | 6.12% to 6.24% | 6.12% to 6.20% | 6.13% to 6.22% |
+| Commands of 2,151 | 1,746 | 1,741 | 1,740 |
+| Spelled strings of 138 | 110 | 110 | 110 |
+| Earlier held voices, word edits per 1,000, no language model | 22.4 | 22.5 | 22.4 |
+| The same with the four-gram | 23.1 | 23.6 | 24.0 |
+
+The lower developer cost is within chance (−4.0, −15.4 to 8.2). On the held
+voices of the earlier parts the second arm makes 0.84 more edits per 1,000 words
+with the four-gram (0.51 to 1.24) and as many without it. Those labels start
+from an earlier transducer and favor networks near it, but the loss is a
+warning. The rule did not ask about it.
+
+In the native pair with the present Granite specialist the new transducer is not
+accepted yet.
+
+| Pair, 5-bit files | Start | 1e-5 | 3e-5 | Needed |
+|---|---:|---:|---:|---|
+| Developer edits | 262 | 256 | 257 | at most 352 |
+| Developer values of 440 | 408 | 409 | 410 | at least 397 |
+| December general | 5.46% | 5.50% | 5.53% |  |
+| Spelled strings of 138 | **112** | **111** | **111** | at least 113 |
+| Commands of 2,151 | 1,842 | 1,834 | 1,833 | at least 1,827 |
+| Caller values of 1,378 | 1,333 | 1,332 | 1,334 | at least 1,315 |
+| Exact terms missed in 96 sentences, pair and its own first search | 43, 44 | **46, 42** | 44, 45 | no more than the first search |
+| Word errors in these sentences | 4.58% | 4.65% | **5.00%** | below 5.00% |
+| `held-f`, exact recall | 61.4% | 62.6% | 62.9% | reported only |
+| `held-f`, word errors | 10.00% | 9.92% | 9.86% | reported only |
+
+Bold values miss their condition. The start misses one too. Weights chosen anew
+for the second arm do not repair this: 112 strings, 1,823 commands and again
+5.00%. On `held-f` the pair keeps the gain (+1.4 exact, 0.9 to 2.0). In its
+rendered text the gain is +1.0 (0.6 to 1.4), and the start itself is 2.6 points
+higher there, because the rendering already writes many initialisms right.
+
+These readings also show a weakness of the pair itself. Its choice among
+wordings loses 2.2 to 2.5 points of exact recall on initialisms against the
+transducer's own search and wins 3.3 to 3.7 on rare names, with the start and
+with both arms.
+
+A first start with the first label file and 13,244 clips was stopped after 72 of
+3,362 steps, when the second label file was ready. It was never read. Each arm
+is one run with the same seed. The arms were chosen on `held-f`, whose clips
+come from the same source and the same choice of words as the training, so the
+gain on other technical speech is not known. The references are captions that
+nobody has checked against the sound.
