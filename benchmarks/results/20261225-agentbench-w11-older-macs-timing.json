@@ -1,0 +1,386 @@
+{
+ "method": "The pair P-third-mean beside shipping Granite on one M5 Ultra, clip by clip in turn in one process, three rounds, the first two clips of a round left out, no rests, recordings not cut. `on`: with the matrix unit of the GPU and of the processor. `off`: PAIR_TENSOR=0, FAST_BEAM_NEON=1 and GGML_METAL_TENSOR_DISABLE=1. Times in ms, [pair, shipping]. 25 December, 06:34 to 06:37; other programs used 0 to 11% of the GPU before the pass.",
+ "engine": "f6d026c5b3ad72f7e6bf6195b54e044dfa30e340b5dd5700c523231f61cf39c0",
+ "script": "555c78f025b4fd2895e1198746be47dc08d7ab89610d88c6bd44cbf2aacde403",
+ "summary script": "d96d7fecd866aaa17e65e1a544fb2958e95457aac80f79c753fe6059a7e905e7",
+ "by length of the clips in seconds": {
+  "5-on": {
+   "clips": 600,
+   "median_s": 4.7,
+   "p50": [
+    15.91,
+    19.31
+   ],
+   "p95": [
+    21.82,
+    21.26
+   ],
+   "ratio_p50": 0.824,
+   "ratio_p95": 1.026,
+   "interval_p95": [
+    1.0,
+    1.07
+   ],
+   "median_of_ratios": 0.831,
+   "ms_per_s": [
+    3.27,
+    3.92
+   ],
+   "gpu": [
+    7.02,
+    5.27,
+    2.28
+   ],
+   "parts": {
+    "first": 7.58,
+    "search": 4.86,
+    "model": 3.05,
+    "granite": 4.95
+   }
+  },
+  "5-off": {
+   "clips": 600,
+   "median_s": 4.7,
+   "p50": [
+    31.37,
+    15.36
+   ],
+   "p95": [
+    45.09,
+    18.43
+   ],
+   "ratio_p50": 2.042,
+   "ratio_p95": 2.447,
+   "interval_p95": [
+    2.36,
+    2.53
+   ],
+   "median_of_ratios": 2.041,
+   "ms_per_s": [
+    6.57,
+    3.17
+   ],
+   "gpu": [
+    15.99,
+    11.97,
+    4.6
+   ],
+   "parts": {
+    "first": 16.56,
+    "search": 8.65,
+    "model": 5.52,
+    "granite": 8.74
+   }
+  },
+  "12-on": {
+   "clips": 60,
+   "median_s": 10.6,
+   "p50": [
+    28.16,
+    22.94
+   ],
+   "p95": [
+    37.16,
+    24.89
+   ],
+   "ratio_p50": 1.228,
+   "ratio_p95": 1.493,
+   "interval_p95": [
+    1.37,
+    1.66
+   ],
+   "median_of_ratios": 1.212,
+   "ms_per_s": [
+    2.22,
+    2.02
+   ],
+   "gpu": [
+    11.31,
+    9.1,
+    2.72
+   ],
+   "parts": {
+    "first": 12.13,
+    "search": 11.59,
+    "model": 3.55,
+    "granite": 11.7
+   }
+  },
+  "12-off": {
+   "clips": 60,
+   "median_s": 10.6,
+   "p50": [
+    59.09,
+    23.3
+   ],
+   "p95": [
+    78.95,
+    25.95
+   ],
+   "ratio_p50": 2.536,
+   "ratio_p95": 3.042,
+   "interval_p95": [
+    2.7,
+    3.35
+   ],
+   "median_of_ratios": 2.424,
+   "ms_per_s": [
+    4.61,
+    1.98
+   ],
+   "gpu": [
+    28.81,
+    24.14,
+    6.66
+   ],
+   "parts": {
+    "first": 29.63,
+    "search": 18.82,
+    "model": 7.66,
+    "granite": 18.93
+   }
+  },
+  "25-on": {
+   "clips": 72,
+   "median_s": 25.6,
+   "p50": [
+    56.41,
+    31.36
+   ],
+   "p95": [
+    78.9,
+    34.31
+   ],
+   "ratio_p50": 1.799,
+   "ratio_p95": 2.3,
+   "interval_p95": [
+    1.93,
+    2.66
+   ],
+   "median_of_ratios": 1.841,
+   "ms_per_s": [
+    2.3,
+    1.23
+   ],
+   "gpu": [
+    22.61,
+    19.26,
+    6.14
+   ],
+   "parts": {
+    "first": 24.3,
+    "search": 24.9,
+    "model": 7.88,
+    "granite": 25.09
+   }
+  },
+  "25-off": {
+   "clips": 72,
+   "median_s": 25.6,
+   "p50": [
+    126.58,
+    38.18
+   ],
+   "p95": [
+    173.13,
+    42.07
+   ],
+   "ratio_p50": 3.315,
+   "ratio_p95": 4.115,
+   "interval_p95": [
+    3.7,
+    4.21
+   ],
+   "median_of_ratios": 3.349,
+   "ms_per_s": [
+    5.06,
+    1.5
+   ],
+   "gpu": [
+    58.11,
+    58.76,
+    20.39
+   ],
+   "parts": {
+    "first": 60.19,
+    "search": 42.93,
+    "model": 22.18,
+    "granite": 43.16
+   }
+  },
+  "50-on": {
+   "clips": 48,
+   "median_s": 49.5,
+   "p50": [
+    115.32,
+    48.49
+   ],
+   "p95": [
+    168.4,
+    54.0
+   ],
+   "ratio_p50": 2.378,
+   "ratio_p95": 3.119,
+   "interval_p95": [
+    2.63,
+    3.28
+   ],
+   "median_of_ratios": 2.387,
+   "ms_per_s": [
+    2.38,
+    0.97
+   ],
+   "gpu": [
+    42.65,
+    36.4,
+    13.61
+   ],
+   "parts": {
+    "first": 45.77,
+    "search": 49.5,
+    "model": 17.82,
+    "granite": 49.94
+   }
+  },
+  "50-off": {
+   "clips": 48,
+   "median_s": 49.5,
+   "p50": [
+    270.37,
+    65.34
+   ],
+   "p95": [
+    383.47,
+    81.68
+   ],
+   "ratio_p50": 4.138,
+   "ratio_p95": 4.695,
+   "interval_p95": [
+    3.81,
+    5.26
+   ],
+   "median_of_ratios": 4.015,
+   "ms_per_s": [
+    5.48,
+    1.35
+   ],
+   "gpu": [
+    111.19,
+    118.07,
+    51.33
+   ],
+   "parts": {
+    "first": 115.68,
+    "search": 86.91,
+    "model": 57.34,
+    "granite": 87.28
+   }
+  },
+  "130-on": {
+   "clips": 24,
+   "median_s": 108.0,
+   "p50": [
+    297.97,
+    91.72
+   ],
+   "p95": [
+    564.78,
+    146.74
+   ],
+   "ratio_p50": 3.249,
+   "ratio_p95": 3.849,
+   "interval_p95": [
+    3.51,
+    5.47
+   ],
+   "median_of_ratios": 3.168,
+   "ms_per_s": [
+    2.76,
+    0.82
+   ],
+   "gpu": [
+    92.05,
+    85.25,
+    39.5
+   ],
+   "parts": {
+    "first": 100.54,
+    "search": 132.77,
+    "model": 52.94,
+    "granite": 134.83
+   }
+  },
+  "130-off": {
+   "clips": 24,
+   "median_s": 108.0,
+   "p50": [
+    702.57,
+    143.62
+   ],
+   "p95": [
+    1644.14,
+    220.93
+   ],
+   "ratio_p50": 4.892,
+   "ratio_p95": 7.442,
+   "interval_p95": [
+    5.76,
+    7.96
+   ],
+   "median_of_ratios": 4.958,
+   "ms_per_s": [
+    7.08,
+    1.29
+   ],
+   "gpu": [
+    288.86,
+    299.23,
+    187.72
+   ],
+   "parts": {
+    "first": 302.86,
+    "search": 227.28,
+    "model": 203.23,
+    "granite": 229.28
+   }
+  }
+ },
+ "readings": {
+  "5-on": "52cd6384adf3e272fca6d0f170a5a9971da10678335f1a58d14404b3081dded6",
+  "5-off": "9d530fa0e81e1987bbb5acc2d56eb3f957e33938b46577677f2c72f412469744",
+  "12-on": "32b73f9b86d0e4948cb0d8bc09e46ada12bb954eaa3db654feb5112e229e2468",
+  "12-off": "034c9d5b492861b17738af3b4f85d717767a055786cffa11b06fc1f961af937a",
+  "25-on": "a5583c754d28055e09f179adb399ceaecd3d65cfbdc25f4f309966f11172120b",
+  "25-off": "67976f7800ef713987796e422677d4ffea2aaa68a6f84cc8469e52010e00569a",
+  "50-on": "6d7df18413141a302247972304188464192d6201c406f95e58b58e2bcd2f6427",
+  "50-off": "60a69b52166c9437499bb362ab92022e7ee9d64812ef355c1f8be1d7f88c9d32",
+  "130-on": "272414826cb26369be68f534ace9f03097959f945492e7148f3543c8a4798621",
+  "130-off": "4ec158b920afe8c1860fafce01310e25ecbac150f9f05f43ae67f758c24fa1f3"
+ },
+ "shipping Granite in turn with our Granite kernels on the short clips, ggml's tensor path on and off, two passes each in turn": {
+  "on": [
+   {
+    "clips": 200,
+    "p50": 19.55,
+    "p95": 22.93
+   },
+   {
+    "clips": 200,
+    "p50": 19.46,
+    "p95": 23.47
+   }
+  ],
+  "off": [
+   {
+    "clips": 200,
+    "p50": 15.74,
+    "p95": 21.23
+   },
+   {
+    "clips": 200,
+    "p50": 15.78,
+    "p95": 19.51
+   }
+  ]
+ }
+}

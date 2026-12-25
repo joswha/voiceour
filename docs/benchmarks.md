@@ -9364,6 +9364,33 @@ small language model would still fit under the gate of 1.1.
 
 No Mac before the M5 was measured.
 
+### Timing without the matrix unit — 2026-12-25
+
+**With the matrix unit off on both sides, the pair's p95 on short clips is 2.45
+times shipping Granite's. That is far above the gate of 1.1.** The
+[timing](../benchmarks/results/20261225-agentbench-w11-older-macs-timing.json) had the M5 Ultra read
+every clip with both systems in turn, three rounds, without rests and without the
+cut at 90 seconds. Other programs used 0% to 11% of the GPU before the pass.
+
+| Median length | Unit on: pair p95 | Shipping p95 | Ratio | Unit off: pair p95 | Shipping p95 | Ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| 4.7 s | 21.8 ms | 21.3 ms | 1.03 | 45.1 ms | 18.4 ms | 2.45 |
+| 10.6 s | 37.2 ms | 24.9 ms | 1.49 | 79.0 ms | 26.0 ms | 3.04 |
+| 25.6 s | 78.9 ms | 34.3 ms | 2.30 | 173.1 ms | 42.1 ms | 4.12 |
+| 49.5 s | 168.4 ms | 54.0 ms | 3.12 | 383.5 ms | 81.7 ms | 4.70 |
+
+The gate is about short dictation. On longer clips the pair is slower than shipping
+Granite even on the M5 Ultra. At 49.5 seconds its median is 115 ms against 48: about
+46 ms for the transducer's network, 50 for the search and 18 for the language model.
+
+This stands in for older Macs only in part. An M5 Ultra has 64 GPU cores and more
+memory bandwidth than most of them, so their times will be longer. No Mac before
+the M5 was measured.
+
+One by-product: on the short clips shipping Granite itself is faster without ggml's
+tensor path, with a p50 of 15.7 to 15.8 ms against 19.5 to 19.6, in two passes each.
+From about 25 seconds on it is slower without it.
+
 ## AgentBench W11: training the whole encoder of the transducer — 2026-12-25
 
 **Training all 24 blocks of the encoder instead of the upper 12 lowered the
