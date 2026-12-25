@@ -1,0 +1,9418 @@
+{
+ "full_depth": {
+  "plan_sha256": "628130915fafc99ee8000570a8a299c6bd7706d0766430919066dc5f9b26cdb5",
+  "method": "W11 full depth: the third round's recipe with all 24 blocks of the transducer's encoder trained instead of the upper twelve.\n\nWhat is known. Since the first specialist only blocks 12-23, the projection, the label predictor and the joint head were trained,\nbecause the graphics card of the devbox holds no more. Then the speech was a few hours of synthetic voices; now it is 525 hours,\n296 of them real speech of thousands of voices. The gains of more speech have become small: the first run of the third round reads the\ndeveloper recordings at a mean cost of 451.8 (first round 451.2 to 453.2, second round 443.8), and on held-out real voices it makes 2%\nfewer word edits than the second round. A decoder that listened to blocks 12 and 24 of the encoder could correct few of its errors: by\nitself it wrote twice as many, so the encoder's outputs often hold the wrong word already. Hypothesis: the frozen lower half limits\nwhat the speech can teach, and training it too lowers the cost and the error on unseen voices.\n\nData, one pass: every row of the third round (`third/rows.jsonl`) and 693 more real technical sentences (`tech-speech/rows.jsonl`,\none speaker, no term, sentence or session of the sets named in docs/benchmarks.md, \"more takes of Tech Sentences\").\nCounts: 4000 evi clips (7.8 h), 9528 focus clips (51.3 h), 5992 general clips (16.5 h), 2539 letters clips (7.3 h), 19936 peoples clips (79.7 h), 800 quiet clips (0.9 h), 8130 radio clips (25.9 h), 12000 real clips (62.1 h), 25478 script clips (91.6 h), 693 takes clips (0.9 h), 53763 yodas clips (181.2 h).\n\nTraining: the third round's trainer, loss, batches, optimizer, schedule, limits and seeds. The one change is the cut between the frozen\nand the trained part: block 0 instead of block 12 (`fd_train.py`). The convolutions before the first block stay frozen. 19380 steps\nagainst 19294. Seeds 20261221 and 20261222, the first two of the third round, on Metal.\n\nSystems: published + s * (run - published) for s = 0.75 and 1, over all trained tensors.\n\nReading: the five language settings of the broad study. The primary system is the first point.\n\nDecision. Control: the runs of the third round with the same seeds. Full depth is accepted if at 0.75 its mean developer cost is lower\nthan the control's and both of its runs make fewer word edits against the labels on the held-out real speech without a language model\nthan their control, and neither second measure (138 spelled strings, 2,151 commands) loses more than one percent of its recordings. The\n693 extra rows (0.5%) are too few to explain a clear difference, but they are the reason why a gain on the 96 open technical\nsentences alone does not count for depth. An accepted arm replaces the third round's runs as the transducer of `final/plan.md` once\nthe pair with it scores lower there. After one run a look decides nothing but this: if its cost is above every run of the first\nround and its held-out edits are above its control, the second run is not trained.\nReported only: general speech, values by type, callers, technical sentences, words on made sounds. No sealed row, no change to the\nshipping model.\n\n  rows               full-depth/rows.jsonl (Mac)\n  freeze | verify    write or check full-depth/plan.json (Mac)\n",
+  "counts": {
+   "evi": 4000,
+   "focus": 9528,
+   "general": 5992,
+   "letters": 2539,
+   "peoples": 19936,
+   "quiet": 800,
+   "radio": 8130,
+   "real": 12000,
+   "script": 25478,
+   "takes": 693,
+   "yodas": 53763
+  },
+  "hours": 525.34,
+  "steps": 19380,
+  "first run": {
+   "epochs": [
+    {
+     "clipped": 12737,
+     "clips": 142859,
+     "kept": 31063518,
+     "nll": 610361.854,
+     "nodes": 1681012851,
+     "per_piece": 0.068,
+     "pieces": 8921139,
+     "seconds": 17435.516
+    }
+   ],
+   "moved": 0.005,
+   "peak": {
+    "device": 20875231232,
+    "rss": 10367418368,
+    "whole": 26952105984
+   },
+   "seed": 20261221,
+   "steps": 19380,
+   "weights": "71687815e9aa0a750a2adc32953da999098ec0d5c8009b49c96386b744d595bf"
+  },
+  "training loss, nats a piece": [
+   {
+    "steps": [
+     200,
+     2000
+    ],
+    "whole encoder, seed 20261221": 0.121,
+    "upper half, seed 20261222": 0.125
+   },
+   {
+    "steps": [
+     2200,
+     4000
+    ],
+    "whole encoder, seed 20261221": 0.077,
+    "upper half, seed 20261222": 0.083
+   },
+   {
+    "steps": [
+     4200,
+     6000
+    ],
+    "whole encoder, seed 20261221": 0.069,
+    "upper half, seed 20261222": 0.073
+   },
+   {
+    "steps": [
+     6200,
+     8000
+    ],
+    "whole encoder, seed 20261221": 0.065,
+    "upper half, seed 20261222": 0.069
+   },
+   {
+    "steps": [
+     8200,
+     10000
+    ],
+    "whole encoder, seed 20261221": 0.062,
+    "upper half, seed 20261222": 0.065
+   },
+   {
+    "steps": [
+     10200,
+     12000
+    ],
+    "whole encoder, seed 20261221": 0.06,
+    "upper half, seed 20261222": 0.062
+   },
+   {
+    "steps": [
+     12200,
+     14000
+    ],
+    "whole encoder, seed 20261221": 0.059,
+    "upper half, seed 20261222": 0.062
+   },
+   {
+    "steps": [
+     14200,
+     16000
+    ],
+    "whole encoder, seed 20261221": 0.055,
+    "upper half, seed 20261222": 0.061
+   },
+   {
+    "steps": [
+     16200,
+     18000
+    ],
+    "whole encoder, seed 20261221": 0.057,
+    "upper half, seed 20261222": 0.06
+   }
+  ],
+  "second run": "stopped at step 4,656 of 19,380, after the frozen rule had rejected depth and the caption test had shown no difference"
+ },
+ "developer_and_general": {
+  "differences": {
+   "third against union-1, 0.75": {
+    "cost": 5.8,
+    "interval": [
+     -3.6,
+     15.4
+    ],
+    "pairs": null
+   }
+  },
+  "method": "The third round with two of its three runs (third/plan.json): the readings of tr_measure.py for the runs that exist, and the paired",
+  "settings": [
+   [
+    0.3,
+    0.0,
+    0.5,
+    0.15
+   ],
+   [
+    0.2,
+    0.0,
+    0.5,
+    0.15
+   ],
+   [
+    0.3,
+    1.0,
+    0.5,
+    0.15
+   ],
+   [
+    0.2,
+    1.0,
+    0.5,
+    0.15
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "systems": {
+   "full-1-0.75": {
+    "commands": 1744.6,
+    "mean_cost": 437.2,
+    "readings": {
+     "dev": "a81eaa7ceb2308f3062c2c5903f6f7e6ee84799f4241c28dcf006c5d7f1afd1b",
+     "general": "cba2cf715e4f88d4f720596719fd34c1146f53372855dea15c03164e09625257",
+     "spelling": "b79823edebc853d45dff0dcd45b22da99dcf040361641548bfa368dde7c784b3",
+     "timers": "293f5d94578b72952516f166677cc84bef82d7743cc237df831a7154164cf517"
+    },
+    "settings": [
+     {
+      "commands": 1755,
+      "corrected": {
+       "mixed": 5.836,
+       "old": 6.031,
+       "strict": 5.371
+      },
+      "cost": 425,
+      "december": 6.031,
+      "edits": 314,
+      "strings": 112,
+      "values": 403
+     },
+     {
+      "commands": 1744,
+      "corrected": {
+       "mixed": 5.84,
+       "old": 6.042,
+       "strict": 5.377
+      },
+      "cost": 427,
+      "december": 6.042,
+      "edits": 313,
+      "strings": 110,
+      "values": 402
+     },
+     {
+      "commands": 1737,
+      "corrected": {
+       "mixed": 5.935,
+       "old": 6.134,
+       "strict": 5.481
+      },
+      "cost": 432,
+      "december": 6.134,
+      "edits": 315,
+      "strings": 112,
+      "values": 401
+     },
+     {
+      "commands": 1737,
+      "corrected": {
+       "mixed": 5.961,
+       "old": 6.159,
+       "strict": 5.537
+      },
+      "cost": 433,
+      "december": 6.159,
+      "edits": 319,
+      "strings": 110,
+      "values": 402
+     },
+     {
+      "commands": 1750,
+      "corrected": {
+       "mixed": 5.869,
+       "old": 6.081,
+       "strict": 5.455
+      },
+      "cost": 469,
+      "december": 6.081,
+      "edits": 328,
+      "strings": 110,
+      "values": 393
+     }
+    ],
+    "strings": 110.8
+   },
+   "full-1-1.0": {
+    "commands": 1740.0,
+    "mean_cost": 431.8,
+    "readings": {
+     "dev": "de13b1011bb61dc64d46e9fc3ff5abfac6bbc7870cc194207786a56dabd55f69",
+     "general": "62df2f52ed6541578ce1ea15c6bbefd77fad7c7989a289a2fe2d39f1f94d5896",
+     "spelling": "0ecb07221c0adf540775467793f2c21461d440cb88d85e3d181c121c36594fc8",
+     "timers": "42ac8db04c1eca320448f81a00f4d2d88d8beecfa6e50bf9d1134e1936ca029c"
+    },
+    "settings": [
+     {
+      "commands": 1745,
+      "corrected": {
+       "mixed": 5.944,
+       "old": 6.144,
+       "strict": 5.463
+      },
+      "cost": 417,
+      "december": 6.144,
+      "edits": 306,
+      "strings": 110,
+      "values": 403
+     },
+     {
+      "commands": 1739,
+      "corrected": {
+       "mixed": 5.923,
+       "old": 6.125,
+       "strict": 5.451
+      },
+      "cost": 424,
+      "december": 6.125,
+      "edits": 307,
+      "strings": 110,
+      "values": 401
+     },
+     {
+      "commands": 1734,
+      "corrected": {
+       "mixed": 6.063,
+       "old": 6.263,
+       "strict": 5.597
+      },
+      "cost": 424,
+      "december": 6.263,
+      "edits": 310,
+      "strings": 110,
+      "values": 402
+     },
+     {
+      "commands": 1732,
+      "corrected": {
+       "mixed": 6.044,
+       "old": 6.257,
+       "strict": 5.584
+      },
+      "cost": 429,
+      "december": 6.257,
+      "edits": 312,
+      "strings": 110,
+      "values": 401
+     },
+     {
+      "commands": 1750,
+      "corrected": {
+       "mixed": 5.945,
+       "old": 6.16,
+       "strict": 5.514
+      },
+      "cost": 465,
+      "december": 6.16,
+      "edits": 321,
+      "strings": 111,
+      "values": 392
+     }
+    ],
+    "strings": 110.2
+   },
+   "third-1-0.75": {
+    "commands": 1743.6,
+    "mean_cost": 451.8,
+    "readings": {
+     "dev": "e6041ab27ed35508d38d2bf8aa5c2f6f06fe7805ecbcd94130219fc01e8ecedd",
+     "general": "3075ba6b5874f0b17808ca198bd33825330fa8d31aa4c137da386141c6677015",
+     "spelling": "a3a0d06cd5e99a09a38309256eca868341480cd41c8fb60d1ce8cb5f52e0ce16",
+     "timers": "8e6177135df9b6c4f6cd049cad48c5389ad0e89f42ac35310ee9e05d46255fa9"
+    },
+    "settings": [
+     {
+      "commands": 1753,
+      "corrected": {
+       "mixed": 5.863,
+       "old": 6.063,
+       "strict": 5.398
+      },
+      "cost": 436,
+      "december": 6.063,
+      "edits": 316,
+      "strings": 109,
+      "values": 400
+     },
+     {
+      "commands": 1744,
+      "corrected": {
+       "mixed": 5.914,
+       "old": 6.121,
+       "strict": 5.439
+      },
+      "cost": 437,
+      "december": 6.121,
+      "edits": 314,
+      "strings": 110,
+      "values": 399
+     },
+     {
+      "commands": 1733,
+      "corrected": {
+       "mixed": 5.962,
+       "old": 6.161,
+       "strict": 5.512
+      },
+      "cost": 441,
+      "december": 6.161,
+      "edits": 321,
+      "strings": 110,
+      "values": 400
+     },
+     {
+      "commands": 1734,
+      "corrected": {
+       "mixed": 6.032,
+       "old": 6.229,
+       "strict": 5.584
+      },
+      "cost": 442,
+      "december": 6.229,
+      "edits": 322,
+      "strings": 109,
+      "values": 400
+     },
+     {
+      "commands": 1754,
+      "corrected": {
+       "mixed": 5.861,
+       "old": 6.078,
+       "strict": 5.431
+      },
+      "cost": 503,
+      "december": 6.078,
+      "edits": 344,
+      "strings": 110,
+      "values": 387
+     }
+    ],
+    "strings": 109.6
+   },
+   "third-1-1.0": {
+    "commands": 1728.6,
+    "mean_cost": 465.0,
+    "readings": {
+     "dev": "38ae58b7e41aed4f687352d76f1f1c8a7072652293bdfc03f1b42621eb890cfd",
+     "general": "0d572be4937ab8b3f78ce2a231d07fd7789f63c6faa7862940bd3a12b5670ac6",
+     "spelling": "30f77e91b6e5993537db2c0289df9b21ad60d916bf60a3bf3c9080dbade325e5",
+     "timers": "e86df97344ad2de746d9cc7cc0d07c7f82a0b576f34e29d43b01266098702889"
+    },
+    "settings": [
+     {
+      "commands": 1731,
+      "corrected": {
+       "mixed": 5.965,
+       "old": 6.165,
+       "strict": 5.507
+      },
+      "cost": 456,
+      "december": 6.165,
+      "edits": 324,
+      "strings": 108,
+      "values": 396
+     },
+     {
+      "commands": 1729,
+      "corrected": {
+       "mixed": 6.006,
+       "old": 6.213,
+       "strict": 5.548
+      },
+      "cost": 461,
+      "december": 6.213,
+      "edits": 326,
+      "strings": 108,
+      "values": 395
+     },
+     {
+      "commands": 1723,
+      "corrected": {
+       "mixed": 6.059,
+       "old": 6.258,
+       "strict": 5.61
+      },
+      "cost": 455,
+      "december": 6.258,
+      "edits": 323,
+      "strings": 108,
+      "values": 396
+     },
+     {
+      "commands": 1721,
+      "corrected": {
+       "mixed": 6.14,
+       "old": 6.347,
+       "strict": 5.683
+      },
+      "cost": 458,
+      "december": 6.347,
+      "edits": 326,
+      "strings": 108,
+      "values": 396
+     },
+     {
+      "commands": 1739,
+      "corrected": {
+       "mixed": 5.98,
+       "old": 6.197,
+       "strict": 5.544
+      },
+      "cost": 495,
+      "december": 6.197,
+      "edits": 336,
+      "strings": 109,
+      "values": 387
+     }
+    ],
+    "strings": 108.2
+   },
+   "third-2-0.75": {
+    "commands": 1746.6,
+    "mean_cost": 447.4,
+    "readings": {
+     "dev": "4e18057d2b0459209ed65494b6eb1a42e56975a479f7883f52d1f56feccef81f",
+     "general": "4817e2cd41bbf09017254d331ec552e692836a90ab4aaafc5d56f04090f2dd24",
+     "spelling": "6b685ef782bd7e4cfe8097419381a8ae36875971fb25f4ba9114715a3654331f",
+     "timers": "8f0e8574aac961a8575d78f9199a1b71d23f8dd167a571fba6325ba74f941f49"
+    },
+    "settings": [
+     {
+      "commands": 1757,
+      "corrected": {
+       "mixed": 5.925,
+       "old": 6.128,
+       "strict": 5.446
+      },
+      "cost": 428,
+      "december": 6.128,
+      "edits": 311,
+      "strings": 109,
+      "values": 401
+     },
+     {
+      "commands": 1747,
+      "corrected": {
+       "mixed": 5.974,
+       "old": 6.176,
+       "strict": 5.5
+      },
+      "cost": 435,
+      "december": 6.176,
+      "edits": 315,
+      "strings": 109,
+      "values": 400
+     },
+     {
+      "commands": 1742,
+      "corrected": {
+       "mixed": 5.957,
+       "old": 6.159,
+       "strict": 5.488
+      },
+      "cost": 430,
+      "december": 6.159,
+      "edits": 313,
+      "strings": 109,
+      "values": 401
+     },
+     {
+      "commands": 1738,
+      "corrected": {
+       "mixed": 6.085,
+       "old": 6.287,
+       "strict": 5.637
+      },
+      "cost": 444,
+      "december": 6.287,
+      "edits": 324,
+      "strings": 109,
+      "values": 400
+     },
+     {
+      "commands": 1749,
+      "corrected": {
+       "mixed": 5.872,
+       "old": 6.084,
+       "strict": 5.436
+      },
+      "cost": 500,
+      "december": 6.084,
+      "edits": 344,
+      "strings": 110,
+      "values": 388
+     }
+    ],
+    "strings": 109.2
+   },
+   "third-2-1.0": {
+    "commands": 1723.2,
+    "mean_cost": 452.0,
+    "readings": {
+     "dev": "fb11ea029c82b7a184301a1cd50f8000a7bb98f836f62f919e968c0453a9a1b9",
+     "general": "910b1e8d1e26533f5cb6dc716e76edaf05052259675b6707b6389eba51962622",
+     "spelling": "a4a443cac50869e33d9972b320c26285c5601441893db7ed9a66d29421efc0e5",
+     "timers": "eaba959241c120716517e67e449edab27f601bf5c2234e2631b4d535005fae65"
+    },
+    "settings": [
+     {
+      "commands": 1727,
+      "corrected": {
+       "mixed": 6.005,
+       "old": 6.207,
+       "strict": 5.551
+      },
+      "cost": 452,
+      "december": 6.207,
+      "edits": 320,
+      "strings": 109,
+      "values": 396
+     },
+     {
+      "commands": 1722,
+      "corrected": {
+       "mixed": 6.04,
+       "old": 6.242,
+       "strict": 5.585
+      },
+      "cost": 440,
+      "december": 6.242,
+      "edits": 314,
+      "strings": 109,
+      "values": 398
+     },
+     {
+      "commands": 1717,
+      "corrected": {
+       "mixed": 6.081,
+       "old": 6.283,
+       "strict": 5.632
+      },
+      "cost": 445,
+      "december": 6.283,
+      "edits": 319,
+      "strings": 109,
+      "values": 398
+     },
+     {
+      "commands": 1711,
+      "corrected": {
+       "mixed": 6.179,
+       "old": 6.386,
+       "strict": 5.746
+      },
+      "cost": 445,
+      "december": 6.386,
+      "edits": 319,
+      "strings": 109,
+      "values": 398
+     },
+     {
+      "commands": 1739,
+      "corrected": {
+       "mixed": 6.001,
+       "old": 6.213,
+       "strict": 5.574
+      },
+      "cost": 478,
+      "december": 6.213,
+      "edits": 328,
+      "strings": 109,
+      "values": 390
+     }
+    ],
+    "strings": 109.0
+   },
+   "union-1-0.75": {
+    "commands": 1749.4,
+    "mean_cost": 443.8,
+    "readings": {
+     "dev": "a2e3302f94e05e9bdf5aae5097c1cce9af5017876f52fe94a8a6f6248278af38",
+     "general": "6f0cff682d406f83a146a54b67b20fc1590001bb68cef17087688df52d532d83",
+     "spelling": "433ac730d211b171c53b483dc8f5b083fe7014ab90d7581d9e0592af9482c9df",
+     "timers": "aca938a5798835e43f5eb0bd6905ce700a3384c1acd989eafefc88c8aec1a3fc"
+    },
+    "settings": [
+     {
+      "commands": 1758,
+      "corrected": {
+       "mixed": 5.904,
+       "old": 6.109,
+       "strict": 5.425
+      },
+      "cost": 439,
+      "december": 6.109,
+      "edits": 313,
+      "strings": 109,
+      "values": 398
+     },
+     {
+      "commands": 1749,
+      "corrected": {
+       "mixed": 5.912,
+       "old": 6.114,
+       "strict": 5.466
+      },
+      "cost": 427,
+      "december": 6.114,
+      "edits": 310,
+      "strings": 110,
+      "values": 401
+     },
+     {
+      "commands": 1743,
+      "corrected": {
+       "mixed": 5.943,
+       "old": 6.145,
+       "strict": 5.485
+      },
+      "cost": 430,
+      "december": 6.145,
+      "edits": 310,
+      "strings": 109,
+      "values": 400
+     },
+     {
+      "commands": 1741,
+      "corrected": {
+       "mixed": 6.035,
+       "old": 6.237,
+       "strict": 5.606
+      },
+      "cost": 431,
+      "december": 6.237,
+      "edits": 314,
+      "strings": 109,
+      "values": 401
+     },
+     {
+      "commands": 1756,
+      "corrected": {
+       "mixed": 5.883,
+       "old": 6.1,
+       "strict": 5.492
+      },
+      "cost": 492,
+      "december": 6.1,
+      "edits": 339,
+      "strings": 110,
+      "values": 389
+     }
+    ],
+    "strings": 109.4
+   }
+  }
+ },
+ "held_real_speech": {
+  "clips": 8325,
+  "label_words": 287042,
+  "labels": "d1d786e578fddf6458587c728d6b7cd6ca90dedeb0710d958d41ef1186d29aec",
+  "method": "How much of the labels' corrections a system has learned on voices that no training row has. A measure of real speech for\nchoosing between training recipes. It is no truth: the labels are the joint decision of recognizers, not of listeners.\n\n  held_real.py build                              the `check` clips of the training lists with at least one region and no flag\n                                                  -> held/real.jsonl and held/read/real, a list like every other (devbox)\n  held_real.py labels                             held/read/real/label-hosts.jsonl -> held/real-labels.jsonl\n  held_real.py score OUTPUT.json NAME=FILE ...    readings of systems (rows id, primary, acoustic); the first is the control\n\nNEVER train on these clips. Whole voice groups of every collection are held out as `check`; the list holds only such groups.\n\nLabels. The rule of the training parts (duo_label.py) and its host layer (host_names.py). `cohere` tells whether Cohere's vote was\nthere; the training lists asked Cohere about train clips only. Host changes by sound alone are left out until they are proven.\n\nWhat can be compared. The label starts from the text of the 0.75 blend, and a clip is here because the blend and Granite\ndiffer. So neither of the two can be compared with other systems: the blend has every correction wrong and every kept\nplace right by construction. New systems can be compared with each other only. A run whose weights are part of the blend's\nmean (weak-types/control-1 to control-3) stands nearer to the anchor than any other system: it repeats the blend's words more\noften, right or wrong. And a system trained on labels of this rule can learn the rule's own errors, which count as right here.\n\nMeasures, each for the main setting (`primary`) and without the language model (`acoustic`):\n  corrected   places where the label changes the blend's words: the system has the label's words, the blend's or others\n  kept        places where the label keeps the blend's words against Granite's: the system has them, Granite's or others\n  balanced    the mean of both shares with the label's words. A copy of the blend has 50%, a copy of the label 100%.\n  edits       word edits against the label over the whole text, per 1,000 label words. Fillers and differences in writing\n              alone do not count, as in duo_engine.py\nWhose words a system has at a place follows from whole texts: with A and B the blend's text without and with the other\nwords, (distance(A, S) - distance(B, S)) / distance(A, B) is 1 where the system S has the other words, -1 where it has the\nblend's, and between them for anything else. Errors elsewhere cancel.\nEvery place and edit has a kind: web (web and mail addresses), street (street addresses), symbols (dash, dot, slash, commands),\nletters (spelled letters, digits, numbers) or plain. `structured` is all but plain. `sure` are places with a margin of 5 nats or more,\n`confirmed` those where Cohere's vote is wholly on the label's side.\nIntervals: 95%, 10,000 draws of voice groups, paired between systems.\n",
+  "script": "9994623b564d60bd0f44c0dc787440da6e6b881f4c8fe480ac4c9894800824ff",
+  "systems": {
+   "full-1": {
+    "acoustic": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.154,
+         1.235
+        ],
+        "difference": 0.678
+       },
+       "corrected": {
+        "ci95": [
+         0.549,
+         2.547
+        ],
+        "difference": 1.527
+       },
+       "edits": {
+        "ci95": [
+         -0.083,
+         0.78
+        ],
+        "difference": 0.352
+       },
+       "kept": {
+        "ci95": [
+         -0.491,
+         0.172
+        ],
+        "difference": -0.17
+       }
+      },
+      "corrected": {
+       "blend": 2068,
+       "label": 1730,
+       "other": 590,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6516,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 337,
+       "label": 10183,
+       "other": 658,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.957,
+         66.46
+        ],
+        "value": 65.262
+       },
+       "corrected": {
+        "ci95": [
+         37.226,
+         41.459
+        ],
+        "value": 39.426
+       },
+       "edits": {
+        "ci95": [
+         20.542,
+         25.296
+        ],
+        "value": 22.701
+       },
+       "kept": {
+        "ci95": [
+         90.065,
+         91.947
+        ],
+        "value": 91.099
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.494,
+         1.325
+        ],
+        "difference": 0.417
+       },
+       "corrected": {
+        "ci95": [
+         -0.71,
+         2.663
+        ],
+        "difference": 0.976
+       },
+       "edits": {
+        "ci95": [
+         -0.477,
+         0.936
+        ],
+        "difference": 0.227
+       },
+       "kept": {
+        "ci95": [
+         -0.873,
+         0.578
+        ],
+        "difference": -0.141
+       }
+      },
+      "corrected": {
+       "blend": 607,
+       "label": 471,
+       "other": 152,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1753,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 98,
+       "label": 2575,
+       "other": 156,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.098,
+         66.194
+        ],
+        "value": 64.657
+       },
+       "corrected": {
+        "ci95": [
+         35.434,
+         41.102
+        ],
+        "value": 38.293
+       },
+       "edits": {
+        "ci95": [
+         20.635,
+         23.601
+        ],
+        "value": 22.091
+       },
+       "kept": {
+        "ci95": [
+         89.822,
+         92.181
+        ],
+        "value": 91.022
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.019,
+         1.595
+        ],
+        "difference": 0.744
+       },
+       "corrected": {
+        "ci95": [
+         0.197,
+         3.299
+        ],
+        "difference": 1.664
+       },
+       "kept": {
+        "ci95": [
+         -0.499,
+         0.174
+        ],
+        "difference": -0.175
+       }
+      },
+      "corrected": {
+       "blend": 1277,
+       "label": 1186,
+       "other": 181,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 303,
+       "label": 9709,
+       "other": 260,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         68.371,
+         70.862
+        ],
+        "value": 69.688
+       },
+       "corrected": {
+        "ci95": [
+         42.28,
+         47.087
+        ],
+        "value": 44.856
+       },
+       "kept": {
+        "ci95": [
+         93.772,
+         95.203
+        ],
+        "value": 94.519
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.164,
+         1.079
+        ],
+        "difference": -0.04
+       },
+       "corrected": {
+        "ci95": [
+         -1.884,
+         2.076
+        ],
+        "difference": 0.138
+       },
+       "edits": {
+        "ci95": [
+         0.569,
+         6.491
+        ],
+        "difference": 3.62
+       },
+       "kept": {
+        "ci95": [
+         -1.066,
+         0.721
+        ],
+        "difference": -0.218
+       }
+      },
+      "corrected": {
+       "blend": 347,
+       "label": 276,
+       "other": 103,
+       "places": 726
+      },
+      "edits": {
+       "edits": 1099,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 55,
+       "label": 1672,
+       "other": 107,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.956,
+         67.336
+        ],
+        "value": 64.592
+       },
+       "corrected": {
+        "ci95": [
+         33.285,
+         42.929
+        ],
+        "value": 38.017
+       },
+       "edits": {
+        "ci95": [
+         50.858,
+         65.169
+        ],
+        "value": 57.654
+       },
+       "kept": {
+        "ci95": [
+         89.213,
+         92.861
+        ],
+        "value": 91.167
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.176,
+         1.454
+        ],
+        "difference": 0.797
+       },
+       "corrected": {
+        "ci95": [
+         0.509,
+         2.944
+        ],
+        "difference": 1.703
+       },
+       "edits": {
+        "ci95": [
+         -0.216,
+         0.592
+        ],
+        "difference": 0.189
+       },
+       "kept": {
+        "ci95": [
+         -0.499,
+         0.306
+        ],
+        "difference": -0.108
+       }
+      },
+      "corrected": {
+       "blend": 1565,
+       "label": 1261,
+       "other": 404,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 4705,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 270,
+       "label": 7617,
+       "other": 440,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.913,
+         66.362
+        ],
+        "value": 65.257
+       },
+       "corrected": {
+        "ci95": [
+         36.723,
+         41.066
+        ],
+        "value": 39.04
+       },
+       "edits": {
+        "ci95": [
+         16.541,
+         20.858
+        ],
+        "value": 18.568
+       },
+       "kept": {
+        "ci95": [
+         90.365,
+         92.424
+        ],
+        "value": 91.474
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.331,
+         1.916
+        ],
+        "difference": 0.72
+       },
+       "corrected": {
+        "ci95": [
+         -0.218,
+         3.971
+        ],
+        "difference": 1.703
+       },
+       "edits": {
+        "ci95": [
+         -0.332,
+         1.077
+        ],
+        "difference": 0.345
+       },
+       "kept": {
+        "ci95": [
+         -0.71,
+         0.19
+        ],
+        "difference": -0.264
+       }
+      },
+      "corrected": {
+       "blend": 772,
+       "label": 688,
+       "other": 184,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2168,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 129,
+       "label": 4576,
+       "other": 224,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         65.161,
+         69.741
+        ],
+        "value": 67.344
+       },
+       "corrected": {
+        "ci95": [
+         37.5,
+         46.013
+        ],
+        "value": 41.849
+       },
+       "edits": {
+        "ci95": [
+         14.333,
+         21.686
+        ],
+        "value": 17.834
+       },
+       "kept": {
+        "ci95": [
+         91.554,
+         93.993
+        ],
+        "value": 92.838
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -15.789,
+         2.5
+        ],
+        "difference": -3.125
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -2.66,
+         13.889
+        ],
+        "difference": 3.091
+       },
+       "kept": {
+        "ci95": [
+         -31.579,
+         5.0
+        ],
+        "difference": -6.25
+       }
+      },
+      "corrected": {
+       "blend": 8,
+       "label": 4,
+       "other": 0,
+       "places": 12
+      },
+      "edits": {
+       "edits": 18,
+       "words": 647
+      },
+      "kept": {
+       "granite": 1,
+       "label": 27,
+       "other": 4,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         37.879,
+         71.945
+        ],
+        "value": 58.854
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         54.545
+        ],
+        "value": 33.333
+       },
+       "edits": {
+        "ci95": [
+         14.128,
+         45.131
+        ],
+        "value": 27.821
+       },
+       "kept": {
+        "ci95": [
+         64.0,
+         96.552
+        ],
+        "value": 84.375
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.5,
+         1.205
+        ],
+        "difference": 0.343
+       },
+       "corrected": {
+        "ci95": [
+         -0.504,
+         2.582
+        ],
+        "difference": 1.036
+       },
+       "edits": {
+        "ci95": [
+         -0.66,
+         3.736
+        ],
+        "difference": 1.575
+       },
+       "kept": {
+        "ci95": [
+         -1.049,
+         0.361
+        ],
+        "difference": -0.351
+       }
+      },
+      "corrected": {
+       "blend": 503,
+       "label": 469,
+       "other": 186,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1811,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 67,
+       "label": 2566,
+       "other": 218,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.174,
+         67.326
+        ],
+        "value": 65.252
+       },
+       "corrected": {
+        "ci95": [
+         36.774,
+         44.355
+        ],
+        "value": 40.501
+       },
+       "edits": {
+        "ci95": [
+         48.503,
+         60.035
+        ],
+        "value": 53.822
+       },
+       "kept": {
+        "ci95": [
+         88.319,
+         91.457
+        ],
+        "value": 90.004
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.273,
+         1.476
+        ],
+        "difference": 0.869
+       },
+       "corrected": {
+        "ci95": [
+         0.752,
+         3.03
+        ],
+        "difference": 1.888
+       },
+       "kept": {
+        "ci95": [
+         -0.484,
+         0.204
+        ],
+        "difference": -0.151
+       }
+      },
+      "corrected": {
+       "blend": 1618,
+       "label": 1580,
+       "other": 404,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 285,
+       "label": 9814,
+       "other": 510,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         66.905,
+         69.371
+        ],
+        "value": 68.185
+       },
+       "corrected": {
+        "ci95": [
+         41.679,
+         45.85
+        ],
+        "value": 43.865
+       },
+       "kept": {
+        "ci95": [
+         91.557,
+         93.338
+        ],
+        "value": 92.506
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.423,
+         3.437
+        ],
+        "difference": 1.381
+       },
+       "corrected": {
+        "ci95": [
+         -0.4,
+         7.261
+        ],
+        "difference": 3.226
+       },
+       "edits": {
+        "ci95": [
+         -4.852,
+         1.213
+        ],
+        "difference": -1.693
+       },
+       "kept": {
+        "ci95": [
+         -1.67,
+         0.576
+        ],
+        "difference": -0.463
+       }
+      },
+      "corrected": {
+       "blend": 97,
+       "label": 116,
+       "other": 35,
+       "places": 248
+      },
+      "edits": {
+       "edits": 348,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 10,
+       "label": 596,
+       "other": 42,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         65.798,
+         73.211
+        ],
+        "value": 69.375
+       },
+       "corrected": {
+        "ci95": [
+         39.719,
+         54.268
+        ],
+        "value": 46.774
+       },
+       "edits": {
+        "ci95": [
+         28.967,
+         41.703
+        ],
+        "value": 34.648
+       },
+       "kept": {
+        "ci95": [
+         89.765,
+         94.044
+        ],
+        "value": 91.975
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.095,
+         2.601
+        ],
+        "difference": 0.724
+       },
+       "corrected": {
+        "ci95": [
+         -1.17,
+         4.965
+        ],
+        "difference": 1.744
+       },
+       "edits": {
+        "ci95": [
+         -7.225,
+         6.764
+        ],
+        "difference": -0.257
+       },
+       "kept": {
+        "ci95": [
+         -2.703,
+         2.148
+        ],
+        "difference": -0.297
+       }
+      },
+      "corrected": {
+       "blend": 51,
+       "label": 73,
+       "other": 48,
+       "places": 172
+      },
+      "edits": {
+       "edits": 346,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 1,
+       "label": 271,
+       "other": 65,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.722,
+         66.017
+        ],
+        "value": 61.429
+       },
+       "corrected": {
+        "ci95": [
+         34.104,
+         50.0
+        ],
+        "value": 42.442
+       },
+       "edits": {
+        "ci95": [
+         73.412,
+         104.886
+        ],
+        "value": 88.832
+       },
+       "kept": {
+        "ci95": [
+         74.555,
+         85.986
+        ],
+        "value": 80.415
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.055,
+         1.684
+        ],
+        "difference": 0.862
+       },
+       "corrected": {
+        "ci95": [
+         0.266,
+         3.356
+        ],
+        "difference": 1.783
+       },
+       "edits": {
+        "ci95": [
+         -0.369,
+         1.306
+        ],
+        "difference": 0.476
+       },
+       "kept": {
+        "ci95": [
+         -0.688,
+         0.579
+        ],
+        "difference": -0.058
+       }
+      },
+      "corrected": {
+       "blend": 689,
+       "label": 571,
+       "other": 254,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2595,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 110,
+       "label": 3032,
+       "other": 278,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.482,
+         65.0
+        ],
+        "value": 63.185
+       },
+       "corrected": {
+        "ci95": [
+         34.897,
+         40.69
+        ],
+        "value": 37.715
+       },
+       "edits": {
+        "ci95": [
+         26.562,
+         34.188
+        ],
+        "value": 30.132
+       },
+       "kept": {
+        "ci95": [
+         87.115,
+         90.191
+        ],
+        "value": 88.655
+       }
+      }
+     }
+    },
+    "file": "25bfa6e524522769fbf4a17e696cd96869f5fa5cd61f3d92d6523a826b660f21",
+    "primary": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.025,
+         1.093
+        ],
+        "difference": 0.531
+       },
+       "corrected": {
+        "ci95": [
+         1.221,
+         3.387
+        ],
+        "difference": 2.233
+       },
+       "edits": {
+        "ci95": [
+         0.431,
+         1.314
+        ],
+        "difference": 0.871
+       },
+       "kept": {
+        "ci95": [
+         -1.568,
+         -0.846
+        ],
+        "difference": -1.172
+       }
+      },
+      "corrected": {
+       "blend": 2832,
+       "label": 1120,
+       "other": 436,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6884,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 374,
+       "label": 10309,
+       "other": 495,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.892,
+         59.866
+        ],
+        "value": 58.875
+       },
+       "corrected": {
+        "ci95": [
+         23.981,
+         27.155
+        ],
+        "value": 25.524
+       },
+       "edits": {
+        "ci95": [
+         21.761,
+         26.579
+        ],
+        "value": 23.983
+       },
+       "kept": {
+        "ci95": [
+         91.371,
+         92.932
+        ],
+        "value": 92.226
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.73,
+         1.098
+        ],
+        "difference": 0.186
+       },
+       "corrected": {
+        "ci95": [
+         -0.498,
+         2.885
+        ],
+        "difference": 1.22
+       },
+       "edits": {
+        "ci95": [
+         -0.243,
+         1.191
+        ],
+        "difference": 0.479
+       },
+       "kept": {
+        "ci95": [
+         -1.604,
+         -0.107
+        ],
+        "difference": -0.848
+       }
+      },
+      "corrected": {
+       "blend": 834,
+       "label": 277,
+       "other": 119,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1982,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 120,
+       "label": 2574,
+       "other": 135,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         55.353,
+         58.132
+        ],
+        "value": 56.753
+       },
+       "corrected": {
+        "ci95": [
+         19.966,
+         25.041
+        ],
+        "value": 22.52
+       },
+       "edits": {
+        "ci95": [
+         23.548,
+         26.4
+        ],
+        "value": 24.977
+       },
+       "kept": {
+        "ci95": [
+         89.871,
+         92.067
+        ],
+        "value": 90.986
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.077,
+         1.451
+        ],
+        "difference": 0.645
+       },
+       "corrected": {
+        "ci95": [
+         0.718,
+         3.785
+        ],
+        "difference": 2.156
+       },
+       "kept": {
+        "ci95": [
+         -1.202,
+         -0.577
+        ],
+        "difference": -0.866
+       }
+      },
+      "corrected": {
+       "blend": 1753,
+       "label": 745,
+       "other": 146,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 345,
+       "label": 9697,
+       "other": 230,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         60.118,
+         62.461
+        ],
+        "value": 61.29
+       },
+       "corrected": {
+        "ci95": [
+         26.16,
+         30.282
+        ],
+        "value": 28.177
+       },
+       "kept": {
+        "ci95": [
+         93.737,
+         94.972
+        ],
+        "value": 94.402
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.248,
+         1.552
+        ],
+        "difference": 0.171
+       },
+       "corrected": {
+        "ci95": [
+         -1.344,
+         3.984
+        ],
+        "difference": 1.377
+       },
+       "edits": {
+        "ci95": [
+         2.21,
+         7.746
+        ],
+        "difference": 4.879
+       },
+       "kept": {
+        "ci95": [
+         -1.965,
+         -0.118
+        ],
+        "difference": -1.036
+       }
+      },
+      "corrected": {
+       "blend": 478,
+       "label": 167,
+       "other": 81,
+       "places": 726
+      },
+      "edits": {
+       "edits": 984,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 30,
+       "label": 1715,
+       "other": 89,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.051,
+         60.465
+        ],
+        "value": 58.257
+       },
+       "corrected": {
+        "ci95": [
+         19.062,
+         27.003
+        ],
+        "value": 23.003
+       },
+       "edits": {
+        "ci95": [
+         45.68,
+         57.794
+        ],
+        "value": 51.621
+       },
+       "kept": {
+        "ci95": [
+         92.23,
+         94.737
+        ],
+        "value": 93.511
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.067,
+         1.274
+        ],
+        "difference": 0.622
+       },
+       "corrected": {
+        "ci95": [
+         1.258,
+         3.743
+        ],
+        "difference": 2.384
+       },
+       "edits": {
+        "ci95": [
+         0.143,
+         1.019
+        ],
+        "difference": 0.588
+       },
+       "kept": {
+        "ci95": [
+         -1.576,
+         -0.783
+        ],
+        "difference": -1.141
+       }
+      },
+      "corrected": {
+       "blend": 2118,
+       "label": 819,
+       "other": 293,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 5299,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 331,
+       "label": 7674,
+       "other": 322,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.754,
+         59.745
+        ],
+        "value": 58.757
+       },
+       "corrected": {
+        "ci95": [
+         23.779,
+         27.085
+        ],
+        "value": 25.356
+       },
+       "edits": {
+        "ci95": [
+         18.721,
+         23.41
+        ],
+        "value": 20.912
+       },
+       "kept": {
+        "ci95": [
+         91.157,
+         92.991
+        ],
+        "value": 92.158
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.623,
+         1.193
+        ],
+        "difference": 0.132
+       },
+       "corrected": {
+        "ci95": [
+         -0.389,
+         3.54
+        ],
+        "difference": 1.217
+       },
+       "edits": {
+        "ci95": [
+         0.093,
+         1.298
+        ],
+        "difference": 0.749
+       },
+       "kept": {
+        "ci95": [
+         -1.414,
+         -0.629
+        ],
+        "difference": -0.954
+       }
+      },
+      "corrected": {
+       "blend": 1068,
+       "label": 430,
+       "other": 146,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2338,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 150,
+       "label": 4624,
+       "other": 155,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.296,
+         62.166
+        ],
+        "value": 59.984
+       },
+       "corrected": {
+        "ci95": [
+         23.49,
+         29.863
+        ],
+        "value": 26.156
+       },
+       "edits": {
+        "ci95": [
+         15.243,
+         23.405
+        ],
+        "value": 19.232
+       },
+       "kept": {
+        "ci95": [
+         92.774,
+         94.816
+        ],
+        "value": 93.812
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.0,
+         6.25
+        ],
+        "difference": 1.562
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -8.562,
+         0.0
+        ],
+        "difference": -3.091
+       },
+       "kept": {
+        "ci95": [
+         0.0,
+         12.5
+        ],
+        "difference": 3.125
+       }
+      },
+      "corrected": {
+       "blend": 9,
+       "label": 3,
+       "other": 0,
+       "places": 12
+      },
+      "edits": {
+       "edits": 22,
+       "words": 647
+      },
+      "kept": {
+       "granite": 0,
+       "label": 28,
+       "other": 4,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         41.304,
+         66.845
+        ],
+        "value": 56.25
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         46.154
+        ],
+        "value": 25.0
+       },
+       "edits": {
+        "ci95": [
+         14.986,
+         60.0
+        ],
+        "value": 34.003
+       },
+       "kept": {
+        "ci95": [
+         77.778,
+         100.0
+        ],
+        "value": 87.5
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.72,
+         1.294
+        ],
+        "difference": 0.275
+       },
+       "corrected": {
+        "ci95": [
+         -0.092,
+         3.737
+        ],
+        "difference": 1.813
+       },
+       "edits": {
+        "ci95": [
+         1.073,
+         5.005
+        ],
+        "difference": 3.002
+       },
+       "kept": {
+        "ci95": [
+         -2.017,
+         -0.565
+        ],
+        "difference": -1.263
+       }
+      },
+      "corrected": {
+       "blend": 714,
+       "label": 301,
+       "other": 143,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1585,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 43,
+       "label": 2635,
+       "other": 173,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.491,
+         60.869
+        ],
+        "value": 59.208
+       },
+       "corrected": {
+        "ci95": [
+         22.907,
+         28.961
+        ],
+        "value": 25.993
+       },
+       "edits": {
+        "ci95": [
+         42.778,
+         52.045
+        ],
+        "value": 47.105
+       },
+       "kept": {
+        "ci95": [
+         91.123,
+         93.569
+        ],
+        "value": 92.424
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.04,
+         1.165
+        ],
+        "difference": 0.526
+       },
+       "corrected": {
+        "ci95": [
+         1.109,
+         3.492
+        ],
+        "difference": 2.221
+       },
+       "kept": {
+        "ci95": [
+         -1.558,
+         -0.844
+        ],
+        "difference": -1.169
+       }
+      },
+      "corrected": {
+       "blend": 2301,
+       "label": 1012,
+       "other": 289,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 318,
+       "label": 9894,
+       "other": 397,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.594,
+         61.78
+        ],
+        "value": 60.678
+       },
+       "corrected": {
+        "ci95": [
+         26.299,
+         29.98
+        ],
+        "value": 28.096
+       },
+       "kept": {
+        "ci95": [
+         92.463,
+         93.932
+        ],
+        "value": 93.26
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.719,
+         2.894
+        ],
+        "difference": 0.515
+       },
+       "corrected": {
+        "ci95": [
+         -2.007,
+         7.242
+        ],
+        "difference": 2.419
+       },
+       "edits": {
+        "ci95": [
+         -1.447,
+         3.464
+        ],
+        "difference": 1.095
+       },
+       "kept": {
+        "ci95": [
+         -2.883,
+         -0.149
+        ],
+        "difference": -1.389
+       }
+      },
+      "corrected": {
+       "blend": 140,
+       "label": 81,
+       "other": 27,
+       "places": 248
+      },
+      "edits": {
+       "edits": 295,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 10,
+       "label": 607,
+       "other": 31,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.553,
+         67.135
+        ],
+        "value": 63.167
+       },
+       "corrected": {
+        "ci95": [
+         25.738,
+         40.337
+        ],
+        "value": 32.661
+       },
+       "edits": {
+        "ci95": [
+         24.637,
+         34.975
+        ],
+        "value": 29.371
+       },
+       "kept": {
+        "ci95": [
+         91.63,
+         95.392
+        ],
+        "value": 93.673
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -2.566,
+         2.99
+        ],
+        "difference": 0.118
+       },
+       "corrected": {
+        "ci95": [
+         -2.21,
+         8.187
+        ],
+        "difference": 2.907
+       },
+       "edits": {
+        "ci95": [
+         -7.99,
+         7.949
+        ],
+        "difference": -0.257
+       },
+       "kept": {
+        "ci95": [
+         -4.974,
+         -0.358
+        ],
+        "difference": -2.671
+       }
+      },
+      "corrected": {
+       "blend": 87,
+       "label": 50,
+       "other": 35,
+       "places": 172
+      },
+      "edits": {
+       "edits": 284,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 3,
+       "label": 285,
+       "other": 49,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         52.163,
+         61.454
+        ],
+        "value": 56.82
+       },
+       "corrected": {
+        "ci95": [
+         21.341,
+         36.686
+        ],
+        "value": 29.07
+       },
+       "edits": {
+        "ci95": [
+         59.898,
+         86.714
+        ],
+        "value": 72.914
+       },
+       "kept": {
+        "ci95": [
+         80.0,
+         88.923
+        ],
+        "value": 84.57
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.255,
+         2.237
+        ],
+        "difference": 1.203
+       },
+       "corrected": {
+        "ci95": [
+         2.474,
+         5.972
+        ],
+        "difference": 4.161
+       },
+       "edits": {
+        "ci95": [
+         0.441,
+         2.408
+        ],
+        "difference": 1.405
+       },
+       "kept": {
+        "ci95": [
+         -2.501,
+         -1.015
+        ],
+        "difference": -1.754
+       }
+      },
+      "corrected": {
+       "blend": 930,
+       "label": 413,
+       "other": 171,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2564,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 104,
+       "label": 3111,
+       "other": 205,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.61,
+         60.734
+        ],
+        "value": 59.122
+       },
+       "corrected": {
+        "ci95": [
+         24.769,
+         30.007
+        ],
+        "value": 27.279
+       },
+       "edits": {
+        "ci95": [
+         26.272,
+         33.962
+        ],
+        "value": 29.772
+       },
+       "kept": {
+        "ci95": [
+         89.724,
+         92.183
+        ],
+        "value": 90.965
+       }
+      }
+     }
+    }
+   },
+   "full-1-whole": {
+    "acoustic": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.34,
+         1.639
+        ],
+        "difference": 0.991
+       },
+       "corrected": {
+        "ci95": [
+         2.719,
+         5.018
+        ],
+        "difference": 3.897
+       },
+       "edits": {
+        "ci95": [
+         -0.364,
+         0.848
+        ],
+        "difference": 0.261
+       },
+       "kept": {
+        "ci95": [
+         -2.337,
+         -1.492
+        ],
+        "difference": -1.914
+       }
+      },
+      "corrected": {
+       "blend": 1973,
+       "label": 1834,
+       "other": 581,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6490,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 458,
+       "label": 9988,
+       "other": 732,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.189,
+         66.83
+        ],
+        "value": 65.575
+       },
+       "corrected": {
+        "ci95": [
+         39.539,
+         43.766
+        ],
+        "value": 41.796
+       },
+       "edits": {
+        "ci95": [
+         20.392,
+         25.203
+        ],
+        "value": 22.61
+       },
+       "kept": {
+        "ci95": [
+         88.301,
+         90.24
+        ],
+        "value": 89.354
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.58,
+         1.597
+        ],
+        "difference": 0.493
+       },
+       "corrected": {
+        "ci95": [
+         0.749,
+         4.685
+        ],
+        "difference": 2.683
+       },
+       "edits": {
+        "ci95": [
+         -1.358,
+         0.495
+        ],
+        "difference": -0.416
+       },
+       "kept": {
+        "ci95": [
+         -2.527,
+         -0.852
+        ],
+        "difference": -1.697
+       }
+      },
+      "corrected": {
+       "blend": 584,
+       "label": 492,
+       "other": 154,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1702,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 126,
+       "label": 2531,
+       "other": 172,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.192,
+         66.283
+        ],
+        "value": 64.733
+       },
+       "corrected": {
+        "ci95": [
+         37.129,
+         42.846
+        ],
+        "value": 40.0
+       },
+       "edits": {
+        "ci95": [
+         20.072,
+         22.81
+        ],
+        "value": 21.448
+       },
+       "kept": {
+        "ci95": [
+         88.25,
+         90.657
+        ],
+        "value": 89.466
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.227,
+         2.227
+        ],
+        "difference": 1.193
+       },
+       "corrected": {
+        "ci95": [
+         2.485,
+         6.082
+        ],
+        "difference": 4.236
+       },
+       "kept": {
+        "ci95": [
+         -2.253,
+         -1.446
+        ],
+        "difference": -1.85
+       }
+      },
+      "corrected": {
+       "blend": 1217,
+       "label": 1254,
+       "other": 173,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 415,
+       "label": 9537,
+       "other": 320,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         68.706,
+         71.407
+        ],
+        "value": 70.136
+       },
+       "corrected": {
+        "ci95": [
+         44.826,
+         49.644
+        ],
+        "value": 47.428
+       },
+       "kept": {
+        "ci95": [
+         92.036,
+         93.573
+        ],
+        "value": 92.845
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.05,
+         1.863
+        ],
+        "difference": 0.382
+       },
+       "corrected": {
+        "ci95": [
+         -0.136,
+         5.37
+        ],
+        "difference": 2.617
+       },
+       "edits": {
+        "ci95": [
+         -5.738,
+         2.867
+        ],
+        "difference": -1.259
+       },
+       "kept": {
+        "ci95": [
+         -2.792,
+         -0.842
+        ],
+        "difference": -1.854
+       }
+      },
+      "corrected": {
+       "blend": 329,
+       "label": 294,
+       "other": 103,
+       "places": 726
+      },
+      "edits": {
+       "edits": 1006,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 68,
+       "label": 1642,
+       "other": 124,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.52,
+         67.387
+        ],
+        "value": 65.013
+       },
+       "corrected": {
+        "ci95": [
+         36.13,
+         44.577
+        ],
+        "value": 40.496
+       },
+       "edits": {
+        "ci95": [
+         46.357,
+         60.028
+        ],
+        "value": 52.775
+       },
+       "kept": {
+        "ci95": [
+         87.536,
+         91.315
+        ],
+        "value": 89.531
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.447,
+         2.008
+        ],
+        "difference": 1.229
+       },
+       "corrected": {
+        "ci95": [
+         3.026,
+         5.777
+        ],
+        "difference": 4.427
+       },
+       "edits": {
+        "ci95": [
+         0.151,
+         1.259
+        ],
+        "difference": 0.695
+       },
+       "kept": {
+        "ci95": [
+         -2.443,
+         -1.48
+        ],
+        "difference": -1.969
+       }
+      },
+      "corrected": {
+       "blend": 1483,
+       "label": 1349,
+       "other": 398,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 4833,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 374,
+       "label": 7462,
+       "other": 491,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.218,
+         66.966
+        ],
+        "value": 65.688
+       },
+       "corrected": {
+        "ci95": [
+         39.346,
+         43.834
+        ],
+        "value": 41.765
+       },
+       "edits": {
+        "ci95": [
+         16.896,
+         21.54
+        ],
+        "value": 19.073
+       },
+       "kept": {
+        "ci95": [
+         88.415,
+         90.671
+        ],
+        "value": 89.612
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.555,
+         3.009
+        ],
+        "difference": 1.652
+       },
+       "corrected": {
+        "ci95": [
+         3.448,
+         7.598
+        ],
+        "difference": 5.292
+       },
+       "edits": {
+        "ci95": [
+         -0.127,
+         1.815
+        ],
+        "difference": 0.781
+       },
+       "kept": {
+        "ci95": [
+         -2.701,
+         -1.342
+        ],
+        "difference": -1.988
+       }
+      },
+      "corrected": {
+       "blend": 719,
+       "label": 747,
+       "other": 178,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2221,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 185,
+       "label": 4491,
+       "other": 253,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         66.058,
+         70.711
+        ],
+        "value": 68.276
+       },
+       "corrected": {
+        "ci95": [
+         41.303,
+         49.305
+        ],
+        "value": 45.438
+       },
+       "edits": {
+        "ci95": [
+         14.519,
+         22.482
+        ],
+        "value": 18.27
+       },
+       "kept": {
+        "ci95": [
+         89.764,
+         92.482
+        ],
+        "value": 91.114
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -17.857,
+         2.941
+        ],
+        "difference": -4.688
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -6.865,
+         14.614
+        ],
+        "difference": 3.091
+       },
+       "kept": {
+        "ci95": [
+         -35.714,
+         5.882
+        ],
+        "difference": -9.375
+       }
+      },
+      "corrected": {
+       "blend": 7,
+       "label": 4,
+       "other": 1,
+       "places": 12
+      },
+      "edits": {
+       "edits": 18,
+       "words": 647
+      },
+      "kept": {
+       "granite": 3,
+       "label": 26,
+       "other": 3,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         37.879,
+         69.804
+        ],
+        "value": 57.292
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         54.545
+        ],
+        "value": 33.333
+       },
+       "edits": {
+        "ci95": [
+         13.282,
+         42.814
+        ],
+        "value": 27.821
+       },
+       "kept": {
+        "ci95": [
+         61.538,
+         95.652
+        ],
+        "value": 81.25
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.731,
+         1.379
+        ],
+        "difference": 0.332
+       },
+       "corrected": {
+        "ci95": [
+         0.423,
+         4.387
+        ],
+        "difference": 2.418
+       },
+       "edits": {
+        "ci95": [
+         -6.221,
+         -0.086
+        ],
+        "difference": -3.002
+       },
+       "kept": {
+        "ci95": [
+         -2.559,
+         -0.937
+        ],
+        "difference": -1.754
+       }
+      },
+      "corrected": {
+       "blend": 490,
+       "label": 485,
+       "other": 183,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1657,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 84,
+       "label": 2526,
+       "other": 241,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.195,
+         67.173
+        ],
+        "value": 65.242
+       },
+       "corrected": {
+        "ci95": [
+         38.288,
+         45.322
+        ],
+        "value": 41.883
+       },
+       "edits": {
+        "ci95": [
+         44.382,
+         54.862
+        ],
+        "value": 49.245
+       },
+       "kept": {
+        "ci95": [
+         86.885,
+         90.133
+        ],
+        "value": 88.6
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.418,
+         1.967
+        ],
+        "difference": 1.211
+       },
+       "corrected": {
+        "ci95": [
+         2.698,
+         5.421
+        ],
+        "difference": 4.109
+       },
+       "kept": {
+        "ci95": [
+         -2.117,
+         -1.253
+        ],
+        "difference": -1.687
+       }
+      },
+      "corrected": {
+       "blend": 1551,
+       "label": 1660,
+       "other": 391,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 389,
+       "label": 9651,
+       "other": 569,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         67.133,
+         69.826
+        ],
+        "value": 68.528
+       },
+       "corrected": {
+        "ci95": [
+         43.79,
+         48.145
+        ],
+        "value": 46.086
+       },
+       "kept": {
+        "ci95": [
+         89.986,
+         91.833
+        ],
+        "value": 90.97
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -2.085,
+         2.705
+        ],
+        "difference": 0.236
+       },
+       "corrected": {
+        "ci95": [
+         -2.682,
+         6.967
+        ],
+        "difference": 2.016
+       },
+       "edits": {
+        "ci95": [
+         -10.919,
+         -1.691
+        ],
+        "difference": -5.874
+       },
+       "kept": {
+        "ci95": [
+         -3.18,
+         0.0
+        ],
+        "difference": -1.543
+       }
+      },
+      "corrected": {
+       "blend": 99,
+       "label": 113,
+       "other": 36,
+       "places": 248
+      },
+      "edits": {
+       "edits": 306,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 12,
+       "label": 589,
+       "other": 47,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.515,
+         72.1
+        ],
+        "value": 68.23
+       },
+       "corrected": {
+        "ci95": [
+         38.4,
+         53.125
+        ],
+        "value": 45.565
+       },
+       "edits": {
+        "ci95": [
+         25.377,
+         36.422
+        ],
+        "value": 30.466
+       },
+       "kept": {
+        "ci95": [
+         88.344,
+         93.333
+        ],
+        "value": 90.895
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.901,
+         3.485
+        ],
+        "difference": 0.718
+       },
+       "corrected": {
+        "ci95": [
+         -2.41,
+         7.407
+        ],
+        "difference": 2.326
+       },
+       "edits": {
+        "ci95": [
+         -14.187,
+         3.924
+        ],
+        "difference": -5.135
+       },
+       "kept": {
+        "ci95": [
+         -3.495,
+         1.714
+        ],
+        "difference": -0.89
+       }
+      },
+      "corrected": {
+       "blend": 55,
+       "label": 74,
+       "other": 43,
+       "places": 172
+      },
+      "edits": {
+       "edits": 327,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 1,
+       "label": 269,
+       "other": 67,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.608,
+         65.966
+        ],
+        "value": 61.423
+       },
+       "corrected": {
+        "ci95": [
+         34.615,
+         50.82
+        ],
+        "value": 43.023
+       },
+       "edits": {
+        "ci95": [
+         68.795,
+         100.027
+        ],
+        "value": 83.954
+       },
+       "kept": {
+        "ci95": [
+         74.336,
+         85.075
+        ],
+        "value": 79.822
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.324,
+         1.724
+        ],
+        "difference": 0.69
+       },
+       "corrected": {
+        "ci95": [
+         1.425,
+         5.364
+        ],
+        "difference": 3.369
+       },
+       "edits": {
+        "ci95": [
+         -1.019,
+         1.311
+        ],
+        "difference": 0.151
+       },
+       "kept": {
+        "ci95": [
+         -2.718,
+         -1.243
+        ],
+        "difference": -1.988
+       }
+      },
+      "corrected": {
+       "blend": 670,
+       "label": 595,
+       "other": 249,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2567,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 147,
+       "label": 2966,
+       "other": 307,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.359,
+         64.831
+        ],
+        "value": 63.013
+       },
+       "corrected": {
+        "ci95": [
+         36.664,
+         42.231
+        ],
+        "value": 39.3
+       },
+       "edits": {
+        "ci95": [
+         26.103,
+         34.049
+        ],
+        "value": 29.807
+       },
+       "kept": {
+        "ci95": [
+         85.191,
+         88.279
+        ],
+        "value": 86.725
+       }
+      }
+     }
+    },
+    "file": "21efa9984bca6dc52829f20e72fea0d9ac8c3e7cc81a02b7c9c2b5bef138c5e7",
+    "primary": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.711,
+         1.867
+        ],
+        "difference": 1.291
+       },
+       "corrected": {
+        "ci95": [
+         4.744,
+         6.941
+        ],
+        "difference": 5.811
+       },
+       "edits": {
+        "ci95": [
+         1.077,
+         2.029
+        ],
+        "difference": 1.554
+       },
+       "kept": {
+        "ci95": [
+         -3.737,
+         -2.815
+        ],
+        "difference": -3.23
+       }
+      },
+      "corrected": {
+       "blend": 2632,
+       "label": 1277,
+       "other": 479,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 7080,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 514,
+       "label": 10079,
+       "other": 585,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.579,
+         60.671
+        ],
+        "value": 59.635
+       },
+       "corrected": {
+        "ci95": [
+         27.476,
+         30.802
+        ],
+        "value": 29.102
+       },
+       "edits": {
+        "ci95": [
+         22.439,
+         27.285
+        ],
+        "value": 24.665
+       },
+       "kept": {
+        "ci95": [
+         89.19,
+         90.939
+        ],
+        "value": 90.168
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.224,
+         1.86
+        ],
+        "difference": 0.831
+       },
+       "corrected": {
+        "ci95": [
+         2.917,
+         6.81
+        ],
+        "difference": 4.878
+       },
+       "edits": {
+        "ci95": [
+         0.369,
+         2.144
+        ],
+        "difference": 1.273
+       },
+       "kept": {
+        "ci95": [
+         -4.091,
+         -2.35
+        ],
+        "difference": -3.217
+       }
+      },
+      "corrected": {
+       "blend": 784,
+       "label": 322,
+       "other": 124,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 2045,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 164,
+       "label": 2507,
+       "other": 158,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         55.97,
+         58.826
+        ],
+        "value": 57.398
+       },
+       "corrected": {
+        "ci95": [
+         23.534,
+         28.818
+        ],
+        "value": 26.179
+       },
+       "edits": {
+        "ci95": [
+         24.315,
+         27.21
+        ],
+        "value": 25.771
+       },
+       "kept": {
+        "ci95": [
+         87.402,
+         89.818
+        ],
+        "value": 88.618
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.841,
+         2.496
+        ],
+        "difference": 1.624
+       },
+       "corrected": {
+        "ci95": [
+         4.545,
+         7.746
+        ],
+        "difference": 6.014
+       },
+       "kept": {
+        "ci95": [
+         -3.227,
+         -2.384
+        ],
+        "difference": -2.765
+       }
+      },
+      "corrected": {
+       "blend": 1647,
+       "label": 847,
+       "other": 150,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 474,
+       "label": 9502,
+       "other": 296,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.026,
+         63.489
+        ],
+        "value": 62.269
+       },
+       "corrected": {
+        "ci95": [
+         29.972,
+         34.195
+        ],
+        "value": 32.035
+       },
+       "kept": {
+        "ci95": [
+         91.716,
+         93.156
+        ],
+        "value": 92.504
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.201,
+         2.154
+        ],
+        "difference": 0.554
+       },
+       "corrected": {
+        "ci95": [
+         0.855,
+         7.3
+        ],
+        "difference": 4.27
+       },
+       "edits": {
+        "ci95": [
+         3.609,
+         10.999
+        ],
+        "difference": 7.135
+       },
+       "kept": {
+        "ci95": [
+         -4.251,
+         -2.108
+        ],
+        "difference": -3.162
+       }
+      },
+      "corrected": {
+       "blend": 453,
+       "label": 188,
+       "other": 85,
+       "places": 726
+      },
+      "edits": {
+       "edits": 1027,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 53,
+       "label": 1676,
+       "other": 105,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.314,
+         60.947
+        ],
+        "value": 58.64
+       },
+       "corrected": {
+        "ci95": [
+         21.709,
+         30.149
+        ],
+        "value": 25.895
+       },
+       "edits": {
+        "ci95": [
+         47.593,
+         60.633
+        ],
+        "value": 53.877
+       },
+       "kept": {
+        "ci95": [
+         90.007,
+         92.677
+        ],
+        "value": 91.385
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.925,
+         2.28
+        ],
+        "difference": 1.574
+       },
+       "corrected": {
+        "ci95": [
+         5.139,
+         7.781
+        ],
+        "difference": 6.378
+       },
+       "edits": {
+        "ci95": [
+         0.594,
+         1.583
+        ],
+        "difference": 1.089
+       },
+       "kept": {
+        "ci95": [
+         -3.813,
+         -2.739
+        ],
+        "difference": -3.23
+       }
+      },
+      "corrected": {
+       "blend": 1949,
+       "label": 948,
+       "other": 333,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 5426,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 436,
+       "label": 7500,
+       "other": 391,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.579,
+         60.825
+        ],
+        "value": 59.709
+       },
+       "corrected": {
+        "ci95": [
+         27.636,
+         31.133
+        ],
+        "value": 29.35
+       },
+       "edits": {
+        "ci95": [
+         19.15,
+         23.97
+        ],
+        "value": 21.413
+       },
+       "kept": {
+        "ci95": [
+         88.909,
+         91.05
+        ],
+        "value": 90.068
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.721,
+         2.541
+        ],
+        "difference": 1.51
+       },
+       "corrected": {
+        "ci95": [
+         4.191,
+         7.899
+        ],
+        "difference": 5.718
+       },
+       "edits": {
+        "ci95": [
+         0.742,
+         1.958
+        ],
+        "difference": 1.415
+       },
+       "kept": {
+        "ci95": [
+         -3.319,
+         -2.219
+        ],
+        "difference": -2.698
+       }
+      },
+      "corrected": {
+       "blend": 977,
+       "label": 504,
+       "other": 163,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2419,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 200,
+       "label": 4538,
+       "other": 191,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.671,
+         63.704
+        ],
+        "value": 61.362
+       },
+       "corrected": {
+        "ci95": [
+         27.961,
+         34.488
+        ],
+        "value": 30.657
+       },
+       "edits": {
+        "ci95": [
+         15.895,
+         24.116
+        ],
+        "value": 19.898
+       },
+       "kept": {
+        "ci95": [
+         90.983,
+         93.221
+        ],
+        "value": 92.067
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -6.25,
+         0.0
+        ],
+        "difference": -1.562
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -4.785,
+         4.8
+        ],
+        "difference": 0.0
+       },
+       "kept": {
+        "ci95": [
+         -12.5,
+         0.0
+        ],
+        "difference": -3.125
+       }
+      },
+      "corrected": {
+       "blend": 8,
+       "label": 3,
+       "other": 1,
+       "places": 12
+      },
+      "edits": {
+       "edits": 24,
+       "words": 647
+      },
+      "kept": {
+       "granite": 0,
+       "label": 26,
+       "other": 6,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         35.937,
+         65.497
+        ],
+        "value": 53.125
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         46.154
+        ],
+        "value": 25.0
+       },
+       "edits": {
+        "ci95": [
+         16.759,
+         66.667
+        ],
+        "value": 37.094
+       },
+       "kept": {
+        "ci95": [
+         68.421,
+         92.308
+        ],
+        "value": 81.25
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.728,
+         1.685
+        ],
+        "difference": 0.502
+       },
+       "corrected": {
+        "ci95": [
+         1.9,
+         6.465
+        ],
+        "difference": 4.231
+       },
+       "edits": {
+        "ci95": [
+         2.343,
+         7.824
+        ],
+        "difference": 5.052
+       },
+       "kept": {
+        "ci95": [
+         -4.17,
+         -2.35
+        ],
+        "difference": -3.227
+       }
+      },
+      "corrected": {
+       "blend": 683,
+       "label": 329,
+       "other": 146,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1654,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 78,
+       "label": 2579,
+       "other": 194,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.596,
+         61.202
+        ],
+        "value": 59.435
+       },
+       "corrected": {
+        "ci95": [
+         25.023,
+         31.659
+        ],
+        "value": 28.411
+       },
+       "edits": {
+        "ci95": [
+         44.381,
+         54.526
+        ],
+        "value": 49.156
+       },
+       "kept": {
+        "ci95": [
+         89.066,
+         91.706
+        ],
+        "value": 90.459
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.742,
+         2.144
+        ],
+        "difference": 1.425
+       },
+       "corrected": {
+        "ci95": [
+         4.582,
+         7.273
+        ],
+        "difference": 5.858
+       },
+       "kept": {
+        "ci95": [
+         -3.555,
+         -2.565
+        ],
+        "difference": -3.007
+       }
+      },
+      "corrected": {
+       "blend": 2143,
+       "label": 1143,
+       "other": 316,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 440,
+       "label": 9699,
+       "other": 470,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         60.392,
+         62.76
+        ],
+        "value": 61.577
+       },
+       "corrected": {
+        "ci95": [
+         29.839,
+         33.705
+        ],
+        "value": 31.732
+       },
+       "kept": {
+        "ci95": [
+         90.461,
+         92.211
+        ],
+        "value": 91.422
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -2.647,
+         2.3
+        ],
+        "difference": -0.256
+       },
+       "corrected": {
+        "ci95": [
+         -2.146,
+         7.522
+        ],
+        "difference": 2.419
+       },
+       "edits": {
+        "ci95": [
+         -0.132,
+         7.211
+        ],
+        "difference": 3.684
+       },
+       "kept": {
+        "ci95": [
+         -4.69,
+         -1.333
+        ],
+        "difference": -2.932
+       }
+      },
+      "corrected": {
+       "blend": 140,
+       "label": 81,
+       "other": 27,
+       "places": 248
+      },
+      "edits": {
+       "edits": 321,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 16,
+       "label": 597,
+       "other": 35,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.707,
+         66.516
+        ],
+        "value": 62.395
+       },
+       "corrected": {
+        "ci95": [
+         25.498,
+         40.741
+        ],
+        "value": 32.661
+       },
+       "edits": {
+        "ci95": [
+         27.022,
+         37.523
+        ],
+        "value": 31.959
+       },
+       "kept": {
+        "ci95": [
+         89.966,
+         94.097
+        ],
+        "value": 92.13
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -2.166,
+         4.963
+        ],
+        "difference": 1.411
+       },
+       "corrected": {
+        "ci95": [
+         0.585,
+         13.295
+        ],
+        "difference": 6.977
+       },
+       "edits": {
+        "ci95": [
+         -11.64,
+         11.684
+        ],
+        "difference": -0.77
+       },
+       "kept": {
+        "ci95": [
+         -6.977,
+         -1.307
+        ],
+        "difference": -4.154
+       }
+      },
+      "corrected": {
+       "blend": 82,
+       "label": 57,
+       "other": 33,
+       "places": 172
+      },
+      "edits": {
+       "edits": 282,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 9,
+       "label": 280,
+       "other": 48,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         53.031,
+         63.056
+        ],
+        "value": 58.113
+       },
+       "corrected": {
+        "ci95": [
+         24.683,
+         41.477
+        ],
+        "value": 33.14
+       },
+       "edits": {
+        "ci95": [
+         57.715,
+         88.611
+        ],
+        "value": 72.401
+       },
+       "kept": {
+        "ci95": [
+         78.347,
+         87.633
+        ],
+        "value": 83.086
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.207,
+         2.492
+        ],
+        "difference": 1.333
+       },
+       "corrected": {
+        "ci95": [
+         4.58,
+         8.799
+        ],
+        "difference": 6.671
+       },
+       "edits": {
+        "ci95": [
+         0.961,
+         3.031
+        ],
+        "difference": 2.009
+       },
+       "kept": {
+        "ci95": [
+         -4.827,
+         -3.15
+        ],
+        "difference": -4.006
+       }
+      },
+      "corrected": {
+       "blend": 871,
+       "label": 451,
+       "other": 192,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2616,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 150,
+       "label": 3034,
+       "other": 236,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.735,
+         60.875
+        ],
+        "value": 59.251
+       },
+       "corrected": {
+        "ci95": [
+         27.069,
+         32.76
+        ],
+        "value": 29.789
+       },
+       "edits": {
+        "ci95": [
+         26.929,
+         34.408
+        ],
+        "value": 30.376
+       },
+       "kept": {
+        "ci95": [
+         87.444,
+         89.988
+        ],
+        "value": 88.713
+       }
+      }
+     }
+    }
+   },
+   "third-1": {
+    "acoustic": {
+     "all": {
+      "corrected": {
+       "blend": 2178,
+       "label": 1663,
+       "other": 547,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6415,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 318,
+       "label": 10202,
+       "other": 658,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.314,
+         65.695
+        ],
+        "value": 64.584
+       },
+       "corrected": {
+        "ci95": [
+         35.8,
+         39.784
+        ],
+        "value": 37.899
+       },
+       "edits": {
+        "ci95": [
+         20.37,
+         24.818
+        ],
+        "value": 22.349
+       },
+       "kept": {
+        "ci95": [
+         90.271,
+         92.081
+        ],
+        "value": 91.269
+       }
+      }
+     },
+     "call": {
+      "corrected": {
+       "blend": 622,
+       "label": 459,
+       "other": 149,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1735,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 91,
+       "label": 2579,
+       "other": 159,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.72,
+         65.741
+        ],
+        "value": 64.24
+       },
+       "corrected": {
+        "ci95": [
+         34.55,
+         40.082
+        ],
+        "value": 37.317
+       },
+       "edits": {
+        "ci95": [
+         20.445,
+         23.335
+        ],
+        "value": 21.864
+       },
+       "kept": {
+        "ci95": [
+         90.01,
+         92.249
+        ],
+        "value": 91.163
+       }
+      }
+     },
+     "confirmed": {
+      "corrected": {
+       "blend": 1347,
+       "label": 1142,
+       "other": 155,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 283,
+       "label": 9727,
+       "other": 262,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         67.616,
+         70.067
+        ],
+        "value": 68.943
+       },
+       "corrected": {
+        "ci95": [
+         40.618,
+         45.451
+        ],
+        "value": 43.192
+       },
+       "kept": {
+        "ci95": [
+         94.045,
+         95.285
+        ],
+        "value": 94.694
+       }
+      }
+     },
+     "letters": {
+      "corrected": {
+       "blend": 347,
+       "label": 275,
+       "other": 104,
+       "places": 726
+      },
+      "edits": {
+       "edits": 1030,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 48,
+       "label": 1676,
+       "other": 110,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.024,
+         67.227
+        ],
+        "value": 64.632
+       },
+       "corrected": {
+        "ci95": [
+         33.09,
+         42.642
+        ],
+        "value": 37.879
+       },
+       "edits": {
+        "ci95": [
+         47.451,
+         61.184
+        ],
+        "value": 54.034
+       },
+       "kept": {
+        "ci95": [
+         89.512,
+         92.965
+        ],
+        "value": 91.385
+       }
+      }
+     },
+     "plain": {
+      "corrected": {
+       "blend": 1657,
+       "label": 1206,
+       "other": 367,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 4657,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 259,
+       "label": 7626,
+       "other": 442,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.124,
+         65.573
+        ],
+        "value": 64.46
+       },
+       "corrected": {
+        "ci95": [
+         35.107,
+         39.353
+        ],
+        "value": 37.337
+       },
+       "edits": {
+        "ci95": [
+         16.493,
+         20.49
+        ],
+        "value": 18.378
+       },
+       "kept": {
+        "ci95": [
+         90.479,
+         92.519
+        ],
+        "value": 91.582
+       }
+      }
+     },
+     "radio": {
+      "corrected": {
+       "blend": 817,
+       "label": 660,
+       "other": 167,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2126,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 118,
+       "label": 4589,
+       "other": 222,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.628,
+         68.576
+        ],
+        "value": 66.624
+       },
+       "corrected": {
+        "ci95": [
+         36.179,
+         43.558
+        ],
+        "value": 40.146
+       },
+       "edits": {
+        "ci95": [
+         14.335,
+         20.791
+        ],
+        "value": 17.488
+       },
+       "kept": {
+        "ci95": [
+         91.995,
+         94.11
+        ],
+        "value": 93.102
+       }
+      }
+     },
+     "street": {
+      "corrected": {
+       "blend": 8,
+       "label": 4,
+       "other": 0,
+       "places": 12
+      },
+      "edits": {
+       "edits": 16,
+       "words": 647
+      },
+      "kept": {
+       "granite": 1,
+       "label": 29,
+       "other": 2,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         47.368,
+         72.222
+        ],
+        "value": 61.979
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         54.545
+        ],
+        "value": 33.333
+       },
+       "edits": {
+        "ci95": [
+         10.676,
+         38.032
+        ],
+        "value": 24.73
+       },
+       "kept": {
+        "ci95": [
+         84.0,
+         100.0
+        ],
+        "value": 90.625
+       }
+      }
+     },
+     "structured": {
+      "corrected": {
+       "blend": 521,
+       "label": 457,
+       "other": 180,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1758,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 59,
+       "label": 2576,
+       "other": 216,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.892,
+         66.814
+        ],
+        "value": 64.909
+       },
+       "corrected": {
+        "ci95": [
+         35.798,
+         43.032
+        ],
+        "value": 39.465
+       },
+       "edits": {
+        "ci95": [
+         47.127,
+         58.174
+        ],
+        "value": 52.247
+       },
+       "kept": {
+        "ci95": [
+         88.74,
+         91.746
+        ],
+        "value": 90.354
+       }
+      }
+     },
+     "sure": {
+      "corrected": {
+       "blend": 1718,
+       "label": 1512,
+       "other": 372,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 269,
+       "label": 9830,
+       "other": 510,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         66.042,
+         68.424
+        ],
+        "value": 67.317
+       },
+       "corrected": {
+        "ci95": [
+         39.815,
+         43.85
+        ],
+        "value": 41.977
+       },
+       "kept": {
+        "ci95": [
+         91.741,
+         93.43
+        ],
+        "value": 92.657
+       }
+      }
+     },
+     "symbols": {
+      "corrected": {
+       "blend": 107,
+       "label": 108,
+       "other": 33,
+       "places": 248
+      },
+      "edits": {
+       "edits": 365,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 8,
+       "label": 599,
+       "other": 41,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.398,
+         71.655
+        ],
+        "value": 67.993
+       },
+       "corrected": {
+        "ci95": [
+         36.842,
+         50.417
+        ],
+        "value": 43.548
+       },
+       "edits": {
+        "ci95": [
+         30.578,
+         43.867
+        ],
+        "value": 36.34
+       },
+       "kept": {
+        "ci95": [
+         90.348,
+         94.422
+        ],
+        "value": 92.438
+       }
+      }
+     },
+     "web": {
+      "corrected": {
+       "blend": 59,
+       "label": 70,
+       "other": 43,
+       "places": 172
+      },
+      "edits": {
+       "edits": 347,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 2,
+       "label": 272,
+       "other": 63,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.085,
+         65.185
+        ],
+        "value": 60.705
+       },
+       "corrected": {
+        "ci95": [
+         32.624,
+         48.095
+        ],
+        "value": 40.698
+       },
+       "edits": {
+        "ci95": [
+         73.934,
+         104.175
+        ],
+        "value": 89.089
+       },
+       "kept": {
+        "ci95": [
+         75.0,
+         86.103
+        ],
+        "value": 80.712
+       }
+      }
+     },
+     "yodas": {
+      "corrected": {
+       "blend": 739,
+       "label": 544,
+       "other": 231,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2554,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 109,
+       "label": 3034,
+       "other": 277,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         60.612,
+         64.117
+        ],
+        "value": 62.322
+       },
+       "corrected": {
+        "ci95": [
+         33.038,
+         38.936
+        ],
+        "value": 35.931
+       },
+       "edits": {
+        "ci95": [
+         26.329,
+         33.396
+        ],
+        "value": 29.656
+       },
+       "kept": {
+        "ci95": [
+         87.136,
+         90.267
+        ],
+        "value": 88.713
+       }
+      }
+     }
+    },
+    "file": "55cf428f28da6f0cfa8fd82b4240fede17cfc0c2dabb14bcabb821ca9ee0fa2f",
+    "primary": {
+     "all": {
+      "corrected": {
+       "blend": 3003,
+       "label": 1022,
+       "other": 363,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6634,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 329,
+       "label": 10440,
+       "other": 409,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.407,
+         59.246
+        ],
+        "value": 58.344
+       },
+       "corrected": {
+        "ci95": [
+         21.745,
+         24.825
+        ],
+        "value": 23.291
+       },
+       "edits": {
+        "ci95": [
+         21.057,
+         25.541
+        ],
+        "value": 23.112
+       },
+       "kept": {
+        "ci95": [
+         92.722,
+         93.969
+        ],
+        "value": 93.398
+       }
+      }
+     },
+     "call": {
+      "corrected": {
+       "blend": 865,
+       "label": 262,
+       "other": 103,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1944,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 118,
+       "label": 2598,
+       "other": 113,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         55.323,
+         57.812
+        ],
+        "value": 56.568
+       },
+       "corrected": {
+        "ci95": [
+         18.994,
+         23.6
+        ],
+        "value": 21.301
+       },
+       "edits": {
+        "ci95": [
+         23.019,
+         25.985
+        ],
+        "value": 24.498
+       },
+       "kept": {
+        "ci95": [
+         90.807,
+         92.816
+        ],
+        "value": 91.835
+       }
+      }
+     },
+     "confirmed": {
+      "corrected": {
+       "blend": 1849,
+       "label": 688,
+       "other": 107,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 298,
+       "label": 9786,
+       "other": 188,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.522,
+         61.677
+        ],
+        "value": 60.645
+       },
+       "corrected": {
+        "ci95": [
+         23.991,
+         27.89
+        ],
+        "value": 26.021
+       },
+       "kept": {
+        "ci95": [
+         94.709,
+         95.746
+        ],
+        "value": 95.269
+       }
+      }
+     },
+     "letters": {
+      "corrected": {
+       "blend": 502,
+       "label": 157,
+       "other": 67,
+       "places": 726
+      },
+      "edits": {
+       "edits": 891,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 30,
+       "label": 1734,
+       "other": 70,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.011,
+         60.268
+        ],
+        "value": 58.086
+       },
+       "corrected": {
+        "ci95": [
+         17.675,
+         25.734
+        ],
+        "value": 21.625
+       },
+       "edits": {
+        "ci95": [
+         41.609,
+         52.216
+        ],
+        "value": 46.742
+       },
+       "kept": {
+        "ci95": [
+         93.448,
+         95.54
+        ],
+        "value": 94.547
+       }
+      }
+     },
+     "plain": {
+      "corrected": {
+       "blend": 2244,
+       "label": 742,
+       "other": 244,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 5150,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 286,
+       "label": 7769,
+       "other": 272,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.162,
+         59.043
+        ],
+        "value": 58.136
+       },
+       "corrected": {
+        "ci95": [
+         21.416,
+         24.477
+        ],
+        "value": 22.972
+       },
+       "edits": {
+        "ci95": [
+         18.283,
+         22.63
+        ],
+        "value": 20.324
+       },
+       "kept": {
+        "ci95": [
+         92.465,
+         93.991
+        ],
+        "value": 93.299
+       }
+      }
+     },
+     "radio": {
+      "corrected": {
+       "blend": 1113,
+       "label": 410,
+       "other": 121,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2247,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 128,
+       "label": 4671,
+       "other": 130,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.355,
+         61.882
+        ],
+        "value": 59.852
+       },
+       "corrected": {
+        "ci95": [
+         22.487,
+         28.403
+        ],
+        "value": 24.939
+       },
+       "edits": {
+        "ci95": [
+         14.776,
+         22.367
+        ],
+        "value": 18.483
+       },
+       "kept": {
+        "ci95": [
+         93.907,
+         95.597
+        ],
+        "value": 94.766
+       }
+      }
+     },
+     "street": {
+      "corrected": {
+       "blend": 9,
+       "label": 3,
+       "other": 0,
+       "places": 12
+      },
+      "edits": {
+       "edits": 24,
+       "words": 647
+      },
+      "kept": {
+       "granite": 0,
+       "label": 27,
+       "other": 5,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         38.629,
+         66.463
+        ],
+        "value": 54.688
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         46.154
+        ],
+        "value": 25.0
+       },
+       "edits": {
+        "ci95": [
+         16.562,
+         66.314
+        ],
+        "value": 37.094
+       },
+       "kept": {
+        "ci95": [
+         73.333,
+         95.238
+        ],
+        "value": 84.375
+       }
+      }
+     },
+     "structured": {
+      "corrected": {
+       "blend": 759,
+       "label": 280,
+       "other": 119,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1484,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 43,
+       "label": 2671,
+       "other": 137,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.367,
+         60.474
+        ],
+        "value": 58.933
+       },
+       "corrected": {
+        "ci95": [
+         21.182,
+         27.093
+        ],
+        "value": 24.18
+       },
+       "edits": {
+        "ci95": [
+         40.157,
+         48.571
+        ],
+        "value": 44.104
+       },
+       "kept": {
+        "ci95": [
+         92.612,
+         94.637
+        ],
+        "value": 93.686
+       }
+      }
+     },
+     "sure": {
+      "corrected": {
+       "blend": 2439,
+       "label": 932,
+       "other": 231,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 274,
+       "label": 10018,
+       "other": 317,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.109,
+         61.192
+        ],
+        "value": 60.152
+       },
+       "corrected": {
+        "ci95": [
+         24.104,
+         27.62
+        ],
+        "value": 25.875
+       },
+       "kept": {
+        "ci95": [
+         93.774,
+         94.994
+        ],
+        "value": 94.429
+       }
+      }
+     },
+     "symbols": {
+      "corrected": {
+       "blend": 150,
+       "label": 75,
+       "other": 23,
+       "places": 248
+      },
+      "edits": {
+       "edits": 284,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 7,
+       "label": 616,
+       "other": 25,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.537,
+         66.025
+        ],
+        "value": 62.652
+       },
+       "corrected": {
+        "ci95": [
+         24.107,
+         36.859
+        ],
+        "value": 30.242
+       },
+       "edits": {
+        "ci95": [
+         23.723,
+         33.785
+        ],
+        "value": 28.276
+       },
+       "kept": {
+        "ci95": [
+         93.355,
+         96.559
+        ],
+        "value": 95.062
+       }
+      }
+     },
+     "web": {
+      "corrected": {
+       "blend": 98,
+       "label": 45,
+       "other": 29,
+       "places": 172
+      },
+      "edits": {
+       "edits": 285,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 6,
+       "label": 294,
+       "other": 37,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         52.25,
+         61.198
+        ],
+        "value": 56.702
+       },
+       "corrected": {
+        "ci95": [
+         18.563,
+         34.109
+        ],
+        "value": 26.163
+       },
+       "edits": {
+        "ci95": [
+         60.675,
+         86.094
+        ],
+        "value": 73.171
+       },
+       "kept": {
+        "ci95": [
+         83.333,
+         90.97
+        ],
+        "value": 87.24
+       }
+      }
+     },
+     "yodas": {
+      "corrected": {
+       "blend": 1025,
+       "label": 350,
+       "other": 139,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2443,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 83,
+       "label": 3171,
+       "other": 166,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.672,
+         59.226
+        ],
+        "value": 57.918
+       },
+       "corrected": {
+        "ci95": [
+         20.711,
+         25.612
+        ],
+        "value": 23.118
+       },
+       "edits": {
+        "ci95": [
+         25.368,
+         31.839
+        ],
+        "value": 28.367
+       },
+       "kept": {
+        "ci95": [
+         91.727,
+         93.699
+        ],
+        "value": 92.719
+       }
+      }
+     }
+    }
+   },
+   "third-1-whole": {
+    "acoustic": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.237,
+         0.622
+        ],
+        "difference": 0.222
+       },
+       "corrected": {
+        "ci95": [
+         0.873,
+         2.49
+        ],
+        "difference": 1.732
+       },
+       "edits": {
+        "ci95": [
+         -0.651,
+         0.145
+        ],
+        "difference": -0.219
+       },
+       "kept": {
+        "ci95": [
+         -1.623,
+         -0.943
+        ],
+        "difference": -1.288
+       }
+      },
+      "corrected": {
+       "blend": 2086,
+       "label": 1739,
+       "other": 563,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6352,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 423,
+       "label": 10058,
+       "other": 697,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.461,
+         65.965
+        ],
+        "value": 64.806
+       },
+       "corrected": {
+        "ci95": [
+         37.462,
+         41.488
+        ],
+        "value": 39.631
+       },
+       "edits": {
+        "ci95": [
+         20.109,
+         24.526
+        ],
+        "value": 22.129
+       },
+       "kept": {
+        "ci95": [
+         88.977,
+         90.827
+        ],
+        "value": 89.98
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.777,
+         0.94
+        ],
+        "difference": 0.072
+       },
+       "corrected": {
+        "ci95": [
+         -0.158,
+         2.951
+        ],
+        "difference": 1.382
+       },
+       "edits": {
+        "ci95": [
+         -1.197,
+         0.266
+        ],
+        "difference": -0.441
+       },
+       "kept": {
+        "ci95": [
+         -1.909,
+         -0.571
+        ],
+        "difference": -1.237
+       }
+      },
+      "corrected": {
+       "blend": 610,
+       "label": 476,
+       "other": 144,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1700,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 116,
+       "label": 2544,
+       "other": 169,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.867,
+         65.754
+        ],
+        "value": 64.312
+       },
+       "corrected": {
+        "ci95": [
+         36.027,
+         41.457
+        ],
+        "value": 38.699
+       },
+       "edits": {
+        "ci95": [
+         20.076,
+         22.787
+        ],
+        "value": 21.423
+       },
+       "kept": {
+        "ci95": [
+         88.699,
+         91.095
+        ],
+        "value": 89.926
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.477,
+         0.657
+        ],
+        "difference": 0.115
+       },
+       "corrected": {
+        "ci95": [
+         0.286,
+         2.453
+        ],
+        "difference": 1.437
+       },
+       "kept": {
+        "ci95": [
+         -1.529,
+         -0.89
+        ],
+        "difference": -1.207
+       }
+      },
+      "corrected": {
+       "blend": 1296,
+       "label": 1180,
+       "other": 168,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 383,
+       "label": 9603,
+       "other": 286,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         67.612,
+         70.198
+        ],
+        "value": 69.058
+       },
+       "corrected": {
+        "ci95": [
+         41.87,
+         46.848
+        ],
+        "value": 44.629
+       },
+       "kept": {
+        "ci95": [
+         92.768,
+         94.128
+        ],
+        "value": 93.487
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.612,
+         0.569
+        ],
+        "difference": -0.504
+       },
+       "corrected": {
+        "ci95": [
+         -1.923,
+         2.163
+        ],
+        "difference": 0.138
+       },
+       "edits": {
+        "ci95": [
+         -8.736,
+         -0.397
+        ],
+        "difference": -4.459
+       },
+       "kept": {
+        "ci95": [
+         -1.953,
+         -0.378
+        ],
+        "difference": -1.145
+       }
+      },
+      "corrected": {
+       "blend": 353,
+       "label": 276,
+       "other": 97,
+       "places": 726
+      },
+      "edits": {
+       "edits": 945,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 59,
+       "label": 1655,
+       "other": 120,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.436,
+         66.797
+        ],
+        "value": 64.128
+       },
+       "corrected": {
+        "ci95": [
+         33.276,
+         42.875
+        ],
+        "value": 38.017
+       },
+       "edits": {
+        "ci95": [
+         43.653,
+         55.804
+        ],
+        "value": 49.575
+       },
+       "kept": {
+        "ci95": [
+         88.218,
+         91.942
+        ],
+        "value": 90.24
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.107,
+         1.085
+        ],
+        "difference": 0.617
+       },
+       "corrected": {
+        "ci95": [
+         1.552,
+         3.371
+        ],
+        "difference": 2.508
+       },
+       "edits": {
+        "ci95": [
+         0.067,
+         0.684
+        ],
+        "difference": 0.359
+       },
+       "kept": {
+        "ci95": [
+         -1.633,
+         -0.89
+        ],
+        "difference": -1.273
+       }
+      },
+      "corrected": {
+       "blend": 1555,
+       "label": 1287,
+       "other": 388,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 4748,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 345,
+       "label": 7520,
+       "other": 462,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.729,
+         66.178
+        ],
+        "value": 65.077
+       },
+       "corrected": {
+        "ci95": [
+         37.566,
+         41.708
+        ],
+        "value": 39.845
+       },
+       "edits": {
+        "ci95": [
+         16.744,
+         20.966
+        ],
+        "value": 18.738
+       },
+       "kept": {
+        "ci95": [
+         89.199,
+         91.3
+        ],
+        "value": 90.309
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.041,
+         1.368
+        ],
+        "difference": 0.75
+       },
+       "corrected": {
+        "ci95": [
+         1.568,
+         4.142
+        ],
+        "difference": 2.92
+       },
+       "edits": {
+        "ci95": [
+         -0.047,
+         0.82
+        ],
+        "difference": 0.313
+       },
+       "kept": {
+        "ci95": [
+         -1.873,
+         -0.981
+        ],
+        "difference": -1.42
+       }
+      },
+      "corrected": {
+       "blend": 750,
+       "label": 708,
+       "other": 186,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2164,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 166,
+       "label": 4519,
+       "other": 244,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         65.433,
+         69.493
+        ],
+        "value": 67.374
+       },
+       "corrected": {
+        "ci95": [
+         39.423,
+         46.412
+        ],
+        "value": 43.066
+       },
+       "edits": {
+        "ci95": [
+         14.403,
+         21.491
+        ],
+        "value": 17.801
+       },
+       "kept": {
+        "ci95": [
+         90.41,
+         92.902
+        ],
+        "value": 91.682
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -5.882,
+         0.0
+        ],
+        "difference": -3.125
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         1.736,
+         13.378
+        ],
+        "difference": 7.728
+       },
+       "kept": {
+        "ci95": [
+         -11.765,
+         0.0
+        ],
+        "difference": -6.25
+       }
+      },
+      "corrected": {
+       "blend": 7,
+       "label": 4,
+       "other": 1,
+       "places": 12
+      },
+      "edits": {
+       "edits": 21,
+       "words": 647
+      },
+      "kept": {
+       "granite": 2,
+       "label": 27,
+       "other": 3,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         47.368,
+         70.0
+        ],
+        "value": 58.854
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         54.545
+        ],
+        "value": 33.333
+       },
+       "edits": {
+        "ci95": [
+         16.47,
+         46.512
+        ],
+        "value": 32.457
+       },
+       "kept": {
+        "ci95": [
+         74.286,
+         100.0
+        ],
+        "value": 84.375
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.719,
+         -0.056
+        ],
+        "difference": -0.882
+       },
+       "corrected": {
+        "ci95": [
+         -1.956,
+         1.033
+        ],
+        "difference": -0.432
+       },
+       "edits": {
+        "ci95": [
+         -7.521,
+         -1.883
+        ],
+        "difference": -4.577
+       },
+       "kept": {
+        "ci95": [
+         -2.032,
+         -0.658
+        ],
+        "difference": -1.333
+       }
+      },
+      "corrected": {
+       "blend": 531,
+       "label": 452,
+       "other": 175,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1604,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 78,
+       "label": 2538,
+       "other": 235,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.921,
+         66.015
+        ],
+        "value": 64.027
+       },
+       "corrected": {
+        "ci95": [
+         35.258,
+         42.669
+        ],
+        "value": 39.033
+       },
+       "edits": {
+        "ci95": [
+         43.195,
+         52.702
+        ],
+        "value": 47.67
+       },
+       "kept": {
+        "ci95": [
+         87.282,
+         90.504
+        ],
+        "value": 89.021
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.176,
+         0.793
+        ],
+        "difference": 0.337
+       },
+       "corrected": {
+        "ci95": [
+         0.808,
+         2.593
+        ],
+        "difference": 1.749
+       },
+       "kept": {
+        "ci95": [
+         -1.4,
+         -0.741
+        ],
+        "difference": -1.075
+       }
+      },
+      "corrected": {
+       "blend": 1641,
+       "label": 1575,
+       "other": 386,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 354,
+       "label": 9716,
+       "other": 539,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         66.309,
+         68.835
+        ],
+        "value": 67.654
+       },
+       "corrected": {
+        "ci95": [
+         41.469,
+         45.594
+        ],
+        "value": 43.726
+       },
+       "kept": {
+        "ci95": [
+         90.667,
+         92.411
+        ],
+        "value": 91.583
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -3.659,
+         0.256
+        ],
+        "difference": -1.732
+       },
+       "corrected": {
+        "ci95": [
+         -5.2,
+         1.98
+        ],
+        "difference": -1.613
+       },
+       "edits": {
+        "ci95": [
+         -10.246,
+         -2.051
+        ],
+        "difference": -5.675
+       },
+       "kept": {
+        "ci95": [
+         -3.05,
+         -0.667
+        ],
+        "difference": -1.852
+       }
+      },
+      "corrected": {
+       "blend": 112,
+       "label": 104,
+       "other": 32,
+       "places": 248
+      },
+      "edits": {
+       "edits": 308,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 14,
+       "label": 587,
+       "other": 47,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.579,
+         70.024
+        ],
+        "value": 66.261
+       },
+       "corrected": {
+        "ci95": [
+         35.0,
+         49.02
+        ],
+        "value": 41.935
+       },
+       "edits": {
+        "ci95": [
+         25.977,
+         36.438
+        ],
+        "value": 30.665
+       },
+       "kept": {
+        "ci95": [
+         88.557,
+         92.593
+        ],
+        "value": 90.586
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -3.36,
+         1.135
+        ],
+        "difference": -1.026
+       },
+       "corrected": {
+        "ci95": [
+         -4.908,
+         2.304
+        ],
+        "difference": -1.163
+       },
+       "edits": {
+        "ci95": [
+         -12.139,
+         3.616
+        ],
+        "difference": -4.365
+       },
+       "kept": {
+        "ci95": [
+         -3.533,
+         1.667
+        ],
+        "difference": -0.89
+       }
+      },
+      "corrected": {
+       "blend": 59,
+       "label": 68,
+       "other": 45,
+       "places": 172
+      },
+      "edits": {
+       "edits": 330,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 3,
+       "label": 269,
+       "other": 65,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         54.909,
+         64.132
+        ],
+        "value": 59.678
+       },
+       "corrected": {
+        "ci95": [
+         31.387,
+         47.03
+        ],
+        "value": 39.535
+       },
+       "edits": {
+        "ci95": [
+         70.737,
+         98.907
+        ],
+        "value": 84.724
+       },
+       "kept": {
+        "ci95": [
+         74.344,
+         84.969
+        ],
+        "value": 79.822
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.934,
+         0.479
+        ],
+        "difference": -0.207
+       },
+       "corrected": {
+        "ci95": [
+         -0.513,
+         1.93
+        ],
+        "difference": 0.727
+       },
+       "edits": {
+        "ci95": [
+         -1.694,
+         0.133
+        ],
+        "difference": -0.766
+       },
+       "kept": {
+        "ci95": [
+         -1.867,
+         -0.421
+        ],
+        "difference": -1.14
+       }
+      },
+      "corrected": {
+       "blend": 726,
+       "label": 555,
+       "other": 233,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2488,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 141,
+       "label": 2995,
+       "other": 284,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         60.532,
+         63.79
+        ],
+        "value": 62.115
+       },
+       "corrected": {
+        "ci95": [
+         33.969,
+         39.418
+        ],
+        "value": 36.658
+       },
+       "edits": {
+        "ci95": [
+         25.659,
+         32.555
+        ],
+        "value": 28.89
+       },
+       "kept": {
+        "ci95": [
+         86.063,
+         89.107
+        ],
+        "value": 87.573
+       }
+      }
+     }
+    },
+    "file": "5667fa3d4807c44753e0987da8cf7e67e6533fbb6b7da40e3c51dd0124793dd3",
+    "primary": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.039,
+         0.943
+        ],
+        "difference": 0.478
+       },
+       "corrected": {
+        "ci95": [
+         1.828,
+         3.657
+        ],
+        "difference": 2.78
+       },
+       "edits": {
+        "ci95": [
+         0.31,
+         1.037
+        ],
+        "difference": 0.655
+       },
+       "kept": {
+        "ci95": [
+         -2.201,
+         -1.506
+        ],
+        "difference": -1.825
+       }
+      },
+      "corrected": {
+       "blend": 2802,
+       "label": 1144,
+       "other": 442,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6822,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 445,
+       "label": 10236,
+       "other": 497,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.822,
+         59.728
+        ],
+        "value": 58.822
+       },
+       "corrected": {
+        "ci95": [
+         24.469,
+         27.596
+        ],
+        "value": 26.071
+       },
+       "edits": {
+        "ci95": [
+         21.697,
+         26.234
+        ],
+        "value": 23.767
+       },
+       "kept": {
+        "ci95": [
+         90.75,
+         92.244
+        ],
+        "value": 91.573
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.243,
+         2.104
+        ],
+        "difference": 1.149
+       },
+       "corrected": {
+        "ci95": [
+         2.357,
+         5.907
+        ],
+        "difference": 4.065
+       },
+       "edits": {
+        "ci95": [
+         -0.292,
+         1.013
+        ],
+        "difference": 0.365
+       },
+       "kept": {
+        "ci95": [
+         -2.413,
+         -1.132
+        ],
+        "difference": -1.767
+       }
+      },
+      "corrected": {
+       "blend": 809,
+       "label": 312,
+       "other": 109,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1973,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 143,
+       "label": 2548,
+       "other": 138,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.323,
+         59.145
+        ],
+        "value": 57.717
+       },
+       "corrected": {
+        "ci95": [
+         22.776,
+         28.037
+        ],
+        "value": 25.366
+       },
+       "edits": {
+        "ci95": [
+         23.408,
+         26.317
+        ],
+        "value": 24.864
+       },
+       "kept": {
+        "ci95": [
+         88.927,
+         91.16
+        ],
+        "value": 90.067
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.17,
+         1.122
+        ],
+        "difference": 0.511
+       },
+       "corrected": {
+        "ci95": [
+         1.338,
+         3.875
+        ],
+        "difference": 2.648
+       },
+       "kept": {
+        "ci95": [
+         -1.963,
+         -1.347
+        ],
+        "difference": -1.626
+       }
+      },
+      "corrected": {
+       "blend": 1748,
+       "label": 758,
+       "other": 138,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 408,
+       "label": 9619,
+       "other": 245,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.96,
+         62.193
+        ],
+        "value": 61.156
+       },
+       "corrected": {
+        "ci95": [
+         26.526,
+         30.543
+        ],
+        "value": 28.669
+       },
+       "kept": {
+        "ci95": [
+         92.951,
+         94.204
+        ],
+        "value": 93.643
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.816,
+         1.264
+        ],
+        "difference": 0.217
+       },
+       "corrected": {
+        "ci95": [
+         0.576,
+         4.155
+        ],
+        "difference": 2.342
+       },
+       "edits": {
+        "ci95": [
+         0.797,
+         6.489
+        ],
+        "difference": 3.567
+       },
+       "kept": {
+        "ci95": [
+         -3.04,
+         -0.932
+        ],
+        "difference": -1.908
+       }
+      },
+      "corrected": {
+       "blend": 478,
+       "label": 174,
+       "other": 74,
+       "places": 726
+      },
+      "edits": {
+       "edits": 959,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 45,
+       "label": 1699,
+       "other": 90,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.237,
+         60.346
+        ],
+        "value": 58.303
+       },
+       "corrected": {
+        "ci95": [
+         20.249,
+         27.686
+        ],
+        "value": 23.967
+       },
+       "edits": {
+        "ci95": [
+         44.602,
+         56.456
+        ],
+        "value": 50.31
+       },
+       "kept": {
+        "ci95": [
+         91.146,
+         93.944
+        ],
+        "value": 92.639
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.194,
+         1.363
+        ],
+        "difference": 0.793
+       },
+       "corrected": {
+        "ci95": [
+         2.241,
+         4.481
+        ],
+        "difference": 3.375
+       },
+       "edits": {
+        "ci95": [
+         -0.069,
+         0.576
+        ],
+        "difference": 0.253
+       },
+       "kept": {
+        "ci95": [
+         -2.155,
+         -1.475
+        ],
+        "difference": -1.789
+       }
+      },
+      "corrected": {
+       "blend": 2072,
+       "label": 851,
+       "other": 307,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 5214,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 377,
+       "label": 7620,
+       "other": 330,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.88,
+         59.86
+        ],
+        "value": 58.928
+       },
+       "corrected": {
+        "ci95": [
+         24.65,
+         27.886
+        ],
+        "value": 26.347
+       },
+       "edits": {
+        "ci95": [
+         18.503,
+         22.9
+        ],
+        "value": 20.577
+       },
+       "kept": {
+        "ci95": [
+         90.544,
+         92.306
+        ],
+        "value": 91.51
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.052,
+         1.597
+        ],
+        "difference": 0.821
+       },
+       "corrected": {
+        "ci95": [
+         1.363,
+         4.7
+        ],
+        "difference": 3.163
+       },
+       "edits": {
+        "ci95": [
+         -0.037,
+         0.849
+        ],
+        "difference": 0.403
+       },
+       "kept": {
+        "ci95": [
+         -1.799,
+         -1.22
+        ],
+        "difference": -1.522
+       }
+      },
+      "corrected": {
+       "blend": 1027,
+       "label": 462,
+       "other": 155,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2296,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 173,
+       "label": 4596,
+       "other": 160,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.17,
+         62.552
+        ],
+        "value": 60.673
+       },
+       "corrected": {
+        "ci95": [
+         25.437,
+         31.355
+        ],
+        "value": 28.102
+       },
+       "edits": {
+        "ci95": [
+         15.308,
+         22.677
+        ],
+        "value": 18.887
+       },
+       "kept": {
+        "ci95": [
+         92.333,
+         94.119
+        ],
+        "value": 93.244
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         0.0,
+         20.073
+        ],
+        "difference": 10.819
+       },
+       "kept": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       }
+      },
+      "corrected": {
+       "blend": 8,
+       "label": 3,
+       "other": 1,
+       "places": 12
+      },
+      "edits": {
+       "edits": 31,
+       "words": 647
+      },
+      "kept": {
+       "granite": 0,
+       "label": 27,
+       "other": 5,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         38.629,
+         66.463
+        ],
+        "value": 54.688
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         46.154
+        ],
+        "value": 25.0
+       },
+       "edits": {
+        "ci95": [
+         20.833,
+         77.406
+        ],
+        "value": 47.913
+       },
+       "kept": {
+        "ci95": [
+         73.333,
+         95.238
+        ],
+        "value": 84.375
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.218,
+         0.434
+        ],
+        "difference": -0.403
+       },
+       "corrected": {
+        "ci95": [
+         -0.371,
+         2.663
+        ],
+        "difference": 1.123
+       },
+       "edits": {
+        "ci95": [
+         1.573,
+         5.889
+        ],
+        "difference": 3.685
+       },
+       "kept": {
+        "ci95": [
+         -2.827,
+         -1.131
+        ],
+        "difference": -1.929
+       }
+      },
+      "corrected": {
+       "blend": 730,
+       "label": 293,
+       "other": 135,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1608,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 68,
+       "label": 2616,
+       "other": 167,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.881,
+         60.134
+        ],
+        "value": 58.53
+       },
+       "corrected": {
+        "ci95": [
+         22.283,
+         28.335
+        ],
+        "value": 25.302
+       },
+       "edits": {
+        "ci95": [
+         43.168,
+         52.937
+        ],
+        "value": 47.789
+       },
+       "kept": {
+        "ci95": [
+         90.409,
+         92.936
+        ],
+        "value": 91.757
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.038,
+         1.197
+        ],
+        "difference": 0.642
+       },
+       "corrected": {
+        "ci95": [
+         1.78,
+         3.915
+        ],
+        "difference": 2.887
+       },
+       "kept": {
+        "ci95": [
+         -2.002,
+         -1.285
+        ],
+        "difference": -1.602
+       }
+      },
+      "corrected": {
+       "blend": 2271,
+       "label": 1036,
+       "other": 295,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 376,
+       "label": 9848,
+       "other": 385,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.67,
+         61.842
+        ],
+        "value": 60.794
+       },
+       "corrected": {
+        "ci95": [
+         26.972,
+         30.493
+        ],
+        "value": 28.762
+       },
+       "kept": {
+        "ci95": [
+         92.023,
+         93.493
+        ],
+        "value": 92.827
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -5.279,
+         -0.638
+        ],
+        "difference": -3.019
+       },
+       "corrected": {
+        "ci95": [
+         -8.403,
+         0.446
+        ],
+        "difference": -4.032
+       },
+       "edits": {
+        "ci95": [
+         1.893,
+         7.115
+        ],
+        "difference": 4.48
+       },
+       "kept": {
+        "ci95": [
+         -3.516,
+         -0.587
+        ],
+        "difference": -2.006
+       }
+      },
+      "corrected": {
+       "blend": 157,
+       "label": 65,
+       "other": 26,
+       "places": 248
+      },
+      "edits": {
+       "edits": 329,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 12,
+       "label": 603,
+       "other": 33,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.352,
+         63.342
+        ],
+        "value": 59.633
+       },
+       "corrected": {
+        "ci95": [
+         20.085,
+         33.08
+        ],
+        "value": 26.21
+       },
+       "edits": {
+        "ci95": [
+         27.48,
+         38.785
+        ],
+        "value": 32.756
+       },
+       "kept": {
+        "ci95": [
+         91.114,
+         94.903
+        ],
+        "value": 93.056
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.713,
+         3.261
+        ],
+        "difference": 0.706
+       },
+       "corrected": {
+        "ci95": [
+         -0.633,
+         7.857
+        ],
+        "difference": 3.488
+       },
+       "edits": {
+        "ci95": [
+         -10.116,
+         13.695
+        ],
+        "difference": 1.027
+       },
+       "kept": {
+        "ci95": [
+         -4.692,
+         0.38
+        ],
+        "difference": -2.077
+       }
+      },
+      "corrected": {
+       "blend": 87,
+       "label": 51,
+       "other": 34,
+       "places": 172
+      },
+      "edits": {
+       "edits": 289,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 11,
+       "label": 287,
+       "other": 39,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         52.89,
+         61.757
+        ],
+        "value": 57.407
+       },
+       "corrected": {
+        "ci95": [
+         21.875,
+         37.43
+        ],
+        "value": 29.651
+       },
+       "edits": {
+        "ci95": [
+         59.911,
+         90.329
+        ],
+        "value": 74.198
+       },
+       "kept": {
+        "ci95": [
+         81.227,
+         88.986
+        ],
+        "value": 85.163
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.342,
+         0.346
+        ],
+        "difference": -0.494
+       },
+       "corrected": {
+        "ci95": [
+         -0.199,
+         2.802
+        ],
+        "difference": 1.321
+       },
+       "edits": {
+        "ci95": [
+         0.456,
+         2.113
+        ],
+        "difference": 1.277
+       },
+       "kept": {
+        "ci95": [
+         -3.17,
+         -1.521
+        ],
+        "difference": -2.31
+       }
+      },
+      "corrected": {
+       "blend": 966,
+       "label": 370,
+       "other": 178,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2553,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 129,
+       "label": 3092,
+       "other": 199,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.123,
+         58.818
+        ],
+        "value": 57.424
+       },
+       "corrected": {
+        "ci95": [
+         22.112,
+         26.923
+        ],
+        "value": 24.439
+       },
+       "edits": {
+        "ci95": [
+         26.574,
+         33.098
+        ],
+        "value": 29.644
+       },
+       "kept": {
+        "ci95": [
+         89.137,
+         91.664
+        ],
+        "value": 90.409
+       }
+      }
+     }
+    }
+   },
+   "third-2": {
+    "acoustic": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.349,
+         0.418
+        ],
+        "difference": 0.038
+       },
+       "corrected": {
+        "ci95": [
+         -0.726,
+         0.671
+        ],
+        "difference": -0.023
+       },
+       "edits": {
+        "ci95": [
+         -0.187,
+         0.346
+        ],
+        "difference": 0.059
+       },
+       "kept": {
+        "ci95": [
+         -0.166,
+         0.364
+        ],
+        "difference": 0.098
+       }
+      },
+      "corrected": {
+       "blend": 2178,
+       "label": 1662,
+       "other": 548,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6432,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 323,
+       "label": 10213,
+       "other": 642,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.313,
+         65.795
+        ],
+        "value": 64.621
+       },
+       "corrected": {
+        "ci95": [
+         35.748,
+         39.875
+        ],
+        "value": 37.876
+       },
+       "edits": {
+        "ci95": [
+         20.376,
+         24.928
+        ],
+        "value": 22.408
+       },
+       "kept": {
+        "ci95": [
+         90.373,
+         92.181
+        ],
+        "value": 91.367
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.409,
+         0.955
+        ],
+        "difference": 0.267
+       },
+       "corrected": {
+        "ci95": [
+         -0.691,
+         1.837
+        ],
+        "difference": 0.569
+       },
+       "edits": {
+        "ci95": [
+         -0.025,
+         0.973
+        ],
+        "difference": 0.466
+       },
+       "kept": {
+        "ci95": [
+         -0.503,
+         0.43
+        ],
+        "difference": -0.035
+       }
+      },
+      "corrected": {
+       "blend": 620,
+       "label": 466,
+       "other": 144,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1772,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 97,
+       "label": 2578,
+       "other": 154,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         62.994,
+         65.991
+        ],
+        "value": 64.507
+       },
+       "corrected": {
+        "ci95": [
+         35.091,
+         40.623
+        ],
+        "value": 37.886
+       },
+       "edits": {
+        "ci95": [
+         20.887,
+         23.818
+        ],
+        "value": 22.331
+       },
+       "kept": {
+        "ci95": [
+         89.996,
+         92.215
+        ],
+        "value": 91.128
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.567,
+         0.53
+        ],
+        "difference": -0.028
+       },
+       "corrected": {
+        "ci95": [
+         -1.18,
+         0.957
+        ],
+        "difference": -0.113
+       },
+       "kept": {
+        "ci95": [
+         -0.158,
+         0.298
+        ],
+        "difference": 0.058
+       }
+      },
+      "corrected": {
+       "blend": 1340,
+       "label": 1139,
+       "other": 165,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 288,
+       "label": 9733,
+       "other": 251,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         67.588,
+         70.096
+        ],
+        "value": 68.916
+       },
+       "corrected": {
+        "ci95": [
+         40.531,
+         45.33
+        ],
+        "value": 43.079
+       },
+       "kept": {
+        "ci95": [
+         94.087,
+         95.354
+        ],
+        "value": 94.753
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.915,
+         0.743
+        ],
+        "difference": -0.083
+       },
+       "corrected": {
+        "ci95": [
+         -1.793,
+         1.215
+        ],
+        "difference": -0.275
+       },
+       "edits": {
+        "ci95": [
+         -1.735,
+         2.215
+        ],
+        "difference": 0.157
+       },
+       "kept": {
+        "ci95": [
+         -0.476,
+         0.711
+        ],
+        "difference": 0.109
+       }
+      },
+      "corrected": {
+       "blend": 350,
+       "label": 273,
+       "other": 103,
+       "places": 726
+      },
+      "edits": {
+       "edits": 1033,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 50,
+       "label": 1678,
+       "other": 106,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         61.929,
+         67.253
+        ],
+        "value": 64.549
+       },
+       "corrected": {
+        "ci95": [
+         32.842,
+         42.527
+        ],
+        "value": 37.603
+       },
+       "edits": {
+        "ci95": [
+         47.931,
+         61.131
+        ],
+        "value": 54.192
+       },
+       "kept": {
+        "ci95": [
+         89.716,
+         93.061
+        ],
+        "value": 91.494
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.5,
+         0.404
+        ],
+        "difference": -0.035
+       },
+       "corrected": {
+        "ci95": [
+         -0.994,
+         0.669
+        ],
+        "difference": -0.155
+       },
+       "edits": {
+        "ci95": [
+         -0.187,
+         0.326
+        ],
+        "difference": 0.051
+       },
+       "kept": {
+        "ci95": [
+         -0.22,
+         0.375
+        ],
+        "difference": 0.084
+       }
+      },
+      "corrected": {
+       "blend": 1662,
+       "label": 1201,
+       "other": 367,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 4670,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 263,
+       "label": 7633,
+       "other": 431,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.044,
+         65.577
+        ],
+        "value": 64.424
+       },
+       "corrected": {
+        "ci95": [
+         34.935,
+         39.21
+        ],
+        "value": 37.183
+       },
+       "edits": {
+        "ci95": [
+         16.501,
+         20.618
+        ],
+        "value": 18.43
+       },
+       "kept": {
+        "ci95": [
+         90.556,
+         92.602
+        ],
+        "value": 91.666
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.637,
+         0.748
+        ],
+        "difference": 0.071
+       },
+       "corrected": {
+        "ci95": [
+         -1.424,
+         1.204
+        ],
+        "difference": -0.061
+       },
+       "edits": {
+        "ci95": [
+         -0.401,
+         0.173
+        ],
+        "difference": -0.156
+       },
+       "kept": {
+        "ci95": [
+         -0.056,
+         0.536
+        ],
+        "difference": 0.203
+       }
+      },
+      "corrected": {
+       "blend": 815,
+       "label": 659,
+       "other": 170,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2107,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 119,
+       "label": 4599,
+       "other": 211,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.657,
+         68.88
+        ],
+        "value": 66.695
+       },
+       "corrected": {
+        "ci95": [
+         36.048,
+         43.88
+        ],
+        "value": 40.085
+       },
+       "edits": {
+        "ci95": [
+         14.162,
+         20.745
+        ],
+        "value": 17.332
+       },
+       "kept": {
+        "ci95": [
+         92.14,
+         94.405
+        ],
+        "value": 93.305
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "kept": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       }
+      },
+      "corrected": {
+       "blend": 8,
+       "label": 4,
+       "other": 0,
+       "places": 12
+      },
+      "edits": {
+       "edits": 16,
+       "words": 647
+      },
+      "kept": {
+       "granite": 1,
+       "label": 29,
+       "other": 2,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         47.368,
+         72.222
+        ],
+        "value": 61.979
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         54.545
+        ],
+        "value": 33.333
+       },
+       "edits": {
+        "ci95": [
+         10.676,
+         38.032
+        ],
+        "value": 24.73
+       },
+       "kept": {
+        "ci95": [
+         84.0,
+         100.0
+        ],
+        "value": 90.625
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.393,
+         0.886
+        ],
+        "difference": 0.243
+       },
+       "corrected": {
+        "ci95": [
+         -0.748,
+         1.46
+        ],
+        "difference": 0.345
+       },
+       "edits": {
+        "ci95": [
+         -1.176,
+         1.496
+        ],
+        "difference": 0.119
+       },
+       "kept": {
+        "ci95": [
+         -0.38,
+         0.673
+        ],
+        "difference": 0.14
+       }
+      },
+      "corrected": {
+       "blend": 516,
+       "label": 461,
+       "other": 181,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1762,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 60,
+       "label": 2580,
+       "other": 211,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         63.092,
+         67.155
+        ],
+        "value": 65.152
+       },
+       "corrected": {
+        "ci95": [
+         36.085,
+         43.478
+        ],
+        "value": 39.81
+       },
+       "edits": {
+        "ci95": [
+         47.315,
+         58.265
+        ],
+        "value": 52.366
+       },
+       "kept": {
+        "ci95": [
+         88.959,
+         91.835
+        ],
+        "value": 90.495
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.442,
+         0.429
+        ],
+        "difference": -0.003
+       },
+       "corrected": {
+        "ci95": [
+         -1.0,
+         0.665
+        ],
+        "difference": -0.167
+       },
+       "kept": {
+        "ci95": [
+         -0.094,
+         0.414
+        ],
+        "difference": 0.16
+       }
+      },
+      "corrected": {
+       "blend": 1724,
+       "label": 1506,
+       "other": 372,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 273,
+       "label": 9847,
+       "other": 489,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         66.016,
+         68.515
+        ],
+        "value": 67.314
+       },
+       "corrected": {
+        "ci95": [
+         39.634,
+         43.818
+        ],
+        "value": 41.81
+       },
+       "kept": {
+        "ci95": [
+         91.926,
+         93.579
+        ],
+        "value": 92.817
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.04,
+         1.365
+        ],
+        "difference": 0.124
+       },
+       "corrected": {
+        "ci95": [
+         -1.762,
+         2.553
+        ],
+        "difference": 0.403
+       },
+       "edits": {
+        "ci95": [
+         -0.668,
+         3.605
+        ],
+        "difference": 1.394
+       },
+       "kept": {
+        "ci95": [
+         -1.196,
+         0.948
+        ],
+        "difference": -0.154
+       }
+      },
+      "corrected": {
+       "blend": 105,
+       "label": 109,
+       "other": 34,
+       "places": 248
+      },
+      "edits": {
+       "edits": 379,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 7,
+       "label": 598,
+       "other": 43,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         64.58,
+         71.744
+        ],
+        "value": 68.118
+       },
+       "corrected": {
+        "ci95": [
+         37.281,
+         50.885
+        ],
+        "value": 43.952
+       },
+       "edits": {
+        "ci95": [
+         31.873,
+         45.298
+        ],
+        "value": 37.734
+       },
+       "kept": {
+        "ci95": [
+         90.344,
+         94.185
+        ],
+        "value": 92.284
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.166,
+         3.733
+        ],
+        "difference": 1.899
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         6.14
+        ],
+        "difference": 2.907
+       },
+       "edits": {
+        "ci95": [
+         -7.754,
+         1.177
+        ],
+        "difference": -3.338
+       },
+       "kept": {
+        "ci95": [
+         -1.127,
+         2.787
+        ],
+        "difference": 0.89
+       }
+      },
+      "corrected": {
+       "blend": 53,
+       "label": 75,
+       "other": 44,
+       "places": 172
+      },
+      "edits": {
+       "edits": 334,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 2,
+       "label": 275,
+       "other": 60,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.052,
+         67.062
+        ],
+        "value": 62.604
+       },
+       "corrected": {
+        "ci95": [
+         35.555,
+         51.136
+        ],
+        "value": 43.605
+       },
+       "edits": {
+        "ci95": [
+         71.132,
+         100.462
+        ],
+        "value": 85.751
+       },
+       "kept": {
+        "ci95": [
+         76.061,
+         86.944
+        ],
+        "value": 81.602
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.898,
+         0.468
+        ],
+        "difference": -0.202
+       },
+       "corrected": {
+        "ci95": [
+         -1.643,
+         0.697
+        ],
+        "difference": -0.462
+       },
+       "edits": {
+        "ci95": [
+         -0.614,
+         0.584
+        ],
+        "difference": -0.012
+       },
+       "kept": {
+        "ci95": [
+         -0.595,
+         0.698
+        ],
+        "difference": 0.058
+       }
+      },
+      "corrected": {
+       "blend": 743,
+       "label": 537,
+       "other": 234,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2553,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 107,
+       "label": 3036,
+       "other": 277,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         60.428,
+         63.857
+        ],
+        "value": 62.12
+       },
+       "corrected": {
+        "ci95": [
+         32.485,
+         38.534
+        ],
+        "value": 35.469
+       },
+       "edits": {
+        "ci95": [
+         26.369,
+         33.369
+        ],
+        "value": 29.644
+       },
+       "kept": {
+        "ci95": [
+         87.369,
+         90.206
+        ],
+        "value": 88.772
+       }
+      }
+     }
+    },
+    "file": "b9942d5e39b52f8e37b1cf079a3db0af0185897d6a700300588a555dead73580",
+    "primary": {
+     "all": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.629,
+         0.166
+        ],
+        "difference": -0.251
+       },
+       "corrected": {
+        "ci95": [
+         -1.024,
+         0.489
+        ],
+        "difference": -0.296
+       },
+       "edits": {
+        "ci95": [
+         0.033,
+         0.565
+        ],
+        "difference": 0.307
+       },
+       "kept": {
+        "ci95": [
+         -0.494,
+         0.089
+        ],
+        "difference": -0.206
+       }
+      },
+      "corrected": {
+       "blend": 3011,
+       "label": 1009,
+       "other": 368,
+       "places": 4388
+      },
+      "edits": {
+       "edits": 6722,
+       "words": 287042
+      },
+      "kept": {
+       "granite": 329,
+       "label": 10417,
+       "other": 432,
+       "places": 11178
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.148,
+         59.048
+        ],
+        "value": 58.093
+       },
+       "corrected": {
+        "ci95": [
+         21.493,
+         24.545
+        ],
+        "value": 22.995
+       },
+       "edits": {
+        "ci95": [
+         21.347,
+         25.847
+        ],
+        "value": 23.418
+       },
+       "kept": {
+        "ci95": [
+         92.442,
+         93.861
+        ],
+        "value": 93.192
+       }
+      }
+     },
+     "call": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.827,
+         0.627
+        ],
+        "difference": -0.088
+       },
+       "corrected": {
+        "ci95": [
+         -1.294,
+         1.266
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -0.441,
+         0.707
+        ],
+        "difference": 0.126
+       },
+       "kept": {
+        "ci95": [
+         -0.76,
+         0.376
+        ],
+        "difference": -0.177
+       }
+      },
+      "corrected": {
+       "blend": 864,
+       "label": 262,
+       "other": 104,
+       "places": 1230
+      },
+      "edits": {
+       "edits": 1954,
+       "words": 79353
+      },
+      "kept": {
+       "granite": 116,
+       "label": 2593,
+       "other": 120,
+       "places": 2829
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         55.151,
+         57.839
+        ],
+        "value": 56.479
+       },
+       "corrected": {
+        "ci95": [
+         18.838,
+         23.837
+        ],
+        "value": 21.301
+       },
+       "edits": {
+        "ci95": [
+         23.222,
+         26.049
+        ],
+        "value": 24.624
+       },
+       "kept": {
+        "ci95": [
+         90.66,
+         92.616
+        ],
+        "value": 91.658
+       }
+      }
+     },
+     "confirmed": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.806,
+         0.399
+        ],
+        "difference": -0.252
+       },
+       "corrected": {
+        "ci95": [
+         -1.433,
+         0.87
+        ],
+        "difference": -0.378
+       },
+       "kept": {
+        "ci95": [
+         -0.381,
+         0.126
+        ],
+        "difference": -0.127
+       }
+      },
+      "corrected": {
+       "blend": 1854,
+       "label": 678,
+       "other": 112,
+       "places": 2644
+      },
+      "kept": {
+       "granite": 299,
+       "label": 9773,
+       "other": 200,
+       "places": 10272
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.288,
+         61.465
+        ],
+        "value": 60.393
+       },
+       "corrected": {
+        "ci95": [
+         23.765,
+         27.499
+        ],
+        "value": 25.643
+       },
+       "kept": {
+        "ci95": [
+         94.511,
+         95.698
+        ],
+        "value": 95.142
+       }
+      }
+     },
+     "letters": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.558,
+         0.58
+        ],
+        "difference": -0.494
+       },
+       "corrected": {
+        "ci95": [
+         -2.622,
+         1.49
+        ],
+        "difference": -0.551
+       },
+       "edits": {
+        "ci95": [
+         -1.569,
+         2.618
+        ],
+        "difference": 0.472
+       },
+       "kept": {
+        "ci95": [
+         -1.204,
+         0.35
+        ],
+        "difference": -0.436
+       }
+      },
+      "corrected": {
+       "blend": 505,
+       "label": 153,
+       "other": 68,
+       "places": 726
+      },
+      "edits": {
+       "edits": 900,
+       "words": 19062
+      },
+      "kept": {
+       "granite": 30,
+       "label": 1726,
+       "other": 78,
+       "places": 1834
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         55.418,
+         59.832
+        ],
+        "value": 57.593
+       },
+       "corrected": {
+        "ci95": [
+         17.0,
+         25.244
+        ],
+        "value": 21.074
+       },
+       "edits": {
+        "ci95": [
+         42.033,
+         52.743
+        ],
+        "value": 47.214
+       },
+       "kept": {
+        "ci95": [
+         92.887,
+         95.284
+        ],
+        "value": 94.111
+       }
+      }
+     },
+     "plain": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.685,
+         0.186
+        ],
+        "difference": -0.279
+       },
+       "corrected": {
+        "ci95": [
+         -1.205,
+         0.456
+        ],
+        "difference": -0.402
+       },
+       "edits": {
+        "ci95": [
+         0.041,
+         0.543
+        ],
+        "difference": 0.3
+       },
+       "kept": {
+        "ci95": [
+         -0.471,
+         0.166
+        ],
+        "difference": -0.156
+       }
+      },
+      "corrected": {
+       "blend": 2254,
+       "label": 729,
+       "other": 247,
+       "places": 3230
+      },
+      "edits": {
+       "edits": 5226,
+       "words": 253394
+      },
+      "kept": {
+       "granite": 287,
+       "label": 7756,
+       "other": 284,
+       "places": 8327
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.91,
+         58.767
+        ],
+        "value": 57.856
+       },
+       "corrected": {
+        "ci95": [
+         21.048,
+         24.065
+        ],
+        "value": 22.57
+       },
+       "edits": {
+        "ci95": [
+         18.507,
+         23.007
+        ],
+        "value": 20.624
+       },
+       "kept": {
+        "ci95": [
+         92.237,
+         93.923
+        ],
+        "value": 93.143
+       }
+      }
+     },
+     "radio": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.99,
+         0.04
+        ],
+        "difference": -0.527
+       },
+       "corrected": {
+        "ci95": [
+         -1.916,
+         0.279
+        ],
+        "difference": -0.852
+       },
+       "edits": {
+        "ci95": [
+         0.016,
+         0.619
+        ],
+        "difference": 0.354
+       },
+       "kept": {
+        "ci95": [
+         -0.605,
+         0.264
+        ],
+        "difference": -0.203
+       }
+      },
+      "corrected": {
+       "blend": 1127,
+       "label": 396,
+       "other": 121,
+       "places": 1644
+      },
+      "edits": {
+       "edits": 2290,
+       "words": 121568
+      },
+      "kept": {
+       "granite": 130,
+       "label": 4661,
+       "other": 138,
+       "places": 4929
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.722,
+         61.461
+        ],
+        "value": 59.325
+       },
+       "corrected": {
+        "ci95": [
+         21.628,
+         27.518
+        ],
+        "value": 24.088
+       },
+       "edits": {
+        "ci95": [
+         14.968,
+         22.846
+        ],
+        "value": 18.837
+       },
+       "kept": {
+        "ci95": [
+         93.416,
+         95.72
+        ],
+        "value": 94.563
+       }
+      }
+     },
+     "street": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         0.0,
+         2.941
+        ],
+        "difference": 1.562
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -6.24,
+         4.115
+        ],
+        "difference": -1.546
+       },
+       "kept": {
+        "ci95": [
+         0.0,
+         5.882
+        ],
+        "difference": 3.125
+       }
+      },
+      "corrected": {
+       "blend": 9,
+       "label": 3,
+       "other": 0,
+       "places": 12
+      },
+      "edits": {
+       "edits": 23,
+       "words": 647
+      },
+      "kept": {
+       "granite": 0,
+       "label": 28,
+       "other": 4,
+       "places": 32
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         38.629,
+         68.797
+        ],
+        "value": 56.25
+       },
+       "corrected": {
+        "ci95": [
+         0.0,
+         46.154
+        ],
+        "value": 25.0
+       },
+       "edits": {
+        "ci95": [
+         15.852,
+         65.76
+        ],
+        "value": 35.549
+       },
+       "kept": {
+        "ci95": [
+         73.684,
+         96.552
+        ],
+        "value": 87.5
+       }
+      }
+     },
+     "structured": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.017,
+         0.672
+        ],
+        "difference": -0.175
+       },
+       "corrected": {
+        "ci95": [
+         -1.512,
+         1.547
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -1.104,
+         1.829
+        ],
+        "difference": 0.357
+       },
+       "kept": {
+        "ci95": [
+         -0.926,
+         0.231
+        ],
+        "difference": -0.351
+       }
+      },
+      "corrected": {
+       "blend": 757,
+       "label": 280,
+       "other": 121,
+       "places": 1158
+      },
+      "edits": {
+       "edits": 1496,
+       "words": 33648
+      },
+      "kept": {
+       "granite": 42,
+       "label": 2661,
+       "other": 148,
+       "places": 2851
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         57.07,
+         60.4
+        ],
+        "value": 58.758
+       },
+       "corrected": {
+        "ci95": [
+         21.066,
+         27.209
+        ],
+        "value": 24.18
+       },
+       "edits": {
+        "ci95": [
+         40.492,
+         48.935
+        ],
+        "value": 44.46
+       },
+       "kept": {
+        "ci95": [
+         92.167,
+         94.374
+        ],
+        "value": 93.336
+       }
+      }
+     },
+     "sure": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.841,
+         0.102
+        ],
+        "difference": -0.396
+       },
+       "corrected": {
+        "ci95": [
+         -1.396,
+         0.434
+        ],
+        "difference": -0.527
+       },
+       "kept": {
+        "ci95": [
+         -0.543,
+         0.01
+        ],
+        "difference": -0.264
+       }
+      },
+      "corrected": {
+       "blend": 2449,
+       "label": 913,
+       "other": 240,
+       "places": 3602
+      },
+      "kept": {
+       "granite": 281,
+       "label": 9990,
+       "other": 338,
+       "places": 10609
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         58.731,
+         60.794
+        ],
+        "value": 59.756
+       },
+       "corrected": {
+        "ci95": [
+         23.691,
+         27.042
+        ],
+        "value": 25.347
+       },
+       "kept": {
+        "ci95": [
+         93.435,
+         94.83
+        ],
+        "value": 94.165
+       }
+      }
+     },
+     "symbols": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -1.85,
+         1.802
+        ],
+        "difference": -0.077
+       },
+       "corrected": {
+        "ci95": [
+         -3.5,
+         3.792
+        ],
+        "difference": 0.0
+       },
+       "edits": {
+        "ci95": [
+         -1.051,
+         2.332
+        ],
+        "difference": 0.697
+       },
+       "kept": {
+        "ci95": [
+         -1.013,
+         0.623
+        ],
+        "difference": -0.154
+       }
+      },
+      "corrected": {
+       "blend": 152,
+       "label": 75,
+       "other": 21,
+       "places": 248
+      },
+      "edits": {
+       "edits": 291,
+       "words": 10044
+      },
+      "kept": {
+       "granite": 6,
+       "label": 615,
+       "other": 27,
+       "places": 648
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         59.19,
+         66.386
+        ],
+        "value": 62.575
+       },
+       "corrected": {
+        "ci95": [
+         23.555,
+         37.705
+        ],
+        "value": 30.242
+       },
+       "edits": {
+        "ci95": [
+         24.334,
+         34.486
+        ],
+        "value": 28.973
+       },
+       "kept": {
+        "ci95": [
+         93.238,
+         96.319
+        ],
+        "value": 94.907
+       }
+      }
+     },
+     "web": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.678,
+         2.478
+        ],
+        "difference": 0.866
+       },
+       "corrected": {
+        "ci95": [
+         0.541,
+         4.52
+        ],
+        "difference": 2.326
+       },
+       "edits": {
+        "ci95": [
+         -7.139,
+         5.765
+        ],
+        "difference": -0.77
+       },
+       "kept": {
+        "ci95": [
+         -2.616,
+         1.437
+        ],
+        "difference": -0.593
+       }
+      },
+      "corrected": {
+       "blend": 91,
+       "label": 49,
+       "other": 32,
+       "places": 172
+      },
+      "edits": {
+       "edits": 282,
+       "words": 3895
+      },
+      "kept": {
+       "granite": 6,
+       "label": 292,
+       "other": 39,
+       "places": 337
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         52.632,
+         62.648
+        ],
+        "value": 57.568
+       },
+       "corrected": {
+        "ci95": [
+         20.33,
+         37.013
+        ],
+        "value": 28.488
+       },
+       "edits": {
+        "ci95": [
+         60.301,
+         85.005
+        ],
+        "value": 72.401
+       },
+       "kept": {
+        "ci95": [
+         82.089,
+         90.794
+        ],
+        "value": 86.647
+       }
+      }
+     },
+     "yodas": {
+      "against_third-1": {
+       "balanced": {
+        "ci95": [
+         -0.887,
+         0.713
+        ],
+        "difference": -0.084
+       },
+       "corrected": {
+        "ci95": [
+         -1.46,
+         1.567
+        ],
+        "difference": 0.066
+       },
+       "edits": {
+        "ci95": [
+         -0.159,
+         0.974
+        ],
+        "difference": 0.406
+       },
+       "kept": {
+        "ci95": [
+         -0.785,
+         0.338
+        ],
+        "difference": -0.234
+       }
+      },
+      "corrected": {
+       "blend": 1020,
+       "label": 351,
+       "other": 143,
+       "places": 1514
+      },
+      "edits": {
+       "edits": 2478,
+       "words": 86121
+      },
+      "kept": {
+       "granite": 83,
+       "label": 3163,
+       "other": 174,
+       "places": 3420
+      },
+      "rates": {
+       "balanced": {
+        "ci95": [
+         56.49,
+         59.231
+        ],
+        "value": 57.834
+       },
+       "corrected": {
+        "ci95": [
+         20.703,
+         25.687
+        ],
+        "value": 23.184
+       },
+       "edits": {
+        "ci95": [
+         25.738,
+         32.194
+        ],
+        "value": 28.773
+       },
+       "kept": {
+        "ci95": [
+         91.418,
+         93.549
+        ],
+        "value": 92.485
+       }
+      }
+     }
+    }
+   }
+  },
+  "voice_groups": 1502,
+  "with_cohere": 8325
+ },
+ "beside_judges": {
+  "names": {
+   "third1": "upper half, third round, first run, 0.75",
+   "thirdm": "upper half, mean of two runs, 0.75",
+   "full1": "whole encoder, first run, 0.75",
+   "full1w": "whole encoder, first run, the whole way",
+   "none": "four-gram and SmolLM2-135M",
+   "gumean": "the same and the Granite specialist"
+  },
+  "table": {
+   "held out": [
+    {
+     "Pair": "full1/gumean",
+     "Edits": "262",
+     "Values": "406",
+     "Complete": "60",
+     "Cost": "364",
+     "Net by group": "8, 4, 1",
+     "December": "5.429",
+     "`strict`": "5.060",
+     "Score": "0.9911",
+     "Cost against the reference": "-9 (-31 to +13)",
+     "December against the reference pair": "-0.026 (-0.161 to +0.096)",
+     "`strict` against the reference pair": "-0.007 (-0.145 to +0.125)",
+     "Left out / added": "342 / 301"
+    },
+    {
+     "Pair": "full1/none",
+     "Edits": "292",
+     "Values": "400",
+     "Complete": "55",
+     "Cost": "412",
+     "Net by group": "6, 2, -1 (gate missed)",
+     "December": "5.890",
+     "`strict`": "5.351",
+     "Score": "1.0984",
+     "Cost against the reference": "+39 (-3 to +86)",
+     "December against the reference pair": "+0.435 (+0.269 to +0.607)",
+     "`strict` against the reference pair": "+0.283 (+0.106 to +0.464)",
+     "Left out / added": "316 / 344"
+    },
+    {
+     "Pair": "full1w/gumean",
+     "Edits": "254",
+     "Values": "404",
+     "Complete": "59",
+     "Cost": "362",
+     "Net by group": "8, 3, 0",
+     "December": "5.515",
+     "`strict`": "5.135",
+     "Score": "0.9963",
+     "Cost against the reference": "-11 (-34 to +13)",
+     "December against the reference pair": "+0.061 (-0.085 to +0.189)",
+     "`strict` against the reference pair": "+0.068 (-0.078 to +0.204)",
+     "Left out / added": "349 / 300"
+    },
+    {
+     "Pair": "full1w/none",
+     "Edits": "277",
+     "Values": "402",
+     "Complete": "58",
+     "Cost": "391",
+     "Net by group": "9, 2, -2 (gate missed)",
+     "December": "5.907",
+     "`strict`": "5.386",
+     "Score": "1.0715",
+     "Cost against the reference": "+18 (-20 to +57)",
+     "December against the reference pair": "+0.453 (+0.291 to +0.625)",
+     "`strict` against the reference pair": "+0.319 (+0.141 to +0.503)",
+     "Left out / added": "319 / 342"
+    },
+    {
+     "Pair": "third1/gumean",
+     "Edits": "256",
+     "Values": "407",
+     "Complete": "62",
+     "Cost": "355",
+     "Net by group": "8, 5, 1",
+     "December": "5.455",
+     "`strict`": "5.064",
+     "Score": "0.9812",
+     "Cost against the reference": "-18 (-43 to +8)",
+     "December against the reference pair": "+0.000 (-0.107 to +0.098)",
+     "`strict` against the reference pair": "-0.003 (-0.115 to +0.099)",
+     "Left out / added": "334 / 306"
+    },
+    {
+     "Pair": "third1/none",
+     "Edits": "291",
+     "Values": "400",
+     "Complete": "55",
+     "Cost": "411",
+     "Net by group": "7, 2, -2 (gate missed)",
+     "December": "5.957",
+     "`strict`": "5.389",
+     "Score": "1.1032",
+     "Cost against the reference": "+38 (+0 to +79)",
+     "December against the reference pair": "+0.503 (+0.340 to +0.674)",
+     "`strict` against the reference pair": "+0.322 (+0.149 to +0.496)",
+     "Left out / added": "308 / 347"
+    },
+    {
+     "Pair": "thirdm/gumean",
+     "Edits": "262",
+     "Values": "406",
+     "Complete": "62",
+     "Cost": "364",
+     "Net by group": "8, 5, 0",
+     "December": "5.445",
+     "`strict`": "5.055",
+     "Score": "0.9926",
+     "Cost against the reference": "-9 (-30 to +14)",
+     "December against the reference pair": "-0.009 (-0.102 to +0.078)",
+     "`strict` against the reference pair": "-0.013 (-0.105 to +0.076)",
+     "Left out / added": "331 / 304"
+    },
+    {
+     "Pair": "thirdm/none",
+     "Edits": "289",
+     "Values": "399",
+     "Complete": "55",
+     "Cost": "412",
+     "Net by group": "8, 1, -3 (gate missed)",
+     "December": "5.971",
+     "`strict`": "5.423",
+     "Score": "1.1059",
+     "Cost against the reference": "+39 (+4 to +77)",
+     "December against the reference pair": "+0.516 (+0.339 to +0.710)",
+     "`strict` against the reference pair": "+0.355 (+0.171 to +0.546)",
+     "Left out / added": "306 / 350"
+    }
+   ],
+   "present": [
+    {
+     "Pair": "full1/gumean",
+     "Edits": "268",
+     "Values": "404",
+     "Complete": "58",
+     "Cost": "376",
+     "Net by group": "8, 3, 0",
+     "December": "5.400",
+     "`strict`": "5.026",
+     "Score": "1.0048",
+     "Cost against the reference": "+13 (-4 to +31)",
+     "December against the reference pair": "-0.052 (-0.167 to +0.059)",
+     "`strict` against the reference pair": "-0.062 (-0.184 to +0.062)",
+     "Left out / added": "327 / 307"
+    },
+    {
+     "Pair": "full1/none",
+     "Edits": "290",
+     "Values": "401",
+     "Complete": "56",
+     "Cost": "407",
+     "Net by group": "6, 3, -1 (gate missed)",
+     "December": "5.904",
+     "`strict`": "5.317",
+     "Score": "1.0930",
+     "Cost against the reference": "+44 (+6 to +87)",
+     "December against the reference pair": "+0.452 (+0.292 to +0.629)",
+     "`strict` against the reference pair": "+0.229 (+0.057 to +0.411)",
+     "Left out / added": "312 / 347"
+    },
+    {
+     "Pair": "full1w/gumean",
+     "Edits": "254",
+     "Values": "403",
+     "Complete": "58",
+     "Cost": "365",
+     "Net by group": "8, 3, -1 (gate missed)",
+     "December": "5.529",
+     "`strict`": "5.115",
+     "Score": "1.0016",
+     "Cost against the reference": "+2 (-18 to +22)",
+     "December against the reference pair": "+0.077 (-0.045 to +0.194)",
+     "`strict` against the reference pair": "+0.027 (-0.100 to +0.156)",
+     "Left out / added": "332 / 306"
+    },
+    {
+     "Pair": "full1w/none",
+     "Edits": "277",
+     "Values": "403",
+     "Complete": "59",
+     "Cost": "388",
+     "Net by group": "9, 3, -2 (gate missed)",
+     "December": "5.952",
+     "`strict`": "5.322",
+     "Score": "1.0715",
+     "Cost against the reference": "+25 (-8 to +62)",
+     "December against the reference pair": "+0.500 (+0.335 to +0.675)",
+     "`strict` against the reference pair": "+0.234 (+0.053 to +0.422)",
+     "Left out / added": "304 / 351"
+    },
+    {
+     "Pair": "third1/gumean",
+     "Edits": "255",
+     "Values": "408",
+     "Complete": "62",
+     "Cost": "351",
+     "Net by group": "9, 5, 1",
+     "December": "5.458",
+     "`strict`": "5.075",
+     "Score": "0.9761",
+     "Cost against the reference": "-12 (-33 to +8)",
+     "December against the reference pair": "+0.006 (-0.093 to +0.098)",
+     "`strict` against the reference pair": "-0.013 (-0.118 to +0.086)",
+     "Left out / added": "328 / 311"
+    },
+    {
+     "Pair": "third1/none",
+     "Edits": "289",
+     "Values": "401",
+     "Complete": "56",
+     "Cost": "406",
+     "Net by group": "7, 3, -2 (gate missed)",
+     "December": "5.943",
+     "`strict`": "5.341",
+     "Score": "1.0952",
+     "Cost against the reference": "+43 (+12 to +77)",
+     "December against the reference pair": "+0.491 (+0.337 to +0.655)",
+     "`strict` against the reference pair": "+0.253 (+0.088 to +0.425)",
+     "Left out / added": "300 / 352"
+    },
+    {
+     "Pair": "thirdm/gumean",
+     "Edits": "260",
+     "Values": "408",
+     "Complete": "63",
+     "Cost": "356",
+     "Net by group": "9, 6, 0",
+     "December": "5.433",
+     "`strict`": "5.055",
+     "Score": "0.9806",
+     "Cost against the reference": "-7 (-27 to +13)",
+     "December against the reference pair": "-0.019 (-0.109 to +0.066)",
+     "`strict` against the reference pair": "-0.033 (-0.123 to +0.054)",
+     "Left out / added": "326 / 306"
+    },
+    {
+     "Pair": "thirdm/none",
+     "Edits": "285",
+     "Values": "401",
+     "Complete": "57",
+     "Cost": "402",
+     "Net by group": "8, 3, -3 (gate missed)",
+     "December": "5.970",
+     "`strict`": "5.378",
+     "Score": "1.0922",
+     "Cost against the reference": "+39 (+9 to +72)",
+     "December against the reference pair": "+0.518 (+0.341 to +0.708)",
+     "`strict` against the reference pair": "+0.290 (+0.101 to +0.480)",
+     "Left out / added": "301 / 351"
+    }
+   ]
+  }
+ },
+ "caption_test": {
+  "plan": "f858219e43c1ed10fdc28495729dc11aa7c3c527e2f9c8d8fa85aa5f29ccdb3c",
+  "against": {
+   "full-1 minus third-mean2": {
+    "acoustic": {
+     "ci95": [
+      -0.047,
+      0.012
+     ],
+     "clips better, worse": [
+      528,
+      482
+     ],
+     "points": -0.017
+    },
+    "primary": {
+     "ci95": [
+      -0.031,
+      0.032
+     ],
+     "clips better, worse": [
+      522,
+      510
+     ],
+     "points": 0.0
+    }
+   }
+  },
+  "clips": 9229,
+  "groups": 3502,
+  "list": "6686072f32f3360db24f6735d4ff27ef1549790296e0eb77a1c24ec7f7e7a5fe",
+  "method": "Word errors against the uploaded captions of the caption test (caption-test/plan.md). Usage: OUT CONTROL=FILE[#field,...] NAME=FILE[#field,...] ...\nA file has one record a clip with `id` and texts; the default fields are `acoustic,primary` (the clip search). Edits over all clips, paired 95%\nintervals over voice groups. Local scoring only: no text leaves this machine.",
+  "systems": {
+   "full-1": {
+    "acoustic": {
+     "ci95": [
+      12.306,
+      13.577
+     ],
+     "edits": 39508,
+     "file": "2e12b69176ebf4ea4b853a9865d09a58d49ecd47eabe96c024ecf3ebb3860ce7",
+     "replaced, left out, added": [
+      19349,
+      6785,
+      13374
+     ],
+     "uwer": 12.926
+    },
+    "primary": {
+     "ci95": [
+      12.502,
+      13.778
+     ],
+     "edits": 40109,
+     "file": "2e12b69176ebf4ea4b853a9865d09a58d49ecd47eabe96c024ecf3ebb3860ce7",
+     "replaced, left out, added": [
+      19497,
+      6382,
+      14230
+     ],
+     "uwer": 13.122
+    }
+   },
+   "third-mean2": {
+    "acoustic": {
+     "ci95": [
+      12.325,
+      13.595
+     ],
+     "edits": 39560,
+     "file": "d5154a3e9908cdd35ba56d1e7186f4ec4707cdd006c12fa90c580dcb11493c9b",
+     "replaced, left out, added": [
+      19409,
+      6792,
+      13359
+     ],
+     "uwer": 12.943
+    },
+    "primary": {
+     "ci95": [
+      12.505,
+      13.773
+     ],
+     "edits": 40108,
+     "file": "d5154a3e9908cdd35ba56d1e7186f4ec4707cdd006c12fa90c580dcb11493c9b",
+     "replaced, left out, added": [
+      19493,
+      6395,
+      14220
+     ],
+     "uwer": 13.122
+    }
+   }
+  },
+  "words": 305652
+ }
+}

@@ -9363,3 +9363,43 @@ The transducer alone already needs 1.04 times shipping Granite's, so only a very
 small language model would still fit under the gate of 1.1.
 
 No Mac before the M5 was measured.
+
+## AgentBench W11: training the whole encoder of the transducer — 2026-12-25
+
+**Training all 24 blocks of the encoder instead of the upper 12 lowered the
+training loss by 4% to 6%, but new voices are read no better.** The frozen
+[study](../benchmarks/results/20261225-agentbench-w11-full-depth.json) kept the
+data, the recipe and the seeds of the
+[third round](#agentbench-w11-two-more-rounds-of-real-speech-for-the-transducer--2026-12-24)
+and added 693 real technical sentences. One of two runs was trained to its end.
+
+| 0.75 of the way to | Developer cost | Values of 440, four-gram settings | Without language model | December general | Held voices, word edits per 1,000 |
+|---|---:|---:|---:|---:|---:|
+| Upper half, same seed | 451.8 | 399 to 400 | 387 | 6.06% to 6.23% | 22.35 |
+| Upper half, other seed | 447.4 | 400 to 401 | 388 | 6.08% to 6.29% | 22.41 |
+| Whole encoder | 437.2 | 401 to 403 | 393 | 6.03% to 6.16% | 22.70 |
+
+Alone it reads the developer requests at the lowest cost of any run. But the rule
+also asks for fewer edits on held voices than the same seed of the upper half,
+and it makes 0.35 more (95% interval −0.08 to 0.78). So the rule rejects it.
+
+Those labels start from the text of an earlier transducer, so they favor networks
+close to it. A second test used references that people wrote: 9,229 clips of 3,502
+voice groups, 31 hours, with uploaded captions that no network had learned from.
+Its rule was fixed after the rejection and before any of the clips was read for it.
+
+| Against captions, 305,652 words | Upper half, mean of two | Whole encoder | Difference |
+|---|---:|---:|---|
+| Without language model | 12.94% | 12.93% | −0.02 (−0.05 to 0.01) |
+| Four-gram setting | 13.12% | 13.12% | 0.00 (−0.03 to 0.03) |
+
+Captions are edited text, so most of these errors are differences of style. The
+two networks read 89% of the clips with the same number of errors. In the
+[native pair](#agentbench-w11-two-recognizers-in-one-native-program--2026-12-24)'s
+decision the gain on developer requests is gone too: a cost of 376 with the new
+Granite specialist, against 351 and 356 for the third round's first run and mean.
+
+The second run was stopped after a quarter of its steps, because nothing was left
+for it to decide. The transducer of the third round stays. Neither more speech of
+this kind nor more trained layers helps now. The next study uses real speech that
+was chosen for technical names.
