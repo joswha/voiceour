@@ -106,6 +106,36 @@ struct VoiceCoreTests {
         #expect(CleanupEngine.clean("please please run cube cuddle now", glossary: [plain]) == "please run kubectl now")
     }
 
+    @Test(arguments: [
+        "extension five five six",
+        "call one oh oh five",
+        "seven seven one zero seven seven one zero",
+        "double five double five",
+        "dial 5 5 0 0",
+        "gate B B two",
+        "A A R P sent it",
+        "H T T P S colon slash slash example.com",
+        "C plus plus",
+        "deploy double dash double dash target",
+    ])
+    func cleanupKeepsRepeatedCharactersOfACode(_ code: String) {
+        #expect(CleanupEngine.clean(code, glossary: []) == code)
+    }
+
+    @Test(arguments: [
+        ("I I think so", "I think so"),
+        ("a a red car", "a red car"),
+        ("oh oh I forgot", "oh I forgot"),
+        ("a dash dash of salt", "a dash of salt"),
+        ("a one a one percent cut", "a one percent cut"),
+        ("one of one of them", "one of them"),
+        ("we should we should go", "we should go"),
+        ("the the plan", "the plan"),
+    ])
+    func cleanupStillCollapsesStutters(spoken: String, cleaned: String) {
+        #expect(CleanupEngine.clean(spoken, glossary: []) == cleaned)
+    }
+
     @Test func glossaryCanonicalizationAndTermLock() throws {
         let terms = [ProtectedTerm(canonical: "NSPasteboard", spokenAliases: ["n s pasteboard", "ns paste board"])]
         #expect(Glossary.canonicalize("use n s pasteboard", terms: terms) == "use NSPasteboard")

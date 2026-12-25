@@ -55,6 +55,8 @@ Cutting a release moves the `Unreleased` bullets beneath a new version heading â
 
 ### Fixed
 
+- **Repeated digits and letters stay.** *Five five six* is no longer shortened to *five six*, and a repeated single letter or spoken symbol of a code stays too. Ordinary stutters such as *the the* are still removed.
+- **Dot, dash, underscore and capital are left alone in sentences.** *A dot next to it*, *a dash of salt* and *the capital of Norway* are written as you said them. The words still work as commands in names and codes, such as *example dot com*, *well dash known* or *capital B*. To put a whole word in capitals, say *uppercase* before it; *capital* now raises only a letter or a mix of letters and digits.
 - **Permissions after rebuilding.** `make run` checks the new app's signing identity before replacing the old app. It stops the update instead of silently switching signatures and losing Microphone or Accessibility grants.
 - **Hyper, Tabby, Rio and cmux are terminals.** Dictating into them copies the transcript without its trailing newline instead of pasting it, as in every other terminal.
 - **Short transcripts wrap at word boundaries.** A Timeline transcript is measured at the width it is drawn at, so a short one such as *Testing.* no longer breaks inside a word or spills out of its frame.

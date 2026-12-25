@@ -229,7 +229,7 @@ public enum CleanupEngine {
                     let second = pieces[index + length..<index + (2 * length)].map {
                         normalizedRepeatToken($0, phraseLength: length)
                     }
-                    if first == second {
+                    if first == second, !isCode(first, at: index, in: pieces) {
                         repeatedLength = length
                         break
                     }
@@ -246,6 +246,33 @@ public enum CleanupEngine {
         }
 
         return result.joined(separator: " ")
+    }
+
+    /// Whether the repeated `phrase` at `index` belongs to a code: `five five six`, `B two B two`.
+    ///
+    /// Digits, number words, single letters and symbols such as `slash` repeat because the speaker
+    /// reads them out. `a`, `I`, `oh`, `double` and `dash` alone are more often a stutter, so they
+    /// count only in the company of one: inside the phrase, or for a single word directly beside the
+    /// pair. `a` and `I` need a letter.
+    private static func isCode(_ phrase: [String], at index: Int, in pieces: [String]) -> Bool {
+        let kinds = phrase.map(SpokenCharacters.kind)
+        guard !kinds.contains(nil) else { return false }
+        if kinds.allSatisfy({ $0 == .character }) { return true }
+        let company =
+            phrase.count > 1
+            ? phrase
+            : [index - 1, index + 2].filter(pieces.indices.contains).map {
+                normalizedRepeatToken(pieces[$0], phraseLength: 1)
+            }
+        let needsLetter = phrase.contains("a") || phrase.contains("i")
+        return company.contains {
+            guard !needsLetter else {
+                return $0.count == 1 && SpokenCharacters.kind($0) == .character && Int($0) == nil
+            }
+            // `double dash double dash`: in a phrase the symbol itself is evidence.
+            return SpokenCharacters.kind($0) == .character
+                || (phrase.count > 1 && SpokenSymbols.symbolWords.contains($0))
+        }
     }
 
     private static func normalizedRepeatToken(_ token: String, phraseLength: Int) -> String {

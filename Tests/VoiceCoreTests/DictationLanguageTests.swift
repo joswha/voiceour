@@ -112,4 +112,12 @@ struct DictationTextStageTests {
         #expect(stage("capital n s pasteboard") == .init(text: "NSPasteboard", language: nil))
         #expect(stage("Um, run cube cuddle.").text == "Run kubectl.")
     }
+
+    /// A symbol left as a word must survive cleanup too: `dot one dot one` is no stutter.
+    @Test func codesReadOutPassEveryStageUnchanged() {
+        let address = "Ping one nine two dot one six eight dot one dot one now."
+        #expect(stage(address).text == address)
+        #expect(
+            stage("Draw a dot next to the five five six label.").text == "Draw a dot next to the five five six label.")
+    }
 }

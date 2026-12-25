@@ -1,6 +1,7 @@
 public enum LiteralComposition {
     public static func apply(_ transcript: String) -> String {
         let tokens = tokenize(transcript)
+        let symbols = SpokenSymbols(transcript)
         var output: [Token] = []
         var index = 0
         var changed = false
@@ -70,6 +71,7 @@ public enum LiteralComposition {
             }
 
             if spokenWord("capital", at: index, in: tokens) || spokenWord("uppercase", at: index, in: tokens),
+                symbols.raisesNextWord(at: tokens[index].word),
                 let operand = wordOperand(after: index + 1, in: tokens)
             {
                 output.append(Token(text: tokens[operand].text.uppercased(), kind: .word))
@@ -78,30 +80,18 @@ public enum LiteralComposition {
                 continue
             }
 
-            if let commandEnd = matchWords(["dash", "dash"], from: index, in: tokens) {
-                appendSymbol("--", to: &output)
-                index = skipWhitespace(after: commandEnd, in: tokens)
-                changed = true
-                continue
-            }
-
-            if spokenWord("dash", at: index, in: tokens) {
-                appendSymbol("-", to: &output)
-                index = skipWhitespace(after: index + 1, in: tokens)
-                changed = true
-                continue
-            }
-
-            if spokenWord("dot", at: index, in: tokens) {
-                appendSymbol(".", to: &output)
-                index = skipWhitespace(after: index + 1, in: tokens)
-                changed = true
-                continue
-            }
-
-            if spokenWord("underscore", at: index, in: tokens) {
-                appendSymbol("_", to: &output)
-                index = skipWhitespace(after: index + 1, in: tokens)
+            if let join = symbols.join(at: tokens[index].word), let symbol = symbol(tokens[index].text) {
+                var symbol = symbol
+                var end = index + 1
+                var closesRight = join.right
+                if symbol == "-", let pairEnd = matchWords(["dash", "dash"], from: index, in: tokens) {
+                    symbol = "--"
+                    end = pairEnd
+                    closesRight = symbols.join(at: tokens[pairEnd - 1].word)?.right == true
+                }
+                if join.left, output.last?.kind == .whitespace { output.removeLast() }
+                output.append(Token(text: symbol, kind: .punctuation))
+                index = closesRight ? skipWhitespace(after: end, in: tokens) : end
                 changed = true
                 continue
             }
@@ -123,10 +113,13 @@ public enum LiteralComposition {
     private struct Token {
         let text: String
         let kind: TokenKind
+        /// The token's place among the whitespace-separated words, as `SpokenSymbols` counts them.
+        var word = 0
     }
 
     private static func tokenize(_ text: String) -> [Token] {
         var tokens: [Token] = []
+        var words = 0
         for character in text {
             let kind: TokenKind
             if character.isLetter || character.isNumber {
@@ -138,9 +131,10 @@ public enum LiteralComposition {
             }
 
             if let last = tokens.last, last.kind == kind {
-                tokens[tokens.count - 1] = Token(text: last.text + String(character), kind: kind)
+                tokens[tokens.count - 1] = Token(text: last.text + String(character), kind: kind, word: last.word)
             } else {
-                tokens.append(Token(text: String(character), kind: kind))
+                if kind != .whitespace, tokens.last.map({ $0.kind == .whitespace }) != false { words += 1 }
+                tokens.append(Token(text: String(character), kind: kind, word: words - 1))
             }
         }
         return tokens
@@ -262,15 +256,15 @@ public enum LiteralComposition {
     }
 
     private static func literal(_ word: String) -> String {
+        symbol(word) ?? word
+    }
+
+    private static func symbol(_ word: String) -> String? {
         switch word.lowercased() {
-        case "dash":
-            return "-"
-        case "dot":
-            return "."
-        case "underscore":
-            return "_"
-        default:
-            return word
+        case "dash": "-"
+        case "dot": "."
+        case "underscore": "_"
+        default: nil
         }
     }
 
@@ -281,13 +275,6 @@ public enum LiteralComposition {
                 guard let initial = word.first else { return "" }
                 return String(initial).uppercased() + word.dropFirst().lowercased()
             }.joined()
-    }
-
-    private static func appendSymbol(_ symbol: String, to output: inout [Token]) {
-        if output.last?.kind == .whitespace {
-            output.removeLast()
-        }
-        output.append(Token(text: symbol, kind: .punctuation))
     }
 
     private static func skipWhitespace(after index: Int, in tokens: [Token]) -> Int {
