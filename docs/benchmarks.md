@@ -9431,6 +9431,51 @@ for it to decide. The transducer of the third round stays. Neither more speech o
 this kind nor more trained layers helps now. The next study uses real speech that
 was chosen for technical names.
 
+## AgentBench W11: training the whole encoder of the Granite specialist — 2026-12-25
+
+**Training all 16 blocks of Granite's encoder made it a worse judge and a worse
+recognizer of developer requests, even in the run with the lower training loss.**
+The frozen
+[study](../benchmarks/results/20261225-agentbench-w11-granite-depth.json) kept
+the data, the recipe and a seed of the
+[pass over real speech](#agentbench-w11-one-pass-over-real-speech-for-the-granite-specialist--2026-12-24),
+which trains blocks 8 to 15. It added 693 real technical sentences and 800 made
+clips without speech, 1.3% of the clips.
+
+The first run trained every block at the recipe's rate. Its loss led while the
+rate rose, fell behind at the peak and ended level with the control. A rule fixed
+before any reading then gave the second night to another run: blocks 0 to 7 at a
+third of the rate, the same seed. That cured the training. The reading did not
+follow.
+
+| Against the same seed | Loss, last 2,000 steps | As a judge: cost | Values of 440 | December general | Alone at 0.75: cost | Corrected (`full`) |
+|---|---:|---:|---:|---:|---:|---:|
+| Blocks 8 to 15 | 0.154 | 366 | 405.0 | 5.46% | 472 | 5.12% |
+| All blocks, one rate | 0.155 | 387.5 | 401.5 | 5.57% | 510 | 5.19% |
+| All blocks, lower half at a third | 0.147 | 389.5 | 400.5 | 5.51% | 503 | 4.95% |
+
+The judge columns are means beside two transducers of the third round, with
+weights chosen on other speakers. There the second run costs 23.5 more than the
+control (95% interval 3 to 47), the first 21.5 more (5 to 41). Alone the
+differences are +31 (−2 to +67) and +38 (−1 to +77). By the frozen rule full depth
+is closed for Granite in both uses.
+
+The second run does help general speech a little: on nine corrected corpora it is
+0.17 points better at 0.75, and on 8,325 clips of held voices 0.09 edits per 100
+words at the whole way (0.00 to 0.17), against labels of an earlier teacher. It
+writes words on 1 of 567 made sounds instead of 11, but it has also seen clips
+without speech, so that says nothing about depth.
+
+The [transducer](#agentbench-w11-training-the-whole-encoder-of-the-transducer--2026-12-25)
+gave the same picture. One reading fits both: the lower blocks learn the training
+voices and scripts, not the words of new requests. This is a guess; the study
+does not test it. Each arm has one run.
+
+To fit the 8 GB card, AdamW's averages lay in the computer's memory and visited
+the card while the next step's forward ran: 1.4 seconds a step instead of 1.9,
+with the same arithmetic. A fault in a script stopped the second night for an
+hour in a planned gap; the run went on from its saved state.
+
 ## AgentBench W11: real speech with initialisms and rare names — 2026-12-25
 
 **29,360 clips, 100 hours, of 5,536 voices say initialisms, names of public

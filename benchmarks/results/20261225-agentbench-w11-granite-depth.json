@@ -1,0 +1,2089 @@
+{
+ "plans": {
+  "first": {
+   "sha256": "52559644e3cb7307901d6aa12dcc55d30c7bb7f3c13b22ec59d10a8966fd52f5",
+   "method": "W11 full depth for the Granite specialist: the recipe of the union study with all 16 encoder blocks trained instead of the upper eight.\n\nWhat is known. Every specialist of ours trained blocks 8-15, because the devbox's card holds no more. The transducer's study of full depth\n(`full-depth/plan.json`) asks the same question on Metal; nothing of it is read here. The Granite specialist of the second round of data\n(`granite-union/plan.json`) is the current judge of the transducer's open wordings and the better recognizer of its own. Its runs, alone\nwith the fixed search and at the whole way: 343 and 341 word edits of 11,072, 391 and 396 of 440 values. Hypothesis: the frozen lower\nhalf limits what 440 hours of speech can teach.\n\nData, one pass, no clip twice: 29,590 YODAS clips (99.2 h), 19,809 People's Speech clips (79.3 h), 8,124 Hacker Public Radio clips (25.9 h), 3,967 telephone clips (7.8 h), 25,478 recipe's script clips (91.6 h), 12,000 public-source script clips (62.1 h), 9,528 focused clips (51.3 h), 2,539 letter-word clips (7.3 h), 5,992 general clips (16.5 h), 800 without speech clips (0.9 h), 693 technical-sentence clips (0.9 h). These are the rows of the union study, unchanged, with two additions that its runs did not have:\n800 made clips without speech with an empty target, and 693 technical sentences of real speakers. The new clips of the transducer's\nthird round (24,084 of YODAS) are left out: they would have cost the time that this comparison needs. Replay: the 6,000 general clips\nof the recipe.\nDepth and data are confounded by these 1,493 clips (1.3% of the clips, 0.4% of the hours). They are too few to explain a clear difference in\nword edits or values. But a change on made sounds alone, or on the 96 technical sentences alone, does not count for depth.\n\nTraining: the recipe, losses, batches, optimizer, schedule and limits of the union study, from the published weights: eight script or\nspeech clips and eight replay clips a step, at most 1,600 frames a batch, peak rate 3e-5 after a tenth of the steps, then linear to\nzero, KL weight 0.5. The one change of substance is the cut between the frozen and the trained part: block 0 instead of block 8. So\nthe input is features instead of cached states, and the self-conditioning in front of block 8 lies in the trained part. The input projection\nstays frozen. 16,285 steps against 16,099, at 1.41 seconds each. Single precision. To fit the card, AdamW's averages lie in the computer's memory and\nvisit the card block by block, a block is updated right before the next step's forward, and the lower blocks of large batches are computed again\non the way back; none of this changes the arithmetic (12 steps against `torch.optim.AdamW` on the card: no difference). On the CPU the trainer\ngives the weights of `full.fit` at block 0 (difference 7e-5 of the change after three steps), also after a stop. The first three gradients of\nevery run must agree with a CPU copy, a cosine of at least 0.9999 (before this plan, for both seeds: cosines of at least 0.99999997 whole and 0.9999999 in every block, for three batches each).\nRuns: seed 20261224 (pairs with `union-1`) and seed 20261225 (pairs with `union-2`). A run can stop for another user of the GPU and goes\non from its state.\n\nSystems: each run at 0.75 and at the whole way from the published weights, and the mean of both runs at both points. Controls: `union-1`,\n`union-2` and the mean of these two (`union-pair`) at the same points. Run is compared with run, mean with mean.\n\nReading, the same for all:\n  alone     greedy text and the 24 best tokens of every frame on CUDA, then the beam search with the routes four-gram and the spelling\n            cost at the fixed 0.3 / 1 / 1.5, width 16\n  as judge  the exact CTC sums of the wordings that a transducer leaves open, beside the four-gram and SmolLM2-135M, under the native\n            program's rules, with weights by the averaged grid on the speakers or clusters of the other groups (`pair_table.py`).\n            Transducers: `third-1-0.75` and `third-mean2-0.75`. Strings and commands: the same with the weights from everything\nCost: word edits and three per missing value on the 91 developer recordings. All these recordings were open before this plan.\n\nDecision, fixed before the first reading. The primary point is the one at which the union study's Granite serves today: the whole way as\na judge, 0.75 alone. The other point is reported. The measure is the mean over the two seeds of (depth - union run with the same seed); as a judge\nalso over the two transducers.\n  better      the 95% speaker interval of the cost lies below zero and the limits hold\n  preferred   the cost is lower and the limits hold\n  otherwise   upper-half training stays\nLimits, on the same mean: strings and commands at most 1% fewer; December and the corrected `strict` at most 0.1 points worse; as a judge,\nthe pair writes words on no more than 4 of the 567 made sounds (today's pair), with every run. If a use is preferred, its candidate is `depth-mean`\nat the primary point, if it meets the same limits against `union-mean`, the present system of three runs, and its cost is not higher there.\n\nFutility, the only use of a look after run 1: run 2 is not finished if all three are higher for run 1 than for `union-1`: the cost as a judge\n(whole way, mean over both transducers), the cost alone (0.75, with search), and the greedy word edits on the held voices (0.75). Run 2\nstarts at once behind run 1 and is stopped in that case. Otherwise it runs on, and nothing else changes.\n\nReported only: greedy readings, the corrected open half, values by type, the held voices (8,325 clips of voices that no training has,\nagainst the teacher's labels), the 96 technical sentences, made sounds of Granite alone. No sealed row, no technical cohort, no change to\nthe shipping model.\n\n  freeze | verify    write or check granite-depth/plan.json (Mac)\n"
+  },
+  "depth-b": {
+   "sha256": "95d523dff1fc5c81e08b7533fbd4114acba110eb9ac6f9d0e34e976082802754",
+   "method": "W11 `depth-b`: full depth for the Granite specialist with a lower learning rate for the lower half of the encoder.\n\nWhy. The first run of the full-depth study (`depth-1`, granite-depth/plan.json 52559644e3cb7307901d6aa12dcc55d30c7bb7f3c13b22ec59d10a8966fd52f5) trains all 16 blocks at the recipe's\npeak rate of 3e-5. Its training losses were compared with those of `union-1` (blocks 8-15, same seed) while it ran; nothing else of it was read.\nMean CTC loss per token, `depth-1` against `union-1`: steps 1-1,000: 0.433 and 0.459; 1,001-2,000: 0.304 and 0.293; 2,001-3,000:\n0.281 and 0.255; 3,001-4,000: 0.257 and 0.238. So it leads while the rate rises and falls behind at the peak rate. Its KL to the published model on the replay clips is\ntwice as large all the time (0.102 and 0.048 in the last of these), and the gradient norm is clipped in almost every step. Reading: AdamW moves every value by\nabout the rate, so twice as many trained blocks move the function further, and what the lower eight change passes through the upper eight as well.\n3e-5 is then too much for all 16 blocks together. The state of `depth-1` after step 4,000 fits this: every block has moved by 1.7 to 2.2% of its\nlength, the lower eight as far as the upper eight. This is a guess from training losses, not a result.\n\nThe one change against `depth-1`: blocks 0 to 7 have a third of the rate all the way (1e-05 at the peak); blocks 8 to 15 keep 3e-5. Seed 20261224,\nthe same rows, batches, order, 16,285 steps, losses, warm-up, limits and checks. If blocks move by the rate, the whole encoder then moves about 5%\nfurther than with the upper eight alone, instead of 41%. Rejected: half the rate for all blocks. The upper eight would then differ from\n`union-1` too, for which 3e-5 is the proven rate, and a worse result could come from either half.\n\nThe choice of the night run, by training losses alone, frozen before any system of `depth-1` is read or decoded: the mean of the last ten whole records of 200\nsteps in the training logs (CTC loss per token; `union-1`: steps 14,001 to 16,000, mean 0.15415; `depth-1`: steps 14,201 to 16,200).\n  at least 3% lower than `union-1`     run 2 of granite-depth/plan.json starts (seed 20261225)\n  otherwise                            `depth-b` starts in its place, and run 2 is not trained\nThe two logs do not hold the same clips in the same steps, and 1.3% of the clips of `depth-1` are new, so a small difference says nothing.\n\nSystems: `depth-b` at 0.75 and at the whole way (folders depth-3-0.75, depth-3-1.0; it is run 3 to the tools). Control: `union-1` at the same points, same seed.\nReported beside it: `depth-1` at both points.\nReading: that of granite-depth/plan.json, with its tools (`gd_measure.py`), alone and as a judge for `third-1-0.75` and `third-mean2-0.75`.\nDecision, the same rule for one run: as a judge at the whole way (mean over both transducers) and alone at 0.75, each against `union-1`:\n  better      the 95% speaker interval of the cost lies below zero and the limits hold\n  preferred   the cost is lower and the limits hold\n  otherwise   not shown\nLimits: strings and commands at most 1% fewer, December and the corrected `strict` at most 0.1 points worse, the pair writes words on no more than 4 of\nthe 567 made sounds. One run of one seed: `better` or `preferred` means that a second seed is worth its night, not that the present\nsystem `union-mean` is replaced. If neither `depth-1` nor `depth-b` is preferred in a use, full depth is closed for that use.\nThe remarks on data and depth of granite-depth/plan.json hold here too. The recordings are those of that plan and were open before.\nThe reading of `depth-1` may come before that of `depth-b`; it changes nothing here. No sealed row, no technical cohort, no change to the shipping model.\n\n"
+  }
+ },
+ "names": {
+  "depth-1": "all blocks at 3e-5",
+  "depth-3": "depth-b: blocks 0-7 at 1e-5, blocks 8-15 at 3e-5",
+  "union-1": "blocks 8-15 at 3e-5, the control"
+ },
+ "data": {
+  "clips": {
+   "script": 25478,
+   "yodas": 29590,
+   "real": 12000,
+   "radio": 8124,
+   "peoples": 19809,
+   "general": 5992,
+   "evi": 3967,
+   "focus": 9528,
+   "letters": 2539,
+   "quiet": 800,
+   "takes": 693
+  },
+  "hours": {
+   "script": 91.61,
+   "yodas": 99.16,
+   "real": 62.06,
+   "radio": 25.86,
+   "peoples": 79.28,
+   "general": 16.53,
+   "evi": 7.79,
+   "focus": 51.35,
+   "letters": 7.26,
+   "quiet": 0.88,
+   "takes": 0.94
+  },
+  "steps": 16285
+ },
+ "choice of the second run, by training loss": {
+  "plan": "95d523dff1fc5c81e08b7533fbd4114acba110eb9ac6f9d0e34e976082802754",
+  "depth-1": 0.15491391810894828,
+  "union-1": 0.15415466315992585,
+  "lower by": -0.004925280451845593,
+  "run": "depth-b"
+ },
+ "training": {
+  "depth-1": {
+   "by 2,000 steps": [
+    {
+     "steps": "1 to 2000",
+     "CTC nats a token": 0.36885,
+     "KL nats a frame": 0.13114
+    },
+    {
+     "steps": "2001 to 4000",
+     "CTC nats a token": 0.26906,
+     "KL nats a frame": 0.11984
+    },
+    {
+     "steps": "4001 to 6000",
+     "CTC nats a token": 0.23469,
+     "KL nats a frame": 0.07197
+    },
+    {
+     "steps": "6001 to 8000",
+     "CTC nats a token": 0.20969,
+     "KL nats a frame": 0.04564
+    },
+    {
+     "steps": "8001 to 10000",
+     "CTC nats a token": 0.19292,
+     "KL nats a frame": 0.03008
+    },
+    {
+     "steps": "10001 to 12000",
+     "CTC nats a token": 0.17644,
+     "KL nats a frame": 0.0198
+    },
+    {
+     "steps": "12001 to 14000",
+     "CTC nats a token": 0.16755,
+     "KL nats a frame": 0.01268
+    },
+    {
+     "steps": "14001 to 16000",
+     "CTC nats a token": 0.15591,
+     "KL nats a frame": 0.00849
+    }
+   ],
+   "last ten records of 200 steps": 0.15491,
+   "weights": "1f48c4eac7dd59754456945ff9d5a3c2088874a8fbd94257c5f7df3c169bd657",
+   "seconds": 22834,
+   "relative drift": 0.02776,
+   "loss on fixed samples of its own training clips": {
+    "ctc_per_token": {
+     "all": 0.10062065962138364,
+     "evi": 0.10202349490609887,
+     "focus": 0.05943362780536308,
+     "general": 0.08227737686161804,
+     "letters": 0.12038844339981555,
+     "peoples": 0.12262660283110381,
+     "quiet": 0.0034941314428579063,
+     "radio": 0.11141391776172564,
+     "real": 0.07654708078382728,
+     "script": 0.05571062043573727,
+     "takes": 0.3627330889013522,
+     "yodas": 0.15014068538639394
+    },
+    "kl_per_frame": 0.0069820294448070105
+   }
+  },
+  "depth-3": {
+   "by 2,000 steps": [
+    {
+     "steps": "1 to 2000",
+     "CTC nats a token": 0.36214,
+     "KL nats a frame": 0.09265
+    },
+    {
+     "steps": "2001 to 4000",
+     "CTC nats a token": 0.24428,
+     "KL nats a frame": 0.08343
+    },
+    {
+     "steps": "4001 to 6000",
+     "CTC nats a token": 0.21295,
+     "KL nats a frame": 0.0508
+    },
+    {
+     "steps": "6001 to 8000",
+     "CTC nats a token": 0.19083,
+     "KL nats a frame": 0.03239
+    },
+    {
+     "steps": "8001 to 10000",
+     "CTC nats a token": 0.17726,
+     "KL nats a frame": 0.02204
+    },
+    {
+     "steps": "10001 to 12000",
+     "CTC nats a token": 0.16343,
+     "KL nats a frame": 0.01491
+    },
+    {
+     "steps": "12001 to 14000",
+     "CTC nats a token": 0.15571,
+     "KL nats a frame": 0.00992
+    },
+    {
+     "steps": "14001 to 16000",
+     "CTC nats a token": 0.14808,
+     "KL nats a frame": 0.0071
+    }
+   ],
+   "last ten records of 200 steps": 0.14724,
+   "weights": "1c13314d5013bc3dd54d47dee68942191af471e3653a78e6c030707b865e6e36",
+   "seconds": 22694,
+   "relative drift": 0.02134,
+   "loss on fixed samples of its own training clips": {
+    "ctc_per_token": {
+     "all": 0.09815116468150108,
+     "evi": 0.10584854212233634,
+     "focus": 0.06296531177334685,
+     "general": 0.06107636369461176,
+     "letters": 0.12645019382158632,
+     "peoples": 0.11503567541026308,
+     "quiet": 0.0029070506570860744,
+     "radio": 0.09748041078732464,
+     "real": 0.08155982805178677,
+     "script": 0.05472415821583771,
+     "takes": 0.3507999032112345,
+     "yodas": 0.1485987414039665
+    },
+    "kl_per_frame": 0.005940056838638062
+   }
+  },
+  "union-1": {
+   "by 2,000 steps": [
+    {
+     "steps": "1 to 2000",
+     "CTC nats a token": 0.37573,
+     "KL nats a frame": 0.0699
+    },
+    {
+     "steps": "2001 to 4000",
+     "CTC nats a token": 0.24635,
+     "KL nats a frame": 0.05723
+    },
+    {
+     "steps": "4001 to 6000",
+     "CTC nats a token": 0.22153,
+     "KL nats a frame": 0.03434
+    },
+    {
+     "steps": "6001 to 8000",
+     "CTC nats a token": 0.19953,
+     "KL nats a frame": 0.02251
+    },
+    {
+     "steps": "8001 to 10000",
+     "CTC nats a token": 0.18334,
+     "KL nats a frame": 0.01617
+    },
+    {
+     "steps": "10001 to 12000",
+     "CTC nats a token": 0.17176,
+     "KL nats a frame": 0.01145
+    },
+    {
+     "steps": "12001 to 14000",
+     "CTC nats a token": 0.16005,
+     "KL nats a frame": 0.00826
+    },
+    {
+     "steps": "14001 to 16000",
+     "CTC nats a token": 0.15415,
+     "KL nats a frame": 0.00615
+    }
+   ],
+   "last ten records of 200 steps": 0.15415,
+   "weights": "92ce186454bd69196a9f94ed9d45fa8489bb601ea297f2b29ebe94cbf82387f0",
+   "seconds": 9200,
+   "relative drift": 0.02688,
+   "loss on fixed samples of its own training clips": {
+    "ctc_per_token": {
+     "all": 0.10599331491877484,
+     "evi": 0.07280511054535212,
+     "focus": 0.07991212225614595,
+     "general": 0.06299029577236909,
+     "letters": 0.15700499972629292,
+     "peoples": 0.11625944809001494,
+     "radio": 0.09744530316482272,
+     "real": 0.1087921779774123,
+     "script": 0.0692743842210747,
+     "yodas": 0.14654217326098362
+    },
+    "kl_per_frame": 0.005532817850250857
+   }
+  }
+ },
+ "gradient checks against the CPU": {
+  "depth-1": [
+   {
+    "cosine": 0.9999999995986587,
+    "least block": [
+     0.9999999990812347,
+     "block 6"
+    ]
+   },
+   {
+    "cosine": 0.9999999997008615,
+    "least block": [
+     0.9999999987137606,
+     "block 7"
+    ]
+   },
+   {
+    "cosine": 0.9999999984309387,
+    "least block": [
+     0.9999999936355068,
+     "block 8"
+    ]
+   }
+  ],
+  "depth-3": [
+   {
+    "cosine": 0.9999999995986587,
+    "least block": [
+     0.9999999990812347,
+     "block 6"
+    ]
+   },
+   {
+    "cosine": 0.9999999997008615,
+    "least block": [
+     0.9999999987137606,
+     "block 7"
+    ]
+   },
+   {
+    "cosine": 0.9999999984309387,
+    "least block": [
+     0.9999999936355068,
+     "block 8"
+    ]
+   }
+  ]
+ },
+ "decision": {
+  "depth-1": {
+   "judge, whole way": "not lower or a limit missed",
+   "alone, 0.75": "not lower or a limit missed"
+  },
+  "depth-b": {
+   "judge, whole way": "not lower or a limit missed",
+   "alone, 0.75": "not lower or a limit missed"
+  },
+  "rule": "full depth is closed for a use if neither run is preferred there"
+ },
+ "systems": {
+  "union-1-1.0": {
+   "alone fused": {
+    "edits": 343,
+    "values": 391,
+    "complete": 53,
+    "cost": 490,
+    "december": 5.801975975857284,
+    "strict": 5.620067563845873,
+    "full": 5.2268838770904615,
+    "strings": 112,
+    "commands": 1758,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 10,
+     "person_or_team_name": 5,
+     "phone_extension": 9,
+     "postal_address": 7,
+     "time": 15,
+     "acronym_or_initialism": 21,
+     "command": 9,
+     "cli_flag": 10,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 13,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 12,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 25,
+     "currency_amount": 28,
+     "date": 23,
+     "percentage": 20,
+     "reference_id": 39,
+     "account_or_record_number": 11
+    }
+   },
+   "alone greedy": {
+    "edits": 367,
+    "values": 389,
+    "complete": 53,
+    "cost": 520,
+    "december": 6.052007809086512,
+    "strict": 5.823960294810366,
+    "full": 5.483835307099476,
+    "strings": 112,
+    "commands": 1605,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 11,
+     "person_or_team_name": 5,
+     "phone_extension": 9,
+     "postal_address": 8,
+     "time": 15,
+     "acronym_or_initialism": 24,
+     "command": 8,
+     "cli_flag": 9,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 9,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 10,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 25,
+     "currency_amount": 28,
+     "date": 23,
+     "percentage": 20,
+     "reference_id": 40,
+     "account_or_record_number": 11
+    }
+   },
+   "judge third1": {
+    "edits": 258,
+    "values": 406,
+    "complete": 61,
+    "cost": 360,
+    "december": 5.467586713743899,
+    "strict": 5.0474137683487985,
+    "strings": 114,
+    "commands": 1855
+   },
+   "judge thirdm": {
+    "edits": 264,
+    "values": 404,
+    "complete": 60,
+    "cost": 372,
+    "december": 5.460066993091201,
+    "strict": 5.048917511840195,
+    "strings": 113,
+    "commands": 1844
+   },
+   "judge mean": {
+    "edits": 261.0,
+    "values": 405.0,
+    "complete": 60.5,
+    "cost": 366.0,
+    "december": 5.46382685341755,
+    "strict": 5.048165640094497,
+    "strings": 113.5,
+    "commands": 1849.5
+   },
+   "made sounds, alone": 11,
+   "made sounds, pair": 3,
+   "held voices, greedy": 5.013
+  },
+  "depth-3-1.0": {
+   "alone fused": {
+    "edits": 351,
+    "values": 390,
+    "complete": 52,
+    "cost": 501,
+    "december": 5.757998667466607,
+    "strict": 5.5588397266175225,
+    "full": 5.125523978084361,
+    "strings": 114,
+    "commands": 1732,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 11,
+     "person_or_team_name": 5,
+     "phone_extension": 9,
+     "postal_address": 8,
+     "time": 15,
+     "acronym_or_initialism": 23,
+     "command": 8,
+     "cli_flag": 10,
+     "version": 7,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 11,
+     "domain_term": 6,
+     "url": 14,
+     "code_symbol": 8,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 23,
+     "currency_amount": 28,
+     "date": 22,
+     "percentage": 20,
+     "reference_id": 39,
+     "account_or_record_number": 11
+    }
+   },
+   "alone greedy": {
+    "edits": 389,
+    "values": 382,
+    "complete": 49,
+    "cost": 563,
+    "december": 6.0349541988199045,
+    "strict": 5.8315549742767585,
+    "full": 5.429361097824222,
+    "strings": 112,
+    "commands": 1520,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 10,
+     "person_or_team_name": 5,
+     "phone_extension": 9,
+     "postal_address": 7,
+     "time": 15,
+     "acronym_or_initialism": 22,
+     "command": 7,
+     "cli_flag": 9,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 11,
+     "environment_variable": 9,
+     "file_path": 8,
+     "domain_term": 6,
+     "url": 14,
+     "code_symbol": 8,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 24,
+     "currency_amount": 28,
+     "date": 22,
+     "percentage": 20,
+     "reference_id": 38,
+     "account_or_record_number": 11
+    }
+   },
+   "judge third1": {
+    "edits": 269,
+    "values": 400,
+    "complete": 58,
+    "cost": 389,
+    "december": 5.524203854563452,
+    "strict": 5.148211611489984,
+    "strings": 114,
+    "commands": 1841
+   },
+   "judge thirdm": {
+    "edits": 273,
+    "values": 401,
+    "complete": 59,
+    "cost": 390,
+    "december": 5.494180121517979,
+    "strict": 5.1019958132185055,
+    "strings": 113,
+    "commands": 1835
+   },
+   "judge mean": {
+    "edits": 271.0,
+    "values": 400.5,
+    "complete": 58.5,
+    "cost": 389.5,
+    "december": 5.509191988040715,
+    "strict": 5.125103712354244,
+    "strings": 113.5,
+    "commands": 1838.0
+   },
+   "made sounds, alone": 1,
+   "made sounds, pair": 0,
+   "held voices, greedy": 4.921
+  },
+  "union-1-0.75": {
+   "alone fused": {
+    "edits": 337,
+    "values": 395,
+    "complete": 55,
+    "cost": 472,
+    "december": 5.602505497618338,
+    "strict": 5.433636349715235,
+    "full": 5.12196011489651,
+    "strings": 112,
+    "commands": 1764,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 11,
+     "person_or_team_name": 5,
+     "phone_extension": 10,
+     "postal_address": 8,
+     "time": 15,
+     "acronym_or_initialism": 23,
+     "command": 9,
+     "cli_flag": 10,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 12,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 12,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 24,
+     "currency_amount": 28,
+     "date": 23,
+     "percentage": 20,
+     "reference_id": 40,
+     "account_or_record_number": 11
+    }
+   },
+   "alone greedy": {
+    "edits": 375,
+    "values": 377,
+    "complete": 46,
+    "cost": 564,
+    "december": 5.770342432062877,
+    "strict": 5.537344640116373,
+    "full": 5.264506236376211,
+    "strings": 112,
+    "commands": 1576,
+    "by type": {
+     "spelled_sequence": 27,
+     "email_address": 12,
+     "person_or_team_name": 5,
+     "phone_number": 16,
+     "phone_extension": 10,
+     "postal_address": 8,
+     "time": 13,
+     "acronym_or_initialism": 23,
+     "command": 6,
+     "cli_flag": 9,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 9,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 10,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 24,
+     "currency_amount": 28,
+     "date": 21,
+     "percentage": 18,
+     "reference_id": 38,
+     "account_or_record_number": 11
+    }
+   },
+   "judge third1": {
+    "edits": 261,
+    "values": 404,
+    "complete": 60,
+    "cost": 369,
+    "december": 5.420762188712857,
+    "strict": 5.0146701604521375,
+    "strings": 114,
+    "commands": 1850
+   },
+   "judge thirdm": {
+    "edits": 272,
+    "values": 401,
+    "complete": 59,
+    "cost": 389,
+    "december": 5.410608965557562,
+    "strict": 5.012069587033392,
+    "strings": 113,
+    "commands": 1838
+   },
+   "judge mean": {
+    "edits": 266.5,
+    "values": 402.5,
+    "complete": 59.5,
+    "cost": 379.0,
+    "december": 5.415685577135209,
+    "strict": 5.013369873742764,
+    "strings": 113.5,
+    "commands": 1844.0
+   },
+   "made sounds, alone": 12,
+   "made sounds, pair": 3,
+   "held voices, greedy": 5.039
+  },
+  "depth-3-0.75": {
+   "alone fused": {
+    "edits": 359,
+    "values": 392,
+    "complete": 56,
+    "cost": 503,
+    "december": 5.541724987780341,
+    "strict": 5.317117398487629,
+    "full": 4.947852738935741,
+    "strings": 112,
+    "commands": 1772,
+    "by type": {
+     "spelled_sequence": 27,
+     "phone_number": 17,
+     "email_address": 12,
+     "person_or_team_name": 5,
+     "phone_extension": 10,
+     "postal_address": 8,
+     "time": 15,
+     "acronym_or_initialism": 23,
+     "command": 9,
+     "cli_flag": 10,
+     "version": 7,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 11,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 14,
+     "plain_number": 21,
+     "measurement": 14,
+     "product_code": 24,
+     "currency_amount": 28,
+     "date": 21,
+     "percentage": 20,
+     "reference_id": 40,
+     "account_or_record_number": 11
+    }
+   },
+   "alone greedy": {
+    "edits": 404,
+    "values": 367,
+    "complete": 44,
+    "cost": 623,
+    "december": 5.719212942132332,
+    "strict": 5.531402964158821,
+    "full": 5.18690249310605,
+    "strings": 112,
+    "commands": 1563,
+    "by type": {
+     "spelled_sequence": 26,
+     "email_address": 10,
+     "person_or_team_name": 5,
+     "phone_number": 16,
+     "phone_extension": 10,
+     "postal_address": 7,
+     "time": 13,
+     "acronym_or_initialism": 21,
+     "command": 6,
+     "cli_flag": 9,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 11,
+     "environment_variable": 9,
+     "file_path": 8,
+     "domain_term": 6,
+     "url": 13,
+     "code_symbol": 8,
+     "plain_number": 20,
+     "product_code": 24,
+     "currency_amount": 28,
+     "measurement": 13,
+     "date": 21,
+     "percentage": 17,
+     "reference_id": 37,
+     "account_or_record_number": 11
+    }
+   },
+   "judge third1": {
+    "edits": 278,
+    "values": 400,
+    "complete": 58,
+    "cost": 398,
+    "december": 5.471235979117636,
+    "strict": 5.073216126709271,
+    "strings": 114,
+    "commands": 1840
+   },
+   "judge thirdm": {
+    "edits": 280,
+    "values": 400,
+    "complete": 58,
+    "cost": 400,
+    "december": 5.433600386846009,
+    "strict": 5.040061074802597,
+    "strings": 114,
+    "commands": 1837
+   },
+   "judge mean": {
+    "edits": 279.0,
+    "values": 400.0,
+    "complete": 58.0,
+    "cost": 399.0,
+    "december": 5.452418182981822,
+    "strict": 5.056638600755933,
+    "strings": 114.0,
+    "commands": 1838.5
+   },
+   "made sounds, alone": 5,
+   "made sounds, pair": 1,
+   "held voices, greedy": 5.025
+  },
+  "depth-1-1.0": {
+   "alone fused": {
+    "edits": 384,
+    "values": 390,
+    "complete": 53,
+    "cost": 534,
+    "december": 6.109320269598031,
+    "strict": 5.891344944685824,
+    "full": 5.5103809612406645,
+    "strings": 109,
+    "commands": 1721,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 12,
+     "person_or_team_name": 4,
+     "phone_extension": 9,
+     "postal_address": 8,
+     "time": 15,
+     "acronym_or_initialism": 22,
+     "command": 10,
+     "cli_flag": 10,
+     "version": 7,
+     "ip_address": 10,
+     "port_number": 12,
+     "environment_variable": 9,
+     "file_path": 12,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 11,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 24,
+     "currency_amount": 28,
+     "date": 22,
+     "percentage": 20,
+     "reference_id": 39,
+     "account_or_record_number": 11
+    }
+   },
+   "alone greedy": {
+    "edits": 430,
+    "values": 379,
+    "complete": 48,
+    "cost": 613,
+    "december": 6.330961143848382,
+    "strict": 6.113106626504445,
+    "full": 5.768452025672843,
+    "strings": 107,
+    "commands": 1498,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 10,
+     "person_or_team_name": 4,
+     "phone_extension": 9,
+     "postal_address": 6,
+     "time": 15,
+     "acronym_or_initialism": 21,
+     "command": 7,
+     "cli_flag": 9,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 11,
+     "environment_variable": 9,
+     "file_path": 9,
+     "domain_term": 6,
+     "url": 11,
+     "code_symbol": 8,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 25,
+     "currency_amount": 28,
+     "date": 22,
+     "percentage": 20,
+     "reference_id": 39,
+     "account_or_record_number": 11
+    }
+   },
+   "judge third1": {
+    "edits": 273,
+    "values": 400,
+    "complete": 57,
+    "cost": 393,
+    "december": 5.582002947136117,
+    "strict": 5.167554732090966,
+    "strings": 113,
+    "commands": 1829
+   },
+   "judge thirdm": {
+    "edits": 271,
+    "values": 403,
+    "complete": 60,
+    "cost": 382,
+    "december": 5.566695087297988,
+    "strict": 5.1631215610201044,
+    "strings": 113,
+    "commands": 1833
+   },
+   "judge mean": {
+    "edits": 272.0,
+    "values": 401.5,
+    "complete": 58.5,
+    "cost": 387.5,
+    "december": 5.5743490172170524,
+    "strict": 5.165338146555535,
+    "strings": 113.0,
+    "commands": 1831.0
+   },
+   "made sounds, alone": 3,
+   "made sounds, pair": 1,
+   "held voices, greedy": 5.194
+  },
+  "depth-1-0.75": {
+   "alone fused": {
+    "edits": 360,
+    "values": 390,
+    "complete": 54,
+    "cost": 510,
+    "december": 5.754984969532886,
+    "strict": 5.525968896277642,
+    "full": 5.188141446199957,
+    "strings": 111,
+    "commands": 1755,
+    "by type": {
+     "spelled_sequence": 28,
+     "phone_number": 17,
+     "email_address": 11,
+     "person_or_team_name": 5,
+     "phone_extension": 10,
+     "postal_address": 8,
+     "time": 15,
+     "acronym_or_initialism": 21,
+     "command": 10,
+     "cli_flag": 10,
+     "version": 8,
+     "ip_address": 10,
+     "port_number": 11,
+     "environment_variable": 9,
+     "file_path": 13,
+     "domain_term": 6,
+     "code_symbol": 8,
+     "url": 12,
+     "plain_number": 21,
+     "measurement": 14,
+     "product_code": 24,
+     "currency_amount": 28,
+     "date": 22,
+     "percentage": 20,
+     "reference_id": 38,
+     "account_or_record_number": 11
+    }
+   },
+   "alone greedy": {
+    "edits": 422,
+    "values": 370,
+    "complete": 44,
+    "cost": 632,
+    "december": 5.917006922719853,
+    "strict": 5.733360495954414,
+    "full": 5.426718858660458,
+    "strings": 111,
+    "commands": 1511,
+    "by type": {
+     "spelled_sequence": 27,
+     "email_address": 11,
+     "person_or_team_name": 4,
+     "phone_number": 16,
+     "phone_extension": 10,
+     "postal_address": 8,
+     "time": 13,
+     "acronym_or_initialism": 20,
+     "command": 5,
+     "cli_flag": 9,
+     "version": 7,
+     "ip_address": 10,
+     "port_number": 10,
+     "environment_variable": 9,
+     "file_path": 10,
+     "domain_term": 6,
+     "url": 11,
+     "code_symbol": 8,
+     "plain_number": 21,
+     "measurement": 15,
+     "product_code": 25,
+     "currency_amount": 28,
+     "date": 21,
+     "percentage": 17,
+     "reference_id": 38,
+     "account_or_record_number": 11
+    }
+   },
+   "judge third1": {
+    "edits": 275,
+    "values": 400,
+    "complete": 59,
+    "cost": 395,
+    "december": 5.52242333470478,
+    "strict": 5.130551339478622,
+    "strings": 113,
+    "commands": 1847
+   },
+   "judge thirdm": {
+    "edits": 273,
+    "values": 401,
+    "complete": 60,
+    "cost": 390,
+    "december": 5.449754180314937,
+    "strict": 5.064401817142932,
+    "strings": 113,
+    "commands": 1861
+   },
+   "judge mean": {
+    "edits": 274.0,
+    "values": 400.5,
+    "complete": 59.5,
+    "cost": 392.5,
+    "december": 5.486088757509858,
+    "strict": 5.097476578310777,
+    "strings": 113.0,
+    "commands": 1854.0
+   },
+   "made sounds, alone": 5,
+   "made sounds, pair": 1,
+   "held voices, greedy": 5.08
+  }
+ },
+ "differences": {
+  "depth-3-1.0 against union-1-1.0": {
+   "alone fused": {
+    "cost": [
+     11.0,
+     -18.0,
+     40.0
+    ],
+    "edits": [
+     8.0,
+     -12.0,
+     28.0
+    ],
+    "values": [
+     -1.0,
+     -7.0,
+     6.0
+    ],
+    "december": [
+     -0.044,
+     -0.176,
+     0.079
+    ],
+    "strict": [
+     -0.061,
+     -0.222,
+     0.089
+    ],
+    "full": [
+     -0.101,
+     -0.238,
+     0.029
+    ],
+    "strings": [
+     2.0
+    ],
+    "commands": [
+     -26.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": false,
+     "december": true,
+     "strict": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "alone greedy": {
+    "cost": [
+     43.0,
+     -8.0,
+     95.0
+    ],
+    "edits": [
+     22.0,
+     -9.0,
+     53.0
+    ],
+    "values": [
+     -7.0,
+     -17.0,
+     2.0
+    ],
+    "december": [
+     -0.017,
+     -0.165,
+     0.135
+    ],
+    "strict": [
+     0.008,
+     -0.164,
+     0.177
+    ],
+    "full": [
+     -0.054,
+     -0.211,
+     0.097
+    ]
+   },
+   "judge": {
+    "cost": [
+     23.5,
+     3.0,
+     47.0
+    ],
+    "edits": [
+     10.0,
+     -1.5,
+     24.0
+    ],
+    "values": [
+     -4.5,
+     -9.0,
+     -0.5
+    ],
+    "december": [
+     0.045
+    ],
+    "strict": [
+     0.077
+    ],
+    "strings": [
+     0.0
+    ],
+    "commands": [
+     -11.5
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true,
+     "made sounds": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "judge third1": {
+    "cost": [
+     29.0,
+     8.0,
+     55.0
+    ],
+    "edits": [
+     11.0,
+     -1.0,
+     27.0
+    ],
+    "values": [
+     -6.0,
+     -12.0,
+     -2.0
+    ],
+    "december": [
+     0.057,
+     -0.023,
+     0.145
+    ],
+    "strict": [
+     0.101,
+     0.016,
+     0.197
+    ]
+   },
+   "judge thirdm": {
+    "cost": [
+     18.0,
+     -3.0,
+     40.0
+    ],
+    "edits": [
+     9.0,
+     -3.0,
+     22.0
+    ],
+    "values": [
+     -3.0,
+     -7.0,
+     1.0
+    ],
+    "december": [
+     0.034,
+     -0.048,
+     0.121
+    ],
+    "strict": [
+     0.053,
+     -0.036,
+     0.143
+    ]
+   },
+   "held voices, greedy": [
+    -0.092,
+    -0.168,
+    -0.003
+   ]
+  },
+  "depth-3-0.75 against union-1-0.75": {
+   "alone fused": {
+    "cost": [
+     31.0,
+     -2.0,
+     67.0
+    ],
+    "edits": [
+     22.0,
+     3.0,
+     43.0
+    ],
+    "values": [
+     -3.0,
+     -10.0,
+     4.0
+    ],
+    "december": [
+     -0.061,
+     -0.195,
+     0.068
+    ],
+    "strict": [
+     -0.117,
+     -0.266,
+     0.025
+    ],
+    "full": [
+     -0.174,
+     -0.309,
+     -0.044
+    ],
+    "strings": [
+     0.0
+    ],
+    "commands": [
+     8.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "alone greedy": {
+    "cost": [
+     59.0,
+     8.0,
+     114.0
+    ],
+    "edits": [
+     29.0,
+     2.0,
+     59.0
+    ],
+    "values": [
+     -10.0,
+     -20.0,
+     0.0
+    ],
+    "december": [
+     -0.051,
+     -0.182,
+     0.072
+    ],
+    "strict": [
+     -0.006,
+     -0.154,
+     0.128
+    ],
+    "full": [
+     -0.078,
+     -0.232,
+     0.08
+    ]
+   },
+   "judge": {
+    "cost": [
+     20.0,
+     3.5,
+     38.0
+    ],
+    "edits": [
+     12.5,
+     0.5,
+     26.0
+    ],
+    "values": [
+     -2.5,
+     -6.0,
+     0.5
+    ],
+    "december": [
+     0.037
+    ],
+    "strict": [
+     0.043
+    ],
+    "strings": [
+     0.5
+    ],
+    "commands": [
+     -5.5
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true,
+     "made sounds": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "judge third1": {
+    "cost": [
+     29.0,
+     7.0,
+     54.0
+    ],
+    "edits": [
+     17.0,
+     1.0,
+     35.0
+    ],
+    "values": [
+     -4.0,
+     -8.0,
+     -1.0
+    ],
+    "december": [
+     0.05,
+     -0.024,
+     0.136
+    ],
+    "strict": [
+     0.059,
+     -0.011,
+     0.136
+    ]
+   },
+   "judge thirdm": {
+    "cost": [
+     11.0,
+     -6.0,
+     28.0
+    ],
+    "edits": [
+     8.0,
+     -3.0,
+     20.0
+    ],
+    "values": [
+     -1.0,
+     -5.0,
+     2.0
+    ],
+    "december": [
+     0.023,
+     -0.053,
+     0.113
+    ],
+    "strict": [
+     0.028,
+     -0.047,
+     0.111
+    ]
+   },
+   "held voices, greedy": [
+    -0.014,
+    -0.078,
+    0.059
+   ]
+  },
+  "depth-1-1.0 against union-1-1.0": {
+   "alone fused": {
+    "cost": [
+     44.0,
+     11.0,
+     80.0
+    ],
+    "edits": [
+     41.0,
+     19.0,
+     64.0
+    ],
+    "values": [
+     -1.0,
+     -8.0,
+     6.0
+    ],
+    "december": [
+     0.307,
+     0.116,
+     0.494
+    ],
+    "strict": [
+     0.271,
+     0.056,
+     0.486
+    ],
+    "full": [
+     0.283,
+     0.086,
+     0.472
+    ],
+    "strings": [
+     -3.0
+    ],
+    "commands": [
+     -37.0
+    ],
+    "limits": {
+     "strings": false,
+     "commands": false,
+     "december": false,
+     "strict": false
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "alone greedy": {
+    "cost": [
+     93.0,
+     38.0,
+     151.0
+    ],
+    "edits": [
+     63.0,
+     26.0,
+     102.0
+    ],
+    "values": [
+     -10.0,
+     -19.0,
+     -1.0
+    ],
+    "december": [
+     0.279,
+     0.093,
+     0.461
+    ],
+    "strict": [
+     0.289,
+     0.078,
+     0.491
+    ],
+    "full": [
+     0.285,
+     0.089,
+     0.462
+    ]
+   },
+   "judge": {
+    "cost": [
+     21.5,
+     5.0,
+     40.5
+    ],
+    "edits": [
+     11.0,
+     1.5,
+     22.0
+    ],
+    "values": [
+     -3.5,
+     -7.5,
+     0.0
+    ],
+    "december": [
+     0.111
+    ],
+    "strict": [
+     0.117
+    ],
+    "strings": [
+     -0.5
+    ],
+    "commands": [
+     -18.5
+    ],
+    "limits": {
+     "strings": true,
+     "commands": false,
+     "december": false,
+     "strict": false,
+     "made sounds": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "judge third1": {
+    "cost": [
+     33.0,
+     13.0,
+     57.0
+    ],
+    "edits": [
+     15.0,
+     4.0,
+     27.0
+    ],
+    "values": [
+     -6.0,
+     -11.0,
+     -2.0
+    ],
+    "december": [
+     0.114,
+     0.02,
+     0.216
+    ],
+    "strict": [
+     0.12,
+     0.023,
+     0.225
+    ]
+   },
+   "judge thirdm": {
+    "cost": [
+     10.0,
+     -7.0,
+     28.0
+    ],
+    "edits": [
+     7.0,
+     -3.0,
+     18.0
+    ],
+    "values": [
+     -1.0,
+     -4.0,
+     2.0
+    ],
+    "december": [
+     0.107,
+     0.016,
+     0.191
+    ],
+    "strict": [
+     0.114,
+     0.016,
+     0.204
+    ]
+   },
+   "held voices, greedy": [
+    0.181,
+    0.08,
+    0.291
+   ]
+  },
+  "depth-1-0.75 against union-1-0.75": {
+   "alone fused": {
+    "cost": [
+     38.0,
+     -1.0,
+     77.0
+    ],
+    "edits": [
+     23.0,
+     5.0,
+     42.0
+    ],
+    "values": [
+     -5.0,
+     -14.0,
+     4.0
+    ],
+    "december": [
+     0.152,
+     0.006,
+     0.302
+    ],
+    "strict": [
+     0.092,
+     -0.069,
+     0.257
+    ],
+    "full": [
+     0.066,
+     -0.089,
+     0.216
+    ],
+    "strings": [
+     -1.0
+    ],
+    "commands": [
+     -9.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": false,
+     "strict": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "alone greedy": {
+    "cost": [
+     68.0,
+     10.0,
+     130.0
+    ],
+    "edits": [
+     47.0,
+     18.0,
+     79.0
+    ],
+    "values": [
+     -7.0,
+     -19.0,
+     4.0
+    ],
+    "december": [
+     0.147,
+     -0.009,
+     0.304
+    ],
+    "strict": [
+     0.196,
+     0.025,
+     0.362
+    ],
+    "full": [
+     0.162,
+     0.008,
+     0.321
+    ]
+   },
+   "judge": {
+    "cost": [
+     13.5,
+     -1.0,
+     29.5
+    ],
+    "edits": [
+     7.5,
+     -2.5,
+     18.0
+    ],
+    "values": [
+     -2.0,
+     -5.0,
+     0.5
+    ],
+    "december": [
+     0.07
+    ],
+    "strict": [
+     0.084
+    ],
+    "strings": [
+     -0.5
+    ],
+    "commands": [
+     10.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true,
+     "made sounds": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "judge third1": {
+    "cost": [
+     26.0,
+     8.0,
+     46.0
+    ],
+    "edits": [
+     14.0,
+     2.0,
+     28.0
+    ],
+    "values": [
+     -4.0,
+     -8.0,
+     -1.0
+    ],
+    "december": [
+     0.102,
+     0.021,
+     0.188
+    ],
+    "strict": [
+     0.116,
+     0.032,
+     0.202
+    ]
+   },
+   "judge thirdm": {
+    "cost": [
+     1.0,
+     -14.0,
+     17.0
+    ],
+    "edits": [
+     1.0,
+     -9.0,
+     11.0
+    ],
+    "values": [
+     0.0,
+     -3.0,
+     3.0
+    ],
+    "december": [
+     0.039,
+     -0.042,
+     0.124
+    ],
+    "strict": [
+     0.052,
+     -0.039,
+     0.145
+    ]
+   },
+   "held voices, greedy": [
+    0.041,
+    -0.031,
+    0.13
+   ]
+  },
+  "depth-3-1.0 against depth-1-1.0": {
+   "alone fused": {
+    "cost": [
+     -33.0,
+     -64.0,
+     -3.0
+    ],
+    "edits": [
+     -33.0,
+     -55.0,
+     -15.0
+    ],
+    "values": [
+     0.0,
+     -7.0,
+     7.0
+    ],
+    "december": [
+     -0.351,
+     -0.557,
+     -0.153
+    ],
+    "strict": [
+     -0.333,
+     -0.544,
+     -0.125
+    ],
+    "full": [
+     -0.385,
+     -0.583,
+     -0.174
+    ],
+    "strings": [
+     5.0
+    ],
+    "commands": [
+     11.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true
+    },
+    "verdict": "better"
+   },
+   "alone greedy": {
+    "cost": [
+     -50.0,
+     -88.0,
+     -15.0
+    ],
+    "edits": [
+     -41.0,
+     -71.0,
+     -15.0
+    ],
+    "values": [
+     3.0,
+     -2.0,
+     9.0
+    ],
+    "december": [
+     -0.296,
+     -0.471,
+     -0.111
+    ],
+    "strict": [
+     -0.282,
+     -0.46,
+     -0.093
+    ],
+    "full": [
+     -0.339,
+     -0.504,
+     -0.154
+    ]
+   },
+   "judge": {
+    "cost": [
+     2.0,
+     -9.5,
+     16.5
+    ],
+    "edits": [
+     -1.0,
+     -7.0,
+     5.0
+    ],
+    "values": [
+     -1.0,
+     -4.5,
+     2.0
+    ],
+    "december": [
+     -0.065
+    ],
+    "strict": [
+     -0.04
+    ],
+    "strings": [
+     0.5
+    ],
+    "commands": [
+     7.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true,
+     "made sounds": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "judge third1": {
+    "cost": [
+     -4.0,
+     -21.0,
+     14.0
+    ],
+    "edits": [
+     -4.0,
+     -13.0,
+     4.0
+    ],
+    "values": [
+     0.0,
+     -5.0,
+     5.0
+    ],
+    "december": [
+     -0.058,
+     -0.14,
+     0.025
+    ],
+    "strict": [
+     -0.019,
+     -0.103,
+     0.067
+    ]
+   },
+   "judge thirdm": {
+    "cost": [
+     8.0,
+     -2.0,
+     21.0
+    ],
+    "edits": [
+     2.0,
+     -3.0,
+     8.0
+    ],
+    "values": [
+     -2.0,
+     -5.0,
+     0.0
+    ],
+    "december": [
+     -0.073,
+     -0.163,
+     0.02
+    ],
+    "strict": [
+     -0.061,
+     -0.158,
+     0.037
+    ]
+   },
+   "held voices, greedy": [
+    -0.273,
+    -0.372,
+    -0.179
+   ]
+  },
+  "depth-3-0.75 against depth-1-0.75": {
+   "alone fused": {
+    "cost": [
+     -7.0,
+     -47.0,
+     36.0
+    ],
+    "edits": [
+     -1.0,
+     -22.0,
+     22.0
+    ],
+    "values": [
+     2.0,
+     -6.0,
+     10.0
+    ],
+    "december": [
+     -0.213,
+     -0.371,
+     -0.052
+    ],
+    "strict": [
+     -0.209,
+     -0.374,
+     -0.044
+    ],
+    "full": [
+     -0.24,
+     -0.388,
+     -0.084
+    ],
+    "strings": [
+     1.0
+    ],
+    "commands": [
+     17.0
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true
+    },
+    "verdict": "preferred"
+   },
+   "alone greedy": {
+    "cost": [
+     -9.0,
+     -73.0,
+     54.0
+    ],
+    "edits": [
+     -18.0,
+     -49.0,
+     11.0
+    ],
+    "values": [
+     -3.0,
+     -15.0,
+     9.0
+    ],
+    "december": [
+     -0.198,
+     -0.358,
+     -0.049
+    ],
+    "strict": [
+     -0.202,
+     -0.377,
+     -0.032
+    ],
+    "full": [
+     -0.24,
+     -0.389,
+     -0.081
+    ]
+   },
+   "judge": {
+    "cost": [
+     6.5,
+     -10.5,
+     24.5
+    ],
+    "edits": [
+     5.0,
+     -5.0,
+     15.5
+    ],
+    "values": [
+     -0.5,
+     -4.5,
+     3.0
+    ],
+    "december": [
+     -0.034
+    ],
+    "strict": [
+     -0.041
+    ],
+    "strings": [
+     1.0
+    ],
+    "commands": [
+     -15.5
+    ],
+    "limits": {
+     "strings": true,
+     "commands": true,
+     "december": true,
+     "strict": true,
+     "made sounds": true
+    },
+    "verdict": "not lower or a limit missed"
+   },
+   "judge third1": {
+    "cost": [
+     3.0,
+     -19.0,
+     25.0
+    ],
+    "edits": [
+     3.0,
+     -9.0,
+     15.0
+    ],
+    "values": [
+     0.0,
+     -5.0,
+     5.0
+    ],
+    "december": [
+     -0.051,
+     -0.124,
+     0.028
+    ],
+    "strict": [
+     -0.057,
+     -0.123,
+     0.008
+    ]
+   },
+   "judge thirdm": {
+    "cost": [
+     10.0,
+     -4.0,
+     26.0
+    ],
+    "edits": [
+     7.0,
+     -1.0,
+     16.0
+    ],
+    "values": [
+     -1.0,
+     -5.0,
+     2.0
+    ],
+    "december": [
+     -0.016,
+     -0.108,
+     0.078
+    ],
+    "strict": [
+     -0.024,
+     -0.116,
+     0.068
+    ]
+   },
+   "held voices, greedy": [
+    -0.055,
+    -0.13,
+    0.016
+   ]
+  }
+ },
+ "technical sentences, greedy": {
+  "union-1-1.0": {
+   "exact terms missed of 96": 75,
+   "word edits": 99,
+   "U-WER": 6.972
+  },
+  "depth-3-1.0": {
+   "exact terms missed of 96": 75,
+   "word edits": 105,
+   "U-WER": 7.394
+  },
+  "union-1-0.75": {
+   "exact terms missed of 96": 73,
+   "word edits": 83,
+   "U-WER": 5.845
+  },
+  "depth-3-0.75": {
+   "exact terms missed of 96": 72,
+   "word edits": 85,
+   "U-WER": 5.986
+  },
+  "depth-1-1.0": {
+   "exact terms missed of 96": 75,
+   "word edits": 102,
+   "U-WER": 7.183
+  },
+  "depth-1-0.75": {
+   "exact terms missed of 96": 70,
+   "word edits": 73,
+   "U-WER": 5.141
+  }
+ },
+ "table_sha256": "86c03fb89bff4fa28fa19a18659ae1e908757e36cd8c78fd55f90615ce6a6f73",
+ "faults": [
+  "The unit of the night stopped in the gap at 02:14: its script gdb.sh used the variable of a folder for the digest of the second plan, so three recording lists were not found. depth-b went on from its state after step 13,800; no frozen file was changed.",
+  "Two frozen scripts that only fetch files (gd-read.sh, gd-words.sh) had other SSH options for some minutes on the evening of 24 December, before anything was read, and were put back byte for byte at 19:50.",
+  "The second run of the first plan (seed 20261225) was not trained; the rule of plan-b.json gave its night to depth-b."
+ ],
+ "scripts": {
+  "gd_plan.py": "5509c4822daa233c21d8e212f8c1878c39440217ca82dd46e18078f3a90a7393",
+  "gd_rows.py": "c7704ea5ef67f8ddcdb10bb5c40c7f2ae4f8ed3f31af7a4733323af1038af228",
+  "gd_train.py": "cd477135f8b98602d7e7949ea3dd4d39e077c6efde3e91ba267d7b10a97b4d00",
+  "gd_build.py": "a5465218ebe381f2a78124724ebc14cfe493aebc4e006ba99134be1f247a082f",
+  "gd_measure.py": "7f3ea80e31178a5b0da9b3096d77131bd11d437599b60877ea44cb1ba5a6c143",
+  "gdb.py": "3417d7f9bf5de09b73dd094c879655f16ee5126ca48f5029cb9977a9da2d5480",
+  "gdb.sh": "def9fdc7e38eca06418833d9cf25a3d73f7d15547fe5d490dc2ac9ae8063f559",
+  "gdc-night.sh": "61ffdcd97e2a6411798bce87dc086e7080496c3fc0c140d4412f6628f989232d",
+  "gdb_table.py": "06ecbd1d4f20a4ad126042c32da32b5a1c1f83c449785b5ad7aea1163eb64468",
+  "gdb_evidence.py": "762a1c20b691b16fe758aeb39272150bfaf5ae35c867fccb8efa1a20ddbd16ce"
+ }
+}
