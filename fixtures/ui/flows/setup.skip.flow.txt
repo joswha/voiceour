@@ -1,0 +1,14 @@
+flow: setup.skip
+title: Skipping the setup leaves Home's card, which reopens it
+fixture: static
+transitions: idle
+PASS 1 asking | value id=setup.paste == "Optional" | "Optional"
+PASS 2 asking | absent id=setup.microphone.allow | 0 matches
+PASS 3 asking | enabled(false) id=setup.continue | false
+PASS 4 declined | value id=setup.paste == "Copy only" | "Copy only"
+PASS 5 declined | enabled(false) id=setup.continue | false
+PASS 6 skipped | absent id=setup.title | 0 matches
+PASS 7 skipped | count id=home.first-run.setup exactly 1 | 1 match
+PASS 8 reopened | value id=setup.progress == "Set up, step 1 of 5" | "Set up, step 1 of 5"
+PASS 9 reopened | value id=setup.paste == "Optional" | "Optional"
+PASS 10 reopened | absent id=home.first-run.gesture | 0 matches

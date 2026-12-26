@@ -275,9 +275,9 @@ enum ConsoleReadiness {
             label: "PASSIVE FALLBACK",
             severity: .warn,
             detail:
-                "Recording can still toggle, but macOS may also react to the key until Accessibility is granted.",
+                "Recording can still toggle, but macOS may also react to the key until Voiceour is allowed to control your Mac.",
             remediation: privacySettings(
-                label: "Open Accessibility privacy settings for key capture",
+                label: "Open System Settings for key capture",
                 identifier: "system.capture.settings",
                 pane: .accessibility
             )
@@ -298,7 +298,7 @@ enum ConsoleReadiness {
             detail:
                 "Voiceour will keep transcripts on the clipboard when synthetic paste is unavailable or unsafe.",
             remediation: privacySettings(
-                label: "Open Accessibility privacy settings for paste",
+                label: "Open System Settings for pasting",
                 identifier: "system.insertion.settings",
                 pane: .accessibility
             )

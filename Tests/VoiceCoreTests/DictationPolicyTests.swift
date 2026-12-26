@@ -234,6 +234,7 @@ struct DictationPolicyTests {
         let decoded = try JSONDecoder().decode(Settings.self, from: legacy)
 
         #expect(!decoded.hasCompletedFirstRun)
+        #expect(!decoded.hasFinishedSetup)
         #expect(decoded.autoStopSilenceMs == 1500)
     }
 

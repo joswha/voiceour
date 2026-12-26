@@ -120,6 +120,9 @@ public struct Settings: Codable, Equatable, Sendable {
     /// additionally requires both durable records to be empty, and an install that
     /// has dictated has at least one of them.
     public var hasCompletedFirstRun: Bool
+    /// Whether the guided setup was finished or skipped. False on an install that still owes
+    /// first-run guidance, the console opens on the setup instead of its tabs.
+    public var hasFinishedSetup: Bool
     /// How the recording island looks: material, room lighting, body kit and motion law,
     /// chosen in Settings ▸ Island. A session latches it when the session begins.
     ///
@@ -160,6 +163,7 @@ public struct Settings: Codable, Equatable, Sendable {
         case preferredMicrophoneUID = "preferred_microphone_uid"
         case preferredMicrophoneName = "preferred_microphone_name"
         case hasCompletedFirstRun = "has_completed_first_run"
+        case hasFinishedSetup = "has_finished_setup"
         case island
         case agentSessionBindingEnabled = "agent_session_binding_enabled"
         case memoryEnabled = "memory_enabled"
@@ -180,6 +184,7 @@ public struct Settings: Codable, Equatable, Sendable {
         preferredMicrophoneUID: String? = nil,
         preferredMicrophoneName: String? = nil,
         hasCompletedFirstRun: Bool = false,
+        hasFinishedSetup: Bool = false,
         island: IslandAppearance = .stock,
         agentSessionBindingEnabled: Bool = false,
         memoryEnabled: Bool = false,
@@ -198,6 +203,7 @@ public struct Settings: Codable, Equatable, Sendable {
         self.preferredMicrophoneUID = preferredMicrophoneUID
         self.preferredMicrophoneName = preferredMicrophoneName
         self.hasCompletedFirstRun = hasCompletedFirstRun
+        self.hasFinishedSetup = hasFinishedSetup
         self.island = island
         self.agentSessionBindingEnabled = agentSessionBindingEnabled
         self.memoryEnabled = memoryEnabled
@@ -229,6 +235,9 @@ public struct Settings: Codable, Equatable, Sendable {
         hasCompletedFirstRun =
             try container.decodeIfPresent(Bool.self, forKey: .hasCompletedFirstRun)
             ?? defaults.hasCompletedFirstRun
+        hasFinishedSetup =
+            try container.decodeIfPresent(Bool.self, forKey: .hasFinishedSetup)
+            ?? defaults.hasFinishedSetup
         island =
             (try? container.decodeIfPresent(IslandAppearance.self, forKey: .island))
             ?? defaults.island

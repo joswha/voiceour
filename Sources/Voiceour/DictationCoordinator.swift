@@ -72,6 +72,9 @@ public final class DictationCoordinator {
     public internal(set) var lastDeliveredApp: String?
     /// A request to show one thread in the Journal; the console consumes it and sets it back to nil.
     public var pendingJournalThread: AgentSessionKey?
+    /// The guided setup, while the console shows it in place of its tabs; nil otherwise. See
+    /// `openSetup()` and `finishSetup()`.
+    var setup: ConsoleSetupFlow?
     /// What the session in flight is for; `.deliver` while idle. Set by an
     /// accepted `start(intent:)` and reset whenever the session ends.
     public internal(set) var captureIntent: CaptureIntent = .deliver
@@ -201,6 +204,10 @@ public final class DictationCoordinator {
     let runtime: DictationRuntime
     private let activeASRBackend: String
     var inputMeteringTask: Task<Void, Never>?
+    /// The setup's microphone check, while it holds the recorder; see `startMicrophoneCheck()`.
+    /// The identity keeps a check that is still letting go from speaking for a newer one.
+    @ObservationIgnored
+    var microphoneCheck: (identity: UUID, task: Task<Void, Never>)?
     private var processingTask: Task<Void, Never>?
     private var processingTaskIdentity: UUID?
     var suggestionTask: Task<Void, Never>?
@@ -384,7 +391,7 @@ public final class DictationCoordinator {
             try? FileManager.default.removeItem(at: supportDirectory.appendingPathComponent(retired))
         }
         self.hotkey.onToggle { [weak self] in
-            Task { @MainActor in self?.toggle() }
+            Task { @MainActor in self?.hotkeyTapped() }
         }
         self.hotkey.onCancel { [weak self] in
             Task { @MainActor in
@@ -414,6 +421,9 @@ public final class DictationCoordinator {
         // first recording honors it; `selectMicrophone` keeps it current after.
         recorder.setPreferredCaptureDevice(uid: settings.preferredMicrophoneUID)
         refreshTarget()
+        if owesSetup {
+            setup = ConsoleSetupFlow()
+        }
     }
 
     public var activeBackend: String { activeASRBackend }
@@ -453,6 +463,46 @@ public final class DictationCoordinator {
         guard !settings.hasCompletedFirstRun else { return }
         settings.hasCompletedFirstRun = true
         saveSettings()
+    }
+
+    /// True while the console should open on the guided setup by itself: an install that
+    /// still owes first-run guidance and has neither finished nor skipped the setup.
+    var owesSetup: Bool {
+        owesFirstRunGuidance && !settings.hasFinishedSetup
+    }
+
+    /// Shows the setup from its first step, for a reader who asks for it again.
+    func openSetup() {
+        setup = ConsoleSetupFlow()
+    }
+
+    /// Finishes or skips the setup: the console returns to its tabs and never opens on the
+    /// setup by itself again.
+    func finishSetup() {
+        stopMicrophoneCheck()
+        setup = nil
+        guard !settings.hasFinishedSetup else { return }
+        settings.hasFinishedSetup = true
+        saveSettings()
+    }
+
+    /// The console closed. A setup that is still owed waits at its step for the next opening;
+    /// one the reader reopened, or already dictated through, has nothing left to insist on.
+    func consoleDidClose() {
+        stopMicrophoneCheck()
+        if !owesSetup {
+            setup = nil
+        }
+    }
+
+    /// The Fn/Globe tap. The setup's key step takes it while it is on screen, so the tap that
+    /// proves the key works records nothing.
+    private func hotkeyTapped() {
+        if let setup, setup.isListeningForKey {
+            setup.keyWasHeard()
+        } else {
+            toggle()
+        }
     }
 
     /// Fraction of the pinned model this backend has downloaded, or nil when no
@@ -772,6 +822,16 @@ public final class DictationCoordinator {
         // over it would race the old session's stop/cleanup (the old task's
         // generation checks only cover its own pipeline, not the recorder).
         guard state != .recording, !isProcessingInFlight else { return }
+        // The recorder holds one capture. A dictation outranks the setup's microphone check,
+        // so the check lets go of it first.
+        if let check = microphoneCheck {
+            check.task.cancel()
+            Task { @MainActor in
+                await check.task.value
+                self.start(intent: intent)
+            }
+            return
+        }
         let generation = generations.begin(.recordingStart)
         errorMessage = nil
         lastFailure = nil
@@ -919,6 +979,9 @@ public final class DictationCoordinator {
         isPreparingForTermination = true
         let shouldDiscardRecording = state == .recording || state == .finalizingAudio
         cancelActiveWork()
+        // Awaited: the check removes its own temporary recording as it ends.
+        stopMicrophoneCheck()
+        await microphoneCheck?.task.value
         // Never awaited: a binding or refresh landing after this point writes
         // nothing, and a `tern` it spawned is terminated on cancellation.
         cancelAgentSessionWork()

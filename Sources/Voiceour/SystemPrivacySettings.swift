@@ -6,11 +6,14 @@ import AppKit
 /// There is no Automation entry. Insertion used to deep-link there, but nothing
 /// in this app drives paste through AppleScript: `PasteboardInserter` posts a
 /// synthetic Cmd-V with `CGEvent`, and `SystemPermissions.synthPaste()` reads
-/// `CGPreflightPostEventAccess() || AXIsProcessTrusted()`. Both are the
-/// Accessibility grant, so Automation was a link to a pane that could never
+/// the Accessibility grant, so Automation was a link to a pane that could never
 /// clear the warning it was offered for.
 enum PrivacySettings: String {
     case microphone = "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"
+    /// The link keeps its old name while the list it opens does not: Device Control and Data
+    /// Access on macOS 27.0 to 27.2, System & App Protection Override from 27.3. There the
+    /// list macOS calls Accessibility takes only assistive apps, so no text may send a reader
+    /// to a list by that name.
     case accessibility = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
 
     func open() {

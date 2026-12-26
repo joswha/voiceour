@@ -39,7 +39,8 @@ enum ConsoleTab: String, CaseIterable, Hashable {
     }
 }
 
-/// The console window: a native `TabView` over Home and three grouped `Form`s.
+/// The console window: a native `TabView` over Home and three grouped `Form`s, or the guided
+/// setup in its place while `DictationCoordinator.setup` is set.
 ///
 /// Every surface here is a stock AppKit control, and the app draws no rails,
 /// cards, segment skins or window chrome of its own. VoiceOver and Full Keyboard
@@ -108,6 +109,43 @@ struct ConsoleWindowView: View {
     }
 
     var body: some View {
+        Group {
+            if let setup = coordinator.setup {
+                ConsoleSetupView(coordinator: coordinator, flow: setup)
+            } else {
+                tabs
+            }
+        }
+        .background(ConsoleGlassGround())
+        .onChange(of: tab) {
+            guard persistsSelection else { return }
+            Self.storeTab(tab)
+        }
+        // The menu's thread line asks for a thread whether this window is closed,
+        // open on another tab or already on the Journal. The window only moves to
+        // the Journal; the Journal opens the thread and consumes the request.
+        .onAppear { selectJournalIfRequested(coordinator.pendingJournalThread) }
+        // The new value, not a re-read: the Journal may consume the request in the
+        // same update, and the window must still move to it.
+        .onChange(of: coordinator.pendingJournalThread) { _, request in selectJournalIfRequested(request) }
+        // Presentation — the activation policy this window promotes the app to,
+        // the ordering that puts it in front, and the two states it must never
+        // be stuck in — is owned by ``ConsolePresentation``, which the menu bar
+        // item, the `--show-console` notification and a reopen request all reach
+        // as well.
+        .onAppear { ConsolePresentation.show() }
+        .onDisappear {
+            coordinator.consoleDidClose()
+            ConsolePresentation.windowDidClose()
+        }
+        .frame(minWidth: VoiceourMetrics.Window.minWidth, minHeight: VoiceourMetrics.Window.minHeight)
+        .themeRoot(
+            appearance: coordinator.settings.consoleAppearance,
+            accent: coordinator.settings.consoleAccent
+        )
+    }
+
+    private var tabs: some View {
         TabView(selection: externalTab ?? $tab) {
             Tab(value: ConsoleTab.home) {
                 ConsoleHomeTab(coordinator: coordinator)
@@ -138,30 +176,6 @@ struct ConsoleWindowView: View {
         // styling are untouched — the content still sits on native plates, which
         // is what keeps text legible over a sampled desktop.
         .scrollContentBackground(.hidden)
-        .background(ConsoleGlassGround())
-        .onChange(of: tab) {
-            guard persistsSelection else { return }
-            Self.storeTab(tab)
-        }
-        // The menu's thread line asks for a thread whether this window is closed,
-        // open on another tab or already on the Journal. The window only moves to
-        // the Journal; the Journal opens the thread and consumes the request.
-        .onAppear { selectJournalIfRequested(coordinator.pendingJournalThread) }
-        // The new value, not a re-read: the Journal may consume the request in the
-        // same update, and the window must still move to it.
-        .onChange(of: coordinator.pendingJournalThread) { _, request in selectJournalIfRequested(request) }
-        // Presentation — the activation policy this window promotes the app to,
-        // the ordering that puts it in front, and the two states it must never
-        // be stuck in — is owned by ``ConsolePresentation``, which the menu bar
-        // item, the `--show-console` notification and a reopen request all reach
-        // as well.
-        .onAppear { ConsolePresentation.show() }
-        .onDisappear { ConsolePresentation.windowDidClose() }
-        .frame(minWidth: VoiceourMetrics.Window.minWidth, minHeight: VoiceourMetrics.Window.minHeight)
-        .themeRoot(
-            appearance: coordinator.settings.consoleAppearance,
-            accent: coordinator.settings.consoleAccent
-        )
     }
 
     private func selectJournalIfRequested(_ request: AgentSessionKey?) {

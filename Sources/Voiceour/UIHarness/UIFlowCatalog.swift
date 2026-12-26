@@ -396,6 +396,22 @@
             static let firstRunMicrophone = UIQuery.id("home.first-run.microphone")
             static let firstRunAccessibility = UIQuery.id("home.first-run.accessibility")
             static let homeZeroCaption = UIQuery.id("home.empty")
+            static let firstRunSetup = UIQuery.id("home.first-run.setup")
+
+            /// The guided setup, which takes the tabs' place while it shows.
+            static let setupTitle = UIQuery.id("setup.title")
+            static let setupProgress = UIQuery.id("setup.progress")
+            static let setupContinue = UIQuery.id("setup.continue")
+            static let setupSkip = UIQuery.id("setup.skip")
+            static let setupPaste = UIQuery.id("setup.paste")
+            static let setupPasteDecline = UIQuery.id("setup.paste.decline")
+            static let setupMicrophoneAllow = UIQuery.id("setup.microphone.allow")
+            static let setupMicrophoneStatus = UIQuery.id("setup.microphone.status")
+            static let setupKeyStatus = UIQuery.id("setup.key.status")
+            static let setupKeyWithout = UIQuery.id("setup.key.without")
+            static let setupPracticeBox = UIQuery.id("setup.practice.box")
+            static let setupPracticeResult = UIQuery.id("setup.practice.result")
+            static let setupFinish = UIQuery.id("setup.finish")
 
             static func tab(_ tab: ConsoleTab) -> UIQuery {
                 .id("console.tab.\(tab.rawValue)")
@@ -2372,6 +2388,8 @@
             [
                 homeStatsFlow,
                 homeFirstRunFlow,
+                setupWalkthroughFlow,
+                setupSkipFlow,
                 tabNavigationFlow,
                 settingsSectionsFlow,
                 settingsAppearanceFlow,
@@ -2433,6 +2451,135 @@
                             .absent(Selector.homeZeroCaption),
                             .count(Selector.homeContent, .exactly(1)),
                             .model(.recentSessionCount, .equals("1")),
+                        ]
+                    ),
+                ]
+            )
+        }
+
+        /// The whole setup on an install with both permissions granted. The practice dictation
+        /// is the event worth asserting: it completes the first run, which is the fact that
+        /// opened the setup, and the setup has to stay until its reader finishes it.
+        ///
+        /// The key step is passed without a tap, because the global Fn/Globe tap cannot reach
+        /// an offscreen window; `ConsoleSetupTests` drives it.
+        private static var setupWalkthroughFlow: UIFlow {
+            UIFlow(
+                id: "setup.walkthrough",
+                title: "The guided setup runs from the permissions to the console",
+                tags: ["console", "setup"],
+                host: .console(.home),
+                fixture: .static(.setupReady),
+                steps: [
+                    .wait(.element(Selector.setupTitle)),
+                    .check(
+                        "permissions",
+                        [
+                            .value(Selector.setupProgress, .equals("Set up, step 1 of 5")),
+                            .enabled(Selector.setupContinue, true),
+                            .absent(Selector.tab(.home)),
+                            .absent(Selector.homeContent),
+                        ]
+                    ),
+                    .act(.press(Selector.setupContinue)),
+                    .wait(.element(Selector.setupMicrophoneStatus)),
+                    .check("microphone", [.value(Selector.setupProgress, .equals("Set up, step 2 of 5"))]),
+                    .act(.press(Selector.setupContinue)),
+                    .wait(.element(Selector.setupKeyStatus)),
+                    .check(
+                        "key",
+                        [
+                            .value(Selector.setupProgress, .equals("Try it, step 3 of 5")),
+                            .enabled(Selector.setupContinue, false),
+                        ]
+                    ),
+                    .act(.press(Selector.setupKeyWithout)),
+                    .wait(.element(Selector.setupPracticeBox)),
+                    .check(
+                        "practice",
+                        [
+                            .value(Selector.setupProgress, .equals("Try it, step 4 of 5")),
+                            .enabled(Selector.setupContinue, false),
+                            .absent(Selector.setupPracticeResult),
+                            .model(.recentSessionCount, .equals("0")),
+                        ]
+                    ),
+                    .act(.dictate(.start)),
+                    .wait(.state(.recording)),
+                    .act(.dictate(.stopAndProcess)),
+                    .wait(.element(Selector.setupPracticeResult)),
+                    .check(
+                        "dictated",
+                        [
+                            .value(Selector.setupPracticeResult, .equals("Pasted into Xcode.")),
+                            .enabled(Selector.setupContinue, true),
+                            .absent(Selector.homeContent),
+                            .model(.recentSessionCount, .equals("1")),
+                        ]
+                    ),
+                    .act(.press(Selector.setupContinue)),
+                    .wait(.element(Selector.setupFinish)),
+                    .check("ready", [.value(Selector.setupProgress, .equals("Ready, step 5 of 5"))]),
+                    .act(.press(Selector.setupFinish)),
+                    .wait(.element(Selector.homeContent)),
+                    .check(
+                        "console",
+                        [
+                            .absent(Selector.setupTitle),
+                            .absent(Selector.firstRunGesture),
+                            .value(Selector.tab(.home), .equals("1")),
+                        ]
+                    ),
+                ]
+            )
+        }
+
+        /// A reader who declines pasting is asked for the microphone next and cannot continue
+        /// without it, and one who skips the setup gets Home's card, whose Open Setup button
+        /// brings the setup back at its first step.
+        private static var setupSkipFlow: UIFlow {
+            UIFlow(
+                id: "setup.skip",
+                title: "Skipping the setup leaves Home's card, which reopens it",
+                tags: ["console", "setup", "first-run"],
+                host: .console(.home),
+                fixture: .static(.setup),
+                steps: [
+                    .wait(.element(Selector.setupPasteDecline)),
+                    .check(
+                        "asking",
+                        [
+                            .value(Selector.setupPaste, .equals("Optional")),
+                            .absent(Selector.setupMicrophoneAllow),
+                            .enabled(Selector.setupContinue, false),
+                        ]
+                    ),
+                    .act(.press(Selector.setupPasteDecline)),
+                    .wait(.element(Selector.setupMicrophoneAllow)),
+                    .check(
+                        "declined",
+                        [
+                            .value(Selector.setupPaste, .equals("Copy only")),
+                            .enabled(Selector.setupContinue, false),
+                        ]
+                    ),
+                    .act(.press(Selector.setupSkip)),
+                    .wait(.element(Selector.firstRunGesture)),
+                    .check(
+                        "skipped",
+                        [
+                            .absent(Selector.setupTitle),
+                            .count(Selector.firstRunSetup, .exactly(1)),
+                        ]
+                    ),
+                    .act(.press(Selector.firstRunSetup)),
+                    .wait(.element(Selector.setupTitle)),
+                    .check(
+                        "reopened",
+                        [
+                            .value(Selector.setupProgress, .equals("Set up, step 1 of 5")),
+                            .value(Selector.setupPaste, .equals("Optional")),
+                            .absent(Selector.firstRunGesture),
                         ]
                     ),
                 ]

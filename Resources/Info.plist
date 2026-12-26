@@ -25,6 +25,6 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Voiceour records your voice only while you are dictating, to transcribe it on-device.</string>
+    <string>Voiceour listens only while you dictate or test your microphone in its setup, and transcribes on this Mac.</string>
 </dict>
 </plist>

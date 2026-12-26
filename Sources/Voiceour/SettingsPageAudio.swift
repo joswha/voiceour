@@ -51,26 +51,7 @@ struct SettingsAudioPage: View {
                     if missing {
                         Kit.Pill("Not connected", tone: .caution)
                     }
-                    Picker("Microphone", selection: microphoneBinding) {
-                        Text("Automatic").tag(String?.none)
-                        ForEach(availableMicrophones, id: \.uid) { microphone in
-                            Text(microphone.name).tag(Optional(microphone.uid))
-                        }
-                        if let uid = coordinator.settings.preferredMicrophoneUID, missing {
-                            Text(coordinator.settings.preferredMicrophoneName ?? "Selected microphone")
-                                .tag(Optional(uid))
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .labelsHidden()
-                    // One steady width: a long device name truncates inside the menu
-                    // button rather than pushing the row's title off its column.
-                    .frame(
-                        minWidth: VoiceourMetrics.Field.short,
-                        idealWidth: Self.pickerWidth,
-                        maxWidth: Self.pickerWidth
-                    )
-                    .accessibilityIdentifier("voice.microphone.picker")
+                    MicrophonePicker(coordinator: coordinator, availableMicrophones: availableMicrophones)
                 }
             }
 
@@ -80,32 +61,13 @@ struct SettingsAudioPage: View {
         }
     }
 
-    private var microphoneBinding: Binding<String?> {
-        Binding(
-            get: { coordinator.settings.preferredMicrophoneUID },
-            set: { uid in
-                let name =
-                    uid.flatMap { chosen in
-                        availableMicrophones.first { $0.uid == chosen }?.name
-                    }
-                    ?? (uid == coordinator.settings.preferredMicrophoneUID
-                        ? coordinator.settings.preferredMicrophoneName : nil)
-                coordinator.selectMicrophone(uid: uid, name: name)
-            }
-        )
-    }
-
-    private static func isMissing(
+    fileprivate static func isMissing(
         _ coordinator: DictationCoordinator,
         availableMicrophones: [CoreAudioInputDevice.AvailableMicrophone]
     ) -> Bool {
         guard let uid = coordinator.settings.preferredMicrophoneUID else { return false }
         return !availableMicrophones.contains { $0.uid == uid }
     }
-
-    /// The microphone menu's width: room for a typical device name, and never so
-    /// wide that the row has to drop its control under the caption.
-    private static let pickerWidth: CGFloat = 240
 
     private func microphoneCaption(missing: Bool) -> String {
         guard let name = coordinator.settings.preferredMicrophoneName ?? coordinator.settings.preferredMicrophoneUID
@@ -193,4 +155,57 @@ struct SettingsAudioPage: View {
             .accessibilityIdentifier("voice.cues.toggle")
         }
     }
+}
+
+/// The choice of capture device, shared by Settings ▸ Audio and the setup's microphone step.
+///
+/// It shows what is *saved*: a durable device UID, or nil for Automatic. An unplugged choice
+/// stays on the menu under its persisted name.
+struct MicrophonePicker: View {
+    let coordinator: DictationCoordinator
+    let availableMicrophones: [CoreAudioInputDevice.AvailableMicrophone]
+
+    var body: some View {
+        Picker("Microphone", selection: selection) {
+            Text("Automatic").tag(String?.none)
+            ForEach(availableMicrophones, id: \.uid) { microphone in
+                Text(microphone.name).tag(Optional(microphone.uid))
+            }
+            if let uid = coordinator.settings.preferredMicrophoneUID,
+                SettingsAudioPage.isMissing(coordinator, availableMicrophones: availableMicrophones)
+            {
+                Text(coordinator.settings.preferredMicrophoneName ?? "Selected microphone")
+                    .tag(Optional(uid))
+            }
+        }
+        .pickerStyle(.menu)
+        .labelsHidden()
+        // One steady width: a long device name truncates inside the menu
+        // button rather than pushing the row's title off its column.
+        .frame(
+            minWidth: VoiceourMetrics.Field.short,
+            idealWidth: Self.width,
+            maxWidth: Self.width
+        )
+        .accessibilityIdentifier("voice.microphone.picker")
+    }
+
+    private var selection: Binding<String?> {
+        Binding(
+            get: { coordinator.settings.preferredMicrophoneUID },
+            set: { uid in
+                let name =
+                    uid.flatMap { chosen in
+                        availableMicrophones.first { $0.uid == chosen }?.name
+                    }
+                    ?? (uid == coordinator.settings.preferredMicrophoneUID
+                        ? coordinator.settings.preferredMicrophoneName : nil)
+                coordinator.selectMicrophone(uid: uid, name: name)
+            }
+        )
+    }
+
+    /// Room for a typical device name, and never so wide that a settings row has to
+    /// drop its control under the caption.
+    private static let width: CGFloat = 240
 }

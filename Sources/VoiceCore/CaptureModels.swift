@@ -198,7 +198,7 @@ func insertionReasonSentence(_ reason: String, app: String?) -> String? {
     case "target_unknownRisky":
         "Voiceour could not read this field. Press ⌘V to paste."
     case InsertionSafetyPolicy.missingSynthPastePermission:
-        "Voiceour needs Accessibility to paste. Press ⌘V."
+        "Voiceour does not have permission to paste. Press ⌘V to paste."
     case InsertionSafetyPolicy.targetChangedBeforeCopy, InsertionSafetyPolicy.targetChangedAfterCopy:
         "The focus moved before the paste. Press ⌘V to paste."
     case InsertionSafetyPolicy.postEventFailed:

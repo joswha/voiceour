@@ -1,0 +1,23 @@
+flow: setup.walkthrough
+title: The guided setup runs from the permissions to the console
+fixture: static
+transitions: idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle
+PASS 1 permissions | value id=setup.progress == "Set up, step 1 of 5" | "Set up, step 1 of 5"
+PASS 2 permissions | enabled(true) id=setup.continue | true
+PASS 3 permissions | absent id=console.tab.home | 0 matches
+PASS 4 permissions | absent id=home.hero | 0 matches
+PASS 5 microphone | value id=setup.progress == "Set up, step 2 of 5" | "Set up, step 2 of 5"
+PASS 6 key | value id=setup.progress == "Try it, step 3 of 5" | "Try it, step 3 of 5"
+PASS 7 key | enabled(false) id=setup.continue | false
+PASS 8 practice | value id=setup.progress == "Try it, step 4 of 5" | "Try it, step 4 of 5"
+PASS 9 practice | enabled(false) id=setup.continue | false
+PASS 10 practice | absent id=setup.practice.result | 0 matches
+PASS 11 practice | model recentSessionCount == "0" | 0
+PASS 12 dictated | value id=setup.practice.result == "Pasted into Xcode." | "Pasted into Xcode."
+PASS 13 dictated | enabled(true) id=setup.continue | true
+PASS 14 dictated | absent id=home.hero | 0 matches
+PASS 15 dictated | model recentSessionCount == "1" | 1
+PASS 16 ready | value id=setup.progress == "Ready, step 5 of 5" | "Ready, step 5 of 5"
+PASS 17 console | absent id=setup.title | 0 matches
+PASS 18 console | absent id=home.first-run.gesture | 0 matches
+PASS 19 console | value id=console.tab.home == "1" | "1"

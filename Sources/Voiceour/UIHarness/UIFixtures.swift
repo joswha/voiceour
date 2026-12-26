@@ -126,12 +126,16 @@
     /// Pinned permission answers. Reads no TCC state and can never raise a prompt.
     struct HarnessPermissions: PermissionsChecking {
         let state: PermissionState
+        /// How this macOS grants pasting. Pinned to macOS 27.3's list, so the setup's steps
+        /// never follow the rendering Mac's own version.
+        var pasteRoute: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false)
 
         func microphone() -> PermissionState { state }
         func requestMicrophone() async -> Bool { state == .granted }
         func synthPaste() -> PermissionState { state }
         func requestSynthPaste() async -> Bool { state == .granted }
         func accessibility() -> PermissionState { state }
+        func pasteGrantRoute() -> PasteGrantRoute { pasteRoute }
     }
 
     /// Accepts the toggle and cancel handlers and drops them: no CGEvent tap, no
@@ -181,6 +185,22 @@
             /// A fresh install whose acquisition failed and said why. The sidecar's
             /// own verdict, which outranks every inferred readout.
             case firstRunAcquisitionFailed
+            /// The install `firstRunDownloading` is before its reader answers the guided setup:
+            /// the console opens on the setup's first step while the model downloads. Every
+            /// `firstRun` fixture has skipped it, which is what leaves Home's card to show.
+            case setup
+            /// The same step on macOS 27.0 to 27.2, where pasting is a switch per app.
+            case setupAppSwitch
+            /// The model ready and Voiceour added with Choose Apps: a grant that cannot paste.
+            case setupLimited
+            /// The model ready and both permissions granted, so every step can be walked.
+            case setupReady
+            /// `setupReady` on the key step after its tap, stated because no global tap
+            /// reaches an offscreen window.
+            case setupKeyHeard
+            /// `setupReady` on the practice step after its dictation was pasted into the box,
+            /// stated because the harness delivery writes into no field.
+            case setupPractised
             /// An install that has completed a dictation and has nothing left to
             /// show: history and lifetime figures erased. Zeroed like `firstRun`,
             /// but owed no guidance, so Home keeps its caption instead of the card.
@@ -337,6 +357,34 @@
                     health: failedAcquisitionHealth,
                     permissions: .notDetermined
                 )
+            case .setup:
+                return makeSetup(health: downloadingBackendHealth, permissions: .notDetermined)
+            case .setupAppSwitch:
+                return makeSetup(
+                    health: realBackendHealth,
+                    permissions: .notDetermined,
+                    pasteRoute: .appSwitch
+                )
+            case .setupLimited:
+                return makeSetup(
+                    health: realBackendHealth,
+                    permissions: .notDetermined,
+                    pasteRoute: .protectionOverride(chosenAppsOnly: true)
+                )
+            case .setupReady:
+                return makeSetup(health: realBackendHealth, permissions: .granted)
+            case .setupKeyHeard:
+                let coordinator = makeSetup(health: realBackendHealth, permissions: .granted)
+                advanceSetup(of: coordinator, to: .hotkey)
+                coordinator.setup?.keyWasHeard()
+                return coordinator
+            case .setupPractised:
+                let coordinator = makeSetup(health: realBackendHealth, permissions: .granted)
+                advanceSetup(of: coordinator, to: .practice)
+                coordinator.setup?.practiceText = "Let\u{2019}s move the meeting to half past nine tomorrow."
+                coordinator.setup?.practiceOutcome = .pasteAttempted
+                coordinator.lastDeliveredApp = "Voiceour"
+                return coordinator
             case .erasedFigures:
                 return make(
                     sessions: [],
@@ -694,6 +742,9 @@
             /// every fixture but one, because that is what a fresh install holds;
             /// the guidance card is still absent wherever a fixture has sessions.
             hasCompletedFirstRun: Bool = false,
+            /// Whether the guided setup was finished or skipped. True on every fixture but the
+            /// setup's own, so an empty install shows the console rather than the setup.
+            hasFinishedSetup: Bool = true,
             /// The committed island look. Stock everywhere but the Garage fixtures, which
             /// is also what every overlay golden renders.
             island: IslandAppearance = .stock,
@@ -719,6 +770,7 @@
                 preferredMicrophoneUID: preferredMicrophoneUID,
                 preferredMicrophoneName: preferredMicrophoneName,
                 hasCompletedFirstRun: hasCompletedFirstRun,
+                hasFinishedSetup: hasFinishedSetup,
                 island: island,
                 agentSessionBindingEnabled: agentSessionBindingEnabled,
                 memoryEnabled: memoryEnabled,
@@ -733,6 +785,7 @@
             backend: String = "fake",
             health: ASRBackendHealth? = UIFixtures.devBackendHealth,
             permissions: PermissionState = .granted,
+            pasteRoute: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false),
             /// The last capture asked for a mute the output device could not
             /// provide. Pinned rather than driven: reaching the real verdict
             /// needs a CoreAudio device, which a golden may never depend on.
@@ -759,7 +812,8 @@
             /// stated the same way: no harness coordinator reads an `agents/` folder.
             agentNotes: [AgentNote] = []
         ) -> DictationCoordinator {
-            RenderOverrides.permissions = HarnessPermissions(state: permissions)
+            let pinnedPermissions = HarnessPermissions(state: permissions, pasteRoute: pasteRoute)
+            RenderOverrides.permissions = pinnedPermissions
             let scratch = nextScratchDirectory()
             let asrClient: ASRClienting =
                 asrOverride ?? HarnessASR(transcript: pinnedTranscript, backendHealth: health)
@@ -769,7 +823,7 @@
                 asr: asrClient,
                 tracker: HarnessTracker(),
                 inserter: HarnessInserter(outcome: insertion),
-                permissions: HarnessPermissions(state: permissions),
+                permissions: pinnedPermissions,
                 hotkey: HarnessHotkey(),
                 settings: fixtureSettings ?? settings(backend: backend),
                 activeASRBackend: backend,
@@ -832,6 +886,27 @@
                 backend: realBackend,
                 health: realBackendHealth
             )
+        }
+
+        /// A fresh install on the real backend whose console opens on the guided setup.
+        private static func makeSetup(
+            health: ASRBackendHealth,
+            permissions: PermissionState,
+            pasteRoute: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false)
+        ) -> DictationCoordinator {
+            make(
+                sessions: [],
+                settings: settings(backend: realBackend, hasFinishedSetup: false),
+                backend: realBackend,
+                health: health,
+                permissions: permissions,
+                pasteRoute: pasteRoute
+            )
+        }
+
+        private static func advanceSetup(of coordinator: DictationCoordinator, to step: ConsoleSetupFlow.Step) {
+            guard let setup = coordinator.setup else { return }
+            while setup.step != step { setup.advance() }
         }
 
         private static func makeRecording() -> DictationCoordinator {

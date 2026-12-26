@@ -412,7 +412,7 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
         // The port is read out rather than held: it is a retained reference, so an
         // invalidation racing this tick turns into `CFMachPortIsValid` saying false.
         if let tap = lock.withLock({ eventTap }) {
-            if CFMachPortIsValid(tap) {
+            if CFMachPortIsValid(tap), AccessibilityGrant.current() != .chosenApps {
                 // The callback re-enables on tapDisabled events; this covers a disable
                 // observed between callback invocations.
                 if !CGEvent.tapIsEnabled(tap: tap) {
@@ -421,7 +421,7 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
                 }
                 return
             }
-            Self.log.error("event tap mach port invalidated; rebuilding")
+            Self.log.error("event tap died or lost its full grant; rebuilding")
             teardownTap()
         }
         if installEventTap() {
@@ -457,6 +457,10 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
     }
 
     private func installEventTap() -> Bool {
+        // Under a chosen-apps grant macOS can hand back a tap that never hears a key. Taking
+        // it would retire the passive monitors, which still do, and leave Fn dead.
+        guard AccessibilityGrant.current() != .chosenApps else { return false }
+
         let mask =
             (CGEventMask(1) << CGEventType.flagsChanged.rawValue)
             | (CGEventMask(1) << CGEventType.keyDown.rawValue)

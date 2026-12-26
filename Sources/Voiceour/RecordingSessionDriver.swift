@@ -1,5 +1,6 @@
 import Foundation
 import VoiceCore
+import VoiceMac
 
 /// The live recording leg of a dictation: microphone permission, recorder
 /// start/stop, input metering with auto-stop, and the serialized system-audio
@@ -176,6 +177,78 @@ extension DictationCoordinator {
                 if !shouldContinue { break }
             }
         }
+    }
+
+    // MARK: Microphone check
+
+    /// How long the setup's microphone check listens before it closes the microphone by
+    /// itself, so a setup left on screen does not keep it open.
+    static let microphoneCheckLimit: TimeInterval = 60
+
+    /// Opens the microphone so the setup can show that it hears the reader: the recorder,
+    /// device choice and liveness rule of a dictation, metered and thrown away. Nothing is
+    /// transcribed, muted or kept.
+    ///
+    /// The recorder holds one capture, so a check that replaces another, after the reader
+    /// picks a different microphone, waits for the first to let go.
+    func startMicrophoneCheck() {
+        guard let setup, !isPreparingForTermination, !state.isActive else { return }
+        let previous = microphoneCheck?.task
+        previous?.cancel()
+        setup.microphoneCheck = .opening
+        let identity = runtime.makeUUID()
+        let task = Task { @MainActor in
+            await previous?.value
+            let ending = Task.isCancelled ? .off : await listenForMicrophoneCheck(setup)
+            guard microphoneCheck?.identity == identity else { return }
+            microphoneCheck = nil
+            setup.microphoneCheck = ending
+        }
+        microphoneCheck = (identity: identity, task: task)
+    }
+
+    func stopMicrophoneCheck() {
+        microphoneCheck?.task.cancel()
+    }
+
+    /// Runs one check to its end and returns the state it leaves behind. The temporary
+    /// recording is gone on every path.
+    private func listenForMicrophoneCheck(_ setup: ConsoleSetupFlow) async -> ConsoleSetupFlow.MicrophoneCheck {
+        do {
+            try recorder.start()
+        } catch {
+            return .failed(UserFacingDictationFailure.captureFailed(reason: error.localizedDescription).cause)
+        }
+        defer { setup.inputMeter.reset() }
+        let startedAt = runtime.now()
+        while !Task.isCancelled {
+            let elapsed = runtime.now().timeIntervalSince(startedAt)
+            if recorder.captureIsLive() {
+                setup.microphoneCheck = .listening
+                setup.hear(level: recorder.currentInputLevel() ?? 0)
+            } else if elapsed >= Self.captureWarmUpDeadline {
+                return await .failed(silentMicrophoneCause())
+            }
+            guard elapsed < Self.microphoneCheckLimit else { break }
+            try? await runtime.sleep(Self.inputMeterPollNanoseconds)
+        }
+        await recorder.discardRecording()
+        return .off
+    }
+
+    /// Stops a capture that heard nothing the way a dictation does, because the recorder
+    /// refuses it by name: which device, or that the lid is shut.
+    private func silentMicrophoneCause() async -> String {
+        var reason = "the microphone delivered no audio"
+        do {
+            let audio = try await recorder.stop()
+            try? temporaryAudioRemover(audio.url)
+        } catch RecorderError.captureFailed(let named) {
+            reason = named
+        } catch {
+            reason = error.localizedDescription
+        }
+        return UserFacingDictationFailure.captureFailed(reason: reason).cause
     }
 
     func stopInputMetering(reset: Bool = true) {

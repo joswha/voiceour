@@ -316,10 +316,10 @@ struct ConsoleHomeTab: View {
     }
 }
 
-/// Home's "Get started" checklist: the three things a fresh install cannot
-/// learn from a menu-bar glyph, and nothing else.
+/// Home's "Get started" checklist: what a fresh install that skipped the guided
+/// setup still has to learn, and nothing else.
 ///
-/// A reader cannot otherwise learn the gesture, see that a 1.26 GB model is
+/// A reader cannot otherwise learn the gesture, see that a 0.51 GB model is
 /// downloading, or tell which permissions matter. Those are the three rows.
 /// It is not a settings pane and not a tutorial: every state it names is
 /// already reported on Settings, and this is a temporary readout of the same
@@ -356,7 +356,10 @@ struct ConsoleFirstRunCard: View {
     var body: some View {
         Kit.Card {
             VStack(alignment: .leading, spacing: 4) {
-                Kit.SectionHeader("Get started") { EmptyView() }
+                Kit.SectionHeader("Get started") {
+                    Kit.Button("Open Setup", action: coordinator.openSetup)
+                        .accessibilityIdentifier("home.first-run.setup")
+                }
 
                 // The instruction itself, kept as a header so VoiceOver's
                 // heading navigation lands on what to do, not only on the title.
@@ -384,7 +387,7 @@ struct ConsoleFirstRunCard: View {
                 // clipboard. Missing trust is a documented degradation, so this
                 // row is caution at worst and never critical.
                 row(
-                    "Accessibility — optional",
+                    "Pasting — optional",
                     ConsoleReadiness.insertion(synthPaste),
                     identifier: "home.first-run.accessibility"
                 )

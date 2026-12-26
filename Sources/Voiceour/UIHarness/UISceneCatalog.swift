@@ -167,8 +167,97 @@
                     fixture: .erasedFigures,
                     tags: ["empty"]
                 ),
-                // The three states a fresh install actually meets, in the order a
-                // reader meets them. All three carry Home's first-run card, which
+                // The guided setup a fresh install opens on, step by step. The presses walk
+                // it: each step's way on is a plain button the never-key window takes.
+                console(
+                    "console.setup.permissions",
+                    "The setup's first step, with nothing granted and the model downloading",
+                    tab: .home,
+                    fixture: .setup,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.permissions.switch",
+                    "The setup's first step where macOS grants pasting with a switch",
+                    tab: .home,
+                    fixture: .setupAppSwitch,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.permissions.limited",
+                    "The setup after Voiceour was added for chosen apps only",
+                    tab: .home,
+                    fixture: .setupLimited,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.permissions.granted",
+                    "The setup with both permissions granted and what happens to the words",
+                    tab: .home,
+                    fixture: .setupReady,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.microphone",
+                    "The setup's microphone check hearing a voice",
+                    tab: .home,
+                    fixture: .setupReady,
+                    tags: ["setup", "steps"],
+                    steps: [.press("setup.continue"), .settle(200)]
+                ),
+                console(
+                    "console.setup.key",
+                    "The setup's key step waiting for a tap, its help open",
+                    tab: .home,
+                    fixture: .setupReady,
+                    tags: ["setup", "steps"],
+                    steps: [
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.key.help"), .settle(200),
+                    ]
+                ),
+                console(
+                    "console.setup.key.heard",
+                    "The setup's key lit by the tap Voiceour heard",
+                    tab: .home,
+                    fixture: .setupKeyHeard,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.practice",
+                    "The setup's practice dictation before the first tap",
+                    tab: .home,
+                    fixture: .setupReady,
+                    tags: ["setup", "steps"],
+                    steps: [
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.key.without"), .settle(200),
+                    ]
+                ),
+                console(
+                    "console.setup.practice.done",
+                    "The setup's practice dictation pasted into its box",
+                    tab: .home,
+                    fixture: .setupPractised,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.ready",
+                    "The setup's last step",
+                    tab: .home,
+                    fixture: .setupReady,
+                    tags: ["setup", "steps"],
+                    steps: [
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.key.without"), .settle(120),
+                        .press("setup.practice.skip"), .settle(120),
+                    ]
+                ),
+                // The three states a fresh install that skipped the setup meets, in the
+                // order a reader meets them. All three carry Home's first-run card, which
                 // exists only until a dictation is delivered, so no other scene can
                 // show them: a fixture with sessions has already retired it.
                 console(
@@ -886,6 +975,14 @@
                 // The window at its minimum height: Settings' sidebar and its pages' first
                 // rows in 560 pt.
                 console(
+                    "console.setup.narrow",
+                    "The setup's longest step in the smallest window",
+                    tab: .home,
+                    fixture: .setup,
+                    size: minimumSize,
+                    tags: ["qa", "setup", "narrow"]
+                ),
+                console(
                     "console.settings.short",
                     "Settings as it opens in a window at the minimum height",
                     tab: .settings,
@@ -929,6 +1026,14 @@
                     fixture: .populated,
                     colorScheme: .light,
                     tags: ["light"]
+                ),
+                console(
+                    "console.setup.permissions.light",
+                    "The setup's first step, with nothing granted and the model downloading, light",
+                    tab: .home,
+                    fixture: .setup,
+                    colorScheme: .light,
+                    tags: ["light", "setup"]
                 ),
                 console(
                     "console.home.first-run.ready.light",

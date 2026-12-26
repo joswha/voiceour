@@ -70,6 +70,18 @@ public protocol PermissionsChecking: Sendable {
     func synthPaste() -> PermissionState
     func requestSynthPaste() async -> Bool
     func accessibility() -> PermissionState
+    func pasteGrantRoute() -> PasteGrantRoute
+}
+
+/// Where in System Settings this macOS grants the access pasting needs, which decides the
+/// steps the setup shows.
+public enum PasteGrantRoute: Equatable, Sendable {
+    /// macOS 27.0 to 27.2: a switch per app in Device Control and Data Access.
+    case appSwitch
+    /// macOS 27.3 and later: the app is added to System & App Protection Override, for every
+    /// app or only for chosen ones. `chosenAppsOnly` is the limited grant, under which macOS
+    /// drops the keystroke a paste posts.
+    case protectionOverride(chosenAppsOnly: Bool)
 }
 
 extension PermissionsChecking {
@@ -79,6 +91,10 @@ extension PermissionsChecking {
 
     public func requestSynthPaste() async -> Bool {
         synthPaste() == .granted
+    }
+
+    public func pasteGrantRoute() -> PasteGrantRoute {
+        .appSwitch
     }
 }
 

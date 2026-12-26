@@ -30,6 +30,15 @@ struct SettingsReadinessPage: View {
                 Kit.Rule(inset: VoiceourMetrics.Space.md)
                 SettingsReadinessRow("Microphone", readout: ConsoleReadiness.microphone(coordinator, microphone))
             }
+            Kit.Group {
+                Kit.SettingRow(
+                    "Setup",
+                    caption: "Goes through the permissions, the microphone, the Fn key and a first dictation again."
+                ) {
+                    Kit.Button("Open Setup", action: coordinator.openSetup)
+                        .accessibilityIdentifier("system.setup.open")
+                }
+            }
         }
     }
 
