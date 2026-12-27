@@ -79,6 +79,12 @@ public protocol PermissionsChecking: Sendable {
     func requestSynthPaste() async -> Bool
     func accessibility() -> PermissionState
     func pasteGrantRoute() -> PasteGrantRoute
+    /// Whether a paste may go to this app. `synthPaste()` answers for every app at once, so it
+    /// says no where the user chose some; this says yes for each of those.
+    func synthPaste(into bundleID: String?) -> PermissionState
+    /// Lets macOS ask the user about one app, which it does where they set that app to Ask
+    /// First. It shows nothing for an app they did not choose.
+    func requestSynthPaste(into bundleID: String)
 }
 
 /// Where in System Settings this macOS grants the access pasting needs, which decides the
@@ -87,12 +93,30 @@ public enum PasteGrantRoute: Equatable, Sendable {
     /// macOS 27.0 to 27.2: a switch per app in Device Control and Data Access.
     case appSwitch
     /// macOS 27.3 and later: the app is added to System & App Protection Override, for every
-    /// app or only for chosen ones. `chosenAppsOnly` is the limited grant, under which the
-    /// keystroke Voiceour's paste posts reaches no app.
+    /// app or only for chosen ones. `chosenAppsOnly` while the second is what it has.
     case protectionOverride(chosenAppsOnly: Bool)
 }
 
+/// How far the paste permission reaches.
+public enum PasteReach: Equatable, Sendable {
+    case none
+    /// macOS 27.3 and later: the apps the user chose, and no others.
+    case chosenApps
+    case everyApp
+}
+
 extension PermissionsChecking {
+    public var pasteReach: PasteReach {
+        if synthPaste() == .granted { return .everyApp }
+        return pasteGrantRoute() == .protectionOverride(chosenAppsOnly: true) ? .chosenApps : .none
+    }
+
+    public func synthPaste(into bundleID: String?) -> PermissionState {
+        synthPaste()
+    }
+
+    public func requestSynthPaste(into bundleID: String) {}
+
     public func requestMicrophone() async -> Bool {
         microphone() == .granted
     }

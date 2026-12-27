@@ -295,16 +295,8 @@ enum ConsoleReadiness {
         }
     }
 
-    /// How to turn a grant for chosen apps only into one that works. Said wherever the missing
-    /// access is, because a reader who gave that grant believes they have allowed Voiceour.
-    private static var limitedGrantRemedy: String {
-        let labels = SystemSettingsLabels.shown
-        return "Voiceour is on the list for chosen apps only. To let it paste and keep the key from other apps, "
-            + "remove it there and add it again with \u{201C}\(labels.overrideProtections)\u{201D}."
-    }
-
     static func capture(
-        _ coordinator: DictationCoordinator, _ accessibility: PermissionState, route: PasteGrantRoute
+        _ coordinator: DictationCoordinator, _ accessibility: PermissionState, reach: PasteReach
     ) -> ConsoleReadout {
         if accessibility == .granted {
             return ConsoleReadout(
@@ -315,11 +307,11 @@ enum ConsoleReadiness {
         }
         return ConsoleReadout(
             label: "PASSIVE FALLBACK",
-            severity: .warn,
-            detail: route == .protectionOverride(chosenAppsOnly: true)
-                ? "macOS may also react to the key. \(limitedGrantRemedy)"
-                : "The key still starts and finishes a dictation. Until Voiceour is allowed to control your Mac, "
-                    + "macOS may react to it too, and Escape in another app does not reach Voiceour.",
+            // The reader chose this reach and the key works, so it is a fact and no warning.
+            severity: reach == .chosenApps ? .neutral : .warn,
+            detail: "The key still starts and finishes a dictation. "
+                + (reach == .chosenApps ? "With chosen apps only, " : "Until Voiceour is allowed to control your Mac, ")
+                + "macOS may react to it too, and Escape in another app does not reach Voiceour.",
             remediation: systemSettings(
                 label: "Open System Settings for key capture",
                 identifier: "system.capture.settings",
@@ -328,27 +320,33 @@ enum ConsoleReadiness {
         )
     }
 
-    static func insertion(
-        _ coordinator: DictationCoordinator, _ synthPaste: PermissionState, route: PasteGrantRoute
-    ) -> ConsoleReadout {
-        if synthPaste == .granted {
-            return ConsoleReadout(
+    static func insertion(_ coordinator: DictationCoordinator, _ reach: PasteReach) -> ConsoleReadout {
+        func settings(_ label: String) -> ConsoleRemediation {
+            systemSettings(
+                label: label, identifier: "system.insertion.settings", open: { coordinator.askForPasting() })
+        }
+        return switch reach {
+        case .everyApp:
+            ConsoleReadout(
                 label: "PASTE READY",
                 severity: .ok,
                 detail: "Eligible text targets can receive Cmd-V after dictation."
             )
-        }
-        return ConsoleReadout(
-            label: "COPY-ONLY RISK",
-            severity: .warn,
-            detail: route == .protectionOverride(chosenAppsOnly: true)
-                ? "Your words are only copied. \(limitedGrantRemedy)"
-                : "Voiceour will keep transcripts on the clipboard when synthetic paste is unavailable or unsafe.",
-            remediation: systemSettings(
-                label: "Open System Settings for pasting",
-                identifier: "system.insertion.settings",
-                open: { coordinator.askForPasting() }
+        case .chosenApps:
+            ConsoleReadout(
+                label: "CHOSEN APPS",
+                severity: .ok,
+                detail: "Voiceour pastes into the apps you chose in System Settings. In all others it copies.",
+                remediation: settings("Change the apps Voiceour may paste into")
             )
-        )
+        case .none:
+            ConsoleReadout(
+                label: "COPY-ONLY RISK",
+                severity: .warn,
+                detail: "Voiceour will keep transcripts on the clipboard when synthetic paste is unavailable or "
+                    + "unsafe.",
+                remediation: settings("Open System Settings for pasting")
+            )
+        }
     }
 }

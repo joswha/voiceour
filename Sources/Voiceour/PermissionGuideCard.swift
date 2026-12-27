@@ -1,4 +1,5 @@
 import SwiftUI
+import VoiceCore
 import VoiceMac
 
 extension SystemSettingsLabels {
@@ -9,11 +10,17 @@ extension SystemSettingsLabels {
 /// What the guide's card says at one stage.
 ///
 /// The card explains; it does not sell. Each warning macOS shows gets what Voiceour's code does
-/// with it, “not used” included, and while pasting is asked for every card says how to decline
-/// and what the reader keeps. What only the smaller permission's reader loses is Voiceour's
-/// limit, and is said as one. A change to what the code reads or posts under this access changes
-/// these sentences with it (docs/runtime.md › macOS permissions and signing).
+/// with it, “not used” included, both reaches macOS offers get what the reader has with them, and
+/// while pasting is asked for every card says how to decline and what is left. A change to what
+/// the code reads or posts under this access changes these sentences with it (docs/runtime.md ›
+/// macOS permissions and signing).
 struct PermissionGuideContent: Equatable {
+    /// One of the two reaches macOS offers, by the name of its button.
+    struct Choice: Equatable {
+        var title: String
+        var detail: String
+    }
+
     struct Warning: Equatable {
         /// As macOS words it, so the reader can match the two lists line by line.
         var title: String
@@ -26,8 +33,11 @@ struct PermissionGuideContent: Equatable {
         }
     }
 
+    /// Its number among the steps of a first grant.
+    var step: Int?
     var title: String
     var text: String?
+    var choices: [Choice] = []
     var route: [String] = []
     var warnings: [Warning] = []
     /// What to do about the warnings once they are read.
@@ -35,7 +45,14 @@ struct PermissionGuideContent: Equatable {
     var reason: String?
     var wayOut: String?
 
-    init(stage: PermissionGuideStage, errand: PermissionErrand, labels: SystemSettingsLabels) {
+    /// `mayDecline` while there is a permission to say no to, and Not Now on the card to say it.
+    init(stage: PermissionGuideStage, errand: PermissionErrand, labels: SystemSettingsLabels, mayDecline: Bool) {
+        step = errand == .pasting ? stage.step : nil
+        func decline(_ how: String) -> String? {
+            mayDecline ? "Rather not? \(how) Voiceour then copies and you press \u{2318}V." : nil
+        }
+        let leaving = decline("Click Not Now.")
+        let cancelling = decline("Click \u{201C}\(labels.cancel)\u{201D}, then Not Now here.")
         switch stage {
         case .add:
             title = "Add Voiceour to this list"
@@ -45,15 +62,29 @@ struct PermissionGuideContent: Equatable {
             reason =
                 "macOS lets Voiceour press keys for you only from this list. It presses \u{2318}V, so your words "
                 + "land where your cursor is."
-            wayOut = Self.leaving
+            wayOut = leaving
         case .choice:
-            title = "To paste, Voiceour needs \u{201C}\(labels.overrideProtections)\u{201D}"
-            text =
-                "It is the larger permission of the two. With \u{201C}\(labels.chooseApps)\u{201D}, which macOS "
-                + "highlights, Voiceour only copies and you press \u{2318}V."
-            reason =
-                "The next screen lists everything it allows, and this card says what Voiceour does with each part."
-            wayOut = Self.cancelling(labels)
+            title = "Choose where Voiceour may paste"
+            choices = Self.choices(labels)
+            reason = Self.copiesEitherWay
+            wayOut = cancelling
+        case .apps:
+            if let app = errand.appName {
+                title = "Set \(app) to \u{201C}\(labels.atAnyTime)\u{201D}"
+                text =
+                    "If \(app) is not in this list, click + and choose it. When it says "
+                    + "\u{201C}\(labels.atAnyTime)\u{201D}, click \u{201C}\(labels.done)\u{201D}."
+            } else {
+                title = "Add the apps you dictate into"
+                text =
+                    "Click + and choose an app, such as Notes, Mail or your browser. Set each one to "
+                    + "\u{201C}\(labels.atAnyTime)\u{201D}: with \u{201C}\(labels.askFirst)\u{201D}, macOS asks again "
+                    + "every day. When you have them all, click \u{201C}\(labels.done)\u{201D}."
+                reason =
+                    "Voiceour presses \u{2318}V in these apps and checks what kind of field you are in. Terminals and "
+                    + "code editors can stay out: it only copies there."
+                wayOut = decline("Click \u{201C}\(labels.done)\u{201D} without adding an app, then Not Now here.")
+            }
         case .warnings:
             title = "What Voiceour does with this"
             text = "The same five appear for every app that asks for this. They say what the access allows."
@@ -61,36 +92,40 @@ struct PermissionGuideContent: Equatable {
             decision =
                 "If you agree, click \u{201C}\(labels.ok)\u{201D} on all five, then "
                 + "\u{201C}\(labels.allowOverride)\u{201D}."
-            wayOut = Self.cancelling(labels)
+            wayOut = cancelling
         case .confirm:
-            title = "Touch ID or your password turns it on"
-            text =
-                "This is the last step before Voiceour has the access you read about. Your password goes to macOS; "
-                + "Voiceour does not see it."
-            wayOut = Self.cancelling(labels)
+            title = "macOS checks that it is you"
+            text = "Use Touch ID or your password. It goes to macOS; Voiceour does not see it."
+            wayOut = cancelling
         case .outline:
             title = "The way to allow pasting"
             route = [
                 "Click + under the list and choose Voiceour.",
-                "Click \u{201C}\(labels.overrideProtections)\u{201D}.",
-                "Read the five warnings and answer them.",
-                "Confirm with Touch ID or your password.",
+                "Click \u{201C}\(labels.chooseApps)\u{201D} or \u{201C}\(labels.overrideProtections)\u{201D}.",
+                "Add your apps, or read the five warnings and answer them.",
+                "Use Touch ID or your password when macOS asks.",
             ]
-            wayOut = Self.cancelling(labels)
-        case .limited:
-            title = "\u{201C}\(labels.chooseApps)\u{201D} is not enough for Voiceour"
+            wayOut = cancelling
+        case .chosen:
+            title = "Voiceour pastes into the apps you chose"
+            text = "To add or remove apps, click \u{24D8} next to Voiceour in this list."
+            reason =
+                "To let it paste in every app instead, select Voiceour, click \u{2212} and confirm. Then add it again "
+                + "with + and click \u{201C}\(labels.overrideProtections)\u{201D}."
+        case .addApp:
+            let app = errand.appName ?? "one more app"
+            title = "Let Voiceour paste into \(app)"
             text =
-                "Voiceour is on the list for chosen apps only, and then it can only copy. To let it paste, select "
-                + "Voiceour, click \u{2212} and confirm. Then add it again with + and click "
-                + "\u{201C}\(labels.overrideProtections)\u{201D}."
-            wayOut = Self.leaving
+                "Click \u{24D8} next to Voiceour in this list. If \(app) is not among its apps, add it with +. Then "
+                + "set it to \u{201C}\(labels.atAnyTime)\u{201D} and click \u{201C}\(labels.done)\u{201D}."
+            wayOut = "Rather not? Close System Settings. Voiceour keeps copying there, and you press \u{2318}V."
         case .turnOn:
             title = "Turn on Voiceour in this list"
             text =
                 "The list is \u{201C}\(labels.list)\u{201D}. If Voiceour is missing, add it with +. macOS may ask for "
                 + "Touch ID or your password."
             reason = "macOS describes everything this access allows. \(Self.purpose)"
-            wayOut = Self.leaving
+            wayOut = leaving
         case .microphone:
             title = "Turn on Voiceour in this list"
             text =
@@ -105,26 +140,53 @@ struct PermissionGuideContent: Equatable {
             text =
                 "macOS gives Voiceour the microphone only after a restart. If Voiceour does not come back by "
                 + "itself, open it again."
-        case .done:
-            title = errand == .pasting ? "Voiceour can paste now" : "Voiceour may use the microphone now"
-            text =
-                errand == .pasting
-                ? "Taking you back to Voiceour."
-                : "Taking you back. If Voiceour hears nothing, quit it and open it again."
+        case .done(let reach):
+            switch errand {
+            case .pasting, .changingApps:
+                title = Self.news(of: reach) ?? "Voiceour can paste now"
+                text = "Taking you back to Voiceour."
+            case .addingApp(let app, _):
+                title = "Voiceour can now paste into \(app)"
+                text = "Taking you back to \(app)."
+            case .microphone:
+                title = "Voiceour may use the microphone now"
+                text = "Taking you back. If Voiceour hears nothing, quit it and open it again."
+            }
         }
     }
+
+    /// What macOS has just allowed; nil for nothing.
+    static func news(of reach: PasteReach) -> String? {
+        switch reach {
+        case .none: nil
+        case .chosenApps: "Voiceour can now paste into the apps you chose"
+        case .everyApp: "Voiceour can paste now"
+        }
+    }
+
+    /// The two reaches, in the order Apple recommends them.
+    static func choices(_ labels: SystemSettingsLabels) -> [Choice] {
+        [
+            Choice(
+                title: labels.chooseApps,
+                detail: "Voiceour pastes into the apps you add and copies in all others. macOS keeps protecting the "
+                    + "rest."
+            ),
+            Choice(
+                title: labels.overrideProtections,
+                detail: "Voiceour pastes in every app, and Escape discards a dictation from any of them. macOS shows "
+                    + "five warnings first, because this allows far more."
+            ),
+        ]
+    }
+
+    /// What neither choice changes, said beside them so that nobody picks the larger one for it.
+    static let copiesEitherWay = "Terminals, code editors and password fields only get a copy, whichever you choose."
 
     /// What Voiceour uses the access for, wherever macOS describes all of it at once.
     static let purpose =
         "Voiceour uses it to press \u{2318}V for you, to notice Fn and Escape among the keys you press, and to check "
         + "what kind of field you are in. It neither keeps nor sends the other keys."
-
-    private static func cancelling(_ labels: SystemSettingsLabels) -> String {
-        "Rather not? Click \u{201C}\(labels.cancel)\u{201D}, then Not Now here. Voiceour then copies and you press "
-            + "\u{2318}V."
-    }
-
-    private static let leaving = "Rather not? Click Not Now. Voiceour then copies and you press \u{2318}V."
 
     static func warnings(_ labels: SystemSettingsLabels) -> [Warning] {
         [
@@ -150,8 +212,8 @@ struct PermissionGuideContent: Equatable {
     /// Everything the card says, as VoiceOver hears it when the stage changes. All of it,
     /// because the card never takes focus and its reader cannot go to it.
     var announcement: String {
-        ([title, text].compactMap { $0 } + route + warnings.map(\.spoken)
-            + [decision, reason, wayOut].compactMap { $0 })
+        ([title, text].compactMap { $0 } + choices.flatMap { [$0.title, $0.detail] } + route
+            + warnings.map(\.spoken) + [decision, reason, wayOut].compactMap { $0 })
             .map { $0.hasSuffix(".") ? $0 : $0 + "." }
             .joined(separator: " ")
     }
@@ -165,7 +227,7 @@ struct PermissionGuideCard: View {
     private let hide: () -> Void
     @Environment(\.theme) private var theme
 
-    /// `decline` nil leaves Not Now out, for an errand that cannot be done without.
+    /// `decline` nil leaves Not Now out.
     init(
         stage: PermissionGuideStage,
         errand: PermissionErrand,
@@ -174,7 +236,7 @@ struct PermissionGuideCard: View {
         hide: @escaping () -> Void
     ) {
         self.stage = stage
-        content = PermissionGuideContent(stage: stage, errand: errand, labels: labels)
+        content = PermissionGuideContent(stage: stage, errand: errand, labels: labels, mayDecline: decline != nil)
         self.decline = decline
         self.hide = hide
     }
@@ -191,6 +253,9 @@ struct PermissionGuideCard: View {
                 line(text, .body)
                     .accessibilityIdentifier("guide.text")
             }
+            if !content.choices.isEmpty {
+                PermissionGuideChoices(choices: content.choices)
+            }
             ForEach(Array(content.route.enumerated()), id: \.offset) { index, step in
                 SetupNumberedStep(number: index + 1, text: step)
             }
@@ -205,7 +270,7 @@ struct PermissionGuideCard: View {
                 line(reason, .meta)
                     .accessibilityIdentifier("guide.reason")
             }
-            if stage != .done {
+            if !stage.isDone {
                 footer
             }
         }
@@ -224,13 +289,13 @@ struct PermissionGuideCard: View {
             Text("Voiceour guide")
                 .roleStyle(.label)
             Spacer(minLength: 0)
-            if let step = stage.step {
+            if let step = content.step {
                 Text("Step \(step) of \(PermissionGuideStage.stepCount)")
                     .roleStyle(.label)
                     .monospacedDigit()
                     .accessibilityIdentifier("guide.step")
             }
-            if stage != .done {
+            if !stage.isDone {
                 Kit.IconButton(systemImage: "xmark", label: "Hide guide", action: hide)
                     .accessibilityIdentifier("guide.hide")
             }
@@ -265,6 +330,29 @@ struct PermissionGuideCard: View {
     /// a 1440 pt display.
     static let width: CGFloat = 320
     private static let shape = RoundedRectangle(cornerRadius: Kit.Metrics.cardRadius, style: .continuous)
+}
+
+/// The two reaches macOS offers and what the reader has with each. On the card beside the sheet
+/// that asks, and in the setup before it.
+struct PermissionGuideChoices: View {
+    let choices: [PermissionGuideContent.Choice]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
+            ForEach(choices, id: \.title) { choice in
+                VStack(alignment: .leading, spacing: VoiceourMetrics.Space.xs) {
+                    Text(choice.title)
+                        .roleStyle(.rowTitle)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(choice.detail)
+                        .roleStyle(.meta)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
 }
 
 /// macOS's five warnings in its own words, whether Voiceour uses each, and for what. On the card

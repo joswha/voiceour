@@ -236,6 +236,7 @@ struct VoiceCoreTests {
             InsertionSafetyPolicy.targetChangedBeforeCopy,
             InsertionSafetyPolicy.targetChangedAfterCopy,
             InsertionSafetyPolicy.missingSynthPastePermission,
+            InsertionSafetyPolicy.appNotChosen,
             InsertionSafetyPolicy.postEventFailed,
             InsertionSafetyPolicy.pasteboardWriteFailed,
             InsertionSafetyPolicy.cancelledAfterCopy,

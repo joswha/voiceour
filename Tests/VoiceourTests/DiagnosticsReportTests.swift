@@ -24,17 +24,28 @@ struct DiagnosticsReportTests {
             coordinator: coordinator,
             microphone: .granted,
             accessibility: .denied,
-            synthPaste: .notDetermined
+            pasteReach: .none
         )
 
         #expect(report.contains(GraniteModelContract.modelId))
         // No probe has answered in this test, which is itself a named status.
         #expect(report.contains("status: unknown"))
+        #expect(report.contains("synthetic paste: denied"))
         // No selection saved means automatic device choice, and the report says so.
         #expect(report.contains("microphone selection: automatic"))
         #expect(report.contains("settings: /pinned/settings.json"))
         #expect(report.contains("recent sessions: /pinned/recent-sessions.json"))
         #expect(report.contains(DiagnosticsReport.selfTestCommand))
+    }
+
+    /// macOS answers no for every app at once under this grant, and a report that repeated it
+    /// would send its reader looking for a permission that is there.
+    @Test func aGrantForChosenAppsIsNotReportedAsDenied() {
+        let report = DiagnosticsReport.text(
+            coordinator: makeCoordinator(backend: "granite"), microphone: .granted, accessibility: .denied,
+            pasteReach: .chosenApps
+        )
+        #expect(report.contains("  synthetic paste: chosen apps\n"))
     }
 
     @Test(arguments: [false, true])
@@ -43,7 +54,7 @@ struct DiagnosticsReportTests {
             backend: "granite", polisher: enabled ? ScriptedPolisher(.success("unused")) : nil
         )
         let report = DiagnosticsReport.text(
-            coordinator: coordinator, microphone: .granted, accessibility: .granted, synthPaste: .granted
+            coordinator: coordinator, microphone: .granted, accessibility: .granted, pasteReach: .everyApp
         )
         let lines = report.split(separator: "\n").filter { $0.contains("polish:") }
         #expect(lines == [enabled ? "  polish: on" : "  polish: off"])
@@ -64,7 +75,7 @@ struct DiagnosticsReportTests {
             coordinator: coordinator,
             microphone: .granted,
             accessibility: .granted,
-            synthPaste: .granted
+            pasteReach: .everyApp
         )
 
         #expect(report.contains("  keep dictations in memory: off\n"))
@@ -107,7 +118,7 @@ struct DiagnosticsReportTests {
             coordinator: coordinator,
             microphone: .granted,
             accessibility: .granted,
-            synthPaste: .granted
+            pasteReach: .everyApp
         )
 
         #expect(report.contains("  keep dictations in memory: on\n"))
@@ -136,7 +147,7 @@ struct DiagnosticsReportTests {
             coordinator: coordinator,
             microphone: .granted,
             accessibility: .granted,
-            synthPaste: .granted
+            pasteReach: .everyApp
         )
 
         #expect(report.contains("  sort entries with jev: off\n"))
@@ -159,7 +170,7 @@ struct DiagnosticsReportTests {
             coordinator: coordinator,
             microphone: .granted,
             accessibility: .granted,
-            synthPaste: .granted
+            pasteReach: .everyApp
         )
 
         #expect(report.contains("  sort entries with jev: on\n"))
@@ -195,7 +206,7 @@ struct DiagnosticsReportTests {
             coordinator: coordinator,
             microphone: .granted,
             accessibility: .granted,
-            synthPaste: .granted
+            pasteReach: .everyApp
         )
 
         #expect(report.contains("  typesafe key: environment\n"))

@@ -186,10 +186,10 @@
                     tags: ["setup"]
                 ),
                 console(
-                    "console.setup.permissions.limited",
-                    "The setup after Voiceour was added for chosen apps only",
+                    "console.setup.permissions.chosen",
+                    "The setup with pasting allowed into chosen apps",
                     tab: .home,
-                    fixture: .setupLimited,
+                    fixture: .setupChosenApps,
                     tags: ["setup"]
                 ),
                 console(
@@ -299,6 +299,19 @@
                     "The setup's last step without a key, the model still on its way",
                     tab: .home,
                     fixture: .setupDownloading,
+                    tags: ["setup", "steps"],
+                    steps: [
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.key.without"), .settle(120),
+                        .press("setup.practice.skip"), .settle(120),
+                    ]
+                ),
+                console(
+                    "console.setup.ready.chosen",
+                    "The setup's last step where Voiceour pastes into chosen apps",
+                    tab: .home,
+                    fixture: .setupChosenApps,
                     tags: ["setup", "steps"],
                     steps: [
                         .press("setup.continue"), .settle(120),
@@ -766,6 +779,14 @@
                     "Settings' Capture page with capture and insertion denied",
                     tab: .settings,
                     fixture: .backendUnavailable,
+                    tags: ["steps"],
+                    steps: settingsPage("capture")
+                ),
+                console(
+                    "console.settings.capture.chosen",
+                    "Settings' Capture page where Voiceour pastes into chosen apps",
+                    tab: .settings,
+                    fixture: .chosenApps,
                     tags: ["steps"],
                     steps: settingsPage("capture")
                 ),
@@ -1374,6 +1395,11 @@
                     fixture: .pastedUnlinked
                 ),
                 menu(
+                    "menu.copied.add-app",
+                    "Menu bar popover after a dictation into an app the reader has not chosen",
+                    fixture: .copiedForAppNotChosen
+                ),
+                menu(
                     "menu.downloading",
                     "Menu bar popover while the speech model downloads",
                     fixture: .backendDownloading
@@ -1899,11 +1925,17 @@
                 guide("guide.pasting.warnings", "The guide beside macOS's five warnings", .warnings, height: 660),
                 guide("guide.pasting.confirm", "The guide while macOS asks who is there", .confirm, height: 320),
                 guide("guide.pasting.outline", "The guide beside a sheet it does not know", .outline, height: 364),
-                guide("guide.pasting.limited", "The guide after a Choose Apps grant", .limited, height: 340),
+                guide("guide.pasting.apps", "The guide beside the sheet of chosen apps", .apps, height: 420),
+                guide(
+                    "guide.pasting.chosen", "The guide for a reader who chose apps before", .chosen,
+                    errand: .changingApps, height: 340),
+                guide(
+                    "guide.pasting.add-app", "The guide to one more chosen app", .addApp,
+                    errand: .addingApp(name: "Slack", bundleID: "com.tinyspeck.slackmacgap"), height: 320),
                 guide(
                     "guide.pasting.switch", "The guide where macOS grants pasting with a switch", .turnOn, height: 420,
                     labels: UIFixtures.labelsBeforeOverride),
-                guide("guide.pasting.done", "The guide's goodbye", .done, height: 168),
+                guide("guide.pasting.done", "The guide's goodbye", .done(.everyApp), height: 168),
                 guide(
                     "guide.microphone", "The guide beside the Microphone list", .microphone, errand: .microphone,
                     height: 340),

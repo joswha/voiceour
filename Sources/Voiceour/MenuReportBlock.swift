@@ -20,6 +20,9 @@ struct MenuReportBlock: View {
     let summary: InsertionOutcomeSummary?
     let link: MenuReportLink?
     let openThread: (AgentSessionKey) -> Void
+    /// The app this dictation was only copied for, when the reader could let Voiceour paste there.
+    let appToAllow: String?
+    let allowApp: () -> Void
     @Environment(\.theme) private var theme
 
     init(
@@ -27,13 +30,17 @@ struct MenuReportBlock: View {
         isCopied: Binding<Bool>,
         summary: InsertionOutcomeSummary?,
         link: MenuReportLink?,
-        openThread: @escaping (AgentSessionKey) -> Void
+        openThread: @escaping (AgentSessionKey) -> Void,
+        appToAllow: String?,
+        allowApp: @escaping () -> Void
     ) {
         self.text = text
         self._isCopied = isCopied
         self.summary = summary
         self.link = link
         self.openThread = openThread
+        self.appToAllow = appToAllow
+        self.allowApp = allowApp
     }
 
     var body: some View {
@@ -56,6 +63,10 @@ struct MenuReportBlock: View {
                     if let link {
                         linkLine(link)
                     }
+                    if let appToAllow {
+                        linkButton("Let Voiceour paste into \(appToAllow)", action: allowApp)
+                            .accessibilityIdentifier("menu.report.allow-app")
+                    }
                 }
             }
         }
@@ -75,34 +86,36 @@ struct MenuReportBlock: View {
     private func linkLine(_ link: MenuReportLink) -> some View {
         switch link {
         case .thread(let title, let key):
-            Button {
-                openThread(key)
-            } label: {
-                HStack(spacing: VoiceourMetrics.Space.xs) {
-                    // The link colour says "this goes somewhere" without a plate,
-                    // which would make the line a second bounded control beside
-                    // the primary.
-                    Text(title)
-                        .roleStyle(.meta)
-                        .foregroundStyle(theme.accentText)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: VoiceourMetrics.Icon.mark, weight: .semibold))
-                        .foregroundStyle(theme.text3)
-                        .accessibilityHidden(true)
-                }
-                // The kit's control height, so the line is a full hit target.
-                .frame(maxWidth: .infinity, minHeight: Kit.Metrics.controlHeight, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.borderless)
-            .accessibilityLabel("Open thread, \(title)")
-            .accessibilityIdentifier("menu.report.thread")
+            linkButton(title) { openThread(key) }
+                .accessibilityLabel("Open thread, \(title)")
+                .accessibilityIdentifier("menu.report.thread")
         case .unlinked(let miss):
             caption("Not linked. \(miss.sentence)", color: theme.text2)
                 .accessibilityIdentifier("menu.report.unlinked")
         }
+    }
+
+    private func linkButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: VoiceourMetrics.Space.xs) {
+                // The link colour says "this goes somewhere" without a plate,
+                // which would make the line a second bounded control beside
+                // the primary.
+                Text(title)
+                    .roleStyle(.meta)
+                    .foregroundStyle(theme.accentText)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: VoiceourMetrics.Icon.mark, weight: .semibold))
+                    .foregroundStyle(theme.text3)
+                    .accessibilityHidden(true)
+            }
+            // The kit's control height, so the line is a full hit target.
+            .frame(maxWidth: .infinity, minHeight: Kit.Metrics.controlHeight, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
     }
 
     private func detailColor(for severity: StatusSeverity) -> Color {

@@ -200,8 +200,8 @@
             case setup
             /// The same step on macOS 27.0 to 27.2, where pasting is a switch per app.
             case setupAppSwitch
-            /// The model ready and Voiceour added with Choose Apps: a grant that cannot paste.
-            case setupLimited
+            /// `setupReady` with Voiceour added with Choose Apps, so it pastes into those alone.
+            case setupChosenApps
             /// Back from System Settings without having allowed pasting there. Stated, because
             /// the press that asks opens the real System Settings.
             case setupWaiting
@@ -252,6 +252,11 @@
             case sidecarFailure
             /// Real backend, healthy sidecar, every permission granted.
             case backendReady
+            /// `backendReady` with pasting allowed into chosen apps alone.
+            case chosenApps
+            /// The menu after a dictation into an app outside the chosen ones: copied, with the
+            /// offer to let Voiceour paste there.
+            case copiedForAppNotChosen
             /// Real backend whose health probe fails, permissions denied.
             case backendUnavailable
             /// Real backend part-way through acquiring its 0.51 GB artifact.
@@ -386,10 +391,11 @@
                 let coordinator = makeSetup(health: realBackendHealth, permissions: .notDetermined)
                 coordinator.setup?.askedForPasting = true
                 return coordinator
-            case .setupLimited:
+            case .setupChosenApps:
                 return makeSetup(
                     health: realBackendHealth,
-                    permissions: .notDetermined,
+                    permissions: .granted,
+                    paste: .denied,
                     pasteRoute: .protectionOverride(chosenAppsOnly: true)
                 )
             case .setupReady:
@@ -448,6 +454,26 @@
                 return makeSidecarFailure()
             case .backendReady:
                 return makeBackendReady(island: .stock)
+            case .chosenApps:
+                return make(
+                    sessions: history,
+                    settings: settings(backend: realBackend),
+                    backend: realBackend,
+                    health: realBackendHealth,
+                    paste: .denied,
+                    pasteRoute: .protectionOverride(chosenAppsOnly: true)
+                )
+            case .copiedForAppNotChosen:
+                let coordinator = make(
+                    sessions: history,
+                    paste: .denied,
+                    pasteRoute: .protectionOverride(chosenAppsOnly: true)
+                )
+                coordinator.lastTranscript = "Can you look at the release notes before lunch?"
+                coordinator.lastOutcome = .copiedOnly(reason: InsertionSafetyPolicy.appNotChosen)
+                coordinator.lastDeliveredApp = "Slack"
+                coordinator.lastDeliveredBundleID = "com.tinyspeck.slackmacgap"
+                return coordinator
             case .islandLook:
                 return makeBackendReady(island: IslandLook.arcticPlatinum.appearance)
             case .islandCustom:

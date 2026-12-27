@@ -22,22 +22,22 @@ struct SetupPermissionsStep: View {
     let openMicrophoneSettings: () -> Void
 
     private enum Pasting {
-        case granted
-        /// macOS 27.3 and later: allowed for chosen apps only, which cannot paste.
-        case limited
+        case everyApp
+        case chosenApps
         case declined
         case waiting
         case unasked
     }
 
     private var pasting: Pasting {
-        if grants.canPaste { return .granted }
-        if flow.declinedPasting { return .declined }
-        if grants.route == .protectionOverride(chosenAppsOnly: true) { return .limited }
-        return flow.askedForPasting ? .waiting : .unasked
+        switch grants.reach {
+        case .everyApp: .everyApp
+        case .chosenApps: .chosenApps
+        case .none: flow.declinedPasting ? .declined : flow.askedForPasting ? .waiting : .unasked
+        }
     }
 
-    private var pastingIsSettled: Bool { pasting == .granted || pasting == .declined }
+    private var pastingIsSettled: Bool { pasting != .waiting && pasting != .unasked }
     private var microphoneIsSettled: Bool { !needsMicrophone || grants.microphone == .granted }
 
     var body: some View {
@@ -83,12 +83,16 @@ struct SetupPermissionsStep: View {
             title: "Let Voiceour paste for you",
             caption: pastingCaption,
             pill: pastingPill,
-            isDone: pasting == .granted,
+            isDone: grants.reach != .none,
             identifier: "setup.paste"
         ) {
             switch pasting {
-            case .granted:
+            case .everyApp:
                 EmptyView()
+            case .chosenApps:
+                Kit.Button("Change Apps\u{2026}", action: allowPasting)
+                    .accessibilityLabel("Change the apps Voiceour may paste into")
+                    .accessibilityIdentifier("setup.paste.settings")
             case .declined:
                 Kit.Button("Allow Pasting", action: allowPasting)
                     .accessibilityIdentifier("setup.paste.allow")
@@ -97,7 +101,7 @@ struct SetupPermissionsStep: View {
                     .accessibilityLabel("Allow pasting")
                     .accessibilityIdentifier("setup.paste.allow")
                 notNow
-            case .waiting, .limited:
+            case .waiting:
                 Kit.Button("Open System Settings\u{2026}", prominence: .primary, action: allowPasting)
                     .accessibilityLabel("Open System Settings for pasting")
                     .accessibilityIdentifier("setup.paste.settings")
@@ -114,11 +118,10 @@ struct SetupPermissionsStep: View {
 
     private var pastingCaption: String? {
         switch pasting {
-        case .granted:
+        case .everyApp:
             nil
-        case .limited:
-            "Voiceour was added with \u{201C}\(SystemSettingsLabels.shown.chooseApps)\u{201D}. That is not enough "
-                + "for it to paste, so it has to be added again."
+        case .chosenApps:
+            "Voiceour pastes into the apps you chose. In all others it copies, and you press \u{2318}V."
         case .declined:
             "Your words go to the clipboard and you press \u{2318}V."
         case .unasked:
@@ -131,8 +134,8 @@ struct SetupPermissionsStep: View {
 
     private var pastingPill: (word: String, tone: Kit.Pill.Tone)? {
         switch pasting {
-        case .granted: ("Allowed", .success)
-        case .limited: ("Limited", .caution)
+        case .everyApp: ("Allowed", .success)
+        case .chosenApps: ("Chosen apps", .success)
         case .declined: ("Copy only", .neutral)
         case .waiting: ("Waiting for macOS", .info)
         case .unasked: ("Optional", .neutral)
@@ -243,11 +246,11 @@ private struct SetupPermissionCard<Actions: View>: View {
 
 /// The steps System Settings takes for pasting on this macOS, with the button names it shows.
 ///
-/// From macOS 27.3 the app has to be added by hand, and the sheet that follows highlights the
-/// choice Voiceour cannot paste with, so the steps say what each one leads to and picture it.
-/// What Voiceour does with each warning is the permission guide's to say, beside the warnings
-/// themselves; it folds out here too, for a reader who wants to know before going, or whose
-/// display leaves the guide no room.
+/// From macOS 27.3 the app has to be added by hand, and the sheet that follows offers two
+/// reaches, so the steps picture it and say what the reader gets with each. What Voiceour does
+/// with each warning is the permission guide's to say, beside the warnings themselves; it folds
+/// out here too, for a reader who wants to know before going, or whose display leaves the guide
+/// no room.
 private struct SetupPastingGuide: View {
     let route: PasteGrantRoute
     /// Allow has been pressed, so the card's button now reads Open System Settings.
@@ -267,52 +270,36 @@ private struct SetupPastingGuide: View {
                     "Turn on Voiceour under \u{201C}\(labels.list)\u{201D}.",
                     "Confirm with Touch ID or your password if macOS asks.",
                 ],
-                note: Self.note
+                note: "macOS warns about everything this access allows. \(PermissionGuideContent.purpose)"
             )
-        case .protectionOverride(chosenAppsOnly: false):
+        case .protectionOverride:
+            // The three steps the guide's card counts, so the two never disagree on where the
+            // reader is, with every button named for a display that has no room for the card.
             SetupGuide(
                 title: "In System Settings",
                 steps: [
                     "Click \(hasAsked ? "Open System Settings" : "Allow") here. In "
                         + "\u{201C}\(labels.list)\u{201D}, click + and choose Voiceour under "
                         + "\u{201C}\(labels.recentlyRequested)\u{201D}, or with \u{201C}\(labels.chooseApp)\u{201D}.",
-                    overrideStep,
-                    warningsStep,
-                    Self.confirmStep,
+                    "Choose where Voiceour may paste, as explained below.",
+                    "For chosen apps, add each with +, set it to \u{201C}\(labels.atAnyTime)\u{201D} and click "
+                        + "\u{201C}\(labels.done)\u{201D}. For every app, click \u{201C}\(labels.ok)\u{201D} on the "
+                        + "five warnings, then \u{201C}\(labels.allowOverride)\u{201D}.",
                 ],
-                note: Self.note,
-                picture: { picture }
-            )
-        case .protectionOverride(chosenAppsOnly: true):
-            SetupGuide(
-                title: "Add Voiceour again",
-                steps: [
-                    "Click Open System Settings. Select Voiceour in the list, click \u{2212} and confirm. Then click + "
-                        + "and choose Voiceour once more.",
-                    overrideStep,
-                    warningsStep,
-                    Self.confirmStep,
-                ],
-                note: Self.note,
+                note: "macOS asks for Touch ID or your password to confirm, and warns about everything this access "
+                    + "allows. \(PermissionGuideContent.purpose)",
                 picture: { picture }
             )
         }
     }
 
-    // The four steps the guide's card counts, so the two never disagree on where the reader is.
-    private var overrideStep: String {
-        "Click \u{201C}\(labels.overrideProtections)\u{201D}. With \u{201C}\(labels.chooseApps)\u{201D}, which macOS "
-            + "highlights, Voiceour only copies."
-    }
-    private var warningsStep: String {
-        "Read macOS\u{2019}s five warnings. If you agree, click \u{201C}\(labels.ok)\u{201D} on each, then "
-            + "\u{201C}\(labels.allowOverride)\u{201D}."
-    }
-    private static let confirmStep = "Confirm with Touch ID or your password."
-
     private var picture: some View {
         VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
             SetupOverrideSheet(labels: labels)
+            PermissionGuideChoices(choices: PermissionGuideContent.choices(labels))
+            Text(PermissionGuideContent.copiesEitherWay)
+                .roleStyle(.meta)
+                .fixedSize(horizontal: false, vertical: true)
             Kit.Disclosure(
                 "The five warnings, explained", isExpanded: $showsWarnings, identifier: "setup.paste.warnings"
             ) {
@@ -320,9 +307,6 @@ private struct SetupPastingGuide: View {
             }
         }
     }
-
-    /// The warnings describe everything the access allows, so the guide says what it is for.
-    private static let note = "macOS warns about everything this access allows. \(PermissionGuideContent.purpose)"
 }
 
 /// The sheet macOS 27.3 shows for a new app, so the reader knows it when it comes: both choices
@@ -645,7 +629,8 @@ private struct SetupLevelBars: View {
 /// Step three: one tap of Fn, which lights the key instead of starting a recording.
 struct SetupHotkeyStep: View {
     let flow: ConsoleSetupFlow
-    let canPaste: Bool
+    /// Voiceour takes the key before macOS does, which only the permission for every app allows.
+    let ownsKey: Bool
     @Environment(\.theme) private var theme
     @State private var showsHelp = false
     @State private var macOSUse = SetupHotkeyStep.currentGlobeKeySetting
@@ -655,15 +640,14 @@ struct SetupHotkeyStep: View {
     }
 
     /// What macOS does with the same key, where Voiceour cannot keep the press from it: its key
-    /// tap, which needs the paste permission, swallows only the press that opens the emoji
-    /// picker.
+    /// tap swallows only the press that opens the emoji picker.
     private var conflict: String? {
         switch macOSUse {
         case .doNothing: nil
         case .startDictation: "macOS listens to this key too: two quick taps start its own Dictation."
         case .changeInputSource: "macOS uses this key too: a tap also switches to your next input source."
-        case .showEmoji: canPaste ? nil : "macOS uses this key too, to open its emoji picker."
-        case .systemDefault: canPaste ? nil : "macOS may act on this key too, for example by opening its emoji picker."
+        case .showEmoji: ownsKey ? nil : "macOS uses this key too, to open its emoji picker."
+        case .systemDefault: ownsKey ? nil : "macOS may act on this key too, for example by opening its emoji picker."
         }
     }
 
@@ -999,10 +983,22 @@ struct SetupReadyStep: View {
     let title: String
     /// The reader went on before the speech model arrived, so a dictation is still refused.
     let isWaitingForModel: Bool
-    let canPaste: Bool
+    let reach: PasteReach
     /// False for a reader who went on without a key Voiceour could hear.
     let usesKey: Bool
     let finish: () -> Void
+
+    private var landing: String {
+        switch reach {
+        case .everyApp:
+            "Your words are pasted where your cursor is."
+        case .chosenApps:
+            "Your words are pasted into the apps you chose and copied in all others. To add one later, dictate into "
+                + "it, then click the menu bar icon."
+        case .none:
+            "Your words go to the clipboard. Press \u{2318}V to paste them."
+        }
+    }
 
     var body: some View {
         SetupPage(
@@ -1028,17 +1024,18 @@ struct SetupReadyStep: View {
                         systemImage: usesKey ? "globe" : "mic",
                         title: usesKey
                             ? "Tap Fn, speak, tap Fn again" : "Start and finish a dictation from the menu bar",
-                        text: canPaste
-                            ? "Your words are pasted where your cursor is."
-                            : "Your words go to the clipboard. Press \u{2318}V to paste them."
+                        text: landing
                     )
-                    // Without the access macOS hands Voiceour no Escape pressed in another app.
-                    if canPaste {
+                    // Only with the access to every app does macOS hand Voiceour an Escape
+                    // pressed in another one.
+                    if reach == .everyApp {
                         SetupFact(
                             systemImage: "escape",
                             title: "Press Escape to discard",
                             text: "A dictation in progress is thrown away, its recording included."
                         )
+                    }
+                    if reach != .none {
                         SetupFact(
                             systemImage: "terminal",
                             title: "Terminals and code editors get a copy",

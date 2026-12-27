@@ -1,3 +1,4 @@
+import AppKit
 import ApplicationServices
 import Foundation
 
@@ -5,11 +6,10 @@ import Foundation
 ///
 /// macOS 27.3 split the old Accessibility list in two. An app that is not an assistive
 /// technology is now added to System & App Protection Override, either for every app or,
-/// through Choose Apps, only for the ones the user picks. A chosen-apps grant still makes
-/// `AXIsProcessTrusted()` true, but macOS drops what the process posts at the HID event tap,
-/// where Voiceour posts Cmd-V, and an active event tap hears no key. Pasting and the Fn/Globe
-/// tap, as Voiceour does them, both need the whole grant, so a chosen-apps grant must never
-/// read as one.
+/// through Choose Apps, only for the ones the user picks. A chosen-apps grant makes
+/// `AXIsProcessTrusted()` true as well, though macOS then answers and delivers for those apps
+/// alone, and an active event tap hears no key at all. So neither may be taken for the other:
+/// the Fn/Globe tap needs `full`, and reading or pasting asks ``covers(_:)`` first.
 public enum AccessibilityGrant: Equatable, Sendable {
     case none
     /// macOS 27.3 and later: trusted for the apps the user chose and for no others.
@@ -21,25 +21,53 @@ public enum AccessibilityGrant: Equatable, Sendable {
     /// moment after a change (``GrantSettling``). Never prompts.
     public static func current() -> AccessibilityGrant { settling.current(read: ask) }
 
-    /// Whether Voiceour may read another app's focus at all, for which a grant of either reach
-    /// will do: macOS then answers for the apps it covers.
-    static var allowsReading: Bool { settling.held().map { $0 != .none } ?? AXIsProcessTrusted() }
+    /// Whether the grant reaches this app. Ask this before asking the app anything: one the
+    /// user did not choose refuses, and for one they set to Ask First the request can put
+    /// macOS's question on screen. Never prompts.
+    static func covers(_ bundleIdentifier: String?) -> Bool {
+        switch current() {
+        case .none: return false
+        case .full: return true
+        case .chosenApps:
+            guard let bundleIdentifier, let query = targetQuery else { return false }
+            // No app can be among its own chosen ones, and none needs to be to read itself.
+            if bundleIdentifier == Bundle.main.bundleIdentifier { return true }
+            // Not while a change is being stored; see ``GrantSettling``.
+            guard settling.held() == nil else { return false }
+            return AXIsProcessTrustedWithOptions([query.key: bundleIdentifier] as CFDictionary)
+        }
+    }
+
+    static func covers(pid: pid_t) -> Bool {
+        covers(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier)
+    }
+
+    /// Has macOS ask the user about this app, which it does for one set to Ask First.
+    static func ask(about bundleIdentifier: String) {
+        guard let query = targetQuery else { return }
+        _ = AXIsProcessTrustedWithOptions([query.key: bundleIdentifier, promptKey: true] as CFDictionary)
+    }
+
+    /// `kAXTrustedCheckOptionPrompt`, an `extern CFStringRef` that Swift imports as a mutable
+    /// global and Swift 6 refuses to read. The value was read back from the symbol on macOS 27
+    /// (26A428).
+    static let promptKey = "AXTrustedCheckOptionPrompt"
 
     private static let settling = GrantSettling.observing()
 
     private static func ask() -> AccessibilityGrant {
         guard AXIsProcessTrusted() else { return .none }
-        guard let query = everyAppQuery else { return .full }
+        guard let query = targetQuery else { return .full }
         return AXIsProcessTrustedWithOptions([query.key: query.everyApp] as CFDictionary) ? .full : .chosenApps
     }
 
     /// Whether this macOS can limit a grant to chosen apps: 27.3 and later.
-    public static var canBeLimited: Bool { everyAppQuery != nil }
+    public static var canBeLimited: Bool { targetQuery != nil }
 
-    /// The option that asks about every app, and its value. Looked up in the running system
-    /// rather than linked, so the package still builds against any macOS 27 SDK; nil on a
-    /// macOS that has no such option.
-    private static let everyAppQuery: (key: String, everyApp: String)? = {
+    /// The option that asks about particular apps, and its value for every app. Looked up in
+    /// the running system rather than linked, so the package still builds against any macOS 27
+    /// SDK; nil on a macOS that has no such option.
+    private static let targetQuery: (key: String, everyApp: String)? = {
         guard let key = systemConstant("kAXTrustedCheckOptionTargetBundleIdentifier"),
             let everyApp = systemConstant("kAXTrustedCheckTargetAllApplications")
         else { return nil }

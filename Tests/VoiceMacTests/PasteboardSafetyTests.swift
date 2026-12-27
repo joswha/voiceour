@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import Synchronization
 import Testing
 
 @testable import VoiceCore
@@ -114,6 +115,114 @@ struct PasteboardSafetyTests {
             #expect(permissions.requestCount == 0)
             #expect(postPaste.callCount == 0)
         }
+    }
+
+    /// Under a grant for chosen apps a paste goes into those and nowhere else. An app the user
+    /// did not choose cannot be read, so it arrives as `.unknownRisky`; one whose permission was
+    /// taken away since the target was read is still `.normalText`.
+    @Test func onlyAChosenAppIsPastedInto() async {
+        let cases: [(chosen: Bool, safety: TargetSafetyClass, outcome: InsertionOutcome)] = [
+            (true, .normalText, .pasteAttempted),
+            (true, .unknownRisky, .copiedOnly(reason: "target_unknownRisky")),
+            (false, .normalText, .copiedOnly(reason: "app_not_chosen")),
+            (false, .unknownRisky, .copiedOnly(reason: "app_not_chosen")),
+            (false, .terminal, .copiedOnly(reason: "target_terminal")),
+            (false, .codeEditor, .copiedOnly(reason: "target_codeEditor")),
+            (false, .secure, .copiedOnly(reason: "target_secure")),
+        ]
+
+        for testCase in cases {
+            replacePasteboard(with: "sentinel")
+            let permissions = ChosenAppsPermissions(chosen: testCase.chosen ? ["com.apple.TextEdit"] : [])
+            let postPaste = PasteboardPostSpy(result: true)
+            let inserter = PasteboardInserter(
+                permissions: permissions,
+                tracker: SequencedTargetTracker(responses: [true, true]),
+                postPaste: { postPaste.post() },
+                scheduleTransientClear: { _ in }
+            )
+
+            let outcome = await inserter.insert("chosen apps", into: target(safety: testCase.safety))
+
+            #expect(outcome == testCase.outcome)
+            #expect(postPaste.callCount == (testCase.outcome == .pasteAttempted ? 1 : 0))
+            #expect(pasteboardString() == "chosen apps")
+            // Never about a target that would only get a copy whatever the answer.
+            let isAskedAbout = testCase.outcome == .copiedOnly(reason: "app_not_chosen")
+            #expect(permissions.asked.map(\.app) == (isAskedAbout ? ["com.apple.TextEdit"] : []))
+        }
+    }
+
+    /// macOS asks about an app set to Ask First, and its question takes the focus, so the words
+    /// have to be on the clipboard by then. Every dictation may ask: the app may have been added
+    /// since the last one, or its yes may have lapsed, and Voiceour can see neither.
+    @Test func macOSIsAskedAboutAnAppOnlyAfterTheCopy() async {
+        replacePasteboard(with: "sentinel")
+        let permissions = ChosenAppsPermissions(chosen: [])
+        let inserter = PasteboardInserter(
+            permissions: permissions,
+            tracker: SequencedTargetTracker(responses: []),
+            postPaste: { true },
+            scheduleTransientClear: { _ in }
+        )
+
+        _ = await inserter.insert("first", into: target(safety: .normalText))
+        _ = await inserter.insert("second", into: target(safety: .unknownRisky))
+        #expect(permissions.asked.map(\.clipboard) == ["first", "second"])
+    }
+
+    /// macOS gives no sign when it drops a key under a grant for chosen apps, as it does for
+    /// another app's panel over the one in front, so the words may not be taken back from the
+    /// clipboard. Under the full grant they are.
+    @Test func wordsStayOnTheClipboardWhereMacOSMayHaveDroppedTheKey() async {
+        let grants: [(permissions: any PermissionsChecking, clears: Int)] = [
+            (ChosenAppsPermissions(chosen: ["com.apple.TextEdit"]), 0),
+            (FakePermissions(synth: .granted), 1),
+        ]
+        for grant in grants {
+            replacePasteboard(with: "sentinel")
+            let cleared = TransientClearSpy()
+            let inserter = PasteboardInserter(
+                permissions: grant.permissions,
+                tracker: SequencedTargetTracker(responses: [true, true]),
+                postPaste: { true },
+                scheduleTransientClear: { cleared.record($0) }
+            )
+
+            #expect(await inserter.insert("words", into: target(safety: .normalText)) == .pasteAttempted)
+            #expect(cleared.scheduledChangeCounts.count == grant.clears)
+        }
+    }
+
+    /// Under a grant for chosen apps macOS drops a key Voiceour posts to itself, so its own field
+    /// takes the command. A transcript that can only be selected answers to it as well and ignores
+    /// it: claiming a paste there would take the words back from the clipboard.
+    @MainActor
+    @Test func voiceoursOwnFieldTakesTheWordsOnlyWhereItCanBeEdited() async {
+        replacePasteboard(with: "spoken words")
+        let field = NSTextView(frame: NSRect(x: 0, y: 0, width: 200, height: 40))
+        #expect(PasteboardInserter.paste(into: field))
+        #expect(field.string == "spoken words")
+
+        let transcript = NSTextView(frame: field.frame)
+        transcript.isEditable = false
+        #expect(!PasteboardInserter.paste(into: transcript))
+        #expect(transcript.string.isEmpty)
+        #expect(!PasteboardInserter.paste(into: NSView()))
+        #expect(!PasteboardInserter.paste(into: nil))
+
+        // With nothing of Voiceour's focused there is nowhere to paste, and no key is posted.
+        let posted = PasteboardPostSpy(result: true)
+        let inserter = PasteboardInserter(
+            permissions: ChosenAppsPermissions(chosen: ["com.apple.TextEdit"]),
+            tracker: SequencedTargetTracker(responses: [true, true]),
+            postPaste: { posted.post() },
+            scheduleTransientClear: { _ in }
+        )
+        let ownTarget = TargetSnapshot(bundleId: "com.apple.TextEdit", pid: getpid(), safety: .normalText)
+        #expect(await inserter.insert("words", into: ownTarget) == .copiedOnly(reason: "post_event_failed"))
+        #expect(posted.callCount == 0)
+        #expect(pasteboardString() == "words")
     }
 
     @Test func unknownRiskyCopyStripsExactlyOneTrailingNewline() async {
@@ -602,6 +711,30 @@ private final class ScriptedFocusInspector: @unchecked Sendable {
             last = remaining.removeFirst()
             return last
         }
+    }
+}
+
+/// macOS 27.3's grant for chosen apps: no for every app at once, yes for each chosen one.
+private final class ChosenAppsPermissions: PermissionsChecking {
+    private let chosen: Set<String>
+    private let requests = Mutex<[(app: String, clipboard: String?)]>([])
+
+    init(chosen: Set<String>) { self.chosen = chosen }
+
+    /// What macOS was asked about, with what the clipboard held at that moment.
+    var asked: [(app: String, clipboard: String?)] { requests.withLock { $0 } }
+
+    func microphone() -> PermissionState { .granted }
+    func synthPaste() -> PermissionState { .denied }
+    func accessibility() -> PermissionState { .denied }
+    func requestSynthPaste() async -> Bool { false }
+    func pasteGrantRoute() -> PasteGrantRoute { .protectionOverride(chosenAppsOnly: true) }
+    func synthPaste(into bundleID: String?) -> PermissionState {
+        bundleID.map(chosen.contains) == true ? .granted : .denied
+    }
+    func requestSynthPaste(into bundleID: String) {
+        let clipboard = NSPasteboard.general.string(forType: .string)
+        requests.withLock { $0.append((bundleID, clipboard)) }
     }
 }
 

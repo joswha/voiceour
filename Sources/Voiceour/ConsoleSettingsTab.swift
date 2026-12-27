@@ -53,10 +53,8 @@ struct ConsoleSettingsTab: View {
     @State private var isNarrow = false
 
     @State private var microphone: PermissionState = .notDetermined
-    @State private var synthPaste: PermissionState = .notDetermined
     @State private var accessibility: PermissionState = .notDetermined
-    /// Which list grants pasting here, and whether Voiceour is on it for chosen apps only.
-    @State private var pasteRoute: PasteGrantRoute = .appSwitch
+    @State private var pasteReach: PasteReach = .none
 
     /// The input devices the microphone picker offers. Real HAL enumeration in
     /// production; the offscreen harness pins a fixed list
@@ -153,8 +151,8 @@ struct ConsoleSettingsTab: View {
             ]
         case .capture:
             severities = [
-                ConsoleReadiness.capture(coordinator, accessibility, route: pasteRoute).severity,
-                ConsoleReadiness.insertion(coordinator, synthPaste, route: pasteRoute).severity,
+                ConsoleReadiness.capture(coordinator, accessibility, reach: pasteReach).severity,
+                ConsoleReadiness.insertion(coordinator, pasteReach).severity,
             ]
         case .audio:
             severities = SettingsAudioPage.severities(coordinator, availableMicrophones: availableMicrophones)
@@ -188,14 +186,13 @@ struct ConsoleSettingsTab: View {
         case .readiness:
             SettingsReadinessPage(coordinator: coordinator, microphone: microphone)
         case .capture:
-            SettingsCapturePage(
-                coordinator: coordinator, accessibility: accessibility, synthPaste: synthPaste, route: pasteRoute)
+            SettingsCapturePage(coordinator: coordinator, accessibility: accessibility, pasteReach: pasteReach)
         case .privacy:
             SettingsPrivacyPage(
                 coordinator: coordinator,
                 microphone: microphone,
                 accessibility: accessibility,
-                synthPaste: synthPaste,
+                pasteReach: pasteReach,
                 flash: flash
             )
         case .memory:
@@ -214,9 +211,8 @@ struct ConsoleSettingsTab: View {
     private func refreshPermissions(animated: Bool) {
         withAnimation(animated && !a11y.reduceMotion ? VoiceourMotion.deliberate : nil) {
             microphone = permissions.microphone()
-            synthPaste = permissions.synthPaste()
             accessibility = permissions.accessibility()
-            pasteRoute = permissions.pasteGrantRoute()
+            pasteReach = permissions.pasteReach
         }
     }
 

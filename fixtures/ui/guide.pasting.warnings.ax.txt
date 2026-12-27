@@ -1,7 +1,7 @@
 AXGroup subrole=AXHostingView [0,0 368x660]
   AXGroup "Voiceour guide" id=guide.card [24,32 320x597]
     AXStaticText value="Voiceour guide" [40,55 81x14]
-    AXStaticText value="Step 3 of 4" id=guide.step [232,55 60x15]
+    AXStaticText value="Step 3 of 3" id=guide.step [232,55 60x15]
     AXButton "Hide guide" id=guide.hide help="Hide guide" [300,48 28x28]
     AXHeading "What Voiceour does with this" id=guide.title [40,88 208x20]
     AXStaticText value="The same five appear for every app that asks for this. They say what the access allows." id=guide.text [40,119 276x33]

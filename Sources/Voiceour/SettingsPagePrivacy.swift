@@ -7,7 +7,7 @@ struct SettingsPrivacyPage: View {
     private let coordinator: DictationCoordinator
     private let microphone: PermissionState
     private let accessibility: PermissionState
-    private let synthPaste: PermissionState
+    private let pasteReach: PasteReach
     private let flash: Kit.Flash
     private var a11y = A11y()
 
@@ -15,13 +15,13 @@ struct SettingsPrivacyPage: View {
         coordinator: DictationCoordinator,
         microphone: PermissionState,
         accessibility: PermissionState,
-        synthPaste: PermissionState,
+        pasteReach: PasteReach,
         flash: Kit.Flash
     ) {
         self.coordinator = coordinator
         self.microphone = microphone
         self.accessibility = accessibility
-        self.synthPaste = synthPaste
+        self.pasteReach = pasteReach
         self.flash = flash
     }
 
@@ -57,7 +57,7 @@ struct SettingsPrivacyPage: View {
             coordinator: coordinator,
             microphone: microphone,
             accessibility: accessibility,
-            synthPaste: synthPaste
+            pasteReach: pasteReach
         )
         SettingsClipboard.copy(report, confirming: "Diagnostics copied to clipboard", through: flash, a11y: a11y)
     }

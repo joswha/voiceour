@@ -1,0 +1,7 @@
+AXGroup subrole=AXHostingView [0,0 368x340]
+  AXGroup "Voiceour guide" id=guide.card [24,65 320x211]
+    AXStaticText value="Voiceour guide" [40,88 81x14]
+    AXButton "Hide guide" id=guide.hide help="Hide guide" [300,81 28x28]
+    AXHeading "Voiceour pastes into the apps you chose" id=guide.title [40,121 216x39]
+    AXStaticText value="To add or remove apps, click ⓘ next to Voiceour in this list." id=guide.text [40,171 239x33]
+    AXStaticText value="To let it paste in every app instead, select Voiceour, click − and confirm. Then add it again with + and click “Override System Protections”." id=guide.reason [40,215 272x46]

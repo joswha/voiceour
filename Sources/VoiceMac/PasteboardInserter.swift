@@ -1,3 +1,4 @@
+import AppKit
 import CoreGraphics
 import Foundation
 import VoiceCore
@@ -43,15 +44,28 @@ public final class PasteboardInserter: TextInserting, Sendable {
             // Without the access no focus can be inspected, so every ordinary app arrives as
             // `.unknownRisky`. Blaming the field would then follow every dictation and never
             // name what the user can fix. Only the reason changes: the target stays unread, so
-            // it stays copy-only and nothing is requested for it. Asked of the reading access
-            // itself: before macOS 27.3 the paste preflight keeps its first answer for the life
-            // of the process, and would vouch for an access that has been taken away.
+            // it stays copy-only. Asked of the reading access itself: before macOS 27.3 the
+            // paste preflight keeps its first answer for the life of the process, and would
+            // vouch for an access that has been taken away.
             if target.safety == .unknownRisky, permissions.accessibility() != .granted {
-                return .copiedOnly(reason: InsertionSafetyPolicy.missingSynthPastePermission)
+                guard permissions.pasteReach == .chosenApps else {
+                    return .copiedOnly(reason: InsertionSafetyPolicy.missingSynthPastePermission)
+                }
+                if permissions.synthPaste(into: target.bundleId) != .granted {
+                    return copiedForAppNotChosen(target)
+                }
             }
             return .copiedOnly(reason: classReason)
         }
-        if permissions.synthPaste() != .granted {
+        let isForChosenApps = permissions.pasteReach == .chosenApps
+        if isForChosenApps {
+            guard permissions.synthPaste(into: target.bundleId) == .granted else {
+                guard GeneralPasteboard.copy(safeText) != nil else {
+                    return .failed(reason: InsertionSafetyPolicy.pasteboardWriteFailed)
+                }
+                return copiedForAppNotChosen(target)
+            }
+        } else if permissions.synthPaste() != .granted {
             let permissionGranted: Bool
             if permissionRequestGate.claim() {
                 permissionGranted = await permissions.requestSynthPaste()
@@ -83,9 +97,39 @@ public final class PasteboardInserter: TextInserting, Sendable {
         // are copy-only rather than failures — and neither schedules the
         // transient clear, which would take the text back.
         if Task.isCancelled { return .copiedOnly(reason: InsertionSafetyPolicy.cancelledAfterCopy) }
-        guard postPaste() else { return .copiedOnly(reason: InsertionSafetyPolicy.postEventFailed) }
-        scheduleTransientClear(changeCount)
+        // Under a chosen-apps grant macOS delivers no key an app posts to itself, and Voiceour
+        // cannot be one of its own chosen apps, so its own fields take the command instead.
+        let isOwnField = isForChosenApps && target.pid == getpid()
+        let isPosted = isOwnField ? await Self.pasteIntoOwnField() : postPaste()
+        guard isPosted else { return .copiedOnly(reason: InsertionSafetyPolicy.postEventFailed) }
+        // Under that grant macOS drops a key meant for an app that was not chosen, and gives no
+        // sign of it. The app in front was, but the key goes to whatever takes keys, which can be
+        // another app's panel over it. So the words stay on the clipboard, in case that is where
+        // they were wanted.
+        if !isForChosenApps || isOwnField { scheduleTransientClear(changeCount) }
         return .pasteAttempted
+    }
+
+    /// The text is on the clipboard, and macOS may ask about this app next: it does so for one
+    /// the user set to Ask First, and shows nothing for one they did not choose. After the copy,
+    /// because its question takes the focus.
+    private func copiedForAppNotChosen(_ target: TargetSnapshot) -> InsertionOutcome {
+        if let bundleID = target.bundleId { permissions.requestSynthPaste(into: bundleID) }
+        return .copiedOnly(reason: InsertionSafetyPolicy.appNotChosen)
+    }
+
+    @MainActor
+    private static func pasteIntoOwnField() -> Bool {
+        paste(into: NSApplication.shared.target(forAction: #selector(NSText.paste(_:))))
+    }
+
+    /// Every field that takes text is an editable text view. A transcript that can only be
+    /// selected answers to the command as well, and ignores it.
+    @MainActor
+    static func paste(into responder: Any?) -> Bool {
+        guard let field = responder as? NSTextView, field.isEditable else { return false }
+        field.paste(nil)
+        return true
     }
 
     /// After a successful synthetic paste, wait 1.5 seconds for the target to
@@ -112,8 +156,11 @@ public final class PasteboardInserter: TextInserting, Sendable {
         }
         down.flags = .maskCommand
         up.flags = .maskCommand
-        down.post(tap: .cghidEventTap)
-        up.post(tap: .cghidEventTap)
+        // Under a chosen-apps grant macOS refuses every post at the HID tap, which names no
+        // app. One at the session tap it checks against the app in front.
+        let tap: CGEventTapLocation = AccessibilityGrant.current() == .chosenApps ? .cgSessionEventTap : .cghidEventTap
+        down.post(tap: tap)
+        up.post(tap: tap)
         return true
     }
 }

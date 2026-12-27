@@ -61,7 +61,9 @@ struct ConsoleSetupView: View {
         .onChange(of: readGrants) { before, now in
             // A grant given in System Settings is the guide's to announce.
             guard let before, let now, coordinator.permissionGuide?.isGuiding != true else { return }
-            if now.canPaste, !before.canPaste { Kit.announce("Voiceour can paste now.") }
+            if now.reach != before.reach, let news = PermissionGuideContent.news(of: now.reach) {
+                Kit.announce("\(news).")
+            }
             if now.microphone == .granted, before.microphone != .granted {
                 Kit.announce("Voiceour may use the microphone now.")
             }
@@ -133,14 +135,14 @@ struct ConsoleSetupView: View {
         case .microphone:
             SetupMicrophoneStep(coordinator: coordinator, flow: flow)
         case .hotkey:
-            SetupHotkeyStep(flow: flow, canPaste: grants.canPaste)
+            SetupHotkeyStep(flow: flow, ownsKey: grants.reach == .everyApp)
         case .practice:
-            SetupPracticeStep(coordinator: coordinator, flow: flow, canPaste: grants.canPaste)
+            SetupPracticeStep(coordinator: coordinator, flow: flow, canPaste: grants.reach != .none)
         case .ready:
             SetupReadyStep(
                 title: readyTitle,
                 isWaitingForModel: isWaitingForModel,
-                canPaste: grants.canPaste,
+                reach: grants.reach,
                 usesKey: flow.heardKey
             ) {
                 coordinator.finishSetup()
@@ -203,7 +205,7 @@ struct ConsoleSetupView: View {
     private func refreshGrants() {
         let current = SetupGrants(
             microphone: permissions.microphone(),
-            paste: permissions.synthPaste(),
+            reach: permissions.pasteReach,
             route: permissions.pasteGrantRoute()
         )
         if current != readGrants {
@@ -231,10 +233,8 @@ struct ConsoleSetupView: View {
 /// What macOS allows Voiceour right now, read together so a step never mixes two moments.
 struct SetupGrants: Equatable {
     var microphone: PermissionState = .notDetermined
-    var paste: PermissionState = .denied
+    var reach: PasteReach = .none
     var route: PasteGrantRoute = .appSwitch
-
-    var canPaste: Bool { paste == .granted }
 }
 
 private struct SetupPhaseLabel: View {

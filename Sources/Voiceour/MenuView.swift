@@ -54,7 +54,14 @@ struct MenuView: View {
                     isCopied: $didCopyTranscript,
                     summary: reportedSummary,
                     link: reportLink,
-                    openThread: openThread
+                    openThread: openThread,
+                    appToAllow: appToAllow?.name,
+                    allowApp: {
+                        guard let app = appToAllow else { return }
+                        // A press leaves the menu open, over System Settings and the guide.
+                        MenuPopover.close()
+                        coordinator.allowPasting(into: app.name, bundleID: app.bundleID)
+                    }
                 )
             }
             MenuActionBlock(
@@ -197,6 +204,15 @@ struct MenuView: View {
             return .thread(title: binding.displayTitle, key: binding.key)
         }
         return row.unlinked.map(MenuReportLink.unlinked)
+    }
+
+    /// The app the words were only copied for, because the reader chose others for Voiceour to
+    /// paste into.
+    private var appToAllow: (name: String, bundleID: String)? {
+        guard reportedOutcome == .copiedOnly(reason: InsertionSafetyPolicy.appNotChosen),
+            let name = coordinator.lastDeliveredApp, let bundleID = coordinator.lastDeliveredBundleID
+        else { return nil }
+        return (name, bundleID)
     }
 
     /// Asks the console for the thread, then shows it the way the Open Console

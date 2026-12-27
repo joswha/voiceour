@@ -24,7 +24,7 @@ enum DiagnosticsReport {
         coordinator: DictationCoordinator,
         microphone: PermissionState,
         accessibility: PermissionState,
-        synthPaste: PermissionState
+        pasteReach: PasteReach
     ) -> String {
         var lines: [String] = []
 
@@ -68,7 +68,7 @@ enum DiagnosticsReport {
         lines.append("PERMISSIONS")
         lines.append("  microphone: \(microphone.rawValue)")
         lines.append("  accessibility: \(accessibility.rawValue)")
-        lines.append("  synthetic paste: \(synthPaste.rawValue)")
+        lines.append("  synthetic paste: \(pasteWord(pasteReach))")
         lines.append(
             "  microphone selection: "
                 + (coordinator.settings.preferredMicrophoneName
@@ -93,6 +93,14 @@ enum DiagnosticsReport {
 
     private static var appBuild: String {
         Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "local"
+    }
+
+    private static func pasteWord(_ reach: PasteReach) -> String {
+        switch reach {
+        case .everyApp: "granted"
+        case .chosenApps: "chosen apps"
+        case .none: "denied"
+        }
     }
 
     /// A source name only, so a pasted report can say why sorting did nothing

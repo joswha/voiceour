@@ -19,10 +19,10 @@ struct PermissionGuideTests {
         (CGSize(width: 540, height: 593), .warnings),
         (CGSize(width: 540, height: 915), .warnings),
         (CGSize(width: 540, height: 937), .warnings),
+        (CGSize(width: 460, height: 260), .apps),
         (CGSize(width: 260, height: 337), .confirm),
-        // An app's own sheet, macOS's alert that something could not be added, and one nobody
-        // has measured: the outline, not a guess.
-        (CGSize(width: 460, height: 260), .outline),
+        // macOS's alert that something could not be added, and two nobody has measured: the
+        // outline, not a guess.
         (CGSize(width: 260, height: 220), .outline),
         (CGSize(width: 540, height: 500), .outline),
         (CGSize(width: 700, height: 600), .outline),
@@ -41,22 +41,39 @@ struct PermissionGuideTests {
     /// The microphone's own sheet asks whether to restart Voiceour, whatever its size.
     @Test func theMicrophoneListsSheetIsTheRestart() {
         func stage(sheets: [CGRect]) -> PermissionGuideStage {
-            PermissionGuideStage(errand: .microphone, isGranted: false, route: .appSwitch, sheets: sheets)
+            PermissionGuideStage(errand: .microphone, route: .appSwitch, sheets: sheets)
         }
         #expect(stage(sheets: []) == .microphone)
         #expect(stage(sheets: [CGRect(x: 734, y: 300, width: 260, height: 240)]) == .reopen)
     }
 
-    /// A grant for chosen apps cannot paste, so the guide keeps going and says how to repair it.
-    @Test func aChosenAppsGrantIsNotAnArrival() {
-        #expect(stage(route: .protectionOverride(chosenAppsOnly: true)) == .limited)
+    private static let slack = PermissionErrand.addingApp(name: "Slack", bundleID: "com.tinyspeck.slackmacgap")
+
+    /// A reader who chose apps before is shown where to change them, and a sheet nobody has
+    /// measured is taken for the one that lists them.
+    @Test func aReaderWhoChoseAppsIsShownTheirList() {
+        let chosen = PasteGrantRoute.protectionOverride(chosenAppsOnly: true)
+        let unknown = [CGRect(x: 0, y: 0, width: 620, height: 700)]
+
+        #expect(stage(.changingApps, route: chosen) == .chosen)
+        #expect(stage(Self.slack, route: chosen) == .addApp)
+        for errand in [PermissionErrand.pasting, .changingApps, Self.slack] {
+            #expect(stage(errand, route: chosen, sheets: unknown) == .apps)
+            #expect(stage(errand, route: chosen, sheets: [CGRect(x: 0, y: 0, width: 260, height: 337)]) == .confirm)
+        }
+    }
+
+    /// Before macOS 27.3 there is a switch and no sheet to know.
+    @Test func aSwitchHasOneStage() {
         #expect(stage(route: .appSwitch, sheets: [CGRect(x: 0, y: 0, width: 540, height: 338)]) == .turnOn)
     }
 
     private func stage(
-        route: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false), sheets: [CGRect] = []
+        _ errand: PermissionErrand = .pasting,
+        route: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false),
+        sheets: [CGRect] = []
     ) -> PermissionGuideStage {
-        PermissionGuideStage(errand: .pasting, isGranted: false, route: route, sheets: sheets)
+        PermissionGuideStage(errand: errand, route: route, sheets: sheets)
     }
 
     // MARK: Words
@@ -64,19 +81,52 @@ struct PermissionGuideTests {
     /// While macOS is asking for the access, the card says how to decline and what is left, at
     /// every stage and to VoiceOver as well.
     @Test(arguments: [
-        PermissionGuideStage.add, .choice, .warnings, .confirm, .outline, .limited, .turnOn,
+        PermissionGuideStage.add, .choice, .apps, .warnings, .confirm, .outline, .turnOn,
     ])
     func everyStageThatAsksSaysHowToDecline(stage: PermissionGuideStage) throws {
-        let content = PermissionGuideContent(stage: stage, errand: .pasting, labels: .english)
+        let content = PermissionGuideContent(stage: stage, errand: .pasting, labels: .english, mayDecline: true)
         let wayOut = try #require(content.wayOut)
         #expect(wayOut.contains("Not Now") && wayOut.contains("copies"))
         #expect(content.announcement.contains(wayOut))
     }
 
+    /// The card of a reader who came to change the access has no Not Now, so its words may not
+    /// send them looking for one.
+    @Test(arguments: [
+        PermissionGuideStage.choice, .apps, .warnings, .confirm, .outline, .chosen, .addApp, .done(.chosenApps),
+    ])
+    func aCardWithoutNotNowDoesNotMentionIt(stage: PermissionGuideStage) {
+        for errand in [PermissionErrand.pasting, .changingApps, Self.slack] {
+            let content = PermissionGuideContent(stage: stage, errand: errand, labels: .english, mayDecline: false)
+            #expect(!content.announcement.contains("Not Now"))
+        }
+    }
+
+    /// Only a first grant is walked step by step. macOS asks for the password in the middle of
+    /// choosing apps, once for each, so a number there would run backwards.
+    @Test func onlyAFirstGrantCountsItsSteps() {
+        func step(_ stage: PermissionGuideStage, _ errand: PermissionErrand = .pasting) -> Int? {
+            PermissionGuideContent(stage: stage, errand: errand, labels: .english, mayDecline: false).step
+        }
+        #expect([.add, .choice, .apps, .warnings].map { step($0) } == [1, 2, 3, 3])
+        #expect(step(.confirm) == nil)
+        #expect(step(.apps, .changingApps) == nil)
+        #expect(step(.apps, Self.slack) == nil)
+    }
+
+    /// The reader decides between the two on this card, and VoiceOver cannot go to it.
+    @Test func bothChoicesAreSpoken() {
+        let content = PermissionGuideContent(stage: .choice, errand: .pasting, labels: .english, mayDecline: true)
+        #expect(content.choices.count == 2)
+        for choice in content.choices {
+            #expect(content.announcement.contains("\(choice.title). \(choice.detail)"))
+        }
+    }
+
     /// VoiceOver cannot go to the card, so what the card says about each warning has to be
     /// spoken, with the ones Voiceour does use told apart.
     @Test func theAnswerToEveryWarningIsSpoken() {
-        let content = PermissionGuideContent(stage: .warnings, errand: .pasting, labels: .english)
+        let content = PermissionGuideContent(stage: .warnings, errand: .pasting, labels: .english, mayDecline: true)
         #expect(content.warnings.count == 5)
         for warning in content.warnings {
             #expect(content.announcement.contains("\(warning.title). \(warning.isUsed ? "Used" : "Not used")."))
@@ -142,13 +192,18 @@ struct PermissionGuideTests {
     /// between the menu bar and the Dock on a 13-inch MacBook Air at its second largest text size.
     @MainActor
     @Test(arguments: [
-        PermissionGuideStage.add, .choice, .warnings, .confirm, .outline, .limited, .turnOn, .microphone, .reopen,
-        .done,
+        PermissionGuideStage.add, .choice, .apps, .warnings, .confirm, .outline, .chosen, .addApp, .turnOn,
+        .microphone, .reopen, .done(.everyApp),
     ])
     func everyCardFitsASmallDisplay(stage: PermissionGuideStage) {
+        // With the longest name an app is likely to have, on the one card that names it.
+        let errand =
+            stage == .addApp
+            ? PermissionErrand.addingApp(name: "Adobe Premiere Pro 2026 (Beta)", bundleID: "com.adobe.PremierePro")
+            : .pasting
         let host = NSHostingView(
             rootView: PermissionGuideCard(
-                stage: stage, errand: .pasting, labels: .english, decline: {}, hide: {}))
+                stage: stage, errand: errand, labels: .english, decline: {}, hide: {}))
         host.sizingOptions = [.intrinsicContentSize]
         let size = host.fittingSize
         #expect(size.width == PermissionGuideCard.width)
@@ -177,11 +232,11 @@ struct PermissionGuideTests {
     @Test func theGuideShowsOnlyWhileSystemSettingsIsInFront() {
         var trip = PermissionTrip(.pasting, startedAt: Self.start)
         let guide = PermissionTrip.Step.guide(windows(inFront: true), isSteady: true)
-        #expect(trip.next(.notRunning, isGranted: false, at: Self.start) == .wait)
-        #expect(trip.next(reading(inFront: true), isGranted: false, at: at(2)) == guide)
-        #expect(trip.next(reading(inFront: false), isGranted: false, at: at(3)) == .wait)
-        #expect(trip.next(.offScreen, isGranted: false, at: at(4)) == .wait)
-        #expect(trip.next(reading(inFront: true), isGranted: false, at: at(5)) == guide)
+        #expect(trip.next(.notRunning, grant: .none, at: Self.start) == .wait)
+        #expect(trip.next(reading(inFront: true), grant: .none, at: at(2)) == guide)
+        #expect(trip.next(reading(inFront: false), grant: .none, at: at(3)) == .wait)
+        #expect(trip.next(.offScreen, grant: .none, at: at(4)) == .wait)
+        #expect(trip.next(reading(inFront: true), grant: .none, at: at(5)) == guide)
     }
 
     /// macOS grows the sheet of two buttons into the sheet of warnings in place. A size read on
@@ -191,7 +246,7 @@ struct PermissionGuideTests {
         let steps = [338, 460, 915, 915].map { height in
             trip.next(
                 reading(inFront: true, sheets: [CGRect(x: 594, y: 85, width: 540, height: height)]),
-                isGranted: false, at: at(1))
+                grant: .none, at: at(1))
         }
         #expect(
             steps.map { step in
@@ -207,49 +262,114 @@ struct PermissionGuideTests {
         var trip = PermissionTrip(.microphone, startedAt: Self.start)
         let question = [CGRect(x: 734, y: 300, width: 260, height: 240)]
         #expect(
-            trip.next(reading(inFront: true), isGranted: true, at: at(3))
-                == .guide(windows(inFront: true), isSteady: true))
+            trip.next(reading(inFront: true), grant: .given, at: at(3))
+                == .guide(windows(inFront: true), isSteady: false))
         #expect(
-            trip.next(reading(inFront: true, sheets: question), isGranted: true, at: at(3.2))
+            trip.next(reading(inFront: true, sheets: question), grant: .given, at: at(3.2))
                 == .guide(windows(inFront: true, sheets: question), isSteady: false))
-        #expect(trip.next(reading(inFront: true), isGranted: true, at: at(3.4)) == .arrived(windows(inFront: true)))
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(3.4)) == .arrived(windows(inFront: true)))
     }
 
     /// Where macOS asks nothing, the reader is not kept waiting for a question that never comes.
     @Test func aMicrophoneAllowedWithoutAQuestionArrivesToo() {
         var trip = PermissionTrip(.microphone, startedAt: Self.start)
-        _ = trip.next(reading(inFront: true), isGranted: true, at: at(3))
-        #expect(trip.next(reading(inFront: true), isGranted: true, at: at(4.1)) == .arrived(windows(inFront: true)))
+        // An alert from before the switch was turned on is not the question.
+        _ = trip.next(reading(inFront: true, sheets: Self.alert), grant: .none, at: at(2))
+        #expect(
+            trip.next(reading(inFront: true), grant: .given, at: at(3))
+                == .guide(windows(inFront: true), isSteady: false))
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(4.1)) == .arrived(windows(inFront: true)))
+    }
+
+    private static let apps = [CGRect(x: 634, y: 85, width: 460, height: 300)]
+    private static let password = [CGRect(x: 734, y: 300, width: 260, height: 337)]
+    private static let alert = [CGRect(x: 734, y: 300, width: 260, height: 220)]
+
+    /// macOS counts a grant for chosen apps from the first one on, in a sheet the reader still
+    /// has open for the others. Going to another app or another Space meanwhile is no goodbye,
+    /// and neither is the moment between that sheet and the one for the password.
+    @Test func theTripWaitsForTheSheetOfAppsToClose() {
+        var trip = PermissionTrip(.pasting, startedAt: Self.start)
+        let guide = PermissionTrip.Step.guide(windows(inFront: true, sheets: Self.apps), isSteady: true)
+        #expect(trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(3)) == guide)
+        #expect(trip.next(reading(inFront: false, sheets: Self.apps), grant: .given, at: at(9)) == .wait)
+        #expect(trip.next(.offScreen, grant: .given, at: at(12)) == .wait)
+        #expect(trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(20)) == guide)
+
+        let between = PermissionTrip.Step.guide(windows(inFront: true), isSteady: false)
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(21)) == between)
+        _ = trip.next(reading(inFront: true, sheets: Self.password), grant: .given, at: at(21.2))
+        _ = trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(25))
+
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(26)) == between)
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(26.8)) == .arrived(windows(inFront: true)))
+    }
+
+    /// The reader has chosen apps already, so the grant says nothing: they are done when they
+    /// close the sheet they came for. Closing the password's, on the way to taking Voiceour off
+    /// the list, or some alert in another pane, is not that.
+    @Test func changingTheAppsEndsWithTheirSheet() {
+        var trip = PermissionTrip(.changingApps, hadGrant: true, startedAt: Self.start)
+        _ = trip.next(reading(inFront: true), grant: .given, at: at(1))
+        #expect(
+            trip.next(reading(inFront: true), grant: .given, at: at(30))
+                == .guide(windows(inFront: true), isSteady: true))
+        for (index, other) in [Self.password, Self.alert].enumerated() {
+            let opened = 31 + TimeInterval(index) * 3
+            _ = trip.next(reading(inFront: true, sheets: other), grant: .given, at: at(opened))
+            _ = trip.next(reading(inFront: true), grant: .given, at: at(opened + 1))
+            #expect(
+                trip.next(reading(inFront: true), grant: .given, at: at(opened + 2))
+                    == .guide(windows(inFront: true), isSteady: true))
+        }
+
+        _ = trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(38))
+        _ = trip.next(reading(inFront: true), grant: .given, at: at(50))
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(51)) == .arrived(windows(inFront: true)))
+    }
+
+    /// A reader who only looked is done once they are back in Voiceour. Left waiting, the trip
+    /// would grey System Settings when the next button there opens it for something else. One who
+    /// has nothing yet may still be on their way.
+    @Test func comingBackEndsATripThatHadNothingToAskFor() {
+        var looked = PermissionTrip(.changingApps, hadGrant: true, startedAt: Self.start)
+        #expect(looked.next(.notRunning, grant: .given, isBack: true, at: at(0.3)) == .wait)
+        _ = looked.next(reading(inFront: true), grant: .given, at: at(2))
+        #expect(looked.next(reading(inFront: false), grant: .given, at: at(5)) == .wait)
+        #expect(looked.next(reading(inFront: false), grant: .given, isBack: true, at: at(6)) == .over)
+
+        var asking = PermissionTrip(.pasting, startedAt: Self.start)
+        _ = asking.next(reading(inFront: true), grant: .none, at: at(2))
+        #expect(asking.next(reading(inFront: false), grant: .none, isBack: true, at: at(6)) == .wait)
     }
 
     /// Closing its window quits System Settings, and with it the trip.
     @Test func closingSystemSettingsEndsTheTrip() {
         var trip = PermissionTrip(.pasting, startedAt: Self.start)
-        _ = trip.next(reading(inFront: true), isGranted: false, at: at(1))
-        #expect(trip.next(.notRunning, isGranted: false, at: at(2)) == .over)
+        _ = trip.next(reading(inFront: true), grant: .none, at: at(1))
+        #expect(trip.next(.notRunning, grant: .none, at: at(2)) == .over)
     }
 
     /// A trip left lying must not grey System Settings when it is opened hours later for
     /// something else, whether or not the reader ever got there.
     @Test func aForgottenTripRunsOut() {
         var unanswered = PermissionTrip(.pasting, startedAt: Self.start)
-        #expect(unanswered.next(.notRunning, isGranted: false, at: at(60)) == .wait)
-        #expect(unanswered.next(.notRunning, isGranted: false, at: at(PermissionTrip.patience + 1)) == .over)
+        #expect(unanswered.next(.notRunning, grant: .none, at: at(60)) == .wait)
+        #expect(unanswered.next(.notRunning, grant: .none, at: at(PermissionTrip.patience + 1)) == .over)
 
         var behind = PermissionTrip(.pasting, startedAt: Self.start)
-        _ = behind.next(reading(inFront: true), isGranted: false, at: at(400))
-        #expect(behind.next(reading(inFront: false), isGranted: false, at: at(500)) == .wait)
-        #expect(
-            behind.next(reading(inFront: false), isGranted: false, at: at(401 + PermissionTrip.patience)) == .over)
+        _ = behind.next(reading(inFront: true), grant: .none, at: at(400))
+        #expect(behind.next(reading(inFront: false), grant: .none, at: at(500)) == .wait)
+        #expect(behind.next(reading(inFront: false), grant: .none, at: at(401 + PermissionTrip.patience)) == .over)
     }
 
     /// The reader is taken back only out of System Settings. Someone who has moved on to another
     /// app when the grant lands is left where they are.
     @Test func arrivingTakesTheReaderBackOnlyFromSystemSettings() {
         var trip = PermissionTrip(.pasting, startedAt: Self.start)
-        #expect(trip.next(reading(inFront: true), isGranted: true, at: at(9)) == .arrived(windows(inFront: true)))
-        #expect(trip.next(reading(inFront: false), isGranted: true, at: at(9)) == .arrived(nil))
-        #expect(trip.next(.notRunning, isGranted: true, at: at(9)) == .arrived(nil))
+        #expect(trip.next(reading(inFront: true), grant: .whole, at: at(9)) == .arrived(windows(inFront: true)))
+        #expect(trip.next(reading(inFront: false), grant: .whole, at: at(9)) == .arrived(nil))
+        #expect(trip.next(.notRunning, grant: .whole, at: at(9)) == .arrived(nil))
     }
 
     private func at(_ seconds: TimeInterval) -> Date { Self.start.addingTimeInterval(seconds) }

@@ -13,6 +13,11 @@ public struct SystemSettingsLabels: Equatable, Sendable {
     public var chooseApp: String
     public var overrideProtections: String
     public var chooseApps: String
+    /// What each chosen app is set to, and the button that closes their sheet. macOS 27.4 calls
+    /// the second “Always”.
+    public var askFirst: String
+    public var atAnyTime: String
+    public var done: String
     /// The title of the sheet with those two buttons, already naming Voiceour.
     public var choiceTitle: String
     /// The five warnings, in the order the sheet lists them.
@@ -64,6 +69,9 @@ public struct SystemSettingsLabels: Equatable, Sendable {
         chooseApp = label(.privacy, "ACCESSIBILITY_ADD_MENU_CHOOSE_APP", "Choose App\u{2026}")
         overrideProtections = label(.privacy, "ACCESSIBILITY_ADD_BYPASS", "Override System Protections")
         chooseApps = label(.privacy, "ACCESSIBILITY_ADD_CHOOSE_APPS", "Choose Apps")
+        askFirst = label(.privacy, "ACCESSIBILITY_DESTINATION_ASK", "Ask First")
+        atAnyTime = label(.privacy, "ACCESSIBILITY_DESTINATION_ALLOWED", "At Any Time")
+        done = label(.privacy, "Done", "Done")
         choiceTitle = Self.naming(
             "Voiceour",
             in: label(.privacy, "ACCESSIBILITY_ADD_TITLE %@", "Choose Apps for \u{201C}%@\u{201D} to Control")

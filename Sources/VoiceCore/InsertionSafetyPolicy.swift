@@ -31,6 +31,8 @@ public enum InsertionSafetyPolicy: Sendable {
     public static let targetChangedAfterCopy = "target_changed_after_copy"
     /// Reason emitted when synthetic-paste permission is unavailable.
     public static let missingSynthPastePermission = "synth_paste_permission"
+    /// Reason emitted when the permission covers chosen apps only and this is not one of them.
+    public static let appNotChosen = "app_not_chosen"
     /// Reason emitted when Cmd-V could not be posted after the write. The
     /// clipboard already carries the text, so this is copy-only, not a failure.
     public static let postEventFailed = "post_event_failed"

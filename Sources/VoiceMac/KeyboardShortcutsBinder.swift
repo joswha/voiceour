@@ -372,12 +372,7 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
     /// loop straight back into the tap callback.
     private func promptForAccessibilityIfEarned() {
         guard claimAccessibilityPrompt() else { return }
-        // `kAXTrustedCheckOptionPrompt` is an `extern CFStringRef`, so Swift imports it as a
-        // mutable global that Swift 6 refuses to read, and the only way to keep the symbol is
-        // an unsafe escape for a string constant. Spelling the documented key instead, read
-        // back from the symbol on macOS 27 (26A428) to confirm the value below.
-        let promptKey = "AXTrustedCheckOptionPrompt"
-        _ = AXIsProcessTrustedWithOptions([promptKey: true] as CFDictionary)
+        _ = AXIsProcessTrustedWithOptions([AccessibilityGrant.promptKey: true] as CFDictionary)
     }
 
     /// Whether the prompt is due, claiming it when it is. One prompt per process: the

@@ -83,7 +83,7 @@ public final class WorkspaceTargetTracker: TargetTracking, Sendable {
     /// success that somehow carries no element — means the lookup did not resolve,
     /// and an unresolved lookup is copy-only.
     private static func focusedAXRole(pid: pid_t) -> TargetFocusInspection {
-        guard pid > 0, AccessibilityGrant.allowsReading else { return .unavailable }
+        guard pid > 0, AccessibilityGrant.covers(pid: pid) else { return .unavailable }
         let appElement = AXUIElementCreateApplication(pid)
         var focused: CFTypeRef?
         let status = AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focused)

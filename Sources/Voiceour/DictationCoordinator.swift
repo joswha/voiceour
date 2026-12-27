@@ -70,6 +70,8 @@ public final class DictationCoordinator {
     public internal(set) var lastDeliveredRowID: RecentSession.ID?
     /// The display name of the app that outcome went to (`AppDisplayName.label`), nil when unknown.
     public internal(set) var lastDeliveredApp: String?
+    /// The same app's bundle identifier, for the menu's offer to let Voiceour paste there.
+    var lastDeliveredBundleID: String?
     /// A request to show one thread in the Journal; the console consumes it and sets it back to nil.
     public var pendingJournalThread: AgentSessionKey?
     /// The guided setup, while the console shows it in place of its tabs; nil otherwise. See
@@ -992,6 +994,7 @@ public final class DictationCoordinator {
         lastOutcome = nil
         lastDeliveredRowID = nil
         lastDeliveredApp = nil
+        lastDeliveredBundleID = nil
         lastSavedNoteID = nil
         lastTranscript = ""
         captureIntent = intent

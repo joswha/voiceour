@@ -12,10 +12,10 @@ struct FocusedElementFacts: Equatable, Sendable {
 ///
 /// Read-only, and bounded: every call carries a messaging timeout, because the
 /// default AX timeout against a hung app would outlast the whole binding budget.
-/// Without Accessibility trust it answers nil and never prompts.
+/// Without Accessibility trust that covers the app it answers nil and never prompts.
 enum FocusedElementReader {
     static func read(pid: pid_t, timeout: Float = 0.25) -> FocusedElementFacts? {
-        guard pid > 0, AccessibilityGrant.allowsReading else { return nil }
+        guard pid > 0, AccessibilityGrant.covers(pid: pid) else { return nil }
         let application = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(application, timeout)
         var focused: CFTypeRef?

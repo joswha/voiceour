@@ -456,6 +456,7 @@ extension DictationCoordinator {
                 lastOutcome = outcome
                 lastDeliveredRowID = sessionID
                 lastDeliveredApp = Self.deliveredAppName(for: insertionTarget)
+                lastDeliveredBundleID = insertionTarget.bundleId
             }
             await updateRecentSessionOutcome(
                 id: sessionID,

@@ -62,29 +62,22 @@ struct SettingsReadinessPage: View {
 struct SettingsCapturePage: View {
     private let coordinator: DictationCoordinator
     private let accessibility: PermissionState
-    private let synthPaste: PermissionState
-    private let route: PasteGrantRoute
+    private let pasteReach: PasteReach
 
-    init(
-        coordinator: DictationCoordinator,
-        accessibility: PermissionState,
-        synthPaste: PermissionState,
-        route: PasteGrantRoute
-    ) {
+    init(coordinator: DictationCoordinator, accessibility: PermissionState, pasteReach: PasteReach) {
         self.coordinator = coordinator
         self.accessibility = accessibility
-        self.synthPaste = synthPaste
-        self.route = route
+        self.pasteReach = pasteReach
     }
 
     var body: some View {
         SettingsPage(.capture) {
             Kit.Group {
                 SettingsReadinessRow(
-                    "Fn/Globe capture", readout: ConsoleReadiness.capture(coordinator, accessibility, route: route))
+                    "Fn/Globe capture",
+                    readout: ConsoleReadiness.capture(coordinator, accessibility, reach: pasteReach))
                 Kit.Rule(inset: VoiceourMetrics.Space.md)
-                SettingsReadinessRow(
-                    "Insertion", readout: ConsoleReadiness.insertion(coordinator, synthPaste, route: route))
+                SettingsReadinessRow("Insertion", readout: ConsoleReadiness.insertion(coordinator, pasteReach))
             }
         }
     }

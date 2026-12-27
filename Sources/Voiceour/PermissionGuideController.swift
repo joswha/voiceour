@@ -20,13 +20,17 @@ extension DictationCoordinator {
     /// Before that a request raises an alert with its own way to the list, so there a press does
     /// one or the other: opened together, System Settings and the guide's grey would come up over
     /// the question. `openingList` false leaves the way to the alert.
+    ///
+    /// With chosen apps Voiceour is on the list already: there is nothing to ask for, only the
+    /// apps to change.
     func askForPasting(openingList: Bool = true) {
         let permissions = permissions
+        let isChange = permissions.pasteReach == .chosenApps
         rememberPastingAnswer(declined: false)
-        permissionGuide?.begin(.pasting)
+        permissionGuide?.begin(isChange ? .changingApps : .pasting)
         Task {
             let raisesAlert = permissions.pasteGrantRoute() == .appSwitch
-            if !raisesAlert || !openingList { _ = await permissions.requestSynthPaste() }
+            if !isChange, !raisesAlert || !openingList { _ = await permissions.requestSynthPaste() }
             if !raisesAlert || openingList { SystemSettingsPane.pasting.open() }
         }
     }
@@ -39,9 +43,13 @@ extension DictationCoordinator {
         SystemSettingsPane.microphone.open()
     }
 
-    fileprivate func access(for errand: PermissionErrand) -> (isGranted: Bool, route: PasteGrantRoute) {
-        let state = errand == .pasting ? permissions.synthPaste() : permissions.microphone()
-        return (state == .granted, permissions.pasteGrantRoute())
+    /// Takes the reader to that list for one more app, where they chose the ones Voiceour may
+    /// paste into.
+    func allowPasting(into app: String, bundleID: String) {
+        // Taken off the list since the menu made its offer, Voiceour has to be added first.
+        guard permissions.pasteReach != .none else { return askForPasting() }
+        permissionGuide?.begin(.addingApp(name: app, bundleID: bundleID))
+        SystemSettingsPane.pasting.open()
     }
 }
 
@@ -67,7 +75,10 @@ final class PermissionGuideController: PermissionGuiding {
     private var host: PermissionGuideHostingView?
     /// What the card was last built for. Kept while the guide is hidden, so coming back to an
     /// unchanged stage neither rebuilds the card nor speaks it again.
-    private var built: (stage: PermissionGuideStage, errand: PermissionErrand, size: CGSize)?
+    private var built: (stage: PermissionGuideStage, mayDecline: Bool, size: CGSize)?
+    /// The titles spoken in this trip. macOS returns to the sheet of chosen apps after every
+    /// password, and hearing the whole card again each time would only be in the way.
+    private var spoken: Set<String> = []
     private var side: PermissionGuidePlacement.Side?
     private var isShown = false
 
@@ -97,25 +108,26 @@ final class PermissionGuideController: PermissionGuiding {
 
     // MARK: - The trip
 
-    private func follow(_ errand: PermissionErrand) async {
-        var trip = PermissionTrip(errand, startedAt: Date())
+    private func follow(_ firstErrand: PermissionErrand) async {
+        guard let permissions = coordinator?.permissions else { return }
+        var errand = firstErrand
+        var trip = PermissionTrip(errand, hadGrant: Self.grant(for: errand, permissions) != .none, startedAt: Date())
         var lastFrame: CGRect?
         var movedAt = Date.distantPast
-        var wasLimited = false
-        while !Task.isCancelled, let coordinator {
+        while !Task.isCancelled, coordinator != nil {
             let now = Date()
-            let access = coordinator.access(for: errand)
-            if errand == .pasting {
-                // Once a chosen-apps entry is taken off the list, the card sends the reader to
-                // Recently Requested, and macOS lists there only what asked without any access.
-                let isLimited = access.route == .protectionOverride(chosenAppsOnly: true)
-                if wasLimited, !isLimited, !access.isGranted {
-                    _ = await coordinator.permissions.requestSynthPaste()
-                    guard !Task.isCancelled else { return }
-                }
-                wasLimited = isLimited
+            let reach = permissions.pasteReach
+            if errand != .microphone, errand != .pasting, reach == .none {
+                // Taken off the list, which is how a reach is changed, Voiceour has to be added
+                // like a new app. The card sends the reader to Recently Requested for that, and
+                // macOS lists there only what asked without any access.
+                _ = await permissions.requestSynthPaste()
+                guard !Task.isCancelled else { return }
+                errand = .pasting
+                trip = PermissionTrip(errand, startedAt: now)
             }
-            switch trip.next(reader.read(), isGranted: access.isGranted, at: now) {
+            let grant = Self.grant(for: errand, permissions)
+            switch trip.next(reader.read(), grant: grant, isBack: NSApp.isActive, at: now) {
             case .wait:
                 hide()
             case .guide(let windows, let isSteady):
@@ -124,10 +136,14 @@ final class PermissionGuideController: PermissionGuiding {
                     movedAt = now
                 }
                 let stage = PermissionGuideStage(
-                    errand: errand, isGranted: false, route: access.route, sheets: windows.sheets)
-                show(isSteady ? stage : built?.stage ?? stage, for: errand, beside: windows)
+                    errand: errand, route: permissions.pasteGrantRoute(), sheets: windows.sheets)
+                show(
+                    isSteady ? stage : built?.stage ?? stage, for: errand,
+                    mayDecline: errand == .pasting && grant == .none, beside: windows)
             case .arrived(let windows):
-                await sayGoodbye(errand, beside: windows)
+                // The menu's offer to add this app has been taken.
+                if errand.appName != nil { coordinator?.lastDeliveredBundleID = nil }
+                await sayGoodbye(errand, reach, beside: windows)
                 return
             case .over:
                 dismiss()
@@ -140,19 +156,43 @@ final class PermissionGuideController: PermissionGuiding {
         }
     }
 
+    private static func grant(
+        for errand: PermissionErrand, _ permissions: PermissionsChecking
+    ) -> PermissionTrip.Grant {
+        if errand == .microphone { return permissions.microphone() == .granted ? .given : .none }
+        switch permissions.pasteReach {
+        case .none: return .none
+        case .everyApp: return .whole
+        case .chosenApps:
+            guard case .addingApp(_, let bundleID) = errand else { return .given }
+            return permissions.synthPaste(into: bundleID) == .granted ? .given : .none
+        }
+    }
+
     /// Says it worked and takes the reader back, which is where the setup goes on. Someone who
     /// goes to another app first is left there.
-    private func sayGoodbye(_ errand: PermissionErrand, beside windows: SystemSettingsWindows?) async {
+    private func sayGoodbye(
+        _ errand: PermissionErrand, _ reach: PasteReach, beside windows: SystemSettingsWindows?
+    ) async {
         var windows = windows
         let isOver = ContinuousClock.now + .milliseconds(1_200)
         while let beside = windows, ContinuousClock.now < isOver {
-            show(.done, for: errand, beside: beside)
+            show(.done(reach), for: errand, mayDecline: false, beside: beside)
             try? await Task.sleep(for: .milliseconds(100))
             guard !Task.isCancelled else { return }
             if case .onScreen(let now) = reader.read(), now.isFrontmost { windows = now } else { windows = nil }
         }
         dismiss()
-        if windows != nil { ConsolePresentation.returnFromSystemSettings() }
+        guard windows != nil else { return }
+        guard case .addingApp(_, let bundleID) = errand else {
+            ConsolePresentation.returnFromSystemSettings()
+            return
+        }
+        // Where they were dictating, not Voiceour, unless they have quit it since. Opened, because
+        // an app that is not the active one cannot bring another forward.
+        let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first
+        guard let app = running?.bundleURL else { return }
+        _ = try? await NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
     }
 
     /// Not Now on the card is the setup's own Not Now: the reader has answered, so they go back.
@@ -165,7 +205,8 @@ final class PermissionGuideController: PermissionGuiding {
     // MARK: - The windows
 
     private func show(
-        _ stage: PermissionGuideStage, for errand: PermissionErrand, beside windows: SystemSettingsWindows
+        _ stage: PermissionGuideStage, for errand: PermissionErrand, mayDecline: Bool,
+        beside windows: SystemSettingsWindows
     ) {
         let height = CGDisplayBounds(CGMainDisplayID()).height
         let frame = { RecordingOverlayFocusTracker.appKitFrame(quartz: $0, primaryDisplayHeight: height) }
@@ -174,7 +215,7 @@ final class PermissionGuideController: PermissionGuiding {
         let card = card ?? makeCard()
         guard let screen = Self.screen(holding: window),
             let placed = PermissionGuidePlacement.place(
-                card: build(stage, for: errand),
+                card: build(stage, for: errand, mayDecline: mayDecline),
                 window: window,
                 sheet: windows.sheets.isEmpty ? nil : windows.sheets.map(frame).reduce(CGRect.null) { $0.union($1) },
                 visible: screen.visibleFrame,
@@ -221,12 +262,16 @@ final class PermissionGuideController: PermissionGuiding {
     private func dismiss() {
         hide()
         built = nil
+        spoken = []
         side = nil
     }
 
-    /// The card's size at `stage`, its content rebuilt and spoken only when the stage changes.
-    private func build(_ stage: PermissionGuideStage, for errand: PermissionErrand) -> CGSize {
-        if let built, built.stage == stage, built.errand == errand { return built.size }
+    /// The card's size at `stage`, its content rebuilt only when it changes. A new stage is spoken
+    /// whole the first time and by its title after that.
+    private func build(
+        _ stage: PermissionGuideStage, for errand: PermissionErrand, mayDecline: Bool
+    ) -> CGSize {
+        if let built, built.stage == stage, built.mayDecline == mayDecline { return built.size }
         guard let coordinator, let host else { return .zero }
         let labels = SystemSettingsLabels.shown
         host.rootView = AnyView(
@@ -234,7 +279,7 @@ final class PermissionGuideController: PermissionGuiding {
                 stage: stage,
                 errand: errand,
                 labels: labels,
-                decline: errand == .pasting ? { [weak self] in self?.decline() } : nil,
+                decline: mayDecline ? { [weak self] in self?.decline() } : nil,
                 hide: { [weak self] in self?.end() }
             )
             .themeRoot(
@@ -243,8 +288,12 @@ final class PermissionGuideController: PermissionGuiding {
             )
         )
         let size = host.fittingSize
-        built = (stage, errand, size)
-        Kit.announce(PermissionGuideContent(stage: stage, errand: errand, labels: labels).announcement)
+        if built?.stage != stage {
+            let content = PermissionGuideContent(
+                stage: stage, errand: errand, labels: labels, mayDecline: mayDecline)
+            Kit.announce(spoken.insert(content.title).inserted ? content.announcement : content.title)
+        }
+        built = (stage, mayDecline, size)
         return size
     }
 

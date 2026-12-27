@@ -21,22 +21,28 @@ public struct SystemPermissions: PermissionsChecking, Sendable {
     }
 
     public func synthPaste() -> PermissionState {
-        // Where a grant can be limited, its reach alone decides: macOS drops a Cmd-V posted
-        // under a chosen-apps grant, and the post-event preflight repeats the first answer it
-        // gave this process, so it would miss a grant that changed while the app runs.
-        if AccessibilityGrant.canBeLimited { return accessibility() }
-        return (CGPreflightPostEventAccess() || AccessibilityGrant.allowsReading) ? .granted : .denied
+        // Where a grant can be limited, its reach alone decides: the post-event preflight says
+        // no under a chosen-apps grant, and it repeats the first answer it gave this process,
+        // so it would miss a grant that changed while the app runs.
+        if !AccessibilityGrant.canBeLimited, CGPreflightPostEventAccess() { return .granted }
+        return accessibility()
+    }
+
+    public func synthPaste(into bundleID: String?) -> PermissionState {
+        guard AccessibilityGrant.canBeLimited else { return synthPaste() }
+        return AccessibilityGrant.covers(bundleID) ? .granted : .denied
+    }
+
+    public func requestSynthPaste(into bundleID: String) {
+        AccessibilityGrant.ask(about: bundleID)
     }
 
     public func requestSynthPaste() async -> Bool {
         if synthPaste() == .granted { return true }
         if CGRequestPostEventAccess(), synthPaste() == .granted { return true }
 
-        // The SDK exposes this constant as a mutable CFString global.
-        let promptKey = "AXTrustedCheckOptionPrompt"
-        let options = [promptKey: true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(options)
-        // Not the call's own answer: it is true under a chosen-apps grant, which cannot paste.
+        _ = AXIsProcessTrustedWithOptions([AccessibilityGrant.promptKey: true] as CFDictionary)
+        // Not the call's own answer: it is true under a chosen-apps grant as well.
         return synthPaste() == .granted
     }
 

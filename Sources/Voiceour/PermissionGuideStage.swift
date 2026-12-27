@@ -5,8 +5,18 @@ import VoiceMac
 
 /// What the reader was sent to System Settings for.
 enum PermissionErrand: Equatable {
+    /// Pasting, which they have not allowed yet.
     case pasting
+    /// The apps Voiceour may paste into, having chosen some before.
+    case changingApps
+    /// One more of those apps.
+    case addingApp(name: String, bundleID: String)
     case microphone
+
+    /// The one app it is about, where it is about one.
+    var appName: String? {
+        if case .addingApp(let name, _) = self { name } else { nil }
+    }
 }
 
 /// Where the reader stands in System Settings, as far as its windows and Voiceour's own grant
@@ -22,104 +32,147 @@ enum PermissionGuideStage: Equatable {
     case choice
     /// The sheet of five warnings.
     case warnings
+    /// The sheet that lists the apps Voiceour may paste into.
+    case apps
     /// Touch ID or the password.
     case confirm
     /// Another sheet: the route in outline.
     case outline
-    /// On the list for chosen apps only, which cannot paste.
-    case limited
+    /// On the list for chosen apps, and the reader is back to change that.
+    case chosen
+    /// On the list for chosen apps, and the reader is back to add one more.
+    case addApp
     /// macOS 27.0 to 27.2: a switch in the list.
     case turnOn
     case microphone
     /// The microphone's switch is on and macOS asks whether to restart Voiceour.
     case reopen
-    /// macOS granted it.
-    case done
+    /// Nothing is left to do. The reach is pasting's, for a reader who came for that.
+    case done(PasteReach)
 
-    init(errand: PermissionErrand, isGranted: Bool, route: PasteGrantRoute, sheets: [CGRect]) {
+    init(errand: PermissionErrand, route: PasteGrantRoute, sheets: [CGRect]) {
+        var sheet = sheets.first.map { Self.sheet($0.size) }
+        // With apps chosen, a sheet of an unknown size is most likely the one that lists them.
+        if sheet == .outline, route == .protectionOverride(chosenAppsOnly: true) { sheet = .apps }
         self =
-            switch (errand, isGranted, route) {
-            case (_, true, _): .done
-            case (.microphone, false, _): sheets.isEmpty ? .microphone : .reopen
-            case (.pasting, false, .appSwitch): .turnOn
-            case (.pasting, false, .protectionOverride(chosenAppsOnly: true)): .limited
-            case (.pasting, false, .protectionOverride(chosenAppsOnly: false)):
-                sheets.first.map { Self.sheet($0.size) } ?? .add
+            switch errand {
+            case .microphone: sheet == nil ? .microphone : .reopen
+            case _ where route == .appSwitch: .turnOn
+            case .pasting: sheet ?? .add
+            case .changingApps: sheet ?? .chosen
+            case .addingApp: sheet ?? .addApp
             }
     }
 
     /// Sizes from this Mac (740 × 998 pt window, 540 × 915 pt warnings) and from published
     /// captures of macOS 27.3: the choice is 540 × 338, the warnings are 540 wide and 593 to 937
-    /// tall with the reader's photos and the screen, authentication is about 260 × 337, and an
-    /// app's own sheet is 460 wide. An alert is as narrow as authentication and not as tall.
-    private static func sheet(_ size: CGSize) -> PermissionGuideStage {
+    /// tall with the reader's photos and the screen, authentication is about 260 × 337, and the
+    /// chosen apps are 460 wide and 260 tall with the first of them. An alert is as narrow as
+    /// authentication and not as tall.
+    fileprivate static func sheet(_ size: CGSize) -> PermissionGuideStage {
         switch size.width {
         case ..<360 where size.height >= 250: .confirm
+        case 440..<500: .apps
         case 500..<600 where size.height < 460: .choice
         case 500..<600 where size.height >= 540: .warnings
         default: .outline
         }
     }
 
-    /// Its place among the four parts of the macOS 27.3 route; nil where there is one part only.
+    /// Its place among the three parts of a first grant on macOS 27.3; nil for everything else.
+    /// Confirming has none: macOS asks once for every app, and for each chosen one along the way.
     var step: Int? {
         switch self {
         case .add: 1
         case .choice: 2
-        case .warnings: 3
-        case .confirm: 4
-        case .outline, .limited, .turnOn, .microphone, .reopen, .done: nil
+        case .warnings, .apps: 3
+        case .confirm, .outline, .chosen, .addApp, .turnOn, .microphone, .reopen, .done: nil
         }
     }
 
-    static let stepCount = 4
+    var isDone: Bool {
+        if case .done = self { true } else { false }
+    }
+
+    static let stepCount = 3
 }
 
-/// One trip to System Settings: from the button that sent the reader there until macOS grants
-/// what they went for, or they leave.
+/// One trip to System Settings: from the button that sent the reader there until they have what
+/// they went for, or leave.
 ///
 /// The guide exists only inside a trip. System Settings opened for anything else, before or
 /// after, is never dimmed.
 struct PermissionTrip {
+    /// What macOS allows by now, as far as the errand goes.
+    enum Grant: Equatable {
+        case none
+        /// Given, though a sheet may hold more for the reader: further apps to choose, or macOS's
+        /// question whether to restart Voiceour.
+        case given
+        /// Given for every app, which leaves nothing to do there.
+        case whole
+    }
+
     enum Step: Equatable {
         /// Nothing to stand beside right now: System Settings is still opening, or the reader is
         /// in another app.
         case wait
-        /// Not steady while a sheet is changing size: macOS grows one sheet into the next in
-        /// place, and a size in between belongs to neither.
+        /// Not steady while the next stage is not known yet: macOS grows one sheet into the next
+        /// in place, and a size in between belongs to neither, or the last one has just closed.
         case guide(SystemSettingsWindows, isSteady: Bool)
-        /// Granted. The windows are there while the reader still is, so taking them back to
-        /// Voiceour finishes what they started rather than interrupting something else.
+        /// Nothing is left to do. The windows are there while the reader still is, so taking them
+        /// back finishes what they started rather than interrupting something else.
         case arrived(SystemSettingsWindows?)
-        /// The reader closed System Settings, or never got to it.
+        /// The reader closed System Settings, never got to it, or is back without a change.
         case over
     }
 
     private let errand: PermissionErrand
+    /// The reader had it before and came to change it, so having it is no news.
+    private let hadGrant: Bool
     /// When System Settings was last in front, or the trip began.
     private var lastSeen: Date
     private var sawSettings = false
-    /// The sizes of the last reading's sheets, nil before the first.
+    /// The sizes of its sheets when it was last in front, nil before it ever was.
     private var sheetSizes: [CGSize]?
-    /// When the microphone was first seen allowed, and whether macOS has asked about it since.
-    private var allowedAt: Date?
-    private var wasAsked = false
+    /// Whether a sheet was open at the last look. On another Space, or hidden, it stays so.
+    private var isSheetOpen = false
+    /// The last sheet seen open since the grant was there.
+    private var lastSheet: PermissionGuideStage?
+    /// Since when nothing has been left to do there.
+    private var doneSince: Date?
 
-    init(_ errand: PermissionErrand, startedAt: Date) {
+    init(_ errand: PermissionErrand, hadGrant: Bool = false, startedAt: Date) {
         self.errand = errand
+        self.hadGrant = hadGrant
         lastSeen = startedAt
     }
 
-    mutating func next(_ reading: SystemSettingsReading, isGranted: Bool, at now: Date) -> Step {
-        if isGranted {
-            guard case .onScreen(let windows) = reading, windows.isFrontmost else { return .arrived(nil) }
-            return errand == .microphone && isQuestionDue(windows, at: now) ? guide(windows) : .arrived(windows)
+    /// `isBack` while Voiceour is the active app again.
+    mutating func next(
+        _ reading: SystemSettingsReading, grant: Grant, isBack: Bool = false, at now: Date
+    ) -> Step {
+        let windows: SystemSettingsWindows? = if case .onScreen(let windows) = reading { windows } else { nil }
+        if let windows {
+            isSheetOpen = !windows.sheets.isEmpty
+            if grant != .none, let sheet = windows.sheets.first {
+                lastSheet = PermissionGuideStage.sheet(sheet.size)
+            }
         }
+        doneSince = isDone(grant) ? doneSince ?? now : nil
+        if let doneSince, grant == .whole || now.timeIntervalSince(doneSince) >= pause {
+            return .arrived(windows.flatMap { $0.isFrontmost ? $0 : nil })
+        }
+        // Nothing else tells that a reader who only looked at what they had is done with it.
+        if hadGrant, isBack, sheetSizes != nil { return .over }
+
         switch reading {
         case .onScreen(let windows) where windows.isFrontmost:
             sawSettings = true
             lastSeen = now
-            return guide(windows)
+            let sizes = windows.sheets.map(\.size)
+            defer { sheetSizes = sizes }
+            return .guide(windows, isSteady: doneSince == nil && (sheetSizes == nil || sheetSizes == sizes))
         case .onScreen, .offScreen:
             sawSettings = true
         case .notRunning:
@@ -132,24 +185,23 @@ struct PermissionTrip {
         return now.timeIntervalSince(lastSeen) < Self.patience ? .wait : .over
     }
 
-    /// Whether macOS is asking, or about to ask, to restart Voiceour. It does so a moment after
-    /// it has stored the switch, and nothing may come between the reader and that question.
-    private mutating func isQuestionDue(_ windows: SystemSettingsWindows, at now: Date) -> Bool {
-        if !windows.sheets.isEmpty {
-            wasAsked = true
-            return true
+    /// macOS counts chosen apps from the first one on, in a sheet that stays open for more. A
+    /// reader who had some before is done once that sheet has closed, whatever they changed in it.
+    private func isDone(_ grant: Grant) -> Bool {
+        switch grant {
+        case .none: false
+        case .given: !isSheetOpen && (!hadGrant || lastSheet == .apps)
+        case .whole: true
         }
-        let since = allowedAt ?? now
-        allowedAt = since
-        return !wasAsked && now.timeIntervalSince(since) < Self.questionDelay
     }
 
-    private static let questionDelay: TimeInterval = 1
-
-    private mutating func guide(_ windows: SystemSettingsWindows) -> Step {
-        let sizes = windows.sheets.map(\.size)
-        defer { sheetSizes = sizes }
-        return .guide(windows, isSteady: sheetSizes == nil || sheetSizes == sizes)
+    /// How long nothing more may come before the reader is taken back. macOS asks whether to
+    /// restart Voiceour a moment after it has stored the microphone's switch. A sheet of chosen
+    /// apps may give way to the one for the password, and a grant that has just been taken away
+    /// still reads as there for half a second (`GrantSettling`).
+    private var pause: TimeInterval {
+        guard errand == .microphone else { return 0.75 }
+        return lastSheet == nil ? 1 : 0
     }
 
     static let patience: TimeInterval = 5 * 60

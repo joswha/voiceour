@@ -1,0 +1,7 @@
+AXGroup subrole=AXHostingView [0,0 368x320]
+  AXGroup "Voiceour guide" id=guide.card [24,57 320x206]
+    AXStaticText value="Voiceour guide" [40,80 81x14]
+    AXButton "Hide guide" id=guide.hide help="Hide guide" [300,73 28x28]
+    AXHeading "Let Voiceour paste into Slack" id=guide.title [40,113 207x19]
+    AXStaticText value="Click ⓘ next to Voiceour in this list. If Slack is not among its apps, add it with +. Then set it to “At Any Time” and click “Done”." id=guide.text [40,144 288x48]
+    AXStaticText value="Rather not? Close System Settings. Voiceour keeps copying there, and you press ⌘V." id=guide.way-out [40,217 256x30]
