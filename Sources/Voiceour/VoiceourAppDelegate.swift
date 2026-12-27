@@ -31,9 +31,17 @@ final class VoiceourAppDelegate: NSObject, NSApplicationDelegate {
         Self.shared = self
 
         guard LaunchOptions.showConsoleOnLaunch || owesFirstRunGuidance else { return }
-        DispatchQueue.main.async {
-            NotificationCenter.default.post(name: .voiceourShowConsole, object: nil)
-        }
+        let isLoginItem = Self.wasOpenedAsLoginItem
+        DispatchQueue.main.async { ConsolePresentation.showAtLaunch(asLoginItem: isLoginItem) }
+    }
+
+    /// Whether macOS opened Voiceour because it is a login item. The event that says so is there
+    /// only until `applicationDidFinishLaunching` returns.
+    private static var wasOpenedAsLoginItem: Bool {
+        let event = NSAppleEventManager.shared().currentAppleEvent
+        return event?.eventID == AEEventID(kAEOpenApplication)
+            && event?.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue
+                == OSType(keyAELaunchedAsLogInItem)
     }
 
     /// Whether this launch should open the console because the install has never

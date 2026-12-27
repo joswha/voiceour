@@ -74,12 +74,30 @@ enum ConsolePresentation {
         guard managesPresentation else { return }
         NotificationCenter.default.post(name: .voiceourShowConsole, object: nil)
         consoleWindow?.orderFrontRegardless()
+        openAgainIfRefused {
+            // A reader who has turned to another app meanwhile is left there.
+            NSWorkspace.shared.frontmostApplication?.bundleIdentifier == SystemSettingsWindowReader.bundleIdentifier
+        }
+    }
+
+    /// Shows the console on a launch that owes it.
+    ///
+    /// macOS brings an app it has just opened to the front only if that app has a window by then,
+    /// and a menu-bar app has none: the setup would open behind whatever the reader launched
+    /// Voiceour from, or on another Space, and go unseen. A login item was not opened by the
+    /// reader, and one who has turned to another app since is left there.
+    static func showAtLaunch(asLoginItem: Bool) {
+        let launchedFrom = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        NotificationCenter.default.post(name: .voiceourShowConsole, object: nil)
+        guard managesPresentation, !asLoginItem else { return }
+        openAgainIfRefused { NSWorkspace.shared.frontmostApplication?.processIdentifier == launchedFrom }
+    }
+
+    /// Where macOS did not bring Voiceour forward, opens it once more, the way the Dock would.
+    private static func openAgainIfRefused(while isWanted: @escaping @MainActor () -> Bool) {
         Task {
             try? await Task.sleep(for: .milliseconds(400))
-            // A reader who has turned to another app meanwhile is left there.
-            guard !NSApp.isActive, Bundle.main.bundleIdentifier != nil,
-                NSWorkspace.shared.frontmostApplication?.bundleIdentifier == SystemSettingsWindowReader.bundleIdentifier
-            else { return }
+            guard !NSApp.isActive, Bundle.main.bundleIdentifier != nil, isWanted() else { return }
             _ = try? await NSWorkspace.shared.openApplication(
                 at: Bundle.main.bundleURL, configuration: NSWorkspace.OpenConfiguration())
         }
