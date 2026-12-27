@@ -24,6 +24,7 @@ def plan(timing: Path) -> bytearray:
     import channel_timing
     import channels
     import qualification as q
+
     from voiceour_bench.report import read_jsonl
 
     audit = json.loads(timing.read_bytes())
@@ -178,6 +179,7 @@ def main():
     else:
         import channels
         import qualification as q
+
         from voiceour_bench.report import read_jsonl
 
         pairs = read_jsonl(q.checked(channels.ROOT / "pairs.jsonl", channels.PAIRS))
