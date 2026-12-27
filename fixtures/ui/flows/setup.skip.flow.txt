@@ -10,5 +10,5 @@ PASS 5 declined | enabled(false) id=setup.continue | false
 PASS 6 skipped | absent id=setup.title | 0 matches
 PASS 7 skipped | count id=home.first-run.setup exactly 1 | 1 match
 PASS 8 reopened | value id=setup.progress == "Set up, step 1 of 5" | "Set up, step 1 of 5"
-PASS 9 reopened | value id=setup.paste == "Optional" | "Optional"
+PASS 9 reopened | value id=setup.paste == "Copy only" | "Copy only"
 PASS 10 reopened | absent id=home.first-run.gesture | 0 matches

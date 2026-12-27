@@ -126,16 +126,25 @@
     /// Pinned permission answers. Reads no TCC state and can never raise a prompt.
     struct HarnessPermissions: PermissionsChecking {
         let state: PermissionState
+        /// Pasting's own answer where it differs from the microphone's; nil is `state`.
+        var paste: PermissionState?
         /// How this macOS grants pasting. Pinned to macOS 27.3's list, so the setup's steps
         /// never follow the rendering Mac's own version.
         var pasteRoute: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false)
 
         func microphone() -> PermissionState { state }
         func requestMicrophone() async -> Bool { state == .granted }
-        func synthPaste() -> PermissionState { state }
-        func requestSynthPaste() async -> Bool { state == .granted }
-        func accessibility() -> PermissionState { state }
+        func synthPaste() -> PermissionState { paste ?? state }
+        func requestSynthPaste() async -> Bool { synthPaste() == .granted }
+        func accessibility() -> PermissionState { synthPaste() }
         func pasteGrantRoute() -> PasteGrantRoute { pasteRoute }
+    }
+
+    /// A login item that is off and stays off: asks macOS for nothing and opens nothing.
+    private struct HarnessLoginItem: LoginItemControlling {
+        func status() -> LoginItemStatus { .off }
+        func setEnabled(_ enabled: Bool) throws {}
+        func openSystemSettings() {}
     }
 
     /// Accepts the toggle and cancel handlers and drops them: no CGEvent tap, no
@@ -193,14 +202,21 @@
             case setupAppSwitch
             /// The model ready and Voiceour added with Choose Apps: a grant that cannot paste.
             case setupLimited
+            /// Back from System Settings without having allowed pasting there. Stated, because
+            /// the press that asks opens the real System Settings.
+            case setupWaiting
             /// The model ready and both permissions granted, so every step can be walked.
             case setupReady
+            /// `setupReady` while the model is still downloading, for a reader ahead of it.
+            case setupDownloading
             /// `setupReady` on the key step after its tap, stated because no global tap
             /// reaches an offscreen window.
             case setupKeyHeard
             /// `setupReady` on the practice step after its dictation was pasted into the box,
             /// stated because the harness delivery writes into no field.
             case setupPractised
+            /// The key step of a reader who declined pasting, whose tap macOS can act on too.
+            case setupCopyOnly
             /// An install that has completed a dictation and has nothing left to
             /// show: history and lifetime figures erased. Zeroed like `firstRun`,
             /// but owed no guidance, so Home keeps its caption instead of the card.
@@ -360,11 +376,16 @@
             case .setup:
                 return makeSetup(health: downloadingBackendHealth, permissions: .notDetermined)
             case .setupAppSwitch:
+                RenderOverrides.systemSettingsLabels = labelsBeforeOverride
                 return makeSetup(
                     health: realBackendHealth,
                     permissions: .notDetermined,
                     pasteRoute: .appSwitch
                 )
+            case .setupWaiting:
+                let coordinator = makeSetup(health: realBackendHealth, permissions: .notDetermined)
+                coordinator.setup?.askedForPasting = true
+                return coordinator
             case .setupLimited:
                 return makeSetup(
                     health: realBackendHealth,
@@ -373,16 +394,26 @@
                 )
             case .setupReady:
                 return makeSetup(health: realBackendHealth, permissions: .granted)
+            case .setupDownloading:
+                return makeSetup(health: downloadingBackendHealth, permissions: .granted)
             case .setupKeyHeard:
                 let coordinator = makeSetup(health: realBackendHealth, permissions: .granted)
+                advanceSetup(of: coordinator, to: .hotkey)
+                coordinator.setup?.keyWasHeard()
+                return coordinator
+            case .setupCopyOnly:
+                let coordinator = makeSetup(health: realBackendHealth, permissions: .granted, paste: .denied)
+                coordinator.setup?.declinedPasting = true
                 advanceSetup(of: coordinator, to: .hotkey)
                 coordinator.setup?.keyWasHeard()
                 return coordinator
             case .setupPractised:
                 let coordinator = makeSetup(health: realBackendHealth, permissions: .granted)
                 advanceSetup(of: coordinator, to: .practice)
+                coordinator.setup?.keyWasHeard()
                 coordinator.setup?.practiceText = "Let\u{2019}s move the meeting to half past nine tomorrow."
                 coordinator.setup?.practiceOutcome = .pasteAttempted
+                coordinator.lastOutcome = .pasteAttempted
                 coordinator.lastDeliveredApp = "Voiceour"
                 return coordinator
             case .erasedFigures:
@@ -522,6 +553,13 @@
             // Which microphones this Mac has is machine state too. Two pins so
             // the picker's Automatic default has real alternatives to not name.
             RenderOverrides.availableMicrophones = pinnedMicrophones
+            // System Settings' words follow this Mac's language and macOS version, and its
+            // Globe key setting is the user's.
+            RenderOverrides.systemSettingsLabels = .english
+            RenderOverrides.globeKeySetting = .systemDefault
+            // Whether this Mac opens Voiceour at login is machine state too, and a press
+            // must never register a real login item.
+            RenderOverrides.loginItem = HarnessLoginItem()
             // Production follows a view-bound display link. Pinning the seed and exact
             // substep makes the representable write one deterministic frame without
             // starting that link: 600 substeps is five seconds at the fixed 120 Hz step.
@@ -545,6 +583,13 @@
             // stops part-way must not leave it set for the next scene, as with every pin above.
             NSApplication.shared.appearance = nil
         }
+
+        /// What macOS 27.0 to 27.2 call the list that grants pasting.
+        static let labelsBeforeOverride: SystemSettingsLabels = {
+            var labels = SystemSettingsLabels.english
+            labels.list = SystemSettingsLabels.listBeforeOverride
+            return labels
+        }()
 
         /// The harness's own defaults suite for the island's placement, so no scene or flow
         /// reads or writes the rendering Mac's `UserDefaults.standard`. The initializer
@@ -785,6 +830,7 @@
             backend: String = "fake",
             health: ASRBackendHealth? = UIFixtures.devBackendHealth,
             permissions: PermissionState = .granted,
+            paste: PermissionState? = nil,
             pasteRoute: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false),
             /// The last capture asked for a mute the output device could not
             /// provide. Pinned rather than driven: reaching the real verdict
@@ -792,9 +838,6 @@
             muteUnavailable: Bool = false,
             insertion: InsertionOutcome = .pasteAttempted,
             asrOverride: ASRClienting? = nil,
-            // Zero keeps `now` frozen, which is what every scene golden depends on. Only a
-            // flow that has to defeat the backend-probe TTL asks for a step.
-            clockStep: TimeInterval = 0,
             resolveBackendHealth: Bool = true,
             /// Nil means "match the journal": a fixture with dictations gets the
             /// fixed lifetime ledger below, one without gets an empty file-less
@@ -812,12 +855,12 @@
             /// stated the same way: no harness coordinator reads an `agents/` folder.
             agentNotes: [AgentNote] = []
         ) -> DictationCoordinator {
-            let pinnedPermissions = HarnessPermissions(state: permissions, pasteRoute: pasteRoute)
+            let pinnedPermissions = HarnessPermissions(state: permissions, paste: paste, pasteRoute: pasteRoute)
             RenderOverrides.permissions = pinnedPermissions
             let scratch = nextScratchDirectory()
             let asrClient: ASRClienting =
                 asrOverride ?? HarnessASR(transcript: pinnedTranscript, backendHealth: health)
-            let clock = UIScriptClock(now: pinnedNow, step: clockStep, calendar: pinnedCalendar)
+            let clock = UIScriptClock(now: pinnedNow, calendar: pinnedCalendar)
             let coordinator = DictationCoordinator(
                 recorder: HarnessRecorder(audioURL: scratch.appendingPathComponent("capture.wav")),
                 asr: asrClient,
@@ -892,6 +935,7 @@
         private static func makeSetup(
             health: ASRBackendHealth,
             permissions: PermissionState,
+            paste: PermissionState? = nil,
             pasteRoute: PasteGrantRoute = .protectionOverride(chosenAppsOnly: false)
         ) -> DictationCoordinator {
             make(
@@ -900,6 +944,7 @@
                 backend: realBackend,
                 health: health,
                 permissions: permissions,
+                paste: paste,
                 pasteRoute: pasteRoute
             )
         }

@@ -1,0 +1,5 @@
+AXGroup subrole=AXHostingView [0,0 368x168]
+  AXGroup "Voiceour guide" id=guide.card [24,25 320x119]
+    AXStaticText value="Voiceour guide" [40,48 81x14]
+    AXHeading "Voiceour can paste now" id=guide.title [40,81 170x20]
+    AXStaticText value="Taking you back to Voiceour." id=guide.text [40,112 174x17]

@@ -60,20 +60,31 @@ struct SettingsReadinessPage: View {
 /// Settings ▸ Capture: the Accessibility grant the Fn/Globe key tap and
 /// synthetic paste depend on, reported once per capability it gates.
 struct SettingsCapturePage: View {
+    private let coordinator: DictationCoordinator
     private let accessibility: PermissionState
     private let synthPaste: PermissionState
+    private let route: PasteGrantRoute
 
-    init(accessibility: PermissionState, synthPaste: PermissionState) {
+    init(
+        coordinator: DictationCoordinator,
+        accessibility: PermissionState,
+        synthPaste: PermissionState,
+        route: PasteGrantRoute
+    ) {
+        self.coordinator = coordinator
         self.accessibility = accessibility
         self.synthPaste = synthPaste
+        self.route = route
     }
 
     var body: some View {
         SettingsPage(.capture) {
             Kit.Group {
-                SettingsReadinessRow("Fn/Globe capture", readout: ConsoleReadiness.capture(accessibility))
+                SettingsReadinessRow(
+                    "Fn/Globe capture", readout: ConsoleReadiness.capture(coordinator, accessibility, route: route))
                 Kit.Rule(inset: VoiceourMetrics.Space.md)
-                SettingsReadinessRow("Insertion", readout: ConsoleReadiness.insertion(synthPaste))
+                SettingsReadinessRow(
+                    "Insertion", readout: ConsoleReadiness.insertion(coordinator, synthPaste, route: route))
             }
         }
     }

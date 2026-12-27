@@ -44,6 +44,9 @@ public protocol ASRClienting: Sendable {
     func transcribe(_ audio: RecordedAudio, timeoutMs: Int, spotTerms: [ASRSpotTerm]) async throws -> ASRResult
     func health(timeoutMs: Int) async throws -> ASRBackendHealth
     func warmUp() async
+    /// Tries a failed model acquisition again. Fails whatever request is in flight, so a caller
+    /// asks only while no session runs.
+    func retryAcquisition() async
 }
 
 extension ASRClienting {
@@ -53,6 +56,11 @@ extension ASRClienting {
     }
 
     public func warmUp() async {}
+
+    /// A client whose engine tries again on every warm-up needs nothing more.
+    public func retryAcquisition() async {
+        await warmUp()
+    }
 }
 
 public protocol TargetTracking: Sendable {
@@ -79,8 +87,8 @@ public enum PasteGrantRoute: Equatable, Sendable {
     /// macOS 27.0 to 27.2: a switch per app in Device Control and Data Access.
     case appSwitch
     /// macOS 27.3 and later: the app is added to System & App Protection Override, for every
-    /// app or only for chosen ones. `chosenAppsOnly` is the limited grant, under which macOS
-    /// drops the keystroke a paste posts.
+    /// app or only for chosen ones. `chosenAppsOnly` is the limited grant, under which the
+    /// keystroke Voiceour's paste posts reaches no app.
     case protectionOverride(chosenAppsOnly: Bool)
 }
 
@@ -105,6 +113,15 @@ public protocol HotkeyBinding: Sendable {
     /// app untouched whenever no session is running.
     func onCancel(_ handler: @escaping @Sendable () -> Void)
     func setCancelArmed(_ isArmed: Bool)
+    /// Whether the binder may ask macOS for the access it lacks. False while the guided setup
+    /// is on screen, which asks for that access itself, and once the reader has answered Not
+    /// Now: they must not meet a system alert one tap later.
+    func setMayAskForAccess(_ mayAsk: Bool)
+}
+
+extension HotkeyBinding {
+    /// A binder that never asks has nothing to hold back.
+    public func setMayAskForAccess(_ mayAsk: Bool) {}
 }
 
 public protocol SystemAudioMuting: Sendable {

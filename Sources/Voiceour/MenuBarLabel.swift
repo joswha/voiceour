@@ -1,4 +1,22 @@
+import AppKit
 import SwiftUI
+
+/// The window `MenuBarExtra` opens under its icon. A button in it leaves it open, and SwiftUI
+/// offers no way to close it.
+@MainActor
+enum MenuPopover {
+    /// Ends the icon's session, which is how AppKit has an app put away what its icon opened;
+    /// nothing happens while it is closed. SwiftUI hands out no status item, so each window is
+    /// asked for the one it belongs to, which only the icon's own has, and an AppKit without that
+    /// accessor leaves the menu open.
+    static func close() {
+        let statusItem = Selector(("statusItem"))
+        for window in NSApp.windows where window.responds(to: statusItem) {
+            let item = window.perform(statusItem)?.takeUnretainedValue() as? NSStatusItem
+            item?.expandedInterfaceSession?.cancel()
+        }
+    }
+}
 
 struct MenuBarLabel: View {
     /// The status dot sits in the system menu bar, outside the console's theme:
@@ -7,6 +25,9 @@ struct MenuBarLabel: View {
     private static let errorTint = Color(.sRGB, red: 0.98, green: 0.44, blue: 0.44, opacity: 1)
     private static let liveTint = Color(.sRGB, red: 0.62, green: 0.86, blue: 1.00, opacity: 1)
     private static let preparingTint = Color(.sRGB, red: 0.98, green: 0.78, blue: 0.42, opacity: 1)
+
+    /// What the reader looks for in the menu bar, which the setup's last step shows them.
+    static let glyph = "\u{1F47D}"
 
     var coordinator: DictationCoordinator
     @Environment(\.openWindow) private var openWindow
@@ -55,7 +76,7 @@ struct MenuBarLabel: View {
     }
 
     var body: some View {
-        Text("👽")
+        Text(verbatim: Self.glyph)
             .overlay(alignment: .bottomTrailing) {
                 if let dotColor {
                     Circle()

@@ -15,7 +15,7 @@ struct FocusedElementFacts: Equatable, Sendable {
 /// Without Accessibility trust it answers nil and never prompts.
 enum FocusedElementReader {
     static func read(pid: pid_t, timeout: Float = 0.25) -> FocusedElementFacts? {
-        guard pid > 0, AXIsProcessTrusted() else { return nil }
+        guard pid > 0, AccessibilityGrant.allowsReading else { return nil }
         let application = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(application, timeout)
         var focused: CFTypeRef?

@@ -39,6 +39,21 @@ enum RenderOverrides {
     /// treatments, which real TCC state can only ever show one of.
     static var permissions: PermissionsChecking?
 
+    /// Pins the login item the Open at login row reads and changes, so a golden does not
+    /// encode whether this Mac opens Voiceour at login, and no scene, flow or test can
+    /// register a real one. Production reads this as nil, which is the running app's own
+    /// login item.
+    static var loginItem: LoginItemControlling?
+
+    /// Pins the names the setup and the permission guide give System Settings' controls, so a
+    /// golden follows neither the rendering Mac's language nor its macOS version. Production
+    /// reads this as nil, which is what this Mac shows.
+    static var systemSettingsLabels: SystemSettingsLabels?
+
+    /// Pins what macOS does with a lone Globe press, which the setup's key step warns about.
+    /// Production reads this as nil, which is this Mac's own setting.
+    static var globeKeySetting: GlobeKeySetting?
+
     /// Pins the storage paths the Diagnostics pane prints, so a committed
     /// fixture never contains the developer's home directory.
     static var settingsPath: String?

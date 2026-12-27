@@ -147,6 +147,12 @@ public final class SidecarASRClient: ASRClienting, TranscriptPolishing {
         try? await runtime.warmUp()
     }
 
+    /// Replaces the sidecar: a live one never repeats a download that failed, and the preload of a
+    /// new one starts it over from the bytes already on disk.
+    public func retryAcquisition() async {
+        await runtime.restart()
+    }
+
     private func runRequest<T: Sendable>(
         requestId: String,
         timeoutMs: Int,
@@ -594,10 +600,25 @@ public final class SidecarASRClient: ASRClienting, TranscriptPolishing {
         }
 
         func shutdown() {
+            stop(reason: "sidecar client shut down")
+        }
+
+        /// Returns once the new process is launched, not once it has greeted: the next request waits
+        /// for the greeting under its own deadline, so a process that never greets cannot hold a
+        /// retry open. A launch that fails is reported there too, because that request launches again.
+        ///
+        /// No suspension between the stop and the launch: a request arriving in between would start
+        /// a process of its own, and one of the two would be lost with nobody left to stop it.
+        func restart() {
+            stop(reason: "sidecar restarted to acquire the model again")
+            starting = try? startProcess()
+        }
+
+        private func stop(reason: String) {
             failAllAndStop(
                 requestId: nil,
                 requestError: nil,
-                otherError: SidecarASRClientError.processExited("sidecar client shut down"),
+                otherError: SidecarASRClientError.processExited(reason),
                 terminate: true
             )
             terminateStarting()

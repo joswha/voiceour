@@ -78,8 +78,9 @@ enum ConsoleReadiness {
 
     // MARK: Remediation
 
-    /// The one remediation for a backend that is not ready: re-run the health
-    /// probe in place, which is the check the readout is asking for.
+    /// The remediation for a backend with no failure of its own to report: re-run
+    /// the health probe in place, which is the check the readout is asking for. It
+    /// downloads nothing; `retryModel` does.
     /// `refreshBackendHealth` clears `backendHealthError` before it probes, so the
     /// row flips to CHECKING… and back on its own.
     static func recheck(_ coordinator: DictationCoordinator) -> ConsoleRemediation {
@@ -91,16 +92,30 @@ enum ConsoleReadiness {
         )
     }
 
-    static func privacySettings(
+    /// The remediation for a model that failed to arrive or load: start the
+    /// acquisition over. It answers to `recheck`'s identifier because the two are
+    /// one button in one place, whose word follows what pressing it will do.
+    static func retryModel(_ coordinator: DictationCoordinator) -> ConsoleRemediation {
+        ConsoleRemediation(
+            title: "Try Again",
+            accessibilityLabel: "Try Again with the speech model",
+            identifier: "system.backend.recheck",
+            perform: { coordinator.retryModelAcquisition() }
+        )
+    }
+
+    /// The way to a permission only System Settings can give. `open` takes the permission guide
+    /// along, so the reader is not left alone with what macOS says there.
+    static func systemSettings(
         label: String,
         identifier: String,
-        pane: PrivacySettings
+        open: @escaping () -> Void
     ) -> ConsoleRemediation {
         ConsoleRemediation(
             title: "Open System Settings…",
             accessibilityLabel: label,
             identifier: identifier,
-            perform: { pane.open() }
+            perform: open
         )
     }
 
@@ -155,11 +170,16 @@ enum ConsoleReadiness {
             // DOWNLOAD FAILED and ENGINE OFFLINE behind it. Without this branch the
             // row fell through to MODEL NEEDED or CHECK NEEDED and every dictation
             // failed with a raw code.
+            //
+            // A full disk and another version's model are critical though they can be tried
+            // again: until the reader makes room, every attempt ends the same way.
+            let code = coordinator.backendHealth?.lastAcquisitionError?.code
+            let needsReader = code == .insufficientDiskSpace || code == .manifestMismatch
             return ConsoleReadout(
                 label: failure.title.uppercased(),
-                severity: failure.isRetryable ? .warn : .crit,
+                severity: failure.isRetryable && !needsReader ? .warn : .crit,
                 detail: failure.cause,
-                remediation: recheck(coordinator)
+                remediation: failure.isRetryable ? retryModel(coordinator) : recheck(coordinator)
             )
         } else if let fraction = coordinator.modelDownloadFraction {
             let detail = downloadDetail(
@@ -201,7 +221,19 @@ enum ConsoleReadiness {
                 detail: probeFailureDetail(coordinator),
                 remediation: recheck(coordinator)
             )
+        } else if coordinator.backendHealth?.cacheOk == true {
+            // On disk and not ready: it failed to load for a dictation, which reports that
+            // through its own failure and not through the acquisition's.
+            let failure = UserFacingDictationFailure(code: .modelLoadFailed, detail: nil)
+            return ConsoleReadout(
+                label: failure.title,
+                severity: .warn,
+                detail: failure.cause,
+                remediation: retryModel(coordinator)
+            )
         } else {
+            // A sidecar that reports no model, no progress and no failure is fetching
+            // nothing and will not start to: the cache was emptied under it.
             return ConsoleReadout(
                 label: "MODEL NEEDED",
                 severity: .warn,
@@ -211,8 +243,8 @@ enum ConsoleReadiness {
                 // download. What the reader needs is why the tap does nothing.
                 detail:
                     "\(backendName) has no usable copy of \(activeModelLabel(coordinator)), so a dictation tap "
-                    + "is refused instead of recording. Re-check after the download has finished.",
-                remediation: recheck(coordinator)
+                    + "is refused instead of recording. Try Again downloads it.",
+                remediation: retryModel(coordinator)
             )
         }
     }
@@ -253,17 +285,27 @@ enum ConsoleReadiness {
             return ConsoleReadout(
                 label: "DENIED",
                 severity: .crit,
-                detail: "Grant microphone access in System Settings to use real recording.",
-                remediation: privacySettings(
-                    label: "Open Microphone privacy settings",
+                detail: "Turn the microphone on for Voiceour in System Settings, then quit Voiceour and open it again.",
+                remediation: systemSettings(
+                    label: "Open System Settings for the microphone",
                     identifier: "system.microphone.settings",
-                    pane: .microphone
+                    open: coordinator.openMicrophoneSettings
                 )
             )
         }
     }
 
-    static func capture(_ accessibility: PermissionState) -> ConsoleReadout {
+    /// How to turn a grant for chosen apps only into one that works. Said wherever the missing
+    /// access is, because a reader who gave that grant believes they have allowed Voiceour.
+    private static var limitedGrantRemedy: String {
+        let labels = SystemSettingsLabels.shown
+        return "Voiceour is on the list for chosen apps only. To let it paste and keep the key from other apps, "
+            + "remove it there and add it again with \u{201C}\(labels.overrideProtections)\u{201D}."
+    }
+
+    static func capture(
+        _ coordinator: DictationCoordinator, _ accessibility: PermissionState, route: PasteGrantRoute
+    ) -> ConsoleReadout {
         if accessibility == .granted {
             return ConsoleReadout(
                 label: "ACTIVE TAP",
@@ -274,17 +316,21 @@ enum ConsoleReadiness {
         return ConsoleReadout(
             label: "PASSIVE FALLBACK",
             severity: .warn,
-            detail:
-                "Recording can still toggle, but macOS may also react to the key until Voiceour is allowed to control your Mac.",
-            remediation: privacySettings(
+            detail: route == .protectionOverride(chosenAppsOnly: true)
+                ? "macOS may also react to the key. \(limitedGrantRemedy)"
+                : "The key still starts and finishes a dictation. Until Voiceour is allowed to control your Mac, "
+                    + "macOS may react to it too, and Escape in another app does not reach Voiceour.",
+            remediation: systemSettings(
                 label: "Open System Settings for key capture",
                 identifier: "system.capture.settings",
-                pane: .accessibility
+                open: { coordinator.askForPasting() }
             )
         )
     }
 
-    static func insertion(_ synthPaste: PermissionState) -> ConsoleReadout {
+    static func insertion(
+        _ coordinator: DictationCoordinator, _ synthPaste: PermissionState, route: PasteGrantRoute
+    ) -> ConsoleReadout {
         if synthPaste == .granted {
             return ConsoleReadout(
                 label: "PASTE READY",
@@ -295,12 +341,13 @@ enum ConsoleReadiness {
         return ConsoleReadout(
             label: "COPY-ONLY RISK",
             severity: .warn,
-            detail:
-                "Voiceour will keep transcripts on the clipboard when synthetic paste is unavailable or unsafe.",
-            remediation: privacySettings(
+            detail: route == .protectionOverride(chosenAppsOnly: true)
+                ? "Your words are only copied. \(limitedGrantRemedy)"
+                : "Voiceour will keep transcripts on the clipboard when synthetic paste is unavailable or unsafe.",
+            remediation: systemSettings(
                 label: "Open System Settings for pasting",
                 identifier: "system.insertion.settings",
-                pane: .accessibility
+                open: { coordinator.askForPasting() }
             )
         )
     }

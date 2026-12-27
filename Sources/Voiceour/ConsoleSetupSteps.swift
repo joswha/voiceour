@@ -15,8 +15,11 @@ struct SetupPermissionsStep: View {
     let grants: SetupGrants
     /// False on the fake development backend, which records nothing.
     let needsMicrophone: Bool
+    /// Takes the reader to the list that grants it; see `DictationCoordinator.askForPasting`.
     let allowPasting: () -> Void
+    let declinePasting: () -> Void
     let allowMicrophone: () -> Void
+    let openMicrophoneSettings: () -> Void
 
     private enum Pasting {
         case granted
@@ -39,7 +42,7 @@ struct SetupPermissionsStep: View {
 
     var body: some View {
         SetupPage(
-            title: "Set up Voiceour on this Mac",
+            title: ConsoleSetupFlow.Step.permissions.title,
             sentence: "Two permissions, then a short try-out.",
             goBack: nil
         ) {
@@ -53,14 +56,16 @@ struct SetupPermissionsStep: View {
                 .accessibilityIdentifier("setup.continue")
         } panel: {
             if !pastingIsSettled {
-                SetupPastingGuide(route: grants.route)
+                SetupPastingGuide(route: grants.route, hasAsked: flow.askedForPasting)
             } else if !microphoneIsSettled {
                 SetupGuide(
                     title: grants.microphone == .denied ? "Turn the microphone on" : "What macOS asks",
                     steps: grants.microphone == .denied
                         ? [
                             "Click Open System Settings.",
-                            "Turn on Voiceour in the Microphone list, then come back here.",
+                            "Turn on Voiceour in the \u{201C}\(SystemSettingsLabels.shown.microphone)\u{201D} list.",
+                            "Click \u{201C}\(SystemSettingsLabels.shown.quitAndReopen)\u{201D} when macOS offers it: "
+                                + "Voiceour gets the microphone only after a restart.",
                         ]
                         : ["Click Allow here.", "Click Allow in the macOS dialog."],
                     note: "macOS shows an orange dot in the menu bar whenever a microphone is open."
@@ -93,22 +98,18 @@ struct SetupPermissionsStep: View {
                     .accessibilityIdentifier("setup.paste.allow")
                 notNow
             case .waiting, .limited:
-                Kit.Button("Open System Settings\u{2026}", prominence: .primary) {
-                    PrivacySettings.accessibility.open()
-                }
-                .accessibilityLabel("Open System Settings for pasting")
-                .accessibilityIdentifier("setup.paste.settings")
+                Kit.Button("Open System Settings\u{2026}", prominence: .primary, action: allowPasting)
+                    .accessibilityLabel("Open System Settings for pasting")
+                    .accessibilityIdentifier("setup.paste.settings")
                 notNow
             }
         }
     }
 
     private var notNow: some View {
-        Kit.Button("Not Now", prominence: .plain) {
-            flow.declinedPasting = true
-        }
-        .accessibilityLabel("Continue without pasting")
-        .accessibilityIdentifier("setup.paste.decline")
+        Kit.Button("Not Now", prominence: .plain, action: declinePasting)
+            .accessibilityLabel("Not Now, continue without pasting")
+            .accessibilityIdentifier("setup.paste.decline")
     }
 
     private var pastingCaption: String? {
@@ -116,12 +117,15 @@ struct SetupPermissionsStep: View {
         case .granted:
             nil
         case .limited:
-            "Voiceour was added with Choose Apps. macOS then drops the paste in every app, the chosen ones "
-                + "included, so it has to be added again."
+            "Voiceour was added with \u{201C}\(SystemSettingsLabels.shown.chooseApps)\u{201D}. That is not enough "
+                + "for it to paste, so it has to be added again."
         case .declined:
             "Your words go to the clipboard and you press \u{2318}V."
-        case .waiting, .unasked:
+        case .unasked:
             "Your words land where your cursor is. Without this they go to the clipboard and you press \u{2318}V."
+        case .waiting:
+            "Your words land where your cursor is. Without this they go to the clipboard and you press \u{2318}V. "
+                + "If you have allowed it and nothing changes here, quit Voiceour and open it again."
         }
     }
 
@@ -148,11 +152,9 @@ struct SetupPermissionsStep: View {
             // Closed until pasting is answered, so only one card asks at a time.
             if pastingIsSettled, !microphoneIsSettled {
                 if grants.microphone == .denied {
-                    Kit.Button("Open System Settings\u{2026}", prominence: .primary) {
-                        PrivacySettings.microphone.open()
-                    }
-                    .accessibilityLabel("Open System Settings for the microphone")
-                    .accessibilityIdentifier("setup.microphone.settings")
+                    Kit.Button("Open System Settings\u{2026}", prominence: .primary, action: openMicrophoneSettings)
+                        .accessibilityLabel("Open System Settings for the microphone")
+                        .accessibilityIdentifier("setup.microphone.settings")
                 } else {
                     Kit.Button("Allow", prominence: .primary, action: allowMicrophone)
                         .accessibilityLabel("Allow the microphone")
@@ -242,9 +244,16 @@ private struct SetupPermissionCard<Actions: View>: View {
 /// The steps System Settings takes for pasting on this macOS, with the button names it shows.
 ///
 /// From macOS 27.3 the app has to be added by hand, and the sheet that follows highlights the
-/// one choice that cannot work, so the steps name the right button and picture it.
+/// choice Voiceour cannot paste with, so the steps say what each one leads to and picture it.
+/// What Voiceour does with each warning is the permission guide's to say, beside the warnings
+/// themselves; it folds out here too, for a reader who wants to know before going, or whose
+/// display leaves the guide no room.
 private struct SetupPastingGuide: View {
     let route: PasteGrantRoute
+    /// Allow has been pressed, so the card's button now reads Open System Settings.
+    let hasAsked: Bool
+    @State private var showsWarnings = false
+    private let labels = SystemSettingsLabels.shown
 
     var body: some View {
         switch route {
@@ -252,70 +261,93 @@ private struct SetupPastingGuide: View {
             SetupGuide(
                 title: "In System Settings",
                 steps: [
-                    "Click Allow here, then Open System Settings in the macOS alert.",
-                    "Turn on Voiceour under Device Control and Data Access.",
+                    hasAsked
+                        ? "Click Open System Settings here."
+                        : "Click Allow here, then Open System Settings in the macOS alert.",
+                    "Turn on Voiceour under \u{201C}\(labels.list)\u{201D}.",
                     "Confirm with Touch ID or your password if macOS asks.",
                 ],
-                note: Self.purpose
+                note: Self.note
             )
         case .protectionOverride(chosenAppsOnly: false):
             SetupGuide(
                 title: "In System Settings",
                 steps: [
-                    "Click Allow here. System & App Protection Override opens.",
-                    "Click + under the list and choose Voiceour, under Recently Requested.",
-                    Self.overrideStep,
+                    "Click \(hasAsked ? "Open System Settings" : "Allow") here. In "
+                        + "\u{201C}\(labels.list)\u{201D}, click + and choose Voiceour under "
+                        + "\u{201C}\(labels.recentlyRequested)\u{201D}, or with \u{201C}\(labels.chooseApp)\u{201D}.",
+                    overrideStep,
+                    warningsStep,
                     Self.confirmStep,
                 ],
-                note: Self.purpose
-            ) {
-                SetupOverrideSheet()
-            }
+                note: Self.note,
+                picture: { picture }
+            )
         case .protectionOverride(chosenAppsOnly: true):
             SetupGuide(
                 title: "Add Voiceour again",
                 steps: [
-                    "Click Open System Settings, select Voiceour in the list and click \u{2212}.",
-                    "Click + and choose Voiceour once more.",
-                    Self.overrideStep,
+                    "Click Open System Settings. Select Voiceour in the list, click \u{2212} and confirm. Then click + "
+                        + "and choose Voiceour once more.",
+                    overrideStep,
+                    warningsStep,
                     Self.confirmStep,
                 ],
-                note: Self.purpose
+                note: Self.note,
+                picture: { picture }
+            )
+        }
+    }
+
+    // The four steps the guide's card counts, so the two never disagree on where the reader is.
+    private var overrideStep: String {
+        "Click \u{201C}\(labels.overrideProtections)\u{201D}. With \u{201C}\(labels.chooseApps)\u{201D}, which macOS "
+            + "highlights, Voiceour only copies."
+    }
+    private var warningsStep: String {
+        "Read macOS\u{2019}s five warnings. If you agree, click \u{201C}\(labels.ok)\u{201D} on each, then "
+            + "\u{201C}\(labels.allowOverride)\u{201D}."
+    }
+    private static let confirmStep = "Confirm with Touch ID or your password."
+
+    private var picture: some View {
+        VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
+            SetupOverrideSheet(labels: labels)
+            Kit.Disclosure(
+                "The five warnings, explained", isExpanded: $showsWarnings, identifier: "setup.paste.warnings"
             ) {
-                SetupOverrideSheet()
+                PermissionGuideWarnings(warnings: PermissionGuideContent.warnings(labels))
             }
         }
     }
 
-    private static let overrideStep =
-        "Click Override System Protections. Not Choose Apps, although macOS highlights it."
-    private static let confirmStep =
-        "Click OK beside each warning, then Allow System & App Protection Override, and enter your password."
     /// The warnings describe everything the access allows, so the guide says what it is for.
-    private static let purpose =
-        "macOS warns about everything this access could do. Voiceour uses it to press \u{2318}V for you, to notice "
-        + "Fn and Escape, and to check that the field in focus is not a password."
+    private static let note = "macOS warns about everything this access allows. \(PermissionGuideContent.purpose)"
 }
 
-/// The sheet macOS 27.3 shows for a new app, with the button to press ringed. A picture of
-/// something else's window, so it is silent to VoiceOver: the steps name both buttons.
+/// The sheet macOS 27.3 shows for a new app, so the reader knows it when it comes: both choices
+/// and the way out, none of them marked, because the choice is the reader's. A picture of
+/// something else's window, so it is silent to VoiceOver: the words beside it name both choices.
 private struct SetupOverrideSheet: View {
+    let labels: SystemSettingsLabels
     @Environment(\.theme) private var theme
 
     var body: some View {
         VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
-            Text("Choose Apps for \u{201C}Voiceour\u{201D} to Control")
+            Text(labels.choiceTitle)
                 .roleStyle(.label)
                 .foregroundStyle(theme.text1)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: VoiceourMetrics.Space.sm) {
-                    override
+                    button(labels.overrideProtections)
                     Spacer(minLength: VoiceourMetrics.Space.sm)
-                    chooseApps
+                    button(labels.cancel)
+                    button(labels.chooseApps)
                 }
                 VStack(alignment: .leading, spacing: VoiceourMetrics.Space.sm) {
-                    override
-                    chooseApps
+                    button(labels.overrideProtections)
+                    button(labels.cancel)
+                    button(labels.chooseApps)
                 }
             }
         }
@@ -324,20 +356,6 @@ private struct SetupOverrideSheet: View {
         .background(theme.sunken, in: RoundedRectangle(cornerRadius: Self.radius, style: .continuous))
         .environment(\.surfaceGround, SurfaceGround(theme.sunken))
         .accessibilityHidden(true)
-    }
-
-    private var override: some View {
-        button("Override System Protections")
-            .overlay {
-                RoundedRectangle(cornerRadius: Kit.Metrics.controlRadius + 3, style: .continuous)
-                    .strokeBorder(theme.focusRing, lineWidth: 2)
-                    .padding(-3)
-            }
-            .padding(3)
-    }
-
-    private var chooseApps: some View {
-        button("Choose Apps")
     }
 
     private func button(_ title: String) -> some View {
@@ -393,7 +411,7 @@ extension SetupGuide where Picture == EmptyView {
     }
 }
 
-private struct SetupNumberedStep: View {
+struct SetupNumberedStep: View {
     let number: Int
     let text: String
     @Environment(\.theme) private var theme
@@ -416,14 +434,20 @@ private struct SetupNumberedStep: View {
 }
 
 /// A fact with a glyph, its name and one sentence: what the setup's closing panels are made of.
-private struct SetupFact: View {
-    let systemImage: String
-    let title: String
-    let text: String
+private struct SetupFact<Tile: View>: View {
+    private let title: String
+    private let text: String
+    private let tile: Tile
+
+    init(title: String, text: String, @ViewBuilder tile: () -> Tile) {
+        self.title = title
+        self.text = text
+        self.tile = tile()
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: VoiceourMetrics.Space.md) {
-            Kit.IconTile(systemImage: systemImage)
+            tile
             VStack(alignment: .leading, spacing: VoiceourMetrics.Space.hair) {
                 Text(title)
                     .roleStyle(.rowTitle)
@@ -435,6 +459,12 @@ private struct SetupFact: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+extension SetupFact where Tile == Kit.IconTile {
+    fileprivate init(systemImage: String, title: String, text: String) {
+        self.init(title: title, text: text) { Kit.IconTile(systemImage: systemImage) }
     }
 }
 
@@ -459,8 +489,8 @@ private struct SetupPrivacyFacts: View {
                 SetupFact(
                     systemImage: "clock.arrow.circlepath",
                     title: "History is a file you can clear",
-                    text: "Transcripts stay in Voiceour\u{2019}s folder. Text leaves this Mac only if you turn on "
-                        + "sorting in Settings \u{25B8} Memory."
+                    text: "Transcripts stay in Voiceour\u{2019}s folder. Voiceour sends text off this Mac only if you "
+                        + "turn on sorting in Settings \u{25B8} Memory."
                 )
             }
         }
@@ -484,7 +514,7 @@ struct SetupMicrophoneStep: View {
 
     var body: some View {
         SetupPage(
-            title: "Say something",
+            title: ConsoleSetupFlow.Step.microphone.title,
             sentence: "This tests the microphone Voiceour records with. Nothing you say here is transcribed or kept.",
             goBack: flow.goBack
         ) {
@@ -524,7 +554,20 @@ struct SetupMicrophoneStep: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .onAppear(perform: refreshMicrophones)
+        // Read again while the step shows, because it tells the reader to choose another
+        // microphone and they may have to plug that one in first.
+        .task {
+            while !Task.isCancelled {
+                refreshMicrophones()
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
+        .onChange(of: flow.heardVoice) { _, heard in
+            if heard { Kit.announce("Voiceour hears you.") }
+        }
+        .onChange(of: flow.microphoneCheck) { _, check in
+            if case .failed(let cause) = check { Kit.announce(cause) }
+        }
         .onChange(of: wantsCheck, initial: true) { _, wants in
             if wants {
                 coordinator.startMicrophoneCheck()
@@ -543,7 +586,6 @@ struct SetupMicrophoneStep: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             isInFront = true
-            refreshMicrophones()
         }
     }
 
@@ -572,7 +614,8 @@ struct SetupMicrophoneStep: View {
     }
 
     private func refreshMicrophones() {
-        availableMicrophones = RenderOverrides.availableMicrophones ?? CoreAudioInputDevice.availableMicrophones()
+        let current = RenderOverrides.availableMicrophones ?? CoreAudioInputDevice.availableMicrophones()
+        if current != availableMicrophones { availableMicrophones = current }
     }
 }
 
@@ -605,10 +648,28 @@ struct SetupHotkeyStep: View {
     let canPaste: Bool
     @Environment(\.theme) private var theme
     @State private var showsHelp = false
+    @State private var macOSUse = SetupHotkeyStep.currentGlobeKeySetting
+
+    private static var currentGlobeKeySetting: GlobeKeySetting {
+        RenderOverrides.globeKeySetting ?? .current()
+    }
+
+    /// What macOS does with the same key, where Voiceour cannot keep the press from it: its key
+    /// tap, which needs the paste permission, swallows only the press that opens the emoji
+    /// picker.
+    private var conflict: String? {
+        switch macOSUse {
+        case .doNothing: nil
+        case .startDictation: "macOS listens to this key too: two quick taps start its own Dictation."
+        case .changeInputSource: "macOS uses this key too: a tap also switches to your next input source."
+        case .showEmoji: canPaste ? nil : "macOS uses this key too, to open its emoji picker."
+        case .systemDefault: canPaste ? nil : "macOS may act on this key too, for example by opening its emoji picker."
+        }
+    }
 
     var body: some View {
         SetupPage(
-            title: "Tap Fn",
+            title: ConsoleSetupFlow.Step.hotkey.title,
             sentence: "Press and release Fn, or Globe, by itself. One tap starts a dictation and the next one "
                 + "finishes it. There is nothing to hold down.",
             goBack: flow.goBack
@@ -620,6 +681,10 @@ struct SetupHotkeyStep: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("setup.key.status")
 
+                if let conflict {
+                    conflictCard(conflict)
+                }
+
                 Kit.Disclosure("Nothing happens?", isExpanded: $showsHelp, identifier: "setup.key.help") {
                     VStack(alignment: .leading, spacing: VoiceourMetrics.Space.sm) {
                         help(
@@ -627,11 +692,6 @@ struct SetupHotkeyStep: View {
                                 + "keyboard with a Globe key.")
                         help("Tap the key alone. Fn together with another key is not a dictation.")
                         help("Start Dictation in the menu bar does the same as the key.")
-                        if !canPaste {
-                            help(
-                                "macOS may act on the key as well, because pasting is not allowed. In System Settings "
-                                    + "\u{203A} Keyboard, set what the \u{1F310} key does to Do Nothing.")
-                        }
                     }
                 }
             }
@@ -648,12 +708,33 @@ struct SetupHotkeyStep: View {
         }
         .onAppear { flow.isKeyStepInFront = true }
         .onDisappear { flow.isKeyStepInFront = false }
+        .onChange(of: flow.heardKey) { _, heard in
+            if heard { Kit.announce("Voiceour heard the tap.") }
+        }
         // In another app the tap is a dictation, as it always is.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
             flow.isKeyStepInFront = false
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             flow.isKeyStepInFront = true
+            // The reader may be back from changing it.
+            macOSUse = Self.currentGlobeKeySetting
+        }
+    }
+
+    private func conflictCard(_ conflict: String) -> some View {
+        let labels = SystemSettingsLabels.shown
+        let remedy =
+            "In Keyboard settings, set \u{201C}\(labels.globeKey)\u{201D} to \u{201C}\(labels.doNothing)\u{201D}."
+        return Kit.Card(padding: VoiceourMetrics.Space.md) {
+            VStack(alignment: .leading, spacing: VoiceourMetrics.Space.sm) {
+                Text("\(conflict) \(remedy)")
+                    .roleStyle(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("setup.key.conflict")
+                Kit.Button("Open Keyboard Settings\u{2026}") { SystemSettingsPane.keyboard.open() }
+                    .accessibilityIdentifier("setup.key.keyboard-settings")
+            }
         }
     }
 
@@ -740,6 +821,7 @@ private struct SetupKeyboard: View {
 struct SetupPracticeStep: View {
     let coordinator: DictationCoordinator
     @Bindable var flow: ConsoleSetupFlow
+    let canPaste: Bool
     @Environment(\.theme) private var theme
     @FocusState private var isBoxFocused: Bool
 
@@ -749,24 +831,28 @@ struct SetupPracticeStep: View {
     /// Why a tap would be refused right now: the model is not on disk yet.
     private var isWaitingForModel: Bool { coordinator.modelReadinessRefusal != nil }
     private var isDone: Bool { flow.practiceOutcome != nil || !flow.practiceText.isEmpty }
+    /// Without a key Voiceour has heard, telling the reader to tap one would leave them with
+    /// nothing to try, so the step offers the menu's own command instead.
+    private var usesKey: Bool { flow.heardKey }
 
     var body: some View {
         SetupPage(
-            title: "Dictate your first sentence",
+            title: ConsoleSetupFlow.Step.practice.title,
             sentence: "This is an ordinary dictation: it is kept in your History like any other.",
             goBack: flow.goBack
         ) {
             VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
                 if isWaitingForModel {
                     Text(
-                        "The speech model is not ready yet, so a tap is refused. The line below shows where it stands."
+                        "The speech model is not ready yet, so a dictation is refused. The line below shows where it "
+                            + "stands."
                     )
                     .roleStyle(.body)
                     .foregroundStyle(theme.caution.text)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("setup.practice.waiting")
                 }
-                SetupNumberedStep(number: 1, text: "Tap Fn.")
+                SetupNumberedStep(number: 1, text: usesKey ? "Tap Fn." : "Click Start Dictation.")
                 SetupNumberedStep(number: 2, text: "Read this aloud, slips included:")
                 Kit.Card {
                     Text(Self.sentence)
@@ -774,10 +860,18 @@ struct SetupPracticeStep: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("setup.practice.sentence")
                 }
-                SetupNumberedStep(number: 3, text: "Tap Fn again.")
-                Text("Voiceour leaves out the \u{201C}um\u{201D} and the repeated word.")
-                    .roleStyle(.meta)
-                    .fixedSize(horizontal: false, vertical: true)
+                SetupNumberedStep(number: 3, text: usesKey ? "Tap Fn again." : "Click Finish Dictation.")
+                if !canPaste {
+                    SetupNumberedStep(number: 4, text: "Press \u{2318}V to put your words in the box.")
+                }
+                Text(
+                    (coordinator.settings.cleanupEnabled
+                        ? "Voiceour leaves out the \u{201C}um\u{201D} and the repeated word. " : "")
+                        + "You can also say something of your own, in English, French, German, Spanish, Portuguese, "
+                        + "Italian or Japanese."
+                )
+                .roleStyle(.meta)
+                .fixedSize(horizontal: false, vertical: true)
             }
         } actions: {
             if !isDone {
@@ -798,17 +892,46 @@ struct SetupPracticeStep: View {
                     }
                     box
                     result
+                    if !usesKey {
+                        startButton
+                    }
                 }
             }
         }
-        .onAppear { isBoxFocused = true }
+        .onAppear {
+            isBoxFocused = true
+            // Whatever went wrong before this step is not this try's result.
+            coordinator.forgetLastTake()
+        }
+        // The paste goes to whatever has focus when the words are ready, and a reader who works
+        // the step by keyboard has just left the box for Finish Dictation.
         .onChange(of: coordinator.state) { _, state in
-            // The paste goes to whatever has focus when the words are ready.
-            if state == .recording { isBoxFocused = true }
+            if state == .finalizingAudio { isBoxFocused = true }
         }
         .onChange(of: coordinator.lastOutcome) { _, outcome in
-            if let outcome { flow.practiceOutcome = outcome }
+            guard let outcome else { return }
+            flow.practiceOutcome = outcome
+            // The recording island speaks every other ending; a clean paste it leaves to the
+            // words themselves, which land here in a box VoiceOver may not be on.
+            if outcome == .pasteAttempted {
+                Kit.announce(outcome.summary(in: coordinator.lastDeliveredApp).detail)
+            }
         }
+        .onChange(of: coordinator.lastTakeWasEmpty) { _, isEmpty in
+            if isEmpty { Kit.announce(Self.emptyTake) }
+        }
+    }
+
+    private static let emptyTake =
+        "Voiceour heard no words that time. Try again a little closer to the microphone."
+
+    /// The menu's Start Dictation, for a reader whose keyboard keeps Fn to itself.
+    private var startButton: some View {
+        Kit.Button(coordinator.state == .recording ? "Finish Dictation" : "Start Dictation", prominence: .primary) {
+            coordinator.toggle()
+        }
+        .disabled(isWaitingForModel || (coordinator.state.isActive && coordinator.state != .recording))
+        .accessibilityIdentifier("setup.practice.start")
     }
 
     private var box: some View {
@@ -816,7 +939,7 @@ struct SetupPracticeStep: View {
         return TextField(
             "Practice text",
             text: $flow.practiceText,
-            prompt: Text("Tap Fn and speak").foregroundStyle(theme.text3),
+            prompt: Text(usesKey ? "Tap Fn and speak" : "Start a dictation and speak").foregroundStyle(theme.text3),
             axis: .vertical
         )
         .textFieldStyle(.plain)
@@ -844,24 +967,27 @@ struct SetupPracticeStep: View {
         }
     }
 
-    /// The delivery in the menu's own words, or what stopped it.
-    @ViewBuilder
-    private var result: some View {
-        if !coordinator.state.isActive {
-            if let failure = coordinator.lastFailure {
-                line(failure.cause, color: theme.critical.text)
-            } else if let summary = flow.practiceOutcome?.summary(in: coordinator.lastDeliveredApp) {
-                line(summary.detail, color: summary.severity == .ok ? theme.success.text : theme.caution.text)
-            }
-        }
+    /// The delivery in the menu's own words, or what stopped it; nil while there is nothing to
+    /// report, which a take given up with Escape leaves on purpose.
+    private var report: (text: String, color: Color)? {
+        if coordinator.state.isActive { return nil }
+        if let failure = coordinator.lastFailure { return (failure.cause, theme.critical.text) }
+        if coordinator.lastTakeWasEmpty { return (Self.emptyTake, theme.caution.text) }
+        // The last take's own outcome, not the first one's that let the reader go on.
+        guard flow.practiceOutcome != nil, let outcome = coordinator.lastOutcome else { return nil }
+        let summary = outcome.summary(in: coordinator.lastDeliveredApp)
+        return (summary.detail, summary.severity == .ok ? theme.success.text : theme.caution.text)
     }
 
-    private func line(_ text: String, color: Color) -> some View {
-        Text(text)
-            .roleStyle(.body)
-            .foregroundStyle(color)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("setup.practice.result")
+    @ViewBuilder
+    private var result: some View {
+        if let report {
+            Text(report.text)
+                .roleStyle(.body)
+                .foregroundStyle(report.color)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("setup.practice.result")
+        }
     }
 }
 
@@ -870,16 +996,28 @@ struct SetupPracticeStep: View {
 /// The last step: the gesture, the way out of a dictation, and the one behaviour that
 /// surprises, before the console opens.
 struct SetupReadyStep: View {
+    let title: String
+    /// The reader went on before the speech model arrived, so a dictation is still refused.
+    let isWaitingForModel: Bool
     let canPaste: Bool
+    /// False for a reader who went on without a key Voiceour could hear.
+    let usesKey: Bool
     let finish: () -> Void
 
     var body: some View {
         SetupPage(
-            title: "You\u{2019}re ready",
-            sentence: "Voiceour stays in the menu bar. Close this window and dictate in any app.",
+            title: title,
+            sentence: isWaitingForModel
+                ? "You can dictate in any app once the speech model is here. Voiceour stays in the menu bar meanwhile."
+                : "Voiceour stays in the menu bar. Close this window and dictate in any app.",
             goBack: nil
         ) {
-            EmptyView()
+            Kit.Card(padding: 0) {
+                LoginItemRow(
+                    identifier: "setup.login-item",
+                    purpose: usesKey ? LoginItemRow.keyPurpose : "Starts Voiceour with the Mac."
+                )
+            }
         } actions: {
             Kit.Button("Open Voiceour", prominence: .primary, action: finish)
                 .accessibilityIdentifier("setup.finish")
@@ -887,30 +1025,38 @@ struct SetupReadyStep: View {
             Kit.Card {
                 VStack(alignment: .leading, spacing: VoiceourMetrics.Space.lg) {
                     SetupFact(
-                        systemImage: "globe",
-                        title: "Tap Fn, speak, tap Fn again",
+                        systemImage: usesKey ? "globe" : "mic",
+                        title: usesKey
+                            ? "Tap Fn, speak, tap Fn again" : "Start and finish a dictation from the menu bar",
                         text: canPaste
                             ? "Your words are pasted where your cursor is."
                             : "Your words go to the clipboard. Press \u{2318}V to paste them."
                     )
-                    SetupFact(
-                        systemImage: "escape",
-                        title: "Press Escape to discard",
-                        text: "A dictation in progress is thrown away, its recording included."
-                    )
+                    // Without the access macOS hands Voiceour no Escape pressed in another app.
                     if canPaste {
+                        SetupFact(
+                            systemImage: "escape",
+                            title: "Press Escape to discard",
+                            text: "A dictation in progress is thrown away, its recording included."
+                        )
                         SetupFact(
                             systemImage: "terminal",
                             title: "Terminals and code editors get a copy",
-                            text: "In Terminal, Xcode, VS Code and others like them, press \u{2318}V yourself. "
+                            text: "In Terminal, Xcode, VS Code and most apps like them, press \u{2318}V yourself. "
                                 + "The same goes for password fields."
                         )
                     }
                     SetupFact(
-                        systemImage: "menubar.rectangle",
-                        title: "Find it in the menu bar",
-                        text: "Start a dictation without the key, take a note, or open this window again."
-                    )
+                        title: "Look for this in the menu bar",
+                        text: "Click it to start a dictation\(usesKey ? " without the key" : ""), take a note, or open "
+                            + "this window again. "
+                            + "A crowded menu bar can hide it, and System Settings \u{203A} Menu Bar can too."
+                    ) {
+                        Text(verbatim: MenuBarLabel.glyph)
+                            .font(.system(size: 18))
+                            .frame(width: Kit.Metrics.iconTileRegular, height: Kit.Metrics.iconTileRegular)
+                            .accessibilityLabel("The Voiceour icon, an alien face")
+                    }
                 }
             }
         }

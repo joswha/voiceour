@@ -195,7 +195,7 @@ extension DictationCoordinator {
         guard let setup, !isPreparingForTermination, !state.isActive else { return }
         let previous = microphoneCheck?.task
         previous?.cancel()
-        setup.microphoneCheck = .opening
+        setup.beginMicrophoneCheck()
         let identity = runtime.makeUUID()
         let task = Task { @MainActor in
             await previous?.value

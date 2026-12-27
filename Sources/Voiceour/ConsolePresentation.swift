@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import VoiceMac
 
 /// Ownership of *showing* the console window.
 ///
@@ -59,6 +60,31 @@ enum ConsolePresentation {
         NSApp.activate()
     }
 
+    /// Brings the console back over System Settings, once what the reader was sent there for is
+    /// settled.
+    ///
+    /// macOS may refuse to activate an app the reader did not click last, so the window is also
+    /// ordered front on its own, which stands it in front of System Settings, one click short of
+    /// active. Ordering stays within a Space, though, and a full-screen console has its own. So
+    /// where the refusal stands, Voiceour is opened once more the way the Dock would, and
+    /// `applicationShouldHandleReopen` shows the console. The notification rather than
+    /// ``show()``, because the window may have been closed meanwhile and only a `View` can open
+    /// it again.
+    static func returnFromSystemSettings() {
+        guard managesPresentation else { return }
+        NotificationCenter.default.post(name: .voiceourShowConsole, object: nil)
+        consoleWindow?.orderFrontRegardless()
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            // A reader who has turned to another app meanwhile is left there.
+            guard !NSApp.isActive, Bundle.main.bundleIdentifier != nil,
+                NSWorkspace.shared.frontmostApplication?.bundleIdentifier == SystemSettingsWindowReader.bundleIdentifier
+            else { return }
+            _ = try? await NSWorkspace.shared.openApplication(
+                at: Bundle.main.bundleURL, configuration: NSWorkspace.OpenConfiguration())
+        }
+    }
+
     /// The console stopped being hosted — a real close, not a lost focus — so the
     /// app returns to its menu-bar-only state.
     static func windowDidClose() {
@@ -102,7 +128,7 @@ enum ConsolePresentation {
     /// above a no-op, so the harness cannot promote the app to `.regular`, cannot
     /// order a window front, and teardown cannot demote `.prohibited` to the
     /// self-activating `.accessory`. A normal user launch matches neither.
-    private static var managesPresentation: Bool {
+    static var managesPresentation: Bool {
         !LaunchOptions.suppressActivation && NSApp.activationPolicy() != .prohibited
     }
 }

@@ -187,8 +187,10 @@ final class FakeHotkey: HotkeyBinding, @unchecked Sendable {
     private var handler: (@Sendable () -> Void)?
     private var cancelHandler: (@Sendable () -> Void)?
     private var cancelArmed = false
+    private var mayAsk = true
 
     var isCancelArmed: Bool { lock.withLock { cancelArmed } }
+    var mayAskForAccess: Bool { lock.withLock { mayAsk } }
 
     func onToggle(_ handler: @escaping @Sendable () -> Void) {
         lock.withLock { self.handler = handler }
@@ -200,6 +202,10 @@ final class FakeHotkey: HotkeyBinding, @unchecked Sendable {
 
     func setCancelArmed(_ isArmed: Bool) {
         lock.withLock { cancelArmed = isArmed }
+    }
+
+    func setMayAskForAccess(_ mayAsk: Bool) {
+        lock.withLock { self.mayAsk = mayAsk }
     }
 
     func trigger() {

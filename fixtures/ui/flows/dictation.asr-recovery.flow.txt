@@ -1,24 +1,29 @@
 flow: dictation.asr-recovery
 title: A model failure offers recovery and the next dictation delivers
 fixture: dictation-recovery-manifest_mismatch
-transitions: idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> error -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle
+transitions: idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> error -> idle -> checkingPermissions -> error -> idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle
 PASS 1 model-failure | text == "Model mismatch" exactly 1 | 1 match
-PASS 2 model-failure | text == "The cached speech model is not the one this build expects; it will be fetched again." exactly 1 | 1 match
+PASS 2 model-failure | text == "The speech model on this Mac belongs to another version of Voiceour. In Finder, choose Go › Go to Folder, enter ~/Library/Caches and delete the Voiceour folder. Then try again." exactly 1 | 1 match
 PASS 3 model-failure | enabled(true) label="Try Again" | true
 PASS 4 model-failure | enabled(true) label="Start Dictation" | true
 PASS 5 model-failure | model processingInFlight == "false" | false
 PASS 6 model-failure | model deliveryCount == "0" | 0
 PASS 7 model-failure | model recentSessionCount == "0" | 0
-PASS 8 recording-again | absent label="Try Again" | 0 matches
-PASS 9 recording-again | text == "The cached speech model is not the one this build expects; it will be fetched again." exactly 0 | 0 matches
-PASS 10 recording-again | model errorMessage is empty | ""
-PASS 11 recording-again | enabled(true) label="STOP DICTATION" | true
-PASS 12 recovered | transitions contiguous [error -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle] | idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> error -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle
-PASS 13 recovered | model deliveredText == "The offscreen harness renders every console pane without stealing focus." | "The offscreen harness renders every console pane without stealing focus."
-PASS 14 recovered | model deliveryDisposition == "paste" | "paste"
-PASS 15 recovered | model deliveryCount == "1" | 1
-PASS 16 recovered | model recentSessionCount == "1" | 1
-PASS 17 recovered | model processingInFlight == "false" | false
-PASS 18 recovered | model errorMessage is empty | ""
-PASS 19 recovered | absent label="Try Again" | 0 matches
-PASS 20 recovered | text == "Pasted" exactly 1 | 1 match
+PASS 8 starting-again | text == "Engine starting" exactly 1 | 1 match
+PASS 9 starting-again | text == "The transcription engine is starting again. Try in a moment." exactly 1 | 1 match
+PASS 10 starting-again | text == "The speech model on this Mac belongs to another version of Voiceour. In Finder, choose Go › Go to Folder, enter ~/Library/Caches and delete the Voiceour folder. Then try again." exactly 0 | 0 matches
+PASS 11 starting-again | absent label="Try Again" | 0 matches
+PASS 12 starting-again | model processingInFlight == "false" | false
+PASS 13 recording-again | absent label="Try Again" | 0 matches
+PASS 14 recording-again | text == "The speech model on this Mac belongs to another version of Voiceour. In Finder, choose Go › Go to Folder, enter ~/Library/Caches and delete the Voiceour folder. Then try again." exactly 0 | 0 matches
+PASS 15 recording-again | model errorMessage is empty | ""
+PASS 16 recording-again | enabled(true) label="STOP DICTATION" | true
+PASS 17 recovered | transitions contiguous [idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle] | idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> error -> idle -> checkingPermissions -> error -> idle -> checkingPermissions -> recording -> finalizingAudio -> transcribing -> cleaning -> readyToInsert -> pasteAttempted -> idle
+PASS 18 recovered | model deliveredText == "The offscreen harness renders every console pane without stealing focus." | "The offscreen harness renders every console pane without stealing focus."
+PASS 19 recovered | model deliveryDisposition == "paste" | "paste"
+PASS 20 recovered | model deliveryCount == "1" | 1
+PASS 21 recovered | model recentSessionCount == "1" | 1
+PASS 22 recovered | model processingInFlight == "false" | false
+PASS 23 recovered | model errorMessage is empty | ""
+PASS 24 recovered | absent label="Try Again" | 0 matches
+PASS 25 recovered | text == "Pasted" exactly 1 | 1 match

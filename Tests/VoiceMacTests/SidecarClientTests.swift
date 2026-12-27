@@ -346,6 +346,55 @@ struct SidecarClientTests {
         #expect(try String(contentsOf: pidFile, encoding: .utf8) == pid)
     }
 
+    /// Try Again after a failed download. The model is fetched only as a process starts, so the
+    /// live one has to go, greeted or not, and its exit must not take the new one with it.
+    @Test(arguments: [true, false])
+    func retryAcquisitionReplacesTheSidecarAndOutlivesTheOldOnesExit(hasGreeted: Bool) async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let pidFile = temp.appendingPathComponent("pid")
+        let release = temp.appendingPathComponent("release")
+        let client = SidecarASRClient(launch: stubLaunch("delayed-hello", pidFile.path, release.path))
+        if hasGreeted { try Data().write(to: release) }
+        let warmUp = Task { await client.warmUp() }
+        let first = try await waitForFile(pidFile, timeout: 2.0)
+        let firstPid = try #require(pid_t(first))
+        if hasGreeted { await warmUp.value }
+
+        await client.retryAcquisition()
+        // A caller still waiting for the old process's greeting is let go with it.
+        await warmUp.value
+        try Data().write(to: release)
+
+        #expect(try await client.health(timeoutMs: 5_000).ready)
+        let second = try String(contentsOf: pidFile, encoding: .utf8)
+        #expect(second != first)
+        #expect(await waitForProcessExit(firstPid, timeout: 1.5))
+        #expect(try await client.health(timeoutMs: 5_000).ready)
+        #expect(try String(contentsOf: pidFile, encoding: .utf8) == second, "a third process was launched")
+    }
+
+    /// The request the old process still held must fail at once, not wait out its own deadline.
+    @Test func retryAcquisitionFailsTheRequestInFlight() async throws {
+        let temp = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: temp) }
+        let requestFile = temp.appendingPathComponent("transcribe.json")
+        let client = SidecarASRClient(
+            launch: stubLaunch("record-cancel", requestFile.path, temp.appendingPathComponent("cancel.json").path)
+        )
+        let request = Task { try await client.transcribe(sampleAudio(), timeoutMs: 10_000) }
+        defer { request.cancel() }
+        try #require(try await waitForFile(requestFile, timeout: 2.0).isEmpty == false)
+
+        await client.retryAcquisition()
+
+        let outcome = await resultWithin(timeout: 2.0) { try await request.value }
+        guard case .failure(let error) = outcome, case .processExited = error as? SidecarASRClientError else {
+            Issue.record("Expected processExited for the interrupted request, got \(String(describing: outcome))")
+            return
+        }
+    }
+
     @Test func alreadyCancelledPolishDoesNotStartThePeer() async throws {
         let temp = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: temp) }

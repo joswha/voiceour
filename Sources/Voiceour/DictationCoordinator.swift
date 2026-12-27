@@ -74,7 +74,18 @@ public final class DictationCoordinator {
     public var pendingJournalThread: AgentSessionKey?
     /// The guided setup, while the console shows it in place of its tabs; nil otherwise. See
     /// `openSetup()` and `finishSetup()`.
-    var setup: ConsoleSetupFlow?
+    var setup: ConsoleSetupFlow? {
+        didSet { updateAccessAsking() }
+    }
+    /// Whether the reader has the setup in front of them. An owed setup outlives its window.
+    @ObservationIgnored
+    private var isSetupOnScreen = false {
+        didSet { updateAccessAsking() }
+    }
+    /// What goes with the reader to System Settings. Nil unless the app wires it, so no test,
+    /// scene or flow can put a window over the screen.
+    @ObservationIgnored
+    var permissionGuide: (any PermissionGuiding)?
     /// What the session in flight is for; `.deliver` while idle. Set by an
     /// accepted `start(intent:)` and reset whenever the session ends.
     public internal(set) var captureIntent: CaptureIntent = .deliver
@@ -87,6 +98,12 @@ public final class DictationCoordinator {
     /// The same failure with its title, retry-ability and destination, for the menu
     /// row that has to offer an action rather than just a sentence.
     public internal(set) var lastFailure: UserFacingDictationFailure?
+    /// The last take held no words, so it ended with neither an outcome nor a failure. False
+    /// after one the user gave up.
+    public internal(set) var lastTakeWasEmpty = false
+    /// `lastFailure` is a start refused because the model could not serve it; see
+    /// `dropModelRefusal()`.
+    private var wasRefusedForModel = false
     /// Surface-local refusals for the Glossary tab — a collision, a bad word
     /// list. Never read by the menu: a glossary refusal is not a dictation
     /// failure, and one crimson headline cannot serve both. `start()` does not
@@ -138,7 +155,7 @@ public final class DictationCoordinator {
     let polisher: (any TranscriptPolishing)?
     let tracker: TargetTracking
     let inserter: TextInserting
-    private let permissions: PermissionsChecking
+    let permissions: PermissionsChecking
     private let hotkey: HotkeyBinding
     private let settingsStore: SettingsStore
     let recentSessionStore: RecentSessionStore
@@ -222,6 +239,15 @@ public final class DictationCoordinator {
     /// last completion. Settings probes from `onAppear` on every entry and the
     /// menu probes when it opens, so bare switches would otherwise fan out dupes.
     private var backendHealthProbeInFlight = false
+    /// True from a Try Again until its sidecar has been replaced; see `retryModelAcquisition()`.
+    private var isRetryingModelAcquisition = false
+    /// True from a Try Again until a health answer arrives; see `modelReadinessRefusal`.
+    private var isAwaitingRetriedModel = false
+    /// How many more silent answers after a Try Again earn another probe; see
+    /// `scheduleAcquisitionRepollIfNeeded(_:)`.
+    private var silentRetryPollsLeft = 0
+    /// Ten seconds of polling, against a gap that lasts as long as a thread takes to start.
+    static let silentRetryPollLimit = 5
     private var backendHealthLastRefresh: Date?
     private let backendHealthTTL: TimeInterval = 5
     /// Generation counters for async work a newer request supersedes. One
@@ -422,8 +448,12 @@ public final class DictationCoordinator {
         recorder.setPreferredCaptureDevice(uid: settings.preferredMicrophoneUID)
         refreshTarget()
         if owesSetup {
-            setup = ConsoleSetupFlow()
+            setup = ConsoleSetupFlow(declinedPasting: settings.hasDeclinedPasting)
+            // This launch opens the console on it.
+            isSetupOnScreen = true
         }
+        // Said outright, because an initializer's own assignments need not reach the observers.
+        updateAccessAsking()
     }
 
     public var activeBackend: String { activeASRBackend }
@@ -473,12 +503,19 @@ public final class DictationCoordinator {
 
     /// Shows the setup from its first step, for a reader who asks for it again.
     func openSetup() {
-        setup = ConsoleSetupFlow()
+        setup = ConsoleSetupFlow(declinedPasting: settings.hasDeclinedPasting)
+        isSetupOnScreen = true
+    }
+
+    /// The console shows the setup, whether it was just made or waited for the window.
+    func setupDidAppear() {
+        isSetupOnScreen = true
     }
 
     /// Finishes or skips the setup: the console returns to its tabs and never opens on the
     /// setup by itself again.
     func finishSetup() {
+        permissionGuide?.end()
         stopMicrophoneCheck()
         setup = nil
         guard !settings.hasFinishedSetup else { return }
@@ -489,10 +526,33 @@ public final class DictationCoordinator {
     /// The console closed. A setup that is still owed waits at its step for the next opening;
     /// one the reader reopened, or already dictated through, has nothing left to insist on.
     func consoleDidClose() {
+        permissionGuide?.end()
         stopMicrophoneCheck()
+        isSetupOnScreen = false
         if !owesSetup {
             setup = nil
         }
+    }
+
+    /// The reader answered Not Now, on the setup or on the guide beside System Settings. Kept
+    /// across launches, so nothing makes macOS ask them again until they ask Voiceour to.
+    func declinePasting() {
+        permissionGuide?.end()
+        setup?.declinedPasting = true
+        rememberPastingAnswer(declined: true)
+    }
+
+    func rememberPastingAnswer(declined: Bool) {
+        guard settings.hasDeclinedPasting != declined else { return }
+        settings.hasDeclinedPasting = declined
+        updateAccessAsking()
+        saveSettings()
+    }
+
+    /// The setup asks for the paste access itself, so while the reader is looking at it nothing
+    /// else does.
+    private func updateAccessAsking() {
+        hotkey.setMayAskForAccess(!(setup != nil && isSetupOnScreen) && !settings.hasDeclinedPasting)
     }
 
     /// The Fn/Globe tap. The setup's key step takes it while it is on screen, so the tap that
@@ -534,16 +594,19 @@ public final class DictationCoordinator {
     /// that has the weights on disk and is warming a context is 2-3 s from ready and the
     /// decode already waits for it, so refusing that would be the regression this avoids.
     /// Health that has never resolved is not evidence either: nothing has been measured,
-    /// and the sidecar stays the authority on its own readiness.
+    /// and the sidecar stays the authority on its own readiness. After a Try Again it is:
+    /// the failure that led there is the last thing known about the model, so a tap is
+    /// refused until a health answer says otherwise. A probe that fails is not an answer.
     var modelReadinessRefusal: UserFacingDictationFailure? {
-        guard let health = backendHealth, !health.cacheOk else { return nil }
+        guard isAwaitingRetriedModel || backendHealth?.cacheOk == false else { return nil }
         // One vocabulary across every surface: while an acquisition failure stands, the
         // refusal repeats it rather than demoting DOWNLOAD FAILED to "not finished yet".
         if let acquisitionFailure { return acquisitionFailure }
+        guard !isAwaitingRetriedModel else { return .engineStarting }
         return UserFacingDictationFailure(
             code: .modelNotInstalled,
             detail: nil,
-            acquisitionFraction: health.downloadFraction
+            acquisitionFraction: backendHealth?.downloadFraction
         )
     }
 
@@ -560,6 +623,81 @@ public final class DictationCoordinator {
                 self.refreshBackendHealth(force: true)
             }
         }
+    }
+
+    /// Tries a failed model acquisition again, which neither a health probe nor `warmUp()` does:
+    /// the first only asks, and the second leaves a live sidecar as it is.
+    ///
+    /// Whatever speaks for the old attempt goes first. A probe or repoll still in flight would
+    /// fail with the sidecar it asked and publish that over the new attempt, and the health it
+    /// left would keep the old verdict on screen. The readout says CHECKING until the probe that
+    /// follows, whose repoll chain then shows the download moving or publishes the new failure.
+    func retryModelAcquisition() {
+        guard !state.isActive, !isProcessingInFlight, !isPreparingForTermination, !isRetryingModelAcquisition
+        else { return }
+        isRetryingModelAcquisition = true
+        isAwaitingRetriedModel = true
+        silentRetryPollsLeft = Self.silentRetryPollLimit
+        backendHealthTask?.cancel()
+        backendHealthTask = nil
+        backendHealthProbeInFlight = false
+        backendAcquisitionPollTask?.cancel()
+        backendAcquisitionPollTask = nil
+        // A dictation lost to the model or the engine was lost to the ones being replaced.
+        if wasRefusedForModel || lastFailure?.destination == .voiceSettings { forgetLastTake() }
+        acquisitionFailure = nil
+        backendHealth = nil
+        backendHealthError = nil
+        let asr = asr
+        Task { [weak self] in
+            await asr.retryAcquisition()
+            guard let self else { return }
+            self.isRetryingModelAcquisition = false
+            self.refreshBackendHealth(force: true)
+        }
+    }
+
+    /// The menu's Try Again. Warming up leaves a live sidecar as it is, and that sidecar never
+    /// repeats an acquisition, so a missing model that nothing is fetching takes the full retry,
+    /// and so does a dictation lost to the model or the engine, whose report goes with them.
+    func tryModelAgain() {
+        let isLost =
+            acquisitionFailure != nil || modelReadinessRefusal != nil || lastFailure?.destination == .voiceSettings
+        if isLost, !isAcquiringModel {
+            retryModelAcquisition()
+        } else {
+            warmUpBackend()
+        }
+    }
+
+    private var isAcquiringModel: Bool { modelDownloadFraction != nil || isBackendWarming }
+
+    /// Withdraws the reason a tap was refused for the missing model, once the model's own state
+    /// can speak for itself.
+    ///
+    /// The refusal sits in `lastFailure`, which the menu and the setup's practice step read ahead
+    /// of that state, and otherwise only the next tap clears it: "still downloading — 43% done"
+    /// would stand over a moving download, over one that failed, and over a model that is ready.
+    /// Where nothing else would be said (no model, no progress and no failure) a reason stays, and
+    /// it is the one that holds now: "starting again" is over once the engine has answered.
+    private func dropModelRefusal() {
+        guard wasRefusedForModel, state == .idle else { return }
+        if let refusal = modelReadinessRefusal, acquisitionFailure == nil, !isAcquiringModel {
+            lastFailure = refusal
+            errorMessage = refusal.cause
+        } else {
+            forgetLastTake()
+        }
+    }
+
+    /// Takes the last take's failure, or its lack of words, off every surface.
+    func forgetLastTake() {
+        guard !state.isActive else { return }
+        if errorMessage == lastFailure?.cause { errorMessage = nil }
+        lastFailure = nil
+        lastTakeWasEmpty = false
+        wasRefusedForModel = false
+        if case .error = state { state = .idle }
     }
 
     enum AcquisitionChange: Equatable {
@@ -638,7 +776,9 @@ public final class DictationCoordinator {
         // Settings tab, and the menu fires it when it opens. Skip while a probe is
         // in flight, or if the last completion (success or failure) landed within
         // the TTL. `force` is the acquisition repoll, whose whole job is to beat it.
-        if backendHealthProbeInFlight { return }
+        // A retry holds every probe back until it sends its own: one that reached the
+        // sidecar being replaced would report that sidecar's end as the engine's.
+        if backendHealthProbeInFlight || isRetryingModelAcquisition { return }
         if !force, let last = backendHealthLastRefresh,
             runtime.now().timeIntervalSince(last) < backendHealthTTL
         {
@@ -656,12 +796,14 @@ public final class DictationCoordinator {
                     guard !Task.isCancelled else { return }
                     let previous = self?.backendHealth
                     self?.backendHealth = health
+                    self?.isAwaitingRetriedModel = false
                     self?.backendHealthError = nil
                     self?.backendHealthLastRefresh = self?.runtime.now()
                     self?.backendHealthProbeInFlight = false
                     self?.applyAcquisitionTransition(
                         Self.acquisitionTransition(previous: previous, current: health, transportError: nil)
                     )
+                    self?.dropModelRefusal()
                     self?.scheduleAcquisitionRepollIfNeeded(health)
                 }
             } catch {
@@ -678,6 +820,7 @@ public final class DictationCoordinator {
                             previous: previous, current: nil, transportError: String(describing: error)
                         )
                     )
+                    self?.dropModelRefusal()
                     self?.backendAcquisitionPollTask?.cancel()
                     self?.backendAcquisitionPollTask = nil
                 }
@@ -690,12 +833,21 @@ public final class DictationCoordinator {
     /// A percentage that only advances when the user re-enters the Settings tab is not progress
     /// reporting. The chain stops on its own the moment neither condition holds, so a resting
     /// backend costs nothing.
+    ///
+    /// After a Try Again it also outlasts silence. The new sidecar can answer before its preload
+    /// thread has begun, with no model, no progress and no failure; stopping there would leave
+    /// MODEL NEEDED over a download that is running. Bounded, because a sidecar that never says
+    /// more would otherwise be polled for as long as the app runs.
     private func scheduleAcquisitionRepollIfNeeded(_ health: ASRBackendHealth) {
-        guard health.downloadFraction != nil || health.warming == true else {
+        let isAcquiring = health.downloadFraction != nil || health.warming == true
+        let isSilent = !isAcquiring && !health.cacheOk && health.lastAcquisitionError == nil
+        guard isAcquiring || (isSilent && silentRetryPollsLeft > 0) else {
+            silentRetryPollsLeft = 0
             backendAcquisitionPollTask?.cancel()
             backendAcquisitionPollTask = nil
             return
         }
+        silentRetryPollsLeft = isSilent ? silentRetryPollsLeft - 1 : 0
         guard backendAcquisitionPollTask == nil else { return }
         let runtime = runtime
         backendAcquisitionPollTask = Task { [weak self] in
@@ -835,6 +987,8 @@ public final class DictationCoordinator {
         let generation = generations.begin(.recordingStart)
         errorMessage = nil
         lastFailure = nil
+        lastTakeWasEmpty = false
+        wasRefusedForModel = false
         lastOutcome = nil
         lastDeliveredRowID = nil
         lastDeliveredApp = nil
@@ -890,7 +1044,11 @@ public final class DictationCoordinator {
     /// still carries the reason after the state has gone quiet again.
     private func failModelNotReady(_ failure: UserFacingDictationFailure) {
         publishRecordingError(.modelNotInstalled, failure: failure)
+        wasRefusedForModel = true
         resetToIdleWhenInactive()
+        // After a Try Again only an answer ends the refusals. Its probe may have failed, and
+        // nothing else asks while the menu and the console are closed.
+        if isAwaitingRetriedModel { refreshBackendHealth(force: true) }
     }
 
     public func stopAndProcess() {
@@ -979,6 +1137,7 @@ public final class DictationCoordinator {
         isPreparingForTermination = true
         let shouldDiscardRecording = state == .recording || state == .finalizingAudio
         cancelActiveWork()
+        permissionGuide?.end()
         // Awaited: the check removes its own temporary recording as it ends.
         stopMicrophoneCheck()
         await microphoneCheck?.task.value

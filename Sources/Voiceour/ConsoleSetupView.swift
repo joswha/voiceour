@@ -19,7 +19,9 @@ struct ConsoleSetupView: View {
     /// Settings read.
     private let permissions: PermissionsChecking = RenderOverrides.permissions ?? SystemPermissions()
 
-    @State private var grants = SetupGrants()
+    /// Nil until the first reading, so grants that were there already are not announced as news.
+    @State private var readGrants: SetupGrants?
+    private var grants: SetupGrants { readGrants ?? SetupGrants() }
 
     init(coordinator: DictationCoordinator, flow: ConsoleSetupFlow) {
         self.coordinator = coordinator
@@ -36,6 +38,7 @@ struct ConsoleSetupView: View {
             }
         }
         .onAppear {
+            coordinator.setupDidAppear()
             // The probe whose repolling keeps the download's percentage moving.
             coordinator.refreshBackendHealth()
             refreshGrants()
@@ -50,6 +53,18 @@ struct ConsoleSetupView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshGrants()
+        }
+        // Continue stays under the VoiceOver cursor while everything above it changes.
+        .onChange(of: flow.step) { _, step in
+            Kit.announce(step == .ready ? readyTitle : step.title)
+        }
+        .onChange(of: readGrants) { before, now in
+            // A grant given in System Settings is the guide's to announce.
+            guard let before, let now, coordinator.permissionGuide?.isGuiding != true else { return }
+            if now.canPaste, !before.canPaste { Kit.announce("Voiceour can paste now.") }
+            if now.microphone == .granted, before.microphone != .granted {
+                Kit.announce("Voiceour may use the microphone now.")
+            }
         }
     }
 
@@ -111,19 +126,32 @@ struct ConsoleSetupView: View {
                 grants: grants,
                 needsMicrophone: coordinator.activeBackend != "fake",
                 allowPasting: allowPasting,
-                allowMicrophone: allowMicrophone
+                declinePasting: coordinator.declinePasting,
+                allowMicrophone: allowMicrophone,
+                openMicrophoneSettings: coordinator.openMicrophoneSettings
             )
         case .microphone:
             SetupMicrophoneStep(coordinator: coordinator, flow: flow)
         case .hotkey:
             SetupHotkeyStep(flow: flow, canPaste: grants.canPaste)
         case .practice:
-            SetupPracticeStep(coordinator: coordinator, flow: flow)
+            SetupPracticeStep(coordinator: coordinator, flow: flow, canPaste: grants.canPaste)
         case .ready:
-            SetupReadyStep(canPaste: grants.canPaste) {
+            SetupReadyStep(
+                title: readyTitle,
+                isWaitingForModel: isWaitingForModel,
+                canPaste: grants.canPaste,
+                usesKey: flow.heardKey
+            ) {
                 coordinator.finishSetup()
             }
         }
+    }
+
+    /// A dictation started now would be refused, because the model is not on disk yet.
+    private var isWaitingForModel: Bool { coordinator.modelReadinessRefusal != nil }
+    private var readyTitle: String {
+        isWaitingForModel ? "Almost ready" : ConsoleSetupFlow.Step.ready.title
     }
 
     // MARK: Speech model
@@ -178,24 +206,18 @@ struct ConsoleSetupView: View {
             paste: permissions.synthPaste(),
             route: permissions.pasteGrantRoute()
         )
-        if current != grants {
-            grants = current
+        if current != readGrants {
+            readGrants = current
         }
     }
 
-    /// Asks macOS for the paste permission. Asking comes first even where macOS answers with
-    /// no alert, because an app that asked is listed under Recently Requested; there the list
-    /// has to be opened for the reader, while before macOS 27.3 the alert offers to.
+    /// The first press leaves an older macOS to its own alert, whose button opens the list; a
+    /// later one, under a button that says it opens System Settings, opens it.
     private func allowPasting() {
+        let hasAsked = flow.askedForPasting
         flow.declinedPasting = false
         flow.askedForPasting = true
-        Task {
-            _ = await permissions.requestSynthPaste()
-            if grants.route != .appSwitch {
-                PrivacySettings.accessibility.open()
-            }
-            refreshGrants()
-        }
+        coordinator.askForPasting(openingList: hasAsked)
     }
 
     private func allowMicrophone() {

@@ -1,0 +1,7 @@
+AXGroup subrole=AXHostingView [0,0 368x340]
+  AXGroup "Voiceour guide" id=guide.card [24,50 320x240]
+    AXStaticText value="Voiceour guide" [40,73 81x14]
+    AXButton "Hide guide" id=guide.hide help="Hide guide" [300,66 28x28]
+    AXHeading "Turn on Voiceour in this list" id=guide.title [40,106 194x19]
+    AXStaticText value="The list is “Microphone”, under Privacy & Security. macOS then offers “Quit & Reopen”: take it, because Voiceour gets the microphone only after a restart. If th…+56" id=guide.text [40,137 285x80]
+    AXStaticText value="Voiceour opens the microphone only while you dictate, take a note or test it in the setup, and deletes each recording once it is transcribed." id=guide.reason [40,229 267x45]

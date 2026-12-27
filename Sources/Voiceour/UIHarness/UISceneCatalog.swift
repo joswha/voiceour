@@ -12,6 +12,7 @@
 
     import Foundation
     import VoiceCore
+    import VoiceMac
     import SwiftUI
 
     /// Registry metadata for one deterministic harness scene. The descriptor owns
@@ -116,6 +117,7 @@
         /// that live outside it.
         private static var registry: [UISceneDescriptor] {
             consoleScenes
+                + guideScenes
                 + qaScenes
                 + lightScenes
                 + menuScenes
@@ -191,6 +193,21 @@
                     tags: ["setup"]
                 ),
                 console(
+                    "console.setup.permissions.waiting",
+                    "The setup's first step after a trip to System Settings that granted nothing",
+                    tab: .home,
+                    fixture: .setupWaiting,
+                    tags: ["setup"]
+                ),
+                console(
+                    "console.setup.permissions.warnings",
+                    "The setup's first step with macOS's five warnings explained",
+                    tab: .home,
+                    fixture: .setup,
+                    tags: ["setup", "steps"],
+                    steps: [.press("setup.paste.warnings"), .settle(200)]
+                ),
+                console(
                     "console.setup.permissions.granted",
                     "The setup with both permissions granted and what happens to the words",
                     tab: .home,
@@ -225,8 +242,23 @@
                     tags: ["setup"]
                 ),
                 console(
+                    "console.setup.key.copy-only",
+                    "The setup's key step where macOS can act on the key as well",
+                    tab: .home,
+                    fixture: .setupCopyOnly,
+                    tags: ["setup"]
+                ),
+                console(
                     "console.setup.practice",
                     "The setup's practice dictation before the first tap",
+                    tab: .home,
+                    fixture: .setupKeyHeard,
+                    tags: ["setup", "steps"],
+                    steps: [.press("setup.continue"), .settle(200)]
+                ),
+                console(
+                    "console.setup.practice.no-key",
+                    "The setup's practice dictation for a keyboard without a usable Fn key",
                     tab: .home,
                     fixture: .setupReady,
                     tags: ["setup", "steps"],
@@ -235,6 +267,14 @@
                         .press("setup.continue"), .settle(120),
                         .press("setup.key.without"), .settle(200),
                     ]
+                ),
+                console(
+                    "console.setup.practice.copy-only",
+                    "The setup's practice dictation when Voiceour copies instead of pasting",
+                    tab: .home,
+                    fixture: .setupCopyOnly,
+                    tags: ["setup", "steps"],
+                    steps: [.press("setup.continue"), .settle(200)]
                 ),
                 console(
                     "console.setup.practice.done",
@@ -247,7 +287,18 @@
                     "console.setup.ready",
                     "The setup's last step",
                     tab: .home,
-                    fixture: .setupReady,
+                    fixture: .setupKeyHeard,
+                    tags: ["setup", "steps"],
+                    steps: [
+                        .press("setup.continue"), .settle(120),
+                        .press("setup.practice.skip"), .settle(120),
+                    ]
+                ),
+                console(
+                    "console.setup.ready.waiting",
+                    "The setup's last step without a key, the model still on its way",
+                    tab: .home,
+                    fixture: .setupDownloading,
                     tags: ["setup", "steps"],
                     steps: [
                         .press("setup.continue"), .settle(120),
@@ -645,7 +696,7 @@
                     tags: ["memory", "highlights"]
                 ),
                 // Settings as it opens, on the Dictation page, which it opens on every time:
-                // the hotkey, auto-stop and its duration, and cleanup.
+                // the hotkey, auto-stop and its duration, cleanup, and opening at login.
                 console(
                     "console.settings.granted",
                     "Settings as it opens, on the Dictation page",
@@ -1834,6 +1885,66 @@
         /// settings and would not port between machines.
         private static func backdrop(for scheme: ColorScheme) -> Color {
             Theme.resolve(scheme: scheme, accent: .green, increasedContrast: false).ground
+        }
+
+        // MARK: - Permission guide
+
+        /// The card that stands beside System Settings, at each stage it can tell apart. The
+        /// grey window behind System Settings has nothing to render, and where the card stands
+        /// is `PermissionGuidePlacement`'s, which is tested as arithmetic.
+        private static var guideScenes: [UISceneDescriptor] {
+            [
+                guide("guide.pasting.add", "The guide where Voiceour is added to the list", .add, height: 360),
+                guide("guide.pasting.choice", "The guide beside the sheet with two buttons", .choice, height: 400),
+                guide("guide.pasting.warnings", "The guide beside macOS's five warnings", .warnings, height: 660),
+                guide("guide.pasting.confirm", "The guide while macOS asks who is there", .confirm, height: 320),
+                guide("guide.pasting.outline", "The guide beside a sheet it does not know", .outline, height: 364),
+                guide("guide.pasting.limited", "The guide after a Choose Apps grant", .limited, height: 340),
+                guide(
+                    "guide.pasting.switch", "The guide where macOS grants pasting with a switch", .turnOn, height: 420,
+                    labels: UIFixtures.labelsBeforeOverride),
+                guide("guide.pasting.done", "The guide's goodbye", .done, height: 168),
+                guide(
+                    "guide.microphone", "The guide beside the Microphone list", .microphone, errand: .microphone,
+                    height: 340),
+                guide(
+                    "guide.microphone.reopen", "The guide while macOS asks whether to restart Voiceour", .reopen,
+                    errand: .microphone, height: 220),
+                guide(
+                    "guide.pasting.warnings.light", "The guide beside macOS's five warnings, light", .warnings,
+                    height: 660, colorScheme: .light),
+            ]
+        }
+
+        private static func guide(
+            _ identifier: String,
+            _ title: String,
+            _ stage: PermissionGuideStage,
+            errand: PermissionErrand = .pasting,
+            height: CGFloat,
+            colorScheme: ColorScheme = .dark,
+            labels: SystemSettingsLabels = .english
+        ) -> UISceneDescriptor {
+            UISceneDescriptor(
+                id: identifier,
+                title: title,
+                size: CGSize(width: PermissionGuideCard.width + 2 * VoiceourMetrics.Space.xl, height: height),
+                colorScheme: colorScheme,
+                tags: colorScheme == .light ? ["guide", "light"] : ["guide"]
+            ) {
+                AnyView(
+                    PermissionGuideCard(
+                        stage: stage,
+                        errand: errand,
+                        labels: labels,
+                        decline: errand == .pasting ? {} : nil,
+                        hide: {}
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(backdrop(for: colorScheme))
+                    .themeRoot(appearance: .system, accent: .green)
+                )
+            }
         }
 
         // MARK: - Overlay state

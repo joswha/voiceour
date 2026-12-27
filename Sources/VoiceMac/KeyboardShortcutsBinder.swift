@@ -247,8 +247,8 @@ struct HotkeyEventRouter {
 }
 
 /// Owns the process-wide dictation gesture: an active event tap while Accessibility is
-/// granted, passive `NSEvent` monitors while it is not, and a watchdog that promotes one
-/// to the other.
+/// granted in full, passive `NSEvent` monitors while it is not, and a watchdog that moves
+/// between the two as the grant comes and goes.
 ///
 /// `HotkeyBinding` is a synchronous, nonisolated port, so the binder carries its own
 /// confinement, in two layers that together cover every field below:
@@ -279,8 +279,11 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
     private var handler: (@Sendable () -> Void)?
     private var cancelHandler: (@Sendable () -> Void)?
     private var didPromptForAccessibility = false
+    /// See `HotkeyBinding.setMayAskForAccess(_:)`.
+    private var mayAskForAccess = true
     /// True once the passive path has routed a real dictation gesture. The prompt
-    /// waits on this; see `promptForAccessibilityIfEarned()`.
+    /// waits on this; see `promptForAccessibilityIfEarned()`. Never true while
+    /// `mayAskForAccess` is false, which is what keeps the watchdog from asking then.
     private var didUseGestureWithoutTap = false
     /// The app's own view of whether a session is on screen, kept beside the router's
     /// copy so recreating the router cannot drop a fact only the app knows.
@@ -323,6 +326,16 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
         }
     }
 
+    /// Holding back also takes back a prompt that was earned but not raised yet. Left
+    /// standing, it would put the system alert on screen within one watchdog tick of asking
+    /// being allowed again, with no gesture to explain it.
+    public func setMayAskForAccess(_ mayAsk: Bool) {
+        lock.withLock {
+            mayAskForAccess = mayAsk
+            if !mayAsk { didUseGestureWithoutTap = false }
+        }
+    }
+
     // MARK: - Installation
 
     private func installIfNeeded() {
@@ -335,7 +348,7 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
         } else {
             // Fallback (no Accessibility): passive monitors still toggle, but cannot
             // suppress the popup because a passive NSEvent monitor cannot consume events.
-            Self.log.error("tapCreate failed at install; falling back to passive monitors (emoji popup NOT suppressed)")
+            Self.log.error("no event tap at install; falling back to passive monitors (emoji popup NOT suppressed)")
             installPassiveMonitors()
         }
         // Either way, keep watching: the tap must win back the key the moment it can.
@@ -354,25 +367,11 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
     ///
     /// So it waits for the gesture itself, which is the thing trust actually buys. By
     /// then the reader has met the emoji picker the tap exists to swallow, and the
-    /// dialog answers a question they now have. Still one prompt per process: the
-    /// watchdog's silent retries must never spawn dialogs on a timer. The claim of that
-    /// one prompt is the whole point of taking `lock` here — the flag is set inside the
-    /// same critical section that reads it, and the dialog is raised after the release,
+    /// dialog answers a question they now have. The dialog is raised with `lock` released,
     /// because `AXIsProcessTrustedWithOptions` puts UI on screen and may pump the run
     /// loop straight back into the tap callback.
-    ///
-    /// Never during a live session. `AXIsProcessTrustedWithOptions` puts a system alert
-    /// on screen, and a transcript's delivery target is snapshotted from whatever is
-    /// focused when insertion begins — prompting mid-utterance would move the
-    /// destination out from under the reader.
     private func promptForAccessibilityIfEarned() {
-        let shouldPrompt = lock.withLock { () -> Bool in
-            guard !didPromptForAccessibility else { return false }
-            guard eventTap == nil, didUseGestureWithoutTap, !isSessionActive else { return false }
-            didPromptForAccessibility = true
-            return true
-        }
-        guard shouldPrompt else { return }
+        guard claimAccessibilityPrompt() else { return }
         // `kAXTrustedCheckOptionPrompt` is an `extern CFStringRef`, so Swift imports it as a
         // mutable global that Swift 6 refuses to read, and the only way to keep the symbol is
         // an unsafe escape for a string constant. Spelling the documented key instead, read
@@ -381,15 +380,31 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
         _ = AXIsProcessTrustedWithOptions([promptKey: true] as CFDictionary)
     }
 
+    /// Whether the prompt is due, claiming it when it is. One prompt per process: the
+    /// watchdog's silent retries must never spawn dialogs on a timer, so the flag is set
+    /// inside the same critical section that reads it.
+    ///
+    /// Never during a live session. The prompt puts a system alert on screen, and a
+    /// transcript's delivery target is snapshotted from whatever is focused when insertion
+    /// begins — prompting mid-utterance would move the destination out from under the reader.
+    func claimAccessibilityPrompt() -> Bool {
+        lock.withLock { () -> Bool in
+            guard !didPromptForAccessibility else { return false }
+            guard eventTap == nil, didUseGestureWithoutTap, !isSessionActive else { return false }
+            didPromptForAccessibility = true
+            return true
+        }
+    }
+
     /// The tap is not install-once. Accessibility can be granted after launch, and an
     /// ad-hoc re-sign invalidates the TCC grant so `tapCreate` fails on the next run —
     /// both previously stranded the binder on the passive path forever, where the Fn
     /// toggle still fired but the Globe assigned-action key could not be consumed and
-    /// the macOS emoji picker opened alongside dictation. macOS can also invalidate a
-    /// live tap's mach port when the grant is revoked mid-run. This timer heals all
-    /// three: promote passive monitors to a tap as soon as one can be created, and
-    /// rebuild a tap whose port has died. A tick against a healthy tap is one
-    /// `CFMachPortIsValid` plus one `tapIsEnabled` check.
+    /// the macOS emoji picker opened alongside dictation. The grant can also be revoked
+    /// mid-run, which may or may not invalidate a live tap's mach port. This timer heals
+    /// all three: promote passive monitors to a tap as soon as one can be created, and
+    /// give up a tap that is dead or can hear nothing. A tick against a healthy tap is one
+    /// `CFMachPortIsValid`, one grant query and one `tapIsEnabled` check.
     private func startWatchdog() {
         // Created inside the critical section that claims the slot: a timer source that
         // was never resumed traps libdispatch when it is released, so it must not be
@@ -412,7 +427,11 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
         // The port is read out rather than held: it is a retained reference, so an
         // invalidation racing this tick turns into `CFMachPortIsValid` saying false.
         if let tap = lock.withLock({ eventTap }) {
-            if CFMachPortIsValid(tap), AccessibilityGrant.current() != .chosenApps {
+            // A valid port does not mean a working tap: under a chosen-apps grant, or once the
+            // access is revoked, the port can stay valid while an active tap hears no key.
+            // Keeping it would leave Fn dead, because the passive monitors that still hear the
+            // key are installed only once the tap is gone.
+            if CFMachPortIsValid(tap), AccessibilityGrant.current() == .full {
                 // The callback re-enables on tapDisabled events; this covers a disable
                 // observed between callback invocations.
                 if !CGEvent.tapIsEnabled(tap: tap) {
@@ -432,7 +451,7 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
             Self.log.log("hotkey path upgraded: passive monitors -> session event tap")
             removePassiveMonitors()
         } else if lock.withLock({ monitorTokens.isEmpty }) {
-            Self.log.error("tapCreate still failing; staying on passive monitors")
+            Self.log.error("no event tap; installing passive monitors")
             installPassiveMonitors()
         }
         promptForAccessibilityIfEarned()
@@ -458,8 +477,10 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
 
     private func installEventTap() -> Bool {
         // Under a chosen-apps grant macOS can hand back a tap that never hears a key. Taking
-        // it would retire the passive monitors, which still do, and leave Fn dead.
-        guard AccessibilityGrant.current() != .chosenApps else { return false }
+        // it would retire the passive monitors, which still do, and leave Fn dead. This is the
+        // rule `watchdogTick` keeps a tap by: a looser one here would install a tap on one
+        // tick only to tear it down on the next.
+        guard AccessibilityGrant.current() == .full else { return false }
 
         let mask =
             (CGEventMask(1) << CGEventType.flagsChanged.rawValue)
@@ -583,26 +604,42 @@ public final class KeyboardShortcutsBinder: HotkeyBinding, @unchecked Sendable {
 
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            let callback = self.lock.withLock { () -> (@Sendable () -> Void)? in
-                switch self.router.route(
-                    eventKind,
-                    keyCode: keyCode,
-                    modifierFlags: modifierFlags,
-                    isAutorepeat: isAutorepeat
-                ) {
-                case .pass, .consume:
-                    return nil
-                case .toggle:
-                    // The reader wants the gesture and is not getting the suppression the
-                    // tap would give it, so the grant is now worth asking for. The watchdog
-                    // does the asking, off the session path.
-                    self.didUseGestureWithoutTap = true
-                    return self.handler
-                case .cancel:
-                    return self.cancelHandler
-                }
-            }
+            let callback = self.routePassive(
+                eventKind,
+                keyCode: keyCode,
+                modifierFlags: modifierFlags,
+                isAutorepeat: isAutorepeat
+            )
             callback?()
+        }
+    }
+
+    /// The passive path's counterpart of `handleTap(_:)`: advances the router and picks the
+    /// callback in one critical section. The caller runs the callback, after the release.
+    func routePassive(
+        _ eventKind: FnKeyToggleDetector.EventKind,
+        keyCode: UInt16,
+        modifierFlags: NSEvent.ModifierFlags,
+        isAutorepeat: Bool
+    ) -> (@Sendable () -> Void)? {
+        lock.withLock { () -> (@Sendable () -> Void)? in
+            switch router.route(
+                eventKind,
+                keyCode: keyCode,
+                modifierFlags: modifierFlags,
+                isAutorepeat: isAutorepeat
+            ) {
+            case .pass, .consume:
+                return nil
+            case .toggle:
+                // The reader wants the gesture and is not getting the suppression the
+                // tap would give it, so the grant is now worth asking for, unless the app
+                // is holding back. The watchdog does the asking, off the session path.
+                if mayAskForAccess { didUseGestureWithoutTap = true }
+                return handler
+            case .cancel:
+                return cancelHandler
+            }
         }
     }
 

@@ -2,7 +2,8 @@ import SwiftUI
 import VoiceCore
 
 /// Settings ▸ Dictation: the round trip — the trigger, the hands-free stop, and
-/// the cleanup pass before insertion.
+/// the cleanup pass before insertion — then whether Voiceour is running to hear
+/// the trigger after a restart.
 struct SettingsDictationPage: View {
     private let coordinator: DictationCoordinator
     @Environment(\.theme) private var theme
@@ -38,6 +39,9 @@ struct SettingsDictationPage: View {
                 autoStopRows
                 Kit.Rule(inset: VoiceourMetrics.Space.md)
                 cleanupRow
+            }
+            Kit.Group {
+                LoginItemRow(identifier: "voice.login-item")
             }
         }
         .onChange(of: focusedField) { previous, current in

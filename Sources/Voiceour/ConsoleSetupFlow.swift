@@ -24,6 +24,17 @@ final class ConsoleSetupFlow {
             case .ready: .ready
             }
         }
+
+        /// The step's heading, and what VoiceOver hears when the step comes up.
+        var title: String {
+            switch self {
+            case .permissions: "Set up Voiceour on this Mac"
+            case .microphone: "Say something"
+            case .hotkey: "Tap Fn"
+            case .practice: "Dictate your first sentence"
+            case .ready: "You\u{2019}re ready"
+            }
+        }
     }
 
     enum Phase: String, CaseIterable {
@@ -43,15 +54,16 @@ final class ConsoleSetupFlow {
     }
 
     private(set) var step: Step = .permissions
-    /// The reader chose to go on without the paste permission.
-    var declinedPasting = false
+    /// The reader chose to go on without the paste permission, now or in an earlier launch.
+    var declinedPasting: Bool
     /// The paste permission was asked for, so System Settings has something to show.
     var askedForPasting = false
 
     var microphoneCheck: MicrophoneCheck = .off
     /// Published apart from the flow, at the metering cadence, so only the bars redraw.
     let inputMeter = AudioLevelMeter()
-    /// Latched once the check hears something as loud as speech.
+    /// Latched once the check hears something as loud as speech, for that check alone: a second
+    /// microphone has to prove itself.
     private(set) var heardVoice = false
 
     /// True while the key step is on screen and Voiceour is the active app.
@@ -65,12 +77,22 @@ final class ConsoleSetupFlow {
     /// How the practice dictation was delivered, once one was.
     var practiceOutcome: InsertionOutcome?
 
+    init(declinedPasting: Bool = false) {
+        self.declinedPasting = declinedPasting
+    }
+
     func advance() {
         move(by: 1)
     }
 
     func goBack() {
         move(by: -1)
+    }
+
+    /// A new check begins, on whatever microphone is chosen now.
+    func beginMicrophoneCheck() {
+        microphoneCheck = .opening
+        heardVoice = false
     }
 
     func hear(level: Float) {

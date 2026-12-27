@@ -410,6 +410,7 @@
             static let setupKeyStatus = UIQuery.id("setup.key.status")
             static let setupKeyWithout = UIQuery.id("setup.key.without")
             static let setupPracticeBox = UIQuery.id("setup.practice.box")
+            static let setupPracticeStart = UIQuery.id("setup.practice.start")
             static let setupPracticeResult = UIQuery.id("setup.practice.result")
             static let setupFinish = UIQuery.id("setup.finish")
 
@@ -2187,7 +2188,7 @@
             [
                 UIFlow(
                     id: "system.recheck-backend",
-                    title: "An unanswered backend probe reads as Engine offline until re-proven",
+                    title: "An unanswered backend probe reads as Engine offline until Try Again finds it ready",
                     tags: ["system", "console", "settings"],
                     host: .console(.settings),
                     fixture: .backendRecovery(),
@@ -2207,16 +2208,20 @@
                             "unavailable",
                             [
                                 .value(Selector.backendStatus, .equals("Engine offline")),
-                                .label(Selector.backendRecheck, .equals("Re-check backend health")),
+                                .label(Selector.backendRecheck, .equals("Try Again with the speech model")),
                                 .role(Selector.backendRecheck, "AXButton"),
                             ]
                         ),
                         .act(.press(Selector.backendRecheck)),
-                        // The failure is environmental: starting a re-probe does not
-                        // erase it. Only fresh good evidence may clear the row.
+                        // The new attempt has no verdict yet, so the row neither repeats
+                        // the old one nor offers a second press.
+                        .wait(.element(Selector.backendStatusWithValue("Checking…"))),
                         .check(
-                            "rechecking",
-                            [.value(Selector.backendStatus, .equals("Engine offline"))]
+                            "retrying",
+                            [
+                                .value(Selector.backendStatus, .equals("Checking…")),
+                                .absent(Selector.backendRecheck),
+                            ]
                         ),
                         .release(.backendHealth),
                         .wait(.element(Selector.backendStatusWithValue("Ready"))),
@@ -2462,7 +2467,8 @@
         /// opened the setup, and the setup has to stay until its reader finishes it.
         ///
         /// The key step is passed without a tap, because the global Fn/Globe tap cannot reach
-        /// an offscreen window; `ConsoleSetupTests` drives it.
+        /// an offscreen window; `ConsoleSetupTests` drives it. The practice step then has to
+        /// offer its own way to start and finish, which is what this reader is left with.
         private static var setupWalkthroughFlow: UIFlow {
             UIFlow(
                 id: "setup.walkthrough",
@@ -2501,12 +2507,14 @@
                             .value(Selector.setupProgress, .equals("Try it, step 4 of 5")),
                             .enabled(Selector.setupContinue, false),
                             .absent(Selector.setupPracticeResult),
+                            .label(Selector.setupPracticeStart, .equals("Start Dictation")),
                             .model(.recentSessionCount, .equals("0")),
                         ]
                     ),
-                    .act(.dictate(.start)),
+                    .act(.press(Selector.setupPracticeStart)),
                     .wait(.state(.recording)),
-                    .act(.dictate(.stopAndProcess)),
+                    .check("recording", [.label(Selector.setupPracticeStart, .equals("Finish Dictation"))]),
+                    .act(.press(Selector.setupPracticeStart)),
                     .wait(.element(Selector.setupPracticeResult)),
                     .check(
                         "dictated",
@@ -2578,7 +2586,8 @@
                         "reopened",
                         [
                             .value(Selector.setupProgress, .equals("Set up, step 1 of 5")),
-                            .value(Selector.setupPaste, .equals("Optional")),
+                            // The reader's Not Now outlives the setup it was given in.
+                            .value(Selector.setupPaste, .equals("Copy only")),
                             .absent(Selector.firstRunGesture),
                         ]
                     ),
@@ -3072,6 +3081,7 @@
 
         private static var asrRecoveryFlow: UIFlow {
             let failure = UserFacingDictationFailure(code: .manifestMismatch, detail: nil)
+            let starting = UserFacingDictationFailure.engineStarting
             return UIFlow(
                 id: "dictation.asr-recovery",
                 title: "A model failure offers recovery and the next dictation delivers",
@@ -3102,7 +3112,25 @@
                         ]
                     ),
                     .act(.press(Selector.retryDictation)),
-                    .act(.press(Selector.startAfterFailure)),
+                    // The old report goes with the press. Until the new engine answers, a
+                    // start costs a tap and not the words spoken into it.
+                    .wait(.element(Selector.startDictation)),
+                    .act(.press(Selector.startDictation)),
+                    .wait(.element(Selector.startAfterFailure)),
+                    .check(
+                        "starting-again",
+                        [
+                            .text(.equals(Kit.Pill.sentence(starting.title)), .exactly(1)),
+                            .text(.equals(starting.cause), .exactly(1)),
+                            .text(.equals(failure.cause), .exactly(0)),
+                            .absent(Selector.retryDictation),
+                            .model(.processingInFlight, .equals("false")),
+                        ]
+                    ),
+                    .release(.backendHealth),
+                    // Its answer takes the refusal away without a press.
+                    .wait(.element(Selector.startDictation)),
+                    .act(.press(Selector.startDictation)),
                     // The first utterance opened these sticky gates. The next one can
                     // record immediately, but still parks at its first insertion.
                     .wait(.state(.recording)),
@@ -3124,7 +3152,7 @@
                         [
                             .transitions(
                                 [
-                                    .error, .checkingPermissions, .recording, .finalizingAudio,
+                                    .idle, .checkingPermissions, .recording, .finalizingAudio,
                                     .transcribing, .cleaning, .readyToInsert, .pasteAttempted, .idle,
                                 ],
                                 .contiguous

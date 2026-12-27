@@ -36,11 +36,20 @@ public final class PasteboardInserter: TextInserting, Sendable {
             InsertionSafetyPolicy.stripsTrailingNewline(for: target.safety)
             ? stripSingleTrailingNewline(text)
             : text
-        if case .copyOnly(let reason) = InsertionSafetyPolicy.disposition(for: target.safety) {
+        if case .copyOnly(let classReason) = InsertionSafetyPolicy.disposition(for: target.safety) {
             guard GeneralPasteboard.copy(safeText, concealed: target.safety == .secure) != nil else {
                 return .failed(reason: InsertionSafetyPolicy.pasteboardWriteFailed)
             }
-            return .copiedOnly(reason: reason)
+            // Without the access no focus can be inspected, so every ordinary app arrives as
+            // `.unknownRisky`. Blaming the field would then follow every dictation and never
+            // name what the user can fix. Only the reason changes: the target stays unread, so
+            // it stays copy-only and nothing is requested for it. Asked of the reading access
+            // itself: before macOS 27.3 the paste preflight keeps its first answer for the life
+            // of the process, and would vouch for an access that has been taken away.
+            if target.safety == .unknownRisky, permissions.accessibility() != .granted {
+                return .copiedOnly(reason: InsertionSafetyPolicy.missingSynthPastePermission)
+            }
+            return .copiedOnly(reason: classReason)
         }
         if permissions.synthPaste() != .granted {
             let permissionGranted: Bool

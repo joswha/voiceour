@@ -77,8 +77,10 @@
 
         /// The backend remains failed until the real menu's Try Again action warms it.
         /// The next utterance then follows the ordinary insertion boundary.
+        /// `.backendHealth` holds the first answer after Try Again, so a script can stand in the
+        /// moment when the new engine has said nothing yet.
         static func dictationRecovery(code: ASRErrorCode, transcript: String) -> UIFlowFixture {
-            let gates: Set<UIGate> = [.permission, .recorderStop, .transcription, .insertion]
+            let gates: Set<UIGate> = [.permission, .recorderStop, .transcription, .insertion, .backendHealth]
             return UIFlowFixture(name: "dictation-recovery-\(code.rawValue)", armedGates: gates) {
                 makeDictationContext(
                     armedGates: gates,
@@ -101,12 +103,9 @@
         }
 
         /// The Settings tab's automatic probe returns an unavailable snapshot only
-        /// after the script releases `.backendHealthUnavailable`. Explicit Re-check
-        /// then parks at `.backendHealth` before returning ready. Both asynchronous
+        /// after the script releases `.backendHealthUnavailable`. The probe Try Again
+        /// sends then parks at `.backendHealth` before returning ready. Both asynchronous
         /// state changes are therefore checkpoints rather than scheduler races.
-        ///
-        /// The stepped clock carries Re-check past the coordinator's five-second
-        /// de-duplication TTL.
         static func backendRecovery() -> UIFlowFixture {
             let gates: Set<UIGate> = [.backendHealthUnavailable, .backendHealth]
             return UIFlowFixture(name: "backend-recovery", armedGates: gates) {
@@ -120,7 +119,6 @@
                         unavailableLink: unavailableLink,
                         readyLink: readyLink
                     ),
-                    clockStep: UIScriptClock.backendProbeStep,
                     resolveBackendHealth: false
                 )
                 let context = UIFlowContext(coordinator: coordinator, armedGates: gates)
@@ -192,6 +190,7 @@
             let recorderLink = UIAdapterLink(gate: .recorderStop)
             let transcriptionLink = UIAdapterLink(gate: .transcription)
             let insertionLink = UIAdapterLink(gate: .insertion)
+            let retriedHealthLink = UIAdapterLink(gate: .backendHealth)
             let scratch = UIFixtures.nextScratchDirectory()
             let clock = UIScriptClock(now: UIFixtures.pinnedNow, calendar: UIFixtures.pinnedCalendar)
             let settings = UIFixtures.settings(backend: "ui-flow", glossary: [])
@@ -205,6 +204,7 @@
                 ),
                 asr: UIGatedASR(
                     link: transcriptionLink,
+                    retriedHealthLink: retriedHealthLink,
                     result: transcription,
                     recoveryResult: recoveryResult
                 ),
@@ -248,7 +248,7 @@
                 runtimeOverride: clock.runtime
             )
             let context = UIFlowContext(coordinator: coordinator, armedGates: armedGates)
-            for link in [permissionLink, recorderLink, transcriptionLink, insertionLink] {
+            for link in [permissionLink, recorderLink, transcriptionLink, insertionLink, retriedHealthLink] {
                 link.bind(to: context)
             }
             if let capture {
@@ -401,12 +401,19 @@
 
     actor UIGatedASR: ASRClienting {
         let link: UIAdapterLink
+        private let retriedHealthLink: UIAdapterLink
         let result: Result<ASRResult, Error>
         private let recoveryResult: ASRResult?
         private var didWarmUp = false
 
-        init(link: UIAdapterLink, result: Result<ASRResult, Error>, recoveryResult: ASRResult? = nil) {
+        init(
+            link: UIAdapterLink,
+            retriedHealthLink: UIAdapterLink,
+            result: Result<ASRResult, Error>,
+            recoveryResult: ASRResult? = nil
+        ) {
             self.link = link
+            self.retriedHealthLink = retriedHealthLink
             self.result = result
             self.recoveryResult = recoveryResult
         }
@@ -419,7 +426,8 @@
         }
 
         func health(timeoutMs: Int) async throws -> ASRBackendHealth {
-            ASRBackendHealth(
+            if didWarmUp { await retriedHealthLink.arrive() }
+            return ASRBackendHealth(
                 backendId: "ui-flow",
                 backendStatus: .ready,
                 ready: true,
@@ -484,49 +492,32 @@
     /// `makeUUID` is a stable sequence in call order, so a completed dictation writes a
     /// recent session whose id is the same on every run instead of a fresh random one.
     ///
-    /// `now` is PINNED by default -- `step` zero -- because almost everything a fixture feeds
-    /// the UI is either a date the view formats or a duration the view prints, and both have
-    /// to be identical on every machine.
-    ///
-    /// A non-zero `step` is the deliberate exception, and only one fixture asks for it.
-    /// `DictationCoordinator.refreshBackendHealth` de-duplicates probes inside a five-second
-    /// TTL measured against `runtime.now()`, so under a frozen clock the System pane's
-    /// automatic on-appear probe swallows every later RE-CHECK and a recovery journey cannot
-    /// be scripted at all. The first attempt at this bought the behaviour with a
-    /// `#if UI_HARNESS` early-return inside that shipping method, which is the worse trade: a
-    /// production method whose control flow only makes sense to a test rots the moment
-    /// someone edits it. Stepping one fixture's clock leaves production untouched and stays
-    /// reproducible, because the Nth read of `now` is the same instant on every run.
-    ///
-    /// Keep the step just past the TTL rather than absurdly large. Any duration the UI prints
-    /// is the difference between two adjacent reads, so the step IS the rendered latency; six
-    /// seconds reads as a slow probe, an hour reads as corruption.
+    /// `now` is PINNED, because almost everything a fixture feeds the UI is either a date the
+    /// view formats or a duration the view prints, and both have to be identical on every
+    /// machine. `DictationCoordinator.refreshBackendHealth` measures its five-second TTL on
+    /// this clock, so once one probe has landed a flow's Re-check sends no other: only a
+    /// forced probe, as Try Again's is, reaches the scripted backend.
     ///
     /// `sleep` deliberately forwards to the real `Task.sleep`. Collapsing it to
     /// `Task.yield()` converts `RecordingSessionDriver`'s 40 ms metering loop into a hot loop
     /// that hops to the main actor without ever suspending; that starved layout in
     /// later scenes and moved a committed golden by 59 pt.
     /// Sleeping is not a determinism problem -- no artifact records elapsed time.
-    // `lock` protects the clock and UUID counters.
+    // `lock` protects the UUID counter.
     final class UIScriptClock: @unchecked Sendable {
-        static let backendProbeStep: TimeInterval = 6
-
-        private let origin: Date
-        private let step: TimeInterval
+        private let pinnedNow: Date
         private let pinnedCalendar: Calendar
         private let lock = NSLock()
         private var uuidCounter = 0
-        private var nowCounter = 0
 
-        init(now: Date, step: TimeInterval = 0, calendar: Calendar) {
-            origin = now
-            self.step = step
+        init(now: Date, calendar: Calendar) {
+            pinnedNow = now
             pinnedCalendar = calendar
         }
 
         var runtime: DictationRuntime {
             DictationRuntime(
-                now: { [self] in nextNow() },
+                now: { [self] in pinnedNow },
                 makeUUID: { [self] in nextUUID() },
                 sleep: { try await Task.sleep(nanoseconds: $0) },
                 // The coordinator buckets dictation statistics by this
@@ -535,15 +526,6 @@
                 // fourteen-day chart in the golden.
                 calendar: { [self] in pinnedCalendar }
             )
-        }
-
-        private func nextNow() -> Date {
-            guard step != 0 else { return origin }
-            lock.lock()
-            let index = nowCounter
-            nowCounter += 1
-            lock.unlock()
-            return origin.addingTimeInterval(Double(index) * step)
         }
 
         private func nextUUID() -> UUID {

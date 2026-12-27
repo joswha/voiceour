@@ -496,7 +496,7 @@ public final class GraniteSidecarBackend: SidecarBackend, ShutdownAwareSidecarPr
     ///
     /// The deletion leaves the sidecar with no weights at all, and nothing else in the process
     /// would fetch them again: every later `transcribe` would answer `model_not_installed` —
-    /// which the app presents as "the speech model has not finished downloading yet" — until the
+    /// which the app presents as "the speech model is not on this Mac yet" — until the
     /// reader found the menu's retry or relaunched. This is what makes that sentence, and the
     /// promise in the failure detail, true.
     ///

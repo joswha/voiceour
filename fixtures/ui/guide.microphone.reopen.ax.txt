@@ -1,0 +1,6 @@
+AXGroup subrole=AXHostingView [0,0 368x220]
+  AXGroup "Voiceour guide" id=guide.card [24,35 320x151]
+    AXStaticText value="Voiceour guide" [40,58 81x14]
+    AXButton "Hide guide" id=guide.hide help="Hide guide" [300,51 28x28]
+    AXHeading "Click “Quit & Reopen”" id=guide.title [40,91 157x20]
+    AXStaticText value="macOS gives Voiceour the microphone only after a restart. If Voiceour does not come back by itself, open it again." id=guide.text [40,122 285x49]

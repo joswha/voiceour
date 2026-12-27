@@ -48,8 +48,7 @@ import Testing
     }
 
     /// Each acquisition mechanism reads as its own remedy rather than one
-    /// "could not be downloaded" for all of them, and the one a retry cannot
-    /// clear does not offer one. The machine numbers stay diagnostics.
+    /// "could not be downloaded" for all of them. The machine numbers stay diagnostics.
     @Test func eachAcquisitionFailureReadsAsItsOwnRemedy() {
         let noRoom = UserFacingDictationFailure(
             code: .insufficientDiskSpace,
@@ -59,8 +58,8 @@ import Testing
         #expect(
             noRoom.cause
                 == "Voiceour needs more free space on this Mac before it can download the speech model.")
-        // Freeing space is the remedy; repeating the request is not one.
-        #expect(noRoom.isRetryable == false)
+        // Freed space downloads nothing by itself: the reader has to be offered the retry.
+        #expect(noRoom.isRetryable)
         #expect(noRoom.detail?.contains("774098592") == true)
         #expect(!noRoom.cause.contains("774098592"))
 

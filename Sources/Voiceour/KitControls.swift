@@ -43,6 +43,9 @@ extension Kit {
             .buttonStyle(ControlStyle(kind: ControlStyle.Kind(prominence), isSquare: glyphOnly))
             .focusEffectDisabled()
             .accessibilityLabel(title)
+            // What Voice Control answers to stays the visible word when a caller names the
+            // button more fully for VoiceOver.
+            .accessibilityInputLabels([title])
         }
     }
 

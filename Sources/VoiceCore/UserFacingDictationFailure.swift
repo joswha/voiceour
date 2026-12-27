@@ -65,13 +65,16 @@ extension UserFacingDictationFailure {
     static let rows: [ASRErrorCode: Row] = [
         .modelNotInstalled: Row(
             title: "MODEL NEEDED",
-            cause: "The speech model has not finished downloading yet.",
+            // True whether a download is under way or nothing is fetching it.
+            cause: "The speech model is not on this Mac yet.",
             isRetryable: true,
             destination: .voiceSettings
         ),
         .manifestMismatch: Row(
+            // Nothing replaces another version's files by itself, so the reader is told how to.
             title: "MODEL MISMATCH",
-            cause: "The cached speech model is not the one this build expects; it will be fetched again.",
+            cause: "The speech model on this Mac belongs to another version of Voiceour. In Finder, choose Go \u{203A} "
+                + "Go to Folder, enter ~/Library/Caches and delete the Voiceour folder. Then try again.",
             isRetryable: true,
             destination: .voiceSettings
         ),
@@ -90,9 +93,11 @@ extension UserFacingDictationFailure {
         .insufficientDiskSpace: Row(
             // The byte budget the sidecar measured stays in `detail`: a reader who has to free
             // space needs to know that, not that 1,342,177,280 bytes were wanted.
+            // Retryable, because nothing notices the space being freed: the reader who made room
+            // has to ask for the download again.
             title: "DISK FULL",
             cause: "Voiceour needs more free space on this Mac before it can download the speech model.",
-            isRetryable: false,
+            isRetryable: true,
             destination: .voiceSettings
         ),
         .modelLoadFailed: Row(
@@ -195,7 +200,8 @@ extension UserFacingDictationFailure {
     public static func captureFailed(reason: String) -> UserFacingDictationFailure {
         UserFacingDictationFailure(
             title: "NO AUDIO",
-            cause: "Nothing was recorded — \(reason).",
+            // Some reasons arrive as whole sentences.
+            cause: "Nothing was recorded — \(reason)\(reason.hasSuffix(".") ? "" : ".")",
             isRetryable: true,
             destination: .systemSettings,
             detail: reason
@@ -205,9 +211,21 @@ extension UserFacingDictationFailure {
     /// Microphone access refused. The only remedy is outside the app.
     public static let microphoneDenied = UserFacingDictationFailure(
         title: "MIC BLOCKED",
-        cause: "Voiceour cannot use the microphone until you allow it in System Settings.",
+        // macOS gives the microphone to an app that was refused it only after a restart.
+        cause: "Voiceour cannot use the microphone. Turn it on in System Settings, then quit Voiceour and open it "
+            + "again.",
         isRetryable: false,
         destination: .systemSettings
+    )
+
+    /// A start between a Try Again and the first answer of the engine it launched: the model may
+    /// well be on this Mac, so nothing is said of it. Not retryable, because a retry is what it
+    /// waits for.
+    public static let engineStarting = UserFacingDictationFailure(
+        title: "ENGINE STARTING",
+        cause: "The transcription engine is starting again. Try in a moment.",
+        isRetryable: false,
+        destination: .none
     )
 
     /// Progress as whole percent, floored: 99.6% reads as 99%, never as a

@@ -1,0 +1,8 @@
+AXGroup subrole=AXHostingView [0,0 368x340]
+  AXGroup "Voiceour guide" id=guide.card [24,30 320x281]
+    AXStaticText value="Voiceour guide" [40,53 81x14]
+    AXButton "Hide guide" id=guide.hide help="Hide guide" [300,46 28x28]
+    AXHeading "“Choose Apps” is not enough for Voiceour" id=guide.title [40,86 214x39]
+    AXStaticText value="Voiceour is on the list for chosen apps only, and then it can only copy. To let it paste, select Voiceour, click − and confirm. Then add it again with + and cli…+33" id=guide.text [40,136 288x65]
+    AXStaticText value="Rather not? Click Not Now. Voiceour then copies and you press ⌘V." id=guide.way-out [40,225 278x31]
+    AXButton "Not Now, continue without pasting" id=guide.decline [40,267 77x28]

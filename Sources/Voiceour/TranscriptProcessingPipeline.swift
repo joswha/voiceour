@@ -100,6 +100,13 @@ extension DictationCoordinator {
         resetToIdleWhenInactive(generation: generation)
     }
 
+    /// Ends a take that held no words the way a cancel ends, and says so apart from one: the
+    /// user did not ask for this.
+    private func finishEmptyTake(generation: AsyncGenerationGate.Token) {
+        lastTakeWasEmpty = true
+        finishCancelledProcessing(generation: generation)
+    }
+
     /// Ends a failed or cancelled stop path.
     ///
     /// `discardRecording()` is called here, on the one path that owns the recorder
@@ -244,7 +251,7 @@ extension DictationCoordinator {
                 telemetry: audio.telemetry,
                 isSynthetic: audio.isSynthetic
             ) {
-                finishCancelledProcessing(generation: generation)
+                finishEmptyTake(generation: generation)
                 return
             }
 
@@ -293,7 +300,7 @@ extension DictationCoordinator {
             try ensureCurrentProcessing(generation)
 
             if DictationPolicy.shouldSkipTranscript(deterministic) {
-                finishCancelledProcessing(generation: generation)
+                finishEmptyTake(generation: generation)
                 return
             }
 

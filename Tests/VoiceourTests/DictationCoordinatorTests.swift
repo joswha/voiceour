@@ -248,7 +248,7 @@ struct DictationCoordinatorTests {
         let expectedDestination: UserFacingDictationFailure.Destination =
             code == .manifestMismatch || code == .insufficientDiskSpace ? .voiceSettings : .none
         #expect(failure.destination == expectedDestination)
-        #expect(failure.isRetryable == (code != .insufficientDiskSpace))
+        #expect(failure.isRetryable)
         #expect(failure.cause == UserFacingDictationFailure(code: code, detail: nil).cause)
         #expect(coordinator.errorMessage == failure.cause)
     }
@@ -2642,12 +2642,12 @@ struct DictationCoordinatorTests {
         #expect(
             failure.cause
                 == "Voiceour needs more free space on this Mac before it can download the speech model.")
-        #expect(failure.isRetryable == false)
+        #expect(failure.isRetryable)
         // Actionable sentence, machine numbers behind it.
         #expect(failure.detail == detail)
         #expect(!failure.cause.contains("1342177280"))
         // And the preflight refuses with that same sentence rather than demoting it to
-        // "has not finished downloading yet".
+        // "is not on this Mac yet".
         #expect(coordinator.modelReadinessRefusal?.title == "DISK FULL")
     }
 
@@ -2740,7 +2740,8 @@ struct DictationCoordinatorTests {
                 ready: false, modelLoaded: false, cacheOk: false, downloadFraction: 0.43
             )
         )
-        let coordinator = makeCoordinator(recorder: recorder, asr: asr, activeASRBackend: "granite")
+        let coordinator = makeCoordinator(
+            recorder: recorder, asr: asr, activeASRBackend: "granite", runtimeOverride: Self.neverPolls)
         coordinator.refreshBackendHealth(force: true)
         await waitUntil { coordinator.backendHealth != nil }
 
@@ -2752,6 +2753,69 @@ struct DictationCoordinatorTests {
         // sentence every other surface already shows.
         #expect(coordinator.lastFailure?.cause == "The speech model is still downloading — 43% done.")
         #expect(coordinator.errorMessage == "The speech model is still downloading — 43% done.")
+    }
+
+    /// The refusal is a wait, so it ends with the wait, however that ends: left standing, the menu
+    /// and the setup's practice step would say "still downloading — 40% done" over a model that is
+    /// ready, or over a download that failed.
+    @Test(arguments: [nil, ASRErrorCode.modelDownloadFailed])
+    func aRefusedStartIsForgottenOnceTheModelSpeaksForItself(failure: ASRErrorCode?) async {
+        let next = failure.map(Self.missingModel) ?? FakeASR.ready
+        let asr = FakeASR(
+            behavior: .text("never transcribed"),
+            backendHealth: ASRBackendHealth(
+                backendId: "granite-ctc", backendStatus: .modelMissing,
+                ready: false, modelLoaded: false, cacheOk: false, downloadFraction: 0.4
+            )
+        )
+        let coordinator = makeCoordinator(asr: asr, activeASRBackend: "granite", runtimeOverride: Self.neverPolls)
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.backendHealth != nil }
+        coordinator.start()
+        await waitUntil { coordinator.state == .idle }
+        #expect(coordinator.lastFailure != nil)
+
+        asr.backendHealth = next
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.backendHealth == next }
+
+        #expect(coordinator.lastFailure == nil)
+        #expect(coordinator.errorMessage == nil)
+        #expect((coordinator.acquisitionFailure != nil) == !next.cacheOk)
+    }
+
+    /// With no model, no progress and no failure, the refusal is the only thing that says why
+    /// nothing happened, so it stays. The sidecar will not fetch anything by itself there: the
+    /// cache was emptied under it, and Try Again has to start a new one, from every surface.
+    @Test func aModelNobodyIsFetchingIsFetchedByTryAgain() async throws {
+        let asr = ScriptedHealthASR(probes: [.init(health: Self.silentHealth), .init(health: FakeASR.ready)])
+        let coordinator = makeCoordinator(asr: asr, activeASRBackend: "granite")
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.backendHealth != nil }
+        coordinator.start()
+        await waitUntil { coordinator.state == .idle }
+        #expect(coordinator.lastFailure?.title == "MODEL NEEDED")
+        #expect(ConsoleReadiness.backend(coordinator).label == "MODEL NEEDED")
+        #expect(ConsoleReadiness.backend(coordinator).remediation?.title == "Try Again")
+
+        // The menu's own Try Again.
+        coordinator.tryModelAgain()
+        await waitUntil { coordinator.backendHealth?.cacheOk == true }
+        #expect(await asr.retryCount == 1)
+        #expect(coordinator.lastFailure == nil)
+    }
+
+    /// A dictation that was recorded and lost keeps its report: a healthy model does not explain
+    /// where the words went.
+    @Test func aFailedDictationKeepsItsReportWhenTheModelIsHealthy() async {
+        let coordinator = makeCoordinator(asr: FakeASR(behavior: .throwError(SidecarASRClientError.timeout)))
+        await driveUtterance(coordinator)
+
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.backendHealth?.cacheOk == true }
+
+        #expect(coordinator.lastFailure?.title == "TIMED OUT")
+        #expect(coordinator.errorMessage == coordinator.lastFailure?.cause)
     }
 
     /// The other half of the contract. A cached artifact whose context is still being
@@ -2793,6 +2857,266 @@ struct DictationCoordinatorTests {
         await waitUntil { coordinator.state == .recording }
 
         #expect(recorder.startCount == 1)
+    }
+
+    // MARK: Trying a failed acquisition again
+
+    /// The reader's way back from a failed download without quitting: the failure goes at the
+    /// press, the new download shows, and the first failure never returns. An impatient second
+    /// press must not restart the attempt the first one began.
+    @Test func aRetriedAcquisitionGoesFromFailureToReadyWithNoStaleFailure() async throws {
+        let replaced = TestGate()
+        let arrived = TestGate()
+        let downloading = ASRBackendHealth(
+            backendId: "granite-ctc", backendStatus: .modelMissing,
+            ready: false, modelLoaded: false, cacheOk: false, downloadFraction: 0.3
+        )
+        let asr = ScriptedHealthASR(
+            probes: [
+                .init(health: Self.missingModel(.modelDownloadFailed)),
+                .init(health: downloading),
+                .init(health: FakeASR.ready, gate: arrived),
+            ],
+            replaced: replaced
+        )
+        let coordinator = makeCoordinator(
+            asr: asr,
+            activeASRBackend: "granite",
+            runtimeOverride: VirtualClock().runtime
+        )
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+        // A tap refused for the missing model leaves the same reason in the menu.
+        coordinator.start()
+        await waitUntil { coordinator.state == .idle }
+        #expect(coordinator.lastFailure?.title == "DOWNLOAD FAILED")
+
+        let tryAgain = try #require(ConsoleReadiness.backend(coordinator).remediation)
+        #expect(tryAgain.title == "Try Again")
+        tryAgain.perform()
+        tryAgain.perform()
+
+        #expect(ConsoleReadiness.backend(coordinator).label == "CHECKING…")
+        #expect(coordinator.lastFailure == nil)
+        #expect(coordinator.errorMessage == nil)
+
+        replaced.fire()
+        await waitUntil { coordinator.modelDownloadFraction != nil }
+        #expect(ConsoleReadiness.backend(coordinator).label == "DOWNLOADING")
+
+        arrived.fire()
+        await waitUntil { coordinator.backendHealth?.cacheOk == true }
+        #expect(ConsoleReadiness.backend(coordinator).label == "READY")
+        #expect(coordinator.acquisitionFailure == nil)
+        #expect(await asr.retryCount == 1)
+    }
+
+    /// A probe of the old attempt that answers late says nothing about the new one, which reports
+    /// its own failure. That one is a full disk: still critical, and still a way on for the reader
+    /// who frees the space.
+    @Test func aRetryThatFailsPublishesItsOwnFailure() async throws {
+        let late = TestGate()
+        let asr = ScriptedHealthASR(probes: [
+            .init(health: Self.missingModel(.modelDownloadFailed)),
+            .init(health: Self.missingModel(.manifestMismatch), gate: late),
+            .init(health: Self.missingModel(.insufficientDiskSpace)),
+        ])
+        let coordinator = makeCoordinator(asr: asr, activeASRBackend: "granite")
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+        coordinator.refreshBackendHealth(force: true)
+
+        coordinator.retryModelAcquisition()
+        late.fire()
+        await waitUntil { coordinator.acquisitionFailure != nil }
+
+        let readout = ConsoleReadiness.backend(coordinator)
+        #expect(readout.label == "DISK FULL")
+        #expect(readout.severity == .crit)
+        #expect(readout.remediation?.title == "Try Again")
+    }
+
+    /// Between the press and the new sidecar's first answer nothing vouches for the model, and
+    /// the failure that led to the press speaks against it: a tap there must cost a tap, not the
+    /// words spoken into it. The same holds for a model that is on disk and failed to load, so the
+    /// reason must not say the model is missing.
+    @Test(arguments: [false, true])
+    func aStartIsRefusedFromTryAgainUntilTheNewSidecarAnswers(isOnDisk: Bool) async {
+        let answered = TestGate()
+        let recorder = FakeRecorder()
+        let failed = ASRBackendHealth(
+            backendId: "granite-ctc", backendStatus: isOnDisk ? .ready : .modelMissing,
+            ready: false, modelLoaded: false, cacheOk: isOnDisk,
+            lastAcquisitionError: ASRAcquisitionFailure(code: isOnDisk ? .modelLoadFailed : .modelDownloadFailed)
+        )
+        let asr = ScriptedHealthASR(probes: [.init(health: failed), .init(health: FakeASR.ready, gate: answered)])
+        let coordinator = makeCoordinator(recorder: recorder, asr: asr, activeASRBackend: "granite")
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+        coordinator.retryModelAcquisition()
+
+        coordinator.start()
+        await waitUntil { coordinator.state == .idle }
+        #expect(recorder.startCount == 0)
+        #expect(coordinator.lastFailure == .engineStarting)
+
+        answered.fire()
+        await waitUntil { coordinator.backendHealth?.cacheOk == true }
+        #expect(coordinator.lastFailure == nil)
+        #expect(coordinator.errorMessage == nil)
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+        #expect(recorder.startCount == 1)
+    }
+
+    /// The engine can answer with no model, no progress and no failure. "Starting again" is over
+    /// then, and nothing but the refusal says why the tap did nothing.
+    @Test func aRefusalDuringARetryGivesWayToWhatTheEngineAnswers() async {
+        let answered = TestGate()
+        let asr = ScriptedHealthASR(probes: [
+            .init(health: Self.missingModel(.modelDownloadFailed)),
+            .init(health: Self.silentHealth, gate: answered),
+        ])
+        let coordinator = makeCoordinator(asr: asr, activeASRBackend: "granite", runtimeOverride: Self.neverPolls)
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+        coordinator.retryModelAcquisition()
+        coordinator.start()
+        await waitUntil { coordinator.state == .idle }
+        #expect(coordinator.lastFailure == .engineStarting)
+
+        answered.fire()
+        await waitUntil { coordinator.backendHealth != nil }
+        #expect(coordinator.lastFailure?.title == "MODEL NEEDED")
+        #expect(coordinator.errorMessage == coordinator.lastFailure?.cause)
+    }
+
+    /// A dictation lost to a model that would not load is explained by that model, though the
+    /// sidecar reports no failed acquisition: the file is on disk. The menu's Try Again has to
+    /// replace that sidecar and take its red "Model failed" with it.
+    @Test func aRetryTakesTheOldModelsReportWithIt() async {
+        let coordinator = makeCoordinator(
+            asr: FakeASR(
+                behavior: .throwError(ASRErrorMessage(code: .modelLoadFailed, requestId: "1", detail: nil)),
+                backendHealth: ASRBackendHealth(
+                    backendId: "granite-ctc", backendStatus: .ready, ready: false, modelLoaded: false, cacheOk: true)),
+            activeASRBackend: "granite")
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.backendHealth != nil }
+        await driveUtterance(coordinator)
+        #expect(coordinator.lastFailure?.title == "MODEL FAILED")
+        #expect(coordinator.state == .error(.modelLoadFailed))
+        #expect(ConsoleReadiness.backend(coordinator).label == "MODEL FAILED")
+        #expect(ConsoleReadiness.backend(coordinator).remediation?.title == "Try Again")
+
+        coordinator.tryModelAgain()
+
+        #expect(coordinator.lastFailure == nil)
+        #expect(coordinator.errorMessage == nil)
+        #expect(coordinator.state == .idle)
+        #expect(ConsoleReadiness.backend(coordinator).label == "CHECKING…")
+        await waitUntil { coordinator.backendHealth != nil }
+    }
+
+    /// When the probe a Try Again sends fails, nothing else asks while the menu and the console
+    /// are closed. The tap that is refused has to, or every later one would be refused as well.
+    @Test func aTapRefusedAfterAFailedRetryAsksAgain() async {
+        let asr = ScriptedHealthASR(probes: [
+            .init(health: Self.missingModel(.modelLoadFailed)),
+            .init(health: nil),
+            .init(health: FakeASR.ready),
+        ])
+        let coordinator = makeCoordinator(asr: asr, activeASRBackend: "granite")
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+        coordinator.retryModelAcquisition()
+        await waitUntil { coordinator.backendHealthError != nil }
+
+        coordinator.start()
+        await waitUntil { coordinator.backendHealth?.cacheOk == true }
+        #expect(coordinator.lastFailure == nil)
+        await waitUntil { coordinator.state == .idle }
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+    }
+
+    /// The new sidecar can answer before its preload has begun, and then says nothing at all.
+    /// The readout must not rest on that answer while the model is on its way.
+    @Test func aSilentFirstAnswerAfterARetryIsAskedAgain() async {
+        let asr = ScriptedHealthASR(probes: [
+            .init(health: Self.missingModel(.modelDownloadFailed)),
+            .init(health: Self.silentHealth),
+            .init(health: Self.silentHealth),
+            .init(health: FakeASR.ready),
+        ])
+        let coordinator = makeCoordinator(
+            asr: asr,
+            activeASRBackend: "granite",
+            runtimeOverride: VirtualClock().runtime
+        )
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+
+        coordinator.retryModelAcquisition()
+        await waitUntil { coordinator.backendHealth?.cacheOk == true }
+
+        #expect(ConsoleReadiness.backend(coordinator).label == "READY")
+    }
+
+    /// A sidecar that never says more is left alone after the bound, not polled for good.
+    @Test func aSidecarThatStaysSilentAfterARetryIsNotPolledForever() async {
+        let clock = VirtualClock()
+        let asr = ScriptedHealthASR(probes: [
+            .init(health: Self.missingModel(.modelDownloadFailed)),
+            .init(health: Self.silentHealth),
+        ])
+        let coordinator = makeCoordinator(asr: asr, activeASRBackend: "granite", runtimeOverride: clock.runtime)
+        coordinator.refreshBackendHealth(force: true)
+        await waitUntil { coordinator.acquisitionFailure != nil }
+
+        coordinator.retryModelAcquisition()
+        let bound = TimeInterval(DictationCoordinator.silentRetryPollLimit * 2)
+        await waitUntil { clock.elapsed() >= bound }
+        await drain()
+
+        #expect(clock.elapsed() == bound)
+        #expect(ConsoleReadiness.backend(coordinator).label == "MODEL NEEDED")
+        #expect(ConsoleReadiness.backend(coordinator).remediation?.title == "Try Again")
+    }
+
+    /// A retry stops the sidecar, and with it whatever it is transcribing.
+    @Test func aRetryPressedDuringADictationLeavesItsSidecarAlone() async {
+        let asr = ScriptedHealthASR(probes: [.init(health: FakeASR.ready)])
+        let coordinator = makeCoordinator(asr: asr)
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+
+        coordinator.retryModelAcquisition()
+        coordinator.stopAndProcess()
+        await waitUntil { !coordinator.isProcessingInFlight }
+
+        #expect(coordinator.lastOutcome == .pasteAttempted)
+        #expect(await asr.retryCount == 0)
+    }
+
+    /// The repoll of a running download never comes, however long another suite holds the main
+    /// actor, so a test can look at one health answer.
+    private static let neverPolls = DictationRuntime(
+        now: { Date() }, makeUUID: { UUID() }, sleep: { _ in try await Task.sleep(for: .seconds(3_600)) })
+
+    /// No model, no progress and no failure: what a sidecar answers before its preload begins.
+    private static let silentHealth = ASRBackendHealth(
+        backendId: "granite-ctc", backendStatus: .modelMissing,
+        ready: false, modelLoaded: false, cacheOk: false
+    )
+
+    /// The model is not on disk, and the sidecar says why.
+    private static func missingModel(_ code: ASRErrorCode) -> ASRBackendHealth {
+        ASRBackendHealth(
+            backendId: "granite-ctc", backendStatus: .modelMissing,
+            ready: false, modelLoaded: false, cacheOk: false,
+            lastAcquisitionError: ASRAcquisitionFailure(code: code, detail: "scripted")
+        )
     }
 
     // MARK: Session cues
@@ -3368,6 +3692,41 @@ private actor FailOnceASR: ASRClienting {
 
     func health(timeoutMs: Int) async throws -> ASRBackendHealth {
         FakeASR.ready
+    }
+}
+
+/// Answers each health probe with the next one scripted, the last one repeating. A probe's gate
+/// holds its answer back and `replaced` holds a retry open, so a test can stand between verdicts.
+private actor ScriptedHealthASR: ASRClienting {
+    struct Probe: Sendable {
+        /// Nil for a sidecar that does not answer.
+        var health: ASRBackendHealth?
+        var gate: TestGate? = nil
+    }
+
+    private var probes: [Probe]
+    private let replaced: TestGate?
+    private(set) var retryCount = 0
+
+    init(probes: [Probe], replaced: TestGate? = nil) {
+        self.probes = probes
+        self.replaced = replaced
+    }
+
+    func transcribe(_ audio: RecordedAudio, timeoutMs: Int) async throws -> ASRResult {
+        try await FakeASR(behavior: .text("dictated words")).transcribe(audio, timeoutMs: timeoutMs)
+    }
+
+    func health(timeoutMs: Int) async throws -> ASRBackendHealth {
+        let probe = probes.count > 1 ? probes.removeFirst() : probes[0]
+        await probe.gate?.wait()
+        guard let health = probe.health else { throw SidecarASRClientError.noHello }
+        return health
+    }
+
+    func retryAcquisition() async {
+        retryCount += 1
+        await replaced?.wait()
     }
 }
 

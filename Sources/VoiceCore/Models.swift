@@ -123,6 +123,9 @@ public struct Settings: Codable, Equatable, Sendable {
     /// Whether the guided setup was finished or skipped. False on an install that still owes
     /// first-run guidance, the console opens on the setup instead of its tabs.
     public var hasFinishedSetup: Bool
+    /// Whether the user answered Not Now when Voiceour asked for the access pasting needs.
+    /// Nothing asks macOS for it again until they ask Voiceour to.
+    public var hasDeclinedPasting: Bool
     /// How the recording island looks: material, room lighting, body kit and motion law,
     /// chosen in Settings ▸ Island. A session latches it when the session begins.
     ///
@@ -164,6 +167,7 @@ public struct Settings: Codable, Equatable, Sendable {
         case preferredMicrophoneName = "preferred_microphone_name"
         case hasCompletedFirstRun = "has_completed_first_run"
         case hasFinishedSetup = "has_finished_setup"
+        case hasDeclinedPasting = "has_declined_pasting"
         case island
         case agentSessionBindingEnabled = "agent_session_binding_enabled"
         case memoryEnabled = "memory_enabled"
@@ -185,6 +189,7 @@ public struct Settings: Codable, Equatable, Sendable {
         preferredMicrophoneName: String? = nil,
         hasCompletedFirstRun: Bool = false,
         hasFinishedSetup: Bool = false,
+        hasDeclinedPasting: Bool = false,
         island: IslandAppearance = .stock,
         agentSessionBindingEnabled: Bool = false,
         memoryEnabled: Bool = false,
@@ -204,6 +209,7 @@ public struct Settings: Codable, Equatable, Sendable {
         self.preferredMicrophoneName = preferredMicrophoneName
         self.hasCompletedFirstRun = hasCompletedFirstRun
         self.hasFinishedSetup = hasFinishedSetup
+        self.hasDeclinedPasting = hasDeclinedPasting
         self.island = island
         self.agentSessionBindingEnabled = agentSessionBindingEnabled
         self.memoryEnabled = memoryEnabled
@@ -238,6 +244,9 @@ public struct Settings: Codable, Equatable, Sendable {
         hasFinishedSetup =
             try container.decodeIfPresent(Bool.self, forKey: .hasFinishedSetup)
             ?? defaults.hasFinishedSetup
+        hasDeclinedPasting =
+            try container.decodeIfPresent(Bool.self, forKey: .hasDeclinedPasting)
+            ?? defaults.hasDeclinedPasting
         island =
             (try? container.decodeIfPresent(IslandAppearance.self, forKey: .island))
             ?? defaults.island

@@ -25,7 +25,7 @@ public struct SystemPermissions: PermissionsChecking, Sendable {
         // under a chosen-apps grant, and the post-event preflight repeats the first answer it
         // gave this process, so it would miss a grant that changed while the app runs.
         if AccessibilityGrant.canBeLimited { return accessibility() }
-        return (CGPreflightPostEventAccess() || AXIsProcessTrusted()) ? .granted : .denied
+        return (CGPreflightPostEventAccess() || AccessibilityGrant.allowsReading) ? .granted : .denied
     }
 
     public func requestSynthPaste() async -> Bool {

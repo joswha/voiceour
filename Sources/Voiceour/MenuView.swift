@@ -62,10 +62,11 @@ struct MenuView: View {
                 dictationTitle: dictationTitle,
                 dictationAccessibilityLabel: dictationAccessibilityLabel,
                 dictationRowSystemImage: dictationRowSystemImage,
-                startOrStopDictation: { coordinator.toggle() },
+                startOrStopDictation: startOrStopDictation,
                 takeNote: takeNote,
                 failure: coordinator.lastFailure ?? coordinator.acquisitionFailure,
-                retry: { coordinator.warmUpBackend() }
+                retry: coordinator.tryModelAgain,
+                openMicrophoneSettings: coordinator.openMicrophoneSettings
             )
         }
         .padding(VoiceourMetrics.Space.md)
@@ -210,6 +211,16 @@ struct MenuView: View {
     }
 
     // MARK: Actions
+
+    /// Puts the menu away with the command. It holds the keyboard while it is open, so the ⌘V
+    /// at the end of the dictation would go to it and not to the app the words are for. A start
+    /// that was refused leaves it open, because its reason stands here and nowhere else.
+    private func startOrStopDictation() {
+        coordinator.toggle()
+        // The setup's microphone check lets go of the recorder first, and then it starts.
+        guard coordinator.state.isActive || coordinator.microphoneCheck != nil else { return }
+        MenuPopover.close()
+    }
 
     private var isGated: Bool {
         coordinator.errorMessage != nil

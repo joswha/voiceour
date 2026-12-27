@@ -1,11 +1,12 @@
 flow: system.recheck-backend
-title: An unanswered backend probe reads as Engine offline until re-proven
+title: An unanswered backend probe reads as Engine offline until Try Again finds it ready
 fixture: backend-recovery
 transitions: idle
 PASS 1 initial-probe | value id=system.backend.status == "Checking…" | "Checking…"
 PASS 2 unavailable | value id=system.backend.status == "Engine offline" | "Engine offline"
-PASS 3 unavailable | label id=system.backend.recheck == "Re-check backend health" | "Re-check backend health"
+PASS 3 unavailable | label id=system.backend.recheck == "Try Again with the speech model" | "Try Again with the speech model"
 PASS 4 unavailable | role id=system.backend.recheck == AXButton | AXButton
-PASS 5 rechecking | value id=system.backend.status == "Engine offline" | "Engine offline"
-PASS 6 ready | value id=system.backend.status == "Ready" | "Ready"
-PASS 7 ready | text == "GRANITE is configured for local transcription." exactly 1 | 1 match
+PASS 5 retrying | value id=system.backend.status == "Checking…" | "Checking…"
+PASS 6 retrying | absent id=system.backend.recheck | 0 matches
+PASS 7 ready | value id=system.backend.status == "Ready" | "Ready"
+PASS 8 ready | text == "GRANITE is configured for local transcription." exactly 1 | 1 match

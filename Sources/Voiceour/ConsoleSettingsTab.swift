@@ -55,6 +55,8 @@ struct ConsoleSettingsTab: View {
     @State private var microphone: PermissionState = .notDetermined
     @State private var synthPaste: PermissionState = .notDetermined
     @State private var accessibility: PermissionState = .notDetermined
+    /// Which list grants pasting here, and whether Voiceour is on it for chosen apps only.
+    @State private var pasteRoute: PasteGrantRoute = .appSwitch
 
     /// The input devices the microphone picker offers. Real HAL enumeration in
     /// production; the offscreen harness pins a fixed list
@@ -151,8 +153,8 @@ struct ConsoleSettingsTab: View {
             ]
         case .capture:
             severities = [
-                ConsoleReadiness.capture(accessibility).severity,
-                ConsoleReadiness.insertion(synthPaste).severity,
+                ConsoleReadiness.capture(coordinator, accessibility, route: pasteRoute).severity,
+                ConsoleReadiness.insertion(coordinator, synthPaste, route: pasteRoute).severity,
             ]
         case .audio:
             severities = SettingsAudioPage.severities(coordinator, availableMicrophones: availableMicrophones)
@@ -186,7 +188,8 @@ struct ConsoleSettingsTab: View {
         case .readiness:
             SettingsReadinessPage(coordinator: coordinator, microphone: microphone)
         case .capture:
-            SettingsCapturePage(accessibility: accessibility, synthPaste: synthPaste)
+            SettingsCapturePage(
+                coordinator: coordinator, accessibility: accessibility, synthPaste: synthPaste, route: pasteRoute)
         case .privacy:
             SettingsPrivacyPage(
                 coordinator: coordinator,
@@ -209,16 +212,11 @@ struct ConsoleSettingsTab: View {
     /// buttons leave. Animating it means the grant visibly resolves instead of
     /// jump-cutting the rows that carry them.
     private func refreshPermissions(animated: Bool) {
-        guard animated, !a11y.reduceMotion else {
+        withAnimation(animated && !a11y.reduceMotion ? VoiceourMotion.deliberate : nil) {
             microphone = permissions.microphone()
             synthPaste = permissions.synthPaste()
             accessibility = permissions.accessibility()
-            return
-        }
-        withAnimation(VoiceourMotion.deliberate) {
-            microphone = permissions.microphone()
-            synthPaste = permissions.synthPaste()
-            accessibility = permissions.accessibility()
+            pasteRoute = permissions.pasteGrantRoute()
         }
     }
 

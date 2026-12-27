@@ -68,6 +68,76 @@ struct ConsoleSetupTests {
         await waitUntil { coordinator.state == .recording }
     }
 
+    /// The setup asks for the paste permission itself and takes Not Now for an answer, so the
+    /// key tap's own prompt has to wait until it is gone.
+    @Test func onlyTheSetupAsksForAccessWhileItIsUp() {
+        let hotkey = FakeHotkey()
+        let coordinator = makeCoordinator(hotkey: hotkey)
+        #expect(!hotkey.mayAskForAccess)
+
+        coordinator.finishSetup()
+        #expect(hotkey.mayAskForAccess)
+
+        coordinator.openSetup()
+        #expect(!hotkey.mayAskForAccess)
+    }
+
+    /// Closing the window on an owed setup leaves it waiting, not on screen: a reader who dictates
+    /// from there on has nothing else to ask for the access.
+    @Test func anOwedSetupHoldsAskingBackOnlyWhileItShows() {
+        let hotkey = FakeHotkey()
+        let coordinator = makeCoordinator(hotkey: hotkey)
+
+        coordinator.consoleDidClose()
+        #expect(coordinator.setup != nil)
+        #expect(hotkey.mayAskForAccess)
+
+        coordinator.setupDidAppear()
+        #expect(!hotkey.mayAskForAccess)
+    }
+
+    /// Not Now is an answer. Neither the end of the setup nor the next launch may have macOS ask
+    /// the reader again.
+    @Test func notNowIsRememberedPastTheSetupAndTheLaunch() {
+        let hotkey = FakeHotkey()
+        let coordinator = makeCoordinator(hotkey: hotkey)
+        coordinator.declinePasting()
+        #expect(coordinator.setup?.declinedPasting == true)
+
+        // Quit & Reopen, which the microphone may need, comes before the setup is finished.
+        let reopened = makeCoordinator(settings: coordinator.settings)
+        #expect(reopened.setup?.declinedPasting == true)
+
+        coordinator.finishSetup()
+        #expect(!hotkey.mayAskForAccess)
+
+        let nextLaunch = FakeHotkey()
+        let relaunched = makeCoordinator(hotkey: nextLaunch, settings: coordinator.settings)
+        #expect(!nextLaunch.mayAskForAccess)
+
+        // Asked for by the reader, it is open again.
+        relaunched.rememberPastingAnswer(declined: false)
+        #expect(nextLaunch.mayAskForAccess)
+    }
+
+    // MARK: The way to System Settings
+
+    /// A guide left over from a setup that is gone would grey the screen the next time the reader
+    /// opened System Settings for something else.
+    @Test func theGuideEndsWithTheSetupAndWithTheConsole() {
+        let coordinator = makeCoordinator()
+        let guide = FakeGuide()
+        coordinator.permissionGuide = guide
+
+        guide.begin(.pasting)
+        coordinator.consoleDidClose()
+        #expect(!guide.isGuiding)
+
+        guide.begin(.pasting)
+        coordinator.finishSetup()
+        #expect(!guide.isGuiding)
+    }
+
     // MARK: The microphone check
 
     @Test func theMicrophoneCheckHearsAndThrowsItsRecordingAway() async throws {
@@ -107,6 +177,20 @@ struct ConsoleSetupTests {
         #expect(coordinator.errorMessage == nil)
     }
 
+    /// The step tells the reader to try another microphone when the bars stay still, so what the
+    /// last one heard may not vouch for the next.
+    @Test func aSecondMicrophoneHasToProveItself() async throws {
+        let recorder = OneCaptureRecorder(level: 0.7)
+        let coordinator = makeCoordinator(recorder: recorder)
+        let setup = try #require(coordinator.setup)
+        coordinator.startMicrophoneCheck()
+        await waitUntil { setup.heardVoice }
+
+        coordinator.startMicrophoneCheck()
+        #expect(!setup.heardVoice)
+        await coordinator.prepareForTermination()
+    }
+
     /// A microphone that opens and delivers nothing is named, not left "opening" for good.
     @Test func aSilentMicrophoneIsReported() async throws {
         let recorder = OneCaptureRecorder(level: 0, isLive: false)
@@ -138,6 +222,24 @@ struct ConsoleSetupTests {
 
     // MARK: The practice sentence
 
+    /// The step says when a take held no words, and says nothing about one the reader gave up:
+    /// both end the same way otherwise.
+    @Test func aTakeWithoutWordsIsToldApartFromOneGivenUp() async {
+        let coordinator = makeCoordinator(words: "  ")
+        coordinator.start()
+        await waitUntil { coordinator.state == .recording }
+        coordinator.stopAndProcess()
+        await waitUntil { coordinator.state == .idle }
+        #expect(coordinator.lastTakeWasEmpty)
+
+        coordinator.start()
+        #expect(!coordinator.lastTakeWasEmpty)
+        await waitUntil { coordinator.state == .recording }
+        coordinator.cancel()
+        await waitUntil { coordinator.state == .idle }
+        #expect(!coordinator.lastTakeWasEmpty)
+    }
+
     /// The step tells its reader which words will be missing, so cleanup has to remove exactly
     /// those.
     @Test func cleanupRemovesTheSlipsThePracticeStepPromises() {
@@ -151,6 +253,7 @@ struct ConsoleSetupTests {
 
     private func makeCoordinator(
         recorder: AudioRecording = FakeRecorder(),
+        words: String = "hello",
         hotkey: HotkeyBinding = FakeHotkey(),
         settings: VoiceCore.Settings = VoiceCore.Settings(),
         runtime: DictationRuntime? = nil
@@ -159,7 +262,7 @@ struct ConsoleSetupTests {
             .appendingPathComponent("voiceour-setup-tests-\(UUID().uuidString)", isDirectory: true)
         return DictationCoordinator(
             recorder: recorder,
-            asr: FakeASR(behavior: .text("hello")),
+            asr: FakeASR(behavior: .text(words)),
             tracker: FakeTracker(),
             inserter: FakeInserter(outcome: .pasteAttempted),
             permissions: FakePermissions(),
@@ -172,6 +275,13 @@ struct ConsoleSetupTests {
             runtimeOverride: runtime
         )
     }
+}
+
+@MainActor
+private final class FakeGuide: PermissionGuiding {
+    private(set) var isGuiding = false
+    func begin(_ errand: PermissionErrand) { isGuiding = true }
+    func end() { isGuiding = false }
 }
 
 /// A recorder that, like the real one, holds one capture and refuses a second, and takes a

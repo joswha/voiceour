@@ -90,5 +90,6 @@ struct FakePermissions: PermissionsChecking {
     func microphone() -> PermissionState { .granted }
     func synthPaste() -> PermissionState { synth }
     func requestSynthPaste() async -> Bool { requestSynth }
-    func accessibility() -> PermissionState { .denied }
+    /// One grant answers both questions.
+    func accessibility() -> PermissionState { synth }
 }

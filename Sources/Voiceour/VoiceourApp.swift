@@ -58,6 +58,7 @@ struct VoiceourApp: App {
         // Before any window exists, so the console's first frame is already in the saved
         // appearance rather than flashing the system's.
         ThemeRoot.applyAppAppearance(liveCoordinator.settings.consoleAppearance)
+        liveCoordinator.permissionGuide = PermissionGuideController(coordinator: liveCoordinator)
         let recordingOverlay = RecordingOverlayController(coordinator: liveCoordinator)
         recordingOverlay.bind(to: liveCoordinator.statePublisher)
         _coordinator = State(initialValue: liveCoordinator)

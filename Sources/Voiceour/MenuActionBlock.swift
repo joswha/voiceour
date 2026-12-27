@@ -20,6 +20,7 @@ struct MenuActionBlock: View {
     /// The failure the rows offer a way out of, when there is one.
     let failure: UserFacingDictationFailure?
     let retry: () -> Void
+    let openMicrophoneSettings: () -> Void
 
     @Environment(\.openWindow) private var openWindow
     @Environment(\.theme) private var theme
@@ -33,7 +34,8 @@ struct MenuActionBlock: View {
         startOrStopDictation: @escaping () -> Void,
         takeNote: (() -> Void)? = nil,
         failure: UserFacingDictationFailure? = nil,
-        retry: @escaping () -> Void = {}
+        retry: @escaping () -> Void = {},
+        openMicrophoneSettings: @escaping () -> Void = {}
     ) {
         self.isGated = isGated
         self.dictationTitle = dictationTitle
@@ -43,6 +45,7 @@ struct MenuActionBlock: View {
         self.takeNote = takeNote
         self.failure = failure
         self.retry = retry
+        self.openMicrophoneSettings = openMicrophoneSettings
     }
 
     var body: some View {
@@ -81,7 +84,7 @@ struct MenuActionBlock: View {
                     accessory: .chevron,
                     closingRule: true
                 ) {
-                    PrivacySettings.microphone.open()
+                    openMicrophoneSettings()
                 }
             }
 

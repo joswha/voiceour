@@ -82,6 +82,40 @@ struct PasteboardSafetyTests {
         }
     }
 
+    /// Without the access no focus can be inspected, so every ordinary app arrives as
+    /// `.unknownRisky`, and blaming the field would hide the one thing the user can fix. The
+    /// classes known without reading the focus keep their own reasons, and none of these
+    /// copies may raise a permission request.
+    @Test func withoutTheAccessOnlyAnUnreadableTargetReportsTheMissingPermission() async {
+        let cases: [(safety: TargetSafetyClass, clipboard: String, reason: String)] = [
+            (.unknownRisky, "echo hi", "synth_paste_permission"),
+            (.terminal, "echo hi", "target_terminal"),
+            (.codeEditor, "echo hi\n", "target_codeEditor"),
+            (.secure, "echo hi\n", "target_secure"),
+        ]
+
+        for testCase in cases {
+            replacePasteboard(with: "sentinel: \(testCase.safety.rawValue)")
+            let permissions = CountingDeniedPastePermissions()
+            let postPaste = PasteboardPostSpy(result: true)
+            let inserter = PasteboardInserter(
+                permissions: permissions,
+                tracker: SequencedTargetTracker(responses: []),
+                postPaste: { postPaste.post() },
+                scheduleTransientClear: { _ in }
+            )
+
+            let outcome = await inserter.insert("echo hi\n", into: target(safety: testCase.safety))
+            let isConcealed = NSPasteboard.general.data(forType: GeneralPasteboard.concealedType) != nil
+
+            #expect(outcome == .copiedOnly(reason: testCase.reason))
+            #expect(pasteboardString() == testCase.clipboard)
+            #expect(isConcealed == (testCase.safety == .secure))
+            #expect(permissions.requestCount == 0)
+            #expect(postPaste.callCount == 0)
+        }
+    }
+
     @Test func unknownRiskyCopyStripsExactlyOneTrailingNewline() async {
         replacePasteboard(with: "before unknown-risky copy")
         let postPaste = PasteboardPostSpy(result: true)

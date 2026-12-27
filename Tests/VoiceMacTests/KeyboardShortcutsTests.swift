@@ -195,6 +195,57 @@ struct EscapeCancelTests {
     }
 }
 
+/// Covers when the binder may spend its one system prompt for Accessibility. Drives the
+/// passive path's routing and the watchdog's claim directly, so no monitor, tap or system
+/// alert is involved.
+@Suite("Hotkey Access Prompt")
+struct HotkeyAccessPromptTests {
+    private static let fn = UInt16(63)
+
+    /// A solitary Fn tap as the passive monitors hear it.
+    private func tapFn(_ binder: KeyboardShortcutsBinder) {
+        _ = binder.routePassive(.flagsChanged, keyCode: Self.fn, modifierFlags: [.function], isAutorepeat: false)
+        _ = binder.routePassive(.flagsChanged, keyCode: Self.fn, modifierFlags: [], isAutorepeat: false)
+    }
+
+    @Test func firstGestureWithoutTheTapEarnsTheOnlyPrompt() {
+        let binder = KeyboardShortcutsBinder()
+
+        #expect(!binder.claimAccessibilityPrompt())
+        tapFn(binder)
+        #expect(binder.claimAccessibilityPrompt())
+        tapFn(binder)
+        #expect(!binder.claimAccessibilityPrompt())
+    }
+
+    /// Taps made while the setup is on screen, its own key step included, must not raise an
+    /// alert there or the moment it closes; the next tap after it may.
+    @Test func gesturesMadeWhileAskingIsHeldBackEarnNoPrompt() {
+        let binder = KeyboardShortcutsBinder()
+        binder.setMayAskForAccess(false)
+
+        tapFn(binder)
+        #expect(!binder.claimAccessibilityPrompt())
+
+        binder.setMayAskForAccess(true)
+        #expect(!binder.claimAccessibilityPrompt())
+        tapFn(binder)
+        #expect(binder.claimAccessibilityPrompt())
+    }
+
+    /// A gesture made just before the setup opens has earned a prompt the watchdog has not
+    /// raised yet. It must not surface over the setup, nor once the setup closes.
+    @Test func holdingBackTakesBackAPromptNotRaisedYet() {
+        let binder = KeyboardShortcutsBinder()
+        tapFn(binder)
+
+        binder.setMayAskForAccess(false)
+        #expect(!binder.claimAccessibilityPrompt())
+        binder.setMayAskForAccess(true)
+        #expect(!binder.claimAccessibilityPrompt())
+    }
+}
+
 /// Drives the real router with real `CGEvent`s, so the CGEvent → NSEvent bridge, the
 /// keycode/flag extraction, and the ordering between Globe suppression, the Escape
 /// claim, and the Fn toggle are all covered without installing an event tap or

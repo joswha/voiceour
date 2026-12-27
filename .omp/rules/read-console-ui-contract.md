@@ -3,8 +3,8 @@ description: Console, Journal, kit, themes and menu UI are governed by docs/cons
 condition: '[\s\S]'
 interruptMode: never
 scope:
-  - 'tool:edit(**/Sources/Voiceour/{Console*,Menu*,Journal*,Kit*,Home*,Settings*,Theme*,DesignToken*,AppIdentity,ActivityHeatmap,SelectableTranscriptText,SessionFormatting,StatsFormatting,PrimaryActionButtonStyle,A11yEnvironment}.swift)'
-  - 'tool:write(**/Sources/Voiceour/{Console*,Menu*,Journal*,Kit*,Home*,Settings*,Theme*,DesignToken*,AppIdentity,ActivityHeatmap,SelectableTranscriptText,SessionFormatting,StatsFormatting,PrimaryActionButtonStyle,A11yEnvironment}.swift)'
+  - 'tool:edit(**/Sources/Voiceour/{Console*,PermissionGuide*,Menu*,Journal*,Kit*,Home*,Settings*,Theme*,DesignToken*,AppIdentity,ActivityHeatmap,SelectableTranscriptText,SessionFormatting,StatsFormatting,PrimaryActionButtonStyle,A11yEnvironment}.swift)'
+  - 'tool:write(**/Sources/Voiceour/{Console*,PermissionGuide*,Menu*,Journal*,Kit*,Home*,Settings*,Theme*,DesignToken*,AppIdentity,ActivityHeatmap,SelectableTranscriptText,SessionFormatting,StatsFormatting,PrimaryActionButtonStyle,A11yEnvironment}.swift)'
   - 'tool:edit(**/Sources/VoiceMac/InstalledAppCatalog.swift)'
   - 'tool:write(**/Sources/VoiceMac/InstalledAppCatalog.swift)'
   - 'tool:edit(**/Sources/VoiceCore/{AppDisplayName,RecentSessionQuery,Journal,ConsoleAppearance}.swift)'

@@ -42,8 +42,9 @@ struct SettingsPrivacyPage: View {
         Kit.SettingRow(
             "Data handling",
             caption:
-                "Recent transcript history is saved locally on this Mac for the Journal tab. Audio temp "
-                + "files are removed after ASR. Network is used only to download the local speech model."
+                "Recent transcript history is saved locally on this Mac for the Journal tab. Recordings are "
+                + "deleted once they are transcribed. Network is used only to download the local speech model and, while "
+                + "Sort entries with Jev is on, to send memory entries and topics to TypeSafe."
         ) {
             Kit.Button("Copy Diagnostics") { copyDiagnostics() }
                 .help("Copy storage paths, backend health, permissions and build info.")

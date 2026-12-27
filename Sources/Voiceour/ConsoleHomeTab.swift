@@ -341,6 +341,7 @@ struct ConsoleFirstRunCard: View {
 
     @State private var microphone: PermissionState = .notDetermined
     @State private var synthPaste: PermissionState = .notDetermined
+    @State private var pasteRoute: PasteGrantRoute = .appSwitch
 
     /// Rows are at least this tall, so the checklist keeps one rhythm whether a
     /// row carries a remediation button or not.
@@ -388,7 +389,7 @@ struct ConsoleFirstRunCard: View {
                 // row is caution at worst and never critical.
                 row(
                     "Pasting — optional",
-                    ConsoleReadiness.insertion(synthPaste),
+                    ConsoleReadiness.insertion(coordinator, synthPaste, route: pasteRoute),
                     identifier: "home.first-run.accessibility"
                 )
             }
@@ -477,5 +478,6 @@ struct ConsoleFirstRunCard: View {
     private func refreshPermissions() {
         microphone = permissions.microphone()
         synthPaste = permissions.synthPaste()
+        pasteRoute = permissions.pasteGrantRoute()
     }
 }
