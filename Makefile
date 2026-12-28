@@ -154,10 +154,22 @@ check: build format-check check-docs lint-python test ui-flow ui-mercury-bench t
 # `swift test` on its own will not find them. The suites get an empty scratch
 # support directory and must leave it empty: a store built on its default URL
 # would otherwise write the developer's own settings, history or memory.
+#
+# `swift test` takes a bundle whose process ends early, with exit code 0, for one that
+# passed. The test runner opens and closes every bundle with a line of its own, so the
+# two are counted.
 ## test: the native polish selector and Swift suites, harness suites included
 test: test-polish-selector
-	@set -eu; dir=$$(mktemp -d); trap 'rm -rf "$$dir"' EXIT; \
-	  VOICEOUR_SUPPORT_DIR="$$dir" swift test $(SWIFT_FLAGS) -Xswiftc -DUI_HARNESS; \
+	@set -eu; dir=$$(mktemp -d); log=$$(mktemp); trap 'rm -rf "$$dir" "$$log" "$$log.passed"' EXIT; \
+	  { VOICEOUR_SUPPORT_DIR="$$dir" swift test $(SWIFT_FLAGS) -Xswiftc -DUI_HARNESS 2>&1 && touch "$$log.passed"; } \
+	    | tee "$$log"; \
+	  [ -e "$$log.passed" ] || exit 1; \
+	  started=$$(grep -cE '^[^ ]+ Test run started\.$$' "$$log" || true); \
+	  ended=$$(grep -cE '^[^ ]+ Test run with [0-9]+ tests? .*(passed|failed) after ' "$$log" || true); \
+	  if [ "$$started" -eq 0 ] || [ "$$started" -ne "$$ended" ]; then \
+	    printf 'test: %s test bundles started and %s reported a result\n' "$$started" "$$ended" >&2; \
+	    exit 1; \
+	  fi; \
 	  if [ -n "$$(ls -A "$$dir")" ]; then \
 	    printf 'test: a test wrote the app support directory: %s\n' "$$(ls -A "$$dir" | tr '\n' ' ')" >&2; \
 	    exit 1; \

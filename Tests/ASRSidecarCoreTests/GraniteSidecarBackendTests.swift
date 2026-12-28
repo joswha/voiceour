@@ -1058,7 +1058,7 @@ extension GraniteSidecarBackendTests {
                 }
             }, contextFactory: { _ in ScriptedGraniteContext() })
         let workers = DispatchGroup()
-        DispatchQueue.global().async(group: workers) {
+        onItsOwnThread(in: workers) {
             do { try backend.warmUp() } catch { Issue.record(error) }
         }
         defer {
@@ -1070,7 +1070,7 @@ extension GraniteSidecarBackendTests {
         let probed = DispatchSemaphore(value: 0)
         let stopped = DispatchSemaphore(value: 0)
         let request = ASRPolishRequest(requestId: "wait", text: "Clean.", timeoutMs: cancel ? 5_000 : 30)
-        DispatchQueue.global().async(group: workers) {
+        onItsOwnThread(in: workers) {
             defer { stopped.signal() }
             let terminal = backend.polish(request) {
                 let cancelled = flag.value
@@ -1113,9 +1113,9 @@ extension GraniteSidecarBackendTests {
         let audio = fixture.request()
         let request = polish
         let done = DispatchGroup()
-        DispatchQueue.global().async(group: done) { _ = backend.transcribe(audio, isCancelled: { false }) }
+        onItsOwnThread(in: done) { _ = backend.transcribe(audio, isCancelled: { false }) }
         #expect(entered.wait(timeout: .now() + 1) == .success)
-        DispatchQueue.global().async(group: done) {
+        onItsOwnThread(in: done) {
             _ = backend.polish(request) {
                 attempted.signal()
                 return false
@@ -1126,5 +1126,16 @@ extension GraniteSidecarBackendTests {
         resume.signal()
         #expect(done.wait(timeout: .now() + 2) == .success)
         #expect(loading.wait(timeout: .now()) == .success)
+    }
+
+    /// Not on a shared queue: a test that waits blocks one of the threads Swift runs tests on, one
+    /// per core, and while all of them are blocked macOS starts nothing on those queues. Three
+    /// such cases at once stopped a three-core Mac.
+    private func onItsOwnThread(in group: DispatchGroup, _ work: @escaping @Sendable () -> Void) {
+        group.enter()
+        Thread.detachNewThread {
+            work()
+            group.leave()
+        }
     }
 }

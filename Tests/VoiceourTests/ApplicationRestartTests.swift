@@ -82,6 +82,18 @@ struct ApplicationRestartTests {
         #expect(VoiceourAppDelegate.shared === delegate)
     }
 
+    /// AppKit stops the main run loop with every event it posts, and a stopped main run loop ends
+    /// a Swift process as a success. `CTestRunLoop` prevents that; without it this test is the
+    /// last one its bundle runs, and `make test` fails because the bundle never reports.
+    @Test func anEventFromAppKitDoesNotEndTheTestRun() async throws {
+        let event = try #require(
+            NSEvent.otherEvent(
+                with: .applicationDefined, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: 0,
+                context: nil, subtype: 0, data1: 0, data2: 0))
+        NSApplication.shared.postEvent(event, atStart: false)
+        try await Task.sleep(for: .milliseconds(50))
+    }
+
     @Test func duplicateDecisionKeepsSameProcessOnly() {
         #expect(
             !VoiceourAppDelegate.shouldTerminateAsDuplicate(

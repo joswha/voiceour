@@ -154,11 +154,14 @@ let package = Package(
                 "VoiceCore"
             ]
         ),
+        // Linked into the bundles that start AppKit, which would otherwise end them early.
+        .target(name: "CTestRunLoop", path: "Tests/CTestRunLoop"),
         .testTarget(
             name: "VoiceMacTests",
             dependencies: [
                 "VoiceMac",
                 "VoiceCore",
+                "CTestRunLoop",
             ]
         ),
         .testTarget(
@@ -174,6 +177,7 @@ let package = Package(
                 "Voiceour",
                 "VoiceMac",
                 "VoiceCore",
+                "CTestRunLoop",
             ]
         ),
         .testTarget(
