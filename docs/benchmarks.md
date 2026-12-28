@@ -10164,9 +10164,9 @@ With four search threads instead of two, one pass over the technical clips gave
 
 **On VoiceCodeBench the final pair passes both closed gates: 2.07% word errors
 on the 209 `sealed` recordings, and 2.15% with 1,382 of 1,482 values on all 300,
-where the best published values are 3.10% and 1,337. The independent test of
-general speech misses: 5.15%, where the goal is below 5.00%.** All numbers are
-in the [evidence
+where the best runs on the Open ASR Leaderboard have 3.10% and 1,337. The
+independent test of general speech misses: 5.15%, where the goal is below
+5.00%.** All numbers are in the [evidence
 file](../benchmarks/results/20261225-agentbench-w11-second-confirmation.json).
 The [protocol](../research/prereg/agentbench-w11.md) was frozen and pushed
 before `sealed` was read.
@@ -10236,7 +10236,7 @@ cases were known from 24 December, so the count is no new test.
 | Values of 1,042 | **972**, 93.3% | 685, 65.7% | 10 points above shipping | yes, +27.5 |
 | Complete recordings | 153 | 22 | | |
 
-| All 300 recordings | Pair | Shipping Granite | Best published |
+| All 300 recordings | Pair | Shipping Granite | Best on the leaderboard |
 |---|---:|---:|---:|
 | Word errors | **2.15%** (1.62 to 2.98) | 9.88% | 3.10% |
 | Values of 1,482 | **1,382** | 976 | 1,337 |
@@ -10300,7 +10300,18 @@ The numbers were written at 16:50, before the second attempt was read.
 - **Shown:** on VoiceCodeBench one download of 996 MB with two networks makes
   about a fifth of shipping Granite's word errors and recovers 27.5 points more
   of the values on `sealed`, at almost the same warm speed. By our own count it
-  is better than the best published run on both measures.
+  is better than every run on the Open ASR Leaderboard on both measures. On 28
+  December the leaderboard had 71 runs, and none of the six new ones changed the
+  best values.
+- **Not shown: the best published result.** This section claimed it until 28
+  December, and that was wrong. In a study of 28 August the benchmark's publisher
+  reports 1,405 values and 237 complete recordings on the same 300 for a
+  [fine-tuned Inkling](https://besimple.ai/blogs/inkling-post-training). That
+  model has [975 billion
+  parameters](https://thinkingmachines.ai/news/introducing-inkling/) and learned
+  from 100 hours of speech in the style of the benchmark. Another judge counted
+  its values. Its 1.61% word errors leave the values out, so they cannot be
+  compared with 2.15%.
 - **Not shown: below 5% on general speech.** The independent test missed it.
 - **Not shown: below 5% on jargon.** That goal also asks for the mean of the
   eight technical cohorts, which is 5.42% as before. Read a second time, it is
