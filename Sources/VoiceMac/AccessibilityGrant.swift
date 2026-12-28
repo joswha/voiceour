@@ -38,6 +38,14 @@ public enum AccessibilityGrant: Equatable, Sendable {
         }
     }
 
+    /// Whether macOS has stored access to every app by now, asked past the answer this process
+    /// holds. Only that access reaches an app nobody can have chosen, because there is none by
+    /// that name.
+    fileprivate static func reachesEveryAppNow() -> Bool {
+        guard let query = targetQuery else { return false }
+        return AXIsProcessTrustedWithOptions([query.key: "com.voiceour.no-such-app"] as CFDictionary)
+    }
+
     static func covers(pid: pid_t) -> Bool {
         covers(NSRunningApplication(processIdentifier: pid)?.bundleIdentifier)
     }
@@ -87,6 +95,10 @@ public enum AccessibilityGrant: Equatable, Sendable {
 /// change is stored, so a call in between takes the old answer and holds it until the next
 /// change: a grant just given would go unseen until Voiceour was relaunched. Measured by
 /// https://github.com/hidekingerz/tatami/pull/59; whoever polls for a grant is bound to hit it.
+///
+/// The question about a particular app always goes to macOS and is held by nobody, so it can tell
+/// that access to every app is there, and that is then the answer to go by. The pause goes on all
+/// the same, because access that is just being taken away is there for a moment longer too.
 // `lock` protects both properties.
 final class GrantSettling: NSObject, @unchecked Sendable {
     private let lock = NSLock()
@@ -107,10 +119,25 @@ final class GrantSettling: NSObject, @unchecked Sendable {
         return settling
     }
 
-    @objc private func accessChanged() { noteChange(at: .now) }
+    @objc private func accessChanged() {
+        let change = ContinuousClock.now
+        noteChange(at: change)
+        Task.detached(priority: .userInitiated) { [weak self] in
+            while let self, held() != nil {
+                if AccessibilityGrant.reachesEveryAppNow() { return noteFullAccess(after: change) }
+                try? await Task.sleep(for: .milliseconds(10))
+            }
+        }
+    }
 
     func noteChange(at instant: ContinuousClock.Instant) {
         lock.withLock { changedAt = instant }
+    }
+
+    /// Access to every app is there, seen after the change announced at `instant` and before any
+    /// other.
+    func noteFullAccess(after instant: ContinuousClock.Instant) {
+        lock.withLock { if changedAt == instant { last = .full } }
     }
 
     /// The answer to go by while a change is being stored; nil when macOS may be asked.

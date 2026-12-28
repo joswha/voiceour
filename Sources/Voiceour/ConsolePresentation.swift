@@ -63,18 +63,18 @@ enum ConsolePresentation {
     /// Brings the console back over System Settings, once what the reader was sent there for is
     /// settled.
     ///
-    /// macOS may refuse to activate an app the reader did not click last, so the window is also
-    /// ordered front on its own, which stands it in front of System Settings, one click short of
-    /// active. Ordering stays within a Space, though, and a full-screen console has its own. So
-    /// where the refusal stands, Voiceour is opened once more the way the Dock would, and
-    /// `applicationShouldHandleReopen` shows the console. The notification rather than
-    /// ``show()``, because the window may have been closed meanwhile and only a `View` can open
-    /// it again.
-    static func returnFromSystemSettings() {
+    /// macOS activates an app only on the reader's own press on it. After one, on the guide's Not
+    /// Now, a refusal is the exception, and where it stands Voiceour is opened once more the way
+    /// the Dock would, which also crosses Spaces: `applicationShouldHandleReopen` shows the
+    /// console. Without a press the refusal is certain, so nobody waits for it. A development
+    /// build is no bundle that could be opened, so its window is at least ordered front. The
+    /// notification rather than ``show()``, because the window may have been closed meanwhile and
+    /// only a `View` can open it again.
+    static func returnFromSystemSettings(afterPress: Bool) {
         guard managesPresentation else { return }
         NotificationCenter.default.post(name: .voiceourShowConsole, object: nil)
         consoleWindow?.orderFrontRegardless()
-        openAgainIfRefused {
+        openAgainIfRefused(within: afterPress ? .milliseconds(150) : .zero) {
             // A reader who has turned to another app meanwhile is left there.
             NSWorkspace.shared.frontmostApplication?.bundleIdentifier == SystemSettingsWindowReader.bundleIdentifier
         }
@@ -84,19 +84,30 @@ enum ConsolePresentation {
     ///
     /// macOS brings an app it has just opened to the front only if that app has a window by then,
     /// and a menu-bar app has none: the setup would open behind whatever the reader launched
-    /// Voiceour from, or on another Space, and go unseen. A login item was not opened by the
-    /// reader, and one who has turned to another app since is left there.
+    /// Voiceour from, or on another Space, and go unseen. So Voiceour is opened once more as soon
+    /// as it has one. A login item was not opened by the reader, and one who has turned to another
+    /// app since, or closed the window, is left there.
     static func showAtLaunch(asLoginItem: Bool) {
         let launchedFrom = NSWorkspace.shared.frontmostApplication?.processIdentifier
         NotificationCenter.default.post(name: .voiceourShowConsole, object: nil)
         guard managesPresentation, !asLoginItem else { return }
-        openAgainIfRefused { NSWorkspace.shared.frontmostApplication?.processIdentifier == launchedFrom }
+        Task {
+            let isOver = ContinuousClock.now + .seconds(2)
+            while consoleWindow?.isVisible != true, ContinuousClock.now < isOver {
+                try? await Task.sleep(for: .milliseconds(10))
+            }
+            openAgainIfRefused(within: .milliseconds(100)) {
+                consoleWindow?.isVisible == true
+                    && NSWorkspace.shared.frontmostApplication?.processIdentifier == launchedFrom
+            }
+        }
     }
 
-    /// Where macOS did not bring Voiceour forward, opens it once more, the way the Dock would.
-    private static func openAgainIfRefused(while isWanted: @escaping @MainActor () -> Bool) {
+    /// Where macOS has not brought Voiceour forward by then, opens it once more, the way the Dock
+    /// would.
+    private static func openAgainIfRefused(within delay: Duration, while isWanted: @escaping @MainActor () -> Bool) {
         Task {
-            try? await Task.sleep(for: .milliseconds(400))
+            try? await Task.sleep(for: delay)
             guard !NSApp.isActive, Bundle.main.bundleIdentifier != nil, isWanted() else { return }
             _ = try? await NSWorkspace.shared.openApplication(
                 at: Bundle.main.bundleURL, configuration: NSWorkspace.OpenConfiguration())

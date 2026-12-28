@@ -14,14 +14,14 @@ extension SystemSettingsLabels {
 /// while pasting is asked for every card says how to decline and what is left. A change to what
 /// the code reads or posts under this access changes these sentences with it (docs/runtime.md ›
 /// macOS permissions and signing).
-struct PermissionGuideContent: Equatable {
+struct PermissionGuideContent: Hashable {
     /// One of the two reaches macOS offers, by the name of its button.
-    struct Choice: Equatable {
+    struct Choice: Hashable {
         var title: String
         var detail: String
     }
 
-    struct Warning: Equatable {
+    struct Warning: Hashable {
         /// As macOS words it, so the reader can match the two lists line by line.
         var title: String
         var isUsed: Bool
@@ -225,6 +225,7 @@ struct PermissionGuideCard: View {
     private let content: PermissionGuideContent
     private let decline: (() -> Void)?
     private let hide: () -> Void
+    private var fillsPanel = false
     @Environment(\.theme) private var theme
 
     /// `decline` nil leaves Not Now out.
@@ -241,9 +242,38 @@ struct PermissionGuideCard: View {
         self.hide = hide
     }
 
+    /// The card as tall as the panel around it, which is on its way from one height to another
+    /// while the words change: they keep their place at the top and the lower edge moves.
+    func fillingPanel() -> some View {
+        var card = self
+        card.fillsPanel = true
+        return card.clipShape(Self.shape)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
             header
+            // One over the other, so the words that leave and the ones that come share a place.
+            ZStack(alignment: .topLeading) {
+                words
+                    .id(content)
+                    .transition(.opacity)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(VoiceourMetrics.Space.lg)
+        .frame(width: Self.width, alignment: .leading)
+        .frame(maxHeight: fillsPanel ? .infinity : nil, alignment: .top)
+        .background(theme.raised, in: Self.shape)
+        .overlay { Self.shape.strokeBorder(theme.borderStrong, lineWidth: 1) }
+        .environment(\.surfaceGround, SurfaceGround(theme.raised))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Voiceour guide")
+        .accessibilityIdentifier("guide.card")
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: VoiceourMetrics.Space.md) {
             Text(content.title)
                 .roleStyle(.heading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -274,14 +304,6 @@ struct PermissionGuideCard: View {
                 footer
             }
         }
-        .padding(VoiceourMetrics.Space.lg)
-        .frame(width: Self.width, alignment: .leading)
-        .background(theme.raised, in: Self.shape)
-        .overlay { Self.shape.strokeBorder(theme.borderStrong, lineWidth: 1) }
-        .environment(\.surfaceGround, SurfaceGround(theme.raised))
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Voiceour guide")
-        .accessibilityIdentifier("guide.card")
     }
 
     private var header: some View {
@@ -293,6 +315,7 @@ struct PermissionGuideCard: View {
                 Text("Step \(step) of \(PermissionGuideStage.stepCount)")
                     .roleStyle(.label)
                     .monospacedDigit()
+                    .contentTransition(.opacity)
                     .accessibilityIdentifier("guide.step")
             }
             if !stage.isDone {

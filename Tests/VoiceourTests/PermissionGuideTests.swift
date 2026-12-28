@@ -162,6 +162,26 @@ struct PermissionGuideTests {
         #expect(visible.contains(placed.frame))
     }
 
+    /// macOS opens, grows and closes its sheets beside the card. The card's words change with
+    /// them, and so does its height, but it never follows one up or down.
+    @Test func theCardKeepsItsPlaceWhateverSheetIsOpen() throws {
+        let window = CGRect(x: 494, y: 86, width: 740, height: 998)
+        let visible = CGRect(x: 0, y: 64, width: 1_728, height: 1_020)
+        let sheets: [CGRect?] = [
+            nil, CGRect(x: 594, y: 416, width: 540, height: 338), CGRect(x: 594, y: 117, width: 540, height: 915),
+            CGRect(x: 734, y: 417, width: 260, height: 337),
+        ]
+        let corners = try zip(sheets, [303, 387, 597, 230]).map { sheet, height in
+            let placed = try #require(
+                PermissionGuidePlacement.place(
+                    card: CGSize(width: 320, height: CGFloat(height)), window: window, sheet: sheet, visible: visible))
+            return CGPoint(x: placed.frame.minX, y: placed.frame.maxY)
+        }
+        #expect(Set(corners.map { "\($0)" }).count == 1)
+        // Level with the smaller sheets, which are centred on the window.
+        #expect(corners[0].y == window.midY + 169)
+    }
+
     @Test func theCardStandsClearOfTheWholeWindowWhereTheDisplayHasRoom() throws {
         let window = CGRect(x: 494, y: 86, width: 740, height: 998)
         let placed = try #require(
@@ -223,6 +243,15 @@ struct PermissionGuideTests {
         #expect(placed.side == sidebar)
         let content = window.divided(atDistance: 232, from: sidebar == .left ? .minXEdge : .maxXEdge).remainder
         #expect(!placed.frame.intersects(content))
+
+        // A sheet takes that room, and the card goes beside it at the same height.
+        let sheet = CGRect(x: window.midX - 270, y: window.midY - 169, width: 540, height: 338)
+        let beside = try #require(
+            PermissionGuidePlacement.place(
+                card: CGSize(width: 320, height: 320), window: window, sheet: sheet, visible: visible, sidebar: sidebar,
+                preferring: sidebar))
+        #expect(!beside.frame.intersects(sheet))
+        #expect(beside.frame.maxY == placed.frame.maxY)
     }
 
     // MARK: The trip
@@ -231,7 +260,7 @@ struct PermissionGuideTests {
 
     @Test func theGuideShowsOnlyWhileSystemSettingsIsInFront() {
         var trip = PermissionTrip(.pasting, startedAt: Self.start)
-        let guide = PermissionTrip.Step.guide(windows(inFront: true), isSteady: true)
+        let guide = PermissionTrip.Step.guide(windows(inFront: true), .add)
         #expect(trip.next(.notRunning, grant: .none, at: Self.start) == .wait)
         #expect(trip.next(reading(inFront: true), grant: .none, at: at(2)) == guide)
         #expect(trip.next(reading(inFront: false), grant: .none, at: at(3)) == .wait)
@@ -239,20 +268,106 @@ struct PermissionGuideTests {
         #expect(trip.next(reading(inFront: true), grant: .none, at: at(5)) == guide)
     }
 
-    /// macOS grows the sheet of two buttons into the sheet of warnings in place. A size read on
-    /// the way belongs to neither, so the card waits until two readings agree.
-    @Test func aSheetStillGrowingIsNotSteady() {
+    /// The press is answered while System Settings takes its second to open. In front without a
+    /// window at any other time, it has been minimized, and there is nothing to stand beside.
+    @Test func theDisplayDimsOnlyWhileSystemSettingsIsOpening() {
         var trip = PermissionTrip(.pasting, startedAt: Self.start)
-        let steps = [338, 460, 915, 915].map { height in
-            trip.next(
-                reading(inFront: true, sheets: [CGRect(x: 594, y: 85, width: 540, height: height)]),
-                grant: .none, at: at(1))
+        #expect(trip.next(.offScreen, grant: .none, at: at(0.1)) == .wait)
+        #expect(trip.next(.opening, grant: .none, at: at(0.2)) == .opening)
+        #expect(trip.next(reading(inFront: true), grant: .none, at: at(1.2)) == .guide(windows(inFront: true), .add))
+        #expect(trip.next(.opening, grant: .none, at: at(1.4)) == .wait)
+
+        var stuck = PermissionTrip(.pasting, startedAt: Self.start)
+        #expect(stuck.next(.opening, grant: .none, at: at(5)) == .wait)
+    }
+
+    /// The sheets System Settings showed on a trip recorded on macOS 27.4: seconds from its window
+    /// being there, and each sheet's top and size. The choice slides in and grows into the
+    /// warnings, those grow once more as the photos load, the password opens over them, and both
+    /// close.
+    private static let recording: [(at: TimeInterval, sheets: [(top: CGFloat, width: CGFloat, height: CGFloat)])] = [
+        (0, []), (4.15, [(335, 540, 338)]), (4.19, [(341, 540, 338)]), (4.23, [(349, 540, 338)]),
+        (4.27, [(357, 540, 338)]), (4.39, [(363, 540, 338)]), (5.71, [(361, 540, 341)]), (5.75, [(351, 540, 361)]),
+        (5.78, [(325, 540, 413)]), (5.82, [(309, 540, 445)]), (5.87, [(279, 540, 506)]), (5.90, [(243, 540, 578)]),
+        (5.94, [(217, 540, 629)]), (5.98, [(200, 540, 663)]), (6.02, [(191, 540, 682)]), (9.36, [(174, 540, 716)]),
+        (9.46, [(128, 540, 807)]), (9.53, [(91, 540, 882)]), (9.65, [(85, 540, 915)]),
+        (15.12, [(375, 242, 314), (85, 540, 915)]), (15.20, [(361, 264, 342), (85, 540, 915)]),
+        (15.28, [(363, 260, 337), (85, 540, 915)]), (17.06, [(369, 251, 326), (85, 540, 915)]),
+        (17.22, [(380, 235, 304), (85, 540, 915)]), (17.26, [(85, 540, 915)]), (17.38, [(77, 540, 915)]),
+        (17.55, [(53, 540, 915)]), (17.70, []),
+    ]
+    /// When macOS had stored the grant, 0.34 s after the password's sheet had closed.
+    private static let granted: TimeInterval = 17.61
+
+    /// A recorded trip read every 8 ms, as the guide reads it.
+    private func replay(
+        _ recording: [(at: TimeInterval, sheets: [(top: CGFloat, width: CGFloat, height: CGFloat)])] = Self.recording,
+        grantedAt: TimeInterval?, until end: TimeInterval
+    ) -> [(at: TimeInterval, step: PermissionTrip.Step)] {
+        var trip = PermissionTrip(.pasting, startedAt: Self.start)
+        return stride(from: 0, to: end, by: 0.008).map { second in
+            let sheets = recording.last { $0.at <= second }?.sheets ?? []
+            let frames = sheets.map { CGRect(x: 864 - $0.width / 2, y: $0.top, width: $0.width, height: $0.height) }
+            let grant: PermissionTrip.Grant = if let grantedAt, second >= grantedAt { .whole } else { .none }
+            return (second, trip.next(reading(inFront: true, sheets: frames), grant: grant, at: at(second)))
         }
-        #expect(
-            steps.map { step in
-                guard case .guide(_, let isSteady) = step else { return nil }
-                return isSteady
-            } == [true, false, false, true] as [Bool?])
+    }
+
+    /// Each sheet gets its words once and at once: none while a sheet passes through sizes that
+    /// belong to no stage, and no way back through the sheets beneath while macOS is still
+    /// storing what the password has just allowed.
+    @Test func theRecordedTripShowsEachStageOnce() throws {
+        var stages: [(stage: PermissionGuideStage, at: TimeInterval)] = []
+        var arrival: TimeInterval?
+        for (second, step) in replay(grantedAt: Self.granted, until: 18) where arrival == nil {
+            switch step {
+            case .guide(_, let stage): if stage != stages.last?.stage { stages.append((stage, second)) }
+            case .arrived: arrival = second
+            case .wait, .opening, .over: Issue.record("the guide left at \(second) s")
+            }
+        }
+        #expect(stages.map(\.stage) == [.add, .choice, .warnings, .confirm])
+        // Seconds after the choice opened, after it had grown into the warnings, and after the
+        // password opened.
+        for (index, opened) in [(1, 4.15), (2, 6.02), (3, 15.12)] where stages.indices.contains(index) {
+            #expect(stages[index].at - opened < 0.07)
+        }
+        #expect(try #require(arrival) - Self.granted < 0.01)
+    }
+
+    /// A reader who cancels the password is back at the sheet beneath it, a moment later than
+    /// after any other sheet.
+    @Test func aCancelledPasswordLeadsBackToTheWarnings() throws {
+        // The warnings stay open: only a grant closes them too.
+        let steps = replay(Self.recording.dropLast(), grantedAt: nil, until: 20)
+        let back = try #require(
+            steps.first { second, step in
+                guard second > 17.26, case .guide(_, let stage) = step else { return false }
+                return stage != .confirm
+            })
+        guard case .guide(_, .warnings) = back.step else {
+            Issue.record("the card went on to \(back.step)")
+            return
+        }
+        #expect((0.6..<0.65).contains(back.at - 17.26))
+    }
+
+    /// A size that belongs to no stage is most likely one on the way to another, so it takes
+    /// longer to be believed than a sheet that is known.
+    @Test func anUnknownSheetHasToStay() {
+        var trip = PermissionTrip(.pasting, startedAt: Self.start)
+        let unknown = [CGRect(x: 594, y: 200, width: 540, height: 500)]
+        func stage(_ second: TimeInterval, _ sheets: [CGRect]) -> PermissionGuideStage? {
+            guard
+                case .guide(_, let stage) = trip.next(
+                    reading(inFront: true, sheets: sheets), grant: .none, at: at(second))
+            else { return nil }
+            return stage
+        }
+        #expect(stage(1, []) == .add)
+        #expect(stage(2, unknown) == .add)
+        #expect(stage(2.2, unknown) == .add)
+        #expect(stage(2.31, unknown) == .outline)
     }
 
     /// macOS asks whether to restart Voiceour a moment after it has stored the switch. The console
@@ -262,11 +377,11 @@ struct PermissionGuideTests {
         var trip = PermissionTrip(.microphone, startedAt: Self.start)
         let question = [CGRect(x: 734, y: 300, width: 260, height: 240)]
         #expect(
-            trip.next(reading(inFront: true), grant: .given, at: at(3))
-                == .guide(windows(inFront: true), isSteady: false))
+            trip.next(reading(inFront: true), grant: .given, at: at(3)) == .guide(windows(inFront: true), .microphone))
+        _ = trip.next(reading(inFront: true, sheets: question), grant: .given, at: at(3.2))
         #expect(
-            trip.next(reading(inFront: true, sheets: question), grant: .given, at: at(3.2))
-                == .guide(windows(inFront: true, sheets: question), isSteady: false))
+            trip.next(reading(inFront: true, sheets: question), grant: .given, at: at(3.3))
+                == .guide(windows(inFront: true, sheets: question), .reopen))
         #expect(trip.next(reading(inFront: true), grant: .given, at: at(3.4)) == .arrived(windows(inFront: true)))
     }
 
@@ -275,9 +390,10 @@ struct PermissionGuideTests {
         var trip = PermissionTrip(.microphone, startedAt: Self.start)
         // An alert from before the switch was turned on is not the question.
         _ = trip.next(reading(inFront: true, sheets: Self.alert), grant: .none, at: at(2))
-        #expect(
-            trip.next(reading(inFront: true), grant: .given, at: at(3))
-                == .guide(windows(inFront: true), isSteady: false))
+        guard case .guide = trip.next(reading(inFront: true), grant: .given, at: at(3)) else {
+            Issue.record("the question may still come")
+            return
+        }
         #expect(trip.next(reading(inFront: true), grant: .given, at: at(4.1)) == .arrived(windows(inFront: true)))
     }
 
@@ -290,16 +406,21 @@ struct PermissionGuideTests {
     /// and neither is the moment between that sheet and the one for the password.
     @Test func theTripWaitsForTheSheetOfAppsToClose() {
         var trip = PermissionTrip(.pasting, startedAt: Self.start)
-        let guide = PermissionTrip.Step.guide(windows(inFront: true, sheets: Self.apps), isSteady: true)
+        let guide = PermissionTrip.Step.guide(windows(inFront: true, sheets: Self.apps), .apps)
         #expect(trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(3)) == guide)
         #expect(trip.next(reading(inFront: false, sheets: Self.apps), grant: .given, at: at(9)) == .wait)
         #expect(trip.next(.offScreen, grant: .given, at: at(12)) == .wait)
         #expect(trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(20)) == guide)
 
-        let between = PermissionTrip.Step.guide(windows(inFront: true), isSteady: false)
+        let between = PermissionTrip.Step.guide(windows(inFront: true), .apps)
         #expect(trip.next(reading(inFront: true), grant: .given, at: at(21)) == between)
         _ = trip.next(reading(inFront: true, sheets: Self.password), grant: .given, at: at(21.2))
+        #expect(
+            trip.next(reading(inFront: true, sheets: Self.password), grant: .given, at: at(21.3))
+                == .guide(windows(inFront: true, sheets: Self.password), .confirm))
+        // With the grant there already, nothing holds the card back from the sheet beneath.
         _ = trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(25))
+        #expect(trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(25.1)) == guide)
 
         #expect(trip.next(reading(inFront: true), grant: .given, at: at(26)) == between)
         #expect(trip.next(reading(inFront: true), grant: .given, at: at(26.8)) == .arrived(windows(inFront: true)))
@@ -311,16 +432,14 @@ struct PermissionGuideTests {
     @Test func changingTheAppsEndsWithTheirSheet() {
         var trip = PermissionTrip(.changingApps, hadGrant: true, startedAt: Self.start)
         _ = trip.next(reading(inFront: true), grant: .given, at: at(1))
-        #expect(
-            trip.next(reading(inFront: true), grant: .given, at: at(30))
-                == .guide(windows(inFront: true), isSteady: true))
+        #expect(trip.next(reading(inFront: true), grant: .given, at: at(30)) == .guide(windows(inFront: true), .chosen))
         for (index, other) in [Self.password, Self.alert].enumerated() {
             let opened = 31 + TimeInterval(index) * 3
             _ = trip.next(reading(inFront: true, sheets: other), grant: .given, at: at(opened))
             _ = trip.next(reading(inFront: true), grant: .given, at: at(opened + 1))
             #expect(
                 trip.next(reading(inFront: true), grant: .given, at: at(opened + 2))
-                    == .guide(windows(inFront: true), isSteady: true))
+                    == .guide(windows(inFront: true), .chosen))
         }
 
         _ = trip.next(reading(inFront: true, sheets: Self.apps), grant: .given, at: at(38))
@@ -382,5 +501,14 @@ struct PermissionGuideTests {
         SystemSettingsWindows(
             main: CGRect(x: 494, y: 33, width: 740, height: 998), sheets: sheets, rearmost: 88, behind: nil,
             isFrontmost: inFront)
+    }
+}
+
+extension PermissionTrip {
+    /// On macOS 27.3 and later, before any app was chosen.
+    fileprivate mutating func next(
+        _ reading: SystemSettingsReading, grant: Grant, isBack: Bool = false, at now: Date
+    ) -> Step {
+        next(reading, grant: grant, route: .protectionOverride(chosenAppsOnly: false), isBack: isBack, at: now)
     }
 }

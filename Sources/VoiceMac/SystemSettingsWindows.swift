@@ -30,8 +30,10 @@ public struct SystemSettingsWindows: Equatable, Sendable {
 
 public enum SystemSettingsReading: Equatable, Sendable {
     case notRunning
-    /// Running with no main window on screen: still opening, minimized, or on another Space.
+    /// Running with no main window on screen: minimized, on another Space, or still starting.
     case offScreen
+    /// The app in front, with no main window on screen yet.
+    case opening
     case onScreen(SystemSettingsWindows)
 }
 
@@ -51,15 +53,16 @@ public struct SystemSettingsWindowReader: SystemSettingsWindowReading {
         let instances = NSRunningApplication.runningApplications(withBundleIdentifier: Self.bundleIdentifier)
         guard let settings = instances.first(where: { !$0.isTerminated }) else { return .notRunning }
         let owner = settings.processIdentifier
+        let isFrontmost = NSWorkspace.shared.frontmostApplication?.processIdentifier == owner
         guard
             let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
                 as? [[String: Any]],
             let windows = Self.arrangement(
                 of: list.compactMap(Window.init),
                 owner: owner,
-                isFrontmost: NSWorkspace.shared.frontmostApplication?.processIdentifier == owner
+                isFrontmost: isFrontmost
             )
-        else { return .offScreen }
+        else { return isFrontmost ? .opening : .offScreen }
         return .onScreen(windows)
     }
 

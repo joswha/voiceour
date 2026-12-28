@@ -25,7 +25,7 @@ enum PermissionErrand: Equatable {
 /// Before the grant nothing may read System Settings' content, so a sheet is known by its size
 /// alone. The guide therefore never claims to see what was clicked, and a sheet of an unknown
 /// size gets the whole route in outline rather than a guess.
-enum PermissionGuideStage: Equatable {
+enum PermissionGuideStage: Hashable {
     /// macOS 27.3 and later: Voiceour is not on the list yet.
     case add
     /// The sheet that offers Override System Protections and Choose Apps.
@@ -114,12 +114,12 @@ struct PermissionTrip {
     }
 
     enum Step: Equatable {
-        /// Nothing to stand beside right now: System Settings is still opening, or the reader is
-        /// in another app.
+        /// Nothing to stand beside right now: the reader is in another app, or not there yet.
         case wait
-        /// Not steady while the next stage is not known yet: macOS grows one sheet into the next
-        /// in place, and a size in between belongs to neither, or the last one has just closed.
-        case guide(SystemSettingsWindows, isSteady: Bool)
+        /// System Settings has come forward and its window is on the way.
+        case opening
+        /// What the card says beside these windows: the last stage that was certain.
+        case guide(SystemSettingsWindows, PermissionGuideStage)
         /// Nothing is left to do. The windows are there while the reader still is, so taking them
         /// back finishes what they started rather than interrupting something else.
         case arrived(SystemSettingsWindows?)
@@ -130,11 +130,14 @@ struct PermissionTrip {
     private let errand: PermissionErrand
     /// The reader had it before and came to change it, so having it is no news.
     private let hadGrant: Bool
+    private let startedAt: Date
     /// When System Settings was last in front, or the trip began.
     private var lastSeen: Date
     private var sawSettings = false
-    /// The sizes of its sheets when it was last in front, nil before it ever was.
-    private var sheetSizes: [CGSize]?
+    /// What the card says, nil before System Settings was ever in front.
+    private var stage: PermissionGuideStage?
+    /// What its sheets say now, and since when.
+    private var candidate: (stage: PermissionGuideStage, since: Date)?
     /// Whether a sheet was open at the last look. On another Space, or hidden, it stays so.
     private var isSheetOpen = false
     /// The last sheet seen open since the grant was there.
@@ -145,12 +148,13 @@ struct PermissionTrip {
     init(_ errand: PermissionErrand, hadGrant: Bool = false, startedAt: Date) {
         self.errand = errand
         self.hadGrant = hadGrant
+        self.startedAt = startedAt
         lastSeen = startedAt
     }
 
     /// `isBack` while Voiceour is the active app again.
     mutating func next(
-        _ reading: SystemSettingsReading, grant: Grant, isBack: Bool = false, at now: Date
+        _ reading: SystemSettingsReading, grant: Grant, route: PasteGrantRoute, isBack: Bool = false, at now: Date
     ) -> Step {
         let windows: SystemSettingsWindows? = if case .onScreen(let windows) = reading { windows } else { nil }
         if let windows {
@@ -164,16 +168,21 @@ struct PermissionTrip {
             return .arrived(windows.flatMap { $0.isFrontmost ? $0 : nil })
         }
         // Nothing else tells that a reader who only looked at what they had is done with it.
-        if hadGrant, isBack, sheetSizes != nil { return .over }
+        if hadGrant, isBack, stage != nil { return .over }
 
         switch reading {
         case .onScreen(let windows) where windows.isFrontmost:
             sawSettings = true
             lastSeen = now
-            let sizes = windows.sheets.map(\.size)
-            defer { sheetSizes = sizes }
-            return .guide(windows, isSteady: doneSince == nil && (sheetSizes == nil || sheetSizes == sizes))
-        case .onScreen, .offScreen:
+            let read = PermissionGuideStage(errand: errand, route: route, sheets: windows.sheets)
+            if read != candidate?.stage { candidate = (read, now) }
+            let unchangedFor = now.timeIntervalSince(candidate?.since ?? now)
+            if stage == nil || doneSince == nil && unchangedFor >= settlingTime(of: read, grant) { stage = read }
+            return .guide(windows, stage ?? read)
+        case .opening where stage == nil && now.timeIntervalSince(startedAt) < Self.openingTime:
+            sawSettings = true
+            return .opening
+        case .onScreen, .offScreen, .opening:
             sawSettings = true
         case .notRunning:
             // Closing its window quits System Settings.
@@ -204,7 +213,19 @@ struct PermissionTrip {
         return lastSheet == nil ? 1 : 0
     }
 
+    /// How long the sheets have to say the same thing before the card says it. macOS grows one
+    /// sheet into the next in place, mostly through sizes that belong to neither. And it closes
+    /// the password's a moment before it has stored the grant: the card would fall back to the
+    /// sheets beneath for that moment, only to say right after that all is done.
+    private func settlingTime(of next: PermissionGuideStage, _ grant: Grant) -> TimeInterval {
+        if stage == .confirm, grant == .none { return 0.6 }
+        return next == .outline ? 0.3 : 0.05
+    }
+
     static let patience: TimeInterval = 5 * 60
+    /// System Settings takes about a second to open its window. In front without one for longer,
+    /// it has been minimized or is not coming.
+    private static let openingTime: TimeInterval = 4
 }
 
 /// Where the guide's card stands beside System Settings.
@@ -223,6 +244,10 @@ enum PermissionGuidePlacement {
     /// `sidebar` is the side System Settings keeps its sidebar on. `preferring` is where the card
     /// already stands, so it changes sides only when it no longer fits. Nil when the display has
     /// no room: a card that covered a warning would be worse than none.
+    ///
+    /// The card's top edge keeps one height beside the window, whatever sheet is open: macOS
+    /// centres its sheets, so that height is level with the smaller ones, and a card that went up
+    /// and down with each of them would never come to rest.
     static func place(
         card: CGSize,
         window: CGRect,
@@ -234,21 +259,21 @@ enum PermissionGuidePlacement {
         guard card.height <= visible.height - 2 * margin else { return nil }
         let first = preferring ?? .right
         let whole = sheet.map(window.union) ?? window
+        let top = window.midY + topAboveCentre
         for side in [first, first.other] {
-            if let frame = frame(card, side, of: whole, top: (sheet ?? window).maxY, in: visible) {
-                return (frame, side)
-            }
+            if let frame = frame(card, side, of: whole, top: top, in: visible) { return (frame, side) }
         }
         if let sheet {
             for side in [first, first.other] {
-                if let frame = frame(card, side, of: sheet, top: sheet.maxY, in: visible) { return (frame, side) }
+                if let frame = frame(card, side, of: sheet, top: top, in: visible) { return (frame, side) }
             }
             return nil
         }
         let content = window.divided(
             atDistance: sidebarWidth, from: sidebar == .left ? .minXEdge : .maxXEdge
         ).remainder
-        return frame(card, sidebar, of: content, top: window.maxY - titleBar, in: visible).map { ($0, sidebar) }
+        return frame(card, sidebar, of: content, top: min(top, window.maxY - titleBar), in: visible)
+            .map { ($0, sidebar) }
     }
 
     private static func frame(
@@ -264,6 +289,8 @@ enum PermissionGuidePlacement {
     static let gap: CGFloat = 16
     /// Between the card and the edge of the display.
     static let margin: CGFloat = 12
+    /// Half the height of the sheet with the choice and of the password's, 338 pt on macOS 27.
+    private static let topAboveCentre: CGFloat = 169
     /// System Settings' sidebar and title bar, 232 pt and 52 pt on macOS 27.4; the card keeps a
     /// little further off the content and leaves the window's buttons free.
     private static let sidebarWidth: CGFloat = 228

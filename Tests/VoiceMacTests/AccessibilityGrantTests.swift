@@ -30,6 +30,48 @@ struct AccessibilityGrantTests {
         #expect(questions == 2)
     }
 
+    /// Access to every app can be seen to be there, and is answered for at once. Nobody asks macOS
+    /// any sooner for that: access being taken away is seen for a moment too, and an answer taken
+    /// then would outlast it.
+    @Test func fullAccessIsAnsweredForBeforeAnybodyMayAsk() {
+        let settling = GrantSettling()
+        let start = ContinuousClock.now
+        var questions = 0
+        func ask(after delay: Duration, _ stored: AccessibilityGrant) -> AccessibilityGrant {
+            settling.current(at: start + delay) {
+                questions += 1
+                return stored
+            }
+        }
+        #expect(ask(after: .zero, .none) == .none)
+
+        let given = start + .seconds(1)
+        settling.noteChange(at: given)
+        #expect(ask(after: .milliseconds(1_010), .full) == .none)
+        settling.noteFullAccess(after: given)
+        #expect(ask(after: .milliseconds(1_020), .full) == .full)
+        #expect(questions == 1)
+
+        // Taken away again, it is still seen while macOS stores that.
+        let taken = start + .milliseconds(1_200)
+        settling.noteChange(at: taken)
+        settling.noteFullAccess(after: taken)
+        #expect(ask(after: .milliseconds(1_600), .none) == .full)
+        #expect(questions == 1)
+        #expect(ask(after: .milliseconds(1_750), .none) == .none)
+    }
+
+    /// What was seen after one change says nothing about the next.
+    @Test func fullAccessSeenBeforeALaterChangeIsNoAnswer() {
+        let settling = GrantSettling()
+        let start = ContinuousClock.now
+        #expect(settling.current(at: start) { .none } == .none)
+        settling.noteChange(at: start + .seconds(1))
+        settling.noteChange(at: start + .milliseconds(1_100))
+        settling.noteFullAccess(after: start + .seconds(1))
+        #expect(settling.current(at: start + .milliseconds(1_200)) { .full } == .none)
+    }
+
     /// A Mac whose owner never touched the Globe setting switches layouts with it once there is
     /// a second one, so the setup has to name that rather than the emoji picker.
     @Test(arguments: [

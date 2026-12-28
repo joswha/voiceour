@@ -22,6 +22,7 @@ struct ConsoleSetupView: View {
     /// Nil until the first reading, so grants that were there already are not announced as news.
     @State private var readGrants: SetupGrants?
     private var grants: SetupGrants { readGrants ?? SetupGrants() }
+    private var a11y = A11y()
 
     init(coordinator: DictationCoordinator, flow: ConsoleSetupFlow) {
         self.coordinator = coordinator
@@ -32,8 +33,15 @@ struct ConsoleSetupView: View {
         Kit.Screen {
             VStack(spacing: 0) {
                 header
-                step
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // Each step fades in over the one it replaces, which goes at once: its microphone
+                // check and its hold on the Fn key end with it.
+                ZStack {
+                    step
+                        .id(flow.step)
+                        .transition(.asymmetric(insertion: .opacity, removal: .identity))
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .animation(Kit.Motion.quick(a11y), value: flow.step)
                 modelStrip
             }
         }
@@ -44,11 +52,11 @@ struct ConsoleSetupView: View {
             refreshGrants()
         }
         // System Settings sits in front while a permission is given, so returning to this
-        // window cannot be the only moment the answer is read: the mark appears beside it.
+        // window cannot be the only moment the answer is read: the mark is there before it is.
         .task(id: flow.step) {
             while flow.step == .permissions, !Task.isCancelled {
                 refreshGrants()
-                try? await Task.sleep(for: .seconds(1))
+                try? await Task.sleep(for: .milliseconds(250))
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in

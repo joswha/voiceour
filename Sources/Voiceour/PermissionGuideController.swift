@@ -16,31 +16,31 @@ extension DictationCoordinator {
     /// Takes the reader to the list that grants the access pasting needs.
     ///
     /// From macOS 27.3 every press also asks for it, which shows nothing: asking is what puts
-    /// Voiceour under Recently Requested, and macOS drops it from there after a few minutes.
-    /// Before that a request raises an alert with its own way to the list, so there a press does
-    /// one or the other: opened together, System Settings and the guide's grey would come up over
-    /// the question. `openingList` false leaves the way to the alert.
+    /// Voiceour under Recently Requested, and macOS drops it from there after a few minutes. That
+    /// takes effect long before anybody can click +, so the list does not wait for it to open.
+    /// Before that macOS a request raises an alert with its own way to the list, so there a press
+    /// does one or the other: opened together, System Settings and the guide's grey would come up
+    /// over the question. `openingList` false leaves the way to the alert.
     ///
     /// With chosen apps Voiceour is on the list already: there is nothing to ask for, only the
     /// apps to change.
     func askForPasting(openingList: Bool = true) {
         let permissions = permissions
         let isChange = permissions.pasteReach == .chosenApps
+        let raisesAlert = permissions.pasteGrantRoute() == .appSwitch
         rememberPastingAnswer(declined: false)
+        if !raisesAlert || openingList { SystemSettingsPane.pasting.open() }
         permissionGuide?.begin(isChange ? .changingApps : .pasting)
-        Task {
-            let raisesAlert = permissions.pasteGrantRoute() == .appSwitch
-            if !isChange, !raisesAlert || !openingList { _ = await permissions.requestSynthPaste() }
-            if !raisesAlert || openingList { SystemSettingsPane.pasting.open() }
-        }
+        guard !isChange, !raisesAlert || !openingList else { return }
+        Task { _ = await permissions.requestSynthPaste() }
     }
 
     /// Takes the reader to the Microphone list, the only place a refused microphone can be
     /// allowed again. The menu offers it after a silent recording as well, when there is nothing
     /// there to switch on and so nothing to guide to.
     func openMicrophoneSettings() {
-        if permissions.microphone() != .granted { permissionGuide?.begin(.microphone) }
         SystemSettingsPane.microphone.open()
+        if permissions.microphone() != .granted { permissionGuide?.begin(.microphone) }
     }
 
     /// Takes the reader to that list for one more app, where they chose the ones Voiceour may
@@ -48,8 +48,8 @@ extension DictationCoordinator {
     func allowPasting(into app: String, bundleID: String) {
         // Taken off the list since the menu made its offer, Voiceour has to be added first.
         guard permissions.pasteReach != .none else { return askForPasting() }
-        permissionGuide?.begin(.addingApp(name: app, bundleID: bundleID))
         SystemSettingsPane.pasting.open()
+        permissionGuide?.begin(.addingApp(name: app, bundleID: bundleID))
     }
 }
 
@@ -63,6 +63,10 @@ extension DictationCoordinator {
 /// and where it has no room the grey stays away too: unexplained, it would only be in the way.
 /// Neither takes focus: System Settings stays the active app throughout.
 ///
+/// The card is one card for the whole trip. It keeps its place while macOS's sheets come and go
+/// beside it: its words fade from one stage to the next and its lower edge glides to where they
+/// end. Only a window that is being moved takes it along.
+///
 /// macOS sends no notice when another app's window moves or opens a sheet, so the window list is
 /// read again and again, but only during a trip the reader began.
 @MainActor
@@ -72,19 +76,27 @@ final class PermissionGuideController: PermissionGuiding {
     private var trip: Task<Void, Never>?
     private var scrim: PermissionGuidePanel?
     private var card: PermissionGuidePanel?
-    private var host: PermissionGuideHostingView?
-    /// What the card was last built for. Kept while the guide is hidden, so coming back to an
-    /// unchanged stage neither rebuilds the card nor speaks it again.
-    private var built: (stage: PermissionGuideStage, mayDecline: Bool, size: CGSize)?
+    private let words = PermissionGuideWords()
+    /// What the card says in this trip, and its size with it. Kept while the guide is hidden, so
+    /// coming back to an unchanged stage neither rebuilds the card nor speaks it again.
+    private var said: (page: PermissionGuideWords.Page, size: CGSize)?
+    /// The window the card stands beside, and the place it has there or is gliding to; nil while
+    /// it is hidden.
+    private var place: (window: CGRect, card: CGRect)?
+    private var side: PermissionGuidePlacement.Side?
     /// The titles spoken in this trip. macOS returns to the sheet of chosen apps after every
     /// password, and hearing the whole card again each time would only be in the way.
     private var spoken: Set<String> = []
-    private var side: PermissionGuidePlacement.Side?
-    private var isShown = false
+    /// Whether the display is grey, or turning grey.
+    private var isDimmed = false
+    /// The display the reader pressed the button on, where System Settings most likely opens.
+    private var origin: NSScreen?
 
     init(coordinator: DictationCoordinator, reader: SystemSettingsWindowReading = SystemSettingsWindowReader()) {
         self.coordinator = coordinator
         self.reader = reader
+        words.hide = { [weak self] in self?.end() }
+        words.decline = { [weak self] in self?.decline() }
     }
 
     var isGuiding: Bool { trip != nil }
@@ -93,6 +105,7 @@ final class PermissionGuideController: PermissionGuiding {
         end()
         // The launches that may put nothing in front of the reader; see ``ConsolePresentation``.
         guard ConsolePresentation.managesPresentation else { return }
+        origin = NSApp.keyWindow?.screen ?? NSScreen.main
         trip = Task { [weak self] in
             await self?.follow(errand)
             // A cancelled trip has already been replaced or ended by whoever cancelled it.
@@ -112,8 +125,8 @@ final class PermissionGuideController: PermissionGuiding {
         guard let permissions = coordinator?.permissions else { return }
         var errand = firstErrand
         var trip = PermissionTrip(errand, hadGrant: Self.grant(for: errand, permissions) != .none, startedAt: Date())
-        var lastFrame: CGRect?
-        var movedAt = Date.distantPast
+        var lastReading: SystemSettingsReading?
+        var changedAt = Date()
         while !Task.isCancelled, coordinator != nil {
             let now = Date()
             let reach = permissions.pasteReach
@@ -127,19 +140,21 @@ final class PermissionGuideController: PermissionGuiding {
                 trip = PermissionTrip(errand, startedAt: now)
             }
             let grant = Self.grant(for: errand, permissions)
-            switch trip.next(reader.read(), grant: grant, isBack: NSApp.isActive, at: now) {
+            let reading = reader.read()
+            if reading != lastReading {
+                lastReading = reading
+                changedAt = now
+            }
+            switch trip.next(
+                reading, grant: grant, route: permissions.pasteGrantRoute(), isBack: NSApp.isActive, at: now)
+            {
             case .wait:
                 hide()
-            case .guide(let windows, let isSteady):
-                if windows.main != lastFrame {
-                    lastFrame = windows.main
-                    movedAt = now
-                }
-                let stage = PermissionGuideStage(
-                    errand: errand, route: permissions.pasteGrantRoute(), sheets: windows.sheets)
+            case .opening:
+                dim(origin, under: nil)
+            case .guide(let windows, let stage):
                 show(
-                    isSteady ? stage : built?.stage ?? stage, for: errand,
-                    mayDecline: errand == .pasting && grant == .none, beside: windows)
+                    stage, for: errand, mayDecline: errand == .pasting && grant == .none, beside: windows)
             case .arrived(let windows):
                 // The menu's offer to add this app has been taken.
                 if errand.appName != nil { coordinator?.lastDeliveredBundleID = nil }
@@ -149,10 +164,10 @@ final class PermissionGuideController: PermissionGuiding {
                 dismiss()
                 return
             }
-            // Every frame while the window is being dragged, so the card keeps up with it; ten
-            // times a second at rest, which is as soon as a new sheet needs its words.
-            let isMoving = now.timeIntervalSince(movedAt) < 0.5
-            try? await Task.sleep(for: .milliseconds(!isShown ? 300 : isMoving ? 16 : 100))
+            // Every frame while anything moves, and 30 times a second at rest, so that a new sheet
+            // never waits for its words. A look costs about 0.2 ms.
+            let isMoving = now.timeIntervalSince(changedAt) < 0.5
+            try? await Task.sleep(for: .milliseconds(isMoving ? 8 : 33))
         }
     }
 
@@ -175,17 +190,18 @@ final class PermissionGuideController: PermissionGuiding {
         _ errand: PermissionErrand, _ reach: PasteReach, beside windows: SystemSettingsWindows?
     ) async {
         var windows = windows
-        let isOver = ContinuousClock.now + .milliseconds(1_200)
+        // Long enough to read three words, and longer where they have to be heard.
+        let isOver = ContinuousClock.now + .milliseconds(NSWorkspace.shared.isVoiceOverEnabled ? 1_500 : 700)
         while let beside = windows, ContinuousClock.now < isOver {
             show(.done(reach), for: errand, mayDecline: false, beside: beside)
-            try? await Task.sleep(for: .milliseconds(100))
+            try? await Task.sleep(for: .milliseconds(16))
             guard !Task.isCancelled else { return }
             if case .onScreen(let now) = reader.read(), now.isFrontmost { windows = now } else { windows = nil }
         }
         dismiss()
         guard windows != nil else { return }
         guard case .addingApp(_, let bundleID) = errand else {
-            ConsolePresentation.returnFromSystemSettings()
+            ConsolePresentation.returnFromSystemSettings(afterPress: false)
             return
         }
         // Where they were dictating, not Voiceour, unless they have quit it since. Opened, because
@@ -199,7 +215,7 @@ final class PermissionGuideController: PermissionGuiding {
     private func decline() {
         end()
         coordinator?.declinePasting()
-        ConsolePresentation.returnFromSystemSettings()
+        ConsolePresentation.returnFromSystemSettings(afterPress: true)
     }
 
     // MARK: - The windows
@@ -211,11 +227,10 @@ final class PermissionGuideController: PermissionGuiding {
         let height = CGDisplayBounds(CGMainDisplayID()).height
         let frame = { RecordingOverlayFocusTracker.appKitFrame(quartz: $0, primaryDisplayHeight: height) }
         let window = frame(windows.main)
-        let scrim = scrim ?? makeScrim()
         let card = card ?? makeCard()
         guard let screen = Self.screen(holding: window),
             let placed = PermissionGuidePlacement.place(
-                card: build(stage, for: errand, mayDecline: mayDecline),
+                card: say(PermissionGuideWords.Page(stage: stage, errand: errand, mayDecline: mayDecline)),
                 window: window,
                 sheet: windows.sheets.isEmpty ? nil : windows.sheets.map(frame).reduce(CGRect.null) { $0.union($1) },
                 visible: screen.visibleFrame,
@@ -223,77 +238,117 @@ final class PermissionGuideController: PermissionGuiding {
                 preferring: side
             )
         else {
-            hide()
+            // At once, because a card that has just lost its room may lie on what took it.
+            hide(fading: false)
             return
         }
-        if !isShown {
-            scrim.alphaValue = 0
-            card.alphaValue = 0
-        }
-
-        if scrim.frame != screen.frame { scrim.setFrame(screen.frame, display: true) }
-        // Ordering below another app's window is a placement, not a bond: a window that comes
-        // forward in between ends it, so it is put right as soon as it is seen.
-        if !scrim.isVisible || windows.behind.map(Int.init) != scrim.windowNumber {
-            scrim.order(.below, relativeTo: Int(windows.rearmost))
-        }
-
+        dim(screen, under: windows)
         side = placed.side
-        if card.frame != placed.frame { card.setFrame(placed.frame, display: true) }
-        if !card.isVisible { card.orderFrontRegardless() }
-
-        guard !isShown else { return }
-        isShown = true
+        defer { place = (window, placed.frame) }
+        guard let place else {
+            card.setFrame(placed.frame, display: true)
+            card.ignoresMouseEvents = false
+            reveal(card) { card.orderFrontRegardless() }
+            return
+        }
+        guard place.card != placed.frame else { return }
+        // For longer or shorter words it glides. Beside a window that moves it moves along, and to
+        // another side it goes at once, because its way there leads across the sheets.
+        let glides = place.window == window && place.card.minX == placed.frame.minX && !prefersReducedMotion
         NSAnimationContext.runAnimationGroup { context in
-            context.duration = prefersReducedMotion ? 0 : VoiceourMotion.standardDuration
-            scrim.animator().alphaValue = 1
-            card.animator().alphaValue = 1
+            context.duration = glides ? VoiceourMotion.deliberateDuration : 0
+            context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            card.animator().setFrame(placed.frame, display: true)
         }
     }
 
-    /// At once rather than faded: the reader has turned to something else.
-    private func hide() {
-        guard isShown else { return }
-        isShown = false
-        scrim?.orderOut(nil)
-        card?.orderOut(nil)
+    /// Greys the display: under System Settings' windows, or, before there are any, over
+    /// everything the reader is about to leave.
+    private func dim(_ screen: NSScreen?, under windows: SystemSettingsWindows?) {
+        guard let screen else { return }
+        let scrim = scrim ?? makeScrim()
+        if scrim.frame != screen.frame { scrim.setFrame(screen.frame, display: true) }
+        let order = {
+            if let windows {
+                scrim.order(.below, relativeTo: Int(windows.rearmost))
+            } else {
+                scrim.orderFrontRegardless()
+            }
+        }
+        if !isDimmed {
+            isDimmed = true
+            reveal(scrim, order)
+        } else if let windows, windows.behind.map(Int.init) != scrim.windowNumber {
+            // Ordering below another app's window is a placement, not a bond: a window that comes
+            // forward in between ends it, so it is put right as soon as it is seen.
+            order()
+        }
+    }
+
+    private func reveal(_ panel: NSPanel, _ order: () -> Void) {
+        // One that is still fading out turns back from where it is.
+        if !panel.isVisible { panel.alphaValue = 0 }
+        order()
+        fade(panel, to: 1)
+    }
+
+    private func hide(fading: Bool = true) {
+        if place != nil, let card {
+            place = nil
+            // On its way out it is above the app the reader has turned to, whose clicks these are.
+            card.ignoresMouseEvents = true
+            fade(card, to: 0, over: fading ? nil : 0) { [weak self] in
+                if self?.place == nil { card.orderOut(nil) }
+            }
+        }
+        if isDimmed, let scrim {
+            isDimmed = false
+            fade(scrim, to: 0, over: fading ? nil : 0) { [weak self] in
+                if self?.isDimmed != true { scrim.orderOut(nil) }
+            }
+        }
     }
 
     private func dismiss() {
         hide()
-        built = nil
+        said = nil
         spoken = []
         side = nil
     }
 
-    /// The card's size at `stage`, its content rebuilt only when it changes. A new stage is spoken
+    private func fade(
+        _ panel: NSPanel, to alpha: CGFloat, over duration: TimeInterval? = nil,
+        then finish: (@MainActor @Sendable () -> Void)? = nil
+    ) {
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = prefersReducedMotion ? 0 : duration ?? VoiceourMotion.standardDuration
+            panel.animator().alphaValue = alpha
+        } completionHandler: {
+            MainActor.assumeIsolated { finish?() }
+        }
+    }
+
+    /// Puts `page` on the card and answers the size the card has with it. A new stage is spoken
     /// whole the first time and by its title after that.
-    private func build(
-        _ stage: PermissionGuideStage, for errand: PermissionErrand, mayDecline: Bool
-    ) -> CGSize {
-        if let built, built.stage == stage, built.mayDecline == mayDecline { return built.size }
-        guard let coordinator, let host else { return .zero }
-        let labels = SystemSettingsLabels.shown
-        host.rootView = AnyView(
-            PermissionGuideCard(
-                stage: stage,
-                errand: errand,
-                labels: labels,
-                decline: mayDecline ? { [weak self] in self?.decline() } : nil,
-                hide: { [weak self] in self?.end() }
-            )
-            .themeRoot(
-                appearance: coordinator.settings.consoleAppearance,
-                accent: coordinator.settings.consoleAccent
-            )
-        )
-        let size = host.fittingSize
-        if built?.stage != stage {
-            let content = PermissionGuideContent(
-                stage: stage, errand: errand, labels: labels, mayDecline: mayDecline)
+    private func say(_ page: PermissionGuideWords.Page) -> CGSize {
+        if let said, said.page == page { return said.size }
+        guard let coordinator else { return .zero }
+        let appearance = coordinator.settings.consoleAppearance
+        let accent = coordinator.settings.consoleAccent
+        let size = NSHostingView(
+            rootView: page.card(decline: {}, hide: {}).themeRoot(appearance: appearance, accent: accent)
+        ).fittingSize
+        let fades = place != nil && !prefersReducedMotion
+        withAnimation(fades ? .smooth(duration: VoiceourMotion.deliberateDuration) : nil) {
+            words.page = page
+            words.appearance = appearance
+            words.accent = accent
+        }
+        if page.stage != said?.page.stage || page.errand != said?.page.errand {
+            let content = page.content
             Kit.announce(spoken.insert(content.title).inserted ? content.announcement : content.title)
         }
-        built = (stage, mayDecline, size)
+        said = (page, size)
         return size
     }
 
@@ -315,10 +370,10 @@ final class PermissionGuideController: PermissionGuiding {
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.normal.rawValue + 1)
         panel.backgroundColor = .clear
         panel.hasShadow = true
-        let host = PermissionGuideHostingView(rootView: AnyView(EmptyView()))
-        host.sizingOptions = [.intrinsicContentSize]
+        let host = PermissionGuideHostingView(rootView: PermissionGuidePanelCard(words: words))
+        // The panel's height is the placement's, and between two stages it is neither's.
+        host.sizingOptions = []
         panel.contentView = host
-        self.host = host
         card = panel
         return panel
     }
@@ -342,6 +397,45 @@ final class PermissionGuideController: PermissionGuiding {
 
     private var prefersReducedMotion: Bool {
         RenderOverrides.reduceMotion ?? NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    }
+}
+
+/// What the card in the panel says. The panel and its view stay for the whole trip and only this
+/// changes under them, which is what lets one stage fade into the next.
+@Observable @MainActor
+private final class PermissionGuideWords {
+    struct Page: Equatable {
+        var stage: PermissionGuideStage
+        var errand: PermissionErrand
+        var mayDecline: Bool
+
+        @MainActor var content: PermissionGuideContent {
+            PermissionGuideContent(stage: stage, errand: errand, labels: .shown, mayDecline: mayDecline)
+        }
+
+        @MainActor func card(decline: @escaping () -> Void, hide: @escaping () -> Void) -> PermissionGuideCard {
+            PermissionGuideCard(
+                stage: stage, errand: errand, labels: .shown, decline: mayDecline ? decline : nil, hide: hide)
+        }
+    }
+
+    var page: Page?
+    var appearance = ConsoleAppearance.system
+    var accent = ConsoleAccent.green
+    @ObservationIgnored var decline: () -> Void = {}
+    @ObservationIgnored var hide: () -> Void = {}
+}
+
+/// The card, filling a panel that may still be on its way to the card's height.
+private struct PermissionGuidePanelCard: View {
+    let words: PermissionGuideWords
+
+    var body: some View {
+        if let page = words.page {
+            page.card(decline: words.decline, hide: words.hide)
+                .fillingPanel()
+                .themeRoot(appearance: words.appearance, accent: words.accent)
+        }
     }
 }
 
@@ -374,6 +468,6 @@ private final class PermissionGuidePanel: NSPanel {
 
 /// The panel never becomes key, so without this the first press on a button would only be
 /// swallowed.
-private final class PermissionGuideHostingView: NSHostingView<AnyView> {
+private final class PermissionGuideHostingView: NSHostingView<PermissionGuidePanelCard> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }

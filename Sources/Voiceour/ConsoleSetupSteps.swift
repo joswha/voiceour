@@ -39,8 +39,34 @@ struct SetupPermissionsStep: View {
 
     private var pastingIsSettled: Bool { pasting != .waiting && pasting != .unasked }
     private var microphoneIsSettled: Bool { !needsMicrophone || grants.microphone == .granted }
+    private var a11y = A11y()
+
+    init(
+        flow: ConsoleSetupFlow,
+        grants: SetupGrants,
+        needsMicrophone: Bool,
+        allowPasting: @escaping () -> Void,
+        declinePasting: @escaping () -> Void,
+        allowMicrophone: @escaping () -> Void,
+        openMicrophoneSettings: @escaping () -> Void
+    ) {
+        self.flow = flow
+        self.grants = grants
+        self.needsMicrophone = needsMicrophone
+        self.allowPasting = allowPasting
+        self.declinePasting = declinePasting
+        self.allowMicrophone = allowMicrophone
+        self.openMicrophoneSettings = openMicrophoneSettings
+    }
 
     var body: some View {
+        page
+            // One card closes and the next opens as macOS answers, and neither jumps.
+            .animation(Kit.Motion.standard(a11y), value: pasting)
+            .animation(Kit.Motion.standard(a11y), value: grants.microphone)
+    }
+
+    private var page: some View {
         SetupPage(
             title: ConsoleSetupFlow.Step.permissions.title,
             sentence: "Two permissions, then a short try-out.",
