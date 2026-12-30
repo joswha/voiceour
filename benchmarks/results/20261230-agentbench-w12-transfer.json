@@ -1,0 +1,1734 @@
+{
+  "calibration": {
+    "continue": false,
+    "dev": {
+      "calibrated": {
+        "changed": 43,
+        "complete": 61,
+        "cost": 378,
+        "cost_delta_ci95": [
+          3.0,
+          40.02500000000009
+        ],
+        "edits": 279,
+        "edits_delta_ci95": [
+          6.0,
+          32.0
+        ],
+        "values": 407,
+        "values_delta_ci95": [
+          -6.0,
+          3.0
+        ]
+      },
+      "replay": {
+        "changed": 0,
+        "complete": 62,
+        "cost": 356,
+        "cost_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "edits": 260,
+        "edits_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "values": 408,
+        "values_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "general": {
+      "calibrated": {
+        "changed": 264,
+        "december": 5.5376589143851955,
+        "rates": {
+          "ami": 7.520564042303173,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.956982911019447,
+          "fleurs": 3.8461538461538463,
+          "gigaspeech": 9.587750294464076,
+          "ls-clean": 1.1805741883552454,
+          "ls-other": 2.488335925349922,
+          "spgispeech": 2.829993802933278,
+          "voxpopuli": 6.669660902762183
+        },
+        "strict": 5.086331358630189,
+        "without_vox": 5.3961586658380725,
+        "without_vox_delta_ci95": [
+          -0.07706108837280211,
+          0.1657952261821986
+        ]
+      },
+      "replay": {
+        "changed": 0,
+        "december": 5.456882603474142,
+        "rates": {
+          "ami": 7.520564042303173,
+          "common-voice": 6.7589143161255985,
+          "earnings22": 8.809664113140837,
+          "fleurs": 3.779840848806366,
+          "gigaspeech": 9.6113074204947,
+          "ls-clean": 1.1269117252481888,
+          "ls-other": 2.488335925349922,
+          "spgispeech": 2.7060524684982443,
+          "voxpopuli": 6.310352571300247
+        },
+        "strict": 5.078001121190443,
+        "without_vox": 5.350198857495879,
+        "without_vox_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "script": "20a6157113e87e1f2d434399ee3ba273287a2fcc43c2b501b183e02e82f5c76d",
+    "tech": {
+      "calibrated": {
+        "changed": 19,
+        "cost": 187,
+        "cost_delta_ci95": [
+          -31.0,
+          13.0
+        ],
+        "edits": 70,
+        "edits_delta_ci95": [
+          -7.0,
+          16.0
+        ],
+        "missed": 39,
+        "uwer": 4.929577464788732,
+        "values_delta_ci95": [
+          0.0,
+          9.0
+        ]
+      },
+      "replay": {
+        "changed": 0,
+        "cost": 195,
+        "cost_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "edits": 66,
+        "edits_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "missed": 43,
+        "uwer": 4.647887323943662,
+        "values_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "weights": "398b211dcf6075828ea1ecb88f43b1c41e3ec394a7e8428afc94d17e4920b9c4"
+  },
+  "calibration_fit": {
+    "by_source": {
+      "ami-ihm": 1842,
+      "fleurs": 565,
+      "ls-clean": 901,
+      "ls-other": 1324,
+      "names": 2228
+    },
+    "clips": "42b4d3a47dc3f5fb322d997466ea9598d81eacabd4ce93b8c07de416d352589d",
+    "coeff": [
+      -2.8276566685898215,
+      -1.540751314438579,
+      -1.4033147036701292,
+      -1.1107192744975836,
+      -0.761777873358488,
+      -0.10815166502132084,
+      -2.8637453396145056,
+      -3.572123148452092,
+      -0.43132755096652575,
+      -1.062378271104116,
+      -0.8693853280925876,
+      -1.19877838691798,
+      -0.16635924595824847,
+      -0.9508493302969442,
+      -0.1555824739388775,
+      -0.2959121523047727,
+      -3.1986837833397335,
+      -2.8699992339448657,
+      -0.05351009241367762,
+      -0.6055386829511527,
+      -0.25955965520955654,
+      -0.06163471482192192,
+      -0.17259514120423836,
+      -0.3841229626183364,
+      -0.2900095126455388,
+      -0.26797450552012386,
+      -1.0599002612859312,
+      -0.5208607971223433,
+      -0.12869270056680532,
+      -0.20492394944271466
+    ],
+    "features": 30,
+    "pairs": 69908,
+    "places": "f40fc7757dbf7b5d9b01b127d858dd5d0672e4ecf66cfc1decfa2ced33bec0ce",
+    "protocol": "c76f8205ac1542457cecfadb5ba505d623afb2040e168dd26410908eec5565d8",
+    "quality": {
+      "iterations": 8,
+      "max_gradient": 7.602807272633072e-13,
+      "nll_before": 6337.577384720623,
+      "penalized_after": 3230.4732590709673
+    },
+    "rows_with_options": {
+      "ami-ihm": 1508,
+      "fleurs": 440,
+      "ls-clean": 783,
+      "ls-other": 983,
+      "names": 1015
+    },
+    "run": "a6a09d30611f306a850a42fe34842cf536b7f92216be5a9e9fba5e1805474673"
+  },
+  "fastloss_port": {
+    "counts": {
+      "kept": 1332,
+      "lost": 0.0009949424753485981,
+      "nodes": 70992
+    },
+    "frozen_to_port": {
+      "cosine": 0.9999997151906826,
+      "loss": 4.837216058782504e-08,
+      "norm": 2.6970051303365494e-06
+    },
+    "losses": [
+      68.64448792140324,
+      68.64449222707086,
+      68.64449124188543
+    ],
+    "prototype_to_port": {
+      "cosine": 0.9999999999999927,
+      "loss": 1.4351995201017075e-08,
+      "norm": 1.6139651837221436e-09
+    },
+    "source": {
+      "tdt_loss.py": "a99c19f68c1ae307e1bedf0f7973d83b9c3af1de4d10035b310ec984713caa92",
+      "tdt_posterior.cpp": "11e6f5e163663163ec9ef6420bff46345cf954433419bb0c94308d3bcbde3d4a"
+    }
+  },
+  "fit": {
+    "checks": [
+      {
+        "cosine": 0.9999999400665335,
+        "loss": 2.5109004546438568e-08,
+        "lower": 7.911751822575752e-07,
+        "memory": [
+          3682893824,
+          8031162688
+        ],
+        "norm": 6.356138855001525e-05,
+        "split": 8.495313181811071e-07,
+        "worst_cosine": 0.9999984148645629
+      },
+      {
+        "cosine": 0.9999999988816275,
+        "loss": 3.312339739493275e-08,
+        "lower": 2.642951358211576e-06,
+        "memory": [
+          3692052480,
+          6836637080
+        ],
+        "norm": 2.433362129794503e-06,
+        "split": 1.1376772590665496e-06,
+        "worst_cosine": 0.9999999558885329
+      }
+    ],
+    "epochs": [
+      {
+        "clipped": 497,
+        "clips": 5400,
+        "kept": 1074037,
+        "nll": 38027.9124727193,
+        "nodes": 40615816,
+        "per_piece": 0.15521153466112927,
+        "pieces": 245007,
+        "seconds": 271.63622091920115
+      }
+    ],
+    "moved": 0.0005376466854714454,
+    "peak": {
+      "device": 13983825920,
+      "rss": 8739160064,
+      "whole": 18116329472
+    },
+    "plan": "b921d649f8a6da64b35eb8fdb5ee497f4203eb4276b8d0d5d3f2bba0616498b7",
+    "rows": "4319d70f4328a5e8a20c1f6359087aa3feb3c5ad0b9b9bca4417ca1fe6ec4237",
+    "seed": 20261230,
+    "steps": 708,
+    "weights": "e439854e762c3f2ecd4255f6e77f7cd1230f48ddc01ec4f29a0438868f1b2d5d"
+  },
+  "monsoon": {
+    "digests": {
+      "B": "9a12a000809f536bf668e3e9abf50b1757099b8da1e68c347fffae6fb34847ed",
+      "P": "883ee50eaf1ffbd2c4aae45c519e2d4f0c81cbfa470b399fc5e93962d632bd98"
+    },
+    "frozen": "77369f148b2b46fb5cbaf5ea1f3bf6a06323f445150161e67891ba7adaf9cee2",
+    "scores": {
+      "B": {
+        "ci95": [
+          4.233807603921976,
+          4.688100755354094
+        ],
+        "clear_lead": false,
+        "del": 772,
+        "ins": 285,
+        "percent": 4.46,
+        "recordings_excluded": 0,
+        "recordings_scored": 2102,
+        "reference_words": 48869,
+        "sub": 1123,
+        "wer": 0.04460905686631607
+      },
+      "P": {
+        "ci95": [
+          3.2067351277022516,
+          3.591721770976203
+        ],
+        "clear_lead": false,
+        "del": 382,
+        "ins": 360,
+        "percent": 3.4,
+        "recordings_excluded": 0,
+        "recordings_scored": 2102,
+        "reference_words": 48869,
+        "sub": 920,
+        "vs_B": {
+          "ci95": [
+            -1.2340079043353511,
+            -0.8907555971638665
+          ],
+          "delta": -1.059976672328061,
+          "less": true
+        },
+        "wer": 0.03400929014303546
+      }
+    },
+    "speakers": 1444
+  },
+  "monsoon_lock": {
+    "arms": {
+      "B": [
+        "134712a2daa5d0903e7acea7439a3fb87d65c1529ab940bc41fb7cba0405673e",
+        "1f8be6b3659a01bf1b930ac3d8de6d4c3e06e8c193cb1242b1809b51c5071f47",
+        "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c"
+      ],
+      "P": [
+        "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+        "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+        "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377",
+        "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90",
+        "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b",
+        "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995",
+        "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+      ]
+    },
+    "code": "386a1f9d5859891fe089e165cfa5ccabb36086936a51ba2b2370f357b1529d9f",
+    "experiment": "4deaff70540f30ccb72727771abe6a10cc097256193e486df457286d31154b58",
+    "registered": "19e6c2cd277fdfa9b8bf58efef121a4867ae5cf80a613baaac36d1af14a2cef1",
+    "scorer": "1394988c4f8c89c9f61e731bc1a95e67a36bbda99ae8f2e4d71c23c78d482dd7"
+  },
+  "name_writing": {
+    "decision": "stop: do not use the rule",
+    "files": {
+      "after.json": "f43674a2b4207fd2344db86549f48fdedd98b2558f45b7303bb225ae718841f0",
+      "after.py": "f3d24f7a50c4b42e6aef8ef016096171681d52ed766cac9c5a772fcee67a58f3",
+      "develop.json": "2ec5f64065826c101a4100022f6d3f4c99c341ef5a6a145bbb3d73037704209f",
+      "names_rule.py": "50b1059123eebf639318d835acd4df98e0b87f85e43a973f0bfda5bf0c78b8fc",
+      "read-held-P-names1.json": "9af6e33cc36ce61c82343cf7eb4829b40f46e945e8dc19df5ba63b88c1da6f24",
+      "read-held-P-names2-um.json": "0691266d1021f37fa64214b98847a3c76d244eec8c988cc975eef1c61fcd2cfa",
+      "read-held-P-names2.json": "b4d7fe5b8c1269fdcb485fd6c0f96568015bd0955550dc7fcc8eec9fab4f1211",
+      "read-held-P-third-mean-um.json": "24fb90082d8280f69f1beb7f804be67ee812e34139eddda242140b4b9162b19d",
+      "read-held-shipping.json": "019d122d9c1fd95a8ec343bffcc789af7f4fa6088c1cd08bc4f806e0fd80a4ba",
+      "read-open.json": "709802b6673fcbed2746996c2b5423c00b7cd99356870087edf6de9c780f1f5b",
+      "read_general.py": "d591a930163e8be5b91dbe77ba07ba5d122b746a377accfc89ab2c85f2691b8b",
+      "read_held.py": "5dd6827f4a4816ba832ea796434914267d44b51db1370dfccf95671dd00433b7",
+      "run.sh": "0f78eb7a4b6f0ad106c27577770b74c9a2caa8d591b39f47d23140c0a86e7ab4"
+    },
+    "protocol": "0ea345ed28d6b9ed61c6f5e72cec0b55262c396fc5220fe50f976920a2ada3dc",
+    "rule": "c42496cf64e33831f91f7ec305b64f415ff862ffd4fd7f56a804d1ad650b4fa1",
+    "stop rules": {
+      "dev not worse": [
+        {
+          "rendered": [
+            411,
+            299
+          ],
+          "rule": [
+            409,
+            398
+          ]
+        },
+        false
+      ],
+      "general harm at most 1 per 10000 judged words and not above help": [
+        [
+          2,
+          0,
+          9244
+        ],
+        false
+      ],
+      "general macro at most +0.02": [
+        0.05417473817843188,
+        false
+      ],
+      "held-f caption words not fewer": [
+        [
+          127084,
+          127086
+        ],
+        true
+      ],
+      "held-f word errors not up": [
+        [
+          0.013,
+          -0.008,
+          0.031
+        ],
+        false
+      ],
+      "interval above 0": [
+        [
+          0.957,
+          2.355
+        ],
+        true
+      ],
+      "primary gain at least 2.5": [
+        1.613,
+        false
+      ],
+      "tech dev not worse": [
+        {
+          "rendered": [
+            42,
+            65
+          ],
+          "rule": [
+            43,
+            67
+          ]
+        },
+        false
+      ]
+    },
+    "systems": {
+      "P-names1": {
+        "all uses": {
+          "rendered": {
+            "case-free": [
+              70.436,
+              67.665,
+              73.084
+            ],
+            "exact": [
+              64.752,
+              61.984,
+              67.516
+            ],
+            "spoken": [
+              70.778,
+              68.04,
+              73.487
+            ]
+          },
+          "rule": {
+            "case-free": [
+              70.184,
+              67.438,
+              72.834
+            ],
+            "exact": [
+              65.628,
+              62.858,
+              68.401
+            ],
+            "spoken": [
+              70.525,
+              67.776,
+              73.216
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.252,
+              -0.43,
+              -0.098
+            ],
+            "exact": [
+              0.876,
+              0.488,
+              1.309
+            ],
+            "spoken": [
+              -0.252,
+              -0.43,
+              -0.098
+            ]
+          },
+          "voices up, down, p": [
+            35,
+            5,
+            1.382612026645802e-06
+          ]
+        },
+        "caption words": {
+          "rendered": [
+            127147,
+            20770,
+            142767
+          ],
+          "rule": [
+            127137,
+            20708,
+            142767
+          ]
+        },
+        "main": {
+          "ceiling of perfect writing, points": 5.13,
+          "missed": 844,
+          "neither network": 469,
+          "number or mark in words": 23,
+          "transcription": 595,
+          "transcription share": 0.705,
+          "uses": 4402,
+          "writing": 226,
+          "writing share of misses": 0.268
+        },
+        "name": {
+          "ceiling of perfect writing, points": 6.72,
+          "missed": 1531,
+          "neither network": 1242,
+          "number or mark in words": 0,
+          "transcription": 1374,
+          "transcription share": 0.897,
+          "uses": 2336,
+          "writing": 157,
+          "writing share of misses": 0.103
+        },
+        "places": {
+          "harm": 39,
+          "help": 73,
+          "neither": 55
+        },
+        "primary": {
+          "rendered": {
+            "case-free": [
+              85.961,
+              83.997,
+              87.713
+            ],
+            "exact": [
+              80.827,
+              78.669,
+              82.797
+            ],
+            "spoken": [
+              86.483,
+              84.552,
+              88.229
+            ]
+          },
+          "rule": {
+            "case-free": [
+              85.575,
+              83.563,
+              87.341
+            ],
+            "exact": [
+              82.167,
+              80.067,
+              84.163
+            ],
+            "spoken": [
+              86.097,
+              84.152,
+              87.884
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.386,
+              -0.645,
+              -0.152
+            ],
+            "exact": [
+              1.34,
+              0.722,
+              2.038
+            ],
+            "spoken": [
+              -0.386,
+              -0.645,
+              -0.152
+            ]
+          },
+          "voices up, down, p": [
+            35,
+            5,
+            1.382612026645802e-06
+          ]
+        },
+        "watch-f primary": [
+          1.523,
+          0.452,
+          2.95
+        ],
+        "word errors": {
+          "rendered": [
+            9.801,
+            8.779,
+            10.968
+          ],
+          "rule minus rendered": [
+            0.016,
+            -0.004,
+            0.033
+          ]
+        }
+      },
+      "P-names2": {
+        "all uses": {
+          "rendered": {
+            "case-free": [
+              70.57,
+              67.895,
+              73.22
+            ],
+            "exact": [
+              65.019,
+              62.274,
+              67.745
+            ],
+            "spoken": [
+              70.971,
+              68.292,
+              73.64
+            ]
+          },
+          "rule": {
+            "case-free": [
+              70.318,
+              67.628,
+              72.937
+            ],
+            "exact": [
+              65.895,
+              63.185,
+              68.629
+            ],
+            "spoken": [
+              70.718,
+              68.053,
+              73.379
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.252,
+              -0.43,
+              -0.098
+            ],
+            "exact": [
+              0.876,
+              0.48,
+              1.324
+            ],
+            "spoken": [
+              -0.252,
+              -0.43,
+              -0.098
+            ]
+          },
+          "voices up, down, p": [
+            34,
+            5,
+            2.4299079086631536e-06
+          ]
+        },
+        "caption words": {
+          "rendered": [
+            127171,
+            20679,
+            142767
+          ],
+          "rule": [
+            127161,
+            20617,
+            142767
+          ]
+        },
+        "main": {
+          "ceiling of perfect writing, points": 5.09,
+          "missed": 838,
+          "neither network": 462,
+          "number or mark in words": 27,
+          "transcription": 587,
+          "transcription share": 0.7,
+          "uses": 4402,
+          "writing": 224,
+          "writing share of misses": 0.267
+        },
+        "name": {
+          "ceiling of perfect writing, points": 6.42,
+          "missed": 1519,
+          "neither network": 1242,
+          "number or mark in words": 0,
+          "transcription": 1369,
+          "transcription share": 0.901,
+          "uses": 2336,
+          "writing": 150,
+          "writing share of misses": 0.099
+        },
+        "places": {
+          "harm": 39,
+          "help": 74,
+          "neither": 54
+        },
+        "primary": {
+          "rendered": {
+            "case-free": [
+              86.052,
+              84.103,
+              87.765
+            ],
+            "exact": [
+              80.963,
+              78.842,
+              82.958
+            ],
+            "spoken": [
+              86.665,
+              84.748,
+              88.415
+            ]
+          },
+          "rule": {
+            "case-free": [
+              85.666,
+              83.706,
+              87.434
+            ],
+            "exact": [
+              82.303,
+              80.213,
+              84.273
+            ],
+            "spoken": [
+              86.279,
+              84.374,
+              88.042
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.386,
+              -0.645,
+              -0.152
+            ],
+            "exact": [
+              1.34,
+              0.72,
+              2.065
+            ],
+            "spoken": [
+              -0.386,
+              -0.645,
+              -0.152
+            ]
+          },
+          "voices up, down, p": [
+            34,
+            5,
+            2.4299079086631536e-06
+          ]
+        },
+        "watch-f primary": [
+          1.269,
+          0.27,
+          2.576
+        ],
+        "word errors": {
+          "rendered": [
+            9.746,
+            8.733,
+            10.913
+          ],
+          "rule minus rendered": [
+            0.016,
+            -0.004,
+            0.032
+          ]
+        }
+      },
+      "P-names2-um": {
+        "all uses": {
+          "rendered": {
+            "case-free": [
+              71.46,
+              68.665,
+              74.152
+            ],
+            "exact": [
+              65.984,
+              63.171,
+              68.738
+            ],
+            "spoken": [
+              71.831,
+              69.032,
+              74.532
+            ]
+          },
+          "rule": {
+            "case-free": [
+              71.223,
+              68.43,
+              73.882
+            ],
+            "exact": [
+              66.874,
+              64.085,
+              69.65
+            ],
+            "spoken": [
+              71.594,
+              68.831,
+              74.257
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.237,
+              -0.414,
+              -0.086
+            ],
+            "exact": [
+              0.89,
+              0.492,
+              1.341
+            ],
+            "spoken": [
+              -0.237,
+              -0.414,
+              -0.086
+            ]
+          },
+          "voices up, down, p": [
+            35,
+            5,
+            1.382612026645802e-06
+          ]
+        },
+        "caption words": {
+          "rendered": [
+            127218,
+            20595,
+            142767
+          ],
+          "rule": [
+            127210,
+            20532,
+            142767
+          ]
+        },
+        "main": {
+          "ceiling of perfect writing, points": 4.98,
+          "missed": 767,
+          "neither network": 445,
+          "number or mark in words": 25,
+          "transcription": 523,
+          "transcription share": 0.682,
+          "uses": 4402,
+          "writing": 219,
+          "writing share of misses": 0.286
+        },
+        "name": {
+          "ceiling of perfect writing, points": 6.42,
+          "missed": 1525,
+          "neither network": 1242,
+          "number or mark in words": 0,
+          "transcription": 1375,
+          "transcription share": 0.902,
+          "uses": 2336,
+          "writing": 150,
+          "writing share of misses": 0.098
+        },
+        "places": {
+          "harm": 39,
+          "help": 74,
+          "neither": 49
+        },
+        "primary": {
+          "rendered": {
+            "case-free": [
+              87.551,
+              85.703,
+              89.191
+            ],
+            "exact": [
+              82.576,
+              80.534,
+              84.505
+            ],
+            "spoken": [
+              88.119,
+              86.316,
+              89.743
+            ]
+          },
+          "rule": {
+            "case-free": [
+              87.188,
+              85.317,
+              88.862
+            ],
+            "exact": [
+              83.939,
+              81.918,
+              85.834
+            ],
+            "spoken": [
+              87.756,
+              85.948,
+              89.429
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.363,
+              -0.622,
+              -0.139
+            ],
+            "exact": [
+              1.363,
+              0.743,
+              2.087
+            ],
+            "spoken": [
+              -0.363,
+              -0.622,
+              -0.139
+            ]
+          },
+          "voices up, down, p": [
+            35,
+            5,
+            1.382612026645802e-06
+          ]
+        },
+        "watch-f primary": [
+          1.269,
+          0.27,
+          2.576
+        ],
+        "word errors": {
+          "rendered": [
+            9.691,
+            8.673,
+            10.851
+          ],
+          "rule minus rendered": [
+            0.015,
+            -0.005,
+            0.031
+          ]
+        }
+      },
+      "P-third-mean-um": {
+        "all uses": {
+          "rendered": {
+            "case-free": [
+              70.971,
+              68.171,
+              73.667
+            ],
+            "exact": [
+              64.915,
+              62.097,
+              67.674
+            ],
+            "spoken": [
+              71.282,
+              68.486,
+              73.974
+            ]
+          },
+          "rule": {
+            "case-free": [
+              70.703,
+              67.924,
+              73.393
+            ],
+            "exact": [
+              65.969,
+              63.201,
+              68.737
+            ],
+            "spoken": [
+              71.015,
+              68.242,
+              73.701
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.267,
+              -0.45,
+              -0.11
+            ],
+            "exact": [
+              1.054,
+              0.629,
+              1.531
+            ],
+            "spoken": [
+              -0.267,
+              -0.45,
+              -0.11
+            ]
+          },
+          "voices up, down, p": [
+            43,
+            5,
+            1.3680484300948592e-08
+          ]
+        },
+        "caption words": {
+          "rendered": [
+            127084,
+            20876,
+            142767
+          ],
+          "rule": [
+            127086,
+            20799,
+            142767
+          ]
+        },
+        "main": {
+          "ceiling of perfect writing, points": 5.68,
+          "missed": 818,
+          "neither network": 464,
+          "number or mark in words": 21,
+          "transcription": 547,
+          "transcription share": 0.669,
+          "uses": 4402,
+          "writing": 250,
+          "writing share of misses": 0.306
+        },
+        "name": {
+          "ceiling of perfect writing, points": 6.76,
+          "missed": 1546,
+          "neither network": 1255,
+          "number or mark in words": 0,
+          "transcription": 1388,
+          "transcription share": 0.898,
+          "uses": 2336,
+          "writing": 158,
+          "writing share of misses": 0.102
+        },
+        "places": {
+          "harm": 40,
+          "help": 85,
+          "neither": 55
+        },
+        "primary": {
+          "rendered": {
+            "case-free": [
+              87.097,
+              85.187,
+              88.802
+            ],
+            "exact": [
+              81.418,
+              79.248,
+              83.483
+            ],
+            "spoken": [
+              87.574,
+              85.705,
+              89.269
+            ]
+          },
+          "rule": {
+            "case-free": [
+              86.688,
+              84.738,
+              88.449
+            ],
+            "exact": [
+              83.03,
+              80.932,
+              85.006
+            ],
+            "spoken": [
+              87.165,
+              85.283,
+              88.908
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.409,
+              -0.674,
+              -0.174
+            ],
+            "exact": [
+              1.613,
+              0.957,
+              2.355
+            ],
+            "spoken": [
+              -0.409,
+              -0.674,
+              -0.174
+            ]
+          },
+          "voices up, down, p": [
+            43,
+            5,
+            1.3680484300948592e-08
+          ]
+        },
+        "watch-f primary": [
+          1.523,
+          0.452,
+          2.95
+        ],
+        "word errors": {
+          "rendered": [
+            9.749,
+            8.743,
+            10.918
+          ],
+          "rule minus rendered": [
+            0.013,
+            -0.008,
+            0.031
+          ]
+        }
+      },
+      "shipping": {
+        "all uses": {
+          "rendered": {
+            "case-free": [
+              66.474,
+              63.598,
+              69.149
+            ],
+            "exact": [
+              24.058,
+              22.164,
+              26.073
+            ],
+            "spoken": [
+              66.489,
+              63.625,
+              69.166
+            ]
+          },
+          "rule": {
+            "case-free": [
+              66.459,
+              63.583,
+              69.14
+            ],
+            "exact": [
+              48.902,
+              46.55,
+              51.184
+            ],
+            "spoken": [
+              66.474,
+              63.611,
+              69.155
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.015,
+              -0.047,
+              0.0
+            ],
+            "exact": [
+              24.844,
+              22.622,
+              27.036
+            ],
+            "spoken": [
+              -0.015,
+              -0.047,
+              0.0
+            ]
+          },
+          "voices up, down, p": [
+            407,
+            0,
+            6.05092486695206e-123
+          ]
+        },
+        "caption words": {
+          "rendered": [
+            123339,
+            22821,
+            142767
+          ],
+          "rule": [
+            124981,
+            21175,
+            142767
+          ]
+        },
+        "main": {
+          "ceiling of perfect writing, points": 61.63,
+          "missed": 3434,
+          "neither network": null,
+          "number or mark in words": 1,
+          "transcription": 720,
+          "transcription share": 0.21,
+          "uses": 4402,
+          "writing": 2713,
+          "writing share of misses": 0.79
+        },
+        "name": {
+          "ceiling of perfect writing, points": 6.21,
+          "missed": 1683,
+          "neither network": null,
+          "number or mark in words": 0,
+          "transcription": 1538,
+          "transcription share": 0.914,
+          "uses": 2336,
+          "writing": 145,
+          "writing share of misses": 0.086
+        },
+        "places": {
+          "harm": 39,
+          "help": 1730,
+          "neither": 305
+        },
+        "primary": {
+          "rendered": {
+            "case-free": [
+              83.621,
+              81.751,
+              85.451
+            ],
+            "exact": [
+              21.99,
+              19.475,
+              24.763
+            ],
+            "spoken": [
+              83.644,
+              81.776,
+              85.484
+            ]
+          },
+          "rule": {
+            "case-free": [
+              83.598,
+              81.719,
+              85.438
+            ],
+            "exact": [
+              60.018,
+              57.364,
+              62.653
+            ],
+            "spoken": [
+              83.621,
+              81.751,
+              85.469
+            ]
+          },
+          "rule minus rendered": {
+            "case-free": [
+              -0.023,
+              -0.072,
+              0.0
+            ],
+            "exact": [
+              38.028,
+              35.467,
+              40.718
+            ],
+            "spoken": [
+              -0.023,
+              -0.072,
+              0.0
+            ]
+          },
+          "voices up, down, p": [
+            407,
+            0,
+            6.05092486695206e-123
+          ]
+        },
+        "watch-f primary": [
+          41.371,
+          35.325,
+          47.129
+        ],
+        "word errors": {
+          "rendered": [
+            9.995,
+            8.997,
+            11.176
+          ],
+          "rule minus rendered": [
+            0.016,
+            0.003,
+            0.028
+          ]
+        }
+      }
+    }
+  },
+  "native": {
+    "dev": {
+      "base first": {
+        "complete": 55,
+        "cost": 432,
+        "edits": 315,
+        "values": 401
+      },
+      "base spoken": {
+        "complete": 64,
+        "cost": 341,
+        "edits": 254,
+        "values": 411
+      },
+      "pilot first": {
+        "complete": 55,
+        "cost": 455,
+        "edits": 326,
+        "values": 397
+      },
+      "pilot spoken": {
+        "complete": 63,
+        "cost": 369,
+        "edits": 267,
+        "values": 406
+      }
+    },
+    "general": {
+      "base first": {
+        "by corpus": {
+          "ami": {
+            "added": 26,
+            "dropped": 52,
+            "rate": 9.224
+          },
+          "common-voice": {
+            "added": 14,
+            "dropped": 18,
+            "rate": 7.344
+          },
+          "earnings22": {
+            "added": 99,
+            "dropped": 76,
+            "rate": 9.517
+          },
+          "fleurs": {
+            "added": 18,
+            "dropped": 35,
+            "rate": 3.979
+          },
+          "gigaspeech": {
+            "added": 97,
+            "dropped": 95,
+            "rate": 9.682
+          },
+          "jargon-tts": {
+            "added": 15,
+            "dropped": 0,
+            "rate": 4.808
+          },
+          "ls-clean": {
+            "added": 2,
+            "dropped": 16,
+            "rate": 1.556
+          },
+          "ls-other": {
+            "added": 6,
+            "dropped": 13,
+            "rate": 3.204
+          },
+          "spgispeech": {
+            "added": 57,
+            "dropped": 16,
+            "rate": 2.975
+          },
+          "voxpopuli": {
+            "added": 94,
+            "dropped": 108,
+            "rate": 7.635
+          }
+        },
+        "corrected, reported only": 5.429,
+        "macro": 6.124
+      },
+      "base spoken": {
+        "by corpus": {
+          "ami": {
+            "added": 19,
+            "dropped": 52,
+            "rate": 7.579
+          },
+          "common-voice": {
+            "added": 16,
+            "dropped": 21,
+            "rate": 6.865
+          },
+          "earnings22": {
+            "added": 89,
+            "dropped": 75,
+            "rate": 8.751
+          },
+          "fleurs": {
+            "added": 19,
+            "dropped": 35,
+            "rate": 3.736
+          },
+          "gigaspeech": {
+            "added": 93,
+            "dropped": 96,
+            "rate": 9.564
+          },
+          "jargon-tts": {
+            "added": 15,
+            "dropped": 0,
+            "rate": 4.808
+          },
+          "ls-clean": {
+            "added": 1,
+            "dropped": 11,
+            "rate": 1.127
+          },
+          "ls-other": {
+            "added": 8,
+            "dropped": 9,
+            "rate": 2.582
+          },
+          "spgispeech": {
+            "added": 53,
+            "dropped": 17,
+            "rate": 2.727
+          },
+          "voxpopuli": {
+            "added": 74,
+            "dropped": 88,
+            "rate": 6.31
+          }
+        },
+        "corrected, reported only": 5.077,
+        "macro": 5.471
+      },
+      "pilot first": {
+        "by corpus": {
+          "ami": {
+            "added": 24,
+            "dropped": 50,
+            "rate": 8.989
+          },
+          "common-voice": {
+            "added": 15,
+            "dropped": 18,
+            "rate": 7.451
+          },
+          "earnings22": {
+            "added": 106,
+            "dropped": 73,
+            "rate": 9.723
+          },
+          "fleurs": {
+            "added": 20,
+            "dropped": 33,
+            "rate": 4.023
+          },
+          "gigaspeech": {
+            "added": 96,
+            "dropped": 100,
+            "rate": 9.729
+          },
+          "jargon-tts": {
+            "added": 15,
+            "dropped": 0,
+            "rate": 5.0
+          },
+          "ls-clean": {
+            "added": 2,
+            "dropped": 16,
+            "rate": 1.583
+          },
+          "ls-other": {
+            "added": 9,
+            "dropped": 15,
+            "rate": 3.67
+          },
+          "spgispeech": {
+            "added": 57,
+            "dropped": 17,
+            "rate": 2.954
+          },
+          "voxpopuli": {
+            "added": 88,
+            "dropped": 108,
+            "rate": 7.523
+          }
+        },
+        "corrected, reported only": 5.513,
+        "macro": 6.183
+      },
+      "pilot spoken": {
+        "by corpus": {
+          "ami": {
+            "added": 18,
+            "dropped": 52,
+            "rate": 7.403
+          },
+          "common-voice": {
+            "added": 18,
+            "dropped": 19,
+            "rate": 6.812
+          },
+          "earnings22": {
+            "added": 89,
+            "dropped": 77,
+            "rate": 8.898
+          },
+          "fleurs": {
+            "added": 18,
+            "dropped": 34,
+            "rate": 3.669
+          },
+          "gigaspeech": {
+            "added": 93,
+            "dropped": 99,
+            "rate": 9.564
+          },
+          "jargon-tts": {
+            "added": 15,
+            "dropped": 0,
+            "rate": 4.808
+          },
+          "ls-clean": {
+            "added": 1,
+            "dropped": 12,
+            "rate": 1.261
+          },
+          "ls-other": {
+            "added": 9,
+            "dropped": 9,
+            "rate": 2.644
+          },
+          "spgispeech": {
+            "added": 52,
+            "dropped": 17,
+            "rate": 2.727
+          },
+          "voxpopuli": {
+            "added": 74,
+            "dropped": 85,
+            "rate": 6.243
+          }
+        },
+        "corrected, reported only": 5.151,
+        "macro": 5.469
+      }
+    },
+    "goal": {
+      "December macro at least 0.10 lower": false,
+      "held AMI: at least 10% fewer dropped words, first": false,
+      "held AMI: fewer errors, spoken, interval below 0": false,
+      "read speech: no more errors": false
+    },
+    "guards": {
+      "dev complete at least 54": true,
+      "dev cost at most 12 more": false,
+      "dev edits at most 352": true,
+      "dev values": false,
+      "quiet: no new text": true,
+      "tech: at most 1 more term missed": true
+    },
+    "held": {
+      "ami first": {
+        "base": {
+          "added": 46,
+          "dropped": 217,
+          "rate": 7.638,
+          "substituted": 166
+        },
+        "difference 95%": [
+          -0.548,
+          0.288
+        ],
+        "pilot": {
+          "added": 46,
+          "dropped": 196,
+          "rate": 7.406,
+          "substituted": 174
+        },
+        "words": 5617
+      },
+      "ami spoken": {
+        "base": {
+          "added": 32,
+          "dropped": 193,
+          "rate": 6.623,
+          "substituted": 147
+        },
+        "difference 95%": [
+          -0.434,
+          0.265
+        ],
+        "pilot": {
+          "added": 34,
+          "dropped": 182,
+          "rate": 6.445,
+          "substituted": 146
+        },
+        "words": 5617
+      },
+      "ls first": {
+        "base": {
+          "added": 11,
+          "dropped": 26,
+          "rate": 1.598,
+          "substituted": 122
+        },
+        "difference 95%": [
+          -0.101,
+          0.101
+        ],
+        "pilot": {
+          "added": 13,
+          "dropped": 23,
+          "rate": 1.598,
+          "substituted": 123
+        },
+        "words": 9952
+      },
+      "ls spoken": {
+        "base": {
+          "added": 9,
+          "dropped": 17,
+          "rate": 1.135,
+          "substituted": 87
+        },
+        "difference 95%": [
+          -0.11,
+          0.129
+        ],
+        "pilot": {
+          "added": 14,
+          "dropped": 14,
+          "rate": 1.145,
+          "substituted": 86
+        },
+        "words": 9952
+      }
+    },
+    "holds": false,
+    "kind": "q8",
+    "plan": "b921d649f8a6da64b35eb8fdb5ee497f4203eb4276b8d0d5d3f2bba0616498b7",
+    "quiet, clips with words": {
+      "base": 0,
+      "pilot": 0
+    },
+    "read speech, errors, held and December": {
+      "base": 238,
+      "pilot": 246
+    },
+    "readings": {
+      "base-dev": "3dace3831b7be26ab941aa9e2da7b0967c0caa58ab2a3029dc6bb5d8f7f1f6c2",
+      "base-general": "a9bfece8c720a5d6238253e5f3c5f4fa3c1e5bbd4071bd8d2bd6875afc4bb88e",
+      "base-held": "5ec155414e22cb1ca353a82f36e572ef16243aeb4b5e5c2d98479531ac80aa37",
+      "base-quiet": "7a2ee9cab6523f078282fe709b608e861baff0b909616190d393b609c1adc84d",
+      "base-tech": "24e262986864708f4a046d89a9a06edce6edbd5e0c52cb2c156b56a109dd814c",
+      "pilot-dev": "c15ca5010a0d3d3793ba3293e0863ca796abf650c8d41f52d1e6e798355e3668",
+      "pilot-general": "da9a95a78fc31fcfffc5915661b9aad990980a4b8506d9e26cdc1a24f18248e3",
+      "pilot-held": "0f5672ab29d15415b55b7fad8814706d8d964b02e655b9e621a977b7cfbfb221",
+      "pilot-quiet": "a1364c2ca388294e0402af0d1a84615c9bb2f2f83e6200e39ad949fcfd855e7c",
+      "pilot-tech": "9e992f18e82f09daed4943aa09407c6be5f6430962ccd62d22c0db7d174adcd6"
+    },
+    "script": "d50f5f363d7aeb8950095e7e50abf1e1a204ce1b16d18ffa9403b9b9173759e7",
+    "tech": {
+      "base first": {
+        "cost": 194,
+        "edits": 68,
+        "missed": 42,
+        "uwer": 4.788732394366197
+      },
+      "base spoken": {
+        "cost": 196,
+        "edits": 67,
+        "missed": 43,
+        "uwer": 4.71830985915493
+      },
+      "pilot first": {
+        "cost": 221,
+        "edits": 77,
+        "missed": 48,
+        "uwer": 5.422535211267606
+      },
+      "pilot spoken": {
+        "cost": 190,
+        "edits": 70,
+        "missed": 40,
+        "uwer": 4.929577464788732
+      }
+    },
+    "texts that differ": {
+      "dev": 52,
+      "general": 443,
+      "held": 357,
+      "quiet": 0,
+      "tech": 16
+    }
+  },
+  "prior_publication": "8c503bf1caf44bcc137dc1841d14a6d03584e29a",
+  "protocols": {
+    "calibration": "c76f8205ac1542457cecfadb5ba505d623afb2040e168dd26410908eec5565d8",
+    "continuation": "67e5783fd789999b3745be60ba38821fb95e690df5e695c9a879cf029dc868a4",
+    "monsoon": "4deaff70540f30ccb72727771abe6a10cc097256193e486df457286d31154b58",
+    "names": "0ea345ed28d6b9ed61c6f5e72cec0b55262c396fc5220fe50f976920a2ada3dc"
+  },
+  "registration": {
+    "audio_matches": 0,
+    "conversion": {
+      "from": 44100,
+      "quality": "HQ",
+      "resampler": "soxr",
+      "to": 16000,
+      "version": "1.0.0"
+    },
+    "design": "4deaff70540f30ccb72727771abe6a10cc097256193e486df457286d31154b58",
+    "distinct_audio": 2102,
+    "exclusions": "f2b59756efbeab09f57de707317641616f12ac48b99ecabd1265d4fe7e51011e",
+    "list": "0467ecdbc1c2c06391a4ff73a669e837c161a47e39fdff96bf57cd76f3653de3",
+    "manifest": "c059b6e18a723fa073ccc551c1958c7fbf34153e2a4cd1dc0aa829faa94be127",
+    "prior": "9f60f152a2bfec6c183f8af75ade79cfa71a6962e5ef59a64ccceefa0c0e4425",
+    "prompt_matches": {
+      "check": 0,
+      "screen": 0,
+      "training": 1,
+      "w11": 0
+    },
+    "references": "d1c11f9fc30df2a070fc54dba9ed92f98aafeef83816ad63220e8974cee8cd5b",
+    "rows": 2102,
+    "script": "f279a05d46b6cbe6d584462c1782051628027e56d7269000e928b0781a0ff307",
+    "seconds": 20247.6,
+    "speakers": 1444
+  },
+  "schema": "agentbench-w12-transfer-v1"
+}

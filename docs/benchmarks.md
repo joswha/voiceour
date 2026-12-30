@@ -10447,3 +10447,76 @@ blocks' activations instead of recomputing them gave a median time ratio of
 0.893 on eight paired batches. The limit was 0.85. Ratios ranged from 0.36
 to 3.15. This measures the forward and backward passes and clipping, not the
 optimizer. The Mac trainer keeps recomputation.
+
+## AgentBench W12: transfer to new speakers and three stopped trials — 2026-12-30
+
+**The W11 pair makes 3.40% word errors on Voice Arena Monsoon, down from
+4.46% for shipping Granite. It misses the public leader's 2.73%.** None of
+the new trials earned a place in this comparison. The
+[record](../benchmarks/results/20261230-agentbench-w12-transfer.json) holds
+the decisions and the digests. Nothing changes in the [app](../README.md#model-and-network-contract).
+
+### Monsoon en-IN
+
+Both systems read all [2,102 registered clips](#external-comparison-and-registration)
+once. They had the same 48,869 reference words. Only the raw output counts.
+
+| Recognizer | Replacements | Dropped words | Added words | Word errors (95%) |
+|---|---:|---:|---:|---:|
+| Shipping Granite | 1,123 | 772 | 285 | 4.46% (4.23 to 4.69) |
+| W11 pair | 920 | 382 | 360 | 3.40% (3.21 to 3.59) |
+
+The pair saves 518 errors, 1.06 percentage points (0.89 to 1.23),
+redrawing the 1,444 speakers together on both sides. The improvement on
+these speakers passes. The separate target of at most 2.457% fails.
+The [public result](https://huggingface.co/buckets/hf-audio/asr_leaderboard_h200)
+is for AISpeech ASR Pro, not a paired comparison. Our count is local.
+No prior recording matched by digest. The speakers may still occur in
+pretraining. This measures conversation in Indian English, not jargon or the
+original nine-corpus goal. This partition is now used.
+
+### More training for the transducer
+
+The transducer took one pass over 2,000 AMI headset clips, 1,000 LibriSpeech
+clips and 2,400 clips of earlier training material including 160 without
+speech. Human words replaced the model's own labels on meetings and reading.
+The pair took 75% of the weight change after 708 steps on the M5 Ultra.
+Both transducers in this comparison used eight bits, not the five of the
+registered pair.
+
+| Open comparison | Start | After training | Required |
+|---|---:|---:|---|
+| Meetings, first search, dropped words | 217 | 196 | At least 10% fewer |
+| Meetings, pair, word errors | 6.62% | 6.45% | Interval below zero for the change |
+| Audiobook errors, held and December | 238 | 246 | No increase |
+| December mean of nine, original | 5.471% | 5.469% | At least 0.10 points lower |
+| Developer values of 440 | 411 | 406 | At most two lost |
+| Developer edits plus three per miss | 341 | 369 | At most 12 more |
+
+The 400 meetings clips and 300 audiobook clips were held out of this
+training pass. They are selected training-partition clips, not another
+independent draw. The meeting change spans −0.43 to +0.27 points at 95%.
+Both arms left 200 quiet clips blank. There was no second setting or seed.
+
+### Better choices and spelling
+
+- **A fitted choice among the same alternatives fails.** Thirty coefficients
+  adjust the scores by text shape and the strength of the models' votes.
+  They learned from 6,860 places on 4,959 separate training clips, not from
+  VoiceCodeBench. Against the replay, developer edits rise from 260 to 279,
+  values fall from 408 to 407 and December rises from 5.46% to 5.54%.
+- **Writing alone recovers too few names.** A rule learned from training
+  captions and the software catalogue changes case, spacing and hyphens
+  after rendering. On 4,402 initialisms and catalogue names in `held-f` it
+  raises exact recall from 81.42% to 83.03%. The gain is 1.61 points
+  (0.96 to 2.36), below the required 2.5. Developer values after rendering
+  fall from 411 to 409. Two errors in the measurement code required reading
+  stored texts again with the same rule.
+- Of the original 818 misses, 250 differ only in writing and 21 in how a
+  number or mark is written. In 464 of the other 547, neither recognizer's
+  own best reading has the name. The references are captions, not checked
+  transcripts.
+
+The record also checks the reusable CUDA loss against the timed prototype
+on one 70,992-node batch. Both kept 1,332 nodes. Their relative loss
+difference was below 0.00000002. This is a numerical check, not another timing.
