@@ -1,0 +1,443 @@
+"""Compare speech recognizers and check the answer key (the reference transcript).
+
+    python answer_key.py rank runs/*.jsonl
+    python answer_key.py rank runs/*.jsonl --key key.jsonl --normalizer open_asr_leaderboard
+    python answer_key.py places runs/*.jsonl --key key.jsonl --share 0.8 --ids-only
+    python answer_key.py credit runs/*.jsonl --key key.jsonl
+    python answer_key.py repair runs/*.jsonl --key key.jsonl > repaired.jsonl
+
+Give one JSONL file per recognizer. Each line is {"id":"clip1","text":"we met"} or a leaderboard
+row with audio_filepath and pred_text. Use the same ids in every file, in any order. The key has
+id and text. Without --key, a text beside pred_text supplies the key; rank needs no key at all.
+
+Python 3.11+. Install kaldialign (0.12+) and rapidfuzz for speed. The default just lowercases and
+removes punctuation. For leaderboard numbers, give --normalizer the trusted checkout containing
+its normalizer package (requires regex). Use --normalized on texts already prepared for scoring.
+Rank and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
+A null rate or correlation has no denominator. Agreement is not proof of what was said.
+"""
+
+import argparse
+import json
+import math
+import statistics
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterator
+from functools import lru_cache
+from itertools import combinations, groupby
+from pathlib import Path
+from typing import NamedTuple
+
+try:
+    import kaldialign
+except ImportError:
+    kaldialign = None
+
+try:
+    from rapidfuzz.distance import Levenshtein
+except ImportError:
+    Levenshtein = None
+
+Words = tuple[str, ...]
+Span = tuple[int, int]  # [start, end) in the normalized key. An empty span is a gap.
+Texts = dict[str, Words]
+
+
+def simple(text: str) -> str:
+    return "".join(c for c in text.lower() if not unicodedata.category(c).startswith("P"))
+
+
+def normalizer(folder: Path | None, normalized: bool) -> Callable[[str], str]:
+    if normalized:
+        print("Using already normalized words.", file=sys.stderr)
+        return str
+    if folder is None:
+        print("Using built-in lowercase and punctuation removal, not leaderboard normalization.", file=sys.stderr)
+        return simple
+    if folder.name == "normalizer":
+        folder = folder.parent
+    if not (folder / "normalizer" / "__init__.py").is_file():
+        raise ValueError(f"{folder}: expected the leaderboard's normalizer folder")
+    sys.path.insert(0, str(folder.resolve()))
+    try:
+        from normalizer import EnglishTextNormalizer
+    finally:
+        sys.path.pop(0)
+    print(f"Using leaderboard English normalization from {folder}.", file=sys.stderr)
+    return EnglishTextNormalizer()
+
+
+def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], str]) -> tuple[list[Texts], Texts]:
+    @lru_cache(maxsize=65536)
+    def words(text: str) -> Words:
+        return tuple(normalize(text).split())
+
+    key: Texts = {}
+
+    def read(path: Path, as_key: bool = False) -> Texts:
+        texts = {}
+        with path.open(encoding="utf-8") as handle:
+            for number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if not isinstance(row, dict):
+                    raise ValueError(f"{path}:{number}: expected one JSON object per line")
+                clip = row.get("id", row.get("audio_filepath"))
+                if not isinstance(clip, str) or not clip:
+                    raise ValueError(f"{path}:{number}: expected id or audio_filepath")
+                if clip in texts:
+                    raise ValueError(f"{path}:{number}: duplicate id {clip}")
+                # With only audio_filepath as the id, text is the key, never a missing prediction.
+                prediction = not as_key and ("pred_text" in row or "id" not in row)
+                field = "pred_text" if prediction else "text"
+                if not isinstance(row.get(field), str):
+                    raise ValueError(f"{path}:{number}: expected a string in {field} for {clip}")
+                texts[clip] = words(row[field])
+                if prediction and key_file is None and "text" in row:
+                    if not isinstance(row["text"], str):
+                        raise ValueError(f"{path}:{number}: expected a key string for {clip}")
+                    ref = words(row["text"])
+                    if key.setdefault(clip, ref) != ref:
+                        raise ValueError(f"{path}: conflicting keys for {clip}")
+        return texts
+
+    def check(name: str, texts: Texts) -> None:
+        if texts.keys() != readers[0].keys():
+            missing = sorted(readers[0].keys() - texts.keys())
+            extra = sorted(texts.keys() - readers[0].keys())
+            raise ValueError(f"{name} compared with {files[0]}: missing ids {missing}, extra ids {extra}")
+
+    readers = []
+    for path in files:
+        readers.append(read(path))
+        check(str(path), readers[-1])
+    if key_file is not None:
+        key = read(key_file, as_key=True)
+    if key_file is not None or key:
+        check(str(key_file or "embedded key"), key)
+    if not readers[0]:
+        raise ValueError(f"{files[0]}: no recordings")
+    return readers, key
+
+
+def compound(words: Words, end: int, whole: str) -> int | None:
+    """Where the words ending at end start if they spell whole, without spaces."""
+    while end and whole:
+        end -= 1
+        if not whole.endswith(words[end]):
+            return None
+        whole = whole[:-len(words[end])]
+    return None if whole else end
+
+
+def costs(a: Words, b: Words, merge: bool = False) -> list[list[int]]:
+    """Minimum edits between every pair of prefixes. Only the scorer merges compounds."""
+    rows = [list(range(len(b) + 1))]
+    for i, x in enumerate(a, 1):
+        prev, row = rows[-1], [i]
+        for j, y in enumerate(b, 1):
+            cost = min(prev[j - 1] + (x != y), prev[j] + 1, row[-1] + 1)
+            if merge and cost:
+                if i > 1 and len(x) < len(y) and (k := compound(a, i, y)) is not None:
+                    cost = min(cost, rows[k][j - 1])
+                if j > 1 and len(y) < len(x) and (k := compound(b, j, x)) is not None:
+                    cost = min(cost, prev[k])
+            row.append(cost)
+        rows.append(row)
+    return rows
+
+
+@lru_cache(maxsize=512)
+def joins(words: Words, limit: int) -> set[str]:
+    """Possible compounds no longer than the longest word on the other side."""
+    found = set()
+    for i, word in enumerate(words):
+        for j in range(i + 1, len(words)):
+            word += words[j]
+            if len(word) > limit:
+                break
+            found.add(word)
+    return found
+
+
+def distance(a: Words, b: Words) -> int:
+    if a == b:
+        return 0
+    if not a or not b:
+        return len(a) + len(b)
+    if kaldialign is not None:
+        return kaldialign.edit_distance(a, b, merge_compounds=True)["total"]
+    if Levenshtein is not None:
+        if joins(a, max(map(len, b))).isdisjoint(b) and joins(b, max(map(len, a))).isdisjoint(a):
+            return Levenshtein.distance(a, b)
+    return costs(a, b, merge=True)[-1][-1]
+
+
+def ranks(values: list[int]) -> list[float]:
+    """First place is 1. Ties share the average of their places."""
+    counts = Counter(values)
+    places, start = {}, 1
+    for value, n in sorted(counts.items()):
+        places[value] = start + (n - 1) / 2
+        start += n
+    return [places[value] for value in values]
+
+
+def correlation(a: list, b: list) -> float | None:
+    if min(a) == max(a) or min(b) == max(b):
+        return None
+    return statistics.correlation(a, b)
+
+
+def percent(count: float, words: float) -> float | None:
+    return 100 * count / words if words else None
+
+
+def rank(files: list[Path], readers: list[Texts], key: Texts) -> dict:
+    """Compare distinct readings once per clip, but give each recognizer its own vote."""
+    n = len(files)
+    totals, errors = [0] * n, [0] * n
+    if key:
+        parts = [Counter() for _ in files]
+    for clip in readers[0]:
+        lines = [r[clip] for r in readers]
+        counts = Counter(lines)
+        sums = Counter()
+        for a, b in combinations(counts, 2):
+            d = distance(a, b)
+            sums[a] += counts[b] * d
+            sums[b] += counts[a] * d
+        if key:
+            ref = key[clip]
+            against = {line: (distance(ref, line), Counter(tag for tag, _, _ in edits(ref, line))) for line in counts}
+        for i, line in enumerate(lines):
+            totals[i] += sums[line]
+            if key:
+                cost, changes = against[line]
+                errors[i] += cost
+                parts[i].update(changes)
+
+    words = sum(map(len, key.values())) if key else statistics.median(sum(map(len, r.values())) for r in readers)
+    places = ranks(totals)
+    rows = []
+    result = {"key_words" if key else "median_words": words, "recognizers": rows}
+    if key:
+        by_key = ranks(errors)
+        score = sum(errors)
+        result.update(spearman=correlation(places, by_key), key_crowd_pct=percent(score / n, words),
+                      key_place=1 + sum(t * n < score * (n - 1) for t in totals), out_of=n + 1)
+    for i in sorted(range(n), key=totals.__getitem__):
+        mean = totals[i] / (n - 1)
+        row = {"file": str(files[i]), "crowd_place": places[i], "mean_edits": mean, "crowd_pct": percent(mean, words)}
+        if key:
+            row.update(key_errors=errors[i], wer_pct=percent(errors[i], words), key_place=by_key[i],
+                       gain_with_key=places[i] - by_key[i], wrong_pct=percent(parts[i]["replace"], words),
+                       dropped_pct=percent(parts[i]["delete"], words), added_pct=percent(parts[i]["insert"], words))
+        rows.append(row)
+    return result
+
+
+def edits(a: Words, b: Words, *, credit: bool = False) -> Iterator[tuple[str, int, int]]:
+    """Word edits for voting: walk back, preferring a pair, then a drop. Credit uses RapidFuzz's tie order."""
+    if a == b:
+        return
+    if credit and Levenshtein is not None:
+        yield from Levenshtein.editops(a, b)
+        return
+    start, i, j = 0, len(a), len(b)
+    if credit:
+        # RapidFuzz sets aside common ends before choosing among tied edits.
+        while start < min(i, j) and a[start] == b[start]:
+            start += 1
+        while min(i, j) > start and a[i - 1] == b[j - 1]:
+            i -= 1
+            j -= 1
+    d = costs(a[start:i], b[start:j])
+    i, j = i - start, j - start
+    steps = []
+    while i or j:
+        drop = i and d[i - 1][j] + 1 == d[i][j]
+        pair = i and j and d[i - 1][j - 1] + (a[start + i - 1] != b[start + j - 1]) == d[i][j]
+        if credit:
+            pair = i and j and not drop and d[i][j - 1] >= d[i - 1][j - 1]
+        if pair:
+            i -= 1
+            j -= 1
+            if a[start + i] != b[start + j]:
+                steps.append(("replace", start + i, start + j))
+        elif drop:
+            i -= 1
+            steps.append(("delete", start + i, start + j))
+        else:
+            j -= 1
+            steps.append(("insert", start + i, start + j))
+    yield from reversed(steps)
+
+
+class Change(NamedTuple):
+    span: Span
+    words: Words
+    share: float
+
+
+def votes(key: Words, readings: list[Words]) -> tuple[dict[Words, dict[Span, Words]], dict[Span, Counter]]:
+    """A vote changes one key word, or adds an entire string in one gap. No vote means the key stands."""
+    said, counts = {}, defaultdict(Counter)
+    for reading, n in Counter(readings).items():
+        changes = {}
+        for span, ops in groupby(edits(key, reading), lambda op: (op[1], op[1] + (op[0] != "insert"))):
+            words = tuple(reading[j] for tag, _, j in ops if tag != "delete")
+            changes[span] = words
+            counts[span][words] += n
+        said[reading] = changes
+    return said, dict(sorted(counts.items()))
+
+
+def elected(counts: dict[Span, Counter], n: int, share: float, omit: dict[Span, Words] | None = None) -> list[Change]:
+    """The most popular alternative at each place, first in lexical order on a tie. The threshold is inclusive."""
+    chosen = []
+    if omit is not None:
+        n -= 1
+    for span, alternatives in counts.items():
+        own = omit.get(span) if omit is not None else None
+        negative, words = min(((alt == own) - count, alt) for alt, count in alternatives.items())
+        if -negative / n >= share:
+            chosen.append(Change(span, words, -negative / n))
+    return chosen
+
+
+def repair(key: Words, changes: list[Change]) -> Words:
+    if not changes:
+        return key
+    result, start = [], 0
+    for (lo, hi), words, _ in changes:
+        result.extend(key[start:lo])
+        result.extend(words)
+        start = hi
+    result.extend(key[start:])
+    return tuple(result)
+
+
+def slots(base: Words, other: Words) -> Iterator[tuple[tuple[int, int], str | None]]:
+    """Changed words of base and, in each gap, added words counted from the left."""
+    previous, offset = -1, 0
+    for tag, i, j in edits(base, other, credit=True):
+        if tag == "insert":
+            offset = offset + 1 if previous == i else 1
+            previous = i
+            yield (i, offset), other[j]
+        else:
+            yield (i, 0), None if tag == "delete" else other[j]
+
+
+def credit_rule(errors: list[int], credit: list[int]) -> dict:
+    """Predict Spearman from the spread and slope of credit, assuming jointly normal errors and credit."""
+    variance = statistics.variance(errors)
+    if not variance:
+        return {"L": None, "B": None, "predicted_spearman": None}
+    # Corr(e, e-b) = (1-B) / sqrt(1 + L² - 2B). Use the counts directly to avoid cancellation.
+    r = correlation(errors, [e - b for e, b in zip(errors, credit, strict=True)])
+    return {"L": math.sqrt(statistics.variance(credit) / variance),
+            "B": statistics.covariance(errors, credit) / variance,
+            "predicted_spearman": None if r is None else 6 / math.pi * math.asin(r / 2)}
+
+
+def credit(files: list[Path], readers: list[Texts], key: Texts, share: float) -> dict:
+    """Leave the judged reading out of both the flags and the repair, then compare it and the key to that repair."""
+    totals = [Counter() for _ in files]
+    for clip, ref in key.items():
+        lines = [r[clip] for r in readers]
+        said, counts = votes(ref, lines)
+        scores = {}
+        for line, own in said.items():
+            chosen = elected(counts, len(lines), share, own)
+            fixed = repair(ref, chosen)
+            wrong = dict(slots(fixed, ref))
+            # Both differ from the repair: one point. The same mistake: one more.
+            benefit = sum(1 + (wrong[k] == word) for k, word in slots(fixed, line) if k in wrong) if wrong else 0
+            errors = distance(ref, line)
+            scores[line] = {
+                "places": len(chosen), "kept_key": sum(c.span not in own for c in chosen), "credit": benefit,
+                "repaired_errors": distance(fixed, line) if fixed != ref else errors, "key_errors": errors,
+            }
+        for total, line in zip(totals, lines, strict=True):
+            total.update(scores[line])
+    errors = [t["repaired_errors"] for t in totals]
+    result = credit_rule(errors, [t["credit"] for t in totals])
+    result["observed_spearman"] = correlation(ranks(errors), ranks([t["key_errors"] for t in totals]))
+    result["recognizers"] = [dict(file=str(path), **t, kept_key_pct=percent(t["kept_key"], t["places"]))
+                             for path, t in zip(files, totals, strict=True)]
+    return result
+
+
+def report_places(readers: list[Texts], key: Texts, share: float, *, write_key: bool, ids_only: bool) -> None:
+    words = gaps = 0
+    for clip, ref in key.items():
+        _, counts = votes(ref, [r[clip] for r in readers])
+        chosen = elected(counts, len(readers), share)
+        for (lo, hi), new, fraction in chosen:
+            words += lo != hi
+            gaps += lo == hi
+            if not write_key:
+                kind = "add" if lo == hi else "replace" if new else "drop"
+                row = {"id": clip, "position": lo, "change": kind, "share": fraction}
+                if not ids_only:
+                    row.update(key=" ".join(ref[lo:hi]), crowd=" ".join(new))
+                print(json.dumps(row, ensure_ascii=False))
+        if write_key:
+            print(json.dumps({"id": clip, "text": " ".join(repair(ref, chosen))}, ensure_ascii=False))
+    print(f"Clips: {len(key)}. Changes: {words + gaps} (key words: {words}, gaps: {gaps}).", file=sys.stderr)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, description in {
+        "rank": "Order by mean edits to all other readers per 100 key words (or median total words without a key). "
+                "Gain is crowd place minus key place. Ties share a place. The key never votes; its place is one plus "
+                "the number of readers with smaller mean distance. Wrong, dropped and added words per 100 key words "
+                "use the alignment from places without merging compounds, so their rates need not sum to wer_pct.",
+        "places": "Show disputed words and gaps. Count words from zero. Additions go before the given position.",
+        "repair": "Write the normalized key with the agreed changes, one JSON line per recording.",
+        "credit": "Repair without the reader being judged. Count how often it keeps the key there. Credit counts "
+                  "words where both differ from the repair, twice for the same mistake. L is the spread of credit "
+                  "divided by the spread of repaired errors; B is the slope of credit against those errors.",
+    }.items():
+        command = commands.add_parser(name, help=description, description=description)
+        command.add_argument("files", nargs="+", type=Path, metavar="FILE", help="one JSONL file per recognizer")
+        command.add_argument("--key", type=Path, help="JSONL key, overriding any text beside pred_text")
+        group = command.add_mutually_exclusive_group()
+        group.add_argument("--normalizer", type=Path, metavar="PATH", help="trusted leaderboard checkout or package")
+        group.add_argument("--normalized", action="store_true", help="only split on whitespace")
+        if name != "rank":
+            command.add_argument("--share", type=float, default=0.5,
+                                 help="minimum fraction for one alternative (default 0.5); ties go in dictionary order")
+        if name == "places":
+            command.add_argument("--ids-only", action="store_true", help="omit both texts, keep ids and positions")
+    args = parser.parse_args(argv)
+    if len({p.resolve() for p in args.files}) != len(args.files):
+        parser.error("give each recognizer file only once")
+    if args.command in ("rank", "credit") and len(args.files) < 2:
+        parser.error(f"{args.command} needs at least two recognizers")
+    if args.command != "rank" and not 0 < args.share <= 1:
+        parser.error("--share must be greater than zero and at most one")
+    readers, key = load(args.files, args.key, normalizer(args.normalizer, args.normalized))
+    if args.command != "rank" and not key:
+        parser.error("supply --key or a text field beside pred_text")
+    if args.command == "rank":
+        print(json.dumps(rank(args.files, readers, key), indent=2))
+    elif args.command == "credit":
+        print(json.dumps(credit(args.files, readers, key, args.share), indent=2))
+    else:
+        report_places(readers, key, args.share, write_key=args.command == "repair",
+                      ids_only=args.command == "places" and args.ids_only)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, ImportError) as error:
+        sys.exit(str(error))
