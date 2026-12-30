@@ -17,6 +17,52 @@ import torch
 _CHUNK = 8192
 
 
+def _wide_product(x, weight):
+    """FP16 inputs and FP32 accumulation. The CPU path checks rounding, not speed."""
+    if x.is_cuda:
+        return torch.mm(x, weight, out_dtype=torch.float32)
+    return x.float() @ weight.float()
+
+
+class _WideGradient(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, weight):
+        ctx.save_for_backward(x, weight)
+        return torch.nn.functional.linear(x, weight)
+
+    @staticmethod
+    @torch.autograd.function.once_differentiable
+    def backward(ctx, upstream):
+        x, weight = ctx.saved_tensors
+        # Scale before narrowing so small derivatives survive. Undo the exact power of two in FP32.
+        delta = (upstream.reshape(-1, weight.shape[0]) * 1024).half()
+        dx = dw = None
+        if ctx.needs_input_grad[0]:
+            dx = _wide_product(delta, weight.half()).mul_(1 / 1024).view_as(x)
+        if ctx.needs_input_grad[1]:
+            dw = _wide_product(delta.t(), x.reshape(-1, weight.shape[1]).half()).mul_(1 / 1024)
+        return dx, dw
+
+
+class GradientLinear(torch.nn.Module):
+    """Replace a bias-free encoder projection for training; reuse its parameter and state-dict key.
+
+    Forward stays in FP32. Only gradient products use tensor cores. As in the pilot, clip with
+    error_if_nonfinite=True before the optimizer step: scaled derivatives must fit in FP16.
+    """
+
+    def __init__(self, layer: torch.nn.Linear):
+        super().__init__()
+        if layer.bias is not None or layer.weight.dtype != torch.float32:
+            raise ValueError('expected a bias-free float32 projection')
+        self.weight = layer.weight
+
+    def forward(self, x):
+        if x.dtype != torch.float32 or torch.is_autocast_enabled(x.device.type):
+            raise ValueError('the forward pass requires float32')
+        return _WideGradient.apply(x, self.weight)
+
+
 class Kernel:
     def __init__(self, library: Path):
         run = C.CDLL(str(library.resolve())).tdt_posterior
@@ -77,13 +123,7 @@ def _first(head, enc, dec, positions, blank, mixed):
         weight = weight.half()
     labels, jumps = weight[:blank + 1].t(), weight[blank + 1:].t()
 
-    def product(x, w):
-        if not mixed:
-            return x @ w
-        if x.is_cuda:
-            return torch.mm(x, w, out_dtype=torch.float32)
-        # CPU numerical check of the same input rounding, not an accelerated CPU path.
-        return x.float() @ w.float()
+    product = _wide_product if mixed else torch.mm
 
     chunks = []
     for i, t, j, follow in positions.split(_CHUNK, dim=1):

@@ -77,3 +77,27 @@ def test_refuses_overflow_instead_of_skipping_a_training_example(solve, model):
         enc[0, 0, 0] = 100_000
     with pytest.raises(FloatingPointError):
         tdt_loss.likelihood(net, enc, [1, 1, 1], [[], [0], [1, 1]], solve)
+
+
+def test_gradient_products_preserve_small_derivatives_and_forward_values():
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(12)
+        layer = torch.nn.Linear(8, 16, bias=False)
+        x = torch.randn(4, 3, 8).transpose(0, 1).requires_grad_()
+    before = layer(x)
+    # A direct FP16 cast would erase this entire gradient.
+    incoming = torch.full_like(before, 2 ** -27)
+    want = torch.autograd.grad(before, (x, layer.weight), incoming)
+    after = tdt_loss.GradientLinear(layer)(x)
+    torch.testing.assert_close(after, before, atol=0, rtol=0)
+    actual = torch.autograd.grad(after, (x, layer.weight), incoming)
+    for a, b in zip(actual, want, strict=True):
+        assert (a - b).norm() < .001 * b.norm()
+
+
+def test_gradient_overflow_stops_the_update():
+    layer = torch.nn.Linear(8, 16, bias=False)
+    y = tdt_loss.GradientLinear(layer)(torch.ones(2, 8))
+    y.backward(torch.full_like(y, 100.))
+    with pytest.raises(RuntimeError, match='non-finite'):
+        torch.nn.utils.clip_grad_norm_(layer.parameters(), 1., error_if_nonfinite=True)

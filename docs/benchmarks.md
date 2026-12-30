@@ -10520,3 +10520,37 @@ Both arms left 200 quiet clips blank. There was no second setting or seed.
 The record also checks the reusable CUDA loss against the timed prototype
 on one 70,992-node batch. Both kept 1,332 nodes. Their relative loss
 difference was below 0.00000002. This is a numerical check, not another timing.
+
+## AgentBench W12: lower precision for gradients only — 2026-12-30
+
+**The two CUDA changes together cut training-step time by 20.1% against the
+original trainer on four more batches.** This [second measurement](../benchmarks/results/20261230-agentbench-w12-gradient.json)
+compares all three ways on the same batches. It does not multiply speedups
+from different studies. Nothing changes in the [app](../README.md#model-and-network-contract).
+
+| Sum of four batch medians | Seconds | Time saved against original |
+|---|---:|---:|
+| Original trainer | 3.298 | |
+| Mixed joint loss | 2.968 | 10.0% |
+| Mixed joint loss and feed-forward gradients | 2.634 | 20.1% |
+
+In the 12 trained encoder blocks the second change uses 16-bit inputs to
+the two backward matrix products of each of 48 feed-forward projections.
+The sums, stored weights and forward pass stay in 32 bits. Scaling the
+incoming gradient by 1,024 before rounding protects small values. Clipping
+with `error_if_nonfinite=True` must reject overflow before the update.
+The optional `GradientLinear` in [tdt_loss.py](../bench/agentbench/tdt_loss.py)
+takes an existing bias-free projection and shares its weight.
+
+The second change saved another 11.24% against the mixed loss alone, over
+the required 10%. The two gave identical forward losses. Against the
+original trainer, relative loss errors were below 0.00000009, gradient
+cosines above 0.99999 and relative norm errors below 0.00005. Peak allocation
+stayed at 6.43 GB. All fixed limits held.
+
+The four batches follow the eight of the first measurement in the same
+training order. Each has 70,000 to 105,000 nodes. The first launch stopped
+before measurement because it expected a bias. The measurement used the
+actual bias-free layers. On one batch the reusable implementation also
+passed the checks on all trained tensors. As before, the optimizer's rate
+was zero. Only training a model can show what happens after many updates.
