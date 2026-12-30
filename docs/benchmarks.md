@@ -11009,3 +11009,141 @@ these references is claimed. It also puts the first W13 test in another light:
 there the pair was 0.21 points worse than shipping Granite over six corpora with
 original references, but on corrected VoxPopuli text it makes 1.57 points fewer
 errors (1.20 to 1.93).
+
+## AgentBench W14: answer keys on trial — 2026-12-31
+
+**The recognizers of a leaderboard order each other better than a flawed answer
+key does. On an unread half of VoxPopuli the rank correlation with a human
+correction is 0.92 for the mean distance to the other recognizers and −0.01 for
+the official key.** 18 of 21 [gates](../research/prereg/agentbench-w14.md) that
+were pushed first hold. The data are the public transcripts of 122 recognizers;
+nothing here concerns the [app](../README.md#model-and-network-contract). All
+numbers are in the [evidence](../benchmarks/results/20261231-agentbench-w14-keys.json)
+and in a [table of every recognizer](../benchmarks/results/20261231-agentbench-w14-models.json).
+
+"Crowd distance" is the mean word distance of a transcript to those of all other
+single models, by the leaderboard's own scorer. It uses no key.
+
+| Second half | Found | Holds |
+|---|---|---|
+| A1. 99 models below 5% on VoxPopuli: correlation with the corrected key, crowd minus official key | +0.94 (0.77 to 1.07) | yes |
+| A2. 47 better models on Earnings22: the same against Rev's key, three new calls; six calls | +0.25; +0.34 (0.19 to 0.49) | yes |
+| A3. 42 models: correlation with error rates on private recordings, crowd minus public key, mean of five sets | +0.11 (0.09 to 0.12), ahead on 4 of 5 | yes |
+| B1. Places per 100 key words that 80% of the crowd contradicts with one voice, GigaSpeech and LibriSpeech clean | 2.18 and 0.48 | yes |
+| B2. Words of the original VoxPopuli key that half of the crowd contradicts with one voice: wrong; share of wrong words found | 92%; 82% | yes |
+| B3. Place by crowd distance of the original and of the corrected VoxPopuli key among 123 | 106 and 33 | yes |
+| B4. Models that beat a perfect transcript under the original VoxPopuli key | 54 of 122 | yes |
+| C1, C4. Correlation of the original key with the truth, 61 better models; the same predicted from the first half | −0.17; −0.18 | yes |
+| C2. Writing the key's contradicted words against places gained under the key, median of six sets | 0.54 (0.48 to 0.60) | yes |
+| C3. That habit from set to set | 0.27 (0.13 to 0.34) | yes |
+| D1. Equal vote of three models, 5.0 billion parameters, against the best single model | −0.24 points (−0.30 to −0.18) | yes |
+| D2. Vote of three permissive models, 1.9 billion, against its strongest member | −0.24 (−0.38 to −0.12) | yes |
+| D3. Vote of five permissive models, 2.9 billion, against the best single model | −0.06 (−0.20 to +0.17) | **no** |
+| D4. The vote of D1 within 0.15 points of the published ensemble of 20.4 billion | +0.08 (0.03 to 0.13) | yes |
+| D5. The vote chosen with the wrong key beats that key's best model under it | +0.08 (−0.27 to +0.43) | **no** |
+| E1. As a third reader a model of 140 million parameters gains more than one of 2 billion | −0.05 (−0.27 to +0.12) | **no** |
+| E2. It gains at least 0.05 points over the first model alone | 0.22 (0.12 to 0.36) | yes |
+| F1. Independent voters that 122 models are worth | 2.17 (2.03 to 2.31) | yes |
+| F2. Errors correlate more within a family than between families | +0.13 and +0.15 | yes |
+
+A2 rests on redrawn blocks. If whole calls are redrawn, the interval for the six
+calls includes zero (−0.11 to +0.47).
+
+**The amount of doubtful words does not say how well a key orders recognizers.**
+This part was found after the gates, on both halves. Half of the crowd contradicts
+the keys of GigaSpeech and of original VoxPopuli with one voice at about the same
+share of their words, 5 to 6%. The first gives the best order of all sets (0.92 and 0.93 with
+the private scores), the second the worst (0.34 and 0.35). GigaSpeech's errors
+cost every model about the same. VoxPopuli's are written by some models and not
+by others.
+
+**An editing style can do the same.** SPGISpeech's [style
+guide](https://arxiv.org/abs/2508.05554) removes fillers, stutters and false
+starts. Only 1.5% of its words are contradicted, but its order agrees poorly with
+the private scores (0.54). Without the added words the agreement is 0.70 and
+0.72; the crowd has 0.83 and 0.82. Granite Speech 5.0 470M exists in two versions.
+On the second half of SPGISpeech the one that also learned from SPGISpeech and
+GigaSpeech takes place 9 by the key, the other place 67. By crowd distance the two
+are at places 36 and 68, and on LibriSpeech never more than seven places apart.
+
+**The crowd repairs a key.** With every place changed where half of the models say
+one and the same other thing, the original VoxPopuli key falls from 6.0% to 2.0%
+wrong words on the second half, and orders the 99 models with 0.91 instead of
+−0.08. With the stricter limit of 80% the words improve to 3.2%, the order hardly
+(0.20).
+
+**Choosing a recognizer for one's own audio.** Of five random recognizers from the
+better 60, the one closest to the other four is 0.36 points worse than the best of
+the five on the second half. The one that is best on the other public sets is 0.35
+worse, a random one 1.17, and the one that the original VoxPopuli key names 2.17
+on that set.
+
+**Where the crowd is no better.** One yardstick made of all five sets gives 0.946
+for the crowd and 0.942 for the keys. In ten other languages the crowd distance on
+one set predicts the order on another set as well as that set's key does and not
+better: 0.735 and 0.737 over 36 pairs of sets. A single excellent judge is
+better than the crowd (0.99 against 0.92), and models with rare habits lose places
+that they do not deserve to lose.
+
+**Against published ensembles** the frozen votes reach their level with fewer
+parameters, not more: on the second half 3.53% with 5.0 billion and 3.50% with 9.1
+billion, against 3.44% for AISpeech pro with 20.4 billion.
+
+Nobody has listened to the contradicted places of GigaSpeech, AMI, LibriSpeech and
+SPGISpeech. Where two recognizers scored both wordings against the sound, they
+took the crowd's side at 81 of 89 places of GigaSpeech. They belong to the crowd,
+and on AMI they also prefer shorter texts when the recording runs backwards.
+
+## AgentBench W14: a third small reader on new general speech — 2026-12-31
+
+**On nine corpora the W11 pair makes 4.51% word errors by the present scorer of
+the Open ASR Leaderboard (4.10 to 4.96), and 5.07% by the rules that W11 had
+registered.** Four of the nine come from recordings that no system here had read.
+A third reader of 116 MB does not lower it. The
+[protocol](../research/prereg/agentbench-w14.md) was pushed first, and all numbers
+are in the [evidence](../benchmarks/results/20261231-agentbench-w14-general.json).
+The [app](../README.md#model-and-network-contract) has not changed.
+
+T is the pair (P) with Moonshine streaming small in 6 bits as a third reader, 996 MB
+together. B is shipping Granite.
+
+| Word errors, present scorer | P | T | B | T minus P |
+|---|---:|---:|---:|---|
+| LibriSpeech clean, 1,500 new clips | 1.06% | 1.00% | 0.92% | −0.07 (−0.13 to −0.01) |
+| LibriSpeech other, 1,500 | 2.19% | 2.21% | 2.20% | +0.01 (−0.06 to +0.10) |
+| AMI, 3,000 | 9.48% | 9.21% | 8.95% | −0.26 (−0.41 to −0.09) |
+| FLEURS, 153 | 3.23% | 3.42% | 4.10% | +0.19 (−0.03 to +0.39) |
+| **Mean of four** | **3.99%** | **3.96%** | **4.04%** | −0.03 (−0.10 to +0.04) |
+| Mean of nine | 4.51% | 4.51% | | −0.01 (−0.07 to +0.05) |
+| Mean of nine, W11's rules | 5.07% | 5.00% | | −0.07 (−0.14 to 0.00) |
+
+| Gate | Found | Holds |
+|---|---|---|
+| G1. T minus P on four corpora, interval below zero | −0.03 (−0.10 to +0.04) | **no** |
+| G2. T minus B, interval below zero | −0.08 (−0.25 to +0.07) | **no** |
+| G3. T on nine corpora below 5.00% | 4.51% (4.09 to 4.96) | yes |
+| G4. T drops no more passages of two or more words than it restores | 27 against 69 | yes |
+
+- **The nine** are the four above, the December rows of GigaSpeech, SPGISpeech and
+  Common Voice, which are open development data, and the pair's stored W11 rates on
+  corrected VoxPopuli and Earnings22. W11's test was built in the same way.
+- **What the scorer changes.** The present one counts split compounds as correct
+  and normalizes more spellings. Much of what a third reader gained under the old
+  rules was of this kind.
+- All 92 speakers of the new LibriSpeech and AMI clips also occur, with other
+  clips, in W11's test. No clip of them was used for training or development.
+
+**Two spent tests on the present scale.** The stored readings of W11's independent
+test and of its eight technical sets were counted again with the present scorer.
+This is [post hoc](../benchmarks/results/20261231-agentbench-w14-rescore.json); the
+registered results stay the registered results.
+
+| | Registered rules | Present scorer |
+|---|---:|---|
+| General speech, nine corpora, P | 5.15% | 4.56% (3.95 to 5.22) |
+| The same, shipping Granite | 5.66% | 5.25% |
+| Technical speech, eight sets, P | 5.42% | 3.59% (3.05 to 4.18) |
+| The same, shipping Granite | 6.88% | 5.13% |
+
+The technical sets had been read before and share a speaker with the training
+speech, so no scorer can make them an independent proof.

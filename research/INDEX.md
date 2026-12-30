@@ -34,6 +34,7 @@ language model in one file under 1 GB. W12 is a set of open trials in the
 [paper draft](paper/README.md) puts W11 to W13 together for discussion.
 [W14](prereg/agentbench-w14.md) freezes the confirmation of what 122 public recognizers say about
 their answer keys, and one reading of new recordings by a system of three recognizers under 1 GB.
+Its results are in the [record](../docs/benchmarks.md#agentbench-w14-answer-keys-on-trial--2026-12-31).
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
