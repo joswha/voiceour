@@ -32,6 +32,8 @@ language model in one file under 1 GB. W12 is a set of open trials in the
 [W13](prereg/agentbench-w13.md) freezes the test of a third reader on general speech, and its
 [second test](prereg/agentbench-w13-vote.md) that of votes of four and five recognizers. The
 [paper draft](paper/README.md) puts W11 to W13 together for discussion.
+[W14](prereg/agentbench-w14.md) freezes the confirmation of what 122 public recognizers say about
+their answer keys, and one reading of new recordings by a system of three recognizers under 1 GB.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
