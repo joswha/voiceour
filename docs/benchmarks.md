@@ -10600,3 +10600,29 @@ The [published training study](https://besimple.ai/blogs/inkling-post-training)
 used 100 hours of targeted human speech and a separate replay set. Its
 training data is not part of the public benchmark. VoiceCodeBench stays
 test-only.
+
+## AgentBench W12: 48 updates with each CUDA trainer — 2026-12-30
+
+**The two changes together saved 19.8% of the update time at a nonzero
+learning rate.** The [paired run](../benchmarks/results/20261230-agentbench-w12-updates.json)
+starts each trainer from the same transducer weights. Unlike the
+[fixed-weight measurement](#agentbench-w12-lower-precision-for-gradients-only--2026-12-30),
+the two copies can now move apart.
+
+| Same 48 training batches | Original | Mixed loss and gradients |
+|---|---:|---:|
+| Update time, seconds | 37.21 | 29.83 |
+| Loss on eight separate batches, before | 797.082 | 797.082 |
+| Loss on those batches, after | 494.840 | 494.772 |
+
+The trainers took turns going first in blocks of eight steps, with fresh
+AdamW states, a peak rate of 0.00001 and clipping at one. Both read the same
+382 training clips. The clocks exclude switching trainers and loading the
+weights and optimizer states. The original full-precision loss measures both
+endpoints on 63 other clips. These are training-partition clips, not an
+independent speech test.
+
+The cumulative training losses differ by 0.004% and the endpoint losses by
+0.014%, below the 1% limits. The cosine of the two weight changes is 0.999976,
+above the required 0.99. This does not show equal accuracy or stability over
+an epoch. Neither copy is a candidate for the [app](../README.md#model-and-network-contract).
