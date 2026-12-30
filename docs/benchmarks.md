@@ -10397,3 +10397,53 @@ Redraw speakers 10,000 times. A gain needs the upper 95% limit for the paired
 difference below zero. A clear lead over the best published 2.73% needs at
 most 2.457% and an upper limit below 2.73%. This tests transfer, not the
 nine-corpus or jargon goal.
+
+## AgentBench W12: faster transducer training on CUDA — 2026-12-30
+
+**A training step took 9.25% less time on a GeForce RTX 2070 SUPER.** The
+first pass over the joint network ran 1.82 times as fast. This is a
+[training measurement](../benchmarks/results/20261230-agentbench-w12-training.json),
+not a change to the [app](../README.md#model-and-network-contract) or evidence
+of lower word error rates.
+
+The first pass scores 696,881 combinations of audio frame and label history
+in eight batches. Only 12,306 carry enough probability to enter the gradient
+pass. The new calculation rounds the inputs of the first matrix products to
+16 bits, keeps their sums and the normalization in 32 bits and scores the
+retained nodes again in 32 bits. Their expected counts weight the change in
+log probability to correct the loss. This costs no third pass. The counts
+and the gradient are still approximations.
+
+| Sum of batch medians in seconds | Original | Layout change only | Mixed precision |
+|---|---:|---:|---:|
+| First pass, eight batches | 1.199 | 1.036 | 0.658 |
+| Training step, four batches | 2.838 | 2.749 | 2.575 |
+
+The layout change folds in the bias and separates label and duration
+products. The first pass has nine timed rounds, the step four, with rotating
+order. Steps use cached lower blocks and include backward propagation,
+clipping and AdamW at zero learning rate. Peak allocation was 6.45 GB for
+all three. A full training run was not timed.
+
+The largest relative loss difference was below 0.00000013, the lowest
+gradient cosine above 0.99999 and the largest relative norm difference below
+0.000055. The checks include repeated labels, an empty target and a wide
+range of input values. Two batches also compare every trained tensor.
+An overflowing input was refused. The fixed thresholds were 1.5 times the
+first-pass speed, 5% less time per step, loss error below 0.0001, cosine at
+least 0.9999 and norm error below 0.001.
+
+The timing is for the research prototype. The reusable
+[loss](../bench/agentbench/tdt_loss.py) and [posterior kernel](../bench/agentbench/tdt_posterior.cpp)
+are checked against an enumeration of all legal paths on tiny inputs:
+
+```sh
+cd bench
+uv --no-config run --with torch==2.11.0 pytest -q tests/test_agentbench_tdt_loss.py
+```
+
+**A separate M5 Ultra test missed its speed target.** Keeping the upper
+blocks' activations instead of recomputing them gave a median time ratio of
+0.893 on eight paired batches. The limit was 0.85. Ratios ranged from 0.36
+to 3.15. This measures the forward and backward passes and clipping, not the
+optimizer. The Mac trainer keeps recomputation.
