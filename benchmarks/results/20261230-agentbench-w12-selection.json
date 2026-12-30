@@ -1,0 +1,990 @@
+{
+  "baseline": "P-third-mean-um",
+  "headroom": {
+    "dev": {
+      "exact_first": {
+        "complete": 73,
+        "cost": 194,
+        "edits": 140,
+        "misses": {
+          "account_or_record_number": 1,
+          "code_symbol": 1,
+          "command": 3,
+          "email_address": 2,
+          "port_number": 1,
+          "postal_address": 3,
+          "product_code": 3,
+          "reference_id": 2,
+          "time": 1,
+          "url": 1
+        },
+        "values": 422
+      },
+      "first": {
+        "complete": 56,
+        "cost": 431,
+        "edits": 317,
+        "misses": {
+          "account_or_record_number": 2,
+          "code_symbol": 1,
+          "command": 5,
+          "email_address": 4,
+          "file_path": 3,
+          "port_number": 1,
+          "postal_address": 4,
+          "product_code": 4,
+          "reference_id": 3,
+          "time": 1,
+          "url": 10
+        },
+        "values": 402
+      },
+      "hindsight": {
+        "complete": 73,
+        "cost": 194,
+        "edits": 140,
+        "misses": {
+          "account_or_record_number": 1,
+          "code_symbol": 1,
+          "command": 3,
+          "email_address": 2,
+          "port_number": 1,
+          "postal_address": 3,
+          "product_code": 3,
+          "reference_id": 2,
+          "time": 1,
+          "url": 1
+        },
+        "values": 422
+      },
+      "options": 5216,
+      "places": 1526,
+      "replay": {
+        "complete": 62,
+        "cost": 356,
+        "edits": 260,
+        "misses": {
+          "account_or_record_number": 1,
+          "code_symbol": 2,
+          "command": 4,
+          "email_address": 3,
+          "file_path": 1,
+          "port_number": 1,
+          "postal_address": 5,
+          "product_code": 3,
+          "reference_id": 3,
+          "time": 1,
+          "url": 8
+        },
+        "values": 408
+      },
+      "replay_differences": {
+        "first": 6,
+        "spoken": 9
+      },
+      "rows": 91,
+      "script": {
+        "complete": 91,
+        "cost": 0,
+        "edits": 0,
+        "misses": {},
+        "values": 440
+      },
+      "second": {
+        "complete": 53,
+        "cost": 522,
+        "edits": 369,
+        "misses": {
+          "account_or_record_number": 3,
+          "acronym_or_initialism": 2,
+          "cli_flag": 1,
+          "code_symbol": 2,
+          "command": 7,
+          "email_address": 5,
+          "environment_variable": 1,
+          "file_path": 7,
+          "phone_extension": 1,
+          "postal_address": 6,
+          "product_code": 3,
+          "reference_id": 4,
+          "spelled_sequence": 1,
+          "time": 1,
+          "url": 7
+        },
+        "values": 389
+      },
+      "spoken": {
+        "complete": 63,
+        "cost": 347,
+        "edits": 257,
+        "misses": {
+          "account_or_record_number": 1,
+          "code_symbol": 1,
+          "command": 4,
+          "email_address": 3,
+          "file_path": 1,
+          "port_number": 1,
+          "postal_address": 5,
+          "product_code": 3,
+          "reference_id": 3,
+          "url": 8
+        },
+        "values": 410
+      }
+    },
+    "general": {
+      "first": {
+        "corpora": {
+          "ami": {
+            "delete": 55,
+            "insert": 27,
+            "replace": 77,
+            "wer": 9.341951,
+            "words": 1702
+          },
+          "common-voice": {
+            "delete": 18,
+            "insert": 13,
+            "replace": 111,
+            "wer": 7.557211,
+            "words": 1879
+          },
+          "earnings22": {
+            "delete": 73,
+            "insert": 100,
+            "replace": 145,
+            "wer": 9.369476,
+            "words": 3394
+          },
+          "fleurs": {
+            "delete": 35,
+            "insert": 17,
+            "replace": 124,
+            "wer": 3.890363,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "delete": 97,
+            "insert": 97,
+            "replace": 219,
+            "wer": 9.729093,
+            "words": 4245
+          },
+          "ls-clean": {
+            "delete": 16,
+            "insert": 2,
+            "replace": 40,
+            "wer": 1.556211,
+            "words": 3727
+          },
+          "ls-other": {
+            "delete": 13,
+            "insert": 6,
+            "replace": 83,
+            "wer": 3.172628,
+            "words": 3215
+          },
+          "spgispeech": {
+            "delete": 16,
+            "insert": 58,
+            "replace": 70,
+            "wer": 2.974592,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "delete": 107,
+            "insert": 92,
+            "replace": 138,
+            "wer": 7.567932,
+            "words": 4453
+          }
+        },
+        "wer": 6.128829,
+        "without_vox": 5.948941
+      },
+      "hindsight": {
+        "corpora": {
+          "ami": {
+            "delete": 39,
+            "insert": 16,
+            "replace": 35,
+            "wer": 5.287897,
+            "words": 1702
+          },
+          "common-voice": {
+            "delete": 17,
+            "insert": 7,
+            "replace": 63,
+            "wer": 4.630122,
+            "words": 1879
+          },
+          "earnings22": {
+            "delete": 59,
+            "insert": 51,
+            "replace": 105,
+            "wer": 6.334708,
+            "words": 3394
+          },
+          "fleurs": {
+            "delete": 22,
+            "insert": 12,
+            "replace": 62,
+            "wer": 2.122016,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "delete": 82,
+            "insert": 70,
+            "replace": 176,
+            "wer": 7.726737,
+            "words": 4245
+          },
+          "ls-clean": {
+            "delete": 5,
+            "insert": 1,
+            "replace": 19,
+            "wer": 0.670781,
+            "words": 3727
+          },
+          "ls-other": {
+            "delete": 4,
+            "insert": 4,
+            "replace": 47,
+            "wer": 1.710731,
+            "words": 3215
+          },
+          "spgispeech": {
+            "delete": 13,
+            "insert": 20,
+            "replace": 30,
+            "wer": 1.301384,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "delete": 74,
+            "insert": 58,
+            "replace": 90,
+            "wer": 4.985403,
+            "words": 4453
+          }
+        },
+        "wer": 3.863309,
+        "without_vox": 3.723047
+      },
+      "options": 16309,
+      "places": 4774,
+      "replay": {
+        "corpora": {
+          "ami": {
+            "delete": 54,
+            "insert": 18,
+            "replace": 56,
+            "wer": 7.520564,
+            "words": 1702
+          },
+          "common-voice": {
+            "delete": 19,
+            "insert": 17,
+            "replace": 91,
+            "wer": 6.758914,
+            "words": 1879
+          },
+          "earnings22": {
+            "delete": 76,
+            "insert": 89,
+            "replace": 134,
+            "wer": 8.809664,
+            "words": 3394
+          },
+          "fleurs": {
+            "delete": 38,
+            "insert": 19,
+            "replace": 114,
+            "wer": 3.779841,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "delete": 98,
+            "insert": 94,
+            "replace": 216,
+            "wer": 9.611307,
+            "words": 4245
+          },
+          "ls-clean": {
+            "delete": 11,
+            "insert": 1,
+            "replace": 30,
+            "wer": 1.126912,
+            "words": 3727
+          },
+          "ls-other": {
+            "delete": 9,
+            "insert": 8,
+            "replace": 63,
+            "wer": 2.488336,
+            "words": 3215
+          },
+          "spgispeech": {
+            "delete": 17,
+            "insert": 53,
+            "replace": 61,
+            "wer": 2.706052,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "delete": 89,
+            "insert": 72,
+            "replace": 120,
+            "wer": 6.310353,
+            "words": 4453
+          }
+        },
+        "wer": 5.456883,
+        "without_vox": 5.350199
+      },
+      "replay_differences": {
+        "first": 0,
+        "spoken": 6
+      },
+      "rows": 1880,
+      "second": {
+        "corpora": {
+          "ami": {
+            "delete": 34,
+            "insert": 23,
+            "replace": 66,
+            "wer": 7.226792,
+            "words": 1702
+          },
+          "common-voice": {
+            "delete": 25,
+            "insert": 15,
+            "replace": 112,
+            "wer": 8.089409,
+            "words": 1879
+          },
+          "earnings22": {
+            "delete": 62,
+            "insert": 95,
+            "replace": 155,
+            "wer": 9.192693,
+            "words": 3394
+          },
+          "fleurs": {
+            "delete": 39,
+            "insert": 24,
+            "replace": 154,
+            "wer": 4.79664,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "delete": 104,
+            "insert": 102,
+            "replace": 241,
+            "wer": 10.530035,
+            "words": 4245
+          },
+          "ls-clean": {
+            "delete": 10,
+            "insert": 2,
+            "replace": 26,
+            "wer": 1.019587,
+            "words": 3727
+          },
+          "ls-other": {
+            "delete": 13,
+            "insert": 9,
+            "replace": 81,
+            "wer": 3.203733,
+            "words": 3215
+          },
+          "spgispeech": {
+            "delete": 18,
+            "insert": 58,
+            "replace": 80,
+            "wer": 3.222475,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "delete": 93,
+            "insert": 53,
+            "replace": 120,
+            "wer": 5.973501,
+            "words": 4453
+          }
+        },
+        "wer": 5.917207,
+        "without_vox": 5.91017
+      },
+      "spoken": {
+        "corpora": {
+          "ami": {
+            "delete": 54,
+            "insert": 19,
+            "replace": 56,
+            "wer": 7.579318,
+            "words": 1702
+          },
+          "common-voice": {
+            "delete": 19,
+            "insert": 17,
+            "replace": 91,
+            "wer": 6.758914,
+            "words": 1879
+          },
+          "earnings22": {
+            "delete": 76,
+            "insert": 90,
+            "replace": 133,
+            "wer": 8.809664,
+            "words": 3394
+          },
+          "fleurs": {
+            "delete": 35,
+            "insert": 19,
+            "replace": 115,
+            "wer": 3.735632,
+            "words": 4524
+          },
+          "gigaspeech": {
+            "delete": 98,
+            "insert": 94,
+            "replace": 216,
+            "wer": 9.611307,
+            "words": 4245
+          },
+          "ls-clean": {
+            "delete": 11,
+            "insert": 1,
+            "replace": 30,
+            "wer": 1.126912,
+            "words": 3727
+          },
+          "ls-other": {
+            "delete": 9,
+            "insert": 8,
+            "replace": 63,
+            "wer": 2.488336,
+            "words": 3215
+          },
+          "spgispeech": {
+            "delete": 17,
+            "insert": 53,
+            "replace": 61,
+            "wer": 2.706052,
+            "words": 4841
+          },
+          "voxpopuli": {
+            "delete": 89,
+            "insert": 72,
+            "replace": 120,
+            "wer": 6.310353,
+            "words": 4453
+          }
+        },
+        "wer": 5.458499,
+        "without_vox": 5.352017
+      }
+    },
+    "inputs": "158d08c14e38aca0f74ad418e74c976d856c8dd1ba4777a27e0387bdd8ffb58e",
+    "protocol": "873755080bfdabdae967eff65e65d9fa2ece688e4298c432b9c8750a075329cf",
+    "script": "0d66bc99c58cf858ce837710d214d598f71cde3a50be797fa29e1b82cd76701b",
+    "tech": {
+      "exact_first": {
+        "cost": 115,
+        "edits": 31,
+        "missed": 28,
+        "uwer": 2.183099
+      },
+      "first": {
+        "cost": 202,
+        "edits": 70,
+        "missed": 44,
+        "uwer": 4.929577
+      },
+      "hindsight": {
+        "cost": 115,
+        "edits": 31,
+        "missed": 28,
+        "uwer": 2.183099
+      },
+      "options": 1133,
+      "places": 262,
+      "replay": {
+        "cost": 195,
+        "edits": 66,
+        "missed": 43,
+        "uwer": 4.647887
+      },
+      "replay_differences": {
+        "first": 0,
+        "spoken": 1
+      },
+      "rows": 96,
+      "second": {
+        "cost": 322,
+        "edits": 97,
+        "missed": 75,
+        "uwer": 6.830986
+      },
+      "spoken": {
+        "cost": 191,
+        "edits": 65,
+        "missed": 42,
+        "uwer": 4.577465
+      }
+    }
+  },
+  "monsoon_registration": {
+    "audio_matches": 0,
+    "conversion": {
+      "from": 44100,
+      "quality": "HQ",
+      "resampler": "soxr",
+      "to": 16000,
+      "version": "1.0.0"
+    },
+    "design": "4deaff70540f30ccb72727771abe6a10cc097256193e486df457286d31154b58",
+    "distinct_audio": 2102,
+    "exclusions": "f2b59756efbeab09f57de707317641616f12ac48b99ecabd1265d4fe7e51011e",
+    "list": "0467ecdbc1c2c06391a4ff73a669e837c161a47e39fdff96bf57cd76f3653de3",
+    "manifest": "c059b6e18a723fa073ccc551c1958c7fbf34153e2a4cd1dc0aa829faa94be127",
+    "prior": "9f60f152a2bfec6c183f8af75ade79cfa71a6962e5ef59a64ccceefa0c0e4425",
+    "prompt_matches": {
+      "check": 0,
+      "screen": 0,
+      "training": 1,
+      "w11": 0
+    },
+    "references": "d1c11f9fc30df2a070fc54dba9ed92f98aafeef83816ad63220e8974cee8cd5b",
+    "rows": 2102,
+    "script": "f279a05d46b6cbe6d584462c1782051628027e56d7269000e928b0781a0ff307",
+    "seconds": 20247.6,
+    "speakers": 1444
+  },
+  "pins": {
+    "prior_score.py": "a606d20262552e5860dc25b58563d677d3308a8b1aa5f7f2cb1ba755510bdbfa",
+    "protocol.json": "873755080bfdabdae967eff65e65d9fa2ece688e4298c432b9c8750a075329cf",
+    "results-all.json": "cf306142e69d8bc8e5efde783bf3fb5ee9750e7167ef2aae7c0e30f93a7132d2",
+    "selection.json": "b5af670e4f7d86572509a969466744d9be47e3f2bd54ed4c2e1e2fada298c3b1",
+    "summary.json": "d06358a58007b79cfd3eb4b31848b31f6cc231743a2dbad6713c5a9fdd77027f"
+  },
+  "public": {
+    "bucket": "hf-audio/asr_leaderboard_h200",
+    "judge_config_counts": {
+      "7fdecf7970d1ee05d55e04dc3a50d5e0180c465f105ab8572e511d027ec6d510": 4,
+      "c6d8bcc694e3d3df87a2a7bbce6935c359776e7b21cac0cae2f3e318e0393a0a": 72
+    },
+    "leaders": {
+      "ctem": {
+        "ctem": 1337,
+        "judge": "c6d8bcc694e3d3df87a2a7bbce6935c359776e7b21cac0cae2f3e318e0393a0a",
+        "run": "SperoAI-odesa-1-fast",
+        "sha": "6dfbd347af354b42413e857cd41086db1168f3b7661d7eef301f8082d85a9477",
+        "tsr": 193,
+        "wer": 5.31,
+        "when": "2026-12-09"
+      },
+      "tsr": {
+        "ctem": 1337,
+        "judge": "c6d8bcc694e3d3df87a2a7bbce6935c359776e7b21cac0cae2f3e318e0393a0a",
+        "run": "SperoAI-odesa-1-fast",
+        "sha": "6dfbd347af354b42413e857cd41086db1168f3b7661d7eef301f8082d85a9477",
+        "tsr": 193,
+        "wer": 5.31,
+        "when": "2026-12-09"
+      },
+      "wer": {
+        "ctem": 1334,
+        "judge": "c6d8bcc694e3d3df87a2a7bbce6935c359776e7b21cac0cae2f3e318e0393a0a",
+        "run": "oruk-oruk-fourier-2b",
+        "sha": "ff2975b72a54d91903f231630f905635f971dd15e0331f1587edacfabf10e0f6",
+        "tsr": 186,
+        "wer": 3.1,
+        "when": "2026-11-24"
+      }
+    },
+    "monsoon_leader": {
+      "mons": {
+        "audio_length": 20247.607437,
+        "del": 305,
+        "inference_time": 144.906286,
+        "ins": 318,
+        "language": "en",
+        "manifest_sha256": "54a1b3eba528146dd03c7411254d1a0f934cc4956d784efb4028440ed3d8dc7e",
+        "multilingual": false,
+        "rtfx": 139.729,
+        "sub": 712,
+        "wer": 2.73
+      },
+      "run": "AISpeech-aispeech-ASR-pro-1212-hf",
+      "sha": "95e096ac3489b05212f604cb1468527bfec3ce7a8e4b1d2558441db9aeb12c91",
+      "when": "2026-12-17"
+    },
+    "monsoon_scores": 76,
+    "snapshot": "6b68666282634e14ddfad8a85da15d86473cf2f272f7d6b27c06cf90085276b2",
+    "voice_code_summaries": 76
+  },
+  "schema": "agentbench-w12-selection-v1",
+  "scope": "open replays only",
+  "selection": {
+    "continue": {
+      "code": false,
+      "witness": false
+    },
+    "cuda": {
+      "device": "NVIDIA GeForce RTX 2070 SUPER",
+      "model": "535485b26038ac24f4e8a86e1a73ed417d8992e3192f6305b7fcc4fb92efa210",
+      "tests": [
+        {
+          "cases": 5,
+          "max_abs_nats": 0.021132
+        },
+        {
+          "cases": 3,
+          "max_abs_nats": 0.00829
+        },
+        {
+          "cases": 3,
+          "max_abs_nats": 0.008374
+        }
+      ],
+      "version": "2.11.0+cu130"
+    },
+    "dev": {
+      "both": {
+        "changed": 52,
+        "complete": 60,
+        "cost": 352,
+        "cost_delta_ci95": [
+          -17.0,
+          8.0
+        ],
+        "edits": 253,
+        "edits_delta_ci95": [
+          -19.0,
+          5.0
+        ],
+        "values": 407,
+        "values_delta_ci95": [
+          -3.0,
+          0.0
+        ]
+      },
+      "code": {
+        "changed": 30,
+        "complete": 62,
+        "cost": 351,
+        "cost_delta_ci95": [
+          -18.025,
+          10.0
+        ],
+        "edits": 255,
+        "edits_delta_ci95": [
+          -13.0,
+          3.0
+        ],
+        "values": 408,
+        "values_delta_ci95": [
+          -3.0,
+          3.0
+        ]
+      },
+      "full_code": {
+        "changed": 53,
+        "complete": 61,
+        "cost": 348,
+        "cost_delta_ci95": [
+          -25.0,
+          9.0
+        ],
+        "edits": 255,
+        "edits_delta_ci95": [
+          -17.0,
+          6.0
+        ],
+        "values": 409,
+        "values_delta_ci95": [
+          -3.0,
+          5.0
+        ]
+      },
+      "native": {
+        "changed": 9,
+        "complete": 63,
+        "cost": 347,
+        "cost_delta_ci95": [
+          -26.0,
+          3.025
+        ],
+        "edits": 257,
+        "edits_delta_ci95": [
+          -11.0,
+          4.0
+        ],
+        "values": 410,
+        "values_delta_ci95": [
+          0.0,
+          5.0
+        ]
+      },
+      "replay": {
+        "changed": 0,
+        "complete": 62,
+        "cost": 356,
+        "cost_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "edits": 260,
+        "edits_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "values": 408,
+        "values_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "witness": {
+        "changed": 35,
+        "complete": 61,
+        "cost": 368,
+        "cost_delta_ci95": [
+          -7.0,
+          37.0
+        ],
+        "edits": 263,
+        "edits_delta_ci95": [
+          -9.0,
+          16.0
+        ],
+        "values": 405,
+        "values_delta_ci95": [
+          -8.0,
+          0.0
+        ]
+      }
+    },
+    "general": {
+      "both": {
+        "changed": 303,
+        "december": 5.333078,
+        "rates": {
+          "ami": 7.403055,
+          "common-voice": 6.333156,
+          "earnings22": 8.54449,
+          "fleurs": 3.47038,
+          "gigaspeech": 9.399293,
+          "ls-clean": 1.31473,
+          "ls-other": 2.488336,
+          "spgispeech": 2.644082,
+          "voxpopuli": 6.40018
+        },
+        "strict": 4.856951,
+        "without_vox": 5.19969,
+        "without_vox_delta_ci95": [
+          -0.256973,
+          -0.04087
+        ]
+      },
+      "code": {
+        "changed": 167,
+        "december": 5.425377,
+        "rates": {
+          "ami": 7.696827,
+          "common-voice": 6.652475,
+          "earnings22": 8.750737,
+          "fleurs": 3.558798,
+          "gigaspeech": 9.564193,
+          "ls-clean": 1.261068,
+          "ls-other": 2.457232,
+          "spgispeech": 2.644082,
+          "voxpopuli": 6.242982
+        },
+        "strict": 5.040222,
+        "without_vox": 5.323176,
+        "without_vox_delta_ci95": [
+          -0.108659,
+          0.066463
+        ]
+      },
+      "full_code": {
+        "changed": 319,
+        "december": 5.403583,
+        "rates": {
+          "ami": 7.520564,
+          "common-voice": 6.599255,
+          "earnings22": 8.662345,
+          "fleurs": 3.580902,
+          "gigaspeech": 9.517079,
+          "ls-clean": 1.31473,
+          "ls-other": 2.488336,
+          "spgispeech": 2.706052,
+          "voxpopuli": 6.242982
+        },
+        "strict": 5.032187,
+        "without_vox": 5.298658,
+        "without_vox_delta_ci95": [
+          -0.148918,
+          0.056927
+        ]
+      },
+      "native": {
+        "changed": 6,
+        "december": 5.458499,
+        "rates": {
+          "ami": 7.579318,
+          "common-voice": 6.758914,
+          "earnings22": 8.809664,
+          "fleurs": 3.735632,
+          "gigaspeech": 9.611307,
+          "ls-clean": 1.126912,
+          "ls-other": 2.488336,
+          "spgispeech": 2.706052,
+          "voxpopuli": 6.310353
+        },
+        "strict": 5.079939,
+        "without_vox": 5.352017,
+        "without_vox_delta_ci95": [
+          -0.016912,
+          0.022298
+        ]
+      },
+      "replay": {
+        "changed": 0,
+        "december": 5.456883,
+        "rates": {
+          "ami": 7.520564,
+          "common-voice": 6.758914,
+          "earnings22": 8.809664,
+          "fleurs": 3.779841,
+          "gigaspeech": 9.611307,
+          "ls-clean": 1.126912,
+          "ls-other": 2.488336,
+          "spgispeech": 2.706052,
+          "voxpopuli": 6.310353
+        },
+        "strict": 5.078001,
+        "without_vox": 5.350199,
+        "without_vox_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "witness": {
+        "changed": 202,
+        "december": 5.390396,
+        "rates": {
+          "ami": 7.403055,
+          "common-voice": 6.439596,
+          "earnings22": 8.573954,
+          "fleurs": 3.558798,
+          "gigaspeech": 9.469965,
+          "ls-clean": 1.261068,
+          "ls-other": 2.51944,
+          "spgispeech": 2.685396,
+          "voxpopuli": 6.602291
+        },
+        "strict": 4.915436,
+        "without_vox": 5.238909,
+        "without_vox_delta_ci95": [
+          -0.200183,
+          -0.020164
+        ]
+      }
+    },
+    "inputs": {
+      "dev": {
+        "cuda_scores": "7fc30a89f7ccf324f9bb0f24fbda6ef6706e4e3be209e4d2f699b1e5c190c251"
+      },
+      "general": {
+        "cuda_scores": "a0c8443b607a4f259c67bff0d9c8bfa5f5e7675721ac74ad52be01bace435b78"
+      },
+      "tech": {
+        "cuda_scores": "3da6aeaa2dd6297ffba76ab9be5d98abba41c243b18d1867521b31e3bc3b46a5"
+      }
+    },
+    "lock": "72c511ab0a1c8a2b0e7bdf30d896b42183f8f5d2b77e4186886872e634022f5d",
+    "script": "0836d4f2b36a047066bb9b28fe5558f19812e6529ea6f23067684f4529c4f3d6",
+    "tech": {
+      "code": {
+        "changed": 19,
+        "cost": 170,
+        "cost_delta_ci95": [
+          -47.0,
+          -7.0
+        ],
+        "edits": 59,
+        "edits_delta_ci95": [
+          -15.0,
+          1.0
+        ],
+        "missed": 37,
+        "uwer": 4.15493,
+        "values_delta_ci95": [
+          2.0,
+          11.0
+        ]
+      },
+      "full_code": {
+        "changed": 30,
+        "cost": 162,
+        "cost_delta_ci95": [
+          -59.0,
+          -9.0
+        ],
+        "edits": 54,
+        "edits_delta_ci95": [
+          -21.0,
+          -3.0
+        ],
+        "missed": 36,
+        "uwer": 3.802817,
+        "values_delta_ci95": [
+          1.0,
+          14.0
+        ]
+      },
+      "native": {
+        "changed": 1,
+        "cost": 191,
+        "cost_delta_ci95": [
+          -12.0,
+          0.0
+        ],
+        "edits": 65,
+        "edits_delta_ci95": [
+          -3.0,
+          0.0
+        ],
+        "missed": 42,
+        "uwer": 4.577465,
+        "values_delta_ci95": [
+          0.0,
+          3.0
+        ]
+      },
+      "replay": {
+        "changed": 0,
+        "cost": 195,
+        "cost_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "edits": 66,
+        "edits_delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "missed": 43,
+        "uwer": 4.647887,
+        "values_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

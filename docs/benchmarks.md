@@ -10334,3 +10334,66 @@ test from other voices is being prepared.
 
 The intervals for VoiceCodeBench redraw single recordings. Those of the
 independent test redraw speakers, sentences, speeches and calls.
+
+## AgentBench W12: choosing among the pair's alternatives — 2026-12-30
+
+**Neither a larger code model nor another recognizer's vote earns another
+round.** The [record](../benchmarks/results/20261230-agentbench-w12-selection.json)
+uses open recordings only. Nothing here changes the [app's recognizer](../README.md#model-and-network-contract).
+
+The [W11 pair](../research/prereg/agentbench-w11.md) leaves 1,526 choices open
+on 91 developer recordings. A diagnostic gave each choice the change in errors
+it makes alone, then applied the best choices together and scored the complete
+texts. It left **140 word edits and 18 missed values**, against 260 and 32 in
+the replay. Of eight missed URLs, one remained. The diagnostic uses the answers.
+It is neither a recognizer nor a bound on combinations of changes.
+
+| Open readings | Developer edits | Values of 440 | Complete of 91 | December, original nine | Eight without VoxPopuli | Exact terms missed of 96 |
+|---|---:|---:|---:|---:|---:|---:|
+| W11 native | 257 | 410 | 63 | 5.46% | 5.35% | 42 |
+| Replay, the comparison | 260 | 408 | 62 | 5.46% | 5.35% | 43 |
+| Half the language score from a code model | 255 | 408 | 62 | 5.43% | 5.32% | 37 |
+| All of it, diagnostic | 255 | 409 | 61 | 5.40% | 5.30% | 36 |
+| Cohere's vote | 263 | 405 | 61 | 5.39% | 5.24% | |
+| Half and the vote together, diagnostic | 253 | 407 | 60 | 5.33% | 5.20% | |
+
+- The replay has the same choices for every arm. Its texts differ from native
+  on nine developer recordings, six December recordings and one technical
+  sentence. It does not cut long developer recordings as the native engine does.
+- [Qwen2.5-Coder-1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b)
+  scored the rendered alternatives through 64 following tokens, like SmolLM2.
+  Half its weight saved six exact terms (95% interval 2 to 11), but these
+  sentences have one voice. It saved five developer edits (−3 to 13).
+- [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
+  gave up to three nats for agreement, by the earlier joint teacher's rule.
+  It lowered errors on the eight by 0.111 points (0.020 to 0.200), but lost
+  three developer values. No matching technical reading was used.
+- **Decision fixed before scoring:** lose no values. Either save 15 units of
+  developer cost (edits plus three per miss) with at most 0.05 points lost on
+  the eight, or gain 0.12 points there at a cost of at most five units. Only
+  half and the vote separately could pass. Intervals redraw speakers or
+  clusters within each corpus 4,000 times. Both additions exceed the size limit.
+
+### External comparison and registration
+
+The [public bucket](https://huggingface.co/buckets/hf-audio/asr_leaderboard_h200)
+now has 76 VoiceCodeBench summaries. Neither best figure changed: 3.10% and
+1,337 values. The [Inkling study](https://besimple.ai/blogs/inkling-post-training)
+reports 1,405 and 237 complete recordings, with another judge. Its word error
+rate omits the values. The W11 estimate on all 300 is not an official score.
+
+**Before recognition**, a separate test of conversational Indian English was
+registered: the entire [Voice Arena Monsoon public en-IN partition](https://huggingface.co/datasets/VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN/tree/bc1da7b42ef6e2853123c97bf6d22067e4802d11)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The four files
+hold 2,102 clips of 1,444 speakers, 5.62 hours. SoXR HQ resampled the mono PCM
+from 44.1 to 16 kHz. No audio digest matches the W11 inventory. One whole text
+matches a training text and stays. The W12 exclusion list supplements W11's
+index. Do not train on this source.
+
+Read shipping Granite and the W11 pair once, and at most one new pair if its
+pilot and the W11 native conditions pass. The continuation takes precedence
+over the calibration. Pool normalized word errors by the leaderboard rule.
+Redraw speakers 10,000 times. A gain needs the upper 95% limit for the paired
+difference below zero. A clear lead over the best published 2.73% needs at
+most 2.457% and an upper limit below 2.73%. This tests transfer, not the
+nine-corpus or jargon goal.
