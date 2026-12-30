@@ -10980,6 +10980,13 @@ Cohere Transcribe 2 nano.
   around the pair would have beaten the best public run on half A.
 - AMI has seven speakers in half B. The publishers may have trained on parts of
   these corpora. The leaderboard has not scored the votes.
+- **No vote was tested against the goal of 5% for general speech.** On the goal's
+  measure, nine corpora with corrected references, the open clips give the vote of
+  three [4.42%](../benchmarks/results/20261230-agentbench-w13-general-goal.json),
+  the four small ones 4.55%, the pair 4.64% and shipping Granite 5.27%. These clips
+  helped to choose the systems. On W11's new recordings the pair was 0.51 points
+  worse than on them, so a vote could land on either side of 5%. That test was to
+  be read once, and it is spent.
 
 ### Which references to trust
 

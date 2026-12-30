@@ -5,10 +5,10 @@ a draft for discussion, not submitted anywhere. It describes research systems.
 [README](../../README.md#model-and-network-contract) owns the app's recognizer, and
 [benchmarks](../../docs/benchmarks.md) owns the measurements.
 
-The text holds no measured number of its own. [numbers.py](numbers.py) reads the
-evidence under `benchmarks/results/`, and in a few places one phrase of the benchmarks
-record, and writes [numbers.json](numbers.json). Tables and figures use that file.
-From the repository root:
+The measured results in the text, the tables and the figures come from
+[numbers.json](numbers.json). [numbers.py](numbers.py) writes that file from the
+evidence under `benchmarks/results/` and, in a few places, from one phrase of the
+benchmarks record. From the repository root:
 
 ```sh
 python3 research/paper/numbers.py          # writes numbers.json

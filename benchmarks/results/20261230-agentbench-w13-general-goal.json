@@ -1,0 +1,128 @@
+{
+ "schema": "agentbench-w13-general-goal-v1",
+ "date": "2026-12-30",
+ "scope": "Research only. Open development clips, which also helped to choose the pair and the votes. Stored readings; no recording was read for this. It is no test of the goal.",
+ "measure": "`full` of W11: the mean of nine corpora. VoxPopuli and Earnings22 use the open half of their corrected texts, AMI the recordings of one second or longer, and the other six the December clips with their original references.",
+ "control": "The pair and shipping Granite give the 4.64% and 5.27% of the W11 protocol.",
+ "script_sha256": "459fcb29587b41bdabdf6830f4a58975b16f4c2729197bf1f6faf24997d10633",
+ "rules_sha256": {
+  "third_vote.py": "3a54bf26f11ec0a49e3d6e5f7c2a96b895beafd3dd73dd95787f7550a52cca1b",
+  "equal_vote.py": "de43af8f6548c811f2d8d0a688dbdcc0dabcbfd6aeb7cb49b6b39f46467e9f01"
+ },
+ "systems": {
+  "P": {
+   "full": 4.6369,
+   "by corpus": {
+    "ls-clean": 1.127,
+    "ls-other": 2.488,
+    "ami": 7.152,
+    "earnings22": 5.523,
+    "gigaspeech": 9.611,
+    "spgispeech": 2.706,
+    "voxpopuli": 2.63,
+    "common-voice": 6.759,
+    "fleurs": 3.736
+   }
+  },
+  "B": {
+   "full": 5.2661,
+   "by corpus": {
+    "ls-clean": 0.912,
+    "ls-other": 2.582,
+    "ami": 6.289,
+    "earnings22": 8.642,
+    "gigaspeech": 10.365,
+    "spgispeech": 3.016,
+    "voxpopuli": 4.197,
+    "common-voice": 6.972,
+    "fleurs": 4.421
+   }
+  },
+  "O": {
+   "full": 4.8638,
+   "by corpus": {
+    "ls-clean": 1.342,
+    "ls-other": 3.204,
+    "ami": 7.152,
+    "earnings22": 5.288,
+    "gigaspeech": 9.8,
+    "spgispeech": 2.995,
+    "voxpopuli": 1.704,
+    "common-voice": 8.356,
+    "fleurs": 3.935
+   }
+  },
+  "T": {
+   "full": 4.4177,
+   "by corpus": {
+    "ls-clean": 1.046,
+    "ls-other": 2.364,
+    "ami": 6.042,
+    "earnings22": 5.067,
+    "gigaspeech": 9.635,
+    "spgispeech": 2.727,
+    "voxpopuli": 2.482,
+    "common-voice": 6.706,
+    "fleurs": 3.691
+   }
+  },
+  "small": {
+   "full": 4.5468,
+   "by corpus": {
+    "ls-clean": 0.885,
+    "ls-other": 2.551,
+    "ami": 5.549,
+    "earnings22": 5.473,
+    "gigaspeech": 9.8,
+    "spgispeech": 2.789,
+    "voxpopuli": 3.328,
+    "common-voice": 6.546,
+    "fleurs": 4.001
+   }
+  }
+ },
+ "names": {
+  "P": "the pair",
+  "B": "shipping Granite",
+  "O": "Cohere Transcribe 2 nano",
+  "T": "the vote of three",
+  "small": "the vote of four small recognizers"
+ },
+ "differences": {
+  "T minus P": {
+   "difference": -0.2192,
+   "ci95": [
+    -0.3487,
+    -0.0841
+   ]
+  },
+  "T minus B": {
+   "difference": -0.8484,
+   "ci95": [
+    -1.1153,
+    -0.5422
+   ]
+  },
+  "small minus P": {
+   "difference": -0.0901,
+   "ci95": [
+    -0.3003,
+    0.1111
+   ]
+  },
+  "small minus B": {
+   "difference": -0.7193,
+   "ci95": [
+    -0.8789,
+    -0.5271
+   ]
+  },
+  "P minus B": {
+   "difference": -0.6292,
+   "ci95": [
+    -0.9272,
+    -0.3114
+   ]
+  }
+ }
+}

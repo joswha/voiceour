@@ -336,6 +336,11 @@ def general() -> dict:
             "shipping": pct(x["shipping"]),
             **gap({"difference": x["difference"], "ci95": x["difference_ci95"]}),
         }
+    goal = load("20261230-agentbench-w13-general-goal")["systems"]
+    out["goal"] = {
+        **{k: pct(goal[v]["full"]) for k, v in (("pair", "P"), ("shipping", "B"), ("vote", "T"), ("four", "small"))},
+        "rise": f"{w11['arm'] - goal['P']['full']:.2f}",
+    }
     ami = {k: third["systems"][k]["by corpus"]["ami"] for k in "PB"}
     out["ami"] = {
         "pair": count(ami["P"]["dropped"]),
