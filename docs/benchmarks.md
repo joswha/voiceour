@@ -10862,20 +10862,28 @@ should ask for. They use open recordings only. All numbers are in the
 [evidence](../benchmarks/results/20261230-agentbench-w13-controls.json). None
 concerns the [app](../README.md#model-and-network-contract).
 
-**Local choice against a list of whole texts.** The same judges and weights can
-also score the N best whole texts of the first search.
+**Local choice against a list of whole texts.** Ordinary rescoring takes the N best
+texts of the first search and scores each one completely: Granite's CTC sum over the
+recording and the language model on the written text. With the same networks and
+weights it needs very long lists for these requests. The
+[scores](../benchmarks/results/20261230-agentbench-w13-rescoring.json) come from a
+replay without cuts and without families of wordings, under a plan written first.
 
-| Texts in the list | Developer edits | Values of 440 | Texts of 91 unlike the local choice | December |
+| Whole texts scored for each recording | Developer edits | Values of 440 | Texts of 91 unlike the local choice | December |
 |---|---:|---:|---:|---:|
 | 1, no judge | 316 | 402 | 75 | 6.13% |
-| 16 | 283 | 405 | 46 | 5.50% |
-| 64 | 282 | 403 | 33 | 5.45% |
-| 1,024 | 268 | 407 | 17 | 5.45% |
+| 16 | 280 | 405 | 48 | 5.49% |
+| 64 | 283 | 403 | 37 | 5.44% |
+| 1,024 | 266 | 407 | 32 | |
 | **Every place on its own** | **260** | **408** | | **5.46%** |
 
-A developer request leaves 17 places open, and their wordings combine to about
-two million texts at the median. Short December clips have 2.5 places, and a list
-of 64 is enough there.
+The local choice scores 41 alternatives for each developer recording. The search finds
+17 places in one, 14 of them with a choice, and their wordings combine to two million
+texts at the median. Short December clips have two such places, and a list of 64 does
+as well there. Scoring the 64 best local combinations once more as whole texts changes
+little: 256 edits and 407 values. The first version of this table, of the same day,
+held sums of single-place scores and called them whole texts. That was wrong, though
+its numbers differ by at most five edits.
 
 **What no recognizer finds.** By the official judge, 12 of the 440 values are in
 none of 61 judged public runs. The pair has one of them. All public runs together
@@ -10897,7 +10905,9 @@ most 2 points. But half of the edits saved are the names of symbols, because
 the script writes `dot` where Granite writes the mark. With the cheaper of the
 two published forms for every value the pair makes 63% fewer errors (56 to 71).
 Against the written text the raw pair is worse, 12.35% against 9.64%. After the
-research renderer it is better, 2.44% against 5.94%.
+research renderer it is better, 2.44% against 5.94%. The counts of values accept
+the spoken form too. In their exact written form the raw pair has only 49 of the
+440 values and shipping Granite 113; after the research renderer 381 and 249.
 
 **Two more ideas failed their frozen gates.**
 
@@ -10907,6 +10917,14 @@ research renderer it is better, 2.44% against 5.94%.
 - Invented decoy names were to set a safe threshold for catalogue names near what
   both networks heard. No threshold qualified: 70 real names won places against
   113 decoys, and none of the 70 had been said.
+
+**What the benchmark is.** VoiceCodeBench is scripted workplace dictation in eight
+domains. 55 of its 300 recordings are technical, and this record calls all of them
+developer requests. On the 14 open technical ones the pair makes 2.05% word errors
+and recovers 58 of 66 values, shipping Granite 12.92% and 31. The leaderboard scores
+word errors against the script as spoken. The [benchmark's
+paper](https://arxiv.org/abs/2608.28916) now accepts either form of each value; its
+best word error rate, 4.3%, is another measure than the pair's 2.15%.
 
 **Published numbers that this record had not named.** The [benchmark's
 paper](https://arxiv.org/abs/2608.28916) gives 91.8% of the values and 68.7%

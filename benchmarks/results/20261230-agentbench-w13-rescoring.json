@@ -1,0 +1,415 @@
+{
+ "schema": "agentbench-w13-rescoring-v1",
+ "date": "2026-12-30",
+ "scope": "Research only, open recordings that also chose the weights. A replay of stored search results, without cuts of long recordings and without families of wordings, so the local choice differs a little from the native program.",
+ "plan_sha256": "950fc391dde5a7629c89a336e580bfe4e6423fd802ec12104e01719aadf81abc",
+ "method": {
+  "whole_texts": "each of the N best combinations of open wordings by the first search, scored completely: CTC sum over the recording, language model on the written text",
+  "additive_list": "the same combinations by the sum of stored scores of single places",
+  "local_choice": "every place on its own, as in the pair"
+ },
+ "alternatives_that_the_local_choice_scores": {
+  "developer": 3690,
+  "december": 11535
+ },
+ "developer": {
+  "recordings": 91,
+  "local choice": {
+   "edits": 260.0,
+   "values": 408.0,
+   "complete": 62.0,
+   "cost": 356.0
+  },
+  "whole texts": {
+   "1": {
+    "edits": 316.0,
+    "values": 402.0,
+    "complete": 56.0,
+    "cost": 430.0,
+    "texts other than local": 75
+   },
+   "2": {
+    "edits": 305.0,
+    "values": 403.0,
+    "complete": 58.0,
+    "cost": 416.0,
+    "texts other than local": 66
+   },
+   "4": {
+    "edits": 299.0,
+    "values": 403.0,
+    "complete": 58.0,
+    "cost": 410.0,
+    "texts other than local": 57
+   },
+   "8": {
+    "edits": 293.0,
+    "values": 404.0,
+    "complete": 58.0,
+    "cost": 401.0,
+    "texts other than local": 53
+   },
+   "16": {
+    "edits": 280.0,
+    "values": 405.0,
+    "complete": 59.0,
+    "cost": 385.0,
+    "texts other than local": 48
+   },
+   "32": {
+    "edits": 279.0,
+    "values": 404.0,
+    "complete": 58.0,
+    "cost": 387.0,
+    "texts other than local": 43
+   },
+   "64": {
+    "edits": 283.0,
+    "values": 403.0,
+    "complete": 59.0,
+    "cost": 394.0,
+    "texts other than local": 37
+   },
+   "128": {
+    "edits": 279.0,
+    "values": 405.0,
+    "complete": 60.0,
+    "cost": 384.0,
+    "texts other than local": 36
+   },
+   "256": {
+    "edits": 274.0,
+    "values": 405.0,
+    "complete": 60.0,
+    "cost": 379.0,
+    "texts other than local": 36
+   },
+   "1024": {
+    "edits": 266.0,
+    "values": 407.0,
+    "complete": 61.0,
+    "cost": 365.0,
+    "texts other than local": 32
+   }
+  },
+  "additive list": {
+   "1": {
+    "edits": 316.0,
+    "values": 402.0,
+    "complete": 56.0,
+    "cost": 430.0,
+    "texts other than local": 75
+   },
+   "2": {
+    "edits": 305.0,
+    "values": 403.0,
+    "complete": 58.0,
+    "cost": 416.0,
+    "texts other than local": 66
+   },
+   "4": {
+    "edits": 299.0,
+    "values": 403.0,
+    "complete": 58.0,
+    "cost": 410.0,
+    "texts other than local": 56
+   },
+   "8": {
+    "edits": 293.0,
+    "values": 404.0,
+    "complete": 58.0,
+    "cost": 401.0,
+    "texts other than local": 52
+   },
+   "16": {
+    "edits": 283.0,
+    "values": 405.0,
+    "complete": 59.0,
+    "cost": 388.0,
+    "texts other than local": 46
+   },
+   "32": {
+    "edits": 281.0,
+    "values": 405.0,
+    "complete": 59.0,
+    "cost": 386.0,
+    "texts other than local": 39
+   },
+   "64": {
+    "edits": 282.0,
+    "values": 403.0,
+    "complete": 59.0,
+    "cost": 393.0,
+    "texts other than local": 33
+   },
+   "128": {
+    "edits": 280.0,
+    "values": 405.0,
+    "complete": 60.0,
+    "cost": 385.0,
+    "texts other than local": 28
+   },
+   "256": {
+    "edits": 279.0,
+    "values": 405.0,
+    "complete": 60.0,
+    "cost": 384.0,
+    "texts other than local": 26
+   },
+   "1024": {
+    "edits": 268.0,
+    "values": 407.0,
+    "complete": 61.0,
+    "cost": 367.0,
+    "texts other than local": 17
+   }
+  },
+  "the 64 best by local totals, scored whole": {
+   "edits": 256.0,
+   "values": 407.0,
+   "complete": 61.0,
+   "cost": 355.0,
+   "texts other than local": 20
+  },
+  "whole minus additive score of the local choice, nats": {
+   "median": 0.0,
+   "p5": -1.818,
+   "p95": 1.218
+  },
+  "places with a choice": {
+   "mean": 13.54,
+   "median combinations": 1966080.0
+  }
+ },
+ "december": {
+  "recordings": 1880,
+  "local choice": {
+   "december": 5.4569,
+   "strict": 5.078
+  },
+  "whole texts": {
+   "1": {
+    "december": 6.1288,
+    "strict": 5.4404,
+    "texts other than local": 590
+   },
+   "2": {
+    "december": 5.821,
+    "strict": 5.2273,
+    "texts other than local": 354
+   },
+   "4": {
+    "december": 5.6586,
+    "strict": 5.1701,
+    "texts other than local": 194
+   },
+   "8": {
+    "december": 5.5597,
+    "strict": 5.1236,
+    "texts other than local": 110
+   },
+   "16": {
+    "december": 5.4851,
+    "strict": 5.0788,
+    "texts other than local": 72
+   },
+   "32": {
+    "december": 5.4677,
+    "strict": 5.0763,
+    "texts other than local": 50
+   },
+   "64": {
+    "december": 5.4414,
+    "strict": 5.0625,
+    "texts other than local": 37
+   }
+  },
+  "additive list": {
+   "1": {
+    "december": 6.1288,
+    "strict": 5.4404,
+    "texts other than local": 590
+   },
+   "2": {
+    "december": 5.821,
+    "strict": 5.2273,
+    "texts other than local": 354
+   },
+   "4": {
+    "december": 5.6586,
+    "strict": 5.1701,
+    "texts other than local": 192
+   },
+   "8": {
+    "december": 5.5564,
+    "strict": 5.1203,
+    "texts other than local": 102
+   },
+   "16": {
+    "december": 5.5005,
+    "strict": 5.0991,
+    "texts other than local": 57
+   },
+   "32": {
+    "december": 5.4645,
+    "strict": 5.0757,
+    "texts other than local": 31
+   },
+   "64": {
+    "december": 5.4526,
+    "strict": 5.0713,
+    "texts other than local": 11
+   }
+  },
+  "the 64 best by local totals, scored whole": {
+   "december": 5.4388,
+   "strict": 5.0624,
+   "texts other than local": 37
+  },
+  "whole minus additive score of the local choice, nats": {
+   "median": 0.0,
+   "p5": -0.005,
+   "p95": 0.003
+  },
+  "places with a choice": {
+   "mean": 2.02,
+   "median combinations": 8.0
+  }
+ },
+ "open_part_by_domain": {
+  "note": "VoiceCodeBench is scripted workplace dictation in eight domains. [edits, values] of the native pair and of shipping Granite; words by the leaderboard normalizer.",
+  "contact_routing": {
+   "recordings": 14,
+   "speakers": 12,
+   "words": 1693,
+   "values": 63,
+   "pair": [
+    51,
+    56
+   ],
+   "shipping": [
+    192,
+    34
+   ]
+  },
+  "dense_mixed_stress": {
+   "recordings": 7,
+   "speakers": 7,
+   "words": 1053,
+   "values": 54,
+   "pair": [
+    19,
+    51
+   ],
+   "shipping": [
+    138,
+    45
+   ]
+  },
+  "education_workplace": {
+   "recordings": 7,
+   "speakers": 6,
+   "words": 793,
+   "values": 33,
+   "pair": [
+    33,
+    32
+   ],
+   "shipping": [
+    105,
+    20
+   ]
+  },
+  "finance_billing": {
+   "recordings": 15,
+   "speakers": 12,
+   "words": 1698,
+   "values": 73,
+   "pair": [
+    21,
+    72
+   ],
+   "shipping": [
+    114,
+    54
+   ]
+  },
+  "healthcare_admin": {
+   "recordings": 8,
+   "speakers": 8,
+   "words": 846,
+   "values": 32,
+   "pair": [
+    12,
+    32
+   ],
+   "shipping": [
+    52,
+    27
+   ]
+  },
+  "legal_insurance_government": {
+   "recordings": 10,
+   "speakers": 10,
+   "words": 1137,
+   "values": 50,
+   "pair": [
+    17,
+    48
+   ],
+   "shipping": [
+    99,
+    41
+   ]
+  },
+  "retail_logistics_order": {
+   "recordings": 16,
+   "speakers": 13,
+   "words": 1948,
+   "values": 69,
+   "pair": [
+    65,
+    61
+   ],
+   "shipping": [
+    223,
+    39
+   ]
+  },
+  "technical_it_dev": {
+   "recordings": 14,
+   "speakers": 11,
+   "words": 1904,
+   "values": 66,
+   "pair": [
+    39,
+    58
+   ],
+   "shipping": [
+    246,
+    31
+   ]
+  }
+ },
+ "training_sets": {
+  "note": "Recount by audio digest for the paper. The script part of the third-round set also holds real recorded technical sentences; earlier records counted all of it as synthesized.",
+  "transducer": {
+   "clips": 142166,
+   "hours": 524.4,
+   "real_speech_collections": 294.71,
+   "synthesized_scripts": 210.72,
+   "real_technical_sentences": 1.56,
+   "real_technical_clips": 1099,
+   "general_training_partitions": 16.53,
+   "sounds_without_speech": 0.88,
+   "sounds_without_speech_clips": 800
+  },
+  "granite_specialist": {
+   "ctc_clips": 117027,
+   "ctc_hours": 440.9,
+   "replay_clips": 6000,
+   "replay_hours": 16.39,
+   "replay_objective": "KL to the published model at weight 0.5 per frame, in every update"
+  }
+ }
+}

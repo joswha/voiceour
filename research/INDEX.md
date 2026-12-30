@@ -26,6 +26,12 @@ dictation clips. [W9](prereg/agentbench-w9.md) freezes the confirmation of a rec
 holds that candidate's upper blocks beside the shipping ones and switches between them.
 [W10](prereg/agentbench-w10.md) freezes the confirmation of the mean of five such runs as those
 upper blocks, with and without the fused decoder.
+[W11](prereg/agentbench-w11.md) freezes the second confirmation of two recognizers and a small
+language model in one file under 1 GB. W12 is a set of open trials in the
+[measurement record](../docs/benchmarks.md#agentbench-w12-choosing-among-the-pairs-alternatives--2026-12-30).
+[W13](prereg/agentbench-w13.md) freezes the test of a third reader on general speech, and its
+[second test](prereg/agentbench-w13-vote.md) that of votes of four and five recognizers. The
+[paper draft](paper/README.md) puts W11 to W13 together for discussion.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
