@@ -10554,3 +10554,49 @@ before measurement because it expected a bias. The measurement used the
 actual bias-free layers. On one batch the reusable implementation also
 passed the checks on all trained tensors. As before, the optimizer's rate
 was zero. Only training a model can show what happens after many updates.
+
+## AgentBench W12: when a further reader cannot supply the words — 2026-12-30
+
+**Fourteen of 32 missing values did not occur in any of the readings
+checked.** The [diagnostic](../benchmarks/results/20261230-agentbench-w12-choices.json)
+uses the open developer replay, not an independent test and not the
+[app's output](../README.md#model-and-network-contract).
+
+| What the diagnostic can use | Additional values found |
+|---|---:|
+| One changed place in the selected text | 13 |
+| Two neighbouring places or the earlier hindsight reading | 1 |
+| The separate Granite and Cohere readings | 3 |
+| The native pair or its first search | 1 |
+
+This credits each value wherever found, even in incompatible readings.
+It is not a score anyone could obtain by that rule. The two other
+recognizers had to add five values to justify expanding the proposals.
+They added three. Of the 14 still missing, five were postal or email
+addresses, three were commands and four were product or reference codes.
+Other combinations were not searched.
+
+**Scoring the audio directly did not pass either.** On the CUDA host,
+[Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0/tree/e7a14c47621a0b2f905fe22e42f601ac0e218201)
+scored the same alternatives with the audio. The comparison added 0.6
+times the log probability change to the choice of words, not of casing.
+It summed probabilities of distinct spoken and written forms, including
+the form in the model's own writing.
+
+All 91 developer recordings exceed 35 seconds. The scorer could not
+reliably place words across chunk boundaries. It scored only 705 of
+3,690 alternatives. The fixed minimum was 75%, so **there is no developer
+result**. Before scoring, a separate rule covered this case.
+
+- On the 96 technical sentences, misses fell from 43 to 41 and word edits
+  from 66 to 61. The cost did not rise, as required.
+- On 360 general clips, 40 per corpus spread over four length groups, the
+  mean without VoxPopuli had to fall by 0.10 points. It rose from 5.416%
+  to 5.423% (change −0.19 to +0.29 points at 95%). The mean of all nine
+  rose from 5.529% to 5.548%. No remaining clips were read.
+
+The next comparison needs more than a vote among the present readings.
+The [published training study](https://besimple.ai/blogs/inkling-post-training)
+used 100 hours of targeted human speech and a separate replay set. Its
+training data is not part of the public benchmark. VoiceCodeBench stays
+test-only.
