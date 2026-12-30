@@ -162,3 +162,20 @@ are reported outside the gates.
    program once.
 3. Part B: read P, B and M once each, then open the keys once and score.
 4. Publish every gate with its result in [benchmarks](../../docs/benchmarks.md).
+
+## Mends
+
+Written on 31 December 2026 at 00:35, after two technical stops and before any
+result existed. No gate, choice or definition changes.
+
+1. **Part A.** We had write-protected the folder of the second half. The program
+   that builds the two corrected sets stopped there, and the nine programs stopped
+   because their input was missing. None printed or stored a number. The
+   protection is gone and each program starts again.
+2. **Part B.** P read all 7,715 clips once and ended normally. One character of
+   its output was cut in half, and the strict parser stopped on the invalid byte
+   before anything was counted. A small program goes on from there with the frozen
+   one: the unreadable byte becomes one replacement character, P does not read
+   again, then B and M read once. `general4/mend.py` sha256
+   `980981362a1b0c036467858fbb8cf9bcad4438ee5bfcd0064f0ed704c3e7357e`, P's output
+   sha256 `19f25a8f05ae337efd050547cd562c9a63af3d04f8ef1651842824fc14cc92ea`.
