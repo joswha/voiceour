@@ -10669,3 +10669,33 @@ The wait was 270 ms. All 289 comparisons against the frozen offline reader
 matched, including both networks' readings, the silence decision, final
 texts and cut positions. No microphone, playback or app text stages were
 involved.
+
+## AgentBench W12: a matched test of generated codes — 2026-12-30
+
+**Can training on new combinations of recorded speech improve exact
+recognition on other people?** The
+[design](../benchmarks/results/20261230-agentbench-w12-remix-design.json)
+fixes one method and a decision before training. It is not a change to
+the [app](../README.md#model-and-network-contract).
+
+The source is the English training part of [EVI](https://github.com/PolyAI-LDN/evi-paper),
+[Spithourakis and others, 2022](https://arxiv.org/abs/2204.13496),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use postcode
+turns with evidence for the prompted value, an aligned boundary between
+groups and a quiet join. Exchange the last groups between training callers.
+The control joins each first group back to its own last group, with the
+same treatment of the join. Both arms use the same material equally often.
+There is no voice cloning or training on evaluation audio.
+
+The trial requires at least 96 suitable turns from 70 caller groups.
+Train the same transducer for one pass with the same replay and order in
+each arm. Read only the point 75% of the way from the start to each result.
+Compare all three at eight bits with the same judges.
+
+**Only human speech can justify scaling.** Count 336 postcodes from other
+callers and 138 randomized strings from 69 people. Require at least five
+more exact strings than both the starting pair and the control, with both
+paired 95% intervals above zero and neither source worse than the start.
+The developer, general, technical and silence limits in the design must
+also hold. A miss ends this method. The clips are open evaluation material,
+not independent proof of a leaderboard result.
