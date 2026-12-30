@@ -9175,7 +9175,7 @@ All ten clips without speech stay empty.
 
 **Real speech beyond the first 81 hours brought almost nothing on developer
 requests, and less with every round on unseen voices.** The second round held 442
-hours, 214 of them real, and trained one run. The third held 524 hours, 296 of
+hours, 214 of them real, and trained one run. The third held 524 hours, 295 of
 them real, and trained two. Recipe, labels and reading are those of the
 [first round](#agentbench-w11-one-pass-over-a-broad-set-with-real-speech-transducer--2026-12-23);
 the third also has 800 made clips without speech. All numbers are in the
@@ -10299,10 +10299,12 @@ The numbers were written at 16:50, before the second attempt was read.
 
 - **Shown:** on VoiceCodeBench one download of 996 MB with two networks makes
   about a fifth of shipping Granite's word errors and recovers 27.5 points more
-  of the values on `sealed`, at almost the same warm speed. By our own count it
-  is better than every run on the Open ASR Leaderboard on both measures. On 28
-  December the leaderboard had 71 runs, and none of the six new ones changed the
-  best values.
+  of the values on `sealed`. On clips of about 5 seconds the warm speed is almost
+  the same. At [50 seconds](#timing-without-the-matrix-unit--2026-12-25) an
+  earlier engine of the pair took 2.4 times shipping Granite's median. By our own
+  count the pair is better than every run on the Open ASR Leaderboard on both
+  measures. On 28 December the leaderboard had 71 runs, and none of the six new
+  ones changed the best values.
 - **Not shown: the best published result.** This section claimed it until 28
   December, and that was wrong. In a study of 28 August the benchmark's publisher
   reports 1,405 values and 237 complete recordings on the same 300 for a
@@ -10332,8 +10334,10 @@ The numbers were written at 16:50, before the second attempt was read.
 this arm and for any arm that is changed because of these numbers. A new jargon
 test from other voices is being prepared.
 
-The intervals for VoiceCodeBench redraw single recordings. Those of the
-independent test redraw speakers, sentences, speeches and calls.
+The intervals for VoiceCodeBench redraw single recordings, though 85 people
+speak the 300. [Redrawing speakers](#agentbench-w13-controls-for-the-developer-result--2026-12-30)
+widens them. Those of the independent test redraw speakers, sentences, speeches
+and calls.
 
 ## AgentBench W12: choosing among the pair's alternatives — 2026-12-30
 
@@ -10743,3 +10747,168 @@ alternatives. Nobody checked the labels by ear. A draft timing filter
 allowed 400 ms from the last word onset to the pause. The generator
 fixed this at 800 ms from measured word durations before synthesis.
 No scoring limit changed.
+
+## AgentBench W13: a third recognizer breaks the tie — 2026-12-30
+
+**On 7,784 unread recordings a vote of three recognizers makes 0.28 points fewer
+word errors than the W11 pair (−0.36 to −0.19). It does not beat shipping Granite
+there.** The [protocol](../research/prereg/agentbench-w13.md) was pushed before
+any system here had read a recording. All numbers are in the
+[evidence](../benchmarks/results/20261230-agentbench-w13-third-reader.json).
+Nothing changes in the [app](../README.md#model-and-network-contract).
+
+The W11 pair lets Granite judge the transducer's wordings, but Granite's own
+words are lost where the transducer never proposed them. Now
+[Cohere Transcribe 2 nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
+reads too. Where Granite and nano have the same other words, they overrule the
+pair. The [rule](../bench/agentbench/third_vote.py) has no parameter. Text with
+spoken structure stays with the pair.
+
+| Word errors, original references | Pair | With the vote | Change (95%) | Shipping Granite |
+|---|---:|---:|---|---:|
+| LibriSpeech clean | 1.51% | 1.39% | −0.11 (−0.20 to −0.04) | 1.40% |
+| LibriSpeech other | 2.80% | 2.64% | −0.16 (−0.25 to −0.08) | 2.33% |
+| AMI, headsets | 10.42% | 9.48% | −0.94 (−1.33 to −0.61) | 8.88% |
+| Earnings22, three calls | 8.63% | 8.37% | −0.26 (−0.38 to 0.00) | 9.06% |
+| VoxPopuli | 6.55% | 6.48% | −0.07 (−0.18 to +0.04) | 5.91% |
+| FLEURS | 3.42% | 3.32% | −0.11 (−0.41 to +0.20) | 4.47% |
+| **Mean of six** | **5.56%** | **5.28%** | **−0.28 (−0.36 to −0.19)** | 5.34% |
+| Mean of five without VoxPopuli | 5.36% | 5.04% | −0.32 (−0.42 to −0.22) | 5.23% |
+
+| Gate | Found | Holds |
+|---|---|---|
+| Primary: at most −0.10 against the pair, interval below zero | −0.28 (−0.36 to −0.19) | yes |
+| Second: against shipping Granite on five corpora, interval below zero | −0.19 (−0.36 to +0.01) | **no** |
+| Third: no more passages of two or more words dropped than restored | 19 against 116 | yes |
+
+The expected change was −0.28. The vote changes 823 clips: 527 get better and
+167 worse. It is also better than each reader alone: 0.51 points below nano
+(0.36 to 0.69) and 0.41 below the pair's own Granite (0.21 to 0.58).
+
+**The pair itself is worse than shipping Granite here**, by 0.21 points (0.06
+to 0.39). In the meetings it drops 1,884 of 41,943 words, shipping Granite 1,185.
+
+**Against public runs on the same clips**, with one normalizer:
+
+| | Public runs | Pair | With the vote | Shipping Granite, local |
+|---|---:|---:|---:|---:|
+| Five corpora, no FLEURS | 50 | 7th | 5th | 3rd |
+| LibriSpeech and AMI | 100 | 13th | 8th | 6th |
+| AMI alone | 133 | 30th | 19th | 13th |
+
+On the open December clips these places had been 5th and 2nd over five corpora.
+The selection of the pair on those clips explains such a difference.
+
+- **Developer requests do not change.** All 91 open ones hold spoken structure.
+- **Cost.** The third reader adds 456 million parameters. The rule needs it only
+  where Granite's own words differ from the pair's text, on 27% of the December
+  clips. In the [December screen](#larger-recognizer-screen--2026-12-12) it took
+  40 ms at the median. No native version of the vote exists.
+- **How the rule was found.** Seven public readers were tried in three forms of
+  the vote on open data, and exact scores in twelve settings. The held-out clips
+  among that data are weak evidence, because Granite's makers trained on the same
+  partitions.
+- **After the test**, a vote of the pair, its Granite, shipping Granite and nano
+  read the opened half at 5.17%. This was tried after the result was known. The
+  other half, 7,556 clips, stays closed.
+- **A fault to know:** torch 2.11.0 wrote wrong tokens on Metal with its fast
+  attention when no clip of a batch needed padding, in 14 of 24 rows. The program
+  uses plain attention and scores every reading again without a cache.
+
+## AgentBench W13: the earliest moment at which a cut is certain — 2026-12-30
+
+**A cut in a long dictation can be proved final up to 22.5 seconds earlier than
+W12 made it. On the 16 recordings where that matters most, the median wait after
+the end fell from 289 ms to 102 ms, with the same texts.** All numbers are in the
+[evidence](../benchmarks/results/20261230-agentbench-w13-earliest-cut.json). The
+[app](../README.md#model-and-network-contract) has not changed.
+
+[W12](#agentbench-w12-process-long-dictations-before-the-stop--2026-12-30) waits
+until 112.5 seconds of a piece have arrived, because then no more sound can move
+its cut. But the frozen reader sees a later stop only through the end of its
+search range, in steps of 10 ms. So 90 seconds after the start at most 2,251 cuts
+are possible, and all can be computed at once. The cut is final from the point
+where all later stops give the same one. One sample earlier, some stop would
+still give another cut. So no rule that never takes a cut back can be earlier.
+
+| | Cuts | Median moment | Mean |
+|---|---:|---:|---:|
+| W12, fixed | 203 | 112.5 s | 112.5 s |
+| Certain by the pauses alone | 203 | 90.2 s | 96.4 s |
+| Certain with the real sentence ends, for the cuts at one | 153 | 90.0 s | 95.1 s |
+
+- **Proof by exhaustion.** Every one of 229,600 stops on short pieces, every
+  step at real size, and all 203 stored cuts on 123 recordings: no difference,
+  and no certificate that could be earlier. One certificate takes 0.25 ms.
+- **On the GPU**, 16 recordings were read three times in both ways. These are
+  all recordings whose last cut W12 makes after the stop. The new wait was 0.35
+  of the old at the median, at best 0.30 and at worst 0.77. All 96 texts and cuts
+  match the frozen reader.
+- The last cut of 14 of the 16 was certain before the stop. The predictions for
+  the sentence ends were written down first, and all held.
+- **Cost.** All work together took 19% more wall time and 31% more processor
+  time than W12's way on these recordings.
+- The 16 were chosen because W12 is late there, so their ratio is no mean gain.
+  Nine are natural dictations and seven are joined clips. Of all 203 cuts, 191
+  lie in joined recordings. The earlier cut improves no word.
+
+## AgentBench W13: controls for the developer result — 2026-12-30
+
+**The pair misses 30 of the 440 open developer values, and 11 of these are in no
+one of 79 public runs.** This section holds checks that a reader of the W11 result
+should ask for. They use open recordings only. All numbers are in the
+[evidence](../benchmarks/results/20261230-agentbench-w13-controls.json). None
+concerns the [app](../README.md#model-and-network-contract).
+
+**Local choice against a list of whole texts.** The same judges and weights can
+also score the N best whole texts of the first search.
+
+| Texts in the list | Developer edits | Values of 440 | Texts of 91 unlike the local choice | December |
+|---|---:|---:|---:|---:|
+| 1, no judge | 316 | 402 | 75 | 6.13% |
+| 16 | 283 | 405 | 46 | 5.50% |
+| 64 | 282 | 403 | 33 | 5.45% |
+| 1,024 | 268 | 407 | 17 | 5.45% |
+| **Every place on its own** | **260** | **408** | | **5.46%** |
+
+A developer request leaves 17 places open, and their wordings combine to about
+two million texts at the median. Short December clips have 2.5 places, and a list
+of 64 is enough there.
+
+**What no recognizer finds.** By the official judge, 12 of the 440 values are in
+none of 61 judged public runs. The pair has one of them. All public runs together
+hold 428 values, the best single one 389, the pair 410 by the local count. Of the
+14 values that [no reading checked in W12](#agentbench-w12-when-a-further-reader-cannot-supply-the-words--2026-12-30)
+had, five are in any public run and at most three in one run. A further public
+reader was therefore not tried for developer speech. Nobody has listened to the
+values that all systems miss.
+
+**Speakers.** VoiceCodeBench has 85 speakers. On the open part, redrawing the 26
+speakers instead of the 91 recordings moves the upper limit for word errors 1.17
+times as far from the value. The same factor would put the upper limit for all
+300 at about 3.12%, just above the published 3.10%. The lead in values does not
+depend on this.
+
+**How words are counted.** The pair makes 78% fewer errors than shipping Granite
+on the open part, for all 26 speakers. Joining split words changes this by at
+most 2 points. But half of the edits saved are the names of symbols, because
+the script writes `dot` where Granite writes the mark. With the cheaper of the
+two published forms for every value the pair makes 63% fewer errors (56 to 71).
+Against the written text the raw pair is worse, 12.35% against 9.64%. After the
+research renderer it is better, 2.44% against 5.94%.
+
+**Two more ideas failed their frozen gates.**
+
+- A panel of four large public recognizers with learned trust lowered December
+  by 0.32 points (0.23 to 0.42), but missed one more synthetic term. A plain vote
+  of the same readings gained 0.46.
+- Invented decoy names were to set a safe threshold for catalogue names near what
+  both networks heard. No threshold qualified: 70 real names won places against
+  113 decoys, and none of the 70 had been said.
+
+**Published numbers that this record had not named.** The [benchmark's
+paper](https://arxiv.org/abs/2608.28916) gives 91.8% of the values and 68.7%
+complete recordings for its best system. The pair has 93.25% and 72.0%, by our
+own count and not by the same judge. Since 16 October the publisher ranks
+systems on a [private set](https://besimple.ai/leaderboards/voice-code-bench).
+So no result here is a place in the current standings.

@@ -1,0 +1,7585 @@
+{
+ "schema": "agentbench-w13-controls-v1",
+ "date": "2026-12-30",
+ "whole_text_lists": {
+  "plan_sha256": "03e7f1f27321ca9ddcdf1e848f97af9fd24ba9054546ff16e6b92da9716b5f24",
+  "dev": {
+   "recordings": 91,
+   "places": {
+    "mean": 16.77,
+    "max": 32
+   },
+   "log10 of all combinations": {
+    "median": 6.29,
+    "p95": 12.31,
+    "max": 16.2
+   },
+   "pair with families": {
+    "edits": 260.0,
+    "values": 408.0,
+    "complete": 62.0,
+    "cost": 356.0
+   },
+   "local, no families": {
+    "edits": 260.0,
+    "values": 408.0,
+    "complete": 62.0,
+    "cost": 356.0
+   },
+   "lists": {
+    "1": {
+     "edits": 316.0,
+     "values": 402.0,
+     "complete": 56.0,
+     "cost": 430.0,
+     "texts other than local": 75
+    },
+    "2": {
+     "edits": 305.0,
+     "values": 403.0,
+     "complete": 58.0,
+     "cost": 416.0,
+     "texts other than local": 66
+    },
+    "4": {
+     "edits": 299.0,
+     "values": 403.0,
+     "complete": 58.0,
+     "cost": 410.0,
+     "texts other than local": 56
+    },
+    "8": {
+     "edits": 293.0,
+     "values": 404.0,
+     "complete": 58.0,
+     "cost": 401.0,
+     "texts other than local": 52
+    },
+    "16": {
+     "edits": 283.0,
+     "values": 405.0,
+     "complete": 59.0,
+     "cost": 388.0,
+     "texts other than local": 46
+    },
+    "32": {
+     "edits": 281.0,
+     "values": 405.0,
+     "complete": 59.0,
+     "cost": 386.0,
+     "texts other than local": 39
+    },
+    "64": {
+     "edits": 282.0,
+     "values": 403.0,
+     "complete": 59.0,
+     "cost": 393.0,
+     "texts other than local": 33
+    },
+    "128": {
+     "edits": 280.0,
+     "values": 405.0,
+     "complete": 60.0,
+     "cost": 385.0,
+     "texts other than local": 28
+    },
+    "256": {
+     "edits": 279.0,
+     "values": 405.0,
+     "complete": 60.0,
+     "cost": 384.0,
+     "texts other than local": 26
+    },
+    "1024": {
+     "edits": 268.0,
+     "values": 407.0,
+     "complete": 61.0,
+     "cost": 367.0,
+     "texts other than local": 17
+    }
+   }
+  },
+  "general": {
+   "recordings": 1880,
+   "places": {
+    "mean": 2.54,
+    "max": 10
+   },
+   "log10 of all combinations": {
+    "median": 0.9,
+    "p95": 2.51,
+    "max": 5.9
+   },
+   "pair with families": {
+    "december": 5.4569,
+    "strict": 5.078
+   },
+   "local, no families": {
+    "december": 5.4569,
+    "strict": 5.078
+   },
+   "lists": {
+    "1": {
+     "december": 6.1288,
+     "strict": 5.4404,
+     "texts other than local": 590
+    },
+    "2": {
+     "december": 5.821,
+     "strict": 5.2273,
+     "texts other than local": 354
+    },
+    "4": {
+     "december": 5.6586,
+     "strict": 5.1701,
+     "texts other than local": 192
+    },
+    "8": {
+     "december": 5.5564,
+     "strict": 5.1203,
+     "texts other than local": 102
+    },
+    "16": {
+     "december": 5.5005,
+     "strict": 5.0991,
+     "texts other than local": 57
+    },
+    "32": {
+     "december": 5.4645,
+     "strict": 5.0757,
+     "texts other than local": 31
+    },
+    "64": {
+     "december": 5.4526,
+     "strict": 5.0713,
+     "texts other than local": 11
+    },
+    "128": {
+     "december": 5.4526,
+     "strict": 5.0713,
+     "texts other than local": 7
+    },
+    "256": {
+     "december": 5.4569,
+     "strict": 5.078,
+     "texts other than local": 4
+    },
+    "1024": {
+     "december": 5.4536,
+     "strict": 5.0747,
+     "texts other than local": 2
+    }
+   }
+  },
+  "tech": {
+   "recordings": 96,
+   "places": {
+    "mean": 2.73,
+    "max": 7
+   },
+   "log10 of all combinations": {
+    "median": 1.3,
+    "p95": 2.29,
+    "max": 2.7
+   },
+   "pair with families": {
+    "edits": 66.0,
+    "missed": 43.0,
+    "uwer": 4.6479,
+    "cost": 195.0
+   },
+   "local, no families": {
+    "edits": 66.0,
+    "missed": 46.0,
+    "uwer": 4.6479,
+    "cost": 204.0
+   },
+   "lists": {
+    "1": {
+     "edits": 70.0,
+     "missed": 44.0,
+     "uwer": 4.9296,
+     "cost": 202.0,
+     "texts other than local": 42
+    },
+    "2": {
+     "edits": 68.0,
+     "missed": 43.0,
+     "uwer": 4.7887,
+     "cost": 197.0,
+     "texts other than local": 20
+    },
+    "4": {
+     "edits": 65.0,
+     "missed": 44.0,
+     "uwer": 4.5775,
+     "cost": 197.0,
+     "texts other than local": 11
+    },
+    "8": {
+     "edits": 68.0,
+     "missed": 45.0,
+     "uwer": 4.7887,
+     "cost": 203.0,
+     "texts other than local": 2
+    },
+    "16": {
+     "edits": 66.0,
+     "missed": 46.0,
+     "uwer": 4.6479,
+     "cost": 204.0,
+     "texts other than local": 0
+    },
+    "32": {
+     "edits": 66.0,
+     "missed": 46.0,
+     "uwer": 4.6479,
+     "cost": 204.0,
+     "texts other than local": 0
+    },
+    "64": {
+     "edits": 66.0,
+     "missed": 46.0,
+     "uwer": 4.6479,
+     "cost": 204.0,
+     "texts other than local": 0
+    },
+    "128": {
+     "edits": 66.0,
+     "missed": 46.0,
+     "uwer": 4.6479,
+     "cost": 204.0,
+     "texts other than local": 0
+    },
+    "256": {
+     "edits": 66.0,
+     "missed": 46.0,
+     "uwer": 4.6479,
+     "cost": 204.0,
+     "texts other than local": 0
+    },
+    "1024": {
+     "edits": 66.0,
+     "missed": 46.0,
+     "uwer": 4.6479,
+     "cost": 204.0,
+     "texts other than local": 0
+    }
+   }
+  }
+ },
+ "speakers_and_intervals": {
+  "recordings": 91,
+  "speakers": 26,
+  "word errors": {
+   "point": 2.321,
+   "by recording": [
+    1.814,
+    2.887
+   ],
+   "by speaker": [
+    1.701,
+    2.985
+   ],
+   "half width ratio, upper": 1.174,
+   "lower": 1.224
+  },
+  "values": {
+   "point": 93.182,
+   "by recording": [
+    90.887,
+    95.323
+   ],
+   "by speaker": [
+    90.732,
+    95.197
+   ],
+   "half width ratio, upper": 0.941,
+   "lower": 1.068
+  }
+ },
+ "values_in_public_runs": {
+  "plan_sha256": "01a2959d994a3bd4e1554c12d0153248bb09ba3be04418c5fcd2dc12aa584583",
+  "stand_in": {
+   "public runs": 79,
+   "native pair misses": 30,
+   "of W12's 14 in any run": 5,
+   "of the native misses in any run": 19,
+   "runs that hold each of the 14": [
+    8,
+    6,
+    3,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs that hold each native miss": [
+    69,
+    32,
+    24,
+    22,
+    22,
+    18,
+    17,
+    9,
+    8,
+    6,
+    6,
+    5,
+    5,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "the 14 in no run, by type": {
+    "email_address": 2,
+    "postal_address": 2,
+    "command": 2,
+    "product_code": 1,
+    "account_or_record_number": 1,
+    "reference_id": 1
+   },
+   "best": [
+    {
+     "run": "SperoAI-odesa-1-fast",
+     "of the 14": 3,
+     "of the native misses": 9,
+     "values of 440": 387,
+     "lost against the pair": 32
+    },
+    {
+     "run": "Edge0-ARK-ASR-3B",
+     "of the 14": 2,
+     "of the native misses": 7,
+     "values of 440": 363,
+     "lost against the pair": 54
+    },
+    {
+     "run": "google-gemma-4-E2B-it",
+     "of the 14": 2,
+     "of the native misses": 6,
+     "values of 440": 298,
+     "lost against the pair": 118
+    },
+    {
+     "run": "mistralai-Voxtral-Small-24B-2507",
+     "of the 14": 1,
+     "of the native misses": 5,
+     "values of 440": 375,
+     "lost against the pair": 40
+    },
+    {
+     "run": "Nondual-Observer-Whisper-Large-v3-DOT-Cuckoo",
+     "of the 14": 1,
+     "of the native misses": 4,
+     "values of 440": 371,
+     "lost against the pair": 43
+    },
+    {
+     "run": "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+     "of the 14": 1,
+     "of the native misses": 5,
+     "values of 440": 370,
+     "lost against the pair": 45
+    },
+    {
+     "run": "TheStageAI-thewhisper-large-v3-turbo",
+     "of the 14": 1,
+     "of the native misses": 6,
+     "values of 440": 365,
+     "lost against the pair": 51
+    },
+    {
+     "run": "qvac-TranscribePsy2-250M-EU-sub",
+     "of the 14": 1,
+     "of the native misses": 4,
+     "values of 440": 361,
+     "lost against the pair": 53
+    },
+    {
+     "run": "Qwen-Qwen3-ASR-1.7B-hf",
+     "of the 14": 1,
+     "of the native misses": 4,
+     "values of 440": 360,
+     "lost against the pair": 54
+    },
+    {
+     "run": "microsoft-VibeVoice-ASR-HF",
+     "of the 14": 1,
+     "of the native misses": 3,
+     "values of 440": 356,
+     "lost against the pair": 57
+    },
+    {
+     "run": "HojoAI-Hojo-ASR-V1.5",
+     "of the 14": 1,
+     "of the native misses": 6,
+     "values of 440": 351,
+     "lost against the pair": 65
+    },
+    {
+     "run": "HojoAI-Hojo-ASR-V1",
+     "of the 14": 1,
+     "of the native misses": 5,
+     "values of 440": 345,
+     "lost against the pair": 70
+    }
+   ],
+   "values that every run in the best ten holds and the pair does not": 1
+  },
+  "official_judge": {
+   "runs": 61,
+   "agreement of stand-in and judge": 0.9812,
+   "stand-in only, judge only": [
+    39,
+    466
+   ],
+   "values that no run holds: judge, stand-in, both": [
+    12,
+    12,
+    12
+   ],
+   "pair misses": 30,
+   "of them in no run by the stand-in": 11,
+   "runs right by the judge on those": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "their types": {
+    "email_address": 2,
+    "postal_address": 2,
+    "url": 2,
+    "command": 2,
+    "product_code": 1,
+    "account_or_record_number": 1,
+    "reference_id": 1
+   },
+   "runs right by the judge on every pair miss": [
+    54,
+    22,
+    20,
+    19,
+    18,
+    17,
+    14,
+    12,
+    9,
+    8,
+    6,
+    5,
+    5,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best run by the judge": 389,
+   "held by any run, judge": 428,
+   "held by any run or the pair": 429
+  }
+ },
+ "public_field": {
+  "source": "https://huggingface.co/buckets/hf-audio/asr_leaderboard_h200",
+  "read": "2026-12-30",
+  "runs": [
+   {
+    "run": "oruk-oruk-fourier-2b",
+    "word_error_percent": 3.1,
+    "values": 1334,
+    "complete": 186,
+    "parameters": 2038052480,
+    "parameters_from": "file header",
+    "weight_bytes": 10969810256,
+    "licence": "cc-by-nc-4.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "AISpeech-aispeech-ASR-1206-hf",
+    "word_error_percent": 3.29,
+    "values": 1333,
+    "complete": 183,
+    "parameters": 2038052480,
+    "parameters_from": "file header",
+    "weight_bytes": 4076193080,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.16,
+    "ami_percent": 6.43,
+    "gigaspeech_percent": 6.65,
+    "spgispeech_percent": 1.67,
+    "voxpopuli_aa_percent": 1.76
+   },
+   {
+    "run": "Edge0-ARK-ASR-3B",
+    "word_error_percent": 3.98,
+    "values": 1281,
+    "complete": 154,
+    "parameters": 4063438848,
+    "parameters_from": "file header",
+    "weight_bytes": 8126988664,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.48,
+    "ami_percent": 7.89,
+    "gigaspeech_percent": 6.94,
+    "spgispeech_percent": 2.46,
+    "voxpopuli_aa_percent": 3.55
+   },
+   {
+    "run": "Musci-research-Musci-ASR-qwen-1019-hf",
+    "word_error_percent": 4.07,
+    "values": 1332,
+    "complete": 187,
+    "parameters": 2038052480,
+    "parameters_from": "file header",
+    "weight_bytes": 4076193080,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.44,
+    "ami_percent": 6.53,
+    "gigaspeech_percent": 6.41,
+    "spgispeech_percent": 1.86,
+    "voxpopuli_aa_percent": 1.47
+   },
+   {
+    "run": "SperoAI-odesa-1-mini",
+    "word_error_percent": 4.1,
+    "values": 1329,
+    "complete": 187,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": null,
+    "monsoon_en_in_percent": 3.35,
+    "ami_percent": 6.6,
+    "gigaspeech_percent": 6.51,
+    "spgispeech_percent": 1.86,
+    "voxpopuli_aa_percent": 1.48
+   },
+   {
+    "run": "AISpeech-aispeech-ASR-pro-1212-hf",
+    "word_error_percent": 4.43,
+    "values": 1300,
+    "complete": 174,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": 47535762699,
+    "licence": "other",
+    "monsoon_en_in_percent": 2.73,
+    "ami_percent": 6.04,
+    "gigaspeech_percent": 6.64,
+    "spgispeech_percent": 1.52,
+    "voxpopuli_aa_percent": 1.3
+   },
+   {
+    "run": "salesforce-sovereign-intelligence-SOV-Transcribe-1",
+    "word_error_percent": 4.67,
+    "values": 1310,
+    "complete": 174,
+    "parameters": 26630656030,
+    "parameters_from": "file header",
+    "weight_bytes": 53283260244,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 2.95,
+    "ami_percent": 8.17,
+    "gigaspeech_percent": 7.16,
+    "spgispeech_percent": 2.4,
+    "voxpopuli_aa_percent": 1.46
+   },
+   {
+    "run": "OpenWhispr-ribbon-1",
+    "word_error_percent": 4.7,
+    "values": 1307,
+    "complete": 170,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": 2619478264,
+    "licence": "agpl-3.0",
+    "monsoon_en_in_percent": 3.48,
+    "ami_percent": 7.64,
+    "gigaspeech_percent": 7.36,
+    "spgispeech_percent": 2.26,
+    "voxpopuli_aa_percent": 1.82
+   },
+   {
+    "run": "SperoAI-odesa-1-fast",
+    "word_error_percent": 5.31,
+    "values": 1337,
+    "complete": 193,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": null,
+    "monsoon_en_in_percent": 2.86,
+    "ami_percent": 8.29,
+    "gigaspeech_percent": 7.05,
+    "spgispeech_percent": 2.2,
+    "voxpopuli_aa_percent": 1.44
+   },
+   {
+    "run": "ishiki-labs-ishiki-asr-1.0",
+    "word_error_percent": 5.44,
+    "values": 1182,
+    "complete": 121,
+    "parameters": 13310602189,
+    "parameters_from": "file header",
+    "weight_bytes": 26622141554,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "Banafo-Kroko-ASR-XL-EN-Offline",
+    "word_error_percent": 5.72,
+    "values": 1197,
+    "complete": 119,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": 157656142,
+    "licence": "other",
+    "monsoon_en_in_percent": 4.08,
+    "ami_percent": 7.68,
+    "gigaspeech_percent": 7.61,
+    "spgispeech_percent": 2.99,
+    "voxpopuli_aa_percent": 2.41
+   },
+   {
+    "run": "qvac-TranscribePsy2-250M-EU-sub",
+    "word_error_percent": 5.74,
+    "values": 1241,
+    "complete": 146,
+    "parameters": 250000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": 1017006080,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 5.06,
+    "ami_percent": 9.05,
+    "gigaspeech_percent": 8.3,
+    "spgispeech_percent": 3.9,
+    "voxpopuli_aa_percent": 1.93
+   },
+   {
+    "run": "HojoAI-Hojo-ASR-V1.5",
+    "word_error_percent": 6.11,
+    "values": 1188,
+    "complete": 112,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": 11956888656,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "Edge0-ARK-ASR-0.6B",
+    "word_error_percent": 6.25,
+    "values": 1225,
+    "complete": 141,
+    "parameters": 1299463168,
+    "parameters_from": "file header",
+    "weight_bytes": 2599020680,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": 8.61,
+    "gigaspeech_percent": 7.37,
+    "spgispeech_percent": 2.63,
+    "voxpopuli_aa_percent": 2.76
+   },
+   {
+    "run": "qvac-TranscribePsy2-0.6B",
+    "word_error_percent": 6.31,
+    "values": 1294,
+    "complete": 165,
+    "parameters": 627000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": 2619617280,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.47,
+    "ami_percent": 7.84,
+    "gigaspeech_percent": 7.39,
+    "spgispeech_percent": 2.09,
+    "voxpopuli_aa_percent": 1.53
+   },
+   {
+    "run": "Trelis-streaming-transcription-1",
+    "word_error_percent": 6.47,
+    "values": 1225,
+    "complete": 140,
+    "parameters": 2349217408,
+    "parameters_from": "file header",
+    "weight_bytes": 4698521568,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "SpeedAudio261119-SpeedASR-v1-65M",
+    "word_error_percent": 6.7,
+    "values": 1148,
+    "complete": 91,
+    "parameters": 65000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": 528853094,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "SperoAI-odesa-1-pro",
+    "word_error_percent": 6.7,
+    "values": 1211,
+    "complete": 116,
+    "parameters": 26630656030,
+    "parameters_from": "file header",
+    "weight_bytes": 140737539110,
+    "licence": "cc-by-nc-4.0",
+    "monsoon_en_in_percent": 2.75,
+    "ami_percent": 6.5,
+    "gigaspeech_percent": 6.8,
+    "spgispeech_percent": 1.72,
+    "voxpopuli_aa_percent": 1.18
+   },
+   {
+    "run": "ibm-granite-granite-speech-4.1-2b",
+    "word_error_percent": 6.8,
+    "values": 1093,
+    "complete": 77,
+    "parameters": 2313207132,
+    "parameters_from": "file header",
+    "weight_bytes": 4832251586,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.12,
+    "ami_percent": 7.06,
+    "gigaspeech_percent": 8.18,
+    "spgispeech_percent": 3.47,
+    "voxpopuli_aa_percent": 4.18
+   },
+   {
+    "run": "CohereLabs-cohere-transcribe-03-2026",
+    "word_error_percent": 6.81,
+    "values": 1180,
+    "complete": 114,
+    "parameters": 2065804048,
+    "parameters_from": "file header",
+    "weight_bytes": 4131862976,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.44,
+    "ami_percent": 7.02,
+    "gigaspeech_percent": 7.88,
+    "spgispeech_percent": 2.74,
+    "voxpopuli_aa_percent": 5.38
+   },
+   {
+    "run": "qvac-TranscribePsy2-250M-EU-sub-fast-gpu-asr",
+    "word_error_percent": 6.88,
+    "values": 1187,
+    "complete": 120,
+    "parameters": 250000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": 1017006080,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "nvidia-nemotron-speech-streaming-en-0.6b",
+    "word_error_percent": 7.07,
+    "values": 1120,
+    "complete": 85,
+    "parameters": 618084865,
+    "parameters_from": "file header",
+    "weight_bytes": 5645328484,
+    "licence": "other",
+    "monsoon_en_in_percent": 4.44,
+    "ami_percent": 8.84,
+    "gigaspeech_percent": 7.9,
+    "spgispeech_percent": 2.69,
+    "voxpopuli_aa_percent": 2.4
+   },
+   {
+    "run": "OpenMOSS-Team-MOSS-Transcribe-Diarize",
+    "word_error_percent": 7.09,
+    "values": 1196,
+    "complete": 119,
+    "parameters": 908513280,
+    "parameters_from": "file header",
+    "weight_bytes": 1817113576,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.87,
+    "ami_percent": 8.33,
+    "gigaspeech_percent": 7.69,
+    "spgispeech_percent": 1.7,
+    "voxpopuli_aa_percent": 3.6
+   },
+   {
+    "run": "qvac-TranscribePsy2-0.6B-fast-gpu-asr",
+    "word_error_percent": 7.3,
+    "values": 1218,
+    "complete": 118,
+    "parameters": 627000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": 2619617280,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "milk-labs-skim-0.5_cohere-transcribe-2.0-nano",
+    "word_error_percent": 7.31,
+    "values": 1282,
+    "complete": 164,
+    "parameters": 459405687,
+    "parameters_from": "file header",
+    "weight_bytes": 289190428,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 2.94,
+    "ami_percent": 7.86,
+    "gigaspeech_percent": 7.31,
+    "spgispeech_percent": 2.2,
+    "voxpopuli_aa_percent": 1.6
+   },
+   {
+    "run": "Reson8-Rumble-2-Flash",
+    "word_error_percent": 7.4,
+    "values": 1264,
+    "complete": 150,
+    "parameters": 508631552,
+    "parameters_from": "file header",
+    "weight_bytes": 1374795060,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.56,
+    "ami_percent": 9.24,
+    "gigaspeech_percent": 7.56,
+    "spgispeech_percent": 3.08,
+    "voxpopuli_aa_percent": 2.43
+   },
+   {
+    "run": "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr",
+    "word_error_percent": 7.93,
+    "values": 1188,
+    "complete": 99,
+    "parameters": 600000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": null,
+    "licence": null,
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "HojoAI-Hojo-ASR-V1",
+    "word_error_percent": 7.96,
+    "values": 1198,
+    "complete": 118,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": 11956909856,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.63,
+    "ami_percent": 7.54,
+    "gigaspeech_percent": 6.14,
+    "spgispeech_percent": 1.74,
+    "voxpopuli_aa_percent": 3.11
+   },
+   {
+    "run": "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8",
+    "word_error_percent": 8.1,
+    "values": 1292,
+    "complete": 160,
+    "parameters": 33697781029,
+    "parameters_from": "file header",
+    "weight_bytes": 34669627446,
+    "licence": "other",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "oruk-orukqwen-asr-1.7b",
+    "word_error_percent": 8.15,
+    "values": 1287,
+    "complete": 165,
+    "parameters": 2038052480,
+    "parameters_from": "file header",
+    "weight_bytes": 4076193080,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "FluidVoice-Labs-fluid-speech-pro",
+    "word_error_percent": 8.23,
+    "values": 1243,
+    "complete": 145,
+    "parameters": 627057286,
+    "parameters_from": "file header",
+    "weight_bytes": 5136386640,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 3.71,
+    "ami_percent": 7.55,
+    "gigaspeech_percent": 7.51,
+    "spgispeech_percent": 2.31,
+    "voxpopuli_aa_percent": 1.7
+   },
+   {
+    "run": "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr",
+    "word_error_percent": 8.24,
+    "values": 1151,
+    "complete": 93,
+    "parameters": 627000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": null,
+    "licence": null,
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "nvidia-canary-qwen-2.5b",
+    "word_error_percent": 8.28,
+    "values": 1233,
+    "complete": 128,
+    "parameters": 2559447568,
+    "parameters_from": "file header",
+    "weight_bytes": 5119120624,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 3.6,
+    "ami_percent": 7.91,
+    "gigaspeech_percent": 7.8,
+    "spgispeech_percent": 1.7,
+    "voxpopuli_aa_percent": 4.14
+   },
+   {
+    "run": "ibm-granite-granite-speech-5.0-2b",
+    "word_error_percent": 8.42,
+    "values": 1081,
+    "complete": 70,
+    "parameters": 2313207132,
+    "parameters_from": "file header",
+    "weight_bytes": 5037975684,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.94,
+    "ami_percent": 6.96,
+    "gigaspeech_percent": 8.14,
+    "spgispeech_percent": 3.36,
+    "voxpopuli_aa_percent": 3.52
+   },
+   {
+    "run": "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search",
+    "word_error_percent": 8.46,
+    "values": 1075,
+    "complete": 80,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": null,
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "nvidia-parakeet-tdt-0.6b-v2",
+    "word_error_percent": 8.49,
+    "values": 1270,
+    "complete": 152,
+    "parameters": 600000000,
+    "parameters_from": "model name or card",
+    "weight_bytes": 2472222720,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 3.89,
+    "ami_percent": 9.09,
+    "gigaspeech_percent": 8.15,
+    "spgispeech_percent": 1.94,
+    "voxpopuli_aa_percent": 3.78
+   },
+   {
+    "run": "moondream-parakeet-ultra",
+    "word_error_percent": 8.54,
+    "values": 1251,
+    "complete": 149,
+    "parameters": 627270663,
+    "parameters_from": "file header",
+    "weight_bytes": 1255353386,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 3.87,
+    "ami_percent": 8.42,
+    "gigaspeech_percent": 7.64,
+    "spgispeech_percent": 3.34,
+    "voxpopuli_aa_percent": 3.1
+   },
+   {
+    "run": "Edge0-Audio8-ASR-0.1B",
+    "word_error_percent": 8.6,
+    "values": 1117,
+    "complete": 96,
+    "parameters": 323990528,
+    "parameters_from": "file header",
+    "weight_bytes": 648031000,
+    "licence": "cc-by-nc-4.0",
+    "monsoon_en_in_percent": 6.18,
+    "ami_percent": 11.0,
+    "gigaspeech_percent": 8.48,
+    "spgispeech_percent": 3.72,
+    "voxpopuli_aa_percent": 4.39
+   },
+   {
+    "run": "openai-whisper-large-v3-turbo",
+    "word_error_percent": 8.64,
+    "values": 1271,
+    "complete": 160,
+    "parameters": 808878080,
+    "parameters_from": "file header",
+    "weight_bytes": 1617824864,
+    "licence": "mit",
+    "monsoon_en_in_percent": 4.77,
+    "ami_percent": 13.88,
+    "gigaspeech_percent": 8.47,
+    "spgispeech_percent": 2.79,
+    "voxpopuli_aa_percent": 7.02
+   },
+   {
+    "run": "FermionResearch-Phonon-2.5-English",
+    "word_error_percent": 8.66,
+    "values": 1217,
+    "complete": 135,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "mistralai-Voxtral-Small-24B-2507",
+    "word_error_percent": 8.69,
+    "values": 1305,
+    "complete": 169,
+    "parameters": 24261800960,
+    "parameters_from": "file header",
+    "weight_bytes": 97047423816,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.49,
+    "ami_percent": 13.25,
+    "gigaspeech_percent": 8.32,
+    "spgispeech_percent": 1.84,
+    "voxpopuli_aa_percent": 2.0
+   },
+   {
+    "run": "FermionResearch-Phonon-2.5",
+    "word_error_percent": 8.71,
+    "values": 1230,
+    "complete": 138,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "Nondual-Observer-Whisper-Large-v3-DOT-Cuckoo",
+    "word_error_percent": 8.71,
+    "values": 1282,
+    "complete": 154,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": "other",
+    "monsoon_en_in_percent": 4.0,
+    "ami_percent": 13.69,
+    "gigaspeech_percent": 8.26,
+    "spgispeech_percent": 2.91,
+    "voxpopuli_aa_percent": 2.7
+   },
+   {
+    "run": "nvidia-canary-1b-v2",
+    "word_error_percent": 8.85,
+    "values": 1124,
+    "complete": 91,
+    "parameters": 978998272,
+    "parameters_from": "file header",
+    "weight_bytes": 10275131896,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 4.97,
+    "ami_percent": 13.03,
+    "gigaspeech_percent": 9.12,
+    "spgispeech_percent": 2.03,
+    "voxpopuli_aa_percent": 4.39
+   },
+   {
+    "run": "mistralai-Voxtral-Mini-4B-Realtime-2602",
+    "word_error_percent": 8.89,
+    "values": 1240,
+    "complete": 145,
+    "parameters": 4429679360,
+    "parameters_from": "file header",
+    "weight_bytes": 17718909592,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 8.86,
+    "ami_percent": 13.34,
+    "gigaspeech_percent": 8.8,
+    "spgispeech_percent": 2.23,
+    "voxpopuli_aa_percent": 2.6
+   },
+   {
+    "run": "ibm-granite-granite-speech-3.3-8b",
+    "word_error_percent": 9.09,
+    "values": 1076,
+    "complete": 80,
+    "parameters": 8648711424,
+    "parameters_from": "file header",
+    "weight_bytes": 17433872976,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.41,
+    "ami_percent": 7.7,
+    "gigaspeech_percent": 8.58,
+    "spgispeech_percent": 3.54,
+    "voxpopuli_aa_percent": 4.54
+   },
+   {
+    "run": "Qwen-Qwen3-ASR-1.7B-hf",
+    "word_error_percent": 9.1,
+    "values": 1284,
+    "complete": 165,
+    "parameters": 2038052480,
+    "parameters_from": "file header",
+    "weight_bytes": 4076193080,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.5,
+    "ami_percent": 8.31,
+    "gigaspeech_percent": 7.22,
+    "spgispeech_percent": 2.57,
+    "voxpopuli_aa_percent": 2.85
+   },
+   {
+    "run": "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "word_error_percent": 9.22,
+    "values": 1264,
+    "complete": 150,
+    "parameters": 33697781029,
+    "parameters_from": "file header",
+    "weight_bytes": 67496013734,
+    "licence": "other",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "bosonai-higgs-audio-v3-stt",
+    "word_error_percent": 9.38,
+    "values": 1235,
+    "complete": 150,
+    "parameters": 2675546112,
+    "parameters_from": "file header",
+    "weight_bytes": 5351183184,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.97,
+    "ami_percent": 7.19,
+    "gigaspeech_percent": 7.45,
+    "spgispeech_percent": 2.07,
+    "voxpopuli_aa_percent": 3.73
+   },
+   {
+    "run": "microsoft-VibeVoice-ASR-HF",
+    "word_error_percent": 9.52,
+    "values": 1233,
+    "complete": 148,
+    "parameters": 8330325888,
+    "parameters_from": "file header",
+    "weight_bytes": 16660770768,
+    "licence": "mit",
+    "monsoon_en_in_percent": 4.74,
+    "ami_percent": 12.02,
+    "gigaspeech_percent": 7.87,
+    "spgispeech_percent": 3.47,
+    "voxpopuli_aa_percent": 2.02
+   },
+   {
+    "run": "Qwen-Qwen3-ASR-0.6B-hf",
+    "word_error_percent": 9.56,
+    "values": 1198,
+    "complete": 129,
+    "parameters": 782426112,
+    "parameters_from": "file header",
+    "weight_bytes": 1564928088,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.23,
+    "ami_percent": 9.33,
+    "gigaspeech_percent": 7.62,
+    "spgispeech_percent": 2.74,
+    "voxpopuli_aa_percent": 2.9
+   },
+   {
+    "run": "mistralai-Voxtral-Mini-3B-2507",
+    "word_error_percent": 9.89,
+    "values": 1255,
+    "complete": 156,
+    "parameters": 4676271104,
+    "parameters_from": "file header",
+    "weight_bytes": 18705280840,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.9,
+    "ami_percent": 13.57,
+    "gigaspeech_percent": 8.7,
+    "spgispeech_percent": 2.15,
+    "voxpopuli_aa_percent": 2.22
+   },
+   {
+    "run": "openai-whisper-large-v3",
+    "word_error_percent": 9.91,
+    "values": 1294,
+    "complete": 166,
+    "parameters": 1543490560,
+    "parameters_from": "file header",
+    "weight_bytes": 18523040177,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 3.95,
+    "ami_percent": 13.63,
+    "gigaspeech_percent": 8.35,
+    "spgispeech_percent": 2.71,
+    "voxpopuli_aa_percent": 4.53
+   },
+   {
+    "run": "qvac-TranscribePsy-250M-EU-sub",
+    "word_error_percent": 9.92,
+    "values": 1136,
+    "complete": 111,
+    "parameters": 253954838,
+    "parameters_from": "file header",
+    "weight_bytes": 2032712936,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "nvidia-parakeet-tdt-0.6b-v3",
+    "word_error_percent": 10.03,
+    "values": 1168,
+    "complete": 114,
+    "parameters": 627057286,
+    "parameters_from": "file header",
+    "weight_bytes": 5731619056,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 4.14,
+    "ami_percent": 9.42,
+    "gigaspeech_percent": 7.99,
+    "spgispeech_percent": 3.63,
+    "voxpopuli_aa_percent": 3.19
+   },
+   {
+    "run": "ibm-granite-granite-speech-5.0-470m-turboctc-nc",
+    "word_error_percent": 10.16,
+    "values": 859,
+    "complete": 25,
+    "parameters": 472993792,
+    "parameters_from": "file header",
+    "weight_bytes": 946180704,
+    "licence": "cc-by-nc-sa-4.0",
+    "monsoon_en_in_percent": 4.3,
+    "ami_percent": 7.31,
+    "gigaspeech_percent": 8.37,
+    "spgispeech_percent": 1.75,
+    "voxpopuli_aa_percent": 4.67
+   },
+   {
+    "run": "TheStageAI-thewhisper-large-v3-turbo",
+    "word_error_percent": 10.76,
+    "values": 1232,
+    "complete": 135,
+    "parameters": 808878080,
+    "parameters_from": "file header",
+    "weight_bytes": 6498166428,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 3.72,
+    "ami_percent": 7.32,
+    "gigaspeech_percent": 7.84,
+    "spgispeech_percent": 1.62,
+    "voxpopuli_aa_percent": 4.02
+   },
+   {
+    "run": "OpenLLM-France-Luciole-8B-Audio-1.0",
+    "word_error_percent": 10.77,
+    "values": 1141,
+    "complete": 93,
+    "parameters": 8688847376,
+    "parameters_from": "file header",
+    "weight_bytes": 17377822176,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.78,
+    "ami_percent": 13.51,
+    "gigaspeech_percent": 8.95,
+    "spgispeech_percent": 2.53,
+    "voxpopuli_aa_percent": 3.92
+   },
+   {
+    "run": "ibm-granite-granite-speech-4.1-2b-nar",
+    "word_error_percent": 10.84,
+    "values": 797,
+    "complete": 23,
+    "parameters": 2254635356,
+    "parameters_from": "file header",
+    "weight_bytes": 4509382472,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.24,
+    "ami_percent": 6.96,
+    "gigaspeech_percent": 8.61,
+    "spgispeech_percent": 3.23,
+    "voxpopuli_aa_percent": 4.25
+   },
+   {
+    "run": "ibm-granite-granite-speech-5.0-470m-turboctc",
+    "word_error_percent": 10.86,
+    "values": 860,
+    "complete": 22,
+    "parameters": 472993792,
+    "parameters_from": "file header",
+    "weight_bytes": 946311576,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.76,
+    "ami_percent": 7.71,
+    "gigaspeech_percent": 8.74,
+    "spgispeech_percent": 3.22,
+    "voxpopuli_aa_percent": 4.9
+   },
+   {
+    "run": "ai-sage-GigaAM-Multilingual-v2",
+    "word_error_percent": 11.31,
+    "values": 880,
+    "complete": 40,
+    "parameters": 776477605,
+    "parameters_from": "file header",
+    "weight_bytes": 1580143590,
+    "licence": "mit",
+    "monsoon_en_in_percent": 3.74,
+    "ami_percent": 7.12,
+    "gigaspeech_percent": 8.26,
+    "spgispeech_percent": 1.94,
+    "voxpopuli_aa_percent": 5.04
+   },
+   {
+    "run": "FunAudioLLM-Fun-ASR-Nano-2512-hf",
+    "word_error_percent": 11.77,
+    "values": 1034,
+    "complete": 76,
+    "parameters": 829791840,
+    "parameters_from": "file header",
+    "weight_bytes": 1659773320,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 5.32,
+    "ami_percent": 10.35,
+    "gigaspeech_percent": 8.41,
+    "spgispeech_percent": 2.05,
+    "voxpopuli_aa_percent": 3.4
+   },
+   {
+    "run": "hf-audio-omniasr-llm-7b-v2",
+    "word_error_percent": 11.77,
+    "values": 973,
+    "complete": 48,
+    "parameters": 7811891712,
+    "parameters_from": "file header",
+    "weight_bytes": 31247849880,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "TelegramMessenger-TinyASR",
+    "word_error_percent": 12.42,
+    "values": 1052,
+    "complete": 82,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": 10052071300,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 12.0,
+    "ami_percent": 24.89,
+    "gigaspeech_percent": 13.08,
+    "spgispeech_percent": 5.64,
+    "voxpopuli_aa_percent": 4.65
+   },
+   {
+    "run": "microsoft-Phi-4-multimodal-instruct",
+    "word_error_percent": 12.56,
+    "values": 1155,
+    "complete": 116,
+    "parameters": 5574460384,
+    "parameters_from": "file header",
+    "weight_bytes": 12810242408,
+    "licence": "mit",
+    "monsoon_en_in_percent": 4.46,
+    "ami_percent": 9.12,
+    "gigaspeech_percent": 7.79,
+    "spgispeech_percent": 2.73,
+    "voxpopuli_aa_percent": 4.18
+   },
+   {
+    "run": "ibm-granite-granite-speech-3.3-2b",
+    "word_error_percent": 12.84,
+    "values": 948,
+    "complete": 56,
+    "parameters": 3009285376,
+    "parameters_from": "file header",
+    "weight_bytes": 11775131764,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.82,
+    "ami_percent": 7.8,
+    "gigaspeech_percent": 9.03,
+    "spgispeech_percent": 3.5,
+    "voxpopuli_aa_percent": 4.52
+   },
+   {
+    "run": "espnet-owsm_ctc_v4_1B",
+    "word_error_percent": 12.87,
+    "values": 740,
+    "complete": 15,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": "cc-by-4.0",
+    "monsoon_en_in_percent": 6.66,
+    "ami_percent": 11.1,
+    "gigaspeech_percent": 9.29,
+    "spgispeech_percent": 2.31,
+    "voxpopuli_aa_percent": 4.09
+   },
+   {
+    "run": "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search",
+    "word_error_percent": 12.87,
+    "values": 831,
+    "complete": 25,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": null,
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "nvidia-nemotron-3.5-asr-streaming-0.6b",
+    "word_error_percent": 12.9,
+    "values": 886,
+    "complete": 34,
+    "parameters": 637997088,
+    "parameters_from": "file header",
+    "weight_bytes": 5662437909,
+    "licence": "other",
+    "monsoon_en_in_percent": 7.3,
+    "ami_percent": 13.43,
+    "gigaspeech_percent": 9.86,
+    "spgispeech_percent": 3.27,
+    "voxpopuli_aa_percent": 4.24
+   },
+   {
+    "run": "futo-org-asr4all-l",
+    "word_error_percent": 13.08,
+    "values": 797,
+    "complete": 12,
+    "parameters": 96999005,
+    "parameters_from": "file header",
+    "weight_bytes": 392220614,
+    "licence": "other",
+    "monsoon_en_in_percent": 7.42,
+    "ami_percent": 9.92,
+    "gigaspeech_percent": 9.89,
+    "spgispeech_percent": 4.71,
+    "voxpopuli_aa_percent": 3.99
+   },
+   {
+    "run": "google-gemma-4-E4B-it",
+    "word_error_percent": 13.91,
+    "values": 1152,
+    "complete": 102,
+    "parameters": 7996156490,
+    "parameters_from": "file header",
+    "weight_bytes": 15992595884,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 6.19,
+    "ami_percent": 20.57,
+    "gigaspeech_percent": 11.74,
+    "spgispeech_percent": 5.49,
+    "voxpopuli_aa_percent": 4.09
+   },
+   {
+    "run": "abr-ai-niagara-84m-batch.en",
+    "word_error_percent": 14.45,
+    "values": 674,
+    "complete": 6,
+    "parameters": null,
+    "parameters_from": null,
+    "weight_bytes": null,
+    "licence": "other",
+    "monsoon_en_in_percent": 8.82,
+    "ami_percent": 12.01,
+    "gigaspeech_percent": 10.41,
+    "spgispeech_percent": 2.61,
+    "voxpopuli_aa_percent": 4.33
+   },
+   {
+    "run": "ibm-granite-granite-4.0-1b-speech",
+    "word_error_percent": 14.76,
+    "values": 1079,
+    "complete": 88,
+    "parameters": 2313207132,
+    "parameters_from": "file header",
+    "weight_bytes": 4626527776,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 4.84,
+    "ami_percent": 7.38,
+    "gigaspeech_percent": 8.44,
+    "spgispeech_percent": 3.55,
+    "voxpopuli_aa_percent": 4.41
+   },
+   {
+    "run": "hf-audio-omniasr-ctc-7b-v2",
+    "word_error_percent": 17.17,
+    "values": 823,
+    "complete": 29,
+    "parameters": 6505761328,
+    "parameters_from": "file header",
+    "weight_bytes": 26023313728,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": null,
+    "ami_percent": null,
+    "gigaspeech_percent": null,
+    "spgispeech_percent": null,
+    "voxpopuli_aa_percent": null
+   },
+   {
+    "run": "google-gemma-4-E2B-it",
+    "word_error_percent": 17.31,
+    "values": 1038,
+    "complete": 73,
+    "parameters": 5123178051,
+    "parameters_from": "file header",
+    "weight_bytes": 10246621918,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 8.12,
+    "ami_percent": 24.78,
+    "gigaspeech_percent": 14.03,
+    "spgispeech_percent": 6.73,
+    "voxpopuli_aa_percent": 5.66
+   },
+   {
+    "run": "google-gemma-4-12B-it",
+    "word_error_percent": 18.29,
+    "values": 1103,
+    "complete": 88,
+    "parameters": 11959730224,
+    "parameters_from": "file header",
+    "weight_bytes": 23919549408,
+    "licence": "apache-2.0",
+    "monsoon_en_in_percent": 18.31,
+    "ami_percent": 75.94,
+    "gigaspeech_percent": 23.46,
+    "spgispeech_percent": 7.25,
+    "voxpopuli_aa_percent": 4.18
+   }
+  ]
+ },
+ "public_runs_on_open_december_clips": {
+  "clips": {
+   "ls-clean": 189,
+   "ls-other": 190,
+   "ami": 110,
+   "gigaspeech": 172,
+   "spgispeech": 200
+  },
+  "public runs": 86,
+  "table": {
+   "OpenMOSS-Team-MOSS-Transcribe-preview-2B": {
+    "ls-clean": 0.948,
+    "ls-other": 3.22,
+    "ami": 5.949,
+    "gigaspeech": 7.539,
+    "spgispeech": 1.756,
+    "mean": 3.882,
+    "rank": 1
+   },
+   "AutoArk-AI-ARK-ASR-3B": {
+    "ls-clean": 1.138,
+    "ls-other": 2.62,
+    "ami": 5.453,
+    "gigaspeech": 8.461,
+    "spgispeech": 2.107,
+    "mean": 3.956,
+    "rank": 2
+   },
+   "Edge0-ARK-ASR-3B": {
+    "ls-clean": 1.138,
+    "ls-other": 2.62,
+    "ami": 5.453,
+    "gigaspeech": 8.461,
+    "spgispeech": 2.107,
+    "mean": 3.956,
+    "rank": 3
+   },
+   "CohereLabs-cohere-transcribe-03-2026": {
+    "ls-clean": 0.759,
+    "ls-other": 2.146,
+    "ami": 5.312,
+    "gigaspeech": 9.358,
+    "spgispeech": 2.541,
+    "mean": 4.023,
+    "rank": 4
+   },
+   "Musci-research-Musci-ASR-qwen-1019-hf": {
+    "ls-clean": 1.246,
+    "ls-other": 2.588,
+    "ami": 5.878,
+    "gigaspeech": 8.8,
+    "spgispeech": 1.921,
+    "mean": 4.087,
+    "rank": 5
+   },
+   "pair and third reader": {
+    "ls-clean": 1.03,
+    "ls-other": 2.367,
+    "ami": 5.312,
+    "gigaspeech": 9.188,
+    "spgispeech": 2.727,
+    "mean": 4.125,
+    "rank": 6
+   },
+   "HojoAI-Hojo-ASR-V1": {
+    "ls-clean": 1.3,
+    "ls-other": 3.567,
+    "ami": 5.595,
+    "gigaspeech": 8.218,
+    "spgispeech": 1.962,
+    "mean": 4.129,
+    "rank": 7
+   },
+   "ibm-granite-granite-speech-5.0-2b": {
+    "ls-clean": 0.921,
+    "ls-other": 2.273,
+    "ami": 5.17,
+    "gigaspeech": 9.721,
+    "spgispeech": 2.975,
+    "mean": 4.212,
+    "rank": 8
+   },
+   "ibm-granite-granite-speech-4.1-2b-nar": {
+    "ls-clean": 0.813,
+    "ls-other": 2.683,
+    "ami": 4.816,
+    "gigaspeech": 9.939,
+    "spgispeech": 3.099,
+    "mean": 4.27,
+    "rank": 9
+   },
+   "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": {
+    "ls-clean": 1.002,
+    "ls-other": 3.378,
+    "ami": 6.091,
+    "gigaspeech": 9.382,
+    "spgispeech": 1.673,
+    "mean": 4.305,
+    "rank": 10
+   },
+   "TheStageAI-thewhisper-large-v3-turbo": {
+    "ls-clean": 1.409,
+    "ls-other": 3.409,
+    "ami": 5.666,
+    "gigaspeech": 9.552,
+    "spgispeech": 1.591,
+    "mean": 4.325,
+    "rank": 11
+   },
+   "ibm-granite-granite-speech-4.1-2b": {
+    "ls-clean": 0.921,
+    "ls-other": 2.178,
+    "ami": 5.382,
+    "gigaspeech": 9.939,
+    "spgispeech": 3.243,
+    "mean": 4.333,
+    "rank": 12
+   },
+   "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr": {
+    "ls-clean": 1.3,
+    "ls-other": 2.588,
+    "ami": 6.02,
+    "gigaspeech": 9.939,
+    "spgispeech": 1.9,
+    "mean": 4.35,
+    "rank": 13
+   },
+   "shipping Granite, local": {
+    "ls-clean": 0.894,
+    "ls-other": 2.588,
+    "ami": 5.453,
+    "gigaspeech": 9.939,
+    "spgispeech": 3.016,
+    "mean": 4.378,
+    "rank": 14
+   },
+   "pair": {
+    "ls-clean": 1.111,
+    "ls-other": 2.494,
+    "ami": 6.516,
+    "gigaspeech": 9.236,
+    "spgispeech": 2.706,
+    "mean": 4.412,
+    "rank": 15
+   },
+   "OpenMOSS-Team-MOSS-Transcribe-Diarize": {
+    "ls-clean": 1.463,
+    "ls-other": 4.23,
+    "ami": 6.303,
+    "gigaspeech": 9.43,
+    "spgispeech": 1.57,
+    "mean": 4.599,
+    "rank": 16
+   },
+   "ibm-granite-granite-4.0-1b-speech": {
+    "ls-clean": 1.192,
+    "ls-other": 2.588,
+    "ami": 5.595,
+    "gigaspeech": 10.4,
+    "spgispeech": 3.305,
+    "mean": 4.616,
+    "rank": 17
+   },
+   "ibm-granite-granite-speech-3.3-8b": {
+    "ls-clean": 1.355,
+    "ls-other": 2.967,
+    "ami": 5.878,
+    "gigaspeech": 10.036,
+    "spgispeech": 2.995,
+    "mean": 4.646,
+    "rank": 18
+   },
+   "Banafo-Kroko-ASR-XL-EN-Offline": {
+    "ls-clean": 1.544,
+    "ls-other": 3.22,
+    "ami": 6.232,
+    "gigaspeech": 9.77,
+    "spgispeech": 2.685,
+    "mean": 4.69,
+    "rank": 19
+   },
+   "bosonai-Qwen3-ASR-1.7B-hf-orze": {
+    "ls-clean": 1.273,
+    "ls-other": 3.251,
+    "ami": 7.011,
+    "gigaspeech": 9.576,
+    "spgispeech": 2.396,
+    "mean": 4.702,
+    "rank": 20
+   },
+   "ibm-granite-granite-speech-3.3-2b": {
+    "ls-clean": 1.165,
+    "ls-other": 2.936,
+    "ami": 6.161,
+    "gigaspeech": 10.279,
+    "spgispeech": 3.037,
+    "mean": 4.715,
+    "rank": 21
+   },
+   "microsoft-Phi-4-multimodal-instruct": {
+    "ls-clean": 1.138,
+    "ls-other": 3.819,
+    "ami": 6.799,
+    "gigaspeech": 9.212,
+    "spgispeech": 2.685,
+    "mean": 4.731,
+    "rank": 22
+   },
+   "Qwen-Qwen3-ASR-1.7B": {
+    "ls-clean": 1.382,
+    "ls-other": 3.251,
+    "ami": 7.295,
+    "gigaspeech": 9.503,
+    "spgispeech": 2.231,
+    "mean": 4.732,
+    "rank": 23
+   },
+   "Qwen-Qwen3-ASR-1.7B-hf": {
+    "ls-clean": 1.328,
+    "ls-other": 3.346,
+    "ami": 7.295,
+    "gigaspeech": 9.6,
+    "spgispeech": 2.314,
+    "mean": 4.776,
+    "rank": 24
+   },
+   "nyrahealth-CrisperWhisper": {
+    "ls-clean": 1.544,
+    "ls-other": 3.662,
+    "ami": 6.161,
+    "gigaspeech": 10.182,
+    "spgispeech": 2.933,
+    "mean": 4.896,
+    "rank": 25
+   },
+   "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search": {
+    "ls-clean": 1.165,
+    "ls-other": 3.188,
+    "ami": 8.357,
+    "gigaspeech": 10.424,
+    "spgispeech": 1.425,
+    "mean": 4.912,
+    "rank": 26
+   },
+   "kyutai-stt-2.6b-en": {
+    "ls-clean": 1.03,
+    "ls-other": 4.324,
+    "ami": 8.286,
+    "gigaspeech": 9.745,
+    "spgispeech": 1.715,
+    "mean": 5.02,
+    "rank": 27
+   },
+   "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr": {
+    "ls-clean": 1.328,
+    "ls-other": 3.188,
+    "ami": 8.003,
+    "gigaspeech": 9.527,
+    "spgispeech": 3.119,
+    "mean": 5.033,
+    "rank": 28
+   },
+   "FermionResearch-Phonon-2": {
+    "ls-clean": 1.436,
+    "ls-other": 4.104,
+    "ami": 6.657,
+    "gigaspeech": 9.867,
+    "spgispeech": 3.222,
+    "mean": 5.057,
+    "rank": 29
+   },
+   "Qwen-Qwen3-ASR-0.6B": {
+    "ls-clean": 1.869,
+    "ls-other": 4.23,
+    "ami": 7.72,
+    "gigaspeech": 9.503,
+    "spgispeech": 2.458,
+    "mean": 5.156,
+    "rank": 30
+   },
+   "Qwen-Qwen3-ASR-0.6B-hf": {
+    "ls-clean": 1.815,
+    "ls-other": 4.451,
+    "ami": 7.649,
+    "gigaspeech": 9.527,
+    "spgispeech": 2.438,
+    "mean": 5.176,
+    "rank": 31
+   },
+   "FunAudioLLM-Fun-ASR-Nano-2512-hf": {
+    "ls-clean": 1.517,
+    "ls-other": 4.703,
+    "ami": 7.79,
+    "gigaspeech": 10.4,
+    "spgispeech": 1.859,
+    "mean": 5.254,
+    "rank": 32
+   },
+   "usefulsensors-moonshine-streaming-medium": {
+    "ls-clean": 1.842,
+    "ls-other": 5.208,
+    "ami": 7.082,
+    "gigaspeech": 10.061,
+    "spgispeech": 2.169,
+    "mean": 5.272,
+    "rank": 33
+   },
+   "Reson8-Serval-2-Flash": {
+    "ls-clean": 1.761,
+    "ls-other": 4.577,
+    "ami": 7.79,
+    "gigaspeech": 9.624,
+    "spgispeech": 2.913,
+    "mean": 5.333,
+    "rank": 34
+   },
+   "AutoArk-AI-ARK-ASR-0.6B": {
+    "ls-clean": 1.544,
+    "ls-other": 3.946,
+    "ami": 8.003,
+    "gigaspeech": 10.109,
+    "spgispeech": 3.181,
+    "mean": 5.357,
+    "rank": 35
+   },
+   "Edge0-ARK-ASR-0.6B": {
+    "ls-clean": 1.544,
+    "ls-other": 3.946,
+    "ami": 8.003,
+    "gigaspeech": 10.109,
+    "spgispeech": 3.181,
+    "mean": 5.357,
+    "rank": 36
+   },
+   "mistralai-Voxtral-Small-24B-2507": {
+    "ls-clean": 1.084,
+    "ls-other": 3.283,
+    "ami": 11.19,
+    "gigaspeech": 9.794,
+    "spgispeech": 1.611,
+    "mean": 5.392,
+    "rank": 37
+   },
+   "zai-org-GLM-ASR-Nano-2512": {
+    "ls-clean": 1.49,
+    "ls-other": 4.293,
+    "ami": 10.269,
+    "gigaspeech": 9.188,
+    "spgispeech": 1.756,
+    "mean": 5.399,
+    "rank": 38
+   },
+   "nvidia-nemotron-speech-streaming-en-0.6b": {
+    "ls-clean": 1.653,
+    "ls-other": 4.482,
+    "ami": 8.215,
+    "gigaspeech": 10.327,
+    "spgispeech": 2.396,
+    "mean": 5.415,
+    "rank": 39
+   },
+   "OpenLLM-France-Luciole-8B-Audio-1.0": {
+    "ls-clean": 1.436,
+    "ls-other": 3.472,
+    "ami": 11.261,
+    "gigaspeech": 10.012,
+    "spgispeech": 2.355,
+    "mean": 5.707,
+    "rank": 40
+   },
+   "nvidia-parakeet-ctc-1.1b-fast-gpu-asr": {
+    "ls-clean": 1.219,
+    "ls-other": 3.441,
+    "ami": 10.34,
+    "gigaspeech": 10.57,
+    "spgispeech": 3.594,
+    "mean": 5.833,
+    "rank": 41
+   },
+   "omniASR_LLM_7B_v2": {
+    "ls-clean": 1.246,
+    "ls-other": 3.598,
+    "ami": 10.411,
+    "gigaspeech": 10.764,
+    "spgispeech": 3.388,
+    "mean": 5.881,
+    "rank": 42
+   },
+   "bezzam-omniasr-llm-7b-v2": {
+    "ls-clean": 1.246,
+    "ls-other": 3.63,
+    "ami": 10.552,
+    "gigaspeech": 10.691,
+    "spgispeech": 3.408,
+    "mean": 5.906,
+    "rank": 43
+   },
+   "microsoft-VibeVoice-ASR-HF": {
+    "ls-clean": 1.544,
+    "ls-other": 5.777,
+    "ami": 9.419,
+    "gigaspeech": 9.697,
+    "spgispeech": 3.553,
+    "mean": 5.998,
+    "rank": 44
+   },
+   "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search": {
+    "ls-clean": 1.598,
+    "ls-other": 4.104,
+    "ami": 10.552,
+    "gigaspeech": 11.2,
+    "spgispeech": 2.623,
+    "mean": 6.016,
+    "rank": 45
+   },
+   "espnet-owsm_ctc_v4_1B": {
+    "ls-clean": 3.116,
+    "ls-other": 4.893,
+    "ami": 8.853,
+    "gigaspeech": 10.958,
+    "spgispeech": 2.334,
+    "mean": 6.031,
+    "rank": 46
+   },
+   "nvidia-parakeet-ctc-0.6b-fast-gpu-asr": {
+    "ls-clean": 1.273,
+    "ls-other": 3.567,
+    "ami": 11.119,
+    "gigaspeech": 10.764,
+    "spgispeech": 3.532,
+    "mean": 6.051,
+    "rank": 47
+   },
+   "efficient-speech-lite-whisper-large-v3": {
+    "ls-clean": 1.598,
+    "ls-other": 4.23,
+    "ami": 12.394,
+    "gigaspeech": 9.818,
+    "spgispeech": 2.293,
+    "mean": 6.067,
+    "rank": 48
+   },
+   "distil-whisper-distil-large-v3.5": {
+    "ls-clean": 1.842,
+    "ls-other": 4.672,
+    "ami": 11.331,
+    "gigaspeech": 9.891,
+    "spgispeech": 2.727,
+    "mean": 6.093,
+    "rank": 49
+   },
+   "mistralai-Voxtral-Mini-3B-2507": {
+    "ls-clean": 1.734,
+    "ls-other": 3.788,
+    "ami": 12.96,
+    "gigaspeech": 9.939,
+    "spgispeech": 2.231,
+    "mean": 6.131,
+    "rank": 50
+   },
+   "usefulsensors-moonshine-streaming-small": {
+    "ls-clean": 2.005,
+    "ls-other": 6.66,
+    "ami": 9.136,
+    "gigaspeech": 10.327,
+    "spgispeech": 2.603,
+    "mean": 6.146,
+    "rank": 51
+   },
+   "openai-whisper-large-v3": {
+    "ls-clean": 1.544,
+    "ls-other": 4.104,
+    "ami": 12.535,
+    "gigaspeech": 10.061,
+    "spgispeech": 2.665,
+    "mean": 6.182,
+    "rank": 52
+   },
+   "efficient-speech-lite-whisper-large-v3-turbo-acc": {
+    "ls-clean": 1.598,
+    "ls-other": 4.545,
+    "ami": 12.252,
+    "gigaspeech": 10.133,
+    "spgispeech": 2.52,
+    "mean": 6.21,
+    "rank": 53
+   },
+   "efficient-speech-lite-whisper-large-v3-acc": {
+    "ls-clean": 1.571,
+    "ls-other": 3.567,
+    "ami": 13.527,
+    "gigaspeech": 10.061,
+    "spgispeech": 2.499,
+    "mean": 6.245,
+    "rank": 54
+   },
+   "openai-whisper-large-v3-turbo": {
+    "ls-clean": 1.653,
+    "ls-other": 3.946,
+    "ami": 13.173,
+    "gigaspeech": 9.964,
+    "spgispeech": 2.706,
+    "mean": 6.288,
+    "rank": 55
+   },
+   "AutoArk-AI-Audio8-ASR-0.1B": {
+    "ls-clean": 2.845,
+    "ls-other": 7.165,
+    "ami": 9.278,
+    "gigaspeech": 10.618,
+    "spgispeech": 3.346,
+    "mean": 6.65,
+    "rank": 56
+   },
+   "Edge0-Audio8-ASR-0.1B": {
+    "ls-clean": 2.845,
+    "ls-other": 7.165,
+    "ami": 9.278,
+    "gigaspeech": 10.618,
+    "spgispeech": 3.346,
+    "mean": 6.65,
+    "rank": 57
+   },
+   "espnet-owsm_ctc_v3.2_ft_1B": {
+    "ls-clean": 1.869,
+    "ls-other": 5.777,
+    "ami": 10.977,
+    "gigaspeech": 12.17,
+    "spgispeech": 2.479,
+    "mean": 6.654,
+    "rank": 58
+   },
+   "espnet-owsm_ctc_v3.1_1B": {
+    "ls-clean": 1.761,
+    "ls-other": 5.461,
+    "ami": 11.19,
+    "gigaspeech": 12.703,
+    "spgispeech": 2.561,
+    "mean": 6.735,
+    "rank": 59
+   },
+   "abr-ai-niagara-84m-batch.en": {
+    "ls-clean": 2.872,
+    "ls-other": 7.449,
+    "ami": 9.561,
+    "gigaspeech": 11.491,
+    "spgispeech": 2.355,
+    "mean": 6.746,
+    "rank": 60
+   },
+   "efficient-speech-lite-whisper-large-v3-fast": {
+    "ls-clean": 1.815,
+    "ls-other": 5.335,
+    "ami": 13.881,
+    "gigaspeech": 10.327,
+    "spgispeech": 2.706,
+    "mean": 6.813,
+    "rank": 61
+   },
+   "mistralai-Voxtral-Mini-4B-Realtime-2602": {
+    "ls-clean": 1.653,
+    "ls-other": 6.755,
+    "ami": 13.385,
+    "gigaspeech": 10.667,
+    "spgispeech": 2.128,
+    "mean": 6.917,
+    "rank": 62
+   },
+   "nvidia-nemotron-3.5-asr-streaming-0.6b": {
+    "ls-clean": 2.574,
+    "ls-other": 7.418,
+    "ami": 10.907,
+    "gigaspeech": 11.079,
+    "spgispeech": 3.491,
+    "mean": 7.094,
+    "rank": 63
+   },
+   "speechbrain-asr-conformer-largescaleasr": {
+    "ls-clean": 1.626,
+    "ls-other": 4.388,
+    "ami": 14.093,
+    "gigaspeech": 11.976,
+    "spgispeech": 5.123,
+    "mean": 7.441,
+    "rank": 64
+   },
+   "abr-ai-niagara-38m-batch.en": {
+    "ls-clean": 3.387,
+    "ls-other": 9.217,
+    "ami": 11.048,
+    "gigaspeech": 12.873,
+    "spgispeech": 2.727,
+    "mean": 7.85,
+    "rank": 65
+   },
+   "omniASR_CTC_7B_v2": {
+    "ls-clean": 2.303,
+    "ls-other": 6.25,
+    "ami": 13.952,
+    "gigaspeech": 13.527,
+    "spgispeech": 5.495,
+    "mean": 8.305,
+    "rank": 66
+   },
+   "bezzam-omniasr-ctc-7b-v2": {
+    "ls-clean": 2.357,
+    "ls-other": 6.218,
+    "ami": 13.952,
+    "gigaspeech": 13.576,
+    "spgispeech": 5.577,
+    "mean": 8.336,
+    "rank": 67
+   },
+   "usefulsensors-moonshine-base": {
+    "ls-clean": 4.118,
+    "ls-other": 8.27,
+    "ami": 11.686,
+    "gigaspeech": 12.752,
+    "spgispeech": 5.309,
+    "mean": 8.427,
+    "rank": 68
+   },
+   "abr-ai-niagara-19m-batch.en": {
+    "ls-clean": 4.308,
+    "ls-other": 12.216,
+    "ami": 14.306,
+    "gigaspeech": 13.891,
+    "spgispeech": 3.429,
+    "mean": 9.63,
+    "rank": 69
+   },
+   "usefulsensors-moonshine-streaming-tiny": {
+    "ls-clean": 3.901,
+    "ls-other": 11.301,
+    "ami": 14.589,
+    "gigaspeech": 13.721,
+    "spgispeech": 5.515,
+    "mean": 9.806,
+    "rank": 70
+   },
+   "google-gemma-4-E4B-it": {
+    "ls-clean": 4.85,
+    "ls-other": 9.028,
+    "ami": 18.272,
+    "gigaspeech": 12.8,
+    "spgispeech": 5.268,
+    "mean": 10.043,
+    "rank": 71
+   },
+   "facebook-wav2vec2-large-960h-lv60-self": {
+    "ls-clean": 1.273,
+    "ls-other": 3.567,
+    "ami": 23.371,
+    "gigaspeech": 15.976,
+    "spgispeech": 9.44,
+    "mean": 10.725,
+    "rank": 72
+   },
+   "usefulsensors-moonshine-tiny": {
+    "ls-clean": 4.335,
+    "ls-other": 12.247,
+    "ami": 15.439,
+    "gigaspeech": 14.764,
+    "spgispeech": 7.292,
+    "mean": 10.815,
+    "rank": 73
+   },
+   "speechbrain-asr-wav2vec2-librispeech": {
+    "ls-clean": 1.3,
+    "ls-other": 3.693,
+    "ami": 24.15,
+    "gigaspeech": 16.267,
+    "spgispeech": 10.101,
+    "mean": 11.102,
+    "rank": 74
+   },
+   "google-gemma-4-E2B-it": {
+    "ls-clean": 5.635,
+    "ls-other": 10.732,
+    "ami": 18.909,
+    "gigaspeech": 15.758,
+    "spgispeech": 6.631,
+    "mean": 11.533,
+    "rank": 75
+   },
+   "facebook-hubert-xlarge-ls960-ft": {
+    "ls-clean": 1.355,
+    "ls-other": 3.378,
+    "ami": 25.921,
+    "gigaspeech": 17.261,
+    "spgispeech": 9.812,
+    "mean": 11.545,
+    "rank": 76
+   },
+   "facebook-data2vec-audio-large-960h": {
+    "ls-clean": 1.192,
+    "ls-other": 4.167,
+    "ami": 27.479,
+    "gigaspeech": 16.17,
+    "spgispeech": 9.75,
+    "mean": 11.751,
+    "rank": 77
+   },
+   "facebook-hubert-large-ls960-ft": {
+    "ls-clean": 1.463,
+    "ls-other": 3.946,
+    "ami": 26.133,
+    "gigaspeech": 16.848,
+    "spgispeech": 10.556,
+    "mean": 11.789,
+    "rank": 78
+   },
+   "facebook-wav2vec2-large-robust-ft-libri-960h": {
+    "ls-clean": 1.815,
+    "ls-other": 5.271,
+    "ami": 25.142,
+    "gigaspeech": 17.188,
+    "spgispeech": 10.514,
+    "mean": 11.986,
+    "rank": 79
+   },
+   "facebook-wav2vec2-conformer-rope-large-960h-ft": {
+    "ls-clean": 1.409,
+    "ls-other": 3.977,
+    "ami": 28.399,
+    "gigaspeech": 16.8,
+    "spgispeech": 9.812,
+    "mean": 12.08,
+    "rank": 80
+   },
+   "abr-ai-niagara-9m-batch.en": {
+    "ls-clean": 6.069,
+    "ls-other": 15.152,
+    "ami": 19.193,
+    "gigaspeech": 15.685,
+    "spgispeech": 5.04,
+    "mean": 12.228,
+    "rank": 81
+   },
+   "facebook-wav2vec2-conformer-rel-pos-large-960h-ft": {
+    "ls-clean": 1.192,
+    "ls-other": 4.672,
+    "ami": 29.745,
+    "gigaspeech": 16.97,
+    "spgispeech": 9.667,
+    "mean": 12.449,
+    "rank": 82
+   },
+   "facebook-mms-1b-all": {
+    "ls-clean": 2.899,
+    "ls-other": 8.365,
+    "ami": 28.966,
+    "gigaspeech": 17.77,
+    "spgispeech": 8.779,
+    "mean": 13.356,
+    "rank": 83
+   },
+   "facebook-wav2vec2-large-960h": {
+    "ls-clean": 2.736,
+    "ls-other": 7.418,
+    "ami": 29.745,
+    "gigaspeech": 19.394,
+    "spgispeech": 14.832,
+    "mean": 14.825,
+    "rank": 84
+   },
+   "facebook-data2vec-audio-base-960h": {
+    "ls-clean": 2.086,
+    "ls-other": 6.881,
+    "ami": 33.924,
+    "gigaspeech": 21.794,
+    "spgispeech": 16.98,
+    "mean": 16.333,
+    "rank": 85
+   },
+   "facebook-wav2vec2-base-960h": {
+    "ls-clean": 2.845,
+    "ls-other": 9.438,
+    "ami": 33.853,
+    "gigaspeech": 23.297,
+    "spgispeech": 19.748,
+    "mean": 17.836,
+    "rank": 86
+   },
+   "google-gemma-4-12B-it": {
+    "ls-clean": 8.724,
+    "ls-other": 11.616,
+    "ami": 44.051,
+    "gigaspeech": 20.533,
+    "spgispeech": 7.498,
+    "mean": 18.485,
+    "rank": 87
+   },
+   "ARTPARK-IISc-SraVaani-1.0": {
+    "ls-clean": 6.448,
+    "ls-other": 16.477,
+    "ami": 35.907,
+    "gigaspeech": 27.03,
+    "spgispeech": 19.521,
+    "mean": 21.077,
+    "rank": 88
+   },
+   "facebook-mms-1b-fl102": {
+    "ls-clean": 14.17,
+    "ls-other": 22.759,
+    "ami": 59.065,
+    "gigaspeech": 33.43,
+    "spgispeech": 19.893,
+    "mean": 29.863,
+    "rank": 89
+   }
+  }
+ },
+ "panel_of_public_recognizers": {
+  "plan_sha256": "66d20433388c6a9c59f5be2168cc4314cee96d03b0eaf4b7eb545075b6621cb1",
+  "gates": {
+   "gain": true,
+   "interval": true,
+   "hazards": true,
+   "technical": false
+  },
+  "passes": false,
+  "systems": {
+   "P": {
+    "name": "pair",
+    "macros": {
+     "old": 5.4585,
+     "strict": 5.0799,
+     "mixed": 5.3312
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 25,
+     "expected": 55,
+     "missed": 10,
+     "missed as written": 15
+    }
+   },
+   "F": {
+    "name": "pair, transducer's first search",
+    "macros": {
+     "old": 6.1288,
+     "strict": 5.4404,
+     "mixed": 5.9267
+    },
+    "minus pair": {
+     "old": {
+      "delta": 0.6703,
+      "ci95": [
+       0.4805,
+       0.8859
+      ]
+     },
+     "strict": {
+      "delta": 0.3605,
+      "ci95": [
+       0.1703,
+       0.5731
+      ]
+     },
+     "mixed": {
+      "delta": 0.5955,
+      "ci95": [
+       0.4001,
+       0.8143
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 26,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "S": {
+    "name": "pair, Granite specialist",
+    "macros": {
+     "old": 5.9172,
+     "strict": 5.7149,
+     "mixed": 5.8673
+    },
+    "minus pair": {
+     "old": {
+      "delta": 0.4587,
+      "ci95": [
+       0.2276,
+       0.6912
+      ]
+     },
+     "strict": {
+      "delta": 0.6349,
+      "ci95": [
+       0.3985,
+       0.8642
+      ]
+     },
+     "mixed": {
+      "delta": 0.5361,
+      "ci95": [
+       0.3049,
+       0.7625
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 38,
+     "expected": 55,
+     "missed": 13,
+     "missed as written": 34
+    }
+   },
+   "C": {
+    "name": "cohere-2b-en",
+    "macros": {
+     "old": 5.382,
+     "strict": 4.6834,
+     "mixed": 5.1524
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.0765,
+      "ci95": [
+       -0.2936,
+       0.1216
+      ]
+     },
+     "strict": {
+      "delta": -0.3966,
+      "ci95": [
+       -0.6264,
+       -0.1806
+      ]
+     },
+     "mixed": {
+      "delta": -0.1788,
+      "ci95": [
+       -0.3957,
+       0.0208
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 32,
+     "expected": 55,
+     "missed": 15,
+     "missed as written": 15
+    }
+   },
+   "G": {
+    "name": "granite-4.1-2b-nar",
+    "macros": {
+     "old": 5.421,
+     "strict": 5.1119,
+     "mixed": 5.3362
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.0375,
+      "ci95": [
+       -0.2666,
+       0.2004
+      ]
+     },
+     "strict": {
+      "delta": 0.032,
+      "ci95": [
+       -0.2102,
+       0.2755
+      ]
+     },
+     "mixed": {
+      "delta": 0.005,
+      "ci95": [
+       -0.2232,
+       0.2416
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 48,
+     "expected": 55,
+     "missed": 18,
+     "missed as written": 52
+    }
+   },
+   "N": {
+    "name": "canary-qwen-2.5b",
+    "macros": {
+     "old": 5.7467,
+     "strict": 5.5329,
+     "mixed": 5.6843
+    },
+    "minus pair": {
+     "old": {
+      "delta": 0.2882,
+      "ci95": [
+       0.0282,
+       0.5352
+      ]
+     },
+     "strict": {
+      "delta": 0.453,
+      "ci95": [
+       0.1782,
+       0.7195
+      ]
+     },
+     "mixed": {
+      "delta": 0.3531,
+      "ci95": [
+       0.0929,
+       0.6001
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 40,
+     "expected": 55,
+     "missed": 18,
+     "missed as written": 20
+    }
+   },
+   "Q": {
+    "name": "qwen3-asr-1.7b",
+    "macros": {
+     "old": 6.0031,
+     "strict": 5.5015,
+     "mixed": 5.8834
+    },
+    "minus pair": {
+     "old": {
+      "delta": 0.5446,
+      "ci95": [
+       0.314,
+       0.775
+      ]
+     },
+     "strict": {
+      "delta": 0.4216,
+      "ci95": [
+       0.1653,
+       0.6735
+      ]
+     },
+     "mixed": {
+      "delta": 0.5521,
+      "ci95": [
+       0.3191,
+       0.7834
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 31,
+     "expected": 55,
+     "missed": 14,
+     "missed as written": 18
+    }
+   },
+   "witness": {
+    "name": "witness",
+    "macros": {
+     "old": 5.1415,
+     "strict": 4.6935,
+     "mixed": 4.9943
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.317,
+      "ci95": [
+       -0.4183,
+       -0.2266
+      ]
+     },
+     "strict": {
+      "delta": -0.3864,
+      "ci95": [
+       -0.5001,
+       -0.2824
+      ]
+     },
+     "mixed": {
+      "delta": -0.337,
+      "ci95": [
+       -0.4404,
+       -0.2461
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 27,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "equal": {
+    "name": "equal",
+    "macros": {
+     "old": 4.9968,
+     "strict": 4.5499,
+     "mixed": 4.8571
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.4617,
+      "ci95": [
+       -0.6122,
+       -0.3247
+      ]
+     },
+     "strict": {
+      "delta": -0.5301,
+      "ci95": [
+       -0.6893,
+       -0.3838
+      ]
+     },
+     "mixed": {
+      "delta": -0.4742,
+      "ci95": [
+       -0.6214,
+       -0.3352
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 27,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "whole": {
+    "name": "whole",
+    "macros": {
+     "old": 4.989,
+     "strict": 4.6205,
+     "mixed": 4.8618
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.4695,
+      "ci95": [
+       -0.6031,
+       -0.3389
+      ]
+     },
+     "strict": {
+      "delta": -0.4595,
+      "ci95": [
+       -0.6123,
+       -0.3128
+      ]
+     },
+     "mixed": {
+      "delta": -0.4695,
+      "ci95": [
+       -0.6062,
+       -0.3384
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 25,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 15
+    }
+   },
+   "at-0.5": {
+    "name": "at-0.5",
+    "macros": {
+     "old": 5.0564,
+     "strict": 4.6061,
+     "mixed": 4.9167
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.4021,
+      "ci95": [
+       -0.5402,
+       -0.2628
+      ]
+     },
+     "strict": {
+      "delta": -0.4739,
+      "ci95": [
+       -0.619,
+       -0.3291
+      ]
+     },
+     "mixed": {
+      "delta": -0.4145,
+      "ci95": [
+       -0.5521,
+       -0.2776
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 27,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "at-0.8": {
+    "name": "at-0.8",
+    "macros": {
+     "old": 5.2301,
+     "strict": 4.8168,
+     "mixed": 5.1004
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.2284,
+      "ci95": [
+       -0.3086,
+       -0.1601
+      ]
+     },
+     "strict": {
+      "delta": -0.2632,
+      "ci95": [
+       -0.3521,
+       -0.1853
+      ]
+     },
+     "mixed": {
+      "delta": -0.2309,
+      "ci95": [
+       -0.3119,
+       -0.1621
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 25,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "unguarded": {
+    "name": "unguarded",
+    "macros": {
+     "old": 5.1426,
+     "strict": 4.6946,
+     "mixed": 4.9954
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.3159,
+      "ci95": [
+       -0.4121,
+       -0.2255
+      ]
+     },
+     "strict": {
+      "delta": -0.3853,
+      "ci95": [
+       -0.4939,
+       -0.2801
+      ]
+     },
+     "mixed": {
+      "delta": -0.3359,
+      "ci95": [
+       -0.4326,
+       -0.2447
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 27,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "without-C": {
+    "name": "without-C",
+    "macros": {
+     "old": 5.1504,
+     "strict": 4.7805,
+     "mixed": 5.0356
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.3081,
+      "ci95": [
+       -0.4142,
+       -0.2173
+      ]
+     },
+     "strict": {
+      "delta": -0.2994,
+      "ci95": [
+       -0.4149,
+       -0.1992
+      ]
+     },
+     "mixed": {
+      "delta": -0.2957,
+      "ci95": [
+       -0.4038,
+       -0.2042
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 25,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "without-G": {
+    "name": "without-G",
+    "macros": {
+     "old": 5.2272,
+     "strict": 4.822,
+     "mixed": 5.0999
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.2313,
+      "ci95": [
+       -0.3226,
+       -0.1479
+      ]
+     },
+     "strict": {
+      "delta": -0.2579,
+      "ci95": [
+       -0.3563,
+       -0.1648
+      ]
+     },
+     "mixed": {
+      "delta": -0.2313,
+      "ci95": [
+       -0.3234,
+       -0.148
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 26,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   },
+   "without-N": {
+    "name": "without-N",
+    "macros": {
+     "old": 5.1333,
+     "strict": 4.704,
+     "mixed": 5.0036
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.3252,
+      "ci95": [
+       -0.434,
+       -0.2235
+      ]
+     },
+     "strict": {
+      "delta": -0.376,
+      "ci95": [
+       -0.491,
+       -0.2666
+      ]
+     },
+     "mixed": {
+      "delta": -0.3277,
+      "ci95": [
+       -0.4365,
+       -0.2268
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 25,
+     "expected": 55,
+     "missed": 10,
+     "missed as written": 15
+    }
+   },
+   "without-Q": {
+    "name": "without-Q",
+    "macros": {
+     "old": 5.169,
+     "strict": 4.7173,
+     "mixed": 5.0243
+    },
+    "minus pair": {
+     "old": {
+      "delta": -0.2894,
+      "ci95": [
+       -0.3844,
+       -0.2048
+      ]
+     },
+     "strict": {
+      "delta": -0.3627,
+      "ci95": [
+       -0.4691,
+       -0.2639
+      ]
+     },
+     "mixed": {
+      "delta": -0.3069,
+      "ci95": [
+       -0.4029,
+       -0.2225
+      ]
+     }
+    },
+    "synthetic": {
+     "rows": 80,
+     "word edits": 25,
+     "expected": 55,
+     "missed": 11,
+     "missed as written": 16
+    }
+   }
+  },
+  "with_the_answers": {
+   "local places, greedy": {
+    "macro": 3.149579036338599,
+    "word edits": 1009,
+    "places": 525
+   },
+   "best whole reading of seven": {
+    "macro": 3.396005733824801,
+    "word edits": 1087
+   }
+  }
+ },
+ "decoy_names": {
+  "threshold": null,
+  "sets": {
+   "tech": {
+    "recordings": 96,
+    "arms": {
+     "pair": {
+      "edits": 65,
+      "missed": 42,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0
+     },
+     "decoy": {
+      "edits": 65,
+      "missed": 42,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "fixed": {
+      "edits": 68,
+      "missed": 44,
+      "names put in": 3,
+      "of these said": 0,
+      "texts changed": 3,
+      "against the pair": {
+       "edits": [
+        3,
+        0.0,
+        8.0
+       ],
+       "missed": [
+        2,
+        0.0,
+        5.0
+       ]
+      }
+     },
+     "placebo": {
+      "edits": 65,
+      "missed": 42,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "decoy, q=0.1": {
+      "edits": 65,
+      "missed": 42,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "winners, names and decoys": {
+     "score at least -1000000000.0": [
+      18,
+      22
+     ],
+     "score at least -40": [
+      17,
+      21
+     ],
+     "score at least -20": [
+      15,
+      18
+     ],
+     "score at least -10": [
+      6,
+      8
+     ],
+     "score at least 0": [
+      0,
+      3
+     ]
+    },
+    "missed names": {
+     "missed": 42,
+     "in the list": 15,
+     "near both hearings, first 30": 1,
+     "scored, first 3": 1,
+     "wins its place": 0,
+     "above the threshold": 0
+    }
+   },
+   "dev": {
+    "recordings": 91,
+    "arms": {
+     "pair": {
+      "edits": 257,
+      "missed": 30,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0
+     },
+     "decoy": {
+      "edits": 257,
+      "missed": 30,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "fixed": {
+      "edits": 257,
+      "missed": 31,
+      "names put in": 2,
+      "of these said": 0,
+      "texts changed": 2,
+      "against the pair": {
+       "edits": [
+        0,
+        -3.0,
+        3.0
+       ],
+       "missed": [
+        1,
+        0.0,
+        3.0
+       ]
+      }
+     },
+     "placebo": {
+      "edits": 257,
+      "missed": 30,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "decoy, q=0.1": {
+      "edits": 257,
+      "missed": 30,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "missed": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "winners, names and decoys": {
+     "score at least -1000000000.0": [
+      52,
+      91
+     ],
+     "score at least -40": [
+      51,
+      90
+     ],
+     "score at least -20": [
+      36,
+      67
+     ],
+     "score at least -10": [
+      11,
+      17
+     ],
+     "score at least 0": [
+      1,
+      2
+     ]
+    }
+   },
+   "coding": {
+    "recordings": 160,
+    "arms": {
+     "pair": {
+      "edits": 108,
+      "whole": 102,
+      "hits": 64,
+      "false": 11,
+      "net": 53,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0
+     },
+     "decoy": {
+      "edits": 108,
+      "whole": 102,
+      "hits": 64,
+      "false": 11,
+      "net": 53,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "whole": [
+        0,
+        0.0,
+        0.0
+       ],
+       "hits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "false": [
+        0,
+        0.0,
+        0.0
+       ],
+       "net": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "fixed": {
+      "edits": 105,
+      "whole": 103,
+      "hits": 66,
+      "false": 12,
+      "net": 54,
+      "names put in": 4,
+      "of these said": 3,
+      "texts changed": 4,
+      "against the pair": {
+       "edits": [
+        -3,
+        -8.0,
+        0.0
+       ],
+       "whole": [
+        1,
+        0.0,
+        3.0
+       ],
+       "hits": [
+        2,
+        0.0,
+        5.0
+       ],
+       "false": [
+        1,
+        0.0,
+        3.0
+       ],
+       "net": [
+        1,
+        -2.0,
+        5.0
+       ]
+      }
+     },
+     "placebo": {
+      "edits": 108,
+      "whole": 102,
+      "hits": 64,
+      "false": 11,
+      "net": 53,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "whole": [
+        0,
+        0.0,
+        0.0
+       ],
+       "hits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "false": [
+        0,
+        0.0,
+        0.0
+       ],
+       "net": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "decoy, q=0.1": {
+      "edits": 108,
+      "whole": 102,
+      "hits": 64,
+      "false": 11,
+      "net": 53,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "whole": [
+        0,
+        0.0,
+        0.0
+       ],
+       "hits": [
+        0,
+        0.0,
+        0.0
+       ],
+       "false": [
+        0,
+        0.0,
+        0.0
+       ],
+       "net": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "decoy against fixed": {
+      "edits": [
+       3,
+       0.0,
+       8.0
+      ],
+      "whole": [
+       -1,
+       -3.0,
+       0.0
+      ],
+      "hits": [
+       -2,
+       -5.0,
+       0.0
+      ],
+      "false": [
+       -1,
+       -3.0,
+       0.0
+      ],
+      "net": [
+       -1,
+       -5.0,
+       2.0
+      ]
+     }
+    },
+    "winners, names and decoys": {
+     "score at least -1000000000.0": [
+      21,
+      20
+     ],
+     "score at least -40": [
+      21,
+      20
+     ],
+     "score at least -20": [
+      17,
+      15
+     ],
+     "score at least -10": [
+      10,
+      6
+     ],
+     "score at least 0": [
+      3,
+      1
+     ]
+    },
+    "missed names": {
+     "missed": 14,
+     "in the list": 11,
+     "near both hearings, first 30": 4,
+     "scored, first 3": 4,
+     "wins its place": 4,
+     "above the threshold": 0
+    }
+   },
+   "general": {
+    "recordings": 1880,
+    "arms": {
+     "pair": {
+      "edits": 1691,
+      "december": 5.4585,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0
+     },
+     "decoy": {
+      "edits": 1691,
+      "december": 5.4585,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "fixed": {
+      "edits": 1692,
+      "december": 5.461,
+      "names put in": 6,
+      "of these said": 1,
+      "texts changed": 6,
+      "against the pair": {
+       "edits": [
+        1,
+        0.0,
+        3.0
+       ]
+      }
+     },
+     "placebo": {
+      "edits": 1691,
+      "december": 5.4585,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "decoy, q=0.1": {
+      "edits": 1691,
+      "december": 5.4585,
+      "names put in": 0,
+      "of these said": 0,
+      "texts changed": 0,
+      "against the pair": {
+       "edits": [
+        0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "winners, names and decoys": {
+     "score at least -1000000000.0": [
+      168,
+      240
+     ],
+     "score at least -40": [
+      158,
+      230
+     ],
+     "score at least -20": [
+      93,
+      147
+     ],
+     "score at least -10": [
+      34,
+      49
+     ],
+     "score at least 0": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  "decision": {
+   "exchangeable": true,
+   "requests, names": false,
+   "requests, edits": true,
+   "above the fixed reward": false,
+   "calibrated": false,
+   "general": true,
+   "developer": true
+  },
+  "passed": false,
+  "route open": {
+   "tech": false,
+   "coding": true
+  }
+ },
+ "scoring_choices": {
+  "what": "How much of the developer word-error gain of the final pair P over shipping Granite B depends on the way words are counted?",
+  "plan": "4df6a6cbd73f3e9b4dc35f101fa4df1a5b6ca895f7793e3e8dbd3cea91736f47",
+  "script": {
+   "exact, apart": {
+    "denominator": 12685,
+    "errors": {
+     "B": 3886,
+     "P": 685
+    },
+    "saved": 3201,
+    "B %": {
+     "value": 30.635,
+     "speakers redrawn 95%": [
+      28.908,
+      32.299
+     ],
+     "jackknife 95%": [
+      28.821,
+      32.448
+     ],
+     "one speaker left out": [
+      30.28,
+      30.96
+     ]
+    },
+    "P %": {
+     "value": 5.4,
+     "speakers redrawn 95%": [
+      4.663,
+      6.215
+     ],
+     "jackknife 95%": [
+      4.585,
+      6.215
+     ],
+     "one speaker left out": [
+      5.238,
+      5.555
+     ]
+    },
+    "P minus B, points": {
+     "value": -25.235,
+     "speakers redrawn 95%": [
+      -26.855,
+      -23.497
+     ],
+     "jackknife 95%": [
+      -27.022,
+      -23.447
+     ],
+     "one speaker left out": [
+      -25.623,
+      -24.927
+     ]
+    },
+    "fewer errors, %": {
+     "value": 82.373,
+     "speakers redrawn 95%": [
+      79.743,
+      84.69
+     ],
+     "jackknife 95%": [
+      79.776,
+      84.969
+     ],
+     "one speaker left out": [
+      81.855,
+      82.891
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.3,
+      7.0,
+      6.6
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 24,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      7.2,
+      6.9,
+      6.4
+     ],
+     "every speaker weighs the same": {
+      "B %": 30.301,
+      "P %": 5.782,
+      "P minus B, points": -24.518,
+      "speakers redrawn 95%": [
+       -26.709,
+       -22.17
+      ]
+     }
+    }
+   },
+   "exact, joined": {
+    "denominator": 12685,
+    "errors": {
+     "B": 3860,
+     "P": 613
+    },
+    "saved": 3247,
+    "B %": {
+     "value": 30.43,
+     "speakers redrawn 95%": [
+      28.694,
+      32.078
+     ],
+     "jackknife 95%": [
+      28.622,
+      32.237
+     ],
+     "one speaker left out": [
+      30.079,
+      30.752
+     ]
+    },
+    "P %": {
+     "value": 4.832,
+     "speakers redrawn 95%": [
+      4.11,
+      5.628
+     ],
+     "jackknife 95%": [
+      4.037,
+      5.628
+     ],
+     "one speaker left out": [
+      4.664,
+      4.982
+     ]
+    },
+    "P minus B, points": {
+     "value": -25.597,
+     "speakers redrawn 95%": [
+      -27.17,
+      -23.845
+     ],
+     "jackknife 95%": [
+      -27.368,
+      -23.826
+     ],
+     "one speaker left out": [
+      -26.016,
+      -25.33
+     ]
+    },
+    "fewer errors, %": {
+     "value": 84.119,
+     "speakers redrawn 95%": [
+      81.517,
+      86.346
+     ],
+     "jackknife 95%": [
+      81.589,
+      86.65
+     ],
+     "one speaker left out": [
+      83.62,
+      84.662
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.1,
+      6.9,
+      6.5
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 24,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      7.7,
+      7.2,
+      6.0
+     ],
+     "every speaker weighs the same": {
+      "B %": 30.016,
+      "P %": 5.253,
+      "P minus B, points": -24.763,
+      "speakers redrawn 95%": [
+       -26.966,
+       -22.398
+      ]
+     }
+    }
+   },
+   "basic, apart": {
+    "denominator": 12824,
+    "errors": {
+     "B": 3129,
+     "P": 490
+    },
+    "saved": 2639,
+    "B %": {
+     "value": 24.4,
+     "speakers redrawn 95%": [
+      22.546,
+      26.214
+     ],
+     "jackknife 95%": [
+      22.42,
+      26.379
+     ],
+     "one speaker left out": [
+      23.925,
+      24.712
+     ]
+    },
+    "P %": {
+     "value": 3.821,
+     "speakers redrawn 95%": [
+      3.092,
+      4.609
+     ],
+     "jackknife 95%": [
+      3.027,
+      4.615
+     ],
+     "one speaker left out": [
+      3.651,
+      3.96
+     ]
+    },
+    "P minus B, points": {
+     "value": -20.579,
+     "speakers redrawn 95%": [
+      -22.271,
+      -18.79
+     ],
+     "jackknife 95%": [
+      -22.455,
+      -18.702
+     ],
+     "one speaker left out": [
+      -20.934,
+      -20.212
+     ]
+    },
+    "fewer errors, %": {
+     "value": 84.34,
+     "speakers redrawn 95%": [
+      81.215,
+      87.148
+     ],
+     "jackknife 95%": [
+      81.255,
+      87.425
+     ],
+     "one speaker left out": [
+      83.678,
+      85.011
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.6,
+      7.2,
+      7.0
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 24,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      8.6,
+      7.8,
+      7.6
+     ],
+     "every speaker weighs the same": {
+      "B %": 24.076,
+      "P %": 4.13,
+      "P minus B, points": -19.946,
+      "speakers redrawn 95%": [
+       -22.107,
+       -17.713
+      ]
+     }
+    }
+   },
+   "basic, joined": {
+    "denominator": 12824,
+    "errors": {
+     "B": 2503,
+     "P": 351
+    },
+    "saved": 2152,
+    "B %": {
+     "value": 19.518,
+     "speakers redrawn 95%": [
+      17.907,
+      21.213
+     ],
+     "jackknife 95%": [
+      17.736,
+      21.3
+     ],
+     "one speaker left out": [
+      19.085,
+      19.764
+     ]
+    },
+    "P %": {
+     "value": 2.737,
+     "speakers redrawn 95%": [
+      2.151,
+      3.313
+     ],
+     "jackknife 95%": [
+      2.121,
+      3.353
+     ],
+     "one speaker left out": [
+      2.611,
+      2.867
+     ]
+    },
+    "P minus B, points": {
+     "value": -16.781,
+     "speakers redrawn 95%": [
+      -18.335,
+      -15.261
+     ],
+     "jackknife 95%": [
+      -18.435,
+      -15.127
+     ],
+     "one speaker left out": [
+      -17.067,
+      -16.417
+     ]
+    },
+    "fewer errors, %": {
+     "value": 85.977,
+     "speakers redrawn 95%": [
+      83.155,
+      88.731
+     ],
+     "jackknife 95%": [
+      83.053,
+      88.9
+     ],
+     "one speaker left out": [
+      85.243,
+      86.672
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.9,
+      7.1,
+      7.0
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": null,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.0,
+      8.3,
+      7.4
+     ],
+     "every speaker weighs the same": {
+      "B %": 19.533,
+      "P %": 2.682,
+      "P minus B, points": -16.851,
+      "speakers redrawn 95%": [
+       -18.785,
+       -15.018
+      ]
+     }
+    }
+   },
+   "english, apart": {
+    "denominator": 11846,
+    "errors": {
+     "B": 1916,
+     "P": 389
+    },
+    "saved": 1527,
+    "B %": {
+     "value": 16.174,
+     "speakers redrawn 95%": [
+      14.655,
+      17.643
+     ],
+     "jackknife 95%": [
+      14.596,
+      17.753
+     ],
+     "one speaker left out": [
+      15.817,
+      16.559
+     ]
+    },
+    "P %": {
+     "value": 3.284,
+     "speakers redrawn 95%": [
+      2.546,
+      4.121
+     ],
+     "jackknife 95%": [
+      2.456,
+      4.112
+     ],
+     "one speaker left out": [
+      3.091,
+      3.416
+     ]
+    },
+    "P minus B, points": {
+     "value": -12.89,
+     "speakers redrawn 95%": [
+      -14.059,
+      -11.586
+     ],
+     "jackknife 95%": [
+      -14.206,
+      -11.575
+     ],
+     "one speaker left out": [
+      -13.233,
+      -12.62
+     ]
+    },
+    "fewer errors, %": {
+     "value": 79.697,
+     "speakers redrawn 95%": [
+      75.344,
+      83.576
+     ],
+     "jackknife 95%": [
+      75.342,
+      84.053
+     ],
+     "one speaker left out": [
+      78.778,
+      80.796
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.1,
+      6.7,
+      6.4
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 23,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      9.3,
+      8.5,
+      7.2
+     ],
+     "every speaker weighs the same": {
+      "B %": 15.782,
+      "P %": 3.616,
+      "P minus B, points": -12.167,
+      "speakers redrawn 95%": [
+       -13.702,
+       -10.565
+      ]
+     }
+    }
+   },
+   "english, joined": {
+    "denominator": 11846,
+    "errors": {
+     "B": 1340,
+     "P": 260
+    },
+    "saved": 1080,
+    "B %": {
+     "value": 11.312,
+     "speakers redrawn 95%": [
+      10.088,
+      12.498
+     ],
+     "jackknife 95%": [
+      10.034,
+      12.59
+     ],
+     "one speaker left out": [
+      11.026,
+      11.659
+     ]
+    },
+    "P %": {
+     "value": 2.195,
+     "speakers redrawn 95%": [
+      1.623,
+      2.809
+     ],
+     "jackknife 95%": [
+      1.557,
+      2.832
+     ],
+     "one speaker left out": [
+      2.092,
+      2.315
+     ]
+    },
+    "P minus B, points": {
+     "value": -9.117,
+     "speakers redrawn 95%": [
+      -10.119,
+      -8.015
+     ],
+     "jackknife 95%": [
+      -10.249,
+      -7.985
+     ],
+     "one speaker left out": [
+      -9.429,
+      -8.898
+     ]
+    },
+    "fewer errors, %": {
+     "value": 80.597,
+     "speakers redrawn 95%": [
+      75.939,
+      85.17
+     ],
+     "jackknife 95%": [
+      75.593,
+      85.601
+     ],
+     "one speaker left out": [
+      79.54,
+      81.426
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.1,
+      7.0,
+      6.9
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": null,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.0,
+      8.8,
+      8.8
+     ],
+     "every speaker weighs the same": {
+      "B %": 11.182,
+      "P %": 2.209,
+      "P minus B, points": -8.973,
+      "speakers redrawn 95%": [
+       -10.097,
+       -7.805
+      ]
+     }
+    }
+   },
+   "lead, apart": {
+    "denominator": 11072,
+    "errors": {
+     "B": 1265,
+     "P": 304
+    },
+    "saved": 961,
+    "B %": {
+     "value": 11.425,
+     "speakers redrawn 95%": [
+      10.16,
+      12.649
+     ],
+     "jackknife 95%": [
+      10.125,
+      12.726
+     ],
+     "one speaker left out": [
+      11.141,
+      11.751
+     ]
+    },
+    "P %": {
+     "value": 2.746,
+     "speakers redrawn 95%": [
+      2.062,
+      3.471
+     ],
+     "jackknife 95%": [
+      1.988,
+      3.503
+     ],
+     "one speaker left out": [
+      2.609,
+      2.901
+     ]
+    },
+    "P minus B, points": {
+     "value": -8.68,
+     "speakers redrawn 95%": [
+      -9.603,
+      -7.61
+     ],
+     "jackknife 95%": [
+      -9.747,
+      -7.612
+     ],
+     "one speaker left out": [
+      -8.967,
+      -8.473
+     ]
+    },
+    "fewer errors, %": {
+     "value": 75.968,
+     "speakers redrawn 95%": [
+      70.724,
+      81.007
+     ],
+     "jackknife 95%": [
+      70.434,
+      81.503
+     ],
+     "one speaker left out": [
+      74.812,
+      77.239
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.2,
+      7.0,
+      7.0
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 22,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      9.2,
+      8.9,
+      8.2
+     ],
+     "every speaker weighs the same": {
+      "B %": 11.281,
+      "P %": 2.904,
+      "P minus B, points": -8.377,
+      "speakers redrawn 95%": [
+       -9.529,
+       -7.199
+      ]
+     }
+    }
+   },
+   "lead, joined": {
+    "denominator": 11072,
+    "errors": {
+     "B": 1169,
+     "P": 257
+    },
+    "saved": 912,
+    "B %": {
+     "value": 10.558,
+     "speakers redrawn 95%": [
+      9.407,
+      11.647
+     ],
+     "jackknife 95%": [
+      9.376,
+      11.74
+     ],
+     "one speaker left out": [
+      10.308,
+      10.87
+     ]
+    },
+    "P %": {
+     "value": 2.321,
+     "speakers redrawn 95%": [
+      1.694,
+      3.001
+     ],
+     "jackknife 95%": [
+      1.621,
+      3.021
+     ],
+     "one speaker left out": [
+      2.195,
+      2.449
+     ]
+    },
+    "P minus B, points": {
+     "value": -8.237,
+     "speakers redrawn 95%": [
+      -9.113,
+      -7.219
+     ],
+     "jackknife 95%": [
+      -9.248,
+      -7.226
+     ],
+     "one speaker left out": [
+      -8.512,
+      -8.061
+     ]
+    },
+    "fewer errors, %": {
+     "value": 78.015,
+     "speakers redrawn 95%": [
+      72.525,
+      83.216
+     ],
+     "jackknife 95%": [
+      72.272,
+      83.759
+     ],
+     "one speaker left out": [
+      76.951,
+      79.307
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.5,
+      7.0,
+      6.9
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 22,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.1,
+      9.3,
+      8.9
+     ],
+     "every speaker weighs the same": {
+      "B %": 10.309,
+      "P %": 2.346,
+      "P minus B, points": -7.963,
+      "speakers redrawn 95%": [
+       -9.073,
+       -6.844
+      ]
+     }
+    }
+   },
+   "named, apart": {
+    "denominator": 10979,
+    "errors": {
+     "B": 955,
+     "P": 304
+    },
+    "saved": 651,
+    "B %": {
+     "value": 8.698,
+     "speakers redrawn 95%": [
+      7.657,
+      9.761
+     ],
+     "jackknife 95%": [
+      7.596,
+      9.801
+     ],
+     "one speaker left out": [
+      8.472,
+      8.922
+     ]
+    },
+    "P %": {
+     "value": 2.769,
+     "speakers redrawn 95%": [
+      2.079,
+      3.499
+     ],
+     "jackknife 95%": [
+      2.006,
+      3.532
+     ],
+     "one speaker left out": [
+      2.632,
+      2.926
+     ]
+    },
+    "P minus B, points": {
+     "value": -5.93,
+     "speakers redrawn 95%": [
+      -6.679,
+      -5.191
+     ],
+     "jackknife 95%": [
+      -6.732,
+      -5.127
+     ],
+     "one speaker left out": [
+      -6.114,
+      -5.751
+     ]
+    },
+    "fewer errors, %": {
+     "value": 68.168,
+     "speakers redrawn 95%": [
+      62.024,
+      74.374
+     ],
+     "jackknife 95%": [
+      61.482,
+      74.853
+     ],
+     "one speaker left out": [
+      66.74,
+      69.493
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.3,
+      6.9,
+      6.8
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 17,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      9.2,
+      8.9,
+      8.2
+     ],
+     "every speaker weighs the same": {
+      "B %": 8.738,
+      "P %": 2.925,
+      "P minus B, points": -5.813,
+      "speakers redrawn 95%": [
+       -6.784,
+       -4.863
+      ]
+     }
+    }
+   },
+   "named, joined": {
+    "denominator": 10979,
+    "errors": {
+     "B": 856,
+     "P": 257
+    },
+    "saved": 599,
+    "B %": {
+     "value": 7.797,
+     "speakers redrawn 95%": [
+      6.851,
+      8.766
+     ],
+     "jackknife 95%": [
+      6.778,
+      8.816
+     ],
+     "one speaker left out": [
+      7.604,
+      8.005
+     ]
+    },
+    "P %": {
+     "value": 2.341,
+     "speakers redrawn 95%": [
+      1.71,
+      3.023
+     ],
+     "jackknife 95%": [
+      1.636,
+      3.046
+     ],
+     "one speaker left out": [
+      2.214,
+      2.471
+     ]
+    },
+    "P minus B, points": {
+     "value": -5.456,
+     "speakers redrawn 95%": [
+      -6.207,
+      -4.758
+     ],
+     "jackknife 95%": [
+      -6.244,
+      -4.668
+     ],
+     "one speaker left out": [
+      -5.627,
+      -5.231
+     ]
+    },
+    "fewer errors, %": {
+     "value": 69.977,
+     "speakers redrawn 95%": [
+      63.38,
+      76.603
+     ],
+     "jackknife 95%": [
+      62.737,
+      77.216
+     ],
+     "one speaker left out": [
+      68.388,
+      71.376
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      9.3,
+      6.8,
+      6.7
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 18,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.1,
+      9.3,
+      8.9
+     ],
+     "every speaker weighs the same": {
+      "B %": 7.728,
+      "P %": 2.361,
+      "P minus B, points": -5.367,
+      "speakers redrawn 95%": [
+       -6.309,
+       -4.471
+      ]
+     }
+    }
+   },
+   "blind, apart": {
+    "denominator": 10396,
+    "errors": {
+     "B": 826,
+     "P": 297
+    },
+    "saved": 529,
+    "B %": {
+     "value": 7.945,
+     "speakers redrawn 95%": [
+      6.787,
+      9.159
+     ],
+     "jackknife 95%": [
+      6.69,
+      9.2
+     ],
+     "one speaker left out": [
+      7.659,
+      8.206
+     ]
+    },
+    "P %": {
+     "value": 2.857,
+     "speakers redrawn 95%": [
+      2.168,
+      3.594
+     ],
+     "jackknife 95%": [
+      2.094,
+      3.62
+     ],
+     "one speaker left out": [
+      2.743,
+      3.016
+     ]
+    },
+    "P minus B, points": {
+     "value": -5.088,
+     "speakers redrawn 95%": [
+      -5.884,
+      -4.238
+     ],
+     "jackknife 95%": [
+      -5.968,
+      -4.209
+     ],
+     "one speaker left out": [
+      -5.273,
+      -4.89
+     ]
+    },
+    "fewer errors, %": {
+     "value": 64.044,
+     "speakers redrawn 95%": [
+      57.673,
+      70.35
+     ],
+     "jackknife 95%": [
+      57.31,
+      70.777
+     ],
+     "one speaker left out": [
+      62.658,
+      65.293
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      7.4,
+      7.4,
+      7.2
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 12,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      9.4,
+      8.4,
+      8.1
+     ],
+     "every speaker weighs the same": {
+      "B %": 8.005,
+      "P %": 3.027,
+      "P minus B, points": -4.978,
+      "speakers redrawn 95%": [
+       -5.903,
+       -4.053
+      ]
+     }
+    }
+   },
+   "blind, joined": {
+    "denominator": 10396,
+    "errors": {
+     "B": 672,
+     "P": 244
+    },
+    "saved": 428,
+    "B %": {
+     "value": 6.464,
+     "speakers redrawn 95%": [
+      5.459,
+      7.51
+     ],
+     "jackknife 95%": [
+      5.366,
+      7.562
+     ],
+     "one speaker left out": [
+      6.255,
+      6.654
+     ]
+    },
+    "P %": {
+     "value": 2.347,
+     "speakers redrawn 95%": [
+      1.738,
+      3.011
+     ],
+     "jackknife 95%": [
+      1.66,
+      3.034
+     ],
+     "one speaker left out": [
+      2.223,
+      2.474
+     ]
+    },
+    "P minus B, points": {
+     "value": -4.117,
+     "speakers redrawn 95%": [
+      -4.747,
+      -3.447
+     ],
+     "jackknife 95%": [
+      -4.813,
+      -3.421
+     ],
+     "one speaker left out": [
+      -4.253,
+      -3.994
+     ]
+    },
+    "fewer errors, %": {
+     "value": 63.69,
+     "speakers redrawn 95%": [
+      57.419,
+      70.259
+     ],
+     "jackknife 95%": [
+      56.811,
+      70.57
+     ],
+     "one speaker left out": [
+      62.069,
+      64.823
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.2,
+      7.5,
+      7.2
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 14,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.7,
+      9.4,
+      9.0
+     ],
+     "every speaker weighs the same": {
+      "B %": 6.449,
+      "P %": 2.373,
+      "P minus B, points": -4.076,
+      "speakers redrawn 95%": [
+       -4.781,
+       -3.346
+      ]
+     }
+    }
+   }
+  },
+  "denominators": {
+   "recordings": 91,
+   "speakers": 26,
+   "script words split at spaces": 12685,
+   "script words, leaderboard": 11072,
+   "entities": 440,
+   "entities whose spoken and written form are the same string": 40,
+   "by speaker": {
+    "recordings": {
+     "least, median, most": [
+      1.0,
+      4.0,
+      5.0
+     ],
+     "largest share, %": 5.5,
+     "effective number of speakers": 21.6
+    },
+    "script words, leaderboard": {
+     "least, median, most": [
+      108.0,
+      491.5,
+      677.0
+     ],
+     "largest share, %": 6.1,
+     "effective number of speakers": 21.3
+    },
+    "entities": {
+     "least, median, most": [
+      4.0,
+      18.5,
+      30.0
+     ],
+     "largest share, %": 6.8,
+     "effective number of speakers": 20.9
+    }
+   }
+  },
+  "joining changes the relative gain by, points": {
+   "exact": {
+    "value": 1.746,
+    "speakers redrawn 95%": [
+     1.169,
+     2.378
+    ]
+   },
+   "basic": {
+    "value": 1.637,
+    "speakers redrawn 95%": [
+     0.101,
+     3.664
+    ]
+   },
+   "english": {
+    "value": 0.9,
+    "speakers redrawn 95%": [
+     -1.702,
+     3.859
+    ]
+   },
+   "lead": {
+    "value": 2.047,
+    "speakers redrawn 95%": [
+     0.835,
+     3.439
+    ]
+   },
+   "named": {
+    "value": 1.809,
+    "speakers redrawn 95%": [
+     0.066,
+     3.735
+    ]
+   },
+   "blind": {
+    "value": -0.354,
+    "speakers redrawn 95%": [
+     -2.708,
+     2.475
+    ]
+   }
+  },
+  "leaderboard without one step": {
+   "fillers": {
+    "denominator": 11072,
+    "errors": {
+     "B": 1169,
+     "P": 257
+    },
+    "P minus B, points": {
+     "value": -8.237,
+     "speakers redrawn 95%": [
+      -9.113,
+      -7.219
+     ],
+     "jackknife 95%": [
+      -9.248,
+      -7.226
+     ],
+     "one speaker left out": [
+      -8.512,
+      -8.061
+     ]
+    },
+    "fewer errors, %": {
+     "value": 78.015,
+     "speakers redrawn 95%": [
+      72.525,
+      83.216
+     ],
+     "jackknife 95%": [
+      72.272,
+      83.759
+     ],
+     "one speaker left out": [
+      76.951,
+      79.307
+     ]
+    }
+   },
+   "contractions": {
+    "denominator": 11072,
+    "errors": {
+     "B": 1155,
+     "P": 239
+    },
+    "P minus B, points": {
+     "value": -8.273,
+     "speakers redrawn 95%": [
+      -9.155,
+      -7.254
+     ],
+     "jackknife 95%": [
+      -9.285,
+      -7.261
+     ],
+     "one speaker left out": [
+      -8.55,
+      -8.098
+     ]
+    },
+    "fewer errors, %": {
+     "value": 79.307,
+     "speakers redrawn 95%": [
+      73.845,
+      84.536
+     ],
+     "jackknife 95%": [
+      73.615,
+      85.0
+     ],
+     "one speaker left out": [
+      78.289,
+      80.521
+     ]
+    }
+   },
+   "fixed compounds": {
+    "denominator": 11074,
+    "errors": {
+     "B": 1166,
+     "P": 257
+    },
+    "P minus B, points": {
+     "value": -8.208,
+     "speakers redrawn 95%": [
+      -9.098,
+      -7.187
+     ],
+     "jackknife 95%": [
+      -9.23,
+      -7.187
+     ],
+     "one speaker left out": [
+      -8.482,
+      -8.031
+     ]
+    },
+    "fewer errors, %": {
+     "value": 77.959,
+     "speakers redrawn 95%": [
+      72.419,
+      83.196
+     ],
+     "jackknife 95%": [
+      72.166,
+      83.751
+     ],
+     "one speaker left out": [
+      76.888,
+      79.252
+     ]
+    }
+   },
+   "numbers": {
+    "denominator": 12069,
+    "errors": {
+     "B": 2410,
+     "P": 382
+    },
+    "P minus B, points": {
+     "value": -16.803,
+     "speakers redrawn 95%": [
+      -18.296,
+      -15.261
+     ],
+     "jackknife 95%": [
+      -18.431,
+      -15.176
+     ],
+     "one speaker left out": [
+      -17.154,
+      -16.472
+     ]
+    },
+    "fewer errors, %": {
+     "value": 84.149,
+     "speakers redrawn 95%": [
+      80.978,
+      87.036
+     ],
+     "jackknife 95%": [
+      80.983,
+      87.315
+     ],
+     "one speaker left out": [
+      83.707,
+      84.927
+     ]
+    }
+   },
+   "spelling": {
+    "denominator": 11072,
+    "errors": {
+     "B": 1169,
+     "P": 257
+    },
+    "P minus B, points": {
+     "value": -8.237,
+     "speakers redrawn 95%": [
+      -9.113,
+      -7.219
+     ],
+     "jackknife 95%": [
+      -9.248,
+      -7.226
+     ],
+     "one speaker left out": [
+      -8.512,
+      -8.061
+     ]
+    },
+    "fewer errors, %": {
+     "value": 78.015,
+     "speakers redrawn 95%": [
+      72.525,
+      83.216
+     ],
+     "jackknife 95%": [
+      72.272,
+      83.759
+     ],
+     "one speaker left out": [
+      76.951,
+      79.307
+     ]
+    }
+   },
+   "first names": {
+    "denominator": 11072,
+    "errors": {
+     "B": 1169,
+     "P": 257
+    },
+    "P minus B, points": {
+     "value": -8.237,
+     "speakers redrawn 95%": [
+      -9.113,
+      -7.219
+     ],
+     "jackknife 95%": [
+      -9.248,
+      -7.226
+     ],
+     "one speaker left out": [
+      -8.512,
+      -8.061
+     ]
+    },
+    "fewer errors, %": {
+     "value": 78.015,
+     "speakers redrawn 95%": [
+      72.525,
+      83.216
+     ],
+     "jackknife 95%": [
+      72.272,
+      83.759
+     ],
+     "one speaker left out": [
+      76.951,
+      79.307
+     ]
+    }
+   },
+   "single letters": {
+    "denominator": 11836,
+    "errors": {
+     "B": 1353,
+     "P": 257
+    },
+    "P minus B, points": {
+     "value": -9.26,
+     "speakers redrawn 95%": [
+      -10.262,
+      -8.149
+     ],
+     "jackknife 95%": [
+      -10.393,
+      -8.127
+     ],
+     "one speaker left out": [
+      -9.579,
+      -9.046
+     ]
+    },
+    "fewer errors, %": {
+     "value": 81.005,
+     "speakers redrawn 95%": [
+      76.38,
+      85.55
+     ],
+     "jackknife 95%": [
+      76.043,
+      85.968
+     ],
+     "one speaker left out": [
+      79.984,
+      81.79
+     ]
+    }
+   }
+  },
+  "letters without spaces": {
+   "basic": {
+    "denominator": 54396,
+    "errors": {
+     "B": 8403,
+     "P": 968
+    },
+    "saved": 7435,
+    "B %": {
+     "value": 15.448,
+     "speakers redrawn 95%": [
+      13.993,
+      16.917
+     ],
+     "jackknife 95%": [
+      13.868,
+      17.028
+     ],
+     "one speaker left out": [
+      15.048,
+      15.69
+     ]
+    },
+    "P %": {
+     "value": 1.78,
+     "speakers redrawn 95%": [
+      1.346,
+      2.234
+     ],
+     "jackknife 95%": [
+      1.308,
+      2.251
+     ],
+     "one speaker left out": [
+      1.662,
+      1.872
+     ]
+    },
+    "P minus B, points": {
+     "value": -13.668,
+     "speakers redrawn 95%": [
+      -15.201,
+      -12.123
+     ],
+     "jackknife 95%": [
+      -15.343,
+      -11.994
+     ],
+     "one speaker left out": [
+      -14.028,
+      -13.314
+     ]
+    },
+    "fewer errors, %": {
+     "value": 88.48,
+     "speakers redrawn 95%": [
+      84.999,
+      91.352
+     ],
+     "jackknife 95%": [
+      85.158,
+      91.802
+     ],
+     "one speaker left out": [
+      87.794,
+      89.407
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.3,
+      7.4,
+      7.3
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": null,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.3,
+      9.3,
+      8.9
+     ],
+     "every speaker weighs the same": {
+      "B %": 15.283,
+      "P %": 1.719,
+      "P minus B, points": -13.564,
+      "speakers redrawn 95%": [
+       -15.453,
+       -11.81
+      ]
+     }
+    }
+   },
+   "lead": {
+    "denominator": 49933,
+    "errors": {
+     "B": 2761,
+     "P": 471
+    },
+    "saved": 2290,
+    "B %": {
+     "value": 5.529,
+     "speakers redrawn 95%": [
+      4.913,
+      6.1
+     ],
+     "jackknife 95%": [
+      4.901,
+      6.158
+     ],
+     "one speaker left out": [
+      5.406,
+      5.697
+     ]
+    },
+    "P %": {
+     "value": 0.943,
+     "speakers redrawn 95%": [
+      0.641,
+      1.294
+     ],
+     "jackknife 95%": [
+      0.592,
+      1.295
+     ],
+     "one speaker left out": [
+      0.834,
+      0.995
+     ]
+    },
+    "P minus B, points": {
+     "value": -4.586,
+     "speakers redrawn 95%": [
+      -5.12,
+      -3.985
+     ],
+     "jackknife 95%": [
+      -5.197,
+      -3.976
+     ],
+     "one speaker left out": [
+      -4.748,
+      -4.479
+     ]
+    },
+    "fewer errors, %": {
+     "value": 82.941,
+     "speakers redrawn 95%": [
+      76.85,
+      88.104
+     ],
+     "jackknife 95%": [
+      76.931,
+      88.951
+     ],
+     "one speaker left out": [
+      81.934,
+      84.898
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.2,
+      7.6,
+      7.5
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 22,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      15.3,
+      9.6,
+      8.3
+     ],
+     "every speaker weighs the same": {
+      "B %": 5.294,
+      "P %": 0.959,
+      "P minus B, points": -4.335,
+      "speakers redrawn 95%": [
+       -5.016,
+       -3.669
+      ]
+     }
+    }
+   },
+   "blind": {
+    "denominator": 46924,
+    "errors": {
+     "B": 1153,
+     "P": 422
+    },
+    "saved": 731,
+    "B %": {
+     "value": 2.457,
+     "speakers redrawn 95%": [
+      1.998,
+      2.94
+     ],
+     "jackknife 95%": [
+      1.958,
+      2.957
+     ],
+     "one speaker left out": [
+      2.354,
+      2.542
+     ]
+    },
+    "P %": {
+     "value": 0.899,
+     "speakers redrawn 95%": [
+      0.642,
+      1.17
+     ],
+     "jackknife 95%": [
+      0.616,
+      1.182
+     ],
+     "one speaker left out": [
+      0.851,
+      0.947
+     ]
+    },
+    "P minus B, points": {
+     "value": -1.558,
+     "speakers redrawn 95%": [
+      -1.877,
+      -1.237
+     ],
+     "jackknife 95%": [
+      -1.898,
+      -1.218
+     ],
+     "one speaker left out": [
+      -1.618,
+      -1.487
+     ]
+    },
+    "fewer errors, %": {
+     "value": 63.4,
+     "speakers redrawn 95%": [
+      56.36,
+      70.692
+     ],
+     "jackknife 95%": [
+      55.762,
+      71.038
+     ],
+     "one speaker left out": [
+      61.475,
+      64.995
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      9.8,
+      8.8,
+      7.4
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 11,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.7,
+      9.2,
+      8.8
+     ],
+     "every speaker weighs the same": {
+      "B %": 2.424,
+      "P %": 0.919,
+      "P minus B, points": -1.504,
+      "speakers redrawn 95%": [
+       -1.858,
+       -1.158
+      ]
+     }
+    }
+   }
+  },
+  "other references": {
+   "written text, lead": {
+    "denominator": 10243,
+    "errors": {
+     "B": 987,
+     "P": 1265
+    },
+    "saved": -278,
+    "B %": {
+     "value": 9.636,
+     "speakers redrawn 95%": [
+      8.292,
+      11.107
+     ],
+     "jackknife 95%": [
+      8.15,
+      11.122
+     ],
+     "one speaker left out": [
+      9.278,
+      9.88
+     ]
+    },
+    "P %": {
+     "value": 12.35,
+     "speakers redrawn 95%": [
+      10.866,
+      13.788
+     ],
+     "jackknife 95%": [
+      10.803,
+      13.897
+     ],
+     "one speaker left out": [
+      12.05,
+      12.71
+     ]
+    },
+    "P minus B, points": {
+     "value": 2.714,
+     "speakers redrawn 95%": [
+      1.921,
+      3.514
+     ],
+     "jackknife 95%": [
+      1.861,
+      3.567
+     ],
+     "one speaker left out": [
+      2.479,
+      2.842
+     ]
+    },
+    "fewer errors, %": {
+     "value": -28.166,
+     "speakers redrawn 95%": [
+      -38.901,
+      -18.79
+     ],
+     "jackknife 95%": [
+      -38.852,
+      -17.48
+     ],
+     "one speaker left out": [
+      -29.879,
+      -25.644
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      2,
+      1,
+      23
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": null,
+     "fewest speakers whose removal leaves less than half fewer errors": 0,
+     "fewest speakers whose removal leaves no gain": 0,
+     "largest shares of P's errors, %": [
+      7.4,
+      7.4,
+      6.9
+     ],
+     "every speaker weighs the same": {
+      "B %": 9.588,
+      "P %": 12.186,
+      "P minus B, points": 2.599,
+      "speakers redrawn 95%": [
+       1.67,
+       3.618
+      ]
+     }
+    }
+   },
+   "written text, blind": {
+    "denominator": 10237,
+    "errors": {
+     "B": 743,
+     "P": 538
+    },
+    "saved": 205,
+    "B %": {
+     "value": 7.258,
+     "speakers redrawn 95%": [
+      6.261,
+      8.281
+     ],
+     "jackknife 95%": [
+      6.189,
+      8.327
+     ],
+     "one speaker left out": [
+      7.017,
+      7.488
+     ]
+    },
+    "P %": {
+     "value": 5.255,
+     "speakers redrawn 95%": [
+      4.6,
+      5.933
+     ],
+     "jackknife 95%": [
+      4.537,
+      5.974
+     ],
+     "one speaker left out": [
+      5.08,
+      5.41
+     ]
+    },
+    "P minus B, points": {
+     "value": -2.003,
+     "speakers redrawn 95%": [
+      -2.698,
+      -1.327
+     ],
+     "jackknife 95%": [
+      -2.733,
+      -1.272
+     ],
+     "one speaker left out": [
+      -2.151,
+      -1.83
+     ]
+    },
+    "fewer errors, %": {
+     "value": 27.591,
+     "speakers redrawn 95%": [
+      20.0,
+      34.094
+     ],
+     "jackknife 95%": [
+      20.005,
+      35.176
+     ],
+     "one speaker left out": [
+      26.081,
+      29.046
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      22,
+      2,
+      2
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      11.7,
+      9.8,
+      9.8
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 0,
+     "fewest speakers whose removal leaves no gain": 18,
+     "largest shares of P's errors, %": [
+      8.7,
+      7.6,
+      6.9
+     ],
+     "every speaker weighs the same": {
+      "B %": 7.195,
+      "P %": 5.281,
+      "P minus B, points": -1.914,
+      "speakers redrawn 95%": [
+       -2.638,
+       -1.227
+      ]
+     }
+    }
+   },
+   "written text, both through the research renderer, lead": {
+    "denominator": 10243,
+    "errors": {
+     "B": 608,
+     "P": 250
+    },
+    "saved": 358,
+    "B %": {
+     "value": 5.936,
+     "speakers redrawn 95%": [
+      4.927,
+      7.021
+     ],
+     "jackknife 95%": [
+      4.827,
+      7.045
+     ],
+     "one speaker left out": [
+      5.669,
+      6.153
+     ]
+    },
+    "P %": {
+     "value": 2.441,
+     "speakers redrawn 95%": [
+      1.879,
+      3.059
+     ],
+     "jackknife 95%": [
+      1.807,
+      3.074
+     ],
+     "one speaker left out": [
+      2.319,
+      2.555
+     ]
+    },
+    "P minus B, points": {
+     "value": -3.495,
+     "speakers redrawn 95%": [
+      -4.172,
+      -2.827
+     ],
+     "jackknife 95%": [
+      -4.203,
+      -2.787
+     ],
+     "one speaker left out": [
+      -3.635,
+      -3.325
+     ]
+    },
+    "fewer errors, %": {
+     "value": 58.882,
+     "speakers redrawn 95%": [
+      52.747,
+      64.815
+     ],
+     "jackknife 95%": [
+      52.486,
+      65.277
+     ],
+     "one speaker left out": [
+      57.705,
+      60.406
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.1,
+      8.1,
+      6.7
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 9,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.4,
+      8.8,
+      8.0
+     ],
+     "every speaker weighs the same": {
+      "B %": 5.995,
+      "P %": 2.499,
+      "P minus B, points": -3.496,
+      "speakers redrawn 95%": [
+       -4.215,
+       -2.786
+      ]
+     }
+    }
+   },
+   "written text, both through the research renderer, blind": {
+    "denominator": 10237,
+    "errors": {
+     "B": 586,
+     "P": 247
+    },
+    "saved": 339,
+    "B %": {
+     "value": 5.724,
+     "speakers redrawn 95%": [
+      4.749,
+      6.777
+     ],
+     "jackknife 95%": [
+      4.647,
+      6.802
+     ],
+     "one speaker left out": [
+      5.46,
+      5.931
+     ]
+    },
+    "P %": {
+     "value": 2.413,
+     "speakers redrawn 95%": [
+      1.857,
+      3.025
+     ],
+     "jackknife 95%": [
+      1.782,
+      3.043
+     ],
+     "one speaker left out": [
+      2.29,
+      2.525
+     ]
+    },
+    "P minus B, points": {
+     "value": -3.312,
+     "speakers redrawn 95%": [
+      -3.961,
+      -2.648
+     ],
+     "jackknife 95%": [
+      -4.014,
+      -2.609
+     ],
+     "one speaker left out": [
+      -3.442,
+      -3.145
+     ]
+    },
+    "fewer errors, %": {
+     "value": 57.85,
+     "speakers redrawn 95%": [
+      51.3,
+      64.235
+     ],
+     "jackknife 95%": [
+      50.976,
+      64.724
+     ],
+     "one speaker left out": [
+      56.584,
+      59.402
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.6,
+      8.3,
+      7.4
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 7,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.5,
+      8.9,
+      8.1
+     ],
+     "every speaker weighs the same": {
+      "B %": 5.754,
+      "P %": 2.42,
+      "P minus B, points": -3.334,
+      "speakers redrawn 95%": [
+       -4.022,
+       -2.647
+      ]
+     }
+    }
+   },
+   "entities placed in the script": 440,
+   "recordings whose script with all written forms equals the written text, leaderboard words": 91,
+   "cheaper form of each entity, lead": {
+    "denominator": 11072,
+    "errors": {
+     "B": 695,
+     "P": 255
+    },
+    "saved": 440,
+    "B %": {
+     "value": 6.277,
+     "speakers redrawn 95%": [
+      5.291,
+      7.359
+     ],
+     "jackknife 95%": [
+      5.183,
+      7.371
+     ],
+     "one speaker left out": [
+      5.992,
+      6.451
+     ]
+    },
+    "P %": {
+     "value": 2.303,
+     "speakers redrawn 95%": [
+      1.678,
+      2.983
+     ],
+     "jackknife 95%": [
+      1.604,
+      3.003
+     ],
+     "one speaker left out": [
+      2.176,
+      2.43
+     ]
+    },
+    "P minus B, points": {
+     "value": -3.974,
+     "speakers redrawn 95%": [
+      -4.718,
+      -3.231
+     ],
+     "jackknife 95%": [
+      -4.762,
+      -3.186
+     ],
+     "one speaker left out": [
+      -4.1,
+      -3.764
+     ]
+    },
+    "fewer errors, %": {
+     "value": 63.309,
+     "speakers redrawn 95%": [
+      55.71,
+      70.833
+     ],
+     "jackknife 95%": [
+      55.193,
+      71.426
+     ],
+     "one speaker left out": [
+      61.876,
+      65.158
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.6,
+      7.7,
+      7.3
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 10,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.2,
+      9.4,
+      9.0
+     ],
+     "every speaker weighs the same": {
+      "B %": 6.273,
+      "P %": 2.326,
+      "P minus B, points": -3.947,
+      "speakers redrawn 95%": [
+       -4.714,
+       -3.197
+      ]
+     }
+    }
+   },
+   "cheaper form of each entity, blind": {
+    "denominator": 10396,
+    "errors": {
+     "B": 575,
+     "P": 240
+    },
+    "saved": 335,
+    "B %": {
+     "value": 5.531,
+     "speakers redrawn 95%": [
+      4.545,
+      6.588
+     ],
+     "jackknife 95%": [
+      4.443,
+      6.619
+     ],
+     "one speaker left out": [
+      5.289,
+      5.736
+     ]
+    },
+    "P %": {
+     "value": 2.309,
+     "speakers redrawn 95%": [
+      1.702,
+      2.974
+     ],
+     "jackknife 95%": [
+      1.624,
+      2.993
+     ],
+     "one speaker left out": [
+      2.182,
+      2.433
+     ]
+    },
+    "P minus B, points": {
+     "value": -3.222,
+     "speakers redrawn 95%": [
+      -3.871,
+      -2.59
+     ],
+     "jackknife 95%": [
+      -3.902,
+      -2.543
+     ],
+     "one speaker left out": [
+      -3.357,
+      -3.068
+     ]
+    },
+    "fewer errors, %": {
+     "value": 58.261,
+     "speakers redrawn 95%": [
+      51.268,
+      65.476
+     ],
+     "jackknife 95%": [
+      50.629,
+      65.892
+     ],
+     "one speaker left out": [
+      56.648,
+      59.623
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.7,
+      8.1,
+      7.5
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 7,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      10.8,
+      9.6,
+      9.2
+     ],
+     "every speaker weighs the same": {
+      "B %": 5.532,
+      "P %": 2.334,
+      "P minus B, points": -3.197,
+      "speakers redrawn 95%": [
+       -3.858,
+       -2.555
+      ]
+     }
+    }
+   }
+  },
+  "entities missed": {
+   "exact written form, case counts": {
+    "denominator": 440,
+    "errors": {
+     "B": 327,
+     "P": 391
+    },
+    "saved": -64,
+    "B %": {
+     "value": 74.318,
+     "speakers redrawn 95%": [
+      70.901,
+      77.831
+     ],
+     "jackknife 95%": [
+      70.676,
+      77.96
+     ],
+     "one speaker left out": [
+      73.634,
+      75.179
+     ]
+    },
+    "P %": {
+     "value": 88.864,
+     "speakers redrawn 95%": [
+      85.572,
+      92.012
+     ],
+     "jackknife 95%": [
+      85.393,
+      92.334
+     ],
+     "one speaker left out": [
+      88.249,
+      89.639
+     ]
+    },
+    "P minus B, points": {
+     "value": 14.545,
+     "speakers redrawn 95%": [
+      9.795,
+      18.795
+     ],
+     "jackknife 95%": [
+      9.829,
+      19.261
+     ],
+     "one speaker left out": [
+      13.909,
+      15.439
+     ]
+    },
+    "fewer errors, %": {
+     "value": -19.572,
+     "speakers redrawn 95%": [
+      -26.103,
+      -12.733
+     ],
+     "jackknife 95%": [
+      -26.622,
+      -12.522
+     ],
+     "one speaker left out": [
+      -20.968,
+      -18.71
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      4,
+      2,
+      20
+     ],
+     "sign flips, two-sided p": 0.0001,
+     "largest shares of the saved errors, %": null,
+     "fewest speakers whose removal leaves less than half fewer errors": 0,
+     "fewest speakers whose removal leaves no gain": 0,
+     "largest shares of P's errors, %": [
+      6.4,
+      6.4,
+      6.1
+     ],
+     "every speaker weighs the same": {
+      "B %": 73.687,
+      "P %": 88.756,
+      "P minus B, points": 15.07,
+      "speakers redrawn 95%": [
+       8.251,
+       21.59
+      ]
+     }
+    },
+    "found": {
+     "B": 113,
+     "P": 49
+    },
+    "recordings with all found": {
+     "B": 0,
+     "P": 0
+    }
+   },
+   "exact written form, any case": {
+    "denominator": 440,
+    "errors": {
+     "B": 265,
+     "P": 391
+    },
+    "saved": -126,
+    "B %": {
+     "value": 60.227,
+     "speakers redrawn 95%": [
+      55.975,
+      64.72
+     ],
+     "jackknife 95%": [
+      55.54,
+      64.914
+     ],
+     "one speaker left out": [
+      59.518,
+      61.463
+     ]
+    },
+    "P %": {
+     "value": 88.864,
+     "speakers redrawn 95%": [
+      85.572,
+      92.012
+     ],
+     "jackknife 95%": [
+      85.393,
+      92.334
+     ],
+     "one speaker left out": [
+      88.249,
+      89.639
+     ]
+    },
+    "P minus B, points": {
+     "value": 28.636,
+     "speakers redrawn 95%": [
+      23.224,
+      33.471
+     ],
+     "jackknife 95%": [
+      23.153,
+      34.119
+     ],
+     "one speaker left out": [
+      27.805,
+      29.673
+     ]
+    },
+    "fewer errors, %": {
+     "value": -47.547,
+     "speakers redrawn 95%": [
+      -59.041,
+      -36.301
+     ],
+     "jackknife 95%": [
+      -59.735,
+      -35.359
+     ],
+     "one speaker left out": [
+      -49.804,
+      -45.238
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      2,
+      1,
+      23
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": null,
+     "fewest speakers whose removal leaves less than half fewer errors": 0,
+     "fewest speakers whose removal leaves no gain": 0,
+     "largest shares of P's errors, %": [
+      6.4,
+      6.4,
+      6.1
+     ],
+     "every speaker weighs the same": {
+      "B %": 62.015,
+      "P %": 88.756,
+      "P minus B, points": 26.741,
+      "speakers redrawn 95%": [
+       20.108,
+       32.865
+      ]
+     }
+    },
+    "found": {
+     "B": 175,
+     "P": 49
+    },
+    "recordings with all found": {
+     "B": 0,
+     "P": 0
+    }
+   },
+   "either form in a row, basic, apart": {
+    "denominator": 440,
+    "errors": {
+     "B": 216,
+     "P": 67
+    },
+    "saved": 149,
+    "B %": {
+     "value": 49.091,
+     "speakers redrawn 95%": [
+      44.417,
+      53.991
+     ],
+     "jackknife 95%": [
+      43.928,
+      54.254
+     ],
+     "one speaker left out": [
+      47.952,
+      50.244
+     ]
+    },
+    "P %": {
+     "value": 15.227,
+     "speakers redrawn 95%": [
+      11.025,
+      20.0
+     ],
+     "jackknife 95%": [
+      10.383,
+      20.071
+     ],
+     "one speaker left out": [
+      14.217,
+      16.106
+     ]
+    },
+    "P minus B, points": {
+     "value": -33.864,
+     "speakers redrawn 95%": [
+      -38.542,
+      -29.664
+     ],
+     "jackknife 95%": [
+      -38.66,
+      -29.067
+     ],
+     "one speaker left out": [
+      -34.634,
+      -32.289
+     ]
+    },
+    "fewer errors, %": {
+     "value": 68.981,
+     "speakers redrawn 95%": [
+      61.137,
+      76.882
+     ],
+     "jackknife 95%": [
+      60.373,
+      77.59
+     ],
+     "one speaker left out": [
+      67.0,
+      70.792
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      25,
+      1,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      10.1,
+      6.7,
+      6.7
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 15,
+     "fewest speakers whose removal leaves no gain": 25,
+     "largest shares of P's errors, %": [
+      11.9,
+      11.9,
+      7.5
+     ],
+     "every speaker weighs the same": {
+      "B %": 49.943,
+      "P %": 17.231,
+      "P minus B, points": -32.713,
+      "speakers redrawn 95%": [
+       -37.483,
+       -27.945
+      ]
+     }
+    },
+    "found": {
+     "B": 224,
+     "P": 373
+    },
+    "recordings with all found": {
+     "B": 1,
+     "P": 43
+    }
+   },
+   "either form in a row, basic, joined": {
+    "denominator": 440,
+    "errors": {
+     "B": 180,
+     "P": 48
+    },
+    "saved": 132,
+    "B %": {
+     "value": 40.909,
+     "speakers redrawn 95%": [
+      36.239,
+      45.909
+     ],
+     "jackknife 95%": [
+      35.732,
+      46.087
+     ],
+     "one speaker left out": [
+      39.759,
+      41.951
+     ]
+    },
+    "P %": {
+     "value": 10.909,
+     "speakers redrawn 95%": [
+      7.786,
+      14.407
+     ],
+     "jackknife 95%": [
+      7.384,
+      14.434
+     ],
+     "one speaker left out": [
+      10.12,
+      11.538
+     ]
+    },
+    "P minus B, points": {
+     "value": -30.0,
+     "speakers redrawn 95%": [
+      -34.856,
+      -25.527
+     ],
+     "jackknife 95%": [
+      -35.026,
+      -24.974
+     ],
+     "one speaker left out": [
+      -30.976,
+      -28.434
+     ]
+    },
+    "fewer errors, %": {
+     "value": 73.333,
+     "speakers redrawn 95%": [
+      65.816,
+      80.556
+     ],
+     "jackknife 95%": [
+      65.327,
+      81.34
+     ],
+     "one speaker left out": [
+      71.515,
+      75.0
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      25,
+      1,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      10.6,
+      7.6,
+      7.6
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 17,
+     "fewest speakers whose removal leaves no gain": 25,
+     "largest shares of P's errors, %": [
+      12.5,
+      8.3,
+      8.3
+     ],
+     "every speaker weighs the same": {
+      "B %": 42.184,
+      "P %": 12.973,
+      "P minus B, points": -29.211,
+      "speakers redrawn 95%": [
+       -33.893,
+       -24.591
+      ]
+     }
+    },
+    "found": {
+     "B": 260,
+     "P": 392
+    },
+    "recordings with all found": {
+     "B": 6,
+     "P": 53
+    }
+   },
+   "either form in a row, english, apart": {
+    "denominator": 440,
+    "errors": {
+     "B": 180,
+     "P": 54
+    },
+    "saved": 126,
+    "B %": {
+     "value": 40.909,
+     "speakers redrawn 95%": [
+      35.171,
+      46.824
+     ],
+     "jackknife 95%": [
+      34.646,
+      47.172
+     ],
+     "one speaker left out": [
+      39.905,
+      42.683
+     ]
+    },
+    "P %": {
+     "value": 12.273,
+     "speakers redrawn 95%": [
+      8.255,
+      16.981
+     ],
+     "jackknife 95%": [
+      7.604,
+      16.941
+     ],
+     "one speaker left out": [
+      11.084,
+      12.981
+     ]
+    },
+    "P minus B, points": {
+     "value": -28.636,
+     "speakers redrawn 95%": [
+      -32.924,
+      -24.634
+     ],
+     "jackknife 95%": [
+      -33.104,
+      -24.169
+     ],
+     "one speaker left out": [
+      -29.756,
+      -27.229
+     ]
+    },
+    "fewer errors, %": {
+     "value": 70.0,
+     "speakers redrawn 95%": [
+      61.805,
+      78.169
+     ],
+     "jackknife 95%": [
+      61.103,
+      78.897
+     ],
+     "one speaker left out": [
+      68.072,
+      72.455
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      25,
+      1,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      10.3,
+      6.3,
+      6.3
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 16,
+     "fewest speakers whose removal leaves no gain": 25,
+     "largest shares of P's errors, %": [
+      14.8,
+      11.1,
+      7.4
+     ],
+     "every speaker weighs the same": {
+      "B %": 42.245,
+      "P %": 14.597,
+      "P minus B, points": -27.647,
+      "speakers redrawn 95%": [
+       -31.603,
+       -23.75
+      ]
+     }
+    },
+    "found": {
+     "B": 260,
+     "P": 386
+    },
+    "recordings with all found": {
+     "B": 6,
+     "P": 50
+    }
+   },
+   "either form in a row, english, joined": {
+    "denominator": 440,
+    "errors": {
+     "B": 166,
+     "P": 36
+    },
+    "saved": 130,
+    "B %": {
+     "value": 37.727,
+     "speakers redrawn 95%": [
+      32.432,
+      43.272
+     ],
+     "jackknife 95%": [
+      31.819,
+      43.635
+     ],
+     "one speaker left out": [
+      36.627,
+      39.268
+     ]
+    },
+    "P %": {
+     "value": 8.182,
+     "speakers redrawn 95%": [
+      5.204,
+      11.921
+     ],
+     "jackknife 95%": [
+      4.545,
+      11.819
+     ],
+     "one speaker left out": [
+      6.988,
+      8.675
+     ]
+    },
+    "P minus B, points": {
+     "value": -29.545,
+     "speakers redrawn 95%": [
+      -33.907,
+      -25.441
+     ],
+     "jackknife 95%": [
+      -34.206,
+      -24.885
+     ],
+     "one speaker left out": [
+      -30.732,
+      -28.193
+     ]
+    },
+    "fewer errors, %": {
+     "value": 78.313,
+     "speakers redrawn 95%": [
+      70.588,
+      85.075
+     ],
+     "jackknife 95%": [
+      70.208,
+      86.418
+     ],
+     "one speaker left out": [
+      76.974,
+      81.169
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      10.0,
+      8.5,
+      6.2
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 21,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      19.4,
+      8.3,
+      8.3
+     ],
+     "every speaker weighs the same": {
+      "B %": 38.769,
+      "P %": 9.847,
+      "P minus B, points": -28.922,
+      "speakers redrawn 95%": [
+       -32.186,
+       -25.849
+      ]
+     }
+    },
+    "found": {
+     "B": 274,
+     "P": 404
+    },
+    "recordings with all found": {
+     "B": 7,
+     "P": 61
+    }
+   },
+   "either form in a row, lead, apart": {
+    "denominator": 440,
+    "errors": {
+     "B": 179,
+     "P": 52
+    },
+    "saved": 127,
+    "B %": {
+     "value": 40.682,
+     "speakers redrawn 95%": [
+      34.965,
+      46.695
+     ],
+     "jackknife 95%": [
+      34.321,
+      47.043
+     ],
+     "one speaker left out": [
+      39.667,
+      42.439
+     ]
+    },
+    "P %": {
+     "value": 11.818,
+     "speakers redrawn 95%": [
+      8.409,
+      15.948
+     ],
+     "jackknife 95%": [
+      7.758,
+      15.879
+     ],
+     "one speaker left out": [
+      10.843,
+      12.439
+     ]
+    },
+    "P minus B, points": {
+     "value": -28.864,
+     "speakers redrawn 95%": [
+      -32.863,
+      -24.839
+     ],
+     "jackknife 95%": [
+      -33.256,
+      -24.472
+     ],
+     "one speaker left out": [
+      -30.0,
+      -27.952
+     ]
+    },
+    "fewer errors, %": {
+     "value": 70.95,
+     "speakers redrawn 95%": [
+      63.784,
+      77.515
+     ],
+     "jackknife 95%": [
+      63.552,
+      78.348
+     ],
+     "one speaker left out": [
+      69.942,
+      72.892
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      25,
+      1,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.7,
+      8.7,
+      6.3
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 16,
+     "fewest speakers whose removal leaves no gain": 25,
+     "largest shares of P's errors, %": [
+      13.5,
+      7.7,
+      7.7
+     ],
+     "every speaker weighs the same": {
+      "B %": 42.498,
+      "P %": 14.69,
+      "P minus B, points": -27.808,
+      "speakers redrawn 95%": [
+       -31.643,
+       -23.91
+      ]
+     }
+    },
+    "found": {
+     "B": 261,
+     "P": 388
+    },
+    "recordings with all found": {
+     "B": 6,
+     "P": 49
+    }
+   },
+   "either form in a row, lead, joined": {
+    "denominator": 440,
+    "errors": {
+     "B": 167,
+     "P": 41
+    },
+    "saved": 126,
+    "B %": {
+     "value": 37.955,
+     "speakers redrawn 95%": [
+      32.688,
+      43.498
+     ],
+     "jackknife 95%": [
+      32.042,
+      43.867
+     ],
+     "one speaker left out": [
+      36.867,
+      39.512
+     ]
+    },
+    "P %": {
+     "value": 9.318,
+     "speakers redrawn 95%": [
+      6.266,
+      13.033
+     ],
+     "jackknife 95%": [
+      5.637,
+      13.0
+     ],
+     "one speaker left out": [
+      8.193,
+      9.88
+     ]
+    },
+    "P minus B, points": {
+     "value": -28.636,
+     "speakers redrawn 95%": [
+      -32.379,
+      -24.9
+     ],
+     "jackknife 95%": [
+      -32.81,
+      -24.463
+     ],
+     "one speaker left out": [
+      -29.756,
+      -27.711
+     ]
+    },
+    "fewer errors, %": {
+     "value": 75.449,
+     "speakers redrawn 95%": [
+      68.292,
+      81.875
+     ],
+     "jackknife 95%": [
+      67.919,
+      82.98
+     ],
+     "one speaker left out": [
+      74.214,
+      78.065
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.7,
+      8.7,
+      6.3
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 21,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      17.1,
+      9.8,
+      7.3
+     ],
+     "every speaker weighs the same": {
+      "B %": 39.319,
+      "P %": 11.067,
+      "P minus B, points": -28.251,
+      "speakers redrawn 95%": [
+       -31.122,
+       -25.44
+      ]
+     }
+    },
+    "found": {
+     "B": 273,
+     "P": 399
+    },
+    "recordings with all found": {
+     "B": 7,
+     "P": 56
+    }
+   },
+   "either form in a row, named, apart": {
+    "denominator": 440,
+    "errors": {
+     "B": 186,
+     "P": 52
+    },
+    "saved": 134,
+    "B %": {
+     "value": 42.273,
+     "speakers redrawn 95%": [
+      36.59,
+      48.458
+     ],
+     "jackknife 95%": [
+      35.83,
+      48.715
+     ],
+     "one speaker left out": [
+      41.205,
+      43.902
+     ]
+    },
+    "P %": {
+     "value": 11.818,
+     "speakers redrawn 95%": [
+      8.409,
+      15.948
+     ],
+     "jackknife 95%": [
+      7.758,
+      15.879
+     ],
+     "one speaker left out": [
+      10.843,
+      12.439
+     ]
+    },
+    "P minus B, points": {
+     "value": -30.455,
+     "speakers redrawn 95%": [
+      -34.507,
+      -26.504
+     ],
+     "jackknife 95%": [
+      -34.85,
+      -26.059
+     ],
+     "one speaker left out": [
+      -31.463,
+      -29.398
+     ]
+    },
+    "fewer errors, %": {
+     "value": 72.043,
+     "speakers redrawn 95%": [
+      65.198,
+      78.351
+     ],
+     "jackknife 95%": [
+      64.946,
+      79.14
+     ],
+     "one speaker left out": [
+      70.95,
+      73.988
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      9.0,
+      8.2,
+      6.0
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 18,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      13.5,
+      7.7,
+      7.7
+     ],
+     "every speaker weighs the same": {
+      "B %": 44.444,
+      "P %": 14.69,
+      "P minus B, points": -29.755,
+      "speakers redrawn 95%": [
+       -33.305,
+       -26.253
+      ]
+     }
+    },
+    "found": {
+     "B": 254,
+     "P": 388
+    },
+    "recordings with all found": {
+     "B": 7,
+     "P": 49
+    }
+   },
+   "either form in a row, named, joined": {
+    "denominator": 440,
+    "errors": {
+     "B": 174,
+     "P": 41
+    },
+    "saved": 133,
+    "B %": {
+     "value": 39.545,
+     "speakers redrawn 95%": [
+      34.272,
+      45.264
+     ],
+     "jackknife 95%": [
+      33.516,
+      45.575
+     ],
+     "one speaker left out": [
+      38.313,
+      40.976
+     ]
+    },
+    "P %": {
+     "value": 9.318,
+     "speakers redrawn 95%": [
+      6.266,
+      13.033
+     ],
+     "jackknife 95%": [
+      5.637,
+      13.0
+     ],
+     "one speaker left out": [
+      8.193,
+      9.88
+     ]
+    },
+    "P minus B, points": {
+     "value": -30.227,
+     "speakers redrawn 95%": [
+      -34.247,
+      -26.358
+     ],
+     "jackknife 95%": [
+      -34.568,
+      -25.887
+     ],
+     "one speaker left out": [
+      -31.22,
+      -29.157
+     ]
+    },
+    "fewer errors, %": {
+     "value": 76.437,
+     "speakers redrawn 95%": [
+      69.364,
+      82.653
+     ],
+     "jackknife 95%": [
+      69.12,
+      83.753
+     ],
+     "one speaker left out": [
+      75.301,
+      79.012
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      26,
+      0,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      9.0,
+      8.3,
+      6.8
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 22,
+     "fewest speakers whose removal leaves no gain": null,
+     "largest shares of P's errors, %": [
+      17.1,
+      9.8,
+      7.3
+     ],
+     "every speaker weighs the same": {
+      "B %": 41.271,
+      "P %": 11.067,
+      "P minus B, points": -30.204,
+      "speakers redrawn 95%": [
+       -33.363,
+       -27.099
+      ]
+     }
+    },
+    "found": {
+     "B": 266,
+     "P": 399
+    },
+    "recordings with all found": {
+     "B": 9,
+     "P": 56
+    }
+   },
+   "either form in a row, blind, apart": {
+    "denominator": 440,
+    "errors": {
+     "B": 161,
+     "P": 50
+    },
+    "saved": 111,
+    "B %": {
+     "value": 36.591,
+     "speakers redrawn 95%": [
+      30.524,
+      42.766
+     ],
+     "jackknife 95%": [
+      29.937,
+      43.245
+     ],
+     "one speaker left out": [
+      35.629,
+      38.221
+     ]
+    },
+    "P %": {
+     "value": 11.364,
+     "speakers redrawn 95%": [
+      8.008,
+      15.423
+     ],
+     "jackknife 95%": [
+      7.38,
+      15.347
+     ],
+     "one speaker left out": [
+      10.361,
+      11.951
+     ]
+    },
+    "P minus B, points": {
+     "value": -25.227,
+     "speakers redrawn 95%": [
+      -29.494,
+      -20.769
+     ],
+     "jackknife 95%": [
+      -29.987,
+      -20.467
+     ],
+     "one speaker left out": [
+      -26.442,
+      -24.337
+     ]
+    },
+    "fewer errors, %": {
+     "value": 68.944,
+     "speakers redrawn 95%": [
+      61.24,
+      76.137
+     ],
+     "jackknife 95%": [
+      60.906,
+      76.982
+     ],
+     "one speaker left out": [
+      67.742,
+      70.946
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      24,
+      2,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      9.0,
+      9.0,
+      7.2
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 14,
+     "fewest speakers whose removal leaves no gain": 24,
+     "largest shares of P's errors, %": [
+      14.0,
+      8.0,
+      8.0
+     ],
+     "every speaker weighs the same": {
+      "B %": 38.008,
+      "P %": 14.114,
+      "P minus B, points": -23.894,
+      "speakers redrawn 95%": [
+       -28.258,
+       -19.402
+      ]
+     }
+    },
+    "found": {
+     "B": 279,
+     "P": 390
+    },
+    "recordings with all found": {
+     "B": 11,
+     "P": 50
+    }
+   },
+   "either form in a row, blind, joined": {
+    "denominator": 440,
+    "errors": {
+     "B": 145,
+     "P": 38
+    },
+    "saved": 107,
+    "B %": {
+     "value": 32.955,
+     "speakers redrawn 95%": [
+      27.251,
+      38.901
+     ],
+     "jackknife 95%": [
+      26.607,
+      39.303
+     ],
+     "one speaker left out": [
+      31.807,
+      34.615
+     ]
+    },
+    "P %": {
+     "value": 8.636,
+     "speakers redrawn 95%": [
+      5.578,
+      12.36
+     ],
+     "jackknife 95%": [
+      4.955,
+      12.318
+     ],
+     "one speaker left out": [
+      7.47,
+      9.157
+     ]
+    },
+    "P minus B, points": {
+     "value": -24.318,
+     "speakers redrawn 95%": [
+      -28.406,
+      -20.0
+     ],
+     "jackknife 95%": [
+      -28.865,
+      -19.772
+     ],
+     "one speaker left out": [
+      -25.721,
+      -23.373
+     ]
+    },
+    "fewer errors, %": {
+     "value": 73.793,
+     "speakers redrawn 95%": [
+      66.0,
+      81.333
+     ],
+     "jackknife 95%": [
+      65.302,
+      82.284
+     ],
+     "one speaker left out": [
+      72.464,
+      76.692
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      24,
+      2,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      9.3,
+      8.4,
+      6.5
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 17,
+     "fewest speakers whose removal leaves no gain": 24,
+     "largest shares of P's errors, %": [
+      18.4,
+      10.5,
+      7.9
+     ],
+     "every speaker weighs the same": {
+      "B %": 34.13,
+      "P %": 10.265,
+      "P minus B, points": -23.864,
+      "speakers redrawn 95%": [
+       -27.486,
+       -20.046
+      ]
+     }
+    },
+    "found": {
+     "B": 295,
+     "P": 402
+    },
+    "recordings with all found": {
+     "B": 16,
+     "P": 58
+    }
+   },
+   "recovered, stand-in for the leaderboard's judge": {
+    "denominator": 440,
+    "errors": {
+     "B": 149,
+     "P": 30
+    },
+    "saved": 119,
+    "B %": {
+     "value": 33.864,
+     "speakers redrawn 95%": [
+      28.602,
+      39.319
+     ],
+     "jackknife 95%": [
+      28.043,
+      39.684
+     ],
+     "one speaker left out": [
+      32.779,
+      35.122
+     ]
+    },
+    "P %": {
+     "value": 6.818,
+     "speakers redrawn 95%": [
+      4.762,
+      9.228
+     ],
+     "jackknife 95%": [
+      4.474,
+      9.162
+     ],
+     "one speaker left out": [
+      6.265,
+      7.229
+     ]
+    },
+    "P minus B, points": {
+     "value": -27.045,
+     "speakers redrawn 95%": [
+      -31.39,
+      -22.581
+     ],
+     "jackknife 95%": [
+      -31.846,
+      -22.245
+     ],
+     "one speaker left out": [
+      -28.293,
+      -26.128
+     ]
+    },
+    "fewer errors, %": {
+     "value": 79.866,
+     "speakers redrawn 95%": [
+      74.39,
+      84.956
+     ],
+     "jackknife 95%": [
+      74.255,
+      85.476
+     ],
+     "one speaker left out": [
+      78.873,
+      81.159
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      25,
+      1,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.4,
+      7.6,
+      7.6
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": null,
+     "fewest speakers whose removal leaves no gain": 25,
+     "largest shares of P's errors, %": [
+      13.3,
+      10.0,
+      6.7
+     ],
+     "every speaker weighs the same": {
+      "B %": 35.03,
+      "P %": 8.464,
+      "P minus B, points": -26.566,
+      "speakers redrawn 95%": [
+       -31.206,
+       -21.941
+      ]
+     }
+    },
+    "found": {
+     "B": 291,
+     "P": 410
+    },
+    "recordings with all found": {
+     "B": 16,
+     "P": 63
+    }
+   },
+   "exact written form, case counts, both through the research renderer": {
+    "denominator": 440,
+    "errors": {
+     "B": 191,
+     "P": 59
+    },
+    "saved": 132,
+    "B %": {
+     "value": 43.409,
+     "speakers redrawn 95%": [
+      37.767,
+      49.204
+     ],
+     "jackknife 95%": [
+      37.195,
+      49.624
+     ],
+     "one speaker left out": [
+      41.928,
+      44.952
+     ]
+    },
+    "P %": {
+     "value": 13.409,
+     "speakers redrawn 95%": [
+      10.269,
+      16.894
+     ],
+     "jackknife 95%": [
+      9.913,
+      16.905
+     ],
+     "one speaker left out": [
+      12.771,
+      13.976
+     ]
+    },
+    "P minus B, points": {
+     "value": -30.0,
+     "speakers redrawn 95%": [
+      -35.104,
+      -25.0
+     ],
+     "jackknife 95%": [
+      -35.396,
+      -24.604
+     ],
+     "one speaker left out": [
+      -31.01,
+      -28.741
+     ]
+    },
+    "fewer errors, %": {
+     "value": 69.11,
+     "speakers redrawn 95%": [
+      62.13,
+      75.49
+     ],
+     "jackknife 95%": [
+      62.098,
+      76.122
+     ],
+     "one speaker left out": [
+      67.598,
+      70.391
+     ]
+    },
+    "speakers": {
+     "P better, equal, worse": [
+      23,
+      3,
+      0
+     ],
+     "sign flips, two-sided p": 0.0,
+     "largest shares of the saved errors, %": [
+      8.3,
+      8.3,
+      8.3
+     ],
+     "fewest speakers whose removal leaves less than half fewer errors": 15,
+     "fewest speakers whose removal leaves no gain": 23,
+     "largest shares of P's errors, %": [
+      10.2,
+      10.2,
+      8.5
+     ],
+     "every speaker weighs the same": {
+      "B %": 44.067,
+      "P %": 15.972,
+      "P minus B, points": -28.095,
+      "speakers redrawn 95%": [
+       -33.749,
+       -22.32
+      ]
+     }
+    },
+    "found": {
+     "B": 249,
+     "P": 381
+    },
+    "recordings with all found": {
+     "B": 5,
+     "P": 47
+    }
+   },
+   "exact written form, case counts, script itself as transcript": {
+    "found": 41
+   }
+  },
+  "entities without any words under `blind`": 0,
+  "criteria": {
+   "1 every way of counting": {
+    "holds": true,
+    "gain not certain": [],
+    "less than half fewer errors": []
+   },
+   "2 joining": {
+    "holds": true
+   },
+   "3 writing habit": {
+    "share of the saved edits that vanish without symbols, %": 53.1,
+    "holds, at most half": false
+   },
+   "4 cheaper form of each entity": {
+    "holds": true
+   },
+   "5 no speaker carries it": {
+    "lead, joined": true,
+    "blind, joined": true,
+    "cheaper form, lead": true
+   },
+   "6 entities": {
+    "exact written form, case counts": false,
+    "recovered, stand-in for the leaderboard's judge": true
+   }
+  },
+  "checks": {
+   "edit counts repeated by the plain program": 728,
+   "normalizer equal to vcb_score on texts": 364
+  }
+ },
+ "training_hours_of_the_transducer": {
+  "yodas": 181.25,
+  "peoples": 79.75,
+  "radio": 25.87,
+  "evi": 7.84,
+  "general": 16.53,
+  "script": 91.61,
+  "real routes, synthesized": 62.06,
+  "focus, synthesized": 51.35,
+  "letters, synthesized": 7.26,
+  "quiet": 0.88,
+  "all": 524.4
+ }
+}

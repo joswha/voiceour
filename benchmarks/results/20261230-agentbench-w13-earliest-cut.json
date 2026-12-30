@@ -1,0 +1,509 @@
+{
+ "schema": "agentbench-w13-earliest-cut-v1",
+ "date": "2026-12-30",
+ "plan_sha256": "7ac04f29bed8ce00a64c98f63311430e3a5f9e33be5ec96cdf1e1f4b7e23043c",
+ "addendum_sha256": "8bb94826bad21736306bd3f4bb530c56c639fdd7da4434b358dbe86fb570722d",
+ "cpu": {
+  "kinds": {
+   "none": {
+    "certain after, s": {
+     "all": {
+      "pieces": 203,
+      "at 90 s + 1 sample": 101,
+      "before 112.5 s": 203,
+      "by 101.25 s": 142,
+      "mean": 96.3996862684729,
+      "p25": 90.0000625,
+      "p50": 90.22,
+      "p75": 103.0,
+      "p90": 109.38000000000001,
+      "p95": 110.67499999999998,
+      "latest": 112.23
+     },
+     "joined": {
+      "pieces": 191,
+      "at 90 s + 1 sample": 93,
+      "before 112.5 s": 191,
+      "by 101.25 s": 133,
+      "mean": 96.54023985602095,
+      "p25": 90.0000625,
+      "p50": 90.27,
+      "p75": 103.025,
+      "p90": 109.64,
+      "p95": 110.72,
+      "latest": 112.23
+     },
+     "natural": {
+      "pieces": 12,
+      "at 90 s + 1 sample": 8,
+      "before 112.5 s": 12,
+      "by 101.25 s": 9,
+      "mean": 94.16254166666666,
+      "p25": 90.0000625,
+      "p50": 90.0000625,
+      "p75": 98.11749999999999,
+      "p90": 104.842,
+      "p95": 105.753,
+      "latest": 106.38
+     }
+    },
+    "changes of the cut between 90 and 112.5 s, at most": 35,
+    "sentence ends in 90 s, median": 0.0,
+    "eligible recordings certain before their stop": 14,
+    "ms on one CPU thread": {
+     "certificate p50": 0.251709,
+     "certificate p95": 0.26525,
+     "pinned cut p50": 0.477042,
+     "ratio of medians": 0.5276453645590954
+    },
+    "sound to hear after a stop, s": {
+     "stops": 195758,
+     "W12": {
+      "mean": 82.36615777963097,
+      "p50": 65.195,
+      "p95": 197.28,
+      "p99": 201.43,
+      "most": 202.49
+     },
+     "certificate": {
+      "mean": 52.08217214430572,
+      "p50": 52.39,
+      "p95": 93.21,
+      "p99": 104.51,
+      "most": 112.17
+     },
+     "stops with 90 to 112.5 s left in W12": {
+      "share": 0.22377118687358882,
+      "W12": {
+       "mean": 191.10018446667047,
+       "p50": 191.02,
+       "p95": 201.3,
+       "p99": 202.25,
+       "most": 202.49
+      },
+      "certificate": {
+       "mean": 55.76557745833809,
+       "p50": 45.82,
+       "p95": 104.0,
+       "p99": 108.62,
+       "most": 112.17
+      }
+     }
+    }
+   },
+   "seventh": {
+    "certain after, s": {
+     "all": {
+      "pieces": 203,
+      "at 90 s + 1 sample": 95,
+      "before 112.5 s": 203,
+      "by 101.25 s": 152,
+      "mean": 95.68594057881772,
+      "p25": 90.0000625,
+      "p50": 90.96,
+      "p75": 101.23,
+      "p90": 107.53200000000001,
+      "p95": 109.69399999999999,
+      "latest": 112.11
+     },
+     "joined": {
+      "pieces": 191,
+      "at 90 s + 1 sample": 89,
+      "before 112.5 s": 191,
+      "by 101.25 s": 143,
+      "mean": 95.61107624345549,
+      "p25": 90.0000625,
+      "p50": 90.96,
+      "p75": 101.23,
+      "p90": 106.98,
+      "p95": 109.22,
+      "latest": 112.11
+     },
+     "natural": {
+      "pieces": 12,
+      "at 90 s + 1 sample": 6,
+      "before 112.5 s": 12,
+      "by 101.25 s": 9,
+      "mean": 96.87753125,
+      "p25": 90.0000625,
+      "p50": 90.88503125,
+      "p75": 102.39,
+      "p90": 110.55,
+      "p95": 110.675,
+      "latest": 110.73
+     }
+    },
+    "changes of the cut between 90 and 112.5 s, at most": 45,
+    "sentence ends in 90 s, median": 5.0,
+    "eligible recordings certain before their stop": 13,
+    "ms on one CPU thread": {
+     "certificate p50": 0.255708,
+     "certificate p95": 0.2706,
+     "pinned cut p50": 0.484458,
+     "ratio of medians": 0.5278228453240529
+    },
+    "sound to hear after a stop, s": {
+     "stops": 195758,
+     "W12": {
+      "mean": 82.36615777963097,
+      "p50": 65.195,
+      "p95": 197.28,
+      "p99": 201.43,
+      "most": 202.49
+     },
+     "certificate": {
+      "mean": 51.34477852565413,
+      "p50": 51.785,
+      "p95": 91.38,
+      "p99": 102.82,
+      "most": 112.08
+     },
+     "stops with 90 to 112.5 s left in W12": {
+      "share": 0.22377118687358882,
+      "W12": {
+       "mean": 191.10018446667047,
+       "p50": 191.02,
+       "p95": 201.3,
+       "p99": 202.25,
+       "most": 202.49
+      },
+      "certificate": {
+       "mean": 52.470275552162995,
+       "p50": 44.22,
+       "p95": 102.30799999999995,
+       "p99": 107.5,
+       "most": 112.08
+      }
+     }
+    }
+   },
+   "every": {
+    "certain after, s": {
+     "all": {
+      "pieces": 203,
+      "at 90 s + 1 sample": 101,
+      "before 112.5 s": 203,
+      "by 101.25 s": 143,
+      "mean": 96.34411976600985,
+      "p25": 90.0000625,
+      "p50": 90.22,
+      "p75": 102.995,
+      "p90": 109.38000000000001,
+      "p95": 110.67499999999998,
+      "latest": 112.23
+     },
+     "joined": {
+      "pieces": 191,
+      "at 90 s + 1 sample": 93,
+      "before 112.5 s": 191,
+      "by 101.25 s": 134,
+      "mean": 96.48118226439792,
+      "p25": 90.0000625,
+      "p50": 90.27,
+      "p75": 103.0,
+      "p90": 109.64,
+      "p95": 110.72,
+      "latest": 112.23
+     },
+     "natural": {
+      "pieces": 12,
+      "at 90 s + 1 sample": 8,
+      "before 112.5 s": 12,
+      "by 101.25 s": 9,
+      "mean": 94.16254166666666,
+      "p25": 90.0000625,
+      "p50": 90.0000625,
+      "p75": 98.11749999999999,
+      "p90": 104.842,
+      "p95": 105.753,
+      "latest": 106.38
+     }
+    },
+    "changes of the cut between 90 and 112.5 s, at most": 35,
+    "sentence ends in 90 s, median": 29.0,
+    "eligible recordings certain before their stop": 14,
+    "ms on one CPU thread": {
+     "certificate p50": 0.277167,
+     "certificate p95": 0.2987048,
+     "pinned cut p50": 0.533,
+     "ratio of medians": 0.5200131332082552
+    },
+    "sound to hear after a stop, s": {
+     "stops": 195758,
+     "W12": {
+      "mean": 82.36615777963097,
+      "p50": 65.195,
+      "p95": 197.28,
+      "p99": 201.43,
+      "most": 202.49
+     },
+     "certificate": {
+      "mean": 52.045961670148856,
+      "p50": 52.32,
+      "p95": 93.1,
+      "p99": 104.51,
+      "most": 112.17
+     },
+     "stops with 90 to 112.5 s left in W12": {
+      "share": 0.22377118687358882,
+      "W12": {
+       "mean": 191.10018446667047,
+       "p50": 191.02,
+       "p95": 201.3,
+       "p99": 202.25,
+       "most": 202.49
+      },
+      "certificate": {
+       "mean": 55.60375825961648,
+       "p50": 45.69,
+       "p95": 104.0,
+       "p99": 108.62,
+       "most": 112.17
+      }
+     }
+    }
+   }
+  },
+  "gates": {
+   "checks (exact, tight, engine)": true,
+   "cost": true,
+   "useful": true
+  },
+  "go": "run.sh looks",
+  "note": "The sentence ends are made up here. How often the cut of the real engine is certain is known only after run.sh looks.",
+  "digests": {
+   "plan.json": "7ac04f29bed8ce00a64c98f63311430e3a5f9e33be5ec96cdf1e1f4b7e23043c",
+   "build/built.sha256": "a60d0b29ad9e356e1c452bc561bcc3a45b4affb86b3f1beb6485165775700ea4",
+   "out/cpu.jsonl": "9476a705787ee01030d6b00e06e62f42ccdf2f0bd6ebcbfa2178654cb40ae7f6"
+  }
+ },
+ "real_ends": {
+  "kinds": {
+   "real": {
+    "certain after, s": {
+     "all": {
+      "pieces": 203,
+      "at 90 s + 1 sample": 110,
+      "before 112.5 s": 203,
+      "by 101.25 s": 154,
+      "mean": 95.20259544334976,
+      "p25": 90.0000625,
+      "p50": 90.0000625,
+      "p75": 100.265,
+      "p90": 108.07600000000001,
+      "p95": 109.359,
+      "latest": 111.22
+     },
+     "joined": {
+      "pieces": 191,
+      "at 90 s + 1 sample": 104,
+      "before 112.5 s": 191,
+      "by 101.25 s": 145,
+      "mean": 95.22286125654449,
+      "p25": 90.0000625,
+      "p50": 90.0000625,
+      "p75": 100.265,
+      "p90": 108.39,
+      "p95": 109.49,
+      "latest": 111.22
+     },
+     "natural": {
+      "pieces": 12,
+      "at 90 s + 1 sample": 6,
+      "before 112.5 s": 12,
+      "by 101.25 s": 9,
+      "mean": 94.88003124999999,
+      "p25": 90.0000625,
+      "p50": 91.29003125,
+      "p75": 98.11749999999999,
+      "p90": 104.392,
+      "p95": 105.56349999999999,
+      "latest": 106.57
+     }
+    },
+    "changes of the cut between 90 and 112.5 s, at most": 64,
+    "sentence ends in 90 s, median": 12.0,
+    "eligible recordings certain before their stop": 14,
+    "ms on one CPU thread": {
+     "certificate p50": 0.254833,
+     "certificate p95": 0.26936249999999995,
+     "pinned cut p50": 0.482875,
+     "ratio of medians": 0.5277411338338078
+    },
+    "sound to hear after a stop, s": {
+     "stops": 195758,
+     "W12": {
+      "mean": 82.36615777963097,
+      "p50": 65.195,
+      "p95": 197.28,
+      "p99": 201.43,
+      "most": 202.49
+     },
+     "certificate": {
+      "mean": 51.6015681843143,
+      "p50": 51.5,
+      "p95": 90.8,
+      "p99": 102.93429999999994,
+      "most": 111.18
+     },
+     "stops with 90 to 112.5 s left in W12": {
+      "share": 0.22377118687358882,
+      "W12": {
+       "mean": 191.10018446667047,
+       "p50": 191.02,
+       "p95": 201.3,
+       "p99": 202.25,
+       "most": 202.49
+      },
+      "certificate": {
+       "mean": 53.61783016921584,
+       "p50": 44.13,
+       "p95": 102.40799999999996,
+       "p99": 107.59,
+       "most": 111.18
+      }
+     }
+    }
+   }
+  },
+  "gates": {
+   "checks (exact, tight, engine)": true,
+   "cost": true,
+   "useful": true,
+   "prediction (addendum)": true
+  },
+  "go": "run.sh read",
+  "digests": {
+   "plan.json": "7ac04f29bed8ce00a64c98f63311430e3a5f9e33be5ec96cdf1e1f4b7e23043c",
+   "build/built.sha256": "a60d0b29ad9e356e1c452bc561bcc3a45b4affb86b3f1beb6485165775700ea4",
+   "out/cpu.jsonl": "9476a705787ee01030d6b00e06e62f42ccdf2f0bd6ebcbfa2178654cb40ae7f6",
+   "out/known.jsonl": "743d5a8a69bd2a68051d2f227742bbcf73cff46e91120bfee5af737da29cdc28",
+   "out/real.jsonl": "2e7a89e2ce5fe553e6f214960ddc5bbf873c3292eabe52d40168045c78ccde8a",
+   "out/known.tsv": "b84af5e01dd8acc4ee7b41e0f5186cdde35d8ff55938866076de585bb9ae950e",
+   "out/looks.tsv": "76bb21f852ae5afaf112368ed20470e9794d82e67bf913d3f3ba11eb2901cdc3"
+  }
+ },
+ "projection_before_the_gpu_run": {
+  "fit": {
+   "rows": 107,
+   "ms": 34.303667082174435,
+   "ms for a second": 1.8112708427642237,
+   "residual p50 of its size, ms": 10.599993094849225
+  },
+  "W12 stop on the 16, p50 ms": 291.0305,
+  "new over W12, median": {
+   "if the 8 open cuts are certain": 0.34828662083572554,
+   "if none of them is": 0.7337672781253082
+  }
+ },
+ "gpu": {
+  "gates": {
+   "same": true,
+   "calls": true,
+   "shorter": true,
+   "no loss": true
+  },
+  "differences from pinned-11": [],
+  "rows": 96,
+  "stop, new over W12": {
+   "median": 0.35465550308481053,
+   "best": 0.2958504793550895,
+   "worst": 0.7665553772904717
+  },
+  "median with the cut certain before the stop, and not": [
+   0.34878019160343465,
+   0.741584576926674
+  ],
+  "certain before the stop": 14,
+  "stop p50 ms over recordings": {
+   "fixed": 289.185,
+   "sure": 102.471
+  },
+  "longest wait for work before the stop, ms": {
+   "fixed": 0.0,
+   "sure": 0.0
+  },
+  "all work, new over W12": {
+   "wall": 1.1888679295752438,
+   "cpu": 1.3100147169860108,
+   "gpu": 1.0570382452941558
+  },
+  "by recording": {
+   "stream-10min-01": {
+    "W12 ms": 286.443,
+    "new ms": 205.269
+   },
+   "stream-10min-04": {
+    "W12 ms": 265.084,
+    "new ms": 96.753
+   },
+   "stream-5min-09": {
+    "W12 ms": 270.871,
+    "new ms": 110.02
+   },
+   "stream-5min-05": {
+    "W12 ms": 283.855,
+    "new ms": 102.468
+   },
+   "stream-5min-02": {
+    "W12 ms": 327.314,
+    "new ms": 98.594
+   },
+   "stream-3min-04": {
+    "W12 ms": 307.906,
+    "new ms": 236.027
+   },
+   "stream-3min-08": {
+    "W12 ms": 291.927,
+    "new ms": 102.474
+   },
+   "w11-stream-036": {
+    "W12 ms": 343.068,
+    "new ms": 165.097
+   },
+   "w11-stream-090": {
+    "W12 ms": 340.314,
+    "new ms": 106.335
+   },
+   "w11-stream-068": {
+    "W12 ms": 272.658,
+    "new ms": 80.666
+   },
+   "w11-stream-021": {
+    "W12 ms": 284.399,
+    "new ms": 98.554
+   },
+   "w11-stream-016": {
+    "W12 ms": 267.899,
+    "new ms": 89.207
+   },
+   "w11-stream-019": {
+    "W12 ms": 298.681,
+    "new ms": 94.917
+   },
+   "w11-stream-013": {
+    "W12 ms": 235.588,
+    "new ms": 85.753
+   },
+   "w11-stream-031": {
+    "W12 ms": 325.635,
+    "new ms": 102.807
+   },
+   "w11-stream-034": {
+    "W12 ms": 297.964,
+    "new ms": 106.756
+   }
+  },
+  "note": "The 16 recordings were picked because W12 makes their last cut after the stop; this is no mean over all stops.",
+  "digests": {
+   "plan.json": "7ac04f29bed8ce00a64c98f63311430e3a5f9e33be5ec96cdf1e1f4b7e23043c",
+   "build/built.sha256": "a60d0b29ad9e356e1c452bc561bcc3a45b4affb86b3f1beb6485165775700ea4",
+   "out/cpu.jsonl": "9476a705787ee01030d6b00e06e62f42ccdf2f0bd6ebcbfa2178654cb40ae7f6",
+   "out/known.jsonl": "743d5a8a69bd2a68051d2f227742bbcf73cff46e91120bfee5af737da29cdc28",
+   "out/read.jsonl": "ce76730b9dccd853bdbcbfd3b19d54a5580edd8fb7a652137057f94e2a7305eb",
+   "out/real.jsonl": "2e7a89e2ce5fe553e6f214960ddc5bbf873c3292eabe52d40168045c78ccde8a",
+   "out/known.tsv": "b84af5e01dd8acc4ee7b41e0f5186cdde35d8ff55938866076de585bb9ae950e",
+   "out/looks.tsv": "76bb21f852ae5afaf112368ed20470e9794d82e67bf913d3f3ba11eb2901cdc3"
+  }
+ }
+}
