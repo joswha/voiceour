@@ -1,0 +1,233 @@
+{
+  "by length": {
+    "112.5 to 480 s": {
+      "all work ms for a second of sound": {
+        "early": {
+          "cpu": 3.726638,
+          "gpu": 1.826343,
+          "wall": 3.199723
+        },
+        "whole": {
+          "cpu": 2.685732,
+          "gpu": 1.69667,
+          "wall": 2.579167
+        }
+      },
+      "all work, early over whole": {
+        "cpu": 1.387569,
+        "gpu": 1.076428,
+        "wall": 1.240603
+      },
+      "longest early piece ms": 313.53,
+      "pieces read early": 91,
+      "recordings": 32,
+      "stop p50 ms": {
+        "early": 169.001,
+        "pinned-11": 610.849479,
+        "times shorter": 3.961441,
+        "whole": 669.4875
+      },
+      "stop slowest reading ms": {
+        "early": 343.259,
+        "whole": 1089.627
+      },
+      "times shorter, recording by recording": [
+        1.56,
+        2.37,
+        2.79,
+        3.15,
+        3.43,
+        4.58,
+        5.75,
+        6.15
+      ],
+      "wait for an early piece at the stop, longest median ms": 0.0
+    },
+    "480 s and more": {
+      "all work ms for a second of sound": {
+        "early": {
+          "cpu": 3.766132,
+          "gpu": 1.921277,
+          "wall": 3.321881
+        },
+        "whole": {
+          "cpu": 2.485459,
+          "gpu": 1.762841,
+          "wall": 2.546316
+        }
+      },
+      "all work, early over whole": {
+        "cpu": 1.515266,
+        "gpu": 1.089876,
+        "wall": 1.304583
+      },
+      "longest early piece ms": 303.707,
+      "pieces read early": 96,
+      "recordings": 7,
+      "stop p50 ms": {
+        "early": 174.021,
+        "pinned-11": 1709.867792,
+        "times shorter": 10.056849,
+        "whole": 1750.103
+      },
+      "stop slowest reading ms": {
+        "early": 281.073,
+        "whole": 5022.143
+      },
+      "times shorter, recording by recording": [
+        6.07,
+        6.29,
+        8.61,
+        10.39,
+        11.08,
+        25.55,
+        29.39
+      ],
+      "wait for an early piece at the stop, longest median ms": 0.0
+    },
+    "90 to 112.5 s": {
+      "all work ms for a second of sound": {
+        "early": {
+          "cpu": 3.255015,
+          "gpu": 1.718225,
+          "wall": 2.879825
+        },
+        "whole": {
+          "cpu": 3.311693,
+          "gpu": 1.719733,
+          "wall": 2.902217
+        }
+      },
+      "all work, early over whole": {
+        "cpu": 0.982885,
+        "gpu": 0.999123,
+        "wall": 0.992284
+      },
+      "longest early piece ms": 0.0,
+      "pieces read early": 0,
+      "recordings": 8,
+      "stop p50 ms": {
+        "early": 285.686,
+        "pinned-11": 237.611458,
+        "times shorter": 1.044537,
+        "whole": 298.4095
+      },
+      "stop slowest reading ms": {
+        "early": 340.245,
+        "whole": 329.628
+      },
+      "times shorter, recording by recording": [
+        0.97,
+        0.97,
+        0.98,
+        0.99,
+        1.02,
+        1.03,
+        1.04,
+        1.07
+      ],
+      "wait for an early piece at the stop, longest median ms": 0.0
+    },
+    "up to 90 s": {
+      "all work ms for a second of sound": {
+        "early": {
+          "cpu": 3.518566,
+          "gpu": 1.371215,
+          "wall": 2.575349
+        },
+        "whole": {
+          "cpu": 3.540976,
+          "gpu": 1.373263,
+          "wall": 2.590343
+        }
+      },
+      "all work, early over whole": {
+        "cpu": 0.993671,
+        "gpu": 0.998509,
+        "wall": 0.994212
+      },
+      "longest early piece ms": 0.0,
+      "pieces read early": 0,
+      "recordings": 76,
+      "stop p50 ms": {
+        "early": 105.2105,
+        "pinned-11": 60.29927,
+        "times shorter": 1.012052,
+        "whole": 106.4785
+      },
+      "stop slowest reading ms": {
+        "early": 207.715,
+        "whole": 207.785
+      },
+      "times shorter, recording by recording": [
+        0.82,
+        0.96,
+        0.98,
+        0.99,
+        1.01,
+        1.02,
+        1.04,
+        1.09
+      ],
+      "wait for an early piece at the stop, longest median ms": 0.0
+    }
+  },
+  "differences from pinned-11": {
+    "all": [],
+    "live": [],
+    "long": []
+  },
+  "digests": {
+    "all.jsonl": "ed9d64e32c0f914bc3c0a7090a9cf9f2360f2a5ec7f03f4d996172a288805abe",
+    "base.jsonl": "1828a465f652903c858ab4963c6a33523e04eae459d2e48176d7a1fc3678c371",
+    "gate.py": "cf749b872e6c1caae2def7306c585760ac8143d0b88439e067d9692f92bdc52d",
+    "live.jsonl": "96ca83b7fce0975fac0dc57243bfe0ef6a1ed5db7e04f78969920a856cb7f0e2",
+    "long.jsonl": "f84c53e0fe119ef258ec1bfcf31ebcdc2b0f408f539edcbebd7ed179de3f87c2",
+    "pair-stream": "6b2751ee2cf19cc3d3a0be118831cae8d9d0128eb4877f3ff03fc9bc36af28df",
+    "plan.json": "8ef74ba2f50b619d8c058680ddac0bfe004894448e654c3477271aef677404db"
+  },
+  "gates": {
+    "same": true,
+    "shorter": true,
+    "stop": true
+  },
+  "live": [
+    {
+      "after": [
+        269.664,
+        299.629,
+        158.038
+      ],
+      "before": [
+        1859.841,
+        2040.99,
+        975.592
+      ],
+      "early": 8,
+      "late": 2,
+      "rest": 104.6285,
+      "seconds": 604.7285,
+      "stop": 269.675,
+      "waited": 0.0
+    }
+  ],
+  "passed": true,
+  "pinned-11 now against its stored rows, natural recordings": [],
+  "recordings": {
+    "joined": 36,
+    "natural": 87,
+    "over_8min_joined": 7
+  },
+  "rows compared": {
+    "all": 246,
+    "live": 1,
+    "long": 42
+  },
+  "schema": "agentbench-w12-stream-v1",
+  "short_pieces_started_early": 0,
+  "source_sha256": {
+    "cuts.cpp": "5586a2a5c2666e82baf4c5ca2ee546686403ec2665640310aa4c3bdbd223f19e",
+    "cuts.h": "3d2b33ae0525f880a7707fd1b9b6b74fd00124e4eaded5971899b806b83d69f2",
+    "stream.h": "5e6bf0d4a5a3c6be57421e1251876363c93ae53841a537bd473033afe390397e"
+  }
+}

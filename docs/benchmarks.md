@@ -10626,3 +10626,46 @@ The cumulative training losses differ by 0.004% and the endpoint losses by
 0.014%, below the 1% limits. The cosine of the two weight changes is 0.999976,
 above the required 0.99. This does not show equal accuracy or stability over
 an epoch. Neither copy is a candidate for the [app](../README.md#model-and-network-contract).
+
+## AgentBench W12: process long dictations before the stop — 2026-12-30
+
+**For seven recordings of eight minutes or more, the median wait after
+the end fell from 1,750 ms to 174 ms.** The
+[replay](../benchmarks/results/20261230-agentbench-w12-stream.json) made
+exactly the same cuts and texts. It took more work overall. The
+[app](../README.md#model-and-network-contract) has not changed.
+
+The W11 pair cuts a long recording at a sentence end or a quiet pause
+between 45 and 90 seconds, leaving at least 22.5 seconds for the last
+piece. Once the unprocessed sound reaches 112.5 seconds, more sound cannot
+move the first cut. The [research scheduler](../bench/agentbench/tdt_stream/stream.h)
+then reads that piece. At the stop it reads the rest and renders the whole
+text once. An earlier start at 90 seconds changed cuts or texts in 60 of
+76 long cases in the CPU check.
+
+| Length | Recordings | Median wait, all work after stop | Median wait, early work | Slowest wait, early work |
+|---|---:|---:|---:|---:|
+| Up to 90 s | 76 | 106 ms | 105 ms | 208 ms |
+| 90 to 112.5 s | 8 | 298 ms | 286 ms | 340 ms |
+| 112.5 to 480 s | 32 | 669 ms | 169 ms | 343 ms |
+| At least 480 s | 7 | 1,750 ms | 174 ms | 281 ms |
+
+No work moved earlier on the 84 shortest recordings. On the seven longest,
+the ratio of medians was 10.06, against a minimum of three, and the early
+median stayed below one second. **Total active wall time rose 30%** there.
+CPU time rose 52% and the sum of GPU pass times rose 9%. GPU passes can
+overlap. These are not energy measurements.
+
+The M5 Ultra replay used public dictations in 100 ms blocks, 87 original
+recordings and 36 joined ones. Every recording over three minutes was
+joined. The two schedules ran in turn with 300 ms of rest before a unit of
+work. The reported wait places the measured work on the recording clock,
+including any unfinished early work. Each long recording counts once by
+its median over three rounds. The other lengths have one round.
+
+Separately, a 604.7-second file ran at real speed. After eight early
+pieces, the last 104.6 seconds needed another cut and two readings.
+The wait was 270 ms. All 289 comparisons against the frozen offline reader
+matched, including both networks' readings, the silence decision, final
+texts and cut positions. No microphone, playback or app text stages were
+involved.
