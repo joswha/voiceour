@@ -10699,3 +10699,47 @@ paired 95% intervals above zero and neither source worse than the start.
 The developer, general, technical and silence limits in the design must
 also hold. A miss ends this method. The clips are open evaluation material,
 not independent proof of a leaderboard result.
+
+### Result: no gain over the matched control
+
+**Do not scale the method.** On real speech the new combinations got
+one more string right than the start, but one fewer than the control.
+Both trained pairs also lost four developer values. The [full
+record](../benchmarks/results/20261230-agentbench-w12-remix.json) includes
+every failed condition.
+
+| Human recordings | Starting pair | Original groups joined back | New combinations |
+|---|---:|---:|---:|
+| Postcodes of 336 | 323 | 325 | 325 |
+| Random numbers of 69 | 63 | 63 | 63 |
+| Random spellings of 69 | 50 | 50 | 49 |
+| **All exact strings of 474** | **436** | **438** | **437** |
+| Developer values of 440 | 411 | 407 | 407 |
+| Developer word edits | 254 | 254 | 256 |
+| December mean of nine, original | 5.471% | 5.451% | 5.472% |
+| Exact terms missed of 96 | 43 | 42 | 42 |
+
+The 95% interval for the gain in strings is −2.05 to +4.20 against
+the start and −4.25 to +2.04 against the control. The 10,000 paired
+redraws kept each of 180 callers together and both readings of each of
+69 randomized responses together. No new text appeared on 567 made
+sounds. The eight-bit start here is not the five-bit W11 candidate.
+
+**What changed.** Of 1,364 available training turns, 430 met the
+alignment and audio rules. We used 320 from 297 callers. A 10 ms fade
+on each side of a pause preceded both kinds of join. Four permutations
+gave 1,280 distinct new strings. The control used each of 320 recordings
+four times. Every block appeared equally often on both sides. Each arm
+had 2.854 hours of this speech, 11,480 target pieces, the same 640 replay
+clips and 272 training steps. Only the new combinations change voice
+within a recording. More distinct strings and the voice change are not
+separated by this comparison.
+
+**Limits.** The publisher's recognition alternatives, the training label
+and a separate CTC reading agreed on each donor. Three turns matched a
+different card from the listed one, identified from other responses in
+the call. The test postcodes also rely on the publisher's recognition
+alternatives. Nobody checked the labels by ear. A draft timing filter
+allowed 400 ms from the last word onset to the pause. The generator
+fixed this at 800 ms from measured word durations before synthesis.
+No scoring limit changed.

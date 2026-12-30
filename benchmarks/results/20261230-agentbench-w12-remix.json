@@ -1,0 +1,834 @@
+{
+  "decision_digest": "0244cf63e8e274a52463e18f06815cf513dc7b0c9690df158b00303c62f815aa",
+  "evaluation": {
+    "arms": {
+      "base": {
+        "callers": {
+          "date": [
+            609,
+            611
+          ],
+          "name": [
+            364,
+            392
+          ],
+          "name spelled": [
+            37,
+            39
+          ],
+          "postcode": [
+            323,
+            336
+          ]
+        },
+        "developer": {
+          "complete": 64,
+          "cost": 341,
+          "edits": 254,
+          "values": 411
+        },
+        "general": {
+          "corrected_strict_macro": 5.076897508130482,
+          "original_edits_words": {
+            "ami": [
+              129,
+              1702
+            ],
+            "common-voice": [
+              129,
+              1879
+            ],
+            "earnings22": [
+              297,
+              3394
+            ],
+            "fleurs": [
+              169,
+              4524
+            ],
+            "gigaspeech": [
+              406,
+              4245
+            ],
+            "ls-clean": [
+              42,
+              3727
+            ],
+            "ls-other": [
+              83,
+              3215
+            ],
+            "spgispeech": [
+              132,
+              4841
+            ],
+            "voxpopuli": [
+              281,
+              4453
+            ]
+          },
+          "original_macro": 5.471206275948824
+        },
+        "made_sounds_with_text": {
+          "agreed": [
+            0,
+            432
+          ],
+          "unlike the training": [
+            3,
+            135
+          ]
+        },
+        "of": 474,
+        "randomized": {
+          "digits": {
+            "blank": 0,
+            "characters": 675,
+            "errors": 23,
+            "exact": 63,
+            "of": 69,
+            "recovered": 63
+          },
+          "spelling": {
+            "blank": 0,
+            "characters": 808,
+            "errors": 66,
+            "exact": 50,
+            "of": 69,
+            "recovered": 51
+          }
+        },
+        "responses_with_both": 47,
+        "strings": 436,
+        "technical": {
+          "edits": 67,
+          "missed": 43,
+          "of": 96,
+          "uwer": 4.71830985915493
+        }
+      },
+      "remix": {
+        "callers": {
+          "date": [
+            608,
+            611
+          ],
+          "name": [
+            364,
+            392
+          ],
+          "name spelled": [
+            37,
+            39
+          ],
+          "postcode": [
+            325,
+            336
+          ]
+        },
+        "developer": {
+          "complete": 63,
+          "cost": 355,
+          "edits": 256,
+          "values": 407
+        },
+        "general": {
+          "corrected_strict_macro": 5.102831615705856,
+          "original_edits_words": {
+            "ami": [
+              130,
+              1702
+            ],
+            "common-voice": [
+              129,
+              1879
+            ],
+            "earnings22": [
+              296,
+              3394
+            ],
+            "fleurs": [
+              173,
+              4524
+            ],
+            "gigaspeech": [
+              405,
+              4245
+            ],
+            "ls-clean": [
+              43,
+              3727
+            ],
+            "ls-other": [
+              78,
+              3215
+            ],
+            "spgispeech": [
+              132,
+              4841
+            ],
+            "voxpopuli": [
+              283,
+              4453
+            ]
+          },
+          "original_macro": 5.472359012440235
+        },
+        "made_sounds_with_text": {
+          "agreed": [
+            0,
+            432
+          ],
+          "unlike the training": [
+            3,
+            135
+          ]
+        },
+        "of": 474,
+        "randomized": {
+          "digits": {
+            "blank": 0,
+            "characters": 675,
+            "errors": 23,
+            "exact": 63,
+            "of": 69,
+            "recovered": 63
+          },
+          "spelling": {
+            "blank": 0,
+            "characters": 808,
+            "errors": 69,
+            "exact": 49,
+            "of": 69,
+            "recovered": 50
+          }
+        },
+        "responses_with_both": 46,
+        "strings": 437,
+        "technical": {
+          "edits": 71,
+          "missed": 42,
+          "of": 96,
+          "uwer": 5.0
+        }
+      },
+      "sham": {
+        "callers": {
+          "date": [
+            608,
+            611
+          ],
+          "name": [
+            364,
+            392
+          ],
+          "name spelled": [
+            37,
+            39
+          ],
+          "postcode": [
+            325,
+            336
+          ]
+        },
+        "developer": {
+          "complete": 63,
+          "cost": 353,
+          "edits": 254,
+          "values": 407
+        },
+        "general": {
+          "corrected_strict_macro": 5.08118528302566,
+          "original_edits_words": {
+            "ami": [
+              129,
+              1702
+            ],
+            "common-voice": [
+              127,
+              1879
+            ],
+            "earnings22": [
+              293,
+              3394
+            ],
+            "fleurs": [
+              176,
+              4524
+            ],
+            "gigaspeech": [
+              407,
+              4245
+            ],
+            "ls-clean": [
+              43,
+              3727
+            ],
+            "ls-other": [
+              77,
+              3215
+            ],
+            "spgispeech": [
+              131,
+              4841
+            ],
+            "voxpopuli": [
+              283,
+              4453
+            ]
+          },
+          "original_macro": 5.4510346658215845
+        },
+        "made_sounds_with_text": {
+          "agreed": [
+            0,
+            432
+          ],
+          "unlike the training": [
+            3,
+            135
+          ]
+        },
+        "of": 474,
+        "randomized": {
+          "digits": {
+            "blank": 0,
+            "characters": 675,
+            "errors": 23,
+            "exact": 63,
+            "of": 69,
+            "recovered": 63
+          },
+          "spelling": {
+            "blank": 0,
+            "characters": 808,
+            "errors": 67,
+            "exact": 50,
+            "of": 69,
+            "recovered": 51
+          }
+        },
+        "responses_with_both": 47,
+        "strings": 438,
+        "technical": {
+          "edits": 73,
+          "missed": 42,
+          "of": 96,
+          "uwer": 5.140845070422535
+        }
+      }
+    },
+    "criteria": [
+      {
+        "criterion": "exact strings over base, at least 5",
+        "holds": false,
+        "value": 1
+      },
+      {
+        "criterion": "lower 95% end over base, above 0",
+        "holds": false,
+        "value": -2.0475161987041037
+      },
+      {
+        "criterion": "exact strings over sham, at least 5",
+        "holds": false,
+        "value": -1
+      },
+      {
+        "criterion": "lower 95% end over sham, above 0",
+        "holds": false,
+        "value": -4.251359903259939
+      },
+      {
+        "criterion": "callers against base, at least 0",
+        "holds": true,
+        "value": 2
+      },
+      {
+        "criterion": "randomized against base, at least 0",
+        "holds": false,
+        "value": -1
+      },
+      {
+        "criterion": "developer values against base, at least -2",
+        "holds": false,
+        "value": -4
+      },
+      {
+        "criterion": "developer cost against base, at most +10",
+        "holds": false,
+        "value": 14
+      },
+      {
+        "criterion": "original nine-corpus mean against base, at most +0.05 points",
+        "holds": true,
+        "value": 0.0011527364914097435
+      },
+      {
+        "criterion": "exact technical misses against base, at most +1",
+        "holds": true,
+        "value": -1
+      },
+      {
+        "criterion": "made sounds with new text against base, none",
+        "holds": true,
+        "value": 0
+      }
+    ],
+    "differences": {
+      "remix - base": {
+        "all": {
+          "ci95": [
+            -2.0475161987041037,
+            4.204224685883219
+          ],
+          "gained": 2,
+          "lost": 1,
+          "net": 1,
+          "strings_in_a_redraw": [
+            435,
+            519
+          ]
+        },
+        "callers": {
+          "ci95": [
+            0.0,
+            5.090909090909091
+          ],
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "strings_in_a_redraw": [
+            297,
+            381
+          ]
+        },
+        "randomized": {
+          "ci95": [
+            -3.0,
+            0.0
+          ],
+          "gained": 0,
+          "lost": 1,
+          "net": -1,
+          "strings_in_a_redraw": [
+            138,
+            138
+          ]
+        }
+      },
+      "remix - sham": {
+        "all": {
+          "ci95": [
+            -4.251359903259939,
+            2.0387096774193547
+          ],
+          "gained": 1,
+          "lost": 2,
+          "net": -1,
+          "strings_in_a_redraw": [
+            435,
+            519
+          ]
+        },
+        "callers": {
+          "ci95": [
+            -2.9734513274336285,
+            2.956011730205279
+          ],
+          "gained": 1,
+          "lost": 1,
+          "net": 0,
+          "strings_in_a_redraw": [
+            297,
+            381
+          ]
+        },
+        "randomized": {
+          "ci95": [
+            -3.0,
+            0.0
+          ],
+          "gained": 0,
+          "lost": 1,
+          "net": -1,
+          "strings_in_a_redraw": [
+            138,
+            138
+          ]
+        }
+      },
+      "sham - base": {
+        "all": {
+          "ci95": [
+            0.0,
+            5.096774193548388
+          ],
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "strings_in_a_redraw": [
+            435,
+            519
+          ]
+        },
+        "callers": {
+          "ci95": [
+            0.0,
+            5.137614678899083
+          ],
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "strings_in_a_redraw": [
+            297,
+            381
+          ]
+        },
+        "randomized": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "strings_in_a_redraw": [
+            138,
+            138
+          ]
+        }
+      }
+    },
+    "digests": {
+      "arms": {
+        "base": {
+          "arm_file": "99b9dcbfbd9dbfae8f68001cbe73ca6d3b30f71f54c450925d3623f5bc64429a",
+          "transducer": "e8dbcb127a5b51089ea51c0d496dbc843e8af03d0ba9dd51e7e9c481512eb300",
+          "transducer_bytes": 669418464
+        },
+        "remix": {
+          "arm_file": "e1f98c6ce10f44044f8576a115c0b0db6d5eedf4b9a8ec46cb63a1e714282972",
+          "transducer": "6ce006dc782db1ce7ea5c92d5631db4d64fc39db1f8a00c0d9ee182fe0c59a44",
+          "transducer_bytes": 669418464
+        },
+        "sham": {
+          "arm_file": "fd58e682e5b12305031b155ce17ebc867cec497c44828bd768f146c17a29d92a",
+          "transducer": "a6bc863385eb849f308c4611df9dc3ec0790554c4438c20ca7a5724faeaf7f1a",
+          "transducer_bytes": 669418464
+        }
+      },
+      "evaluate": "b635ef69dd4392ae1cc4fb51e2671a272b2ca6d268dc41d54958d0a465e46ef2",
+      "pins": "32fdfadd3022b4ab131b90778ca970656b3a93a8b705514bd6f0570ca60a73bd",
+      "protocol": "f9cb82ba12a55bcdf3adec617143f4b81461d42e1e16d58e6603f5b12997c92c",
+      "readings": {
+        "base-callers.jsonl": "e433ae559854585aba943cf4db3ff29d9aebed14d0b41f2126d37ed6151b3649",
+        "base-dev.jsonl": "d7a8218bff862c3d8a98383d58443a234a3524b2072679e1507a10b6e130347b",
+        "base-general.jsonl": "a966ae7a05af34eeee8a6704c2199da8fc51815afb7acc437a1ba463ebc69b18",
+        "base-made.jsonl": "8342aa7cb8d59df75da71c721ab4da45317b8b208e99eb93f9bc8fef83b60bb0",
+        "base-spelling.jsonl": "c162f1b0f104417d281a8e3fad9b2e7b12d18d298b721e1b52778f2c071e5f55",
+        "base-tech.jsonl": "2e71d3be65b0f0c3f301943d981ae5bd1669ddd1e31a7e8874b5a3e28b473d47",
+        "remix-callers.jsonl": "517f95f9de90fd25eb020c98b0dcd244c045ab7ee5348217257504fe9f1e0713",
+        "remix-dev.jsonl": "e3ba754c1c10c7c7a252965094b073323193fc2975e166bf7daf9c84d3b4eed2",
+        "remix-general.jsonl": "84571bb1af742ca898c7ed9f2e0e374a7307f93570fc0631bf9609a8ce73d17f",
+        "remix-made.jsonl": "14623d76ad292d92a4034095ea00fc643ea30a48d242621ad389e1dbdefd9ee1",
+        "remix-spelling.jsonl": "566940b996d08d5fcc9c14f16a568c30596f15a1f3d2e6f996e6169893bfea65",
+        "remix-tech.jsonl": "d2b9bf7f4b1fc35efd1a8da461ded2584e51993f09b8b198d53585ca85a0a6a1",
+        "sham-callers.jsonl": "47981dd5e56be71b4474e898b3fb367d5373061c348ba4f0ddae499bde630364",
+        "sham-dev.jsonl": "5e7c13aee5f227a953054dbc5a7db0edd2da71d73c9cbffdc670082ab773e1da",
+        "sham-general.jsonl": "08a0278a0edd8055c8607640ae187ffd69954849577f1e350999908d1ec8005b",
+        "sham-made.jsonl": "5a8c988966e4fa9f911d2ae0a3b6ac36e620cf9a084ad277d41a2c9c86360606",
+        "sham-spelling.jsonl": "f8d0eaa89f0dec07850e59d9738bdad258b54ce73221a939baf189284856dad3",
+        "sham-tech.jsonl": "8ac99cf0203c663cc4378645ad0822dd857a0b7b947b989b5fa1472091ce9dd3"
+      }
+    },
+    "id": "w12-block-remix-1",
+    "made_sounds_with_new_text": {
+      "remix": 0,
+      "sham": 0
+    },
+    "method": {
+      "redraws": 10000,
+      "seed": 20261230,
+      "speakers": {
+        "callers": 180,
+        "randomized": 69
+      },
+      "strings": 474,
+      "text": "raw spoken output",
+      "unit": "strings of 474; by source, strings of that source"
+    },
+    "passed": false,
+    "pinned_scorer_modules": 23,
+    "versions": {
+      "numpy": "2.5.1",
+      "rapidfuzz": "3.14.5",
+      "whisper-normalizer": "0.1.12"
+    }
+  },
+  "frozen": "35b06710df9e24e235d8dd47e18c38c8f7e3eea5ef1163083000058d8bf27049",
+  "human_gate": {
+    "reason": "No gain over matched self-join control.",
+    "scale": false
+  },
+  "schema": "agentbench-w12-block-remix-v1",
+  "setup": {
+    "aggregate_audio": {
+      "remix": {
+        "hours": 2.8544,
+        "pieces": 11480,
+        "recordings": 1280,
+        "rows": 1280,
+        "samples": 164413440,
+        "seconds": [
+          5.05,
+          7.088,
+          7.92,
+          8.77,
+          13.75
+        ],
+        "texts": 1280,
+        "ticks": 129018
+      },
+      "sham": {
+        "hours": 2.8544,
+        "pieces": 11480,
+        "recordings": 320,
+        "rows": 1280,
+        "samples": 164413440,
+        "seconds": [
+          5.0,
+          6.92,
+          7.89,
+          8.925,
+          13.98
+        ],
+        "texts": 264,
+        "ticks": 128940
+      }
+    },
+    "audit_checks": 35,
+    "audit_counts": {
+      "callers": 297,
+      "distinct audio": {
+        "remix": 1280,
+        "sham": 320
+      },
+      "donors": 320,
+      "new codes": 1280,
+      "order": "one permutation after the other",
+      "rows": {
+        "remix": 1280,
+        "sham": 1280
+      },
+      "slots matched by": "left"
+    },
+    "audit_digest": "b178cfc8d3405d90cced53352f84fc39802f2990edf870e23b34c83dbdeeaf25",
+    "design": "f9cb82ba12a55bcdf3adec617143f4b81461d42e1e16d58e6603f5b12997c92c",
+    "design_commit": "8c9a2f89e2280652d46bd29b64f8ef8d11a54406",
+    "donors_by_card": {
+      "listed": 317,
+      "recovered": 3
+    },
+    "eligible": 430,
+    "endpoints": {
+      "remix": {
+        "checks": [
+          {
+            "cosine": 0.9999999991111528,
+            "loss": 4.325992020000403e-06,
+            "lower": 4.22253469878342e-06,
+            "memory": [
+              3910921728,
+              3910921728
+            ],
+            "norm": 1.396713217749479e-06,
+            "split": 0.0,
+            "worst_cosine": 0.9999999730623365
+          },
+          {
+            "cosine": 0.9999999989709328,
+            "loss": 6.218756402613069e-07,
+            "lower": 1.78368338765722e-06,
+            "memory": [
+              4001032192,
+              4001032192
+            ],
+            "norm": 2.7540377326440435e-06,
+            "split": 0.0,
+            "worst_cosine": 0.9999999866721787
+          }
+        ],
+        "epochs": [
+          {
+            "clipped": 99,
+            "clips": 1920,
+            "kept": 274190,
+            "nll": 1853.594857483551,
+            "nodes": 7674976,
+            "per_piece": 0.04086318329586101,
+            "pieces": 45361,
+            "seconds": 133.2546887230128
+          }
+        ],
+        "peak": {
+          "device": 6426369024,
+          "rss": 10244050944,
+          "whole": 6426369024
+        },
+        "plan": "24c9aaef0c33674c8e750d473c1502b9fb10b9af02a57d4d66cdb415397dc6b8",
+        "rows": "586b3261ed01b937fa1dbbc3fc5a06ea0f16a14d501361e0b897f36cba457123",
+        "seed": 20261230,
+        "steps": 272,
+        "weights": "782f826b8f83ddb5f73854aa579cbca1dc213298e92dd43e44b9ce4f4a42e8c7"
+      },
+      "sham": {
+        "checks": [
+          {
+            "cosine": 0.9999999989819195,
+            "loss": 4.643672200348046e-06,
+            "lower": 4.22253469878342e-06,
+            "memory": [
+              3910921728,
+              3910921728
+            ],
+            "norm": 2.1569949082422823e-06,
+            "split": 0.0,
+            "worst_cosine": 0.999999971216451
+          },
+          {
+            "cosine": 0.9999999989709328,
+            "loss": 6.218756402613069e-07,
+            "lower": 1.78368338765722e-06,
+            "memory": [
+              4001032192,
+              4001032192
+            ],
+            "norm": 2.7540377326440435e-06,
+            "split": 0.0,
+            "worst_cosine": 0.9999999866721787
+          }
+        ],
+        "epochs": [
+          {
+            "clipped": 71,
+            "clips": 1920,
+            "kept": 271454,
+            "nll": 1644.5062761371237,
+            "nodes": 7674180,
+            "per_piece": 0.036253748288995476,
+            "pieces": 45361,
+            "seconds": 132.47723974869587
+          }
+        ],
+        "peak": {
+          "device": 6426369024,
+          "rss": 9803239424,
+          "whole": 6426369024
+        },
+        "plan": "24c9aaef0c33674c8e750d473c1502b9fb10b9af02a57d4d66cdb415397dc6b8",
+        "rows": "dc93aa2be7106bddbeca75d37cebb5436ace8b32114cfb22f3a9f710e31bdf35",
+        "seed": 20261230,
+        "steps": 272,
+        "weights": "996d70363f34d3380b3b4dad2c17a92af2c6d1ede442cfd57a39d41b33fab1e5"
+      }
+    },
+    "generator": "c50a410a8d347e8559074806195044686615b3742f85b5316e1d7e267ede6e75",
+    "generator_outputs": {
+      "provenance.jsonl": "c197ad666da6e0e1a3be3d6fbf3e7d09bdc57d71ffb54d998bfac77437eca2c5",
+      "registration.jsonl": "29078c265d48679391b9e6289987516642e9ede8dc43bfd15c061b40eb530b82",
+      "remix.jsonl": "6ba31b026f1c8d4e82b723344a0ea0536f135a5b7c96d3668e15dcb55fe7a708",
+      "sham.jsonl": "de52cc54774ed965a5074534a5a95fc397561ead0f1b952998684f6abe70e6a0"
+    },
+    "level_difference_db": [
+      0.009,
+      1.572,
+      3.397,
+      5.758,
+      9.988
+    ],
+    "locked_engine": "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+    "plan": "24c9aaef0c33674c8e750d473c1502b9fb10b9af02a57d4d66cdb415397dc6b8",
+    "possible_turns": 1364,
+    "quiet_ms": [
+      120.0,
+      410.0,
+      600.0,
+      800.0,
+      1440.0
+    ],
+    "read_lock": "35b06710df9e24e235d8dd47e18c38c8f7e3eea5ef1163083000058d8bf27049",
+    "registration": "7c0c63d4aa3d463f15dd9dbe5371e02e397908b1d4a4e2385959073b29572f7a",
+    "training": {
+      "files": {
+        "batches.json": "6315605ee96a3902351dfc7bf0bc88a2c19499d2e12e3341d77bfe7e96684bb6",
+        "cache.jsonl": "112c97e3eeac6c09217b57851f3d750aa91cf1d40857977f1c149188f2738865",
+        "excluded.json": "7921f620aae205361eda81b0c9d8540bba3821fd7d7bccd63180737f97db378a",
+        "export.py": "af0984ff1eaeb955c072a85dc5a897cc7825236bca24cfd25d9632594de866d0",
+        "remix.jsonl": "586b3261ed01b937fa1dbbc3fc5a06ea0f16a14d501361e0b897f36cba457123",
+        "remix_plan.py": "8b8fc0f24f75ce09903f5f7a6abcca438db1faf533bb5c35da32de11f1a653c3",
+        "remix_train.py": "f90805e207595e4ed09cc0b184f6388f084d85ecbf8dedc68f36442c1a66ecc7",
+        "run_study.py": "1dd475278b382aaedd6cc3e5c5098a1536a84cb651d149cca4fec5f86b5b4fdf",
+        "sham.jsonl": "dc93aa2be7106bddbeca75d37cebb5436ace8b32114cfb22f3a9f710e31bdf35",
+        "transfer.json": "ee79c2cff728ff615b988785a98c8657188f3e16f4e19ab40dadc9b84207aa38"
+      },
+      "input_lists": {
+        "remix": "6ba31b026f1c8d4e82b723344a0ea0536f135a5b7c96d3668e15dcb55fe7a708",
+        "sham": "de52cc54774ed965a5074534a5a95fc397561ead0f1b952998684f6abe70e6a0"
+      },
+      "new_audio": 1600,
+      "new_prompts": 1544,
+      "order": "2141bbb714f29c57772def60cdb015a04da8fa3eda23925913a6d2c79d32827a",
+      "permutations": 4,
+      "replay": 640,
+      "rows": 1920,
+      "scripts": {
+        "rs_train.py": "eb2d934d60ab9ef7c340f1a187b7cda83c1beeb369a43331e6856eb92fe8f910",
+        "spec_encoder.py": "d6357951c0bc971fb3b3bdc72c2b818797f7ca34966d3e12617cd8a68d2bdfae",
+        "spec_flow.cpp": "463258a38c88a91058e3f82b301c32699b163449da8659d3861af0db46e821fc",
+        "spec_loss.py": "1fd502d70e1ec718e76708531fe53e9ae4571dc5bdbe45d5481e8ae61cee24ab",
+        "spec_plan.py": "a6ea6eb3717d1be1302878a15690c9e53d263ec34dca1c75e84e03ed863d476e",
+        "spec_train.py": "254280d66f343be2ba3c532cc9f95a0f786614540206c6f0699d2a54db15b4a6"
+      },
+      "settings": {
+        "batch": 8,
+        "clip": 1.0,
+        "cut": 12,
+        "drop": 0.001,
+        "epochs": 1,
+        "frames": 1600,
+        "lr": 1e-05,
+        "seed": 20261230,
+        "warmup": 0.1
+      },
+      "steps": 272,
+      "summary": {
+        "remix": {
+          "pieces": 45361,
+          "seconds": 17826.8536,
+          "sets": {
+            "focus": 160,
+            "general": 160,
+            "quiet": 80,
+            "remix": 1280,
+            "script": 240
+          }
+        },
+        "sham": {
+          "pieces": 45361,
+          "seconds": 17826.8536,
+          "sets": {
+            "focus": 160,
+            "general": 160,
+            "quiet": 80,
+            "script": 240,
+            "sham": 1280
+          }
+        }
+      },
+      "unique_training_audio": 2240
+    },
+    "training_callers": 297,
+    "training_turns": 320
+  }
+}
