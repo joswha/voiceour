@@ -10810,7 +10810,9 @@ The selection of the pair on those clips explains such a difference.
   partitions.
 - **After the test**, a vote of the pair, its Granite, shipping Granite and nano
   read the opened half at 5.17%. This was tried after the result was known. The
-  other half, 7,556 clips, stays closed.
+  LibriSpeech and AMI clips of the other half then served a [second
+  test](#agentbench-w13-how-far-voting-goes--2026-12-30); its 1,715 clips of the
+  other three corpora stay closed.
 - **A fault to know:** torch 2.11.0 wrote wrong tokens on Metal with its fast
   attention when no clip of a batch needed padding, in 14 of 24 rows. The program
   uses plain attention and scores every reading again without a cache.
@@ -10912,3 +10914,73 @@ complete recordings for its best system. The pair has 93.25% and 72.0%, by our
 own count and not by the same judge. Since 16 October the publisher ranks
 systems on a [private set](https://besimple.ai/leaderboards/voice-code-bench).
 So no result here is a place in the current standings.
+
+## AgentBench W13: how far voting goes — 2026-12-30
+
+**On 5,837 unread clips of LibriSpeech and AMI an equal vote of five recognizers
+makes 2.70% word errors. The best of 100 public runs makes 3.04% on the same
+clips. The W11 pair is not needed for this.** The
+[protocol](../research/prereg/agentbench-w13-vote.md) was pushed before any
+system here had read a recording. All numbers are in the
+[evidence](../benchmarks/results/20261230-agentbench-w13-vote.json). Nothing
+changes in the [app](../README.md#model-and-network-contract).
+
+The [rule](../bench/agentbench/equal_vote.py) has no parameter: at a place of the
+text the wording with the most readers wins, and a tie keeps the text. Five
+readers are the pair, shipping Granite, and the published leaderboard texts of
+Granite Speech 4.1 2B, Cohere Transcribe 03-2026 and MOSS Transcribe preview 2B.
+Four small readers are shipping Granite, the pair, the pair's own Granite and
+Cohere Transcribe 2 nano.
+
+| Word errors, half B | LibriSpeech clean | LibriSpeech other | AMI, headsets | Mean | Place among 100 public runs |
+|---|---:|---:|---:|---:|---:|
+| **Five readers** | 1.11% | 2.20% | 4.78% | **2.70%** | 1st |
+| Four small readers | 1.27% | 2.66% | 5.17% | 3.04% | level with the best |
+| Best public run, Cohere Transcribe 03-2026 | 1.24% | 2.54% | 5.34% | 3.04% | |
+| Shipping Granite | 1.26% | 2.78% | 5.43% | 3.16% | 4th |
+| Pair with the [third reader](#agentbench-w13-a-third-recognizer-breaks-the-tie--2026-12-30) | 1.48% | 2.87% | 5.76% | 3.37% | 7th |
+| Pair | 1.63% | 3.03% | 6.55% | 3.74% | 11th |
+
+| Gate | Found (95%) | Holds |
+|---|---|---|
+| Five readers minus the best public run of half A, at most −0.15 | −0.34 (−0.44 to −0.25) | yes |
+| Five readers below every public run on the three sets | 1st of 100 | yes |
+| Five readers below every public run on AMI | 1st of 133, −0.35 (−0.52 to −0.22) | yes |
+| Four small readers minus shipping Granite, below zero | −0.12 (−0.19 to −0.06) | yes |
+
+- **The pair adds little.** The other four of the five alone make 2.75% here and
+  were ahead by 0.04 points on half A. The pair is in the vote because the rule
+  leaves text with spoken structure to it, all 91 open developer requests.
+- **The pair alone is worse than shipping Granite on these corpora**, by 0.58
+  points (0.43 to 0.74) here and 0.71 on half A. It drops words in meetings.
+- **The third reader's gain repeats:** −0.36 points against the pair (−0.43 to
+  −0.29).
+- **Cost.** The five have about 8.5 billion parameters. Three of them were not run
+  here: their texts come from the leaderboard. The four small ones have about 2.2
+  billion and ran on this Mac. Neither vote is fast or small enough for the app.
+- The members were chosen on half A and December. 352 of 495 sets of four voters
+  around the pair would have beaten the best public run on half A.
+- AMI has seven speakers in half B. The publishers may have trained on parts of
+  these corpora. The leaderboard has not scored the votes.
+
+### Which references to trust
+
+**Against the original VoxPopuli text the vote of five would be first of 77
+public runs. Against the corrected text of the same 312 clips it is 20th.** The
+original text is an edited record of the speeches and 6.7% away from the
+[corrected one](#agentbench-w11-corrected-references-for-general-speech--2026-12-22).
+
+| 312 open VoxPopuli clips | Original references | Place | Corrected references | Place |
+|---|---:|---:|---:|---:|
+| Pair | 5.51% | 13th | 2.63% | 13th |
+| Shipping Granite | 5.48% | 12th | 4.20% | 47th |
+| Cohere Transcribe 2 nano | 6.41% | 32nd | 1.70% | 3rd |
+| Vote of five | 4.81% | 1st | 3.17% | 20th |
+
+The ten public runs that are best against the original text take places 26 to 45
+against the corrected one. Voting strengthens what recognizers have learned from
+such records. So the test of five readers left VoxPopuli out, and no lead against
+these references is claimed. It also puts the first W13 test in another light:
+there the pair was 0.21 points worse than shipping Granite over six corpora with
+original references, but on corrected VoxPopuli text it makes 1.57 points fewer
+errors (1.20 to 1.93).

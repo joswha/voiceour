@@ -1,0 +1,2071 @@
+{
+ "schema": "agentbench-w13-vote-v1",
+ "date": "2026-12-30",
+ "scope": "Research only. The test was frozen and pushed before any system here had read its recordings. V and small are votes of recognizers, not candidates for the app.",
+ "protocol": {
+  "path": "research/prereg/agentbench-w13-vote.md",
+  "commit": "a7427195dece3e89ef31ef65d7a88df87532eb2f",
+  "frozen_record_sha256": "75e5c988680f67bf9dbf8b39ef2f937b3afbd6b59069bca06290a5310900afdf",
+  "rule": "bench/agentbench/equal_vote.py",
+  "rule_sha256": "de43af8f6548c811f2d8d0a688dbdcc0dabcbfd6aeb7cb49b6b39f46467e9f01",
+  "frozen": {
+   "test": {
+    "half": "half-b",
+    "split": "784067e036c2e9372c8044e75d03c038d7e5e23f74352060570f00689e4c7994",
+    "inputs": "423d0b0d15f84a36889deb869d74ee906ae67034c90c5014ac5fd172ceab7d64",
+    "references": "39d4233bcbff48c2c7431f1a2fdbd3bade9ecb302bf6c1b75f60655b85088f0c",
+    "clips": 5841,
+    "hours": 8.197,
+    "counts": {
+     "ls-clean": {
+      "clips": 1187,
+      "hours": 2.293,
+      "groups": 21
+     },
+     "ls-other": {
+      "clips": 1307,
+      "hours": 2.188,
+      "groups": 17
+     },
+     "ami": {
+      "clips": 3347,
+      "hours": 3.717,
+      "groups": 7
+     }
+    }
+   },
+   "voters": {
+    "B": null,
+    "MOSS": "OpenMOSS-Team-MOSS-Transcribe-preview-2B",
+    "G41": "ibm-granite-granite-speech-4.1-2b",
+    "C03": "CohereLabs-cohere-transcribe-03-2026"
+   },
+   "rival": "CohereLabs-cohere-transcribe-03-2026",
+   "arms": {
+    "P": [
+     "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+     "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+     "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377",
+     "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90",
+     "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b",
+     "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995",
+     "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+    ],
+    "B": [
+     "134712a2daa5d0903e7acea7439a3fb87d65c1529ab940bc41fb7cba0405673e",
+     "1f8be6b3659a01bf1b930ac3d8de6d4c3e06e8c193cb1242b1809b51c5071f47",
+     "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c"
+    ]
+   },
+   "code": {
+    "run.py": "1877a46e458391bdac871fd9cada2ddd4a677acefcb556df068d422265c3a544",
+    "general2/run.py": "92512493e0910f3c86517e92fba63d96af9138cd6827ccef9e80a59c0362ca06",
+    "public-index.json": "64efd203769a8fefdbc2362bb0c4d5619fcaa14c0a31ec058020ad18507b97b5",
+    "equal_vote.py": "de43af8f6548c811f2d8d0a688dbdcc0dabcbfd6aeb7cb49b6b39f46467e9f01",
+    "third_vote.py": "3a54bf26f11ec0a49e3d6e5f7c2a96b895beafd3dd73dd95787f7550a52cca1b",
+    "nano.py": "737c9783991a2248ac763397efaab3e2d55cf2468a7a9611c77d0cf4112ea5cb",
+    "release.json": "f92a3c8d6b5f848a636253fe30afd105966151a49663030985b9912200685e90",
+    "torch.sh": "86b0ac9e90a5623403e77a8aecc487406e5113951b99e220917f873332e7f4fb",
+    "render.py": "9b8fa0d1317481860390231bfe53148365bd7d6f8a85ef57b314f0a3799a9bc6",
+    "normalizer.py": "f46d632b7a6e73829ccd5b35b3b23b1f290a086cc0b563bbdf2ebad52ec1a182",
+    "list.tsv": "24b76ef5ee7a9dc4190167d66198ce2a6dccaff809affc661a7959dd994375c3"
+   }
+  }
+ },
+ "systems": {
+  "V": "base P; voters shipping Granite, MOSS preview 2B, Granite Speech 4.1 2B, Cohere Transcribe 03-2026",
+  "small": "base shipping Granite; voters P, its Granite specialist, Cohere Transcribe 2 nano; spoken structure from P",
+  "T": "the third reader's vote of the first W13 test",
+  "P": "the W11 pair",
+  "B": "shipping Granite",
+  "O": "Cohere Transcribe 2 nano"
+ },
+ "test": {
+  "clips read": 5841,
+  "clips with all voters": 5837,
+  "groups": {
+   "ls-clean": 21,
+   "ls-other": 17,
+   "ami": 7
+  },
+  "systems": {
+   "V": {
+    "mean": 2.6994,
+    "by corpus": {
+     "ls-clean": 1.1104,
+     "ls-other": 2.2033,
+     "ami": 4.7846
+    }
+   },
+   "V without P": {
+    "mean": 2.753,
+    "by corpus": {
+     "ls-clean": 1.146,
+     "ls-other": 2.2351,
+     "ami": 4.8779
+    }
+   },
+   "small": {
+    "mean": 3.0355,
+    "by corpus": {
+     "ls-clean": 1.2709,
+     "ls-other": 2.6622,
+     "ami": 5.1734
+    }
+   },
+   "T": {
+    "mean": 3.3735,
+    "by corpus": {
+     "ls-clean": 1.4849,
+     "ls-other": 2.8712,
+     "ami": 5.7643
+    }
+   },
+   "P": {
+    "mean": 3.7373,
+    "by corpus": {
+     "ls-clean": 1.6321,
+     "ls-other": 3.0302,
+     "ami": 6.5497
+    }
+   },
+   "B": {
+    "mean": 3.1598,
+    "by corpus": {
+     "ls-clean": 1.262,
+     "ls-other": 2.7848,
+     "ami": 5.4326
+    }
+   },
+   "O": {
+    "mean": 3.8302,
+    "by corpus": {
+     "ls-clean": 1.7035,
+     "ls-other": 3.4163,
+     "ami": 6.3708
+    }
+   },
+   "G41": {
+    "mean": 3.1796,
+    "by corpus": {
+     "ls-clean": 1.2664,
+     "ls-other": 2.6168,
+     "ami": 5.6555
+    }
+   },
+   "C03": {
+    "mean": 3.0404,
+    "by corpus": {
+     "ls-clean": 1.2397,
+     "ls-other": 2.5395,
+     "ami": 5.3419
+    }
+   },
+   "MOSS": {
+    "mean": 3.567,
+    "by corpus": {
+     "ls-clean": 1.4849,
+     "ls-other": 3.2573,
+     "ami": 5.9587
+    }
+   }
+  },
+  "differences": {
+   "V - V without P": {
+    "three": {
+     "difference": -0.0536,
+     "ci95": [
+      -0.1103,
+      0.0019
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.0357,
+     "ci95": [
+      -0.1199,
+      0.0378
+     ]
+    },
+    "ls-other": {
+     "difference": -0.0318,
+     "ci95": [
+      -0.1572,
+      0.0997
+     ]
+    },
+    "ami": {
+     "difference": -0.0933,
+     "ci95": [
+      -0.1823,
+      -0.0203
+     ]
+    }
+   },
+   "V - small": {
+    "three": {
+     "difference": -0.3361,
+     "ci95": [
+      -0.4047,
+      -0.2602
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1605,
+     "ci95": [
+      -0.2374,
+      -0.0885
+     ]
+    },
+    "ls-other": {
+     "difference": -0.4588,
+     "ci95": [
+      -0.6086,
+      -0.3192
+     ]
+    },
+    "ami": {
+     "difference": -0.3888,
+     "ci95": [
+      -0.5025,
+      -0.2157
+     ]
+    }
+   },
+   "V - T": {
+    "three": {
+     "difference": -0.674,
+     "ci95": [
+      -0.7875,
+      -0.5782
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.3746,
+     "ci95": [
+      -0.6139,
+      -0.2234
+     ]
+    },
+    "ls-other": {
+     "difference": -0.6678,
+     "ci95": [
+      -0.8387,
+      -0.5282
+     ]
+    },
+    "ami": {
+     "difference": -0.9797,
+     "ci95": [
+      -1.1745,
+      -0.8146
+     ]
+    }
+   },
+   "V - P": {
+    "three": {
+     "difference": -1.0379,
+     "ci95": [
+      -1.1863,
+      -0.9021
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.5217,
+     "ci95": [
+      -0.8347,
+      -0.3062
+     ]
+    },
+    "ls-other": {
+     "difference": -0.8268,
+     "ci95": [
+      -1.0531,
+      -0.6236
+     ]
+    },
+    "ami": {
+     "difference": -1.7651,
+     "ci95": [
+      -1.9922,
+      -1.5249
+     ]
+    }
+   },
+   "V - B": {
+    "three": {
+     "difference": -0.4604,
+     "ci95": [
+      -0.5475,
+      -0.3728
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1516,
+     "ci95": [
+      -0.2361,
+      -0.0704
+     ]
+    },
+    "ls-other": {
+     "difference": -0.5815,
+     "ci95": [
+      -0.8075,
+      -0.3749
+     ]
+    },
+    "ami": {
+     "difference": -0.648,
+     "ci95": [
+      -0.7563,
+      -0.5189
+     ]
+    }
+   },
+   "V - O": {
+    "three": {
+     "difference": -1.1308,
+     "ci95": [
+      -1.2945,
+      -0.9767
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.5931,
+     "ci95": [
+      -0.7772,
+      -0.4321
+     ]
+    },
+    "ls-other": {
+     "difference": -1.213,
+     "ci95": [
+      -1.521,
+      -0.9258
+     ]
+    },
+    "ami": {
+     "difference": -1.5862,
+     "ci95": [
+      -1.9393,
+      -1.2659
+     ]
+    }
+   },
+   "V - G41": {
+    "three": {
+     "difference": -0.4801,
+     "ci95": [
+      -0.6765,
+      -0.3471
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1561,
+     "ci95": [
+      -0.2788,
+      -0.0292
+     ]
+    },
+    "ls-other": {
+     "difference": -0.4134,
+     "ci95": [
+      -0.6171,
+      -0.2376
+     ]
+    },
+    "ami": {
+     "difference": -0.8709,
+     "ci95": [
+      -1.4375,
+      -0.5757
+     ]
+    }
+   },
+   "V - C03": {
+    "three": {
+     "difference": -0.3409,
+     "ci95": [
+      -0.4368,
+      -0.2507
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1293,
+     "ci95": [
+      -0.2011,
+      -0.0618
+     ]
+    },
+    "ls-other": {
+     "difference": -0.3362,
+     "ci95": [
+      -0.5681,
+      -0.1197
+     ]
+    },
+    "ami": {
+     "difference": -0.5573,
+     "ci95": [
+      -0.7221,
+      -0.4114
+     ]
+    }
+   },
+   "V - MOSS": {
+    "three": {
+     "difference": -0.8676,
+     "ci95": [
+      -1.0169,
+      -0.7184
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.3746,
+     "ci95": [
+      -0.4921,
+      -0.2593
+     ]
+    },
+    "ls-other": {
+     "difference": -1.054,
+     "ci95": [
+      -1.4261,
+      -0.6945
+     ]
+    },
+    "ami": {
+     "difference": -1.1741,
+     "ci95": [
+      -1.3709,
+      -0.9391
+     ]
+    }
+   },
+   "small - B": {
+    "three": {
+     "difference": -0.1243,
+     "ci95": [
+      -0.1917,
+      -0.0576
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.0089,
+     "ci95": [
+      -0.0453,
+      0.0615
+     ]
+    },
+    "ls-other": {
+     "difference": -0.1227,
+     "ci95": [
+      -0.2654,
+      0.0373
+     ]
+    },
+    "ami": {
+     "difference": -0.2592,
+     "ci95": [
+      -0.3791,
+      -0.151
+     ]
+    }
+   },
+   "small - P": {
+    "three": {
+     "difference": -0.7018,
+     "ci95": [
+      -0.8383,
+      -0.5749
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.3612,
+     "ci95": [
+      -0.6391,
+      -0.1659
+     ]
+    },
+    "ls-other": {
+     "difference": -0.368,
+     "ci95": [
+      -0.5817,
+      -0.1743
+     ]
+    },
+    "ami": {
+     "difference": -1.3763,
+     "ci95": [
+      -1.6092,
+      -1.1388
+     ]
+    }
+   },
+   "small - C03": {
+    "three": {
+     "difference": -0.0049,
+     "ci95": [
+      -0.1305,
+      0.1141
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.0312,
+     "ci95": [
+      -0.0808,
+      0.1423
+     ]
+    },
+    "ls-other": {
+     "difference": 0.1227,
+     "ci95": [
+      -0.1543,
+      0.4057
+     ]
+    },
+    "ami": {
+     "difference": -0.1685,
+     "ci95": [
+      -0.4122,
+      -0.0066
+     ]
+    }
+   },
+   "T - P": {
+    "three": {
+     "difference": -0.3638,
+     "ci95": [
+      -0.4321,
+      -0.2892
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1472,
+     "ci95": [
+      -0.2563,
+      -0.0479
+     ]
+    },
+    "ls-other": {
+     "difference": -0.159,
+     "ci95": [
+      -0.2593,
+      -0.0616
+     ]
+    },
+    "ami": {
+     "difference": -0.7853,
+     "ci95": [
+      -0.921,
+      -0.6095
+     ]
+    }
+   },
+   "T - B": {
+    "three": {
+     "difference": 0.2137,
+     "ci95": [
+      0.0954,
+      0.3518
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.223,
+     "ci95": [
+      0.0702,
+      0.4185
+     ]
+    },
+    "ls-other": {
+     "difference": 0.0863,
+     "ci95": [
+      -0.114,
+      0.3094
+     ]
+    },
+    "ami": {
+     "difference": 0.3318,
+     "ci95": [
+      0.0984,
+      0.6278
+     ]
+    }
+   },
+   "P - B": {
+    "three": {
+     "difference": 0.5775,
+     "ci95": [
+      0.4271,
+      0.7443
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.3701,
+     "ci95": [
+      0.1575,
+      0.6446
+     ]
+    },
+    "ls-other": {
+     "difference": 0.2453,
+     "ci95": [
+      -0.0087,
+      0.5192
+     ]
+    },
+    "ami": {
+     "difference": 1.1171,
+     "ci95": [
+      0.8232,
+      1.4379
+     ]
+    }
+   }
+  },
+  "public runs, three": {
+   "runs": 100,
+   "clips": 5837,
+   "V": 2.6994,
+   "place": {
+    "V": 1,
+    "V without P": 1,
+    "small": 1,
+    "T": 7,
+    "P": 11,
+    "B": 4
+   },
+   "best": {
+    "CohereLabs-cohere-transcribe-03-2026": 3.0404,
+    "ibm-granite-granite-speech-5.0-2b": 3.1326,
+    "ibm-granite-granite-speech-4.1-2b-nar": 3.1496,
+    "ibm-granite-granite-speech-4.1-2b": 3.1796,
+    "Musci-research-Musci-ASR-qwen-1019-hf": 3.3047
+   },
+   "V - best": {
+    "difference": -0.3409,
+    "ci95": [
+     -0.4381,
+     -0.252
+    ]
+   },
+   "rates": {
+    "CohereLabs-cohere-transcribe-03-2026": 3.0404,
+    "ibm-granite-granite-speech-5.0-2b": 3.1326,
+    "ibm-granite-granite-speech-4.1-2b-nar": 3.1496,
+    "ibm-granite-granite-speech-4.1-2b": 3.1796,
+    "Musci-research-Musci-ASR-qwen-1019-hf": 3.3047,
+    "ibm-granite-granite-4.0-1b-speech": 3.33,
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": 3.5612,
+    "OpenMOSS-Team-MOSS-Transcribe-preview-2B": 3.567,
+    "ibm-granite-granite-speech-3.3-2b": 3.7205,
+    "ibm-granite-granite-speech-3.3-8b": 3.7261,
+    "nvidia-canary-qwen-2.5b": 3.7903,
+    "HojoAI-Hojo-ASR-V1": 3.8524,
+    "Banafo-Kroko-ASR-XL-EN-Offline": 3.898,
+    "TheStageAI-thewhisper-large-v3-turbo": 3.8984,
+    "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr": 3.9104,
+    "bosonai-Qwen3-ASR-1.7B-hf-orze": 3.9256,
+    "nvidia-parakeet-tdt-0.6b-v2": 3.9852,
+    "nyrahealth-CrisperWhisper": 4.0292,
+    "Qwen-Qwen3-ASR-1.7B": 4.0623,
+    "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr": 4.063,
+    "Qwen-Qwen3-ASR-1.7B-hf": 4.088,
+    "nvidia-parakeet-tdt-0.6b-v3": 4.2744,
+    "nvidia-canary-1b-flash": 4.2791,
+    "microsoft-Phi-4-multimodal-instruct": 4.3432,
+    "OpenMOSS-Team-MOSS-Transcribe-Diarize": 4.3457,
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search": 4.5445,
+    "nvidia-canary-1b": 4.5498,
+    "usefulsensors-moonshine-streaming-medium": 4.6187,
+    "FermionResearch-Phonon-2": 4.7033,
+    "Reson8-Serval-2-Flash": 4.8713,
+    "FunAudioLLM-Fun-ASR-Nano-2512-hf": 4.9137,
+    "Qwen-Qwen3-ASR-0.6B": 4.922,
+    "Qwen-Qwen3-ASR-0.6B-hf": 4.9291,
+    "nvidia-nemotron-speech-streaming-en-0.6b": 4.9456,
+    "kyutai-stt-2.6b-en": 5.0146,
+    "nvidia-parakeet-tdt-1.1b": 5.1312,
+    "zai-org-GLM-ASR-Nano-2512": 5.2577,
+    "bezzam-omniasr-llm-7b-v2": 5.3119,
+    "omniASR_LLM_7B_v2": 5.3206,
+    "nvidia-canary-180m-flash": 5.3269,
+    "nvidia-parakeet-ctc-1.1b": 5.3287,
+    "nvidia-parakeet-ctc-1.1b-fast-gpu-asr": 5.3309,
+    "mistralai-Voxtral-Small-24B-2507": 5.3322,
+    "OpenLLM-France-Luciole-8B-Audio-1.0": 5.3815,
+    "nvidia-parakeet-rnnt-1.1b": 5.4295,
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search": 5.435,
+    "espnet-owsm_ctc_v4_1B": 5.4623,
+    "nvidia-parakeet-ctc-0.6b-fast-gpu-asr": 5.5239,
+    "nvidia-canary-1b-v2": 5.5791,
+    "nvidia-parakeet-ctc-0.6b": 5.5861,
+    "nvidia-parakeet-rnnt-0.6b": 5.6172,
+    "openai-whisper-large-v3": 5.7547,
+    "nvidia-stt_en_conformer_ctc_large": 5.7728,
+    "microsoft-VibeVoice-ASR-HF": 5.7789,
+    "efficient-speech-lite-whisper-large-v3-acc": 5.7896,
+    "mistralai-Voxtral-Mini-3B-2507": 5.8161,
+    "usefulsensors-moonshine-streaming-small": 5.9012,
+    "distil-whisper-distil-large-v3.5": 5.9557,
+    "espnet-owsm_ctc_v3.1_1B": 6.1641,
+    "efficient-speech-lite-whisper-large-v3": 6.1658,
+    "nvidia-parakeet-tdt_ctc-110m": 6.1793,
+    "mistralai-Voxtral-Mini-4B-Realtime-2602": 6.2963,
+    "efficient-speech-lite-whisper-large-v3-turbo-acc": 6.3737,
+    "openai-whisper-large-v3-turbo": 6.3763,
+    "nvidia-stt_en_fastconformer_transducer_large": 6.5521,
+    "espnet-owsm_ctc_v3.2_ft_1B": 6.5637,
+    "nvidia-stt_en_fastconformer_ctc_large": 6.625,
+    "AutoArk-AI-Audio8-ASR-0.1B": 6.6337,
+    "Edge0-Audio8-ASR-0.1B": 6.6337,
+    "abr-ai-niagara-84m-batch.en": 6.7568,
+    "speechbrain-asr-conformer-largescaleasr": 6.8277,
+    "efficient-speech-lite-whisper-large-v3-fast": 7.1001,
+    "nvidia-nemotron-3.5-asr-streaming-0.6b": 7.5387,
+    "usefulsensors-moonshine-base": 7.5631,
+    "stt_en_conformer_transducer_small": 7.8188,
+    "omniASR_CTC_7B_v2": 8.0118,
+    "bezzam-omniasr-ctc-7b-v2": 8.0218,
+    "abr-ai-niagara-38m-batch.en": 8.2505,
+    "nvidia-stt_en_conformer_ctc_small": 8.9029,
+    "facebook-wav2vec2-large-960h-lv60-self": 9.1135,
+    "speechbrain-asr-wav2vec2-librispeech": 9.4324,
+    "abr-ai-niagara-19m-batch.en": 10.04,
+    "facebook-hubert-xlarge-ls960-ft": 10.1565,
+    "facebook-wav2vec2-large-robust-ft-libri-960h": 10.3116,
+    "facebook-data2vec-audio-large-960h": 10.3448,
+    "facebook-hubert-large-ls960-ft": 10.3645,
+    "usefulsensors-moonshine-streaming-tiny": 10.379,
+    "google-gemma-4-E4B-it": 10.6106,
+    "usefulsensors-moonshine-tiny": 10.797,
+    "facebook-wav2vec2-conformer-rel-pos-large-960h-ft": 10.9128,
+    "facebook-wav2vec2-conformer-rope-large-960h-ft": 11.0234,
+    "google-gemma-4-E2B-it": 12.9369,
+    "facebook-wav2vec2-large-960h": 12.9868,
+    "facebook-mms-1b-all": 13.0383,
+    "abr-ai-niagara-9m-batch.en": 13.5607,
+    "facebook-data2vec-audio-base-960h": 14.2779,
+    "facebook-wav2vec2-base-960h": 14.7275,
+    "ARTPARK-IISc-SraVaani-1.0": 20.607,
+    "google-gemma-4-12B-it": 26.9326,
+    "facebook-mms-1b-fl102": 35.737
+   }
+  },
+  "public runs, ami": {
+   "runs": 133,
+   "clips": 3343,
+   "V": 4.7846,
+   "place": {
+    "V": 1,
+    "V without P": 1,
+    "small": 2,
+    "T": 13,
+    "P": 27,
+    "B": 7
+   },
+   "best": {
+    "ishiki-labs-ishiki-asr-1.0": 5.1345,
+    "milk-labs-one-percent_cohere-transcribe-2.0": 5.246,
+    "CohereLabs-cohere-transcribe-03-2026": 5.3419,
+    "ibm-granite-granite-speech-4.1-2b-nar": 5.3445,
+    "ibm-granite-granite-speech-5.0-2b": 5.4196
+   },
+   "V - best": {
+    "difference": -0.3499,
+    "ci95": [
+     -0.5189,
+     -0.2203
+    ]
+   },
+   "rates": {
+    "ishiki-labs-ishiki-asr-1.0": 5.1345,
+    "milk-labs-one-percent_cohere-transcribe-2.0": 5.246,
+    "CohereLabs-cohere-transcribe-03-2026": 5.3419,
+    "ibm-granite-granite-speech-4.1-2b-nar": 5.3445,
+    "ibm-granite-granite-speech-5.0-2b": 5.4196,
+    "AISpeech-aispeech-ASR-1206-hf": 5.4222,
+    "SperoAI-odesa-1-pro": 5.5777,
+    "HojoAI-Hojo-ASR-V1.5": 5.6296,
+    "ibm-granite-granite-4.0-1b-speech": 5.6503,
+    "ibm-granite-granite-speech-4.1-2b": 5.6555,
+    "Musci-research-Musci-ASR-qwen-1019-hf": 5.7566,
+    "ai-sage-GigaAM-Multilingual-v2": 5.7618,
+    "SperoAI-odesa-1-mini": 5.8032,
+    "HojoAI-Hojo-ASR-V1": 5.8888,
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": 5.9458,
+    "OpenMOSS-Team-MOSS-Transcribe-preview-2B": 5.9587,
+    "oruk-oruk-fourier-2b": 6.0235,
+    "nyrahealth-CrisperWhisper": 6.0261,
+    "TheStageAI-thewhisper-large-v3-turbo": 6.0546,
+    "Banafo-Kroko-ASR-XL-EN-Offline": 6.0728,
+    "ibm-granite-granite-speech-3.3-2b": 6.1168,
+    "nvidia-NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8": 6.1972,
+    "OpenMOSS-Team-MOSS-Transcribe-Diarize": 6.2983,
+    "oruk-orukqwen-asr-1.7b": 6.3475,
+    "milk-labs-skim-0.5_cohere-transcribe-2.0-nano": 6.3605,
+    "FluidVoice-Labs-fluid-speech-pro": 6.3734,
+    "OpenWhispr-ribbon-1": 6.6015,
+    "salesforce-sovereign-intelligence-SOV-Transcribe-1": 6.6015,
+    "moondream-parakeet-ultra": 6.6534,
+    "usefulsensors-moonshine-streaming-medium": 6.6663,
+    "nvidia-canary-qwen-2.5b": 6.7,
+    "ibm-granite-granite-speech-3.3-8b": 6.7259,
+    "qvac-TranscribePsy2-0.6B-fast-gpu-asr": 6.77,
+    "qvac-TranscribePsy2-0.6B": 6.783,
+    "nvidia-parakeet-tdt-0.6b-v3-fast-gpu-asr": 6.7959,
+    "bosonai-Qwen3-ASR-1.7B-hf-orze": 6.8141,
+    "nvidia-parakeet-tdt-0.6b-v2-fast-gpu-asr": 6.8426,
+    "nvidia-parakeet-tdt-0.6b-v2": 6.8633,
+    "FermionResearch-Phonon-2.5-English": 6.9748,
+    "qvac-TranscribePsy2-250M-EU-sub": 7.0059,
+    "qvac-TranscribePsy2-250M-EU-sub-fast-gpu-asr": 7.011,
+    "Qwen-Qwen3-ASR-1.7B": 7.0421,
+    "Qwen-Qwen3-ASR-1.7B-hf": 7.0473,
+    "microsoft-Phi-4-multimodal-instruct": 7.0784,
+    "FermionResearch-Phonon-2.5": 7.2495,
+    "nvidia-parakeet-tdt-0.6b-v3": 7.2495,
+    "FermionResearch-Phonon-2": 7.2832,
+    "Trelis-streaming-transcription-1": 7.3065,
+    "SpeedAudio261119-SpeedASR-v1-65M": 7.4309,
+    "nvidia-nemotron-speech-streaming-en-0.6b": 7.5994,
+    "SperoAI-odesa-1-fast": 7.742,
+    "Qwen-Qwen3-ASR-0.6B-hf": 7.8353,
+    "Reson8-Rumble-2-Flash": 7.856,
+    "Reson8-Serval-2-Flash": 7.8975,
+    "Qwen-Qwen3-ASR-0.6B": 7.9182,
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-transducer_modified_beam_search": 8.1644,
+    "qvac-TranscribePsy-250M-EU-sub": 8.224,
+    "FunAudioLLM-Fun-ASR-Nano-2512-hf": 8.25,
+    "usefulsensors-moonshine-streaming-small": 8.3821,
+    "nvidia-canary-1b-flash": 8.4936,
+    "kyutai-stt-2.6b-en": 8.7243,
+    "espnet-owsm_ctc_v4_1B": 8.9368,
+    "nvidia-canary-1b": 9.0483,
+    "zai-org-GLM-ASR-Nano-2512": 9.0949,
+    "voxnexus-offline-reproduction": 9.2919,
+    "AutoArk-AI-Audio8-ASR-0.1B": 9.2945,
+    "Edge0-Audio8-ASR-0.1B": 9.2945,
+    "microsoft-VibeVoice-ASR-HF": 9.4967,
+    "abr-ai-niagara-84m-batch.en": 9.5329,
+    "soundsgoodai-Zipformer-cr-ctc-transducer-XL-290M-fast-gpu-asr,-ctc_greedy_search": 9.6107,
+    "voxnexus-streaming-reproduction": 9.7273,
+    "nvidia-canary-180m-flash": 10.0643,
+    "nvidia-parakeet-ctc-1.1b-fast-gpu-asr": 10.282,
+    "nvidia-parakeet-ctc-1.1b": 10.2846,
+    "bezzam-omniasr-llm-7b-v2": 10.339,
+    "hf-audio-omniasr-llm-7b-v2": 10.339,
+    "omniASR_LLM_7B_v2": 10.3831,
+    "distil-whisper-distil-large-v3.5": 10.4608,
+    "netease-youdao-Confucius4-R2T2": 10.6578,
+    "OpenLLM-France-Luciole-8B-Audio-1.0": 10.6656,
+    "nvidia-parakeet-ctc-0.6b-fast-gpu-asr": 10.7822,
+    "nvidia-parakeet-tdt_ctc-110m": 10.8056,
+    "mistralai-Voxtral-Small-24B-2507": 10.8574,
+    "nvidia-parakeet-ctc-0.6b": 10.8833,
+    "espnet-owsm_ctc_v3.1_1B": 10.9352,
+    "nvidia-stt_en_conformer_ctc_large": 10.9455,
+    "usefulsensors-moonshine-base": 11.0388,
+    "nvidia-canary-1b-v2": 11.0751,
+    "mistralai-Voxtral-Mini-4B-Realtime-2602": 11.1555,
+    "nvidia-parakeet-tdt-1.1b": 11.2617,
+    "abr-ai-niagara-38m-batch.en": 11.3162,
+    "mistralai-Voxtral-Mini-3B-2507": 11.3602,
+    "nvidia-nemotron-3.5-asr-streaming-0.6b": 11.482,
+    "espnet-owsm_ctc_v3.2_ft_1B": 11.5054,
+    "openai-whisper-large-v3": 11.6298,
+    "efficient-speech-lite-whisper-large-v3-acc": 11.635,
+    "Nondual-Observer-Whisper-Large-v3-DOT-Cuckoo": 11.8475,
+    "nvidia-parakeet-rnnt-0.6b": 11.8993,
+    "openai-whisper-large-v3-turbo": 11.9667,
+    "efficient-speech-lite-whisper-large-v3": 12.143,
+    "nvidia-parakeet-rnnt-1.1b": 12.1818,
+    "efficient-speech-lite-whisper-large-v3-turbo-acc": 12.2518,
+    "abr-ai-niagara-19m-batch.en": 13.2367,
+    "speechbrain-asr-conformer-largescaleasr": 13.3223,
+    "nvidia-stt_en_fastconformer_ctc_large": 13.7862,
+    "nvidia-stt_en_fastconformer_transducer_large": 13.8562,
+    "stt_en_conformer_transducer_small": 13.864,
+    "efficient-speech-lite-whisper-large-v3-fast": 13.8769,
+    "usefulsensors-moonshine-streaming-tiny": 13.9858,
+    "nvidia-stt_en_conformer_ctc_small": 14.6338,
+    "omniASR_CTC_7B_v2": 15.1003,
+    "hf-audio-omniasr-ctc-7b-v2": 15.1133,
+    "bezzam-omniasr-ctc-7b-v2": 15.121,
+    "usefulsensors-moonshine-tiny": 15.4787,
+    "google-gemma-4-E4B-it": 16.8965,
+    "abr-ai-niagara-9m-batch.en": 18.4231,
+    "google-gemma-4-E2B-it": 20.7817,
+    "TelegramMessenger-TinyASR": 21.3364,
+    "facebook-wav2vec2-large-960h-lv60-self": 21.8029,
+    "facebook-wav2vec2-large-robust-ft-libri-960h": 22.4483,
+    "speechbrain-asr-wav2vec2-librispeech": 22.552,
+    "facebook-hubert-large-ls960-ft": 24.6307,
+    "facebook-hubert-xlarge-ls960-ft": 24.8147,
+    "facebook-data2vec-audio-large-960h": 24.8536,
+    "facebook-mms-1b-all": 26.9504,
+    "facebook-wav2vec2-conformer-rope-large-960h-ft": 26.9867,
+    "facebook-wav2vec2-conformer-rel-pos-large-960h-ft": 27.1163,
+    "facebook-wav2vec2-large-960h": 27.8835,
+    "facebook-wav2vec2-base-960h": 31.6391,
+    "facebook-data2vec-audio-base-960h": 32.5955,
+    "ARTPARK-IISc-SraVaani-1.0": 39.1478,
+    "google-gemma-4-12B-it": 57.462,
+    "facebook-mms-1b-fl102": 67.6974
+   }
+  },
+  "gates": {
+   "first: V - rival at most -0.15, interval below 0": true,
+   "second: V below every public run on the three": true,
+   "third: V below every public run on AMI": true,
+   "fourth: small - B, interval below 0": true
+  }
+ },
+ "opened_half_a": {
+  "note": "The same code on the opened half A. The members were chosen with these clips and December.",
+  "systems": {
+   "V": {
+    "mean": 3.5836,
+    "by corpus": {
+     "ls-clean": 1.1891,
+     "ls-other": 1.9391,
+     "ami": 7.6226
+    }
+   },
+   "V without P": {
+    "mean": 3.5473,
+    "by corpus": {
+     "ls-clean": 1.1461,
+     "ls-other": 1.9708,
+     "ami": 7.5249
+    }
+   },
+   "small": {
+    "mean": 4.0522,
+    "by corpus": {
+     "ls-clean": 1.361,
+     "ls-other": 2.2978,
+     "ami": 8.4977
+    }
+   },
+   "T": {
+    "mean": 4.5027,
+    "by corpus": {
+     "ls-clean": 1.3945,
+     "ls-other": 2.6384,
+     "ami": 9.4752
+    }
+   },
+   "P": {
+    "mean": 4.9077,
+    "by corpus": {
+     "ls-clean": 1.5091,
+     "ls-other": 2.8019,
+     "ami": 10.4122
+    }
+   },
+   "B": {
+    "mean": 4.2027,
+    "by corpus": {
+     "ls-clean": 1.404,
+     "ls-other": 2.3251,
+     "ami": 8.8791
+    }
+   },
+   "O": {
+    "mean": 5.0114,
+    "by corpus": {
+     "ls-clean": 1.6428,
+     "ls-other": 3.2151,
+     "ami": 10.1762
+    }
+   },
+   "G41": {
+    "mean": 4.045,
+    "by corpus": {
+     "ls-clean": 1.2989,
+     "ls-other": 2.3932,
+     "ami": 8.4428
+    }
+   },
+   "C03": {
+    "mean": 3.9892,
+    "by corpus": {
+     "ls-clean": 1.2942,
+     "ls-other": 2.2569,
+     "ami": 8.4166
+    }
+   },
+   "MOSS": {
+    "mean": 4.7511,
+    "by corpus": {
+     "ls-clean": 1.4279,
+     "ls-other": 3.2287,
+     "ami": 9.5968
+    }
+   }
+  },
+  "differences": {
+   "V - V without P": {
+    "three": {
+     "difference": 0.0363,
+     "ci95": [
+      -0.0244,
+      0.1068
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.043,
+     "ci95": [
+      -0.0431,
+      0.1343
+     ]
+    },
+    "ls-other": {
+     "difference": -0.0318,
+     "ci95": [
+      -0.1432,
+      0.0791
+     ]
+    },
+    "ami": {
+     "difference": 0.0978,
+     "ci95": [
+      -0.017,
+      0.2599
+     ]
+    }
+   },
+   "V - small": {
+    "three": {
+     "difference": -0.4686,
+     "ci95": [
+      -0.6386,
+      -0.2837
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1719,
+     "ci95": [
+      -0.2971,
+      -0.0507
+     ]
+    },
+    "ls-other": {
+     "difference": -0.3587,
+     "ci95": [
+      -0.5839,
+      -0.1836
+     ]
+    },
+    "ami": {
+     "difference": -0.875,
+     "ci95": [
+      -1.3184,
+      -0.3739
+     ]
+    }
+   },
+   "V - T": {
+    "three": {
+     "difference": -0.9191,
+     "ci95": [
+      -1.0812,
+      -0.7434
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.2053,
+     "ci95": [
+      -0.3739,
+      -0.045
+     ]
+    },
+    "ls-other": {
+     "difference": -0.6993,
+     "ci95": [
+      -0.9594,
+      -0.4617
+     ]
+    },
+    "ami": {
+     "difference": -1.8526,
+     "ci95": [
+      -2.2107,
+      -1.4
+     ]
+    }
+   },
+   "V - P": {
+    "three": {
+     "difference": -1.3241,
+     "ci95": [
+      -1.5636,
+      -1.0717
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.32,
+     "ci95": [
+      -0.4978,
+      -0.1574
+     ]
+    },
+    "ls-other": {
+     "difference": -0.8628,
+     "ci95": [
+      -1.1456,
+      -0.6037
+     ]
+    },
+    "ami": {
+     "difference": -2.7896,
+     "ci95": [
+      -3.424,
+      -2.09
+     ]
+    }
+   },
+   "V - B": {
+    "three": {
+     "difference": -0.6191,
+     "ci95": [
+      -0.8499,
+      -0.3903
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.2149,
+     "ci95": [
+      -0.3475,
+      -0.0898
+     ]
+    },
+    "ls-other": {
+     "difference": -0.386,
+     "ci95": [
+      -0.8013,
+      -0.1196
+     ]
+    },
+    "ami": {
+     "difference": -1.2565,
+     "ci95": [
+      -1.7956,
+      -0.6998
+     ]
+    }
+   },
+   "V - O": {
+    "three": {
+     "difference": -1.4278,
+     "ci95": [
+      -1.7134,
+      -1.1515
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.4537,
+     "ci95": [
+      -0.7537,
+      -0.1885
+     ]
+    },
+    "ls-other": {
+     "difference": -1.2761,
+     "ci95": [
+      -1.7845,
+      -0.8089
+     ]
+    },
+    "ami": {
+     "difference": -2.5536,
+     "ci95": [
+      -3.1989,
+      -1.9384
+     ]
+    }
+   },
+   "V - G41": {
+    "three": {
+     "difference": -0.4614,
+     "ci95": [
+      -0.5753,
+      -0.3437
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1098,
+     "ci95": [
+      -0.2407,
+      0.0146
+     ]
+    },
+    "ls-other": {
+     "difference": -0.4541,
+     "ci95": [
+      -0.6724,
+      -0.2822
+     ]
+    },
+    "ami": {
+     "difference": -0.8202,
+     "ci95": [
+      -1.0369,
+      -0.5509
+     ]
+    }
+   },
+   "V - C03": {
+    "three": {
+     "difference": -0.4056,
+     "ci95": [
+      -0.5803,
+      -0.261
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1051,
+     "ci95": [
+      -0.2109,
+      -0.0085
+     ]
+    },
+    "ls-other": {
+     "difference": -0.3179,
+     "ci95": [
+      -0.4768,
+      -0.1509
+     ]
+    },
+    "ami": {
+     "difference": -0.794,
+     "ci95": [
+      -1.2678,
+      -0.4313
+     ]
+    }
+   },
+   "V - MOSS": {
+    "three": {
+     "difference": -1.1676,
+     "ci95": [
+      -1.4744,
+      -0.864
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.2388,
+     "ci95": [
+      -0.378,
+      -0.1208
+     ]
+    },
+    "ls-other": {
+     "difference": -1.2897,
+     "ci95": [
+      -1.9082,
+      -0.8444
+     ]
+    },
+    "ami": {
+     "difference": -1.9742,
+     "ci95": [
+      -2.6806,
+      -1.2041
+     ]
+    }
+   },
+   "small - B": {
+    "three": {
+     "difference": -0.1506,
+     "ci95": [
+      -0.2394,
+      -0.0709
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.043,
+     "ci95": [
+      -0.1207,
+      0.0409
+     ]
+    },
+    "ls-other": {
+     "difference": -0.0272,
+     "ci95": [
+      -0.2395,
+      0.129
+     ]
+    },
+    "ami": {
+     "difference": -0.3815,
+     "ci95": [
+      -0.5176,
+      -0.2277
+     ]
+    }
+   },
+   "small - P": {
+    "three": {
+     "difference": -0.8556,
+     "ci95": [
+      -1.0411,
+      -0.6883
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.148,
+     "ci95": [
+      -0.3191,
+      0.0049
+     ]
+    },
+    "ls-other": {
+     "difference": -0.5041,
+     "ci95": [
+      -0.7263,
+      -0.3055
+     ]
+    },
+    "ami": {
+     "difference": -1.9146,
+     "ci95": [
+      -2.3965,
+      -1.4966
+     ]
+    }
+   },
+   "small - C03": {
+    "three": {
+     "difference": 0.0629,
+     "ci95": [
+      -0.0576,
+      0.1704
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.0669,
+     "ci95": [
+      -0.0858,
+      0.228
+     ]
+    },
+    "ls-other": {
+     "difference": 0.0409,
+     "ci95": [
+      -0.1533,
+      0.244
+     ]
+    },
+    "ami": {
+     "difference": 0.0811,
+     "ci95": [
+      -0.1913,
+      0.2799
+     ]
+    }
+   },
+   "T - P": {
+    "three": {
+     "difference": -0.405,
+     "ci95": [
+      -0.5415,
+      -0.2877
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.1146,
+     "ci95": [
+      -0.1994,
+      -0.0375
+     ]
+    },
+    "ls-other": {
+     "difference": -0.1635,
+     "ci95": [
+      -0.2552,
+      -0.0849
+     ]
+    },
+    "ami": {
+     "difference": -0.937,
+     "ci95": [
+      -1.3293,
+      -0.6138
+     ]
+    }
+   },
+   "T - B": {
+    "three": {
+     "difference": 0.3,
+     "ci95": [
+      0.1016,
+      0.534
+     ]
+    },
+    "ls-clean": {
+     "difference": -0.0096,
+     "ci95": [
+      -0.1918,
+      0.1891
+     ]
+    },
+    "ls-other": {
+     "difference": 0.3133,
+     "ci95": [
+      -0.0146,
+      0.6046
+     ]
+    },
+    "ami": {
+     "difference": 0.5961,
+     "ci95": [
+      0.1466,
+      1.1801
+     ]
+    }
+   },
+   "P - B": {
+    "three": {
+     "difference": 0.705,
+     "ci95": [
+      0.5193,
+      0.92
+     ]
+    },
+    "ls-clean": {
+     "difference": 0.1051,
+     "ci95": [
+      -0.0948,
+      0.333
+     ]
+    },
+    "ls-other": {
+     "difference": 0.4768,
+     "ci95": [
+      0.1353,
+      0.7975
+     ]
+    },
+    "ami": {
+     "difference": 1.5331,
+     "ci95": [
+      1.138,
+      2.0751
+     ]
+    }
+   }
+  },
+  "public runs, three": {
+   "runs": 100,
+   "clips": 5980,
+   "V": 3.5836,
+   "place": {
+    "V": 1,
+    "V without P": 1,
+    "small": 4,
+    "T": 8,
+    "P": 13,
+    "B": 6
+   },
+   "best": {
+    "CohereLabs-cohere-transcribe-03-2026": 3.9892,
+    "ibm-granite-granite-speech-5.0-2b": 4.0387,
+    "ibm-granite-granite-speech-4.1-2b": 4.045,
+    "ibm-granite-granite-speech-4.1-2b-nar": 4.1205,
+    "Musci-research-Musci-ASR-qwen-1019-hf": 4.1897
+   },
+   "V - best": {
+    "difference": -0.4056,
+    "ci95": [
+     -0.5766,
+     -0.2588
+    ]
+   }
+  },
+  "public runs, ami": {
+   "runs": 133,
+   "clips": 3522,
+   "V": 7.6226,
+   "place": {
+    "V": 1,
+    "V without P": 1,
+    "small": 9,
+    "T": 19,
+    "P": 30,
+    "B": 13
+   },
+   "best": {
+    "ishiki-labs-ishiki-asr-1.0": 8.0065,
+    "SperoAI-odesa-1-pro": 8.2163,
+    "AISpeech-aispeech-ASR-1206-hf": 8.2664,
+    "CohereLabs-cohere-transcribe-03-2026": 8.4166,
+    "ibm-granite-granite-speech-4.1-2b": 8.4428
+   },
+   "V - best": {
+    "difference": -0.3839,
+    "ci95": [
+     -0.6748,
+     -0.1235
+    ]
+   }
+  }
+ },
+ "members": {
+  "note": "Sets of four voters around the pair from twelve candidates, on LibriSpeech and AMI clips of half A and December. Exploratory.",
+  "candidates": 12,
+  "sets": 495,
+  "half_a": {
+   "least": 3.505,
+   "median": 3.832,
+   "most": 4.315,
+   "best_public_run": 3.9892,
+   "sets_below_it": 352
+  },
+  "december": {
+   "least": 2.423,
+   "median": 2.739,
+   "most": 3.132
+  }
+ },
+ "references": {
+  "note": "312 open VoxPopuli clips with the original and the corrected text of hf-audio/open-asr-leaderboard. Exploratory. Nobody here listened to them.",
+  "clips": 312,
+  "sessions": 161,
+  "words": {
+   "original": 8706,
+   "corrected": 8744
+  },
+  "original against corrected references, percent": 6.679,
+  "public runs": 77,
+  "systems": {
+   "P": {
+    "original": {
+     "percent": 5.513,
+     "place": 13
+    },
+    "corrected": {
+     "percent": 2.63,
+     "place": 13
+    }
+   },
+   "B": {
+    "original": {
+     "percent": 5.479,
+     "place": 12
+    },
+    "corrected": {
+     "percent": 4.197,
+     "place": 47
+    }
+   },
+   "O": {
+    "original": {
+     "percent": 6.409,
+     "place": 32
+    },
+    "corrected": {
+     "percent": 1.704,
+     "place": 3
+    }
+   },
+   "T": {
+    "original": {
+     "percent": 5.41,
+     "place": 11
+    },
+    "corrected": {
+     "percent": 2.482,
+     "place": 13
+    }
+   },
+   "V": {
+    "original": {
+     "percent": 4.813,
+     "place": 1
+    },
+    "corrected": {
+     "percent": 3.168,
+     "place": 20
+    }
+   },
+   "small": {
+    "original": {
+     "percent": 5.284,
+     "place": 8
+    },
+    "corrected": {
+     "percent": 3.328,
+     "place": 23
+    }
+   }
+  },
+  "differences": {
+   "P - B": {
+    "original": {
+     "difference": 0.0345,
+     "ci95": [
+      -0.3634,
+      0.4302
+     ]
+    },
+    "corrected": {
+     "difference": -1.5668,
+     "ci95": [
+      -1.9325,
+      -1.2018
+     ]
+    }
+   },
+   "T - P": {
+    "original": {
+     "difference": -0.1034,
+     "ci95": [
+      -0.2402,
+      0.0135
+     ]
+    },
+    "corrected": {
+     "difference": -0.1487,
+     "ci95": [
+      -0.2829,
+      -0.0233
+     ]
+    }
+   },
+   "V - P": {
+    "original": {
+     "difference": -0.7007,
+     "ci95": [
+      -0.9847,
+      -0.421
+     ]
+    },
+    "corrected": {
+     "difference": 0.5375,
+     "ci95": [
+      0.2947,
+      0.7909
+     ]
+    }
+   },
+   "V - B": {
+    "original": {
+     "difference": -0.6662,
+     "ci95": [
+      -0.9617,
+      -0.3613
+     ]
+    },
+    "corrected": {
+     "difference": -1.0293,
+     "ci95": [
+      -1.3592,
+      -0.7113
+     ]
+    }
+   },
+   "small - B": {
+    "original": {
+     "difference": -0.1953,
+     "ci95": [
+      -0.418,
+      0.034
+     ]
+    },
+    "corrected": {
+     "difference": -0.8692,
+     "ci95": [
+      -1.1168,
+      -0.6203
+     ]
+    }
+   },
+   "small - P": {
+    "original": {
+     "difference": -0.2297,
+     "ci95": [
+      -0.5366,
+      0.0809
+     ]
+    },
+    "corrected": {
+     "difference": 0.6976,
+     "ci95": [
+      0.4425,
+      0.9578
+     ]
+    }
+   }
+  },
+  "rank correlation of the public runs, original and corrected": 0.479,
+  "places on corrected references of the ten best on original ones": [
+   31,
+   26,
+   38,
+   27,
+   27,
+   38,
+   45,
+   40,
+   35,
+   45
+  ],
+  "best": {
+   "original": [
+    [
+     "nvidia-parakeet-rnnt-1.1b",
+     5.065
+    ],
+    [
+     "nvidia-parakeet-tdt-1.1b",
+     5.123
+    ],
+    [
+     "nvidia-canary-1b-flash",
+     5.146
+    ],
+    [
+     "AutoArk-AI-ARK-ASR-3B",
+     5.215
+    ],
+    [
+     "Edge0-ARK-ASR-3B",
+     5.215
+    ]
+   ],
+   "corrected": [
+    [
+     "ishiki-labs-ishiki-asr-1.0",
+     1.475
+    ],
+    [
+     "oruk-oruk-fourier-2b",
+     1.59
+    ],
+    [
+     "TheStageAI-thewhisper-large-v3-turbo",
+     1.841
+    ],
+    [
+     "mistralai-Voxtral-Small-24B-2507",
+     2.081
+    ],
+    [
+     "zai-org-GLM-ASR-Nano-2512",
+     2.104
+    ]
+   ]
+  },
+  "runs": {
+   "ishiki-labs-ishiki-asr-1.0": [
+    6.295,
+    1.475
+   ],
+   "oruk-oruk-fourier-2b": [
+    6.949,
+    1.59
+   ],
+   "TheStageAI-thewhisper-large-v3-turbo": [
+    7.156,
+    1.841
+   ],
+   "mistralai-Voxtral-Small-24B-2507": [
+    6.524,
+    2.081
+   ],
+   "zai-org-GLM-ASR-Nano-2512": [
+    7.179,
+    2.104
+   ],
+   "microsoft-VibeVoice-ASR-HF": [
+    7.432,
+    2.161
+   ],
+   "mistralai-Voxtral-Mini-3B-2507": [
+    6.731,
+    2.242
+   ],
+   "efficient-speech-lite-whisper-large-v3": [
+    6.869,
+    2.276
+   ],
+   "distil-whisper-distil-large-v3.5": [
+    7.294,
+    2.367
+   ],
+   "efficient-speech-lite-whisper-large-v3-turbo-acc": [
+    7.03,
+    2.367
+   ],
+   "efficient-speech-lite-whisper-large-v3-fast": [
+    6.88,
+    2.367
+   ],
+   "Reson8-Serval-2-Flash": [
+    6.237,
+    2.47
+   ],
+   "efficient-speech-lite-whisper-large-v3-acc": [
+    7.167,
+    2.63
+   ],
+   "openai-whisper-large-v3": [
+    7.259,
+    2.665
+   ],
+   "Edge0-ARK-ASR-0.6B": [
+    5.961,
+    2.79
+   ],
+   "AutoArk-AI-ARK-ASR-0.6B": [
+    5.961,
+    2.79
+   ],
+   "nvidia-parakeet-tdt-0.6b-v3": [
+    5.651,
+    2.893
+   ],
+   "Qwen-Qwen3-ASR-1.7B": [
+    5.709,
+    3.042
+   ],
+   "Qwen-Qwen3-ASR-0.6B": [
+    6.651,
+    3.134
+   ],
+   "nvidia-parakeet-ctc-1.1b": [
+    6.191,
+    3.225
+   ],
+   "mistralai-Voxtral-Mini-4B-Realtime-2602": [
+    8.27,
+    3.248
+   ],
+   "nvidia-parakeet-ctc-0.6b": [
+    6.639,
+    3.259
+   ],
+   "usefulsensors-moonshine-streaming-medium": [
+    7.501,
+    3.328
+   ],
+   "nvidia-parakeet-rnnt-0.6b": [
+    5.64,
+    3.397
+   ],
+   "SpeedAudio261119-SpeedASR-v1-65M": [
+    6.088,
+    3.397
+   ],
+   "nvidia-parakeet-tdt-1.1b": [
+    5.123,
+    3.568
+   ],
+   "AutoArk-AI-ARK-ASR-3B": [
+    5.215,
+    3.58
+   ],
+   "Edge0-ARK-ASR-3B": [
+    5.215,
+    3.58
+   ],
+   "kyutai-stt-2.6b-en": [
+    6.501,
+    3.591
+   ],
+   "nvidia-stt_en_fastconformer_ctc_large": [
+    5.904,
+    3.705
+   ],
+   "nvidia-parakeet-rnnt-1.1b": [
+    5.065,
+    3.717
+   ],
+   "nvidia-parakeet-tdt_ctc-110m": [
+    6.765,
+    3.751
+   ],
+   "nvidia-canary-180m-flash": [
+    5.984,
+    3.808
+   ],
+   "nvidia-parakeet-tdt-0.6b-v2": [
+    5.502,
+    3.854
+   ],
+   "nvidia-stt_en_conformer_ctc_large": [
+    6.547,
+    3.9
+   ],
+   "nvidia-canary-1b": [
+    5.341,
+    3.9
+   ],
+   "omniASR_LLM_7B_v2": [
+    6.203,
+    3.911
+   ],
+   "nvidia-canary-1b-flash": [
+    5.146,
+    3.98
+   ],
+   "nvidia-canary-qwen-2.5b": [
+    5.261,
+    3.98
+   ],
+   "ibm-granite-granite-speech-4.1-2b-nar": [
+    5.284,
+    4.014
+   ],
+   "espnet-owsm_ctc_v4_1B": [
+    6.8,
+    4.026
+   ],
+   "speechbrain-asr-conformer-largescaleasr": [
+    6.455,
+    4.026
+   ],
+   "microsoft-Phi-4-multimodal-instruct": [
+    5.582,
+    4.106
+   ],
+   "nyrahealth-CrisperWhisper": [
+    5.927,
+    4.129
+   ],
+   "ibm-granite-granite-speech-4.1-2b": [
+    5.353,
+    4.14
+   ],
+   "ibm-granite-granite-speech-3.3-8b": [
+    5.261,
+    4.14
+   ],
+   "usefulsensors-moonshine-streaming-small": [
+    9.453,
+    4.357
+   ],
+   "ibm-granite-granite-speech-3.3-2b": [
+    5.467,
+    4.38
+   ],
+   "nvidia-stt_en_fastconformer_transducer_large": [
+    6.203,
+    4.414
+   ],
+   "nvidia-stt_en_conformer_ctc_small": [
+    8.431,
+    4.426
+   ],
+   "stt_en_conformer_transducer_small": [
+    7.592,
+    4.426
+   ],
+   "ibm-granite-granite-4.0-1b-speech": [
+    5.766,
+    4.495
+   ],
+   "espnet-owsm_ctc_v3.2_ft_1B": [
+    7.386,
+    4.506
+   ],
+   "nvidia-canary-1b-v2": [
+    5.892,
+    4.552
+   ],
+   "espnet-owsm_ctc_v3.1_1B": [
+    7.845,
+    4.758
+   ],
+   "OpenMOSS-Team-MOSS-Transcribe-preview-2B": [
+    5.617,
+    4.803
+   ],
+   "usefulsensors-moonshine-base": [
+    9.74,
+    4.849
+   ],
+   "omniASR_CTC_7B_v2": [
+    7.983,
+    4.849
+   ],
+   "abr-ai-niagara-38m-batch.en": [
+    8.557,
+    5.238
+   ],
+   "CohereLabs-cohere-transcribe-03-2026": [
+    5.732,
+    5.409
+   ],
+   "abr-ai-niagara-19m-batch.en": [
+    9.476,
+    6.084
+   ],
+   "facebook-mms-1b-all": [
+    9.224,
+    6.29
+   ],
+   "usefulsensors-moonshine-tiny": [
+    11.842,
+    6.805
+   ],
+   "openai-whisper-large-v3-turbo": [
+    11.877,
+    7.308
+   ],
+   "usefulsensors-moonshine-streaming-tiny": [
+    12.497,
+    7.708
+   ],
+   "speechbrain-asr-wav2vec2-librispeech": [
+    13.221,
+    8.177
+   ],
+   "facebook-wav2vec2-conformer-rope-large-960h-ft": [
+    13.232,
+    8.223
+   ],
+   "facebook-wav2vec2-conformer-rel-pos-large-960h-ft": [
+    13.244,
+    8.371
+   ],
+   "facebook-data2vec-audio-large-960h": [
+    13.462,
+    8.371
+   ],
+   "facebook-wav2vec2-large-960h-lv60-self": [
+    14.622,
+    9.801
+   ],
+   "facebook-hubert-xlarge-ls960-ft": [
+    15.392,
+    10.544
+   ],
+   "facebook-wav2vec2-large-robust-ft-libri-960h": [
+    16.058,
+    10.91
+   ],
+   "facebook-hubert-large-ls960-ft": [
+    15.817,
+    10.968
+   ],
+   "facebook-data2vec-audio-base-960h": [
+    18.573,
+    13.895
+   ],
+   "facebook-mms-1b-fl102": [
+    19.205,
+    15.428
+   ],
+   "facebook-wav2vec2-large-960h": [
+    20.687,
+    15.782
+   ],
+   "facebook-wav2vec2-base-960h": [
+    23.34,
+    18.481
+   ]
+  }
+ }
+}
