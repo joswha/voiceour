@@ -11089,10 +11089,57 @@ that they do not deserve to lose.
 parameters, not more: on the second half 3.53% with 5.0 billion and 3.50% with 9.1
 billion, against 3.44% for AISpeech pro with 20.4 billion.
 
+The tool is [answer_key.py](../bench/agentbench/answer_key.py). It ranks recognizers
+without a key, lists contradicted places, measures the credit and repairs a key. A
+[paper draft](../research/answer-key/README.md) puts W14 together for discussion.
+
 Nobody has listened to the contradicted places of GigaSpeech, AMI, LibriSpeech and
 SPGISpeech. Where two recognizers scored both wordings against the sound, they
 took the crowd's side at 81 of 89 places of GigaSpeech. They belong to the crowd,
 and on AMI they also prefer shorter texts when the recording runs backwards.
+
+## AgentBench W14: first place without hearing — 2026-12-31
+
+**A program that sees only the transcripts of other recognizers, and was trained on
+half of each answer key, has 3.15% word errors on the other half of five benchmarks.
+The best published ensemble with public transcripts has 3.44%.** Its lead is 0.30
+points (0.21 to 0.39). It moves 0.29 points away from what most recognizers wrote.
+This is an experiment about answer keys and no entry for a leaderboard: it needs
+half of a test key. The plan with predicted numbers was hashed before the second
+half was read for it, but not published before, unlike the
+[gates](#agentbench-w14-answer-keys-on-trial--2026-12-31). All numbers are in the
+[evidence](../benchmarks/results/20261231-agentbench-w14-arbiter.json); a second
+program trained it again and counted the same rates with the leaderboard's scorer.
+
+The arbiter starts from the frozen equal vote of seven recognizers. Wherever 94
+recognizers differ from it, 56 small decision trees choose one of their wordings.
+
+| Second half | Equal vote | Arbiter | Change by the key | Change of the distance to the crowd |
+|---|---:|---:|---|---|
+| AMI | 4.65% | 4.37% | −0.27 (−0.41 to −0.18) | +0.18 |
+| GigaSpeech | 5.77% | 4.90% | −0.87 (−1.18 to −0.59) | +1.09 |
+| SPGISpeech | 1.55% | 1.39% | −0.16 (−0.18 to −0.14) | +0.08 |
+| Earnings22, corrected key | 4.02% | 3.73% | −0.29 (−0.47 to −0.10) | −0.02 |
+| VoxPopuli, corrected key | 1.51% | 1.34% | −0.17 (−0.33 to −0.01) | +0.12 |
+| **Mean of the five** | **3.50%** | **3.15%** | −0.35 (−0.43 to −0.28) | +0.29 (0.23 to 0.36) |
+
+- **The same clips, two keys.** Trained on the original VoxPopuli key the arbiter is
+  first of 126 by that key, with 372 errors instead of the vote's 519. Its errors by
+  the corrected key rise from 133 to 328, place 58. Its lead by the original key is
+  not certain (0.24 points, −0.02 to +0.45). Trained on the corrected key it has 118
+  true errors, place 3, and place 54 by the original key.
+- **It learns whom to believe, not words.** Without the words it does as well
+  (3.14%), without knowing who wrote what it gains nothing (3.50%). Trained on the
+  keys of the other sets it is worse than the vote (4.03%).
+- **Whom it believes.** The recognizer that helps it most beside the seven is Hojo
+  ASR V1 on GigaSpeech, the Granite version trained with SPGISpeech on SPGISpeech,
+  and Cohere Transcribe 03-2026 for the original VoxPopuli key. Seen among all 94,
+  these three stand behind 74%, 84% and 81% of the changes that it accepts there.
+- **Seven are enough.** With the seven voters alone, 9.1 billion parameters, it has
+  3.34% and is 0.10 points (0.02 to 0.18) ahead of the ensemble with 20.4 billion.
+- **What it does not show.** On the two corrected sets the gain is real. For
+  GigaSpeech, AMI and SPGISpeech nobody can say yet how much is better recognition
+  and how much is the habit of the key.
 
 ## AgentBench W14: a third small reader on new general speech — 2026-12-31
 

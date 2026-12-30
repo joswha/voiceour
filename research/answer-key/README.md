@@ -1,0 +1,21 @@
+# Paper draft: the answer key on trial
+
+[paper.typ](paper.typ) reports what the public transcripts of 122 speech recognizers say about the
+answer keys of the Open ASR Leaderboard ([W14](../prereg/agentbench-w14.md)). It is a draft for
+discussion, not submitted or published anywhere. It is research and does not concern the
+[app](../../README.md#model-and-network-contract). [Benchmarks](../../docs/benchmarks.md) owns the
+measurements.
+
+The measured results in the text, the tables and the figures come from [numbers.json](numbers.json).
+[numbers.py](numbers.py) writes that file from the evidence under `benchmarks/results/`.
+[figures.typ](figures.typ) draws the figures. From the repository root:
+
+```sh
+python3 research/answer-key/numbers.py          # writes numbers.json
+python3 research/answer-key/numbers.py --check  # fails if the evidence gives other numbers
+uv --no-config run --no-project --python 3.12 --with typst==0.15.2 python -c \
+  "import typst; typst.compile('research/answer-key/paper.typ', output='.build/answer-key.pdf', ignore_system_fonts=True)"
+```
+
+The PDF stays out of Git. The tool of the paper is
+[answer_key.py](../../bench/agentbench/answer_key.py); `--help` explains it.
