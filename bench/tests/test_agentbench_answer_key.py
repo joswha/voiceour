@@ -245,3 +245,41 @@ def test_mismatched_and_repeated_ids_are_named(tmp_path):
     duplicate.write_text('{"id":"two","text":"x"}\n' * 2)
     with pytest.raises(ValueError, match="duplicate id two"):
         audit.main(["rank", a, str(duplicate)])
+
+
+def test_the_checked_part_corrects_what_the_panel_gets_wrong(tmp_path, capsys):
+    # Everybody but "careful" leaves out the "um" that was said, so the panel charges only that one for it.
+    clips = [f"c{i}" for i in range(10)]
+    texts = {n: dict.fromkeys(clips, "we met at nine") for n in "abcd"}
+    texts["careful"] = dict.fromkeys(clips, "um we met at nine")
+    texts["d"]["c7"] = "we met at five"
+    files = [write(tmp_path / name, **lines) for name, lines in texts.items()]
+    checked = write(tmp_path / "part", c1="um we met at nine", c4="um we met at nine")
+    result, _ = run(capsys, "estimate", *files, "--checked", checked, "--panel", "3")
+    assert (result["recordings"], result["checked"], result["checked_words"]) == (10, 2, 10)
+    rows = {Path(r["file"]).name: r for r in result["recognizers"]}
+    assert Path(result["recognizers"][0]["file"]).name == "careful"
+    assert rows["careful"]["wer_pct"] == pytest.approx(0) and rows["careful"]["margin_95"] == pytest.approx(0)
+    assert rows["a"]["wer_pct"] == rows["a"]["behind_first"] == pytest.approx(20)
+    assert rows["d"]["wer_pct"] == pytest.approx(22)  # its mistake in c7 counts although nobody has checked c7
+
+
+def test_estimate_is_exact_if_everything_is_checked(tmp_path, capsys):
+    said = {"x": "the old crew has stayed", "y": "there was wind"}
+    texts = {"a": said, "b": said | {"x": "the old crew stayed"},
+             "c": {"x": "an old crew stays", "y": "there was no wind"}}
+    files = [write(tmp_path / name, **lines) for name, lines in (texts | {"d": said}).items()]
+    result, _ = run(capsys, "estimate", *files, "--checked", write(tmp_path / "part", **said), "--panel", "3")
+    rates = {Path(r["file"]).name: (r["wer_pct"], r["margin_95"]) for r in result["recognizers"]}
+    assert rates == {"a": (0, 0), "d": (0, 0), "b": (pytest.approx(100 / 8), 0), "c": (pytest.approx(400 / 8), 0)}
+
+
+def test_checked_recordings_must_be_among_the_others(tmp_path, capsys):
+    files = [write(tmp_path / name, x="one", y="two") for name in "abcd"]
+    with pytest.raises(ValueError, match="extra ids .*z"):
+        audit.main(["estimate", *files, "--checked", write(tmp_path / "part", x="one", z="three"), "--panel", "3"])
+    with pytest.raises(ValueError, match="two or more"):
+        audit.main(["estimate", *files, "--checked", write(tmp_path / "part", x="one"), "--panel", "3"])
+    with pytest.raises(SystemExit):
+        audit.main(["estimate", *files, "--checked", write(tmp_path / "part", x="one", y="two")])  # five need a sixth
+    assert "--panel" in capsys.readouterr().err

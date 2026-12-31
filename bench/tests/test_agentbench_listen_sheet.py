@@ -90,7 +90,7 @@ def test_perfect_listener_round_trip(tmp_path, capsys):
         return {k: " ".join(v) for k, v in texts.items()}
 
     data, args = make(tmp_path, lines(key), list(map(lines, readers)), "--seed", "9")
-    whole = set(random.Random(9).sample(sorted(key), 4))
+    whole = set(random.Random(9).sample(sorted(key), 8))
     assert [q["id"] for q in data["items"] if q.get("complete")] == [k for k in key if k in whole]
     for item in data["items"]:
         clip = item["id"]
@@ -117,27 +117,27 @@ def test_level_uses_only_complete_answers_and_scales_to_the_other_words(tmp_path
     key = {"x": "the old crew stayed", "y": "and there was no wind"}
     readers = [key | {"x": "the new crew stayed"}] * 2 + [key | {"x": "the old crew left"}] + [key] * 4
     data, args = make(tmp_path, key, readers, "--complete", "0.5")
-    assert "Add about" not in apply(tmp_path, data, args, capsys)[1]
+    assert "points too low" not in apply(tmp_path, data, args, capsys)[1]
     data["items"][0]["text"] = "The very new crew left."
     fixed, note = apply(tmp_path, data, args, capsys)
     assert fixed[0]["text"] == "the very new crew left"
     # Only 'old' was marked. Changing 'stayed' costs six readers one error and saves one reader one.
     # 100 * (6 - 1) / 7 / 5 checked words * 5 other words / 10 words in all.
-    assert "Add about 7.14 points to every error rate measured with this key" in note
+    assert "about 7.14 points too low" in note
     assert "estimate from 1" in note
 
 
 def test_level_counts_the_words_of_the_key_too(tmp_path, capsys):
     key = {str(i): "a b" for i in range(10)}
-    data, args = make(tmp_path, key, [key | {str(i): "a c" for i in range(10)}] * 7)
+    data, args = make(tmp_path, key, [key | {str(i): "a c" for i in range(10)}] * 7, "--complete", "0.1")
     for item in data["items"]:
         item.update({"text": "z a b"} if item.get("complete") else {"choice": item["choices"].index("b")})
     # Every error rate is 11 of 21 now. With z in front of all ten it would be 20 of 30.
-    assert "Add about 14.29 points" in apply(tmp_path, data, args, capsys)[1]
+    assert "about 14.29 points too low" in apply(tmp_path, data, args, capsys)[1]
     first, *others, key_option, name = args
-    assert "Add about 14.29" in apply(tmp_path, data, [*others, first, key_option, name], capsys)[1]  # in any order
+    assert "about 14.29" in apply(tmp_path, data, [*others, first, key_option, name], capsys)[1]  # in any order
     del data["items"][3]["choice" if "choice" in data["items"][3] else "text"]
-    assert "Add about" not in apply(tmp_path, data, args, capsys)[1]
+    assert "points too low" not in apply(tmp_path, data, args, capsys)[1]
 
 
 def test_nobody_hears_what_most_recognizers_agree_on(tmp_path, capsys):
@@ -158,13 +158,13 @@ def test_nobody_hears_what_most_recognizers_agree_on(tmp_path, capsys):
 def test_level_counts_what_was_taken_unheard(tmp_path, capsys):
     key = {str(i): "a b" for i in range(10)}
     readers = [key | {str(i): "a c" for i in range(10)}] * 5 + [key] * 2
-    data, args = make(tmp_path, key, readers, "--accept", "0.7")
+    data, args = make(tmp_path, key, readers, "--accept", "0.7", "--complete", "0.1")
     item, = data["items"]
     item["text"] = "a b"  # the five were wrong
     fixed, note = apply(tmp_path, data, args, capsys)
     assert [r["text"] for r in fixed].count("a c") == 9 and fixed[int(item["id"])]["text"] == "a b"
     # In this recording five readers have one error more than by "a c", two have one less: 3 of 7 readers, 2 words.
-    assert "Add about 19.29 points" in note  # 100 * 3 / 7 / 2 * 18 of 20 words
+    assert "about 19.29 points too low" in note  # 100 * 3 / 7 / 2 * 18 of 20 words
 
 
 def test_words_are_prepared_once(tmp_path, capsys, monkeypatch):
@@ -191,7 +191,7 @@ def test_unsure_and_unanswered_keep_the_key_but_an_empty_answer_deletes(tmp_path
     fixed, note = apply(tmp_path, data, args, capsys)
     assert fixed == [{"id": "x", "text": "a b c d"}]
     assert "Unsure: 1" in note and "Unanswered: 1" in note and "not finished" in note
-    assert "Add about" not in note
+    assert "points too low" not in note
     with pytest.raises(ValueError, match="another key"):
         apply(tmp_path, data, [*args, "--normalized"], capsys)
     write(tmp_path / "key", {"x": "other b c d e"})
@@ -264,6 +264,75 @@ def test_a_key_from_a_recognizer_names_the_one_that_must_not_compete(tmp_path, c
     key = {"clip": "we met at noon"}
     make(tmp_path, key, [{"clip": "we met at two"}, key, {"clip": "we met at two"}])
     assert "transcript in r1. " in (error := capsys.readouterr().err)
-    assert error.count("Do not compare") == 1
+    assert error.count("Compare them only by score") == 1
     make(tmp_path, {"clip": "we met at one"}, [{"clip": "we met at two"}, key, {"clip": "we met at two"}])
-    assert "Do not compare" not in capsys.readouterr().err
+    assert "only by score" not in capsys.readouterr().err
+
+
+def score(folder, data, args, capsys, *judged):
+    path = folder / "answers.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    capsys.readouterr()
+    listen.main(["score", str(path), *args, *(["--judge", *judged] if judged else [])])
+    return json.loads(capsys.readouterr().out)
+
+
+def careful_answers(data, key, careful):
+    """What a careful person writes: everything in the complete checks, elsewhere the words at the marked places."""
+    for item in data["items"]:
+        clip = item["id"]
+        if item.get("complete"):
+            item["text"] = careful[clip]
+        else:
+            parts = slots(key[clip].split(), careful[clip].split())[2 * item["lo"] : 2 * item["hi"] + 1]
+            item["text"] = " ".join(w for part in parts for w in part)
+
+
+def test_score_adds_what_the_complete_checks_show_for_each_recognizer(tmp_path, capsys):
+    # Nobody but the last recognizer writes the "um" that was said. The mended key charges it for that.
+    key = {str(i): "a b c d" for i in range(10)}
+    careful = {k: "um " + v for k, v in key.items()}
+    readers = [key | {"0": "a x c d"}] + [key] * 5 + [careful]
+    data, args = make(tmp_path, key, readers)
+    careful_answers(data, key, careful)
+    got = score(tmp_path, data, args, capsys)
+    assert (got["recordings"], got["checked"], got["checked_words"]) == (10, 2, 10)
+    rows = {Path(row["file"]).name: row for row in got["recognizers"]}
+    assert Path(got["recognizers"][0]["file"]).name == "r6"
+    assert (rows["r6"]["wer_pct"], rows["r6"]["margin_95"]) == (0, 0)  # the same difference everywhere
+    assert rows["r1"]["wer_pct"] == rows["r1"]["behind_first"] == pytest.approx(20)
+
+
+def test_score_is_exact_if_everything_is_checked(tmp_path, capsys):
+    key = {"x": "the old crew stayed", "y": "and there was no wind", "z": "we left"}
+    careful = {"x": "the old crew has stayed", "y": "and there was wind", "z": "we left at noon"}
+    data, args = make(tmp_path, key, [key, careful, key | {"z": "he left"}], "--complete", "1")
+    careful_answers(data, key, careful)
+    got = score(tmp_path, data, args, capsys, write(tmp_path / "other", key | {"z": "we left at two"}))
+    row, = got["recognizers"]
+    assert (got["checked_words"], row["wer_pct"], row["margin_95"]) == (13, pytest.approx(100 * 3 / 13), 0)
+
+
+def test_the_margin_of_score_is_the_usual_one_for_a_ratio(tmp_path, capsys):
+    key = {str(i): "a b c d e" for i in range(8)}
+    data, args = make(tmp_path, key, [key] * 3, "--complete", "0.5")
+    checked = [item["id"] for item in data["items"]]
+    careful = key | {checked[0]: "a b c d x", checked[1]: "a b x y z"}  # one, three, no and no changed words of five
+    careful_answers(data, key, careful)
+    row = score(tmp_path, data, args, capsys)["recognizers"][0]
+    assert row["wer_pct"] == pytest.approx(100 * 4 / 20)
+    # Four of eight recordings, mean one error, squares 0, 4, 1, 1: sqrt(6 / 3 / 4 * (1 - 4 / 8)) errors of five words.
+    assert row["margin_95"] == pytest.approx(1.96 * 100 * (6 / 3 / 4 * 0.5) ** 0.5 / 5)
+    assert row["behind_first_margin_95"] == 0
+
+
+def test_score_needs_finished_answers_and_complete_checks(tmp_path, capsys):
+    key = {str(i): "a b c" for i in range(10)}
+    readers = [key | {"3": "a x c"}] * 7
+    data, args = make(tmp_path, key, readers)
+    with pytest.raises(ValueError, match="no answer yet"):
+        score(tmp_path, data, args, capsys)
+    data, args = make(tmp_path, key, readers, "--complete", "0.1")
+    careful_answers(data, key, key)
+    with pytest.raises(ValueError, match="two or more completely checked"):
+        score(tmp_path, data, args, capsys)

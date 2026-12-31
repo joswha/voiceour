@@ -3,6 +3,7 @@
     python answer_key.py rank runs/*.jsonl
     python answer_key.py rank runs/*.jsonl --panel 5
     python answer_key.py rank runs/*.jsonl --key key.jsonl --normalizer open_asr_leaderboard
+    python answer_key.py estimate runs/*.jsonl --checked part.jsonl
     python answer_key.py places seven/*.jsonl --key key.jsonl --share 0.28 --ids-only
     python answer_key.py credit runs/*.jsonl --key key.jsonl
     python answer_key.py repair runs/*.jsonl --key key.jsonl > repaired.jsonl
@@ -21,7 +22,10 @@ or less for flawed ones. With 20 or fewer the test is unsure. Where to listen? R
 recognizers of different families and list the places where two of them agree on one alternative:
 places with --share 0.28. In a simulation that was enough for the order of the recognizers, but not
 for exact error rates.
-Rank and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
+No key, or a doubtful one? Draw a fifth of the recordings at random, have a careful person transcribe
+them completely, and give these texts to estimate. All other recordings count by the vote of five.
+The part shows for each recognizer how far that is from its real errors, and gives the margins.
+Rank, estimate and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
 A null rate or correlation has no denominator. Agreement is not proof of what was said.
 """
 
@@ -77,7 +81,8 @@ def normalizer(folder: Path | None, normalized: bool) -> Callable[[str], str]:
     return EnglishTextNormalizer()
 
 
-def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], str]) -> tuple[list[Texts], Texts]:
+def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], str],
+         part: bool = False) -> tuple[list[Texts], Texts]:
     @lru_cache(maxsize=65536)
     def words(text: str) -> Words:
         return tuple(normalize(text).split())
@@ -124,7 +129,10 @@ def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], st
         check(str(path), readers[-1])
     if key_file is not None:
         key = read(key_file, as_key=True)
-    if key_file is not None or key:
+    if part:  # some of the recordings, and no others
+        if extra := sorted(key.keys() - readers[0].keys()):
+            raise ValueError(f"{key_file} compared with {files[0]}: extra ids {extra}")
+    elif key_file is not None or key:
         check(str(key_file or "embedded key"), key)
     if not readers[0]:
         raise ValueError(f"{files[0]}: no recordings")
@@ -204,29 +212,9 @@ def percent(count: float, words: float) -> float | None:
     return 100 * count / words if words else None
 
 
-def panel_edits(readers: list[Texts], totals: list[int], size: int) -> list[int]:
-    """Edits to a text elected by the size recognizers closest to all others. Nobody votes on its own text."""
-    order = sorted(range(len(readers)), key=totals.__getitem__)
-    judged = defaultdict(list)
-    for i in order:
-        judged[tuple([j for j in order if j != i][:size])].append(i)
-    result = [0] * len(readers)
-    for clip in readers[0]:
-        for panel, members in judged.items():
-            lines = [readers[j][clip] for j in panel]
-            text = repair(lines[0], elected(votes(lines[0], lines)[1], size, 0.5))  # an odd size needs a majority
-            cost = {line: distance(text, line) for line in {readers[i][clip] for i in members}}
-            for i in members:
-                result[i] += cost[readers[i][clip]]
-    return result
-
-
-def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None = None) -> dict:
-    """Compare distinct readings once per clip, but give each recognizer its own vote."""
-    n = len(files)
-    totals, errors = [0] * n, [0] * n
-    if key:
-        parts = [Counter() for _ in files]
+def edits_apart(readers: list[Texts]) -> list[int]:
+    """Edits of every recognizer to all others. Compare distinct readings once per clip, but count every vote."""
+    totals = [0] * len(readers)
     for clip in readers[0]:
         lines = [r[clip] for r in readers]
         counts = Counter(lines)
@@ -235,15 +223,40 @@ def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None 
             d = distance(a, b)
             sums[a] += counts[b] * d
             sums[b] += counts[a] * d
-        if key:
-            ref = key[clip]
-            against = {line: (distance(ref, line), Counter(tag for tag, _, _ in edits(ref, line))) for line in counts}
         for i, line in enumerate(lines):
             totals[i] += sums[line]
-            if key:
-                cost, changes = against[line]
-                errors[i] += cost
-                parts[i].update(changes)
+    return totals
+
+
+def panel_edits(readers: list[Texts], totals: list[int], size: int) -> list[dict[str, int]]:
+    """Edits per clip to a text elected by the size recognizers closest to all others. Nobody votes on its own text."""
+    order = sorted(range(len(readers)), key=totals.__getitem__)
+    judged = defaultdict(list)
+    for i in order:
+        judged[tuple([j for j in order if j != i][:size])].append(i)
+    result = [{} for _ in readers]
+    for clip in readers[0]:
+        for panel, members in judged.items():
+            lines = [readers[j][clip] for j in panel]
+            text = repair(lines[0], elected(votes(lines[0], lines)[1], size, 0.5))  # an odd size needs a majority
+            cost = {line: distance(text, line) for line in {readers[i][clip] for i in members}}
+            for i in members:
+                result[i][clip] = cost[readers[i][clip]]
+    return result
+
+
+def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None = None) -> dict:
+    n = len(files)
+    totals = edits_apart(readers)
+    if key:
+        errors, parts = [0] * n, [Counter() for _ in files]
+        for clip, ref in key.items():
+            lines = [r[clip] for r in readers]
+            against = {line: (distance(ref, line), Counter(tag for tag, _, _ in edits(ref, line)))
+                       for line in set(lines)}
+            for i, line in enumerate(lines):
+                errors[i] += against[line][0]
+                parts[i].update(against[line][1])
 
     words = sum(map(len, key.values())) if key else statistics.median(sum(map(len, r.values())) for r in readers)
     places = ranks(totals)
@@ -255,7 +268,7 @@ def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None 
         result.update(spearman=correlation(places, by_key), key_crowd_pct=percent(score / n, words),
                       key_crowd_place=1 + sum(t * n < score * (n - 1) for t in totals), out_of=n + 1)
     if panel:
-        apart = panel_edits(readers, totals, panel)
+        apart = [sum(per_clip.values()) for per_clip in panel_edits(readers, totals, panel)]
         by_panel = ranks(apart)
         result["panel"] = panel
         if key:
@@ -271,6 +284,43 @@ def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None 
                        dropped_pct=percent(parts[i]["delete"], words), added_pct=percent(parts[i]["insert"], words))
         rows.append(row)
     return result
+
+
+def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: list[dict[str, int]],
+              size: dict[str, float]) -> dict:
+    """Error rates from a cheap count of errors for all recordings and careful texts for a random part of them.
+
+    Each recognizer gets its own mean difference between the two counts, so nothing that the cheap count
+    gets wrong favors anybody, up to chance. The size of a recording is any number that goes with its words.
+    A margin is 1.96 standard errors: how much another draw of the part would change the result.
+    """
+    n, k = len(size), len(checked)
+    part, words = sum(size[clip] for clip in checked), sum(map(len, checked.values()))
+    share = part / (sum(size.values()) or 1)
+    if k < 2 or not part or not words:
+        raise ValueError("the margins need two or more completely checked recordings with words")
+
+    def margin(rest: list[float]) -> float:
+        return 196 * math.sqrt((1 - k / n) * k / (k - 1) * sum(x * x for x in rest)) / words
+
+    rows = []
+    for file, reader, counts in zip(files, judged, cheap, strict=True):
+        more = {clip: distance(ref, reader[clip]) - counts[clip] for clip, ref in checked.items()}
+        errors = share * sum(counts.values())
+        rate = (errors + sum(more.values())) / words
+        rest = [more[clip] + errors * size[clip] / part - rate * len(ref) for clip, ref in checked.items()]
+        rows.append(({"file": str(file), "wer_pct": 100 * rate, "margin_95": margin(rest)}, rest))
+    rows.sort(key=lambda row: row[0]["wer_pct"])
+    best, first = rows[0]
+    return {"recordings": n, "checked": k, "checked_words": words, "recognizers": [
+        {**row, "behind_first": row["wer_pct"] - best["wer_pct"],
+         "behind_first_margin_95": margin([a - b for a, b in zip(rest, first, strict=True)])} for row, rest in rows]}
+
+
+def estimate(files: list[Path], readers: list[Texts], checked: Texts, panel: int) -> dict:
+    cheap = panel_edits(readers, edits_apart(readers), panel)
+    size = {clip: sum(len(r[clip]) for r in readers) / len(readers) for clip in readers[0]}
+    return {"panel": panel} | corrected(files, readers, checked, cheap, size)
 
 
 def edits(a: Words, b: Words, *, credit: bool = False) -> Iterator[tuple[str, int, int]]:
@@ -433,6 +483,10 @@ def main(argv: list[str] | None = None) -> None:
                 "Gain is crowd place minus key place. Ties share a place. The key never votes; key_crowd_place is one "
                 "plus the number of readers with smaller mean distance. Wrong, dropped and added words per 100 key "
                 "words use the alignment from places without merging compounds; their rates need not sum to wer_pct.",
+        "estimate": "Error rates with margins from careful texts of a random part of the recordings. All recordings "
+                    "count by a text that a panel elects, and the part shows how far that is from the errors of each "
+                    "recognizer. The margins say what another draw of the part would change. They do not cover other "
+                    "recordings, other speakers or mistakes in the careful texts.",
         "places": "Show disputed words and gaps. Count words from zero. Additions go before the given position.",
         "repair": "Write the normalized key with the agreed changes, one JSON line per recording.",
         "credit": "Repair without the reader being judged. Count how often it keeps the key there. Credit counts "
@@ -441,13 +495,20 @@ def main(argv: list[str] | None = None) -> None:
     }.items():
         command = commands.add_parser(name, help=description, description=description)
         command.add_argument("files", nargs="+", type=Path, metavar="FILE", help="one JSONL file per recognizer")
-        command.add_argument("--key", type=Path, help="JSONL key, overriding any text beside pred_text")
+        if name == "estimate":
+            command.add_argument("--checked", type=Path, required=True, metavar="FILE",
+                                 help="JSONL with careful texts of recordings that were drawn at random")
+        else:
+            command.add_argument("--key", type=Path, help="JSONL key, overriding any text beside pred_text")
         group = command.add_mutually_exclusive_group()
         group.add_argument("--normalizer", type=Path, metavar="PATH", help="trusted leaderboard checkout or package")
         group.add_argument("--normalized", action="store_true", help="only split on whitespace")
-        if name != "rank":
+        if name not in ("rank", "estimate"):
             command.add_argument("--share", type=float, default=0.5,
                                  help="minimum fraction for one alternative (default 0.5); ties go in dictionary order")
+        if name == "estimate":
+            command.add_argument("--panel", type=int, metavar="N", default=5,
+                                 help="the N recognizers closest to the others elect the text (odd, default 5)")
         if name == "rank":
             command.add_argument("--panel", type=int, metavar="N",
                                  help="order by a second count: the N recognizers closest to the others elect a text "
@@ -461,15 +522,21 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("give each recognizer file only once")
     if args.command in ("rank", "credit") and len(args.files) < 2:
         parser.error(f"{args.command} needs at least two recognizers")
-    if args.command == "rank" and args.panel is not None and not (args.panel % 2 and 3 <= args.panel < len(args.files)):
+    panel = getattr(args, "panel", None)
+    if panel is not None and not (panel % 2 and 3 <= panel < len(args.files)):
         parser.error("--panel must be an odd number, at least three and smaller than the number of recognizers")
-    if args.command != "rank" and not 0 < args.share <= 1:
+    if "share" in args and not 0 < args.share <= 1:
         parser.error("--share must be greater than zero and at most one")
-    readers, key = load(args.files, args.key, normalizer(args.normalizer, args.normalized))
+    normalize = normalizer(args.normalizer, args.normalized)
+    if args.command == "estimate":
+        readers, checked = load(args.files, args.checked, normalize, part=True)
+        print(json.dumps(estimate(args.files, readers, checked, panel), indent=2))
+        return
+    readers, key = load(args.files, args.key, normalize)
     if args.command != "rank" and not key:
         parser.error("supply --key or a text field beside pred_text")
     if args.command == "rank":
-        print(json.dumps(rank(args.files, readers, key, args.panel), indent=2))
+        print(json.dumps(rank(args.files, readers, key, panel), indent=2))
     elif args.command == "credit":
         print(json.dumps(credit(args.files, readers, key, args.share), indent=2))
     else:

@@ -11496,13 +11496,6 @@ was not measured. This is a search on open recordings without a plan; its test
   Earnings-22. By such a key the error rates of the seven fall 0.03 to 0.08 points more than
   those of other families, 0.02 to 0.04 even if all places are heard. The places cannot be
   skipped: if they keep the words of the key, VoxPopuli reaches 0.95 and Earnings-22 0.79.
-- **What the shorter list is worth.** Somebody could also transcribe a random part of the
-  recordings completely and rank the recognizers on it. To come as close to the order on all
-  recordings, this part must hold 82% of VoxPopuli, 55% and 45% of the two LibriSpeech tests
-  and 28 of the 35 blocks of the three Earnings-22 calls (medians of 2,000 draws). From the
-  transcript of a recognizer as the start it is 87%, 50%, 37% and 31 of 35. For the winner
-  alone less is enough: on a random 30% he is at most 0.15 points behind the best in 95% of
-  the draws, on a random tenth at most 0.33, and 1.49 on Earnings-22.
 - **On a key that is right already** the shorter list changes 0.5 to 0.8 places in 100 words
   unheard. That was tried with the four careful texts themselves and a listener who confirms
   every place. The order stays at 0.995 or more, but the median error rate falls by 0.4 to
@@ -11521,25 +11514,25 @@ was not measured. This is a search on open recordings without a plan; its test
   Earnings-22 that is worse than from Rev's transcript (0.965). An independent recount found the
   same values, and 0.875 there with other draws. The test
   [held on Europarl-ASR](#agentbench-w15-a-second-corpus-from-the-parliament--2026-12-31).
-- **The start must not compete.** Its error rate falls up to 0.34 points more than those of
+- **The start favors itself.** Its error rate falls up to 0.34 points more than those of
   accurate outsiders, and up to 0.79 on Earnings-22. In 5 of 28 cases it won, though its real
   place was 2 to 5. If a random fifth of the places to hear keep the words of the start, it
   gains 0.3 to 1.7 points; if half of them do, it wins in 73% to 100% of the trials. Without
   the start and its family the winner still takes place 1 to 3 and 1 to 5 at the median. An
   independent recount found the same (2,531 of 2,800 trials won by the start if half is missed).
+  So it must not compete, unless [a part is checked completely](#agentbench-w15-a-fifth-checked-completely--2026-12-31).
 - **A page for the listener.** [listen_sheet.py](../bench/agentbench/listen_sheet.py) makes one
   HTML page. It plays each place of the shorter list, offers the wordings of the key and of the
-  recognizers without saying whose they are, and has a random tenth of the recordings checked
-  completely. `apply` writes the mended key and estimates the missing errors. On VoxPopuli, with
-  the named seven and the correction's words as answers, it takes 452 places
-  unheard and leaves about 485 to hear in 628 recordings, beside 63 complete checks. If
-  everything is heard, it leaves about 885. The right wording is on offer in 93% or 94% of the
-  places to hear, and the order is 0.996 or 0.997 in ten draws of the tenth. The printed
-  estimate of the missing errors was 0.26 to 0.65 points, and 0.43 to 0.47 were missing.
-  Raw transcripts with capitals, punctuation and digits work too: 644 places to hear and an order
-  of 0.995 with the built-in preparation, 478 and 0.997 with `--normalizer` and a copy of the
-  leaderboard's repository. The page was tried without sound in Chromium,
-  Firefox and WebKit. A person has not used it yet.
+  recognizers without saying whose they are, and has a random fifth of the recordings checked
+  completely. `apply` writes the mended key, `score` gives the corrected error rates. On VoxPopuli,
+  with the named seven and the correction's words as answers, it takes 452 places unheard and
+  leaves 413 to 438 to hear in 628 recordings, beside 126 complete checks (ten draws). That is 23%
+  to 25% of the words. If everything is heard, it leaves 754 to 803. The right wording is on offer
+  in 92% to 94% of the places to hear, and the order by the mended key is 0.997 or 0.998. Raw
+  transcripts with capitals, punctuation and digits work too: 574 places to hear and an order of
+  0.996 with the built-in preparation, 425 and 0.997 with `--normalizer` and a copy of the
+  leaderboard's repository. The page was tried without sound in Chromium, Firefox and WebKit. A
+  person has not used it yet.
 - **Fair to outsiders.** If only recognizers are ordered whose family is not among the
   seven, the middle correlations are 0.993, 0.994 and 0.998.
 - **The places matter.** As many words and gaps drawn at random give 0.04, 0.69 and 0.79;
@@ -11549,14 +11542,56 @@ was not measured. This is a search on open recordings without a plan; its test
   by three workers (0.56 and 0.52) reaches only 0.67 and 0.69 with the words of three
   others at the marked places.
 - **The level stays a little too low.** By a mended key the recognizers have 0.3 to 0.5
-  points fewer errors at the median than by the careful text. If a random tenth of the
-  recordings is checked completely, the missing errors can be estimated: with them added
-  the median is right, and 90% of the error rates are within 0.4 points.
+  points fewer errors at the median than by the careful text. The next section corrects that.
 - **A strict rule is not enough.** Mended only where 80% agree, the VoxPopuli key reaches
   0.20.
 - **Without a listener it is not safe.** With the crowd's words at the same places the
   first three keys reach 0.96, 0.96 and 0.97, but Rev's only 0.65. That also moves any key
   toward the crowd, a good one too.
+
+## AgentBench W15: a fifth checked completely — 2026-12-31
+
+**A random fifth of the recordings, checked completely, takes away the faults that a mended key
+keeps, and gives a margin for every error rate.** On the fifth we know for each recognizer how many
+errors a cheap count misses. Its own mean difference is added to its error rate on all recordings.
+The cheap count can be the errors by the key that the shorter list has mended, or the distance to a
+vote of five, which needs no key. This is a difference estimator, as in prediction-powered inference.
+It is a search on open recordings without a plan. The test is in the
+[protocol](../research/prereg/agentbench-w15.md) (twelfth addition) and still runs.
+
+| Flawed key | Order with a fifth: the fifth alone | Vote of five | Shorter list | Margin in points: the fifth alone | Vote of five | Shorter list | Part that gives the last margin without the list: vote, alone |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| VoxPopuli, record of the parliament | 0.949 | 0.990 | 0.997 | 0.64 | 0.35 | 0.23 | 37%, 68% |
+| LibriSpeech clean, seven workers | 0.972 | 0.988 | 0.996 | 0.28 | 0.18 | 0.15 | 28%, 49% |
+| LibriSpeech other, seven workers | 0.992 | 0.996 | 0.999 | 0.45 | 0.25 | 0.21 | 26%, 54% |
+| Earnings-22, three calls in 35 blocks | 0.877 | 0.955 | 0.985 | 1.74 | 0.81 | 0.45 | 47%, 82% |
+| Europarl-ASR, official text | 0.990 | 0.995 | 0.998 | 0.54 | 0.33 | 0.21 | 41%, 70% |
+
+Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
+
+- **The faults.** Of the error rates estimated with the shorter list 90% are within 0.25 points of
+  the right ones, and within 0.5 on Earnings-22. Before they were 0.3 to 1.6 points too low. The
+  seven had up to 0.28 points of advantage and have 0.00 in the median draw. In six of 35 cases the
+  recognizer that wrote the start had won though another was better; now it wins in 0% to 18%.
+- **The margins** hold the right rate in 93% to 96% of the cases, 89% on Earnings-22. They hold in
+  only 78% from one start on LibriSpeech clean, where one text is ruined. On VoxPopuli 92% of the
+  pairs are decided, 0.1% of them the wrong way. They say what another draw of the part would
+  change, not what other speakers or recordings would.
+- **The best are still close.** Among the ten best 26% to 75% of the pairs are decided, up to 4.7%
+  of them the wrong way. The first by the estimate is the best one in 65% to 100% of the draws and at
+  most 0.15 points behind in 95% of them.
+- **What the shorter list is worth.** Its places hold 2% to 11% of the words. For the same margin
+  26% to 47% of the recordings must be checked completely with the vote of five, and 49% to 82% if
+  only the checked part counts. The vote does a large part of the work alone.
+- **What can go wrong.** If the person finds four of five differences that are left on Europarl-ASR,
+  the rates stay 0.29 points too low at the median and a quarter of the seven's advantage remains.
+  With a twentieth of the recordings the own correction makes the order by the shorter list worse on
+  four of the five sets, because it adds more noise than it removes.
+- **An independent recount** with other programs, other draws and `kaldialign` found the same values.
+- **The public commands.** `answer_key.py estimate *.jsonl --checked part.jsonl` uses the vote of
+  five. With all 122 recognizers and a fifth of VoxPopuli the order was 0.977 to 0.993 in ten draws,
+  the margin 0.28 to 0.39. `listen_sheet.py score` uses the mended key: 0.995 to 0.998 and 0.20 to
+  0.25 in five draws.
 
 ## AgentBench W14: first place without hearing — 2026-12-31
 

@@ -620,6 +620,37 @@ def no_key(w: dict) -> dict:
             "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)], "worth": [pct(f(worth), 0) for f in (min, max)], "worth_sets": covered(l["a shorter list against a complete transcript of a part"].values(), "from a transcript")}
 
 
+def fifth(w: dict) -> dict:
+    """A random fifth of the recordings is checked completely, and each recognizer gets its own correction."""
+    d, ways = w["later"]["a fifth of the recordings checked completely"], w["later"]["a part checked completely, four corrections"]
+    kinds, large = {"part": "the part alone", "vote": "vote of five", "list": "list"}, [k for k in d if not k.startswith("Earnings")]
+    names = FLAWED | {"Europarl-ASR": SECOND}
+    cell = lambda k, kind, label: d[k]["a fifth"][kinds[kind]][label]  # noqa: E731
+    span = lambda values, show=num, **more: [show(f(values), **more) for f in (min, max)]  # noqa: E731
+    starts = [r for v in d.values() for r in v["a fifth, from a transcript"].values()]
+    wrong = [r for r in starts if r["start wins without the correction"] and r["right place of the start"] > 1]
+    ten = [cell(k, "list", "ten best: pairs decided, of them wrong, percent") for k in d]
+    vox, second = d["VoxPopuli, record of the parliament"], d["Europarl-ASR"]
+    shares = [float(x.rstrip("%")) for x in vox["margin by share"]["list"]]
+    curve = {name: {"x": shares, "xl": [round(x + (100 - x) * d[k]["words at the places to hear, percent"] / 100, 2) for x in shares], **{kind: list(d[k]["margin by share"][long].values()) for kind, long in kinds.items()}}
+             for name, k in (("vox", "VoxPopuli, record of the parliament"), ("europarl", "Europarl-ASR"), ("earnings", "Earnings-22, transcript by Rev, three calls"))}
+    early = {k: [ways[k]["mended from the flawed key"]["5%"][kind]["order"][0] for kind in ("alone", "own")] for k in ways}
+    tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
+    return {
+        "rows": [{"name": names[k], **{f"order_{kind}": num(cell(k, kind, "order")[0], 3) for kind in kinds}, **{f"margin_{kind}": num(cell(k, kind, "margin")) for kind in kinds}, "needed": pct(d[k]["part that gives the margin of the list and a fifth, percent"]["vote of five"], 0)} for k in d],
+        "order": {kind: span([cell(k, kind, "order")[0] for k in d], digits=3) for kind in kinds},
+        "off": num(max(abs(x) for k in large for x in cell(k, "list", "rates off, 5% and 95%"))), "off_earnings": num(max(abs(x) for x in cell("Earnings-22, transcript by Rev, three calls", "list", "rates off, 5% and 95%")), 1),
+        "holds": span([cell(k, "list", "margin holds, percent") for k in large], pct, digits=0), "holds_earnings": pct(cell("Earnings-22, transcript by Rev, three calls", "list", "margin holds, percent"), 0), "ruined": pct(min(r["margin holds, percent"] for r in starts), 0),
+        "margin": span([cell(k, "list", "margin") for k in large]), "favor": num(max(-cell(k, "list", "without the correction")["seven minus outsiders"] for k in d)), "favor_after": num(max(abs(cell(k, "list", "seven minus outsiders")[0]) for k in d)),
+        "starts": len(starts), "wrong": len(wrong), "wins": span([r["start wins, percent"] for r in wrong], pct, digits=0),
+        "pairs": pct(vox["a fifth"]["list"]["pairs decided, percent"], 0), "pairs_wrong": pct(vox["a fifth"]["list"]["of them wrong, percent"]),
+        "ten": span([x[0] for x in ten], pct, digits=0), "ten_wrong": pct(max(x[1] for x in ten)), "found": span([cell(k, "list", "best one found, percent") for k in d], pct, digits=0), "behind": num(max(cell(k, "list", "winner behind, 95%") for k in d)),
+        "words": span([d[k]["words at the places to hear, percent"] for k in d], pct, digits=0), "needed": {kind: span([d[k]["part that gives the margin of the list and a fifth, percent"][kinds[kind]] for k in d], pct, digits=0) for kind in ("part", "vote")},
+        "careless": {k.split("%")[0]: {"off": num(-v["rates off, median"]), "favor": num(-v["seven minus outsiders"])} for k, v in second["careless complete check"].items()}, "worse": sum(b < a for a, b in early.values()), "of": len(early),
+        "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
+        "curve": curve}
+
+
 def why(w: dict) -> dict:
     """What harms an order, the places of a key's errors or its words? A recognizer profits only by making the same error at the same place."""
     d = w["later"]["place or words, what harms the order"]
@@ -713,6 +744,14 @@ def second_gates(w: dict) -> dict:
         put("R1", with_range(o), o[0] <= 0.9)
         put("R2", pct(100 * q["opposite"] / q["both"]), q["opposite"] / q["both"] >= 0.03)
         signs("R3", list(d["switch"].values()), "nonverbatim", "verbatim")
+    if d := p.get("two transcripts by Rev, no key and a fifth checked completely"):
+        r4, r5, r6, r7, r8 = d["predictions"].values()
+        put("R4", f"{num(r4[0])}; {num(r4[1])}", r4[0] >= 0.95 > r4[1])
+        put("R5", f"{num(r5[0], 3)}; {num(r5[1], 3)}", min(r5) >= 0.98)
+        put("R6", f"{signed(r6[1][0])} to {signed(r6[1][1])}; {signed(r6[0][1], 1)}", max(map(abs, r6[1])) <= 1 and r6[0][1] < -2)
+        held, reversed_ = r7["right rate within the margin, percent"], r7["of them the wrong way, percent: median and 95%"][0]
+        put("R7", f"{pct(held, 0)}; {pct(reversed_)}", held >= 90 and reversed_ <= 1)
+        put("R8", f"{num(r8[0])}; {num(r8[1])}", r8[0] >= 0.9 and r8[0] - r8[1] >= 0.05)
     return out
 
 
@@ -802,7 +841,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": more, "second_held": sum(g["holds"] for g in more.values()), "second_count": len(more), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "why": why(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": more, "second_held": sum(g["holds"] for g in more.values()), "second_count": len(more), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "fifth": fifth(second), "why": why(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

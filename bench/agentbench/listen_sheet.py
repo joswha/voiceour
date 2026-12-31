@@ -2,16 +2,21 @@
 
     python listen_sheet.py make seven/*.jsonl --key key.jsonl --audio recordings/ --out sheet.html
     python listen_sheet.py apply answers.json seven/*.jsonl --key key.jsonl > mended.jsonl
+    python listen_sheet.py score answers.json seven/*.jsonl --key key.jsonl --judge model_*.jsonl
 
 Use about seven recognizers of different families, as panel_transcribe.py runs them. You hear a place
 if at least two of them agree against the key there. If six agree, their words are taken unheard. That
 saves half of the work, but on our test sets 2% to 21% of these words were not in a careful text. With
 --accept 0 you hear them all. The number of these places is a sign of how many errors the key has:
-careful texts had 0.5 to 1.4 in 100 words, flawed keys 2.5 or more. A random tenth of the recordings is
-checked completely, to tell how much the error rates are too low.
+careful texts had 0.5 to 1.4 in 100 words, flawed keys 2.5 or more.
 
-If you have no key, use the file of one recognizer as the key. Then do not compare this recognizer
-or its relatives: the key favors it, and more so the less you hear.
+The mended key misses what nearly all of them leave out, and it favors the seven. So you also check a
+random fifth of the recordings completely. There, score sees for each recognizer how many errors the
+mended key misses. It adds that to the recognizer's error rate and gives a margin. A small part gives
+wide margins. They hold for these recordings and a careful listener, not for other recordings.
+
+If you have no key, use the file of one recognizer as the key. The mended key favors this recognizer
+and its relatives. Compare them only by score, never by the mended key.
 
 Keep listen_sheet.html and answer_key.py beside this file. Give one JSONL file per recognizer. Each
 line is {"id":"clip1","text":"we met"}, as in answer_key.py. Use the same ids in the key. An id names
@@ -20,7 +25,7 @@ play, best of a minute or less: the page estimates where the marked words are. O
 browser and press Save to get answers.json. It does not tell which wording is the key's. Keep the sheet
 and the recordings together if you move them.
 
-Both commands lowercase and remove punctuation by default. Use the same option on both if you
+All commands lowercase and remove punctuation by default. Use the same option every time if you
 choose another way to prepare the words. It applies to what you type in the sheet too, but without
 the words around it. So type $2 and not 2 dollars if the leaderboard's normalizer is in use.
 """
@@ -35,9 +40,10 @@ import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import quote
 
-from answer_key import Change, Span, Texts, Words, distance, elected, load, normalizer, repair, votes
+from answer_key import Change, Span, Texts, Words, corrected, distance, elected, load, normalizer, repair, votes
 
 
 def regions(places: list[Change], length: int) -> list[tuple[Span, list[Change]]]:
@@ -207,30 +213,20 @@ def answers(path: Path, key: Texts, readers: list[Texts], mode: str) -> tuple[li
     return items, replies, taken
 
 
-def level(key: Texts, fixed: Texts, readers: list[Texts], checked: dict[str, list[Span]],
-          unheard: dict[str, list[Change]], left: set[str]) -> float | None:
-    """How much higher the error rates would be if the recordings left had been checked completely too."""
-    partial = {}
-    for clip, spans in checked.items():
-        ref = key[clip]
-        changes = votes(ref, [fixed[clip]])[0][fixed[clip]]
-        heard = [Change((lo, hi), wording(ref, changes, lo, hi), 1) for lo, hi in spans]
-        partial[clip] = repair(ref, sorted(heard + unheard[clip]))
-    words, partial_words = (sum(len(texts[clip]) for clip in checked) for texts in (fixed, partial))
-    if not words or not partial_words or not left:
-        return None
-    rates = [sum(distance(fixed[clip], reader[clip]) for clip in checked) / words
-             - sum(distance(partial[clip], reader[clip]) for clip in checked) / partial_words for reader in readers]
-    share = sum(len(fixed[clip]) for clip in left) / sum(map(len, fixed.values()))
-    return 100 * sum(rates) / len(rates) * share
+class Mended(NamedTuple):
+    key: Texts  # with everything the listener has written
+    listed: Texts  # the completely checked recordings again, as they would be if only their places had been heard
+    left: set[str]  # recordings that nobody was asked to check completely
+    unsure: int
+    unanswered: int
 
 
-def apply(path: Path, key: Texts, readers: list[Texts], mode: str, normalize: Callable[[str], str]) -> None:
+def mended(path: Path, key: Texts, readers: list[Texts], mode: str, normalize: Callable[[str], str]) -> Mended:
     items, replies, taken = answers(path, key, readers, mode)
     changes, unheard = defaultdict(list), defaultdict(list)
     for place in taken:
         unheard[place["id"]].append(Change((place["lo"], place["hi"]), tuple(place["text"].split()), 1))
-    checked = {}
+    checked, listed = {}, {}
     left = key.keys() - {item["id"] for item in items if item.get("complete")}
     unsure = unanswered = 0
     for item, reply in zip(items, replies, strict=True):
@@ -240,24 +236,52 @@ def apply(path: Path, key: Texts, readers: list[Texts], mode: str, normalize: Ca
             unanswered += 1
         else:
             # The wordings on offer are prepared already. Only typed words still need it.
-            words = item["choices"][reply["choice"]] if "choice" in reply else normalize(reply["text"])
+            words = tuple((item["choices"][reply["choice"]] if "choice" in reply else normalize(reply["text"])).split())
             clip = item["id"]
             if item.get("complete"):
-                checked[clip] = item["regions"]
-                changes[clip] = [Change((0, len(key[clip])), tuple(words.split()), 1)]
+                checked[clip] = words
+                said = votes(key[clip], [words])[0][words]
+                heard = [Change((lo, hi), wording(key[clip], said, lo, hi), 1) for lo, hi in item["regions"]]
+                listed[clip] = repair(key[clip], sorted(heard + unheard[clip]))
             else:
-                changes[clip].append(Change((item["lo"], item["hi"]), tuple(words.split()), 1))
-    print(f"Unsure: {unsure}. Unanswered: {unanswered}.", file=sys.stderr)
-    fixed = {clip: repair(ref, changes[clip] if clip in checked else sorted(changes[clip] + unheard[clip]))
+                changes[clip].append(Change((item["lo"], item["hi"]), words, 1))
+    fixed = {clip: checked[clip] if clip in checked else repair(ref, sorted(changes[clip] + unheard[clip]))
              for clip, ref in key.items()}
-    if unanswered:
+    return Mended(fixed, listed, left, unsure, unanswered)
+
+
+def level(sheet: Mended, readers: list[Texts]) -> float | None:
+    """How much higher the error rates would be if the recordings left had been checked completely too."""
+    fixed, listed = sheet.key, sheet.listed
+    words, listed_words = (sum(len(texts[clip]) for clip in listed) for texts in (fixed, listed))
+    if not words or not listed_words or not sheet.left:
+        return None
+    rates = [sum(distance(fixed[clip], reader[clip]) for clip in listed) / words
+             - sum(distance(listed[clip], reader[clip]) for clip in listed) / listed_words for reader in readers]
+    share = sum(len(fixed[clip]) for clip in sheet.left) / sum(map(len, fixed.values()))
+    return 100 * sum(rates) / len(rates) * share
+
+
+def apply(sheet: Mended, readers: list[Texts]) -> None:
+    if sheet.unanswered:
         print("The key is not finished. Unanswered items keep their original words.", file=sys.stderr)
-    elif (points := level(key, fixed, readers, checked, unheard, left)) is not None:
-        print(f"Add about {points:.2f} points to every error rate measured with this key (an estimate from "
-              f"{len(checked)} completely checked recordings and these recognizers"
-              f"{'; the unsure places are not in it' if unsure else ''}).", file=sys.stderr)
-    for clip, words in fixed.items():
+    elif (points := level(sheet, readers)) is not None:
+        print(f"By this key the error rates are about {points:.2f} points too low on average (an estimate from "
+              f"{len(sheet.listed)} completely checked recordings and these recognizers"
+              f"{'; the unsure places are not in it' if sheet.unsure else ''}). "
+              "Use score to compare recognizers.", file=sys.stderr)
+    for clip, words in sheet.key.items():
         print(json.dumps({"id": clip, "text": " ".join(words)}, ensure_ascii=False))
+
+
+def score(sheet: Mended, files: list[Path], judged: list[Texts]) -> dict:
+    """Error rates by the mended key, corrected by what the complete checks show for each recognizer."""
+    if sheet.unanswered:
+        raise ValueError(f"{sheet.unanswered} questions have no answer yet")
+    listed = {**sheet.key, **sheet.listed}
+    cheap = [{clip: distance(ref, reader[clip]) for clip, ref in listed.items()} for reader in judged]
+    checked = {clip: sheet.key[clip] for clip in sheet.listed}
+    return corrected(files, judged, checked, cheap, {clip: len(ref) for clip, ref in listed.items()})
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -266,7 +290,11 @@ def main(argv: list[str] | None = None) -> None:
     build = commands.add_parser("make", help="make a listening sheet")
     mend = commands.add_parser("apply", help="write the corrected key, one JSON line per recording")
     mend.add_argument("answers", type=Path, help="answers saved from the sheet")
-    for command in (build, mend):
+    judge = commands.add_parser("score", help="error rates with margins, corrected by the complete checks")
+    judge.add_argument("answers", type=Path, help="answers saved from the sheet")
+    judge.add_argument("--judge", nargs="+", type=Path, metavar="FILE",
+                       help="recognizers to compare (default: those that made the sheet)")
+    for command in (build, mend, judge):
         command.add_argument("files", nargs="+", type=Path, metavar="FILE", help="one JSONL file per recognizer")
         command.add_argument("--key", type=Path, required=True, help="JSONL answer key")
         group = command.add_mutually_exclusive_group()
@@ -278,7 +306,7 @@ def main(argv: list[str] | None = None) -> None:
                        help="a place counts if this share agrees on one alternative (default 0.28, two of seven)")
     build.add_argument("--accept", type=float, default=0.85,
                        help="take their words unheard if this share agrees (default 0.85, six of seven; 0 for never)")
-    build.add_argument("--complete", type=float, default=0.1, help="share to check in full (default 0.1; 0 for none)")
+    build.add_argument("--complete", type=float, default=0.2, help="share to check in full (default 0.2; 0 for none)")
     build.add_argument("--seed", type=int, default=1, help="number for the draw and shuffle (default 1)")
     args = parser.parse_args(argv)
     if len({p.resolve() for p in args.files}) != len(args.files):
@@ -290,15 +318,23 @@ def main(argv: list[str] | None = None) -> None:
             parser.error("--complete and --accept must be between zero and one")
     normalize = normalizer(args.normalizer, args.normalized)
     mode = "normalized" if args.normalized else "leaderboard" if args.normalizer else "built-in"
-    readers, key = load(args.files, args.key, normalize)
+    files = args.judge or args.files if args.command == "score" else []
+    texts, key = load([*args.files, *files], args.key, normalize)
+    readers, judged = texts[:len(args.files)], texts[len(args.files):]
     for path, reader in zip(args.files, readers, strict=True):
         if reader == key:
             print(f"The key is the transcript in {path.name}. The mended key favors this recognizer and its relatives. "
-                  "Do not compare them.", file=sys.stderr)
+                  "Compare them only by score.", file=sys.stderr)
     if args.command == "make":
         make(args, key, readers, mode)
+        return
+    sheet = mended(args.answers, key, readers, mode, normalize)
+    print(f"Unsure: {sheet.unsure}. Unanswered: {sheet.unanswered}.", file=sys.stderr)
+    if args.command == "apply":
+        apply(sheet, readers)
     else:
-        apply(args.answers, key, readers, mode, normalize)
+        json.dump(score(sheet, files, judged), sys.stdout, indent=2)
+        print()
 
 
 if __name__ == "__main__":

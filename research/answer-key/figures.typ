@@ -266,3 +266,27 @@
     seg(x - 8pt, y + 25pt, x + 8pt, y + 25pt, stroke: (paint: gray, thickness: 0.8pt, dash: "densely-dotted")); label(x + 13pt, y + 20pt, [as many places at random], w: 112pt, at: left, size: 8.2pt)
   })
 }
+
+// 10. A random part is checked completely: the margin against the words that a person checks, three ways to use the other recordings.
+#let plot-margins(sets) = {
+  let (w, h, y0) = (112pt, 128pt, 20pt)
+  let ways = ((key: "part", paint: gray, name: [the part alone]), (key: "vote", paint: blue, name: [with the vote of five]), (key: "list", paint: orange, name: [with the shorter list]))
+  let panel(x0, s, first) = {
+    let (xs, ys) = ((0, 60), (0, s.top))
+    let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
+    let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
+    frame(x0, y0, w, h, xs, ys, (0, 20, 40, 60), s.ticks, [Words checked, %], if first { [95% margin, points] } else { [] })
+    label(x0, 0pt, strong(s.name), w: w, at: left, size: 8.8pt)
+    for way in ways {
+      let xv = if way.key == "list" { s.d.xl } else { s.d.x }
+      let pts = xv.zip(s.d.at(way.key)).filter(p => p.at(0) <= xs.at(1) and p.at(1) <= ys.at(1))
+      for i in range(1, pts.len()) { seg(px(pts.at(i - 1).at(0)), py(pts.at(i - 1).at(1)), px(pts.at(i).at(0)), py(pts.at(i).at(1)), stroke: 1.3pt + way.paint) }
+      let fifth = s.d.x.position(v => v == 20)
+      dot(px(xv.at(fifth)), py(s.d.at(way.key).at(fifth)), 2.8pt, fill: white, stroke: 1.2pt + way.paint)
+    }
+  }
+  canvas(448pt, h + 66pt, {
+    for (i, s) in sets.enumerate() { panel((36pt, 184pt, 332pt).at(i), s, i == 0) }
+    for (i, way) in ways.enumerate() { let x = (60pt, 180pt, 320pt).at(i); seg(x, h + 58pt, x + 16pt, h + 58pt, stroke: 1.3pt + way.paint); label(x + 20pt, h + 53pt, way.name, w: 110pt, at: left, size: 8.4pt, fill: way.paint) }
+  })
+}
