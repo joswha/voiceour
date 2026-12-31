@@ -11604,6 +11604,14 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   together, with weights fitted on the fifth, the margins shrink by 4% to 6% on VoxPopuli and
   LibriSpeech, by 10% on Earnings-22 and by 21% on Europarl-ASR. The errors by the flawed key add
   nearly nothing. The public command keeps the simple rule.
+- **Recordings that nobody transcribes make a benchmark larger.** Careful recordings (a fifth of
+  each set) and others without a text were drawn with replacement, and the vote of five counted
+  on all. With as many without a text as careful ones, the margins for new recordings are as
+  narrow as with 1.4 to 1.5 times as many careful ones, with four times as many 1.8 to 2.3 times,
+  with nine times as many 2.0 to 2.9 times. With four times as many they hold in 93% to 95% of
+  the cases. They take every recording as independent. If whole speakers are drawn, they hold in
+  only 56% to 76% on LibriSpeech and Europarl-ASR (33 to 40 speakers), and in 49% to 72% without
+  the added recordings. `estimate --new-recordings` and `score --new-recordings` print them.
 - **The fifth must be right.** If the fifth has the flawed text instead of the careful one, with
   the vote of five, the order falls to −0.01 on VoxPopuli, to 0.51 to 0.56 on LibriSpeech with
   the texts of the hired workers, to 0.43 on Earnings-22 and to 0.21 on Europarl-ASR. The margins

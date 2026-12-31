@@ -15,7 +15,8 @@ random fifth of the recordings completely. The sheet shows the text of the key t
 word. Score uses this fifth to correct the error rate of each recognizer. Read wer_pct plus or minus
 margin_95, in percentage points, and behind_first with its own margin. The margins are about which
 recordings were checked. They do not cover other recordings or your mistakes, and they are only
-approximate. With few checks they are wide, and a rate can even come out below zero.
+approximate. With few checks they are wide, and a rate can even come out below zero. With
+--new-recordings they are for other recordings of the same kind, see answer_key.py.
 
 If you have no key, use the file of one recognizer as the key. The mended key favors this recognizer
 and its relatives. Compare them only by score, never by the mended key.
@@ -277,14 +278,14 @@ def apply(sheet: Mended, readers: list[Texts]) -> None:
         print(json.dumps({"id": clip, "text": " ".join(words)}, ensure_ascii=False))
 
 
-def score(sheet: Mended, files: list[Path], judged: list[Texts]) -> dict:
+def score(sheet: Mended, files: list[Path], judged: list[Texts], new: bool) -> dict:
     """Error rates by the mended key, corrected by what the complete checks show for each recognizer."""
     if sheet.unanswered:
         raise ValueError(f"{sheet.unanswered} questions have no answer yet")
     listed = {**sheet.key, **sheet.listed}
     cheap = [{clip: distance(ref, reader[clip]) for clip, ref in listed.items()} for reader in judged]
     checked = {clip: sheet.key[clip] for clip in sheet.listed}
-    return corrected(files, judged, checked, cheap, {clip: len(ref) for clip, ref in listed.items()})
+    return corrected(files, judged, checked, cheap, {clip: len(ref) for clip, ref in listed.items()}, new=new)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -297,6 +298,9 @@ def main(argv: list[str] | None = None) -> None:
     judge.add_argument("answers", type=Path, help="answers saved from the sheet")
     judge.add_argument("--judge", nargs="+", type=Path, metavar="FILE",
                        help="recognizers to compare (default: those that made the sheet)")
+    judge.add_argument("--new-recordings", action="store_true",
+                       help="margins for other recordings of the same kind, too; too narrow if a few speakers have "
+                            "many recordings each")
     for command in (build, mend, judge):
         command.add_argument("files", nargs="+", type=Path, metavar="FILE", help="one JSONL file per recognizer")
         command.add_argument("--key", type=Path, required=True, help="JSONL answer key")
@@ -336,7 +340,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "apply":
         apply(sheet, readers)
     else:
-        json.dump(score(sheet, files, judged), sys.stdout, indent=2)
+        json.dump(score(sheet, files, judged, args.new_recordings), sys.stdout, indent=2)
         print()
 
 

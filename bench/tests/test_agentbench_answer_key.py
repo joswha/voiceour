@@ -274,6 +274,36 @@ def test_estimate_is_exact_if_everything_is_checked(tmp_path, capsys):
     assert rates == {"a": (0, 0), "d": (0, 0), "b": (pytest.approx(100 / 8), 0), "c": (pytest.approx(400 / 8), 0)}
 
 
+def test_margins_for_new_recordings_stay_if_everything_is_checked(tmp_path, capsys):
+    said = {f"c{i}": "a b c d e" for i in range(4)}
+    files = [write(tmp_path / name, **said) for name in "abc"]
+    files.append(write(tmp_path / "d", **said | {"c0": "a b c d x", "c1": "a b x y z"}))
+    result, _ = run(capsys, "estimate", *files, "--checked", write(tmp_path / "part", **said), "--panel", "3",
+                    "--new-recordings")
+    row = result["recognizers"][-1]
+    assert row["wer_pct"] == pytest.approx(20)
+    # Mean one error, squares 0, 4, 1, 1: sqrt(6 / 3 / 4) errors of five words.
+    assert row["margin_95"] == row["behind_first_margin_95"] == pytest.approx(1.96 * 100 * (6 / 3 / 4) ** 0.5 / 5)
+
+
+def test_recordings_without_a_careful_text_narrow_the_margins_for_new_ones(tmp_path, capsys):
+    # Reader "d" gets one word of every fourth recording wrong. The panel counts all of these, checked or not.
+    said = {f"c{i:02}": "we met at nine" for i in range(40)}
+    slip = {clip: text if i % 4 else "we met at five" for i, (clip, text) in enumerate(said.items())}
+    part = {clip: said[clip] for clip in list(said)[:8]}
+
+    def margin(clips):
+        files = [write(tmp_path / name, **{c: texts[c] for c in clips})
+                 for name, texts in {"a": said, "b": said, "c": said, "d": slip}.items()]
+        result, _ = run(capsys, "estimate", *files, "--checked", write(tmp_path / "part", **part), "--panel", "3",
+                        "--new-recordings")
+        return result["recognizers"][-1]["wer_pct"], result["recognizers"][-1]["margin_95"]
+
+    alone, more = margin(part), margin(said)
+    assert alone[0] == more[0] == pytest.approx(100 / 16)
+    assert more[1] == pytest.approx(alone[1] / 5 ** 0.5)  # five times the recordings, and the panel is never wrong
+
+
 def test_checked_recordings_must_be_among_the_others(tmp_path, capsys):
     files = [write(tmp_path / name, x="one", y="two") for name in "abcd"]
     with pytest.raises(ValueError, match="extra ids .*z"):

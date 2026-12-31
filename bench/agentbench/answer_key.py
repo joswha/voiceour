@@ -29,6 +29,9 @@ name gets an error rate. For each of them the five files that are closest to the
 nobody votes on itself, and the part corrects this count. Read wer_pct plus or minus margin_95, in
 percentage points, and behind_first with its own margin. The margins are about which recordings were
 checked. They are approximate. With few checks they are wide, and a rate can even come out below zero.
+Careful texts for one part make a larger set useful, too: add recordings from the same source that nobody
+transcribes. With --new-recordings the margins are for other recordings like all of these. They take every
+recording as independent, so they are too narrow if a few speakers have many recordings each.
 Rank, estimate and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
 A null rate or correlation has no denominator. Agreement is not proof of what was said.
 """
@@ -292,12 +295,13 @@ def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None 
 
 
 def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: list[dict[str, int]],
-              size: dict[str, float]) -> dict:
+              size: dict[str, float], *, new: bool = False) -> dict:
     """Error rates from a cheap count of errors for all recordings and careful texts for a random part of them.
 
     Each recognizer gets its own mean difference between the two counts, so nothing that the cheap count
     gets wrong favors anybody, up to chance. The size of a recording is any number that goes with its words.
-    A margin is 1.96 standard errors: how much another draw of the part would change the result.
+    A margin is 1.96 standard errors: how much another draw of the part would change the result, or, if new,
+    another draw of all recordings from the same source.
     """
     n, k = len(size), len(checked)
     part, words = sum(size[clip] for clip in checked), sum(map(len, checked.values()))
@@ -305,27 +309,31 @@ def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: lis
     if k < 2 or not part or not words:
         raise ValueError("the margins need two or more completely checked recordings with words")
 
-    def margin(rest: list[float]) -> float:
-        return 196 * math.sqrt((1 - k / n) * k / (k - 1) * sum(x * x for x in rest)) / words
+    def margin(rest: list[float], whole: list[float]) -> float:
+        spread = (1 - k / n) * sum(x * x for x in rest) + (k / n * sum(x * x for x in whole) if new else 0)
+        return 196 * math.sqrt(k / (k - 1) * spread) / words
 
     rows = []
     for file, reader, counts in zip(files, judged, cheap, strict=True):
-        more = {clip: distance(ref, reader[clip]) - counts[clip] for clip, ref in checked.items()}
+        full = {clip: distance(ref, reader[clip]) for clip, ref in checked.items()}
+        more = {clip: full[clip] - counts[clip] for clip in checked}
         errors = share * sum(counts.values())
         rate = (errors + sum(more.values())) / words
         rest = [more[clip] + errors * size[clip] / part - rate * len(ref) for clip, ref in checked.items()]
-        rows.append(({"file": str(file), "wer_pct": 100 * rate, "margin_95": margin(rest)}, rest))
+        whole = [full[clip] - rate * len(ref) for clip, ref in checked.items()]
+        rows.append(({"file": str(file), "wer_pct": 100 * rate, "margin_95": margin(rest, whole)}, rest, whole))
     rows.sort(key=lambda row: row[0]["wer_pct"])
-    best, first = rows[0]
+    best, *first = rows[0]
     return {"recordings": n, "checked": k, "checked_words": words, "recognizers": [
-        {**row, "behind_first": row["wer_pct"] - best["wer_pct"],
-         "behind_first_margin_95": margin([a - b for a, b in zip(rest, first, strict=True)])} for row, rest in rows]}
+        {**row, "behind_first": row["wer_pct"] - best["wer_pct"], "behind_first_margin_95": margin(
+            *([a - b for a, b in zip(mine, theirs, strict=True)] for mine, theirs in zip(parts, first, strict=True)))}
+        for row, *parts in rows]}
 
 
-def estimate(files: list[Path], readers: list[Texts], checked: Texts, panel: int) -> dict:
+def estimate(files: list[Path], readers: list[Texts], checked: Texts, panel: int, new: bool) -> dict:
     cheap = panel_edits(readers, edits_apart(readers), panel)
     size = {clip: sum(len(r[clip]) for r in readers) / len(readers) for clip in readers[0]}
-    return {"panel": panel} | corrected(files, readers, checked, cheap, size)
+    return {"panel": panel} | corrected(files, readers, checked, cheap, size, new=new)
 
 
 def edits(a: Words, b: Words, *, credit: bool = False) -> Iterator[tuple[str, int, int]]:
@@ -492,7 +500,7 @@ def main(argv: list[str] | None = None) -> None:
         "estimate": "Error rates with margins from careful texts of a random part of the recordings. All recordings "
                     "count by a text that a panel elects, and the part corrects this count for each recognizer. The "
                     "margins are about which recordings were checked. They do not cover other recordings, other "
-                    "speakers or mistakes in the careful texts.",
+                    "speakers or mistakes in the careful texts. With --new-recordings they cover other recordings.",
         "places": "Show disputed words and gaps. Count words from zero. Additions go before the given position.",
         "repair": "Write the normalized key with the agreed changes, one JSON line per recording.",
         "credit": "Repair without the reader being judged. Count how often it keeps the key there. Credit counts "
@@ -520,6 +528,9 @@ def main(argv: list[str] | None = None) -> None:
             command.add_argument("--panel", type=int, metavar="N", default=5,
                                  help="the N recognizers closest to the others elect the text (odd, default 5); "
                                       "give at least one file more")
+            command.add_argument("--new-recordings", action="store_true",
+                                 help="margins for other recordings of the same kind, too; too narrow if a few "
+                                      "speakers have many recordings each")
         if name == "rank":
             command.add_argument("--panel", type=int, metavar="N",
                                  help="order by a second count: the N recognizers closest to the others elect a text "
@@ -542,7 +553,7 @@ def main(argv: list[str] | None = None) -> None:
     normalize = normalizer(args.normalizer, args.normalized)
     if args.command == "estimate":
         readers, checked = load(args.files, args.checked, normalize, part=True)
-        print(json.dumps(estimate(args.files, readers, checked, panel), indent=2))
+        print(json.dumps(estimate(args.files, readers, checked, panel, args.new_recordings), indent=2))
         return
     readers, key = load(args.files, getattr(args, "key", None), normalize)
     if args.command == "draw":

@@ -663,6 +663,8 @@ def fifth(w: dict) -> dict:
     tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
     few = w["later"]["a fifth checked completely, who elects the text"]
     typed = {k: v["the flawed text"] for k, v in w["later"]["a fifth written by typists"].items()}
+    fresh = w["later"]["recordings that nobody transcribes"]
+    lone, crew = ([v[k]["N = 5 n"] for v in fresh.values() if few(v)] for k, few in (("single recordings", bool), ("whole groups", lambda v: 30 < v["groups"] < 100 and v["groups"] < v["recordings"])))
     others = [v["the others"] for v in w["later"]["a fifth checked completely, weak recognizers"].values()]
     weak = [(v["five of the seven farthest from the crowd"], v["the fifth alone"]) for v in few.values() if v["five of the seven farthest from the crowd"]]
     return {
@@ -680,6 +682,7 @@ def fifth(w: dict) -> dict:
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
         "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()), 0)},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
+        "new": {"worth": span([v["worth"] for v in lone], digits=1), "holds": span([v["holds, percent"] for v in lone], pct, digits=0), "speakers": span([v["holds, percent"] for v in crew], pct, digits=0), "sets": len(crew)},
         "times": span(times, digits=1), "others": {"narrower": span([100 * (1 - v["vote of five"]["margin"] / v["the fifth alone"]["margin"]) for v in others], pct, digits=0), "holds": span([v["vote of five"]["holds, percent"] for v in others], pct, digits=0)},
         "some": {"recordings": [f(d[k]["recordings checked"][i] for k, i in some.items()) for f in (min, max)], "vote": span([d[k]["margin by number of recordings"]["vote of five"][i] for k, i in some.items()], digits=1), "part": span([d[k]["margin by number of recordings"]["the part alone"][i] for k, i in some.items()], digits=1)},
         "curve": curve}

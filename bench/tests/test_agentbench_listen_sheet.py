@@ -324,6 +324,9 @@ def test_the_margin_of_score_is_the_usual_one_for_a_ratio(tmp_path, capsys):
     # Four of eight recordings, mean one error, squares 0, 4, 1, 1: sqrt(6 / 3 / 4 * (1 - 4 / 8)) errors of five words.
     assert row["margin_95"] == pytest.approx(1.96 * 100 * (6 / 3 / 4 * 0.5) ** 0.5 / 5)
     assert row["behind_first_margin_95"] == 0
+    # For other recordings like these it does not help that half of these are checked.
+    row = score(tmp_path, data, [*args, "--new-recordings"], capsys)["recognizers"][0]
+    assert row["margin_95"] == pytest.approx(1.96 * 100 * (6 / 3 / 4) ** 0.5 / 5)
 
 
 def test_score_needs_finished_answers_and_complete_checks(tmp_path, capsys):
