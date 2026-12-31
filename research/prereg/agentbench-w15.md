@@ -345,6 +345,36 @@ texts 0.5 to 0.8. That was a search. The test:
 Digests: `score_sure.py` sha256 `610ed12c58c184717f5357a29f583ae526bb5d1a33f1a086e0f0fb6fb87f2ce8`,
 `sure.py` sha256 `81bc625f29c98236809fe2ad7a4d1f27b18d0c81d27859e1e4da983bc21aeb66`.
 
+## Tenth addition, 31 December: no key at all
+
+Also written before any recognizer was compared with a text of Europarl-ASR. Does the mended
+key need the old one? On the open recordings we took the transcript of one of the named seven
+as the key and made the shorter list of the seventh addition from it. The listener hears the
+places where two to five of the seven agree on another wording. Where all six others agree,
+their words are taken unheard. We tried each of the seven as the start. That was a search:
+
+| Recordings | Order with the start that is closest to the other six | Lowest of the seven starts | Places to hear in 100 words | Place of the winner, seven starts |
+| --- | --- | --- | --- | --- |
+| VoxPopuli | 0.997 | 0.994 | 3.0 | 1 to 5 |
+| LibriSpeech clean | 0.990 | 0.984 | 1.1 | 2 to 4 |
+| LibriSpeech other | 0.996 | 0.994 | 2.5 | 3 to 5 |
+| Earnings-22, three calls | 0.994 | 0.986 | 5.8 | 1 |
+
+With seven accurate recognizers drawn at random (200 draws) the medians are 0.992, 0.991,
+0.994 and 0.984, and the lowest values 0.807, 0.967, 0.979 and 0.905. The recognizer that
+gives the start gains 0.0 to 0.3 points over the other six on the first three sets, and 0.2 to
+0.7 on the earnings calls. The test:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T12 | Europarl-ASR: the start is the one of the named seven that is closest to the other six. By the new key the order of the accurate recognizers reaches at least 0.95, with no more places to hear than in part T9 | 0.99, about 3.5 places in 100 words |
+
+The other six starts are reported without a limit.
+
+Digests: `score_zero.py` sha256 `0662984f2637db0bdb76ceda917b5dad2ff648e3ebd9dc8fec6f4ebc1fce6aa9`,
+`zero.py` sha256 `ffa56e0f9948b894c49b624bd01189d1ced824386cdfaf5bfc4d31a8b415cee3`,
+`half_favor.py` sha256 `dba1a7fb0d7068213a18be0a773357833514d553ca67799d81215cfdd4b95417`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
