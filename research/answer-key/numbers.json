@@ -6033,6 +6033,15 @@
    "crowd": "0.95",
    "five": "0.99",
    "random": "0.998"
+  },
+  {
+   "name": "Europarl-ASR, official text",
+   "runs": 49,
+   "wrong": "10.1%",
+   "key": "0.20 (0.10 to 0.30)",
+   "crowd": "0.96",
+   "five": "0.95",
+   "random": "0.998"
   }
  ],
  "switch": {
