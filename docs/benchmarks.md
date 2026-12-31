@@ -11393,7 +11393,9 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   recordings completely and rank the recognizers on it. To come as close to the order on all
   recordings, this part must hold 82% of VoxPopuli, 55% and 45% of the two LibriSpeech tests
   and 28 of the 35 blocks of the three Earnings-22 calls (medians of 2,000 draws). From the
-  transcript of a recognizer as the start it is 87%, 50%, 37% and 31 of 35.
+  transcript of a recognizer as the start it is 87%, 50%, 37% and 31 of 35. For the winner
+  alone less is enough: on a random 30% he is at most 0.15 points behind the best in 95% of
+  the draws, on a random tenth at most 0.33, and 1.49 on Earnings-22.
 - **On a key that is right already** the shorter list changes 0.5 to 0.8 places in 100 words
   unheard. That was tried with the four careful texts themselves and a listener who confirms
   every place. The order stays at 0.995 or more, but the median error rate falls by 0.4 to

@@ -582,6 +582,7 @@ def shorter(w: dict) -> dict:
             "good": {"places": [num(min(v["taken unheard"] for v in good), 1), num(max(v["taken unheard"] for v in good), 1)], "order": num(min(v["order"] for v in good), 3),
                      "level": [num(min(-v["level, median"] for v in good), 1), num(max(-v["level, median"] for v in good), 1)]},
             "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())), "worth": [pct(min(worth), 0), pct(max(worth), 0)],
+            "winner_part": num(max(v["winner's points behind: median, 95%"]["30%"][1] for v in l["a shorter list against a complete transcript of a part"].values())),
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 
 
