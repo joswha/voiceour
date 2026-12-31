@@ -143,7 +143,7 @@ Digest of the record that names every program, list and input:
 
 `frozen.json` sha256 `be4087c9a3e9e71a9aa5a83ef0a1c5e3e478086433ee6fc907889131ff090fee`
 
-## Addition of 31 December, 05:15: where to listen
+## First addition, 31 December: where to listen
 
 Written after part C was scored and before any recognizer was compared with a text
 of Europarl-ASR. **Part C failed**, both C1 and C2: careless keys do disturb the
@@ -168,7 +168,7 @@ verbatim text:
 Digests: `score_where.py` sha256 `95ae276bb2b9546b30d4fb59bb8c9509ac1d1d29f2df98ca21e8b6ba0fde1a7f`,
 `where.py` sha256 `8fdc76a775c7a0baa0c8b8e0026990ac22522914ca3be6bbff8b1fcb3fc581fc`.
 
-## Addition of 31 December, 05:25: two careful transcripts
+## Second addition, 31 December: two careful transcripts
 
 Written before any recognizer had read these recordings. Rev has published 16
 podcasts ([Rev16](https://github.com/revdotcom/speech-datasets/tree/main/rev16),
@@ -191,6 +191,25 @@ recognizers place. Whole recordings are redrawn.
 
 Digests: `score_rev.py` sha256 `6b6a3c57e78e91787e42a8c79d9469fd3debb67497ae577d74b8275a306e727a`,
 `prepare_rev.py` sha256 `5a18ff3d006f3c68e456790774e00f8937fe1aebc71b41472d001ed2bf9ca857`.
+
+## Third addition, 31 December: five recognizers point the way
+
+Also written before any recognizer was compared with a text of Europarl-ASR. The
+test of where to listen uses all recognizers. A person who mends a key would like
+to run only a few. On the open recordings we drew five accurate recognizers of
+different families, 40 times, and marked every place where at least two of the
+five agree on one alternative to the key. A listener who checks only these places
+hears 6 to 11% of the words. All accurate recognizers were then ordered by the
+mended key. The middle correlation with the order by the careful text was 0.98 on
+VoxPopuli (0.88 to 1.00 over the draws), and 0.99 and 1.00 on the two careless
+keys of LibriSpeech. The test on Europarl-ASR:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T4 | Five recognizers, at least two agree, 40 draws with fixed seeds: the middle correlation is at least 0.95 and the lowest at least 0.80 | 0.98 and 0.90 |
+
+Digests: `score_few.py` sha256 `1cf75c4cc6eb7f37d8b7f20e5323be4af5148a3f4778958a9875fba667d456b0`,
+`few.py` sha256 `b1b1f732b73edbc45821c365640bbac6d11baa91ed689ef1bf4d59637b4a95c5`.
 
 ### Known limits
 
