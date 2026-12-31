@@ -613,7 +613,7 @@ The keys of the crowd workers and the switch belong to a second protocol @protoc
 
 #figure(
   table(
-    columns: (auto, 1fr, auto, auto), align: (left, left, left, left),
+    columns: (auto, 1fr, 4.4cm, auto), align: (left, left, left, left),
     top, [], [Prediction], [Result], [], mid,
     ..judged("C1", [Majority text of seven crowd workers, LibriSpeech clean and other: rank correlation with the order by the book at least 0.85 on both]),
     ..judged("C2", [The text of one worker for each recording: at least 0.75 on both]),
@@ -627,7 +627,15 @@ The keys of the crowd workers and the switch belong to a second protocol @protoc
     ..judged("E7", [Points more by the official text than by the verbatim one, and points more by the original VoxPopuli key than by its correction: rank correlation over the accurate recognizers at least 0.70]),
     ..judged("E8", [At equal errors by the verbatim text, recognizers that name VoxPopuli have fewer errors by the official one, interval below 0]),
     ..judged("M1", [This advantage on speeches outside VoxPopuli's training part is at least half of that on speeches inside (shown: inside\; outside)]),
-    ..judged("S2", [The switch on Europarl-ASR, as S1]), mid,
+    ..judged("S2", [The switch on Europarl-ASR, as S1]), end,
+  ),
+  caption: [The predictions of the second protocol, first part. C and S1 were scored first. Differences in points or correlations, 95% intervals in brackets.],
+) <second-table>
+
+#figure(
+  table(
+    columns: (auto, 1fr, 3.4cm, auto), align: (left, left, left, left),
+    top, [], [Prediction], [Result], [], mid,
     ..judged("T1", [Official text corrected only where 30% of the recognizers agree against it: rank correlation with the order by the verbatim text at least 0.95]),
     ..judged("T2", [As many random places: at least 0.30 less]),
     ..judged("T3", [These are at most 15 places in 100 words]),
@@ -645,8 +653,8 @@ The keys of the crowd workers and the switch belong to a second protocol @protoc
     ..judged("R2", [Of the pairs that both transcripts decide, at least 3% in opposite directions]),
     ..judged("R3", [The switch by these two transcripts, as S1]), end,
   ),
-  caption: [The predictions of the second protocol. C and S1 were scored first. T was added after that and before any score on Europarl-ASR, R before any recognizer had read its recordings. Differences in points or correlations, 95% intervals in brackets.],
-) <second-table>
+  caption: [The predictions of the second protocol, second part. T was added after C and S1 had been scored and before any score on Europarl-ASR, R before any recognizer had read its recordings. Intervals of 95% in brackets.],
+) <third-table>
 
 #lead[How the keys were made] We matched the CrowdSpeech files with the LibriSpeech test recordings by their texts\; #less.clean.recordings and #less.other.recordings recordings have exactly one match. The first key begins with the transcript that is closest to the other six and changes every place where more than half of the seven agree on another wording. The second key takes one of the seven transcripts at random.
 
