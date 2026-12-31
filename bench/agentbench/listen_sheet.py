@@ -9,8 +9,8 @@ number of these places is a sign of how many errors the key has: careful texts h
 words, flawed keys 2.5 or more. A random tenth of the recordings is checked completely, to tell how
 much the error rates are too low.
 
-If you have no key, use the file of one recognizer as the key. Take one that you do not want to
-compare: a key made from its transcript favors it.
+If you have no key, use the file of one recognizer as the key. Then do not compare this recognizer
+or its relatives: the key favors it, and more so the less you hear.
 
 Keep listen_sheet.html and answer_key.py beside this file. Give one JSONL file per recognizer. Each
 line is {"id":"clip1","text":"we met"}, as in answer_key.py. Use the same ids in the key. An id names

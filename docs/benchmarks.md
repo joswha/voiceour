@@ -11389,6 +11389,11 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   Earnings-22. By such a key the error rates of the seven fall 0.03 to 0.08 points more than
   those of other families, 0.02 to 0.04 even if all places are heard. The places cannot be
   skipped: if they keep the words of the key, VoxPopuli reaches 0.95 and Earnings-22 0.79.
+- **What the shorter list is worth.** Somebody could also transcribe a random part of the
+  recordings completely and rank the recognizers on it. To come as close to the order on all
+  recordings, this part must hold 82% of VoxPopuli, 55% and 45% of the two LibriSpeech tests
+  and 28 of the 35 blocks of the three Earnings-22 calls (medians of 2,000 draws). From the
+  transcript of a recognizer as the start it is 87%, 50%, 37% and 31 of 35.
 - **On a key that is right already** the shorter list changes 0.5 to 0.8 places in 100 words
   unheard. That was tried with the four careful texts themselves and a listener who confirms
   every place. The order stays at 0.995 or more, but the median error rate falls by 0.4 to
@@ -11401,13 +11406,18 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
 - **No key at all.** The transcript of one of the named seven can stand in for a missing key,
   with the shorter list made from it. With each of the seven as the start the order is 0.994 to
   0.998 on VoxPopuli, 0.984 to 0.992 and 0.994 to 0.997 on LibriSpeech and 0.986 to 0.995 on
-  Earnings-22. From the start that is closest to the other six there are 3.0, 1.1, 2.5 and 5.8
-  places in 100 words to hear, no more than from the flawed keys. The start is favored: its
-  error rate falls up to 0.3 points more than those of outsiders, and 0.4 to 0.8 on
-  Earnings-22. In 5 of 28 cases it then won, though its real place was 2 to 5. With seven
+  Earnings-22. From the start that is closest to the other six there are 3.01, 1.14, 2.46 and
+  5.75 places in 100 words to hear; from the flawed keys 3.04, 1.28, 2.83 and 6.17. With seven
   drawn from all, 200 times, 5% of the draws are below 0.955, 0.977, 0.985 and 0.833. On
-  Earnings-22 that is worse than from Rev's transcript (0.965). A test on Europarl-ASR is
-  published as T12 of the [protocol](../research/prereg/agentbench-w15.md).
+  Earnings-22 that is worse than from Rev's transcript (0.965). An independent recount found the
+  same values, and 0.875 there with other draws. A test on Europarl-ASR is published as T12 of
+  the [protocol](../research/prereg/agentbench-w15.md).
+- **The start must not compete.** Its error rate falls up to 0.34 points more than those of
+  accurate outsiders, and up to 0.79 on Earnings-22. In 5 of 28 cases it won, though its real
+  place was 2 to 5. If a random fifth of the places to hear keep the words of the start, it
+  gains 0.3 to 1.7 points; if half of them do, it wins in 73% to 100% of the trials. Without
+  the start and its family the winner still takes place 1 to 3 and 1 to 5 at the median. An
+  independent recount found the same (2,531 of 2,800 trials won by the start if half is missed).
 - **A page for the listener.** [listen_sheet.py](../bench/agentbench/listen_sheet.py) makes one
   HTML page. It plays each place of the shorter list, offers the wordings of the key and of the
   recognizers without saying whose they are, and has a random tenth of the recordings checked

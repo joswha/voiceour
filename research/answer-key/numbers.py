@@ -570,6 +570,7 @@ def shorter(w: dict) -> dict:
     wrong = {k: v["taken unheard"]["not as in the careful text, percent"] for k, v in favor.items()}
     others = [x for k, x in wrong.items() if not k.startswith("Earnings")]
     drawn = l["a shorter list for the listener, random panels"]
+    worth = [v["from the flawed key"]["percent of the recordings"] for v in l["a shorter list against a complete transcript of a part"].values()]
     vox = drawn["VoxPopuli, record of the parliament"]["drawn from all"]
     second, exact, heard = [], w["planned"].get("Europarl-ASR, exact counts"), w["planned"].get("Europarl-ASR, a shorter list for the listener")
     if exact and heard:  # predictions T6, T9 and T10
@@ -580,7 +581,7 @@ def shorter(w: dict) -> dict:
             "luck": {"median": [min(v["place"][0] for v in luck), max(v["place"][0] for v in luck)], "worst": max(v["place"][2] for v in luck), "behind": num(max(v["points behind"][2] for v in luck))},
             "good": {"places": [num(min(v["taken unheard"] for v in good), 1), num(max(v["taken unheard"] for v in good), 1)], "order": num(min(v["order"] for v in good), 3),
                      "level": [num(min(-v["level, median"] for v in good), 1), num(max(-v["level, median"] for v in good), 1)]},
-            "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())),
+            "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())), "worth": [pct(min(worth), 0), pct(max(worth), 0)],
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 
 
@@ -589,14 +590,19 @@ def no_key(w: dict) -> dict:
     l, calls = w["later"], "Earnings-22, transcript by Rev, three calls"
     sets = l["no key, one transcript as the start"]
     starts, best = [r for v in sets.values() for r in v["from"].values()], [v["from"][v["closest"]] for v in sets.values()]
-    favor = lambda rows: [num(f(r["level"]["outsiders"] - r["level"]["start"] for r in rows), 1) for f in (min, max)]  # noqa: E731
+    favor = lambda rows: num(max(r["level"]["outsiders"] - r["level"]["start"] for r in rows))  # noqa: E731
+    careless = {name: [v[f"{share}% kept"] for v in l["no key, a careless listener"].values()] for name, share in (("fifth", 20), ("half", 50))}
+    ends = lambda values: [f(values) for f in (min, max)]  # noqa: E731
+    miss = {name: {"wins": [pct(x, 0) for x in ends([r["the start wins, percent of the trials"] for r in rows])], "gain": [num(x, 1) for x in ends([r["points that the start gains more than outsiders: mean, lowest and highest start"][0] for r in rows])],
+                   "without": ends([r["start and family taken out: winner's place, median, 95%, worst"][0] for r in rows])} for name, rows in careless.items()}
     paid = list(sets[calls]["from"].values())
+    worth = [v["from a transcript"]["percent of the recordings"] for v in l["a shorter list against a complete transcript of a part"].values()]
     itself = [r for v in l["no key, who wins"].values() for r in v.values() if r["it is the start"]]
     low = [l["no key, random panels"][calls]["drawn from all"]["order"][1], l["a shorter list for the listener, random panels"][calls]["drawn from all"]["6 or more of seven agree: their words"]["order"][1]]
-    return {"order": [num(f(r["order"] for r in starts), 3) for f in (min, max)], "hear": [num(f(r["heard per 100 words"] for r in best), 1) for f in (min, max)], "starts": len(starts),
+    return {"order": [num(f(r["order"] for r in starts), 3) for f in (min, max)], "hear": [num(f(r["heard per 100 words"] for r in best), 0) for f in (min, max)], "miss": miss, "starts": len(starts),
             "first": [f(r["winner's place"] for r in starts) for f in (min, max)], "behind": num(max(r["points behind"] for r in starts)),
-            "favor": favor([r for r in starts if r not in paid]), "favor_earnings": favor(paid), "low": [num(x, 3) for x in low],
-            "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)]}
+            "favor": favor([r for r in starts if r not in paid]), "favor_earnings": favor(paid), "low": [num(x) for x in low],
+            "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)], "worth": [pct(f(worth), 0) for f in (min, max)]}
 
 
 def machine(w: dict) -> dict:
