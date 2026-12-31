@@ -636,6 +636,8 @@ def fifth(w: dict) -> dict:
              for name, k in (("vox", "VoxPopuli, record of the parliament"), ("europarl", "Europarl-ASR"), ("earnings", "Earnings-22, transcript by Rev, three calls"))}
     early = {k: [ways[k]["mended from the flawed key"]["5%"][kind]["order"][0] for kind in ("alone", "own")] for k in ways}
     tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
+    few = w["later"]["a fifth checked completely, who elects the text"]
+    weak = [(v["five of the seven farthest from the crowd"], v["the fifth alone"]) for v in few.values() if v["five of the seven farthest from the crowd"]]
     return {
         "rows": [{"name": names[k], **{f"order_{kind}": num(cell(k, kind, "order")[0], 3) for kind in kinds}, **{f"margin_{kind}": num(cell(k, kind, "margin")) for kind in kinds}, "needed": pct(d[k]["part that gives the margin of the list and a fifth, percent"]["vote of five"], 0)} for k in d],
         "order": {kind: span([cell(k, kind, "order")[0] for k in d], digits=3) for kind in kinds},
@@ -647,6 +649,8 @@ def fifth(w: dict) -> dict:
         "ten": span([x[0] for x in ten], pct, digits=0), "ten_wrong": pct(max(x[1] for x in ten)), "found": span([cell(k, "list", "best one found, percent") for k in d], pct, digits=0), "behind": num(max(cell(k, "list", "winner behind, 95%") for k in d)),
         "words": span([d[k]["words at the places to hear, percent"] for k in d], pct, digits=0), "needed": {kind: span([d[k]["part that gives the margin of the list and a fifth, percent"][kinds[kind]] for k in d], pct, digits=0) for kind in ("part", "vote")},
         "careless": {k.split("%")[0]: {"off": num(-v["rates off, median"]), "favor": num(-v["seven minus outsiders"])} for k, v in second["careless complete check"].items()}, "worse": sum(b < a for a, b in early.values()), "of": len(early),
+        "seven": {"order": span([v["five of the named seven"]["order"][0] for v in few.values()], digits=3), "apart": num(max(abs(few[k]["five of the named seven"]["margin"] - few[k]["five of all, one of a family"]["margin"]) for k in large)), "earnings": num(few["Earnings-22, transcript by Rev, three calls"]["five of the named seven"]["margin"])},
+        "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
         "curve": curve}
 

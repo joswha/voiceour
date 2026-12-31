@@ -7648,6 +7648,22 @@
   },
   "worse": 4,
   "of": 5,
+  "seven": {
+   "order": [
+    "0.938",
+    "0.996"
+   ],
+   "apart": "0.02",
+   "earnings": "0.89"
+  },
+  "weak": {
+   "wider": [
+    "1.1",
+    "1.4"
+   ],
+   "holds": "90%",
+   "sets": 4
+  },
   "tool": {
    "estimate": {
     "order": [

@@ -11583,6 +11583,13 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
 - **What the shorter list is worth.** Its places hold 2% to 11% of the words. For the same margin
   26% to 47% of the recordings must be checked completely with the vote of five, and 49% to 82% if
   only the checked part counts. The vote does a large part of the work alone.
+- **Seven recognizers are enough for the vote.** If five of the named seven elect the text, the
+  orders are 0.991, 0.987, 0.996, 0.938 and 0.996 and the margins 0.34, 0.19, 0.27, 0.89 and 0.32
+  points, in the order of the table. If five of the worst recognizers do, the margins are 1.1 to 1.4
+  times as wide as from the fifth alone, but they still hold in 90% to 95% of the cases.
+- **A plain random draw is good enough.** Recordings drawn with chances by their length, or by the
+  distance of the recognizers to the vote, give no narrower margins for the same number of words
+  (0.24 to 0.29 points instead of 0.21 to 0.23 with the shorter list on VoxPopuli and Europarl-ASR).
 - **What can go wrong.** If the person finds four of five differences that are left on Europarl-ASR,
   the rates stay 0.29 points too low at the median and a quarter of the seven's advantage remains.
   With a twentieth of the recordings the own correction makes the order by the shorter list worse on
