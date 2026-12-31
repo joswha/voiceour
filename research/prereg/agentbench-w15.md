@@ -375,6 +375,34 @@ Digests: `score_zero.py` sha256 `0662984f2637db0bdb76ceda917b5dad2ff648e3ebd9dc8
 `zero.py` sha256 `ffa56e0f9948b894c49b624bd01189d1ced824386cdfaf5bfc4d31a8b415cee3`,
 `half_favor.py` sha256 `dba1a7fb0d7068213a18be0a773357833514d553ca67799d81215cfdd4b95417`.
 
+## Eleventh addition, 31 December: the same error in the key and in a transcript
+
+Also written before any recognizer was compared with a text of Europarl-ASR. Why does a flawed
+key order recognizers badly, if as many random changes do little harm? A recognizer profits from
+a wrong key only by making the same error at the same place. On the open recordings we took this
+away in two ways. The changes of the flawed key moved to random other places; or random words of
+the careful text took the place of the flawed key's words, also where it leaves a word out. That
+was a search. The table shows the correlation of the accurate recognizers' order with their order
+by the careful text (medians of 20 draws), and how much of the gap to 1 the random words close:
+
+| Flawed key | As it is | Same changes, other places | Random words, same places | Closed |
+| --- | --- | --- | --- | --- |
+| VoxPopuli | −0.03 | 0.999 | 0.774 | 78% |
+| LibriSpeech clean, seven workers | 0.595 | 0.999 | 0.936 | 84% |
+| LibriSpeech clean, one worker | 0.522 | 0.999 | 0.940 | 88% |
+| LibriSpeech other, seven workers | 0.569 | 1.000 | 0.976 | 94% |
+| LibriSpeech other, one worker | 0.582 | 0.999 | 0.977 | 94% |
+| Earnings-22, three calls | 0.484 | 0.994 | 0.661 | 34% |
+
+The test:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T13 | Europarl-ASR, the official text: random words at the same places close at least half of the gap, and the same changes at random other places reach at least 0.95 | 75% and 0.99 |
+
+Digests: `why_e.py` sha256 `5dbcf36faa0f2d15b2327d3aad9904adde564ee0f945e0b0d0fd524d6a001ec1`,
+`why.py` sha256 `dffd9439bb19c018746a765155dcc931de5a5a08b618c599578b52f801977619`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
