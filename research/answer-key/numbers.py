@@ -501,6 +501,23 @@ def two_transcripts(w: dict) -> dict:
             "switch": {r: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": v[k]["places among the accurate runs"]} for k in ("nonverbatim", "verbatim")} for r, v in d["switch"].items()}}
 
 
+def alarm(w: dict) -> dict:
+    """Does the order by a key agree with the order by a vote of five, which needs no key?"""
+    l = w["later"]
+    names = {"VoxPopuli, record of the parliament": "VoxPopuli, record of the parliament", "LibriSpeech clean, seven amateurs": "LibriSpeech clean, seven crowd workers", "LibriSpeech clean, one amateur": "LibriSpeech clean, one crowd worker",
+             "LibriSpeech other, seven amateurs": "LibriSpeech other, seven crowd workers", "LibriSpeech other, one amateur": "LibriSpeech other, one crowd worker", "Earnings-22, transcript by Rev, three calls": "Earnings-22, transcript by Rev, three calls"}
+    known = l["an alarm for flawed keys"]
+    rows = [{"name": name, "flawed": with_range(known[k]["flawed and five"]), "careful": with_range(known[k]["careful and five"])} for k, name in names.items()]
+    present = l["the present keys and the named panel"]
+    few = l["an alarm for flawed keys, few recognizers"]
+    blind = l["an alarm for flawed keys, without knowing who is accurate"]
+    values = lambda who, key: [v[who][key] for k, v in blind.items()]  # noqa: E731
+    return {"rows": rows, "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min(v["careful and five"][0] for v in known.values() if isinstance(v, dict)), 3),
+            "half": {"flawed": num(max(values("closest half", "flawed"))), "careful": num(min(values("closest half", "careful")))}, "all": {"flawed": num(max(values("all", "flawed"))), "careful": num(min(values("all", "careful")))}, "present": {k: num(v["key and vote of five"], 3) for k, v in present.items()},
+            "work": {k: {"places": f"{v['places']:,}", "per": num(v["per 100 words"], 1), "hours": num(v["hours"], 1)} for k, v in present.items()},
+            "few": {name: {n: {k: [num(x) for x in v[k]] for k in ("flawed", "careful")} for n, v in few[name].items()} for name in few}}
+
+
 def second_gates(w: dict) -> dict:
     """The predictions of the second protocol, judged by the limits that were published with them. A part that has not been scored yet is missing."""
     p, out = w["planned"], {}
@@ -549,6 +566,9 @@ def second_gates(w: dict) -> dict:
         level = v["level with a tenth checked completely"]
         put("T6", num(v["order"]), v["order"] >= 0.95)
         put("T7", f"{signed(level[1])} to {signed(level[2])}", max(-level[1], level[2]) <= 0.5)
+    if v := p.get("Europarl-ASR, the alarm"):
+        rings, silent = v["official and five"], v["verbatim and five"]
+        put("T8", f"{with_range(rings)}; {num(silent[0])}", rings[0] < 0.9 and rings[2] < 0.9 and silent[0] >= 0.9)
     if d := p.get("two transcripts by Rev"):
         o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
         put("R1", with_range(o), o[0] <= 0.9)
@@ -623,7 +643,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second), "alarm": alarm(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

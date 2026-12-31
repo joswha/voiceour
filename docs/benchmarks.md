@@ -11254,6 +11254,35 @@ follows was found afterwards, without a plan.
   Parakeet TDT 0.6B v3, and the switch turns on learned weights, not only a rule for
   writing.
 
+## AgentBench W15: an alarm for flawed keys — 2026-12-31
+
+**Whether a key orders recognizers badly shows without a careful text. For all six flawed
+keys that we have, the order by the key disagrees with the order by a vote of five
+recognizers; for the careful texts of the same recordings it agrees.** This is a search on
+open recordings; its test on Europarl-ASR is frozen in the
+[protocol](../research/prereg/agentbench-w15.md). The values are rank correlations of the
+accurate recognizers with the [vote of five](#agentbench-w14-a-panel-of-five-as-judge--2026-12-31).
+
+| Flawed key | Key against vote of five | Careful text against vote of five | The same among the half closest to all others |
+|---|---:|---:|---|
+| VoxPopuli, record of the parliament | 0.02 | 0.99 | −0.45 and 0.98 |
+| LibriSpeech clean, seven workers | 0.73 | 0.96 | 0.27 and 0.90 |
+| LibriSpeech clean, one worker | 0.67 | 0.96 | 0.07 and 0.90 |
+| LibriSpeech other, seven workers | 0.60 | 0.99 | 0.14 and 0.96 |
+| LibriSpeech other, one worker | 0.61 | 0.99 | 0.26 and 0.96 |
+| Earnings-22, transcript by Rev, three calls | 0.42 | 0.946 | 0.67 and 0.95 |
+
+- **The present keys raise no alarm**: AMI 0.959, GigaSpeech 0.955, SPGISpeech 0.989,
+  LibriSpeech 0.962 and 0.991, corrected Earnings-22 0.981, corrected VoxPopuli 0.989.
+- **It needs many recognizers.** With 40 of the accurate ones, drawn at random, the original
+  VoxPopuli key gives 0.26 or less in 95% of the draws and the correction 0.93 or more. With
+  20 one draw in twenty gives the correction less than 0.55.
+- **An alarm is no verdict.** It says that somebody should listen. A key whose habits the
+  five judges share raises none.
+- `answer_key.py rank *.jsonl --key key.jsonl --panel 5` gives both values. With all 122
+  recognizers on VoxPopuli they are 0.44 and −0.41 for the original key and 0.99 and 0.98 for
+  the correction.
+
 ## AgentBench W15: where to listen — 2026-12-31
 
 **In a simulation, the words of a careful text at a few places, chosen by recognizers,

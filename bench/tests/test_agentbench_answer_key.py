@@ -126,6 +126,23 @@ def test_nobody_votes_on_the_text_it_is_judged_by(tmp_path, capsys):
     assert rows["p"] == rows["q"] == (4.5, 2, 4.5)
 
 
+def test_alarm_compares_the_key_with_the_panel(tmp_path, capsys):
+    said = "we met nine times this year in the old house by the lake and ate fish".split()
+    lines, free = {}, iter(range(len(said)))
+    for mistakes in range(6):  # reader k has k mistakes, at places where nobody else has one
+        at = [next(free) for _ in range(mistakes)]
+        lines[f"r{mistakes}"] = " ".join("wrong" if i in at else w for i, w in enumerate(said))
+    files = [write(tmp_path / name, x=line) for name, line in lines.items()]
+    good, flawed = write(tmp_path / "good", x=" ".join(said)), write(tmp_path / "flawed", x=lines["r5"])
+    result, _ = run(capsys, "rank", *files, "--panel", "3", "--key", good)
+    assert result["key_panel_spearman"] == pytest.approx(1)
+    result, _ = run(capsys, "rank", *files, "--panel", "3", "--key", flawed)
+    assert result["key_panel_spearman"] == pytest.approx(1 / 7)  # the last reader jumps to the first place
+    assert result["key_panel_spearman_closer_half"] == pytest.approx(1)  # it is not among the closer three
+    result, _ = run(capsys, "rank", *files, "--panel", "3")
+    assert "key_panel_spearman" not in result
+
+
 @pytest.mark.parametrize("size", ["2", "4", "1", "5"])
 def test_panel_size_must_allow_a_majority_without_the_judged_reader(tmp_path, capsys, size):
     files = [write(tmp_path / name, x="we met") for name in "abcde"]

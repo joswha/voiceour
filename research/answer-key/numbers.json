@@ -6065,6 +6065,256 @@
   }
  },
  "two": {},
+ "alarm": {
+  "rows": [
+   {
+    "name": "VoxPopuli, record of the parliament",
+    "flawed": "0.02 (−0.09 to 0.14)",
+    "careful": "0.99 (0.98 to 0.99)"
+   },
+   {
+    "name": "LibriSpeech clean, seven crowd workers",
+    "flawed": "0.73 (0.62 to 0.82)",
+    "careful": "0.96 (0.94 to 0.98)"
+   },
+   {
+    "name": "LibriSpeech clean, one crowd worker",
+    "flawed": "0.67 (0.54 to 0.78)",
+    "careful": "0.96 (0.94 to 0.98)"
+   },
+   {
+    "name": "LibriSpeech other, seven crowd workers",
+    "flawed": "0.60 (0.51 to 0.68)",
+    "careful": "0.99 (0.98 to 0.99)"
+   },
+   {
+    "name": "LibriSpeech other, one crowd worker",
+    "flawed": "0.61 (0.50 to 0.71)",
+    "careful": "0.99 (0.98 to 0.99)"
+   },
+   {
+    "name": "Earnings-22, transcript by Rev, three calls",
+    "flawed": "0.42 (0.30 to 0.51)",
+    "careful": "0.95 (0.86 to 0.97)"
+   }
+  ],
+  "highest": "0.73",
+  "lowest": "0.946",
+  "half": {
+   "flawed": "0.67",
+   "careful": "0.90"
+  },
+  "all": {
+   "flawed": "0.86",
+   "careful": "0.97"
+  },
+  "present": {
+   "LibriSpeech clean": "0.962",
+   "LibriSpeech other": "0.991",
+   "AMI": "0.959",
+   "GigaSpeech": "0.955",
+   "SPGISpeech": "0.989",
+   "Earnings22, corrected": "0.981",
+   "VoxPopuli, corrected": "0.989",
+   "VoxPopuli, original": "0.017"
+  },
+  "work": {
+   "LibriSpeech clean": {
+    "places": "879",
+    "per": "1.7",
+    "hours": "5.4"
+   },
+   "LibriSpeech other": {
+    "places": "1,736",
+    "per": "3.3",
+    "hours": "5.3"
+   },
+   "AMI": {
+    "places": "6,046",
+    "per": "7.3",
+    "hours": "8.0"
+   },
+   "GigaSpeech": {
+    "places": "23,339",
+    "per": "5.9",
+    "hours": "35.1"
+   },
+   "SPGISpeech": {
+    "places": "24,970",
+    "per": "2.6",
+    "hours": "100.0"
+   },
+   "Earnings22, corrected": {
+    "places": "920",
+    "per": "6.0",
+    "hours": "1.9"
+   },
+   "VoxPopuli, corrected": {
+    "places": "624",
+    "per": "3.5",
+    "hours": "2.0"
+   },
+   "VoxPopuli, original": {
+    "places": "1,016",
+    "per": "5.7",
+    "hours": "2.0"
+   }
+  },
+  "few": {
+   "VoxPopuli, record of the parliament": {
+    "10": {
+     "flawed": [
+      "0.41",
+      "−0.18",
+      "0.81"
+     ],
+     "careful": [
+      "0.82",
+      "0.28",
+      "0.98"
+     ]
+    },
+    "20": {
+     "flawed": [
+      "0.17",
+      "−0.28",
+      "0.62"
+     ],
+     "careful": [
+      "0.95",
+      "0.55",
+      "0.99"
+     ]
+    },
+    "40": {
+     "flawed": [
+      "0.03",
+      "−0.17",
+      "0.26"
+     ],
+     "careful": [
+      "0.98",
+      "0.93",
+      "0.99"
+     ]
+    }
+   },
+   "LibriSpeech clean, seven amateurs": {
+    "10": {
+     "flawed": [
+      "0.74",
+      "0.34",
+      "0.94"
+     ],
+     "careful": [
+      "0.95",
+      "0.78",
+      "1.00"
+     ]
+    },
+    "20": {
+     "flawed": [
+      "0.68",
+      "0.35",
+      "0.85"
+     ],
+     "careful": [
+      "0.97",
+      "0.90",
+      "0.99"
+     ]
+    },
+    "40": {
+     "flawed": [
+      "0.70",
+      "0.55",
+      "0.82"
+     ],
+     "careful": [
+      "0.97",
+      "0.94",
+      "0.99"
+     ]
+    }
+   },
+   "LibriSpeech other, seven amateurs": {
+    "10": {
+     "flawed": [
+      "0.66",
+      "0.15",
+      "0.93"
+     ],
+     "careful": [
+      "0.97",
+      "0.88",
+      "1.00"
+     ]
+    },
+    "20": {
+     "flawed": [
+      "0.61",
+      "0.27",
+      "0.80"
+     ],
+     "careful": [
+      "0.98",
+      "0.92",
+      "0.99"
+     ]
+    },
+    "40": {
+     "flawed": [
+      "0.60",
+      "0.45",
+      "0.74"
+     ],
+     "careful": [
+      "0.99",
+      "0.97",
+      "0.99"
+     ]
+    }
+   },
+   "Earnings-22, transcript by Rev, three calls": {
+    "10": {
+     "flawed": [
+      "0.40",
+      "−0.13",
+      "0.92"
+     ],
+     "careful": [
+      "0.86",
+      "0.56",
+      "0.98"
+     ]
+    },
+    "20": {
+     "flawed": [
+      "0.44",
+      "0.05",
+      "0.75"
+     ],
+     "careful": [
+      "0.92",
+      "0.75",
+      "0.96"
+     ]
+    },
+    "40": {
+     "flawed": [
+      "0.40",
+      "0.31",
+      "0.57"
+     ],
+     "careful": [
+      "0.94",
+      "0.89",
+      "0.96"
+     ]
+    }
+   }
+  }
+ },
  "languages_table": [
   {
    "set": "aishell1_zh",
