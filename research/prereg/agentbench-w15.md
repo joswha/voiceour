@@ -1,0 +1,151 @@
+# AgentBench W15: does it happen again?
+
+Frozen on 31 December 2026, before any recognizer was scored on the texts named
+here. [W14](agentbench-w14.md) and the later studies in the
+[paper draft](../answer-key/README.md) rest on one key with one correction, that
+of VoxPopuli, made by one company. Some of their findings had no plan. This
+protocol tests them once more on recordings and keys that other people made. It
+is research and changes nothing in the app.
+
+## Part E: a second corpus from the European Parliament
+
+### Recordings and texts
+
+[Europarl-ASR](https://github.com/mllpresearch/Europarl-ASR) (Garcés Díaz-Munío
+et al., Interspeech 2021, CC BY 4.0) holds 412 English speeches for development
+and test, 16.6 hours, by 21 members of parliament and 12 guests, from 2008 to
+2020. Every speech has two texts:
+
+- the **official** record of the parliament, edited for readers;
+- a **verbatim** text. The authors of the corpus corrected the official text by
+  hand while listening, and published it in 2021. No recognizer released later
+  can have touched it. It starts from the official text, so some of its errors
+  may remain.
+
+By the leaderboard's own words and scorer the verbatim text has 10.4 word errors
+if the official one is the key. That was measured before this protocol. No output
+of a recognizer has been compared with either text, and nobody here has read one.
+Transcription started before this file was published.
+
+### Recognizers
+
+Of the 122 single models of W14 we take every one that can be read without an
+account, that the installed release of `transformers` (5.27.1) or NVIDIA NeMo
+loads without code from its repository, whose licence needs no separate agreement
+and does not forbid commercial use, and that has at most ten billion parameters.
+These are 65. One does not load (Luciole 8B). The others:
+
+- **19 earlier ones**, released by December 2023: wav2vec 2.0 base and large
+  (960h, lv60-self, robust), HuBERT large and extra large, data2vec audio base and
+  large, wav2vec 2.0 Conformer (relative and rotary positions), Whisper large v3,
+  Conformer CTC small and large, FastConformer CTC and transducer large, Parakeet
+  CTC and RNNT with 0.6 and 1.1 billion parameters.
+- **45 later ones**: Parakeet TDT 1.1B, 0.6B v2 and v3, TDT-CTC 110M and Ultra,
+  Canary 180M flash, 1B flash and 1B v2, Nemotron streaming (English and 3.5),
+  Whisper large v3 turbo, Distil-Whisper v3.5, TheWhisper turbo, Moonshine base and
+  tiny, Moonshine streaming medium, small and tiny, Granite Speech 3.3 (2B and 8B),
+  4.0 1B, 4.1 2B, 5.0 2B and 5.0 470M, Voxtral Mini 3B and 4B Realtime,
+  Fun-ASR-Nano, GLM-ASR-Nano, VibeVoice ASR, Qwen3-ASR 0.6B and 1.7B, Gemma 4 E2B
+  and E4B, MOSS-Transcribe-Diarize, TranscribePsy 250M, TranscribePsy2 250M and
+  0.6B, Fluid Speech Pro, Ribbon 1, Rumble 2 Flash, orukqwen 1.7B, Musci-ASR,
+  Odesa 1 Mini, aispeech-ASR 1206 and Trelis streaming.
+
+**Accurate** recognizers are those of W14, below 5% word errors by the correction
+on the first half of VoxPopuli. 50 of the 64 are.
+
+We run them ourselves with the decoding of their leaderboard entries, in pieces of
+at most 26 seconds that are cut at quiet points without looking at a text. Before
+that each one transcribes 60 VoxPopuli recordings. If its word errors there
+differ from those of its public transcripts by more than one point, or if it
+fails for a technical reason, it is left out and named.
+
+### Measures
+
+As in the paper: the leaderboard's normalizer and word scorer, commit
+`bb38efd2f1bdac5775baef730cd4d338f4137e42`; **crowd distance**, the mean word
+distance to all other recognizers; the **vote of five**, the distance to a text
+elected by the five recognizers closest to the crowd, one of a family and none of
+the judged recognizer's own. All 412 speeches count together. Intervals are 95%,
+from 4,000 redraws of the 33 speakers.
+
+### Predictions
+
+The expected numbers come from the same measures on VoxPopuli with the same 65
+recognizers. Those values are in the last column. We expect somewhat weaker
+effects here.
+
+| | Prediction and limit | Expected | VoxPopuli |
+| --- | --- | --- | --- |
+| E1 | Accurate recognizers: rank correlation of the order by the official text with the order by the verbatim text at most 0.50 | 0.0 | −0.21 |
+| E2 | The same for crowd distance at least 0.80, and its lead over the official text at least 0.30 with an interval above zero | 0.90 | 0.93 |
+| E3 | The same for the vote of five at least 0.90 | 0.96 | 0.99 |
+| E4 | Progress is hidden: by the official text the best later recognizer is not significantly better than the best earlier one, and by the verbatim text it is, by at least 0.5 points | +0.2 and −1.3 | +0.15 and −1.72 |
+| E5 | Pairs of accurate recognizers: of those that the official text decides, the verbatim text decides at least 20% the other way; of those that crowd distance decides, at most 5% | 40% and 2% | 47% and 1% |
+| E6 | Where at least half of the recognizers agree against a word of the official text, the verbatim text has changed that word in at least 80% of the cases | 88% | 92% |
+| E7 | The same recognizers profit: errors by the official text minus errors by the verbatim text, over the accurate recognizers, has a rank correlation of at least 0.70 with the same difference on VoxPopuli | 0.85 | |
+| E8 | At equal errors by the verbatim text, recognizers that name VoxPopuli as training material have fewer errors by the official text than the others, interval below zero (families redrawn) | −0.9 points | −0.93 |
+
+**Memory or style.** All sessions of these speeches are in VoxPopuli. For 179
+speeches at least half of the official words stand in VoxPopuli's training part,
+for 77 less than a tenth. None is in its test part.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| M1 | The advantage of E8 on the unseen speeches is at least half of that on the seen ones | 0.9 of it |
+
+If M1 holds, the advantage is mostly a style that was learned and not a memory of
+these texts. The two groups of speeches differ in other ways too, so this is weak
+evidence.
+
+## Part S: one recognizer, two styles
+
+Three recognizers have a switch between verbatim text and edited text: Ribbon 1,
+TranscribePsy2 0.6B and Fluid Speech Pro. The edited mode leaves out repeated
+words and fillers. Their entries on the leaderboard turn it on for SPGISpeech,
+whose key is edited, as the rules of the leaderboard allow. The switch changes
+the style and as little as possible of the hearing. We run each recognizer in both
+modes, on the 628 VoxPopuli recordings with two keys and on Europarl-ASR.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| S1 | VoxPopuli, all three: with the edited mode the word errors by the original key fall, and those by the correction rise | −0.3 and +0.3 points |
+| S2 | The same on Europarl-ASR with the official and the verbatim text | −0.4 and +0.4 points |
+
+## Part C: a careless key
+
+[CrowdSpeech](https://github.com/Toloka/CrowdSpeech) (Pavlichenko, Stelmakh and
+Ustalov, 2021, CC BY 4.0) holds up to seven transcripts of every recording of
+LibriSpeech test-clean and test-other, typed by crowd workers. We make two keys
+from them: the majority text of all workers, voted with our public tool, and the
+text of one worker drawn at random for each recording. Against the text of the
+book the first has 5.3% wrong words on test-clean and 10.5% on test-other, the
+second 17.5% and 24.3%. The original VoxPopuli key has 6.3% by the same count.
+We know these numbers. No recognizer has been scored with a careless key.
+
+If the amount of errors decided how well a key orders recognizers, these keys
+would be worse than the record of the parliament. We expect the opposite, because
+the errors of a stranger are not learned by some recognizers and not by others.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| C1 | Accurate recognizers with public transcripts of LibriSpeech (78 and 77): rank correlation of the order by the majority text with the order by the book at least 0.85 on both parts | 0.95 |
+| C2 | The same for the text of one worker, at least 0.75 on both parts | 0.90 |
+
+## Rules
+
+Every program runs once on complete input. Part C and the VoxPopuli half of part
+S can run first, because their transcripts are ready earlier. If a program stops
+for a technical reason, the fault is mended without looking at results, and the
+mending is reported. A prediction that fails is reported as failed in the paper.
+Nothing is tuned afterwards. The programs were tried on invented output.
+
+Digest of the record that names every program, list and input:
+
+`frozen.json` sha256 `be4087c9a3e9e71a9aa5a83ef0a1c5e3e478086433ee6fc907889131ff090fee`
+
+### Known limits
+
+This is the same parliament as VoxPopuli, so parts E and M say nothing about
+other kinds of speech. The verbatim text was made by one group, starting from the
+official one. The three recognizers of part S descend from one model, Parakeet TDT
+0.6B v3. For LibriSpeech the text of the book is not perfect either.
