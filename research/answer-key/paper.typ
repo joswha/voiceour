@@ -523,7 +523,7 @@ Some recognizers have a switch between verbatim text and text that is edited for
   caption: [Two careful transcripts of the same #two.recordings recordings, and one switch. Each gray circle is one of the #two.accurate accurate recognizers\; one with more than 16% errors lies outside. The arrows lead from the verbatim mode of a recognizer to its edited mode. Places are those among the accurate recognizers, each in one mode at a time.],
 ) <fig-two>
 
-Even two careful transcripts of the same speech give different orders. Rev has published #two.recordings recordings, 27.3 hours of podcasts and earnings calls, with two transcripts each, both made by its own transcribers @mcnamara. One is verbatim. The other is lightly edited for readers. Both are legitimate. We ran #two.runs recognizers with at most four billion parameters. Three predictions were published before any of them had read these recordings, and ten more before we compared a transcript with one of Rev's @protocol2 (@third-table). If the edited transcript is the key, the verbatim one has #two.own word errors, and #two.beat of the recognizers have fewer.
+Even two careful transcripts of the same speech give different orders. Rev has published #two.recordings recordings, 27.3 hours of podcasts and earnings calls, with two transcripts each, both made by its own transcribers @mcnamara. One is verbatim. The other is lightly edited for readers. Both are legitimate. We ran #two.runs recognizers with at most four billion parameters. Three predictions were published before any of them had read these recordings, and ten more before we compared a transcript with one of Rev's @protocol2 (@fourth-table). If the edited transcript is the key, the verbatim one has #two.own word errors, and #two.beat of the recognizers have fewer.
 
 The orders of the #two.accurate accurate recognizers by the two transcripts agree at only #two.order (@fig-two). On the 16 podcasts alone it is #two.parts.rev16, on the ten calls #two.parts.e22. Without any one of the recordings it is #two.again.left.at(0) to #two.again.left.at(1)#later. The rules for words matter too. Ours are those of the leaderboard, which drop hesitations and write numbers in one way. With the hesitations kept the orders agree at #two.again.fillers, and with the numbers left as written at #two.again.numbers#later. Of the #two.both pairs that both transcripts decide, #two.opposite are decided in opposite directions. And one switch is enough to turn the order around. With its edited mode TranscribePsy2 0.6B goes from place #psy.nonverbatim.places.at(0) to place #psy.nonverbatim.places.at(1) by the edited transcript, and from place #psy.verbatim.places.at(0) to #psy.verbatim.places.at(1) by the verbatim one. All three recognizers with such a switch move in these directions, as we had predicted. Of all #two.runs the best one by the verbatim transcript is TheWhisper large v3 turbo. By the edited one it is Whisper large v3 turbo, from which the other was made. (It is not among the #two.accurate, because it has more than 5% errors on VoxPopuli.) So a key can be made with care and still be only one of two possible yardsticks. No listener can settle that. The owner of a benchmark has to say which text he wants.
 
@@ -800,7 +800,15 @@ The keys of the crowd workers and the switch belong to a second protocol @protoc
     ..judged("T10", [The best accurate recognizer by the official text takes place 10 or worse by the verbatim text, the best one by the key of T9 place 3 or better]),
     ..judged("T11", [Places where at least six of the seven agree against the key: at least 2.0 in 100 words of the official text, at most 1.0 in the verbatim text]),
     ..judged("T12", [No key: the transcript of the one of the seven that is closest to the other six is the start of the shorter list. Order at least 0.95, and no more places to hear than from the official text (shown: order\; places in 100 words from the transcript and from the official text)]),
-    ..judged("T13", [The same error twice: random words at the places where the official text is wrong close at least half of the gap between its correlation and 1, and its own changes at random other places reach at least 0.95]), mid,
+    ..judged("T13", [The same error twice: random words at the places where the official text is wrong close at least half of the gap between its correlation and 1, and its own changes at random other places reach at least 0.95]), end,
+  ),
+  caption: [The predictions of the second protocol, second part: Europarl-ASR, where to listen and what harms an order. They were added after C and S1 had been scored and before any score on Europarl-ASR. Intervals of 95% in brackets.],
+) <third-table>
+
+#figure(
+  table(
+    columns: (auto, 1fr, 3.4cm, auto), align: (left, left, left, left),
+    top, [], [Prediction], [Result], [], mid,
     ..judged("R1", [Two professional transcripts of the same calls and podcasts, verbatim and edited: rank correlation of the two orders of the accurate recognizers at most 0.90]),
     ..judged("R2", [Of the pairs of accurate recognizers that both transcripts decide, at least 3% in opposite directions]),
     ..judged("R3", [The switch by these two transcripts, as S1]),
@@ -815,8 +823,8 @@ The keys of the crowd workers and the switch belong to a second protocol @protoc
     ..judged("R12", [The shorter list alone, begun with the transcript of a recognizer, sees at least 80% of these better versions with the edited transcript]),
     ..judged("R13", [Of the pairs of the ten best that the verbatim transcript decides, the vote of five puts at most 75% the same way round]), end,
   ),
-  caption: [The predictions of the second protocol, second part. T was added after C and S1 had been scored and before any score on Europarl-ASR, R1 to R3 before any recognizer had read its recordings, and R4 to R13 before any of these transcripts was compared with one by Rev. Intervals of 95% in brackets.],
-) <third-table>
+  caption: [The predictions of the second protocol, third part: the two transcripts by Rev. R1 to R3 were published before any recognizer had read the recordings, R4 to R13 before any of our transcripts was compared with one by Rev. Intervals of 95% in brackets.],
+) <fourth-table>
 
 #lead[How the keys were made] We matched the CrowdSpeech files with the LibriSpeech test recordings by their texts\; #less.clean.recordings and #less.other.recordings recordings have exactly one match. The first key begins with the transcript that is closest to the other six and changes every place where more than half of the seven agree on another wording. The second key takes one of the seven transcripts at random.
 
