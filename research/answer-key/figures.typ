@@ -251,7 +251,7 @@
   let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
   let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
   canvas(448pt, h + 42pt, {
-    frame(x0, y0, w, h, xs, ys, range(0, calc.ceil(xmax), step: if xmax > 9 { 2 } else { 1 }), (0, 0.2, 0.4, 0.6, 0.8, 1.0), [Places that are listened to, per 100 words of the key], [Agreement with the careful key])
+    frame(x0, y0, w, h, xs, ys, range(0, calc.ceil(xmax), step: if xmax > 9 { 2 } else { 1 }), (0, 0.2, 0.4, 0.6, 0.8, 1.0), [Corrected places per 100 words of the key], [Agreement with the careful key])
     for s in sets {
       for i in range(1, s.d.x.len()) {
         seg(px(s.d.x.at(i - 1)), py(s.d.random.at(i - 1)), px(s.d.x.at(i)), py(s.d.random.at(i)), stroke: (paint: s.paint.lighten(30%), thickness: 0.8pt, dash: "densely-dotted"))

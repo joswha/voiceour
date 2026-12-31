@@ -276,6 +276,11 @@ stopped or because its 60 test transcripts did not match the public ones. Only
   hears a piece at once instead of step by step, and a few selections by a mask are made
   on the main processor, where they do not fail. These change the speed and not the
   method.
+- Granite 4.0 1B, 4.1 2B and 5.0 2B, Canary 1B v2 and MOSS could not have run as the
+  program asked them. They now get the request of the leaderboard's programs, without
+  its shortcut for Granite's speed. MOSS is loaded from Hugging Face's own copy
+  (`hf-audio/MOSS-Transcribe-Diarize-HF`), which has the same weights under the names that
+  the library expects.
 
 One mistake of part C was found by a reviewer after the scoring. The program read the
 files of CrowdSpeech line by line, but 404 and 608 transcripts have a line break inside

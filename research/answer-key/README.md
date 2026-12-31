@@ -18,5 +18,7 @@ uv --no-config run --no-project --python 3.12 --with typst==0.15.2 python -c \
   "import typst; typst.compile('research/answer-key/paper.typ', output='.build/answer-key.pdf', ignore_system_fonts=True)"
 ```
 
-The PDF stays out of Git. The tool of the paper is
-[answer_key.py](../../bench/agentbench/answer_key.py); `--help` explains it.
+The PDF stays out of Git. The tools of the paper are
+[answer_key.py](../../bench/agentbench/answer_key.py), which compares transcripts and keys, and
+[panel_transcribe.py](../../bench/agentbench/panel_transcribe.py), which runs seven open recognizers
+on a folder of recordings. `--help` explains them.

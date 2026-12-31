@@ -486,6 +486,21 @@ def second_corpus(w: dict) -> dict:
     return out
 
 
+def two_transcripts(w: dict) -> dict:
+    """Podcasts and earnings calls with two professional transcripts, verbatim and edited for readers: what the choice between them does to the order."""
+    d = w["planned"].get("two transcripts by Rev")
+    if d is None:
+        return {}
+    acc, q, prog = d["order, accurate"], d["pairs decided by both transcripts"], d["progress"]
+    columns = d["per run"]["columns"]
+    best = lambda k: prog[k]["best later"] if prog[k]["best later"][1] < prog[k]["best earlier"][1] else prog[k]["best earlier"]  # noqa: E731
+    return {"runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
+            "order": with_range(acc["nonverbatim"]), "crowd": {k: with_range(acc[k]) for k in ("crowd", "five")}, "all": num(d["order, all"]["nonverbatim"][0]), "both": f"{q['both']:,}", "opposite": pct(100 * q["opposite"] / q["both"], 0 if q["opposite"] / q["both"] >= 0.01 else 1),
+            "best": {k: [best(k)[0], num(best(k)[1])] for k in ("verbatim", "nonverbatim")}, "parts": {k: num(v["order, accurate"]["nonverbatim"][0]) for k, v in d["parts"].items()},
+            "points": [[r[columns.index("nonverbatim")], r[columns.index("verbatim")]] for r in d["per run"]["rows"] if r[columns.index("accurate")]],
+            "switch": {r: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": v[k]["places among the accurate runs"]} for k in ("nonverbatim", "verbatim")} for r, v in d["switch"].items()}}
+
+
 def second_gates(w: dict) -> dict:
     """The predictions of the second protocol, judged by the limits that were published with them. A part that has not been scored yet is missing."""
     p, out = w["planned"], {}
@@ -530,6 +545,10 @@ def second_gates(w: dict) -> dict:
     if v := p.get("Europarl-ASR, few recognizers point, 100 draws"):
         v = v["7 recognizers, at least 2 agree"]["order"]
         put("T5", f"{num(v['median'])}; {num(v['5% of draws below'])}", v["median"] >= 0.97 and v["5% of draws below"] >= 0.9)
+    if v := p.get("Europarl-ASR, the named panel"):
+        level = v["level with a tenth checked completely"]
+        put("T6", num(v["order"]), v["order"] >= 0.95)
+        put("T7", f"{signed(level[1])} to {signed(level[2])}", max(-level[1], level[2]) <= 0.5)
     if d := p.get("two transcripts by Rev"):
         o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
         put("R1", with_range(o), o[0] <= 0.9)
@@ -551,15 +570,20 @@ def where(w: dict) -> dict:
     names = {"VoxPopuli, original key": "vox", "LibriSpeech clean, majority of seven": "clean", "LibriSpeech other, majority of seven": "other"}
     steps = ("80%", "50%", "30%", "20%", "10%")
 
-    def curve(v: dict, few: dict) -> dict:
-        five = few["5 recognizers, at least 2 agree"]
+    def curve(v: dict) -> dict:
+        at = v["30%"]
         return {"x": [0] + [v[k]["places per 100 words"] for k in steps], "y": [v["nothing corrected"]["order"][0]] + [v[k]["order"][0] for k in steps], "random": [v["nothing corrected"]["order"][0]] + [v[k]["order after as many random places, mean of draws"] for k in steps],
-                "before": num(v["nothing corrected"]["order"][0]), "after": with_range(v["30%"]["order"]), "point": num(v["30%"]["order"][0]), "places": num(v["30%"]["places per 100 words"], 1), "heard": pct(v["30%"]["words heard, percent"], 0), "chance": num(v["30%"]["order after as many random places, mean of draws"]),
-                "crowd": num(v["30%"]["order if the crowd's words are taken instead"]), "wrong": [num(v["nothing corrected"]["wrong words"], 1), num(v["30%"]["wrong words left"], 1)],
-                "five": {"order": num(five["order, middle and range"][0]), "range": [num(x) for x in five["order, middle and range"][1:]], "raw": five["order, middle and range"], "places": num(five["places per 100 words"], 1), "x": five["places per 100 words"], "heard": pct(five["words heard, percent"], 0)}}
+                "before": num(v["nothing corrected"]["order"][0]), "after": with_range(at["order"]), "point": num(at["order"][0]), "places": num(at["places per 100 words"], 1), "chance": num(at["order after as many random places, mean of draws"]),
+                "crowd": num(at["order if the crowd's words are taken instead"]), "tight": num(v["80%"]["order"][0])}
+
+    def panel(v: dict) -> dict:
+        return {"order": num(v["order"], 3), "places": num(v["places per 100 words"], 1), "touched": pct(v["words touched, percent"], 0)}
+
     l, p = w["later"], w["planned"]
-    many = lambda v: {k: {"middle": num(v[f"{k} recognizers, at least {n} agree"]["order"]["median"]), "low": num(v[f"{k} recognizers, at least {n} agree"]["order"]["5% of draws below"]), "places": num(v[f"{k} recognizers, at least {n} agree"]["places per 100 words"], 1), "touched": pct(v[f"{k} recognizers, at least {n} agree"]["words touched, percent"], 0), "wide": pct(v[f"{k} recognizers, at least {n} agree"]["with one word of context on each side"], 0)} for k, n in (("5", 2), ("7", 2), ("10", 3))}  # noqa: E731
-    out = {short: curve(l["where to listen, open keys"][name], l["few recognizers point, open keys"][name]) for name, short in names.items()}
+    many = lambda v: {k: {"middle": num(v[f"{k} recognizers, at least {n} agree"]["order"]["median"]), "low": num(v[f"{k} recognizers, at least {n} agree"]["order"]["5% of draws below"]), "places": num(v[f"{k} recognizers, at least {n} agree"]["places per 100 words"], 1), "touched": pct(v[f"{k} recognizers, at least {n} agree"]["words touched, percent"], 0), "wide": pct(v[f"{k} recognizers, at least {n} agree"]["with one word of context on each side"], 0)} for k, n in (("5", 2), ("7", 2))}  # noqa: E731
+    out = {short: curve(l["where to listen, open keys"][name]) for name, short in names.items()}
+    paid = l["where to listen, a professional key"]
+    out["earnings"] = curve(paid["thresholds"]) | {"draws": many(paid["draws"]), "fixed": panel(paid["named panel"]), "words": f"{paid['thresholds']['words of the flawed key']:,}"}
     for name, short in {"VoxPopuli, record of the parliament": "vox", "LibriSpeech clean, seven amateurs": "clean", "LibriSpeech other, seven amateurs": "other"}.items():
         c = l["stricter controls of where to listen"][name]
         out[short]["strict"] = {k: num(c[v][0]) for k, v in (("mended", "mended"), ("outsiders", "outsiders"), ("forty", "best forty"), ("random", "random"), ("near", "near"), ("misses", "misses"))} | {"next": pct(c["words next to a difference between recognizers, percent"], 0)}
@@ -569,11 +593,16 @@ def where(w: dict) -> dict:
         out[short]["low"] = num(-level["no recording checked completely"][0], 1)
         out[short]["tenth"] = [num(x, 1) for x in level["10% of the recordings checked completely"][1:]]
         out[short]["free"] = {k: {"middle": num(c[v]["order"][0]), "low": num(c[v]["order"][1])} for k, v in (("all", "drawn from all"), ("near", "drawn from the half closest to all others"))}
+        out[short]["fixed"] = panel(l["the named panel, open keys"][name])
     for part in ("clean", "other"):
         c = l["stricter controls of where to listen"][f"LibriSpeech {part}, crowd workers as listeners"]
         out[part]["workers"] = {k: num(c[v][0]) for k, v in (("key", "the key of three workers"), ("one", "mended by one other worker"), ("three", "mended by three other workers"), ("book", "mended by the book"))}
+    seven = l["a named panel of seven, chosen without a key"]
+    out["panel"] = {"runs": [r["hub"] for r in seven["panel"]], "size": num(seven["parameters, billion"], 1)}
     if "Europarl-ASR, where to listen" in p:
-        out["europarl"] = curve(p["Europarl-ASR, where to listen"], p["Europarl-ASR, few recognizers point"]) | {"draws": many(p["Europarl-ASR, few recognizers point, 100 draws"])}
+        out["europarl"] = curve(p["Europarl-ASR, where to listen"]) | {"draws": many(p["Europarl-ASR, few recognizers point, 100 draws"])}
+        if "Europarl-ASR, the named panel" in p:
+            out["europarl"]["fixed"] = panel(p["Europarl-ASR, the named panel"])
     return out
 
 
@@ -590,7 +619,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

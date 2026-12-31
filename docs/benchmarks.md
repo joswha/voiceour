@@ -11270,6 +11270,7 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
 | VoxPopuli, record of the parliament | −0.03 | 5.3 | 0.99 (0.98 to 0.99) | 0.01 | 0.992, 0.947 | 8% |
 | LibriSpeech clean, seven workers | 0.59 | 4.0 | 0.99 (0.98 to 0.99) | 0.66 | 0.994, 0.988 | 6% |
 | LibriSpeech other, seven workers | 0.57 | 6.7 | 1.00 (0.99 to 1.00) | 0.72 | 0.998, 0.995 | 11% |
+| Earnings-22, transcript by Rev, three calls, 47 recognizers | 0.48 | 7.5 | 0.97 (0.93 to 0.98) | 0.52 | 0.993, 0.985 | 14% |
 
 - **Seven, not five.** In the last columns seven accurate recognizers of different
   families were drawn 400 times, and a place counts if at least two agree against the key.
@@ -11277,8 +11278,13 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   below 0.85. `answer_key.py places seven/*.jsonl --key key.jsonl --share 0.28` lists such
   places.
 - **Nobody has to know the good ones.** Seven drawn from all 122 (100 and 99 on LibriSpeech)
-  give 0.994, 0.995 and 0.998, and from the half that is closest to all others 0.995,
+  give 0.994, 0.995 and 0.998, and from the half that is closest to all others 0.994,
   0.997 and 0.999.
+- **A named panel.** [panel_transcribe.py](../bench/agentbench/panel_transcribe.py) runs seven
+  recognizers with open licences, 10 billion parameters together. A rule chose them without
+  a key and without VoxPopuli: the member of every family, of at most 2.5 billion parameters
+  and loaded by `transformers`, that is closest to all others on six other sets. Pointing to
+  the places they give 0.996, 0.994 and 0.998, and 0.991 on Rev's transcript.
 - **Fair to outsiders.** If only recognizers are ordered whose family is not among the
   seven, the middle correlations are 0.993, 0.994 and 0.998.
 - **The places matter.** As many words and gaps drawn at random give 0.04, 0.69 and 0.79;
@@ -11293,8 +11299,9 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   the median is right, and 90% of the error rates are within 0.4 points.
 - **A strict rule is not enough.** Mended only where 80% agree, the VoxPopuli key reaches
   0.20.
-- **Without a listener.** With the crowd's words at the same places the three keys reach
-  0.96, 0.96 and 0.97. That moves any key toward the crowd, a good one too.
+- **Without a listener it is not safe.** With the crowd's words at the same places the
+  first three keys reach 0.96, 0.96 and 0.97, but Rev's only 0.65. That also moves any key
+  toward the crowd, a good one too.
 
 ## AgentBench W14: first place without hearing — 2026-12-31
 
