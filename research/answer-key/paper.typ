@@ -184,7 +184,8 @@ For the 99 accurate recognizers the order by the original key has a rank correla
   table(
     columns: 5, align: (left, right, right, right, right),
     top, [], [Decided], table.cell(colspan: 3, align: center)[The human correction], [Yardstick], [pairs], [agrees], [says the opposite], [leaves it open], mid,
-    ..((ver.second.original, [VoxPopuli, original key], ""), (ver.second.crowd, [VoxPopuli, crowd distance], ""), (ver.second.past, [VoxPopuli, distance to the #prog.old recognizers of 2023 and before], ""), (ver.second.panel, [VoxPopuli, vote of five#planned], ""), (ver.earnings.original, [Earnings-22, Rev's key], ""), (ver.earnings.crowd, [Earnings-22, crowd distance], "")).map(((v, name, _)) => (name, v.decided, v.same, strong(v.opposite), v.open)).flatten(), end,
+    ..((ver.second.original, [VoxPopuli, original key], ""), (ver.second.crowd, [VoxPopuli, crowd distance], ""), (ver.second.past, [VoxPopuli, distance to the #prog.old recognizers of 2023 and before], ""), (ver.second.panel, [VoxPopuli, vote of five#planned], ""), (ver.earnings.original, [Earnings-22, Rev's key], ""), (ver.earnings.crowd, [Earnings-22, crowd distance], "")).map(((v, name, _)) => (name, v.decided, v.same, strong(v.opposite), v.open)).flatten(),
+    ..if n.second == (:) { () } else { (mid, ..(("official", [Europarl-ASR, official text]), ("crowd", [Europarl-ASR, crowd distance]), ("five", [Europarl-ASR, vote of five])).map(((k, name)) => { let v = n.second.verdicts.at(k); (name, v.decided, v.same, strong(v.opposite), v.open) }).flatten()) }, end,
   ),
   caption: [What a significant difference between two recognizers is worth#later. VoxPopuli: all #ver.pairs pairs of the 99 accurate recognizers, second half. Earnings-22: all #ver.earnings.pairs pairs of the 47 better ones, six calls. A yardstick decides a pair if the 95% interval of the difference leaves out zero when speeches or blocks of a call are redrawn\; the same rule holds for the correction. Shares are of the pairs that the yardstick decides.],
 ) <verdict-table>
@@ -286,7 +287,7 @@ At the places that 80% of the crowd contradict, the ears side with the crowd at 
   table(
     columns: 5, align: (left, right, right, right, right),
     top, [], table.cell(colspan: 2, align: center)[Six of seven agree against it, \ places in 100 words], table.cell(colspan: 2, align: center)[Its order against \ the vote of five (95%)], [Key], [this key], [careful text], [this key], [careful text], mid,
-    ..n.alarm.rows.map(r => (r.name, strong(r.sure), r.sure_careful, strong(r.flawed), r.careful)).flatten(), mid,
+    ..n.alarm.rows.map(r => (r.name, strong(r.sure), r.sure_careful, strong(r.flawed), r.careful)).flatten(), ..n.alarm.second.map(r => (mid, r.name, strong(r.sure), r.sure_careful, strong(r.flawed), r.careful)).flatten(), mid,
     ..n.alarm.today.map(r => (r.name, strong(r.sure), [], strong(r.flawed), [])).flatten(), end,
   ), placement: auto,
   caption: [Two checks that need no careful text#later. Left: places where at least six of the seven recognizers of @use agree on the same alternative to the key. Right: rank correlation of two orders of the accurate recognizers, by the key and by the distance to a text on which five recognizers have voted. For the six flawed keys the careful text of the same recordings stands beside them. All 628 recordings of VoxPopuli, the LibriSpeech tests without four recordings, and three calls with the half of 94 recognizers that is better by the correction. Present keys: both halves.],
@@ -324,7 +325,8 @@ A complete correction is expensive. Do the recognizers know where it is needed? 
   table(
     columns: 7, align: (left, right, right, right, right, right, right),
     top, [], table.cell(colspan: 2, align: center)[Places in 100 words], table.cell(colspan: 2, align: center)[Order by the \ mended key], table.cell(colspan: 2, align: center)[Real place of \ the winner], [Flawed key], [marked], [to hear], [all heard], [shorter list], [flawed key], [mended], mid,
-    ..n.shorter.rows.map(r => (r.name, r.marked, strong(r.hear), r.every, strong(r.short), str(r.first.at(0)), strong(str(r.first.at(1))))).flatten(), end,
+    ..n.shorter.rows.map(r => (r.name, r.marked, strong(r.hear), r.every, strong(r.short), str(r.first.at(0)), strong(str(r.first.at(1))))).flatten(),
+    ..n.shorter.second.map(r => (mid, r.name, r.marked, strong(r.hear), r.every, strong(r.short), str(r.first.at(0)), strong(str(r.first.at(1))))).flatten(), end,
   ), placement: auto,
   caption: [A shorter list for the listener#later. The seven named recognizers of @use mark the places where at least two of them agree against the key. Where at least six agree at every mark of a place, their words are taken and nobody listens. The simulated listener corrects the rest. Order: rank correlation with the order by the whole careful text. Winner: the place by the careful text of the recognizer that is best by the flawed key, and of the one that is best by the mended key (shorter list).],
 ) <short-table>

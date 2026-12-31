@@ -513,6 +513,8 @@ FLAWED = {
     "Earnings-22, transcript by Rev, three calls": "Earnings-22, transcript by Rev, three calls",
 }
 
+SECOND = "Europarl-ASR, official text"
+
 
 def alarm(w: dict) -> dict:
     """Does the order by a key agree with the order by a vote of five, which needs no key?"""
@@ -523,12 +525,16 @@ def alarm(w: dict) -> dict:
     same = {"LibriSpeech clean, one amateur": "LibriSpeech clean, seven amateurs", "LibriSpeech other, one amateur": "LibriSpeech other, seven amateurs"}  # one book for both keys
     rows = [{"name": name, "sure": num(sure["flawed"][k], 1), "sure_careful": num(sure["careful"][same.get(k, k)], 1), "flawed": with_range(known[k]["flawed and five"]), "careful": with_range(known[k]["careful and five"])}
             for k, name in FLAWED.items()]
+    # Published as predictions T8 and T11 before the scoring, so it stands apart from the six that were found later.
+    second, exact, told = [], w["planned"].get("Europarl-ASR, exact counts"), w["planned"].get("Europarl-ASR, places where six of seven recognizers agree")
+    if exact and told:
+        second = [{"name": SECOND, **{k: num(told[v]["six of seven agree"], 1) for k, v in (("sure", "official"), ("sure_careful", "verbatim"))}, **{k: with_range(exact["T8"][v]) for k, v in (("flawed", "official"), ("careful", "verbatim"))}}]
     today = [{"name": f"{k}, present key", "sure": num(sure["present"][k], 1), "flawed": num(present[k]["key and vote of five"])} for k in ("AMI", "GigaSpeech", "SPGISpeech")]
     ends = lambda keys: [num(min(keys.values()), 1), num(max(keys.values()), 1)]  # noqa: E731
     few = l["an alarm for flawed keys, few recognizers"]
     blind = l["an alarm for flawed keys, without knowing who is accurate"]
     values = lambda who, key: [v[who][key] for k, v in blind.items()]  # noqa: E731
-    return {"rows": rows, "today": today, "sure": {"flawed": ends(sure["flawed"]), "careful": ends(sure["careful"]), "giga": num(sure["present"]["GigaSpeech"], 1), "vox": num(sure["flawed"]["VoxPopuli, record of the parliament"], 1)},
+    return {"rows": rows, "second": second, "today": today, "sure": {"flawed": ends(sure["flawed"]), "careful": ends(sure["careful"]), "giga": num(sure["present"]["GigaSpeech"], 1), "vox": num(sure["flawed"]["VoxPopuli, record of the parliament"], 1)},
             "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min(v["careful and five"][0] for v in known.values() if isinstance(v, dict)), 3),
             "half": {"flawed": num(max(values("closest half", "flawed"))), "careful": num(min(values("closest half", "careful")))}, "all": {"flawed": num(max(values("all", "flawed"))), "careful": num(min(values("all", "careful")))}, "present": {k: num(v["key and vote of five"], 3) for k, v in present.items()},
             "work": {k: {"places": f"{v['places']:,}", "per": num(v["per 100 words"], 1), "hours": num(v["hours"], 1)} for k, v in present.items()},
@@ -565,7 +571,11 @@ def shorter(w: dict) -> dict:
     others = [x for k, x in wrong.items() if not k.startswith("Earnings")]
     drawn = l["a shorter list for the listener, random panels"]
     vox = drawn["VoxPopuli, record of the parliament"]["drawn from all"]
-    return {"rows": rows, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows),
+    second, exact, heard = [], w["planned"].get("Europarl-ASR, exact counts"), w["planned"].get("Europarl-ASR, a shorter list for the listener")
+    if exact and heard:  # predictions T6, T9 and T10
+        second = [{"name": SECOND, "marked": num(heard["all heard"]["heard per 100 words"], 1), "hear": num(heard["six or more agree: their words"]["heard per 100 words"], 1), "every": num(exact["T6"]["order"], 3), "short": num(exact["T9"]["order"], 3),
+                   "first": [exact["T10"][k]["place by the verbatim text"] for k in ("official text", "key of T9")]}]
+    return {"rows": rows, "second": second, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows),
             "first": [[min(p), max(p)] for p in places], "behind": [num(max(behind[0]), 1), num(max(behind[1]))],
             "luck": {"median": [min(v["place"][0] for v in luck), max(v["place"][0] for v in luck)], "worst": max(v["place"][2] for v in luck), "behind": num(max(v["points behind"][2] for v in luck))},
             "good": {"places": [num(min(v["taken unheard"] for v in good), 1), num(max(v["taken unheard"] for v in good), 1)], "order": num(min(v["order"] for v in good), 3),
