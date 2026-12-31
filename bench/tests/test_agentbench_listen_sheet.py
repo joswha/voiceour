@@ -146,6 +146,7 @@ def test_nobody_hears_what_most_recognizers_agree_on(tmp_path, capsys):
     data, args = make(tmp_path, key, readers, "--accept", "0.85")
     item, = data["items"]
     assert (item["lo"], data["taken"]) == (5, [{"id": "x", "lo": 1, "hi": 2, "text": "x"}])
+    assert (item["before"], item["after"]) == ("a x c d e", "g")  # with the words taken, not those of the key
     assert apply(tmp_path, data, args, capsys)[0] == [{"id": "x", "text": "a x c d e f g"}]
     item["choice"] = item["choices"].index("y")
     assert apply(tmp_path, data, args, capsys)[0] == [{"id": "x", "text": "a x c d e y g"}]

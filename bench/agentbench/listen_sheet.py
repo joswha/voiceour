@@ -3,6 +3,10 @@
     python listen_sheet.py make seven/*.jsonl --key key.jsonl --audio recordings/ --out sheet.html
     python listen_sheet.py apply answers.json seven/*.jsonl --key key.jsonl > mended.jsonl
 
+Use about seven recognizers of different families, as panel_transcribe.py runs them. You hear a place
+if at least two of them agree against the key there. If six agree, their words are taken unheard. A
+random tenth of the recordings is checked completely, to tell how much the error rates are too low.
+
 Keep listen_sheet.html and answer_key.py beside this file. Give one JSONL file per recognizer. Each
 line is {"id":"clip1","text":"we met"}, as in answer_key.py. Use the same ids in the key. An id names
 a recording, with or without its ending, or a path inside --audio. Use sound files your browser can
@@ -80,11 +84,12 @@ def questions(key: Texts, raw: dict[str, str], readers: list[Texts], share: floa
         said, counts = votes(ref, lines)
         marked = elected(counts, len(lines), share)
         places += len(marked)
-        spans = []
+        spans, shown = [], list(ref)
         for (lo, hi), inside in regions(marked, len(ref)):
             if accept and min(place.share for place in inside) >= accept:
-                said_there = wording(ref, {place.span: place.words for place in inside}, lo, hi)
-                taken.append({"id": clip, "lo": lo, "hi": hi, "text": " ".join(said_there)})
+                text = " ".join(wording(ref, {place.span: place.words for place in inside}, lo, hi))
+                taken.append({"id": clip, "lo": lo, "hi": hi, "text": text})
+                shown[lo:hi] = [text, *[""] * (hi - lo - 1)][: hi - lo]
             else:
                 spans.append((lo, hi))
         if clip in whole:
@@ -103,8 +108,9 @@ def questions(key: Texts, raw: dict[str, str], readers: list[Texts], share: floa
             left = max(lo - 8, spans[i - 1][1] if i else 0)
             right = min(hi + 8, spans[i + 1][0] if i + 1 < len(spans) else len(ref))
             counts = Counter(wording(ref, said[line], lo, hi) for line in lines)
-            items.append({"id": clip, "lo": lo, "hi": hi, "before": " ".join(ref[left:lo]),
-                          "after": " ".join(ref[hi:right]), "choices": choices(ref[lo:hi], counts, rng),
+            before, after = (" ".join(filter(None, words)) for words in (shown[left:lo], shown[hi:right]))
+            items.append({"id": clip, "lo": lo, "hi": hi, "before": before, "after": after,
+                          "choices": choices(ref[lo:hi], counts, rng),
                           "start": starts[lo] / length if lo else 0,
                           "end": (starts[hi] - 1) / length if hi < len(ref) else 1})
             heard += hi - lo
