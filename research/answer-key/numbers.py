@@ -661,6 +661,7 @@ def fifth(w: dict) -> dict:
     early = {k: [ways[k]["mended from the flawed key"]["5%"][kind]["order"][0] for kind in ("alone", "own")] for k in ways}
     tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
     few = w["later"]["a fifth checked completely, who elects the text"]
+    typed = {k: v["the flawed text"] for k, v in w["later"]["a fifth written by typists"].items()}
     weak = [(v["five of the seven farthest from the crowd"], v["the fifth alone"]) for v in few.values() if v["five of the seven farthest from the crowd"]]
     return {
         "rows": [{"name": names[k], **{f"order_{kind}": num(cell(k, kind, "order")[0], 3) for kind in kinds}, **{f"margin_{kind}": num(cell(k, kind, "margin")) for kind in kinds}, "needed": pct(need(k, "vote"), 0)} for k in d],
@@ -675,6 +676,7 @@ def fifth(w: dict) -> dict:
         "careless": {k.split("%")[0]: {"off": num(-v["rates off, median"]), "favor": num(-v["seven minus outsiders"])} for k, v in second["careless complete check"].items()}, "worse": sum(b < a for a, b in early.values()), "of": len(early),
         "seven": {"order": span([v["five of the named seven"]["order"][0] for v in few.values()], digits=3), "apart": num(max(abs(few[k]["five of the named seven"]["margin"] - few[k]["five of all, one of a family"]["margin"]) for k in large)), "earnings": num(few["Earnings-22, transcript by Rev, three calls"]["five of the named seven"]["margin"])},
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
+        "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()), 0)},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
         "some": {"recordings": [f(d[k]["recordings checked"][i] for k, i in some.items()) for f in (min, max)], "vote": span([d[k]["margin by number of recordings"]["vote of five"][i] for k, i in some.items()], digits=1), "part": span([d[k]["margin by number of recordings"]["the part alone"][i] for k, i in some.items()], digits=1)},
         "curve": curve}

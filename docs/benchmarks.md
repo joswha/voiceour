@@ -11597,7 +11597,11 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   together, with weights fitted on the fifth, the margins shrink by 4% to 6% on VoxPopuli and
   LibriSpeech, by 10% on Earnings-22 and by 21% on Europarl-ASR. The errors by the flawed key add
   nearly nothing. The public command keeps the simple rule.
-- **What can go wrong.** If the person finds four of five differences that are left on Europarl-ASR,
+- **The fifth must be right.** If the fifth has the flawed text instead of the careful one, with
+  the vote of five, the order falls to −0.01 on VoxPopuli, to 0.51 to 0.56 on LibriSpeech with
+  the texts of the hired workers, to 0.43 on Earnings-22 and to 0.21 on Europarl-ASR. The margins
+  then hold the right rate in 0% to 8% of the cases.
+- **What else can go wrong.** If the person finds four of five differences that are left on Europarl-ASR,
   the rates stay 0.29 points too low at the median and a quarter of the seven's advantage remains.
   With a twentieth of the recordings the own correction makes the order by the shorter list worse on
   four of the five sets, because it adds more noise than it removes.

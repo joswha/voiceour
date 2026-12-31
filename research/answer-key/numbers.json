@@ -7664,6 +7664,14 @@
    "holds": "90%",
    "sets": 4
   },
+  "typed": {
+   "order": [
+    "0.51",
+    "0.56"
+   ],
+   "vox": "−0.01",
+   "holds": "8%"
+  },
   "tool": {
    "estimate": {
     "order": [
