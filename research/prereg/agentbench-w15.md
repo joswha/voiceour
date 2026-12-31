@@ -228,6 +228,34 @@ are safer still (0.99 and 1.00). We will therefore recommend seven. The test:
 Digests: `score_draws.py` sha256 `f6cc5d89d675ac0a8ad02edced3ce7a642409b64ce3df94eb3ed8608e9ada2ee`,
 `draws.py` sha256 `f7f6e1cac8ae19cbbd7b74cdd7887d02d404ecfa96f3fed586aaeeafaa86c946`.
 
+## Fifth addition, 31 December: a named panel, and the level
+
+Also written before any recognizer was compared with a text of Europarl-ASR. The tests
+above draw accurate recognizers at random. Somebody who wants to mend a key needs names.
+We chose seven by a rule that uses no key and neither VoxPopuli nor Europarl-ASR: of the
+recognizers that the `transformers` library loads without an account, with a permissive
+licence and at most 2.5 billion parameters, the member of every family that is closest
+to all other recognizers on six other sets, and then the seven best families. They are
+Musci-ASR (Qwen3-ASR 1.7B), TheWhisper large v3 turbo, Granite Speech 5.0 2B,
+MOSS-Transcribe-Diarize, GLM-ASR-Nano, Parakeet TDT 0.6B v3 and Canary 1B v2. On the
+open keys the mended order agrees with the careful one at 0.996 (VoxPopuli), 0.994 and
+0.998 (LibriSpeech clean and other).
+
+A mended key gives error rates that are too low, by 0.3 to 0.5 points at the median. If
+a random tenth of the recordings is checked completely, the mean of what is missing
+there can be added to every rate. On the open keys the median error of the level is then
+0.0 points, and 90% of the rates lie between −0.45 and +0.29.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T6 | The seven named recognizers, at least two agree: rank correlation of the order by the mended official text with the order by the verbatim text at least 0.95 | 0.99 |
+| T7 | After a random tenth of the speeches is checked completely, 90% of the error rates of accurate recognizers by the mended official text are within 0.5 points of those by the verbatim text (400 draws together) | ±0.35 |
+
+Digests: `score_panel.py` sha256 `bee93686c7025377d62a2d3088c037e784381e2e9674d3883214ac4d17e2e64f`,
+`fixed.py` sha256 `9169cf58d0e9007f436df5c7b160e501be6bc855a32e7afc7327fba368f95f80`,
+`panel7.py` sha256 `fb38823f9cb7461706e01c86d8787013e4b19516f19c6ab734da264d3d7c2cfb`,
+`panel7.json` sha256 `a6bfe8818b0ba9dc8782a684f71ecd378adec484c87929b94d8bd99313cff817`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
@@ -240,6 +268,14 @@ stopped or because its 60 test transcripts did not match the public ones. Only
 - Two wav2vec 2.0 models without a mask for padding and two data2vec models read one
   piece at a time.
 - NVIDIA NeMo models run in 32-bit numbers. In 16 bits two of them wrote nonsense.
+- On Apple graphics most models run in 32-bit numbers. In 16 bits the two Voxtral models
+  wrote nonsense or nothing for some of the 60 recordings; in 32 bits their transcripts
+  are the public ones, word for word. Only VibeVoice stays in 16 bits. It passes the
+  comparison (2.06% and 2.01% word errors).
+- For the large models there, the decoder's memory has a fixed size, Voxtral Realtime
+  hears a piece at once instead of step by step, and a few selections by a mask are made
+  on the main processor, where they do not fail. These change the speed and not the
+  method.
 
 One mistake of part C was found by a reviewer after the scoring. The program read the
 files of CrowdSpeech line by line, but 404 and 608 transcripts have a line break inside
