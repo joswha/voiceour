@@ -716,19 +716,23 @@ def unseen(w: dict) -> dict:
     again = w["later"]["progress at the top, independent recount"]
     last, four = crowd["Europarl-ASR"], [v for k, v in crowd.items() if k != "Europarl-ASR"]
     count = lambda v, group: f"{round(seen(v, group, 'vote of five') * v[group][half]['recognizers'] / 100)} of {v[group][half]['recognizers']}"  # noqa: E731
-    calls = next(k for k in d if k.startswith("Earnings"))
+    both = lambda v: sum(round(seen(v, g, "first key") * v[g][half]["recognizers"] / 100) for g in ("the ten best", "the others"))  # noqa: E731
+    calls, bad = next(k for k in d if k.startswith("Earnings")), w["later"]["what flawed keys make of better versions"]
     rest, near, tuned = [v for k, v in d.items() if k != calls], [v for k, v in d.items() if k != "Europarl-ASR"], w["later"]["a tuned weight for the cheap count"]
     pairs = lambda v: (v["pairs of the ten best"]["vote of five"]["of the decided"], v["pairs of the ten best"]["decided"])  # noqa: E731
     fifth_ = [v["the ten best"][half]["decided right and wrong, percent"]["vote with a fifth"] for v in d.values()]
     small = {k: [v["the ten best"]["10% repaired"]["decided right and wrong, percent"][k][0] for v in d.values()] for k in ("the fifth alone", "vote with a fifth")}
     best = lambda label: [v[label]["ten best: decided"] for v in tuned.values()]  # noqa: E731
     return {
-        "rows": [{"name": names[k].split(", seven")[0].split(", transcript")[0].split(", record")[0].split(", official")[0], "of": v["accurate"] + 1, **({"vote2": crowd[k]["place of a perfect recognizer"]["vote of five"], "top2": count(crowd[k], "the ten best")} if k in crowd else {"vote2": "", "top2": ""}), **{short: v["place of a perfect recognizer"][long] for short, long in (("key", "first key"), ("crowd", "distance to all others"), ("vote", "vote of five"), ("list", "shorter list"))},
+        "rows": [{"flawed": f"{bad[k][half]['fewer errors by the flawed key']} of {bad[k][half]['recognizers']}", "name": names[k].split(", seven")[0].split(", transcript")[0].split(", record")[0].split(", official")[0], "of": v["accurate"] + 1, **({"vote2": crowd[k]["place of a perfect recognizer"]["vote of five"], "top2": count(crowd[k], "the ten best")} if k in crowd else {"vote2": "", "top2": ""}), **{short: v["place of a perfect recognizer"][long] for short, long in (("key", "first key"), ("crowd", "distance to all others"), ("vote", "vote of five"), ("list", "shorter list"))},
                   "same": pct(v["errors of the ten best, percent"]["the vote makes the same"], 0), "right": pct(v["errors of the ten best, percent"]["the vote is right"], 0),
                   "top": count(v, "the ten best"), "others": count(v, "the others"), "pairs": "{} of {}".format(*pairs(v))} for k, v in d.items()],
         "top_rest": max(seen(v, "the ten best", kind, part) for v in rest for kind in ("vote of five", "distance to all others") for part in v["the ten best"]), "top_calls": pct(seen(d[calls], "the ten best", "vote of five"), 0),
         "others": span([seen(v, "the others", "vote of five") for v in d.values()]), "crowd_others": span([seen(v, "the others", "distance to all others") for v in d.values()]),
         "list": span([seen(v, "the ten best", "shorter list") for v in d.values()]), "same": span([v["errors of the ten best, percent"]["the vote makes the same"] for v in rest]), "same_calls": pct(d[calls]["errors of the ten best, percent"]["the vote makes the same"], 0),
+        "open": [f(pairs(v)[1] for v in d.values()) for f in (min, max)],
+        "punish": {short: {"n": v["recognizers"], "fewer": v["fewer errors by the flawed key"], "more": v["more"], "key": num(abs(v["change by the flawed key, points, median"])), "careful": num(-v["change by the careful text, points, median"], 1), "conceded": both(crowd[k])}
+                   for short, k in (("vox", "VoxPopuli, record of the parliament"), ("clean", "LibriSpeech clean, seven amateurs"), ("other", "LibriSpeech other, seven amateurs"), ("earnings", calls), ("europarl", "Europarl-ASR")) for v in [bad[k][half]]},
         "near": "{} of {}".format(*(sum(x) for x in zip(*map(pairs, near), strict=True))), "second": "{} of {}".format(*pairs(d["Europarl-ASR"])), "second_key": d["Europarl-ASR"]["pairs of the ten best"]["first key"]["of the decided"],
         "fifth": span([x[0] for x in fifth_]), "fifth_wrong": pct(max(x[1] for x in fifth_)), "small": {"alone": span(small["the fifth alone"]), "vote": span(small["vote with a fifth"])},
         "families": {"n": [f(v["families among the ten best"] for v in again.values()) for f in (min, max)], "seen": [again[k]["the best of each of ten families, seen by the vote"] for k in d if k != calls], "calls": again[calls]["the best of each of ten families, seen by the vote"]},

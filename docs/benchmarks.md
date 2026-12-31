@@ -11662,6 +11662,12 @@ without a plan. The test on two transcripts by Rev is in the
   errors repaired the vote sees none of the better versions of the ten best either, except on
   Earnings-22 (50% to 70%). The distance to all others sees none on the same four sets and 10% to
   20% on Earnings-22.
+- **Flawed keys hide progress.** With half of the errors repaired the error rate of the accurate
+  recognizers falls by 1.7 points at the median by the corrected VoxPopuli text. By the original
+  key it rises by 0.08 points: 42 of 99 better versions have fewer errors, 57 more. By the
+  LibriSpeech keys of seven workers 10 of 78 and 15 of 77 have fewer. The transcript by Rev sees
+  41 of 47 and shows 0.58 of 3.24 points, the official text of Europarl-ASR 38 of 49 and 0.34 of
+  2.44 points. If the crowd is right where 80% agree, the five keys see 53, 47, 55, 43 and 34.
 - **If the crowd is right.** Some of the shared errors may be errors of the careful text. If the
   crowd is right wherever at least 80% of all recognizers have the same other wording, the vote
   sees 5 of 11, 6 of 10, 9 of 10, 9 of 10 and 0 of 10 of these better versions, in the order of

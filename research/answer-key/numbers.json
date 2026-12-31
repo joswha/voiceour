@@ -5367,6 +5367,7 @@
  "unseen": {
   "rows": [
    {
+    "flawed": "42 of 99",
     "name": "VoxPopuli",
     "of": 100,
     "vote2": 4,
@@ -5382,6 +5383,7 @@
     "pairs": "13 of 13"
    },
    {
+    "flawed": "41 of 47",
     "name": "Earnings-22",
     "of": 48,
     "vote2": 2,
@@ -5397,6 +5399,7 @@
     "pairs": "12 of 12"
    },
    {
+    "flawed": "10 of 78",
     "name": "LibriSpeech clean",
     "of": 79,
     "vote2": 1,
@@ -5412,6 +5415,7 @@
     "pairs": "5 of 5"
    },
    {
+    "flawed": "15 of 77",
     "name": "LibriSpeech other",
     "of": 78,
     "vote2": 1,
@@ -5427,6 +5431,7 @@
     "pairs": "21 of 23"
    },
    {
+    "flawed": "38 of 49",
     "name": "Europarl-ASR",
     "of": 50,
     "vote2": 16,
@@ -5461,6 +5466,52 @@
    "68%"
   ],
   "same_calls": "39%",
+  "open": [
+   5,
+   34
+  ],
+  "punish": {
+   "vox": {
+    "n": 99,
+    "fewer": 42,
+    "more": 57,
+    "key": "0.08",
+    "careful": "1.7",
+    "conceded": 53
+   },
+   "clean": {
+    "n": 78,
+    "fewer": 10,
+    "more": 67,
+    "key": "0.18",
+    "careful": "0.7",
+    "conceded": 47
+   },
+   "other": {
+    "n": 77,
+    "fewer": 15,
+    "more": 62,
+    "key": "0.24",
+    "careful": "1.7",
+    "conceded": 55
+   },
+   "earnings": {
+    "n": 47,
+    "fewer": 41,
+    "more": 4,
+    "key": "0.58",
+    "careful": "3.2",
+    "conceded": 43
+   },
+   "europarl": {
+    "n": 49,
+    "fewer": 38,
+    "more": 11,
+    "key": "0.34",
+    "careful": "2.4",
+    "conceded": 34
+   }
+  },
   "near": "51 of 53",
   "second": "15 of 34",
   "second_key": 5,
