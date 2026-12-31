@@ -11210,6 +11210,85 @@ published, before the second half was read for it once.
 - `answer_key.py rank --panel 5` does this. It leaves out only the judged recognizer and
   gives nearly the same order (0.990 and 0.982 on the two halves of VoxPopuli).
 
+## AgentBench W15: a second corpus from the parliament — 2026-12-31
+
+**On other recordings, with a careful text by other people, the official text again orders good
+recognizers almost at random, and the recognizers order each other well without any text. But
+here the official text hides only a part of the progress. 19 of 23 predictions held.**
+[Europarl-ASR](https://github.com/mllpresearch/Europarl-ASR) has 412 English speeches by 33 speakers of
+the European Parliament, 16.6 hours, with the official text and a verbatim text that its authors
+published in 2021. The [protocol](../research/prereg/agentbench-w15.md) was published before any
+recognizer was compared with one of the two texts. 61 recognizers read the recordings on our
+machines, and every program of the protocol scored them once. All numbers are in the
+[evidence](../benchmarks/results/20261231-agentbench-w15.json).
+
+| | Prediction | Result | Held |
+|---|---|---|---|
+| E1 | Accurate recognizers: rank correlation of the order by the official text with the order by the verbatim text at most 0.50 | 0.20 (0.10 to 0.30) | yes |
+| E2 | Mean distance to all others, no key: at least 0.80, and at least 0.30 ahead of the official text, interval above 0 | 0.96; +0.77 (+0.67 to +0.86) | yes |
+| E3 | Vote of five, no key: at least 0.90 | 0.95 (0.93 to 0.97) | yes |
+| E4 | Best later minus best earlier recognizer: by the official text not significantly better, by the verbatim text at least 0.5 points better, interval below 0 | −0.76 (−1.04 to −0.65); −2.32 (−2.53 to −2.03) | **no** |
+| E5 | Significant pairs that the verbatim text reverses: at least 20% by the official text, at most 5% without a key | 38%; 2.1% | yes |
+| E6 | Words of the official text that half of the recognizers contradict: at least 80% changed in the verbatim text | 79.9% (76.2% to 83.1%) | **no** |
+| E7 | Points gained by this official text and by the original VoxPopuli key: rank correlation at least 0.70 | 0.83 (0.79 to 0.86) | yes |
+| E8 | At equal errors, recognizers that name VoxPopuli have fewer errors by the official text | −0.80 (−1.68 to +0.35) | **no** |
+| M1 | This advantage outside VoxPopuli's training part is at least half of that inside | −0.67; −0.88 | yes |
+| S2 | Three recognizers with a switch: the edited mode has fewer errors by the official text and more by the verbatim one | 6 of 6 signs | yes |
+| T1 | Official text corrected only where 30% of the recognizers agree against it: at least 0.95 | 0.99 (0.98 to 0.99) | yes |
+| T2 | As many random places: at least 0.30 less | 0.27 | yes |
+| T3 | At most 15 such places in 100 words | 6.3 | yes |
+| T4 | Five recognizers point, 40 draws: median at least 0.95, lowest at least 0.80 | 0.99; 0.95 | yes |
+| T5 | Seven recognizers point, 100 draws: median at least 0.97, at least 95 draws reach 0.90 | 0.99; 100 | yes |
+| T6 | The named seven point: at least 0.95 | 0.99 | yes |
+| T7 | Their mended key with a tenth checked completely: at least 90% of the error rates within 0.5 points | 99.7% | yes |
+| T8 | Alarm: agreement with the vote of five below 0.90 for the official text with its interval, at least 0.90 for the verbatim one | 0.29 (0.20 to 0.37); 0.95 | yes |
+| T9 | Shorter list: at least 0.95 with at most 70% of the places heard | 0.99; 42.6% | yes |
+| T10 | Winner by the official text at place 10 or worse, by the mended key at place 3 or better | 39; 3 | yes |
+| T11 | Places where six of seven agree against the key: at least 2.0 in 100 words, in the verbatim text at most 1.0 | 3.85; 1.44 | **no** |
+| T12 | No key, one transcript as the start: at least 0.95, and no more to hear than from the official text | 0.98; 2.7 and 2.9 | yes |
+| T13 | Random words at the places where the official text is wrong close at least half of the gap to 1; its own changes at random places reach at least 0.95 | 81%; 1.00 | yes |
+
+- **E4 failed: progress shows through.** By the verbatim text the lowest error rate falls from
+  5.48% (up to 2023) to 3.16% (later), and 29 of the 44 later recognizers beat every earlier one.
+  By the official text it falls from 10.52% to 9.76%, a third as much, and 12 do. On VoxPopuli
+  the original key showed no progress at all.
+- **E6 failed by a hair.** 79.9% (76.2% to 83.1%) of the contradicted words had been changed; the
+  limit was 80%.
+- **T11 failed in one half.** The official text has 3.85 places in 100 words where at least six
+  of the named seven agree against it. The verbatim text has 1.44, and at most 1.0 was
+  predicted. It was made by correcting the official one, so some errors may remain, or the seven
+  share a habit against it.
+- **E8 failed because the interval holds zero.** The recognizers that name VoxPopuli among their
+  training sources have 0.80 points fewer errors by the official text at equal errors by the
+  verbatim one, but the interval reaches from 1.68 fewer to 0.35 more when families of models are
+  redrawn.
+- **The style, not the text.** On speeches whose official text stands at least half in
+  VoxPopuli's training part this advantage is 0.67 points, on speeches of which less than a tenth
+  stands there 0.88.
+- **What recognizers share with the official text is mostly what it leaves out.** Random words
+  at all its wrong places close 81% of the gap between its correlation and 1. If the left-out
+  words stay left out, only 8% is closed.
+- **The listener.** With the shorter list of the named seven he hears 2.85 places in 100 words.
+  The order reaches 0.985, and the best recognizer by this key, Ribbon 1, is place 3 by the
+  verbatim text; the best by the official text is place 39 of 49. From the transcript of
+  Musci-ASR, which is closest to the other six, the order is 0.984 with 2.73 places; from the
+  other six starts 0.981 to 0.991. But Musci-ASR then wins itself (real place 7), and from four
+  other starts the winner is place 8, 0.39 points behind.
+- **What nobody marks stays wrong.** The text mended by the shorter list still lacks 1,276 words
+  of the verbatim one, mostly small ones; one in five repeats its neighbor. The error rates are
+  1.38 points too low at the median, and the five best recognizers, which write more of these
+  words, lose 0.4 points against the next five. By this text the first six stand within 0.1 points.
+- **The switch is clear here.** Between verbatim and edited mode the errors of Ribbon 1,
+  TranscribePsy2 0.6B and Fluid Speech Pro fall by 1.13, 0.56 and 0.54 points by the official
+  text and rise by 0.90, 0.52 and 0.46 by the verbatim one. No interval holds zero. Ribbon 1
+  moves from place 26 to 7 of 49 by the official text and from place 3 to 16 by the verbatim one.
+- **Who took part.** 65 recognizers were planned. The rule of one point on 60 known recordings
+  left out wav2vec 2.0 large 960h, Whisper large v3 and Gemma 4 E2B, and Luciole 8B could not be
+  loaded. 49 of the 61 count as accurate, by W14's rule: below 5% word errors by the correction
+  on the first half of VoxPopuli.
+- **One restart.** A helper script stopped `score_few.py` after seven minutes, before it had
+  written a result. It was started again with the same draws; no other program ran twice.
+
 ## AgentBench W15: crowd-worker keys and one switch — 2026-12-31
 
 **Our prediction failed: a key typed by crowd workers does not order recognizers well,
@@ -11292,8 +11371,7 @@ the same alternative to a key, both halves of every set. This is a search on ope
 **Whether a key orders recognizers badly shows without a careful text. For all six flawed
 keys that we have, the order by the key disagrees with the order by a vote of five
 recognizers; for the careful texts of the same recordings it agrees.** This is a search on
-open recordings; its test on Europarl-ASR is frozen in the
-[protocol](../research/prereg/agentbench-w15.md). The values are rank correlations of the
+open recordings; its test [held on Europarl-ASR](#agentbench-w15-a-second-corpus-from-the-parliament--2026-12-31). The values are rank correlations of the
 accurate recognizers with the [vote of five](#agentbench-w14-a-panel-of-five-as-judge--2026-12-31).
 
 | Flawed key | Key against vote of five | Careful text against vote of five | The same among the half closest to all others |
@@ -11351,6 +11429,14 @@ substitute needs a rank correlation of 0.95 on all six keys. Three of six reach 
   0.94 to 0.97 on LibriSpeech and 0.673 on Earnings-22 (0.591 to 0.745 in 90% of 100 draws;
   not in the plan). So the ears help on VoxPopuli and Earnings-22, but not on LibriSpeech.
 - **Expected were** 0.975 on VoxPopuli, 0.97 and 0.98 on LibriSpeech and 0.85 on Earnings-22.
+- **Two audio language models are no substitute either.** Voxtral Mini 3B 2507 and Gemma 4 E4B
+  heard the same places of VoxPopuli and Earnings-22 and chose between the two wordings, each of
+  the 1,533 questions twice with the wordings exchanged (plan `ebb91e0127c86f47…`, limit 0.95 on
+  both keys). Voxtral gives 0.915 and 0.646, Gemma 0.827 and 0.746, the majority of the ears and
+  both 0.941 and 0.816. The crowd's words alone give 0.965 and 0.609. In 62% of the questions
+  Voxtral's answer changed when the wordings changed places, in 40% Gemma's. Expected were 0.97
+  and 0.80. Gemma stopped in its first run, because Metal returned a wrong position; the second
+  run reads such an index on the processor.
 - The crowd leaves out the relatives of the ears, so its values differ a little from the
   section below. Places with digits take the crowd's words.
 
@@ -11362,8 +11448,8 @@ key only where at least 30% of 122 recognizers agree on one alternative, 5.3 pla
 words. The mended key orders the 99 accurate recognizers with a correlation of 0.99 (0.98
 to 0.99) with the whole correction, instead of −0.03. As many random places give 0.01.
 Nobody listened: the program copied the careful text's words, and the time a person needs
-was not measured. This is a search on open recordings without a plan; its test on
-Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
+was not measured. This is a search on open recordings without a plan; its test
+[held on Europarl-ASR](#agentbench-w15-a-second-corpus-from-the-parliament--2026-12-31).
 
 | Key | Before | Places in 100 words | Mended there | As many random places | Seven recognizers point: middle, and 95% of draws above | Words they touch |
 |---|---:|---:|---|---:|---|---:|
@@ -11419,8 +11505,8 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   5.75 places in 100 words to hear; from the flawed keys 3.04, 1.28, 2.83 and 6.17. With seven
   drawn from all, 200 times, 5% of the draws are below 0.955, 0.977, 0.985 and 0.833. On
   Earnings-22 that is worse than from Rev's transcript (0.965). An independent recount found the
-  same values, and 0.875 there with other draws. A test on Europarl-ASR is published as T12 of
-  the [protocol](../research/prereg/agentbench-w15.md).
+  same values, and 0.875 there with other draws. The test
+  [held on Europarl-ASR](#agentbench-w15-a-second-corpus-from-the-parliament--2026-12-31).
 - **The start must not compete.** Its error rate falls up to 0.34 points more than those of
   accurate outsiders, and up to 0.79 on Earnings-22. In 5 of 28 cases it won, though its real
   place was 2 to 5. If a random fifth of the places to hear keep the words of the start, it
