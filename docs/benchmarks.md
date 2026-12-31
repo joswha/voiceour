@@ -11593,6 +11593,10 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
 - **A plain random draw is good enough.** Recordings drawn with chances by their length, or by the
   distance of the recognizers to the vote, give no narrower margins for the same number of words
   (0.24 to 0.29 points instead of 0.21 to 0.23 with the shorter list on VoxPopuli and Europarl-ASR).
+- **More cheap counts add little.** If the vote of five and the mean distance to all others count
+  together, with weights fitted on the fifth, the margins shrink by 4% to 6% on VoxPopuli and
+  LibriSpeech, by 10% on Earnings-22 and by 21% on Europarl-ASR. The errors by the flawed key add
+  nearly nothing. The public command keeps the simple rule.
 - **What can go wrong.** If the person finds four of five differences that are left on Europarl-ASR,
   the rates stay 0.29 points too low at the median and a quarter of the seven's advantage remains.
   With a twentieth of the recordings the own correction makes the order by the shorter list worse on
