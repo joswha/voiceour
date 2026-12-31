@@ -258,3 +258,12 @@ def test_files_are_told_apart(tmp_path):
     for name in needed:
         with pytest.raises(ValueError, match="choose another name"):
             listen.main(["make", *args, "--out", str(name)])
+
+
+def test_a_key_from_a_recognizer_names_the_one_that_must_not_compete(tmp_path, capsys):
+    key = {"clip": "we met at noon"}
+    make(tmp_path, key, [{"clip": "we met at two"}, key, {"clip": "we met at two"}])
+    assert "transcript in r1. " in (error := capsys.readouterr().err)
+    assert error.count("Do not compare") == 1
+    make(tmp_path, {"clip": "we met at one"}, [{"clip": "we met at two"}, key, {"clip": "we met at two"}])
+    assert "Do not compare" not in capsys.readouterr().err

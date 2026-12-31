@@ -290,6 +290,10 @@ def main(argv: list[str] | None = None) -> None:
     normalize = normalizer(args.normalizer, args.normalized)
     mode = "normalized" if args.normalized else "leaderboard" if args.normalizer else "built-in"
     readers, key = load(args.files, args.key, normalize)
+    for path, reader in zip(args.files, readers, strict=True):
+        if reader == key:
+            print(f"The key is the transcript in {path.name}. The mended key favors this recognizer and its relatives. "
+                  "Do not compare them.", file=sys.stderr)
     if args.command == "make":
         make(args, key, readers, mode)
     else:
