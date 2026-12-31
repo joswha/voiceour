@@ -254,11 +254,104 @@ def arbiter(a: dict) -> dict:
         "vox_key_gain": with_range(written["gain by key"]), "vox_lead": with_range(written["lead over best public"], show=signed),
         "giga": [pct(100 * g["of these written like the key"] / g["places where 80% contradict the key"]) for g in giga], "giga_places": giga[0]["places where 80% contradict the key"],
         "vox_written": [written["of these written like the key"], written["places where 80% contradict the key"]],
-        "few": {k: {"error": num(few["five sets, present keys"][k]["error rate"][0]), "lead": with_range(few["five sets, present keys"][k]["lead over AISpeech pro"]), "size": num(few["five sets, present keys"][k]["million parameters"] / 1000, 1)} for k in ("k3", "k7", "plus1", "full")},
+        "few": {k: {"error": num(few["five sets, present keys"][k]["error rate"][0]), "lead": with_range(few["five sets, present keys"][k]["lead over AISpeech pro"]), "size": num(few["five sets, present keys"][k]["million parameters"] / 1000, 1),
+                    "point": [few["five sets, present keys"][k]["million parameters"] / 1000, few["five sets, present keys"][k]["error rate"][0]]} for k in ("k3", "k7", "plus1", "full")},
         "shares": {k: {"offered": num(shares[name][0], 1), "accepted": num(shares[name][1], 0)} for k, name in {"giga": "giga, present key, HojoAI-Hojo-ASR-V1", "spgi": "spgi, present key, ibm-granite-granite-speech-5.0-470m-turboctc-nc", "vox": "vox-corrected, original key, CohereLabs-cohere-transcribe-03-2026"}.items()},
         "trust": {"accuracy": num(few["trust, median over sets"]["present"]["accuracy"][0]), "likeness": num(few["trust, median over sets"]["present"]["imitation"][0]),
                   "giga_accuracy": num(few["trust"]["giga"]["present"]["rank correlation with"]["accuracy"][0]), "giga_likeness": num(few["trust"]["giga"]["present"]["rank correlation with"]["imitation"][0])},
     }
+
+
+def checks(c: dict, models: dict) -> dict:
+    """Analyses that reviews of the draft asked for, and the same question on another benchmark."""
+    s = {h.split()[0]: c["sensitivity"][h] for h in HALVES}
+    two = s["second"]
+    cohere = two["Cohere Transcribe 03-2026 on the paired VoxPopuli clips"]
+    repair = {h: s[h]["repaired VoxPopuli key, order of the frozen 99"] for h in s}
+    minutes = two["minutes of audio, frozen 99"]
+    giga = two["GigaSpeech repaired"]
+    hojo = giga["scores"]["HojoAI-Hojo-ASR-V1"]
+    kind = models["SPGISpeech by kind of error"]
+    added = sorted(dict(zip(kind["columns"], r, strict=True))["added"] for r in kind["rows"] if r[0] == HALVES[1])
+    at = lambda q: added[round(q * (len(added) - 1))]  # noqa: E731
+    found, mmlu = c["edits of the human correction found by contradicted words and gaps, VoxPopuli second half"], c["MMLU"]["groups of subjects"]["all"]
+    private, style, credit = two["private scores, mean gain"], two["judges by style, same quality"], two["credit on VoxPopuli"]
+    return {
+        "overlap": {k: with_range(v) for k, v in two["C2 and C3 without speeches of the other panel's first half"].items()},
+        "family_private": with_range(private["judged families redrawn too"], show=signed),
+        "equal_judges": with_range(private["equal voice per judge family, own family left out"], show=signed),
+        "duplicate": {k: with_range(v, show=signed if "gain" in k else num) for k, v in two["without the second Serval/Rumble run, private scores given to Rumble"].items()},
+        "one_entrant": {k: with_range(v) for k, v in two["VoxPopuli, one random model per family among the 99, median and 95% range of choices"].items() if k != "entrants"},
+        "repair": {h: {k: num(v[0]) for k, v in repair[h].items()} for h in repair},
+        "cohere": {"share": pct(100 * cohere["like the key"] / cohere["of"]), "of": int(cohere["of"]), "median": pct(cohere["median model, percent"][0])},
+        "hojo": {"original": num(hojo["original"]["errors, percent of the original words"], 1), "repaired": num(hojo["50"]["errors, percent of the original words"], 1), "strict": num(hojo["80"]["errors, percent of the original words"], 1)},
+        "flatter": {"giga": num(giga["50"]["median drop in points"][0], 1), "vox": num(two["corrected VoxPopuli repaired"]["50"]["median drop in points"][0], 1)},
+        "audio": {name: {m: [num(minutes[m][k][q]) for q in ("median", "p025")] for m in ("7", "15", "30")} for name, k in (("five", "5"), ("all", "all"))},
+        "style": {n: {"mutual": num(v["mutual"][0]), "shift": num(v["median_abs_shift"][0], 0)} for n, v in style.items()},
+        "credit": {"rest": num(credit["rest of the alignment, SD in points"][0] if isinstance(credit["rest of the alignment, SD in points"], list) else credit["rest of the alignment, SD in points"]),
+                   "second_formula": signed(credit["spearman_normal"][0])},
+        "spgi_added": {"median": num(at(0.5), 1), "low": num(at(0.1), 1), "high": num(at(0.9), 1)},
+        "recall_all": pct(100 * found["found"] / found["of"], 0),
+        "mmlu": {"precision": pct(100 * mmlu["precision"], 0), "key": num(mmlu["rho_official"], 4), "crowd": num(mmlu["rho_crowd"]), "L": num(mmlu["L"])},
+    }
+
+
+def ears(c: dict) -> dict:
+    """Recognizers that cannot know the keys: verdicts at contradicted places and on the arbiter's changes."""
+    e = c["ears"]
+    share = lambda v: pct(100 * v["share"][0], 0)  # noqa: E731
+    wide = lambda v: f"{pct(100 * v[0], 0)} ({num(100 * v[1], 0)} to {num(100 * v[2], 0)})"  # noqa: E731
+    out = {}
+    for n in ("vox-corrected", "giga", "ami", "spgi", "ls-clean", "ls-other"):
+        at = {k: e["sets"][f"{n} | {k} | both"] for k in ("50 to 65%", "65 to 80%", "80% and more", "all from 50%")}
+        out[n.split("-corrected")[0].replace("-", "_")] = {
+            "name": SETS["vox-corrected/original key"] if n.startswith("vox") else SETS[n],
+            "strong": share(at["80% and more"]), "strong_wide": wide(at["80% and more"]["share"]), "strong_wrong": wide(at["80% and more"]["wrong keys that explain it"]),
+            "weak": share(at["50 to 65%"]), "weak_wide": wide(at["50 to 65%"]["share"]), "middle": share(at["65 to 80%"]), "all": share(at["all from 50%"]), "all_wide": wide(at["all from 50%"]["share"]),
+            "all_wrong": wide(at["all from 50%"]["wrong keys that explain it"]), "n": at["all from 50%"]["for the crowd"][1], "n_strong": at["80% and more"]["for the crowd"][1]}
+    k = e["calibration"]
+    both = lambda name: k[f"{name}, both"]  # noqa: E731
+    out["right"], out["kept"], out["wrong"] = (wide(both(x)["share"]) for x in ("human took the crowd's wording", "human kept the key's wording", "known wrong wording"))
+    out["counts"] = {x: both(y)[z][1] for x, y, z in (("right", "human took the crowd's wording", "for the crowd"), ("kept", "human kept the key's wording", "for the crowd"), ("wrong", "known wrong wording", "for the wrong one"))}
+    out["single"] = [pct(100 * min(v[x] for v in k["single ears"].values()), 0) for x in ("crowd right", "wrong wording")] + [pct(100 * max(v[x] for v in k["single ears"].values()), 0) for x in ("crowd right", "wrong wording")]
+    out["arbiter"] = {n.replace(" | ", "_").replace("-corrected", ""): {"share": wide(v["share"]), "point": share(v), "n": v["for the arbiter"][1], "right": wide(v["right changes that explain it"])} for n, v in e["arbiter"].items()}
+    bar = lambda name, v, n: {"name": name, "share": 100 * v[0], "low": 100 * v[1], "high": 100 * v[2], "n": n}  # noqa: E731
+    known = lambda name, x, z: bar(name, k[x]["share"], k[x][z][1])  # noqa: E731
+    strong = lambda n: e["sets"][f"{n} | 80% and more | both"]  # noqa: E731
+    change = lambda n, arm: e["arbiter"][f"{n} | {arm}"]  # noqa: E731
+    out["figure"] = [
+        {"kind": "known", "title": "Known cases", "rows": [
+            known("crowd right by the human, VoxPopuli", "human took the crowd's wording, both", "for the crowd"),
+            known("popular mistakes, VoxPopuli", "known wrong wording, vox-corrected", "for the wrong one"),
+            known("popular mistakes, Earnings22", "known wrong wording, e22-corrected", "for the wrong one")]},
+        {"kind": "places", "title": "80% of the crowd contradict the key", "rows": [
+            bar(SETS.get(n, n) if n != "vox-corrected" else SETS["vox-corrected/original key"], strong(n)["share"], strong(n)["for the crowd"][1]) for n in ("vox-corrected", "giga", "spgi", "ami", "ls-clean", "ls-other")]},
+        {"kind": "changes", "title": "Changes of the arbiter", "rows": [
+            bar({"vox-corrected | ORIGINAL": SETS["vox-corrected/original key"]}.get(f"{n} | {a}", SETS[n]), change(n, a)["share"], change(n, a)["for the arbiter"][1])
+            for n, a in (("vox-corrected", "ORIGINAL"), ("giga", "OWN"), ("spgi", "OWN"), ("ami", "OWN"), ("e22-corrected", "OWN"), ("vox-corrected", "OWN"))]}]
+    rare = c["how common the wordings of the arbiter are"]["sets"]
+    g, low, high = rare["giga | OWN"], "new wording below 5%", "vote's wording 80% and more"
+    per = lambda x, y: pct(100 * x / y, 0)  # noqa: E731
+    lacks = e["sets"]["spgi | all from 50% | both"]["by kind"]["lacks"]
+    out["spgi_lacks"] = {"share": per(*lacks), "n": lacks[1]}
+    out["rare"] = {
+        "share": per(g[low]["changes"], g["all"]["changes"]), "gain": per(g[low]["saved by the present key"], g["all"]["saved by the present key"]), "ears": per(g[low]["ears for it"], g[low]["judged"]),
+        "against": per(g[high]["changes"], g["all"]["changes"]), "against_gain": per(g[high]["saved by the present key"], g["all"]["saved by the present key"]), "against_ears": per(g[high]["ears for it"], g[high]["judged"]),
+        "corrected": sum(rare[k][low]["changes"] for k in ("e22-corrected | OWN", "vox-corrected | OWN")), "changes": {k.split(" |")[0].replace("-corrected", "") + ("_original" if "ORIGINAL" in k else ""): v["all"]["changes"] for k, v in rare.items()}}
+    v = e["arbiter"]["vox-corrected | ORIGINAL"]["errors saved by the present key"]
+    judged = sum(v[x]["changes"] for x in ("the key gains", "the key loses", "no difference"))
+    own = e["arbiter"]["vox-corrected | OWN"]["errors saved by the present key"]["the key gains"]
+    out["human"] = {"right": per(v["the key gains"]["changes"], judged), "worse": per(v["the key loses"]["changes"], judged), "own_right_supported": per(own["ears for the arbiter"], own["changes"]), "own_right": own["changes"]}
+    out["backwards"] = {n: [v["forwards for the crowd"], v["backwards for the crowd"], v["places"]] for n, v in e["backwards"].items()}
+    return out
+
+
+def hearing(c: dict) -> dict:
+    """A vote in which the ears decide close places. It ended on the first half: the gain was below the planned limit."""
+    r = c["hearing vote, first half"]["seven"]
+    mean = lambda v: sum(v[n] for n in FIVE) / len(FIVE)  # noqa: E731
+    start, best = mean(r["start"]), min(mean(v) for v in r["grid"].values())
+    return {"start": num(start, 3), "best": num(best, 3), "gain": num(start - best), "worst": num(max(mean(v) for v in r["grid"].values()))}
 
 
 def gates(d: dict) -> dict:
@@ -266,13 +359,14 @@ def gates(d: dict) -> dict:
 
 
 def build() -> dict:
-    d, models, general = load("keys"), load("models"), load("general")
+    d, models, general, later = load("keys"), load("models"), load("general"), load("checks")
     g = gates(d)
     four, nine = general["present"]["four"], general["present"]["nine"]["percent"]
     return {
         "gates": g, "held": sum(g.values()), "gate_count": len(g),
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
+        "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

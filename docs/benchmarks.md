@@ -11032,8 +11032,8 @@ single models, by the leaderboard's own scorer. It uses no key.
 | B1. Places per 100 key words that 80% of the crowd contradicts with one voice, GigaSpeech and LibriSpeech clean | 2.18 and 0.48 | yes |
 | B2. Words of the original VoxPopuli key that half of the crowd contradicts with one voice: wrong; share of wrong words found | 92%; 82% | yes |
 | B3. Place by crowd distance of the original and of the corrected VoxPopuli key among 123 | 106 and 33 | yes |
-| B4. Models that beat a perfect transcript under the original VoxPopuli key | 54 of 122 | yes |
-| C1, C4. Correlation of the original key with the truth, 61 better models; the same predicted from the first half | −0.17; −0.18 | yes |
+| B4. Models that beat the human correction under the original VoxPopuli key | 54 of 122 | yes |
+| C1, C4. Correlation of the original key with the human correction, 61 better models; the same predicted from the first half | −0.17; −0.18 | yes |
 | C2. Writing the key's contradicted words against places gained under the key, median of six sets | 0.54 (0.48 to 0.60) | yes |
 | C3. That habit from set to set | 0.27 (0.13 to 0.34) | yes |
 | D1. Equal vote of three models, 5.0 billion parameters, against the best single model | −0.24 points (−0.30 to −0.18) | yes |
@@ -11050,16 +11050,16 @@ A2 rests on redrawn blocks. If whole calls are redrawn, the interval for the six
 calls includes zero (−0.11 to +0.47).
 
 **The amount of doubtful words does not say how well a key orders recognizers.**
-This part was found after the gates, on both halves. Half of the crowd contradicts
-the keys of GigaSpeech and of original VoxPopuli with one voice at about the same
-share of their words, 5 to 6%. The first gives the best order of all sets (0.92 and 0.93 with
+This part was found after the gates, on both halves. If every place that half of the
+crowd contradicts takes the crowd's words, the keys of GigaSpeech and of original
+VoxPopuli change by about the same share of their words, 5 to 6%. The first gives the best order of all sets (0.92 and 0.93 with
 the private scores), the second the worst (0.34 and 0.35). GigaSpeech's errors
 cost every model about the same. VoxPopuli's are written by some models and not
 by others.
 
-**An editing style can do the same.** SPGISpeech's [style
-guide](https://arxiv.org/abs/2508.05554) removes fillers, stutters and false
-starts. Only 1.5% of its words are contradicted, but its order agrees poorly with
+**An editing style can do the same.** SPGISpeech is an edited
+text whose [style guide](https://arxiv.org/abs/2508.05554) leaves out fillers and
+stutters. Only 1.5% of its words are contradicted, but its order agrees poorly with
 the private scores (0.54). Without the added words the agreement is 0.70 and
 0.72; the crowd has 0.83 and 0.82. Granite Speech 5.0 470M exists in two versions.
 On the second half of SPGISpeech the one that also learned from SPGISpeech and
@@ -11068,9 +11068,10 @@ are at places 36 and 68, and on LibriSpeech never more than seven places apart.
 
 **The crowd repairs a key.** With every place changed where half of the models say
 one and the same other thing, the original VoxPopuli key falls from 6.0% to 2.0%
-wrong words on the second half, and orders the 99 models with 0.91 instead of
-−0.08. With the stricter limit of 80% the words improve to 3.2%, the order hardly
-(0.20).
+wrong words on the second half, and orders the 99 models with 0.92 instead of
+−0.01. With the stricter limit of 80% the words improve to 3.2%, the order hardly
+(0.23). A repair flatters every model, though: on the corrected VoxPopuli key it
+lowers the median error rate by 0.9 points, on GigaSpeech by 3.8.
 
 **Choosing a recognizer for one's own audio.** Of five random recognizers from the
 better 60, the one closest to the other four is 0.36 points worse than the best of
@@ -11092,6 +11093,32 @@ billion, against 3.44% for AISpeech pro with 20.4 billion.
 The tool is [answer_key.py](../bench/agentbench/answer_key.py). It ranks recognizers
 without a key, lists contradicted places, measures the credit and repairs a key. A
 [paper draft](../research/answer-key/README.md) puts W14 together for discussion.
+
+**Corrections after four reviews.** All numbers are in the
+[checks](../benchmarks/results/20261231-agentbench-w14-checks.json).
+
+- *Overlap.* C2 and C3 also use 515 recordings of the larger original VoxPopuli set.
+  158 of them occur in the first half of the corrected set, which the protocol had
+  missed. Without all speeches concerned C2 is 0.54 (0.48 to 0.60) and C3 0.26 (0.14
+  to 0.30).
+- *A look before the protocol.* A check of the scorer compared error totals of whole
+  sets with the published scores, 344 of 347 within 0.01 points. It used both halves,
+  as the published scores do.
+- *One model twice.* Two of the 122 runs belong to one repository. Without one of
+  them no result changes by more than 0.01.
+- *Families.* With whole families of the 42 judged models redrawn, the gain of A3 is
+  0.11 (0.03 to 0.16) instead of 0.11 (0.09 to 0.12).
+- *An earlier version of this section* gave the repaired key's order for 98 models
+  chosen on the second half (0.91, −0.08, 0.20) instead of the frozen 99.
+- *The rule behind C4* predicts −0.18 from the first half's inputs and +0.10 from the
+  second half's; found was −0.17. The inputs are not sharp with 314 clips.
+- *The crowd's style.* Seven judges that add many words and seven that add few,
+  equally good otherwise, put the same 42 models in unrelated orders on SPGISpeech
+  (−0.22), and in similar ones on AMI (0.79).
+- *Another benchmark.* On [MMLU with corrected
+  answers](https://arxiv.org/abs/2406.04127) the official key orders 79 language
+  models almost perfectly (0.9995) and their agreement worse (0.955). Only 13% of the
+  answers that half of them contradict are wrong. The method is not a general recipe.
 
 Nobody has listened to the contradicted places of GigaSpeech, AMI, LibriSpeech and
 SPGISpeech. Where two recognizers scored both wordings against the sound, they
@@ -11140,6 +11167,55 @@ recognizers differ from it, 56 small decision trees choose one of their wordings
 - **What it does not show.** On the two corrected sets the gain is real. For
   GigaSpeech, AMI and SPGISpeech nobody can say yet how much is better recognition
   and how much is the habit of the key.
+
+## AgentBench W14: ears that cannot know the keys — 2026-12-31
+
+**Five letter recognizers that have learned to write only from read books or
+telephone talk hear the crowd's words at 89% of the places where 80% of the
+recognizers contradict the GigaSpeech key.** On the original VoxPopuli key it is
+99%, on SPGISpeech 91% and on AMI 89%. So habits of writing are not the main reason
+for these contradictions. How many of the places are errors of the key can only be
+settled by listening.
+
+The ears are wav2vec 2.0, HuBERT and data2vec models with a CTC output and no
+language model, fine-tuned on LibriSpeech (four) or Switchboard (one). Each compares
+two texts of a clip that differ at one place, by the full likelihood. The majority
+of the five decides. They and their relatives have no vote in the crowd here. The
+plan with predicted numbers was hashed before any score existed, not published. All
+numbers are in the [checks](../benchmarks/results/20261231-agentbench-w14-checks.json).
+
+| Places | Number | The ears prefer the new wording |
+|---|---:|---|
+| VoxPopuli, the human correctors took the crowd's wording | 793 | 97% (96 to 99) |
+| VoxPopuli, the human correctors kept the key against half of the crowd | 69 | 75% (65 to 85) |
+| Wordings of 20 to 50% of the recognizers that the corrected keys reject | 1,223 | 35% (32 to 38) |
+| GigaSpeech, 80% of the crowd against the key | 3,549 | 89% (88 to 90) |
+| GigaSpeech, 50 to 65% | 1,257 | 63% (61 to 66) |
+| SPGISpeech, 80% | 3,054 | 91% (90 to 92) |
+| AMI, 80% | 1,417 | 89% (88 to 90) |
+| Changes of the [arbiter](#agentbench-w14-first-place-without-hearing--2026-12-31) that learned the original VoxPopuli key | 273 | 7% (4 to 10) |
+| Changes of the arbiter on GigaSpeech | 3,985 | 36% (33 to 41) |
+| On SPGISpeech; on AMI | 2,043; 363 | 29%; 35% |
+| On corrected VoxPopuli; on corrected Earnings22 | 57; 62 | 42%; 47% |
+
+- **A planned estimate is withdrawn.** The plan turned these shares into a share of
+  wrong keys. The ears err more where the crowd errs (second row), so it is not used.
+- **On the arbiter's changes the ears are blunt.** Of the 32 changes that the
+  correction calls right on VoxPopuli they support 41%. Only comparisons between sets
+  mean something: those learned from the original VoxPopuli key find almost no
+  support, and by the correction 85% of them are for the worse.
+- **Rare wordings.** On GigaSpeech 30% of the arbiter's changes put in a wording that
+  fewer than 5% of 94 recognizers have. They bring 43% of its gain by the key, and the
+  ears support 17% of them. On the two corrected sets it never makes such a change.
+- **Words that the SPGISpeech key lacks.** Where half of the crowd adds words, the
+  ears hear them at 85% of 1,425 places.
+- **A vote that listens fails.** The ears decided close votes of the frozen seven, with
+  one weight for all sets. On the first half the best weight gained 0.01 points (4.106%
+  against 4.118%); the plan's limit was 0.05. The second half was not read for it.
+- **A fault to know.** With torch 2.11 on Metal, a boolean index write in the library's
+  encoders returned garbage under load, and memory grew with every batch. The program
+  uses a masked fill, counts lengths on the CPU and restarts from checkpoints. Its
+  verdicts equal those of a CPU run on all 1,651 places of VoxPopuli.
 
 ## AgentBench W14: a third small reader on new general speech — 2026-12-31
 

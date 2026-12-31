@@ -3266,22 +3266,38 @@
    "k3": {
     "error": "3.49",
     "lead": "−0.05 (−0.11 to 0.01)",
-    "size": "5.0"
+    "size": "5.0",
+    "point": [
+     4.9941,
+     3.4915
+    ]
    },
    "k7": {
     "error": "3.34",
     "lead": "0.10 (0.02 to 0.18)",
-    "size": "9.1"
+    "size": "9.1",
+    "point": [
+     9.0635,
+     3.3432
+    ]
    },
    "plus1": {
     "error": "3.25",
     "lead": "0.20 (0.11 to 0.29)",
-    "size": "18.6"
+    "size": "18.6",
+    "point": [
+     18.611099999999997,
+     3.2484
+    ]
    },
    "full": {
     "error": "3.15",
     "lead": "0.30 (0.21 to 0.39)",
-    "size": "289.7"
+    "size": "289.7",
+    "point": [
+     289.70459999999997,
+     3.1462
+    ]
    }
   },
   "shares": {
@@ -3304,6 +3320,439 @@
    "giga_accuracy": "−0.01",
    "giga_likeness": "0.44"
   }
+ },
+ "checks": {
+  "overlap": {
+   "C2": "0.54 (0.48 to 0.60)",
+   "C3": "0.26 (0.14 to 0.30)"
+  },
+  "family_private": "+0.11 (+0.03 to +0.16)",
+  "equal_judges": "+0.08 (+0.07 to +0.10)",
+  "duplicate": {
+   "VoxPopuli, key": "−0.01 (−0.17 to 0.17)",
+   "VoxPopuli, crowd": "0.92 (0.89 to 0.95)",
+   "private scores, mean gain": "+0.10 (+0.09 to +0.12)"
+  },
+  "one_entrant": {
+   "key": "0.14 (−0.06 to 0.35)",
+   "crowd": "0.93 (0.88 to 0.96)"
+  },
+  "repair": {
+   "first": {
+    "original": "−0.03",
+    "50": "0.88",
+    "65": "0.54",
+    "80": "0.17",
+    "vote": "0.92",
+    "crowd": "0.92"
+   },
+   "second": {
+    "original": "−0.01",
+    "50": "0.92",
+    "65": "0.75",
+    "80": "0.23",
+    "vote": "0.94",
+    "crowd": "0.92"
+   }
+  },
+  "cohere": {
+   "share": "19.9%",
+   "of": 161,
+   "median": "1.9%"
+  },
+  "hojo": {
+   "original": "5.2",
+   "repaired": "3.1",
+   "strict": "3.5"
+  },
+  "flatter": {
+   "giga": "3.8",
+   "vox": "0.9"
+  },
+  "audio": {
+   "five": {
+    "7": [
+     "0.79",
+     "0.31"
+    ],
+    "15": [
+     "0.84",
+     "0.37"
+    ],
+    "30": [
+     "0.87",
+     "0.44"
+    ]
+   },
+   "all": {
+    "7": [
+     "0.80",
+     "0.70"
+    ],
+    "15": [
+     "0.85",
+     "0.79"
+    ],
+    "30": [
+     "0.88",
+     "0.85"
+    ]
+   }
+  },
+  "style": {
+   "spgi": {
+    "mutual": "−0.22",
+    "shift": "17"
+   },
+   "ami": {
+    "mutual": "0.79",
+    "shift": "5"
+   }
+  },
+  "credit": {
+   "rest": "0.09",
+   "second_formula": "+0.10"
+  },
+  "spgi_added": {
+   "median": "1.0",
+   "low": "0.4",
+   "high": "2.3"
+  },
+  "recall_all": "75%",
+  "mmlu": {
+   "precision": "13%",
+   "key": "0.9995",
+   "crowd": "0.96",
+   "L": "0.01"
+  }
+ },
+ "ears": {
+  "vox": {
+   "name": "VoxPopuli, original",
+   "strong": "99%",
+   "strong_wide": "99% (98 to 100)",
+   "strong_wrong": "100% (99 to 100)",
+   "weak": "83%",
+   "weak_wide": "83% (76 to 89)",
+   "middle": "94%",
+   "all": "95%",
+   "all_wide": "95% (94 to 97)",
+   "all_wrong": "96% (93 to 99)",
+   "n": 888,
+   "n_strong": 594
+  },
+  "giga": {
+   "name": "GigaSpeech",
+   "strong": "89%",
+   "strong_wide": "89% (88 to 90)",
+   "strong_wrong": "88% (85 to 91)",
+   "weak": "63%",
+   "weak_wide": "63% (61 to 66)",
+   "middle": "74%",
+   "all": "81%",
+   "all_wide": "81% (79 to 83)",
+   "all_wrong": "74% (71 to 78)",
+   "n": 5896,
+   "n_strong": 3549
+  },
+  "ami": {
+   "name": "AMI",
+   "strong": "89%",
+   "strong_wide": "89% (88 to 90)",
+   "strong_wrong": "86% (84 to 88)",
+   "weak": "71%",
+   "weak_wide": "71% (67 to 74)",
+   "middle": "76%",
+   "all": "79%",
+   "all_wide": "79% (77 to 80)",
+   "all_wrong": "69% (66 to 72)",
+   "n": 4014,
+   "n_strong": 1417
+  },
+  "spgi": {
+   "name": "SPGISpeech",
+   "strong": "91%",
+   "strong_wide": "91% (90 to 92)",
+   "strong_wrong": "91% (88 to 94)",
+   "weak": "71%",
+   "weak_wide": "71% (69 to 74)",
+   "middle": "76%",
+   "all": "83%",
+   "all_wide": "83% (82 to 84)",
+   "all_wrong": "77% (74 to 80)",
+   "n": 5850,
+   "n_strong": 3054
+  },
+  "ls_clean": {
+   "name": "LibriSpeech clean",
+   "strong": "95%",
+   "strong_wide": "95% (93 to 98)",
+   "strong_wrong": "98% (92 to 100)",
+   "weak": "68%",
+   "weak_wide": "68% (59 to 77)",
+   "middle": "87%",
+   "all": "86%",
+   "all_wide": "86% (83 to 88)",
+   "all_wrong": "81% (75 to 86)",
+   "n": 559,
+   "n_strong": 286
+  },
+  "ls_other": {
+   "name": "LibriSpeech other",
+   "strong": "95%",
+   "strong_wide": "95% (93 to 97)",
+   "strong_wrong": "97% (93 to 99)",
+   "weak": "68%",
+   "weak_wide": "68% (63 to 72)",
+   "middle": "79%",
+   "all": "83%",
+   "all_wide": "83% (80 to 85)",
+   "all_wrong": "76% (70 to 81)",
+   "n": 956,
+   "n_strong": 417
+  },
+  "right": "97% (96 to 99)",
+  "kept": "75% (65 to 85)",
+  "wrong": "35% (32 to 38)",
+  "counts": {
+   "right": 793,
+   "kept": 69,
+   "wrong": 1223
+  },
+  "single": [
+   "97%",
+   "34%",
+   "97%",
+   "39%"
+  ],
+  "arbiter": {
+   "ami_OWN": {
+    "share": "35% (27 to 42)",
+    "point": "35%",
+    "n": 363,
+    "right": "10% (3 to 17)"
+   },
+   "giga_OWN": {
+    "share": "36% (33 to 41)",
+    "point": "36%",
+    "n": 3985,
+    "right": "11% (7 to 15)"
+   },
+   "spgi_OWN": {
+    "share": "29% (27 to 32)",
+    "point": "29%",
+    "n": 2043,
+    "right": "1% (0 to 4)"
+   },
+   "e22_OWN": {
+    "share": "47% (35 to 59)",
+    "point": "47%",
+    "n": 62,
+    "right": "20% (9 to 39)"
+   },
+   "vox_OWN": {
+    "share": "42% (30 to 55)",
+    "point": "42%",
+    "n": 57,
+    "right": "11% (2 to 33)"
+   },
+   "vox_ORIGINAL": {
+    "share": "7% (4 to 10)",
+    "point": "7%",
+    "n": 273,
+    "right": "0% (0 to 0)"
+   }
+  },
+  "figure": [
+   {
+    "kind": "known",
+    "title": "Known cases",
+    "rows": [
+     {
+      "name": "crowd right by the human, VoxPopuli",
+      "share": 97.48,
+      "low": 96.12,
+      "high": 98.61,
+      "n": 793
+     },
+     {
+      "name": "popular mistakes, VoxPopuli",
+      "share": 24.709999999999997,
+      "low": 20.26,
+      "high": 29.360000000000003,
+      "n": 433
+     },
+     {
+      "name": "popular mistakes, Earnings22",
+      "share": 40.38,
+      "low": 36.6,
+      "high": 44.41,
+      "n": 790
+     }
+    ]
+   },
+   {
+    "kind": "places",
+    "title": "80% of the crowd contradict the key",
+    "rows": [
+     {
+      "name": "VoxPopuli, original",
+      "share": 98.65,
+      "low": 97.61,
+      "high": 99.53,
+      "n": 594
+     },
+     {
+      "name": "GigaSpeech",
+      "share": 88.75999999999999,
+      "low": 87.79,
+      "high": 89.86,
+      "n": 3549
+     },
+     {
+      "name": "SPGISpeech",
+      "share": 91.25999999999999,
+      "low": 90.2,
+      "high": 92.25999999999999,
+      "n": 3054
+     },
+     {
+      "name": "AMI",
+      "share": 89.13,
+      "low": 87.94,
+      "high": 90.19,
+      "n": 1417
+     },
+     {
+      "name": "LibriSpeech clean",
+      "share": 95.45,
+      "low": 92.53,
+      "high": 97.86,
+      "n": 286
+     },
+     {
+      "name": "LibriSpeech other",
+      "share": 95.19999999999999,
+      "low": 93.02,
+      "high": 97.18,
+      "n": 417
+     }
+    ]
+   },
+   {
+    "kind": "changes",
+    "title": "Changes of the arbiter",
+    "rows": [
+     {
+      "name": "VoxPopuli, original",
+      "share": 6.959999999999999,
+      "low": 4.1000000000000005,
+      "high": 10.0,
+      "n": 273
+     },
+     {
+      "name": "GigaSpeech",
+      "share": 36.41,
+      "low": 32.53,
+      "high": 40.65,
+      "n": 3985
+     },
+     {
+      "name": "SPGISpeech",
+      "share": 29.17,
+      "low": 26.979999999999997,
+      "high": 31.540000000000003,
+      "n": 2043
+     },
+     {
+      "name": "AMI",
+      "share": 35.260000000000005,
+      "low": 26.810000000000002,
+      "high": 41.760000000000005,
+      "n": 363
+     },
+     {
+      "name": "Earnings22, corrected",
+      "share": 46.77,
+      "low": 34.849999999999994,
+      "high": 58.93000000000001,
+      "n": 62
+     },
+     {
+      "name": "VoxPopuli, corrected",
+      "share": 42.11,
+      "low": 29.82,
+      "high": 54.55,
+      "n": 57
+     }
+    ]
+   }
+  ],
+  "spgi_lacks": {
+   "share": "85%",
+   "n": 1425
+  },
+  "rare": {
+   "share": "30%",
+   "gain": "43%",
+   "ears": "17%",
+   "against": "36%",
+   "against_gain": "44%",
+   "against_ears": "20%",
+   "corrected": 0,
+   "changes": {
+    "ami": 367,
+    "giga": 4130,
+    "spgi": 2098,
+    "e22": 64,
+    "vox": 60,
+    "vox_original": 279
+   }
+  },
+  "human": {
+   "right": "12%",
+   "worse": "85%",
+   "own_right_supported": "41%",
+   "own_right": 32
+  },
+  "backwards": {
+   "vox-corrected": [
+    0,
+    0,
+    0
+   ],
+   "giga": [
+    0,
+    0,
+    0
+   ],
+   "ami": [
+    0,
+    0,
+    0
+   ],
+   "spgi": [
+    0,
+    0,
+    0
+   ],
+   "ls-clean": [
+    0,
+    0,
+    0
+   ],
+   "ls-other": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "hearing": {
+  "start": "4.118",
+  "best": "4.106",
+  "gain": "0.01",
+  "worst": "4.53"
  },
  "languages_table": [
   {

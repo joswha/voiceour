@@ -30,10 +30,10 @@
 // 1. Two yardsticks against the truth, models below 5% true errors.
 #let plot-vox(points) = {
   let (w, h, y0) = (170pt, 150pt, 16pt)
-  let ys = (1, 5.1)
+  let ys = (1, 5.7)
   let kept = points
   let panel(x0, col, xs, xt, xl, head, paint) = {
-    frame(x0, y0, w, h, xs, ys, xt, (1, 2, 3, 4, 5), xl, if x0 < 100pt { [True word errors, %] } else { [] })
+    frame(x0, y0, w, h, xs, ys, xt, (1, 2, 3, 4, 5), xl, if x0 < 100pt { [Word errors by the human correction, %] } else { [] })
     label(x0, 0pt, head, w: w, size: 9pt, fill: paint)
     for p in kept {
       let v = p.at(col)
@@ -41,7 +41,7 @@
     }
   }
   canvas(448pt, h + 48pt, {
-    panel(38pt, 0, (4.2, 8.6), (5, 6, 7, 8), [Word errors by the official key, %], [*Official key: correlation −0.01*], orange)
+    panel(38pt, 0, (4.2, 9.5), (5, 6, 7, 8, 9), [Word errors by the original key, %], [*Original key: correlation −0.01*], orange)
     panel(268pt, 1, (3.2, 7.4), (4, 5, 6, 7), [Mean distance to the other recognizers, %], [*No key: correlation 0.92*], blue)
   })
 }
@@ -77,7 +77,7 @@
   let paint(name) = if name == "VoxPopuli, original" { orange } else if name == "GigaSpeech" { blue } else if name == "SPGISpeech" { purple } else { luma(95) }
   let at = ("LibriSpeech clean": (-29pt, -29pt), "LibriSpeech other": (6pt, -9pt), "AMI": (7pt, -4pt), "GigaSpeech": (-50pt, -5pt), "SPGISpeech": (6pt, 2pt), "Earnings22, corrected": (-34pt, -17pt), "VoxPopuli, corrected": (7pt, -9pt), "VoxPopuli, original": (-44pt, 8pt))
   canvas(448pt, h + 42pt, {
-    frame(x0, y0, w, h, xs, ys, (0, 1, 2, 3, 4, 5, 6), (0.4, 0.6, 0.8, 1.0), [Words of the key that half of the crowd contradicts with one voice, %], [Agreement with private scores])
+    frame(x0, y0, w, h, xs, ys, (0, 1, 2, 3, 4, 5, 6), (0.4, 0.6, 0.8, 1.0), [Words changed when the crowd repairs the key, per 100 words], [Agreement with private scores])
     for r in rows {
       let p = paint(r.name)
       seg(px(r.level), py(r.key), px(r.level), py(r.crowd), stroke: 0.6pt + p.lighten(35%))
@@ -92,7 +92,7 @@
     dot(x, 14pt, 3pt, fill: gray); label(x + 7pt, 9pt, [key, second half], w: 110pt, at: left)
     dot(x, 27pt, 3pt, fill: white, stroke: 0.8pt + gray); label(x + 7pt, 22pt, [key, first half], w: 110pt, at: left)
     seg(x - 2.5pt, 40pt, x + 2.5pt, 40pt, stroke: 1pt + gray); label(x + 7pt, 35pt, [crowd distance on the same recordings], w: 112pt, at: left)
-    label(x - 4pt, 66pt, [*Equally many errors,* \ *opposite results:* the keys of GigaSpeech and of original VoxPopuli], w: 122pt, at: left, size: 8.6pt)
+    label(x - 4pt, 66pt, [*Repaired equally much,* \ *opposite orders:* the keys of GigaSpeech and of original VoxPopuli], w: 122pt, at: left, size: 8.6pt)
   })
 }
 
@@ -129,12 +129,12 @@
 // 4b. The arbiter on VoxPopuli: the same clips, two keys to learn from.
 #let plot-arbiter(points, a) = {
   let (x0, y0, w, h) = (38pt, 6pt, 290pt, 170pt)
-  let (xs, ys) = ((3.9, 8.6), (1, 5.1))
+  let (xs, ys) = ((3.9, 9.5), (1, 5.7))
   let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
   let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
   let at(k) = (px(a.at(k).original.point), py(a.at(k).present.point))
   canvas(448pt, h + 42pt, {
-    frame(x0, y0, w, h, xs, ys, (4, 5, 6, 7, 8), (1, 2, 3, 4, 5), [Word errors by the original key, %], [True word errors, %])
+    frame(x0, y0, w, h, xs, ys, (4, 5, 6, 7, 8, 9), (1, 2, 3, 4, 5), [Word errors by the original key, %], [Word errors by the human correction, %])
     for p in points { if p.at(0) <= xs.at(1) { dot(px(p.at(0)), py(p.at(2)), 2pt, stroke: 0.6pt + luma(150)) } }
     let (s, o, t) = (at("start"), at("ORIGINAL"), at("OWN"))
     arrow(s.at(0), s.at(1), o.at(0), o.at(1), paint: orange)
@@ -144,16 +144,16 @@
     label(o.at(0) - 8pt, o.at(1) - 16pt, [*first*], w: 40pt, at: left, fill: orange)
     let x = 340pt
     dot(x, 14pt, 3.4pt, fill: blue); label(x + 8pt, 9pt, [equal vote of seven], w: 100pt, at: left)
-    dot(x, 30pt, 3.4pt, fill: orange); label(x + 8pt, 25pt, [arbiter trained on the original key: place #a.ORIGINAL.original.place of #a.ORIGINAL.original.of by that key, place #a.ORIGINAL.present.place by the truth], w: 100pt, at: left)
+    dot(x, 30pt, 3.4pt, fill: orange); label(x + 8pt, 25pt, [arbiter trained on the original key: place #a.ORIGINAL.original.place of #a.ORIGINAL.original.of by that key, place #a.ORIGINAL.present.place by the correction], w: 100pt, at: left)
     dot(x, 74pt, 3.4pt, fill: green); label(x + 8pt, 69pt, [arbiter trained on the corrected key: place #a.OWN.original.place and place #a.OWN.present.place], w: 100pt, at: left)
-    dot(x, 109pt, 2pt, stroke: 0.6pt + luma(150)); label(x + 8pt, 104pt, [recognizers], w: 100pt, at: left)
+    dot(x, 109pt, 2pt, stroke: 0.6pt + luma(150)); label(x + 8pt, 104pt, [99 recognizers], w: 100pt, at: left)
   })
 }
 
 // 5. Votes against size. The horizontal axis is logarithmic.
-#let plot-votes(v) = {
+#let plot-votes(v, few) = {
   let (x0, y0, w, h) = (38pt, 6pt, 380pt, 165pt)
-  let (xs, ys) = ((0.09, 130), (3.3, 6.0))
+  let (xs, ys) = ((0.09, 130), (3.1, 6.0))
   let px(b) = x0 + (calc.log(b) - calc.log(xs.at(0))) / (calc.log(xs.at(1)) - calc.log(xs.at(0))) * w
   let py(e) = y0 + (ys.at(1) - e) / (ys.at(1) - ys.at(0)) * h
   canvas(448pt, h + 42pt, {
@@ -166,11 +166,39 @@
     let line-points = v.committees.map(c => (px(c.size), py(c.error)))
     for i in range(line-points.len() - 1) { seg(..line-points.at(i), ..line-points.at(i + 1), stroke: 0.8pt + blue) }
     for c in v.committees { dot(px(c.size), py(c.error), 3.2pt, fill: blue); label(px(c.size) - 20pt, py(c.error) + 4pt, [#c.n], w: 40pt, size: 7.6pt, fill: blue) }
+    for (k, f) in few { square-mark(px(f.at(0)), py(f.at(1)), 3pt, fill: green) }
+    label(px(few.k7.at(0)) - 98pt, py(few.k7.at(1)) - 1pt, [arbiter with the same seven], w: 94pt, at: right, fill: green)
+    label(px(few.plus1.at(0)) + 6pt, py(few.plus1.at(1)) - 5pt, [and one more for each set], w: 110pt, at: left, fill: green)
     for e in v.ensembles { dot(px(e.size), py(e.error), 3.2pt, fill: orange) }
     let e = v.ensembles
     label(px(e.at(0).size) + 6pt, py(e.at(0).error) - 2pt, e.at(0).name, w: 80pt, at: left, fill: orange)
     label(px(e.at(1).size) - 12pt, py(e.at(1).error) - 13pt, e.at(1).name, w: 80pt, at: left, fill: orange)
     label(px(e.at(2).size) - 60pt, py(e.at(2).error) - 5pt, e.at(2).name, w: 54pt, at: right, fill: orange)
     label(px(0.42), py(4.02), [votes of 3, 5 or 7], w: 80pt, at: left, fill: blue)
+  })
+}
+
+// 6. What recognizers that cannot know the keys say: groups of rows with a share, its interval and a number of places.
+#let plot-ears(groups) = {
+  let (x0, w, row, gap) = (196pt, 180pt, 14.5pt, 19pt)
+  let px(v) = x0 + v / 100 * w
+  let paints = (known: gray, places: blue, changes: orange)
+  let h = groups.map(g => gap + g.rows.len() * row).sum()
+  canvas(448pt, h + 40pt, {
+    for v in (0, 25, 50, 75, 100) { seg(px(v), 0pt, px(v), h + 3pt, stroke: if v == 50 { 0.6pt + luma(170) } else { grid-line }); label(px(v) - 15pt, h + 6pt, str(v), w: 30pt) }
+    label(x0 - 60pt, h + 19pt, [Places where the ears prefer the new wording, %], w: w + 120pt, size: 8.5pt)
+    let y = 0pt
+    for g in groups {
+      let paint = paints.at(g.kind)
+      label(0pt, y + 4pt, [*#g.title*], w: x0 - 8pt, at: left, size: 8.6pt, fill: paint)
+      y += gap
+      for r in g.rows {
+        label(8pt, y - 1pt, r.name, w: x0 - 16pt, at: right, size: 8.4pt)
+        seg(px(r.low), y + 4pt, px(r.high), y + 4pt, stroke: 1.2pt + paint)
+        dot(px(r.share), y + 4pt, 3pt, fill: paint)
+        label(x0 + w + 10pt, y - 1pt, [#calc.round(r.share)% of #r.n], w: 66pt, at: left, size: 8.2pt, fill: paint)
+        y += row
+      }
+    }
   })
 }
