@@ -1,6 +1,7 @@
 """Compare speech recognizers and check the answer key (the reference transcript).
 
     python answer_key.py rank runs/*.jsonl
+    python answer_key.py rank runs/*.jsonl --panel 5
     python answer_key.py rank runs/*.jsonl --key key.jsonl --normalizer open_asr_leaderboard
     python answer_key.py places runs/*.jsonl --key key.jsonl --share 0.8 --ids-only
     python answer_key.py credit runs/*.jsonl --key key.jsonl
@@ -197,7 +198,24 @@ def percent(count: float, words: float) -> float | None:
     return 100 * count / words if words else None
 
 
-def rank(files: list[Path], readers: list[Texts], key: Texts) -> dict:
+def panel_edits(readers: list[Texts], totals: list[int], size: int) -> list[int]:
+    """Edits to a text elected by the size recognizers closest to all others. Nobody votes on its own text."""
+    order = sorted(range(len(readers)), key=totals.__getitem__)
+    judged = defaultdict(list)
+    for i in order:
+        judged[tuple([j for j in order if j != i][:size])].append(i)
+    result = [0] * len(readers)
+    for clip in readers[0]:
+        for panel, members in judged.items():
+            lines = [readers[j][clip] for j in panel]
+            text = repair(lines[0], elected(votes(lines[0], lines)[1], size, 0.5))  # an odd size needs a majority
+            cost = {line: distance(text, line) for line in {readers[i][clip] for i in members}}
+            for i in members:
+                result[i] += cost[readers[i][clip]]
+    return result
+
+
+def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None = None) -> dict:
     """Compare distinct readings once per clip, but give each recognizer its own vote."""
     n = len(files)
     totals, errors = [0] * n, [0] * n
@@ -230,9 +248,15 @@ def rank(files: list[Path], readers: list[Texts], key: Texts) -> dict:
         score = sum(errors)
         result.update(spearman=correlation(places, by_key), key_crowd_pct=percent(score / n, words),
                       key_crowd_place=1 + sum(t * n < score * (n - 1) for t in totals), out_of=n + 1)
-    for i in sorted(range(n), key=totals.__getitem__):
+    if panel:
+        apart = panel_edits(readers, totals, panel)
+        by_panel = ranks(apart)
+        result["panel"] = panel
+    for i in sorted(range(n), key=apart.__getitem__ if panel else totals.__getitem__):
         mean = totals[i] / (n - 1)
         row = {"file": str(files[i]), "crowd_place": places[i], "mean_edits": mean, "crowd_pct": percent(mean, words)}
+        if panel:
+            row.update(panel_place=by_panel[i], panel_edits=apart[i], panel_pct=percent(apart[i], words))
         if key:
             row.update(key_errors=errors[i], wer_pct=percent(errors[i], words), key_place=by_key[i],
                        gain_with_key=places[i] - by_key[i], wrong_pct=percent(parts[i]["replace"], words),
@@ -416,6 +440,12 @@ def main(argv: list[str] | None = None) -> None:
         if name != "rank":
             command.add_argument("--share", type=float, default=0.5,
                                  help="minimum fraction for one alternative (default 0.5); ties go in dictionary order")
+        if name == "rank":
+            command.add_argument("--panel", type=int, metavar="N",
+                                 help="order by a second count: the N recognizers closest to the others elect a text "
+                                      "by majority, and each one is measured against it. N is odd. Nobody votes on "
+                                      "its own text. Sharper among the best on one kind of recordings, but it follows the "
+                                      "style of a few. Relatives of a model favor it, so leave them out.")
         if name == "places":
             command.add_argument("--ids-only", action="store_true", help="omit both texts, keep ids and positions")
     args = parser.parse_args(argv)
@@ -423,13 +453,15 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("give each recognizer file only once")
     if args.command in ("rank", "credit") and len(args.files) < 2:
         parser.error(f"{args.command} needs at least two recognizers")
+    if args.command == "rank" and args.panel is not None and not (args.panel % 2 and 3 <= args.panel < len(args.files)):
+        parser.error("--panel must be an odd number, at least three and smaller than the number of recognizers")
     if args.command != "rank" and not 0 < args.share <= 1:
         parser.error("--share must be greater than zero and at most one")
     readers, key = load(args.files, args.key, normalizer(args.normalizer, args.normalized))
     if args.command != "rank" and not key:
         parser.error("supply --key or a text field beside pred_text")
     if args.command == "rank":
-        print(json.dumps(rank(args.files, readers, key), indent=2))
+        print(json.dumps(rank(args.files, readers, key, args.panel), indent=2))
     elif args.command == "credit":
         print(json.dumps(credit(args.files, readers, key, args.share), indent=2))
     else:

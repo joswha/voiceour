@@ -11091,7 +11091,9 @@ parameters, not more: on the second half 3.53% with 5.0 billion and 3.50% with 9
 billion, against 3.44% for AISpeech pro with 20.4 billion.
 
 The tool is [answer_key.py](../bench/agentbench/answer_key.py). It ranks recognizers
-without a key, lists contradicted places, measures the credit and repairs a key. A
+without a key, by the mean distance to all others or against the vote of a
+[small panel](#agentbench-w14-a-panel-of-five-as-judge--2026-12-31), lists contradicted
+places, measures the credit and repairs a key. A
 [paper draft](../research/answer-key/README.md) puts W14 together for discussion.
 
 **Corrections after four reviews.** All numbers are in the
@@ -11115,6 +11117,12 @@ without a key, lists contradicted places, measures the credit and repairs a key.
 - *The crowd's style.* Seven judges that add many words and seven that add few,
   equally good otherwise, put the same 42 models in unrelated orders on SPGISpeech
   (−0.22), and in similar ones on AMI (0.79).
+- *After a second round of reviews.* C4 is a weak test: a forecast of zero would have
+  passed as well. The statement about one model twice holds for the correlations in the
+  checks; the count of later recognizers ahead changes from 39 to 38. One model was
+  wrongly listed as naming VoxPopuli, and seven months of release were corrected; none
+  crosses the end of 2023. The planned forecast of the rule for the subjects of MMLU was
+  worse (mean error 0.011) than predicting 1 for all (0.008).
 - *Another benchmark.* On [MMLU with corrected
   answers](https://arxiv.org/abs/2406.04127) the official key orders 79 language
   models almost perfectly (0.9995) and their agreement worse (0.955). Only 13% of the
@@ -11128,53 +11136,79 @@ and on AMI they also prefer shorter texts when the recording runs backwards.
 ## AgentBench W14: three years of hidden progress — 2026-12-31
 
 **By the original VoxPopuli key none of the 99 public recognizers released after 2023
-beats the best one of December 2023. By the human correction of the same 628
-recordings 39 of them beat every earlier one, and the lowest error rate fell from
-3.19% to 1.33%.** This was found after both halves were open, without a plan. The
-numbers of every model are in the
+beats the best one of that year. By the human correction of the same 628 recordings 39
+of them beat every earlier one, and the lowest error rate falls from 3.19% to 1.33%.**
+This was found after both halves were open, without a plan. It scores today's
+transcripts and is not the history of the leaderboard, which replaced this key on
+7 July 2026. The numbers of every model are in the
 [checks](../benchmarks/results/20261231-agentbench-w14-checks.json), and the first
 figure of the [paper draft](../research/answer-key/README.md) shows them.
 
-| 628 recordings of VoxPopuli | Best of 23 models up to December 2023 | Best of 99 later models | Later models ahead of every earlier one |
+| Best of 23 recognizers up to December 2023 and of the later ones | Earlier | Later | Later ones ahead of every earlier one |
 |---|---:|---:|---:|
-| Errors by the original key | 4.68% | 4.83% | 0 |
-| Errors by the human correction | 3.19% | 1.33% | 39 |
-| Mean distance to the 23 earlier models | 7.00% | 6.34% | 34 |
+| 628 recordings, original key | 4.68% | 4.83% | 0 of 99 |
+| 628 recordings, human correction | 3.19% | 1.33% | 39 of 99 |
+| 628 recordings, distance to the 23 earlier ones | 7.01% | 6.34% | 28 of 99 |
+| All 1,842 recordings of the English test, original key, 74 recognizers | 5.12% | 5.22% | 0 of 51 |
 
-- **No effect of picking winners.** With the best earlier and the best later model
-  chosen on one half and compared on the other, the later one makes 0.39 (0.01 to
-  0.78) and 0.15 (−0.01 to 0.31) points more errors by the original key, and 1.82 (1.45
-  to 2.20) and 2.07 (1.70 to 2.44) points fewer by the correction.
-- **The date says nothing about the score.** Among models released since 2023 the rank
-  correlation of month and error rate is 0.02 and 0.00 on the two halves by the
-  original key, and −0.40 and −0.42 by the correction.
-- **No key was needed to see it.** Judged only by the 23 models of 2023, the later
-  models stand in an order that agrees with the correction at 0.95.
-- **Significant and wrong.** On the second half the original key finds a significant
-  difference for 3,592 of the 4,851 pairs of the 99 better models (95% interval without
-  zero, speeches redrawn). The correction finds the same in 35% of them and the
-  opposite, also significant, in 38%. The mean distance to all models decides 3,526
-  pairs; the correction agrees in 86% and reverses 27 pairs. One random model from each
-  of 31 families gives 40% and 33% for the key, 85% and 0.5% for the distance. On
-  Earnings-22 Rev's professional key decides 797 of the 1,081 pairs of 47 better models;
-  the correction agrees in 58% and says the opposite in 18%. The distance decides 765;
-  76% are confirmed and 6 pairs reversed.
-- **A year apart.** The newer of two good models released at least a year apart is
-  better in 48% of 2,362 pairs by the original key and in 71% by the correction.
-- **Who learned the record.** 52 of the 99 better models name VoxPopuli among their
-  training data. Their median place is 38 by the original key and 67 by the correction;
-  that of the other 47 is 61 and 33. At equal errors by the correction those that name
-  it have 0.85 (0.27 to 1.40) points fewer errors by the original key, with families of
-  models redrawn. A card that does not name its data may leave out the same corpus.
-- **Other recordings.** On 717 more recordings of the original set, which have no
-  correction, one of 51 later models passes the best of 2023, by 0.24 points. By the
-  distance to the models of 2023 it is 8, and that order agrees at 0.85 with the
-  correction made on the first 628 recordings (the original key: 0.00).
-- **Other sets.** On GigaSpeech 45 of 98 later models beat every earlier one by the
+- **How certain it is.** With speeches redrawn, a later recognizer beats every earlier
+  one in 9% of the draws by the original key and in all by the correction. With the
+  best ones chosen on one half and compared on the other, the later one makes 1.82
+  (1.39 to 2.29) and 2.07 (1.62 to 2.55) points fewer errors by the correction, and by
+  the original key 0.39 (0.00 to 0.78) and 0.15 (−0.01 to 0.31) points more, which may
+  be no difference.
+- **The date says nothing about the score.** Among the later recognizers the rank
+  correlation of month and error rate is 0.02 and 0.01 on the two halves by the original
+  key, and −0.40 and −0.40 by the correction. The newer of two accurate ones released at
+  least a year apart is better in 48% and in 69% of 2,371 pairs.
+- **One maker holds the old record.** Without the models of NVIDIA the later ones beat
+  the earlier ones by both keys (71 and 69 of 87). Without both runs of Milk Labs, whose
+  makers used public benchmarks during development, and the second version of one model
+  36 of 96 lead by the correction, with 1.44%.
+- **Who names the corpus.** 51 of the 99 accurate recognizers name VoxPopuli as a
+  training source. Their median place is 39 by the original key and 67 by the
+  correction; that of the other 48 is 60 and 34. At equal errors by the correction those
+  that name it have 0.79 (0.19 to 1.32) points fewer errors by the original key, with
+  families of models redrawn. Inside the seven families of both kinds it is 0.29 (−0.20
+  to 0.49). This is a comparison and no proof of a cause.
+- **No key was needed to see it.** Judged only by the 23 earlier recognizers, the later
+  ones stand in an order that agrees with the correction at 0.95.
+- **Significant in opposite directions.** On the second half the original key finds a
+  significant difference for 3,592 of the 4,851 pairs of accurate recognizers (95%
+  interval without zero, speeches redrawn). The correction finds the same in 35% of them
+  and the opposite, also significant, in 38%. With one random model from each of 31
+  families it is 40% and 33%. The mean distance to all recognizers decides 3,526 pairs;
+  the correction agrees in 86% and reverses 27. On Earnings-22 Rev's professional key
+  decides 797 of 1,081 pairs; 58% are confirmed and 18% reversed.
+- **Other sets.** On GigaSpeech 45 of 98 later recognizers beat every earlier one by the
   present key, on AMI 66 of 99, on SPGISpeech 41 of 98, on LibriSpeech other 2 of 76.
-- The leaderboard replaced the original VoxPopuli key in 2026. Months of release come
-  from the model pages and agree with the creation dates on Hugging Face within a few
-  months.
+- Months of release come from checkpoint histories, release notes and papers, and are
+  approximate. `accurate` means less than 5% errors by the correction on the first half.
+  Both groups count 99 by chance; 88 recognizers belong to both.
+
+## AgentBench W14: a panel of five as judge — 2026-12-31
+
+**The five recognizers closest to all others elect a text by vote, and the distance to
+that text orders 99 recognizers on VoxPopuli almost exactly as the human correction
+does: rank correlation 0.989 (0.974 to 0.992).** The mean distance to all has 0.924 and
+the original key −0.01. Nobody from the judged model's family has a vote, and no key is
+used. The form was chosen on the first half. Plan and predictions were hashed, not
+published, before the second half was read for it once.
+
+| Second half | Mean distance to all | Panel of five | Panel minus mean distance | Predicted |
+|---|---:|---:|---|---:|
+| VoxPopuli, 99 accurate recognizers | 0.924 | 0.989 | +0.065 (0.038 to 0.095) | +0.055 |
+| VoxPopuli, the 20 best of the first half | 0.65 | 0.88 | +0.24 (0.07 to 0.45) | +0.15 |
+| Earnings-22, 47 recognizers, three new calls | 0.82 | 0.83 | +0.01 (−0.11 to 0.09) | +0.05 |
+| Private scores, mean of five sets | 0.86 | 0.81 | −0.05 (−0.07 to −0.03) | −0.04 |
+
+- **Pairs.** The panel decides 3,488 of the 4,851 pairs. The correction confirms 95% of
+  these verdicts and reverses none.
+- **Not a better judge of general quality.** Against the private scores it is behind the
+  mean distance on all five sets, most on SPGISpeech (0.65 against 0.82), because five
+  recognizers have one style. It stays ahead of the public keys, by 0.06 (0.04 to 0.07).
+- `answer_key.py rank --panel 5` does this. It leaves out only the judged recognizer and
+  gives nearly the same order (0.990 and 0.982 on the two halves of VoxPopuli).
 
 ## AgentBench W14: first place without hearing — 2026-12-31
 
@@ -11206,9 +11240,10 @@ recognizers differ from it, 56 small decision trees choose one of their wordings
   the corrected key rise from 133 to 328, place 58. Its lead by the original key is
   not certain (0.24 points, −0.02 to +0.45). Trained on the corrected key it has 118
   true errors, place 3, and place 54 by the original key.
-- **It learns whom to believe, not words.** Without the words it does as well
-  (3.14%), without knowing who wrote what it gains nothing (3.50%). Trained on the
-  keys of the other sets it is worse than the vote (4.03%).
+- **It learns whom to believe.** On the present keys it does as well without the words
+  (3.14%), and without knowing who wrote what it gains nothing (3.50%). Trained on the
+  keys of the other sets it is worse than the vote (4.03%). On the original VoxPopuli
+  key the words alone help too (445 errors instead of 519).
 - **Whom it believes.** The recognizer that helps it most beside the seven is Hojo
   ASR V1 on GigaSpeech, the Granite version trained with SPGISpeech on SPGISpeech,
   and Cohere Transcribe 03-2026 for the original VoxPopuli key. Seen among all 94,
@@ -11224,9 +11259,9 @@ recognizers differ from it, 56 small decision trees choose one of their wordings
 **Five letter recognizers that have learned to write only from read books or
 telephone talk hear the crowd's words at 89% of the places where 80% of the
 recognizers contradict the GigaSpeech key.** On the original VoxPopuli key it is
-99%, on SPGISpeech 91% and on AMI 89%. So habits of writing are not the main reason
-for these contradictions. How many of the places are errors of the key can only be
-settled by listening.
+99%, on SPGISpeech 91% and on AMI 89% (majority of the five, both halves). Errors in
+the keys would explain this, but shared mistakes and conventions of writing can do it
+too. Only listening can settle how many of the places are errors of the key.
 
 The ears are wav2vec 2.0, HuBERT and data2vec models with a CTC output and no
 language model, fine-tuned on LibriSpeech (four) or Switchboard (one). Each compares
@@ -11262,13 +11297,13 @@ numbers are in the [checks](../benchmarks/results/20261231-agentbench-w14-checks
   88%, 88%, 80%, 82% and 92%. By the rule of the plan the ears are not as reliable on
   GigaSpeech as on VoxPopuli, so their lower agreement with the crowd there does not
   show that this key is better.
-- **On the arbiter's changes the ears are blunt.** Of the 32 changes that the
-  correction calls right on VoxPopuli they support 41%. Only comparisons between sets
-  mean something: those learned from the original VoxPopuli key find almost no
-  support, and by the correction 85% of them are for the worse.
+- **On the arbiter's changes the ears are no help.** On corrected VoxPopuli they support
+  13 of the 32 changes that the correction calls better and 8 of the 20 that it calls
+  worse. So the shares in the last four rows do not tell good changes from bad ones.
 - **Rare wordings.** On GigaSpeech 30% of the arbiter's changes put in a wording that
-  fewer than 5% of 94 recognizers have. They bring 43% of its gain by the key, and the
-  ears support 17% of them. On the two corrected sets it never makes such a change.
+  fewer than 5% of 94 recognizers have. Counted one by one they bring 43% of the errors
+  that all changes save (404 of 933; together the changes save more, 1,342). On the two
+  corrected sets it never makes such a change.
 - **Words that the SPGISpeech key lacks.** Where half of the crowd adds words, the
   ears hear them at 85% of 1,425 places.
 - **A vote that listens fails.** The ears decided close votes of the frozen seven, with

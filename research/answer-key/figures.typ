@@ -27,22 +27,20 @@
   upright(x0 - 30pt, y0 + h / 2, h + 20pt, yl)
 }
 
-// 1. Two yardsticks against the truth, models below 5% true errors.
-#let plot-vox(points) = {
-  let (w, h, y0) = (170pt, 150pt, 16pt)
+// 1. Three yardsticks against the correction, for the accurate recognizers. Points: original key, correction, crowd distance, distance to the text of five.
+#let plot-vox(points, heads) = {
+  let (w, h, y0) = (118pt, 150pt, 28pt)
   let ys = (1, 5.7)
-  let kept = points
-  let panel(x0, col, xs, xt, xl, head, paint) = {
-    frame(x0, y0, w, h, xs, ys, xt, (1, 2, 3, 4, 5), xl, if x0 < 100pt { [Word errors by the human correction, %] } else { [] })
-    label(x0, 0pt, head, w: w, size: 9pt, fill: paint)
-    for p in kept {
-      let v = p.at(col)
-      if v <= xs.at(1) and p.at(2) <= ys.at(1) { dot(x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w, y0 + (ys.at(1) - p.at(2)) / (ys.at(1) - ys.at(0)) * h, 2.1pt, fill: paint.transparentize(55%), stroke: 0.5pt + paint) }
-    }
+  let panel(x0, col, xs, xt, xl, head, rho, paint, first) = {
+    frame(x0, y0, w, h, xs, ys, xt, if first { (1, 2, 3, 4, 5) } else { () }, xl, if first { [Word errors by the human correction, %] } else { [] })
+    if not first { for v in (1, 2, 3, 4, 5) { let y = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h; seg(x0, y, x0 + w, y, stroke: grid-line) } }
+    label(x0 - 10pt, 0pt, [*#head* \ rank correlation #rho], w: w + 20pt, size: 8.8pt, fill: paint)
+    for p in points { let v = p.at(col); if v <= xs.at(1) { dot(x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w, y0 + (ys.at(1) - p.at(1)) / (ys.at(1) - ys.at(0)) * h, 1.9pt, fill: paint.transparentize(60%), stroke: 0.4pt + paint) } }
   }
-  canvas(448pt, h + 48pt, {
-    panel(38pt, 0, (4.2, 9.5), (5, 6, 7, 8, 9), [Word errors by the original key, %], [*Original key: correlation −0.01*], orange)
-    panel(268pt, 1, (3.2, 7.4), (4, 5, 6, 7), [Mean distance to the other recognizers, %], [*No key: correlation 0.92*], blue)
+  canvas(448pt, h + 58pt, {
+    panel(38pt, 0, (4.2, 9.5), (5, 7, 9), [Word errors by the original key, %], [Original key], heads.at(0), orange, true)
+    panel(182pt, 2, (3.5, 7.3), (4, 5, 6, 7), [Mean distance to all others, %], [No key: the crowd], heads.at(1), blue, false)
+    panel(326pt, 3, (0.5, 4.9), (1, 2, 3, 4), [Distance to their text, %], [No key: a vote of five], heads.at(2), blue, false)
   })
 }
 
@@ -92,7 +90,7 @@
     dot(x, 14pt, 3pt, fill: gray); label(x + 7pt, 9pt, [key, second half], w: 110pt, at: left)
     dot(x, 27pt, 3pt, fill: white, stroke: 0.8pt + gray); label(x + 7pt, 22pt, [key, first half], w: 110pt, at: left)
     seg(x - 2.5pt, 40pt, x + 2.5pt, 40pt, stroke: 1pt + gray); label(x + 7pt, 35pt, [crowd distance on the same recordings], w: 112pt, at: left)
-    label(x - 4pt, 66pt, [*Repaired equally much,* \ *opposite orders:* the keys of GigaSpeech and of original VoxPopuli], w: 122pt, at: left, size: 8.6pt)
+    label(x - 4pt, 66pt, [*Similar repairs, different agreement:* GigaSpeech and the original key of VoxPopuli], w: 122pt, at: left, size: 8.6pt)
   })
 }
 
@@ -146,7 +144,7 @@
     dot(x, 14pt, 3.4pt, fill: blue); label(x + 8pt, 9pt, [equal vote of seven], w: 100pt, at: left)
     dot(x, 30pt, 3.4pt, fill: orange); label(x + 8pt, 25pt, [arbiter trained on the original key: place #a.ORIGINAL.original.place of #a.ORIGINAL.original.of by that key, place #a.ORIGINAL.present.place by the correction], w: 100pt, at: left)
     dot(x, 74pt, 3.4pt, fill: green); label(x + 8pt, 69pt, [arbiter trained on the corrected key: place #a.OWN.original.place and place #a.OWN.present.place], w: 100pt, at: left)
-    dot(x, 109pt, 2pt, stroke: 0.6pt + luma(150)); label(x + 8pt, 104pt, [99 recognizers], w: 100pt, at: left)
+    dot(x, 109pt, 2pt, stroke: 0.6pt + luma(150)); label(x + 8pt, 104pt, [the 99 accurate recognizers], w: 100pt, at: left)
   })
 }
 
@@ -165,7 +163,7 @@
     for (b, e) in v.singles { if e <= ys.at(1) and b >= xs.at(0) { dot(px(b), py(e), 2pt, stroke: 0.6pt + luma(140)) } }
     let line-points = v.committees.map(c => (px(c.size), py(c.error)))
     for i in range(line-points.len() - 1) { seg(..line-points.at(i), ..line-points.at(i + 1), stroke: 0.8pt + blue) }
-    for c in v.committees { dot(px(c.size), py(c.error), 3.2pt, fill: blue); label(px(c.size) - 20pt, py(c.error) + 4pt, [#c.n], w: 40pt, size: 7.6pt, fill: blue) }
+    for c in v.committees { dot(px(c.size), py(c.error), 3.2pt, fill: blue); label(px(c.size) - 20pt, py(c.error) - 13pt, [#c.n], w: 40pt, size: 7.6pt, fill: blue) }
     for (k, f) in few { square-mark(px(f.at(0)), py(f.at(1)), 3pt, fill: green) }
     label(px(few.k7.at(0)) - 98pt, py(few.k7.at(1)) - 1pt, [arbiter with the same seven], w: 94pt, at: right, fill: green)
     label(px(few.plus1.at(0)) + 6pt, py(few.plus1.at(1)) - 5pt, [and one more for each set], w: 110pt, at: left, fill: green)
@@ -174,19 +172,19 @@
     label(px(e.at(0).size) + 6pt, py(e.at(0).error) - 2pt, e.at(0).name, w: 80pt, at: left, fill: orange)
     label(px(e.at(1).size) - 12pt, py(e.at(1).error) - 13pt, e.at(1).name, w: 80pt, at: left, fill: orange)
     label(px(e.at(2).size) - 60pt, py(e.at(2).error) - 5pt, e.at(2).name, w: 54pt, at: right, fill: orange)
-    label(px(0.42), py(4.02), [votes of 3, 5 or 7], w: 80pt, at: left, fill: blue)
+    label(px(0.3), py(3.98), [votes of 3, 5 or 7], w: 80pt, at: left, fill: blue)
   })
 }
 
-// 6. What recognizers that cannot know the keys say: groups of rows with a share, its interval and a number of places.
+// 6. What recognizers trained on other texts say: groups of rows with a share, its interval and a number of places.
 #let plot-ears(groups) = {
-  let (x0, w, row, gap) = (196pt, 180pt, 14.5pt, 19pt)
+  let (x0, w, row, gap) = (226pt, 150pt, 14.5pt, 19pt)
   let px(v) = x0 + v / 100 * w
   let paints = (known: gray, places: blue, changes: orange)
   let h = groups.map(g => gap + g.rows.len() * row).sum()
   canvas(448pt, h + 40pt, {
     for v in (0, 25, 50, 75, 100) { seg(px(v), 0pt, px(v), h + 3pt, stroke: if v == 50 { 0.6pt + luma(170) } else { grid-line }); label(px(v) - 15pt, h + 6pt, str(v), w: 30pt) }
-    label(x0 - 60pt, h + 19pt, [Places where the ears prefer the new wording, %], w: w + 120pt, size: 8.5pt)
+    label(x0 - 60pt, h + 19pt, [Places where most of the ears prefer the other wording, %], w: w + 120pt, size: 8.5pt)
     let y = 0pt
     for g in groups {
       let paint = paints.at(g.kind)
@@ -210,12 +208,12 @@
   let panel(x0, col, ys, yt, paint, head, yl) = {
     let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
     let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
-    label(x0 - 26pt, 0pt, head, w: w + 34pt, size: 8.8pt, fill: paint)
+    label(x0 - 16pt, 0pt, head, w: w + 28pt, size: 8.8pt, fill: paint)
     for v in yt { seg(x0, py(v), x0 + w, py(v), stroke: grid-line); label(x0 - 24pt, py(v) - 4.5pt, str(v), w: 20pt, at: right) }
     for v in (2022, 2023, 2024, 2025, 2026, 2027) { seg(px(v), y0 + h, px(v), y0 + h + 3pt); if calc.even(v) { label(px(v) - 15pt, y0 + h + 5pt, str(v), w: 30pt) } }
     seg(px(2023 + 11 / 12 + 0.04), y0, px(2023 + 11 / 12 + 0.04), y0 + h, stroke: (paint: luma(150), thickness: 0.6pt, dash: "dotted"))
     seg(x0, y0 + h, x0 + w, y0 + h); seg(x0, y0, x0, y0 + h)
-    if yl != none { upright(x0 - 31pt, y0 + h / 2, h + 20pt, yl) }
+    if yl != none { upright(x0 - 25pt, y0 + h / 2, h + 20pt, yl) }
     for p in points { if p.at(0) >= xs.at(0) and p.at(col) <= ys.at(1) { dot(px(p.at(0)), py(p.at(col)), 1.7pt, fill: paint.transparentize(65%), stroke: 0.4pt + paint.transparentize(20%)) } }
     // the record: the lowest value so far
     let best = calc.inf
@@ -231,8 +229,8 @@
     label(px(xs.at(1)) - 40pt, py(best) + 4pt, [#calc.round(best, digits: 1)], w: 38pt, at: right, size: 8.4pt, fill: paint)
   }
   canvas(448pt, h + 48pt, {
-    panel(38pt, 1, (0, 9), (0, 2, 4, 6, 8), orange, [*By the original key*], [Word errors, %])
-    panel(190pt, 2, (0, 9), (0, 2, 4, 6, 8), green, [*By the human correction*], none)
-    panel(330pt, 3, (5, 14), (6, 8, 10, 12, 14), blue, [*Distance to the 2023 models*], none)
+    panel(32pt, 1, (0, 9), (0, 2, 4, 6, 8), orange, [*By the original key*], [Word errors, %])
+    panel(178pt, 2, (0, 9), (0, 2, 4, 6, 8), green, [*By the human correction*], none)
+    panel(330pt, 3, (5, 14), (6, 8, 10, 12, 14), blue, [*Distance to models up to 2023*], [Words that differ, %])
   })
 }

@@ -102,6 +102,38 @@ def test_rank_without_key_uses_median_total_not_mean_of_clip_rates(tmp_path, cap
     assert "key_crowd_place" not in result
 
 
+def panel(capsys, tmp_path, lines):
+    files = [write(tmp_path / name, x=text) for name, text in lines.items()]
+    result, _ = run(capsys, "rank", *files, "--panel", "3")
+    return {Path(r["file"]).name: (r["crowd_place"], r["panel_edits"], r["panel_place"]) for r in result["recognizers"]}
+
+
+def test_panel_votes_down_a_popular_mistake(tmp_path, capsys):
+    right, weak = "we met at nine", {n: f"we met nine {n}" for n in "pqr"}
+    rows = panel(capsys, tmp_path, {"a": right, "b": right, "c": right, "short": "we met nine"} | weak)
+    # Dropping "at" is popular, so the crowd puts "short" first. Two of the three closest readers restore the word.
+    assert rows["short"] == (1, 1, 4)
+    assert rows["a"] == rows["b"] == rows["c"] == (3, 0, 2)
+    assert rows["p"] == rows["q"] == rows["r"] == (6, 2, 6)
+    assert list(rows)[:3] == ["a", "b", "c"]
+
+
+def test_nobody_votes_on_the_text_it_is_judged_by(tmp_path, capsys):
+    right, weak = "we met at nine", {n: f"we met nine {n}" for n in "pq"}
+    rows = panel(capsys, tmp_path, {"a": right, "b": right, "short": "we met nine"} | weak)
+    # Without its own vote, "a" has only "b" on its side against "short" and "p".
+    assert rows["a"] == rows["b"] == (2.5, 1, 2)
+    assert rows["p"] == rows["q"] == (4.5, 2, 4.5)
+
+
+@pytest.mark.parametrize("size", ["2", "4", "1", "5"])
+def test_panel_size_must_allow_a_majority_without_the_judged_reader(tmp_path, capsys, size):
+    files = [write(tmp_path / name, x="we met") for name in "abcde"]
+    with pytest.raises(SystemExit):
+        audit.main(["rank", *files, "--panel", size])
+    assert "--panel" in capsys.readouterr().err
+
+
 def test_left_out_vote_can_change_the_repair_for_only_one_reader(tmp_path, capsys):
     key = write(tmp_path / "key", x="blue")
     files = [write(tmp_path / name, x=word) for name, word in zip("abc", ("red", "blue", "blue"), strict=True)]

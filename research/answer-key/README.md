@@ -1,4 +1,4 @@
-# Paper draft: three years of hidden progress
+# Paper draft: how one answer key hid three years of progress
 
 [paper.typ](paper.typ) reports what the public transcripts of 122 speech recognizers say about the
 answer keys of the Open ASR Leaderboard ([W14](../prereg/agentbench-w14.md)). It is a draft for
