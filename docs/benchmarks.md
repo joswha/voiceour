@@ -11763,10 +11763,10 @@ one by Rev. Every program ran once. All numbers are in the
   orders reach 0.998 (edited) and 0.998 (verbatim).
 - **Progress at the top.** With half of the errors repaired the vote sees 0 of 10 better versions
   of the ten best with the verbatim transcript and 0 of 10 with the edited one, the distance to
-  all others 0 of 10 and 0 of 10, the shorter list 8 of 10 and 1 of 10. The vote makes the same
-  error at 64% and 61% of the changed places. Without a prediction: if the crowd is right
-  wherever 80% of all recognizers agree (2.6 and 2.0 places in 100 words), the vote sees 1 of 10
-  and 0 of 10.
+  all others 0 of 10 and 0 of 10, the shorter list 8 of 10 and 1 of 10. Of the better versions of
+  the 34 other accurate recognizers the vote sees 7 and 4. It makes the same error at 64% and 61%
+  of the changed places of the ten best. Without a prediction: if the crowd is right wherever 80%
+  of all recognizers agree (2.6 and 2.0 places in 100 words), the vote sees 1 of 10 and 0 of 10.
 
 ## AgentBench W15: other rules for words — 2026-12-31
 
