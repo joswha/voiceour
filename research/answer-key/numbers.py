@@ -290,7 +290,7 @@ def checks(c: dict, models: dict) -> dict:
         "style": {n: {"mutual": num(v["mutual"][0]), "shift": num(v["median_abs_shift"][0], 0)} for n, v in style.items()},
         "credit": {"rest": num(credit["rest of the alignment, SD in points"][0] if isinstance(credit["rest of the alignment, SD in points"], list) else credit["rest of the alignment, SD in points"]),
                    "second_formula": signed(credit["spearman_normal"][0])},
-        "spgi_added": {"median": num(at(0.5), 1), "low": num(at(0.1), 1), "high": num(at(0.9), 1)},
+        "spgi_added": {"median": num(at(0.5)), "low": num(at(0.1)), "high": num(at(0.9))},
         "recall_all": pct(100 * found["found"] / found["of"], 0),
         "mmlu": {"precision": pct(100 * mmlu["precision"], 0), "key": num(mmlu["rho_official"], 4), "crowd": num(mmlu["rho_crowd"]), "L": num(mmlu["L"])},
     }
@@ -447,7 +447,7 @@ def careless(w: dict) -> dict:
         miss = more["share of workers that miss a word, by the share of recognizers that miss it"]
         mended = l["a book mended where recognizers and workers agree"][f"LibriSpeech {part}, seven amateurs"]
         row |= {"more": {k: {"wrong": pct(v["wrong words"], 0), "order": num(v["order"])} for k, v in more["majority of"].items()}, "miss": [pct(miss["none"]["workers"], 0), pct(miss["50 to 100%"]["workers"], 0)],
-                "mended": {"places": num(mended["per 100 words"], 1), "key": num(mended["order, mended book against the careless key"]), "crowd": num(mended["order, mended book against the crowd"]), "five": num(mended["order, mended book against the vote of five"])}}
+                "mended": {"places": num(mended["per 100 words"]), "key": num(mended["order, mended book against the careless key"]), "crowd": num(mended["order, mended book against the crowd"]), "five": num(mended["order, mended book against the vote of five"])}}
         row |= {"shares": num(why["rank correlation of that share with the errors by the book"]), "forgiven": pct(-100 * why["slope of the difference between the keys on the errors by the book"], 0), "commons": pct(100 * why["share of recognizers with the workers' version, mean"], 0)}
     return out
 
@@ -580,7 +580,11 @@ def where(w: dict) -> dict:
         return {"order": num(v["order"], 3), "places": num(v["places per 100 words"], 1), "touched": pct(v["words touched, percent"], 0)}
 
     l, p = w["later"], w["planned"]
-    many = lambda v: {k: {"middle": num(v[f"{k} recognizers, at least {n} agree"]["order"]["median"]), "low": num(v[f"{k} recognizers, at least {n} agree"]["order"]["5% of draws below"]), "places": num(v[f"{k} recognizers, at least {n} agree"]["places per 100 words"], 1), "touched": pct(v[f"{k} recognizers, at least {n} agree"]["words touched, percent"], 0), "wide": pct(v[f"{k} recognizers, at least {n} agree"]["with one word of context on each side"], 0)} for k, n in (("5", 2), ("7", 2))}  # noqa: E731
+    def many(v: dict) -> dict:
+        rows = {k: v[f"{k} recognizers, at least 2 agree"] for k in ("5", "7")}
+        return {k: {"exact": [num(r["order"]["median"], 3), num(r["order"]["5% of draws below"], 3)], "reach": pct(100 - r["draws below 0.95, percent"]), "places": num(r["places per 100 words"], 1), "touched": pct(r["words touched, percent"], 0),
+                    "wide": pct(r["with one word of context on each side"], 0)} for k, r in rows.items()}
+
     out = {short: curve(l["where to listen, open keys"][name]) for name, short in names.items()}
     paid = l["where to listen, a professional key"]
     out["earnings"] = curve(paid["thresholds"]) | {"draws": many(paid["draws"]), "fixed": panel(paid["named panel"]), "words": f"{paid['thresholds']['words of the flawed key']:,}"}
@@ -592,7 +596,7 @@ def where(w: dict) -> dict:
         level = c["error of the level, points"]
         out[short]["low"] = num(-level["no recording checked completely"][0], 1)
         out[short]["tenth"] = [num(x, 1) for x in level["10% of the recordings checked completely"][1:]]
-        out[short]["free"] = {k: {"middle": num(c[v]["order"][0]), "low": num(c[v]["order"][1])} for k, v in (("all", "drawn from all"), ("near", "drawn from the half closest to all others"))}
+        out[short]["free"] = {k: {"exact": [num(x, 3) for x in c[v]["order"][:2]]} for k, v in (("all", "drawn from all"), ("near", "drawn from the half closest to all others"))}
         out[short]["fixed"] = panel(l["the named panel, open keys"][name])
     for part in ("clean", "other"):
         c = l["stricter controls of where to listen"][f"LibriSpeech {part}, crowd workers as listeners"]

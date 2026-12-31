@@ -11159,15 +11159,15 @@ figure of the [paper draft](../research/answer-key/README.md) shows them.
   be no difference.
 - **The date says nothing about the score.** Among the later recognizers the rank
   correlation of month and error rate is 0.02 and 0.01 on the two halves by the original
-  key, and −0.40 and −0.40 by the correction. The newer of two accurate ones released at
-  least a year apart is better in 48% and in 69% of 2,371 pairs.
+  key, and −0.40 and −0.40 by the correction. On the second half the newer of two accurate
+  ones released at least a year apart is better in 48% and in 69% of 2,371 pairs.
 - **One maker holds the old record.** Without the models of NVIDIA the later ones beat
   the earlier ones by both keys (71 and 69 of 87). Without both runs of Milk Labs, whose
   makers used public benchmarks during development, and the second version of one model
   36 of 96 lead by the correction, with 1.44%.
 - **Who names the corpus.** 51 of the 99 accurate recognizers name VoxPopuli as a
-  training source. Their median place is 39 by the original key and 67 by the
-  correction; that of the other 48 is 60 and 34. At equal errors by the correction those
+  training source. On the second half their median place is 39 by the original key and 67
+  by the correction; that of the other 48 is 60 and 34. At equal errors by the correction those
   that name it have 0.79 (0.19 to 1.32) points fewer errors by the original key, with
   families of models redrawn. Inside the seven families of both kinds it is 0.29 (−0.20
   to 0.49). This is a comparison and no proof of a cause.
@@ -11234,7 +11234,7 @@ first run's reading mistake corrected. As first run the four correlations were 0
 follows was found afterwards, without a plan.
 
 - **Random errors change few ranks.** As many changes of the same kinds at random places
-  leave a correlation of 0.997 or more, even with a quarter of the words wrong.
+  leave a correlation of 0.997 or more, even with one change for every four words.
 - **People and recognizers fail at the same words.** Of the words that every accurate
   recognizer gets right on test-clean a worker misses 12%; of the 703 words that at least
   half of them miss, 84%. A recognizer with one point more errors by the book has on
