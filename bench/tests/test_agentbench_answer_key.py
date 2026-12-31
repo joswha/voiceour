@@ -260,7 +260,7 @@ def test_the_checked_part_corrects_what_the_panel_gets_wrong(tmp_path, capsys):
     rows = {Path(r["file"]).name: r for r in result["recognizers"]}
     assert Path(result["recognizers"][0]["file"]).name == "careful"
     assert rows["careful"]["wer_pct"] == pytest.approx(0) and rows["careful"]["margin_95"] == pytest.approx(0)
-    assert rows["a"]["wer_pct"] == rows["a"]["behind_first"] == pytest.approx(20)
+    assert (rows["a"]["wer_pct"], rows["a"]["behind_first"]) == pytest.approx((20, 20))
     assert rows["d"]["wer_pct"] == pytest.approx(22)  # its mistake in c7 counts although nobody has checked c7
 
 
