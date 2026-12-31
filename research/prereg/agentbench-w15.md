@@ -372,6 +372,9 @@ stopped or because its 60 test transcripts did not match the public ones. Only
   the library expects.
 - Fun-ASR first ran in 16 bits on the NVIDIA card and wrote only exclamation marks for the
   60 recordings. It was run again in 32 bits, and MOSS ran in 32 bits from the start.
+- The public transcripts of Granite Speech 5.0 470M carry numbers instead of the names of
+  the recordings. They were matched by reference text and length (628 of 628), because the
+  comparison on 60 recordings would have passed over this recognizer.
 - Parakeet Ultra comes without a processor and gets the one of its base model, Parakeet
   TDT 0.6B v3, as in the leaderboard's script. Trelis runs with the leaderboard's own
   program for it, because the library does not know the mask of its encoder.
