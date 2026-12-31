@@ -574,6 +574,21 @@ def shorter(w: dict) -> dict:
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 
 
+def no_key(w: dict) -> dict:
+    """The transcript of one of the seven is the key, and the listener gets the shorter list."""
+    l, calls = w["later"], "Earnings-22, transcript by Rev, three calls"
+    sets = l["no key, one transcript as the start"]
+    starts, best = [r for v in sets.values() for r in v["from"].values()], [v["from"][v["closest"]] for v in sets.values()]
+    favor = lambda rows: [num(f(r["level"]["outsiders"] - r["level"]["start"] for r in rows), 1) for f in (min, max)]  # noqa: E731
+    paid = list(sets[calls]["from"].values())
+    itself = [r for v in l["no key, who wins"].values() for r in v.values() if r["it is the start"]]
+    low = [l["no key, random panels"][calls]["drawn from all"]["order"][1], l["a shorter list for the listener, random panels"][calls]["drawn from all"]["6 or more of seven agree: their words"]["order"][1]]
+    return {"order": [num(f(r["order"] for r in starts), 3) for f in (min, max)], "hear": [num(f(r["heard per 100 words"] for r in best), 1) for f in (min, max)], "starts": len(starts),
+            "first": [f(r["winner's place"] for r in starts) for f in (min, max)], "behind": num(max(r["points behind"] for r in starts)),
+            "favor": favor([r for r in starts if r not in paid]), "favor_earnings": favor(paid), "low": [num(x, 3) for x in low],
+            "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)]}
+
+
 def machine(w: dict) -> dict:
     """The flawed keys mended at the marked places by the crowd, by the ears, and by somebody who always takes the better of two wordings."""
     keys = w["hashed"]["five letter recognizers as the listener"]["keys"]
@@ -639,6 +654,9 @@ def second_gates(w: dict) -> dict:
     if v := p.get("Europarl-ASR, places where six of seven recognizers agree"):
         many, few_ = v["official"]["six of seven agree"], v["verbatim"]["six of seven agree"]
         put("T11", f"{num(many)}; {num(few_)}", many >= 2 and few_ <= 1)
+    if v := p.get("Europarl-ASR, no key, one transcript as the start"):
+        new, old = v["from"][v["start"]], p["Europarl-ASR, a shorter list for the listener"]["six or more agree: their words"]
+        put("T12", f"{num(new['order'])}; {num(new['heard per 100 words'], 1)} and {num(old['heard per 100 words'], 1)}", new["order"] >= 0.95 and new["heard per 100 words"] <= old["heard per 100 words"])
     if d := p.get("two transcripts by Rev"):
         o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
         put("R1", with_range(o), o[0] <= 0.9)
@@ -704,6 +722,10 @@ def where(w: dict) -> dict:
             sure = p["Europarl-ASR, places where six of seven recognizers agree"]
             out["europarl"]["sure"] = [num(sure[k]["six of seven agree"], 1) for k in ("official", "verbatim")]
             out["europarl"]["short"] = {"order": num(short["order"], 3), "marked": num(every["heard per 100 words"], 1), "hear": num(short["heard per 100 words"], 1)}
+        if "Europarl-ASR, no key, one transcript as the start" in p:
+            v = p["Europarl-ASR, no key, one transcript as the start"]
+            new, starts = v["from"][v["start"]], [r["order"] for r in v["from"].values()]
+            out["europarl"]["nokey"] = {"order": num(new["order"], 3), "hear": num(new["heard per 100 words"], 1), "first": new["winner's place"], "starts": [num(min(starts), 3), num(max(starts), 3)]}
     return out
 
 
@@ -720,7 +742,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

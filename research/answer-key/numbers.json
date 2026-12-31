@@ -6578,6 +6578,39 @@
   ],
   "coin": "0.67"
  },
+ "nokey": {
+  "order": [
+   "0.984",
+   "0.998"
+  ],
+  "hear": [
+   "1.1",
+   "5.8"
+  ],
+  "starts": 28,
+  "first": [
+   1,
+   5
+  ],
+  "behind": "0.15",
+  "favor": [
+   "0.0",
+   "0.3"
+  ],
+  "favor_earnings": [
+   "0.4",
+   "0.8"
+  ],
+  "low": [
+   "0.833",
+   "0.965"
+  ],
+  "itself": 5,
+  "itself_place": [
+   2,
+   5
+  ]
+ },
  "languages_table": [
   {
    "set": "aishell1_zh",

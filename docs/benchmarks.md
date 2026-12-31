@@ -11398,6 +11398,16 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   best one by the mended keys takes places 1 to 3, at most 0.12 points behind. With seven
   drawn at random from all, 200 times, the median place is 1 to 3 and the worst 11, on
   VoxPopuli, 0.43 points behind.
+- **No key at all.** The transcript of one of the named seven can stand in for a missing key,
+  with the shorter list made from it. With each of the seven as the start the order is 0.994 to
+  0.998 on VoxPopuli, 0.984 to 0.992 and 0.994 to 0.997 on LibriSpeech and 0.986 to 0.995 on
+  Earnings-22. From the start that is closest to the other six there are 3.0, 1.1, 2.5 and 5.8
+  places in 100 words to hear, no more than from the flawed keys. The start is favored: its
+  error rate falls up to 0.3 points more than those of outsiders, and 0.4 to 0.8 on
+  Earnings-22. In 5 of 28 cases it then won, though its real place was 2 to 5. With seven
+  drawn from all, 200 times, 5% of the draws are below 0.955, 0.977, 0.985 and 0.833. On
+  Earnings-22 that is worse than from Rev's transcript (0.965). A test on Europarl-ASR is
+  published as T12 of the [protocol](../research/prereg/agentbench-w15.md).
 - **A page for the listener.** [listen_sheet.py](../bench/agentbench/listen_sheet.py) makes one
   HTML page. It plays each place of the shorter list, offers the wordings of the key and of the
   recognizers without saying whose they are, and has a random tenth of the recordings checked
