@@ -13,13 +13,16 @@ Give one JSONL file per recognizer. Each line is {"id":"clip1","text":"we met"} 
 row with audio_filepath and pred_text. Use the same ids in every file, in any order. The key has
 id and text. Without --key, a text beside pred_text supplies the key; rank needs no key at all.
 
-Python 3.11+. Install kaldialign (0.12+) and rapidfuzz for speed. The default just lowercases and
-removes punctuation. For leaderboard numbers, give --normalizer a trusted checkout of
-github.com/huggingface/open_asr_leaderboard (tested with commit bb38efd2f1bd, requires regex).
+Python 3.11+. Install kaldialign (0.12+) and rapidfuzz for speed. For English give --normalizer a trusted
+checkout of github.com/huggingface/open_asr_leaderboard (tested with commit bb38efd2f1bd, requires regex).
+The default just lowercases and removes punctuation. Then 25 and twenty-five are different words, and every
+recognizer pays for its way of writing numbers: on one set the order by a panel of five agreed with the
+careful text at 0.95 with the leaderboard's rules and at 0.71 without them.
 Use --normalized on texts already prepared for scoring. Two recognizers always tie; use three or more.
 Does a key need a careful listener? Compare its order with one that needs no key: rank with --key
 and --panel 5. With about 100 recognizers key_panel_spearman was 0.96 or more for good keys and 0.86
-or less for flawed ones. With 20 or fewer the test is unsure. Where to listen? Run seven
+or less for flawed ones. With 20 or fewer the test is unsure. A careful key that is edited for readers can
+also give a low value: it wants another style than the recognizers. Where to listen? Run seven
 recognizers of different families and list the places where two of them agree on one alternative:
 places with --share 0.28. In a simulation that was enough for the order of the recognizers, but not
 for exact error rates.
@@ -36,7 +39,7 @@ transcribes. With --new-recordings the margins are for other recordings like all
 recording as independent, so they are too narrow if a few speakers have many recordings each.
 Rank, estimate and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
 A null rate or correlation has no denominator. Agreement is not proof of what was said. It cannot see a
-recognizer that is better than the others: in our tests a perfect transcript took place 4 to 35 among 47 to
+recognizer that is better than the others: in our tests a perfect transcript took place 4 to 39 among 44 to
 99 good recognizers by a panel of five. For the best ones, or for two versions of one recognizer, trust the
 checked recordings: estimate with --panel 0 counts them alone.
 """
@@ -45,6 +48,7 @@ import argparse
 import json
 import math
 import random
+import re
 import statistics
 import sys
 import unicodedata
@@ -68,6 +72,7 @@ except ImportError:
 Words = tuple[str, ...]
 Span = tuple[int, int]  # [start, end) in the normalized key. An empty span is a gap.
 Texts = dict[str, Words]
+DIGIT = re.compile(r"\d")
 
 
 def simple(text: str) -> str:
@@ -101,9 +106,11 @@ def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], st
         return tuple(normalize(text).split())
 
     key: Texts = {}
+    figures = []  # for every file, the share of its recordings with a digit
 
     def read(path: Path, as_key: bool = False) -> Texts:
         texts = {}
+        digits = 0
         with path.open(encoding="utf-8") as handle:
             for number, line in enumerate(handle, 1):
                 if not line.strip():
@@ -122,12 +129,14 @@ def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], st
                 if not isinstance(row.get(field), str):
                     raise ValueError(f"{path}:{number}: expected a string in {field} for {clip}")
                 texts[clip] = words(row[field])
+                digits += DIGIT.search(row[field]) is not None
                 if prediction and key_file is None and "text" in row:
                     if not isinstance(row["text"], str):
                         raise ValueError(f"{path}:{number}: expected a key string for {clip}")
                     ref = words(row["text"])
                     if key.setdefault(clip, ref) != ref:
                         raise ValueError(f"{path}: conflicting keys for {clip}")
+        figures.append(digits / max(1, len(texts)))
         return texts
 
     def check(name: str, texts: Texts) -> None:
@@ -149,6 +158,9 @@ def load(files: list[Path], key_file: Path | None, normalize: Callable[[str], st
         check(str(key_file or "embedded key"), key)
     if not readers[0]:
         raise ValueError(f"{files[0]}: no recordings")
+    if normalize is simple and max(figures) >= 0.02 and min(figures) < max(figures) / 10:
+        print("Some files write numbers as digits and others as words. Here 25 and twenty-five are different words, "
+              "and that can spoil an order. For English give --normalizer.", file=sys.stderr)
     return readers, key
 
 

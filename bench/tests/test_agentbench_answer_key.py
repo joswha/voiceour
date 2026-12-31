@@ -336,3 +336,12 @@ def test_draw_prints_a_random_part_that_does_not_depend_on_the_order_of_the_file
         drawn.append(capsys.readouterr().out.split())
     assert drawn[0] == drawn[1] != drawn[2]
     assert len(set(drawn[0])) == 10 and set(drawn[0]) < set(clips)
+
+
+def test_a_key_that_spells_numbers_out_is_reported_unless_the_rules_unify_them(tmp_path, capsys):
+    files = [write(tmp_path / name, x="at 25 we met", y="we left") for name in "abc"]
+    spelled = write(tmp_path / "key", x="at twenty-five we met", y="we left")
+    digits = write(tmp_path / "same", x="at 25 we met", y="we left")
+    warned = ["--normalizer" in run(capsys, "rank", *files, "--key", key, *more)[1]
+              for key, more in ((spelled, []), (digits, []), (spelled, ["--normalized"]))]
+    assert warned == [True, False, False]

@@ -11743,10 +11743,20 @@ one by Rev. Every program ran once. All numbers are in the
   verbatim run too, so there the places by the verbatim transcript are one higher. The best of
   all 56 by the verbatim transcript is TheWhisper large v3 turbo (7.55%), by the edited one
   Whisper large v3 turbo (7.69%), its base model.
-- **What failed.** R4 and R8 assumed that recognizers write like the edited transcript. They
-  write more like the verbatim one, so the shorter list alone and the vote of five agree better
-  with that. R12: the listener hears only disputed places, and what nearly all seven do in the
-  same way stays in the key.
+- **What failed.** R4 and R8 expected that the other recognizers side with the edited transcript.
+  They side with the verbatim one: the shorter list alone reaches 0.98 and 0.94, the vote of five
+  0.92 and 0.77. R12: the listener hears only disputed places, and what nearly all seven do in
+  the same way stays in the key.
+- **The mix and the word rules (later, without a plan).** On the 16 podcasts alone the orders
+  agree at 0.82, on the ten calls at 0.11; without any one recording at 0.53 to 0.66. The rules
+  of the leaderboard drop hesitations and write numbers in one way. With the hesitations kept the
+  agreement is 0.22, with the numbers as written 0.77, and with three smaller changes 0.47 to
+  0.58.
+- **Counted again.** Separately written programs, on whole recordings and with another aligner,
+  give 0.59, 107 of 576 pairs, the same places but for one that differs by one, and the same
+  outcome for R5 and R7 to R10. The program for R7 took the ratio of careful words to the words
+  of the recognizers as known; by the formula of the paper the margins hold in 95.1% (verbatim)
+  and 95.4% (edited).
 - **No key, and a fifth.** The start is the transcript of the one of the seven that is closest to
   the other six. With the shorter list alone the error rates by the verbatim transcript are −3.7
   to −2.5 points off (5% and 95%). With a fifth checked completely it is −0.22 to +0.23, and the
@@ -11757,6 +11767,36 @@ one by Rev. Every program ran once. All numbers are in the
   error at 64% and 61% of the changed places. Without a prediction: if the crowd is right
   wherever 80% of all recognizers agree (2.6 and 2.0 places in 100 words), the vote sees 1 of 10
   and 0 of 10.
+
+## AgentBench W15: other rules for words — 2026-12-31
+
+**On VoxPopuli the findings hold under every set of rules for words that we tried. On
+Europarl-ASR a comparison needs common rules for numbers.** All numbers of W14 and W15 use the
+rules of the leaderboard's normalizer: hesitations dropped, contractions expanded, numbers and
+spellings written in one way. We counted the main comparisons again with other rules on both
+sides, without a plan: all 122 public runs on the first half of VoxPopuli, and our 61 runs on
+Europarl-ASR.
+
+| Rules | VoxPopuli: original key | Vote of five | Pairs reversed | Later ones ahead, original key and correction | Europarl-ASR: official text | Vote of five | Pairs reversed | Progress in points, official and verbatim |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| leaderboard | −0.03 | 0.98 | 38% | 0, 43 | 0.20 | 0.95 | 38% | 0.8, 2.3 |
+| hesitations kept | −0.08 | 0.95 | 40% | 0, 43 | 0.12 | 0.83 | 42% | 0.8, 2.7 |
+| contractions as written | −0.21 | 0.98 | 45% | 0, 41 | 0.18 | 0.95 | 39% | 0.8, 2.6 |
+| numbers as written | −0.11 | 0.98 | 40% | 0, 44 | 0.28 | 0.75 | 33% | 2.2, 1.7 |
+| only lowercase, no punctuation | −0.48 | 0.95 | 55% | 0, 32 | 0.17 | 0.71 | 37% | 2.3, 2.1 |
+
+Rank correlations are with the order of the accurate recognizers by the careful text, under the
+same rules. "Pairs reversed" are of the significant differences by the flawed key.
+
+- **VoxPopuli.** By the original key no later recognizer beats the best earlier one under any of
+  these rules; by the correction 32 to 44 do.
+- **Europarl-ASR.** The official text has 2,657 digits and the verbatim one 114, because it
+  writes numbers as words. If all numbers stay as they are written, every recognizer pays for its
+  habit: the vote of five falls from 0.95 to 0.75, and the official text shows more progress than
+  the verbatim one.
+- **The public program.** Its built-in rule (lowercase, no punctuation) is the last row. For
+  English use `--normalizer`. `answer_key.py` and `listen_sheet.py` now warn if some files write
+  digits and others words.
 
 ## AgentBench W14: first place without hearing — 2026-12-31
 

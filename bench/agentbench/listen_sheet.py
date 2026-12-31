@@ -29,9 +29,10 @@ play, best of a minute or less: the page estimates where the marked words are. O
 browser and press Save to get answers.json. It does not tell which wording is the key's. Keep the sheet
 and the recordings together if you move them.
 
-All commands lowercase and remove punctuation by default. Use the same option every time if you
-choose another way to prepare the words. It applies to what you type in the sheet too, but without
-the words around it. So type $2 and not 2 dollars if the leaderboard's normalizer is in use.
+All commands lowercase and remove punctuation by default. For English give every one of them
+--normalizer with a checkout of github.com/huggingface/open_asr_leaderboard. It writes numbers in one
+way. Without it you also hear places where one says 25 and another twenty-five. It applies to what you
+type in the sheet too, but without the words around it. So type $2 and not 2 dollars if it is in use.
 """
 
 import argparse

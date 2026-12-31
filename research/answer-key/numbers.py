@@ -534,6 +534,41 @@ def progress_twice(d: dict | None) -> dict:
     return {"verbatim": one(d["careful text: verbatim"]), "edited": one(d["careful text: nonverbatim"])}
 
 
+def word_rules(w: dict) -> dict:
+    """The main findings under other rules for words, on the first half of VoxPopuli and on Europarl-ASR."""
+    d = w["later"].get("main findings under other rules for words")
+    if not d:
+        return {}
+    vox, euro = d["VoxPopuli, first half"], d["Europarl-ASR"]
+    names = {"rules of the leaderboard": "leaderboard", "hesitations kept": "hesitations kept", "contractions not expanded": "contractions as written", "numbers as written": "numbers as written", "lowercase, no punctuation": "only lowercase, no punctuation"}
+    gain = lambda v, k: num(v["progress"][k]["best earlier"][1] - v["progress"][k]["best later"][1], 1)  # noqa: E731
+    ahead = lambda v, k: v["progress"][k]["later ones ahead of every earlier one"]  # noqa: E731
+    wrong = lambda v, k="flawed": 100 * v["pairs"][k]["opposite"] / v["pairs"][k]["decided"]  # noqa: E731
+    return {"rows": [{"name": name, "vox": [num(vox[r]["order"][0]), num(vox[r]["five"][0]), pct(wrong(vox[r]), 0), f"{ahead(vox[r], 'flawed')}, {ahead(vox[r], 'careful')}"],
+                      "euro": [num(euro[r]["order"][0]), num(euro[r]["five"][0]), pct(wrong(euro[r]), 0), f"{gain(euro[r], 'flawed')}, {gain(euro[r], 'careful')}"]} for r, name in names.items()],
+            "vox": {"order": [num(f(v["order"][0] for v in vox.values())) for f in (min, max)], "five": [num(f(v["five"][0] for v in vox.values())) for f in (min, max)], "old": max(ahead(v, "flawed") for v in vox.values()), "new": [f(ahead(v, "careful") for v in vox.values()) for f in (min, max)], "wrong": [pct(f(wrong(v) for v in vox.values()), 0) for f in (min, max)]},
+            "euro": {"order": [num(f(v["order"][0] for v in euro.values())) for f in (min, max)], "wrong": [pct(f(wrong(v) for v in euro.values()), 0) for f in (min, max)], "five": {k: num(euro[r]["five"][0]) for k, r in (("numbers", "numbers as written"), ("plain", "lowercase, no punctuation"), ("fillers", "hesitations kept"))}, "gain": [gain(euro["numbers as written"], k) for k in ("flawed", "careful")]},
+            "digits": [f"{x:,}" for x in d["digits in the texts of Europarl-ASR, official and verbatim"]]}
+
+
+def two_again(w: dict) -> dict:
+    """The two transcripts by Rev under other rules for words, and counted again with other programs."""
+    rules, own, sets = (w["later"].get(k) for k in ("two transcripts by Rev, other rules for words", "two transcripts by Rev, independent recount", "margins by two formulas"))
+    if not (rules and own and sets):
+        return {}
+    r = rules["rules"]
+    first = r["rules of the leaderboard"]
+    rest = [v["order"][0] for k, v in r.items() if k in ("contractions not expanded", "lowercase words only", "without solitary punctuation")]
+    ways = [(v["per word of the recognizers"], v["per careful word"]) for d in sets.values() for v in d.values() if isinstance(v, dict)]
+    apart = lambda key: max(abs(a[key] - b[key]) for a, b in ways)  # noqa: E731
+    mine = own["own vote and own mended key"]
+    return {"fillers": num(r["hesitations kept"]["order"][0]), "numbers": num(r["numbers as written"]["order"][0]), "rest": [num(min(rest)), num(max(rest))], "left": [num(x) for x in first["one recording left out"]],
+            "lower": r["hesitations kept"]["fewer errors in 100 words by the verbatim transcript"], "dots": num(r["without solitary punctuation"]["order"][0]),
+            "order": num(first["order"][0]), "both": first["pairs decided by both"], "opposite": first["opposite"], "vote": [num(mine[k]["vote alone, order"]) for k in ("verbatim", "edited")],
+            "holds": pct(min(v["formula of the paper"]["right rate within the margin, percent"] for v in own["margins of the scoring program by both formulas"].values()), 0),
+            "formula": {"holds": num(apart("right rate within the margin, percent"), 1), "margin": num(apart("margin, points, median"))}}
+
+
 def two_transcripts(w: dict) -> dict:
     """Podcasts and earnings calls with two professional transcripts, verbatim and edited for readers: what the choice between them does to the order."""
     d = w["planned"].get("two transcripts by Rev")
@@ -542,9 +577,9 @@ def two_transcripts(w: dict) -> dict:
     acc, q, prog = d["order, accurate"], d["pairs decided by both transcripts"], d["progress"]
     columns = d["per run"]["columns"]
     best = lambda k: prog[k]["best later"] if prog[k]["best later"][1] < prog[k]["best earlier"][1] else prog[k]["best earlier"]  # noqa: E731
-    return {"checked": no_key_twice(w["planned"].get("two transcripts by Rev, no key and a fifth checked completely")), "progress": progress_twice(w["planned"].get("two transcripts by Rev, progress at the top")), "runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
+    return {"again": two_again(w), "checked": no_key_twice(w["planned"].get("two transcripts by Rev, no key and a fifth checked completely")), "progress": progress_twice(w["planned"].get("two transcripts by Rev, progress at the top")), "runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
             "order": with_range(acc["nonverbatim"]), "crowd": {k: with_range(acc[k]) for k in ("crowd", "five")}, "all": num(d["order, all"]["nonverbatim"][0]), "both": f"{q['both']:,}", "opposite": pct(100 * q["opposite"] / q["both"], 0 if q["opposite"] / q["both"] >= 0.01 else 1),
-            "best": {k: [best(k)[0], num(best(k)[1])] for k in ("verbatim", "nonverbatim")}, "parts": {k: num(v["order, accurate"]["nonverbatim"][0]) for k, v in d["parts"].items()},
+            "best": {k: [best(k)[0], num(best(k)[1])] for k in ("verbatim", "nonverbatim")}, "parts": {k: with_range(v["order, accurate"]["nonverbatim"]) for k, v in d["parts"].items()}, "lower": sum(r[columns.index("verbatim")] < r[columns.index("nonverbatim")] for r in d["per run"]["rows"] if r[columns.index("accurate")]),
             "points": [[r[columns.index("nonverbatim")], r[columns.index("verbatim")]] for r in d["per run"]["rows"] if r[columns.index("accurate")]],
             "switch": {r: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": own_places(d, r, k)} for k in ("nonverbatim", "verbatim")} for r, v in d["switch"].items()}}
 
@@ -952,7 +987,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "unseen": unseen(second), "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": more, "second_held": sum(g["holds"] for g in more.values()), "second_count": len(more), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "fifth": fifth(second), "why": why(second),
+        "unseen": unseen(second), "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": more, "second_held": sum(g["holds"] for g in more.values()), "second_count": len(more), "two": two_transcripts(second), "rules": word_rules(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "fifth": fifth(second), "why": why(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }
