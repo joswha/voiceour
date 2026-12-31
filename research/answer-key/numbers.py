@@ -631,15 +631,19 @@ def fifth(w: dict) -> dict:
     wrong = [r for r in starts if r["start wins without the correction"] and r["right place of the start"] > 1]
     ten = [cell(k, "list", "ten best: pairs decided, of them wrong, percent") for k in d]
     vox, second = d["VoxPopuli, record of the parliament"], d["Europarl-ASR"]
-    shares = [float(x.rstrip("%")) for x in vox["margin by share"]["list"]]
-    curve = {name: {"x": shares, "xl": [round(x + (100 - x) * d[k]["words at the places to hear, percent"] / 100, 2) for x in shares], **{kind: list(d[k]["margin by share"][long].values()) for kind, long in kinds.items()}}
-             for name, k in (("vox", "VoxPopuli, record of the parliament"), ("europarl", "Europarl-ASR"), ("earnings", "Earnings-22, transcript by Rev, three calls"))}
+
+    def line(v: dict) -> dict:  # the margin against the share of the words that a person checks, with the list also at the marked places of the other recordings
+        shares, places = [100 * k / v["recordings"] for k in v["recordings checked"]], v["words at the places to hear, percent"]
+        return {"x": [round(x, 2) for x in shares], "xl": [round(x + (100 - x) * places / 100, 2) for x in shares], "fifth": v["recordings checked"].index(max(2, round(0.2 * v["recordings"]))), **{kind: v["margin by number of recordings"][long] for kind, long in kinds.items()}}
+
+    need = lambda k, kind: 100 * d[k]["recordings that give the margin of the list and a fifth"][kinds[kind]] / d[k]["recordings"]  # noqa: E731
+    curve = {name: line(d[k]) for name, k in (("vox", "VoxPopuli, record of the parliament"), ("europarl", "Europarl-ASR"), ("earnings", "Earnings-22, transcript by Rev, three calls"))}
     early = {k: [ways[k]["mended from the flawed key"]["5%"][kind]["order"][0] for kind in ("alone", "own")] for k in ways}
     tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
     few = w["later"]["a fifth checked completely, who elects the text"]
     weak = [(v["five of the seven farthest from the crowd"], v["the fifth alone"]) for v in few.values() if v["five of the seven farthest from the crowd"]]
     return {
-        "rows": [{"name": names[k], **{f"order_{kind}": num(cell(k, kind, "order")[0], 3) for kind in kinds}, **{f"margin_{kind}": num(cell(k, kind, "margin")) for kind in kinds}, "needed": pct(d[k]["part that gives the margin of the list and a fifth, percent"]["vote of five"], 0)} for k in d],
+        "rows": [{"name": names[k], **{f"order_{kind}": num(cell(k, kind, "order")[0], 3) for kind in kinds}, **{f"margin_{kind}": num(cell(k, kind, "margin")) for kind in kinds}, "needed": pct(need(k, "vote"), 0)} for k in d],
         "order": {kind: span([cell(k, kind, "order")[0] for k in d], digits=3) for kind in kinds},
         "off": num(max(abs(x) for k in large for x in cell(k, "list", "rates off, 5% and 95%"))), "off_earnings": num(max(abs(x) for x in cell("Earnings-22, transcript by Rev, three calls", "list", "rates off, 5% and 95%")), 1),
         "holds": span([cell(k, "list", "margin holds, percent") for k in large], pct, digits=0), "holds_earnings": pct(cell("Earnings-22, transcript by Rev, three calls", "list", "margin holds, percent"), 0), "ruined": pct(min(r["margin holds, percent"] for r in starts), 0),
@@ -647,7 +651,7 @@ def fifth(w: dict) -> dict:
         "starts": len(starts), "wrong": len(wrong), "wins": span([r["start wins, percent"] for r in wrong], pct, digits=0),
         "pairs": pct(vox["a fifth"]["list"]["pairs decided, percent"], 0), "pairs_wrong": pct(vox["a fifth"]["list"]["of them wrong, percent"]),
         "ten": span([x[0] for x in ten], pct, digits=0), "ten_wrong": pct(max(x[1] for x in ten)), "found": span([cell(k, "list", "best one found, percent") for k in d], pct, digits=0), "behind": num(max(cell(k, "list", "winner behind, 95%") for k in d)),
-        "words": span([d[k]["words at the places to hear, percent"] for k in d], pct, digits=0), "needed": {kind: span([d[k]["part that gives the margin of the list and a fifth, percent"][kinds[kind]] for k in d], pct, digits=0) for kind in ("part", "vote")},
+        "words": span([d[k]["words at the places to hear, percent"] for k in d], pct, digits=0), "needed": {kind: span([need(k, kind) for k in d], pct, digits=0) for kind in ("part", "vote")},
         "careless": {k.split("%")[0]: {"off": num(-v["rates off, median"]), "favor": num(-v["seven minus outsiders"])} for k, v in second["careless complete check"].items()}, "worse": sum(b < a for a, b in early.values()), "of": len(early),
         "seven": {"order": span([v["five of the named seven"]["order"][0] for v in few.values()], digits=3), "apart": num(max(abs(few[k]["five of the named seven"]["margin"] - few[k]["five of all, one of a family"]["margin"]) for k in large)), "earnings": num(few["Earnings-22, transcript by Rev, three calls"]["five of the named seven"]["margin"])},
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},

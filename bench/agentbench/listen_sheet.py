@@ -4,16 +4,18 @@
     python listen_sheet.py apply answers.json seven/*.jsonl --key key.jsonl > mended.jsonl
     python listen_sheet.py score answers.json seven/*.jsonl --key key.jsonl --judge model_*.jsonl
 
-Use about seven recognizers of different families, as panel_transcribe.py runs them. You hear a place
-if at least two of them agree against the key there. If six agree, their words are taken unheard. That
+Use seven recognizers of different families, as panel_transcribe.py runs them. You hear a place if at
+least two of them agree against the key there. If six agree, their words are taken unheard. That
 saves half of the work, but on our test sets 2% to 21% of these words were not in a careful text. With
 --accept 0 you hear them all. The number of these places is a sign of how many errors the key has:
 careful texts had 0.5 to 1.4 in 100 words, flawed keys 2.5 or more.
 
 The mended key misses what nearly all of them leave out, and it favors the seven. So you also check a
-random fifth of the recordings completely. There, score sees for each recognizer how many errors the
-mended key misses. It adds that to the recognizer's error rate and gives a margin. A small part gives
-wide margins. They hold for these recordings and a careful listener, not for other recordings.
+random fifth of the recordings completely. The sheet shows the text of the key there: check every
+word. Score uses this fifth to correct the error rate of each recognizer. Read wer_pct plus or minus
+margin_95, in percentage points, and behind_first with its own margin. The margins are about which
+recordings were checked. They do not cover other recordings or your mistakes, and they are only
+approximate. With few checks they are wide, and a rate can even come out below zero.
 
 If you have no key, use the file of one recognizer as the key. The mended key favors this recognizer
 and its relatives. Compare them only by score, never by the mended key.
@@ -209,7 +211,8 @@ def answers(path: Path, key: Texts, readers: list[Texts], mode: str) -> tuple[li
             raise ValueError(f"{path}: invalid answer at item {len(replies) + 1}")
         replies.append(reply)
     if saved.get("digest") != digest(key, readers, mode, items, taken):
-        raise ValueError(f"{path}: answers belong to another key, normalizer, set of recognizers or list of items")
+        raise ValueError(f"{path}: answers belong to another key, set of recognizers or list of items, "
+                         "or make had another --normalizer or --normalized")
     return items, replies, taken
 
 
@@ -230,9 +233,9 @@ def mended(path: Path, key: Texts, readers: list[Texts], mode: str, normalize: C
     left = key.keys() - {item["id"] for item in items if item.get("complete")}
     unsure = unanswered = 0
     for item, reply in zip(items, replies, strict=True):
-        if reply.get("unsure"):
+        if reply.get("unsure") and not item.get("complete"):  # a random part must not lose its hard recordings
             unsure += 1
-        elif not reply or "draft" in reply:
+        elif not reply or "draft" in reply or "unsure" in reply:
             unanswered += 1
         else:
             # The wordings on offer are prepared already. Only typed words still need it.

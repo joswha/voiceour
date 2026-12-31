@@ -3,6 +3,7 @@
     python answer_key.py rank runs/*.jsonl
     python answer_key.py rank runs/*.jsonl --panel 5
     python answer_key.py rank runs/*.jsonl --key key.jsonl --normalizer open_asr_leaderboard
+    python answer_key.py draw runs/*.jsonl > ids.txt
     python answer_key.py estimate runs/*.jsonl --checked part.jsonl
     python answer_key.py places seven/*.jsonl --key key.jsonl --share 0.28 --ids-only
     python answer_key.py credit runs/*.jsonl --key key.jsonl
@@ -22,9 +23,12 @@ or less for flawed ones. With 20 or fewer the test is unsure. Where to listen? R
 recognizers of different families and list the places where two of them agree on one alternative:
 places with --share 0.28. In a simulation that was enough for the order of the recognizers, but not
 for exact error rates.
-No key, or a doubtful one? Draw a fifth of the recordings at random, have a careful person transcribe
-them completely, and give these texts to estimate. All other recordings count by the vote of five.
-The part shows for each recognizer how far that is from its real errors, and gives the margins.
+No key, or a doubtful one? Draw a fifth of the recordings at random, before you look at anything. Have a
+careful person transcribe all of them completely, and give these texts to estimate. Every file that you
+name gets an error rate. For each of them the five files that are closest to the others elect a text, but
+nobody votes on itself, and the part corrects this count. Read wer_pct plus or minus margin_95, in
+percentage points, and behind_first with its own margin. The margins are about which recordings were
+checked. They are approximate. With few checks they are wide, and a rate can even come out below zero.
 Rank, estimate and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
 A null rate or correlation has no denominator. Agreement is not proof of what was said.
 """
@@ -32,6 +36,7 @@ A null rate or correlation has no denominator. Agreement is not proof of what wa
 import argparse
 import json
 import math
+import random
 import statistics
 import sys
 import unicodedata
@@ -483,10 +488,11 @@ def main(argv: list[str] | None = None) -> None:
                 "Gain is crowd place minus key place. Ties share a place. The key never votes; key_crowd_place is one "
                 "plus the number of readers with smaller mean distance. Wrong, dropped and added words per 100 key "
                 "words use the alignment from places without merging compounds; their rates need not sum to wer_pct.",
+        "draw": "Print the ids of a random part of the recordings, for estimate.",
         "estimate": "Error rates with margins from careful texts of a random part of the recordings. All recordings "
-                    "count by a text that a panel elects, and the part shows how far that is from the errors of each "
-                    "recognizer. The margins say what another draw of the part would change. They do not cover other "
-                    "recordings, other speakers or mistakes in the careful texts.",
+                    "count by a text that a panel elects, and the part corrects this count for each recognizer. The "
+                    "margins are about which recordings were checked. They do not cover other recordings, other "
+                    "speakers or mistakes in the careful texts.",
         "places": "Show disputed words and gaps. Count words from zero. Additions go before the given position.",
         "repair": "Write the normalized key with the agreed changes, one JSON line per recording.",
         "credit": "Repair without the reader being judged. Count how often it keeps the key there. Credit counts "
@@ -498,23 +504,29 @@ def main(argv: list[str] | None = None) -> None:
         if name == "estimate":
             command.add_argument("--checked", type=Path, required=True, metavar="FILE",
                                  help="JSONL with careful texts of recordings that were drawn at random")
+        elif name == "draw":
+            command.add_argument("--seed", type=int, default=1, help="number for the draw (default 1)")
         else:
             command.add_argument("--key", type=Path, help="JSONL key, overriding any text beside pred_text")
         group = command.add_mutually_exclusive_group()
         group.add_argument("--normalizer", type=Path, metavar="PATH", help="trusted leaderboard checkout or package")
         group.add_argument("--normalized", action="store_true", help="only split on whitespace")
-        if name not in ("rank", "estimate"):
+        if name == "draw":
+            command.add_argument("--share", type=float, default=0.2, help="how much to draw (default 0.2)")
+        elif name not in ("rank", "estimate"):
             command.add_argument("--share", type=float, default=0.5,
                                  help="minimum fraction for one alternative (default 0.5); ties go in dictionary order")
         if name == "estimate":
             command.add_argument("--panel", type=int, metavar="N", default=5,
-                                 help="the N recognizers closest to the others elect the text (odd, default 5)")
+                                 help="the N recognizers closest to the others elect the text (odd, default 5); "
+                                      "give at least one file more")
         if name == "rank":
             command.add_argument("--panel", type=int, metavar="N",
                                  help="order by a second count: the N recognizers closest to the others elect a text "
-                                      "by majority, and each one is measured against it. N is odd. Nobody votes on "
-                                      "its own text. Sharper among the best on one kind of recordings, but it follows "
-                                      "the style of a few. Relatives of a model favor it, so leave them out.")
+                                      "by majority, and each one is measured against it. N is odd, and you need more "
+                                      "than N files, because nobody votes on its own text. Sharper among the best on "
+                                      "one kind of recordings, but it follows the style of a few. Relatives of a model "
+                                      "favor it, so leave them out.")
         if name == "places":
             command.add_argument("--ids-only", action="store_true", help="omit both texts, keep ids and positions")
     args = parser.parse_args(argv)
@@ -532,7 +544,11 @@ def main(argv: list[str] | None = None) -> None:
         readers, checked = load(args.files, args.checked, normalize, part=True)
         print(json.dumps(estimate(args.files, readers, checked, panel), indent=2))
         return
-    readers, key = load(args.files, args.key, normalize)
+    readers, key = load(args.files, getattr(args, "key", None), normalize)
+    if args.command == "draw":
+        clips = sorted(readers[0])
+        print(*sorted(random.Random(args.seed).sample(clips, round(args.share * len(clips)))), sep="\n")
+        return
     if args.command != "rank" and not key:
         parser.error("supply --key or a text field beside pred_text")
     if args.command == "rank":

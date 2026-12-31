@@ -275,14 +275,13 @@
     let (xs, ys) = ((0, 60), (0, s.top))
     let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
     let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
-    frame(x0, y0, w, h, xs, ys, (0, 20, 40, 60), s.ticks, [Words checked, %], if first { [95% margin, points] } else { [] })
+    frame(x0, y0, w, h, xs, ys, (0, 20, 40, 60), s.ticks, [Words that a person checks, %], if first { [95% margin, points] } else { [] })
     label(x0, 0pt, strong(s.name), w: w, at: left, size: 8.8pt)
     for way in ways {
       let xv = if way.key == "list" { s.d.xl } else { s.d.x }
       let pts = xv.zip(s.d.at(way.key)).filter(p => p.at(0) <= xs.at(1) and p.at(1) <= ys.at(1))
       for i in range(1, pts.len()) { seg(px(pts.at(i - 1).at(0)), py(pts.at(i - 1).at(1)), px(pts.at(i).at(0)), py(pts.at(i).at(1)), stroke: 1.3pt + way.paint) }
-      let fifth = s.d.x.position(v => v == 20)
-      dot(px(xv.at(fifth)), py(s.d.at(way.key).at(fifth)), 2.8pt, fill: white, stroke: 1.2pt + way.paint)
+      dot(px(xv.at(s.d.fifth)), py(s.d.at(way.key).at(s.d.fifth)), 2.8pt, fill: white, stroke: 1.2pt + way.paint)
     }
   }
   canvas(448pt, h + 66pt, {

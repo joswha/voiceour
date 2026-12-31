@@ -11551,37 +11551,40 @@ was not measured. This is a search on open recordings without a plan; its test
 
 ## AgentBench W15: a fifth checked completely — 2026-12-31
 
-**A random fifth of the recordings, checked completely, takes away the faults that a mended key
-keeps, and gives a margin for every error rate.** On the fifth we know for each recognizer how many
-errors a cheap count misses. Its own mean difference is added to its error rate on all recordings.
-The cheap count can be the errors by the key that the shorter list has mended, or the distance to a
-vote of five, which needs no key. This is a difference estimator, as in prediction-powered inference.
+**A random fifth of the recordings, checked completely, repairs most of the faults that a
+mended key keeps, and gives a margin for every error rate.** On the fifth we count the errors
+of each recognizer by the careful text and by a cheap measure that exists for all recordings:
+the key that the shorter list has mended, or the vote of five, which needs no key. The
+difference corrects the cheap count, for each recognizer on its own, and a ratio turns the
+counts into an error rate. This is a difference estimator, as in prediction-powered inference.
 It is a search on open recordings without a plan. The test is in the
 [protocol](../research/prereg/agentbench-w15.md) (twelfth addition) and still runs.
 
 | Flawed key | Order with a fifth: the fifth alone | Vote of five | Shorter list | Margin in points: the fifth alone | Vote of five | Shorter list | Part that gives the last margin without the list: vote, alone |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| VoxPopuli, record of the parliament | 0.949 | 0.990 | 0.997 | 0.64 | 0.35 | 0.23 | 37%, 68% |
-| LibriSpeech clean, seven workers | 0.972 | 0.988 | 0.996 | 0.28 | 0.18 | 0.15 | 28%, 49% |
+| VoxPopuli, record of the parliament | 0.949 | 0.990 | 0.997 | 0.64 | 0.35 | 0.23 | 36%, 68% |
+| LibriSpeech clean, seven workers | 0.972 | 0.988 | 0.996 | 0.28 | 0.18 | 0.15 | 27%, 49% |
 | LibriSpeech other, seven workers | 0.992 | 0.996 | 0.999 | 0.45 | 0.25 | 0.21 | 26%, 54% |
-| Earnings-22, three calls in 35 blocks | 0.877 | 0.955 | 0.985 | 1.74 | 0.81 | 0.45 | 47%, 82% |
+| Earnings-22, three calls in 35 blocks | 0.877 | 0.955 | 0.985 | 1.74 | 0.81 | 0.45 | 49%, 83% |
 | Europarl-ASR, official text | 0.990 | 0.995 | 0.998 | 0.54 | 0.33 | 0.21 | 41%, 70% |
 
 Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
 
-- **The faults.** Of the error rates estimated with the shorter list 90% are within 0.25 points of
-  the right ones, and within 0.5 on Earnings-22. Before they were 0.3 to 1.6 points too low. The
-  seven had up to 0.28 points of advantage and have 0.00 in the median draw. In six of 35 cases the
-  recognizer that wrote the start had won though another was better; now it wins in 0% to 18%.
-- **The margins** hold the right rate in 93% to 96% of the cases, 89% on Earnings-22. They hold in
-  only 78% from one start on LibriSpeech clean, where one text is ruined. On VoxPopuli 92% of the
-  pairs are decided, 0.1% of them the wrong way. They say what another draw of the part would
-  change, not what other speakers or recordings would.
+- **The faults.** Of the error rates estimated with the shorter list 90% are within 0.25 points
+  of the right ones, and within 0.5 on Earnings-22. By the mended key alone 90% were 0.3 to 1.6
+  points too low. The seven had up to 0.28 points of advantage and have 0.00 in the median draw.
+  In six of 35 cases the recognizer that wrote the start had won though another was better; now
+  it wins there in 0% to 18% of the draws.
+- **The margins** hold the right rate in 93% to 96% of the cases, 89% on Earnings-22. From one
+  start on LibriSpeech clean they hold in only 78%, because this recognizer wrote nothing for one
+  long recording. On VoxPopuli 92% of the pairs are decided, 0.1% of them against the careful
+  text. The margins are about which recordings were checked, not about other speakers or
+  recordings or a listener's mistakes.
 - **The best are still close.** Among the ten best 26% to 75% of the pairs are decided, up to 4.7%
   of them the wrong way. The first by the estimate is the best one in 65% to 100% of the draws and at
   most 0.15 points behind in 95% of them.
 - **What the shorter list is worth.** Its places hold 2% to 11% of the words. For the same margin
-  26% to 47% of the recordings must be checked completely with the vote of five, and 49% to 82% if
+  26% to 49% of the recordings must be checked completely with the vote of five, and 49% to 83% if
   only the checked part counts. The vote does a large part of the work alone.
 - **Seven recognizers are enough for the vote.** If five of the named seven elect the text, the
   orders are 0.991, 0.987, 0.996, 0.938 and 0.996 and the margins 0.34, 0.19, 0.27, 0.89 and 0.32
@@ -11595,10 +11598,12 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   With a twentieth of the recordings the own correction makes the order by the shorter list worse on
   four of the five sets, because it adds more noise than it removes.
 - **An independent recount** with other programs, other draws and `kaldialign` found the same values.
-- **The public commands.** `answer_key.py estimate *.jsonl --checked part.jsonl` uses the vote of
-  five. With all 122 recognizers and a fifth of VoxPopuli the order was 0.977 to 0.993 in ten draws,
-  the margin 0.28 to 0.39. `listen_sheet.py score` uses the mended key: 0.995 to 0.998 and 0.20 to
-  0.25 in five draws.
+- **The public commands.** `answer_key.py draw` draws the part, and `estimate *.jsonl --checked
+  part.jsonl` uses the vote of five. With all 122 recognizers and a fifth of VoxPopuli the order
+  was 0.977 to 0.993 in ten draws, the margin 0.28 to 0.39. `listen_sheet.py score` uses the
+  mended key: 0.995 to 0.998 and 0.20 to 0.25 in five draws. Another agent followed the post with
+  60 invented recordings: its own counts gave the same rates and margins, which held in 93% of
+  200 other draws.
 
 ## AgentBench W14: first place without hearing — 2026-12-31
 

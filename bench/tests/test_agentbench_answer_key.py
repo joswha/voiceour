@@ -283,3 +283,14 @@ def test_checked_recordings_must_be_among_the_others(tmp_path, capsys):
     with pytest.raises(SystemExit):
         audit.main(["estimate", *files, "--checked", write(tmp_path / "part", x="one", y="two")])  # five need a sixth
     assert "--panel" in capsys.readouterr().err
+
+
+def test_draw_prints_a_random_part_that_does_not_depend_on_the_order_of_the_file(tmp_path, capsys):
+    clips = {f"c{i:02}": "we met" for i in range(50)}
+    a, b = write(tmp_path / "a", **clips), write(tmp_path / "b", **dict(reversed(clips.items())))
+    drawn = []
+    for args in ([a], [b], [a, "--seed", "2"]):
+        audit.main(["draw", *args])
+        drawn.append(capsys.readouterr().out.split())
+    assert drawn[0] == drawn[1] != drawn[2]
+    assert len(set(drawn[0])) == 10 and set(drawn[0]) < set(clips)

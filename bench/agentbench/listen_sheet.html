@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; base-uri 'none';
-  form-action 'none'; script-src 'sha256-yoV9PS2IEVtHMBPd84O0bo7TrTOSk0thVAYnxAxxOcU=';
+  form-action 'none'; script-src 'sha256-lcDSAlss+0dunQFmma7DMcRLU5zahrim/u6r3lYCBRg=';
   style-src 'sha256-zPsNmbjtO4Nlukv03A/6nY+SqZyubSWcI6x3pBdSXkc='">
 <title>Listening sheet</title>
 <style>
@@ -99,7 +99,7 @@ nav { margin:18px 0 12px }
       <label for="other"><kbd>T</kbd> Something else?</label>
     </section>
     <section id="whole" hidden>
-      <label for="full"><kbd>T</kbd> Listen to the whole recording. Correct the text below.</label>
+      <label for="full"><kbd>T</kbd> Listen to the whole recording. Correct the text below. If a word is unclear, write what you hear best.</label>
       <textarea id="full" rows="8" autocomplete="off" autocorrect="off"
                 autocapitalize="off" spellcheck="false"></textarea>
     </section>
@@ -227,6 +227,7 @@ function show() {
   }
   $('region').hidden = $('hint').hidden = $('other').hidden = $('use').hidden = !!q.complete;
   $('whole').hidden = $('confirm').hidden = !q.complete;
+  $('unsure').hidden = !!q.complete;                   // left out, the hard recordings would spoil the random part
   $('choices').replaceChildren();
   for (const [i, text] of (q.choices || []).entries()) {
     const button = document.createElement('button'), key = document.createElement('kbd');
@@ -285,7 +286,7 @@ document.addEventListener('keydown', event => {
   if ((target === sound || target === $('onward')) && !/^[1-6]$/.test(key)) return;
   if (key === ' ') $('play').click();
   else if (key === 't') $(items[index].complete ? 'full' : 'other').focus();
-  else if (key === 'u') $('unsure').click();
+  else if (key === 'u' && !items[index].complete) $('unsure').click();
   else if (key === 'arrowright') go(index + 1);
   else if (key === 'arrowleft') go(index - 1);
   else if (/^[1-6]$/.test(key)) $('choices').children[Number(key) - 1]?.click();

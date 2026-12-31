@@ -332,6 +332,12 @@ def test_score_needs_finished_answers_and_complete_checks(tmp_path, capsys):
     data, args = make(tmp_path, key, readers)
     with pytest.raises(ValueError, match="no answer yet"):
         score(tmp_path, data, args, capsys)
+    careful_answers(data, key, key)
+    whole = next(item for item in data["items"] if item.get("complete"))
+    del whole["text"]
+    whole["unsure"] = True  # without the hard ones the rest would be no random part
+    with pytest.raises(ValueError, match="1 questions have no answer yet"):
+        score(tmp_path, data, args, capsys)
     data, args = make(tmp_path, key, readers, "--complete", "0.1")
     careful_answers(data, key, key)
     with pytest.raises(ValueError, match="two or more completely checked"):
