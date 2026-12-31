@@ -124,6 +124,29 @@
   place-at(polygon(fill: paint, (a, b), (a - ux * 6pt - uy * 2.6pt, b - uy * 6pt + ux * 2.6pt), (a - ux * 6pt + uy * 2.6pt, b - uy * 6pt - ux * 2.6pt)))
 }
 
+// 4c. Two careful transcripts of the same recordings: each circle is a recognizer, each arrow one switch from verbatim to edited text.
+#let plot-two(points, switches) = {
+  let (x0, y0, w, h) = (38pt, 6pt, 250pt, 175pt)
+  let (xs, ys) = ((7, 16), (7, 14))
+  let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
+  let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
+  let names = ("OpenWhispr-ribbon-1": [Ribbon 1], "qvac-TranscribePsy2-0.6B": [TranscribePsy2 0.6B], "FluidVoice-Labs-fluid-speech-pro": [Fluid Speech Pro])
+  let paints = (orange, blue, purple)
+  canvas(448pt, h + 42pt, {
+    frame(x0, y0, w, h, xs, ys, (8, 10, 12, 14, 16), (8, 10, 12, 14), [Word errors by the edited transcript, %], [Word errors by the verbatim one, %])
+    for p in points { if p.at(0) <= xs.at(1) and p.at(1) <= ys.at(1) { dot(px(p.at(0)), py(p.at(1)), 2.2pt, fill: gray.transparentize(65%), stroke: 0.4pt + gray) } }
+    for (i, (run, v)) in switches.pairs().enumerate() {
+      let paint = paints.at(i)
+      let (a, b) = ((float(v.nonverbatim.modes.at(0)), float(v.verbatim.modes.at(0))), (float(v.nonverbatim.modes.at(1)), float(v.verbatim.modes.at(1))))
+      dot(px(a.at(0)), py(a.at(1)), 2.6pt, fill: white, stroke: 1pt + paint)
+      dot(px(b.at(0)), py(b.at(1)), 2.6pt, fill: paint)
+      arrow(px(a.at(0)), py(a.at(1)), px(b.at(0)), py(b.at(1)), paint: paint, gap: 3.4pt)
+      let y = y0 + 20pt + i * 52pt
+      label(x0 + w + 16pt, y, [*#names.at(run)*, edited mode on \ by the edited transcript: place #v.nonverbatim.places.at(0) to #v.nonverbatim.places.at(1) \ by the verbatim one: place #v.verbatim.places.at(0) to #v.verbatim.places.at(1)], w: 150pt, at: left, size: 8pt, fill: paint)
+    }
+  })
+}
+
 // 4b. The arbiter on VoxPopuli: the same clips, two keys to learn from.
 #let plot-arbiter(points, a) = {
   let (x0, y0, w, h) = (38pt, 6pt, 290pt, 170pt)

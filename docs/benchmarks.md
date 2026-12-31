@@ -11557,8 +11557,8 @@ of each recognizer by the careful text and by a cheap measure that exists for al
 the key that the shorter list has mended, or the vote of five, which needs no key. The
 difference corrects the cheap count, for each recognizer on its own, and a ratio turns the
 counts into an error rate. This is a difference estimator, as in prediction-powered inference.
-It is a search on open recordings without a plan. The test is in the
-[protocol](../research/prereg/agentbench-w15.md) (twelfth addition) and still runs.
+It is a search on open recordings without a plan. Its published
+test on [two transcripts by Rev](#agentbench-w15-two-transcripts-by-rev--2026-12-31) held.
 
 | Flawed key | Order with a fifth: the fifth alone | Vote of five | Shorter list | Margin in points: the fifth alone | Vote of five | Shorter list | Part that gives the last margin without the list: vote, alone |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11653,8 +11653,9 @@ not see progress at the top.** Every accurate recognizer got better versions of 
 its errors against the careful text is repaired with the same chance, everything else stays. A
 yardstick sees the better version if it charges it fewer errors than the old one. With everything
 repaired it is the careful text itself, a perfect recognizer. This is a search on open recordings
-without a plan. The test on two transcripts by Rev is in the
-[protocol](../research/prereg/agentbench-w15.md) (thirteenth addition) and still runs.
+without a plan. Its published
+test on [two transcripts by Rev](#agentbench-w15-two-transcripts-by-rev--2026-12-31) held, but for the shorter
+list.
 
 | Flawed key | Place of a perfect recognizer: flawed key | Distance to all | Vote of five | Errors of the ten best that the vote makes too | Better versions that the vote sees, half repaired: ten best | Others | Pairs of the ten best that the careful text decides, and the vote's side in them |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11701,6 +11702,57 @@ without a plan. The test on two transcripts by Rev is in the
   Ten best that were chosen on one half and tested on the other half give the same picture (0.4,
   0.0, 0.1, 6.3 and 0.0 of ten). The ten best come from three to six families: of the best
   recognizers of ten different families the vote sees 2, 0, 3, 7 and 1.
+
+## AgentBench W15: two transcripts by Rev — 2026-12-31
+
+**Two careful transcripts of the same recordings order the recognizers differently, and a random
+fifth checked completely gives the right order and honest margins by each of them. 10 of 13
+predictions held.** Rev has published 26 recordings, 16 podcasts and ten calls of Earnings-22,
+27.3 hours, with two transcripts each: one verbatim, one lightly edited for readers. 56
+recognizers with at most four billion parameters read them on our machines, 44 of them accurate.
+The [protocol](../research/prereg/agentbench-w15.md) was published in three parts: R1 to R3
+before any recognizer had read the recordings, R4 to R13 before any transcript was compared with
+one by Rev. Every program ran once. All numbers are in the
+[evidence](../benchmarks/results/20261231-agentbench-w15.json).
+
+| | Prediction | Result | Held |
+|---|---|---|---|
+| R1 | The orders of the accurate recognizers by the two transcripts: rank correlation at most 0.90 | 0.59 (0.27 to 0.82) | yes |
+| R2 | Of the pairs that both transcripts decide, at least 3% in opposite directions | 18.5% | yes |
+| R3 | Three recognizers with a switch: the edited mode has fewer errors by the edited transcript and more by the verbatim one | 6 of 6 signs | yes |
+| R4 | No key, shorter list alone from the transcript closest to the other six: at least 0.95 with the edited transcript, less than 0.95 with the verbatim one | 0.94; 0.98 | **no** |
+| R5 | With a random fifth checked completely: at least 0.98 with both | 0.998; 0.998 | yes |
+| R6 | Verbatim: estimated minus right error rate, 5% and 95%, within 1 point of zero with the fifth; without it the 95% point below −2 | −0.22 to +0.23; −2.5 | yes |
+| R7 | Verbatim: the margins hold in at least 90% of the cases, and at most 1% of the decided pairs stand the wrong way round | 95%; 0.0% | yes |
+| R8 | Vote of five, no listener: at least 0.90 with the edited transcript, and at least 0.05 less with the verbatim one | 0.77; 0.92 | **no** |
+| R9 | Verbatim, half of the errors repaired: the vote of five sees at most 20% of the better versions of the ten best | 0% | yes |
+| R10 | By the vote of five a perfect recognizer takes place 10 or worse (verbatim) and 2 or worse (edited) | 38; 39 | yes |
+| R11 | The vote with a fifth decides these better versions right in at least 95% of the cases and wrong in at most 1%, with both transcripts | 100%; 0% | yes |
+| R12 | The shorter list alone sees at least 80% of the better versions of the ten best with the edited transcript | 10% | **no** |
+| R13 | Of the pairs of the ten best that the verbatim transcript decides, the vote puts at most 75% the same way round | 5 of 8 | yes |
+
+- **Two right keys.** If the edited transcript is the key, the verbatim one has 11.8% word
+  errors. The orders agree at 0.59 (0.27 to 0.82). Both transcripts decide 578 pairs, 19% of them
+  in opposite directions.
+- **One switch.** With its edited mode TranscribePsy2 0.6B goes from place 25 to place 1 of 44 by
+  the edited transcript and from place 2 to 25 by the verbatim one, Ribbon 1 from 20 to 1 and
+  from 4 to 23, Fluid Speech Pro from 29 to 5 and from 6 to 26. The best of all 56 by the
+  verbatim transcript is TheWhisper large v3 turbo (7.55%), by the edited one Whisper large v3
+  turbo (7.69%), its base model.
+- **What failed.** R4 and R8 assumed that recognizers write like the edited transcript. They
+  write more like the verbatim one, so the shorter list alone and the vote of five agree better
+  with that. R12: the listener hears only disputed places, and what nearly all seven do in the
+  same way stays in the key.
+- **No key, and a fifth.** The start is the transcript of the one of the seven that is closest to
+  the other six. With the shorter list alone the error rates by the verbatim transcript are −3.7
+  to −2.5 points off (5% and 95%). With a fifth checked completely it is −0.22 to +0.23, and the
+  orders reach 0.998 (edited) and 0.998 (verbatim).
+- **Progress at the top.** With half of the errors repaired the vote sees 0 of 10 better versions
+  of the ten best with the verbatim transcript and 0 of 10 with the edited one, the distance to
+  all others 0 of 10 and 0 of 10, the shorter list 8 of 10 and 1 of 10. The vote makes the same
+  error at 64% and 61% of the changed places. Without a prediction: if the crowd is right
+  wherever 80% of all recognizers agree (2.6 and 2.0 places in 100 words), the vote sees 1 of 10
+  and 0 of 10.
 
 ## AgentBench W14: first place without hearing — 2026-12-31
 

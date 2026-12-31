@@ -37,7 +37,7 @@ their answer keys, and one reading of new recordings by a system of three recogn
 Its results are in the [record](../docs/benchmarks.md#agentbench-w14-answer-keys-on-trial--2026-12-31)
 and in a second [paper draft](answer-key/README.md). [W15](prereg/agentbench-w15.md) freezes the test
 of its main findings on a second corpus from the European Parliament, on recognizers with a style
-switch and on keys typed by crowd workers.
+switch, on keys typed by crowd workers and on podcasts and calls with two careful transcripts.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
