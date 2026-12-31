@@ -11,8 +11,9 @@ row with audio_filepath and pred_text. Use the same ids in every file, in any or
 id and text. Without --key, a text beside pred_text supplies the key; rank needs no key at all.
 
 Python 3.11+. Install kaldialign (0.12+) and rapidfuzz for speed. The default just lowercases and
-removes punctuation. For leaderboard numbers, give --normalizer the trusted checkout containing
-its normalizer package (requires regex). Use --normalized on texts already prepared for scoring.
+removes punctuation. For leaderboard numbers, give --normalizer a trusted checkout of
+github.com/huggingface/open_asr_leaderboard (tested with commit bb38efd2f1bd, requires regex).
+Use --normalized on texts already prepared for scoring. Two recognizers always tie; use three or more.
 Rank and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
 A null rate or correlation has no denominator. Agreement is not proof of what was said.
 """
@@ -228,7 +229,7 @@ def rank(files: list[Path], readers: list[Texts], key: Texts) -> dict:
         by_key = ranks(errors)
         score = sum(errors)
         result.update(spearman=correlation(places, by_key), key_crowd_pct=percent(score / n, words),
-                      key_place=1 + sum(t * n < score * (n - 1) for t in totals), out_of=n + 1)
+                      key_crowd_place=1 + sum(t * n < score * (n - 1) for t in totals), out_of=n + 1)
     for i in sorted(range(n), key=totals.__getitem__):
         mean = totals[i] / (n - 1)
         row = {"file": str(files[i]), "crowd_place": places[i], "mean_edits": mean, "crowd_pct": percent(mean, words)}
@@ -397,9 +398,9 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     for name, description in {
         "rank": "Order by mean edits to all other readers per 100 key words (or median total words without a key). "
-                "Gain is crowd place minus key place. Ties share a place. The key never votes; its place is one plus "
-                "the number of readers with smaller mean distance. Wrong, dropped and added words per 100 key words "
-                "use the alignment from places without merging compounds, so their rates need not sum to wer_pct.",
+                "Gain is crowd place minus key place. Ties share a place. The key never votes; key_crowd_place is one "
+                "plus the number of readers with smaller mean distance. Wrong, dropped and added words per 100 key "
+                "words use the alignment from places without merging compounds; their rates need not sum to wer_pct.",
         "places": "Show disputed words and gaps. Count words from zero. Additions go before the given position.",
         "repair": "Write the normalized key with the agreed changes, one JSON line per recording.",
         "credit": "Repair without the reader being judged. Count how often it keeps the key there. Credit counts "

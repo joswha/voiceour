@@ -68,7 +68,7 @@ def test_rank_keeps_equal_readers_but_excludes_self_and_key(tmp_path, capsys):
     assert [r["gain_with_key"] for r in rows] == [-1.5, -1.5, 2.5, 0.5]
     assert [r["wer_pct"] for r in rows] == [100, 100, 0, 100]
     assert result["spearman"] == pytest.approx(-1 / math.sqrt(3))
-    assert (result["key_place"], result["out_of"], result["key_crowd_pct"]) == (3, 5, 75)
+    assert (result["key_crowd_place"], result["out_of"], result["key_crowd_pct"]) == (3, 5, 75)
 
 
 def test_rank_counts_drops_and_additions_from_the_key_outwards(tmp_path, capsys):
@@ -99,7 +99,7 @@ def test_rank_without_key_uses_median_total_not_mean_of_clip_rates(tmp_path, cap
     assert result["median_words"] == 2
     assert [r["file"] for r in rows] == [b, a, c]
     assert [r["crowd_pct"] for r in rows] == [100, 125, 175]
-    assert "key_place" not in result
+    assert "key_crowd_place" not in result
 
 
 def test_left_out_vote_can_change_the_repair_for_only_one_reader(tmp_path, capsys):
@@ -145,7 +145,7 @@ def test_leaderboard_rows_can_supply_or_override_the_key(tmp_path, capsys):
         files.append(str(path))
     result, _ = run(capsys, "rank", *files)
     assert result["key_words"] == 1
-    assert result["key_place"] == 1
+    assert result["key_crowd_place"] == 1
     assert result["spearman"] is None
     assert result["recognizers"][0]["wer_pct"] == 0
     key = write(tmp_path / "override", clip="black paper")
