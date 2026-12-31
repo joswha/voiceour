@@ -3,7 +3,7 @@
     python answer_key.py rank runs/*.jsonl
     python answer_key.py rank runs/*.jsonl --panel 5
     python answer_key.py rank runs/*.jsonl --key key.jsonl --normalizer open_asr_leaderboard
-    python answer_key.py places five/*.jsonl --key key.jsonl --share 0.4 --ids-only
+    python answer_key.py places seven/*.jsonl --key key.jsonl --share 0.28 --ids-only
     python answer_key.py credit runs/*.jsonl --key key.jsonl
     python answer_key.py repair runs/*.jsonl --key key.jsonl > repaired.jsonl
 
@@ -15,8 +15,9 @@ Python 3.11+. Install kaldialign (0.12+) and rapidfuzz for speed. The default ju
 removes punctuation. For leaderboard numbers, give --normalizer a trusted checkout of
 github.com/huggingface/open_asr_leaderboard (tested with commit bb38efd2f1bd, requires regex).
 Use --normalized on texts already prepared for scoring. Two recognizers always tie; use three or more.
-To mend a key, run five recognizers by different makers and listen where two of them agree on one
-alternative to it: places with --share 0.4. That is far less than listening to everything.
+To find out where a key needs a careful listener, run seven recognizers of different families and
+list the places where two of them agree on one alternative to it: places with --share 0.28. In a
+simulation that was enough for the order of the recognizers, but not for exact error rates.
 Rank and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
 A null rate or correlation has no denominator. Agreement is not proof of what was said.
 """

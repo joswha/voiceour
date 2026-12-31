@@ -436,6 +436,7 @@ def careless(w: dict) -> dict:
             o, q = d[part][k]["order, accurate"], d[part][k]["pairs of accurate recognizers"]
             row[k] = {"runs": d[part][k]["accurate"], "key": with_range(o[k]), "point": num(o[k][0]), "decided": f"{q[k]['decided']:,}", "same": share(q[k], "same"), "opposite": share(q[k], "opposite"), "open": share(q[k], "open"),
                       "beats": d[part][k]["the better text scored by the flawed key"]["recognizers with fewer"], "of": d[part][k]["runs"]}
+            row[k]["first"] = num(l["careless keys as first run, before the files were read correctly"][part][k]["order, accurate"][k][0], 3)
         o, q = d[part]["seven"]["order, accurate"], d[part]["seven"]["pairs of accurate recognizers"]
         row |= {"crowd": with_range(o["crowd"]), "five": with_range(o["five"]), "point": {k: num(o[k][0]) for k in ("crowd", "five")}, "gain": with_range(o["crowd minus key"]), "pairs": f"{q['pairs']:,}",
                 "verdicts": {k: {"decided": f"{q[k]['decided']:,}", "same": share(q[k], "same"), "opposite": share(q[k], "opposite"), "open": share(q[k], "open")} for k in ("crowd", "five")}}
@@ -458,11 +459,39 @@ def switch(w: dict) -> dict:
     return {short[k]: {"name": k.split("/")[1], "original": row(v["original"]), "corrected": row(v["corrected"]), "differ": num(v["words that differ between the modes, per 100"], 1), "of": v["original"]["of"]} for k, v in w["planned"]["switch on VoxPopuli"].items()}
 
 
+def second_corpus(w: dict) -> dict:
+    """Europarl-ASR: the published predictions, on recordings and texts that other people made."""
+    d = w["planned"].get("Europarl-ASR")
+    if d is None:
+        return {}
+    acc, prog, pairs, told, named_ = d["order, accurate"], d["progress"], d["pairs of accurate recognizers"], d["contradicted words of the flawed key"], d["runs that name VoxPopuli"]
+    share = lambda v, k: pct(100 * v[k] / v["decided"], 0 if not v[k] or v[k] / v["decided"] >= 0.01 else 1)  # noqa: E731
+    columns = d["per run"]["columns"]
+    less = lambda x: with_range([-x[0], -x[2], -x[1]])  # noqa: E731
+    out = {"runs": d["runs"], "old": d["earlier, later"][0], "new": d["earlier, later"][1], "accurate": d["accurate"], "families": d["families"], "speeches": d["units"], "speakers": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]),
+           "beat": d["the better text scored by the flawed key"]["recognizers with fewer"], "all": {k: num(v[0]) for k, v in d["order, all"].items()},
+           "order": {k: with_range(acc[v]) for k, v in (("key", "official"), ("crowd", "crowd"), ("five", "five"), ("past", "past"), ("gain", "crowd minus key"))}, "point": {k: num(acc[v][0]) for k, v in (("key", "official"), ("crowd", "crowd"), ("five", "five"))},
+           "best": {k: [num(prog[k]["best earlier"][1]), num(prog[k]["best later"][1])] for k in ("official", "verbatim")}, "holders": {k: [prog[k]["best earlier"][0], prog[k]["best later"][0]] for k in ("official", "verbatim")},
+           "ahead": {k: prog[k]["later ones ahead of every earlier one"] for k in ("official", "verbatim", "crowd", "past", "five")}, "diff": {k: with_range(prog[k]["best later minus best earlier"], show=signed) for k in ("official", "verbatim")}, "fewer": less(prog["verbatim"]["best later minus best earlier"]),
+           "verdicts": {k: {"decided": f"{pairs[k]['decided']:,}", "same": share(pairs[k], "same"), "opposite": share(pairs[k], "opposite"), "open": share(pairs[k], "open")} for k in ("official", "crowd", "five")}, "pairs": f"{pairs['pairs']:,}",
+           "told": {k: {"words": f"{told[f'at least {k}']['words']:,}", "changed": pct(100 * told[f"at least {k}"]["changed"][0], 0), "exact": pct(100 * told[f"at least {k}"]["exactly the crowd's"][0], 0), "of_all": pct(100 * told[f"at least {k}"]["share of all changed words"], 0)} for k in ("50%", "80%")},
+           "credit": with_range(d["official minus verbatim, and original minus corrected on VoxPopuli, accurate runs"]), "named": less(named_["points more by the flawed key at equal errors by the better text"]),
+           "places": {"named": [int(named_["median places by the flawed key"][0] + 0.5), int(named_["by the better text"][0] + 0.5)], "others": [int(named_["median places by the flawed key"][1] + 0.5), int(named_["by the better text"][1] + 0.5)], "models": named_["named, others among the accurate"]},
+           "points": [[r[columns.index(c)] for c in ("released", "official", "verbatim", "past")] for r in sorted(d["per run"]["rows"], key=lambda r: r[columns.index("released")])]}
+    seen, fresh = (v for k, v in d["parts"].items() if "seen" in k)
+    key = "points more by the official text for runs that name VoxPopuli, equal errors"
+    out["memory"] = {"seen": less(seen[key]), "unseen": less(fresh[key]), "speeches": [seen["speeches"], fresh["speeches"]], "difference": with_range(d["naming VoxPopuli: advantage on seen minus unseen speeches"], show=signed)}
+    out["parts"] = {k: {"speeches": v["speeches"], "key": num(v["official and verbatim"]), "crowd": num(v["crowd and verbatim"])} for k, v in d["parts"].items()}
+    out["switch"] = {r: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": v[k]["places among the accurate runs"]} for k in ("official", "verbatim")} for r, v in d["switch"].items()}
+    return out
+
+
 def keys_table(w: dict) -> list:
     """Every flawed key with a careful text of the same recordings: wrong words, and the order of the accurate recognizers by five yardsticks."""
     later = w["later"]
     rows = later["one row for every flawed key"] | later.get("one row for every flawed key, second part", {})
-    return [{"name": k, "runs": v["accurate recognizers"], "wrong": pct(v["wrong words"]), "key": with_range(v["key"]), "crowd": num(v["crowd"][0]), "five": num(v["five"][0]), "random": num(v["random"][1])} for k, v in rows.items()]
+    typed = lambda k: k.replace("seven amateurs", "seven crowd workers").replace("one amateur", "one crowd worker")  # noqa: E731
+    return [{"name": typed(k), "runs": v["accurate recognizers"], "wrong": pct(v["wrong words"]), "key": with_range(v["key"]), "crowd": num(v["crowd"][0]), "five": num(v["five"][0]), "random": num(v["random"][1], 3)} for k, v in rows.items()]
 
 
 def where(w: dict) -> dict:
@@ -477,9 +506,18 @@ def where(w: dict) -> dict:
                 "crowd": num(v["30%"]["order if the crowd's words are taken instead"]), "wrong": [num(v["nothing corrected"]["wrong words"], 1), num(v["30%"]["wrong words left"], 1)],
                 "five": {"order": num(five["order, middle and range"][0]), "range": [num(x) for x in five["order, middle and range"][1:]], "raw": five["order, middle and range"], "places": num(five["places per 100 words"], 1), "x": five["places per 100 words"], "heard": pct(five["words heard, percent"], 0)}}
     l, p = w["later"], w["planned"]
+    many = lambda v: {k: {"middle": num(v[f"{k} recognizers, at least {n} agree"]["order"]["median"]), "low": num(v[f"{k} recognizers, at least {n} agree"]["order"]["5% of draws below"]), "places": num(v[f"{k} recognizers, at least {n} agree"]["places per 100 words"], 1), "touched": pct(v[f"{k} recognizers, at least {n} agree"]["words touched, percent"], 0), "wide": pct(v[f"{k} recognizers, at least {n} agree"]["with one word of context on each side"], 0)} for k, n in (("5", 2), ("7", 2), ("10", 3))}  # noqa: E731
     out = {short: curve(l["where to listen, open keys"][name], l["few recognizers point, open keys"][name]) for name, short in names.items()}
+    for name, short in {"VoxPopuli, record of the parliament": "vox", "LibriSpeech clean, seven amateurs": "clean", "LibriSpeech other, seven amateurs": "other"}.items():
+        c = l["stricter controls of where to listen"][name]
+        out[short]["strict"] = {k: num(c[v][0]) for k, v in (("mended", "mended"), ("outsiders", "outsiders"), ("forty", "best forty"), ("random", "random"), ("near", "near"), ("misses", "misses"))} | {"next": pct(c["words next to a difference between recognizers, percent"], 0)}
+        out[short]["draws"] = many(l["few recognizers point, open keys, 400 draws"][name])
+        out[short]["low"] = num(-l["error rate by a key mended with five recognizers"][name]["mended key minus careful text, median and range over recognizers and draws"][0], 1)
+    for part in ("clean", "other"):
+        c = l["stricter controls of where to listen"][f"LibriSpeech {part}, crowd workers as listeners"]
+        out[part]["workers"] = {k: num(c[v][0]) for k, v in (("key", "the key of three workers"), ("one", "mended by one other worker"), ("three", "mended by three other workers"), ("book", "mended by the book"))}
     if "Europarl-ASR, where to listen" in p:
-        out["europarl"] = curve(p["Europarl-ASR, where to listen"], p["Europarl-ASR, few recognizers point"])
+        out["europarl"] = curve(p["Europarl-ASR, where to listen"], p["Europarl-ASR, few recognizers point"]) | {"draws": many(p["Europarl-ASR, few recognizers point, 100 draws"])}
     return out
 
 
@@ -496,7 +534,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

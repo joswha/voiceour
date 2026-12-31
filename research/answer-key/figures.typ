@@ -202,7 +202,12 @@
 }
 
 // 0. Progress over the years by three yardsticks. Points: month, original key, correction, distance to the models of 2023.
-#let plot-progress(points) = {
+#let vox-panels = (
+  (ys: (0, 9), yt: (0, 2, 4, 6, 8), paint: orange, head: [*By the original key*], yl: [Word errors, %]),
+  (ys: (0, 9), yt: (0, 2, 4, 6, 8), paint: green, head: [*By the human correction*], yl: none),
+  (ys: (5, 14), yt: (6, 8, 10, 12, 14), paint: blue, head: [*Distance to models up to 2023*], yl: [Words that differ, %]),
+)
+#let plot-progress(points, panels: vox-panels) = {
   let (w, h, y0) = (118pt, 150pt, 28pt)
   let xs = (2021.4, 2027.1)
   let panel(x0, col, ys, yt, paint, head, yl) = {
@@ -229,9 +234,7 @@
     label(px(xs.at(1)) - 40pt, py(best) + 4pt, [#calc.round(best, digits: 1)], w: 38pt, at: right, size: 8.4pt, fill: paint)
   }
   canvas(448pt, h + 48pt, {
-    panel(32pt, 1, (0, 9), (0, 2, 4, 6, 8), orange, [*By the original key*], [Word errors, %])
-    panel(178pt, 2, (0, 9), (0, 2, 4, 6, 8), green, [*By the human correction*], none)
-    panel(330pt, 3, (5, 14), (6, 8, 10, 12, 14), blue, [*Distance to models up to 2023*], [Words that differ, %])
+    for (i, q) in panels.enumerate() { panel((32pt, 178pt, 330pt).at(i), i + 1, q.ys, q.yt, q.paint, q.head, q.yl) }
   })
 }
 
