@@ -444,8 +444,8 @@ def main(argv: list[str] | None = None) -> None:
             command.add_argument("--panel", type=int, metavar="N",
                                  help="order by a second count: the N recognizers closest to the others elect a text "
                                       "by majority, and each one is measured against it. N is odd. Nobody votes on "
-                                      "its own text. Sharper among the best on one kind of recordings, but it follows the "
-                                      "style of a few. Relatives of a model favor it, so leave them out.")
+                                      "its own text. Sharper among the best on one kind of recordings, but it follows "
+                                      "the style of a few. Relatives of a model favor it, so leave them out.")
         if name == "places":
             command.add_argument("--ids-only", action="store_true", help="omit both texts, keep ids and positions")
     args = parser.parse_args(argv)
