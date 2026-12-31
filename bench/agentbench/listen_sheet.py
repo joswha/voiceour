@@ -4,10 +4,11 @@
     python listen_sheet.py apply answers.json seven/*.jsonl --key key.jsonl > mended.jsonl
 
 Use about seven recognizers of different families, as panel_transcribe.py runs them. You hear a place
-if at least two of them agree against the key there. If six agree, their words are taken unheard. The
-number of these places is a sign of how many errors the key has: careful texts had fewer than one in 100
-words, flawed keys 2.5 or more. A random tenth of the recordings is checked completely, to tell how
-much the error rates are too low.
+if at least two of them agree against the key there. If six agree, their words are taken unheard. That
+saves half of the work, but on our test sets 2% to 21% of these words were not in a careful text. With
+--accept 0 you hear them all. The number of these places is a sign of how many errors the key has:
+careful texts had 0.5 to 1.4 in 100 words, flawed keys 2.5 or more. A random tenth of the recordings is
+checked completely, to tell how much the error rates are too low.
 
 If you have no key, use the file of one recognizer as the key. Then do not compare this recognizer
 or its relatives: the key favors it, and more so the less you hear.
