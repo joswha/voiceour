@@ -11340,6 +11340,9 @@ substitute needs a rank correlation of 0.95 on all six keys. Three of six reach 
   in fewer than half.
 - **Two wordings are often enough.** Somebody who always chose the better one would reach
   0.959 or more on every key.
+- **A coin** that takes the crowd's wording as often as the ears gives 0.957 on VoxPopuli,
+  0.94 to 0.97 on LibriSpeech and 0.673 on Earnings-22 (0.591 to 0.745 in 90% of 100 draws;
+  not in the plan). So the ears help on VoxPopuli and Earnings-22, but not on LibriSpeech.
 - **Expected were** 0.975 on VoxPopuli, 0.97 and 0.98 on LibriSpeech and 0.85 on Earnings-22.
 - The crowd leaves out the relatives of the ears, so its values differ a little from the
   section below. Places with digits take the crowd's words.

@@ -582,7 +582,8 @@ def machine(w: dict) -> dict:
             | {"right": pct(row["ears right, percent"], 0)} for name, row in keys.items()}
     typed = [row["the ears' choice"]["order"] for name, row in keys.items() if name.startswith("LibriSpeech")]
     kept = [row["ears keep it there, percent"] for row in keys.values()]
-    return rows | {"typed": [num(min(typed)), num(max(typed))], "kept": [pct(min(kept), 0), pct(max(kept), 0)]}
+    return rows | {"typed": [num(min(typed)), num(max(typed))], "kept": [pct(min(kept), 0), pct(max(kept), 0)],
+                   "coin": num(w["later"]["a coin as the listener"]["Earnings-22, transcript by Rev, three calls"]["order"][0])}
 
 
 def second_gates(w: dict) -> dict:
