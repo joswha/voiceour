@@ -11636,8 +11636,8 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   `score` with a simulated listener and `apply`. It showed two faults. On Apple graphics MOSS
   took more than 27 GB for the first batches, because Metal keeps memory for every new shape.
   `panel_transcribe.py` now reads in a process of its own and replaces it when it holds a third
-  of what Metal may use; its transcripts are the same. And with five checked recordings the
-  margins were 0.0, so the commands now warn below 50.
+  of what Metal may use; the transcripts of MOSS stayed the same on 60 recordings. And with five
+  checked recordings the margins were 0.0, so the commands now warn below 50.
 
 ## AgentBench W15: progress at the top — 2026-12-31
 
