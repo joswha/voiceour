@@ -11659,10 +11659,11 @@ without a plan. The test on two transcripts by Rev is in the
 | Europarl-ASR, official text | 11 of 50 | 33 | 26 | 68% | 0 of 10 | 21 of 39 | 15 of 34 |
 
 - **Why.** A repaired error usually brings a recognizer closer to the vote where the vote is
-  right, and moves it away where the vote has made the same error. With 10%, 25% or all of the
-  errors repaired the vote sees none of the better versions of the ten best either, except on
-  Earnings-22 (50% to 70%). The distance to all others sees none on the same four sets and 10% to
-  20% on Earnings-22.
+  right, and moves it away where the vote has made the same error. On the four sets with a zero
+  all 41 better versions have more errors by the vote than the old ones, none as many. With 10%,
+  25% or all of the errors repaired the vote sees none of the better versions of the ten best
+  either, except on Earnings-22 (50% to 70%). The distance to all others sees none on the same
+  four sets and 10% to 20% on Earnings-22.
 - **Flawed keys hide progress.** With half of the errors repaired the error rate of the accurate
   recognizers falls by 1.7 points at the median by the corrected VoxPopuli text. By the original
   key it rises by 0.08 points: 42 of 99 better versions have fewer errors, 57 more. By the
