@@ -113,7 +113,7 @@ We searched on one half of the recordings, published #n.gate_count predictions w
 
 #lead[Two halves] We split each set by whole speakers, meeting series, sessions, calls or recordings with a hash. The predictions were developed on the first half. Programs, lists of models and limits were then frozen, a protocol was published @protocol, and each prediction was tested once on the second half. Two facts weaken this. We had compared the error totals of whole sets with the published scores before. And two predictions about habits (C2 and C3 in @gates) use a larger set of recordings that shares 158 recordings with the first half\; without them the results stay the same (@checks).
 
-#lead[Marks] Numbers come from the second half unless we say otherwise. No mark: a prediction of the protocol, or a description that was fixed with it. #planned: a later study whose plan and expected numbers were fixed by a hash, but not published, before it ran @record. #later: found later, without a plan.
+#lead[Marks] Numbers come from the second half unless we say otherwise. No mark: a prediction of one of the two published protocols (@gates and @second), or a description that was fixed with it. #planned: a later study whose plan and expected numbers were fixed by a hash, but not published, before it ran @record. #later: found later, without a plan.
 
 #figure(
   table(
@@ -293,9 +293,9 @@ At the places that 80% of the crowd contradict, the ears side with the crowd at 
 
 A complete correction is expensive. Do the recognizers know where it is needed? We simulated a listener. We changed the original VoxPopuli key only at the places where at least 30% of the recognizers agree on the same alternative, and put in what the correctors had written there (@fig-where)#later. These are #hearat.vox.places places in 100 words. The order of the accurate recognizers then agrees with the order by the whole correction at #hearat.vox.after, instead of #hearat.vox.before before. As many places drawn at random give #hearat.vox.chance. A stricter rule misses too much. If only the places are corrected that 80% contradict, the correlation stays at #calc.round(hearat.vox.y.at(1), digits: 2).
 
-#lead[Seven recognizers are enough] We drew seven accurate recognizers of different families, 400 times, and marked the places where at least two of them agree against the key#later. The middle correlation is #hearat.vox.draws.at("7").middle, and 95% of the draws reach at least #hearat.vox.draws.at("7").low. With five recognizers it is #hearat.vox.draws.at("5").middle and #hearat.vox.draws.at("5").low. The marked places touch #hearat.vox.draws.at("7").touched of the words, or #hearat.vox.draws.at("7").wide with one word of context on each side. The mended key is fair to recognizers that had no say in it. If only those are ordered whose family is not among the seven, the correlation is #hearat.vox.strict.outsiders. Only places where recognizers differ from each other can change their order, but there are many: they touch #hearat.vox.strict.next of the words. As many words drawn at random among them give #hearat.vox.strict.near.
+#lead[Seven recognizers are enough] We drew seven accurate recognizers of different families, 400 times, and marked the places where at least two of them agree against the key#later. The middle correlation is #hearat.vox.draws.at("7").middle, and 95% of the draws reach at least #hearat.vox.draws.at("7").low. With five recognizers it is #hearat.vox.draws.at("5").middle and #hearat.vox.draws.at("5").low. One need not know which recognizers are good. Seven drawn from all 122 do as well (#hearat.vox.free.all.middle and #hearat.vox.free.all.low), and seven from the half that is closest to all others a little better (#hearat.vox.free.near.middle and #hearat.vox.free.near.low). The marked places touch #hearat.vox.draws.at("7").touched of the words, or #hearat.vox.draws.at("7").wide with one word of context on each side. The mended key is fair to recognizers that had no say in it. If only those are ordered whose family is not among the seven, the correlation is #hearat.vox.strict.outsiders. Only places where recognizers differ from each other can change their order, but there are many: they touch #hearat.vox.strict.next of the words. As many words drawn at random among them give #hearat.vox.strict.near.
 
-#lead[What a simulation leaves out] Our listener makes no mistakes. If he misses one marked place in five, the correlation falls to #hearat.vox.strict.misses. And he has to be careful. On LibriSpeech (@matter) we put crowd workers in his place. A key by three of them has a correlation of #hearat.other.workers.key with the order by the book on the harder part. Mended by three others it only reaches #hearat.other.workers.three, and mended with the words of the book #hearat.other.workers.book. The level of the errors is not right either. By a mended VoxPopuli key the recognizers have #hearat.vox.low points fewer errors at the median than by the whole correction. How long a person needs for the marked places remains to be tested.
+#lead[What a simulation leaves out] Our listener makes no mistakes. If he misses one marked place in five, the correlation falls to #hearat.vox.strict.misses. And he has to be careful. On LibriSpeech (@matter) we put crowd workers in his place. A key by three of them has a correlation of #hearat.other.workers.key with the order by the book on the harder part. Mended by three others it only reaches #hearat.other.workers.three, and mended with the words of the book #hearat.other.workers.book. The level of the errors is not right either. By a mended VoxPopuli key the recognizers have #hearat.vox.low points fewer errors at the median than by the whole correction. A random tenth of the recordings, checked completely, shows how much is missing. With this amount added, 90% of the error rates are between #hearat.vox.tenth.at(0) and +#hearat.vox.tenth.at(1) points from the right ones. How long a person needs for all this remains to be tested.
 
 Choosing what people judge by the answers of the systems is an old idea in the evaluation of search engines @minimal, and Bernhardt et al. clean the most doubtful image labels first @bernhardt. If nobody can listen, the crowd's own words at the same places are the second best choice, with a correlation of #hearat.vox.crowd. But such a repair moves every key toward the crowd, a good one too. A repair where half of the crowd agrees lowers the median error rate by the corrected VoxPopuli key by #chk.flatter.vox points.
 
@@ -537,15 +537,38 @@ Two rounds of reviews of earlier drafts asked for these. All were computed after
 
 The keys of the crowd workers and the switch belong to a second protocol @protocol2, which was published after the first study. Its predictions concern recordings, keys or modes for which we had not scored any recognizer before.
 
+#let judged(id, text) = {
+  let g = n.second_gates.at(id, default: none)
+  (id, text, if g == none { [_to come_] } else { g.result }, if g == none [] else if g.holds { yes } else { no })
+}
+
 #figure(
   table(
     columns: (auto, 1fr, auto, auto), align: (left, left, left, left),
     top, [], [Prediction], [Result], [], mid,
-    [C1], [Majority text of seven crowd workers, LibriSpeech clean and other: rank correlation with the order by the book at least 0.85 on both], [#less.clean.seven.point\; #less.other.seven.point], no,
-    [C2], [The text of one worker for each recording: at least 0.75 on both], [#less.clean.one.point\; #less.other.one.point], no,
-    [S1], [Three recognizers with a switch, VoxPopuli: the edited mode has fewer errors by the original key and more by the correction, for each of them (signs only)], [6 of 6 signs], yes, end,
+    ..judged("C1", [Majority text of seven crowd workers, LibriSpeech clean and other: rank correlation with the order by the book at least 0.85 on both]),
+    ..judged("C2", [The text of one worker for each recording: at least 0.75 on both]),
+    ..judged("S1", [Three recognizers with a switch, VoxPopuli: the edited mode has fewer errors by the original key and more by the correction, for each of them (signs only)]), mid,
+    ..judged("E1", [Europarl-ASR, accurate recognizers: rank correlation of the order by the official text with the order by the verbatim text at most 0.50]),
+    ..judged("E2", [Crowd distance: at least 0.80, and ahead of the official text by at least 0.30, interval above 0]),
+    ..judged("E3", [Vote of five: at least 0.90]),
+    ..judged("E4", [Best later against best earlier recognizer, in points: by the official text not significantly better, by the verbatim text at least 0.5 better, interval below 0]),
+    ..judged("E5", [Significant pairs that the verbatim text reverses: at least 20% by the official text, at most 5% by crowd distance]),
+    ..judged("E6", [Words of the official text that half of the recognizers contradict: at least 80% changed in the verbatim text]),
+    ..judged("E7", [Credit under the official text and under the original VoxPopuli key: rank correlation at least 0.70]),
+    ..judged("E8", [At equal errors by the verbatim text, recognizers that name VoxPopuli have fewer errors by the official one, interval below 0]),
+    ..judged("M1", [This advantage on speeches outside VoxPopuli's training part is at least half of that on speeches inside (shown: inside\; outside)]),
+    ..judged("S2", [The switch on Europarl-ASR, as S1]), mid,
+    ..judged("T1", [Official text corrected only where 30% of the recognizers agree against it: rank correlation with the order by the verbatim text at least 0.95]),
+    ..judged("T2", [As many random places: at least 0.30 less]),
+    ..judged("T3", [These are at most 15 places in 100 words]),
+    ..judged("T4", [Five recognizers point, two agree, 40 draws: middle at least 0.95, lowest at least 0.80]),
+    ..judged("T5", [Seven recognizers point, two agree, 100 draws: middle at least 0.97, 95 of 100 at least 0.90]), mid,
+    ..judged("R1", [Two professional transcripts of the same calls and podcasts, verbatim and edited: rank correlation of the two orders at most 0.90]),
+    ..judged("R2", [Of the pairs that both transcripts decide, at least 3% in opposite directions]),
+    ..judged("R3", [The switch by these two transcripts, as S1]), end,
   ),
-  caption: [Predictions of the second protocol.],
+  caption: [The predictions of the second protocol. C and S1 were scored first. T was added after that and before any score on Europarl-ASR, R before any recognizer had read its recordings. Differences in points or correlations, 95% intervals in brackets.],
 ) <second-table>
 
 #lead[How the keys were made] We matched the CrowdSpeech files with the LibriSpeech test recordings by their texts\; #less.clean.recordings and #less.other.recordings recordings have exactly one match. The first key begins with the transcript that is closest to the other six and changes every place where more than half of the seven agree on another wording. The second key takes one of the seven transcripts at random.

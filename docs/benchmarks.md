@@ -11276,6 +11276,9 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   Five give 0.982, 0.988 and 0.995 in the middle, but on VoxPopuli 5% of the draws stay
   below 0.85. `answer_key.py places seven/*.jsonl --key key.jsonl --share 0.28` lists such
   places.
+- **Nobody has to know the good ones.** Seven drawn from all 122 (100 and 99 on LibriSpeech)
+  give 0.994, 0.995 and 0.998, and from the half that is closest to all others 0.995,
+  0.997 and 0.999.
 - **Fair to outsiders.** If only recognizers are ordered whose family is not among the
   seven, the middle correlations are 0.993, 0.994 and 0.998.
 - **The places matter.** As many words and gaps drawn at random give 0.04, 0.69 and 0.79;
@@ -11285,7 +11288,9 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   by three workers (0.56 and 0.52) reaches only 0.67 and 0.69 with the words of three
   others at the marked places.
 - **The level stays a little too low.** By a mended key the recognizers have 0.3 to 0.5
-  points fewer errors at the median than by the careful text.
+  points fewer errors at the median than by the careful text. If a random tenth of the
+  recordings is checked completely, the missing errors can be estimated: with them added
+  the median is right, and 90% of the error rates are within 0.4 points.
 - **A strict rule is not enough.** Mended only where 80% agree, the VoxPopuli key reaches
   0.20.
 - **Without a listener.** With the crowd's words at the same places the three keys reach

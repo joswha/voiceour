@@ -207,6 +207,11 @@
   (ys: (0, 9), yt: (0, 2, 4, 6, 8), paint: green, head: [*By the human correction*], yl: none),
   (ys: (5, 14), yt: (6, 8, 10, 12, 14), paint: blue, head: [*Distance to models up to 2023*], yl: [Words that differ, %]),
 )
+#let euro-panels = (
+  (ys: (0, 18), yt: (0, 4, 8, 12, 16), paint: orange, head: [*By the official text*], yl: [Word errors, %]),
+  (ys: (0, 18), yt: (0, 4, 8, 12, 16), paint: green, head: [*By the verbatim text*], yl: none),
+  (ys: (5, 23), yt: (6, 10, 14, 18, 22), paint: blue, head: [*Distance to models up to 2023*], yl: [Words that differ, %]),
+)
 #let plot-progress(points, panels: vox-panels) = {
   let (w, h, y0) = (118pt, 150pt, 28pt)
   let xs = (2021.4, 2027.1)

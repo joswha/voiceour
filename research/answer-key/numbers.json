@@ -5628,7 +5628,21 @@
      "wide": "17%"
     }
    },
-   "low": "0.5"
+   "low": "0.4",
+   "tenth": [
+    "−0.3",
+    "0.4"
+   ],
+   "free": {
+    "all": {
+     "middle": "0.99",
+     "low": "0.96"
+    },
+    "near": {
+     "middle": "0.99",
+     "low": "0.97"
+    }
+   }
   },
   "clean": {
    "x": [
@@ -5714,6 +5728,20 @@
     }
    },
    "low": "0.3",
+   "tenth": [
+    "−0.1",
+    "0.2"
+   ],
+   "free": {
+    "all": {
+     "middle": "0.99",
+     "low": "0.99"
+    },
+    "near": {
+     "middle": "1.00",
+     "low": "0.99"
+    }
+   },
    "workers": {
     "key": "0.56",
     "one": "0.68",
@@ -5805,6 +5833,20 @@
     }
    },
    "low": "0.5",
+   "tenth": [
+    "−0.4",
+    "0.3"
+   ],
+   "free": {
+    "all": {
+     "middle": "1.00",
+     "low": "0.99"
+    },
+    "near": {
+     "middle": "1.00",
+     "low": "1.00"
+    }
+   },
    "workers": {
     "key": "0.52",
     "one": "0.70",
@@ -5968,6 +6010,20 @@
   }
  },
  "second": {},
+ "second_gates": {
+  "C1": {
+   "result": "0.59; 0.57",
+   "holds": false
+  },
+  "C2": {
+   "result": "0.52; 0.58",
+   "holds": false
+  },
+  "S1": {
+   "result": "6 of 6 signs",
+   "holds": true
+  }
+ },
  "languages_table": [
   {
    "set": "aishell1_zh",

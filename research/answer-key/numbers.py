@@ -486,6 +486,58 @@ def second_corpus(w: dict) -> dict:
     return out
 
 
+def second_gates(w: dict) -> dict:
+    """The predictions of the second protocol, judged by the limits that were published with them. A part that has not been scored yet is missing."""
+    p, out = w["planned"], {}
+
+    def put(name: str, result: str, holds: bool) -> None:
+        out[name] = {"result": result, "holds": bool(holds)}
+
+    def signs(name: str, rows: list, edited: str, verbatim: str) -> None:
+        right = sum((r[edited]["clean minus verbatim"][0] < 0) + (r[verbatim]["clean minus verbatim"][0] > 0) for r in rows)
+        put(name, f"{right} of {2 * len(rows)} signs", len(rows) == 3 and right == 6)
+
+    c = p["careless keys of LibriSpeech"]
+    for name, key, limit in (("C1", "seven", 0.85), ("C2", "one", 0.75)):
+        found = [c[part][key]["order, accurate"][key][0] for part in ("clean", "other")]
+        put(name, "; ".join(map(num, found)), min(found) >= limit)
+    signs("S1", list(p["switch on VoxPopuli"].values()), "original", "corrected")
+    if d := p.get("Europarl-ASR"):
+        o, prog, q, told = d["order, accurate"], d["progress"], d["pairs of accurate recognizers"], d["contradicted words of the flawed key"]["at least 50%"]["changed"]
+        put("E1", with_range(o["official"]), o["official"][0] <= 0.5)
+        put("E2", f"{num(o['crowd'][0])}; {with_range(o['crowd minus key'], show=signed)}", o["crowd"][0] >= 0.8 and o["crowd minus key"][0] >= 0.3 and o["crowd minus key"][1] > 0)
+        put("E3", with_range(o["five"]), o["five"][0] >= 0.9)
+        old, new = (prog[k]["best later minus best earlier"] for k in ("official", "verbatim"))
+        put("E4", f"{with_range(old, show=signed)}; {with_range(new, show=signed)}", old[2] >= 0 and new[0] <= -0.5 and new[2] < 0)
+        back = [q[k]["opposite"] / q[k]["decided"] for k in ("official", "crowd")]
+        put("E5", f"{pct(100 * back[0], 0)}; {pct(100 * back[1], 1)}", back[0] >= 0.2 and back[1] <= 0.05)
+        put("E6", with_range([100 * x for x in told], 0, pct), told[0] >= 0.8)
+        credit = d["official minus verbatim, and original minus corrected on VoxPopuli, accurate runs"]
+        put("E7", with_range(credit), credit[0] >= 0.7)
+        less = d["runs that name VoxPopuli"]["points more by the flawed key at equal errors by the better text"]
+        put("E8", with_range(less, show=signed), less[2] < 0)
+        seen, fresh = (v["points more by the official text for runs that name VoxPopuli, equal errors"][0] for k, v in d["parts"].items() if "seen" in k)
+        put("M1", f"{signed(seen)}; {signed(fresh)}", seen < 0 and fresh <= seen / 2)
+        signs("S2", list(d["switch"].values()), "official", "verbatim")
+    if v := p.get("Europarl-ASR, where to listen"):
+        v = v["30%"]
+        put("T1", with_range(v["order"]), v["order"][0] >= 0.95)
+        put("T2", num(v["order after as many random places, mean of draws"]), v["order"][0] - v["order after as many random places, mean of draws"] >= 0.3)
+        put("T3", num(v["places per 100 words"], 1), v["places per 100 words"] <= 15)
+    if v := p.get("Europarl-ASR, few recognizers point"):
+        middle, low, _ = v["5 recognizers, at least 2 agree"]["order, middle and range"]
+        put("T4", f"{num(middle)}; {num(low)}", middle >= 0.95 and low >= 0.8)
+    if v := p.get("Europarl-ASR, few recognizers point, 100 draws"):
+        v = v["7 recognizers, at least 2 agree"]["order"]
+        put("T5", f"{num(v['median'])}; {num(v['5% of draws below'])}", v["median"] >= 0.97 and v["5% of draws below"] >= 0.9)
+    if d := p.get("two transcripts by Rev"):
+        o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
+        put("R1", with_range(o), o[0] <= 0.9)
+        put("R2", pct(100 * q["opposite"] / q["both"]), q["opposite"] / q["both"] >= 0.03)
+        signs("R3", list(d["switch"].values()), "nonverbatim", "verbatim")
+    return out
+
+
 def keys_table(w: dict) -> list:
     """Every flawed key with a careful text of the same recordings: wrong words, and the order of the accurate recognizers by five yardsticks."""
     later = w["later"]
@@ -512,7 +564,11 @@ def where(w: dict) -> dict:
         c = l["stricter controls of where to listen"][name]
         out[short]["strict"] = {k: num(c[v][0]) for k, v in (("mended", "mended"), ("outsiders", "outsiders"), ("forty", "best forty"), ("random", "random"), ("near", "near"), ("misses", "misses"))} | {"next": pct(c["words next to a difference between recognizers, percent"], 0)}
         out[short]["draws"] = many(l["few recognizers point, open keys, 400 draws"][name])
-        out[short]["low"] = num(-l["error rate by a key mended with five recognizers"][name]["mended key minus careful text, median and range over recognizers and draws"][0], 1)
+        c = l["where to listen, two practical questions"][name]
+        level = c["error of the level, points"]
+        out[short]["low"] = num(-level["no recording checked completely"][0], 1)
+        out[short]["tenth"] = [num(x, 1) for x in level["10% of the recordings checked completely"][1:]]
+        out[short]["free"] = {k: {"middle": num(c[v]["order"][0]), "low": num(c[v]["order"][1])} for k, v in (("all", "drawn from all"), ("near", "drawn from the half closest to all others"))}
     for part in ("clean", "other"):
         c = l["stricter controls of where to listen"][f"LibriSpeech {part}, crowd workers as listeners"]
         out[part]["workers"] = {k: num(c[v][0]) for k, v in (("key", "the key of three workers"), ("one", "mended by one other worker"), ("three", "mended by three other workers"), ("book", "mended by the book"))}
@@ -534,7 +590,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }
