@@ -405,6 +405,10 @@ stopped or because its 60 test transcripts did not match the public ones. Only
 - The public transcripts of Granite Speech 5.0 470M carry numbers instead of the names of
   the recordings. They were matched by reference text and length (628 of 628), because the
   comparison on 60 recordings would have passed over this recognizer.
+- Voxtral Mini 4B Realtime wrote nothing for 16 of the 3,228 pieces of Europarl-ASR, each 13 to
+  26 seconds long. On Apple graphics it runs through our own loop for its steps, so we heard
+  these 16 again through the library's own path on the processor. It wrote nothing again, and
+  the pieces stay empty. Its public transcripts have such gaps too.
 - Parakeet Ultra comes without a processor and gets the one of its base model, Parakeet
   TDT 0.6B v3, as in the leaderboard's script. Trelis runs with the leaderboard's own
   program for it, because the library does not know the mask of its encoder.
