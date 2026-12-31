@@ -234,3 +234,27 @@
     panel(330pt, 3, (5, 14), (6, 8, 10, 12, 14), blue, [*Distance to models up to 2023*], [Words that differ, %])
   })
 }
+
+// 9. Where to listen: a flawed key is corrected only at the places to which the recognizers point.
+#let plot-where(sets) = {
+  let (x0, y0, w, h) = (38pt, 6pt, 270pt, 165pt)
+  let xmax = calc.max(..sets.map(s => calc.max(..s.d.x))) * 1.04
+  let (xs, ys) = ((0, xmax), (-0.12, 1.04))
+  let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
+  let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
+  canvas(448pt, h + 42pt, {
+    frame(x0, y0, w, h, xs, ys, range(0, calc.ceil(xmax), step: if xmax > 9 { 2 } else { 1 }), (0, 0.2, 0.4, 0.6, 0.8, 1.0), [Places that are listened to, per 100 words of the key], [Agreement with the careful key])
+    for s in sets {
+      for i in range(1, s.d.x.len()) {
+        seg(px(s.d.x.at(i - 1)), py(s.d.random.at(i - 1)), px(s.d.x.at(i)), py(s.d.random.at(i)), stroke: (paint: s.paint.lighten(30%), thickness: 0.8pt, dash: "densely-dotted"))
+        seg(px(s.d.x.at(i - 1)), py(s.d.y.at(i - 1)), px(s.d.x.at(i)), py(s.d.y.at(i)), stroke: 1.2pt + s.paint)
+      }
+      for (i, x) in s.d.x.enumerate() { dot(px(x), py(s.d.y.at(i)), if i == 3 { 3.4pt } else { 1.8pt }, fill: if i == 3 { white } else { s.paint }, stroke: 1.1pt + s.paint) }
+    }
+    let x = 322pt
+    for (i, s) in sets.enumerate() { let y = 12pt + i * 25pt; seg(x - 8pt, y, x + 8pt, y, stroke: 1.2pt + s.paint); dot(x, y, 1.8pt, fill: s.paint); label(x + 13pt, y - 5pt, s.name, w: 112pt, at: left, size: 8.2pt, fill: s.paint) }
+    let y = 12pt + sets.len() * 25pt
+    dot(x, y, 3.4pt, fill: white, stroke: 1.1pt + gray); label(x + 13pt, y - 5pt, [places where 30% of the recognizers agree], w: 112pt, at: left, size: 8.2pt)
+    seg(x - 8pt, y + 25pt, x + 8pt, y + 25pt, stroke: (paint: gray, thickness: 0.8pt, dash: "densely-dotted")); label(x + 13pt, y + 20pt, [as many places at random], w: 112pt, at: left, size: 8.2pt)
+  })
+}

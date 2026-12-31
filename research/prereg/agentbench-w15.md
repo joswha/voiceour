@@ -211,6 +211,19 @@ keys of LibriSpeech. The test on Europarl-ASR:
 Digests: `score_few.py` sha256 `1cf75c4cc6eb7f37d8b7f20e5323be4af5148a3f4778958a9875fba667d456b0`,
 `few.py` sha256 `b1b1f732b73edbc45821c365640bbac6d11baa91ed689ef1bf4d59637b4a95c5`.
 
+## Technical changes since the freeze
+
+All were made before any score on the recordings concerned, because a recognizer
+stopped or because its 60 test transcripts did not match the public ones. Only
+`run.py`, the program that runs the recognizers, has changed.
+
+- VibeVoice gets sound at 24,000 samples a second, as it expects.
+- Granite 3.3 8B: one part uses the plain form of attention on Apple graphics, and
+  the package for its adapter was missing.
+- Two wav2vec 2.0 models without a mask for padding and two data2vec models read one
+  piece at a time.
+- NVIDIA NeMo models run in 32-bit numbers. In 16 bits two of them wrote nonsense.
+
 ### Known limits
 
 This is the same parliament as VoxPopuli, so parts E and M say nothing about

@@ -11210,6 +11210,70 @@ published, before the second half was read for it once.
 - `answer_key.py rank --panel 5` does this. It leaves out only the judged recognizer and
   gives nearly the same order (0.990 and 0.982 on the two halves of VoxPopuli).
 
+## AgentBench W15: careless keys and one switch — 2026-12-31
+
+**Our prediction failed: a key typed by amateurs does not order recognizers well, even
+with few errors.** The [protocol](../research/prereg/agentbench-w15.md) expected a rank
+correlation of at least 0.85 with the order by a careful text. The majority text of seven
+crowd workers gives 0.59 and 0.56 on the two parts of LibriSpeech, the text of one worker
+0.50 and 0.58 (limit 0.75). The keys come from CrowdSpeech, the careful text is the book.
+All numbers are in the [evidence](../benchmarks/results/20261231-agentbench-w15.json).
+
+| Flawed key | Accurate recognizers | Wrong words | Order by this key | As many random errors | No key: mean distance to all | No key: vote of five |
+|---|---:|---:|---|---:|---:|---:|
+| VoxPopuli, record of the parliament | 99 | 6.3% | −0.03 (−0.16 to 0.10) | 1.00 | 0.93 | 0.99 |
+| LibriSpeech clean, seven amateurs | 78 | 5.3% | 0.59 (0.44 to 0.72) | 1.00 | 0.92 | 0.96 |
+| LibriSpeech clean, one amateur | 78 | 17.5% | 0.50 (0.35 to 0.65) | 1.00 | 0.92 | 0.96 |
+| LibriSpeech other, seven amateurs | 77 | 10.5% | 0.56 (0.46 to 0.65) | 1.00 | 0.95 | 0.99 |
+| LibriSpeech other, one amateur | 77 | 24.3% | 0.58 (0.45 to 0.69) | 1.00 | 0.95 | 0.99 |
+
+What follows was found afterwards, without a plan.
+
+- **Random errors do no harm.** The same number of errors of the same kinds at random
+  places leaves the order as it was, even with a quarter of the words wrong.
+- **People and recognizers fail at the same words.** Of the words that every accurate
+  recognizer gets right on test-clean a worker misses 12%; where more than half of the
+  recognizers fail, 84% of the workers fail too. The careless key hides 31% of the
+  difference between two recognizers there, and 55% on test-other.
+- **More amateurs do not help.** From one worker to seven the wrong words fall from 17% to
+  5%, and the correlation rises from 0.47 to 0.59.
+- **It is not the book.** If the book takes the workers' words wherever half of the
+  recognizers have them too, the careless keys reach 0.68 and 0.59 and the crowd 0.96 and
+  0.97. Judges that do not name LibriSpeech as training material agree with the book at
+  0.85 and 0.89.
+- **One switch.** Ribbon 1, TranscribePsy2 0.6B and Fluid Speech Pro can write verbatim or
+  edited text. As predicted, the edited mode lowers the errors of all three on VoxPopuli
+  by the original key and raises them by the correction. Only for Ribbon 1 is it certain:
+  −0.67 (−0.86 to −0.49) and +0.98 (0.81 to 1.16) points. The switch moves it from place
+  51 to 24 of 99 by the original key and from place 12 to 32 by the correction. The other
+  two change by less than 0.1 points.
+
+## AgentBench W15: where to listen — 2026-12-31
+
+**A flawed key can be mended by listening to one word in twelve, if recognizers point to
+the places.** On VoxPopuli we corrected the original key only where at least 30% of 122
+recognizers agree on one alternative: 5.3 places in 100 words, 8% of the words with their
+neighbors. The mended key orders the 99 accurate recognizers like the whole correction,
+0.99 (0.98 to 0.99) instead of −0.03. As many random places give 0.01. This is a search
+on open recordings; its test on Europarl-ASR is frozen in the
+[protocol](../research/prereg/agentbench-w15.md).
+
+| Key | Before | Places in 100 words | Words heard | Mended there | As many random places | Five recognizers point: middle and range |
+|---|---:|---:|---:|---|---:|---|
+| VoxPopuli, record of the parliament | −0.03 | 5.3 | 8% | 0.99 (0.98 to 0.99) | 0.01 | 0.98 (0.88 to 1.00) |
+| LibriSpeech clean, seven amateurs | 0.59 | 4.0 | 6% | 0.99 (0.98 to 0.99) | 0.65 | 0.99 (0.97 to 1.00) |
+| LibriSpeech other, seven amateurs | 0.56 | 6.8 | 10% | 1.00 (0.99 to 1.00) | 0.72 | 0.99 (0.98 to 1.00) |
+
+- **Five are enough.** In the last column five accurate recognizers of different families
+  were drawn 40 times, and a place counts if at least two of them agree against the key.
+  `answer_key.py places five/*.jsonl --key key.jsonl --share 0.4` lists these places.
+- **A strict rule is not enough.** Mended only where 80% agree, the VoxPopuli key reaches
+  0.20. Where many recognizers have learned an error of the key the crowd is divided.
+- **Without a listener.** With the crowd's words at the same places the three keys reach
+  0.96, 0.96 and 0.97. That moves any key toward the crowd, a good one too.
+- The correctors of VoxPopuli may have seen the output of recognizers. The book and the
+  crowd workers of LibriSpeech cannot have.
+
 ## AgentBench W14: first place without hearing — 2026-12-31
 
 **A program that sees only the transcripts of other recognizers, and was trained on

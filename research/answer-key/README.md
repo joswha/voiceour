@@ -1,7 +1,8 @@
 # Paper draft: how one answer key hid three years of progress
 
 [paper.typ](paper.typ) reports what the public transcripts of 122 speech recognizers say about the
-answer keys of the Open ASR Leaderboard ([W14](../prereg/agentbench-w14.md)). It is a draft for
+answer keys of the Open ASR Leaderboard ([W14](../prereg/agentbench-w14.md)), and tests of its findings
+on other keys ([W15](../prereg/agentbench-w15.md), partly still running). It is a draft for
 discussion, not submitted or published anywhere. It is research and does not concern the
 [app](../../README.md#model-and-network-contract). [Benchmarks](../../docs/benchmarks.md) owns the
 measurements.

@@ -22,7 +22,7 @@ FIVE = ("ami", "giga", "spgi", "e22-corrected", "vox-corrected")
 
 
 def load(name: str) -> dict:
-    return json.loads((RESULTS / f"20261231-agentbench-w14-{name}.json").read_bytes())
+    return json.loads((RESULTS / f"20261231-agentbench-{name if name == 'w15' else 'w14-' + name}.json").read_bytes())
 
 
 def num(x: float, digits: int = 2) -> str:
@@ -425,12 +425,70 @@ def named(c: dict) -> dict:
         "points": less(v["points at equal errors by the correction"]), "later": less(v["the same, released since 2024"][2:]), "inside": less(v["the same, compared inside families"]), "mixed": v["families of both kinds"]}
 
 
+def careless(w: dict) -> dict:
+    """LibriSpeech with keys typed by crowd workers: how well they order the accurate recognizers, beside random errors and judges without a key."""
+    d, l, short = w["planned"]["careless keys of LibriSpeech"], w["later"], {"majority of seven": "seven", "one worker": "one"}
+    share = lambda v, k: pct(100 * v[k] / v["decided"], 0 if v[k] / v["decided"] >= 0.01 else 1)  # noqa: E731
+    out = {}
+    for part in ("clean", "other"):
+        row = out[part] = {"recordings": f"{d[part]['recordings']:,}", "wrong": {k: num(v, 1) for k, v in d[part]["word errors of the keys"].items()}}
+        for k in ("seven", "one"):
+            o, q = d[part][k]["order, accurate"], d[part][k]["pairs of accurate recognizers"]
+            row[k] = {"runs": d[part][k]["accurate"], "key": with_range(o[k]), "point": num(o[k][0]), "decided": f"{q[k]['decided']:,}", "same": share(q[k], "same"), "opposite": share(q[k], "opposite"), "open": share(q[k], "open"),
+                      "beats": d[part][k]["the better text scored by the flawed key"]["recognizers with fewer"], "of": d[part][k]["runs"]}
+        o, q = d[part]["seven"]["order, accurate"], d[part]["seven"]["pairs of accurate recognizers"]
+        row |= {"crowd": with_range(o["crowd"]), "five": with_range(o["five"]), "point": {k: num(o[k][0]) for k in ("crowd", "five")}, "gain": with_range(o["crowd minus key"]), "pairs": f"{q['pairs']:,}",
+                "verdicts": {k: {"decided": f"{q[k]['decided']:,}", "same": share(q[k], "same"), "opposite": share(q[k], "opposite"), "open": share(q[k], "open")} for k in ("crowd", "five")}}
+        row["random"] = {short[k.split(", ")[1]]: num(v["the same number at random places, mean of 20"]) for k, v in l["as many random errors as careless ones"].items() if k.startswith(part)}
+        row["others"] = with_range(l["judges that do not name LibriSpeech"][part]["judges that do not"]["rank correlation with the order by the book, accurate runs"])
+        why = l["who shares the careless errors"][part]
+        more = l["more amateurs, and words that people and recognizers miss"][part]
+        miss = more["share of workers that miss a word, by the share of recognizers that miss it"]
+        mended = l["a book mended where recognizers and workers agree"][f"LibriSpeech {part}, seven amateurs"]
+        row |= {"more": {k: {"wrong": pct(v["wrong words"], 0), "order": num(v["order"])} for k, v in more["majority of"].items()}, "miss": [pct(miss["none"]["workers"], 0), pct(miss["50 to 100%"]["workers"], 0)],
+                "mended": {"places": num(mended["per 100 words"], 1), "key": num(mended["order, mended book against the careless key"]), "crowd": num(mended["order, mended book against the crowd"]), "five": num(mended["order, mended book against the vote of five"])}}
+        row |= {"shares": num(why["rank correlation of that share with the errors by the book"]), "forgiven": pct(-100 * why["slope of the difference between the keys on the errors by the book"], 0), "commons": pct(100 * why["share of recognizers with the workers' version, mean"], 0)}
+    return out
+
+
+def switch(w: dict) -> dict:
+    """Recognizers with a switch between verbatim and edited text: word errors and places by two keys of the same recordings."""
+    short = {"OpenWhispr/ribbon-1": "ribbon", "qvac/TranscribePsy2-0.6B": "psy", "FluidVoice-Labs/fluid-speech-pro": "fluid"}
+    row = lambda v: {"modes": [num(v["verbatim mode"]), num(v["clean mode"])], "raw": [v["verbatim mode"], v["clean mode"]], "change": with_range(v["clean minus verbatim"], show=signed), "places": v.get("place in verbatim mode, in clean mode") or v["places among the accurate runs"]}  # noqa: E731
+    return {short[k]: {"name": k.split("/")[1], "original": row(v["original"]), "corrected": row(v["corrected"]), "differ": num(v["words that differ between the modes, per 100"], 1), "of": v["original"]["of"]} for k, v in w["planned"]["switch on VoxPopuli"].items()}
+
+
+def keys_table(w: dict) -> list:
+    """Every flawed key with a careful text of the same recordings: wrong words, and the order of the accurate recognizers by five yardsticks."""
+    later = w["later"]
+    rows = later["one row for every flawed key"] | later.get("one row for every flawed key, second part", {})
+    return [{"name": k, "runs": v["accurate recognizers"], "wrong": pct(v["wrong words"]), "key": with_range(v["key"]), "crowd": num(v["crowd"][0]), "five": num(v["five"][0]), "random": num(v["random"][1])} for k, v in rows.items()]
+
+
+def where(w: dict) -> dict:
+    """How much of a flawed key a careful listener has to check, if recognizers point to the places."""
+    names = {"VoxPopuli, original key": "vox", "LibriSpeech clean, majority of seven": "clean", "LibriSpeech other, majority of seven": "other"}
+    steps = ("80%", "50%", "30%", "20%", "10%")
+
+    def curve(v: dict, few: dict) -> dict:
+        five = few["5 recognizers, at least 2 agree"]
+        return {"x": [0] + [v[k]["places per 100 words"] for k in steps], "y": [v["nothing corrected"]["order"][0]] + [v[k]["order"][0] for k in steps], "random": [v["nothing corrected"]["order"][0]] + [v[k]["order after as many random places, mean of draws"] for k in steps],
+                "before": num(v["nothing corrected"]["order"][0]), "after": with_range(v["30%"]["order"]), "point": num(v["30%"]["order"][0]), "places": num(v["30%"]["places per 100 words"], 1), "heard": pct(v["30%"]["words heard, percent"], 0), "chance": num(v["30%"]["order after as many random places, mean of draws"]),
+                "crowd": num(v["30%"]["order if the crowd's words are taken instead"]), "wrong": [num(v["nothing corrected"]["wrong words"], 1), num(v["30%"]["wrong words left"], 1)],
+                "five": {"order": num(five["order, middle and range"][0]), "range": [num(x) for x in five["order, middle and range"][1:]], "raw": five["order, middle and range"], "places": num(five["places per 100 words"], 1), "x": five["places per 100 words"], "heard": pct(five["words heard, percent"], 0)}}
+    l, p = w["later"], w["planned"]
+    out = {short: curve(l["where to listen, open keys"][name], l["few recognizers point, open keys"][name]) for name, short in names.items()}
+    if "Europarl-ASR, where to listen" in p:
+        out["europarl"] = curve(p["Europarl-ASR, where to listen"], p["Europarl-ASR, few recognizers point"])
+    return out
+
+
 def gates(d: dict) -> dict:
     return {k: g["holds"] for k, g in d["gates"].items()}
 
 
 def build() -> dict:
-    d, models, general, later = load("keys"), load("models"), load("general"), load("checks")
+    d, models, general, later, second = load("keys"), load("models"), load("general"), load("checks"), load("w15")
     g = gates(d)
     four, nine = general["present"]["four"], general["present"]["nine"]["percent"]
     return {
@@ -438,6 +496,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

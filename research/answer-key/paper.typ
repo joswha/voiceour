@@ -24,6 +24,9 @@
 #let ver = n.verdicts
 #let nam = n.named
 #let pan = n.panel.second
+#let less = n.careless
+#let hearat = n.where
+#let sw = n.switch
 
 #let title = "How One Answer Key Hid Three Years of Progress in Speech Recognition"
 #set document(title: title, author: ())
@@ -70,7 +73,7 @@
 #block(inset: (x: 0.7cm))[
   #set text(9.8pt)
   #align(center, strong[Abstract])
-  Speech recognizers are ranked by counting their word errors against a reference text, the answer key. We scored 122 public recognizers on the same recordings of the European Parliament with two keys. By the original key of the VoxPopuli benchmark none of the #prog.new recognizers released after 2023 beats the best one of that year. By a human correction of this key #prog.ahead.corrected of them do, and the lowest error rate falls from #prog.best.corrected.at(0)% to #prog.best.corrected.at(1)%. Where the original key finds a significant difference between two accurate recognizers, the correction finds the opposite about as often as the same. No key is needed to notice this. If the five recognizers that agree best with all others vote on a text, the distance to that text orders the accurate recognizers as the correction does (rank correlation #pan.all.point.panel\; the original key: #vox.official.split(" ").first()). This judges one kind of recordings, not general quality. We also show how recognizers point to the errors of a key, why some keys with many errors still rank well, and how a program that never hears a recording can take first place. We published #n.gate_count predictions before we tested them on the second half of the recordings, and #n.held held. The findings about progress, pairs and the vote of five came later.
+  Speech recognizers are ranked by counting their word errors against a reference text, the answer key. We scored 122 public recognizers on the same recordings of the European Parliament with two keys. By the original key of the VoxPopuli benchmark none of the #prog.new recognizers released after 2023 beats the best one of that year. By a human correction of this key #prog.ahead.corrected of them do, and the lowest error rate falls from #prog.best.corrected.at(0)% to #prog.best.corrected.at(1)%. Where the original key finds a significant difference between two accurate recognizers, the correction finds the opposite about as often as the same. No key is needed to notice this. If the five recognizers that agree best with all others vote on a text, the distance to that text orders the accurate recognizers as the correction does (rank correlation #pan.all.point.panel\; the original key: #vox.official.split(" ").first()). This judges one kind of recordings, not general quality. Random errors in a key do no harm, even if a quarter of the words are wrong. The errors of people do, because people and weak recognizers fail at the same words. Mending is cheap. If somebody listens only where two of five recognizers agree against the key, about one word in twelve, the order becomes that of a complete correction. We published #n.gate_count predictions before we tested them on the second half of the recordings, and #n.held held. The findings about progress, pairs, the vote of five and mending came later.
 ]
 #v(0.3em)
 
@@ -84,7 +87,9 @@ A test of significance does not protect against this. It asks whether other reco
 
 A flawed key can also reward what is no progress. We built a program that hears nothing. It reads what 94 public recognizers have written and learns from one half of a key whom to believe. On the other half it makes fewer word errors, on the mean of five benchmarks, than each of the #(arb.of - 1) systems with public transcripts. On VoxPopuli it takes first place by the original key and place #arb.vox.ORIGINAL.present.place by the correction (@learning).
 
-This matters now, because the best recognizers lie closer together than the errors of their keys. By the original VoxPopuli key the twenty best lie within #con.top20 percentage points, while the key differs from the correction in #aud.official_error of its words. And most benchmarks have no correction. But the Open ASR Leaderboard @board publishes the transcripts of many of its entries @bucket. We call these recognizers as witnesses. Their transcripts help to tell which recognizer is better without a key (@order), where a key is probably wrong (@contest), and whether its errors change the order (@matter).
+Two results surprised us. A key that was typed by amateurs ranks badly even if it has few errors, while a key with a quarter of its words wrong at random ranks well. We had predicted that amateurs do little harm, and we were wrong (@matter). And mending is cheap. If a listener checks only the places where two of five recognizers agree against the key, about one word in twelve, the recognizers stand in the same order as by the complete correction (@listen).
+
+This matters now, because the best recognizers lie closer together than the errors of their keys. By the original VoxPopuli key the twenty best lie within #con.top20 percentage points, while the key differs from the correction in #aud.official_error of its words. And most benchmarks have no correction. But the Open ASR Leaderboard @board publishes the transcripts of many of its entries @bucket. We call these recognizers as witnesses. Their transcripts help to tell which recognizer is better without a key (@order), where a key is probably wrong and how little of it must be heard again (@contest), and which errors change an order (@matter).
 
 We searched on one half of the recordings, published #n.gate_count predictions with limits, and then tested each one once on the other half. #n.held held\; @gates lists them all. Other findings came later, among them the progress, the pairs, the vote of five and the program that hears nothing. Marks in the text tell them apart (@method).
 
@@ -275,26 +280,59 @@ On VoxPopuli we can check them (@fig-ears). Where the correctors took the crowd'
 
 At the places that 80% of the crowd contradict, the ears side with the crowd at #ear5.vox.strong on the original VoxPopuli key, #ear5.giga.strong on GigaSpeech, #ear5.spgi.strong on SPGISpeech and #ear5.ami.strong on AMI. So recognizers that never saw these keys mostly prefer the same wording as the crowd. Errors in the keys would explain this, but shared mistakes and conventions of writing can do it too. We had planned to compute a share of wrong keys from these numbers. We do not, because the ears err more where the crowd errs. Only listening can settle it. Two controls of the ears are in @checks.
 
-== Repairing a key
+== Where to listen <listen>
 
-If every place that half of the crowd contradicts takes the crowd's words, the wrong words of the original VoxPopuli key fall from #con.repaired.second.original.wrong to #con.repaired.second.at("50%").wrong. The repaired key orders the accurate recognizers with a correlation of #chk.repair.second.at("50") instead of #chk.repair.second.original#later. A careful repair is not enough. If only the places go that 80% contradict, the wrong words still fall to #con.repaired.second.at("80%").wrong, but the correlation stays at #chk.repair.second.at("80"). The errors that destroy an order are the ones that many recognizers have learned, and there the crowd is divided.
+#figure(
+  plot-where((
+    (name: [VoxPopuli, record of the parliament], d: hearat.vox, paint: orange),
+    (name: [LibriSpeech clean, typed by amateurs (@matter)], d: hearat.clean, paint: blue),
+    (name: [LibriSpeech other, typed by amateurs], d: hearat.other, paint: purple),
+  )), placement: auto,
+  caption: [How much must be heard to mend a key#later. Each flawed key is corrected only at the places where at least 80, 50, 30, 20 or 10% of the recognizers agree on the same alternative (marks from left to right). The vertical axis is the rank correlation of the accurate recognizers' order with their order by the whole careful text. Dotted: as many places at random.],
+) <fig-where>
 
-A repair of this kind is a list for a listener and not a new key. It moves every key toward the crowd, a good one too. On the corrected VoxPopuli key it lowers the median error rate by #chk.flatter.vox points#later.
+A correction of everything is expensive. How much of it is needed to put the recognizers in the right order? We corrected the original VoxPopuli key only at the places where at least 30% of the recognizers agree on the same alternative, and took there what the correctors had written (@fig-where)#later. These are #hearat.vox.places places in 100 words, and a listener hears #hearat.vox.heard of the words. The order of the accurate recognizers then agrees with the order by the whole correction at #hearat.vox.after, instead of #hearat.vox.before before. As many places drawn at random give #hearat.vox.chance. A stricter rule is not enough. If only the places are heard that 80% contradict, the correlation stays at #calc.round(hearat.vox.y.at(1), digits: 2). The errors that destroy an order are the ones that many recognizers have learned, and there the crowd is divided.
+
+#lead[Five recognizers are enough] We drew five accurate recognizers of different families, 40 times, and marked the places where at least two of them agree against the key#later. That gives #hearat.vox.five.places places in 100 words. The middle correlation is #hearat.vox.five.order, and the draws lie between #hearat.vox.five.range.at(0) and #hearat.vox.five.range.at(1). So the recipe is simple: run five recognizers by different makers, listen where two of them agree against your key, and leave the rest of the key as it is. Bernhardt et al. rank image labels by how doubtful they are and clean those first, for the same reason @bernhardt.
+
+#lead[Without a listener] If the crowd's own words are put in at the same places, the correlation is #hearat.vox.crowd. But such a repair moves every key toward the crowd, a good one too. On the corrected VoxPopuli key it lowers the median error rate by #chk.flatter.vox points. It is a list for a listener and not a new key.
 
 // ---------------------------------------------------------------- 8
 
 = Which errors matter <matter>
 
-== The amount of errors is not the point
+== Random errors and human errors
 
 #figure(
-  plot-level(n.level.rows), placement: auto,
-  caption: [How far a key is from its version repaired by the crowd, and how well the key orders 42 recognizers (25 on LibriSpeech), as rank correlation with the private error rates#later. Circles are keys. A thin line leads from each to the crowd distance on the same recordings. Both halves are shown.],
-) <fig-level>
+  table(
+    columns: 7, align: (left, right, right, right, right, right, right),
+    top, table.cell(colspan: 3)[], table.cell(colspan: 4, align: center)[Agreement with the order by a careful text], [Flawed key], [Recog- \ nizers], [Wrong \ words], [this key (95%)], [random \ errors], [no key: \ the crowd], [no key: vote \ of five], mid,
+    ..n.flawed.map(r => (r.name, str(r.runs), r.wrong, strong(r.key), r.random, r.crowd, r.five)).flatten(), end,
+  ),
+  caption: [Flawed keys of recordings that also have a careful text, and how well they order the accurate recognizers#later. The careful text is the human correction for VoxPopuli and the text of the book for LibriSpeech. Random errors: as many errors of the same kinds, moved to random places of the careful text\; the lowest of 20 draws. Agreement is the rank correlation. The column of the key was a published prediction for the four keys of the amateurs, and it failed.],
+) <flawed-table>
 
-The repair changes #lev.gigaspeech.second.level of the words of the GigaSpeech key and #lev.voxpopuli_original.second.level of the original VoxPopuli key. Yet the first gives the best order of all sets, #lev.gigaspeech.second.key against the private scores, and the second the worst, #lev.voxpopuli_original.second.key (@fig-level)#later. The SPGISpeech key changes by only #lev.spgispeech.second.level, and its order is poor too, #lev.spgispeech.second.key.
+A key can have many errors and still rank well. If the errors of a flawed key are moved to random places, the order of the recognizers stays as it was, even with a quarter of the words wrong (@flawed-table)#later. Sedukhin and Kostin expected this @sedukhin. Real errors are different.
 
-Random errors do little harm, as Sedukhin and Kostin expected @sedukhin. We scattered 6% wrong words over the corrected VoxPopuli key, and the order of 61 strong recognizers stayed as it was (rank correlation #cred.random). The real errors of the original key, about as many, gave #cred.observed.
+#lead[Careless people] CrowdSpeech holds transcripts of the LibriSpeech test recordings that were typed by paid crowd workers, up to seven for each recording @crowdspeech. We made two keys from them, the majority text of all workers and the text of one worker for each recording. We expected strangers' errors to be nearly random and published a prediction: a correlation of at least 0.85 with the order by the book for the majority text and 0.75 for the single workers @protocol2. Both failed, on both parts. The majority text of the clean part has fewer wrong words than the record of the parliament, and yet it gives only #less.clean.seven.point. Of the significant differences by this key the book reverses #less.clean.seven.opposite, on the harder part #less.other.seven.opposite.
+
+People do not err at random. They drop small words, take "in" for "and" and misspell names, and so do recognizers. Stolcke and Droppo found the same likeness between professional transcribers and a recognizer @stolcke. Of the words that every accurate recognizer gets right on the clean part, a worker misses #less.clean.miss.at(0). Where more than half of the recognizers fail, #less.clean.miss.at(1) of the workers fail too#later. This has two consequences. A careless key forgives the weak: it hides #less.clean.forgiven of the difference between two recognizers on the clean part and #less.other.forgiven on the other. And more amateurs do not help. From one worker to the majority of seven the wrong words fall from #less.clean.more.at("1").wrong to #less.clean.more.at("7").wrong, but the correlation only rises from #less.clean.more.at("1").order to #less.clean.more.at("7").order. The crowd of recognizers, without any key, is a far better judge than seven people who are paid to type, and the vote of five is better still.
+
+== One switch <switch>
+
+#figure(
+  table(
+    columns: 5, align: (left, right, right, right, right),
+    top, [], table.cell(colspan: 2, align: center)[By the original key], table.cell(colspan: 2, align: center)[By the correction], [Recognizer], [Verbatim mode], [Edited mode], [Verbatim mode], [Edited mode], mid,
+    ..(sw.ribbon, sw.psy, sw.fluid).map(r => (
+      ("ribbon-1": [Ribbon 1], "TranscribePsy2-0.6B": [TranscribePsy2 0.6B], "fluid-speech-pro": [Fluid Speech Pro]).at(r.name),
+      ..(r.original, r.corrected).map(k => range(2).map(i => [#k.modes.at(i)% (place #k.places.at(i))])).flatten(),
+    )).flatten(), end,
+  ),
+  caption: [Three recognizers, each in two modes, on the 628 recordings of VoxPopuli with two keys. Word errors and place among the 99 accurate recognizers. We ran these models ourselves.],
+) <switch-table>
+
+Style alone can move a recognizer. Some of them have a switch between verbatim text and text that is edited for readers. The edited mode leaves out repeated words and fillers. The rules of the leaderboard allow entrants to turn it on for a set whose key is edited, and several do so for SPGISpeech. We ran three of them in both modes on VoxPopuli (@switch-table). As we had predicted @protocol2, the edited mode lowers the errors of all three by the original key and raises them by the correction. The effect is certain for one of them only, #sw.ribbon.original.change and #sw.ribbon.corrected.change points for Ribbon 1. Its two texts differ in #sw.ribbon.differ words per 100. That is enough to move it from place #sw.ribbon.original.places.at(0) to #sw.ribbon.original.places.at(1) by the original key and from place #sw.ribbon.corrected.places.at(0) to #sw.ribbon.corrected.places.at(1) by the correction. No key says which of the two is the better recognizer. It is the same one.
 
 == Shared penalties and private discounts
 
@@ -312,13 +350,13 @@ A penalty that all recognizers share leaves their order alone. A discount that o
 
 = What to do with it <use>
 
-#lead[If you own a benchmark] Publish the transcripts of all entries. Show the crowd distance beside the error rate, and look at the places where a recognizer stands much higher by one than by the other. Have people listen again where half of the recognizers agree on the same alternative\; on VoxPopuli that is about four places in 100 words. Do not replace the key by the crowd's words without a listener. Say in the name of the set whether its key is edited. Keep private recordings.
+#lead[If you own a benchmark] Publish the transcripts of all entries. Show the crowd distance beside the error rate, and look at the places where a recognizer stands much higher by one than by the other. Do not save on the people who type it. If the key exists, run five recognizers by different makers and have a careful person listen where two of them agree against it (@listen). Do not replace the key by the crowd's words without a listener. Say in the name of the set whether its key is edited. Keep private recordings.
 
 #lead[If you build recognizers] An improvement that shows in the error rate and not in the distance to other good recognizers may be a habit of the key. Look at what has changed before you call it progress.
 
 #lead[If you have recordings and no transcripts] Run a few recognizers and take the one closest to the others, as Raj et al. proposed for pairs @raj. We drew five of 60 good recognizers at random, many times#later. The one closest to the other four made #cho.second.at("5").closest points more errors than the best of the five. The one with the best results on the other public sets made #cho.second.at("5").public more, and a random one #cho.second.at("5").random.
 
-#lead[The tool] `answer_key.py` @tool ranks recognizers without a key, by crowd distance or by a small panel, gives a key its place, lists the contradicted places, measures the credit and writes a repaired key. It needs only the transcripts.
+#lead[The tool] `answer_key.py` @tool ranks recognizers without a key, by crowd distance or by a small panel, gives a key its place, lists the places for a listener, measures the credit and writes a repaired key. It needs only the transcripts.
 
 // ---------------------------------------------------------------- 10
 
@@ -333,7 +371,7 @@ A penalty that all recognizers share leaves their order alone. A discount that o
 
 = Conclusion
 
-An answer key is part of the instrument, and a flawed one can hide three years of progress. A test of significance does not notice. The transcripts of other recognizers do. They show which places of a key deserve a listener, whether its errors change the order, and what the order would be without a key. On VoxPopuli, where people have listened again, a vote of five recognizers gave nearly the same order as their correction.
+An answer key is part of the instrument, and a flawed one can hide three years of progress. A test of significance does not notice. The transcripts of other recognizers do. They show which places of a key deserve a listener, whether its errors change the order, and what the order would be without a key. A listener who follows them has to hear about one word in twelve. On VoxPopuli, where people have listened again, a vote of five recognizers gave nearly the same order as their correction.
 
 #lead[Material] Protocol, evidence and the numbers of every recognizer are in the repository @record. We cannot publish texts of GigaSpeech and SPGISpeech\; for these sets we give counts only.
 
@@ -437,6 +475,13 @@ For the 61 better models on VoxPopuli the inputs of the first half, $L = #cred.L
   plot-places(con.rows), placement: auto,
   caption: [The place of each key among the recognizers by crowd distance, 0 for the best and 100 for the last. Filled marks are the second half, hollow marks the first\; bars are 95% intervals of the second half. The two VoxPopuli keys were a prediction, the other sets are descriptions#later.],
 ) <fig-places>
+
+#figure(
+  plot-level(n.level.rows), placement: auto,
+  caption: [How far a key is from its version repaired by the crowd, and how well the key orders 42 recognizers (25 on LibriSpeech), as rank correlation with the private error rates#later. Circles are keys. A thin line leads from each to the crowd distance on the same recordings. Both halves are shown.],
+) <fig-level>
+
+#lead[Level and order] The repair by the crowd changes #lev.gigaspeech.second.level of the words of the GigaSpeech key and #lev.voxpopuli_original.second.level of the original VoxPopuli key. Yet the first gives the best order of all sets, #lev.gigaspeech.second.key against the private scores, and the second the worst, #lev.voxpopuli_original.second.key (@fig-level)#later. The SPGISpeech key changes by only #lev.spgispeech.second.level, and its order is poor too, #lev.spgispeech.second.key.
 
 #lead[The key as a contestant] Even a very good text does not take first place by crowd distance, because recognizers share errors that a human does not make. The two corrected keys are closer to the crowd than about three quarters of the recognizers (@fig-places). The keys of LibriSpeech, AMI and SPGISpeech stand near the middle, and that of GigaSpeech at place #con.rows.at(6).places.at(1) of 122.
 
