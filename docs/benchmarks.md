@@ -11590,9 +11590,11 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   orders are 0.991, 0.987, 0.996, 0.938 and 0.996 and the margins 0.34, 0.19, 0.27, 0.89 and 0.32
   points, in the order of the table. If five of the worst recognizers do, the margins are 1.1 to 1.4
   times as wide as from the fifth alone, but they still hold in 90% to 95% of the cases.
-- **A plain random draw is good enough.** Recordings drawn with chances by their length, or by the
-  distance of the recognizers to the vote, give no narrower margins for the same number of words
-  (0.24 to 0.29 points instead of 0.21 to 0.23 with the shorter list on VoxPopuli and Europarl-ASR).
+- **A plain random draw is good enough.** Recordings drawn with chances by their length, or by
+  the distance of the recognizers to the vote, give no narrower margins for the same number of
+  words (0.24 to 0.29 points instead of 0.21 to 0.23 with the shorter list on VoxPopuli and
+  Europarl-ASR). A fifth that is spread evenly over the lengths or over the disagreement of the
+  recognizers has the same errors as a plain draw.
 - **More cheap counts add little.** If the vote of five and the mean distance to all others count
   together, with weights fitted on the fifth, the margins shrink by 4% to 6% on VoxPopuli and
   LibriSpeech, by 10% on Earnings-22 and by 21% on Europarl-ASR. The errors by the flawed key add
