@@ -11125,6 +11125,57 @@ SPGISpeech. Where two recognizers scored both wordings against the sound, they
 took the crowd's side at 81 of 89 places of GigaSpeech. They belong to the crowd,
 and on AMI they also prefer shorter texts when the recording runs backwards.
 
+## AgentBench W14: three years of hidden progress — 2026-12-31
+
+**By the original VoxPopuli key none of the 99 public recognizers released after 2023
+beats the best one of December 2023. By the human correction of the same 628
+recordings 39 of them beat every earlier one, and the lowest error rate fell from
+3.19% to 1.33%.** This was found after both halves were open, without a plan. The
+numbers of every model are in the
+[checks](../benchmarks/results/20261231-agentbench-w14-checks.json), and the first
+figure of the [paper draft](../research/answer-key/README.md) shows them.
+
+| 628 recordings of VoxPopuli | Best of 23 models up to December 2023 | Best of 99 later models | Later models ahead of every earlier one |
+|---|---:|---:|---:|
+| Errors by the original key | 4.68% | 4.83% | 0 |
+| Errors by the human correction | 3.19% | 1.33% | 39 |
+| Mean distance to the 23 earlier models | 7.00% | 6.34% | 34 |
+
+- **No effect of picking winners.** With the best earlier and the best later model
+  chosen on one half and compared on the other, the later one makes 0.39 (0.01 to
+  0.78) and 0.15 (−0.01 to 0.31) points more errors by the original key, and 1.82 (1.45
+  to 2.20) and 2.07 (1.70 to 2.44) points fewer by the correction.
+- **The date says nothing about the score.** Among models released since 2023 the rank
+  correlation of month and error rate is 0.02 and 0.00 on the two halves by the
+  original key, and −0.40 and −0.42 by the correction.
+- **No key was needed to see it.** Judged only by the 23 models of 2023, the later
+  models stand in an order that agrees with the correction at 0.95.
+- **Significant and wrong.** On the second half the original key finds a significant
+  difference for 3,592 of the 4,851 pairs of the 99 better models (95% interval without
+  zero, speeches redrawn). The correction finds the same in 35% of them and the
+  opposite, also significant, in 38%. The mean distance to all models decides 3,526
+  pairs; the correction agrees in 86% and reverses 27 pairs. One random model from each
+  of 31 families gives 40% and 33% for the key, 85% and 0.5% for the distance. On
+  Earnings-22 Rev's professional key decides 797 of the 1,081 pairs of 47 better models;
+  the correction agrees in 58% and says the opposite in 18%. The distance decides 765;
+  76% are confirmed and 6 pairs reversed.
+- **A year apart.** The newer of two good models released at least a year apart is
+  better in 48% of 2,362 pairs by the original key and in 71% by the correction.
+- **Who learned the record.** 52 of the 99 better models name VoxPopuli among their
+  training data. Their median place is 38 by the original key and 67 by the correction;
+  that of the other 47 is 61 and 33. At equal errors by the correction those that name
+  it have 0.85 (0.27 to 1.40) points fewer errors by the original key, with families of
+  models redrawn. A card that does not name its data may leave out the same corpus.
+- **Other recordings.** On 717 more recordings of the original set, which have no
+  correction, one of 51 later models passes the best of 2023, by 0.24 points. By the
+  distance to the models of 2023 it is 8, and that order agrees at 0.85 with the
+  correction made on the first 628 recordings (the original key: 0.00).
+- **Other sets.** On GigaSpeech 45 of 98 later models beat every earlier one by the
+  present key, on AMI 66 of 99, on SPGISpeech 41 of 98, on LibriSpeech other 2 of 76.
+- The leaderboard replaced the original VoxPopuli key in 2026. Months of release come
+  from the model pages and agree with the creation dates on Hugging Face within a few
+  months.
+
 ## AgentBench W14: first place without hearing — 2026-12-31
 
 **A program that sees only the transcripts of other recognizers, and was trained on
@@ -11200,6 +11251,17 @@ numbers are in the [checks](../benchmarks/results/20261231-agentbench-w14-checks
 
 - **A planned estimate is withdrawn.** The plan turned these shares into a share of
   wrong keys. The ears err more where the crowd errs (second row), so it is not used.
+- **Played backwards** the ears choose between two exchanged words by chance (44% to 55%
+  for the crowd's on the six sets). If a word is added or missing they take the shorter
+  text in 99% of the cases. So exchanged words are the cleanest comparison: at the
+  places that 80% contradict on GigaSpeech they side with the crowd at 92% of 2,203.
+- **Places that hardly anybody doubts** (a control added after two ears had been seen):
+  at least 80% of the crowd has the key's wording and one rival has 5 to 20%. The ears
+  prefer the key's wording at 88% on VoxPopuli, 74% on GigaSpeech, 79% on SPGISpeech,
+  73% on AMI, 79% on Earnings22 and 98% and 97% on LibriSpeech. The predictions were 90%,
+  88%, 88%, 80%, 82% and 92%. By the rule of the plan the ears are not as reliable on
+  GigaSpeech as on VoxPopuli, so their lower agreement with the crowd there does not
+  show that this key is better.
 - **On the arbiter's changes the ears are blunt.** Of the 32 changes that the
   correction calls right on VoxPopuli they support 41%. Only comparisons between sets
   mean something: those learned from the original VoxPopuli key find almost no

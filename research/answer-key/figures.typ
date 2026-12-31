@@ -202,3 +202,37 @@
     }
   })
 }
+
+// 0. Progress over the years by three yardsticks. Points: month, original key, correction, distance to the models of 2023.
+#let plot-progress(points) = {
+  let (w, h, y0) = (118pt, 150pt, 28pt)
+  let xs = (2021.4, 2027.1)
+  let panel(x0, col, ys, yt, paint, head, yl) = {
+    let px(v) = x0 + (v - xs.at(0)) / (xs.at(1) - xs.at(0)) * w
+    let py(v) = y0 + (ys.at(1) - v) / (ys.at(1) - ys.at(0)) * h
+    label(x0 - 26pt, 0pt, head, w: w + 34pt, size: 8.8pt, fill: paint)
+    for v in yt { seg(x0, py(v), x0 + w, py(v), stroke: grid-line); label(x0 - 24pt, py(v) - 4.5pt, str(v), w: 20pt, at: right) }
+    for v in (2022, 2023, 2024, 2025, 2026, 2027) { seg(px(v), y0 + h, px(v), y0 + h + 3pt); if calc.even(v) { label(px(v) - 15pt, y0 + h + 5pt, str(v), w: 30pt) } }
+    seg(px(2023 + 11 / 12 + 0.04), y0, px(2023 + 11 / 12 + 0.04), y0 + h, stroke: (paint: luma(150), thickness: 0.6pt, dash: "dotted"))
+    seg(x0, y0 + h, x0 + w, y0 + h); seg(x0, y0, x0, y0 + h)
+    if yl != none { upright(x0 - 31pt, y0 + h / 2, h + 20pt, yl) }
+    for p in points { if p.at(0) >= xs.at(0) and p.at(col) <= ys.at(1) { dot(px(p.at(0)), py(p.at(col)), 1.7pt, fill: paint.transparentize(65%), stroke: 0.4pt + paint.transparentize(20%)) } }
+    // the record: the lowest value so far
+    let best = calc.inf
+    let at = xs.at(0)
+    for p in points {
+      if p.at(col) < best {
+        if best < ys.at(1) and p.at(0) > at { seg(px(at), py(best), px(p.at(0)), py(best), stroke: 1.4pt + paint) }
+        if p.at(0) >= xs.at(0) { seg(px(p.at(0)), py(calc.min(best, ys.at(1))), px(p.at(0)), py(calc.min(p.at(col), ys.at(1))), stroke: 1.4pt + paint) }
+        at = calc.max(p.at(0), xs.at(0)); best = p.at(col)
+      }
+    }
+    seg(px(at), py(best), px(xs.at(1)), py(best), stroke: 1.4pt + paint)
+    label(px(xs.at(1)) - 40pt, py(best) + 4pt, [#calc.round(best, digits: 1)], w: 38pt, at: right, size: 8.4pt, fill: paint)
+  }
+  canvas(448pt, h + 48pt, {
+    panel(38pt, 1, (0, 9), (0, 2, 4, 6, 8), orange, [*By the original key*], [Word errors, %])
+    panel(190pt, 2, (0, 9), (0, 2, 4, 6, 8), green, [*By the human correction*], none)
+    panel(330pt, 3, (5, 14), (6, 8, 10, 12, 14), blue, [*Distance to the 2023 models*], none)
+  })
+}

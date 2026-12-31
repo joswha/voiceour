@@ -309,6 +309,15 @@ def ears(c: dict) -> dict:
             "strong": share(at["80% and more"]), "strong_wide": wide(at["80% and more"]["share"]), "strong_wrong": wide(at["80% and more"]["wrong keys that explain it"]),
             "weak": share(at["50 to 65%"]), "weak_wide": wide(at["50 to 65%"]["share"]), "middle": share(at["65 to 80%"]), "all": share(at["all from 50%"]), "all_wide": wide(at["all from 50%"]["share"]),
             "all_wrong": wide(at["all from 50%"]["wrong keys that explain it"]), "n": at["all from 50%"]["for the crowd"][1], "n_strong": at["80% and more"]["for the crowd"][1]}
+    for n in ("vox-corrected", "giga", "ami", "spgi"):
+        yes, of = e["sets"][f"{n} | 80% and more | both"]["by kind"]["other"]
+        out[n.split("-corrected")[0]]["strong_other"] = pct(100 * yes / of, 0)
+    turned = [v["by kind, backwards"]["other"] for v in e["backwards"].values()]
+    longer = [v["by kind, backwards"]["lacks"] for v in e["backwards"].values()]
+    shorter = [v["by kind, backwards"]["too many"] for v in e["backwards"].values()]
+    sure = c["ears on undoubted places"]["sets"]
+    out["control"] = {n.split("-corrected")[0].replace("-", "_"): {"share": pct(100 * v["share"][0], 0), "other": pct(100 * v["by kind"]["other"][0] / v["by kind"]["other"][1], 0), "n": v["for the key"][1]} for n, v in sure.items()}
+    out["turned"] = {"low": pct(100 * min(y / of for y, of in turned), 0), "high": pct(100 * max(y / of for y, of in turned), 0), "shorter": pct(100 * (sum(y for y, _ in shorter) + sum(of - y for y, of in longer)) / sum(of for _, of in shorter + longer), 0)}
     k = e["calibration"]
     both = lambda name: k[f"{name}, both"]  # noqa: E731
     out["right"], out["kept"], out["wrong"] = (wide(both(x)["share"]) for x in ("human took the crowd's wording", "human kept the key's wording", "known wrong wording"))
@@ -342,7 +351,6 @@ def ears(c: dict) -> dict:
     judged = sum(v[x]["changes"] for x in ("the key gains", "the key loses", "no difference"))
     own = e["arbiter"]["vox-corrected | OWN"]["errors saved by the present key"]["the key gains"]
     out["human"] = {"right": per(v["the key gains"]["changes"], judged), "worse": per(v["the key loses"]["changes"], judged), "own_right_supported": per(own["ears for the arbiter"], own["changes"]), "own_right": own["changes"]}
-    out["backwards"] = {n: [v["forwards for the crowd"], v["backwards for the crowd"], v["places"]] for n, v in e["backwards"].items()}
     return out
 
 
@@ -352,6 +360,58 @@ def hearing(c: dict) -> dict:
     mean = lambda v: sum(v[n] for n in FIVE) / len(FIVE)  # noqa: E731
     start, best = mean(r["start"]), min(mean(v) for v in r["grid"].values())
     return {"start": num(start, 3), "best": num(best, 3), "gain": num(start - best), "worst": num(max(mean(v) for v in r["grid"].values()))}
+
+
+def progress(c: dict) -> dict:
+    """What each yardstick says about the three years after December 2023, on the 628 recordings of VoxPopuli with two keys."""
+    d = c["progress over the years"]
+    rows = [dict(zip(d["columns"], m, strict=True)) for m in d["models"]]
+    names = {"original": "errors by the original key", "corrected": "errors by the human correction", "past": "distance to the models released up to December 2023"}
+    old, new = [r for r in rows if r["released"] < "2024"], [r for r in rows if r["released"] >= "2024"]
+    best = {k: [min(r[v] for r in part) for part in (old, new)] for k, v in names.items()}
+    ahead = {k: sum(r[v] < best[k][0] for r in new) for k, v in names.items()}
+    half = d["best of the old and of the new"]
+    gap = lambda key, h: with_range(next(v for k, v in half.items() if k.startswith(f"chosen by the {key} key on the {h} half, counted by the {key} key"))["new minus old"], show=signed)  # noqa: E731
+    fewer = lambda h: with_range([-x for x in (lambda v: (v[0], v[2], v[1]))(next(v for k, v in half.items() if k.startswith(f"chosen by the corrected key on the {h} half, counted by the corrected key"))["new minus old"])])  # noqa: E731
+    month = lambda t: int(t[:4]) + (int(t[5:7]) - 1) / 12  # noqa: E731
+    o = d["other recordings with the original key only"]
+    other = {"clips": o["clips"], "new": o["models old, new"][1], "ahead": o["new models ahead of every old one"], "by": num(o["best old and new"][0] - o["best old and new"][1]),
+             "past_ahead": o["by the distance to the old models"]["new models ahead of every old one"], "past_order": num(o["by the distance to the old models"]["rank correlation with the correction on the paired recordings, new models"]),
+             "key_order": num(o["by the original key: rank correlation with the correction on the paired recordings, new models"]).replace("−0.00", "0.00")}
+    champion = min(old, key=lambda r: r[names["original"]])
+    trend = d["rank correlation of month and error, models since 2023"]
+    past = d["VoxPopuli by crowd distance"]["judged only by the old models"]
+    return {
+        "old": len(old), "new": len(new), "best": {k: [num(x) for x in v] for k, v in best.items()}, "ahead": ahead, "champion": champion["model"],
+        "champion_correction": num(champion[names["corrected"]]), "more": [gap("original", h) for h in ("first", "second")], "fewer": [fewer(h) for h in ("first", "second")],
+        "trend": {k: [num(trend[h][k]) for h in ("explore", "confirm")] for k in ("original", "corrected")}, "past_order": num(past["rank correlation with the correction, new models"]), "others": other,
+        "sets": {k: {"key": [num(x) for x in v["best by the key, old and new"]], "ahead": v["new models ahead of every old one, by key and by crowd"], "models": v["models old, new"]} for k, v in d["sets"].items()},
+        "points": sorted([[round(month(r["released"]), 3), *(r[v] for v in names.values())] for r in rows])}
+
+
+def verdicts(c: dict) -> dict:
+    """What a significant difference between two recognizers is worth, by yardstick: the share that the human correction confirms or reverses."""
+    d = c["verdicts on pairs of recognizers"]
+    share = lambda v, k: pct(100 * v[k] / v["decided"], 0 if v[k] / v["decided"] >= 0.01 else 1)  # noqa: E731
+    row = lambda v: {"decided": f"{v['decided']:,}", "same": share(v, "same"), "opposite": share(v, "opposite"), "open": share(v, "open"), "reversed": v["opposite"]}  # noqa: E731
+    out = {h: {y: row(d["pairs"][f"{y} | 99 better models | {k}"]) for y in ("original", "crowd", "past")} for h, k in (("second", "confirm"), ("all", "both"))}
+    out["pairs"] = f"{d['pairs']['original | 99 better models | confirm']['pairs']:,}"
+    one = d["one model of each family, 500 draws"]["confirm"]
+    out["families"] = {"n": one["families"]} | {y: {k: pct(100 * one[y][k], 0 if one[y][k] >= 0.01 else 1) for k in ("same", "opposite")} for y in ("original", "crowd")}
+    calls = c["verdicts on pairs of recognizers, Earnings-22"]
+    out["earnings"] = {y: row(calls[f"47 better models | {y}"]) for y in ("original", "crowd")} | {"pairs": f"{calls['47 better models | original']['pairs']:,}"}
+    year = d["a year apart, 99 better models"]
+    out["year"] = {"pairs": f"{year['pairs']:,}"} | {k: pct(100 * year[f"newer better, {k}"], 0) for k in ("original", "correction", "crowd", "judges of 2023")}
+    return out
+
+
+def named(c: dict) -> dict:
+    """Models whose cards or papers name VoxPopuli among the training data against the others, 99 better models, second half."""
+    v = c["models that name VoxPopuli among their training data"]["confirm"]
+    less = lambda x: with_range([-x[0], -x[2], -x[1]])  # noqa: E731
+    return {
+        "models": v["models that name it, others"], "original": [int(x + 0.5) for x in v["median place by the original key"]], "corrected": [int(x + 0.5) for x in v["median place by the correction"]],
+        "points": less(v["points at equal errors by the correction"]), "later": less(v["the same, released since 2024"][2:]), "first20": [v["in the first 20 by the original key"], v["in the first 20 by the correction"]]}
 
 
 def gates(d: dict) -> dict:
@@ -366,7 +426,7 @@ def build() -> dict:
         "gates": g, "held": sum(g.values()), "gate_count": len(g),
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
-        "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later),
+        "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }
