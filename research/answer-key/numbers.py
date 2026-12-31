@@ -617,7 +617,7 @@ def why(w: dict) -> dict:
     five = [k for k in FLAWED if k != calls]
     typed = [d[k]["same places, other words"][0] for k in five if k.startswith("LibriSpeech")]
     kept = "same places, other words, left-out words stay left out"
-    return {"rows": [row(name, d[k]) for k, name in FLAWED.items()], "second": [row(SECOND, v) for v in w["later"].get("place or words, Europarl-ASR", {}).values()], "typed": [num(min(typed)), num(max(typed))], "vox": num(d[five[0]]["same places, other words"][0]),
+    return {"rows": [row(name, d[k]) for k, name in FLAWED.items()], "second": [row(SECOND, v) for k, v in w["planned"].items() if k == "Europarl-ASR, place or words"], "typed": [num(min(typed)), num(max(typed))], "vox": num(d[five[0]]["same places, other words"][0]),
             "places": num(min(v["same words, other places"][1] for v in d.values())), "back": back("same places, other words", five), "back_calls": back("same places, other words", [calls])[0], "kept_vox": back(kept, five[:1])[0]}
 
 
@@ -689,6 +689,9 @@ def second_gates(w: dict) -> dict:
     if v := p.get("Europarl-ASR, no key, one transcript as the start"):
         new, old = v["from"][v["start"]], p["Europarl-ASR, a shorter list for the listener"]["six or more agree: their words"]
         put("T12", f"{num(new['order'])}; {num(new['heard per 100 words'], 1)} and {num(old['heard per 100 words'], 1)}", new["order"] >= 0.95 and new["heard per 100 words"] <= old["heard per 100 words"])
+    if v := p.get("Europarl-ASR, place or words"):
+        back, moved = v["recovered, percent"]["same places, other words"], v["same words, other places"][0]
+        put("T13", f"{pct(back, 0)}; {num(moved)}", back >= 50 and moved >= 0.95)
     if d := p.get("two transcripts by Rev"):
         o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
         put("R1", with_range(o), o[0] <= 0.9)
