@@ -6164,37 +6164,37 @@
    "VoxPopuli, record of the parliament": {
     "10": {
      "flawed": [
-      "0.41",
-      "−0.18",
-      "0.81"
+      "0.32",
+      "−0.35",
+      "0.83"
      ],
      "careful": [
-      "0.82",
-      "0.28",
-      "0.98"
+      "0.86",
+      "0.33",
+      "0.99"
      ]
     },
     "20": {
      "flawed": [
-      "0.17",
-      "−0.28",
-      "0.62"
+      "0.14",
+      "−0.29",
+      "0.60"
      ],
      "careful": [
       "0.95",
-      "0.55",
+      "0.62",
       "0.99"
      ]
     },
     "40": {
      "flawed": [
-      "0.03",
-      "−0.17",
-      "0.26"
+      "0.04",
+      "−0.21",
+      "0.30"
      ],
      "careful": [
       "0.98",
-      "0.93",
+      "0.91",
       "0.99"
      ]
     }
@@ -6202,21 +6202,21 @@
    "LibriSpeech clean, seven amateurs": {
     "10": {
      "flawed": [
-      "0.74",
-      "0.34",
-      "0.94"
+      "0.71",
+      "0.27",
+      "0.93"
      ],
      "careful": [
       "0.95",
-      "0.78",
+      "0.80",
       "1.00"
      ]
     },
     "20": {
      "flawed": [
-      "0.68",
-      "0.35",
-      "0.85"
+      "0.69",
+      "0.41",
+      "0.87"
      ],
      "careful": [
       "0.97",
@@ -6232,7 +6232,7 @@
      ],
      "careful": [
       "0.97",
-      "0.94",
+      "0.93",
       "0.99"
      ]
     }
@@ -6240,31 +6240,31 @@
    "LibriSpeech other, seven amateurs": {
     "10": {
      "flawed": [
-      "0.66",
+      "0.64",
       "0.15",
-      "0.93"
+      "0.92"
      ],
      "careful": [
-      "0.97",
-      "0.88",
+      "0.96",
+      "0.87",
       "1.00"
      ]
     },
     "20": {
      "flawed": [
       "0.61",
-      "0.27",
-      "0.80"
+      "0.28",
+      "0.81"
      ],
      "careful": [
       "0.98",
-      "0.92",
+      "0.94",
       "0.99"
      ]
     },
     "40": {
      "flawed": [
-      "0.60",
+      "0.61",
       "0.45",
       "0.74"
      ],
@@ -6278,42 +6278,193 @@
    "Earnings-22, transcript by Rev, three calls": {
     "10": {
      "flawed": [
-      "0.40",
-      "−0.13",
+      "0.37",
+      "−0.21",
       "0.92"
      ],
      "careful": [
-      "0.86",
-      "0.56",
+      "0.87",
+      "0.49",
       "0.98"
      ]
     },
     "20": {
      "flawed": [
-      "0.44",
+      "0.41",
       "0.05",
-      "0.75"
+      "0.77"
      ],
      "careful": [
-      "0.92",
-      "0.75",
+      "0.90",
+      "0.72",
       "0.96"
      ]
     },
     "40": {
      "flawed": [
-      "0.40",
-      "0.31",
+      "0.41",
+      "0.30",
       "0.57"
      ],
      "careful": [
       "0.94",
-      "0.89",
+      "0.90",
       "0.96"
      ]
     }
    }
+  },
+  "draws": "1,000"
+ },
+ "sheet": {
+  "draws": 10,
+  "offered": "93%",
+  "order": "0.996",
+  "unheard": 452,
+  "whole": 63,
+  "hear": 481
+ },
+ "shorter": {
+  "rows": [
+   {
+    "name": "VoxPopuli, record of the parliament",
+    "before": "−0.03",
+    "marked": "5.7",
+    "hear": "3.0",
+    "every": "0.996",
+    "short": "0.995",
+    "kept": "0.95"
+   },
+   {
+    "name": "LibriSpeech clean, seven crowd workers",
+    "before": "0.59",
+    "marked": "4.2",
+    "hear": "1.3",
+    "every": "0.994",
+    "short": "0.992",
+    "kept": "0.98"
+   },
+   {
+    "name": "LibriSpeech clean, one crowd worker",
+    "before": "0.52",
+    "marked": "9.2",
+    "hear": "1.3",
+    "every": "0.995",
+    "short": "0.994",
+    "kept": "0.98"
+   },
+   {
+    "name": "LibriSpeech other, seven crowd workers",
+    "before": "0.57",
+    "marked": "7.1",
+    "hear": "2.8",
+    "every": "0.998",
+    "short": "0.997",
+    "kept": "0.99"
+   },
+   {
+    "name": "LibriSpeech other, one crowd worker",
+    "before": "0.58",
+    "marked": "12.1",
+    "hear": "2.9",
+    "every": "0.999",
+    "short": "0.997",
+    "kept": "0.99"
+   },
+   {
+    "name": "Earnings-22, transcript by Rev, three calls",
+    "before": "0.48",
+    "marked": "8.7",
+    "hear": "6.2",
+    "every": "0.991",
+    "short": "0.989",
+    "kept": "0.79"
+   }
+  ],
+  "vox": {
+   "name": "VoxPopuli, record of the parliament",
+   "before": "−0.03",
+   "marked": "5.7",
+   "hear": "3.0",
+   "every": "0.996",
+   "short": "0.995",
+   "kept": "0.95"
+  },
+  "earnings": {
+   "name": "Earnings-22, transcript by Rev, three calls",
+   "before": "0.48",
+   "marked": "8.7",
+   "hear": "6.2",
+   "every": "0.991",
+   "short": "0.989",
+   "kept": "0.79"
+  },
+  "lowest": "0.989",
+  "favor": [
+   "0.03",
+   "0.08"
+  ],
+  "wrong": [
+   "1.9%",
+   "4.5%"
+  ],
+  "wrong_earnings": "9.6%",
+  "drawn": {
+   "every": [
+    "0.994",
+    "0.958"
+   ],
+   "short": [
+    "0.993",
+    "0.951"
+   ]
   }
+ },
+ "machine": {
+  "vox": {
+   "crowd": "0.96",
+   "ears": "0.97",
+   "best": "0.98",
+   "right": "85%"
+  },
+  "LibriSpeech clean, seven amateurs": {
+   "crowd": "0.96",
+   "ears": "0.94",
+   "best": "0.97",
+   "right": "89%"
+  },
+  "LibriSpeech clean, one amateur": {
+   "crowd": "0.95",
+   "ears": "0.93",
+   "best": "0.96",
+   "right": "96%"
+  },
+  "LibriSpeech other, seven amateurs": {
+   "crowd": "0.98",
+   "ears": "0.96",
+   "best": "0.98",
+   "right": "88%"
+  },
+  "LibriSpeech other, one amateur": {
+   "crowd": "0.97",
+   "ears": "0.97",
+   "best": "0.98",
+   "right": "94%"
+  },
+  "earnings": {
+   "crowd": "0.61",
+   "ears": "0.77",
+   "best": "0.96",
+   "right": "60%"
+  },
+  "typed": [
+   "0.93",
+   "0.97"
+  ],
+  "kept": [
+   "35%",
+   "48%"
+  ]
  },
  "languages_table": [
   {

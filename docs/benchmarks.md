@@ -11274,14 +11274,43 @@ accurate recognizers with the [vote of five](#agentbench-w14-a-panel-of-five-as-
 
 - **The present keys raise no alarm**: AMI 0.959, GigaSpeech 0.955, SPGISpeech 0.989,
   LibriSpeech 0.962 and 0.991, corrected Earnings-22 0.981, corrected VoxPopuli 0.989.
-- **It needs many recognizers.** With 40 of the accurate ones, drawn at random, the original
-  VoxPopuli key gives 0.26 or less in 95% of the draws and the correction 0.93 or more. With
-  20 one draw in twenty gives the correction less than 0.55.
-- **An alarm is no verdict.** It says that somebody should listen. A key whose habits the
-  five judges share raises none.
-- `answer_key.py rank *.jsonl --key key.jsonl --panel 5` gives both values. With all 122
-  recognizers on VoxPopuli they are 0.44 and −0.41 for the original key and 0.99 and 0.98 for
-  the correction.
+- **It needs many recognizers.** With 40 of the accurate ones, drawn at random 1,000 times,
+  the original VoxPopuli key gives 0.30 or less in 95% of the draws and the correction 0.91
+  or more. With 20 one draw in twenty gives the correction less than 0.62.
+- **An alarm is no verdict.** It says that somebody should listen. Judges that learned from
+  the same material can share a mistake against a right key, and a key whose habits they
+  share raises none.
+- **The public tool** has a simpler vote: `answer_key.py rank *.jsonl --key key.jsonl --panel
+  5` prints `key_panel_spearman`. With all 94 to 122 recognizers, weak ones included, it is
+  0.44, 0.85, 0.80, 0.72, 0.72 and 0.86 for the six flawed keys in the order of the table,
+  and between 0.96 and 0.99 for the careful texts.
+
+## AgentBench W15: letter recognizers as the listener — 2026-12-31
+
+**Five letter recognizers are no substitute for the person who listens.** At every place
+where 30% of the other recognizers agree against a flawed key, the five
+[ears](#agentbench-w14-ears-that-cannot-know-the-keys--2026-12-31) chose between the wording
+of the key and that of the crowd by the likelihood of the sound. The plan was fixed by a
+hash before any score (`e899cf1d347c78d4…`): a
+substitute needs a rank correlation of 0.95 on all six keys. Three of six reach it.
+
+| Flawed key | Not mended | The crowd's words | The ears' choice | The better of the two | The careful text's words | Ears keep the key where it was better |
+|---|---:|---:|---:|---:|---:|---:|
+| VoxPopuli, record of the parliament | −0.031 | 0.965 | 0.975 | 0.978 | 0.987 | 35% of 147 |
+| LibriSpeech clean, seven workers | 0.595 | 0.956 | 0.936 | 0.971 | 0.991 | 46% of 153 |
+| LibriSpeech clean, one worker | 0.522 | 0.947 | 0.934 | 0.965 | 0.994 | 43% of 120 |
+| LibriSpeech other, seven workers | 0.569 | 0.977 | 0.961 | 0.985 | 0.996 | 48% of 246 |
+| LibriSpeech other, one worker | 0.582 | 0.971 | 0.971 | 0.985 | 0.998 | 42% of 194 |
+| Earnings-22, transcript by Rev, three calls | 0.484 | 0.609 | 0.765 | 0.959 | 0.972 | 48% of 167 |
+
+- **They mostly repeat the crowd.** Where the crowd had the better wording, the ears took it
+  in 92% to 97% of the places, and in 66% on Earnings-22. Where the key had it, they kept it
+  in fewer than half.
+- **Two wordings are often enough.** Somebody who always chose the better one would reach
+  0.959 or more on every key.
+- **Expected were** 0.975 on VoxPopuli, 0.97 and 0.98 on LibriSpeech and 0.85 on Earnings-22.
+- The crowd leaves out the relatives of the ears, so its values differ a little from the
+  section below. Places with digits take the crowd's words.
 
 ## AgentBench W15: where to listen — 2026-12-31
 
@@ -11314,6 +11343,24 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   a key and without VoxPopuli: the member of every family, of at most 2.5 billion parameters
   and loaded by `transformers`, that is closest to all others on six other sets. Pointing to
   the places they give 0.996, 0.994 and 0.998, and 0.991 on Rev's transcript.
+- **A shorter list.** Where at least six of the named seven agree on one alternative, their
+  words can be taken unheard. That leaves 3.0 of 5.7 places in 100 words on VoxPopuli, 1.3 of
+  4.2 and 2.8 of 7.1 on the two keys by seven workers, and 6.2 of 8.7 on Earnings-22. The
+  order stays at 0.995, 0.992, 0.997 and 0.989. With seven drawn at random from all, 200
+  times, 5% of the draws are below 0.951, 0.985, 0.994 and 0.965. A limit of five was not
+  safe on Earnings-22 (0.869). An independent recount found the same values. Of the words
+  taken unheard 1.9% to 4.5% are not those of the careful text, and 9.6% on Earnings-22. By such a
+  key the seven gain 0.03 to 0.08 points more than recognizers of other families.
+- **A page for the listener.** [listen_sheet.py](../bench/agentbench/listen_sheet.py) makes one
+  HTML page. It plays each place of the shorter list, offers the wordings of the key and of the
+  recognizers without saying whose they are, and has a random tenth of the recordings checked
+  completely. `apply` writes the mended key and estimates the missing errors. On VoxPopuli, with
+  the named seven and the correction's words as answers, it takes 452 places
+  unheard and leaves about 485 to hear in 628 recordings, beside 63 complete checks. If
+  everything is heard, it leaves about 885. The right wording is on offer in 93% or 94% of the
+  places to hear, and the order is 0.996 or 0.997 in ten draws of the tenth. The printed
+  estimate of the missing errors was 0.26 to 0.65 points, and 0.43 to 0.47 were missing. The page was tried without sound in Chromium,
+  Firefox and WebKit. A person has not used it yet.
 - **Fair to outsiders.** If only recognizers are ordered whose family is not among the
   seven, the middle correlations are 0.993, 0.994 and 0.998.
 - **The places matter.** As many words and gaps drawn at random give 0.04, 0.69 and 0.79;
