@@ -635,6 +635,9 @@ def second_gates(w: dict) -> dict:
         put("T9", f"{num(t9['order'])}; {pct(t9['share heard, percent'])}", t9["order"] >= 0.95 and t9["share heard, percent"] <= 70)
         first = [t10[k]["place by the verbatim text"] for k in ("official text", "key of T9")]
         put("T10", f"{first[0]}; {first[1]}", first[0] >= 10 and first[1] <= 3)
+    if v := p.get("Europarl-ASR, places where six of seven recognizers agree"):
+        many, few_ = v["official"]["six of seven agree"], v["verbatim"]["six of seven agree"]
+        put("T11", f"{num(many)}; {num(few_)}", many >= 2 and few_ <= 1)
     if d := p.get("two transcripts by Rev"):
         o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
         put("R1", with_range(o), o[0] <= 0.9)
@@ -697,6 +700,8 @@ def where(w: dict) -> dict:
         if "Europarl-ASR, a shorter list for the listener" in p:
             v = p["Europarl-ASR, a shorter list for the listener"]
             every, short = v["all heard"], v["six or more agree: their words"]
+            sure = p["Europarl-ASR, places where six of seven recognizers agree"]
+            out["europarl"]["sure"] = [num(sure[k]["six of seven agree"], 1) for k in ("official", "verbatim")]
             out["europarl"]["short"] = {"order": num(short["order"], 3), "marked": num(every["heard per 100 words"], 1), "hear": num(short["heard per 100 words"], 1)}
     return out
 

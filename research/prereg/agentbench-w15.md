@@ -329,6 +329,22 @@ well, the two must disagree.
 
 Digest: `exact.py` sha256 `b859d3413cd39a15889504e47eeadf1afd0ba9ac0146c076bf35567c7b458d0c`.
 
+## Ninth addition, 31 December: a sign of many errors
+
+Also written before any recognizer was compared with a text of Europarl-ASR. Somebody with
+only seven recognizers cannot judge the order that a key gives, but he may see whether the
+key has many errors. On the open recordings we counted the places where at least six of the
+named seven agree on the same alternative to a key, in 100 words. The six flawed keys have
+2.7, 2.9, 7.9, 4.3, 9.2 and 2.5 (in the order of the table above), and the four careful
+texts 0.5 to 0.8. That was a search. The test:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T11 | Europarl-ASR: at least 2.0 such places in 100 words of the official text, and at most 1.0 in the verbatim text | 3.5 and 0.6 |
+
+Digests: `score_sure.py` sha256 `610ed12c58c184717f5357a29f583ae526bb5d1a33f1a086e0f0fb6fb87f2ce8`,
+`sure.py` sha256 `81bc625f29c98236809fe2ad7a4d1f27b18d0c81d27859e1e4da983bc21aeb66`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
