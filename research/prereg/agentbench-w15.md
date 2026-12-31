@@ -403,6 +403,50 @@ The test:
 Digests: `why_e.py` sha256 `5dbcf36faa0f2d15b2327d3aad9904adde564ee0f945e0b0d0fd524d6a001ec1`,
 `why.py` sha256 `dffd9439bb19c018746a765155dcc931de5a5a08b618c599578b52f801977619`.
 
+## Twelfth addition, 31 December: a fifth that is checked completely
+
+Written after Europarl-ASR was scored, and before any recognizer was compared with one of
+Rev's two transcripts of the second addition. A key that is mended by the shorter list keeps
+three faults. Its error rates are too low, it favors the seven recognizers that mark the
+places, and a recognizer whose transcript was the start wins though others are better. The
+page for the listener asks for a random part of the recordings completely, but so far it used
+them only for one number that is added to every error rate. That changes no order.
+
+The part can do more. On it we know for each recognizer how many errors the mended key misses.
+We add this mean difference to its own error rate. Because the part is drawn at random, the
+result is right on average, whatever the recognizers have in common. The spread of the
+differences gives a margin. This is a difference estimator, as in prediction-powered
+inference. On the open recordings, with a random fifth and 1,000 draws (accurate recognizers;
+the key mended by the shorter list from the flawed key):
+
+| Recordings | Order, list alone | Order with a fifth, and the lowest twentieth | Estimated minus right error rate, 5% to 95%, list alone | The same with a fifth | The seven minus others, before and after |
+| --- | --- | --- | --- | --- | --- |
+| VoxPopuli | 0.995 | 0.997, 0.996 | −0.58 to −0.33 | −0.20 to +0.20 | −0.05, 0.00 |
+| LibriSpeech clean, seven workers | 0.992 | 0.996, 0.994 | −0.45 to −0.31 | −0.23 to +0.16 | −0.03, 0.00 |
+| LibriSpeech other, seven workers | 0.997 | 0.999, 0.997 | −0.80 to −0.48 | −0.25 to +0.20 | −0.08, 0.00 |
+| Earnings-22, three calls in 35 blocks | 0.989 | 0.985, 0.955 | −0.91 to −0.39 | −0.51 to +0.47 | −0.07, 0.00 |
+| Europarl-ASR | 0.985 | 0.998, 0.997 | −1.61 to −1.04 | −0.18 to +0.19 | −0.28, 0.00 |
+
+The right error rate lies within 1.96 standard errors in 93% to 96% of the cases, and in 90% on
+the earnings calls. All this was a search. The test uses the recordings, the recognizers and the
+blocks of the second addition. There is no flawed key, so the start is the transcript of the one
+of the named seven that is closest to the other six, as in the tenth addition. The listener
+writes the words of the verbatim transcript, or, in a second run, those of the edited one.
+Recognizers mostly write edited text, and nobody marks a word that nearly all of them leave out.
+So we expect that the list alone fails for the verbatim text and that the fifth repairs it.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| R4 | The shorter list alone: the order of the accurate recognizers agrees with the order by the edited transcript at 0.95 or more if the listener writes its words, and with the order by the verbatim one at less than 0.95 if he writes those | 0.97 and 0.85 |
+| R5 | With a random fifth of the blocks checked completely and each recognizer corrected by its own mean difference: median order at least 0.98 for both transcripts | 0.99 |
+| R6 | Verbatim transcript, a fifth: the 5% and the 95% point of the estimated minus the right error rates lie within 1.0 points of zero. Without the correction the 95% point is below −2 | ±0.5, and −6 |
+| R7 | Verbatim transcript, a fifth: the right error rate lies within 1.96 standard errors in at least 90% of the cases, and of the pairs that are decided at most 1% stand the wrong way round (median) | 94% and 0.2% |
+| R8 | The vote of five, without any listener, agrees with the order by the edited transcript at 0.90 or more and with the order by the verbatim one by at least 0.05 less. So a right key can raise the alarm of the sixth addition | 0.95 and 0.85 |
+
+Digests: `score_rev_checked.py` sha256 `c40150265ac1a1b8be419ea8f594fe23919f22e7df8f74c2b9183ed8e3ad0236`,
+`checked.py` sha256 `3a0e397af41e21ac993cf0b4fb4be6371a68182c2a1f043210229aac74fd73c4`,
+`margins.py` sha256 `b6c7075466ddcc7497416ca09857fc32eac5a6a935102e4831c677d8d48f707f`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
