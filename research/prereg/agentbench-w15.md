@@ -447,6 +447,51 @@ Digests: `score_rev_checked.py` sha256 `c40150265ac1a1b8be419ea8f594fe23919f22e7
 `checked.py` sha256 `3a0e397af41e21ac993cf0b4fb4be6371a68182c2a1f043210229aac74fd73c4`,
 `margins.py` sha256 `b6c7075466ddcc7497416ca09857fc32eac5a6a935102e4831c677d8d48f707f`.
 
+## Thirteenth addition, 31 December: progress at the top
+
+Written before any recognizer was compared with one of Rev's two transcripts. A vote of five
+recognizers puts the accurate ones nearly in the order of the careful texts. Would it also notice
+progress at the top? On the open recordings every accurate recognizer got better versions of
+itself: a random part of its differences from the careful text is repaired, everything else stays.
+By the careful text a better version is always better. With everything repaired it is the careful
+text itself, a perfect recognizer. The table shows versions with half of the errors repaired.
+
+| Recordings | Place of a perfect recognizer by the flawed key, the distance to all others and the vote | Errors of the ten best that the vote makes too | Better versions that the vote sees: of the ten best, of the others | Pairs of the ten best that the careful text decides, and that the vote puts the same way round |
+| --- | --- | --- | --- | --- |
+| VoxPopuli | 54, 30 and 16 of 100 | 57% | 0%, 87% | 13, 13 |
+| LibriSpeech clean, seven workers | 62, 53 and 35 of 79 | 61% | 0%, 44% | 5, 5 |
+| LibriSpeech other, seven workers | 60, 37 and 19 of 78 | 51% | 0%, 79% | 23, 21 |
+| Earnings-22, three calls in 35 blocks | 5, 10 and 4 of 48 | 39% | 60%, 100% | 12, 12 |
+| Europarl-ASR | 11, 33 and 26 of 50 | 68% | 0%, 54% | 34, 15 |
+
+A repaired error brings a recognizer closer to the vote where the vote is right, and moves it away
+where the vote has made the same error. The ten best share more than half of their errors with the
+vote, except on the earnings calls. So the vote charges their better versions more errors than the
+old ones. With the vote and a random fifth checked completely the better versions are decided right
+in 97% to 100% of the draws, and never wrong. The key that the shorter list has mended puts a
+perfect recognizer first on all five sets.
+
+Some of the shared errors may be errors of the careful text. If the crowd is right wherever at
+least 80% of all recognizers have the same other wording (0.4 to 0.8 places in 100 words on the
+first four sets), the vote sees 45% to 90% of the better versions of the ten best there, and a
+perfect recognizer takes place 1 to 4.
+
+All this was a search. The test uses the recordings, the recognizers and the blocks of the second
+addition. For the shorter list the start is again the transcript of the one of the seven that is
+closest to the other six. The second look, with the words of 80% of the recognizers in the
+transcript, is reported without a prediction.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| R9 | Half of the errors against the verbatim transcript are repaired. Of these better versions of the ten best recognizers the vote of five sees at most 20% | 0% |
+| R10 | By the vote of five a perfect recognizer is not first: place 10 or worse with the verbatim transcript, place 2 or worse with the edited one | 25 and 6 |
+| R11 | With the vote and a random fifth of the blocks checked completely, the better versions of the ten best are decided right in at least 95% of the cases and wrong in at most 1%, for both transcripts | 100% and 0% |
+| R12 | The shorter list alone, begun with the transcript of a recognizer, sees at least 80% of the better versions of the ten best with the edited transcript | 100% |
+| R13 | Of the pairs of the ten best that the verbatim transcript decides, the vote of five puts at most 75% the same way round | 50% |
+
+Digests: `score_rev_progress.py` sha256 `dc79004100798e85d60ae9988b0f47241473d8eb81cc12e60f95900bae7e06ec`,
+`progress.py` sha256 `2140048263894524080b91e24e74fe85a500d7c336afdb287bd4d378a3959c2f`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
