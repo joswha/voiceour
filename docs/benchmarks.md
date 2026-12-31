@@ -11612,6 +11612,10 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   the cases. They take every recording as independent. If whole speakers are drawn, they hold in
   only 56% to 76% on LibriSpeech and Europarl-ASR (33 to 40 speakers), and in 49% to 72% without
   the added recordings. `estimate --new-recordings` and `score --new-recordings` print them.
+- **At least 50 recordings.** With few checks of short recordings the margins are too narrow. On
+  VoxPopuli and both LibriSpeech tests the margins of pairs hold the right difference in 28% to
+  53% of the cases with 5 checked recordings, 69% to 88% with 20, 89% to 94% with 50 and 92% to
+  95% with 70. Both public commands say so when fewer than 50 are checked.
 - **The fifth must be right.** If the fifth has the flawed text instead of the careful one, with
   the vote of five, the order falls to −0.01 on VoxPopuli, to 0.51 to 0.56 on LibriSpeech with
   the texts of the hired workers, to 0.43 on Earnings-22 and to 0.21 on Europarl-ASR. The margins
@@ -11627,6 +11631,13 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   mended key: 0.995 to 0.998 and 0.20 to 0.25 in five draws. Another agent followed the post with
   60 invented recordings: its own counts gave the same rates and margins, which held in 93% of
   200 other draws.
+- **A try with real sound.** The whole chain of the post ran on 24 open recordings of VoxPopuli
+  (256 s): the seven recognizers took 89 s on the Mac Studio, then `draw`, `estimate`, `make`,
+  `score` with a simulated listener and `apply`. It showed two faults. On Apple graphics MOSS
+  took more than 27 GB for the first batches, because Metal keeps memory for every new shape.
+  `panel_transcribe.py` now reads in a process of its own and replaces it when it holds a third
+  of what Metal may use; its transcripts are the same. And with five checked recordings the
+  margins were 0.0, so the commands now warn below 50.
 
 ## AgentBench W15: progress at the top — 2026-12-31
 

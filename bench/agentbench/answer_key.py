@@ -28,7 +28,8 @@ careful person transcribe all of them completely, and give these texts to estima
 name gets an error rate. For each of them the five files that are closest to the others elect a text, but
 nobody votes on itself, and the part corrects this count. Read wer_pct plus or minus margin_95, in
 percentage points, and behind_first with its own margin. The margins are about which recordings were
-checked. They are approximate. With few checks they are wide, and a rate can even come out below zero.
+checked. They are approximate. Check at least 50 recordings, better 100: with fewer short ones the margins
+are wide and still too narrow, and a rate can even come out below zero.
 Careful texts for one part make a larger set useful, too: add recordings from the same source that nobody
 transcribes. With --new-recordings the margins are for other recordings like all of these. They take every
 recording as independent, so they are too narrow if a few speakers have many recordings each.
@@ -311,6 +312,9 @@ def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: lis
     share = part / (sum(size.values()) or 1)
     if k < 2 or not part or not words:
         raise ValueError("the margins need two or more completely checked recordings with words")
+    if k < 50:
+        print(f"Only {k} recordings are checked completely. With fewer than 50 short ones the margins are too narrow, "
+              "above all those of behind_first.", file=sys.stderr)
 
     def margin(rest: list[float], whole: list[float]) -> float:
         spread = (1 - k / n) * sum(x * x for x in rest) + (k / n * sum(x * x for x in whole) if new else 0)

@@ -698,6 +698,7 @@ def fifth(w: dict) -> dict:
         "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()), 0)},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
         "new": {"worth": span([v["worth"] for v in lone], digits=1), "holds": span([v["holds, percent"] for v in lone], pct, digits=0), "speakers": span([v["holds, percent"] for v in crew], pct, digits=0), "sets": len(crew)},
+        "small": {n: span([v[n]["pair held"] for k, v in w["later"]["how many recordings must be checked"].items() if not k.startswith("Earnings")], pct, digits=0) for n in ("5", "20", "70")},
         "times": span(times, digits=1), "others": {"narrower": span([100 * (1 - v["vote of five"]["margin"] / v["the fifth alone"]["margin"]) for v in others], pct, digits=0), "holds": span([v["vote of five"]["holds, percent"] for v in others], pct, digits=0)},
         "some": {"recordings": [f(d[k]["recordings checked"][i] for k, i in some.items()) for f in (min, max)], "vote": span([d[k]["margin by number of recordings"]["vote of five"][i] for k, i in some.items()], digits=1), "part": span([d[k]["margin by number of recordings"]["the part alone"][i] for k, i in some.items()], digits=1)},
         "curve": curve}

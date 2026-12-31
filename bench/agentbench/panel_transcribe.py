@@ -10,9 +10,11 @@ are not read again, so delete the files after changing a recording.
 
 Python 3.11+. Needs torch, torchaudio, transformers 5.27+, soundfile and soxr. The seven recognizers come from seven
 families, have open licences (Apache 2.0, MIT, CC BY 4.0) and 10 billion parameters together. They are loaded one
-after the other from huggingface.co, without code from their repositories. The largest needs about 10 GB of memory in 32
-bits (Apple graphics or processor) and 5 GB in 16 bits (NVIDIA). They were chosen without any answer key: in each
-family the member of at most 2.5 billion parameters that is closest to 122 recognizers on six English test sets.
+after the other from huggingface.co, without code from their repositories. The largest takes about 10 GB of memory in 32
+bits (Apple graphics or processor) and 5 GB in 16 bits (NVIDIA). A batch comes on top of that. On a Mac with 32 GB or
+less use --seconds 40: then the program took 13 GB at most for a batch, and by default 23 GB and more. The recognizers
+were chosen without any answer key: in each family the member of at most 2.5 billion parameters that is closest to 122
+recognizers on six English test sets.
 """
 
 import argparse
@@ -21,9 +23,11 @@ import re
 import sys
 from collections import Counter
 from collections.abc import Callable, Iterator
+from concurrent.futures import ProcessPoolExecutor
 from functools import cache, partial
 from inspect import signature
 from itertools import islice
+from multiprocessing import get_context
 from pathlib import Path
 
 RATE = 16_000
@@ -123,10 +127,22 @@ def reader(hub: str, device: str | None) -> Callable[[list], list[str]]:
                 setattr(model.generation_config, name, None)
         if getattr(model.generation_config, "is_multilingual", False):
             options |= {"language": "en", "task": "transcribe"}
+        if device == "mps":  # Metal keeps memory for every new shape, and here every word makes one
+
+            class Tidy(hf.StoppingCriteria):
+                words = 0
+
+                def __call__(self, ids, scores, **more):
+                    self.words += 1
+                    if self.words % 8 == 0:
+                        torch.mps.empty_cache()
+                    return torch.zeros(len(ids), dtype=torch.bool, device=ids.device)
+
+            options["stopping_criteria"] = hf.StoppingCriteriaList([Tidy()])
 
     @torch.inference_mode()
     def read(sounds: list) -> list[str]:
-        if device == "mps":  # Metal keeps memory for every new shape
+        if device == "mps":
             torch.mps.empty_cache()
         if auto is hf.AutoModelForTDT:
             given = processor(sounds, sampling_rate=RATE, padding=True, return_tensors="pt").to(device, dtype=kind)
@@ -153,6 +169,38 @@ def reader(hub: str, device: str | None) -> Callable[[list], list[str]]:
         return texts
 
     return read
+
+
+loaded = cache(reader)  # one recognizer in each process
+
+
+def work(hub: str, device: str | None, sounds: list) -> tuple[list[str], bool]:
+    """Runs in a process of its own. The second value says that Metal holds a third of the memory it may have."""
+    import torch
+
+    texts = loaded(hub, device)(sounds)
+    mps = torch.backends.mps.is_available()
+    return texts, mps and torch.mps.driver_allocated_memory() > torch.mps.recommended_max_memory() / 3
+
+
+class Renewed:
+    """Calls work in another process, and in a new one after it has said that its memory is full. Metal gives a part
+    of it back only when the process ends."""
+
+    def __init__(self, work: Callable[[list], tuple[list[str], bool]]):
+        self.work, self.pool = work, None
+
+    def __call__(self, sounds: list) -> list[str]:
+        self.pool = self.pool or ProcessPoolExecutor(1, mp_context=get_context("spawn"))
+        texts, full = self.pool.submit(self.work, sounds).result()
+        if full:
+            self.close()
+        return texts
+
+    def close(self) -> None:
+        if self.pool:
+            self.pool.shutdown()
+            self.pool = None
 
 
 def transcribe(files: list[Path], out: Path, read: Callable[[list], list[str]], seconds: float) -> None:
@@ -196,9 +244,9 @@ def main(argv: list[str] | None = None) -> None:
     files = recordings(args.recordings)
     args.out.mkdir(parents=True, exist_ok=True)
     for hub in args.only or PANEL:
-        lazy = cache(partial(reader, hub, args.device))  # nothing is downloaded if nothing is left to do
-        out = args.out / f"{hub.replace('/', '-')}.jsonl"
-        transcribe(files, out, lambda sounds, lazy=lazy: lazy()(sounds), args.seconds)
+        read = Renewed(partial(work, hub, args.device))  # nothing is downloaded if nothing is left to do
+        transcribe(files, args.out / f"{hub.replace('/', '-')}.jsonl", read, args.seconds)
+        read.close()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Long recordings are cut and joined again without losing or moving a word, and a stopped run goes on."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -66,6 +67,19 @@ def test_texts_return_to_their_recordings_and_a_stopped_run_goes_on(tmp_path, mo
     assert [r["id"] for r in rows] == ["a", "long", "b"]
     assert {r["id"]: r["text"] for r in rows} == {"a": "a0", "b": "b0", "long": "long0 long1 long2 long3"}
     assert sorted(heard) == sorted(said.values())
+
+
+def who(sounds):
+    """Stands for a recognizer in another process whose memory is full after two sounds at once."""
+    return [str(os.getpid())] * len(sounds), len(sounds) > 1
+
+
+def test_a_new_process_takes_over_when_the_memory_is_full():
+    read = panel.Renewed(who)
+    first, again, last, new = (read(sounds) for sounds in ([0], [0], [0, 0], [0]))
+    read.close()
+    assert first == again == last[:1] and len(last) == 2
+    assert len({*first, *new, str(os.getpid())}) == 3
 
 
 def test_only_readable_recordings_with_their_own_names(tmp_path):

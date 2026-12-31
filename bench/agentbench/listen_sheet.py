@@ -15,8 +15,9 @@ random fifth of the recordings completely. The sheet shows the text of the key t
 word. Score uses this fifth to correct the error rate of each recognizer. Read wer_pct plus or minus
 margin_95, in percentage points, and behind_first with its own margin. The margins are about which
 recordings were checked. They do not cover other recordings or your mistakes, and they are only
-approximate. With few checks they are wide, and a rate can even come out below zero. With
---new-recordings they are for other recordings of the same kind, see answer_key.py.
+approximate. With fewer than 50 complete checks of short recordings they are too narrow, and a rate can
+even come out below zero. With --new-recordings they are for other recordings of the same kind, see
+answer_key.py.
 
 If you have no key, use the file of one recognizer as the key. The mended key favors this recognizer
 and its relatives. Compare them only by score, never by the mended key.
