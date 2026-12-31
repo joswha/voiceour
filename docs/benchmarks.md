@@ -11279,9 +11279,9 @@ machines, and every program of the protocol scored them once. All numbers are in
   are not as in the verbatim text (1.9% to 9.6% on the first recordings). The error rates of the
   seven fall 0.29 points more than those of 14 accurate outsiders, and 0.16 more if every marked
   place is heard. The outsiders alone are ordered at 0.965.
-- **It does not rest on training with VoxPopuli.** Without the recognizers that name it, as judged
-  and as judges, 21 accurate ones remain. The official text orders them at 0.34, the distance
-  to the others of this group at 0.96.
+- **Without the recognizers whose documents name VoxPopuli** as a training source, as judged and as
+  judges, 21 accurate ones remain. The official text orders them at 0.34, the plain word distance
+  to the others of this group at 0.96. What the others have learned from, their documents may not say.
 - **An independent recount** with other programs found the same errors for all 61 recognizers by
   both texts, the same intervals within 0.01 and the same 19 predictions held. Its objections:
   92% of the words of the verbatim text stand unchanged in the official one, so it is no
@@ -11327,13 +11327,14 @@ follows was found afterwards, without a plan.
 
 - **Random errors change few ranks.** As many changes of the same kinds at random places
   leave a correlation of 0.997 or more, even with one change for every four words.
-- **What hurts is the same error in the key and in a transcript.** Two changes to each key show
-  it. With its changes moved to random other places the order returns to 0.99 or more. With
+- **Shared errors seem to do much of the harm.** A recognizer pays least for a wrong key if it
+  makes the same error at the same place. Two changes to each key test this. With its changes moved to random other places the order returns to 0.99 or more. With
   random words at the same places, also where the key left out a word, it returns to 0.774 on
   VoxPopuli, 0.936 and 0.940 on test-clean and 0.976 and 0.977 on test-other: 78% to 94% of the
   loss. Nobody can then profit by writing the key's error. On the three Earnings-22 calls it
-  goes from 0.484 to 0.661, 34% of the loss; there the places do more. If left-out words stay
-  left out, VoxPopuli returns only to 0.248. An independent recount found the same values.
+  goes from 0.484 to 0.661, 34% of the loss. If left-out words stay left out, VoxPopuli returns
+  only to 0.248. The two changes do not split the loss into causes: a moved error also leaves the
+  difficult words, and an omission becomes a wrong word. An independent recount found the same values.
 - **People and recognizers fail at the same words.** Of the words that every accurate
   recognizer gets right on test-clean a worker misses 12%; of the 703 words that at least
   half of them miss, 84%. A recognizer with one point more errors by the book has on
@@ -11446,8 +11447,8 @@ substitute needs a rank correlation of 0.95 on all six keys. Three of six reach 
   heard the same places of VoxPopuli and Earnings-22 and chose between the two wordings, each of
   the 1,533 questions twice with the wordings exchanged (plan `ebb91e0127c86f47…`, limit 0.95 on
   both keys). Voxtral gives 0.915 and 0.646, Gemma 0.827 and 0.746, the majority of the ears and
-  both 0.941 and 0.816. The crowd's words alone give 0.965 and 0.609. In 62% of the questions
-  Voxtral's answer changed when the wordings changed places, in 40% Gemma's. Expected were 0.97
+  both 0.941 and 0.816. The crowd's words alone give 0.965 and 0.609. In 62.2% of the questions
+  Voxtral's answer changed when the wordings changed places, in 40.5% Gemma's. Expected were 0.97
   and 0.80. Gemma stopped in its first run, because Metal returned a wrong position; the second
   run reads such an index on the processor.
 - The crowd leaves out the relatives of the ears, so its values differ a little from the
