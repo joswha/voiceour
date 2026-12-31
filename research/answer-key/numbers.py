@@ -766,6 +766,10 @@ def where(w: dict) -> dict:
             if left := l.get("Europarl-ASR, what the shorter list leaves wrong"):
                 change, rates = [r[3] for r in left["best by the verbatim text"]], [r[1] for r in left["best by the mended text"]]
                 out["europarl"] |= {"lacking": f"{left['still lacking']:,}", "verbose": num(sum(change[:5]) / 5 - sum(change[5:10]) / 5, 1), "top": num(rates[5] - rates[0], 1), "within": pct(p["Europarl-ASR, exact counts"]["T7"]["within half a point, percent"])}
+            if gain := l.get("Europarl-ASR, whom the shorter list favors"):
+                alone = gain["without recognizers that name VoxPopuli"]
+                out["europarl"] |= {"unheard_wrong": pct(gain["taken unheard"]["not as in the verbatim text, percent"], 0), "favor": num(gain["shorter list"]["outsiders"] - gain["shorter list"]["the seven"]), "usual": num(gain["all heard"]["outsiders"] - gain["all heard"]["the seven"]),
+                                    "alone": {"n": alone["accurate"], "key": num(alone["official and verbatim"]), "crowd": num(alone["distance to all others of this group and verbatim, plain word distance"])}}
             out["europarl"]["short"] = {"low": num(-short["level, median"], 1), "order": num(short["order"], 3), "marked": num(every["heard per 100 words"], 1), "hear": num(short["heard per 100 words"], 1)}
         if "Europarl-ASR, no key, one transcript as the start" in p:
             v = p["Europarl-ASR, no key, one transcript as the start"]

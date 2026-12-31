@@ -11262,9 +11262,10 @@ machines, and every program of the protocol scored them once. All numbers are in
   training sources have 0.80 points fewer errors by the official text at equal errors by the
   verbatim one, but the interval reaches from 1.68 fewer to 0.35 more when families of models are
   redrawn.
-- **The style, not the text.** On speeches whose official text stands at least half in
-  VoxPopuli's training part this advantage is 0.67 points, on speeches of which less than a tenth
-  stands there 0.88.
+- **No sign of memory, and no proof against it.** On speeches whose official text stands at least
+  half in VoxPopuli's training part this advantage is 0.67 points, on speeches of which less than
+  a tenth stands there 0.88. The two groups differ in other ways too, so this cannot separate
+  memory from style.
 - **What recognizers share with the official text is mostly what it leaves out.** Random words
   at all its wrong places close 81% of the gap between its correlation and 1. If the left-out
   words stay left out, only 8% is closed.
@@ -11274,6 +11275,18 @@ machines, and every program of the protocol scored them once. All numbers are in
   Musci-ASR, which is closest to the other six, the order is 0.984 with 2.73 places; from the
   other six starts 0.981 to 0.991. But Musci-ASR then wins itself (real place 7), and from four
   other starts the winner is place 8, 0.39 points behind.
+- **The shorter list costs more here.** 20.7% of the 8,072 words and gaps that are changed unheard
+  are not as in the verbatim text (1.9% to 9.6% on the first recordings). The error rates of the
+  seven fall 0.29 points more than those of 14 accurate outsiders, and 0.16 more if every marked
+  place is heard. The outsiders alone are ordered at 0.965.
+- **It does not rest on training with VoxPopuli.** Without the recognizers that name it, as judged
+  and as judges, 21 accurate ones remain. The official text orders them at 0.34, the distance
+  to the others of this group at 0.96.
+- **An independent recount** with other programs found the same errors for all 61 recognizers by
+  both texts, the same intervals within 0.01 and the same 19 predictions held. Its objections:
+  92% of the words of the verbatim text stand unchanged in the official one, so it is no
+  independent proof of what was said; the lead of Ribbon 1 by the mended text is 16 errors, and it
+  wins only 46% of the redraws of speakers.
 - **What nobody marks stays wrong.** The text mended by the shorter list still lacks 1,276 words
   of the verbatim one, mostly small ones; one in five repeats its neighbor. The error rates are
   1.38 points too low at the median, and the five best recognizers, which write more of these

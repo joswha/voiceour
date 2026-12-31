@@ -5971,6 +5971,14 @@
    "verbose": "0.4",
    "top": "0.1",
    "within": "99.7%",
+   "unheard_wrong": "21%",
+   "favor": "0.29",
+   "usual": "0.16",
+   "alone": {
+    "n": 21,
+    "key": "0.34",
+    "crowd": "0.96"
+   },
    "short": {
     "low": "1.4",
     "order": "0.985",
