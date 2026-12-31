@@ -11276,7 +11276,7 @@ the same alternative to a key, both halves of every set. This is a search on ope
   that the seven share can cause them too. The scorer forgives 6% of the places on
   GigaSpeech and 3% on the original VoxPopuli key (split compounds). An independent recount
   found the same rates.
-- **Many errors do not make a bad order.** GigaSpeech has more such places than the record of
+- **Many disputed places do not make a bad order.** GigaSpeech has more such places than the record of
   the parliament, but it raises no alarm in the next section.
 - `listen_sheet.py make` prints the number.
 

@@ -531,10 +531,11 @@ def alarm(w: dict) -> dict:
         second = [{"name": SECOND, **{k: num(told[v]["six of seven agree"], 1) for k, v in (("sure", "official"), ("sure_careful", "verbatim"))}, **{k: with_range(exact["T8"][v]) for k, v in (("flawed", "official"), ("careful", "verbatim"))}}]
     today = [{"name": f"{k}, present key", "sure": num(sure["present"][k], 1), "flawed": num(present[k]["key and vote of five"])} for k in ("AMI", "GigaSpeech", "SPGISpeech")]
     ends = lambda keys: [num(min(keys.values()), 1), num(max(keys.values()), 1)]  # noqa: E731
+    tool = l["an alarm for flawed keys, the public tool"].values()
     few = l["an alarm for flawed keys, few recognizers"]
     blind = l["an alarm for flawed keys, without knowing who is accurate"]
     values = lambda who, key: [v[who][key] for k, v in blind.items()]  # noqa: E731
-    return {"rows": rows, "second": second, "today": today, "sure": {"flawed": ends(sure["flawed"]), "careful": ends(sure["careful"]), "giga": num(sure["present"]["GigaSpeech"], 1), "vox": num(sure["flawed"]["VoxPopuli, record of the parliament"], 1)},
+    return {"rows": rows, "second": second, "today": today, "tool": {k: [num(f(v[k] for v in tool)) for f in (min, max)] for k in ("flawed", "careful")}, "sure": {"flawed": ends(sure["flawed"]), "careful": ends(sure["careful"]), "giga": num(sure["present"]["GigaSpeech"], 1), "vox": num(sure["flawed"]["VoxPopuli, record of the parliament"], 1)},
             "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min(v["careful and five"][0] for v in known.values() if isinstance(v, dict)), 3),
             "half": {"flawed": num(max(values("closest half", "flawed"))), "careful": num(min(values("closest half", "careful")))}, "all": {"flawed": num(max(values("all", "flawed"))), "careful": num(min(values("all", "careful")))}, "present": {k: num(v["key and vote of five"], 3) for k, v in present.items()},
             "work": {k: {"places": f"{v['places']:,}", "per": num(v["per 100 words"], 1), "hours": num(v["hours"], 1)} for k, v in present.items()},
@@ -545,8 +546,8 @@ def sheet(w: dict) -> dict:
     """The listening tool on VoxPopuli, answered with the words of the correction."""
     draws = w["later"]["the listening sheet on VoxPopuli"]["six of seven agree: taken unheard"]
     lowest = lambda k: min(d[k] for d in draws)  # noqa: E731
-    return {"draws": len(draws), "offered": pct(lowest("right words offered, percent"), 0), "order": num(lowest("order"), 3),
-            "words": f"{min(d['words to hear, percent'] for d in draws):.0f}% to {max(d['words to hear, percent'] for d in draws):.0f}%", "unheard": draws[0]["places taken unheard"], "whole": draws[0]["recordings checked completely"],
+    return {"draws": len(draws), "offered": pct(lowest("right words offered, percent")), "order": num(lowest("order"), 3),
+            "words": f"{pct(min(d['words to hear, percent'] for d in draws))} to {pct(max(d['words to hear, percent'] for d in draws))}", "unheard": draws[0]["places taken unheard"], "whole": draws[0]["recordings checked completely"],
             "hear": round(sum(d["places to hear"] for d in draws) / len(draws))}
 
 
@@ -582,6 +583,7 @@ def shorter(w: dict) -> dict:
             "good": {"places": [num(min(v["taken unheard"] for v in good), 1), num(max(v["taken unheard"] for v in good), 1)], "order": num(min(v["order"] for v in good), 3),
                      "level": [num(min(-v["level, median"] for v in good), 1), num(max(-v["level, median"] for v in good), 1)]},
             "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())), "worth": [pct(min(worth), 0), pct(max(worth), 0)],
+            "level": [num(f(-l["a shorter list for the listener"][k]["6 or more of seven agree: their words"]["level, median"] for k in FLAWED), 1) for f in (min, max)],
             "winner_part": num(max(v["winner's points behind: median, 95%"]["30%"][1] for v in l["a shorter list against a complete transcript of a part"].values())),
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 
