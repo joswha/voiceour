@@ -211,6 +211,23 @@ keys of LibriSpeech. The test on Europarl-ASR:
 Digests: `score_few.py` sha256 `1cf75c4cc6eb7f37d8b7f20e5323be4af5148a3f4778958a9875fba667d456b0`,
 `few.py` sha256 `b1b1f732b73edbc45821c365640bbac6d11baa91ed689ef1bf4d59637b4a95c5`.
 
+## Fourth addition, 31 December: seven recognizers instead of five
+
+Also written before any recognizer was compared with a text of Europarl-ASR. An
+independent recount of the open data confirmed the results above, but it drew other
+groups of five and found a bad one: 0.61 on VoxPopuli, far below the lowest of our 40
+draws. With 400 draws the middle value for five recognizers is 0.98, and one draw in
+twenty lies below 0.85. With seven recognizers, of which at least two agree, the middle
+is 0.99 and one draw in twenty lies below 0.95. On the two keys typed by amateurs seven
+are safer still (0.99 and 1.00). We will therefore recommend seven. The test:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T5 | Seven recognizers of different families, at least two agree, 100 draws with fixed seeds: the middle correlation is at least 0.97, and 95 of 100 draws are at least 0.90 | 0.99 and 0.95 |
+
+Digests: `score_draws.py` sha256 `f6cc5d89d675ac0a8ad02edced3ce7a642409b64ce3df94eb3ed8608e9ada2ee`,
+`draws.py` sha256 `f7f6e1cac8ae19cbbd7b74cdd7887d02d404ecfa96f3fed586aaeeafaa86c946`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
@@ -223,6 +240,13 @@ stopped or because its 60 test transcripts did not match the public ones. Only
 - Two wav2vec 2.0 models without a mask for padding and two data2vec models read one
   piece at a time.
 - NVIDIA NeMo models run in 32-bit numbers. In 16 bits two of them wrote nonsense.
+
+One mistake of part C was found by a reviewer after the scoring. The program read the
+files of CrowdSpeech line by line, but 404 and 608 transcripts have a line break inside
+quotes. They were cut, and their tails were lost. As first run, the correlations were
+0.587 and 0.558 (C1) and 0.496 and 0.585 (C2). Read correctly they are 0.595 and 0.569,
+and 0.522 and 0.582. Both predictions fail either way. The record gives the corrected
+numbers.
 
 ### Known limits
 
