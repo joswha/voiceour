@@ -491,6 +491,24 @@ def second_corpus(w: dict) -> dict:
     return out
 
 
+def no_key_twice(d: dict | None) -> dict:
+    """The recordings with two transcripts, used as if they had no key: the listener writes the words of the verbatim or of the edited one."""
+    if d is None:
+        return {}
+
+    def one(v: dict) -> dict:
+        start, vote = v["measures"]["mended from " + v["closest to the other six"]], v["measures"]["vote of five"]
+        fifth, m = start["20%"], v["margins"]
+        ways = {"part": "nothing", "vote": "vote of five", "list": "mended from a transcript"}
+        ends = lambda x: [signed(y, 1) for y in x]  # noqa: E731
+        return {"start": v["closest to the other six"], "hear": num(start["heard per 100 words"], 1), "alone": num(fifth["alone"]["order"][0]), "own": num(fifth["own"]["order"][0], 3), "vote_alone": num(vote["20%"]["alone"]["order"][0]), "vote_own": num(vote["20%"]["own"]["order"][0], 3),
+                "off_alone": ends(fifth["alone"]["rates off"]), "off": [signed(y) for y in fifth["own"]["rates off"]], "favor": [signed(fifth[k]["seven minus outsiders"]) for k in ("alone", "own")],
+                "margin": {k: num(m[x]["20%"]["margin, points, median"]) for k, x in ways.items()}, "holds": {k: pct(m[x]["20%"]["right rate within the margin, percent"], 0) for k, x in ways.items()},
+                "pairs": pct(m[ways["list"]]["20%"]["pairs decided, percent"], 0), "wrong": pct(m[ways["list"]]["20%"]["of them the wrong way, percent: median and 95%"][0])}
+
+    return {"blocks": f"{d['blocks']:,}", "verbatim": one(d["careful text: verbatim"]), "edited": one(d["careful text: nonverbatim"])}
+
+
 def two_transcripts(w: dict) -> dict:
     """Podcasts and earnings calls with two professional transcripts, verbatim and edited for readers: what the choice between them does to the order."""
     d = w["planned"].get("two transcripts by Rev")
@@ -499,7 +517,7 @@ def two_transcripts(w: dict) -> dict:
     acc, q, prog = d["order, accurate"], d["pairs decided by both transcripts"], d["progress"]
     columns = d["per run"]["columns"]
     best = lambda k: prog[k]["best later"] if prog[k]["best later"][1] < prog[k]["best earlier"][1] else prog[k]["best earlier"]  # noqa: E731
-    return {"runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
+    return {"checked": no_key_twice(w["planned"].get("two transcripts by Rev, no key and a fifth checked completely")), "runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
             "order": with_range(acc["nonverbatim"]), "crowd": {k: with_range(acc[k]) for k in ("crowd", "five")}, "all": num(d["order, all"]["nonverbatim"][0]), "both": f"{q['both']:,}", "opposite": pct(100 * q["opposite"] / q["both"], 0 if q["opposite"] / q["both"] >= 0.01 else 1),
             "best": {k: [best(k)[0], num(best(k)[1])] for k in ("verbatim", "nonverbatim")}, "parts": {k: num(v["order, accurate"]["nonverbatim"][0]) for k, v in d["parts"].items()},
             "points": [[r[columns.index("nonverbatim")], r[columns.index("verbatim")]] for r in d["per run"]["rows"] if r[columns.index("accurate")]],
@@ -638,6 +656,8 @@ def fifth(w: dict) -> dict:
 
     need = lambda k, kind: 100 * d[k]["recordings that give the margin of the list and a fifth"][kinds[kind]] / d[k]["recordings"]  # noqa: E731
     curve = {name: line(d[k]) for name, k in (("vox", "VoxPopuli, record of the parliament"), ("europarl", "Europarl-ASR"), ("earnings", "Earnings-22, transcript by Rev, three calls"))}
+    short = [k for k in d if d[k]["recordings"] > 500]  # sets of short recordings: the row with 60 to 80 of them
+    some = {k: next(i for i, x in enumerate(d[k]["recordings checked"]) if 60 <= x <= 80) for k in short}
     early = {k: [ways[k]["mended from the flawed key"]["5%"][kind]["order"][0] for kind in ("alone", "own")] for k in ways}
     tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
     few = w["later"]["a fifth checked completely, who elects the text"]
@@ -656,6 +676,7 @@ def fifth(w: dict) -> dict:
         "seven": {"order": span([v["five of the named seven"]["order"][0] for v in few.values()], digits=3), "apart": num(max(abs(few[k]["five of the named seven"]["margin"] - few[k]["five of all, one of a family"]["margin"]) for k in large)), "earnings": num(few["Earnings-22, transcript by Rev, three calls"]["five of the named seven"]["margin"])},
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
+        "some": {"recordings": [f(d[k]["recordings checked"][i] for k, i in some.items()) for f in (min, max)], "vote": span([d[k]["margin by number of recordings"]["vote of five"][i] for k, i in some.items()], digits=1), "part": span([d[k]["margin by number of recordings"]["the part alone"][i] for k, i in some.items()], digits=1)},
         "curve": curve}
 
 
