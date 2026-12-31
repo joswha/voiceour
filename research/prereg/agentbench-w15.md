@@ -168,6 +168,30 @@ verbatim text:
 Digests: `score_where.py` sha256 `95ae276bb2b9546b30d4fb59bb8c9509ac1d1d29f2df98ca21e8b6ba0fde1a7f`,
 `where.py` sha256 `8fdc76a775c7a0baa0c8b8e0026990ac22522914ca3be6bbff8b1fcb3fc581fc`.
 
+## Addition of 31 December, 05:25: two careful transcripts
+
+Written before any recognizer had read these recordings. Rev has published 16
+podcasts ([Rev16](https://github.com/revdotcom/speech-datasets/tree/main/rev16),
+16.1 hours) and ten calls of Earnings-22 (11.1 hours) with two transcripts each,
+both made by its own transcribers: one verbatim, one lightly edited for readers
+(McNamara et al., 2024, CC BY-SA 4.0). By the leaderboard's words the verbatim
+text has 11.8 word errors if the edited one is the key. Neither is wrong. The
+question is how much the order of recognizers depends on the choice.
+
+We run the recognizers of part E with at most four billion parameters, over the
+whole recordings, in pieces of at most 26 seconds cut at quiet points. Both
+transcripts are cut into blocks of about a minute, at borders that five
+recognizers place. Whole recordings are redrawn.
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| R1 | Accurate recognizers: the orders by the two transcripts have a rank correlation of at most 0.90 | 0.75 |
+| R2 | Of the pairs of accurate recognizers that both transcripts decide, at least 3% are decided in opposite directions | 8% |
+| R3 | The three recognizers with a switch: with the edited mode the errors by the edited transcript fall and those by the verbatim one rise, for all three | −2 and +2 points |
+
+Digests: `score_rev.py` sha256 `6b6a3c57e78e91787e42a8c79d9469fd3debb67497ae577d74b8275a306e727a`,
+`prepare_rev.py` sha256 `5a18ff3d006f3c68e456790774e00f8937fe1aebc71b41472d001ed2bf9ca857`.
+
 ### Known limits
 
 This is the same parliament as VoxPopuli, so parts E and M say nothing about
