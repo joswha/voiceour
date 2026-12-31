@@ -534,7 +534,7 @@ def sheet(w: dict) -> dict:
     draws = w["later"]["the listening sheet on VoxPopuli"]["six of seven agree: taken unheard"]
     lowest = lambda k: min(d[k] for d in draws)  # noqa: E731
     return {"draws": len(draws), "offered": pct(lowest("right words offered, percent"), 0), "order": num(lowest("order"), 3),
-            "unheard": draws[0]["places taken unheard"], "whole": draws[0]["recordings checked completely"],
+            "words": f"{min(d['words to hear, percent'] for d in draws):.0f}% to {max(d['words to hear, percent'] for d in draws):.0f}%", "unheard": draws[0]["places taken unheard"], "whole": draws[0]["recordings checked completely"],
             "hear": round(sum(d["places to hear"] for d in draws) / len(draws))}
 
 
@@ -547,13 +547,19 @@ def shorter(w: dict) -> dict:
         rows.append({"name": name, "before": num(v["nothing corrected"]), "marked": num(every["heard per 100 words"], 1), "hear": num(short["heard per 100 words"], 1),
                      "every": num(every["order"], 3), "short": num(short["order"], 3), "kept": num(v["6 or more of seven agree: the key stays"]["order"])})
     favor = l["a shorter list for the listener, whom it favors"]
-    gains = [v["shorter list"]["outsiders"] - v["shorter list"]["the seven"] for v in favor.values()]
+    gains, usual = ([v[label]["outsiders"] - v[label]["the seven"] for v in favor.values()] for label in ("shorter list", "all heard"))
+    first = l["the best recognizer by a flawed and by a mended key"]
+    behind = [[v[label]["points behind the best"] for v in first.values()] for label in ("the flawed key", "mended, shorter list")]
+    places = [[v[label]["place by the careful text"] for v in first.values()] for label in ("the flawed key", "mended, shorter list")]
+    for row, k in zip(rows, FLAWED, strict=True):
+        row["first"] = [first[k][label]["place by the careful text"] for label in ("the flawed key", "mended, shorter list")]
     wrong = {k: v["taken unheard"]["not as in the careful text, percent"] for k, v in favor.items()}
     others = [x for k, x in wrong.items() if not k.startswith("Earnings")]
     drawn = l["a shorter list for the listener, random panels"]
     vox = drawn["VoxPopuli, record of the parliament"]["drawn from all"]
     return {"rows": rows, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows),
-            "favor": [num(min(gains)), num(max(gains))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())),
+            "first": [[min(p), max(p)] for p in places], "behind": [num(max(behind[0]), 1), num(max(behind[1]))],
+            "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())),
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 
 
@@ -609,19 +615,15 @@ def second_gates(w: dict) -> dict:
     if v := p.get("Europarl-ASR, few recognizers point"):
         middle, low, _ = v["5 recognizers, at least 2 agree"]["order, middle and range"]
         put("T4", f"{num(middle)}; {num(low)}", middle >= 0.95 and low >= 0.8)
-    if v := p.get("Europarl-ASR, few recognizers point, 100 draws"):
-        v = v["7 recognizers, at least 2 agree"]["order"]
-        put("T5", f"{num(v['median'])}; {num(v['5% of draws below'])}", v["median"] >= 0.97 and v["5% of draws below"] >= 0.9)
-    if v := p.get("Europarl-ASR, the named panel"):
-        level = v["level with a tenth checked completely"]
-        put("T6", num(v["order"]), v["order"] >= 0.95)
-        put("T7", f"{signed(level[1])} to {signed(level[2])}", max(-level[1], level[2]) <= 0.5)
-    if v := p.get("Europarl-ASR, the alarm"):
-        rings, silent = v["official and five"], v["verbatim and five"]
+    if v := p.get("Europarl-ASR, exact counts"):
+        t5, t7, t9, t10, (rings, silent) = v["T5"], v["T7"], v["T9"], v["T10"], v["T8"].values()
+        put("T5", f"{num(t5['median'])}; {t5['reach 0.90']}", t5["median"] >= 0.97 and t5["reach 0.90"] >= 95)
+        put("T6", num(v["T6"]["order"]), v["T6"]["order"] >= 0.95)
+        put("T7", pct(t7["within half a point, percent"]), t7["within half a point, percent"] >= 90)
         put("T8", f"{with_range(rings)}; {num(silent[0])}", rings[0] < 0.9 and rings[2] < 0.9 and silent[0] >= 0.9)
-    if v := p.get("Europarl-ASR, a shorter list for the listener"):
-        order, heard = v["six or more agree: their words"]["order"], v["share heard, percent"]["six or more agree: their words"]
-        put("T9", f"{num(order)}; {pct(heard, 0)}", order >= 0.95 and heard <= 70)
+        put("T9", f"{num(t9['order'])}; {pct(t9['share heard, percent'])}", t9["order"] >= 0.95 and t9["share heard, percent"] <= 70)
+        first = [t10[k]["place by the verbatim text"] for k in ("official text", "key of T9")]
+        put("T10", f"{first[0]}; {first[1]}", first[0] >= 10 and first[1] <= 3)
     if d := p.get("two transcripts by Rev"):
         o, q = d["order, accurate"]["nonverbatim"], d["pairs decided by both transcripts"]
         put("R1", with_range(o), o[0] <= 0.9)

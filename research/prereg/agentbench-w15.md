@@ -307,6 +307,28 @@ are its surest errors, and they cost everybody the same. The test on Europarl-AS
 Digests: `score_half.py` sha256 `eaf0069fa5668348aa2d2d3289e37b495ce40c5ff914a9001b193045ece59dfc`,
 `half.py` sha256 `3c4350551dd105a3cf7130bba26660b341afe02e0c59e5fd40fffd5abeb74e6e`.
 
+## Eighth addition, 31 December: who is first, and exact counts
+
+Also written before any recognizer was compared with a text of Europarl-ASR. A rank
+correlation of 0.99 does not say who is first. On the open recordings the best of the
+accurate recognizers by the six flawed keys takes places 56, 25, 40, 36, 36 and 44 by the
+careful text (in the order of the table above). The best one by the keys mended as in T9
+takes places 2, 1, 1, 3, 3 and 1. The test:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T10 | Europarl-ASR: the best of the accurate recognizers by the official text takes place 10 or worse by the verbatim text, and the best one by the key of T9 takes place 3 or better | 35 and 2 |
+
+A reader who did not work on this found that some limits would be judged wrongly.
+`score_draws.py` and `score_panel.py` print percentiles, but T5 counts draws and T7 counts
+error rates, and T8 and T9 would be read from rounded values. `exact.py` runs after the
+frozen programs, repeats their calculations with the same draws, and keeps counts and
+unrounded values. T5 to T10 are judged by it. The limits stay as they were written. The
+same reader noted that T8 mostly follows from E1 and E3: if a key orders badly and the vote
+well, the two must disagree.
+
+Digest: `exact.py` sha256 `b859d3413cd39a15889504e47eeadf1afd0ba9ac0146c076bf35567c7b458d0c`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer

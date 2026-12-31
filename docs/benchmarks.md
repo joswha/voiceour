@@ -11075,7 +11075,7 @@ lowers the median error rate by 0.9 points, on GigaSpeech by 3.8.
 
 **Choosing a recognizer for one's own audio.** Of five random recognizers from the
 better 60, the one closest to the other four is 0.36 points worse than the best of
-the five on the second half. The one that is best on the other public sets is 0.35
+the five on the second half. The one that is best on the other public sets is 0.36
 worse, a random one 1.17, and the one that the original VoxPopuli key names 2.17
 on that set.
 
@@ -11274,6 +11274,12 @@ accurate recognizers with the [vote of five](#agentbench-w14-a-panel-of-five-as-
 
 - **The present keys raise no alarm**: AMI 0.959, GigaSpeech 0.955, SPGISpeech 0.989,
   LibriSpeech 0.962 and 0.991, corrected Earnings-22 0.981, corrected VoxPopuli 0.989.
+- **It is no independent proof.** The vote of five is close to the careful order and these
+  keys are not, so the two orders must disagree. New is only that nobody needs the careful
+  text to see it. Nor does silence mean a key without errors: the named seven contradict
+  GigaSpeech at 5.9 places in 100 words and the original VoxPopuli key at 5.7.
+- The five judges here come from five families, and none from the judged one. The half of the
+  Earnings-22 recognizers was chosen with the correction.
 - **It needs many recognizers.** With 40 of the accurate ones, drawn at random 1,000 times,
   the original VoxPopuli key gives 0.30 or less in 95% of the draws and the correction 0.91
   or more. With 20 one draw in twenty gives the correction less than 0.62.
@@ -11331,7 +11337,8 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
 | Earnings-22, transcript by Rev, three calls, 47 recognizers | 0.48 | 7.5 | 0.97 (0.93 to 0.98) | 0.52 | 0.993, 0.985 | 14% |
 
 - **Seven, not five.** In the last columns seven accurate recognizers of different
-  families were drawn 400 times, and a place counts if at least two agree against the key.
+  families were drawn 400 times (100 times on Earnings-22), and a place counts if at least
+  two agree against the key.
   Five give 0.982, 0.988 and 0.995 in the middle, but on VoxPopuli 5% of the draws stay
   below 0.85. `answer_key.py places seven/*.jsonl --key key.jsonl --share 0.28` lists such
   places.
@@ -11349,8 +11356,13 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   order stays at 0.995, 0.992, 0.997 and 0.989. With seven drawn at random from all, 200
   times, 5% of the draws are below 0.951, 0.985, 0.994 and 0.965. A limit of five was not
   safe on Earnings-22 (0.869). An independent recount found the same values. Of the words
-  taken unheard 1.9% to 4.5% are not those of the careful text, and 9.6% on Earnings-22. By such a
-  key the seven gain 0.03 to 0.08 points more than recognizers of other families.
+  and gaps changed unheard 1.9% to 4.5% are not as in the careful text, and 9.6% on
+  Earnings-22. By such a key the error rates of the seven fall 0.03 to 0.08 points more than
+  those of other families, 0.02 to 0.04 even if all places are heard. The places cannot be
+  skipped: if they keep the words of the key, VoxPopuli reaches 0.95 and Earnings-22 0.79.
+- **Who is first.** The best accurate recognizer by the six flawed keys takes places 25 to 56
+  by the careful text (44 of 47 by Rev's transcript), up to 4.4 points behind the best. The
+  best one by the mended keys takes places 1 to 3, at most 0.12 points behind.
 - **A page for the listener.** [listen_sheet.py](../bench/agentbench/listen_sheet.py) makes one
   HTML page. It plays each place of the shorter list, offers the wordings of the key and of the
   recognizers without saying whose they are, and has a random tenth of the recordings checked

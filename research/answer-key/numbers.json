@@ -6320,6 +6320,7 @@
   "draws": 10,
   "offered": "93%",
   "order": "0.996",
+  "words": "13% to 14%",
   "unheard": 452,
   "whole": 63,
   "hear": 481
@@ -6333,7 +6334,11 @@
     "hear": "3.0",
     "every": "0.996",
     "short": "0.995",
-    "kept": "0.95"
+    "kept": "0.95",
+    "first": [
+     56,
+     2
+    ]
    },
    {
     "name": "LibriSpeech clean, seven crowd workers",
@@ -6342,7 +6347,11 @@
     "hear": "1.3",
     "every": "0.994",
     "short": "0.992",
-    "kept": "0.98"
+    "kept": "0.98",
+    "first": [
+     25,
+     1
+    ]
    },
    {
     "name": "LibriSpeech clean, one crowd worker",
@@ -6351,7 +6360,11 @@
     "hear": "1.3",
     "every": "0.995",
     "short": "0.994",
-    "kept": "0.98"
+    "kept": "0.98",
+    "first": [
+     40,
+     1
+    ]
    },
    {
     "name": "LibriSpeech other, seven crowd workers",
@@ -6360,7 +6373,11 @@
     "hear": "2.8",
     "every": "0.998",
     "short": "0.997",
-    "kept": "0.99"
+    "kept": "0.99",
+    "first": [
+     36,
+     3
+    ]
    },
    {
     "name": "LibriSpeech other, one crowd worker",
@@ -6369,7 +6386,11 @@
     "hear": "2.9",
     "every": "0.999",
     "short": "0.997",
-    "kept": "0.99"
+    "kept": "0.99",
+    "first": [
+     36,
+     3
+    ]
    },
    {
     "name": "Earnings-22, transcript by Rev, three calls",
@@ -6378,7 +6399,11 @@
     "hear": "6.2",
     "every": "0.991",
     "short": "0.989",
-    "kept": "0.79"
+    "kept": "0.79",
+    "first": [
+     44,
+     1
+    ]
    }
   ],
   "vox": {
@@ -6388,7 +6413,11 @@
    "hear": "3.0",
    "every": "0.996",
    "short": "0.995",
-   "kept": "0.95"
+   "kept": "0.95",
+   "first": [
+    56,
+    2
+   ]
   },
   "earnings": {
    "name": "Earnings-22, transcript by Rev, three calls",
@@ -6397,12 +6426,34 @@
    "hear": "6.2",
    "every": "0.991",
    "short": "0.989",
-   "kept": "0.79"
+   "kept": "0.79",
+   "first": [
+    44,
+    1
+   ]
   },
   "lowest": "0.989",
+  "first": [
+   [
+    25,
+    56
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "behind": [
+   "4.4",
+   "0.12"
+  ],
   "favor": [
    "0.03",
    "0.08"
+  ],
+  "usual": [
+   "0.02",
+   "0.04"
   ],
   "wrong": [
    "1.9%",
