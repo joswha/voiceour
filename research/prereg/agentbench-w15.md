@@ -256,6 +256,27 @@ Digests: `score_panel.py` sha256 `bee93686c7025377d62a2d3088c037e784381e2e9674d3
 `panel7.py` sha256 `fb38823f9cb7461706e01c86d8787013e4b19516f19c6ab734da264d3d7c2cfb`,
 `panel7.json` sha256 `a6bfe8818b0ba9dc8782a684f71ecd378adec484c87929b94d8bd99313cff817`.
 
+## Sixth addition, 31 December: an alarm
+
+Also written before any recognizer was compared with a text of Europarl-ASR. Can one see
+without a careful text that a key orders recognizers badly? On the open recordings we
+compared the order by a key with the order by the vote of five, which needs no key. For
+the six flawed keys the rank correlation is 0.02 (record of the parliament), 0.73, 0.67,
+0.60 and 0.62 (LibriSpeech typed by crowd workers) and 0.42 (Rev's transcript of three
+calls). For the careful texts of the same recordings it is between 0.95 and 0.99, and for
+the present keys of AMI, GigaSpeech and SPGISpeech between 0.95 and 0.99 too. That was a
+search. A limit of 0.90 separates them. The test:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T8 | Accurate recognizers on Europarl-ASR: the order by the official text agrees with the order by the vote of five at less than 0.90, the whole interval below it, and the order by the verbatim text at 0.90 or more | 0.1 and 0.96 |
+
+An alarm means that somebody should listen. It does not say who is right, and a key whose
+style the five recognizers share will not ring.
+
+Digests: `score_alarm.py` sha256 `72d66feea2f784b2850581eed52120893b73c5a94086ba5aeaa69eff010fbeb0`,
+`alarm.py` sha256 `d7ae143e56a1bf6eb38ae1728a0310778c10a5c309ec2cc4f7ee77eb9c4839d6`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer
@@ -281,6 +302,9 @@ stopped or because its 60 test transcripts did not match the public ones. Only
   its shortcut for Granite's speed. MOSS is loaded from Hugging Face's own copy
   (`hf-audio/MOSS-Transcribe-Diarize-HF`), which has the same weights under the names that
   the library expects.
+- Parakeet Ultra comes without a processor and gets the one of its base model, Parakeet
+  TDT 0.6B v3, as in the leaderboard's script. Trelis runs with the leaderboard's own
+  program for it, because the library does not know the mask of its encoder.
 
 One mistake of part C was found by a reviewer after the scoring. The program read the
 files of CrowdSpeech line by line, but 404 and 608 transcripts have a line break inside
