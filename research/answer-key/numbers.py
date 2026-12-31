@@ -468,7 +468,7 @@ def second_corpus(w: dict) -> dict:
     share = lambda v, k: pct(100 * v[k] / v["decided"], 0 if not v[k] or v[k] / v["decided"] >= 0.01 else 1)  # noqa: E731
     columns = d["per run"]["columns"]
     less = lambda x: with_range([-x[0], -x[2], -x[1]])  # noqa: E731
-    out = {"runs": d["runs"], "planned": 65, "old": d["earlier, later"][0], "new": d["earlier, later"][1], "accurate": d["accurate"], "families": d["families"], "speeches": d["units"], "speakers": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]),
+    out = {"runs": d["runs"], "planned": 65, "words": f"{d['key words']['verbatim']:,}", "edits": f"{d['the better text scored by the flawed key']['word errors'] / 100 * d['key words']['official']:,.0f}", "old": d["earlier, later"][0], "new": d["earlier, later"][1], "accurate": d["accurate"], "families": d["families"], "speeches": d["units"], "speakers": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]),
            "beat": d["the better text scored by the flawed key"]["recognizers with fewer"], "all": {k: num(v[0]) for k, v in d["order, all"].items()},
            "order": {k: with_range(acc[v]) for k, v in (("key", "official"), ("crowd", "crowd"), ("five", "five"), ("past", "past"), ("gain", "crowd minus key"))}, "point": {k: num(acc[v][0]) for k, v in (("key", "official"), ("crowd", "crowd"), ("five", "five"))},
            "best": {k: [num(prog[k]["best earlier"][1]), num(prog[k]["best later"][1])] for k in ("official", "verbatim")}, "holders": {k: [prog[k]["best earlier"][0], prog[k]["best later"][0]] for k in ("official", "verbatim")},
@@ -526,20 +526,20 @@ def alarm(w: dict) -> dict:
     present = l["the present keys and the named panel"]
     sure = {who: {k: v["six of seven agree"] for k, v in keys.items()} for who, keys in l["places where six of seven recognizers agree against a key"].items()}
     same = {"LibriSpeech clean, one amateur": "LibriSpeech clean, seven amateurs", "LibriSpeech other, one amateur": "LibriSpeech other, seven amateurs"}  # one book for both keys
-    rows = [{"name": name, "sure": num(sure["flawed"][k], 1), "sure_careful": num(sure["careful"][same.get(k, k)], 1), "flawed": with_range(known[k]["flawed and five"]), "careful": with_range(known[k]["careful and five"])}
+    rows = [{"name": name, "sure": num(sure["flawed"][k]), "sure_careful": num(sure["careful"][same.get(k, k)]), "flawed": with_range(known[k]["flawed and five"]), "careful": with_range(known[k]["careful and five"])}
             for k, name in FLAWED.items()]
     # Published as predictions T8 and T11 before the scoring, so it stands apart from the six that were found later.
     second, exact, told = [], w["planned"].get("Europarl-ASR, exact counts"), w["planned"].get("Europarl-ASR, places where six of seven recognizers agree")
     if exact and told:
-        second = [{"name": SECOND, **{k: num(told[v]["six of seven agree"], 1) for k, v in (("sure", "official"), ("sure_careful", "verbatim"))}, **{k: with_range(exact["T8"][v]) for k, v in (("flawed", "official"), ("careful", "verbatim"))}}]
-    today = [{"name": f"{k}, present key", "sure": num(sure["present"][k], 1), "flawed": num(present[k]["key and vote of five"])} for k in ("AMI", "GigaSpeech", "SPGISpeech")]
+        second = [{"name": SECOND, **{k: num(told[v]["six of seven agree"]) for k, v in (("sure", "official"), ("sure_careful", "verbatim"))}, **{k: with_range(exact["T8"][v]) for k, v in (("flawed", "official"), ("careful", "verbatim"))}}]
+    today = [{"name": f"{k}, present key", "sure": num(sure["present"][k]), "flawed": num(present[k]["key and vote of five"])} for k in ("AMI", "GigaSpeech", "SPGISpeech")]
     ends = lambda keys: [num(min(keys.values()), 1), num(max(keys.values()), 1)]  # noqa: E731
     tool = l["an alarm for flawed keys, the public tool"].values()
     few = l["an alarm for flawed keys, few recognizers"]
     blind = l["an alarm for flawed keys, without knowing who is accurate"]
     values = lambda who, key: [v[who][key] for k, v in blind.items()]  # noqa: E731
     return {"rows": rows, "second": second, "today": today, "tool": {k: [num(f(v[k] for v in tool)) for f in (min, max)] for k in ("flawed", "careful")}, "sure": {"flawed": ends(sure["flawed"]), "careful": ends(sure["careful"]), "giga": num(sure["present"]["GigaSpeech"], 1), "vox": num(sure["flawed"]["VoxPopuli, record of the parliament"], 1)},
-            "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min(v["careful and five"][0] for v in known.values() if isinstance(v, dict)), 3),
+            "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min([v["careful and five"][0] for v in known.values() if isinstance(v, dict)] + ([exact["T8"]["verbatim"][0]] if exact else [])), 3),
             "half": {"flawed": num(max(values("closest half", "flawed"))), "careful": num(min(values("closest half", "careful")))}, "all": {"flawed": num(max(values("all", "flawed"))), "careful": num(min(values("all", "careful")))}, "present": {k: num(v["key and vote of five"], 3) for k, v in present.items()},
             "work": {k: {"places": f"{v['places']:,}", "per": num(v["per 100 words"], 1), "hours": num(v["hours"], 1)} for k, v in present.items()},
             "few": {name: {n: {k: [num(x) for x in v[k]] for k in ("flawed", "careful")} for n, v in few[name].items()} for name in few}, "draws": f"{few['VoxPopuli, record of the parliament']['40']['draws']:,}"}
@@ -554,13 +554,19 @@ def sheet(w: dict) -> dict:
             "hear": round(sum(d["places to hear"] for d in draws) / len(draws))}
 
 
+def covered(sets: list, start: str) -> list[str]:
+    """How much of each set a complete transcript must cover. Earnings-22 has 35 blocks of three calls and no recordings to count."""
+    return [pct(v[start]["percent of the recordings"], 0) if v["recordings"] > 100 else f"{v[start]['recordings needed']} of {v['recordings']}" for v in sets]
+
+
 def shorter(w: dict) -> dict:
     """Where six of seven recognizers agree against a key, nobody listens."""
     l, rows = w["later"], []
+    exact, heard = w["planned"].get("Europarl-ASR, exact counts"), w["planned"].get("Europarl-ASR, a shorter list for the listener")
     for k, name in FLAWED.items():
         v = l["a shorter list for the listener"][k]
         every, short = v["all heard"], v["6 or more of seven agree: their words"]
-        rows.append({"name": name, "before": num(v["nothing corrected"]), "marked": num(every["heard per 100 words"], 1), "hear": num(short["heard per 100 words"], 1),
+        rows.append({"name": name, "before": num(v["nothing corrected"]), "marked": num(every["heard per 100 words"]), "hear": num(short["heard per 100 words"]),
                      "every": num(every["order"], 3), "short": num(short["order"], 3), "kept": num(v["6 or more of seven agree: the key stays"]["order"])})
     favor = l["a shorter list for the listener, whom it favors"]
     gains, usual = ([v[label]["outsiders"] - v[label]["the seven"] for v in favor.values()] for label in ("shorter list", "all heard"))
@@ -574,13 +580,16 @@ def shorter(w: dict) -> dict:
     wrong = {k: v["taken unheard"]["not as in the careful text, percent"] for k, v in favor.items()}
     others = [x for k, x in wrong.items() if not k.startswith("Earnings")]
     drawn = l["a shorter list for the listener, random panels"]
-    worth = [v["from the flawed key"]["percent of the recordings"] for v in l["a shorter list against a complete transcript of a part"].values()]
+    part = l["a shorter list against a complete transcript of a part"].values()
+    worth = [v["from the flawed key"]["percent of the recordings"] for v in part]
+    tenths = [l["a shorter list for the listener"][k]["6 or more of seven agree: their words"]["level with a tenth checked completely, 5% to 95%"] for k in FLAWED] + ([heard["six or more agree: their words"]["level with a tenth checked completely, 5% to 95%"]] if heard else [])
     vox = drawn["VoxPopuli, record of the parliament"]["drawn from all"]
-    second, exact, heard = [], w["planned"].get("Europarl-ASR, exact counts"), w["planned"].get("Europarl-ASR, a shorter list for the listener")
+    second = []
     if exact and heard:  # predictions T6, T9 and T10
-        second = [{"name": SECOND, "marked": num(heard["all heard"]["heard per 100 words"], 1), "hear": num(heard["six or more agree: their words"]["heard per 100 words"], 1), "every": num(exact["T6"]["order"], 3), "short": num(exact["T9"]["order"], 3),
+        second = [{"name": SECOND, "marked": num(heard["all heard"]["heard per 100 words"]), "hear": num(heard["six or more agree: their words"]["heard per 100 words"]), "every": num(exact["T6"]["order"], 3), "short": num(exact["T9"]["order"], 3),
                    "first": [exact["T10"][k]["place by the verbatim text"] for k in ("official text", "key of T9")]}]
-    return {"rows": rows, "second": second, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows),
+    return {"rows": rows, "second": second, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows), "lowest_all": min(r["short"] for r in rows + second),
+            "worth_sets": covered(part, "from the flawed key"), "tenth": [signed(min(t[0] for t in tenths)), signed(max(t[1] for t in tenths))],
             "first": [[min(p), max(p)] for p in places], "behind": [num(max(behind[0]), 1), num(max(behind[1]))],
             "luck": {"median": [min(v["place"][0] for v in luck), max(v["place"][0] for v in luck)], "worst": max(v["place"][2] for v in luck), "behind": num(max(v["points behind"][2] for v in luck))},
             "good": {"places": [num(min(v["taken unheard"] for v in good), 1), num(max(v["taken unheard"] for v in good), 1)], "order": num(min(v["order"] for v in good), 3),
@@ -608,7 +617,7 @@ def no_key(w: dict) -> dict:
     return {"order": [num(f(r["order"] for r in starts), 3) for f in (min, max)], "hear": [num(f(r["heard per 100 words"] for r in best), 0) for f in (min, max)], "miss": miss, "starts": len(starts),
             "first": [f(r["winner's place"] for r in starts) for f in (min, max)], "behind": num(max(r["points behind"] for r in starts)),
             "favor": favor([r for r in starts if r not in paid]), "favor_earnings": favor(paid), "low": [num(x) for x in low],
-            "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)], "worth": [pct(f(worth), 0) for f in (min, max)]}
+            "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)], "worth": [pct(f(worth), 0) for f in (min, max)], "worth_sets": covered(l["a shorter list against a complete transcript of a part"].values(), "from a transcript")}
 
 
 def why(w: dict) -> dict:
@@ -634,7 +643,8 @@ def machine(w: dict) -> dict:
     kept = [row["ears keep it there, percent"] for row in keys.values()]
     asked = w["hashed"].get("audio language models as the listener") or {"judges": {}, "keys": {}}
     tidy = lambda name: "voxtral" if "Voxtral" in name else "gemma"  # noqa: E731
-    judges = {tidy(k): {"flips": pct(100 - v["both orders give one answer, percent"], 0)} | {short[key]: num(rows_[k]["order"]) for key, rows_ in asked["keys"].items()} for k, v in asked["judges"].items()}
+    judges = {tidy(k): {"flips": pct(100 - v["both orders give one answer, percent"])} | {short[key]: num(rows_[k]["order"], 3) for key, rows_ in asked["keys"].items()} for k, v in asked["judges"].items()}
+    judges |= {"crowd": {short[key]: num(rows_["the crowd's words"]["order"], 3) for key, rows_ in asked["keys"].items()}, "questions": f"{max((v['questions'] for v in asked['judges'].values()), default=0) // 2:,}"}
     return rows | {"judges": judges, "typed": [num(min(typed)), num(max(typed))], "kept": [pct(min(kept), 0), pct(max(kept), 0)],
                    "coin": num(w["later"]["a coin as the listener"]["Earnings-22, transcript by Rev, three calls"]["order"][0])}
 
@@ -761,7 +771,7 @@ def where(w: dict) -> dict:
             v = p["Europarl-ASR, a shorter list for the listener"]
             every, short = v["all heard"], v["six or more agree: their words"]
             sure = p["Europarl-ASR, places where six of seven recognizers agree"]
-            out["europarl"]["sure"] = [num(sure[k]["six of seven agree"], 1) for k in ("official", "verbatim")]
+            out["europarl"]["sure"] = [num(sure[k]["six of seven agree"]) for k in ("official", "verbatim")]
             out["europarl"]["lowest"] = num(p["Europarl-ASR, few recognizers point, 100 draws"]["7 recognizers, at least 2 agree"]["order"]["lowest"], 3)
             if left := l.get("Europarl-ASR, what the shorter list leaves wrong"):
                 change, rates = [r[3] for r in left["best by the verbatim text"]], [r[1] for r in left["best by the mended text"]]
