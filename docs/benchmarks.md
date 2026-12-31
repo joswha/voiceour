@@ -11294,7 +11294,9 @@ machines, and every program of the protocol scored them once. All numbers are in
 - **The switch is clear here.** Between verbatim and edited mode the errors of Ribbon 1,
   TranscribePsy2 0.6B and Fluid Speech Pro fall by 1.13, 0.56 and 0.54 points by the official
   text and rise by 0.90, 0.52 and 0.46 by the verbatim one. No interval holds zero. Ribbon 1
-  moves from place 26 to 7 of 49 by the official text and from place 3 to 16 by the verbatim one.
+  moves from place 26 to 7 of 49 by the official text and from place 3 to 15 by the verbatim one.
+  (Corrected on 31 December: place 16 had counted its own verbatim run. The evidence keeps the
+  number of the program.)
 - **Who took part.** 65 recognizers were planned. The rule of one point on 60 known recordings
   left out wav2vec 2.0 large 960h, Whisper large v3 and Gemma 4 E2B, and Luciole 8B could not be
   loaded. 49 of the 61 count as accurate, by W14's rule: below 5% word errors by the correction
@@ -11735,10 +11737,12 @@ one by Rev. Every program ran once. All numbers are in the
   errors. The orders agree at 0.59 (0.27 to 0.82). Both transcripts decide 578 pairs, 19% of them
   in opposite directions.
 - **One switch.** With its edited mode TranscribePsy2 0.6B goes from place 25 to place 1 of 44 by
-  the edited transcript and from place 2 to 25 by the verbatim one, Ribbon 1 from 20 to 1 and
-  from 4 to 23, Fluid Speech Pro from 29 to 5 and from 6 to 26. The best of all 56 by the
-  verbatim transcript is TheWhisper large v3 turbo (7.55%), by the edited one Whisper large v3
-  turbo (7.69%), its base model.
+  the edited transcript and from place 2 to 24 by the verbatim one, Ribbon 1 from 20 to 1 and
+  from 4 to 22, Fluid Speech Pro from 29 to 5 and from 6 to 25. These places do not count the
+  recognizer itself; the evidence keeps the numbers of the program, which counted its own
+  verbatim run too, so there the places by the verbatim transcript are one higher. The best of
+  all 56 by the verbatim transcript is TheWhisper large v3 turbo (7.55%), by the edited one
+  Whisper large v3 turbo (7.69%), its base model.
 - **What failed.** R4 and R8 assumed that recognizers write like the edited transcript. They
   write more like the verbatim one, so the shorter list alone and the vote of five agree better
   with that. R12: the listener hears only disputed places, and what nearly all seven do in the

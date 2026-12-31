@@ -520,7 +520,7 @@ Some recognizers have a switch between verbatim text and text that is edited for
 
 #figure(
   plot-two(two.points, two.switch), placement: auto,
-  caption: [Two careful transcripts of the same #two.recordings recordings, and one switch. Each gray circle is one of the #two.accurate accurate recognizers\; one with more than 16% errors lies outside. The arrows lead from the verbatim mode of a recognizer to its edited mode. Places are those among the accurate recognizers.],
+  caption: [Two careful transcripts of the same #two.recordings recordings, and one switch. Each gray circle is one of the #two.accurate accurate recognizers\; one with more than 16% errors lies outside. The arrows lead from the verbatim mode of a recognizer to its edited mode. Places are those among the accurate recognizers, each in one mode at a time.],
 ) <fig-two>
 
 Even two careful transcripts of the same speech give different orders. Rev has published #two.recordings recordings, 27.3 hours of podcasts and earnings calls, with two transcripts each, both made by its own transcribers @mcnamara. One is verbatim. The other is lightly edited for readers. Neither is wrong. We ran #two.runs recognizers with at most four billion parameters. Three predictions were published before any of them had read these recordings, and ten more before we compared a transcript with one of Rev's @protocol2 (@third-table). If the edited transcript is the key, the verbatim one has #two.own word errors, and #two.beat of the recognizers have fewer.

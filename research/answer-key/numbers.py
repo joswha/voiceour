@@ -455,10 +455,17 @@ def careless(w: dict) -> dict:
     return out
 
 
+def own_places(d: dict, run: str, key: str) -> list[int]:
+    """The place of a recognizer in its verbatim and in its edited mode among the accurate recognizers, not counting the recognizer itself. (The scoring programs count its own verbatim run too.)"""
+    runs = [dict(zip(d["per run"]["columns"], r)) for r in d["per run"]["rows"]]
+    others = [r[key] for r in runs if r["accurate"] and r["run"] != run]
+    return [1 + sum(x < d["switch"][run][key][mode] for x in others) for mode in ("verbatim mode", "clean mode")]
+
+
 def switch(w: dict) -> dict:
     """Recognizers with a switch between verbatim and edited text: word errors and places by two keys of the same recordings."""
     short = {"OpenWhispr/ribbon-1": "ribbon", "qvac/TranscribePsy2-0.6B": "psy", "FluidVoice-Labs/fluid-speech-pro": "fluid"}
-    row = lambda v: {"modes": [num(v["verbatim mode"]), num(v["clean mode"])], "raw": [v["verbatim mode"], v["clean mode"]], "change": with_range(v["clean minus verbatim"], show=signed), "places": v.get("place in verbatim mode, in clean mode") or v["places among the accurate runs"]}  # noqa: E731
+    row = lambda v: {"modes": [num(v["verbatim mode"]), num(v["clean mode"])], "raw": [v["verbatim mode"], v["clean mode"]], "change": with_range(v["clean minus verbatim"], show=signed), "places": v["place in verbatim mode, in clean mode"]}  # noqa: E731
     return {short[k]: {"name": k.split("/")[1], "original": row(v["original"]), "corrected": row(v["corrected"]), "differ": num(v["words that differ between the modes, per 100"], 1), "of": v["original"]["of"]} for k, v in w["planned"]["switch on VoxPopuli"].items()}
 
 
@@ -490,7 +497,7 @@ def second_corpus(w: dict) -> dict:
         out["closed"], out["closed_kept"] = (pct(a["recovered, percent"][k], 0) for k in ("same places, other words", "same places, other words, left-out words stay left out"))
     out["parts"] = {k: {"speeches": v["speeches"], "key": num(v["official and verbatim"]), "crowd": num(v["crowd and verbatim"])} for k, v in d["parts"].items()}
     short = {"OpenWhispr-ribbon-1": "ribbon", "qvac-TranscribePsy2-0.6B": "psy", "FluidVoice-Labs-fluid-speech-pro": "fluid"}
-    out["switch"] = {short[r]: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": v[k]["places among the accurate runs"]} for k in ("official", "verbatim")} for r, v in d["switch"].items()}
+    out["switch"] = {short[r]: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": own_places(d, r, k)} for k in ("official", "verbatim")} for r, v in d["switch"].items()}
     return out
 
 
@@ -539,7 +546,7 @@ def two_transcripts(w: dict) -> dict:
             "order": with_range(acc["nonverbatim"]), "crowd": {k: with_range(acc[k]) for k in ("crowd", "five")}, "all": num(d["order, all"]["nonverbatim"][0]), "both": f"{q['both']:,}", "opposite": pct(100 * q["opposite"] / q["both"], 0 if q["opposite"] / q["both"] >= 0.01 else 1),
             "best": {k: [best(k)[0], num(best(k)[1])] for k in ("verbatim", "nonverbatim")}, "parts": {k: num(v["order, accurate"]["nonverbatim"][0]) for k, v in d["parts"].items()},
             "points": [[r[columns.index("nonverbatim")], r[columns.index("verbatim")]] for r in d["per run"]["rows"] if r[columns.index("accurate")]],
-            "switch": {r: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": v[k]["places among the accurate runs"]} for k in ("nonverbatim", "verbatim")} for r, v in d["switch"].items()}}
+            "switch": {r: {k: {"modes": [num(v[k]["verbatim mode"]), num(v[k]["clean mode"])], "change": with_range(v[k]["clean minus verbatim"], show=signed), "places": own_places(d, r, k)} for k in ("nonverbatim", "verbatim")} for r, v in d["switch"].items()}}
 
 
 # The flawed keys that also have a careful text, by their names in the evidence and in the paper.
