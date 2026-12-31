@@ -526,6 +526,8 @@ stopped or because its 60 test transcripts did not match the public ones. Only
   26 seconds long. On Apple graphics it runs through our own loop for its steps, so we heard
   these 16 again through the library's own path on the processor. It wrote nothing again, and
   the pieces stay empty. Its public transcripts have such gaps too.
+- In the thirteenth addition "half of the errors are repaired" means that every changed word or
+  gap is repaired with a chance of one half, as in `progress.py`. The words above leave this open.
 - Parakeet Ultra comes without a processor and gets the one of its base model, Parakeet
   TDT 0.6B v3, as in the leaderboard's script. Trelis runs with the leaderboard's own
   program for it, because the library does not know the mask of its encoder.

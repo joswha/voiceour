@@ -33,7 +33,10 @@ Careful texts for one part make a larger set useful, too: add recordings from th
 transcribes. With --new-recordings the margins are for other recordings like all of these. They take every
 recording as independent, so they are too narrow if a few speakers have many recordings each.
 Rank, estimate and credit write JSON; places and repair write JSONL. Notes and counts go to standard error.
-A null rate or correlation has no denominator. Agreement is not proof of what was said.
+A null rate or correlation has no denominator. Agreement is not proof of what was said. It cannot see a
+recognizer that is better than the others: in our tests a perfect transcript took place 4 to 35 among 47 to
+99 good recognizers by a panel of five. For the best ones, or for two versions of one recognizer, trust the
+checked recordings: estimate with --panel 0 counts them alone.
 """
 
 import argparse
@@ -331,7 +334,7 @@ def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: lis
 
 
 def estimate(files: list[Path], readers: list[Texts], checked: Texts, panel: int, new: bool) -> dict:
-    cheap = panel_edits(readers, edits_apart(readers), panel)
+    cheap = panel_edits(readers, edits_apart(readers), panel) if panel else [dict.fromkeys(r, 0) for r in readers]
     size = {clip: sum(len(r[clip]) for r in readers) / len(readers) for clip in readers[0]}
     return {"panel": panel} | corrected(files, readers, checked, cheap, size, new=new)
 
@@ -527,7 +530,7 @@ def main(argv: list[str] | None = None) -> None:
         if name == "estimate":
             command.add_argument("--panel", type=int, metavar="N", default=5,
                                  help="the N recognizers closest to the others elect the text (odd, default 5); "
-                                      "give at least one file more")
+                                      "give at least one file more, or 0 to count the checked recordings alone")
             command.add_argument("--new-recordings", action="store_true",
                                  help="margins for other recordings of the same kind, too; too narrow if a few "
                                       "speakers have many recordings each")
@@ -546,7 +549,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.command in ("rank", "credit") and len(args.files) < 2:
         parser.error(f"{args.command} needs at least two recognizers")
     panel = getattr(args, "panel", None)
-    if panel is not None and not (panel % 2 and 3 <= panel < len(args.files)):
+    alone = args.command == "estimate" and panel == 0
+    if panel is not None and not alone and not (panel % 2 and 3 <= panel < len(args.files)):
         parser.error("--panel must be an odd number, at least three and smaller than the number of recognizers")
     if "share" in args and not 0 < args.share <= 1:
         parser.error("--share must be greater than zero and at most one")

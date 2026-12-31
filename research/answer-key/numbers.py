@@ -509,6 +509,21 @@ def no_key_twice(d: dict | None) -> dict:
     return {"blocks": f"{d['blocks']:,}", "verbatim": one(d["careful text: verbatim"]), "edited": one(d["careful text: nonverbatim"])}
 
 
+def progress_twice(d: dict | None) -> dict:
+    """The better versions of the ten best recognizers, and a perfect one, by the verbatim and by the edited transcript."""
+    if not d:
+        return {}
+
+    def one(v: dict) -> dict:
+        half, place, second = v["the ten best"]["50% repaired"], v["place of a perfect recognizer"], v.get("if the crowd is right wherever 80% agree")
+        count = lambda kind: "{} of {}".format(round(half["seen, percent"][kind] * half["recognizers"] / 100), half["recognizers"])  # noqa: E731
+        return {"of": v["accurate"] + 1, "place": {"vote": place["vote of five"], "crowd": place["distance to all others"], "list": place["shorter list"]}, "vote": count("vote of five"), "crowd": count("distance to all others"), "list": count("shorter list"),
+                "same": pct(v["errors of the ten best, percent"]["the vote makes the same"], 0), "fifth": [pct(x, 0) for x in half["decided right and wrong, percent"]["vote with a fifth"]],
+                "pairs": "{} of {}".format(v["pairs of the ten best"]["vote of five"]["of the decided"], v["pairs of the ten best"]["decided"]),
+                **({"conceded": one(second) | {"places": num(second["places in 100 words"], 1)}} if second else {})}
+    return {"verbatim": one(d["careful text: verbatim"]), "edited": one(d["careful text: nonverbatim"])}
+
+
 def two_transcripts(w: dict) -> dict:
     """Podcasts and earnings calls with two professional transcripts, verbatim and edited for readers: what the choice between them does to the order."""
     d = w["planned"].get("two transcripts by Rev")
@@ -517,7 +532,7 @@ def two_transcripts(w: dict) -> dict:
     acc, q, prog = d["order, accurate"], d["pairs decided by both transcripts"], d["progress"]
     columns = d["per run"]["columns"]
     best = lambda k: prog[k]["best later"] if prog[k]["best later"][1] < prog[k]["best earlier"][1] else prog[k]["best earlier"]  # noqa: E731
-    return {"checked": no_key_twice(w["planned"].get("two transcripts by Rev, no key and a fifth checked completely")), "runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
+    return {"checked": no_key_twice(w["planned"].get("two transcripts by Rev, no key and a fifth checked completely")), "progress": progress_twice(w["planned"].get("two transcripts by Rev, progress at the top")), "runs": d["runs"], "accurate": d["accurate"], "recordings": d["groups redrawn"], "own": pct(d["the better text scored by the flawed key"]["word errors"]), "beat": d["the better text scored by the flawed key"]["recognizers with fewer"],
             "order": with_range(acc["nonverbatim"]), "crowd": {k: with_range(acc[k]) for k in ("crowd", "five")}, "all": num(d["order, all"]["nonverbatim"][0]), "both": f"{q['both']:,}", "opposite": pct(100 * q["opposite"] / q["both"], 0 if q["opposite"] / q["both"] >= 0.01 else 1),
             "best": {k: [best(k)[0], num(best(k)[1])] for k in ("verbatim", "nonverbatim")}, "parts": {k: num(v["order, accurate"]["nonverbatim"][0]) for k, v in d["parts"].items()},
             "points": [[r[columns.index("nonverbatim")], r[columns.index("verbatim")]] for r in d["per run"]["rows"] if r[columns.index("accurate")]],
@@ -688,6 +703,40 @@ def fifth(w: dict) -> dict:
         "curve": curve}
 
 
+def unseen(w: dict) -> dict:
+    """Would a yardstick notice progress? Better versions of the accurate recognizers, and a perfect one."""
+    d, crowd, names, half = w["later"]["progress at the top"], w["later"]["progress at the top, if the crowd is right wherever 80% agree"], FLAWED | {"Europarl-ASR": SECOND}, "50% repaired"
+    span = lambda values, show=pct, **more: [show(f(values), **({"digits": 0} | more)) for f in (min, max)]  # noqa: E731
+
+    def seen(v: dict, group: str, kind: str, part: str = half) -> float:  # the evidence rounds the shares, the counts give them back
+        n = v[group][part]["recognizers"]
+        return 100 * round(v[group][part]["seen, percent"][kind] * n / 100) / n
+
+    again = w["later"]["progress at the top, independent recount"]
+    last, four = crowd["Europarl-ASR"], [v for k, v in crowd.items() if k != "Europarl-ASR"]
+    count = lambda v, group: f"{round(seen(v, group, 'vote of five') * v[group][half]['recognizers'] / 100)} of {v[group][half]['recognizers']}"  # noqa: E731
+    calls = next(k for k in d if k.startswith("Earnings"))
+    rest, near, tuned = [v for k, v in d.items() if k != calls], [v for k, v in d.items() if k != "Europarl-ASR"], w["later"]["a tuned weight for the cheap count"]
+    pairs = lambda v: (v["pairs of the ten best"]["vote of five"]["of the decided"], v["pairs of the ten best"]["decided"])  # noqa: E731
+    fifth_ = [v["the ten best"][half]["decided right and wrong, percent"]["vote with a fifth"] for v in d.values()]
+    small = {k: [v["the ten best"]["10% repaired"]["decided right and wrong, percent"][k][0] for v in d.values()] for k in ("the fifth alone", "vote with a fifth")}
+    best = lambda label: [v[label]["ten best: decided"] for v in tuned.values()]  # noqa: E731
+    return {
+        "rows": [{"name": names[k].split(", seven")[0].split(", transcript")[0].split(", record")[0].split(", official")[0], "of": v["accurate"] + 1, **({"vote2": crowd[k]["place of a perfect recognizer"]["vote of five"], "top2": count(crowd[k], "the ten best")} if k in crowd else {"vote2": "", "top2": ""}), **{short: v["place of a perfect recognizer"][long] for short, long in (("key", "first key"), ("crowd", "distance to all others"), ("vote", "vote of five"), ("list", "shorter list"))},
+                  "same": pct(v["errors of the ten best, percent"]["the vote makes the same"], 0), "right": pct(v["errors of the ten best, percent"]["the vote is right"], 0),
+                  "top": count(v, "the ten best"), "others": count(v, "the others"), "pairs": "{} of {}".format(*pairs(v))} for k, v in d.items()],
+        "top_rest": max(seen(v, "the ten best", kind, part) for v in rest for kind in ("vote of five", "distance to all others") for part in v["the ten best"]), "top_calls": pct(seen(d[calls], "the ten best", "vote of five"), 0),
+        "others": span([seen(v, "the others", "vote of five") for v in d.values()]), "crowd_others": span([seen(v, "the others", "distance to all others") for v in d.values()]),
+        "list": span([seen(v, "the ten best", "shorter list") for v in d.values()]), "same": span([v["errors of the ten best, percent"]["the vote makes the same"] for v in rest]), "same_calls": pct(d[calls]["errors of the ten best, percent"]["the vote makes the same"], 0),
+        "near": "{} of {}".format(*(sum(x) for x in zip(*map(pairs, near), strict=True))), "second": "{} of {}".format(*pairs(d["Europarl-ASR"])), "second_key": d["Europarl-ASR"]["pairs of the ten best"]["first key"]["of the decided"],
+        "fifth": span([x[0] for x in fifth_]), "fifth_wrong": pct(max(x[1] for x in fifth_)), "small": {"alone": span(small["the fifth alone"]), "vote": span(small["vote with a fifth"])},
+        "families": {"n": [f(v["families among the ten best"] for v in again.values()) for f in (min, max)], "seen": [again[k]["the best of each of ten families, seen by the vote"] for k in d if k != calls], "calls": again[calls]["the best of each of ten families, seen by the vote"]},
+        "conceded": {"places": span([v["places conceded in 100 words"] for v in four], num, digits=1), "top": span([seen(v, "the ten best", "vote of five") for v in four]), "place": [f([v["place of a perfect recognizer"]["vote of five"] for v in four]) for f in (min, max)],
+                     "second": {"places": num(last["places conceded in 100 words"], 1), "top": count(last, "the ten best"), "place": last["place of a perfect recognizer"]["vote of five"], "of": last["accurate"] + 1}},
+        "ten": {"alone": span(best("fifth alone")), "vote": span(best("vote of five, weight 1")), "tuned": span(best("vote of five, weight tuned")), "narrower": pct(max(100 * (1 - v["vote of five, weight tuned"]["margin"] / v["vote of five, weight 1"]["margin"]) for v in tuned.values()), 0), "list": span(best("list, weight 1"))},
+    }
+
+
 def why(w: dict) -> dict:
     """What harms an order, the places of a key's errors or its words? A recognizer profits only by making the same error at the same place."""
     d = w["later"]["place or words, what harms the order"]
@@ -789,6 +838,13 @@ def second_gates(w: dict) -> dict:
         held, reversed_ = r7["right rate within the margin, percent"], r7["of them the wrong way, percent: median and 95%"][0]
         put("R7", f"{pct(held, 0)}; {pct(reversed_)}", held >= 90 and reversed_ <= 1)
         put("R8", f"{num(r8[0])}; {num(r8[1])}", r8[0] >= 0.9 and r8[0] - r8[1] >= 0.05)
+    if d := p.get("two transcripts by Rev, progress at the top"):
+        r9, r10, r11, r12, (decided, same) = d["predictions"].values()
+        put("R9", pct(r9[0], 0), r9[0] <= 20)
+        put("R10", f"{r10[0]}; {r10[1]}", r10[0] >= 10 and r10[1] >= 2)
+        put("R11", f"{pct(min(x[0] for x in r11), 0)}; {pct(max(x[1] for x in r11), 0)}", min(x[0] for x in r11) >= 95 and max(x[1] for x in r11) <= 1)
+        put("R12", pct(r12, 0), r12 >= 80)
+        put("R13", f"{same} of {decided}", same <= 0.75 * decided)
     return out
 
 
@@ -878,7 +934,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": more, "second_held": sum(g["holds"] for g in more.values()), "second_count": len(more), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "fifth": fifth(second), "why": why(second),
+        "unseen": unseen(second), "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": more, "second_held": sum(g["holds"] for g in more.values()), "second_count": len(more), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "fifth": fifth(second), "why": why(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

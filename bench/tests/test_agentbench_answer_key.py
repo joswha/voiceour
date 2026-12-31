@@ -304,6 +304,18 @@ def test_recordings_without_a_careful_text_narrow_the_margins_for_new_ones(tmp_p
     assert more[1] == pytest.approx(alone[1] / 5 ** 0.5)  # five times the recordings, and the panel is never wrong
 
 
+def test_without_a_panel_only_the_checked_recordings_count(tmp_path, capsys):
+    said = {f"c{i}": "a b c d e" for i in range(8)}
+    old = write(tmp_path / "old", **said | {"c0": "a b c d x", "c1": "a b x y z", "c7": "x x x x x"})
+    new = write(tmp_path / "new", **said | {"c1": "a b x y z"})
+    part = write(tmp_path / "part", **{clip: said[clip] for clip in ("c0", "c1", "c2", "c3")})
+    result, _ = run(capsys, "estimate", old, new, "--checked", part, "--panel", "0")
+    better, worse = result["recognizers"]
+    assert (Path(better["file"]).name, better["wer_pct"], worse["wer_pct"]) == ("new", 15, 20)  # not the errors in c7
+    # They differ by one error in one of four recordings of five words: squares 9, 1, 1, 1 sixteenths.
+    assert worse["behind_first_margin_95"] == pytest.approx(1.96 * 100 * (12 / 16 / 3 / 4 * 0.5) ** 0.5 / 5)
+
+
 def test_checked_recordings_must_be_among_the_others(tmp_path, capsys):
     files = [write(tmp_path / name, x="one", y="two") for name in "abcd"]
     with pytest.raises(ValueError, match="extra ids .*z"):

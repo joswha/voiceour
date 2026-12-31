@@ -11628,6 +11628,55 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   60 invented recordings: its own counts gave the same rates and margins, which held in 93% of
   200 other draws.
 
+## AgentBench W15: progress at the top — 2026-12-31
+
+**A vote of five recognizers orders the accurate ones nearly as a careful text does, but it does
+not see progress at the top.** Every accurate recognizer got better versions of itself: each of
+its errors against the careful text is repaired with the same chance, everything else stays. A
+yardstick sees the better version if it charges it fewer errors than the old one. With everything
+repaired it is the careful text itself, a perfect recognizer. This is a search on open recordings
+without a plan. The test on two transcripts by Rev is in the
+[protocol](../research/prereg/agentbench-w15.md) (thirteenth addition) and still runs.
+
+| Flawed key | Place of a perfect recognizer: flawed key | Distance to all | Vote of five | Errors of the ten best that the vote makes too | Better versions that the vote sees, half repaired: ten best | Others | Pairs of the ten best that the careful text decides, and the vote's side in them |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| VoxPopuli, record of the parliament | 54 of 100 | 30 | 16 | 57% | 0 of 10 | 77 of 89 | 13 of 13 |
+| LibriSpeech clean, seven workers | 62 of 79 | 53 | 35 | 61% | 0 of 10 | 30 of 68 | 5 of 5 |
+| LibriSpeech other, seven workers | 60 of 78 | 37 | 19 | 51% | 0 of 11 | 52 of 66 | 21 of 23 |
+| Earnings-22, three calls in 35 blocks | 5 of 48 | 10 | 4 | 39% | 6 of 10 | 37 of 37 | 12 of 12 |
+| Europarl-ASR, official text | 11 of 50 | 33 | 26 | 68% | 0 of 10 | 21 of 39 | 15 of 34 |
+
+- **Why.** A repaired error usually brings a recognizer closer to the vote where the vote is
+  right, and moves it away where the vote has made the same error. With 10%, 25% or all of the
+  errors repaired the vote sees none of the better versions of the ten best either, except on
+  Earnings-22 (50% to 70%). The distance to all others sees none on the same four sets and 10% to
+  20% on Earnings-22.
+- **If the crowd is right.** Some of the shared errors may be errors of the careful text. If the
+  crowd is right wherever at least 80% of all recognizers have the same other wording, the vote
+  sees 5 of 11, 6 of 10, 9 of 10, 9 of 10 and 0 of 10 of these better versions, in the order of
+  the table, and a perfect recognizer takes place 4, 1, 1, 2 and 16. These are 0.4 to 0.8 places
+  in 100 words, and 1.3 on Europarl-ASR. Only a listener can say who is right there.
+- **Real recognizers.** Among those of today the vote mostly takes the right side. Of the pairs
+  of the ten best that the careful text decides it has 51 of 53 on four sets, but 15 of 34 on
+  Europarl-ASR. There the ten best often share small words with the vote: _the_, _a_ and _and_,
+  dropped, added or exchanged.
+- **A listener sees it.** By the key that the shorter list has mended a perfect recognizer is
+  first on all five sets. Of the better versions of the ten best, half repaired, this key sees
+  10, 2, 11, 10 and 9 in the order of the table. With a random fifth checked completely and the
+  vote, 97% to 100% of these cases are decided right and none wrong.
+- **The vote helps little to compare the best.** If a tenth of the errors is repaired, the fifth
+  alone decides 65% to 100% of the cases right, with the vote 28% to 100%. Of the pairs of the
+  ten best real recognizers the fifth alone decides 11% to 58%, with the vote 11% to 44%, with
+  the shorter list 27% to 76%. A weight for the vote that is fitted for each pair gives 13% to
+  60%, but the margins hold a little less often (86% on Earnings-22, 91% to 95% elsewhere).
+  `estimate --panel 0` counts the checked recordings alone.
+- **An independent recount** with another aligner, another vote and other draws found the four
+  zeros in 123 of 128 draws of the repairs; in the others the vote saw one of ten on VoxPopuli.
+  If exactly half of the scored errors are repaired it sees one of ten there in 20 of 64 draws.
+  Ten best that were chosen on one half and tested on the other half give the same picture (0.4,
+  0.0, 0.1, 6.3 and 0.0 of ten). The ten best come from three to six families: of the best
+  recognizers of ten different families the vote sees 2, 0, 3, 7 and 1.
+
 ## AgentBench W14: first place without hearing — 2026-12-31
 
 **A program that sees only the transcripts of other recognizers, and was trained on
