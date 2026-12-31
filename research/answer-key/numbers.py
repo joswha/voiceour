@@ -658,6 +658,7 @@ def fifth(w: dict) -> dict:
     curve = {name: line(d[k]) for name, k in (("vox", "VoxPopuli, record of the parliament"), ("europarl", "Europarl-ASR"), ("earnings", "Earnings-22, transcript by Rev, three calls"))}
     short = [k for k in d if d[k]["recordings"] > 500]  # sets of short recordings: the row with 60 to 80 of them
     some = {k: next(i for i, x in enumerate(d[k]["recordings checked"]) if 60 <= x <= 80) for k in short}
+    times = [(line(v)["part"][line(v)["fifth"]] / line(v)["vote"][line(v)["fifth"]]) ** 2 for v in d.values()]  # how many times the checked recordings, for a small part
     early = {k: [ways[k]["mended from the flawed key"]["5%"][kind]["order"][0] for kind in ("alone", "own")] for k in ways}
     tried = w["later"]["the public commands for a part checked completely, on VoxPopuli"]
     few = w["later"]["a fifth checked completely, who elects the text"]
@@ -678,6 +679,7 @@ def fifth(w: dict) -> dict:
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
         "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()), 0)},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
+        "times": span(times, digits=1),
         "some": {"recordings": [f(d[k]["recordings checked"][i] for k, i in some.items()) for f in (min, max)], "vote": span([d[k]["margin by number of recordings"]["vote of five"][i] for k, i in some.items()], digits=1), "part": span([d[k]["margin by number of recordings"]["the part alone"][i] for k, i in some.items()], digits=1)},
         "curve": curve}
 
