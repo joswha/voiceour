@@ -682,6 +682,7 @@ def fifth(w: dict) -> dict:
     few = w["later"]["a fifth checked completely, who elects the text"]
     typed = {k: v["the flawed text"] for k, v in w["later"]["a fifth written by typists"].items()}
     fresh = w["later"]["recordings that nobody transcribes"]
+    tried_ = w["later"]["the public commands on two hours of sound"]
     crew0 = [v["whole groups"]["N = 1 n"] for v in fresh.values() if 30 < v["groups"] < 100 and v["groups"] < v["recordings"]]
     lone, crew = ([v[k]["N = 5 n"] for v in fresh.values() if few(v)] for k, few in (("single recordings", bool), ("whole groups", lambda v: 30 < v["groups"] < 100 and v["groups"] < v["recordings"])))
     others = [v["the others"] for v in w["later"]["a fifth checked completely, weak recognizers"].values()]
@@ -701,6 +702,7 @@ def fifth(w: dict) -> dict:
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
         "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()))},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
+        "try": {"minutes": round(sum(tried_["seconds on a Mac Studio with 96 GB"].values()) / 60), "off": num(tried_["error of the rates, points, median"], 1), "margin": num(tried_["margin, median"], 1), "holds": round(2 * tried_["margin holds, percent"]), "order": num(tried_["order, median and lowest"][0])},
         "new": {"worth": span([v["worth"] for v in lone], digits=1), "holds": span([v["holds, percent"] for v in lone], pct, digits=0), "speakers": span([v["holds, percent"] for v in crew], pct, digits=0), "speakers_without": span([v["holds, percent"] for v in crew0], pct, digits=0), "sets": len(crew)},
         "small": {n: span([v[n]["pair held"] for k, v in w["later"]["how many recordings must be checked"].items() if not k.startswith("Earnings")], pct, digits=0) for n in ("5", "20", "50", "70")} | {"top_wrong": pct(max(v["50"]["ten best: of them wrong"] for k, v in w["later"]["how many recordings must be checked"].items() if "50" in v), 0)},
         "times": span(times, digits=1), "others": {"narrower": span([100 * (1 - v["vote of five"]["margin"] / v["the fifth alone"]["margin"]) for v in others], pct, digits=0), "holds": span([v["vote of five"]["holds, percent"] for v in others], pct, digits=0)},

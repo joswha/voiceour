@@ -11639,6 +11639,12 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
   `panel_transcribe.py` now reads in a process of its own and replaces it when it holds a third
   of what Metal may use; the transcripts of MOSS stayed the same on 60 recordings. And with five
   checked recordings the margins were 0.0, so the commands now warn below 50.
+- **The whole way on two hours.** The seven recognizers then read all 628 recordings on the Mac
+  Studio (96 GB) in 17 minutes: 24 to 258 s for each, up to nine processes one after the other,
+  at most 40 GB for one. With their transcripts as further voters, ten accurate recognizers drawn
+  twenty times and a fifth with the words of the correction, `estimate` was 0.11 points off at
+  the median, its margins (0.38 at the median) held in 198 of 200 cases, and the order of the ten
+  agreed at 0.988, at worst 0.939.
 
 ## AgentBench W15: progress at the top — 2026-12-31
 
