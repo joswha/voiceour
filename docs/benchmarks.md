@@ -11362,7 +11362,9 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   skipped: if they keep the words of the key, VoxPopuli reaches 0.95 and Earnings-22 0.79.
 - **Who is first.** The best accurate recognizer by the six flawed keys takes places 25 to 56
   by the careful text (44 of 47 by Rev's transcript), up to 4.4 points behind the best. The
-  best one by the mended keys takes places 1 to 3, at most 0.12 points behind.
+  best one by the mended keys takes places 1 to 3, at most 0.12 points behind. With seven
+  drawn at random from all, 200 times, the median place is 1 to 3 and the worst 11, on
+  VoxPopuli, 0.43 points behind.
 - **A page for the listener.** [listen_sheet.py](../bench/agentbench/listen_sheet.py) makes one
   HTML page. It plays each place of the shorter list, offers the wordings of the key and of the
   recognizers without saying whose they are, and has a random tenth of the recordings checked

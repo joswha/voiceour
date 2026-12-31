@@ -551,6 +551,7 @@ def shorter(w: dict) -> dict:
     first = l["the best recognizer by a flawed and by a mended key"]
     behind = [[v[label]["points behind the best"] for v in first.values()] for label in ("the flawed key", "mended, shorter list")]
     places = [[v[label]["place by the careful text"] for v in first.values()] for label in ("the flawed key", "mended, shorter list")]
+    luck = [v["shorter list"] for v in l["the best recognizer by a mended key, random panels"].values()]
     for row, k in zip(rows, FLAWED, strict=True):
         row["first"] = [first[k][label]["place by the careful text"] for label in ("the flawed key", "mended, shorter list")]
     wrong = {k: v["taken unheard"]["not as in the careful text, percent"] for k, v in favor.items()}
@@ -559,6 +560,7 @@ def shorter(w: dict) -> dict:
     vox = drawn["VoxPopuli, record of the parliament"]["drawn from all"]
     return {"rows": rows, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows),
             "first": [[min(p), max(p)] for p in places], "behind": [num(max(behind[0]), 1), num(max(behind[1]))],
+            "luck": {"median": [min(v["place"][0] for v in luck), max(v["place"][0] for v in luck)], "worst": max(v["place"][2] for v in luck), "behind": num(max(v["points behind"][2] for v in luck))},
             "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())),
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 
