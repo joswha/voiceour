@@ -143,6 +143,31 @@ Digest of the record that names every program, list and input:
 
 `frozen.json` sha256 `be4087c9a3e9e71a9aa5a83ef0a1c5e3e478086433ee6fc907889131ff090fee`
 
+## Addition of 31 December, 05:15: where to listen
+
+Written after part C was scored and before any recognizer was compared with a text
+of Europarl-ASR. **Part C failed**, both C1 and C2: careless keys do disturb the
+order. The numbers will be in the [record](../../docs/benchmarks.md).
+
+Afterwards, on the open recordings of VoxPopuli and LibriSpeech, we asked how much
+of a flawed key a careful listener must check to repair the order. We corrected
+the flawed key only at the places where at least 30% of the recognizers agree on
+one alternative, and took there the words of the careful text. The order then
+agrees with the order by the whole careful text, with rank correlations of 0.99
+on all three keys, instead of −0.03, 0.59 and 0.56 before. The places are 5.3, 4.0
+and 6.8 per 100 words. As many places drawn at random give 0.01, 0.65 and 0.72.
+That was a search. This is its test, on Europarl-ASR with the official and the
+verbatim text:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T1 | The official text, corrected only where at least 30% of the recognizers agree on one alternative, orders the accurate recognizers like the whole verbatim text, with a rank correlation of at least 0.95 | 0.98 |
+| T2 | As many places drawn at random give a correlation that is at least 0.30 lower | 0.1 |
+| T3 | Those places are at most 15 per 100 words of the official text | 9 |
+
+Digests: `score_where.py` sha256 `95ae276bb2b9546b30d4fb59bb8c9509ac1d1d29f2df98ca21e8b6ba0fde1a7f`,
+`where.py` sha256 `8fdc76a775c7a0baa0c8b8e0026990ac22522914ca3be6bbff8b1fcb3fc581fc`.
+
 ### Known limits
 
 This is the same parliament as VoxPopuli, so parts E and M say nothing about
