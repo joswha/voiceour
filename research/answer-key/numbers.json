@@ -6069,35 +6069,76 @@
   "rows": [
    {
     "name": "VoxPopuli, record of the parliament",
+    "sure": "2.7",
+    "sure_careful": "0.5",
     "flawed": "0.02 (−0.09 to 0.14)",
     "careful": "0.99 (0.98 to 0.99)"
    },
    {
     "name": "LibriSpeech clean, seven crowd workers",
+    "sure": "2.9",
+    "sure_careful": "0.5",
     "flawed": "0.73 (0.62 to 0.82)",
     "careful": "0.96 (0.94 to 0.98)"
    },
    {
     "name": "LibriSpeech clean, one crowd worker",
+    "sure": "7.9",
+    "sure_careful": "0.5",
     "flawed": "0.67 (0.54 to 0.78)",
     "careful": "0.96 (0.94 to 0.98)"
    },
    {
     "name": "LibriSpeech other, seven crowd workers",
+    "sure": "4.3",
+    "sure_careful": "0.8",
     "flawed": "0.60 (0.51 to 0.68)",
     "careful": "0.99 (0.98 to 0.99)"
    },
    {
     "name": "LibriSpeech other, one crowd worker",
+    "sure": "9.2",
+    "sure_careful": "0.8",
     "flawed": "0.61 (0.50 to 0.71)",
     "careful": "0.99 (0.98 to 0.99)"
    },
    {
     "name": "Earnings-22, transcript by Rev, three calls",
+    "sure": "2.5",
+    "sure_careful": "0.6",
     "flawed": "0.42 (0.30 to 0.51)",
     "careful": "0.95 (0.86 to 0.97)"
    }
   ],
+  "today": [
+   {
+    "name": "AMI, present key",
+    "sure": "1.6",
+    "flawed": "0.96"
+   },
+   {
+    "name": "GigaSpeech, present key",
+    "sure": "3.0",
+    "flawed": "0.95"
+   },
+   {
+    "name": "SPGISpeech, present key",
+    "sure": "0.8",
+    "flawed": "0.99"
+   }
+  ],
+  "sure": {
+   "flawed": [
+    "2.5",
+    "9.2"
+   ],
+   "careful": [
+    "0.5",
+    "0.8"
+   ],
+   "giga": "3.0",
+   "vox": "2.7"
+  },
   "highest": "0.73",
   "lowest": "0.946",
   "half": {
@@ -6454,6 +6495,17 @@
    ],
    "worst": 11,
    "behind": "0.43"
+  },
+  "good": {
+   "places": [
+    "0.5",
+    "0.8"
+   ],
+   "order": "0.995",
+   "level": [
+    "0.4",
+    "0.7"
+   ]
   },
   "favor": [
    "0.03",

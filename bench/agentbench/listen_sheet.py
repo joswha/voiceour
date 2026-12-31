@@ -4,8 +4,10 @@
     python listen_sheet.py apply answers.json seven/*.jsonl --key key.jsonl > mended.jsonl
 
 Use about seven recognizers of different families, as panel_transcribe.py runs them. You hear a place
-if at least two of them agree against the key there. If six agree, their words are taken unheard. A
-random tenth of the recordings is checked completely, to tell how much the error rates are too low.
+if at least two of them agree against the key there. If six agree, their words are taken unheard. The
+number of these places is a sign of how many errors the key has: careful texts had fewer than one in 100
+words, flawed keys 2.5 or more. A random tenth of the recordings is checked completely, to tell how
+much the error rates are too low.
 
 Keep listen_sheet.html and answer_key.py beside this file. Give one JSONL file per recognizer. Each
 line is {"id":"clip1","text":"we met"}, as in answer_key.py. Use the same ids in the key. An id names
@@ -114,10 +116,10 @@ def questions(key: Texts, raw: dict[str, str], readers: list[Texts], share: floa
                           "start": starts[lo] / length if lo else 0,
                           "end": (starts[hi] - 1) / length if hi < len(ref) else 1})
             heard += hi - lo
-    total = sum(map(len, key.values()))
-    fraction = f" ({heard / total:.1%})" if total else ""
-    print(f"Recordings: {len(key)}. Changes proposed: {places}. Places taken unheard: {len(taken)}. "
-          f"Items to hear: {len(items)}, with {heard} of {total} words{fraction}. "
+    total = max(1, sum(map(len, key.values())))
+    print(f"Recordings: {len(key)}. Changes proposed: {places}. "
+          f"Places taken unheard: {len(taken)}, {100 * len(taken) / total:.1f} in 100 words. "
+          f"Items to hear: {len(items)}, with {heard / total:.1%} of the words. "
           f"Complete checks: {len(whole)}.", file=sys.stderr)
     return items, taken
 

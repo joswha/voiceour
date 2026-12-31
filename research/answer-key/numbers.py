@@ -518,12 +518,18 @@ def alarm(w: dict) -> dict:
     """Does the order by a key agree with the order by a vote of five, which needs no key?"""
     l = w["later"]
     known = l["an alarm for flawed keys"]
-    rows = [{"name": name, "flawed": with_range(known[k]["flawed and five"]), "careful": with_range(known[k]["careful and five"])} for k, name in FLAWED.items()]
     present = l["the present keys and the named panel"]
+    sure = {who: {k: v["six of seven agree"] for k, v in keys.items()} for who, keys in l["places where six of seven recognizers agree against a key"].items()}
+    same = {"LibriSpeech clean, one amateur": "LibriSpeech clean, seven amateurs", "LibriSpeech other, one amateur": "LibriSpeech other, seven amateurs"}  # one book for both keys
+    rows = [{"name": name, "sure": num(sure["flawed"][k], 1), "sure_careful": num(sure["careful"][same.get(k, k)], 1), "flawed": with_range(known[k]["flawed and five"]), "careful": with_range(known[k]["careful and five"])}
+            for k, name in FLAWED.items()]
+    today = [{"name": f"{k}, present key", "sure": num(sure["present"][k], 1), "flawed": num(present[k]["key and vote of five"])} for k in ("AMI", "GigaSpeech", "SPGISpeech")]
+    ends = lambda keys: [num(min(keys.values()), 1), num(max(keys.values()), 1)]  # noqa: E731
     few = l["an alarm for flawed keys, few recognizers"]
     blind = l["an alarm for flawed keys, without knowing who is accurate"]
     values = lambda who, key: [v[who][key] for k, v in blind.items()]  # noqa: E731
-    return {"rows": rows, "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min(v["careful and five"][0] for v in known.values() if isinstance(v, dict)), 3),
+    return {"rows": rows, "today": today, "sure": {"flawed": ends(sure["flawed"]), "careful": ends(sure["careful"]), "giga": num(sure["present"]["GigaSpeech"], 1), "vox": num(sure["flawed"]["VoxPopuli, record of the parliament"], 1)},
+            "highest": num(max(v["flawed and five"][0] for v in known.values() if isinstance(v, dict))), "lowest": num(min(v["careful and five"][0] for v in known.values() if isinstance(v, dict)), 3),
             "half": {"flawed": num(max(values("closest half", "flawed"))), "careful": num(min(values("closest half", "careful")))}, "all": {"flawed": num(max(values("all", "flawed"))), "careful": num(min(values("all", "careful")))}, "present": {k: num(v["key and vote of five"], 3) for k, v in present.items()},
             "work": {k: {"places": f"{v['places']:,}", "per": num(v["per 100 words"], 1), "hours": num(v["hours"], 1)} for k, v in present.items()},
             "few": {name: {n: {k: [num(x) for x in v[k]] for k in ("flawed", "careful")} for n, v in few[name].items()} for name in few}, "draws": f"{few['VoxPopuli, record of the parliament']['40']['draws']:,}"}
@@ -551,6 +557,7 @@ def shorter(w: dict) -> dict:
     first = l["the best recognizer by a flawed and by a mended key"]
     behind = [[v[label]["points behind the best"] for v in first.values()] for label in ("the flawed key", "mended, shorter list")]
     places = [[v[label]["place by the careful text"] for v in first.values()] for label in ("the flawed key", "mended, shorter list")]
+    good = list(l["the shorter list on keys that are right already"].values())
     luck = [v["shorter list"] for v in l["the best recognizer by a mended key, random panels"].values()]
     for row, k in zip(rows, FLAWED, strict=True):
         row["first"] = [first[k][label]["place by the careful text"] for label in ("the flawed key", "mended, shorter list")]
@@ -561,6 +568,8 @@ def shorter(w: dict) -> dict:
     return {"rows": rows, "vox": rows[0], "earnings": rows[-1], "lowest": min(r["short"] for r in rows),
             "first": [[min(p), max(p)] for p in places], "behind": [num(max(behind[0]), 1), num(max(behind[1]))],
             "luck": {"median": [min(v["place"][0] for v in luck), max(v["place"][0] for v in luck)], "worst": max(v["place"][2] for v in luck), "behind": num(max(v["points behind"][2] for v in luck))},
+            "good": {"places": [num(min(v["taken unheard"] for v in good), 1), num(max(v["taken unheard"] for v in good), 1)], "order": num(min(v["order"] for v in good), 3),
+                     "level": [num(min(-v["level, median"] for v in good), 1), num(max(-v["level, median"] for v in good), 1)]},
             "favor": [num(min(gains)), num(max(gains))], "usual": [num(min(usual)), num(max(usual))], "wrong": [pct(min(others)), pct(max(others))], "wrong_earnings": pct(max(wrong.values())),
             "drawn": {k: [num(x, 3) for x in vox[label]["order"][:2]] for k, label in (("every", "all heard"), ("short", "6 or more of seven agree: their words"))}}
 

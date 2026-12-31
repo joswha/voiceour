@@ -11254,6 +11254,32 @@ follows was found afterwards, without a plan.
   Parakeet TDT 0.6B v3, and the switch turns on learned weights, not only a rule for
   writing.
 
+## AgentBench W15: how many errors a key has — 2026-12-31
+
+**Seven recognizers are enough for a first sign that a key has many errors.** We counted the places
+where at least six of the [named seven](#agentbench-w15-where-to-listen--2026-12-31) agree on
+the same alternative to a key, both halves of every set. This is a search on open recordings.
+
+| Key | Places in 100 words | The careful text of the same recordings |
+|---|---:|---:|
+| VoxPopuli, record of the parliament | 2.7 | 0.5 |
+| LibriSpeech clean, seven workers, one worker | 2.9, 7.9 | 0.5 |
+| LibriSpeech other, seven workers, one worker | 4.3, 9.2 | 0.8 |
+| Earnings-22, transcript by Rev, three calls | 2.5 | 0.6 |
+| AMI, present key | 1.6 | |
+| GigaSpeech, present key | 3.0 | |
+| SPGISpeech, present key | 0.8 | |
+
+- **Nobody has listened to the present keys.** On the flawed keys the careful text has the
+  same words as the recognizers at 90% to 98% of these words and gaps.
+- **It counts strong disagreements, not errors.** Conventions, an editing style or mistakes
+  that the seven share can cause them too. The scorer forgives 6% of the places on
+  GigaSpeech and 3% on the original VoxPopuli key (split compounds). An independent recount
+  found the same rates.
+- **Many errors do not make a bad order.** GigaSpeech has more such places than the record of
+  the parliament, but it raises no alarm in the next section.
+- `listen_sheet.py make` prints the number.
+
 ## AgentBench W15: an alarm for flawed keys — 2026-12-31
 
 **Whether a key orders recognizers badly shows without a careful text. For all six flawed
@@ -11360,6 +11386,10 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   Earnings-22. By such a key the error rates of the seven fall 0.03 to 0.08 points more than
   those of other families, 0.02 to 0.04 even if all places are heard. The places cannot be
   skipped: if they keep the words of the key, VoxPopuli reaches 0.95 and Earnings-22 0.79.
+- **On a key that is right already** the shorter list changes 0.5 to 0.8 places in 100 words
+  unheard. That was tried with the four careful texts themselves and a listener who confirms
+  every place. The order stays at 0.995 or more, but the median error rate falls by 0.4 to
+  0.7 points. `--accept 0` lets the listener hear every place.
 - **Who is first.** The best accurate recognizer by the six flawed keys takes places 25 to 56
   by the careful text (44 of 47 by Rev's transcript), up to 4.4 points behind the best. The
   best one by the mended keys takes places 1 to 3, at most 0.12 points behind. With seven
