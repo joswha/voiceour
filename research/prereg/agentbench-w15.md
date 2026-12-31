@@ -277,6 +277,36 @@ style the five recognizers share will not ring.
 Digests: `score_alarm.py` sha256 `72d66feea2f784b2850581eed52120893b73c5a94086ba5aeaa69eff010fbeb0`,
 `alarm.py` sha256 `d7ae143e56a1bf6eb38ae1728a0310778c10a5c309ec2cc4f7ee77eb9c4839d6`.
 
+## Seventh addition, 31 December: a shorter list for the listener
+
+Also written before any recognizer was compared with a text of Europarl-ASR. Must a
+person hear every marked place? On the open recordings we let the named seven point as in
+T6. Where at least six of them agree on one alternative at every marked place of a
+region, their words were taken unheard. The careful text's words were taken only in the
+other regions. (A region is a run of marked places next to each other.) This was a search:
+
+| Key | Marked regions in 100 words | Left to hear | Order, all heard | Order, the shorter list |
+| --- | ---: | ---: | ---: | ---: |
+| VoxPopuli, record of the parliament | 5.7 | 3.0 | 0.996 | 0.995 |
+| LibriSpeech clean, seven workers | 4.2 | 1.3 | 0.994 | 0.992 |
+| LibriSpeech clean, one worker | 9.2 | 1.3 | 0.995 | 0.994 |
+| LibriSpeech other, seven workers | 7.1 | 2.8 | 0.998 | 0.997 |
+| LibriSpeech other, one worker | 12.1 | 2.9 | 0.999 | 0.997 |
+| Earnings-22, transcript by Rev, three calls | 8.7 | 6.2 | 0.991 | 0.989 |
+
+With seven recognizers drawn at random from all, 200 times, one draw in twenty lies below
+0.951 on VoxPopuli, 0.985 and 0.994 on LibriSpeech and 0.965 on Earnings-22, against 0.958,
+0.988, 0.996 and 0.975 if everything is heard. A limit of five instead of six leaves less to
+hear but was not safe on Earnings-22 (0.869). The places where nearly all recognizers contradict a key
+are its surest errors, and they cost everybody the same. The test on Europarl-ASR:
+
+| | Prediction and limit | Expected |
+| --- | --- | --- |
+| T9 | The named seven point, and where at least six agree their words are taken unheard: the order of the accurate recognizers by this key has a rank correlation of at least 0.95 with the order by the verbatim text, and at most 70% of the marked regions are heard | 0.985 and 55% |
+
+Digests: `score_half.py` sha256 `eaf0069fa5668348aa2d2d3289e37b495ce40c5ff914a9001b193045ece59dfc`,
+`half.py` sha256 `3c4350551dd105a3cf7130bba26660b341afe02e0c59e5fd40fffd5abeb74e6e`.
+
 ## Technical changes since the freeze
 
 All were made before any score on the recordings concerned, because a recognizer

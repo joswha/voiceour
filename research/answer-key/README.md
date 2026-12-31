@@ -19,6 +19,7 @@ uv --no-config run --no-project --python 3.12 --with typst==0.15.2 python -c \
 ```
 
 The PDF stays out of Git. The tools of the paper are
-[answer_key.py](../../bench/agentbench/answer_key.py), which compares transcripts and keys, and
+[answer_key.py](../../bench/agentbench/answer_key.py), which compares transcripts and keys,
 [panel_transcribe.py](../../bench/agentbench/panel_transcribe.py), which runs seven open recognizers
-on a folder of recordings. `--help` explains them.
+on a folder of recordings, and [listen_sheet.py](../../bench/agentbench/listen_sheet.py), which makes
+a page for listening where they contradict a key and writes the mended key. `--help` explains them.

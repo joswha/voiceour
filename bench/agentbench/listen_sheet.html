@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; base-uri 'none';
+  form-action 'none'; script-src 'sha256-yoV9PS2IEVtHMBPd84O0bo7TrTOSk0thVAYnxAxxOcU=';
+  style-src 'sha256-zPsNmbjtO4Nlukv03A/6nY+SqZyubSWcI6x3pBdSXkc='">
+<title>Listening sheet</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#f4f4ef; --paper:#fff; --ink:#192721; --muted:#51615b; --line:#c8d2cc;
+  --green:#075c48; --on-green:white; --tint:#e1f3eb; --warn:#923a14;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#101715; --paper:#192421; --ink:#edf5ee; --muted:#b0c1ba; --line:#455953;
+    --green:#88ddbf; --on-green:#102d24; --tint:#24473c; --warn:#ffb390;
+  }
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+main { width:min(820px,100%); margin:auto; padding:24px 20px; font-variant-numeric:tabular-nums }
+header, nav, .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+header, nav, .spread { justify-content:space-between }
+h1,h2,p { margin:0 }
+h1 { font-size:1.15rem; font-weight:650; letter-spacing:-.02em }
+h2 { font-size:1.42rem; font-weight:620; letter-spacing:-.03em }
+small, .muted { font-size:.88rem; color:var(--muted) }
+button, input, textarea {
+  font:inherit; border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  padding:9px 14px; border-radius:10px;
+}
+button { cursor:pointer; font-weight:550 }
+button:not(:disabled):hover { border-color:var(--green); background:var(--tint); color:var(--ink) }
+button:disabled { opacity:.45; cursor:default }
+:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+.primary { color:var(--on-green); background:var(--green); border-color:var(--green) }
+[aria-pressed=true] { background:var(--tint); border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
+kbd {
+  display:inline-block; min-width:1.55em; background:var(--bg); padding:1px 5px; border:1px solid var(--line);
+  border-radius:5px; color:var(--muted); font:600 .85rem/1.45 ui-monospace,monospace; text-align:center;
+}
+#stats { margin-top:17px }
+progress { display:block; margin:9px 0 20px; width:100%; height:7px; border-radius:8px; overflow:hidden;
+  accent-color:var(--green); background:var(--line); border:none }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:var(--green); border-radius:8px }
+article { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:22px }
+#recording { overflow-wrap:anywhere }
+#player { margin:16px 0 20px }
+audio { flex:1 1 270px; min-width:0; height:42px }
+#context { margin:9px 0 15px; font-size:1.16rem; line-height:1.65; overflow-wrap:anywhere }
+mark { color:#302613; background:#ffe4a6; font-weight:600; border-radius:5px; padding:2px 6px }
+#choices button { display:flex; align-items:baseline; gap:13px; width:100%; text-align:left;
+  margin:8px 0; padding:11px 14px; font-size:1.06rem; font-weight:450; overflow-wrap:anywhere }
+label { display:block; margin:16px 0 7px }
+#other { flex:1 1 200px; min-width:0 }
+#flow { margin:12px 0 }
+textarea { display:block; width:100%; resize:vertical; line-height:1.65; margin-bottom:12px }
+nav { margin:18px 0 12px }
+#notice, #problem { color:var(--warn); font-weight:550; margin-top:10px }
+#finish { font-weight:650; color:var(--green) }
+@media (max-width:570px) {
+  main { padding:15px 10px } article { padding:15px } h2 { font-size:1.25rem }
+  button { padding:8px 10px } nav, header, .row { gap:7px } nav { font-size:.9rem }
+  #player { flex-direction:column; align-items:stretch } audio { flex:auto; width:100% }
+  #other { flex-basis:100% } #actions button { flex-grow:1 }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Listening sheet</h1>
+    <div class="row">
+      <button id="load">Load</button><input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="save" class="primary">Save</button>
+    </div>
+  </header>
+  <p id="notice" role="alert"></p>
+  <div class="row spread muted" id="stats"><span id="count" aria-live="polite"></span><span id="storage"></span></div>
+  <progress id="progress" aria-label="Answered"></progress>
+  <article>
+    <div class="row spread"><h2 id="position"></h2><span class="muted" id="status" role="status"></span></div>
+    <p class="muted" id="recording"></p>
+    <div id="player" class="row">
+      <button id="play" class="primary"><span id="playLabel"></span> <kbd>Space</kbd></button>
+      <audio id="sound" controls preload="none" aria-label="Whole recording"></audio>
+    </div>
+    <p id="problem" role="alert"></p>
+    <section id="region">
+      <strong>What do you hear at the marked place?</strong>
+      <p id="context"><span id="before"></span> <mark aria-label="marked place">[ … ]</mark>
+        <span id="after"></span></p>
+      <div id="choices"></div>
+      <label for="other"><kbd>T</kbd> Something else?</label>
+    </section>
+    <section id="whole" hidden>
+      <label for="full"><kbd>T</kbd> Listen to the whole recording. Correct the text below.</label>
+      <textarea id="full" rows="8" autocomplete="off" autocorrect="off"
+                autocapitalize="off" spellcheck="false"></textarea>
+    </section>
+    <div id="actions" class="row">
+      <input id="other" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button id="use"><span id="useLabel"></span> <kbd>Enter</kbd></button>
+      <button id="confirm">Text is right now</button>
+      <button id="unsure"><kbd>U</kbd> Cannot tell</button>
+    </div>
+  </article>
+  <nav aria-label="Move between items">
+    <button id="prev">← Previous</button>
+    <button id="open">Next unanswered</button>
+    <button id="next" class="primary">Next →</button>
+  </nav>
+  <p id="finish" hidden>All answered. Press Save to keep your answers.</p>
+  <p class="muted" id="hint">The place is approximate. Use the player to hear the whole recording.</p>
+  <p class="muted" id="keys">Use ← and → to move. Press Esc to leave a text box. Choose again to change an answer.</p>
+  <label class="muted" id="flow">
+    <input type="checkbox" id="onward"> After each answer go on and play the next item
+  </label>
+</main>
+<script type="application/json" id="sheet">%%SHEET%%</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {digest, items, taken} = JSON.parse($('sheet').textContent);
+const storageKey = 'listening:' + digest;
+const sound = $('sound');
+let index = 0, answers = items.map(() => ({}));
+let stopAt = null, exported = false, closed = false;
+const unsaved = new Set(), tab = String(Math.random());
+
+function stop() {
+  sound.onloadedmetadata = null;
+  stopAt = null;
+  sound.pause();
+}
+function failed() {
+  stop();
+  $('problem').textContent = 'Could not play this recording. Check its location and sound format.';
+}
+$('play').onclick = () => {
+  const item = items[index];
+  stop();
+  $('problem').textContent = '';
+  function start() {
+    sound.onloadedmetadata = null;
+    const seconds = sound.duration, margin = 2 + seconds * .05;
+    sound.currentTime = Math.max(0, item.start * seconds - margin);
+    stopAt = Math.min(seconds, item.end * seconds + margin);
+    sound.play().catch(error => {
+      if (error.name !== 'AbortError' && items[index] === item) failed();
+    });
+  }
+  if (Number.isFinite(sound.duration)) start();
+  else {
+    sound.onloadedmetadata = start;
+    sound.preload = 'metadata';
+    sound.load();
+  }
+};
+sound.ontimeupdate = () => { if (stopAt !== null && sound.currentTime >= stopAt) stop(); };
+sound.onpause = () => { if (sound.paused) stopAt = null; };
+sound.onerror = failed;
+window.addEventListener('pagehide', stop);
+
+function store(...changed) {
+  for (const i of changed) unsaved.add(i);
+  if (changed.length) exported = false;
+  try {
+    for (const i of unsaved) {
+      localStorage.setItem(storageKey + ':' + i, JSON.stringify(answers[i]));
+      unsaved.delete(i);
+    }
+    localStorage.setItem(storageKey, index);
+    if (changed.length) $('storage').textContent = 'Saved in this browser';
+  } catch {
+    $('storage').textContent = 'Browser save failed. Press Save before leaving.';
+  }
+}
+window.addEventListener('beforeunload', event => { if (unsaved.size && !exported) event.preventDefault(); });
+// Two tabs would undo each other's answers. The one that was opened last goes on.
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey + ':tab' || event.newValue === tab) return;
+  stop();
+  closed = true;
+  document.activeElement.blur();
+  for (const el of document.querySelectorAll('header, article, nav, #flow')) el.inert = true;
+  $('notice').textContent = 'This sheet is open in another tab. Go on there, or reload this page to go on here.';
+});
+function answered(reply) { return reply.text !== undefined || reply.choice !== undefined || reply.unsure; }
+function progress(typing = false) {
+  const count = answers.reduce((n, a) => answered(a) ? n + 1 : n, 0);
+  $('progress').value = count;
+  $('count').textContent = count + ' of ' + items.length + ' answered';
+  $('open').disabled = count === items.length;
+  $('finish').hidden = count !== items.length;
+  const reply = answers[index];
+  $('status').textContent = reply.unsure ? 'Cannot tell' : answered(reply) ? 'Answered' :
+    reply.draft !== undefined ? 'Draft · not answered' : 'Not answered';
+  $('unsure').setAttribute('aria-pressed', !!reply.unsure);
+  $('confirm').setAttribute('aria-pressed', reply.text !== undefined);
+  $('use').setAttribute('aria-pressed', reply.text !== undefined);
+  [...$('choices').children].forEach((button, i) => button.setAttribute('aria-pressed', i === reply.choice));
+  if (!typing) {
+    const text = reply.draft ?? reply.text;
+    if (items[index].complete) $('full').value = text ?? items[index].initial;
+    else $('other').value = text ?? '';
+  }
+  $('useLabel').textContent = $('other').value.trim() ? 'Use my words' : 'No words there';
+}
+function show() {
+  stop();
+  const q = items[index];
+  $('position').textContent = 'Item ' + (index + 1) + ' of ' + items.length;
+  $('recording').textContent = q.id;
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === items.length - 1;
+  $('problem').textContent = '';
+  $('playLabel').textContent = q.complete ? 'Play recording' : 'Play the place';
+  if (sound.getAttribute('src') !== q.audio) {
+    sound.preload = 'none';
+    sound.src = q.audio;
+  }
+  $('region').hidden = $('hint').hidden = $('other').hidden = $('use').hidden = !!q.complete;
+  $('whole').hidden = $('confirm').hidden = !q.complete;
+  $('choices').replaceChildren();
+  for (const [i, text] of (q.choices || []).entries()) {
+    const button = document.createElement('button'), key = document.createElement('kbd');
+    key.textContent = i + 1;
+    const said = document.createElement(text ? 'span' : 'em');
+    said.textContent = text || 'no words there';
+    button.append(key, said);
+    button.onclick = () => choose({choice:i});
+    $('choices').append(button);
+  }
+  $('before').textContent = q.before;
+  $('after').textContent = q.after;
+  progress();
+}
+function choose(reply) {
+  const typing = 'draft' in reply;
+  answers[index] = reply;
+  progress(typing);
+  store(index);
+  if (!typing && $('onward').checked && items[index + 1]) {
+    document.activeElement.blur();
+    go(index + 1);
+    $('play').click();
+  }
+}
+for (const box of [$('other'), $('full')]) box.oninput = () => choose({draft:box.value});
+$('use').onclick = () => choose({text:$('other').value});
+$('confirm').onclick = () => choose({text:$('full').value});
+$('unsure').onclick = () => choose({unsure:true});
+function go(to) {
+  if (!items[to] || to === index) return;
+  index = to;
+  show();
+  store();
+}
+$('prev').onclick = () => go(index - 1);
+$('next').onclick = () => go(index + 1);
+$('open').onclick = () => {
+  for (let n = 1; n <= items.length; n++) {
+    const to = (index + n) % items.length;
+    if (!answered(answers[to])) return go(to);
+  }
+};
+document.addEventListener('keydown', event => {
+  if (!items.length || closed || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  const key = event.key.toLowerCase(), target = event.target, typing = target === $('other') || target === $('full');
+  if (event.repeat) {                                  // a key held down must not press a button again and again
+    if (!typing && [' ', 'enter'].includes(key)) event.preventDefault();
+    return;
+  }
+  if (typing) {
+    if (key === 'escape') target.blur();
+    if (key === 'enter' && target === $('other')) { target.blur(); $('use').click(); }
+    return;
+  }
+  if ((target === sound || target === $('onward')) && !/^[1-6]$/.test(key)) return;
+  if (key === ' ') $('play').click();
+  else if (key === 't') $(items[index].complete ? 'full' : 'other').focus();
+  else if (key === 'u') $('unsure').click();
+  else if (key === 'arrowright') go(index + 1);
+  else if (key === 'arrowleft') go(index - 1);
+  else if (/^[1-6]$/.test(key)) $('choices').children[Number(key) - 1]?.click();
+  else return;
+  event.preventDefault();
+});
+
+$('save').onclick = () => {
+  const data = {digest, index, items:items.map((item, i) => ({...item, ...answers[i]})), taken};
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+  link.download = 'answers.json';
+  link.click();
+  exported = true;
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+};
+function restore(position, replies) {
+  if (!Number.isInteger(position) || !items[position] || replies.length !== items.length ||
+      !replies.every((a, i) => Object.keys(a).length === 0 || (Object.keys(a).length === 1 &&
+        (a.unsure === true || typeof a.text === 'string' || typeof a.draft === 'string' ||
+          (Number.isInteger(a.choice) && items[i].choices?.[a.choice] !== undefined))))) throw Error();
+  index = position;
+  answers = replies;
+}
+$('load').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  if (!file) return;
+  $('file').value = '';
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.digest !== digest) throw Error();
+    const replies = data.items.map((row, i) => {
+      const answer = {};
+      for (const key of ['choice', 'text', 'draft', 'unsure']) {
+        if (key in row) { answer[key] = row[key]; delete row[key]; }
+      }
+      if (JSON.stringify(row) !== JSON.stringify(items[i])) throw Error();
+      return answer;
+    });
+    if (answers.some(a => Object.keys(a).length) && !confirm('Replace your current answers with this file?')) return;
+    restore(data.index, replies);
+    $('notice').textContent = '';
+    show();
+    // If the new answers do not fit into the browser's memory, no mixture with the old ones may stay there.
+    for (const i of items.keys()) localStorage.removeItem(storageKey + ':' + i);
+    store(...items.keys());
+  } catch {
+    $('notice').textContent = 'Could not load this file. Choose answers saved from this sheet.';
+  }
+};
+if (items.length) {
+  $('progress').max = items.length;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    restore(Number(saved), items.map((_, i) => JSON.parse(localStorage.getItem(storageKey + ':' + i)) ?? {}));
+    $('storage').textContent = saved ? 'Restored in this browser' : 'Saves in this browser';
+    localStorage.setItem(storageKey + ':tab', tab);
+  } catch {
+    $('storage').textContent = 'No browser save available. Load a file to resume.';
+  }
+  show();
+} else {
+  for (const el of document.querySelectorAll('article, nav, progress, #hint, #keys, #flow, #load')) el.hidden = true;
+  $('count').textContent = 'Nothing to check.';
+}
+</script>
+</body>
+</html>

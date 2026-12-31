@@ -16,8 +16,8 @@ removes punctuation. For leaderboard numbers, give --normalizer a trusted checko
 github.com/huggingface/open_asr_leaderboard (tested with commit bb38efd2f1bd, requires regex).
 Use --normalized on texts already prepared for scoring. Two recognizers always tie; use three or more.
 Does a key need a careful listener? Compare its order with one that needs no key: rank with --key
-and --panel 5. Both key_panel_spearman values were above 0.9 for good keys and below it for flawed
-ones, with 47 or more recognizers. With 20 or fewer the test is unsure. Where to listen? Run seven
+and --panel 5. With about 100 recognizers key_panel_spearman was 0.96 or more for good keys and 0.86
+or less for flawed ones. With 20 or fewer the test is unsure. Where to listen? Run seven
 recognizers of different families and list the places where two of them agree on one alternative:
 places with --share 0.28. In a simulation that was enough for the order of the recognizers, but not
 for exact error rates.
@@ -195,7 +195,7 @@ def ranks(values: list[int]) -> list[float]:
 
 
 def correlation(a: list, b: list) -> float | None:
-    if len(set(a)) < 2 or len(set(b)) < 2:
+    if min(a) == max(a) or min(b) == max(b):
         return None
     return statistics.correlation(a, b)
 
@@ -259,9 +259,7 @@ def rank(files: list[Path], readers: list[Texts], key: Texts, panel: int | None 
         by_panel = ranks(apart)
         result["panel"] = panel
         if key:
-            half = sorted(range(n), key=totals.__getitem__)[: n // 2]
-            result.update(key_panel_spearman=correlation(by_panel, by_key), key_panel_spearman_closer_half=correlation(
-                ranks([apart[i] for i in half]), ranks([errors[i] for i in half])))
+            result["key_panel_spearman"] = correlation(by_panel, by_key)
     for i in sorted(range(n), key=apart.__getitem__ if panel else totals.__getitem__):
         mean = totals[i] / (n - 1)
         row = {"file": str(files[i]), "crowd_place": places[i], "mean_edits": mean, "crowd_pct": percent(mean, words)}

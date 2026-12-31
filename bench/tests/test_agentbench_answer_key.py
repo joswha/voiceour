@@ -138,7 +138,6 @@ def test_alarm_compares_the_key_with_the_panel(tmp_path, capsys):
     assert result["key_panel_spearman"] == pytest.approx(1)
     result, _ = run(capsys, "rank", *files, "--panel", "3", "--key", flawed)
     assert result["key_panel_spearman"] == pytest.approx(1 / 7)  # the last reader jumps to the first place
-    assert result["key_panel_spearman_closer_half"] == pytest.approx(1)  # it is not among the closer three
     result, _ = run(capsys, "rank", *files, "--panel", "3")
     assert "key_panel_spearman" not in result
 

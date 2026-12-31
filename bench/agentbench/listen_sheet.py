@@ -1,0 +1,292 @@
+"""Listen where speech recognizers disagree with an answer key. Write back what you hear.
+
+    python listen_sheet.py make seven/*.jsonl --key key.jsonl --audio recordings/ --out sheet.html
+    python listen_sheet.py apply answers.json seven/*.jsonl --key key.jsonl > mended.jsonl
+
+Keep listen_sheet.html and answer_key.py beside this file. Give one JSONL file per recognizer. Each
+line is {"id":"clip1","text":"we met"}, as in answer_key.py. Use the same ids in the key. An id names
+a recording, with or without its ending, or a path inside --audio. Use sound files your browser can
+play, best of a minute or less: the page estimates where the marked words are. Open the sheet in a
+browser and press Save to get answers.json. It does not tell which wording is the key's. Keep the sheet
+and the recordings together if you move them.
+
+Both commands lowercase and remove punctuation by default. Use the same option on both if you
+choose another way to prepare the words. It applies to what you type in the sheet too, but without
+the words around it. So type $2 and not 2 dollars if the leaderboard's normalizer is in use.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import random
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Callable
+from pathlib import Path
+from urllib.parse import quote
+
+from answer_key import Change, Span, Texts, Words, distance, elected, load, normalizer, repair, votes
+
+
+def regions(places: list[Change], length: int) -> list[tuple[Span, list[Change]]]:
+    """Take both neighbors of a disputed gap, and join places that touch. The places come in key order."""
+    result = []
+    for place in places:
+        lo, hi = place.span
+        if lo == hi:
+            lo, hi = max(0, lo - 1), min(length, hi + 1)
+        if result and lo <= result[-1][0][1]:
+            (start, end), inside = result[-1]
+            result[-1] = (start, max(end, hi)), [*inside, place]
+        else:
+            result.append(((lo, hi), [place]))
+    return result
+
+
+def wording(key: Words, changes: dict[Span, Words], lo: int, hi: int) -> Words:
+    """Include insertions in both border gaps, even if the whole key is empty."""
+    words = []
+    for i in range(lo, hi):
+        words.extend(changes.get((i, i), ()))
+        if (i, i + 1) in changes:
+            words.extend(changes[i, i + 1])
+        else:
+            words.append(key[i])
+    words.extend(changes.get((hi, hi), ()))
+    return tuple(words)
+
+
+def choices(original: Words, counts: Counter, rng: random.Random) -> list[str]:
+    del counts[original]
+    ranked = sorted(counts, key=lambda words: (-counts[words], words))
+    shared = [words for words in ranked if counts[words] >= 2]
+    # Start from dictionary order so the shuffle cannot give away the key or the votes.
+    offered = sorted(" ".join(words) for words in [original, *(shared or ranked)[:5]])
+    rng.shuffle(offered)
+    return offered
+
+
+def questions(key: Texts, raw: dict[str, str], readers: list[Texts], share: float, accept: float, complete: float,
+              seed: int) -> tuple[list[dict], list[dict]]:
+    """What a person has to hear, and what is taken from the recognizers unheard."""
+    rng = random.Random(seed)
+    whole = set(rng.sample(sorted(key), round(complete * len(key))))
+    items, taken = [], []
+    places = heard = 0
+    for clip, ref in key.items():
+        lines = [r[clip] for r in readers]
+        said, counts = votes(ref, lines)
+        marked = elected(counts, len(lines), share)
+        places += len(marked)
+        spans = []
+        for (lo, hi), inside in regions(marked, len(ref)):
+            if accept and min(place.share for place in inside) >= accept:
+                said_there = wording(ref, {place.span: place.words for place in inside}, lo, hi)
+                taken.append({"id": clip, "lo": lo, "hi": hi, "text": " ".join(said_there)})
+            else:
+                spans.append((lo, hi))
+        if clip in whole:
+            items.append({"id": clip, "complete": True, "regions": spans, "initial": raw[clip],
+                          "start": 0, "end": 1})
+            heard += len(ref)
+            continue
+        if not spans:
+            continue
+        starts = [0]
+        for word in ref:
+            starts.append(starts[-1] + len(word) + 1)
+        length = starts[-1] - 1
+        for i, (lo, hi) in enumerate(spans):
+            # Never show another question's answer in the context.
+            left = max(lo - 8, spans[i - 1][1] if i else 0)
+            right = min(hi + 8, spans[i + 1][0] if i + 1 < len(spans) else len(ref))
+            counts = Counter(wording(ref, said[line], lo, hi) for line in lines)
+            items.append({"id": clip, "lo": lo, "hi": hi, "before": " ".join(ref[left:lo]),
+                          "after": " ".join(ref[hi:right]), "choices": choices(ref[lo:hi], counts, rng),
+                          "start": starts[lo] / length if lo else 0,
+                          "end": (starts[hi] - 1) / length if hi < len(ref) else 1})
+            heard += hi - lo
+    total = sum(map(len, key.values()))
+    fraction = f" ({heard / total:.1%})" if total else ""
+    print(f"Recordings: {len(key)}. Changes proposed: {places}. Places taken unheard: {len(taken)}. "
+          f"Items to hear: {len(items)}, with {heard} of {total} words{fraction}. "
+          f"Complete checks: {len(whole)}.", file=sys.stderr)
+    return items, taken
+
+
+def composed(name: str) -> str:
+    """File systems may keep an umlaut as a letter and a mark."""
+    return unicodedata.normalize("NFC", name)
+
+
+def add_audio(folder: Path, out: Path, items: list[dict]) -> list[Path]:
+    names = {item["id"]: composed(Path(item["id"]).as_posix()) for item in items}
+    matches = {name: [] for name in names.values()}
+    if not matches:
+        return []
+    # Include the sound file endings used by panel_transcribe, but ignore sidecars such as clip.txt.
+    kinds = set("aac aif aiff au avr caf flac htk iff m4a mat4 mat5 mp3 mp4 mpc2k mpeg nist oga ogg opus paf pvf "
+                "raw rf64 sd2 sds svx voc w64 wav wavex webm wma wve xi".split())
+    for path in folder.rglob("*"):
+        rel = path.relative_to(folder)
+        aliases = {path.name, rel.as_posix()}
+        if path.suffix[1:].lower() in kinds:
+            aliases.update((path.stem, rel.with_suffix("").as_posix()))
+        for name in set(map(composed, aliases)):
+            if name in matches and path.is_file():
+                matches[name].append(path)
+    missing = [clip for clip, name in names.items() if not matches[name]]
+    multiple = [clip for clip, name in names.items() if len(matches[name]) > 1]
+    if missing or multiple:
+        problems = [f"{len(ids)} {kind}: {', '.join(map(repr, ids[:5]))}"
+                    for ids, kind in [(missing, "missing"), (multiple, "with more than one file")] if ids]
+        raise ValueError(f"Recordings in {folder}: " + "; ".join(problems))
+    prints = {}
+    for item in items:
+        path = matches[names[item["id"]]][0]
+        if path not in prints:
+            with path.open("rb") as handle:
+                prints[path] = hashlib.file_digest(handle, "sha256").hexdigest()[:16]
+        item.update(audio=quote(Path(os.path.relpath(path, out.parent)).as_posix()), sound=prints[path])
+    return list(prints)
+
+
+def digest(key: Texts, readers: list[Texts], mode: str, items: list[dict], taken: list[dict]) -> str:
+    said = sorted(json.dumps(reader, sort_keys=True) for reader in readers)  # in any order
+    data = json.dumps([mode, key, said, items, taken], sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(data.encode()).hexdigest()
+
+
+def make(args: argparse.Namespace, key: Texts, readers: list[Texts], mode: str) -> None:
+    template = Path(__file__).with_suffix(".html")
+    with args.key.open(encoding="utf-8") as handle:
+        rows = [json.loads(line) for line in handle if line.strip()]
+    raw = {row.get("id", row.get("audio_filepath")): row["text"] for row in rows}
+    items, taken = questions(key, raw, readers, args.share, args.accept, args.complete, args.seed)
+    needed = [template, args.key, *args.files, *add_audio(args.audio, args.out, items)]
+    if args.out.exists() and any(args.out.samefile(path) for path in needed):
+        raise ValueError(f"{args.out}: this file is needed; choose another name for the sheet")
+    sheet = {"digest": digest(key, readers, mode, items, taken), "items": items, "taken": taken}
+    data = json.dumps(sheet, ensure_ascii=False, separators=(",", ":"))
+    page = template.read_text(encoding="utf-8")
+    args.out.write_text(page.replace("%%SHEET%%", data.replace("<", r"\u003c")), encoding="utf-8")
+
+
+def answers(path: Path, key: Texts, readers: list[Texts], mode: str) -> tuple[list[dict], list[dict], list[dict]]:
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(saved, dict) or not isinstance(saved.get("items"), list):
+        raise ValueError(f"{path}: expected an answers file saved from the listening sheet")
+    items, taken = saved["items"], saved.get("taken")
+    replies = []
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError(f"{path}: expected one entry per item")
+        reply = {k: item.pop(k) for k in ("choice", "text", "unsure", "draft") if k in item}
+        choice = reply.get("choice")
+        valid = (reply.get("unsure") is True or isinstance(reply.get("text", reply.get("draft")), str)
+                 or type(choice) is int and 0 <= choice < len(item.get("choices", ())))
+        if reply and (len(reply) != 1 or not valid):
+            raise ValueError(f"{path}: invalid answer at item {len(replies) + 1}")
+        replies.append(reply)
+    if saved.get("digest") != digest(key, readers, mode, items, taken):
+        raise ValueError(f"{path}: answers belong to another key, normalizer, set of recognizers or list of items")
+    return items, replies, taken
+
+
+def level(key: Texts, fixed: Texts, readers: list[Texts], checked: dict[str, list[Span]],
+          unheard: dict[str, list[Change]], left: set[str]) -> float | None:
+    """How much higher the error rates would be if the recordings left had been checked completely too."""
+    partial = {}
+    for clip, spans in checked.items():
+        ref = key[clip]
+        changes = votes(ref, [fixed[clip]])[0][fixed[clip]]
+        heard = [Change((lo, hi), wording(ref, changes, lo, hi), 1) for lo, hi in spans]
+        partial[clip] = repair(ref, sorted(heard + unheard[clip]))
+    words, partial_words = (sum(len(texts[clip]) for clip in checked) for texts in (fixed, partial))
+    if not words or not partial_words or not left:
+        return None
+    rates = [sum(distance(fixed[clip], reader[clip]) for clip in checked) / words
+             - sum(distance(partial[clip], reader[clip]) for clip in checked) / partial_words for reader in readers]
+    share = sum(len(fixed[clip]) for clip in left) / sum(map(len, fixed.values()))
+    return 100 * sum(rates) / len(rates) * share
+
+
+def apply(path: Path, key: Texts, readers: list[Texts], mode: str, normalize: Callable[[str], str]) -> None:
+    items, replies, taken = answers(path, key, readers, mode)
+    changes, unheard = defaultdict(list), defaultdict(list)
+    for place in taken:
+        unheard[place["id"]].append(Change((place["lo"], place["hi"]), tuple(place["text"].split()), 1))
+    checked = {}
+    left = key.keys() - {item["id"] for item in items if item.get("complete")}
+    unsure = unanswered = 0
+    for item, reply in zip(items, replies, strict=True):
+        if reply.get("unsure"):
+            unsure += 1
+        elif not reply or "draft" in reply:
+            unanswered += 1
+        else:
+            # The wordings on offer are prepared already. Only typed words still need it.
+            words = item["choices"][reply["choice"]] if "choice" in reply else normalize(reply["text"])
+            clip = item["id"]
+            if item.get("complete"):
+                checked[clip] = item["regions"]
+                changes[clip] = [Change((0, len(key[clip])), tuple(words.split()), 1)]
+            else:
+                changes[clip].append(Change((item["lo"], item["hi"]), tuple(words.split()), 1))
+    print(f"Unsure: {unsure}. Unanswered: {unanswered}.", file=sys.stderr)
+    fixed = {clip: repair(ref, changes[clip] if clip in checked else sorted(changes[clip] + unheard[clip]))
+             for clip, ref in key.items()}
+    if unanswered:
+        print("The key is not finished. Unanswered items keep their original words.", file=sys.stderr)
+    elif (points := level(key, fixed, readers, checked, unheard, left)) is not None:
+        print(f"Add about {points:.2f} points to every error rate measured with this key (an estimate from "
+              f"{len(checked)} completely checked recordings and these recognizers"
+              f"{'; the unsure places are not in it' if unsure else ''}).", file=sys.stderr)
+    for clip, words in fixed.items():
+        print(json.dumps({"id": clip, "text": " ".join(words)}, ensure_ascii=False))
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("make", help="make a listening sheet")
+    mend = commands.add_parser("apply", help="write the corrected key, one JSON line per recording")
+    mend.add_argument("answers", type=Path, help="answers saved from the sheet")
+    for command in (build, mend):
+        command.add_argument("files", nargs="+", type=Path, metavar="FILE", help="one JSONL file per recognizer")
+        command.add_argument("--key", type=Path, required=True, help="JSONL answer key")
+        group = command.add_mutually_exclusive_group()
+        group.add_argument("--normalizer", type=Path, metavar="PATH", help="trusted leaderboard checkout or package")
+        group.add_argument("--normalized", action="store_true", help="only split on whitespace")
+    build.add_argument("--audio", type=Path, required=True, help="folder of recordings")
+    build.add_argument("--out", type=Path, required=True, help="HTML page to write")
+    build.add_argument("--share", type=float, default=0.28,
+                       help="a place counts if this share agrees on one alternative (default 0.28, two of seven)")
+    build.add_argument("--accept", type=float, default=0.85,
+                       help="take their words unheard if this share agrees (default 0.85, six of seven; 0 for never)")
+    build.add_argument("--complete", type=float, default=0.1, help="share to check in full (default 0.1; 0 for none)")
+    build.add_argument("--seed", type=int, default=1, help="number for the draw and shuffle (default 1)")
+    args = parser.parse_args(argv)
+    if len({p.resolve() for p in args.files}) != len(args.files):
+        parser.error("give each recognizer file only once")
+    if args.command == "make":
+        if not 0 < args.share <= 1:
+            parser.error("--share must be greater than zero and at most one")
+        if not 0 <= args.complete <= 1 or not 0 <= args.accept <= 1:
+            parser.error("--complete and --accept must be between zero and one")
+    normalize = normalizer(args.normalizer, args.normalized)
+    mode = "normalized" if args.normalized else "leaderboard" if args.normalizer else "built-in"
+    readers, key = load(args.files, args.key, normalize)
+    if args.command == "make":
+        make(args, key, readers, mode)
+    else:
+        apply(args.answers, key, readers, mode, normalize)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, ImportError) as error:
+        sys.exit(str(error))
