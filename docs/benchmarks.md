@@ -11428,7 +11428,10 @@ Europarl-ASR is frozen in the [protocol](../research/prereg/agentbench-w15.md).
   unheard and leaves about 485 to hear in 628 recordings, beside 63 complete checks. If
   everything is heard, it leaves about 885. The right wording is on offer in 93% or 94% of the
   places to hear, and the order is 0.996 or 0.997 in ten draws of the tenth. The printed
-  estimate of the missing errors was 0.26 to 0.65 points, and 0.43 to 0.47 were missing. The page was tried without sound in Chromium,
+  estimate of the missing errors was 0.26 to 0.65 points, and 0.43 to 0.47 were missing.
+  Raw transcripts with capitals, punctuation and digits work too: 644 places to hear and an order
+  of 0.995 with the built-in preparation, 478 and 0.997 with `--normalizer` and a copy of the
+  leaderboard's repository. The page was tried without sound in Chromium,
   Firefox and WebKit. A person has not used it yet.
 - **Fair to outsiders.** If only recognizers are ordered whose family is not among the
   seven, the middle correlations are 0.993, 0.994 and 0.998.
