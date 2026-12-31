@@ -608,6 +608,19 @@ def no_key(w: dict) -> dict:
             "itself": len(itself), "itself_place": [f(r["winner's place by the careful text"] for r in itself) for f in (min, max)], "worth": [pct(f(worth), 0) for f in (min, max)]}
 
 
+def why(w: dict) -> dict:
+    """What harms an order, the places of a key's errors or its words? A recognizer profits only by making the same error at the same place."""
+    d = w["later"]["place or words, what harms the order"]
+    row = lambda name, v: {"name": name, "wrong": pct(v["wrong words, percent"]), "as_is": num(v["as it is"]), "words": num(v["same places, other words"][0]), "places": num(v["same words, other places"][1], 3)}  # noqa: E731
+    back = lambda label, keys: [pct(f(d[k]["recovered, percent"][label] for k in keys), 0) for f in (min, max)]  # noqa: E731
+    calls = "Earnings-22, transcript by Rev, three calls"
+    five = [k for k in FLAWED if k != calls]
+    typed = [d[k]["same places, other words"][0] for k in five if k.startswith("LibriSpeech")]
+    kept = "same places, other words, left-out words stay left out"
+    return {"rows": [row(name, d[k]) for k, name in FLAWED.items()], "second": [row(SECOND, v) for v in w["later"].get("place or words, Europarl-ASR", {}).values()], "typed": [num(min(typed)), num(max(typed))], "vox": num(d[five[0]]["same places, other words"][0]),
+            "places": num(min(v["same words, other places"][1] for v in d.values())), "back": back("same places, other words", five), "back_calls": back("same places, other words", [calls])[0], "kept_vox": back(kept, five[:1])[0]}
+
+
 def machine(w: dict) -> dict:
     """The flawed keys mended at the marked places by the crowd, by the ears, and by somebody who always takes the better of two wordings."""
     keys = w["hashed"]["five letter recognizers as the listener"]["keys"]
@@ -761,7 +774,7 @@ def build() -> dict:
         "order": order_without_key(d), "contestants": contestants(d), "level": level_and_order(d), "writes": who_writes(d, models),
         "votes": votes(d), "choosing": choosing(d), "figure_vox": figure_vox(models), "arbiter": arbiter(load("arbiter")),
         "checks": checks(later, models), "ears": ears(later) if "ears" in later else {}, "hearing": hearing(later), "progress": progress(later), "verdicts": verdicts(later), "named": named(later), "panel": panel(later),
-        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second),
+        "careless": careless(second), "where": where(second), "flawed": keys_table(second), "switch": switch(second), "second": second_corpus(second), "second_gates": second_gates(second), "two": two_transcripts(second), "alarm": alarm(second), "sheet": sheet(second), "shorter": shorter(second), "machine": machine(second), "nokey": no_key(second), "why": why(second),
         "languages_table": [{"set": k, **{a: v[a] for a in ("models", "words", "best", "median", "place of the key", "flagged at 80%", "flagged at 50%", "key against crowd")}} for k, v in d["multilingual"]["sets"].items()],
         "general": {"four": {k: with_range([four["percent"][k]["estimate"], *four["percent"][k]["ci95"]]) for k in "PTB"}, "nine": {k: with_range([nine[k]["estimate"], *nine[k]["ci95"]]) for k in "PT"}},
     }

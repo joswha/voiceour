@@ -6660,6 +6660,65 @@
    "89%"
   ]
  },
+ "why": {
+  "rows": [
+   {
+    "name": "VoxPopuli, record of the parliament",
+    "wrong": "6.3%",
+    "as_is": "−0.03",
+    "words": "0.77",
+    "places": "0.997"
+   },
+   {
+    "name": "LibriSpeech clean, seven crowd workers",
+    "wrong": "5.2%",
+    "as_is": "0.59",
+    "words": "0.94",
+    "places": "0.999"
+   },
+   {
+    "name": "LibriSpeech clean, one crowd worker",
+    "wrong": "16.7%",
+    "as_is": "0.52",
+    "words": "0.94",
+    "places": "0.998"
+   },
+   {
+    "name": "LibriSpeech other, seven crowd workers",
+    "wrong": "10.4%",
+    "as_is": "0.57",
+    "words": "0.98",
+    "places": "0.999"
+   },
+   {
+    "name": "LibriSpeech other, one crowd worker",
+    "wrong": "23.9%",
+    "as_is": "0.58",
+    "words": "0.98",
+    "places": "0.998"
+   },
+   {
+    "name": "Earnings-22, transcript by Rev, three calls",
+    "wrong": "9.1%",
+    "as_is": "0.48",
+    "words": "0.66",
+    "places": "0.988"
+   }
+  ],
+  "second": [],
+  "typed": [
+   "0.94",
+   "0.98"
+  ],
+  "vox": "0.77",
+  "places": "0.99",
+  "back": [
+   "78%",
+   "94%"
+  ],
+  "back_calls": "34%",
+  "kept_vox": "27%"
+ },
  "languages_table": [
   {
    "set": "aishell1_zh",

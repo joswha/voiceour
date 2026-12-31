@@ -11235,6 +11235,13 @@ follows was found afterwards, without a plan.
 
 - **Random errors change few ranks.** As many changes of the same kinds at random places
   leave a correlation of 0.997 or more, even with one change for every four words.
+- **What hurts is the same error in the key and in a transcript.** Two changes to each key show
+  it. With its changes moved to random other places the order returns to 0.99 or more. With
+  random words at the same places, also where the key left out a word, it returns to 0.774 on
+  VoxPopuli, 0.936 and 0.940 on test-clean and 0.976 and 0.977 on test-other: 78% to 94% of the
+  loss. Nobody can then profit by writing the key's error. On the three Earnings-22 calls it
+  goes from 0.484 to 0.661, 34% of the loss; there the places do more. If left-out words stay
+  left out, VoxPopuli returns only to 0.248. An independent recount found the same values.
 - **People and recognizers fail at the same words.** Of the words that every accurate
   recognizer gets right on test-clean a worker misses 12%; of the 703 words that at least
   half of them miss, 84%. A recognizer with one point more errors by the book has on
