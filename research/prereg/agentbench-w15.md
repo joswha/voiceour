@@ -370,6 +370,8 @@ stopped or because its 60 test transcripts did not match the public ones. Only
   its shortcut for Granite's speed. MOSS is loaded from Hugging Face's own copy
   (`hf-audio/MOSS-Transcribe-Diarize-HF`), which has the same weights under the names that
   the library expects.
+- Fun-ASR first ran in 16 bits on the NVIDIA card and wrote only exclamation marks for the
+  60 recordings. It was run again in 32 bits, and MOSS ran in 32 bits from the start.
 - Parakeet Ultra comes without a processor and gets the one of its base model, Parakeet
   TDT 0.6B v3, as in the leaderboard's script. Trelis runs with the leaderboard's own
   program for it, because the library does not know the mask of its encoder.
