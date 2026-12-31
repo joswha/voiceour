@@ -376,7 +376,10 @@ def progress(c: dict) -> dict:
     nvidia = without["the models of NVIDIA"]
     rest = without["both Milk Labs runs and the second run of one model"]["corrected"]
     drawn = d["speeches redrawn: share of draws in which a later run is ahead of every earlier one"]
+    later = [m for m in rows if m["released"] >= "2024"]
+    first = min(later, key=lambda m: m[names[1]])
     return {
+        "past_place": 1 + sum(m[names[2]] < first[names[2]] for m in later),
         "old": runs["original"]["runs old, new"][0], "new": runs["original"]["runs old, new"][1], "both_groups": d["groups of 99"]["in both"],
         "best": {k: [num(x) for x in runs[v]["best old and new"]] for k, v in (("original", "original"), ("corrected", "corrected"), ("past", "distance to the old models"))},
         "ahead": {"original": runs["original"]["ahead"], "corrected": runs["corrected"]["ahead"], "past": d["ahead by the distance to the old models, same judges for both"]},
@@ -679,6 +682,7 @@ def fifth(w: dict) -> dict:
     few = w["later"]["a fifth checked completely, who elects the text"]
     typed = {k: v["the flawed text"] for k, v in w["later"]["a fifth written by typists"].items()}
     fresh = w["later"]["recordings that nobody transcribes"]
+    crew0 = [v["whole groups"]["N = 1 n"] for v in fresh.values() if 30 < v["groups"] < 100 and v["groups"] < v["recordings"]]
     lone, crew = ([v[k]["N = 5 n"] for v in fresh.values() if few(v)] for k, few in (("single recordings", bool), ("whole groups", lambda v: 30 < v["groups"] < 100 and v["groups"] < v["recordings"])))
     others = [v["the others"] for v in w["later"]["a fifth checked completely, weak recognizers"].values()]
     weak = [(v["five of the seven farthest from the crowd"], v["the fifth alone"]) for v in few.values() if v["five of the seven farthest from the crowd"]]
@@ -695,10 +699,10 @@ def fifth(w: dict) -> dict:
         "careless": {k.split("%")[0]: {"off": num(-v["rates off, median"]), "favor": num(-v["seven minus outsiders"])} for k, v in second["careless complete check"].items()}, "worse": sum(b < a for a, b in early.values()), "of": len(early),
         "seven": {"order": span([v["five of the named seven"]["order"][0] for v in few.values()], digits=3), "apart": num(max(abs(few[k]["five of the named seven"]["margin"] - few[k]["five of all, one of a family"]["margin"]) for k in large)), "earnings": num(few["Earnings-22, transcript by Rev, three calls"]["five of the named seven"]["margin"])},
         "weak": {"wider": span([v["margin"] / alone["margin"] for v, alone in weak], digits=1), "holds": pct(min(v["margin holds, percent"] for v, _ in weak), 0), "sets": len(weak)},
-        "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()), 0)},
+        "typed": {"order": span([v["order"][0] for k, v in typed.items() if k.startswith("LibriSpeech")]), "vox": num(typed["VoxPopuli, record of the parliament"]["order"][0]), "holds": pct(max(v["margin holds, percent"] for v in typed.values()))},
         "tool": {name: {"order": span([r["order"] for r in tried[label]], digits=3), "margin": span([r["margin, median"] for r in tried[label]])} for name, label in (("estimate", "answer_key.py estimate"), ("score", "listen_sheet.py score"))},
-        "new": {"worth": span([v["worth"] for v in lone], digits=1), "holds": span([v["holds, percent"] for v in lone], pct, digits=0), "speakers": span([v["holds, percent"] for v in crew], pct, digits=0), "sets": len(crew)},
-        "small": {n: span([v[n]["pair held"] for k, v in w["later"]["how many recordings must be checked"].items() if not k.startswith("Earnings")], pct, digits=0) for n in ("5", "20", "70")},
+        "new": {"worth": span([v["worth"] for v in lone], digits=1), "holds": span([v["holds, percent"] for v in lone], pct, digits=0), "speakers": span([v["holds, percent"] for v in crew], pct, digits=0), "speakers_without": span([v["holds, percent"] for v in crew0], pct, digits=0), "sets": len(crew)},
+        "small": {n: span([v[n]["pair held"] for k, v in w["later"]["how many recordings must be checked"].items() if not k.startswith("Earnings")], pct, digits=0) for n in ("5", "20", "50", "70")} | {"top_wrong": pct(max(v["50"]["ten best: of them wrong"] for k, v in w["later"]["how many recordings must be checked"].items() if "50" in v), 0)},
         "times": span(times, digits=1), "others": {"narrower": span([100 * (1 - v["vote of five"]["margin"] / v["the fifth alone"]["margin"]) for v in others], pct, digits=0), "holds": span([v["vote of five"]["holds, percent"] for v in others], pct, digits=0)},
         "some": {"recordings": [f(d[k]["recordings checked"][i] for k, i in some.items()) for f in (min, max)], "vote": span([d[k]["margin by number of recordings"]["vote of five"][i] for k, i in some.items()], digits=1), "part": span([d[k]["margin by number of recordings"]["the part alone"][i] for k, i in some.items()], digits=1)},
         "curve": curve}
@@ -738,7 +742,7 @@ def unseen(w: dict) -> dict:
         "families": {"n": [f(v["families among the ten best"] for v in again.values()) for f in (min, max)], "seen": [again[k]["the best of each of ten families, seen by the vote"] for k in d if k != calls], "calls": again[calls]["the best of each of ten families, seen by the vote"]},
         "conceded": {"places": span([v["places conceded in 100 words"] for v in four], num, digits=1), "top": span([seen(v, "the ten best", "vote of five") for v in four]), "place": [f([v["place of a perfect recognizer"]["vote of five"] for v in four]) for f in (min, max)],
                      "second": {"places": num(last["places conceded in 100 words"], 1), "top": count(last, "the ten best"), "place": last["place of a perfect recognizer"]["vote of five"], "of": last["accurate"] + 1}},
-        "ten": {"alone": span(best("fifth alone")), "vote": span(best("vote of five, weight 1")), "tuned": span(best("vote of five, weight tuned")), "narrower": pct(max(100 * (1 - v["vote of five, weight tuned"]["margin"] / v["vote of five, weight 1"]["margin"]) for v in tuned.values()), 0), "list": span(best("list, weight 1"))},
+        "ten": {"alone": span(best("fifth alone")), "vote": span(best("vote of five, weight 1")), "tuned": span(best("vote of five, weight tuned")), "held": [pct(tuned[calls][f"vote of five, weight {k}"]["holds, percent"], 0) for k in ("1", "tuned")], "narrower": pct(max(100 * (1 - v["vote of five, weight tuned"]["margin"] / v["vote of five, weight 1"]["margin"]) for v in tuned.values()), 0), "list": span(best("list, weight 1"))},
     }
 
 

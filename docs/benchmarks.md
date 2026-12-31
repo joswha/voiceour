@@ -11586,11 +11586,10 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
 - **What the shorter list is worth.** Its places hold 2% to 11% of the words. For the same margin
   26% to 49% of the recordings must be checked completely with the vote of five, and 49% to 83% if
   only the checked part counts. The vote does a large part of the work alone.
-- **Weak recognizers gain more.** The margin with the vote depends on how often the vote is
-  wrong, not on how often the recognizer is. For the recognizers that are not among the accurate
-  ones it falls from 0.99 to 0.33 points on VoxPopuli, from 0.35 to 0.18 and from 0.62 to 0.24 on
-  LibriSpeech, from 2.94 to 0.72 on Earnings-22 and from 0.88 to 0.30 on Europarl-ASR, and it
-  holds in 90% to 95% of the cases.
+- **Weak recognizers gain more.** For the recognizers that are not among the accurate ones the
+  margin with the vote instead of the fifth alone falls from 0.99 to 0.33 points on VoxPopuli,
+  from 0.35 to 0.18 and from 0.62 to 0.24 on LibriSpeech, from 2.94 to 0.72 on Earnings-22 and
+  from 0.88 to 0.30 on Europarl-ASR, and it holds in 90% to 95% of the cases.
 - **Seven recognizers are enough for the vote.** If five of the named seven elect the text, the
   orders are 0.991, 0.987, 0.996, 0.938 and 0.996 and the margins 0.34, 0.19, 0.27, 0.89 and 0.32
   points, in the order of the table. If five of the worst recognizers do, the margins are 1.1 to 1.4
@@ -11615,7 +11614,9 @@ Medians of 1,000 draws of the fifth, accurate recognizers, a simulated listener.
 - **At least 50 recordings.** With few checks of short recordings the margins are too narrow. On
   VoxPopuli and both LibriSpeech tests the margins of pairs hold the right difference in 28% to
   53% of the cases with 5 checked recordings, 69% to 88% with 20, 89% to 94% with 50 and 92% to
-  95% with 70. Both public commands say so when fewer than 50 are checked.
+  95% with 70. Fifty is a rough lower limit: 20% and 24% of the decided pairs of the ten best
+  still stand the wrong way round on VoxPopuli and LibriSpeech clean. Both public commands say so
+  when fewer than 50 are checked.
 - **The fifth must be right.** If the fifth has the flawed text instead of the careful one, with
   the vote of five, the order falls to −0.01 on VoxPopuli, to 0.51 to 0.56 on LibriSpeech with
   the texts of the hired workers, to 0.43 on Earnings-22 and to 0.21 on Europarl-ASR. The margins

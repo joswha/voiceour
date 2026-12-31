@@ -25,11 +25,12 @@ places with --share 0.28. In a simulation that was enough for the order of the r
 for exact error rates.
 No key, or a doubtful one? Draw a fifth of the recordings at random, before you look at anything. Have a
 careful person transcribe all of them completely, and give these texts to estimate. Every file that you
-name gets an error rate. For each of them the five files that are closest to the others elect a text, but
-nobody votes on itself, and the part corrects this count. Read wer_pct plus or minus margin_95, in
-percentage points, and behind_first with its own margin. The margins are about which recordings were
-checked. They are approximate. Check at least 50 recordings, better 100: with fewer short ones the margins
-are wide and still too narrow, and a rate can even come out below zero.
+name gets an error rate and may be the first. For each of them the five files that are closest to the
+others elect a text, but nobody votes on itself, and the part corrects this count. So leave out close
+relatives of the recognizers that you compare. Read wer_pct plus or minus margin_95, in percentage points,
+and behind_first with its own margin. The margins are about which recordings were checked. They are
+approximate. Check at least 50 recordings, better 100: with fewer short ones the margins are wide and
+still too narrow, and a rate can even come out below zero.
 Careful texts for one part make a larger set useful, too: add recordings from the same source that nobody
 transcribes. With --new-recordings the margins are for other recordings like all of these. They take every
 recording as independent, so they are too narrow if a few speakers have many recordings each.
@@ -312,7 +313,7 @@ def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: lis
     share = part / (sum(size.values()) or 1)
     if k < 2 or not part or not words:
         raise ValueError("the margins need two or more completely checked recordings with words")
-    if k < 50:
+    if k < 50 and (new or k < n):
         print(f"Only {k} recordings are checked completely. With fewer than 50 short ones the margins are too narrow, "
               "above all those of behind_first.", file=sys.stderr)
 
@@ -331,7 +332,8 @@ def corrected(files: list[Path], judged: list[Texts], checked: Texts, cheap: lis
         rows.append(({"file": str(file), "wer_pct": 100 * rate, "margin_95": margin(rest, whole)}, rest, whole))
     rows.sort(key=lambda row: row[0]["wer_pct"])
     best, *first = rows[0]
-    return {"recordings": n, "checked": k, "checked_words": words, "recognizers": [
+    kind = "other recordings of the same kind" if new else "these recordings"
+    return {"recordings": n, "checked": k, "checked_words": words, "margins_for": kind, "recognizers": [
         {**row, "behind_first": row["wer_pct"] - best["wer_pct"], "behind_first_margin_95": margin(
             *([a - b for a, b in zip(mine, theirs, strict=True)] for mine, theirs in zip(parts, first, strict=True)))}
         for row, *parts in rows]}
