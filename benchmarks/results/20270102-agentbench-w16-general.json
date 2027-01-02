@@ -1,0 +1,940 @@
+{
+ "schema": "agentbench-w16-general-v1",
+ "date": "2027-01-02",
+ "scope": "Research only. Predictions were pushed before the W11 pair (P) or shipping Granite (B) had read a recording of this test.",
+ "protocol": {
+  "path": "research/prereg/agentbench-w16.md",
+  "commits": [
+   "022f5eb72cab9fe9b7eb868723ad69347dc26ce3",
+   "d40ecbd61d479d4ca6e73c644990b72d04c97b39"
+  ],
+  "frozen records": [
+   "b3fbbd4444a574854500387bfefeb759ed716b52cf6e4090566ad96a29d43a96",
+   "a11541614ab1ade5aec053a84c150ce4437a8e557693a43d5ecaad80c34acae1"
+  ],
+  "sound sha256": "da7454e6d33860113c7a4571d56d4963498160bfae070f57ed8556f97b64eaf6",
+  "arms": {
+   "B": [
+    "134712a2daa5d0903e7acea7439a3fb87d65c1529ab940bc41fb7cba0405673e",
+    "1f8be6b3659a01bf1b930ac3d8de6d4c3e06e8c193cb1242b1809b51c5071f47",
+    "fc34cbe71f979a6aeb8bea08bfac88d5c62c1736c0bc845827e37c90f28e336c"
+   ],
+   "P": [
+    "0b58e24740c9218fa668a53218bd0cb987b07701a55121c0edf4ba4a24d78103",
+    "64683281650c1f00d4d3715115da6e2f23c5e5f340f2b208afad9523ec837efa",
+    "218a68da6a37f272ced8f4cc4f863f8165c250d0404c25ee9309a104a643b377",
+    "363658487d492be3f0ebe13fd50794e57cef16d9f7e76ab4f8f23c4af6ac5c90",
+    "021362e73e49d9f2fff3dcba6d7f25b8585b56ce0a3eb2548e753f87af80ad0b",
+    "82ba14ff82e4a1055aae470579e9112d93afe07d247c203618170cd6b78e0995",
+    "188bd002a251e6e7f7f2215acb79e1d9e59537083853acd2f7ce38e541a21887"
+   ]
+  },
+  "code": {
+   "studies/general/pair.py": "9f8ecc910f4803a05b176bb130a3909548b0772beffec484a0271a5c1c6d1c85",
+   "studies/general/base.py": "82c79cc55fd2343c07bd1b36638df521def09a9bc982021ec046aa201de8f852",
+   "studies/general/agnostic.c": "94fe7984cd8b7949baab4a8cc638471b48a59deb2cbf4d289896c3bda7523764",
+   "studies/general/corpora.pickle": "ba3a2b0d587c67175a6b3258bfe74ca296556b1798b436de5e67af1204db8ddc",
+   "studies/general/ids.json": "eaa29e3a7b3272cde5d094ed114b4dab05f8e3489fc9643f61288973c2fea5a6",
+   "studies/general/list.tsv": "fbe21edeff666583782f9111b15ac038de2e42cc6fa6bf56700d4dec084327ab",
+   "europarl/measure.py": "721aad7994ae8ac3eb7e9783cfeeacf075f0404b427a9ec13fdff0882c87370f",
+   "europarl/score.py": "6f1c2308ad8501bef80c1e6122b555f260ef75856b31c05aec0e4963fa700466",
+   "europarl/score_rev.py": "6b6a3c57e78e91787e42a8c79d9469fd3debb67497ae577d74b8275a306e727a",
+   "atlas/core.py": "85bdeedd7bdfc361908be2011fce17a40abd18e9a053be9cb8dfe6974d13a61c",
+   "atlas/kernel.cpp": "62c497e1cc97bb3faecee108e7a3bc0fba2697a90f75b494c37529270eccc80a"
+  },
+  "outputs": {
+   "P": "e1f583fb292e62f259db48547125e3fd770dbf78ed0a4c95b99fadaf70d9784d",
+   "B": "818083cbf461ae65c7c76cc8c8743b2978755142f125fda13aef172f0f0e34f0"
+  }
+ },
+ "expected": {
+  "L1": "podcasts, verbatim: P minus B, interval below zero; expected -1.2",
+  "L2": "Europarl-ASR, verbatim: interval below zero; expected -1.7",
+  "L3": "Europarl-ASR, either text: interval below zero; expected -0.7",
+  "L4": "podcasts, either text: interval below zero; expected -0.5",
+  "L5": "ten calls, verbatim: interval above zero; expected +1.7",
+  "L6": "podcasts and Europarl-ASR, edited text: P minus B above zero on both; expected +0.9 and +1.0"
+ },
+ "gates": {
+  "L1": true,
+  "L2": true,
+  "L3": true,
+  "L4": true,
+  "L5": true,
+  "L6": true
+ },
+ "columns": [
+  "word errors, percent",
+  "minus shipping Granite, points",
+  "95% from",
+  "95% to"
+ ],
+ "rates": {
+  "Europarl-ASR": {
+   "verbatim": {
+    "B": [
+     6.16,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     3.6,
+     -2.55,
+     -2.91,
+     -2.2
+    ],
+    "P's transducer alone": [
+     3.33,
+     -2.83,
+     -3.25,
+     -2.41
+    ],
+    "public Granite": [
+     6.18,
+     0.03,
+     0.01,
+     0.04
+    ],
+    "public TranscribePsy2": [
+     3.19,
+     -2.96,
+     -3.44,
+     -2.5
+    ],
+    "TheWhisper": [
+     3.16,
+     -3.0,
+     -3.46,
+     -2.55
+    ]
+   },
+   "edited": {
+    "B": [
+     9.75,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     10.23,
+     0.49,
+     0.1,
+     0.79
+    ],
+    "P's transducer alone": [
+     11.04,
+     1.29,
+     0.88,
+     1.66
+    ],
+    "public Granite": [
+     9.76,
+     0.01,
+     -0.01,
+     0.03
+    ],
+    "public TranscribePsy2": [
+     11.37,
+     1.62,
+     1.17,
+     2.06
+    ],
+    "TheWhisper": [
+     11.56,
+     1.81,
+     1.35,
+     2.28
+    ]
+   },
+   "either": {
+    "B": [
+     3.77,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     2.55,
+     -1.22,
+     -1.53,
+     -0.95
+    ],
+    "P's transducer alone": [
+     2.74,
+     -1.03,
+     -1.32,
+     -0.77
+    ],
+    "public Granite": [
+     3.79,
+     0.01,
+     -0.0,
+     0.03
+    ],
+    "public TranscribePsy2": [
+     2.77,
+     -1.0,
+     -1.31,
+     -0.72
+    ],
+    "TheWhisper": [
+     2.82,
+     -0.95,
+     -1.26,
+     -0.68
+    ]
+   },
+   "words": {
+    "verbatim": 147099,
+    "edited": 142972
+   },
+   "groups": 33
+  },
+  "podcasts": {
+   "verbatim": {
+    "B": [
+     10.26,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     8.16,
+     -2.1,
+     -2.72,
+     -1.54
+    ],
+    "P's transducer alone": [
+     8.48,
+     -1.78,
+     -2.32,
+     -1.28
+    ],
+    "public Granite": [
+     10.26,
+     0.01,
+     -0.01,
+     0.02
+    ],
+    "public TranscribePsy2": [
+     8.04,
+     -2.22,
+     -2.83,
+     -1.63
+    ],
+    "TheWhisper": [
+     7.62,
+     -2.64,
+     -3.22,
+     -2.0
+    ]
+   },
+   "edited": {
+    "B": [
+     9.66,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     10.65,
+     0.99,
+     0.2,
+     1.97
+    ],
+    "P's transducer alone": [
+     10.94,
+     1.28,
+     0.49,
+     2.26
+    ],
+    "public Granite": [
+     9.66,
+     0.01,
+     -0.01,
+     0.03
+    ],
+    "public TranscribePsy2": [
+     11.14,
+     1.48,
+     0.51,
+     2.74
+    ],
+    "TheWhisper": [
+     10.19,
+     0.53,
+     -0.38,
+     1.66
+    ]
+   },
+   "either": {
+    "B": [
+     5.45,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     4.86,
+     -0.59,
+     -0.92,
+     -0.22
+    ],
+    "P's transducer alone": [
+     5.19,
+     -0.26,
+     -0.63,
+     0.11
+    ],
+    "public Granite": [
+     5.45,
+     0.0,
+     -0.01,
+     0.02
+    ],
+    "public TranscribePsy2": [
+     5.05,
+     -0.4,
+     -0.82,
+     0.04
+    ],
+    "TheWhisper": [
+     4.34,
+     -1.1,
+     -1.57,
+     -0.61
+    ]
+   },
+   "words": {
+    "verbatim": 198237,
+    "edited": 185663
+   },
+   "groups": 16
+  },
+  "calls": {
+   "verbatim": {
+    "B": [
+     3.29,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     5.97,
+     2.68,
+     1.97,
+     3.51
+    ],
+    "P's transducer alone": [
+     7.12,
+     3.83,
+     2.89,
+     4.93
+    ],
+    "public Granite": [
+     3.3,
+     0.0,
+     -0.01,
+     0.02
+    ],
+    "public TranscribePsy2": [
+     6.78,
+     3.49,
+     2.54,
+     4.7
+    ],
+    "TheWhisper": [
+     7.4,
+     4.11,
+     3.4,
+     4.79
+    ]
+   },
+   "edited": {
+    "B": [
+     9.96,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     9.41,
+     -0.55,
+     -0.97,
+     -0.09
+    ],
+    "P's transducer alone": [
+     9.91,
+     -0.05,
+     -0.81,
+     0.8
+    ],
+    "public Granite": [
+     9.98,
+     0.02,
+     -0.0,
+     0.05
+    ],
+    "public TranscribePsy2": [
+     10.35,
+     0.39,
+     -0.35,
+     1.17
+    ],
+    "TheWhisper": [
+     7.34,
+     -2.62,
+     -3.82,
+     -1.42
+    ]
+   },
+   "either": {
+    "B": [
+     2.18,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     3.63,
+     1.44,
+     0.99,
+     1.94
+    ],
+    "P's transducer alone": [
+     4.46,
+     2.28,
+     1.59,
+     3.1
+    ],
+    "public Granite": [
+     2.19,
+     0.01,
+     -0.01,
+     0.03
+    ],
+    "public TranscribePsy2": [
+     4.55,
+     2.36,
+     1.65,
+     3.24
+    ],
+    "TheWhisper": [
+     3.39,
+     1.21,
+     0.87,
+     1.58
+    ]
+   },
+   "words": {
+    "verbatim": 103102,
+    "edited": 97390
+   },
+   "groups": 10
+  }
+ },
+ "milliseconds for a piece on the M5 Ultra, p50 and p95": {
+  "P": [
+   30.2,
+   53.0
+  ],
+  "B": [
+   26.1,
+   29.7
+  ]
+ },
+ "pieces": 8382,
+ "after the score, without a plan": {
+  "columns": [
+   "pair",
+   "shipping Granite",
+   "difference, 95% from",
+   "to"
+  ],
+  "words that both texts of a recording have": {
+   "Europarl-ASR": {
+    "replaced": [
+     1450,
+     1801,
+     -456,
+     -252
+    ],
+    "dropped": [
+     876,
+     1816,
+     -1495,
+     -535
+    ],
+    "passages of 2 or more dropped": [
+     100,
+     216,
+     -206,
+     -55
+    ],
+    "of 3 or more": [
+     17,
+     71,
+     -100,
+     -19
+    ],
+    "of 5 or more": [
+     3,
+     17,
+     -39,
+     1
+    ]
+   },
+   "podcasts": {
+    "replaced": [
+     2108,
+     2989,
+     -1348,
+     -479
+    ],
+    "dropped": [
+     3029,
+     4826,
+     -2549,
+     -1112
+    ],
+    "passages of 2 or more dropped": [
+     571,
+     939,
+     -543,
+     -209
+    ],
+    "of 3 or more": [
+     305,
+     403,
+     -158,
+     -48
+    ],
+    "of 5 or more": [
+     86,
+     83,
+     -4,
+     11
+    ]
+   },
+   "calls": {
+    "replaced": [
+     1109,
+     540,
+     396,
+     798
+    ],
+    "dropped": [
+     576,
+     539,
+     -177,
+     196
+    ],
+    "passages of 2 or more dropped": [
+     55,
+     89,
+     -69,
+     -5
+    ],
+    "of 3 or more": [
+     23,
+     31,
+     -31,
+     11
+    ],
+    "of 5 or more": [
+     7,
+     7,
+     -8,
+     10
+    ]
+   }
+  },
+  "public runs on the same pieces": {
+   "Europarl-ASR": {
+    "verbatim | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     6.18,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verbatim | qvac-TranscribePsy2-0.6B": [
+     3.19,
+     -2.99,
+     -3.46,
+     -2.53
+    ],
+    "verbatim | TheStageAI-thewhisper-large-v3-turbo": [
+     3.16,
+     -3.02,
+     -3.49,
+     -2.58
+    ],
+    "verbatim | ibm-granite-granite-speech-5.0-2b": [
+     4.43,
+     -1.75,
+     -2.09,
+     -1.41
+    ],
+    "verbatim | Qwen-Qwen3-ASR-1.7B-hf": [
+     4.66,
+     -1.52,
+     -1.91,
+     -1.15
+    ],
+    "verbatim | nvidia-parakeet-tdt-0.6b-v3": [
+     4.83,
+     -1.35,
+     -1.77,
+     -0.97
+    ],
+    "verbatim | openai-whisper-large-v3-turbo": [
+     4.32,
+     -1.86,
+     -2.31,
+     -1.42
+    ],
+    "edited | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     9.76,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "edited | qvac-TranscribePsy2-0.6B": [
+     11.37,
+     1.61,
+     1.15,
+     2.05
+    ],
+    "edited | TheStageAI-thewhisper-large-v3-turbo": [
+     11.56,
+     1.8,
+     1.34,
+     2.27
+    ],
+    "edited | ibm-granite-granite-speech-5.0-2b": [
+     10.08,
+     0.32,
+     -0.02,
+     0.62
+    ],
+    "edited | Qwen-Qwen3-ASR-1.7B-hf": [
+     9.84,
+     0.08,
+     -0.28,
+     0.36
+    ],
+    "edited | nvidia-parakeet-tdt-0.6b-v3": [
+     10.16,
+     0.41,
+     0.01,
+     0.72
+    ],
+    "edited | openai-whisper-large-v3-turbo": [
+     10.75,
+     0.99,
+     0.53,
+     1.36
+    ],
+    "either | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     3.79,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "either | qvac-TranscribePsy2-0.6B": [
+     2.77,
+     -1.01,
+     -1.32,
+     -0.73
+    ],
+    "either | TheStageAI-thewhisper-large-v3-turbo": [
+     2.82,
+     -0.97,
+     -1.27,
+     -0.69
+    ],
+    "either | ibm-granite-granite-speech-5.0-2b": [
+     2.92,
+     -0.86,
+     -1.1,
+     -0.65
+    ],
+    "either | Qwen-Qwen3-ASR-1.7B-hf": [
+     2.87,
+     -0.91,
+     -1.23,
+     -0.65
+    ],
+    "either | nvidia-parakeet-tdt-0.6b-v3": [
+     3.22,
+     -0.57,
+     -0.93,
+     -0.27
+    ],
+    "either | openai-whisper-large-v3-turbo": [
+     3.16,
+     -0.62,
+     -1.01,
+     -0.28
+    ]
+   },
+   "Rev, podcasts": {
+    "verbatim | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     10.26,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verbatim | qvac-TranscribePsy2-0.6B": [
+     8.04,
+     -2.22,
+     -2.85,
+     -1.63
+    ],
+    "verbatim | TheStageAI-thewhisper-large-v3-turbo": [
+     7.62,
+     -2.64,
+     -3.24,
+     -2.0
+    ],
+    "verbatim | ibm-granite-granite-speech-5.0-2b": [
+     9.67,
+     -0.6,
+     -1.03,
+     -0.21
+    ],
+    "verbatim | Qwen-Qwen3-ASR-1.7B-hf": [
+     7.91,
+     -2.35,
+     -2.87,
+     -1.8
+    ],
+    "verbatim | nvidia-parakeet-tdt-0.6b-v3": [
+     9.3,
+     -0.96,
+     -1.64,
+     -0.51
+    ],
+    "verbatim | openai-whisper-large-v3-turbo": [
+     9.49,
+     -0.78,
+     -1.11,
+     -0.44
+    ],
+    "edited | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     9.66,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "edited | qvac-TranscribePsy2-0.6B": [
+     11.14,
+     1.47,
+     0.51,
+     2.72
+    ],
+    "edited | TheStageAI-thewhisper-large-v3-turbo": [
+     10.19,
+     0.53,
+     -0.37,
+     1.64
+    ],
+    "edited | ibm-granite-granite-speech-5.0-2b": [
+     10.89,
+     1.22,
+     0.67,
+     1.87
+    ],
+    "edited | Qwen-Qwen3-ASR-1.7B-hf": [
+     10.25,
+     0.59,
+     -0.22,
+     1.62
+    ],
+    "edited | nvidia-parakeet-tdt-0.6b-v3": [
+     12.21,
+     2.54,
+     1.52,
+     3.82
+    ],
+    "edited | openai-whisper-large-v3-turbo": [
+     8.53,
+     -1.14,
+     -1.64,
+     -0.6
+    ],
+    "either | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     5.45,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "either | qvac-TranscribePsy2-0.6B": [
+     5.05,
+     -0.4,
+     -0.82,
+     0.03
+    ],
+    "either | TheStageAI-thewhisper-large-v3-turbo": [
+     4.34,
+     -1.11,
+     -1.57,
+     -0.63
+    ],
+    "either | ibm-granite-granite-speech-5.0-2b": [
+     5.85,
+     0.4,
+     0.08,
+     0.77
+    ],
+    "either | Qwen-Qwen3-ASR-1.7B-hf": [
+     4.62,
+     -0.83,
+     -1.25,
+     -0.4
+    ],
+    "either | nvidia-parakeet-tdt-0.6b-v3": [
+     6.16,
+     0.71,
+     0.19,
+     1.27
+    ],
+    "either | openai-whisper-large-v3-turbo": [
+     4.31,
+     -1.15,
+     -1.58,
+     -0.69
+    ]
+   },
+   "Rev, calls": {
+    "verbatim | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     3.3,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verbatim | qvac-TranscribePsy2-0.6B": [
+     6.78,
+     3.48,
+     2.52,
+     4.7
+    ],
+    "verbatim | TheStageAI-thewhisper-large-v3-turbo": [
+     7.4,
+     4.1,
+     3.39,
+     4.79
+    ],
+    "verbatim | ibm-granite-granite-speech-5.0-2b": [
+     5.92,
+     2.62,
+     2.07,
+     3.23
+    ],
+    "verbatim | Qwen-Qwen3-ASR-1.7B-hf": [
+     7.39,
+     4.09,
+     3.14,
+     5.2
+    ],
+    "verbatim | nvidia-parakeet-tdt-0.6b-v3": [
+     7.38,
+     4.08,
+     3.12,
+     5.31
+    ],
+    "verbatim | openai-whisper-large-v3-turbo": [
+     9.91,
+     6.61,
+     5.44,
+     7.88
+    ],
+    "edited | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     9.98,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "edited | qvac-TranscribePsy2-0.6B": [
+     10.35,
+     0.37,
+     -0.36,
+     1.13
+    ],
+    "edited | TheStageAI-thewhisper-large-v3-turbo": [
+     7.34,
+     -2.64,
+     -3.83,
+     -1.46
+    ],
+    "edited | ibm-granite-granite-speech-5.0-2b": [
+     9.17,
+     -0.81,
+     -1.24,
+     -0.33
+    ],
+    "edited | Qwen-Qwen3-ASR-1.7B-hf": [
+     8.17,
+     -1.81,
+     -2.83,
+     -0.73
+    ],
+    "edited | nvidia-parakeet-tdt-0.6b-v3": [
+     10.84,
+     0.86,
+     0.03,
+     1.72
+    ],
+    "edited | openai-whisper-large-v3-turbo": [
+     6.1,
+     -3.89,
+     -5.83,
+     -1.69
+    ],
+    "either | ibm-granite-granite-speech-5.0-470m-turboctc": [
+     2.19,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "either | qvac-TranscribePsy2-0.6B": [
+     4.55,
+     2.36,
+     1.64,
+     3.23
+    ],
+    "either | TheStageAI-thewhisper-large-v3-turbo": [
+     3.39,
+     1.2,
+     0.86,
+     1.57
+    ],
+    "either | ibm-granite-granite-speech-5.0-2b": [
+     3.41,
+     1.22,
+     0.88,
+     1.65
+    ],
+    "either | Qwen-Qwen3-ASR-1.7B-hf": [
+     3.91,
+     1.72,
+     1.2,
+     2.31
+    ],
+    "either | nvidia-parakeet-tdt-0.6b-v3": [
+     5.15,
+     2.96,
+     2.17,
+     3.9
+    ],
+    "either | openai-whisper-large-v3-turbo": [
+     3.86,
+     1.67,
+     1.04,
+     2.57
+    ]
+   }
+  }
+ }
+}

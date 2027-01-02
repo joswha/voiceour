@@ -562,7 +562,8 @@ def two_again(w: dict) -> dict:
     ways = [(v["per word of the recognizers"], v["per careful word"]) for d in sets.values() for v in d.values() if isinstance(v, dict)]
     apart = lambda key: max(abs(a[key] - b[key]) for a, b in ways)  # noqa: E731
     mine = own["own vote and own mended key"]
-    return {"fillers": num(r["hesitations kept"]["order"][0]), "numbers": num(r["numbers as written"]["order"][0]), "rest": [num(min(rest)), num(max(rest))], "left": [num(x) for x in first["one recording left out"]],
+    some = w["later"]["two transcripts by Rev, without recognizers that name Earnings-22 as training data"]
+    return {"unnamed": {"n": some["all 26"][2] - some["all 26"][3], **{k: num(some[q][1]) for k, q in (("all", "all 26"), ("calls", "calls"))}}, "fillers": num(r["hesitations kept"]["order"][0]), "numbers": num(r["numbers as written"]["order"][0]), "rest": [num(min(rest)), num(max(rest))], "left": [num(x) for x in first["one recording left out"]],
             "lower": r["hesitations kept"]["fewer errors in 100 words by the verbatim transcript"], "dots": num(r["without solitary punctuation"]["order"][0]),
             "order": num(first["order"][0]), "both": first["pairs decided by both"], "opposite": first["opposite"], "vote": [num(mine[k]["vote alone, order"]) for k in ("verbatim", "edited")],
             "holds": pct(min(v["formula of the paper"]["right rate within the margin, percent"] for v in own["margins of the scoring program by both formulas"].values()), 0),

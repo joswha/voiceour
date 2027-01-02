@@ -11752,6 +11752,10 @@ one by Rev. Every program ran once. All numbers are in the
   of the leaderboard drop hesitations and write numbers in one way. With the hesitations kept the
   agreement is 0.22, with the numbers as written 0.77, and with three smaller changes 0.47 to
   0.58.
+- **Training data (later, without a plan).** The ten calls belong to Earnings-22. Six of the 44 name
+  it as training data, five of them by IBM. On the calls the three newest of IBM stand 1st to 3rd by
+  the verbatim transcript and 22nd to 30th by the edited one. Without the six the orders agree at
+  0.55 (podcasts 0.81, calls 0.15).
 - **Counted again.** Separately written programs, on whole recordings and with another aligner,
   give 0.59, 107 of 576 pairs, the same places but for one that differs by one, and the same
   outcome for R5 and R7 to R10. The program for R7 took the ratio of careful words to the words
@@ -11955,3 +11959,46 @@ registered results stay the registered results.
 
 The technical sets had been read before and share a speaker with the training
 speech, so no scorer can make them an independent proof.
+
+## AgentBench W16: the pair on general speech that nobody here tuned on — 2027-01-02
+
+**On 34 hours of new general speech the W11 pair makes fewer word errors than shipping
+Granite: 3.60% against 6.16% on speeches in the European Parliament, and 8.16% against
+10.26% on podcasts.** All six predictions of the
+[protocol](../research/prereg/agentbench-w16.md) held. It was pushed before either system
+read a recording. The numbers are in the
+[evidence](../benchmarks/results/20270102-agentbench-w16-general.json), and nothing changes in
+the [app](../README.md#model-and-network-contract).
+
+| Word errors, percent | Pair | Shipping Granite | Difference (95%) |
+|---|---:|---:|---|
+| Europarl-ASR, 16.6 hours, verbatim text | 3.60 | 6.16 | −2.55 (−2.91 to −2.20) |
+| The same, edited text | 10.23 | 9.75 | +0.49 (+0.10 to +0.79) |
+| The same, either wording is right | 2.55 | 3.77 | −1.22 (−1.53 to −0.95) |
+| 16 podcasts by Rev, 17.6 hours, verbatim text | 8.16 | 10.26 | −2.10 (−2.72 to −1.54) |
+| The same, edited text | 10.65 | 9.66 | +0.99 (+0.20 to +1.97) |
+| The same, either wording is right | 4.86 | 5.45 | −0.59 (−0.92 to −0.22) |
+| Ten earnings calls, 9.7 hours, verbatim text | 5.97 | 3.29 | +2.68 (+1.97 to +3.51) |
+
+- **Style is a part of the lead.** Granite tidies what people say. By an edited text it is
+  ahead. Where the two texts of a recording differ and either wording counts as right, about
+  half of the lead stays on the speeches and over a quarter on the podcasts.
+- **Why earlier tests showed no lead.** Six of the nine corpora of the general goal are named
+  as training data on
+  [IBM's card](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc#training-data):
+  LibriSpeech clean and other, AMI, VoxPopuli, Common Voice and Earnings-22. On AMI and clean
+  LibriSpeech the pair is [behind](#agentbench-w14-a-third-small-reader-on-new-general-speech--2026-12-31).
+  In W11's read-once test the mean of nine was −0.51 points (−1.04 to +0.01) by the registered
+  rules and −0.69 (−1.23 to −0.17) by the present scorer, after the fact.
+- **The calls are no fair test.** They belong to Earnings-22. By the verbatim text the public
+  Granite makes the fewest errors of seven compared recognizers on each of the ten. Whether
+  these calls were in its training part is not known.
+- **Dropped words (after the score).** At words that both texts of a recording have, the pair
+  leaves out 100 passages of two or more words on the speeches and Granite 216. On the podcasts
+  it is 571 against 939, and 86 against 83 for five or more words.
+- **Time.** A piece of 19 seconds at the median took the pair 30 ms (p95 53) and Granite 26 ms
+  (p95 30) on the M5 Ultra.
+- **Limits.** One parliament and 16 podcasts, each with texts by one source. The rates of public
+  relatives on these recordings were known. Both systems come from models whose training lists
+  name VoxPopuli, which has speeches of the same parliament. Meetings stay a weakness of the
+  pair.
