@@ -68,3 +68,14 @@ scored again after the reading.
 
 The digest of the frozen record (sound, pieces, programs, weights, expectations) is
 `b3fbbd4444a574854500387bfefeb759ed716b52cf6e4090566ad96a29d43a96`.
+
+## Addendum, 2 January, before any score
+
+P's reading is complete, with the digest
+`e1f583fb292e62f259db48547125e3fd770dbf78ed0a4c95b99fadaf70d9784d`.
+In one of its 8,382 pieces the research engine wrote half of a two-byte letter, and
+the program stopped there. B had not been read, and nothing had been compared with a
+text of Rev or of Europarl-ASR. The program now reads such a byte as an unknown
+letter, and it does not read P again. Predictions, measures and recordings are the
+same. The digest of the new frozen record is
+`a11541614ab1ade5aec053a84c150ce4437a8e557693a43d5ecaad80c34acae1`.
