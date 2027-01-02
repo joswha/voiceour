@@ -38,6 +38,8 @@ Its results are in the [record](../docs/benchmarks.md#agentbench-w14-answer-keys
 and in a second [paper draft](answer-key/README.md). [W15](prereg/agentbench-w15.md) freezes the test
 of its main findings on a second corpus from the European Parliament, on recognizers with a style
 switch, on keys typed by crowd workers and on podcasts and calls with two careful transcripts.
+[W16](prereg/agentbench-w16.md) freezes one reading of the W11 pair and shipping Granite on general speech outside
+IBM's training list.
 
 The [Granite spotting baseline](granite-ctc-word-spotting-wave2-2026-11-06.md)
 measures an explicitly supplied vocabulary. The Parakeet records below describe
